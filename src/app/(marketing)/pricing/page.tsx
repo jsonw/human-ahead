@@ -57,7 +57,7 @@ export default function PricingPage() {
       <Section tone="muted">
         <div className="mx-auto max-w-3xl">
           <SectionHeading eyebrow="Eerlijk over de prijs" title={`Is ${formatEuro(ahead.yearly!)} per jaar veel?`} intro="Dat hangt af van wat je ermee doet." />
-          <div className="mt-8 space-y-4 text-[1.0625rem] leading-relaxed text-fg-muted">
+          <div className="mt-8 space-y-4 text-lead leading-relaxed text-fg-muted">
             <p>Als Human Ahead je helpt om één uur per week te besparen, één belangrijke landingspagina te verbeteren, één herbruikbare workflow te bouwen, één onnodig software-abonnement te vermijden of één klantproces te verbeteren, dan kan de bedrijfswaarde de abonnementskosten snel overstijgen.</p>
             <p className="text-fg">We garanderen geen besparingen, rankings, omzet of leads. Human Ahead geeft je de kennis en tools. Wat het oplevert hangt af van hoe je ze toepast.</p>
           </div>

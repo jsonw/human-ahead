@@ -109,7 +109,7 @@ export default function MembershipPage() {
         <div className="mt-12 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {pains.map(([q, a], i) => (
             <Reveal key={q} delay={i * 50}>
-              <div className="h-full rounded-lg border border-line bg-bg-elevated p-5 shadow-card">
+              <div className="surface h-full p-5">
                 <p className="font-display text-base font-semibold leading-snug">&ldquo;{q}&rdquo;</p>
                 <p className="mt-3 border-t border-line pt-3 text-sm text-fg-muted">{a}</p>
               </div>
@@ -163,9 +163,9 @@ export default function MembershipPage() {
         <div className="mt-12"><Reveal distance={28}><HandsOnPreview /></Reveal></div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-4">
           {[["Build with me", "Een dienstenpagina optimaliseren voor AI Search", "24:18"], ["Watch me build", "Van formulier naar leadflow in n8n", "31:42"], ["Teardown", "Waarom deze pagina bronwaardig is", "14:06"], ["Quick win", "Meet vandaag je eerste AI-verkeer", "05:48"]].map(([k, t, d]) => (
-            <li key={t} className="flex items-center gap-3 rounded-lg border border-line bg-bg-elevated p-3.5">
+            <li key={t} className="surface flex min-w-0 items-center gap-3 p-3.5">
               <PlayCircle className="size-5 shrink-0 text-accent-text" aria-hidden />
-              <span className="min-w-0"><span className="block font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle">{k} · {d}</span><span className="block truncate text-sm font-medium">{t}</span></span>
+              <span className="min-w-0"><span className="block font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">{k} · {d}</span><span className="block text-copy font-medium">{t}</span></span>
             </li>
           ))}
         </ul>
@@ -184,7 +184,7 @@ export default function MembershipPage() {
             <SectionHeading eyebrow="Human Ahead Visibility" title="Zie of AI jouw bedrijf ziet." intro="Steeds meer klanten vragen het eerst aan een assistent. Verkeer en zichtbaarheid, apart gemeten." />
             <ul className="mt-6 grid gap-3">
               {[["Traffic", "Bezoek vanuit herkenbare AI-bronnen."], ["Mentions", "Hoe vaak je merk voorkomt in gemonitorde antwoorden."], ["Citations", "Welke pagina's als bron worden gebruikt."]].map(([t, d]) => (
-                <li key={t} className="flex gap-3 rounded-lg border border-line bg-bg-elevated p-3.5"><span className="w-20 shrink-0 font-display text-sm font-semibold">{t}</span><span className="text-sm text-fg-muted">{d}</span></li>
+                <li key={t} className="surface flex gap-3 p-3.5"><span className="w-20 shrink-0 font-display text-sm font-semibold">{t}</span><span className="text-sm text-fg-muted">{d}</span></li>
               ))}
             </ul>
             <p className="mt-5 text-xs text-fg-subtle">Niet iedere AI-interactie is als verwijzing meetbaar. Daarom twee metingen, en nooit een claim over het hele internet.</p>
@@ -193,7 +193,7 @@ export default function MembershipPage() {
         </div>
         <div className="mt-10 grid gap-3 sm:grid-cols-7">
           {["Website", "Google Business Profile", "LinkedIn", "YouTube", "Reviews", "Directories", "Bronnen van derden"].map((c) => (
-            <div key={c} className="flex items-center gap-2 rounded-md border border-line bg-bg-elevated px-3 py-2.5 text-xs"><Globe className="size-3.5 shrink-0 text-info-text" aria-hidden />{c}</div>
+            <div key={c} className="surface flex items-center gap-2 px-3 py-2.5 text-xs"><Globe className="size-3.5 shrink-0 text-info-text" aria-hidden />{c}</div>
           ))}
         </div>
         <p className="mt-3 text-xs text-fg-subtle">AI leert niet alleen van je website. Het doel is een consistente aanwezigheid die mensen én systemen begrijpen.</p>
@@ -207,7 +207,7 @@ export default function MembershipPage() {
             <ul className="mt-6 space-y-2">
               {playbooks.slice(0, 4).map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/playbooks/${p.slug}`} className="flex items-center justify-between gap-3 rounded-lg border border-line bg-bg-elevated p-4 transition-colors hover:border-line-strong">
+                  <Link href={`/playbooks/${p.slug}`} className="surface flex items-center justify-between gap-3 p-4 transition-colors hover:border-line-strong">
                     <span><span className="block font-display text-sm font-semibold">{p.title}</span><span className="block text-xs text-fg-subtle">{p.subtitle}</span></span>
                     <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs text-fg-subtle"><Clock className="size-3" aria-hidden />{p.minutes} min</span>
                   </Link>
@@ -219,7 +219,7 @@ export default function MembershipPage() {
             <SectionHeading eyebrow="Toolkit" title="Alles binnen handbereik." />
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {[["Templates", "Kant-en-klare canvassen"], ["Prompt library", "Herbruikbare instructies"], ["Checklists", "Vóór publiceren of automatiseren"], ["Frameworks", "Betere beslissingen"], ["Tool directory", "Welke tool voor welk werk"], ["Begrippen", "AI zonder jargon"]].map(([t, d]) => (
-                <li key={t} className="rounded-md border border-line bg-bg-elevated p-3.5"><p className="font-display text-sm font-semibold">{t}</p><p className="text-xs text-fg-subtle">{d}</p></li>
+                <li key={t} className="surface p-3.5"><p className="font-display text-sm font-semibold">{t}</p><p className="text-xs text-fg-subtle">{d}</p></li>
               ))}
             </ul>
             <p className="mt-5 rounded-lg border border-line bg-bg-muted/60 p-4 text-sm text-fg-muted"><span className="font-medium text-fg">Continu bijgewerkt.</span> Elke les toont wanneer hij is gecontroleerd. Tijdgevoelige vergelijkingen zijn gedateerd.</p>
@@ -234,7 +234,7 @@ export default function MembershipPage() {
             <SectionHeading eyebrow="Voor wie" title="Gebouwd voor mensen met een bedrijf." />
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {[["Starter", "Professioneel werken zonder groot team."], ["Zzp'er", "AI versnelt je werk, vervangt je expertise niet."], ["Klein bedrijf", "Slimmer automatiseren, kennis beter organiseren."], ["MKB", "AI-vaardigheid als onderdeel van hoe je werkt."]].map(([t, d]) => (
-                <li key={t} className="rounded-lg border border-line bg-bg-elevated p-4"><p className="font-display text-base font-bold">{t}</p><p className="mt-1 text-sm text-fg-muted">{d}</p></li>
+                <li key={t} className="surface p-4"><p className="font-display text-base font-bold">{t}</p><p className="mt-1 text-sm text-fg-muted">{d}</p></li>
               ))}
             </ul>
           </div>
@@ -244,7 +244,7 @@ export default function MembershipPage() {
               <ul className="space-y-2 rounded-lg border border-accent/50 bg-accent-soft/30 p-4 text-sm">
                 {["Je wilt AI praktisch inzetten", "Je verbetert zelf dingen", "Je wilt begrijpen wat je gebruikt"].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden />{t}</li>)}
               </ul>
-              <ul className="space-y-2 rounded-lg border border-line bg-bg-elevated p-4 text-sm text-fg-muted">
+              <ul className="surface space-y-2 p-4 text-sm text-fg-muted">
                 {["Alleen de nieuwste AI-nieuwtjes", "'Eén prompt waarmee je rijk wordt'", "Alles volledig uitbesteden"].map((t) => <li key={t} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0 text-coral-text" aria-hidden />{t}</li>)}
               </ul>
             </div>
@@ -285,15 +285,15 @@ export default function MembershipPage() {
       {/* Price honesty + teams */}
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-xl border border-line bg-bg-elevated p-7">
+          <div className="surface p-7">
             <Eyebrow>Eerlijk over de prijs</Eyebrow>
             <h2 className="mt-3 text-2xl font-bold">Is {formatEuro(ahead.yearly!)} per jaar veel?</h2>
-            <p className="mt-3 text-[0.9375rem] leading-relaxed text-fg-muted">Eén uur per week besparen, één landingspagina verbeteren of één onnodig abonnement schrappen kan de kosten al overstijgen. We garanderen geen besparingen, rankings of leads. Wat het oplevert hangt af van hoe je het toepast.</p>
+            <p className="mt-3 text-copy leading-relaxed text-fg-muted">Eén uur per week besparen, één landingspagina verbeteren of één onnodig abonnement schrappen kan de kosten al overstijgen. We garanderen geen besparingen, rankings of leads. Wat het oplevert hangt af van hoe je het toepast.</p>
           </div>
-          <div className="rounded-xl border border-line bg-bg-elevated p-7">
+          <div className="surface p-7">
             <Eyebrow>Niet alleen jij</Eyebrow>
             <h2 className="mt-3 text-2xl font-bold">Maak AI-vaardigheid onderdeel van je team.</h2>
-            <p className="mt-3 text-[0.9375rem] text-fg-muted">Gedeelde academy, routes per rol, voortgang en certificaten. Vanaf {formatEuro(getPlan("teams").monthly!)} per maand voor 5 gebruikers.</p>
+            <p className="mt-3 text-copy text-fg-muted">Gedeelde academy, routes per rol, voortgang en certificaten. Vanaf {formatEuro(getPlan("teams").monthly!)} per maand voor 5 gebruikers.</p>
             <div className="mt-4"><Button href="/teams" variant="secondary" size="sm">Bekijk Teams</Button></div>
           </div>
         </div>

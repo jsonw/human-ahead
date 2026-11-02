@@ -1,0 +1,162 @@
+import Link from "next/link";
+import { Check, ChevronDown, Clock, Lock, PlayCircle } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { LESSON_KIND_LABEL } from "@/content/courses";
+import type { Course } from "@/content/types";
+import { cn } from "@/lib/utils";
+
+/**
+ * Het curriculum als uitklapbare, genummerde modulelijst — de kern van een
+ * cursuspagina. Eén component voor twee contexten:
+ *
+ *  mode="preview"  publieke cursuspagina: gratis lessen zijn te openen,
+ *                  betaalde lessen tonen een slot. Geen voortgang.
+ *  mode="learn"    in de leeromgeving: voortgang per module, afgeronde
+ *                  lessen afgevinkt, de eerstvolgende les uitgelicht.
+ *
+ * Gebouwd op <details>, dus toetsenbord- en screenreadervriendelijk en
+ * bruikbaar zonder JavaScript.
+ */
+export function Curriculum({
+  course,
+  mode = "preview",
+  done,
+  currentSlug,
+  defaultOpen = 0,
+  paid = true,
+  className,
+}: {
+  course: Course;
+  mode?: "preview" | "learn";
+  done?: Set<string>;
+  currentSlug?: string;
+  /** Index van de module die open staat; -1 voor alles dicht. */
+  defaultOpen?: number;
+  /** In de leeromgeving: zonder betaald lidmaatschap blijven betaalde lessen op slot. */
+  paid?: boolean;
+  className?: string;
+}) {
+  const completed = done ?? new Set<string>();
+  // De eerstvolgende onafgeronde les bepaalt welke module open gaat.
+  const nextModule = mode === "learn" ? course.modules.findIndex((m) => m.lessons.some((l) => !completed.has(l.slug))) : defaultOpen;
+  const openIndex = currentSlug ? course.modules.findIndex((m) => m.lessons.some((l) => l.slug === currentSlug)) : nextModule;
+
+  return (
+    <ol className={cn("surface-outline divide-y divide-line overflow-hidden", className)}>
+      {course.modules.map((m, i) => {
+        const minutes = m.lessons.reduce((n, l) => n + l.minutes, 0);
+        const moduleDone = m.lessons.filter((l) => completed.has(l.slug)).length;
+        const allDone = mode === "learn" && moduleDone === m.lessons.length;
+        return (
+          <li key={m.slug}>
+            <details open={i === openIndex} className="group">
+              <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-bg-muted/50 [&::-webkit-details-marker]:hidden">
+                <span
+                  className={cn(
+                    "grid size-7 shrink-0 place-items-center rounded-full font-mono text-micro tabular-nums",
+                    allDone ? "bg-accent text-white" : "bg-bg-muted text-fg-muted",
+                  )}
+                  aria-hidden
+                >
+                  {allDone ? <Check className="size-3.5" strokeWidth={3} /> : String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">{m.title}</span>
+                  <span className="mt-0.5 block text-copy text-fg-subtle">
+                    {mode === "learn" ? `${moduleDone} van ${m.lessons.length} lessen` : `${m.lessons.length} ${m.lessons.length === 1 ? "les" : "lessen"}`} · {minutes} min
+                  </span>
+                </span>
+                <ChevronDown className="size-4 shrink-0 text-fg-subtle transition-transform duration-200 group-open:rotate-180" aria-hidden />
+              </summary>
+
+              <ul className="border-t border-line bg-bg-muted/30 px-5 py-2">
+                {m.lessons.map((l) => {
+                  const isDone = completed.has(l.slug);
+                  const isCurrent = l.slug === currentSlug;
+                  const unlocked = mode === "learn" ? paid || Boolean(l.free) : Boolean(l.free);
+                  // In de leeromgeving is een slotles wél aanklikbaar: hij leidt naar het lidmaatschap.
+                  const openable = mode === "learn" || unlocked;
+                  const href =
+                    mode === "learn"
+                      ? unlocked
+                        ? `/app/courses/${course.slug}/${l.slug}`
+                        : "/membership"
+                      : `/courses/${course.slug}/preview/${l.slug}`;
+                  const row = (
+                    <span className="flex items-start gap-3 py-2.5">
+                      <span className="mt-0.5 shrink-0" aria-hidden>
+                        {isDone ? (
+                          <Check className="size-4 text-accent" strokeWidth={2.5} />
+                        ) : unlocked ? (
+                          <PlayCircle className="size-4 text-fg-subtle" />
+                        ) : (
+                          <Lock className="size-4 text-fg-subtle opacity-60" />
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className={cn("block text-copy", isCurrent ? "font-semibold text-fg" : isDone ? "text-fg-muted" : "text-fg")}>{l.title}</span>
+                        <span className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-micro uppercase tracking-[0.1em] text-fg-subtle">
+                          <span>{LESSON_KIND_LABEL[l.kind]}</span>
+                          <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+                            <Clock className="size-3" aria-hidden />
+                            {l.minutes} min
+                          </span>
+                        </span>
+                      </span>
+                      {mode === "preview" && l.free && (
+                        <Badge tone="accent" className="mt-0.5 shrink-0">
+                          Gratis
+                        </Badge>
+                      )}
+                      {mode === "learn" && !unlocked && (
+                        <Badge tone="neutral" className="mt-0.5 shrink-0">
+                          Ahead
+                        </Badge>
+                      )}
+                      {isCurrent && (
+                        <Badge tone="solid" className="mt-0.5 shrink-0">
+                          Nu
+                        </Badge>
+                      )}
+                    </span>
+                  );
+                  return (
+                    <li key={l.slug} className="border-b border-line/60 last:border-0">
+                      {openable ? (
+                        <Link href={href} className="block rounded-sm transition-colors hover:text-accent-text">
+                          {row}
+                        </Link>
+                      ) : (
+                        row
+                      )}
+                    </li>
+                  );
+                })}
+                {m.quiz && m.quiz.length > 0 && (
+                  <li className="border-t border-line/60">
+                    {(() => {
+                      const row = (
+                        <span className="flex items-center gap-3 py-2.5 text-copy text-fg-muted">
+                          <span className="grid size-4 shrink-0 place-items-center rounded-full border border-line-strong text-micro" aria-hidden>
+                            ?
+                          </span>
+                          <span className="flex-1">Controleer jezelf · {m.quiz.length} vragen</span>
+                        </span>
+                      );
+                      if (mode !== "learn") return row;
+                      return (
+                        <Link href={paid ? `/app/courses/${course.slug}/quiz/${m.slug}` : "/membership"} className="block rounded-sm transition-colors hover:text-accent-text">
+                          {row}
+                        </Link>
+                      );
+                    })()}
+                  </li>
+                )}
+              </ul>
+            </details>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

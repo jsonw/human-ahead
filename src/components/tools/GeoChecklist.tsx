@@ -58,7 +58,7 @@ export function GeoChecklist() {
     <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
       <div className="space-y-6">
         {dims.map((d) => (
-          <fieldset key={d.key} className="rounded-xl border border-line bg-bg-elevated p-5">
+          <fieldset key={d.key} className="surface p-5">
             <legend className="px-1 font-display text-base font-bold">{d.label} <span className="text-sm font-normal text-fg-subtle">{d.items.filter((_, j) => done.has(`${d.key}:${j}`)).length}/{d.items.length}</span></legend>
             <ul className="mt-2 space-y-2">
               {d.items.map((item, j) => {
@@ -78,8 +78,8 @@ export function GeoChecklist() {
         ))}
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-xl border border-line bg-bg-elevated p-6" aria-live="polite">
-          <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">GEO Readiness</p>
+        <div className="surface p-6" aria-live="polite">
+          <p className="text-label font-medium uppercase text-fg-subtle">GEO Readiness</p>
           <p className="mt-1 font-display text-5xl font-bold">{score}<span className="text-lg font-medium text-fg-subtle"> / 100</span></p>
           <p className="mt-2 text-sm text-fg-muted">{done.size} van {total} punten. {score < 40 ? "De basis ontbreekt nog; begin bij vindbaarheid en antwoordbaarheid." : score < 75 ? `Goede basis. Zwakste dimensie: ${weakest.label}.` : "Sterk. Nu meten of het vermeldingen oplevert."}</p>
           <div className="mt-4 space-y-1.5">

@@ -63,7 +63,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
 
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-8">
-          <section className="rounded-xl border border-line bg-bg-elevated p-5">
+          <section className="surface p-5">
             <h2 className="font-display text-lg font-bold">Leeroverzicht</h2>
             <p className="mt-1 text-xs text-fg-subtle">{totalXp} XP · {(badges ?? []).length} badges · {(certs ?? []).length} certificaten. Privénotities zijn nooit zichtbaar voor beheerders.</p>
             <ul className="mt-3 divide-y divide-line text-sm">
@@ -87,7 +87,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
             )}
           </section>
 
-          <section className="rounded-xl border border-line bg-bg-elevated p-5">
+          <section className="surface p-5">
             <h2 className="font-display text-lg font-bold">Lidmaatschap (betaalprovider)</h2>
             {(subs ?? []).length === 0 ? <p className="mt-1 text-sm text-fg-subtle">Geen abonnement bij de betaalprovider. Het plan hierboven is {p.plan_source === "admin" ? "handmatig gezet" : "het standaardplan"}.</p> : (
               <ul className="mt-3 divide-y divide-line text-sm">
@@ -96,7 +96,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
             )}
           </section>
 
-          <section className="rounded-xl border border-line bg-bg-elevated p-5">
+          <section className="surface p-5">
             <h2 className="font-display text-lg font-bold">Auditlog voor deze gebruiker</h2>
             <ul className="mt-3 divide-y divide-line text-xs">
               {(audits ?? []).length === 0 && <li className="py-2 text-fg-subtle">Nog geen beheerdersacties.</li>}

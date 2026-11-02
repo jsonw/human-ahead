@@ -106,7 +106,7 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
                       onMouseEnter={() => openGroup(item.label)}
                       onMouseLeave={scheduleClose}
                     >
-                      <div className="rounded-lg border border-line bg-bg-elevated p-2 shadow-float">
+                      <div className="surface-raised p-2">
                         {item.links.map((link) => (
                           <Link
                             key={link.href}
@@ -181,22 +181,22 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
 
       {mobile && (
         <div id="mobile-nav" className="mx-auto mt-2 max-w-7xl px-5 lg:hidden">
-          <div className="rounded-lg border border-line bg-bg-elevated p-4 shadow-float">
+          <div className="surface-raised p-4">
             <nav className="flex flex-col" aria-label="Mobiele navigatie">
               {publicNav.map((item) =>
                 isGroup(item) ? (
                   <div key={item.label} className="border-b border-line py-3 last:border-0">
-                    <p className="px-2 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle">{item.label}</p>
+                    <p className="px-2 font-mono text-label uppercase tracking-[0.16em] text-fg-subtle">{item.label}</p>
                     <div className="mt-1.5 flex flex-col">
                       {item.links.map((link) => (
-                        <Link key={link.href} href={link.href} className="rounded-md px-2 py-2 text-[0.9375rem] text-fg hover:bg-bg-muted">
+                        <Link key={link.href} href={link.href} className="rounded-md px-2 py-2 text-copy text-fg hover:bg-bg-muted">
                           {link.label}
                         </Link>
                       ))}
                     </div>
                   </div>
                 ) : (
-                  <Link key={item.href} href={item.href} className="border-b border-line px-2 py-3.5 text-[0.9375rem] text-fg last:border-0 hover:bg-bg-muted">
+                  <Link key={item.href} href={item.href} className="border-b border-line px-2 py-3.5 text-copy text-fg last:border-0 hover:bg-bg-muted">
                     {item.label}
                   </Link>
                 ),

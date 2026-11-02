@@ -14,8 +14,8 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/app/o
   return (
     <div className="mx-auto max-w-2xl">
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">Welkom bij Human Ahead</p>
-      <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Vier vragen, dan weten we waar je begint.</h1>
-      <p className="mt-2 text-fg-muted">Je antwoorden bepalen je eerste aanbevolen route. Je kunt alles later aanpassen.</p>
+      <h1 className="mt-3 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Vier vragen, dan weten we waar je begint.</h1>
+      <p className="mt-2 max-w-2xl text-lead text-fg-muted">Je antwoorden bepalen je eerste aanbevolen route. Je kunt alles later aanpassen.</p>
       <div className="mt-8"><OnboardingForm plan={plan} /></div>
     </div>
   );

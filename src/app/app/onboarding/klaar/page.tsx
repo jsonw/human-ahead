@@ -35,10 +35,10 @@ export default async function OnboardingDonePage({ searchParams }: PageProps<"/a
   return (
     <div className="mx-auto max-w-2xl">
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">Jouw startpunt</p>
-      <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Dit is waar je begint.</h1>
+      <h1 className="mt-3 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Dit is waar je begint.</h1>
       <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-line bg-bg-elevated p-5"><dt className="text-xs text-fg-subtle">Je doel</dt><dd className="mt-1 text-sm">{personaGoal[prefs?.persona ?? "other"] ?? personaGoal.other}</dd></div>
-        <div className="rounded-xl border border-line bg-bg-elevated p-5"><dt className="text-xs text-fg-subtle">Weekdoel</dt><dd className="mt-1 text-sm">{profile?.weeklyGoal ?? 3} lessen per week — ongeveer {(profile?.weeklyGoal ?? 3) * 15} minuten.</dd></div>
+        <div className="surface p-5"><dt className="text-xs text-fg-subtle">Je doel</dt><dd className="mt-1 text-sm">{personaGoal[prefs?.persona ?? "other"] ?? personaGoal.other}</dd></div>
+        <div className="surface p-5"><dt className="text-xs text-fg-subtle">Weekdoel</dt><dd className="mt-1 text-sm">{profile?.weeklyGoal ?? 3} lessen per week — ongeveer {(profile?.weeklyGoal ?? 3) * 15} minuten.</dd></div>
       </dl>
       <div className="mt-5 grid gap-5 rounded-xl border border-accent ring-1 ring-accent bg-bg-elevated p-6 sm:grid-cols-[auto_1fr]">
         <CourseVisual slug={first.slug} className="size-24" />

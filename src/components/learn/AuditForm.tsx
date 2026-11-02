@@ -13,11 +13,11 @@ export function AuditForm({ dimensions }: { dimensions: Dim[] }) {
   const avg = Math.round(Object.values(scores).reduce((s, v) => s + v, 0) / dimensions.length);
 
   return (
-    <form action={(fd) => start(async () => { await saveAudit(fd); })} className="rounded-xl border border-line bg-bg-elevated p-6">
+    <form action={(fd) => start(async () => { await saveAudit(fd); })} className="surface p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <label className="flex-1 text-sm">
           <span className="mb-1 block text-xs text-fg-subtle">URL van de pagina of het domein *</span>
-          <input name="url" type="url" required placeholder="https://jouwbedrijf.nl/diensten" className="w-full rounded-md border border-line bg-bg px-3 py-2 text-sm focus:border-info focus:outline-none" />
+          <input name="url" type="url" required placeholder="https://jouwbedrijf.nl/diensten" className="field" />
         </label>
         <p className="font-display text-3xl font-bold">{avg} <span className="text-sm font-medium text-fg-subtle">/ 100</span></p>
       </div>
@@ -40,7 +40,7 @@ export function AuditForm({ dimensions }: { dimensions: Dim[] }) {
 
       <label className="mt-6 block text-sm">
         <span className="mb-1 block text-xs text-fg-subtle">Bevindingen (één per regel)</span>
-        <textarea name="findings" rows={4} placeholder={"Dienstenpagina beantwoordt de hoofdvraag niet in de eerste alinea\nOrganization-schema ontbreekt"} className="w-full rounded-md border border-line bg-bg px-3 py-2 text-sm focus:border-info focus:outline-none" />
+        <textarea name="findings" rows={4} placeholder={"Dienstenpagina beantwoordt de hoofdvraag niet in de eerste alinea\nOrganization-schema ontbreekt"} className="field" />
       </label>
 
       <div className="mt-5 flex items-center justify-between gap-3">

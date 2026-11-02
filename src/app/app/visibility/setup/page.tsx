@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { Breadcrumbs } from "@/components/ui/Nav";
 import { Badge } from "@/components/ui/Badge";
 import { aiReferrerLimitations, aiReferrerSources } from "@/config/ai-referrers";
 import { site } from "@/config/site";
@@ -23,10 +23,10 @@ export default async function VisibilitySetupPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <Link href="/app/visibility" className="inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"><ArrowLeft className="size-3.5" aria-hidden />AI Visibility</Link>
+      <Breadcrumbs items={[{ label: "AI Visibility", href: "/app/visibility" }, { label: "AI-verkeer koppelen" }]} />
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">AI-verkeer koppelen</h1>
-        <p className="mt-2 text-fg-muted">Kies wat bij je website past. In alle gevallen meet je een ondergrens: niet elke AI-assistent stuurt een verwijzing mee.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">AI-verkeer koppelen</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Kies wat bij je website past. In alle gevallen meet je een ondergrens: niet elke AI-assistent stuurt een verwijzing mee.</p>
       </header>
 
       <section className="rounded-xl border border-accent/40 bg-bg-elevated p-6">
@@ -47,7 +47,7 @@ export default async function VisibilitySetupPage() {
         )}
       </section>
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <div className="flex items-center gap-2"><h2 className="font-display text-lg font-bold">2. Google Analytics 4 importeren</h2><Badge tone={ga4Ready ? "accent" : "outline"}>{ga4Ready ? "Beschikbaar" : "Nog niet ingericht"}</Badge></div>
         <p className="mt-1 text-sm text-fg-muted">Leest via de officiële Google Analytics Data API sessies per verwijzende bron en classificeert ze met dezelfde bronnenlijst. Je logt in met Google (OAuth), kiest je property en we vragen alleen leesrechten op rapporten. Geen wachtwoorden, geen schrijfrechten.</p>
         {ga4Ready ? (
@@ -57,7 +57,7 @@ export default async function VisibilitySetupPage() {
         )}
       </section>
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">3. Zelf aflezen in je analytics</h2>
         <p className="mt-1 text-sm text-fg-muted">Plausible, Matomo, GA4 of iets anders: filter op verwijzende bron en zoek de hosts hieronder. De les laat stap voor stap zien hoe. <Link href="/app/courses/seo-geo-ai-search/ai-verkeer-herkennen-in-analytics" className="text-accent-text underline underline-offset-4">Naar de les</Link></p>
         <table className="mt-4 w-full text-sm">

@@ -21,7 +21,7 @@ export function PhotoSplit({ photo, eyebrow, title, children, reverse = false, p
       <div>
         {eyebrow && <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">{eyebrow}</p>}
         <h2 className="mt-3 text-3xl font-bold leading-[1.1] sm:text-[2.25rem]">{title}</h2>
-        {children && <div className="mt-5 space-y-4 text-[1.0625rem] leading-relaxed text-fg-muted">{children}</div>}
+        {children && <div className="mt-5 space-y-4 text-lead leading-relaxed text-fg-muted">{children}</div>}
       </div>
     </div>
   );

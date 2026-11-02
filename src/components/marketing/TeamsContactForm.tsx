@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 const field =
-  "w-full rounded-md border border-line bg-bg px-4 py-3 text-[0.9375rem] placeholder:text-fg-subtle focus:border-info focus:outline-none";
+  "field";
 
 function Submit() {
   const { pending } = useFormStatus();
@@ -34,7 +34,7 @@ export function TeamsContactForm() {
   }
 
   return (
-    <form action={action} className="space-y-5 rounded-xl border border-line bg-bg-elevated p-7" noValidate>
+    <form action={action} className="surface space-y-5 p-7" noValidate>
       {state && !state.ok && (
         <div role="alert" className="flex items-start gap-3 rounded-md border border-coral/40 bg-coral-soft px-4 py-3.5 text-sm text-fg-muted">
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-coral-text" aria-hidden />

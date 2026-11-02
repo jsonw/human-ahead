@@ -17,7 +17,7 @@ function Status({ s }: { s: Result }) {
   return <span className={s.ok ? "text-xs text-accent-text" : "text-xs text-coral-text"} role="status">{s.message}</span>;
 }
 
-const input = "w-full rounded-md border border-line bg-bg px-3 py-2 text-sm focus:border-info focus:outline-none sm:max-w-sm";
+const input = "field sm:max-w-sm";
 
 export function SettingsForms({ email, learningReminders, certificatePublic, newsletter, showReset, isDemo }: { email: string; learningReminders: boolean; certificatePublic: boolean; newsletter: boolean; showReset: boolean; isDemo: boolean }) {
   const [s1, a1] = useActionState<Result, FormData>(updateSettings, null);
@@ -28,7 +28,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
 
   return (
     <>
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">Meldingen en zichtbaarheid</h2>
         <form action={a1} className="mt-4 space-y-4">
           <label className="flex items-start gap-3 text-sm">
@@ -43,7 +43,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
         </form>
       </section>
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">Nieuwsbrief</h2>
         <p className="mt-1 text-sm text-fg-muted">Los van je account. Alleen als je het zelf aanzet; afmelden kan hier of via de link onderaan elke mail.</p>
         <form action={a4} className="mt-4 space-y-4">
@@ -55,7 +55,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
         </form>
       </section>
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">E-mailadres</h2>
         <p className="mt-1 text-sm text-fg-muted">Huidig adres: <span className="font-medium text-fg">{email}</span>. Een nieuw adres wordt pas actief na bevestiging via de mail die we ernaartoe sturen.</p>
         <form action={a3} className="mt-4 space-y-4">
@@ -64,7 +64,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
         </form>
       </section>
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">{showReset ? "Kies een nieuw wachtwoord" : "Wachtwoord wijzigen"}</h2>
         <form action={a2} className="mt-4 space-y-4">
           <label className="block text-sm"><span className="mb-1 block text-xs text-fg-subtle">Nieuw wachtwoord (minstens tien tekens)</span><input type="password" name="password" minLength={10} required autoComplete="new-password" className={input} /></label>

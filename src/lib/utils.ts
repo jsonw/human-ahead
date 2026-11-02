@@ -1,5 +1,19 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * Onze typeschaal gebruikt semantische namen (text-h1, text-copy). Zonder
+ * deze uitbreiding ziet tailwind-merge `text-copy` aan voor een tekstkleur
+ * en gooit het een eerder opgegeven `text-fg` weg — waardoor kleuren stil
+ * verdwijnen. Hier vertellen we welke `text-*` namen een lettergrootte zijn.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      "font-size": [{ text: ["display", "h1", "h2", "h3", "lead", "copy", "label", "micro"] }],
+    },
+  },
+});
 
 /** Merge Tailwind classes; later classes win. */
 export function cn(...inputs: ClassValue[]) {

@@ -50,7 +50,7 @@ export function LessonCompleteButton({ courseSlug, lessonSlug, initial }: { cour
         disabled={pending}
         aria-pressed={done}
         className={cn(
-          "inline-flex items-center gap-2 rounded-full px-5 py-3 text-[0.9375rem] font-medium transition-all disabled:opacity-60",
+          "inline-flex items-center gap-2 rounded-full px-5 py-3 text-copy font-medium transition-all disabled:opacity-60",
           done ? "bg-accent-soft text-accent-text ring-1 ring-inset ring-accent/50" : "bg-accent text-accent-fg hover:opacity-85",
         )}
       >

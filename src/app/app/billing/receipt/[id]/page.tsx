@@ -26,7 +26,7 @@ export default async function ReceiptPage({ params }: PageProps<"/app/billing/re
   const eur = (n: number) => `€ ${n.toFixed(2).replace(".", ",")}`;
 
   return (
-    <div className="mx-auto max-w-2xl rounded-xl border border-line bg-bg-elevated p-8 print:border-0">
+    <div className="surface mx-auto max-w-2xl p-8 print:border-0">
       <div className="flex items-start justify-between gap-6">
         <div>
           <p className="font-display text-xl font-bold">Betalingsbewijs</p>
@@ -36,14 +36,14 @@ export default async function ReceiptPage({ params }: PageProps<"/app/billing/re
       </div>
       <div className="mt-6 grid gap-6 text-sm sm:grid-cols-2">
         <div>
-          <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Van</p>
+          <p className="text-label font-medium uppercase text-fg-subtle">Van</p>
           <p className="mt-1 font-medium">{company.tradeName}</p>
           <p>{company.legalName}</p>
           <p>{company.address.street}, {company.address.postalCode} {company.address.city}</p>
           <p>KVK {company.kvk} · Btw {company.vat}</p>
         </div>
         <div>
-          <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Aan</p>
+          <p className="text-label font-medium uppercase text-fg-subtle">Aan</p>
           <p className="mt-1 font-medium">{profile?.fullName || user.email}</p>
           {prof?.company ? <p>{prof.company as string}</p> : null}
           <p>{user.email}</p>

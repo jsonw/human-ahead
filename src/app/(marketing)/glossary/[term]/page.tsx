@@ -42,11 +42,11 @@ export default async function TermPage({ params }: PageProps<"/glossary/[term]">
 
         <div className="mt-10">
           <Eyebrow>Uitleg</Eyebrow>
-          <p className="mt-2 text-[1.0625rem] leading-[1.75] text-fg-muted">{t.long}</p>
+          <p className="mt-2 text-lead leading-[1.75] text-fg-muted">{t.long}</p>
         </div>
-        <div className="mt-8 rounded-lg border border-line bg-bg-elevated p-5">
+        <div className="surface mt-8 p-5">
           <Eyebrow>Voorbeeld</Eyebrow>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed">{t.example}</p>
+          <p className="mt-2 text-copy leading-relaxed">{t.example}</p>
         </div>
 
         {related.length > 0 && (
@@ -68,7 +68,7 @@ export default async function TermPage({ params }: PageProps<"/glossary/[term]">
             <ul className="mt-3 space-y-2">
               {articles.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/blog/${a.slug}`} className="text-[0.9375rem] text-accent-text underline underline-offset-4">{a.title}</Link>
+                  <Link href={`/blog/${a.slug}`} className="text-copy text-accent-text underline underline-offset-4">{a.title}</Link>
                 </li>
               ))}
             </ul>
@@ -77,7 +77,7 @@ export default async function TermPage({ params }: PageProps<"/glossary/[term]">
 
         {courses.length > 0 && (
           <aside className="mt-10 rounded-xl border border-line bg-bg-muted/60 p-7">
-            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">Leer het toepassen</p>
+            <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer het toepassen</p>
             <ul className="mt-3 space-y-2">
               {courses.map((c) => (
                 <li key={c.slug}>

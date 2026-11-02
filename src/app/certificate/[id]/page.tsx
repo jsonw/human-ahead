@@ -34,7 +34,7 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
     <div className="flex min-h-screen flex-col">
       <header className="px-5 py-6 sm:px-8"><div className="mx-auto max-w-4xl"><Logo /></div></header>
       <main className="flex flex-1 items-center justify-center px-5 py-10">
-        <article className="w-full max-w-3xl rounded-2xl border border-line bg-bg-elevated p-10 shadow-float sm:p-14">
+        <article className="surface-raised w-full max-w-3xl p-10 sm:p-14">
           <div className="flex items-center justify-between">
             <Mark size={40} />
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">Certificaat{cert.verificationCode.startsWith("demo-") ? " · demo" : ""}</p>

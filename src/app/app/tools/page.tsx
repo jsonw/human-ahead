@@ -12,8 +12,8 @@ export default function AppToolsPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Tools</h1>
-        <p className="mt-2 text-fg-muted">Welke tool voor welk werk. Redactioneel, gedateerd, zonder prijzen die volgende maand verouderd zijn.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Tools</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Welke tool voor welk werk. Redactioneel, gedateerd, zonder prijzen die volgende maand verouderd zijn.</p>
       </header>
       {categories.map((cat) => {
         const list = tools.filter((t) => t.category === cat);
@@ -23,7 +23,7 @@ export default function AppToolsPage() {
             <h2 className="font-display text-lg font-bold">{TOOL_CATEGORY_LABEL[cat]}</h2>
             <div className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {list.map((t) => (
-                <Link key={t.slug} href={`/tools/${t.slug}`} className="flex h-full flex-col rounded-lg border border-line bg-bg-elevated p-4 transition-colors hover:border-line-strong">
+                <Link key={t.slug} href={`/tools/${t.slug}`} className="surface flex h-full flex-col p-4 transition-colors hover:border-line-strong">
                   <div className="flex items-center justify-between">
                     <p className="font-display text-base font-semibold">{t.name}</p>
                     <ExternalLink className="size-3.5 text-fg-subtle" aria-hidden />

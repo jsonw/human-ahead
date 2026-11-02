@@ -13,7 +13,7 @@ export default function AdminContentPage() {
       <h1 className="text-3xl font-bold">Content</h1>
       <section>
         <h2 className="font-display text-lg font-bold">Artikelen ({articles.length})</h2>
-        <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+        <ul className="surface mt-3 divide-y divide-line">
           {articles.map((a) => (
             <li key={a.slug} className="flex items-center gap-4 px-4 py-3 text-sm">
               <span className="min-w-0 flex-1 truncate font-medium">{a.title}</span>
@@ -26,7 +26,7 @@ export default function AdminContentPage() {
       </section>
       <section>
         <h2 className="font-display text-lg font-bold">Playbooks ({playbooks.length})</h2>
-        <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+        <ul className="surface mt-3 divide-y divide-line">
           {playbooks.map((p) => (
             <li key={p.slug} className="flex items-center gap-4 px-4 py-3 text-sm"><span className="min-w-0 flex-1 truncate font-medium">{p.title}</span><span className="text-xs text-fg-subtle">{p.steps.length} stappen · {formatDate(p.reviewedAt)}</span></li>
           ))}

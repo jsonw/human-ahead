@@ -43,7 +43,7 @@ export default function GuidesPage() {
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {guides.map((a, i) => (
             <Reveal key={a.slug} delay={(i % 3) * 50}>
-              <Link href={`/guides/${a.slug}`} className="group flex h-full flex-col rounded-lg border border-line bg-bg-elevated p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-strong">
+              <Link href={`/guides/${a.slug}`} className="surface group flex h-full flex-col p-6 transition-all hover:-translate-y-0.5 hover:border-line-strong">
                 <Badge tone="info">{ARTICLE_CATEGORY_LABEL[a.category]}</Badge>
                 <h3 className="mt-4 font-display text-lg font-bold leading-snug">{a.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{a.directAnswer}</p>

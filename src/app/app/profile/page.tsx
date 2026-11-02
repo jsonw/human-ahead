@@ -12,14 +12,14 @@ export default async function ProfilePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-10">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Profiel</h1>
-        <p className="mt-2 text-fg-muted">Wie je bent en wat je bedrijf doet. Dit personaliseert oefeningen en aanbevelingen; je houdt zelf de controle over wat je opslaat.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Profiel</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Wie je bent en wat je bedrijf doet. Dit personaliseert oefeningen en aanbevelingen; je houdt zelf de controle over wat je opslaat.</p>
       </header>
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">Jij</h2>
         <div className="mt-4"><ProfileForm fullName={profile?.fullName ?? ""} company={profile?.company ?? ""} email={user.email} /></div>
       </section>
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">Mijn bedrijf</h2>
         <p className="mt-1 text-sm text-fg-subtle">Alleen wat je zelf invult. Geen gevoelige bedrijfsinformatie nodig.</p>
         <div className="mt-4">

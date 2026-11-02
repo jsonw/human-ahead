@@ -79,9 +79,9 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
         </div>
 
         <aside className="mt-14 rounded-xl border border-accent ring-1 ring-accent bg-bg-elevated p-7 sm:p-8">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">Dit was les {found.flat.index + 1} van {course.title}</p>
+          <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Dit was les {found.flat.index + 1} van {course.title}</p>
           <h2 className="mt-2 text-2xl font-bold">Met Human Ahead krijg je toegang tot de volledige cursus.</h2>
-          <p className="mt-2 text-[0.9375rem] text-fg-muted">Alle modules, hands-on video&apos;s, templates en het eindproject: <span className="font-medium text-fg">{course.builds}</span>. Plus de andere acht cursussen en de tools om te meten wat het oplevert.</p>
+          <p className="mt-2 text-copy text-fg-muted">Alle modules, hands-on video&apos;s, templates en het eindproject: <span className="font-medium text-fg">{course.builds}</span>. Plus de andere acht cursussen en de tools om te meten wat het oplevert.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Button href="/membership">Bekijk membership<ArrowRight className="size-4" aria-hidden /></Button>
             <Button href="/register" variant="secondary">Start gratis</Button>

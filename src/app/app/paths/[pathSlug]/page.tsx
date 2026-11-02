@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
+import { Breadcrumbs } from "@/components/ui/Nav";
 import { ProgressBar } from "@/components/ui/Progress";
 import { getCourse } from "@/content/courses";
 import { getPath, learningPaths } from "@/content/paths";
@@ -27,10 +28,10 @@ export default async function PathPage({ params }: PageProps<"/app/paths/[pathSl
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link href="/app/learn" className="inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"><ArrowLeft className="size-3.5" aria-hidden />Leren</Link>
+      <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: "Routes", href: "/app/learn#routes" }, { label: path.title }]} />
       <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Route · {path.forWho}</p>
-      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{path.title}</h1>
-      <p className="mt-2 text-fg-muted">{path.description}</p>
+      <h1 className="mt-2 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{path.title}</h1>
+      <p className="mt-2 max-w-2xl text-lead text-fg-muted">{path.description}</p>
       <ol className="mt-8 space-y-3">
         {path.courses.map((slug, i) => {
           const c = getCourse(slug);
@@ -38,7 +39,7 @@ export default async function PathPage({ params }: PageProps<"/app/paths/[pathSl
           const pct = percentDone(c, progress.get(c.slug) ?? new Set());
           return (
             <li key={slug}>
-              <Link href={`/app/courses/${c.slug}`} className="flex items-center gap-4 rounded-lg border border-line bg-bg-elevated p-5 transition-colors hover:border-line-strong">
+              <Link href={`/app/courses/${c.slug}`} className="surface flex items-center gap-4 p-5 transition-colors hover:border-line-strong">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-bg-inverse font-mono text-xs font-bold text-fg-inverse">{i + 1}</span>
                 <CourseVisual slug={c.slug} className="size-12 shrink-0" />
                 <div className="min-w-0 flex-1">

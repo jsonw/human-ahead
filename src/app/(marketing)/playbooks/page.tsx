@@ -27,7 +27,7 @@ export default function PlaybooksPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {playbooks.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 50}>
-              <Link href={`/playbooks/${p.slug}`} className="group flex h-full flex-col rounded-lg border border-line bg-bg-elevated p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-strong">
+              <Link href={`/playbooks/${p.slug}`} className="surface group flex h-full flex-col p-6 transition-all hover:-translate-y-0.5 hover:border-line-strong">
                 <div className="flex items-center justify-between">
                   <Badge tone="neutral">{CATEGORY_LABEL[p.category]}</Badge>
                   <span className="inline-flex items-center gap-1 font-mono text-xs text-fg-subtle"><Clock className="size-3" aria-hidden />{p.minutes} min</span>

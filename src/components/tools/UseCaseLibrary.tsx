@@ -21,7 +21,7 @@ export function UseCaseLibrary() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 rounded-xl border border-line bg-bg-elevated p-4">
+      <div className="surface flex flex-wrap gap-2 p-4">
         <select value={industry} onChange={(e) => setIndustry(e.target.value)} className={select} aria-label="Sector">{Object.entries(USE_CASE_INDUSTRY_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <select value={team} onChange={(e) => setTeam(e.target.value)} className={select} aria-label="Teamgrootte"><option value="">Elke teamgrootte</option><option value="solo">Alleen</option><option value="klein">2–10</option><option value="mkb">11–50</option></select>
         <select value={func} onChange={(e) => setFunc(e.target.value)} className={select} aria-label="Functie"><option value="">Elke functie</option>{Object.entries(USE_CASE_FUNC_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
@@ -33,7 +33,7 @@ export function UseCaseLibrary() {
         {list.map((u) => {
           const c = getCourse(u.course);
           return (
-            <li key={u.id} className="flex flex-col rounded-xl border border-line bg-bg-elevated p-5">
+            <li key={u.id} className="surface flex flex-col p-5">
               <div className="flex items-center justify-between gap-3 text-xs text-fg-subtle"><span>{USE_CASE_FUNC_LABEL[u.func]}</span><span className="inline-flex items-center gap-3"><span className="inline-flex items-center gap-1.5">complexiteit <Dots n={u.complexity} tone="accent" /></span><span className="inline-flex items-center gap-1.5">risico <Dots n={u.risk} tone="coral" /></span></span></div>
               <h3 className="mt-2 font-display text-lg font-bold">{u.title}</h3>
               <p className="mt-1.5 text-sm text-fg-muted">{u.what}</p>

@@ -62,7 +62,7 @@ export function ChaosToClarity() {
         {noise.map((n, i) => (
           <span
             key={n}
-            className="absolute rounded-full border border-line bg-bg-elevated px-3 py-1.5 font-mono text-xs text-fg-muted shadow-card transition-all duration-700"
+            className="surface absolute rounded-full px-3 py-1.5 font-mono text-xs text-fg-muted transition-all duration-700"
             style={{
               left: `${scatter[i].x}%`,
               top: `${scatter[i].y}%`,
@@ -78,7 +78,7 @@ export function ChaosToClarity() {
       {/* Order layer */}
       <ol className={cn("-mt-56 grid gap-3 transition-all duration-700 sm:-mt-64 sm:grid-cols-2 lg:grid-cols-4", settled ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0")} style={{ transitionDelay: settled ? "250ms" : "0ms" }}>
         {order.map((o, i) => (
-          <li key={o.label} className="rounded-xl border border-line bg-bg-elevated p-5 shadow-card" style={{ transitionDelay: `${i * 80}ms` }}>
+          <li key={o.label} className="surface p-5" style={{ transitionDelay: `${i * 80}ms` }}>
             <HumanIcon icon={o.icon} tone={i === 1 ? "accent" : i === 2 ? "info" : "neutral"} directional={i === 3} />
             <p className="mt-4 font-display text-xl font-bold">{o.label}</p>
             <p className="mt-0.5 text-sm text-fg-muted">{o.sub}</p>

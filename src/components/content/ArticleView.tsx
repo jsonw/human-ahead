@@ -77,8 +77,8 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
               </div>
             </div>
             <div className="rounded-xl border border-accent/40 bg-accent-soft/30 p-5">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">Direct antwoord</p>
-              <p className="mt-2 text-[1.0625rem] leading-relaxed">{article.directAnswer}</p>
+              <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Direct antwoord</p>
+              <p className="mt-2 text-lead leading-relaxed">{article.directAnswer}</p>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
             <aside className="mt-14 flex flex-col gap-5 rounded-xl border border-line bg-bg-muted/60 p-6 sm:flex-row sm:items-center">
               <CourseVisual slug={course.slug} className="size-20 shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">Leer dit toepassen</p>
+                <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer dit toepassen</p>
                 <p className="mt-1 font-display text-xl font-bold">{course.title}</p>
                 <p className="mt-1 text-sm text-fg-muted">Je bouwt: {course.builds}.</p>
               </div>
@@ -112,11 +112,11 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
 
           {related.length > 0 && (
             <section className="mt-12">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">Lees ook</p>
+              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Lees ook</p>
               <ul className="mt-3 grid gap-3 sm:grid-cols-3">
                 {related.map((a) => (
                   <li key={a.slug}>
-                    <Link href={`/blog/${a.slug}`} className="block h-full rounded-lg border border-line bg-bg-elevated p-4 transition-colors hover:border-line-strong">
+                    <Link href={`/blog/${a.slug}`} className="surface block h-full p-4 transition-colors hover:border-line-strong">
                       <span className="block text-sm font-semibold leading-snug">{a.title}</span>
                       <span className="mt-1 block text-xs text-fg-subtle">{readingTime(a.words)} min</span>
                     </Link>
@@ -132,7 +132,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
             {headings.length > 2 && <ArticleToc headings={headings} />}
             {terms.length > 0 && (
               <div className="mt-8">
-                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">Begrippen</p>
+                <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Begrippen</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {terms.map((t) => (
                     <li key={t.slug}><Link href={`/glossary/${t.slug}`} className="rounded-full border border-line px-2.5 py-1 text-xs hover:border-line-strong">{t.term}</Link></li>
@@ -140,7 +140,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
                 </ul>
               </div>
             )}
-            <div className="mt-8 rounded-lg border border-line bg-bg-elevated p-4 text-sm">
+            <div className="surface mt-8 p-4 text-sm">
               <p className="font-display font-semibold">Wil je dit toepassen?</p>
               <p className="mt-1 text-xs text-fg-muted">Explore is gratis; de eerste les van elke cursus ook.</p>
               <Button href="/register" size="sm" className="mt-3 w-full">Start gratis</Button>

@@ -28,8 +28,8 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
   return (
     <div className="mx-auto max-w-3xl space-y-10">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Lidmaatschap</h1>
-        <p className="mt-2 text-fg-muted">Je plan, verlenging, betalingen en opzeggen — zonder omwegen.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Lidmaatschap</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Je plan, verlenging, betalingen en opzeggen — zonder omwegen.</p>
       </header>
 
       {params.return === "1" && (
@@ -39,10 +39,10 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
         </div>
       )}
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Huidig plan</p>
+            <p className="text-label font-medium uppercase text-fg-subtle">Huidig plan</p>
             <p className="mt-1 font-display text-2xl font-bold">{plan.name}{profile?.foundingMember && <Badge tone="accent" className="ml-2 align-middle">Founding Member</Badge>}</p>
             <p className="mt-1 text-sm text-fg-muted">{plan.headline}</p>
           </div>
@@ -59,7 +59,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       </section>
 
       {!isDemo && (
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
+        <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">{ent.plan === "explore" ? "Word lid" : ent.plan === "ahead" ? "Upgraden naar Ahead Pro" : "Plan wijzigen"}</h2>
           <p className="mt-1 text-sm text-fg-muted">Prijzen zijn inclusief 21% btw. Je ziet het exacte bedrag vóór je betaalt; betalen kan met iDEAL, creditcard of via automatische incasso. Maandplannen zijn maandelijks opzegbaar, jaarplannen lopen een jaar en verlengen daarna automatisch per jaar tenzij je opzegt.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -83,7 +83,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       )}
 
       {!isDemo && sub && (sub.status === "active" || sub.status === "past_due") && !sub.cancel_at_period_end && (
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
+        <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">Opzeggen</h2>
           <p className="mt-1 text-sm text-fg-muted">Opzeggen kan altijd, zonder opzegtermijn of verplichte reden. Je houdt toegang tot het einde van de betaalde periode{sub.current_period_end ? ` (${formatDate(sub.current_period_end as string)})` : ""}. Niets wordt verwijderd; je account gaat door als Explore.</p>
           <CancelForm />
@@ -91,7 +91,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       )}
 
       {!isDemo && (
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
+        <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">Betalingen</h2>
           {payments.length === 0 ? (
             <p className="mt-2 text-sm text-fg-subtle">Nog geen betalingen. Zodra je lid wordt, staan hier je betalingen met een betalingsbewijs.</p>

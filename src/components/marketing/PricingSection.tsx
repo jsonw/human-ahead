@@ -37,7 +37,7 @@ export function PricingSection({
 
       {/* Interval toggle */}
       <div className="mt-10 flex items-center justify-center">
-        <div role="radiogroup" aria-label="Betaalperiode" className="inline-flex rounded-full border border-line bg-bg-elevated p-1">
+        <div role="radiogroup" aria-label="Betaalperiode" className="surface inline-flex rounded-full p-1">
           {(["yearly", "monthly"] as BillingInterval[]).map((value) => (
             <button
               key={value}

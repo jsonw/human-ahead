@@ -55,10 +55,10 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
         <div className="mt-10 space-y-8">
           <div>
             <Eyebrow>Voor wie</Eyebrow>
-            <p className="mt-2 text-[1.0625rem] leading-relaxed text-fg-muted">{tool.forWho}</p>
+            <p className="mt-2 text-lead leading-relaxed text-fg-muted">{tool.forWho}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            <div className="rounded-lg border border-line bg-bg-elevated p-6">
+            <div className="surface p-6">
               <p className="font-display text-base font-semibold">Goed in</p>
               <ul className="mt-3 space-y-2">
                 {tool.bestFor.map((b) => (
@@ -66,7 +66,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-line bg-bg-elevated p-6">
+            <div className="surface p-6">
               <p className="font-display text-base font-semibold">Beperkingen</p>
               <ul className="mt-3 space-y-2">
                 {tool.limitations.map((l) => (
@@ -103,7 +103,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
           )}
           {courses.length > 0 && (
             <aside className="rounded-xl border border-line bg-bg-muted/60 p-7">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">Leer het gebruiken</p>
+              <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer het gebruiken</p>
               <ul className="mt-3 space-y-2">
                 {courses.map((c) => (
                   <li key={c.slug}>

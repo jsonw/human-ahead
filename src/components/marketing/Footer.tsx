@@ -18,7 +18,7 @@ export function Footer() {
 
           {footerColumns.map((column) => (
             <div key={column.label}>
-              <h2 className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle">{column.label}</h2>
+              <h2 className="font-mono text-label uppercase tracking-[0.16em] text-fg-subtle">{column.label}</h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.href}>

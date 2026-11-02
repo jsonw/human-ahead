@@ -18,7 +18,7 @@ export default async function AdminAuditPage() {
         <h1 className="text-3xl font-bold">Auditlog</h1>
         <p className="mt-1 text-sm text-fg-muted">Elke beheerdersactie: wie, wat, op wie of wat, en de veilige metadata. Wachtwoorden en tokens worden nooit gelogd.</p>
       </div>
-      <div className="overflow-x-auto rounded-xl border border-line bg-bg-elevated">
+      <div className="surface overflow-x-auto">
         <table className="w-full min-w-[48rem] text-sm">
           <thead className="border-b border-line text-left text-xs uppercase tracking-[0.12em] text-fg-subtle"><tr><th className="px-4 py-3">Wanneer</th><th className="px-4 py-3">Beheerder</th><th className="px-4 py-3">Actie</th><th className="px-4 py-3">Doel</th><th className="px-4 py-3">Metadata</th></tr></thead>
           <tbody className="divide-y divide-line">

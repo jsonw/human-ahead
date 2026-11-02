@@ -2,28 +2,41 @@ import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
-/** Consistent horizontal and vertical rhythm for marketing pages. */
+/**
+ * Verticale en horizontale maatvoering van de publieke site. Eén ritme,
+ * zodat secties overal dezelfde ademruimte hebben.
+ *
+ * tone bepaalt het vlak:
+ *  default  het canvas zelf (standaard, het rustigst)
+ *  surface  een witte band die de sectie naar voren haalt
+ *  muted    iets dieper dan het canvas, voor een adempauze
+ *  inverse  donker, voor één accentmoment per pagina
+ */
 export function Section({
   children,
   className,
   id,
   width = "default",
   tone = "default",
+  spacing = "default",
 }: {
   children: ReactNode;
   className?: string;
   id?: string;
   width?: "default" | "wide" | "narrow";
-  tone?: "default" | "muted" | "inverse";
+  tone?: "default" | "surface" | "muted" | "inverse";
+  spacing?: "default" | "tight" | "flush";
 }) {
   const w = { default: "max-w-6xl", wide: "max-w-7xl", narrow: "max-w-3xl" }[width];
   const t = {
     default: "",
-    muted: "bg-bg-muted/60",
+    surface: "bg-bg-elevated",
+    muted: "bg-bg-muted/70",
     inverse: "bg-bg-inverse text-fg-inverse",
   }[tone];
+  const p = { default: "py-16 sm:py-24", tight: "py-10 sm:py-14", flush: "" }[spacing];
   return (
-    <section id={id} className={cn("px-5 py-20 sm:px-8 sm:py-28", t, className)}>
+    <section id={id} className={cn("px-5 sm:px-8", p, t, className)}>
       <div className={cn("mx-auto", w)}>{children}</div>
     </section>
   );
@@ -38,6 +51,7 @@ export function SectionHeading({
   size = "md",
   as: Tag = "h2",
   inverse = false,
+  action,
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -45,23 +59,25 @@ export function SectionHeading({
   align?: "left" | "center";
   className?: string;
   size?: "md" | "lg";
-  /** Page titles pass "h1"; everything else stays h2. */
+  /** Paginatitels geven "h1" mee; secties blijven h2. */
   as?: "h1" | "h2";
-  /** On dark surfaces the eyebrow needs the brighter accent for contrast. */
+  /** Op donkere vlakken heeft de eyebrow het lichtere accent nodig. */
   inverse?: boolean;
+  /** Optionele actie rechts van de kop (bijvoorbeeld "Alles bekijken"). */
+  action?: ReactNode;
 }) {
-  return (
-    <div className={cn("flex flex-col gap-4", align === "center" && "items-center text-center", className)}>
+  const heading = (
+    <div className={cn("flex flex-col gap-3", align === "center" && "items-center text-center")}>
       {eyebrow && <Eyebrow className={inverse ? "text-accent-bright" : undefined}>{eyebrow}</Eyebrow>}
-      <Tag
-        className={cn(
-          "max-w-3xl font-bold leading-[1.05]",
-          size === "lg" ? "text-4xl sm:text-5xl md:text-6xl" : "text-3xl sm:text-4xl md:text-[2.75rem]",
-        )}
-      >
-        {title}
-      </Tag>
-      {intro && <p className="max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">{intro}</p>}
+      <Tag className={cn("max-w-3xl font-bold", size === "lg" ? "text-h1 sm:text-display" : "text-h2 sm:text-h1")}>{title}</Tag>
+      {intro && <p className={cn("max-w-2xl text-lead", inverse ? "text-fg-inverse/70" : "text-fg-muted")}>{intro}</p>}
+    </div>
+  );
+  if (!action) return <div className={className}>{heading}</div>;
+  return (
+    <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)}>
+      {heading}
+      <div className="shrink-0">{action}</div>
     </div>
   );
 }

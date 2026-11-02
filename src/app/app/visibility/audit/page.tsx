@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { AuditForm } from "@/components/learn/AuditForm";
 import { AutoAuditForm } from "@/components/learn/AutoAuditForm";
 import { HBars } from "@/components/learn/charts";
+import { Breadcrumbs } from "@/components/ui/Nav";
 import { Badge } from "@/components/ui/Badge";
 import { getEntitlements } from "@/lib/entitlements";
 import { DIMENSION_LABEL, type Dimension } from "@/lib/geo/audit";
@@ -35,9 +36,9 @@ export default async function AuditPage() {
 
   return (
     <div className="space-y-8">
-      <Link href="/app/visibility" className="inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"><ArrowLeft className="size-3.5" aria-hidden />AI Visibility</Link>
+      <Breadcrumbs items={[{ label: "AI Visibility", href: "/app/visibility" }, { label: "GEO Readiness Audit" }]} />
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Human Ahead GEO Readiness Audit</h1>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Human Ahead GEO Readiness Audit</h1>
         <p className="mt-2 max-w-2xl text-fg-muted">Leest een pagina zoals een crawler dat doet en toetst wat waarneembaar is: techniek, entiteit, antwoordbaarheid, bewijs, structuur, dekking en conversie. Geen rankingvoorspelling — een checklist met bewijs en een actieplan, gekoppeld aan de les die uitlegt hoe je verbetert.</p>
       </header>
 
@@ -47,7 +48,7 @@ export default async function AuditPage() {
       </section>
 
       {latest && (
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
+        <section className="surface p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs text-fg-subtle">Laatste audit · {formatDate(latest.createdAt)} · <Badge tone="outline">{latest.mode === "automated" ? "automatisch" : latest.mode === "demo" ? "demodata" : "zelfbeoordeling"}</Badge></p>
@@ -59,12 +60,12 @@ export default async function AuditPage() {
           <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
             <HBars rows={dimensions.map((d) => ({ name: d.label, value: latest.scores[d.key] ?? 0 }))} max={100} />
             <div>
-              <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Actieplan</p>
+              <p className="text-label font-medium uppercase text-fg-subtle">Actieplan</p>
               <ol className="mt-2 space-y-3">
                 {latest.findings.length === 0 && <li className="text-sm text-fg-muted">Geen openstaande punten gevonden in de waarneembare checks.</li>}
                 {latest.findings.map((f, i) => (
                   <li key={i} className={f.impact === "high" ? "rounded-lg border border-accent/40 bg-accent-soft/30 p-4" : "rounded-lg border border-line p-4"}>
-                    <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">{impactLabel[f.impact]}</p>
+                    <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{impactLabel[f.impact]}</p>
                     <p className="mt-1 font-medium">{f.title}</p>
                     {f.body && <p className="mt-1 text-sm text-fg-muted">{f.body}</p>}
                     {f.lesson && <Link href={f.lesson} className="mt-2 inline-block text-sm text-accent-text underline underline-offset-4">Bekijk hoe</Link>}
@@ -98,7 +99,7 @@ export default async function AuditPage() {
       {audits.length > 1 && (
         <section>
           <h2 className="font-display text-lg font-bold">Eerdere audits</h2>
-          <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+          <ul className="surface mt-3 divide-y divide-line">
             {audits.slice(1).map((a) => (
               <li key={a.id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
                 <span className="min-w-0 truncate">{a.url} <span className="text-fg-subtle">· {formatDate(a.createdAt)} · {a.mode}</span></span>

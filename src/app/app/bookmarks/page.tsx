@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Bookmark } from "lucide-react";
+import { EmptyState } from "@/components/ui/Nav";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { requireSession } from "@/lib/session";
@@ -17,18 +18,23 @@ export default async function BookmarksPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Opgeslagen</h1>
-        <p className="mt-2 text-fg-muted">Lessen, guides, tools en playbooks die je later opnieuw wilt gebruiken.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Opgeslagen</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Lessen, guides, tools en playbooks die je later opnieuw wilt gebruiken.</p>
       </header>
       {bookmarks.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line-strong p-10 text-center">
-          <Bookmark className="mx-auto size-8 text-fg-subtle" aria-hidden />
-          <p className="mt-4 font-display text-lg font-semibold">Nog niets opgeslagen.</p>
-          <p className="mt-2 text-sm text-fg-muted">Bewaar lessen, guides en tools die je later opnieuw wilt gebruiken.</p>
-          <div className="mt-6"><Button href="/app/learn">Ontdek content<ArrowRight className="size-4" aria-hidden /></Button></div>
-        </div>
+        <EmptyState
+          icon={Bookmark}
+          title="Nog niets opgeslagen"
+          body="Bewaar lessen, guides en tools die je later opnieuw wilt gebruiken."
+          action={
+            <Button href="/app/learn">
+              Ontdek content
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          }
+        />
       ) : (
-        <ul className="divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+        <ul className="surface divide-y divide-line">
           {bookmarks.map((b) => (
             <li key={b.id}>
               <Link href={b.href} className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-bg-muted/40">

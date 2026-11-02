@@ -9,7 +9,7 @@ import { cn, formatDate } from "@/lib/utils";
 type Query = { id: string; query: string; topic: string; location: string; competitors: string[] };
 type Measurement = { queryId: string; mentioned: boolean; cited: boolean; competitors: string[]; at: string; notes?: string };
 
-const field = "w-full rounded-md border border-line bg-bg px-3 py-2 text-sm placeholder:text-fg-subtle focus:border-info focus:outline-none";
+const field = "field";
 
 function Spark({ ms }: { ms: Measurement[] }) {
   // Oldest → newest; one dot per measurement: filled = mentioned, ring = cited.
@@ -40,7 +40,7 @@ export function VisibilityQueries({ paid, limit, queries, measurements }: { paid
         </div>
       )}
 
-      <ul className="divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+      <ul className="surface divide-y divide-line">
         {queries.map((q) => {
           const ms = byQuery(q.id);
           const mentioned = ms.filter((m) => m.mentioned).length;
@@ -107,7 +107,7 @@ export function VisibilityQueries({ paid, limit, queries, measurements }: { paid
       </ul>
 
       {adding ? (
-        <form action={(fd) => start(async () => { await addVisibilityQuery(fd); setAdding(false); })} className="grid gap-3 rounded-xl border border-line bg-bg-elevated p-5 sm:grid-cols-2">
+        <form action={(fd) => start(async () => { await addVisibilityQuery(fd); setAdding(false); })} className="surface grid gap-3 p-5 sm:grid-cols-2">
           <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">De vraag, zoals een klant hem zou stellen *</span><input name="query" required className={field} placeholder="Welke boekhouder in Utrecht is goed voor zzp'ers?" /></label>
           <label className="text-sm"><span className="mb-1 block text-xs text-fg-subtle">Onderwerp</span><input name="topic" className={field} /></label>
           <label className="text-sm"><span className="mb-1 block text-xs text-fg-subtle">Locatie</span><input name="location" className={field} /></label>

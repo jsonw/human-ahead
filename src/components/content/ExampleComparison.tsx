@@ -15,12 +15,12 @@ export function ExampleComparison({
   return (
     <div className="my-8 grid gap-4 md:grid-cols-2">
       <div className="rounded-lg border border-coral/40 bg-coral-soft/60 p-5">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-coral-text">{beforeLabel}</p>
-        <div className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-[0.9375rem]">{before}</div>
+        <p className="font-mono text-label uppercase tracking-[0.16em] text-coral-text">{beforeLabel}</p>
+        <div className="mt-2.5 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{before}</div>
       </div>
       <div className="rounded-lg border border-accent/50 bg-accent-soft/40 p-5">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent-text">{afterLabel}</p>
-        <div className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-[0.9375rem]">{after}</div>
+        <p className="font-mono text-label uppercase tracking-[0.16em] text-accent-text">{afterLabel}</p>
+        <div className="mt-2.5 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{after}</div>
       </div>
     </div>
   );

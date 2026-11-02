@@ -27,7 +27,7 @@ export function VideoPlayer({ video, title }: { video: VideoRef; title: string }
         : null;
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-line bg-bg-elevated">
+    <figure className="surface overflow-hidden">
       <div className="relative aspect-video bg-bg-inverse text-fg-inverse">
         {src ? (
           <iframe src={src} title={title} className="absolute inset-0 h-full w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
@@ -43,7 +43,7 @@ export function VideoPlayer({ video, title }: { video: VideoRef; title: string }
       </div>
       {video.chapters && video.chapters.length > 0 && (
         <figcaption className="border-t border-line p-3">
-          <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle"><ListVideo className="size-3.5" aria-hidden />Hoofdstukken</p>
+          <p className="inline-flex items-center gap-1.5 text-label font-medium uppercase text-fg-subtle"><ListVideo className="size-3.5" aria-hidden />Hoofdstukken</p>
           <ol className="mt-2 grid gap-1 sm:grid-cols-2">
             {video.chapters.map((c, i) => (
               <li key={c.at}>

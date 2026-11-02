@@ -37,7 +37,7 @@ export default function GlossaryPage() {
                 <dt>
                   <Link href={`/glossary/${t.slug}`} className="font-display text-lg font-bold hover:text-accent-text">{t.term}</Link>
                 </dt>
-                <dd className="text-[0.9375rem] leading-relaxed text-fg-muted">{t.short}</dd>
+                <dd className="text-copy leading-relaxed text-fg-muted">{t.short}</dd>
               </div>
             );
           })}

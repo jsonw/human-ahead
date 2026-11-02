@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Breadcrumbs } from "@/components/ui/Nav";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { Quiz } from "@/components/learn/Quiz";
 import { getCourse } from "@/content/courses";
 import { getEntitlements } from "@/lib/entitlements";
@@ -20,7 +19,7 @@ export default async function QuizPage({ params }: PageProps<"/app/courses/[cour
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link href={`/app/courses/${course.slug}`} className="inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg"><ArrowLeft className="size-3.5" aria-hidden />{course.title}</Link>
+      <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: course.title, href: `/app/courses/${course.slug}` }, { label: "Quiz" }]} />
       <header className="mt-6">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Controleer jezelf · {courseModule.title}</p>
         <h1 className="mt-2 text-3xl font-bold">Modulequiz</h1>

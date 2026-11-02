@@ -11,16 +11,35 @@ import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 
-const nav = [
-  { label: "Vandaag", href: "/app", icon: LayoutDashboard, exact: true },
-  { label: "Leren", href: "/app/learn", icon: BookOpen },
-  { label: "Uitvoeren", href: "/app/execute", icon: Hammer },
-  { label: "Groei", href: "/app/growth", icon: TrendingUp },
-  { label: "AI Visibility", href: "/app/visibility", icon: BarChart3 },
-  { label: "Playbooks", href: "/app/playbooks", icon: ListChecks },
-  { label: "Tools", href: "/app/tools", icon: Wrench },
-  { label: "Opgeslagen", href: "/app/bookmarks", icon: Bookmark },
-  { label: "Achievements", href: "/app/achievements", icon: Award },
+/**
+ * Negen losse items vroegen bij elke blik opnieuw een keuze. De navigatie
+ * volgt nu de belofte van het product — leren, bouwen, meten — zodat je
+ * eerst een richting kiest en pas daarna een pagina.
+ */
+const navGroups: Array<{ label?: string; items: Array<{ label: string; href: string; icon: typeof BookOpen; exact?: boolean }> }> = [
+  { items: [{ label: "Vandaag", href: "/app", icon: LayoutDashboard, exact: true }] },
+  {
+    label: "Leren",
+    items: [
+      { label: "Cursussen", href: "/app/learn", icon: BookOpen },
+      { label: "Playbooks", href: "/app/playbooks", icon: ListChecks },
+      { label: "Opgeslagen", href: "/app/bookmarks", icon: Bookmark },
+    ],
+  },
+  {
+    label: "Bouwen",
+    items: [
+      { label: "Uitvoeren", href: "/app/execute", icon: Hammer },
+      { label: "Tools", href: "/app/tools", icon: Wrench },
+    ],
+  },
+  {
+    label: "Meten",
+    items: [
+      { label: "AI Visibility", href: "/app/visibility", icon: BarChart3 },
+      { label: "Groei", href: "/app/growth", icon: TrendingUp },
+    ],
+  },
 ];
 
 const planLabel: Record<string, string> = { explore: "Explore", ahead: "Ahead", "ahead-pro": "Ahead Pro", teams: "Teams" };
@@ -59,46 +78,54 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
         </button>
       </div>
 
-      <button type="button" onClick={() => setSearch(true)} className="mb-4 flex items-center gap-2.5 rounded-md border border-line bg-bg px-3 py-2 text-sm text-fg-subtle transition-colors hover:border-line-strong">
+      <button type="button" onClick={() => setSearch(true)} className="mb-5 flex w-full items-center gap-2.5 rounded-field border border-line bg-bg px-3 py-2 text-copy text-fg-subtle transition-colors hover:border-line-strong hover:text-fg-muted">
         <Search className="size-4" aria-hidden />
         <span className="flex-1 text-left">Zoeken</span>
-        <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.625rem]">⌘K</kbd>
+        <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-micro">⌘K</kbd>
       </button>
 
-      <ul className="space-y-0.5">
-        {nav.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={isActive(item.href, item.exact) ? "page" : undefined}
-              className={cn("group flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors", isActive(item.href, item.exact) ? "bg-bg-inverse text-fg-inverse" : "text-fg-muted hover:bg-bg-muted hover:text-fg")}
-            >
-              <item.icon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-              {item.label}
-            </Link>
-          </li>
+      <div className="space-y-5">
+        {navGroups.map((group, gi) => (
+          <div key={group.label ?? gi}>
+            {group.label && <p className="px-3 pb-1.5 font-mono text-label uppercase text-fg-subtle">{group.label}</p>}
+            <ul className="space-y-0.5">
+              {group.items.map((item) => {
+                const on = isActive(item.href, item.exact);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={on ? "page" : undefined}
+                      className={cn(
+                        "relative flex items-center gap-3 rounded-field px-3 py-2 text-copy transition-colors",
+                        on ? "bg-accent-soft font-medium text-accent-text" : "text-fg-muted hover:bg-bg-muted hover:text-fg",
+                      )}
+                    >
+                      {on && <span aria-hidden className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-accent" />}
+                      <item.icon className="size-4 shrink-0" aria-hidden />
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
 
       <div className="mt-auto space-y-0.5 border-t border-line pt-4">
-        {isAdmin && (
-          <Link href="/admin" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-fg-muted hover:bg-bg-muted hover:text-fg">
-            <Shield className="size-4" aria-hidden />
-            Admin
+        {[
+          { label: "Achievements", href: "/app/achievements", icon: Award },
+          ...(isAdmin ? [{ label: "Admin", href: "/admin", icon: Shield }] : []),
+          { label: "Profiel", href: "/app/profile", icon: User },
+          { label: "Instellingen", href: "/app/settings", icon: Settings },
+          { label: "Naar de site", href: "/courses", icon: Compass },
+        ].map((item) => (
+          <Link key={item.href} href={item.href} className="flex items-center gap-3 rounded-field px-3 py-2 text-copy text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg">
+            <item.icon className="size-4 shrink-0" aria-hidden />
+            {item.label}
           </Link>
-        )}
-        <Link href="/app/profile" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-fg-muted hover:bg-bg-muted hover:text-fg">
-          <User className="size-4" aria-hidden />
-          Profiel
-        </Link>
-        <Link href="/app/settings" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-fg-muted hover:bg-bg-muted hover:text-fg">
-          <Settings className="size-4" aria-hidden />
-          Instellingen
-        </Link>
-        <Link href="/courses" className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-fg-muted hover:bg-bg-muted hover:text-fg">
-          <Compass className="size-4" aria-hidden />
-          Naar de site
-        </Link>
+        ))}
         <div className="flex items-center justify-between px-3 pt-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-medium">{name}</p>
@@ -129,7 +156,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
     <div className="flex min-h-screen flex-col">
       {isDemo && (
         <div className="flex items-center justify-center gap-3 bg-bg-inverse px-4 py-2 text-xs text-fg-inverse">
-          <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white">Demo</span>
+          <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-micro font-semibold uppercase text-white">Demo</span>
           <span className="opacity-80">Je kijkt mee als Sam de Vries (Studio Noord). Alles wat je doet werkt, maar wordt na de sessie gewist.</span>
           <a href="/demo?exit=1" className="underline underline-offset-4 opacity-80 hover:opacity-100">Verlaten</a>
         </div>

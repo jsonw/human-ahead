@@ -27,9 +27,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {children}
       </h3>
     ),
-    p: ({ children }) => <p className="mt-4 text-[1.0625rem] leading-[1.75] text-fg-muted">{children}</p>,
-    ul: ({ children }) => <ul className="mt-4 space-y-2.5 text-[1.0625rem] leading-[1.7] text-fg-muted">{children}</ul>,
-    ol: ({ children }) => <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-[1.0625rem] leading-[1.7] text-fg-muted marker:text-fg-subtle">{children}</ol>,
+    p: ({ children }) => <p className="mt-4 text-lead leading-[1.75] text-fg-muted">{children}</p>,
+    ul: ({ children }) => <ul className="mt-4 space-y-2.5 text-lead leading-[1.7] text-fg-muted">{children}</ul>,
+    ol: ({ children }) => <ol className="mt-4 list-decimal space-y-2.5 pl-5 text-lead leading-[1.7] text-fg-muted marker:text-fg-subtle">{children}</ol>,
     li: ({ children }) => (
       <li className="relative pl-5 before:absolute before:left-0 before:top-[0.72em] before:size-1.5 before:rounded-full before:bg-accent-text/70 [ol_&]:pl-0 [ol_&]:before:hidden">{children}</li>
     ),
@@ -38,7 +38,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       <a href={href} className="text-accent-text underline underline-offset-4 transition-colors hover:opacity-80">{children}</a>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-7 border-l-2 border-accent pl-5 text-[1.0625rem] leading-relaxed text-fg [&>p]:mt-0 [&>p]:text-fg">{children}</blockquote>
+      <blockquote className="my-7 border-l-2 border-accent pl-5 text-lead leading-relaxed text-fg [&>p]:mt-0 [&>p]:text-fg">{children}</blockquote>
     ),
     code: ({ children }) => <code className="rounded-md bg-bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-fg">{children}</code>,
     pre: ({ children }) => (

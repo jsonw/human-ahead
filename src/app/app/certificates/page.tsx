@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Award } from "lucide-react";
+import { EmptyState } from "@/components/ui/Nav";
 import { Button } from "@/components/ui/Button";
 import { getCourse } from "@/content/courses";
 import { requireSession } from "@/lib/session";
@@ -15,22 +16,27 @@ export default async function CertificatesPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Certificaten</h1>
-        <p className="mt-2 text-fg-muted">Eén per afgeronde cursus, met een verificatielink. Je bepaalt zelf of die openbaar is.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Certificaten</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Eén per afgeronde cursus, met een verificatielink. Je bepaalt zelf of die openbaar is.</p>
       </header>
       {certs.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line-strong p-10 text-center">
-          <Award className="mx-auto size-8 text-fg-subtle" aria-hidden />
-          <p className="mt-4 font-display text-lg font-semibold">Nog geen certificaat</p>
-          <p className="mt-2 text-sm text-fg-muted">Rond een cursus af en je certificaat verschijnt hier.</p>
-          <div className="mt-6"><Button href="/app/learn">Naar de cursussen<ArrowRight className="size-4" aria-hidden /></Button></div>
-        </div>
+        <EmptyState
+          icon={Award}
+          title="Nog geen certificaat"
+          body="Rond een cursus af en je certificaat verschijnt hier."
+          action={
+            <Button href="/app/learn">
+              Naar de cursussen
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          }
+        />
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
           {certs.map((c) => {
             const course = getCourse(c.courseSlug);
             return (
-              <li key={c.id} className="rounded-xl border border-line bg-bg-elevated p-6">
+              <li key={c.id} className="surface p-6">
                 <Award className="size-6 text-accent-text" aria-hidden />
                 <p className="mt-3 font-display text-lg font-bold">{course?.title ?? c.courseSlug}</p>
                 <p className="text-sm text-fg-muted">Uitgereikt {formatDate(c.issuedAt)}</p>

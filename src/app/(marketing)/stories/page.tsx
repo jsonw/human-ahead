@@ -76,7 +76,7 @@ export default function StoriesPage() {
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">{s.who}</p>
                   <h2 className="mt-2 text-3xl font-bold">{s.name}</h2>
-                  <p className="mt-4 text-[1.0625rem] leading-relaxed text-fg-muted"><strong className="text-fg">Het probleem.</strong> {s.problem}</p>
+                  <p className="mt-4 text-lead leading-relaxed text-fg-muted"><strong className="text-fg">Het probleem.</strong> {s.problem}</p>
                   <div className="mt-5 flex items-center gap-2">
                     {s.path.map((slug) => <Link key={slug} href={`/courses/${slug}`} title={slug}><CourseVisual slug={slug} className="size-11" /></Link>)}
                     <span className="ml-1 text-xs text-fg-subtle">De route</span>
@@ -84,7 +84,7 @@ export default function StoriesPage() {
                   <ul className="mt-5 space-y-2">
                     {s.built.map((b) => <li key={b} className="flex gap-3 text-sm text-fg-muted"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />{b}</li>)}
                   </ul>
-                  <p className="mt-5 rounded-lg border border-line bg-bg-elevated p-4 text-sm"><strong>Gemeten.</strong> {s.measured}</p>
+                  <p className="surface mt-5 p-4 text-sm"><strong>Gemeten.</strong> {s.measured}</p>
                   <p className="mt-4 font-display text-lg font-semibold">&ldquo;{s.quote}&rdquo;</p>
                 </div>
               </article>

@@ -17,14 +17,14 @@ export default async function AchievementsPage() {
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Achievements</h1>
-        <p className="mt-2 text-fg-muted">Wat je hebt bereikt. Geen kinderspel, wel een eerlijke stand van zaken.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Achievements</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Wat je hebt bereikt. Geen kinderspel, wel een eerlijke stand van zaken.</p>
       </header>
 
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Niveau</p>
+            <p className="text-label font-medium uppercase text-fg-subtle">Niveau</p>
             <p className="mt-1 font-display text-3xl font-bold">{level.current.name}</p>
             <p className="text-sm text-fg-muted">{formatNumber(level.xp)} XP</p>
           </div>

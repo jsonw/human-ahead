@@ -24,10 +24,10 @@ export default async function AdminSupportPage({ searchParams }: PageProps<"/adm
         {(["open", "in_progress", "closed"] as const).map((s) => <a key={s} href={`/admin/support?status=${s}`} className={`rounded-full px-3 py-1.5 ${status === s ? "bg-bg-inverse text-fg-inverse" : "border border-line text-fg-muted hover:bg-bg-muted"}`}>{s === "open" ? "Open" : s === "in_progress" ? "In behandeling" : "Afgerond"}</a>)}
       </nav>
       <ul className="space-y-3">
-        {!supabase && <li className="rounded-xl border border-line bg-bg-elevated p-5 text-sm text-fg-subtle">Database niet gekoppeld.</li>}
-        {supabase && (data ?? []).length === 0 && <li className="rounded-xl border border-line bg-bg-elevated p-5 text-sm text-fg-subtle">Geen aanvragen met deze status.</li>}
+        {!supabase && <li className="surface p-5 text-sm text-fg-subtle">Database niet gekoppeld.</li>}
+        {supabase && (data ?? []).length === 0 && <li className="surface p-5 text-sm text-fg-subtle">Geen aanvragen met deze status.</li>}
         {(data ?? []).map((l) => (
-          <li key={l.id as string} className="rounded-xl border border-line bg-bg-elevated p-5">
+          <li key={l.id as string} className="surface p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <Badge tone="info">{KIND_LABEL[l.kind as string] ?? (l.kind as string)}</Badge>

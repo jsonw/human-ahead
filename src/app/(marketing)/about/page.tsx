@@ -35,7 +35,7 @@ export default function AboutPage() {
       <Section tone="muted">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <h2 className="text-3xl font-bold leading-[1.1] sm:text-[2.25rem]">Het probleem is niet een tekort aan informatie.</h2>
-          <div className="space-y-4 text-[1.0625rem] leading-relaxed text-fg-muted">
+          <div className="space-y-4 text-lead leading-relaxed text-fg-muted">
             <p>AI ontwikkelt zich sneller dan de meeste ondernemers kunnen bijhouden. Het probleem is weten wat relevant is.</p>
             <p className="text-fg">Human Ahead vertaalt nieuwe technologie naar praktische kennis voor bedrijven.</p>
             <p>{site.entityDescription}</p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
         <div className="grid gap-4 md:grid-cols-2">
           {principles.map(([Icon, t, d], i) => (
             <Reveal key={t} delay={i * 60}>
-              <article className="flex h-full gap-4 rounded-xl border border-line bg-bg-elevated p-6 shadow-card">
+              <article className="surface flex h-full gap-4 p-6">
                 <HumanIcon icon={Icon} tone={i === 3 ? "coral" : i === 2 ? "accent" : "info"} />
                 <div><h3 className="font-display text-lg font-bold">{t}</h3><p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{d}</p></div>
               </article>
@@ -59,9 +59,9 @@ export default function AboutPage() {
       <Section tone="muted">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
           <SectionHeading eyebrow="Redactie" title="Wie dit schrijft en controleert" />
-          <article className="rounded-xl border border-line bg-bg-elevated p-7">
+          <article className="surface p-7">
             <p className="font-display text-lg font-bold">{site.editorialAuthor.name}</p>
-            <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-muted">{site.editorialAuthor.bio}</p>
+            <p className="mt-2 text-copy leading-relaxed text-fg-muted">{site.editorialAuthor.bio}</p>
             <p className="mt-4 text-sm text-fg-subtle">Hoe we onderzoeken, bijwerken en AI inzetten: <a href="/redactie" className="text-accent-text underline underline-offset-4">onze werkwijze</a>. Fout gezien? <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>.</p>
           </article>
         </div>

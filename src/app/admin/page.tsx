@@ -19,7 +19,7 @@ async function daysAgoIso(days: number) {
 
 function Stat({ label, value, hint }: { label: string; value: number | string | null; hint?: string }) {
   return (
-    <div className="rounded-lg border border-line bg-bg-elevated p-4">
+    <div className="surface p-4">
       <p className="text-xs text-fg-subtle">{label}</p>
       <p className="mt-1 font-display text-2xl font-bold">{value === null ? "—" : value}</p>
       {hint && <p className="mt-1 text-xs text-fg-subtle">{hint}</p>}
@@ -93,7 +93,7 @@ export default async function AdminPage() {
         <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">{platform.map((s) => <Stat key={s.label} {...s} />)}</div>
         {supabase && (
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-line bg-bg-elevated p-4">
+            <div className="surface p-4">
               <p className="text-xs text-fg-subtle">Planverdeling</p>
               {planDist.length === 0 ? <p className="mt-1 text-sm text-fg-subtle">Nog geen leden.</p> : <ul className="mt-1 text-sm">{planDist.map(([p, n]) => <li key={p} className="flex justify-between"><span>{p}</span><span className="font-mono">{n}</span></li>)}</ul>}
             </div>

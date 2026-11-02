@@ -29,7 +29,7 @@ export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string
         const show = revealed[q.id];
         const correctId = q.options?.find((o) => o.correct)?.id;
         return (
-          <section key={q.id} className="rounded-xl border border-line bg-bg-elevated p-6">
+          <section key={q.id} className="surface p-6">
             <p className="font-mono text-xs text-fg-subtle">Vraag {i + 1}{q.kind === "reflection" && " · reflectie"}</p>
             <h2 className="mt-2 font-display text-lg font-semibold leading-snug">{q.prompt}</h2>
 
@@ -40,7 +40,7 @@ export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string
                   value={answers[q.id] ?? ""}
                   onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
                   placeholder="Schrijf je antwoord in een paar zinnen."
-                  className="w-full rounded-md border border-line bg-bg px-3 py-2 text-sm focus:border-info focus:outline-none"
+                  className="field"
                 />
                 <button type="button" onClick={() => setRevealed((r) => ({ ...r, [q.id]: true }))} className="mt-2 text-xs text-accent-text underline underline-offset-4">Toon toelichting</button>
               </div>
@@ -66,7 +66,7 @@ export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string
                           show && !isChosen && !isCorrect && "border-line opacity-60",
                         )}
                       >
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-[0.625rem]">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-micro">
                           {show && isCorrect ? <Check className="size-3 text-accent-text" aria-hidden /> : show && isChosen ? <X className="size-3 text-coral-text" aria-hidden /> : o.id.toUpperCase()}
                         </span>
                         {o.text}
@@ -87,7 +87,7 @@ export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string
         );
       })}
 
-      <div className="rounded-xl border border-line bg-bg-elevated p-6">
+      <div className="surface p-6">
         {result ? (
           <div>
             <p className="font-display text-2xl font-bold">

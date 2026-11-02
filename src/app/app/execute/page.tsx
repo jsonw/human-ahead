@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Hammer } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
 import { ImplementationList } from "@/components/learn/ImplementationList";
+import { EmptyState } from "@/components/ui/Nav";
 import { Button } from "@/components/ui/Button";
 import { getCourse } from "@/content/courses";
 import { requireSession } from "@/lib/session";
@@ -33,24 +34,29 @@ export default async function ExecutePage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Uitvoeren</h1>
-        <p className="mt-2 text-fg-muted">Niet wat je hebt bekeken, maar wat je in je bedrijf hebt staan.{total > 0 && <> <span className="text-fg">{done} van {total} taken af.</span></>}</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Uitvoeren</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Niet wat je hebt bekeken, maar wat je in je bedrijf hebt staan.{total > 0 && <> <span className="text-fg">{done} van {total} taken af.</span></>}</p>
       </header>
 
       {byCourse.size === 0 ? (
-        <div className="rounded-xl border border-dashed border-line-strong p-10 text-center">
-          <Hammer className="mx-auto size-8 text-fg-subtle" aria-hidden />
-          <p className="mt-4 font-display text-lg font-semibold">Nog geen eindproject</p>
-          <p className="mt-2 text-sm text-fg-muted">Start een cursus; de onderdelen van het eindproject worden dan je taken.</p>
-          <div className="mt-6"><Button href="/app/learn">Kies een cursus<ArrowRight className="size-4" aria-hidden /></Button></div>
-        </div>
+        <EmptyState
+          icon={Hammer}
+          title="Nog geen eindproject"
+          body="Start een cursus; de onderdelen van het eindproject worden dan je taken."
+          action={
+            <Button href="/app/learn">
+              Kies een cursus
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          }
+        />
       ) : (
         <div className="space-y-5">
           {[...byCourse.entries()].map(([slug, list]) => {
             const course = getCourse(slug);
             if (!course) return null;
             return (
-              <section key={slug} className="rounded-xl border border-line bg-bg-elevated p-6">
+              <section key={slug} className="surface p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-center gap-4">
                     <CourseVisual slug={slug} className="size-12" />

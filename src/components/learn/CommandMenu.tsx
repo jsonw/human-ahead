@@ -70,7 +70,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Zoeken">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden />
-      <div className="absolute left-1/2 top-[12vh] w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-bg-elevated shadow-float">
+      <div className="surface-raised absolute left-1/2 top-[12vh] w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden">
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search className="size-4 text-fg-subtle" aria-hidden />
           <input
@@ -93,9 +93,9 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
               if (e.key === "Enter" && results[active]) go(results[active]);
             }}
             placeholder="Zoek cursussen, lessen, guides, tools, playbooks, begrippen…"
-            className="h-14 flex-1 bg-transparent text-[0.9375rem] placeholder:text-fg-subtle focus:outline-none"
+            className="h-14 flex-1 bg-transparent text-copy placeholder:text-fg-subtle focus:outline-none"
           />
-          <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.625rem] text-fg-subtle">Esc</kbd>
+          <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-micro text-fg-subtle">Esc</kbd>
         </div>
         <ul className="max-h-[50vh] overflow-y-auto p-2 scroll-thin" role="listbox">
           {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-fg-subtle">Niets gevonden.</li>}
@@ -112,7 +112,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                   <span className="block truncate text-sm font-medium">{hit.title}</span>
                   <span className="block truncate text-xs text-fg-subtle">{hit.sub}</span>
                 </span>
-                <span className="shrink-0 rounded-full bg-bg px-2 py-0.5 text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle">{hit.kind}</span>
+                <span className="shrink-0 rounded-full bg-bg px-2 py-0.5 text-micro uppercase tracking-[0.12em] text-fg-subtle">{hit.kind}</span>
               </button>
             </li>
           ))}

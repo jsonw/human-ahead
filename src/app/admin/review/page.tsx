@@ -39,7 +39,7 @@ function Table({ rows, title }: { rows: Item[]; title: string }) {
     <section>
       <h2 className="font-display text-lg font-bold">{title} ({rows.length})</h2>
       {rows.length === 0 ? <p className="mt-2 text-sm text-fg-subtle">Niets. Alle content is binnen de controletermijn.</p> : (
-        <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+        <ul className="surface mt-3 divide-y divide-line">
           {rows.map((i) => (
             <li key={i.href} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
               <Badge tone={prio[i.priority]}>{i.priority}</Badge>

@@ -8,7 +8,7 @@ export function AssetStack() {
     <div className="grid gap-3 sm:grid-cols-3">
       {publishedCourses.map((c, i) => (
         <Reveal key={c.slug} delay={i * 50} distance={16}>
-          <div className="flex items-center gap-4 rounded-lg border border-line bg-bg-elevated p-4 shadow-card transition-transform duration-300 hover:-translate-y-0.5">
+          <div className="surface flex items-center gap-4 p-4 transition-transform duration-300 hover:-translate-y-0.5">
             <CourseVisual slug={c.slug} className="size-12 shrink-0" />
             <div className="min-w-0">
               <p className="truncate font-display text-sm font-semibold">{c.builds}</p>

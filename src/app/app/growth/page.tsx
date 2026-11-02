@@ -26,32 +26,32 @@ export default async function GrowthPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Groei</h1>
-        <p className="mt-2 text-fg-muted">Vier vragen die een Human Ahead-lid moet kunnen beantwoorden.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Groei</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Vier vragen die een Human Ahead-lid moet kunnen beantwoorden.</p>
       </header>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
-          <p className="inline-flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle"><Sparkles className="size-3.5" aria-hidden />Wat heb ik geleerd?</p>
+        <section className="surface p-6">
+          <p className="inline-flex items-center gap-2 text-label font-medium uppercase text-fg-subtle"><Sparkles className="size-3.5" aria-hidden />Wat heb ik geleerd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{lessonsDone} lessen</p>
           <p className="text-sm text-fg-muted">{coursesDone} cursus{coursesDone === 1 ? "" : "sen"} afgerond · {formatNumber(level.xp)} XP · {level.current.name}</p>
           {lessonsTotal > 0 && <div className="mt-4"><ProgressBar value={(lessonsDone / lessonsTotal) * 100} label="Leervoortgang" /></div>}
         </section>
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
-          <p className="inline-flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle"><Hammer className="size-3.5" aria-hidden />Wat heb ik gebouwd?</p>
+        <section className="surface p-6">
+          <p className="inline-flex items-center gap-2 text-label font-medium uppercase text-fg-subtle"><Hammer className="size-3.5" aria-hidden />Wat heb ik gebouwd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{tasksDone} van {tasks.length} taken</p>
           <p className="text-sm text-fg-muted">Implementatievoortgang over je eindprojecten.</p>
           {tasks.length > 0 && <div className="mt-4"><ProgressBar value={(tasksDone / tasks.length) * 100} tone="info" label="Implementatievoortgang" /></div>}
           <Link href="/app/execute" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar uitvoeren</Link>
         </section>
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
-          <p className="inline-flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle"><BarChart3 className="size-3.5" aria-hidden />Wat is er veranderd?</p>
+        <section className="surface p-6">
+          <p className="inline-flex items-center gap-2 text-label font-medium uppercase text-fg-subtle"><BarChart3 className="size-3.5" aria-hidden />Wat is er veranderd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{measurements.length} metingen</p>
           <p className="text-sm text-fg-muted">{measurements.length === 0 ? "Nog geen AI Visibility-meting. Begin met een nulmeting." : "AI Visibility-metingen vastgelegd."}</p>
           <Link href="/app/visibility" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar AI Visibility</Link>
         </section>
         <section className="rounded-xl border border-line bg-bg-inverse p-6 text-fg-inverse">
-          <p className="inline-flex items-center gap-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] opacity-60"><TrendingUp className="size-3.5" aria-hidden />Wat moet ik hierna doen?</p>
+          <p className="inline-flex items-center gap-2 text-label font-medium uppercase opacity-60"><TrendingUp className="size-3.5" aria-hidden />Wat moet ik hierna doen?</p>
           <p className="mt-2 font-display text-xl font-bold">{nextLabel}</p>
           <p className="mt-1 text-sm opacity-75">Eén volgende stap tegelijk. De rest komt daarna.</p>
           <div className="mt-4"><Button href={nextHref} size="sm">Ga verder<ArrowRight className="size-4" aria-hidden /></Button></div>
@@ -61,7 +61,7 @@ export default async function GrowthPage() {
       {enrollments.length > 0 && (
         <section>
           <h2 className="font-display text-lg font-bold">Per cursus</h2>
-          <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+          <ul className="surface mt-4 divide-y divide-line">
             {enrollments.map((e) => {
               const c = getCourse(e.courseSlug);
               if (!c) return null;

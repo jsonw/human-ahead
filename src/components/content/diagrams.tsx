@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 /** A left-to-right flow of named stages: Search → AI answer → citation → website. */
 export function ConceptDiagram({ title, steps, caption }: { title?: string; steps: Array<{ label: string; sub?: string; accent?: boolean }>; caption?: string }) {
   return (
-    <figure className="my-8 rounded-xl border border-line bg-bg-elevated p-5 sm:p-6">
-      {title && <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
+    <figure className="surface my-8 p-5 sm:p-6">
+      {title && <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
       <ol className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-stretch">
         {steps.map((s, i) => (
           <li key={s.label} className="flex flex-1 items-center gap-2">
@@ -43,13 +43,13 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
     human: { name: "Mens", cls: "border-bg-inverse bg-bg-inverse text-fg-inverse" },
   };
   return (
-    <figure className="my-8 overflow-x-auto rounded-xl border border-line bg-bg-elevated p-5 sm:p-6">
-      {title && <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
+    <figure className="surface my-8 overflow-x-auto p-5 sm:p-6">
+      {title && <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
       <ol className="mt-4 flex min-w-max items-center gap-2">
         {nodes.map((n, i) => (
           <li key={i} className="flex items-center gap-2">
             <div className={cn("w-40 rounded-lg border px-3 py-2.5", kinds[n.kind].cls)}>
-              <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] opacity-70">{kinds[n.kind].name}</p>
+              <p className="font-mono text-micro uppercase tracking-[0.12em] opacity-70">{kinds[n.kind].name}</p>
               <p className="mt-0.5 text-sm font-medium">{n.label}</p>
             </div>
             {i < nodes.length - 1 && <ArrowRight className="size-4 shrink-0 text-fg-subtle" aria-hidden />}
@@ -65,13 +65,13 @@ export function BeforeAfter({ before, after, beforeLabel = "Voor", afterLabel = 
   return (
     <figure className="my-8 grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
       <div className="rounded-lg border border-line bg-bg-muted/60 p-5">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">{beforeLabel}</p>
-        <div className="mt-2 text-[0.9375rem] leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-[0.9375rem]">{before}</div>
+        <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{beforeLabel}</p>
+        <div className="mt-2 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{before}</div>
       </div>
       <div className="hidden items-center md:flex"><ArrowRight className="size-5 text-accent-text" aria-hidden /></div>
       <div className="rounded-lg border border-accent bg-accent-soft/30 p-5">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">{afterLabel}</p>
-        <div className="mt-2 text-[0.9375rem] leading-relaxed [&>p]:m-0 [&>p]:text-[0.9375rem]">{after}</div>
+        <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">{afterLabel}</p>
+        <div className="mt-2 text-copy leading-relaxed [&>p]:m-0 [&>p]:text-copy">{after}</div>
         {metric && <p className="mt-3 font-display text-lg font-bold text-accent-text">{metric}</p>}
       </div>
     </figure>
@@ -93,9 +93,9 @@ function MatrixCell({ q, accent }: { q: Quadrant; accent?: boolean }) {
 
 export function DecisionMatrix({ xLabel, yLabel, quadrants }: { xLabel: [string, string]; yLabel: [string, string]; quadrants: { topLeft: Quadrant; topRight: Quadrant; bottomLeft: Quadrant; bottomRight: Quadrant } }) {
   return (
-    <figure className="my-8 rounded-xl border border-line bg-bg-elevated p-5 sm:p-6">
+    <figure className="surface my-8 p-5 sm:p-6">
       <div className="grid grid-cols-[auto_1fr] gap-3">
-        <div className="flex flex-col justify-around font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle [writing-mode:vertical-rl] rotate-180">
+        <div className="flex flex-col justify-around font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle [writing-mode:vertical-rl] rotate-180">
           <span>{yLabel[1]}</span>
           <span>{yLabel[0]}</span>
         </div>
@@ -106,7 +106,7 @@ export function DecisionMatrix({ xLabel, yLabel, quadrants }: { xLabel: [string,
           <MatrixCell q={quadrants.bottomRight} />
         </div>
       </div>
-      <div className="ml-8 mt-2 flex justify-around font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle">
+      <div className="ml-8 mt-2 flex justify-around font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">
         <span>{xLabel[0]}</span>
         <span>{xLabel[1]}</span>
       </div>
@@ -119,12 +119,12 @@ export function ComparisonCards({ items }: { items: Array<{ title: string; sub?:
   return (
     <div className="my-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       {items.map((it) => (
-        <div key={it.title} className="flex flex-col rounded-lg border border-line bg-bg-elevated p-5">
+        <div key={it.title} className="surface flex flex-col p-5">
           <p className="font-display text-base font-semibold">{it.title}</p>
           {it.sub && <p className="text-xs text-fg-subtle">{it.sub}</p>}
-          <p className="mt-3 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-accent-text">Sterk in</p>
+          <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Sterk in</p>
           <ul className="mt-1 space-y-1 text-sm text-fg-muted">{it.strong.map((s) => <li key={s}>+ {s}</li>)}</ul>
-          <p className="mt-3 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-coral-text">Let op</p>
+          <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-coral-text">Let op</p>
           <ul className="mt-1 space-y-1 text-sm text-fg-muted">{it.weak.map((s) => <li key={s}>− {s}</li>)}</ul>
           {it.verdict && <p className="mt-auto border-t border-line pt-3 text-sm font-medium">{it.verdict}</p>}
         </div>
@@ -136,15 +136,15 @@ export function ComparisonCards({ items }: { items: Array<{ title: string; sub?:
 /** One analytics concept: what it measures, what it misses, how to read it. */
 export function MetricExplainer({ name, measures, misses, readAs }: { name: string; measures: string; misses: string; readAs: string }) {
   return (
-    <figure className="my-8 rounded-xl border border-line bg-bg-elevated p-5 sm:p-6">
+    <figure className="surface my-8 p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <HumanIcon icon={Eye} tone="info" size="sm" />
         <p className="font-display text-base font-semibold">{name}</p>
       </div>
       <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle">Meet</dt><dd className="mt-1 text-sm">{measures}</dd></div>
-        <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle">Mist</dt><dd className="mt-1 text-sm">{misses}</dd></div>
-        <div className="rounded-lg bg-accent-soft/30 p-3"><dt className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-accent-text">Lees als</dt><dd className="mt-1 text-sm">{readAs}</dd></div>
+        <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">Meet</dt><dd className="mt-1 text-sm">{measures}</dd></div>
+        <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">Mist</dt><dd className="mt-1 text-sm">{misses}</dd></div>
+        <div className="rounded-lg bg-accent-soft/30 p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Lees als</dt><dd className="mt-1 text-sm">{readAs}</dd></div>
       </dl>
     </figure>
   );
@@ -161,9 +161,9 @@ export function ExampleBusiness({ id, children }: { id: keyof typeof businesses;
   const b = businesses[id];
   return (
     <aside className="my-7 rounded-xl border border-line bg-bg-muted/50 p-5">
-      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">Voorbeeld · {b.name} <span className="normal-case tracking-normal">(fictief)</span></p>
+      <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Voorbeeld · {b.name} <span className="normal-case tracking-normal">(fictief)</span></p>
       <p className="mt-1 text-xs text-fg-subtle">{b.what}</p>
-      {children && <div className="mt-3 space-y-3 text-[0.9375rem] leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-[0.9375rem]">{children}</div>}
+      {children && <div className="mt-3 space-y-3 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{children}</div>}
     </aside>
   );
 }
@@ -171,7 +171,7 @@ export function ExampleBusiness({ id, children }: { id: keyof typeof businesses;
 /** Numbered hands-on action in a build-with-me lesson. */
 export function BuildStep({ n, title, minutes, children }: { n: number; title: string; minutes?: number; children: ReactNode }) {
   return (
-    <section className="my-6 rounded-xl border border-line bg-bg-elevated p-5">
+    <section className="surface my-6 p-5">
       <div className="flex items-start gap-4">
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-bg-inverse font-mono text-sm font-bold text-fg-inverse">{n}</span>
         <div className="min-w-0 flex-1">
@@ -179,7 +179,7 @@ export function BuildStep({ n, title, minutes, children }: { n: number; title: s
             <p className="inline-flex items-center gap-2 font-display text-base font-semibold"><Hammer className="size-4 text-accent-text" aria-hidden />{title}</p>
             {minutes && <span className="font-mono text-xs text-fg-subtle">± {minutes} min</span>}
           </div>
-          <div className="mt-2 space-y-2.5 text-[0.9375rem] leading-relaxed text-fg-muted [&>ol]:mt-1 [&>p]:m-0 [&>p]:text-[0.9375rem] [&>ul]:mt-1">{children}</div>
+          <div className="mt-2 space-y-2.5 text-copy leading-relaxed text-fg-muted [&>ol]:mt-1 [&>p]:m-0 [&>p]:text-copy [&>ul]:mt-1">{children}</div>
         </div>
       </div>
     </section>
@@ -205,11 +205,11 @@ export function MistakeCard({ mistake, fix }: { mistake: string; fix: string }) 
     <figure className="my-7 grid gap-3 sm:grid-cols-2">
       <div className="flex gap-3 rounded-lg border border-coral/40 bg-coral-soft p-4">
         <HumanIcon icon={AlertTriangle} tone="coral" size="sm" />
-        <div><p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-coral-text">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>
+        <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-coral-text">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>
       </div>
       <div className="flex gap-3 rounded-lg border border-accent/50 bg-accent-soft/30 p-4">
         <HumanIcon icon={Lightbulb} tone="accent" size="sm" />
-        <div><p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-accent-text">Beter</p><p className="mt-1 text-sm">{fix}</p></div>
+        <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Beter</p><p className="mt-1 text-sm">{fix}</p></div>
       </div>
     </figure>
   );
@@ -218,11 +218,11 @@ export function MistakeCard({ mistake, fix }: { mistake: string; fix: string }) 
 /** Short, quotable statements — the GEO "key takeaways" block. */
 export function KeyTakeaways({ items }: { items: string[] }) {
   return (
-    <aside className="my-7 rounded-xl border border-line bg-bg-elevated p-5">
-      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">In het kort</p>
+    <aside className="surface my-7 p-5">
+      <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">In het kort</p>
       <ul className="mt-3 space-y-2">
         {items.map((it) => (
-          <li key={it} className="flex items-start gap-2.5 text-[0.9375rem] leading-relaxed"><ArrowRight className="mt-1 size-4 shrink-0 text-accent-text" aria-hidden />{it}</li>
+          <li key={it} className="flex items-start gap-2.5 text-copy leading-relaxed"><ArrowRight className="mt-1 size-4 shrink-0 text-accent-text" aria-hidden />{it}</li>
         ))}
       </ul>
     </aside>
@@ -234,7 +234,7 @@ export function Definition({ term, children }: { term: string; children: ReactNo
   return (
     <dl className="my-7 rounded-xl border-l-2 border-accent bg-bg-muted/40 p-5">
       <dt className="font-display text-base font-semibold">{term}</dt>
-      <dd className="mt-1.5 text-[1.0625rem] leading-relaxed [&>p]:m-0">{children}</dd>
+      <dd className="mt-1.5 text-lead leading-relaxed [&>p]:m-0">{children}</dd>
     </dl>
   );
 }

@@ -61,7 +61,7 @@ export function CookieConsent() {
   };
 
   return (
-    <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-xl border border-line bg-bg-elevated p-5 shadow-float sm:inset-x-auto sm:right-5 sm:bottom-5">
+    <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="surface-raised fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl p-5 sm:inset-x-auto sm:right-5 sm:bottom-5">
       <p id="consent-title" className="font-display text-base font-bold">Cookies en gegevens</p>
       <p className="mt-1.5 text-sm text-fg-muted">We gebruiken noodzakelijke cookies om je in te loggen. Daarnaast kun je kiezen voor voorkeuren (thema) en privacyvriendelijke, first-party statistieken zonder tracking door derden. Geen advertentiecookies. <Link href="/cookies" className="underline underline-offset-4">Cookieverklaring</Link>.</p>
       {custom && (

@@ -33,8 +33,8 @@ export default async function VisibilityPage() {
     <div className="space-y-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold sm:text-4xl">Zie waar AI je bedrijf vindt.</h1>
-          <p className="mt-2 text-fg-muted">Verkeer, vermeldingen en citaties — apart gemeten, samen gelezen.</p>
+          <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Zie waar AI je bedrijf vindt.</h1>
+          <p className="mt-2 max-w-2xl text-lead text-fg-muted">Verkeer, vermeldingen en citaties — apart gemeten, samen gelezen.</p>
         </div>
         <Button href="/app/visibility/audit" variant="secondary">GEO-audit<ArrowRight className="size-4" aria-hidden /></Button>
       </header>
@@ -49,7 +49,7 @@ export default async function VisibilityPage() {
       </div>
 
       {/* Referral traffic */}
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-lg font-bold">AI referral-verkeer</h2>
           {referral ? <span className="text-xs text-fg-subtle">{referral.period}</span> : <Badge tone="outline">Nog niet gekoppeld</Badge>}
@@ -85,7 +85,7 @@ export default async function VisibilityPage() {
 
       {/* Competitive share + audit summary */}
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
+        <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">Aandeel in gemonitorde antwoorden</h2>
           <p className="mt-1 text-xs text-fg-subtle">Hoe vaak jij versus de concurrenten uit je monitorset wordt genoemd.</p>
           {referral?.competitorShare ? (
@@ -94,7 +94,7 @@ export default async function VisibilityPage() {
             <p className="mt-4 text-sm text-fg-muted">Voeg concurrenten toe aan je gemonitorde vragen; na een paar metingen verschijnt hier de verhouding.</p>
           )}
         </section>
-        <section className="rounded-xl border border-line bg-bg-elevated p-6">
+        <section className="surface p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="font-display text-lg font-bold">GEO-audit</h2>
@@ -104,7 +104,7 @@ export default async function VisibilityPage() {
           </div>
           {topFinding ? (
             <div className="mt-4 rounded-lg border border-accent/40 bg-accent-soft/30 p-4">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">Volgende kans · {topFinding.impact === "high" ? "hoge impact" : "impact"}</p>
+              <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Volgende kans · {topFinding.impact === "high" ? "hoge impact" : "impact"}</p>
               <p className="mt-1 font-medium">{topFinding.title}</p>
               {topFinding.body && <p className="mt-1 text-sm text-fg-muted">{topFinding.body}</p>}
               <div className="mt-3 flex flex-wrap gap-3 text-sm">

@@ -11,12 +11,12 @@ export default function AppPlaybooksPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Playbooks</h1>
-        <p className="mt-2 text-fg-muted">Stap-voor-stap uitvoeren, in één sessie. Elk playbook eindigt met een concreet resultaat.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Playbooks</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Stap-voor-stap uitvoeren, in één sessie. Elk playbook eindigt met een concreet resultaat.</p>
       </header>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {playbooks.map((p) => (
-          <Link key={p.slug} href={`/app/playbooks/${p.slug}`} className="flex h-full flex-col rounded-lg border border-line bg-bg-elevated p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-strong">
+          <Link key={p.slug} href={`/app/playbooks/${p.slug}`} className="surface flex h-full flex-col p-5 transition-all hover:-translate-y-0.5 hover:border-line-strong">
             <div className="flex items-center justify-between">
               <Badge tone="neutral">{CATEGORY_LABEL[p.category]}</Badge>
               <span className="inline-flex items-center gap-1 font-mono text-xs text-fg-subtle"><Clock className="size-3" aria-hidden />{p.minutes} min</span>

@@ -26,7 +26,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               <li><strong className="text-fg">Klopt iets niet meer?</strong> AI-tools veranderen snel. Kies &ldquo;Klopt iets niet (meer)?&rdquo;, noem de pagina, en we controleren het.</li>
             </ul>
           </div>
-          <div className="rounded-xl border border-line bg-bg-elevated p-6 sm:p-8"><ContactForm defaultKind={kind} defaultUrl={url} /></div>
+          <div className="surface p-6 sm:p-8"><ContactForm defaultKind={kind} defaultUrl={url} /></div>
         </div>
       </Section>
     </>

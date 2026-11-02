@@ -58,7 +58,7 @@ export function ScanForm({ isDemo }: { isDemo: boolean }) {
             <li key={r.course} className={cn("grid gap-4 rounded-xl border p-5 sm:grid-cols-[auto_1fr]", i === 0 ? "border-accent bg-accent-soft/30" : "border-line bg-bg-elevated")}>
               <CourseVisual slug={r.course} className="size-16" />
               <div>
-                <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">{i === 0 ? "Grootste kans" : `Kans ${i + 1}`}</p>
+                <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{i === 0 ? "Grootste kans" : `Kans ${i + 1}`}</p>
                 <h2 className="mt-1 font-display text-lg font-bold">{r.title}</h2>
                 <p className="mt-1 text-sm text-fg-muted">{r.why}</p>
                 <p className="mt-2 text-sm"><span className="font-medium">Quick win deze week:</span> {r.quickWin}</p>
@@ -74,7 +74,7 @@ export function ScanForm({ isDemo }: { isDemo: boolean }) {
   }
 
   return (
-    <div className="rounded-xl border border-line bg-bg-elevated p-6">
+    <div className="surface p-6">
       <p className="font-mono text-xs uppercase tracking-[0.16em] text-fg-subtle">Stap {step + 1} van {questions.length}</p>
       <h2 className="mt-2 font-display text-xl font-bold">{group.title}</h2>
       <div className="mt-5 space-y-5">

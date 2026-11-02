@@ -2,34 +2,39 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * De enige knop. Pill-vorm is het merkkenmerk; de hiërarchie zit in vulling:
+ * zwart = primair, omlijnd = secundair, kaal = tertiair. Eén primaire knop
+ * per scherm of sectie.
+ */
 type Variant = "primary" | "secondary" | "ghost" | "inverse" | "coral";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-bg-inverse text-fg-inverse hover:opacity-85 active:opacity-75",
-  secondary:
-    "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted dark:bg-bg-muted dark:hover:bg-ink-4",
-  ghost: "text-fg-muted hover:text-fg hover:bg-bg-muted",
-  inverse: "bg-bg-inverse text-fg-inverse hover:opacity-90",
-  coral: "bg-coral text-white hover:opacity-90",
+  primary: "bg-bg-inverse text-fg-inverse hover:opacity-85 active:opacity-75",
+  secondary: "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted active:bg-bg-muted",
+  ghost: "text-fg-muted hover:bg-bg-muted hover:text-fg active:bg-bg-muted",
+  // Voor gebruik óp een donker vlak: licht vlak, donkere tekst.
+  inverse: "bg-bg text-fg hover:opacity-90 active:opacity-80",
+  coral: "bg-coral text-white hover:opacity-90 active:opacity-80",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3.5 text-sm gap-1.5",
-  md: "h-11 px-5 text-[0.9375rem] gap-2",
+  sm: "h-9 px-4 text-copy gap-1.5",
+  md: "h-11 px-5 text-copy gap-2",
   lg: "h-13 px-7 text-base gap-2",
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-full font-medium transition-all duration-200 whitespace-nowrap " +
-  "disabled:pointer-events-none disabled:opacity-50 select-none";
+  "inline-flex items-center justify-center rounded-full font-medium select-none whitespace-nowrap " +
+  "transition-[background-color,opacity,box-shadow] duration-200 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
+  "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45";
 
 type Shared = { variant?: Variant; size?: Size; className?: string; children: ReactNode };
 type AsLink = Shared & { href: string } & Omit<ComponentProps<typeof Link>, "href" | "className" | "children">;
 type AsButton = Shared & { href?: undefined } & Omit<ComponentProps<"button">, "className" | "children">;
 
-/** The one button. Renders a Link when `href` is given. */
 export function Button(props: AsLink | AsButton) {
   const { variant = "primary", size = "md", className, children, ...rest } = props;
   const classes = cn(base, variants[variant], sizes[size], className);

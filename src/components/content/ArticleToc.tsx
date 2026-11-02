@@ -23,7 +23,7 @@ export function ArticleToc({ headings }: { headings: Array<{ id: string; text: s
 
   return (
     <nav aria-label="Inhoud">
-      <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-fg-subtle">Inhoud</p>
+      <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Inhoud</p>
       <ol className="mt-2 space-y-0.5 border-l border-line">
         {headings.map((h) => (
           <li key={h.id}>

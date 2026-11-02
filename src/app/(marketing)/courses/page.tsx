@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { SearchX } from "lucide-react";
 import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/Nav";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CATEGORY_LABEL, publishedCourses } from "@/content/courses";
@@ -21,12 +24,24 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
   const level = typeof params.niveau === "string" ? params.niveau : "";
   const q = typeof params.q === "string" ? params.q.toLowerCase() : "";
 
-  const filtered = publishedCourses.filter((c) => {
-    if (category && c.category !== category) return false;
-    if (level && c.level !== level) return false;
+  const matches = (c: (typeof publishedCourses)[number], skip?: "category" | "level") => {
+    if (skip !== "category" && category && c.category !== category) return false;
+    if (skip !== "level" && level && c.level !== level) return false;
     if (q && !`${c.title} ${c.subtitle} ${c.topics.join(" ")}`.toLowerCase().includes(q)) return false;
     return true;
-  });
+  };
+  const filtered = publishedCourses.filter((c) => matches(c));
+
+  // Aantallen per pil tellen de overige actieve filters mee, zodat het getal
+  // klopt met wat je krijgt als je erop klikt.
+  const counts = {
+    category: Object.fromEntries(
+      Object.keys(CATEGORY_LABEL).map((k) => [k, publishedCourses.filter((c) => c.category === k && matches(c, "category")).length]),
+    ),
+    level: Object.fromEntries(
+      ["beginner", "intermediate"].map((k) => [k, publishedCourses.filter((c) => c.level === k && matches(c, "level")).length]),
+    ),
+  };
 
   return (
     <>
@@ -44,13 +59,20 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       </Section>
 
       <Section className="pt-0">
-        <CourseFilters categories={Object.entries(CATEGORY_LABEL)} active={{ category, level, q }} />
+        <CourseFilters categories={Object.entries(CATEGORY_LABEL)} active={{ category, level, q }} counts={counts} total={publishedCourses.length} shown={filtered.length} />
 
         {filtered.length === 0 ? (
-          <div className="mt-10 rounded-lg border border-dashed border-line-strong p-10 text-center">
-            <p className="font-display text-lg font-semibold">Geen cursus gevonden.</p>
-            <p className="mt-2 text-sm text-fg-muted">Probeer een ander filter of een andere zoekterm.</p>
-          </div>
+          <EmptyState
+            className="mt-10"
+            icon={SearchX}
+            title="Geen cursus gevonden"
+            body="Geen enkele cursus past bij deze combinatie van filters. Wis een filter of zoek op een ander woord."
+            action={
+              <Button href="/courses" variant="secondary">
+                Wis alle filters
+              </Button>
+            }
+          />
         ) : (
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((course, i) => (
@@ -66,8 +88,8 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
         <SectionHeading eyebrow="Learning paths" title="Weet je niet waar te beginnen? Volg een route." intro="Vijf gecureerde volgordes, elk voor een ander doel." />
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {learningPaths.map((path) => (
-            <article key={path.slug} className="rounded-lg border border-line bg-bg-elevated p-6 shadow-card">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle">{path.forWho}</p>
+            <article key={path.slug} className="surface p-6">
+              <p className="font-mono text-label uppercase tracking-[0.16em] text-fg-subtle">{path.forWho}</p>
               <h3 className="mt-2 font-display text-lg font-bold">{path.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-fg-muted">{path.description}</p>
               <ol className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">

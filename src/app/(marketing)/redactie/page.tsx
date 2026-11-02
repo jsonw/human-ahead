@@ -27,16 +27,16 @@ export default function EditorialPage() {
         <SectionHeading eyebrow="Redactie" title="Hoe we werken." intro="Zodat je weet wat je leest — en waarom je het kunt vertrouwen." as="h1" size="lg" />
       </Section>
       <Section width="narrow" className="pt-0">
-        <div className="rounded-xl border border-line bg-bg-elevated p-6">
+        <div className="surface p-6">
           <Eyebrow>Auteur</Eyebrow>
           <p className="mt-2 font-display text-lg font-bold">{site.editorialAuthor.name}</p>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-muted">{site.editorialAuthor.bio}</p>
+          <p className="mt-2 text-copy leading-relaxed text-fg-muted">{site.editorialAuthor.bio}</p>
         </div>
         <ol className="mt-10 space-y-6">
           {principles.map(([t, d], i) => (
             <li key={t} className="grid gap-2 sm:grid-cols-[3rem_1fr]">
               <span className="font-mono text-sm text-accent-text">{String(i + 1).padStart(2, "0")}</span>
-              <div><h2 className="font-display text-lg font-bold">{t}</h2><p className="mt-1.5 text-[0.9375rem] leading-relaxed text-fg-muted">{d}</p></div>
+              <div><h2 className="font-display text-lg font-bold">{t}</h2><p className="mt-1.5 text-copy leading-relaxed text-fg-muted">{d}</p></div>
             </li>
           ))}
         </ol>

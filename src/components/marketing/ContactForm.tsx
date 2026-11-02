@@ -7,7 +7,7 @@ import { submitContact, type ContactResult } from "@/app/(marketing)/contact/act
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-const field = "w-full rounded-md border border-line bg-bg px-4 py-3 text-[0.9375rem] placeholder:text-fg-subtle focus:border-info focus:outline-none";
+const field = "field";
 
 const kinds = [
   ["help", "Hulp bij een les of tool"],

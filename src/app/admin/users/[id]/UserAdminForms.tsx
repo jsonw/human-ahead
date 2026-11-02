@@ -20,7 +20,7 @@ export function UserAdminForms({ userId, role, plan, suspended, serviceRole }: {
 
   return (
     <aside className="space-y-5">
-      <form action={a2} className="rounded-xl border border-line bg-bg-elevated p-5">
+      <form action={a2} className="surface p-5">
         <input type="hidden" name="userId" value={userId} />
         <h2 className="font-display text-base font-bold">Plan handmatig zetten</h2>
         <p className="mt-1 text-xs text-fg-subtle">Voor support en gecompenseerde accounts. Betaalde abonnementen blijven leidend: een volgende betaling of opzegging overschrijft dit.</p>
@@ -30,7 +30,7 @@ export function UserAdminForms({ userId, role, plan, suspended, serviceRole }: {
         <Msg s={r2} />
       </form>
 
-      <form action={a1} className="rounded-xl border border-line bg-bg-elevated p-5">
+      <form action={a1} className="surface p-5">
         <input type="hidden" name="userId" value={userId} />
         <h2 className="font-display text-base font-bold">Rol</h2>
         <select name="role" defaultValue={role} className={`${input} mt-3`} aria-label="Rol">{["member", "pro", "admin"].map((r) => <option key={r} value={r}>{r}</option>)}</select>
@@ -39,7 +39,7 @@ export function UserAdminForms({ userId, role, plan, suspended, serviceRole }: {
         <Msg s={r1} />
       </form>
 
-      <form action={a3} className="rounded-xl border border-line bg-bg-elevated p-5">
+      <form action={a3} className="surface p-5">
         <input type="hidden" name="userId" value={userId} />
         <input type="hidden" name="suspend" value={suspended ? "0" : "1"} />
         <h2 className="font-display text-base font-bold">{suspended ? "Account vrijgeven" : "Account blokkeren"}</h2>
@@ -49,7 +49,7 @@ export function UserAdminForms({ userId, role, plan, suspended, serviceRole }: {
         <Msg s={r3} />
       </form>
 
-      <form action={a4} className="rounded-xl border border-line bg-bg-elevated p-5">
+      <form action={a4} className="surface p-5">
         <input type="hidden" name="userId" value={userId} />
         <h2 className="font-display text-base font-bold">Wachtwoord-herstelmail</h2>
         <p className="mt-1 text-xs text-fg-subtle">Stuurt de standaard herstelmail. Beheerders zien of zetten nooit een wachtwoord.</p>

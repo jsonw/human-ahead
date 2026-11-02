@@ -36,7 +36,7 @@ export function CostCalculator() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-      <div className="space-y-5 rounded-xl border border-line bg-bg-elevated p-6">
+      <div className="surface space-y-5 p-6">
         <p className="text-sm font-medium">De taak nu</p>
         <Field label="Uren per week aan deze taak, per persoon" value={hoursPerWeek} onChange={setHours} min={0.5} max={30} step={0.5} suffix="uur" />
         <Field label="Aantal mensen die hem doen" value={people} onChange={setPeople} min={1} max={25} suffix="pers." />
@@ -49,7 +49,7 @@ export function CostCalculator() {
       </div>
       <div className="space-y-4" aria-live="polite">
         <div className="rounded-xl border border-accent/40 bg-accent-soft/30 p-6">
-          <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Schatting per jaar</p>
+          <p className="text-label font-medium uppercase text-fg-subtle">Schatting per jaar</p>
           <p className="mt-1 font-display text-4xl font-bold">{Math.round(yearlySavedHours)} uur</p>
           <p className="text-sm text-fg-muted">vrijgespeelde tijd ({weeklySaved.toFixed(1)} uur per week, 46 werkweken)</p>
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
@@ -59,7 +59,7 @@ export function CostCalculator() {
             <dt className="text-fg-subtle">Terugverdientijd</dt><dd className="text-right font-medium">{payback === null || payback < 0 || !Number.isFinite(payback) ? "—" : payback > 104 ? "meer dan twee jaar" : `± ${payback} weken`}</dd>
           </dl>
         </div>
-        <div className="rounded-xl border border-line bg-bg-elevated p-5 text-sm text-fg-muted">
+        <div className="surface p-5 text-sm text-fg-muted">
           <p className="font-medium text-fg">Lees dit als een schatting, niet als een belofte</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>Een gewonnen uur is pas waarde als het ergens naartoe gaat: meer klantgesprekken, minder overwerk, betere kwaliteit. Dat kiest de calculator niet voor je.</li>

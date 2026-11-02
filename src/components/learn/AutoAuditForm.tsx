@@ -17,7 +17,7 @@ export function AutoAuditForm({ perDay, defaultUrl }: { perDay: number; defaultU
     <form action={action} className="rounded-xl border border-accent/40 bg-accent-soft/30 p-6">
       <label className="block text-sm">
         <span className="mb-1 block text-xs text-fg-subtle">URL van de pagina die je wilt laten lezen</span>
-        <input name="url" type="text" inputMode="url" required defaultValue={defaultUrl} placeholder="https://jouwbedrijf.nl/diensten" className="w-full rounded-md border border-line bg-bg px-3 py-2.5 text-sm focus:border-info focus:outline-none" />
+        <input name="url" type="text" inputMode="url" required defaultValue={defaultUrl} placeholder="https://jouwbedrijf.nl/diensten" className="field" />
       </label>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Submit />

@@ -16,13 +16,13 @@ export function DashboardPreview({ className }: { className?: string }) {
         </Badge>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-line bg-bg-elevated shadow-float">
+      <div className="surface-raised overflow-hidden">
         {/* Window chrome */}
         <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
           <span className="size-2.5 rounded-full bg-coral/70" />
           <span className="size-2.5 rounded-full bg-[#ffb224]/70" />
           <span className="size-2.5 rounded-full bg-accent/80" />
-          <span className="ml-3 font-mono text-[0.6875rem] text-fg-subtle">app.humanahead.nl/app</span>
+          <span className="ml-3 font-mono text-label text-fg-subtle">app.humanahead.nl/app</span>
         </div>
 
         <div className="grid gap-4 p-4 sm:grid-cols-[1.4fr_1fr] sm:p-5">
@@ -35,7 +35,7 @@ export function DashboardPreview({ className }: { className?: string }) {
 
             <div className="rounded-lg border border-line bg-bg p-4">
               <div className="flex items-center justify-between">
-                <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Verdergaan</span>
+                <span className="text-label font-medium uppercase text-fg-subtle">Verdergaan</span>
                 <Badge tone="accent">6 / 9 lessen</Badge>
               </div>
               <p className="mt-2 font-display text-base font-semibold">Gevonden worden in AI Search</p>
@@ -51,7 +51,7 @@ export function DashboardPreview({ className }: { className?: string }) {
 
             <div className="rounded-lg border border-line bg-bg p-4">
               <div className="flex items-center justify-between">
-                <span className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Nu uitvoeren</span>
+                <span className="text-label font-medium uppercase text-fg-subtle">Nu uitvoeren</span>
                 <span className="font-mono text-xs text-fg-subtle">7 / 10</span>
               </div>
               <p className="mt-2 text-sm font-medium">Optimaliseer je belangrijkste dienstenpagina</p>
@@ -69,7 +69,7 @@ export function DashboardPreview({ className }: { className?: string }) {
               <div className="flex items-center gap-3">
                 <ProgressRing value={64} size={52} stroke={5} />
                 <div>
-                  <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Weekdoel</p>
+                  <p className="text-label font-medium uppercase text-fg-subtle">Weekdoel</p>
                   <p className="font-display text-sm font-semibold">64% · 3 van 4 lessen</p>
                 </div>
               </div>
@@ -77,13 +77,13 @@ export function DashboardPreview({ className }: { className?: string }) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-line bg-bg p-3.5">
-                <p className="text-[0.6875rem] text-fg-subtle">Streak</p>
+                <p className="text-label text-fg-subtle">Streak</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-display text-lg font-bold">
                   <Flame className="size-4 text-coral" aria-hidden />5 dagen
                 </p>
               </div>
               <div className="rounded-lg border border-line bg-bg p-3.5">
-                <p className="text-[0.6875rem] text-fg-subtle">XP</p>
+                <p className="text-label text-fg-subtle">XP</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-display text-lg font-bold">
                   <Sparkles className="size-4 text-accent-text" aria-hidden />
                   1.840
@@ -92,7 +92,7 @@ export function DashboardPreview({ className }: { className?: string }) {
             </div>
 
             <div className="rounded-lg border border-line bg-bg-inverse p-4 text-fg-inverse">
-              <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] opacity-60">AI Visibility</p>
+              <p className="text-label font-medium uppercase opacity-60">AI Visibility</p>
               <p className="mt-1.5 font-display text-2xl font-bold">14 AI-verwijzingen</p>
               <p className="inline-flex items-center gap-1 text-xs text-accent-text">
                 <TrendingUp className="size-3.5" aria-hidden />

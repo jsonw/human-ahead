@@ -53,7 +53,7 @@ export default function ToolsPage() {
             <h2 className="font-display text-xl font-bold">{TOOL_CATEGORY_LABEL[cat]}</h2>
             <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {list.map((t) => (
-                <Link key={t.slug} href={`/tools/${t.slug}`} className="group flex h-full flex-col rounded-lg border border-line bg-bg-elevated p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-strong">
+                <Link key={t.slug} href={`/tools/${t.slug}`} className="surface group flex h-full flex-col p-6 transition-all hover:-translate-y-0.5 hover:border-line-strong">
                   <div className="flex items-center justify-between">
                     <p className="font-display text-lg font-bold">{t.name}</p>
                     <span className="text-xs text-fg-subtle">{t.vendor}</span>
@@ -61,7 +61,7 @@ export default function ToolsPage() {
                   <p className="mt-2 text-sm leading-relaxed text-fg-muted">{t.what}</p>
                   <div className="mt-auto flex items-center justify-between pt-4">
                     <Badge tone="neutral">{t.bestFor[0]}</Badge>
-                    <span className="text-[0.6875rem] text-fg-subtle">Gecontroleerd {formatDate(t.reviewedAt)}</span>
+                    <span className="text-label text-fg-subtle">Gecontroleerd {formatDate(t.reviewedAt)}</span>
                   </div>
                 </Link>
               ))}

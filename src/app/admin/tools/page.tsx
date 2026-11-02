@@ -15,7 +15,7 @@ export default function AdminToolsPage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">Tools</h1>
       <p className="text-sm text-fg-muted">Tools ouder dan 120 dagen sinds de laatste controle zijn gemarkeerd.</p>
-      <ul className="divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+      <ul className="surface divide-y divide-line">
         {tools.map((t) => (
           <li key={t.slug} className="flex items-center gap-4 px-4 py-3 text-sm">
             <span className="min-w-0 flex-1 truncate font-medium">{t.name} <span className="text-fg-subtle">· {t.vendor}</span></span>

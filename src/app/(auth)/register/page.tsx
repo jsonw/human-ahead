@@ -39,8 +39,8 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
         </p>
       </div>
 
-      <aside className="rounded-xl border border-line bg-bg-elevated p-7">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-accent-text">{isFounding ? "Founding Member" : plan.name}</p>
+      <aside className="surface p-7">
+        <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">{isFounding ? "Founding Member" : plan.name}</p>
         <p className="mt-2 font-display text-2xl font-bold">
           {plan.id === "explore" ? "€ 0" : isFounding ? `${formatEuro(foundingOffer.yearly)} / eerste jaar` : `${formatEuro(plan.yearly!)} / jaar`}
         </p>

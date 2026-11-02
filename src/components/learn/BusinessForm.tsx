@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 import { updateBusiness } from "@/app/app/profile/actions";
 import { Button } from "@/components/ui/Button";
 
-const field = "w-full rounded-md border border-line bg-bg px-3 py-2 text-sm focus:border-info focus:outline-none";
+const field = "field";
 
 function Submit() {
   const { pending } = useFormStatus();

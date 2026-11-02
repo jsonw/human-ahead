@@ -71,32 +71,66 @@
   --color-tint-lemon: var(--tint-lemon);
   --color-tint-rose: var(--tint-rose);
 
+  /* Typografische schaal — semantisch, zodat pagina's geen willekeurige
+     text-[1.0625rem] meer gebruiken. Tailwinds eigen sm/base/lg blijven staan. */
+  --text-display: 3.25rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.1875rem;
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.65;
+  --text-copy: 0.9375rem;
+  --text-copy--line-height: 1.6;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.12em;
+  --text-micro: 0.625rem;
+  --text-micro--line-height: 1.2;
+  --text-micro--letter-spacing: 0.1em;
+
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
+  /* Eén radiusfamilie: velden klein, kaarten middel, panelen groot. Knoppen
+     en chips blijven pill-vormig; dat is het merkkenmerk. */
   --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  --radius-field: 0.75rem;
+  --radius-md: 0.75rem;
+  --radius-card: 1rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 
-  --shadow-card: 0 1px 2px rgba(16, 42, 67, 0.04), 0 10px 30px -12px rgba(16, 42, 67, 0.18);
-  --shadow-float: 0 1px 2px rgba(16, 42, 67, 0.04), 0 12px 32px -12px rgba(16, 42, 67, 0.14), 0 40px 80px -32px rgba(16, 42, 67, 0.18);
+  /* Drie niveaus diepte. Rust: een kaart op het canvas heeft bijna geen
+     schaduw nodig, alleen wat écht boven de pagina zweeft krijgt gewicht. */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.03);
+  --shadow-raised: 0 2px 4px rgba(16, 24, 40, 0.04), 0 10px 24px -10px rgba(16, 24, 40, 0.1);
+  --shadow-float: 0 4px 8px rgba(16, 24, 40, 0.05), 0 24px 48px -16px rgba(16, 24, 40, 0.14);
 }
 
 /* Licht — standaard */
 :root {
   color-scheme: light;
-  --bg: #ffffff;
+  /* Canvas en surface zijn bewust verschillend: daardoor leest een witte
+     kaart op het canvas al als groep en heeft niet elk blok een rand nodig. */
+  --bg: #f7f7f5;
   --bg-elevated: #ffffff;
-  --bg-muted: #f5f5f5;
+  --bg-muted: #eeeeea;
   --bg-inverse: #0a0a0a;
   --fg: #0a0a0a;
-  --fg-muted: #525252;
-  --fg-subtle: #6b6b6b;
+  --fg-muted: #52524e;
+  --fg-subtle: #6b6b66;
   --fg-inverse: #fafafa;
-  --line: #e5e5e5;
-  --line-strong: #d4d4d4;
+  --line: #e6e6e1;
+  --line-strong: #d3d3cd;
   --accent: #0066ff;
   --accent-fg: #ffffff;
   --accent-text: #0052cc;
@@ -105,29 +139,29 @@
   --info-text: #4f46e5;
   --info-soft: rgba(99, 102, 241, 0.1);
   --coral: #f97066;
-  --coral-text: #c2410c;
+  --coral-text: #b03a0a;
   --coral-soft: rgba(249, 112, 102, 0.12);
-  --tint-sky: #dcf3fe;
-  --tint-peach: #ffe9d6;
-  --tint-mint: #dcf5e6;
-  --tint-lavender: #e8e6ff;
-  --tint-lemon: #fff4cc;
-  --tint-rose: #ffe4e6;
+  --tint-sky: #e4f1fb;
+  --tint-peach: #fbeade;
+  --tint-mint: #e2f2e8;
+  --tint-lavender: #eae8fa;
+  --tint-lemon: #fbf1d7;
+  --tint-rose: #fbe6e7;
 }
 
 /* Donker — bewust ontworpen, niet geïnverteerd */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --bg-elevated: #141414;
-  --bg-muted: #171717;
+  --bg: #0a0a0b;
+  --bg-elevated: #151517;
+  --bg-muted: #1d1d20;
   --bg-inverse: #fafafa;
   --fg: #fafafa;
-  --fg-muted: #a3a3a3;
-  --fg-subtle: #8a8a8a;
+  --fg-muted: #a3a3a0;
+  --fg-subtle: #8a8a87;
   --fg-inverse: #0a0a0a;
-  --line: #262626;
-  --line-strong: #363636;
+  --line: #26262a;
+  --line-strong: #37373c;
   --accent: #3b82f6;
   --accent-fg: #ffffff;
   --accent-text: #7ab8ff;
@@ -177,9 +211,79 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--info);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ surfaces
+   Vier manieren om iets te groeperen, in volgorde van gewicht. Gebruik de
+   lichtste die werkt; een blok dat geen groep is, krijgt géén surface. */
+@utility surface {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+@utility surface-raised {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+}
+@utility surface-outline {
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+}
+@utility surface-quiet {
+  background-color: var(--bg-muted);
+  border-radius: var(--radius-card);
+}
+
+/* In donker thema dragen schaduwen niet; een haarlijn neemt hun rol over. */
+[data-theme="dark"] .surface,
+[data-theme="dark"] .surface-raised {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Leesbreedte voor lopende tekst (±68 tekens). */
+@utility measure {
+  max-width: 68ch;
+}
+
+/* Formulierveld — één vorm voor elk tekstveld, selectievak en textarea in de
+   app. De focusring is onderdeel van het component: een randkleur alleen is
+   voor toetsenbordgebruikers te zwak (WCAG 2.2 focus appearance). */
+@utility field {
+  width: 100%;
+  border-radius: var(--radius-field);
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--text-copy);
+  line-height: 1.55;
+  color: var(--fg);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  &::placeholder {
+    color: var(--fg-subtle);
+  }
+  &:hover:not(:disabled):not(:focus) {
+    border-color: var(--line-strong);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--coral);
+  }
 }
 
 /* Scrollbalken rustig houden in de app */
@@ -232,7 +336,3 @@ p {
   background-size: 48px 48px;
 }
 
-/* Leesbreedte voor lange teksten */
-@utility measure {
-  max-width: 68ch;
-}

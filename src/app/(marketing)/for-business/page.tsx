@@ -51,8 +51,8 @@ export default function ForBusinessPage() {
             </div>
           </Reveal>
           <Reveal delay={150}>
-            <div className="rounded-xl border border-line bg-bg-elevated p-6 shadow-float">
-              <p className="text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-fg-subtle">Teamoverzicht · voorbeelddata</p>
+            <div className="surface-raised p-6">
+              <p className="text-label font-medium uppercase text-fg-subtle">Teamoverzicht · voorbeelddata</p>
               <ul className="mt-4 divide-y divide-line">
                 {[
                   { name: "Marketing (3)", path: "Groei & marketing", done: 72 },
@@ -90,7 +90,7 @@ export default function ForBusinessPage() {
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <Reveal key={f.title} delay={i * 50}>
-              <article className="h-full rounded-lg border border-line bg-bg-elevated p-6 shadow-card">
+              <article className="surface h-full p-6">
                 <span className="grid size-10 place-items-center rounded-md bg-accent-soft text-accent-text">
                   <f.icon className="size-5" aria-hidden />
                 </span>
@@ -103,14 +103,14 @@ export default function ForBusinessPage() {
       </Section>
 
       <Section>
-        <div className="rounded-xl border border-line bg-bg-elevated p-8 sm:p-10">
+        <div className="surface p-8 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">Human Ahead Teams</p>
               <h2 className="mt-3 text-3xl font-bold">
                 Vanaf {formatEuro(teams.monthly!)} per maand voor {teams.perSeatsLabel}
               </h2>
-              <p className="mt-3 max-w-xl text-[0.9375rem] leading-relaxed text-fg-muted">
+              <p className="mt-3 max-w-xl text-copy leading-relaxed text-fg-muted">
                 Exclusief btw. Jaarlijks betalen scheelt twee maanden. Grotere teams en incompany-trajecten op aanvraag — zonder dat je voor een gewoon Teams-abonnement een verkoopgesprek hoeft te voeren.
               </p>
             </div>

@@ -73,14 +73,14 @@ export function AutomationMap() {
   const area = areas.find((a) => a.key === active)!;
 
   return (
-    <div className="my-8 overflow-hidden rounded-xl border border-line bg-bg-elevated">
+    <div className="surface my-8 overflow-hidden">
       <div role="tablist" aria-label="Bedrijfsfuncties" className="flex flex-wrap gap-1 border-b border-line p-2">
         {areas.map((a) => (
           <button key={a.key} role="tab" type="button" aria-selected={active === a.key} onClick={() => setActive(a.key)} className={cn("rounded-full px-3.5 py-1.5 text-sm transition-colors", active === a.key ? "bg-bg-inverse text-fg-inverse" : "text-fg-muted hover:bg-bg-muted hover:text-fg")}>{a.name}</button>
         ))}
       </div>
       <div role="tabpanel" className="p-4 sm:p-5">
-        <div className="hidden grid-cols-[1.6fr_repeat(3,5rem)_1.4fr] gap-3 px-3 pb-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle sm:grid">
+        <div className="hidden grid-cols-[1.6fr_repeat(3,5rem)_1.4fr] gap-3 px-3 pb-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle sm:grid">
           <span>Taak</span><span>Automatiseerbaar</span><span>AI-geschikt</span><span>Risico</span><span>Menselijke controle</span>
         </div>
         <ul className="divide-y divide-line">

@@ -62,7 +62,7 @@ export default function TeamsPage() {
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-line bg-bg-elevated p-8">
+          <div className="surface p-8">
             <Eyebrow>Teamgroottes</Eyebrow>
             <ul className="mt-4 divide-y divide-line">
               {tiers.map((t) => (

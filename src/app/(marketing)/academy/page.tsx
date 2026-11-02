@@ -69,9 +69,9 @@ export default function AcademyPage() {
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {learningPaths.map((path, i) => (
             <Reveal key={path.slug} delay={i * 60}>
-              <article className="h-full rounded-lg border border-line bg-bg-elevated p-6 shadow-card">
+              <article className="surface h-full p-6">
                 <Route className="size-5 text-accent-text" aria-hidden />
-                <p className="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg-subtle">{path.forWho}</p>
+                <p className="mt-4 font-mono text-label uppercase tracking-[0.16em] text-fg-subtle">{path.forWho}</p>
                 <h3 className="mt-1.5 font-display text-lg font-bold">{path.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{path.description}</p>
                 <ol className="mt-5 space-y-1.5">
@@ -98,7 +98,7 @@ export default function AcademyPage() {
         <SectionHeading eyebrow="Lesopbouw" title="Elke les heeft dezelfde ruggengraat." intro="Zodat je nooit hoeft te zoeken naar wat je ermee moet." />
         <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {format.map((f, i) => (
-            <li key={f.title} className="rounded-lg border border-line bg-bg-elevated p-4">
+            <li key={f.title} className="surface p-4">
               <span className="font-mono text-xs text-accent-text">{String(i + 1).padStart(2, "0")}</span>
               <p className="mt-2 font-display text-sm font-semibold">{f.title}</p>
               <p className="mt-1 text-xs leading-relaxed text-fg-subtle">{f.text}</p>
@@ -116,7 +116,7 @@ export default function AcademyPage() {
             { icon: Award, title: "Certificaten", text: "Na afronding van een cursus, met verificatielink die je zelf aan of uit zet." },
             { icon: Download, title: "Templates", text: "Canvassen, checklists, promptsets en werkboeken, per cursus." },
           ].map((item) => (
-            <div key={item.title} className="rounded-lg border border-line bg-bg-elevated p-6">
+            <div key={item.title} className="surface p-6">
               <item.icon className="size-5 text-accent-text" aria-hidden />
               <h3 className="mt-4 font-display text-base font-bold">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-fg-muted">{item.text}</p>

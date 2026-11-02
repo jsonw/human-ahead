@@ -51,7 +51,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
         <button type="submit" className="rounded-full bg-bg-inverse px-4 py-2 text-sm font-medium text-fg-inverse">Filter</button>
         {(q || plan || role || status) && <Link href="/admin/users" className="self-center text-sm text-fg-subtle underline underline-offset-4">Wissen</Link>}
       </form>
-      <div className="overflow-x-auto rounded-xl border border-line bg-bg-elevated">
+      <div className="surface overflow-x-auto">
         <table className="w-full min-w-[56rem] text-sm">
           <thead className="border-b border-line text-left text-xs uppercase tracking-[0.12em] text-fg-subtle">
             <tr><th className="px-4 py-3">Naam</th><th className="px-4 py-3">Bedrijf</th><th className="px-4 py-3">Plan</th><th className="px-4 py-3">Rol</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Onboarding</th><th className="px-4 py-3">Sinds</th><th className="px-4 py-3">Laatst actief</th></tr>

@@ -20,13 +20,13 @@ export default async function TemplatesPage({ searchParams }: PageProps<"/app/te
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Templates</h1>
-        <p className="mt-2 text-fg-muted">Canvassen, checklists, promptsets en werkboeken, per cursus. {!paid && "Met Ahead download je alles."}</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Templates</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Canvassen, checklists, promptsets en werkboeken, per cursus. {!paid && "Met Ahead download je alles."}</p>
       </header>
       {list.map((c) => (
         <section key={c.slug}>
           <h2 className="font-display text-lg font-bold"><Link href={`/app/courses/${c.slug}`} className="hover:text-accent-text">{c.title}</Link></h2>
-          <ul className="mt-3 divide-y divide-line rounded-xl border border-line bg-bg-elevated">
+          <ul className="surface mt-3 divide-y divide-line">
             {c.resources.map((r) => (
               <li key={r.title} className="flex items-center gap-4 px-5 py-4">
                 <div className="min-w-0 flex-1">

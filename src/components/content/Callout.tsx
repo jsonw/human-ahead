@@ -20,7 +20,7 @@ export function Callout({ kind = "tip", title, children }: { kind?: Kind; title?
         <Icon className="size-4" aria-hidden />
         {title ?? s.label}
       </p>
-      <div className="mt-2.5 space-y-3 text-[0.9375rem] leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-[0.9375rem]">{children}</div>
+      <div className="mt-2.5 space-y-3 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{children}</div>
     </aside>
   );
 }

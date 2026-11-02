@@ -20,7 +20,7 @@ export function VisibilityPreview() {
         <div>
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-[0.6875rem] uppercase tracking-[0.12em] opacity-60">AI-verkeer · 30 dagen</p>
+              <p className="text-label uppercase opacity-60">AI-verkeer · 30 dagen</p>
               <p className="mt-1 font-display text-4xl font-bold">312 <span className="text-base font-medium text-accent-bright">+22%</span></p>
             </div>
             <div className="text-right text-xs opacity-70">
@@ -45,7 +45,7 @@ export function VisibilityPreview() {
         </div>
         <div className="space-y-3">
           <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-sm">
-            <p className="text-[0.6875rem] uppercase tracking-[0.12em] opacity-60">Gemonitorde vraag</p>
+            <p className="text-label uppercase opacity-60">Gemonitorde vraag</p>
             <p className="mt-1 font-medium leading-snug">&ldquo;Wat is een goed interieuradviesbureau voor een klein kantoor in Rotterdam?&rdquo;</p>
             <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs opacity-80">
               <li>Merk genoemd <span className="text-accent-bright">✓</span></li>
@@ -55,7 +55,7 @@ export function VisibilityPreview() {
             </ul>
           </div>
           <div className="rounded-lg border border-accent-bright/40 bg-accent-bright/10 p-4 text-sm">
-            <p className="font-mono text-[0.625rem] uppercase tracking-[0.12em] text-accent-bright">Volgende kans · hoogste impact</p>
+            <p className="font-mono text-micro uppercase tracking-[0.12em] text-accent-bright">Volgende kans · hoogste impact</p>
             <p className="mt-1 font-medium">Maak je expertise explicieter</p>
             <p className="mt-1 text-xs opacity-75">Koppel aan: SEO + GEO, module 4 → Start verbetering</p>
           </div>

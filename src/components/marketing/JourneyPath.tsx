@@ -62,10 +62,10 @@ export function JourneyPath({ className }: { className?: string }) {
       </div>
       <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {stages.map((s, i) => (
-          <li key={s.key} className="jp-stage rounded-xl border border-line bg-bg-elevated p-5" style={{ animationDelay: `${400 + i * 450}ms` }}>
+          <li key={s.key} className="surface jp-stage p-5" style={{ animationDelay: `${400 + i * 450}ms` }}>
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">{s.label}</span>
-              <span className="rounded-full bg-bg-muted px-2.5 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-fg-subtle">{s.artifact}</span>
+              <span className="rounded-full bg-bg-muted px-2.5 py-1 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">{s.artifact}</span>
             </div>
             <h3 className="mt-3 font-display text-lg font-bold">{s.title}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{s.body}</p>

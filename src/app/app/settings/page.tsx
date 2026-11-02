@@ -16,11 +16,11 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/set
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Instellingen</h1>
-        <p className="mt-2 text-fg-muted">Lidmaatschap, meldingen, e-mail, wachtwoord en je account.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Instellingen</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Lidmaatschap, meldingen, e-mail, wachtwoord en je account.</p>
       </header>
       {params.email === "changed" && <p className="rounded-md border border-accent/50 bg-accent-soft px-4 py-3 text-sm" role="status">Je e-mailadres is gewijzigd.</p>}
-      <section className="rounded-xl border border-line bg-bg-elevated p-6">
+      <section className="surface p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-bold">Lidmaatschap</h2>

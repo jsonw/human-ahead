@@ -21,15 +21,15 @@ export default async function LearnPage() {
   return (
     <div className="space-y-10">
       <header>
-        <h1 className="text-3xl font-bold sm:text-4xl">Leren</h1>
-        <p className="mt-2 text-fg-muted">Negen cursussen, negen eindprojecten. {paid ? "Je hebt toegang tot alles." : "Met Explore lees je de gratis lessen; Ahead opent de rest."}</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Leren</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Negen cursussen, negen eindprojecten. {paid ? "Je hebt toegang tot alles." : "Met Explore lees je de gratis lessen; Ahead opent de rest."}</p>
       </header>
 
       <section>
         <h2 className="font-display text-lg font-bold">Routes</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {learningPaths.map((p) => (
-            <Link key={p.slug} href={`/app/paths/${p.slug}`} className="rounded-lg border border-line bg-bg-elevated p-4 transition-colors hover:border-line-strong">
+            <Link key={p.slug} href={`/app/paths/${p.slug}`} className="surface p-4 transition-colors hover:border-line-strong">
               <p className="font-display text-sm font-semibold">{p.title}</p>
               <p className="mt-1 text-xs text-fg-subtle">{p.courses.length} cursussen</p>
             </Link>
@@ -45,7 +45,7 @@ export default async function LearnPage() {
             const pct = percentDone(c, done);
             const freeCount = c.modules.reduce((n, m) => n + m.lessons.filter((l) => l.free).length, 0);
             return (
-              <Link key={c.slug} href={`/app/courses/${c.slug}`} className="group flex h-full flex-col rounded-lg border border-line bg-bg-elevated p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-line-strong">
+              <Link key={c.slug} href={`/app/courses/${c.slug}`} className="surface group flex h-full flex-col p-5 transition-all hover:-translate-y-0.5 hover:border-line-strong">
                 <div className="flex items-start justify-between gap-3">
                   <CourseVisual slug={c.slug} className="size-14" />
                   <div className="flex items-center gap-1.5">

@@ -14,7 +14,7 @@ export function LessonSidebar({ course, currentSlug, done, paid }: { course: Cou
         <ol className="mt-4 space-y-4">
           {course.modules.map((m, mi) => (
             <li key={m.slug}>
-              <p className="font-mono text-[0.625rem] uppercase tracking-[0.14em] text-fg-subtle">Module {String(mi + 1).padStart(2, "0")}</p>
+              <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">Module {String(mi + 1).padStart(2, "0")}</p>
               <p className="mt-0.5 text-xs font-medium">{m.title}</p>
               <ol className="mt-1.5 space-y-0.5">
                 {m.lessons.map((l) => {

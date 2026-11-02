@@ -37,9 +37,9 @@ export function Checklist({ id, title, items }: { id: string; title?: string; it
   const count = done.filter(Boolean).length;
 
   return (
-    <section className="my-8 rounded-lg border border-line bg-bg-elevated p-5">
+    <section className="surface my-8 p-5">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-accent-text">Checklist</p>
+        <p className="font-mono text-label uppercase tracking-[0.16em] text-accent-text">Checklist</p>
         <span className="font-mono text-xs text-fg-subtle">
           {count}/{items.length}
         </span>
@@ -55,7 +55,7 @@ export function Checklist({ id, title, items }: { id: string; title?: string; it
                 onChange={() => toggle(i)}
                 className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
               />
-              <span className={cn("text-[0.9375rem] leading-relaxed", done[i] ? "text-fg-subtle line-through" : "text-fg-muted")}>{item}</span>
+              <span className={cn("text-copy leading-relaxed", done[i] ? "text-fg-subtle line-through" : "text-fg-muted")}>{item}</span>
             </label>
           </li>
         ))}

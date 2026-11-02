@@ -31,7 +31,7 @@ export function TrendLine({ series, className, label = "Trend" }: { series: Arra
         <path d={path} fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" className="chart-line" />
         <circle cx={x(series.length - 1)} cy={y(last.visits)} r="3.5" fill="var(--accent)" stroke="var(--bg-elevated)" strokeWidth="2" />
       </svg>
-      <figcaption className="mt-1 flex justify-between font-mono text-[0.625rem] text-fg-subtle">
+      <figcaption className="mt-1 flex justify-between font-mono text-micro text-fg-subtle">
         <span>{series[0].label}</span>
         <span>{last.label}</span>
       </figcaption>
@@ -84,7 +84,7 @@ export function ShareBar({ parts, className }: { parts: Array<{ name: string; sh
 
 export function Stat({ label, value, sub, tone = "default" }: { label: string; value: string; sub?: string; tone?: "default" | "accent" }) {
   return (
-    <div className="rounded-lg border border-line bg-bg-elevated p-4">
+    <div className="surface p-4">
       <p className="text-xs text-fg-subtle">{label}</p>
       <p className={cn("mt-1 font-display text-2xl font-bold", tone === "accent" && "text-accent-text")}>{value}</p>
       {sub && <p className="text-xs text-fg-subtle">{sub}</p>}
