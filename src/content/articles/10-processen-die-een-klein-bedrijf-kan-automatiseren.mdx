@@ -1,0 +1,136 @@
+## Waarom tien, en waarom deze
+
+Elke lijst met "dingen die je kunt automatiseren" is te lang. Deze is bewust kort en gesorteerd op één criterium: de verhouding tussen tijdwinst en risico. Bovenaan staan processen die in bijna elk klein bedrijf wekelijks tijd kosten, met een fout die jij ziet vóór een klant hem ziet. Onderaan staan processen die meer opleveren maar ook meer vragen.
+
+Alle tien zijn te bouwen met n8n, Make of Zapier, in combinatie met een AI-assistent via API. Geen programmeerwerk, wel denkwerk.
+
+<KeyTakeaways items={[
+  "Begin met een proces waarbij een mens het resultaat ziet vóór het naar buiten gaat.",
+  "Elke automatisering heeft zes blokken; het zesde — wat als het misgaat — wordt het vaakst vergeten.",
+  "AI is één stap in een workflow, niet de workflow. De meeste blokken zijn gewone logica.",
+  "Meet vooraf hoeveel tijd het kost. Anders weet je nooit of het heeft gewerkt.",
+]} />
+
+## De zes blokken van elke automatisering
+
+<WorkflowMap title="Het skelet" nodes={[
+  { kind: "trigger", label: "1. Trigger — wat start het" },
+  { kind: "input", label: "2. Input — welke gegevens" },
+  { kind: "logic", label: "3. Beslissingen — als dit, dan dat" },
+  { kind: "ai", label: "4. AI-stap — alleen waar taal nodig is" },
+  { kind: "action", label: "5. Actie — wat gebeurt er" },
+  { kind: "exception", label: "6. Uitzondering — wat als het misgaat" },
+]} />
+
+Houd dit skelet naast elk proces hieronder.
+
+## 1. Binnenkomende mails sorteren
+
+**Trigger:** nieuwe mail in de algemene inbox. **AI-stap:** classificeer in vijf categorieën (offerte, vraag, klacht, factuur, overig). **Actie:** label en doorsturen naar de juiste collega. **Uitzondering:** onzeker → naar een "handmatig" map.
+
+Risico laag: een verkeerd gelabelde mail komt bij de verkeerde collega, niet bij de verkeerde klant. Tijdwinst: een half uur per dag voor wie de inbox beheert.
+
+## 2. Afspraakbevestigingen en herinneringen
+
+**Trigger:** afspraak aangemaakt in de agenda. **Actie:** bevestiging direct, herinnering 24 uur ervoor, met de juiste gegevens uit de afspraak. **Uitzondering:** afspraak verplaatst → oude herinnering annuleren.
+
+Geen AI nodig; pure logica. Daarom nummer twee: het bewijst dat automatiseren werkt vóór je iets met een model doet. Het meest voorkomende probleem is dubbele berichten; ontdubbel op afspraak-id.
+
+## 3. Website-leads opvolgen
+
+<WorkflowMap title="Van formulier naar opvolging" nodes={[
+  { kind: "trigger", label: "Formulier verstuurd" },
+  { kind: "ai", label: "Classificeer: warm / info / spam" },
+  { kind: "action", label: "Rij in CRM + label" },
+  { kind: "ai", label: "Conceptmail in eigen toon" },
+  { kind: "human", label: "Collega leest en verstuurt" },
+  { kind: "exception", label: "Geen e-mail ingevuld → melding" },
+]} />
+
+De mens vóór het verzenden is niet optioneel. Dat is wat dit proces van een risico naar een quick win maakt.
+
+## 4. Reviews verzamelen en samenvatten
+
+**Trigger:** wekelijks. **Input:** nieuwe reviews van Google en andere platforms. **AI-stap:** cluster op thema, haal drie citaten per thema. **Actie:** samenvatting in Slack of mail.
+
+Dit is de goedkoopste vorm van klantonderzoek die bestaat. Een fout betekent een scheve samenvatting, die jij leest. Niemand anders ziet hem.
+
+## 5. Vergaderingen samenvatten met acties
+
+**Trigger:** opname of transcript beschikbaar. **AI-stap:** samenvatting, besluiten, acties met naam. **Actie:** in het projectsysteem of per mail naar deelnemers.
+
+De uitzondering die telt: deelnemers controleren de acties. Een AI die een actie aan de verkeerde persoon toewijst is vervelend; een AI die een besluit verzint dat nooit genomen is, is schadelijk. Daarom altijd "concept — controleer" in de kop.
+
+## 6. Facturen uitlezen en klaarzetten
+
+**Trigger:** PDF in de facturen-inbox. **AI-stap:** haal leverancier, bedrag, datum, factuurnummer eruit. **Actie:** klaarzetten in het boekhoudpakket — niet boeken. **Uitzondering:** bedrag onleesbaar of leverancier onbekend → naar mens.
+
+Let op het woord *klaarzetten*. Het model leest; de mens of het boekhoudpakket boekt. Het model rekent niets.
+
+## 7. Conceptantwoorden op veelgestelde vragen
+
+**Trigger:** mail of chat met een vraag. **Input:** je kennisbank of FAQ. **AI-stap:** conceptantwoord op basis van alleen die bron, met verwijzing. **Actie:** concept in de inbox van de medewerker. **Mens:** leest, past aan, verstuurt.
+
+<ExampleBusiness id="van-dijk">
+Van Dijk heeft dertig standaardvragen over warmtepompen, subsidies en onderhoud in een document gezet. De workflow geeft per binnenkomende vraag een conceptantwoord met de bron uit dat document. De kantoormedewerker past gemiddeld één zin aan. Na twee maanden zonder noemenswaardige correcties overwegen ze de volgende stap: directe antwoorden voor de drie simpelste vragen, met escalatie. Niet eerder.
+</ExampleBusiness>
+
+## 8. Content van één bron naar meerdere kanalen
+
+**Trigger:** nieuw blogartikel gepubliceerd. **AI-stap:** LinkedIn-post, nieuwsbriefintro, drie korte varianten — allemaal uit het artikel, in jouw stemprofiel. **Actie:** concepten in je planningstool. **Mens:** kiest, past aan, plant.
+
+Werkt alleen als het stemprofiel goed is. Zonder stemprofiel produceer je ruis op schaal.
+
+## 9. Interne meldingen bij gebeurtenissen
+
+**Trigger:** betaling mislukt, voorraad onder drempel, review onder drie sterren, grote order. **Actie:** bericht naar de juiste persoon met de context erbij.
+
+Geen AI. Wel verrassend veel waarde: dit zijn de dingen die je nu te laat ziet. Bouw een noodstop in — een variabele die alle meldingen uitzet — voor als er iets op hol slaat.
+
+## 10. Onboarding van nieuwe klanten
+
+**Trigger:** deal gesloten of betaling ontvangen. **Acties:** welkomstmail, map aanmaken, intake plannen, interne taak voor de accountmanager, drie dagen later een check-in. **AI-stap:** gepersonaliseerde welkomstmail uit de dealgegevens, als concept.
+
+Dit is de meest waardevolle en de meest complexe: vijf acties in volgorde, over drie systemen. Daarom nummer tien. Bouw hem pas als de eerste drie een maand draaien.
+
+## Wat niet op deze lijst staat
+
+Klachten afhandelen. Betalingen uitvoeren. Mensen beoordelen. Alles waar een fout juridisch, financieel of persoonlijk schadelijk is, en waar het vertrouwen van de klant het product is. Dat AI er wél bij kan helpen — een concept, een samenvatting — verandert niets aan wie beslist.
+
+<Callout kind="dont" title="De regel die alles samenvat">
+Een mens vóór elke onomkeerbare actie: verzenden, betalen, publiceren, verwijderen. Pas als een concept maandenlang zonder correctie gaat, mag je overwegen die stap voor dat ene proces weg te halen.
+</Callout>
+
+## Wat een automatisering kost en oplevert
+
+Zonder cijfers is elke automatisering een gevoel. Drie getallen die je per proces vooraf opschrijft.
+
+**Tijd nu.** Hoe vaak per week, hoeveel minuten per keer, wie. Een inbox sorteren: 5 dagen × 30 minuten = 2,5 uur per week. Dat is 130 uur per jaar voor één persoon.
+
+**Bouwtijd.** Voor de eerste drie processen op deze lijst: een middag tot een dag, als het proces in zes blokken op papier staat. Zonder dat papier: een week met verrassingen.
+
+**Kosten per maand.** Een automatiseringstool (n8n zelf gehost, Make, Zapier) kost grofweg €0–50 per maand voor de omvang van een klein bedrijf. AI-stappen via API komen daar bovenop: bij honderden korte classificaties per maand gaat het om enkele euro's. Alleen lange documenten in elke stap kunnen het duur maken.
+
+Reken het uit vóór je bouwt. Als een proces 20 minuten per week kost en de bouw een dag, is de terugverdientijd meer dan een half jaar — en is een checklist misschien de betere oplossing.
+
+## Hoe je het bouwt zonder het stuk te maken
+
+Vijf gewoontes die het verschil maken tussen automatiseringen die blijven draaien en automatiseringen die stilletjes stukgaan.
+
+1. **Test met nepgegevens.** Bouw en test met een testformulier, een testinbox, een testrij. Pas als tien testgevallen goed gaan, verbind je het echte systeem.
+2. **Log elke run.** Elke keer dat de workflow draait: wat kwam binnen, wat werd besloten, wat gebeurde. Zonder log weet je bij een fout niet waar hij zat.
+3. **Bouw een noodstop.** Eén schakelaar die alle acties uitzet. Als er iets op hol slaat — dubbele mails, een lus — wil je dat in één klik stoppen.
+4. **Ontdubbel.** De meest voorkomende productiefout: een formulier dat twee keer wordt verstuurd, een mail die twee keer binnenkomt. Controleer op een uniek kenmerk (id, e-mail + tijdstip) vóór je iets doet.
+5. **Kijk er wekelijks naar.** Vijf minuten: hoeveel runs, hoeveel uitzonderingen, iets geks? Een automatisering die niemand bekijkt, is binnen drie maanden stuk zonder dat iemand het weet.
+
+<ExampleBusiness id="studio-noord">
+Studio Noord begon met nummer 3, website-leads. Nulmeting: 15 leads per week, 10 minuten per lead om te beoordelen, in het CRM te zetten en een eerste reactie te schrijven — 2,5 uur per week. Na de automatisering: concept staat klaar, de eigenaar leest en verstuurt, 2 minuten per lead. Twee uur per week terug. Dat ging naar het schrijven van voorstellen, waar de omzet zit. De terugverdientijd van de bouwdag: drie weken.
+</ExampleBusiness>
+
+## Hoe je begint
+
+1. Kies nummer 1, 2 of 4. Niet 10.
+2. Teken de zes blokken uit op papier. Besteed de meeste tijd aan blok 3 en 6.
+3. Meet hoeveel tijd het proces nu kost. Schrijf het op.
+4. Bouw het kleinste werkende stuk. Eén trigger, één actie.
+5. Draai een week. Tel fouten. Meet opnieuw. Dan de tweede.

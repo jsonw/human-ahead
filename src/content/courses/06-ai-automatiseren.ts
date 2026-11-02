@@ -1,0 +1,135 @@
+import type { Course } from "@/content/types";
+
+export const aiAutomatiseren: Course = {
+  number: 6,
+  slug: "ai-automatiseren",
+  title: "Automatiseren met AI, n8n & Make",
+  subtitle: "Laat systemen werk overnemen dat mensen niet steeds opnieuw hoeven te doen.",
+  category: "automatisering",
+  level: "intermediate",
+  hours: "7–9 uur",
+  outcome: "Na deze cursus heb je één betrouwbare bedrijfsautomatisering die in productie draait.",
+  builds: "Live Business Automation",
+  description:
+    "Van losse AI-gesprekken naar processen die vanzelf lopen. Je leert denken in workflows, kiest tussen no-code platforms zonder vendorpraatjes, begrijpt webhooks en API's visueel, voegt AI toe waar het helpt, weet wanneer een agent géén goed idee is, en bouwt met betrouwbaarheid als uitgangspunt: retries, logging, ontdubbeling, menselijke goedkeuring en een noodstop.",
+  forWho: ["Operations- en procesmensen", "De collega die altijd al de Excel-formules bouwde", "Kleine bedrijven zonder eigen ontwikkelaars"],
+  youLearn: [
+    "Een proces uittekenen als trigger, input, logica, actie, output en uitzondering",
+    "n8n, Make en vergelijkbare platforms begrijpen en kiezen",
+    "Webhooks en API's uitleggen aan een collega",
+    "AI toevoegen voor classificatie, samenvatting, routering, extractie en concepten",
+    "Deterministische workflows onderscheiden van agentische — en kiezen",
+    "Betrouwbaarheid inbouwen: retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten",
+  ],
+  prerequisites: ["Cursus 1 en 2", "Beheerrechten op minstens één systeem dat je wilt koppelen"],
+  topics: ["Workflows", "n8n", "Make", "Webhooks", "API's", "Agents", "Betrouwbaarheid"],
+  modules: [
+    {
+      slug: "denk-in-workflows",
+      title: "Denk in workflows, niet in tools",
+      promise: "Je kunt elk proces uittekenen voordat je het automatiseert.",
+      lessons: [
+        { slug: "denk-in-workflows-niet-in-tools", title: "Denk in workflows, niet in tools", kind: "read", minutes: 12, free: true, summary: "Trigger, input, logica, actie, output, uitzondering. Zes blokken waar elke automatisering uit bestaat." },
+        { slug: "het-proces-uittekenen", title: "Het proces uittekenen", kind: "exercise", minutes: 30, summary: "Breng een echt proces in kaart tot op de losse handeling. Pas dan zie je waar de tijd weglekt." },
+        { slug: "wanneer-je-juist-niet-automatiseert", title: "Wanneer je juist niet automatiseert", kind: "read", minutes: 10, summary: "Te weinig volume, te veel uitzonderingen, te hoge kosten bij een fout. Drie stopsignalen." },
+      ],
+      quiz: [
+        { id: "c6m1q1", kind: "scenario", prompt: "Een proces komt vier keer per jaar voor en heeft elke keer andere uitzonderingen. Automatiseren?", options: [{ id: "a", text: "Ja, alles kan" }, { id: "b", text: "Nee: te weinig volume en te veel variatie — een checklist is beter", correct: true }, { id: "c", text: "Alleen met AI" }], explanation: "Automatisering loont bij herhaling en voorspelbaarheid. Dit is een geval voor een goede checklist, niet voor een workflow." },
+        { id: "c6m1q2", kind: "single", prompt: "Wat is de 'uitzondering' in een workflow?", options: [{ id: "a", text: "Een fout in de code" }, { id: "b", text: "Wat er moet gebeuren als de input niet is wat je verwachtte", correct: true }, { id: "c", text: "Een handmatige stap" }], explanation: "Het ontbreken van een uitzonderingspad is de meest voorkomende reden dat automatiseringen stilletjes stukgaan." },
+      ],
+    },
+    {
+      slug: "no-code-automatisering",
+      title: "No-code automatisering",
+      promise: "Je kent de platforms en kiest zonder verkooppraatje.",
+      lessons: [
+        { slug: "n8n-make-en-zapier-achtige-platforms", title: "n8n, Make en Zapier-achtige platforms", kind: "explain", minutes: 16, summary: "Wat ze gemeen hebben, waar ze verschillen (hosting, prijsmodel, flexibiliteit) en hoe je kiest." },
+        { slug: "je-eerste-workflow-in-tien-minuten", title: "Je eerste workflow in tien minuten", kind: "quick-win", minutes: 6, summary: "Formulierinzending → bericht in je chat. Eén trigger, één actie, en je snapt het principe.", video: { provider: "placeholder", id: "c6-quickwin-first", durationSeconds: 360 } },
+      ],
+      quiz: [
+        { id: "c6m2q1", kind: "single", prompt: "Je wilt een platform zelf hosten vanwege gevoelige gegevens. Welke eigenschap zoek je?", options: [{ id: "a", text: "De laagste prijs" }, { id: "b", text: "Open source of self-hosted optie", correct: true }, { id: "c", text: "De meeste integraties" }], explanation: "Gegevenslocatie is een eis, geen voorkeur. Sommige platforms bieden self-hosting, andere niet. Dat bepaalt je keuze vóór prijs of gemak." },
+      ],
+    },
+    {
+      slug: "webhooks-en-apis",
+      title: "Webhooks en API's",
+      promise: "Je kunt aan een collega uitleggen hoe systemen met elkaar praten.",
+      lessons: [
+        { slug: "webhooks-de-deurbel", title: "Webhooks: de deurbel", kind: "explain", minutes: 12, summary: "Een systeem belt aan bij een ander zodra er iets gebeurt. Visueel uitgelegd, zonder code." },
+        { slug: "apis-het-loket", title: "API's: het loket", kind: "explain", minutes: 14, summary: "Een vraag stellen aan een systeem en een antwoord krijgen. Endpoint, verzoek, antwoord, sleutel — met een voorbeeld dat je zelf kunt proberen." },
+      ],
+      quiz: [
+        { id: "c6m3q1", kind: "single", prompt: "Wat is het verschil tussen een webhook en een API-aanroep?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Een webhook duwt informatie naar jou zodra iets gebeurt; bij een API vraag jij zelf om informatie", correct: true }, { id: "c", text: "Webhooks zijn veiliger" }], explanation: "Duwen versus halen. Dat onderscheid bepaalt hoe je een workflow begint: op een gebeurtenis (webhook) of op een schema (API-aanroep)." },
+      ],
+    },
+    {
+      slug: "ai-toevoegen",
+      title: "AI toevoegen",
+      promise: "Je weet waar AI in een workflow hoort — en waar niet.",
+      lessons: [
+        { slug: "classificeren-samenvatten-routeren-extraheren-concepten", title: "Classificeren, samenvatten, routeren, extraheren, concepten", kind: "explain", minutes: 16, summary: "Vijf plekken waar een model een workflow slimmer maakt, met per plek de controle die erbij hoort." },
+        { slug: "een-ai-stap-inbouwen", title: "Een AI-stap inbouwen", kind: "exercise", minutes: 35, summary: "Voeg classificatie toe aan je eerste workflow en test op twintig echte berichten." },
+      ],
+      quiz: [
+        { id: "c6m4q1", kind: "scenario", prompt: "Je laat AI het factuurbedrag uit e-mails halen en direct in je boekhouding zetten. Wat ontbreekt?", options: [{ id: "a", text: "Niets" }, { id: "b", text: "Een controlestap: geëxtraheerde bedragen moeten worden bevestigd voordat ze geboekt worden", correct: true }, { id: "c", text: "Een sneller model" }], explanation: "Extractie is nuttig, maar een model voorspelt. Bij geld en cijfers hoort altijd een bevestiging door een mens of een harde controle." },
+      ],
+    },
+    {
+      slug: "agents-versus-workflows",
+      title: "Agents versus workflows",
+      promise: "Je weet wanneer je géén agent moet gebruiken.",
+      lessons: [
+        { slug: "deterministisch-versus-agentisch", title: "Deterministisch versus agentisch", kind: "explain", minutes: 14, summary: "Een workflow doet elke keer hetzelfde. Een agent beslist zelf de stappen. Wat dat betekent voor voorspelbaarheid en kosten." },
+        { slug: "wanneer-wel-en-wanneer-niet-een-agent", title: "Wanneer wel, en wanneer niet, een agent", kind: "read", minutes: 12, summary: "Agents voor open, variabele taken met lage foutkosten. Workflows voor alles wat voorspelbaar moet zijn." },
+        { slug: "wat-er-misgaat-in-deze-automation", title: "Wat er misgaat in deze automation", kind: "teardown", minutes: 14, summary: "We ontleden een agent-opzet die er slim uitziet en in productie misgaat — en bouwen hem om naar een workflow.", video: { provider: "placeholder", id: "c6-teardown-agent", durationSeconds: 840 } },
+      ],
+      quiz: [
+        { id: "c6m5q1", kind: "scenario", prompt: "Je wilt elke binnenkomende lead naar de juiste collega sturen op basis van drie vaste criteria. Agent of workflow?", options: [{ id: "a", text: "Agent, dat is moderner" }, { id: "b", text: "Workflow: de regels zijn vast, dus je wilt voorspelbaar gedrag", correct: true }, { id: "c", text: "Beide" }], explanation: "Vaste regels vragen om een deterministische workflow. Een agent voegt hier alleen onvoorspelbaarheid en kosten toe." },
+        { id: "c6m5q2", kind: "reflection", prompt: "Welke taak in je bedrijf is zó variabel dat een agent wél zinvol zou zijn — en wat zijn de kosten als die een fout maakt?", explanation: "Als de foutkosten hoog zijn, is het antwoord 'nog niet', ongeacht hoe variabel de taak is." },
+      ],
+    },
+    {
+      slug: "betrouwbaarheid",
+      title: "Betrouwbaarheid",
+      promise: "Het blijft werken als jij op vakantie bent.",
+      lessons: [
+        { slug: "retries-logging-timeouts-en-ontdubbeling", title: "Retries, logging, timeouts en ontdubbeling", kind: "explain", minutes: 16, summary: "De vier dingen die je toevoegt voordat iets in productie gaat." },
+        { slug: "menselijke-goedkeuring-fallback-en-kosten", title: "Menselijke goedkeuring, fallback en kosten", kind: "explain", minutes: 14, summary: "Waar de goedkeuringsstap zit, wat er gebeurt als een dienst uitvalt, en hoe je kosten per verwerking begrenst." },
+        { slug: "monitoring-en-noodstop", title: "Monitoring en noodstop", kind: "exercise", minutes: 25, summary: "Hoe je merkt dat het misgaat vóór je klant het merkt, en hoe je het stopt met één knop." },
+      ],
+      quiz: [
+        { id: "c6m6q1", kind: "scenario", prompt: "Je workflow stuurt per lead een e-mail. Door een storing wordt de trigger drie keer afgevuurd. Wat had dit voorkomen?", options: [{ id: "a", text: "Een sneller platform" }, { id: "b", text: "Ontdubbeling op een uniek kenmerk van de lead", correct: true }, { id: "c", text: "Een agent" }], explanation: "Dubbele triggers zijn normaal. Een workflow die niet ontdubbelt, stuurt dubbele mails. Dit is de meest voorkomende productiefout." },
+        { id: "c6m6q2", kind: "single", prompt: "Waar hoort een menselijke goedkeuringsstap?", options: [{ id: "a", text: "Overal" }, { id: "b", text: "Vóór de actie die niet terug te draaien is of die een klant raakt", correct: true }, { id: "c", text: "Nergens, dat is het punt van automatiseren" }], explanation: "Niet elke stap, wel elke onomkeerbare. Verzenden, betalen, publiceren, verwijderen." },
+      ],
+    },
+    {
+      slug: "bouwen",
+      title: "Bouwen",
+      promise: "Je hebt aan het eind iets dat echt draait.",
+      lessons: [
+        { slug: "van-formulier-naar-automatische-leadflow", title: "Van formulier naar automatische leadflow", kind: "watch-me-build", minutes: 32, summary: "Schermopname: website-lead → kwalificatie → CRM → persoonlijk conceptbericht → interne melding → opvolgtaak. Compleet, met uitzonderingspad.", video: { provider: "placeholder", id: "c6-leadflow", durationSeconds: 1920 } },
+        { slug: "bouw-je-eigen-versie", title: "Bouw je eigen versie", kind: "build-with-me", minutes: 60, summary: "Bouw mee, met je eigen formulier en je eigen CRM. Pauzeer tussen stappen; de checklist loopt mee." },
+        { slug: "eindproject-my-first-ai-automation", title: "Eindproject: My First AI Automation", kind: "project", minutes: 45, summary: "Architectuurcanvas, werkende workflow, documentatie en een noodstop die iedereen kan bedienen." },
+      ],
+      quiz: [
+        { id: "c6m7q1", kind: "reflection", prompt: "Wie in je bedrijf kan jouw automatisering stopzetten als jij er niet bent, en weet die persoon dat?", explanation: "Als het antwoord 'niemand' is, is je automatisering nog niet klaar voor productie." },
+      ],
+    },
+  ],
+  resources: [
+    { title: "Architectuurcanvas workflow", kind: "canvas", description: "Trigger, input, logica, actie, output, uitzondering — invulbaar.", file: "architectuurcanvas-workflow.md" },
+    { title: "Betrouwbaarheidschecklist", kind: "checklist", description: "Retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten, noodstop.", file: "betrouwbaarheidschecklist.md" },
+    { title: "Beslisboom agent of workflow", kind: "checklist", description: "Vijf vragen die bepalen of een agent zinvol is.", file: "beslisboom-agent-workflow.md" },
+    { title: "Kostenrekenblad per verwerking", kind: "template", description: "Reken per verwerking, niet per maand.", file: "kosten-per-verwerking.md" },
+  ],
+  finalProject: {
+    title: "My First AI Automation",
+    description: "Eén werkende automatisering in productie, met architectuurcanvas, documentatie en noodstop.",
+    deliverables: ["Architectuurcanvas", "Werkende workflow met uitzonderingspad", "Betrouwbaarheidschecklist afgevinkt", "Documentatie voor een collega", "Noodstop"],
+  },
+  status: "published",
+  publishedAt: "2026-10-01",
+  updatedAt: "2026-10-01",
+  reviewedAt: "2026-10-01",
+  contentVersion: 1,
+};

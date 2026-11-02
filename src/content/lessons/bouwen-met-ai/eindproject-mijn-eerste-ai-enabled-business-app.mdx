@@ -1,0 +1,110 @@
+Je hebt in zeven modules geleerd hoe moderne software in elkaar zit en waar het misgaat. Nu bouw je er zelf één. Niet om een product te lanceren, maar om een echt probleem in je bedrijf op te lossen met iets dat je kunt uitleggen, controleren en verdedigen. Reken op een dagdeel voor de specificatie en een dagdeel voor het prototype. Het prototype hoeft niet mooi te zijn. Het moet kloppen.
+
+## Wat je maakt
+
+Vier onderdelen, in deze volgorde:
+
+1. **Specificatie.** Eén pagina met zes kopjes: doel, gebruikers, gegevens, rechten, AI-stap, risico's.
+2. **Datamodel met rechten.** De tabellen, de verwijzingen, en per tabel wie wat mag.
+3. **Werkend prototype.** De kerntaak werkt, met inloggen en rollen, met nepgegevens.
+4. **Beveiligingschecklist afgevinkt.** De checklist uit de vorige les, eerlijk ingevuld, met open punten benoemd.
+
+## Kies een startproject
+
+Drie opties, uitgewerkt in het werkboek bij deze cursus. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt.
+
+<ComparisonCards items={[
+  { title: "Interne kennisassistent", sub: "Medewerkers vragen, de app antwoordt met bron", strong: ["Laagste risico: meestal geen persoonsgegevens", "Snel zichtbaar resultaat voor het hele team", "AI-stap is helder: antwoord uit eigen documenten"], weak: ["Vraagt een opgeschoonde bron; dat is het echte werk", "Een fout antwoord met bron ziet er betrouwbaar uit"], verdict: "Begin hier als je kennisbank redelijk op orde is." },
+  { title: "Klantportaal light", sub: "Klanten zien de status van hun eigen zaak", strong: ["Vervangt veel 'hoe staat het ermee'-mails", "Dwingt je om rechten per rij echt te doordenken"], weak: ["Gegevens van veel mensen in één tabel: RLS verplicht", "Alles wat klanten zien, moet kloppen en up-to-date zijn"], verdict: "Kies dit als je de RLS-les goed hebt begrepen en een review kunt regelen." },
+  { title: "Offertegenerator", sub: "Van intake naar conceptofferte in jouw stijl", strong: ["Directe tijdwinst per offerte", "AI-stap met duidelijke menselijke controle: jij verstuurt"], weak: ["Bedragen moet software berekenen, niet het model", "Sjablonen en tarieven moeten eerst vastliggen"], verdict: "Kies dit als je offertes nu handmatig uit oude versies knipt." },
+]} />
+
+Welke je ook kiest: kerntaak eerst. Geen meldingen, geen export, geen dashboard tot het hart werkt en klopt.
+
+<BuildStep n={1} title="Schrijf de specificatie" minutes={60}>
+Gebruik het sjabloon uit de resources. Zes kopjes, elk met een alinea of een lijst. Maximaal één pagina.
+
+- **Doel:** welk probleem lost dit op, voor wie, en hoe merk je dat het werkt? Eén zin per vraag.
+- **Gebruikers:** welke rollen, hoeveel mensen per rol, en wat elke rol moet kunnen.
+- **Gegevens:** welke soorten dingen (tabellen) zitten erin, en hoe hangen ze samen. Nog geen kolommen; dat komt in stap 2.
+- **Rechten:** per rol en per soort gegeven: lezen, toevoegen, wijzigen, verwijderen. Schrijf het als zinnen: 'Een klant ziet alleen zijn eigen dossier.'
+- **AI-stap:** wat doet het model precies, met welke invoer, en wat gebeurt er met de uitkomst vóór een mens hem ziet? Welke beslissing blijft bij een mens?
+- **Risico's:** wat kan er misgaan met gegevens, met geld, met vertrouwen? En wat doe je om het te voorkomen of te beperken?
+
+Laat de specificatie lezen door een collega of een assistent met de vraag: 'Welke vraag zou een developer hierover nog stellen?' Verwerk de antwoorden.
+</BuildStep>
+
+<WatchPoint at="het kopje rechten">
+Als je bij rechten alleen 'iedereen mag alles' kunt opschrijven, is dat ofwel echt zo (een app met alleen jouw eigen gegevens), ofwel nog niet doordacht. In het tweede geval ben je niet klaar om te bouwen. Dit kopje bepaalt het datamodel en de RLS-regels. Het is het belangrijkste van de zes.
+</WatchPoint>
+
+<BuildStep n={2} title="Werk het datamodel met rechten uit" minutes={45}>
+Gebruik de prompt 'Ontwerp mijn datamodel' uit module 6 met je specificatie als invoer. Je krijgt tabellen met kolommen en verwijzingen. Controleer drie dingen:
+
+- Elke tabel met gegevens van een persoon heeft een kolom die naar die persoon verwijst.
+- Namen en adressen staan één keer, in een eigen tabel, met verwijzingen ernaar.
+- Elk veld met vaste opties (status, urgentie, type) is een keuzelijst, geen vrij tekstveld.
+
+Schrijf daarna per tabel de rechten uit, in zinnen, per actie: 'Lezen: eigen rijen, of alle rijen voor rol beheerder. Toevoegen: elke ingelogde gebruiker, alleen met zichzelf als eigenaar. Wijzigen: alleen eigen rijen. Verwijderen: niemand via de app.' Dit zijn straks letterlijk je RLS-regels.
+</BuildStep>
+
+<BuildStep n={3} title="Bouw het prototype in rondes" minutes={120}>
+Open je bouwtool. Plak de bouwopdracht in drie lagen uit module 2, ingevuld met je specificatie en je datamodel. Vraag om de kerntaak zonder inloggen.
+
+Werk daarna in rondes, zoals in de schermopname:
+
+1. Genereer. Klik door. Stel de drie inspectievragen: welke tabellen, zijn vaste opties afgedwongen in de database, welke sleutels en waar.
+2. Keur af wat niet klopt. Eén wijziging per ronde. Klik opnieuw door wat geraakt is.
+3. Voeg inloggen en rollen toe met de rechten uit stap 2 als letterlijke tekst, met de eis dat ze worden afgedwongen met Row Level Security. Laat de regels tonen.
+4. Voeg de AI-stap toe, met de eis dat de aanroep via de server loopt, de sleutel in een omgevingsvariabele staat, en het antwoord wordt gecontroleerd vóór het wordt getoond of opgeslagen. Bij een fout: een nette melding, niets verzinnen.
+5. Vraag om één pagina documentatie.
+
+Alles met nepgegevens. Verzonnen klanten, verzonnen bedragen, verzonnen collega's. Geen enkele echte naam tot de checklist is afgevinkt.
+</BuildStep>
+
+<WatchPoint at="de AI-stap">
+Als je AI-stap een bedrag, een datum of een beslissing over een persoon oplevert, stop even. Bedragen berekent software; het model mag de toelichting schrijven. Beslissingen over mensen neemt een mens. Als het model een status of categorie voorstelt, is dat een voorstel dat iemand bevestigt, geen automatische wijziging. Herschrijf de AI-stap in je specificatie als dat nodig is.
+</WatchPoint>
+
+<BuildStep n={4} title="Test op echte taken en vink de checklist af" minutes={60}>
+Maak per rol een testaccount. Doorloop drie echte taken uit je werkweek, met nepgegevens, als elke rol. Niet 'werkt de knop' maar 'kan ik hiermee doen wat ik dinsdag moet doen'.
+
+Dan de tegentests: via de URL andermans rij openen als de verkeerde rol; onzin invullen; dubbel klikken; de externe dienst onbereikbaar laten zijn (vraag de tool hoe je dat nabootst) en kijken wat de app toont.
+
+Vul daarna de beveiligingschecklist uit module 7 in. Eerlijk. Een open punt is geen mislukking; een afgevinkt punt dat niet klopt wel. Schrijf bij elk open punt op wat er moet gebeuren en wie dat doet.
+</BuildStep>
+
+## Kwaliteitscriteria
+
+<Checklist id="bouwen-met-ai-eindproject-mijn-eerste-ai-enabled-business-app-1" title="Je eindproject is klaar als" items={[
+  "De specificatie past op één pagina en een collega kan hem navertellen",
+  "Elke tabel met gegevens van personen heeft een verwijzing naar die persoon en RLS-regels per actie",
+  "Keuzevelden zijn ook in de database beperkt tot vaste opties",
+  "De kerntaak werkt voor elke rol, getest met een testaccount per rol en drie echte taken",
+  "Een URL van andermans gegevens geeft als verkeerde rol niets terug",
+  "De AI-stap loopt via de server, de sleutel staat in een omgevingsvariabele, en het antwoord wordt gecontroleerd vóór gebruik",
+  "Bedragen worden berekend door software; beslissingen over mensen blijven bij een mens",
+  "Bij een fout toont de app een nette melding en verzint hij niets",
+  "Er staat één pagina documentatie met tabellen, rollen, regels, koppelingen en sleutelnamen",
+  "De beveiligingschecklist is eerlijk ingevuld; open punten hebben een eigenaar en een datum",
+  "Er zit nog geen echte klant-, cliënt- of medewerkersgegeven in",
+]} />
+
+<Callout kind="note" title="Wat je hebt is een prototype, geen product">
+Een afgevinkte checklist betekent dat je er met nepgegevens veilig mee kunt werken en dat je weet wat er nog moet gebeuren. Vóór echte gegevens van anderen erin gaan, geldt de beslismatrix uit de eerste les: intern en weinig gevoelig, dan kun je door; klanten of gevoelige gegevens, dan eerst een review door iemand die het kan beoordelen. Je prototype is dan de beste briefing die die persoon ooit kreeg.
+</Callout>
+
+## Wat je bewaart
+
+Vier documenten, bij elkaar, met een datum: de specificatie, het datamodel met rechten, de documentatiepagina van de app en de ingevulde checklist. Samen zijn ze wat een developer nodig heeft om het over te nemen, wat een collega nodig heeft om het te begrijpen, en wat jij nodig hebt als je over een halfjaar iets wilt veranderen. Dit is het verschil tussen een tool en technische schuld.
+
+## Samengevat
+
+- Vier onderdelen: specificatie, datamodel met rechten, werkend prototype, afgevinkte checklist.
+- Rechten bepalen het datamodel, het datamodel bepaalt de RLS-regels. Begin daar.
+- Bouw in rondes met inspectie, test als elke rol op echte taken, en probeer te doen wat niet mag.
+- Nepgegevens tot de checklist eerlijk is afgevinkt. Daarna de beslismatrix, en bij klanten of gevoelige gegevens een review.
+
+## Volgende les
+
+Dit was de laatste les van deze cursus. Je hebt nu een werkwijze die bij elke bouwtool werkt, de taal om een gesprek met een developer te volgen, en een prototype dat je kunt uitleggen en verdedigen. De logische volgende stap is de cursus **AI voor klantcontact & KCC**: daar bouw je verder op wat je hier leerde over kennisbanken, AI-stappen met menselijke controle en de grens tussen zelfservice en een mens, toegepast op de plek waar AI het snelst tijd wint en het snelst vertrouwen verliest.

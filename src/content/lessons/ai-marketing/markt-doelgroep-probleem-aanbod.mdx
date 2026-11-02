@@ -1,0 +1,91 @@
+## Wat je leert
+
+- De vier vragen die vóór elke campagne beantwoord moeten zijn.
+- Hoe AI je helpt ze scherper te krijgen — als sparringpartner, niet als auteur.
+- Waarom een campagne zonder deze vier altijd klinkt als iedereen.
+
+## Waarom dit belangrijk is
+
+AI maakt marketing sneller. Het maakt marketing ook gemakkelijk generiek. De reden is niet het model; de reden is dat de meeste campagnes beginnen bij "maak een post" in plaats van bij "voor wie, met welk probleem, met welk aanbod". Het model vult die gaten in met het gemiddelde van alles wat het ooit zag. Deze les zorgt dat jij ze invult.
+
+## De kern
+
+Vier vragen. In deze volgorde, omdat elk antwoord het volgende bepaalt.
+
+**1. Markt.** In welke markt zit je, en wat gebeurt daar? Niet "de bouw" maar "kleine aannemers in de Randstad die moeite hebben personeel te vinden". Hoe specifieker, hoe bruikbaarder alles wat volgt.
+
+**2. Doelgroep.** Wie beslist er over de aankoop, en wat houdt die persoon 's nachts wakker? Een functie, een situatie, een frustratie. "De eigenaar van een bouwbedrijf met 5 tot 15 man die zelf nog de offertes schrijft."
+
+**3. Probleem.** Welk probleem los je op, in de woorden van de klant? Niet jouw oplossing, hun pijn. "Ik ben elke avond offertes aan het typen en verlies klussen omdat ik te laat ben."
+
+**4. Aanbod.** Wat bied je precies, en waarom is dat de beste oplossing voor dát probleem voor díe persoon? "Offertes in 20 minuten in plaats van twee uur, in je eigen huisstijl, zodat je dezelfde dag reageert."
+
+Als een van de vier vaag is, wordt de campagne vaag. Dat ligt niet aan AI.
+
+<ConceptDiagram title="Vier vragen, in deze volgorde" steps={[
+  { label: "Markt", sub: "Welke, en wat gebeurt daar" },
+  { label: "Doelgroep", sub: "Wie beslist, wat houdt ze wakker" },
+  { label: "Probleem", sub: "In de woorden van de klant", accent: true },
+  { label: "Aanbod", sub: "Waarom dit, voor hen" },
+]} caption="Elk antwoord bepaalt het volgende. Begin je bij het aanbod, dan klinkt alles als een folder." />
+
+<Callout kind="tip" title="Wat AI hier wél doet">
+AI bepaalt je markt niet en kiest je aanbod niet. Maar AI is een uitstekende sparringpartner: het stelt vragen die je zelf overslaat, biedt tien formuleringen aan waar je er één uit kiest, en speelt je klant om je probleemomschrijving te toetsen. Jij beslist. Het model helpt je beter beslissen.
+</Callout>
+
+## Zo werkt het
+
+Zo gebruik je een assistent per vraag:
+
+1. **Markt:** laat het model vijf vragen stellen over je markt die je nog niet hebt beantwoord. Beantwoord ze. Je zult merken dat je er minstens één niet weet.
+2. **Doelgroep:** beschrijf je typische klant in drie zinnen. Laat het model die klant spelen en vraag: "wat is je grootste frustratie in je werk op dit moment?" Vergelijk met wat je dacht.
+3. **Probleem:** plak tien echte klantuitingen (reviews, mails, gesprekken). Vraag om de letterlijke woorden waarmee klanten het probleem beschrijven. Gebruik díe woorden, niet je eigen.
+4. **Aanbod:** laat het model tien formuleringen van je aanbod maken. Kies er niet de mooiste uit, maar degene die de klantwoorden uit stap 3 gebruikt.
+
+## Voorbeeld
+
+Een fysiotherapiepraktijk wil een campagne voor "preventieve begeleiding voor kantoorwerkers". Eerste versie van de vier: markt "gezondheid", doelgroep "kantoorwerkers", probleem "rugklachten", aanbod "preventief programma". Elke post die het model daarop schreef, klonk als een folder.
+
+Tweede versie, na het sparren: markt "bedrijven met 20–100 kantoormedewerkers in de regio, waar verzuim door rug- en nekklachten een budgetpost is geworden". Doelgroep "de HR-verantwoordelijke die het verzuimcijfer moet verklaren aan de directie". Probleem, in klantwoorden: "ik zie elke maand dezelfde klachten terugkomen en heb geen idee wat ik eraan kan doen behalve een bureaustoel bestellen". Aanbod: "een programma op locatie dat verzuim door houdingsklachten meetbaar terugbrengt, met een rapport dat je aan de directie kunt laten zien".
+
+Zelfde praktijk, zelfde dienst. Nu is er een campagne te maken.
+
+<ExampleBusiness id="studio-noord">
+Studio Noord dacht dat hun markt "interieur" was en hun doelgroep "bedrijven". Na het sparren: markt "kleine kantoren in Rotterdam die na hybride werken met te veel lege vierkante meters zitten"; doelgroep "de eigenaar die de huur voelt en zich schaamt voor hoe het kantoor eruitziet bij klantbezoek"; probleem, letterlijk uit een mail: "we zitten hier met twaalf bureaus voor vijf mensen en het voelt als een verlaten kantoortuin". Daar kun je iets voor maken.
+</ExampleBusiness>
+
+<TryIt title="Vier vragen, één pagina" minutes={25}>
+Vul het strategiecanvas in voor één product of dienst. Gebruik de assistent per vraag zoals hierboven. Verplicht: minstens drie letterlijke klantuitingen bij het probleem.
+
+Je bent klaar als iemand die je bedrijf niet kent, uit de vier antwoorden kan zeggen wie je klant is en waarom die bij jou koopt. Bewaar het; alles in de rest van de cursus bouwt hierop.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Sparringpartner voor de vier vragen" goal="Laat een assistent je markt, doelgroep, probleem en aanbod uitdagen in plaats van invullen." variables={["bedrijf", "dienst", "eersteVersie"]}>
+Ik run \{bedrijf\} en wil een campagne voor \{dienst\}. Hieronder mijn eerste versie van markt, doelgroep, probleem en aanbod.
+
+Schrijf ze niet voor me. Stel per onderdeel drie scherpe vragen die ik nog niet heb beantwoord, en wijs per onderdeel aan waar het nog te algemeen is (bijvoorbeeld een branche in plaats van een situatie, of mijn oplossing in plaats van de pijn van de klant). Speel daarna mijn klant en vertel in diens woorden wat het echte probleem is.
+
+Eerste versie:
+\{eersteVersie\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Waarom klinkt AI-gegenereerde marketing vaak als iedereen?
+2. Wat is het verschil tussen "rugklachten" en een goed geformuleerd probleem?
+3. Wat is de rol van AI bij het bepalen van je aanbod?
+
+*Antwoorden: 1 — omdat markt, doelgroep, probleem en aanbod niet zijn ingevuld, en het model de gaten vult met het gemiddelde. 2 — "rugklachten" is een onderwerp; een probleem is de pijn in de woorden van de klant, inclusief wat die ermee niet kan. 3 — sparringpartner: vragen stellen, varianten bieden, de klant spelen. Jij kiest.*
+
+## Samengevat
+
+- Vier vragen in vaste volgorde: markt, doelgroep, probleem, aanbod.
+- Elke vage vraag maakt de campagne vaag — dat ligt niet aan het model.
+- AI is sparringpartner, geen auteur: vragen, varianten, rollenspel.
+- Gebruik de letterlijke woorden van klanten voor het probleem.
+
+## Volgende les
+
+Je hebt nu vier antwoorden. In **Positionering en kanaal** maak je daaruit de keuze waarom jij anders bent en waar je klant dat moet horen — zodat je straks niet op alle kanalen tegelijk hoeft te zijn.

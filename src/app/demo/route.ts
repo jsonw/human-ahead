@@ -1,0 +1,36 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createDemoToken, DEMO_COOKIE, demoEnabled, verifyDemoToken } from "@/lib/demo";
+import { resetDemoSession } from "@/lib/repo/demo";
+
+/**
+ * /demo — enters the populated demo as member "Sam de Vries".
+ * /demo?exit=1 — leaves the demo and clears its state.
+ * Only responds when NEXT_PUBLIC_DEMO_ENABLED=true; otherwise 404.
+ */
+export function GET(request: NextRequest) {
+  if (!demoEnabled) return new NextResponse("Not found", { status: 404 });
+
+  const url = request.nextUrl;
+  if (url.searchParams.get("exit") === "1") {
+    const existing = verifyDemoToken(request.cookies.get(DEMO_COOKIE)?.value);
+    if (existing) resetDemoSession(existing);
+    const res = NextResponse.redirect(new URL("/membership", url));
+    res.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0 });
+    return res;
+  }
+
+  // Reuse a valid existing session so a refresh doesn't reset progress.
+  const existing = verifyDemoToken(request.cookies.get(DEMO_COOKIE)?.value);
+  const target = new URL(existing ? "/app" : "/app?tour=1", url);
+  const res = NextResponse.redirect(target);
+  if (!existing) {
+    res.cookies.set(DEMO_COOKIE, createDemoToken(), {
+      path: "/",
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      maxAge: 60 * 60 * 6,
+    });
+  }
+  return res;
+}

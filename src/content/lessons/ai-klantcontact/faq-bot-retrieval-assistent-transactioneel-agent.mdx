@@ -1,0 +1,95 @@
+## Wat je leert
+
+- Vier types klantcontactsystemen, van een menu met vaste antwoorden tot een agent die zelf handelt.
+- Waarom de keuze niet over techniek gaat maar over hoeveel het systeem mag doen zonder mens.
+- Welk type bij welk bedrijf past, en waarom de meeste MKB-bedrijven bij type twee moeten stoppen.
+
+## Waarom dit belangrijk is
+
+"Wij willen een chatbot" is geen keuze. Het is een categorie waar vier heel verschillende dingen in zitten. Een leverancier die je een agent verkoopt terwijl je vragen prima met een FAQ-bot zijn afgedekt, verkoopt je risico zonder opbrengst. En wie een FAQ-bot inzet voor vragen die eigenlijk om een handeling vragen, krijgt klanten die vastlopen. Deze les geeft je de woorden om bij een demo de juiste vraag te stellen: wat mag dit ding doen, en wat gebeurt er als het dat verkeerd doet?
+
+## De kern
+
+Vier types. Elk volgende type kan meer en kan meer kapotmaken.
+
+<ConceptDiagram title="Oplopende kracht, oplopend risico" steps={[
+  { label: "FAQ-bot", sub: "Herkent, toont vast antwoord" },
+  { label: "Retrieval-assistent", sub: "Zoekt in kennisbank, formuleert", accent: true },
+  { label: "Transactionele assistent", sub: "Voert begrensde handelingen uit" },
+  { label: "Agent", sub: "Kiest zelf stappen en tools" },
+]} caption="Voor de meeste kleine bedrijven ligt de grens tussen twee en drie." />
+
+**1. FAQ-bot.** Herkent waar een vraag over gaat en toont het bijbehorende vaste antwoord. Soms via een menu ("Kies: bestelling, retour, contact"), soms via trefwoorden. Formuleert niets zelf. Kan geen vraag beantwoorden die niet in zijn lijst staat, en zegt dat dan ook. Saai, voorspelbaar, veilig. Een fout betekent een niet-herkende vraag, geen fout antwoord.
+
+**2. Retrieval-assistent.** Zoekt bij elke vraag de relevante regels in je kennisbank op en formuleert daar een antwoord mee, in gewone taal, bij voorkeur met de bron erbij. Dit is wat de meeste mensen bedoelen met "een slimme chatbot", en het is de techniek achter de conceptantwoorden uit module 1. Kan vragen begrijpen die anders zijn geformuleerd dan in je lijst. Kan ook verkeerd ophalen of twee regels onjuist combineren. Module 4 gaat hier dieper op in.
+
+**3. Transactionele assistent.** Doet iets. Kijkt een orderstatus na in je systeem, verzet een afspraak, zet een retour in gang. Daarvoor is hij gekoppeld aan je software en heeft hij rechten. Hier komt een nieuwe soort fout bij: niet een verkeerd antwoord, maar een verkeerde handeling. Een afspraak op de verkeerde dag. Een terugbetaling die niet mocht.
+
+**4. Agent.** Krijgt een doel en bepaalt zelf welke stappen en welke tools hij daarvoor gebruikt, meerdere achter elkaar. "Los deze klacht op" in plaats van "voer deze retour uit". Het krachtigste type en het minst voorspelbare. Uit cursus 1 weet je: een agent is pas interessant als hij zelfstandig keuzes móet maken. In klantcontact wil je dat zelden.
+
+<Definition term="Begrensde rechten">
+Een transactionele assistent mag alleen wat expliciet is toegestaan, binnen vooraf vastgelegde grenzen, met bevestiging van de klant vóór de handeling en een logregel erna. Een afspraak verzetten binnen twee weken: ja. Een terugbetaling boven vijftig euro: nee, naar een mens. De grenzen staan in je kennisbank, bij het veld grens.
+</Definition>
+
+## Zo werkt het
+
+Zo kies je. Twee vragen bepalen het type.
+
+<DecisionMatrix xLabel={["Voorspelbare vragen", "Vragen variëren sterk"]} yLabel={["Ook handelingen", "Alleen informatie"]} quadrants={{
+  topLeft: { title: "FAQ-bot", items: ["Vaste set vragen, vaste antwoorden", "Openingstijden, levertijd, retourbeleid", "Vaak gratis in je website- of helpdesktool"] },
+  topRight: { title: "Retrieval-assistent", items: ["Vragen in alle vormen, antwoord uit kennisbank", "Eerst als conceptantwoord voor medewerkers", "Pas daarna richting klant, met escalatie"] },
+  bottomLeft: { title: "Transactionele assistent", items: ["Begrensde handelingen: status, afspraak, retour", "Bevestiging vóór elke handeling", "Logging van alles wat is gedaan"] },
+  bottomRight: { title: "Agent", items: ["Zelfstandig meerdere stappen", "Alleen met strikte grenzen en menselijke controle achteraf", "Voor de meeste MKB-bedrijven niet nodig"] },
+}} />
+
+**Vraag één: zijn de vragen voorspelbaar of variëren ze sterk?** Als tachtig procent van je vragen in twintig regels past en klanten ze redelijk herkenbaar stellen, red je het met een FAQ-bot. Als klanten lange, persoonlijke verhalen schrijven waar de vraag in verstopt zit, heb je retrieval nodig.
+
+**Vraag twee: moet het systeem alleen informeren, of ook iets doen?** Zolang het antwoord een tekst is, blijf je bij één of twee. Zodra een klant iets wil laten wijzigen, kom je bij drie. En dan verandert het ontwerp fundamenteel: rechten, bevestiging, logging, en een mens die de log leest.
+
+De meeste kleine bedrijven komen uit op: een retrieval-assistent voor medewerkers (conceptantwoorden), een FAQ-bot of een begrensde retrieval-assistent voor klanten, en voor handelingen een gewone knop in het klantportaal. "Verzet je afspraak" als formulier is vaak veiliger en goedkoper dan dezelfde handeling via een chat.
+
+<MistakeCard mistake="Een agent kiezen omdat de demo indrukwekkend was en de leverancier zei dat je dan toekomstbestendig bent." fix="Kies het laagste type dat je vragen afdekt. Je kunt altijd omhoog als de meting zegt dat het veilig is. Terug naar een lager type nadat klanten een fout hebben gezien, is veel duurder." />
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+De vragen van Van Dijk vallen in twee groepen. "Wanneer komt de monteur" en "hoe werkt de subsidie" zijn informatievragen, maar klanten stellen ze op honderd manieren en vaak met hun hele situatie erbij. Dat is retrieval: eerst als concept voor de kantoormedewerker, later misschien direct naar klanten.
+
+"Kan de afspraak naar volgende week" is een handeling. Van Dijk heeft geen transactionele assistent gebouwd. Ze hebben een link naar een planningspagina in de bevestigingsmail gezet waar klanten zelf een ander tijdslot kiezen. Zelfde resultaat, geen rechten voor een systeem, geen bevestigingsdialoog nodig. De storingsmeldingen tot slot gaan rechtstreeks naar een mens; een klant zonder warm water wil geen gesprek met een assistent.
+</ExampleBusiness>
+
+<Callout kind="note" title="Wat een klant moet weten">
+Bij type twee tot vier praat de klant met een systeem. De AI-verordening kent een transparantieplicht: mensen die met een AI-systeem communiceren, moeten dat weten, tenzij het uit de context al overduidelijk is. Dit is geen juridisch advies; controleer de actuele uitleg voor jouw situatie. Maar de praktische regel is eenvoudig en geldt voor elk type: het eerste bericht zegt dat dit een assistent is, en de weg naar een mens is vanaf dat moment zichtbaar. Een FAQ-bot met een menu is doorgaans overduidelijk een systeem. Een retrieval-assistent die vloeiend Nederlands schrijft, is dat niet.
+</Callout>
+
+## Human Ahead template
+
+<Checklist id="ai-klantcontact-faq-bot-retrieval-assistent-transactioneel-agent-1" title="Vragen aan een leverancier bij een demo" items={[
+  "Welk type is dit: toont het vaste antwoorden, formuleert het uit mijn kennisbank, voert het handelingen uit, of kiest het zelf stappen?",
+  "Wat zegt het systeem bij een vraag die niet in mijn kennisbank staat? Laat het zien.",
+  "Toont het bij elk antwoord de bron uit mijn kennisbank?",
+  "Welke handelingen mag het uitvoeren, en waar leg ik de grenzen vast?",
+  "Vraagt het bevestiging vóór een handeling, en waar zie ik de log?",
+  "Hoe en wanneer draagt het over aan een mens, en gaat de gespreksgeschiedenis mee?",
+  "Hoe maakt het systeem aan de klant duidelijk dat het een AI-assistent is?",
+  "Waar staan mijn gegevens en die van mijn klanten, en worden ze gebruikt voor training?",
+]} />
+
+## Controleer jezelf
+
+1. Een klant vraagt in de chat om een terugbetaling. Welk type mag dat uitvoeren, en onder welke voorwaarden?
+2. Wat is het verschil in soort fout tussen een retrieval-assistent en een transactionele assistent?
+3. Wanneer is een FAQ-bot de betere keuze boven een retrieval-assistent?
+
+*Antwoorden: 1 — alleen een transactionele assistent met expliciet begrensde rechten, bevestiging van de klant vooraf en logging; boven een vastgelegde grens gaat het naar een mens. 2 — een retrieval-assistent geeft hoogstens een verkeerd antwoord dat een mens of de klant kan corrigeren; een transactionele assistent voert een verkeerde handeling uit die al is gebeurd. 3 — als de vragen voorspelbaar zijn en in een vaste set passen; een FAQ-bot formuleert niets zelf en kan dus niets verzinnen.*
+
+## Samengevat
+
+- Vier types: FAQ-bot, retrieval-assistent, transactionele assistent, agent. Elk kan meer en kan meer kapotmaken.
+- Twee vragen bepalen de keuze: variëren de vragen, en moet het systeem iets doen?
+- Kies het laagste type dat je vragen afdekt. Omhoog kan altijd; terug is duur.
+- Handelingen vragen om begrensde rechten, bevestiging en logging. Een formulier is vaak de veiligere versie.
+
+## Volgende les
+
+Je kunt nu de types onderscheiden. In **Deze chatbot klinkt goed, maar is onveilig — waarom?** ontleden we een gesprek met een assistent die vriendelijk, vlot en behulpzaam antwoordt en ondertussen vier dingen fout doet die het bedrijf geld en vertrouwen kosten. Je gaat zien dat de toon precies het probleem verbergt.

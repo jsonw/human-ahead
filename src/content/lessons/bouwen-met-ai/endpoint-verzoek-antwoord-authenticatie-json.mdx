@@ -1,0 +1,114 @@
+## Wat je leert
+
+- De vijf begrippen die in elke API-uitleg terugkomen, en wat ze in gewone taal betekenen.
+- Hoe een API-aanroep eruitziet, met een voorbeeld dat je in de volgende les zelf uitvoert.
+- Waar de sleutel hoort, en wat een webhook is (de API andersom).
+
+## Waarom dit belangrijk is
+
+Elke koppeling tussen systemen loopt via een API: je boekhoudpakket dat facturen uit je webshop haalt, een AI-model dat je app aanroept, een postcodecheck in een formulier. Als je tool zegt 'ik heb de API gekoppeld', wil je kunnen vragen: welke, met welke sleutel, en waar staat die. Vijf begrippen zijn genoeg om dat gesprek te voeren.
+
+## De kern
+
+<Definition term="API (Application Programming Interface)">
+Een afgesproken manier waarop twee systemen met elkaar praten. Het ene systeem stelt een vraag in een vast formaat; het andere geeft antwoord in een vast formaat. Een API is voor software wat een loket is voor mensen: je weet waar je moet zijn, wat je moet meenemen en wat je terugkrijgt.
+</Definition>
+
+<ConceptDiagram title="Eén API-aanroep" steps={[
+  { label: "Verzoek", sub: "Wat wil je weten of doen" },
+  { label: "Endpoint", sub: "Het adres van het loket" },
+  { label: "Authenticatie", sub: "Wie ben je, mag je dit", accent: true },
+  { label: "Verwerking", sub: "Het andere systeem doet zijn werk" },
+  { label: "Antwoord", sub: "Meestal JSON, met een statuscode" },
+]} caption="Authenticatie zit vóór de verwerking. Zonder geldig bewijs komt het verzoek niet verder dan het loket." />
+
+**Endpoint.** Het adres waar je je vraag heen stuurt. Het is een URL, zoals een webadres, maar in plaats van een pagina voor mensen krijg je gegevens voor systemen terug. Een API heeft meestal meerdere endpoints: één voor klanten, één voor facturen, één voor het weer van vandaag.
+
+**Verzoek.** Wat je naar het endpoint stuurt. Een verzoek heeft een werkwoord (de methode) en vaak parameters. De vier methodes die je overal ziet: GET haalt op, POST maakt aan, PUT of PATCH wijzigt, DELETE verwijdert. Een GET-verzoek kun je in je browser doen; de rest heeft een stukje software nodig.
+
+**Antwoord.** Wat je terugkrijgt. Altijd met een statuscode: een getal dat zegt hoe het ging. 200 betekent gelukt. 400 betekent dat je verzoek niet klopte. 401 of 403 betekent dat je niet mocht. 404: bestaat niet. 500: fout aan hun kant. Als een koppeling 'het niet doet', is de statuscode het eerste wat je vraagt.
+
+**Authenticatie.** Hoe het andere systeem weet wie jij bent. Meestal via een API-sleutel: een lange reeks tekens die je bij het aanmelden krijgt en bij elk verzoek meestuurt. Soms via een token dat tijdelijk geldig is, of via een inlogflow waarbij jij toestemming geeft (zoals 'inloggen met Google'). Wat alle vormen gemeen hebben: wie de sleutel heeft, is jij. Daarom hoort hij nooit in de frontend.
+
+**JSON.** Het formaat waarin de meeste API's antwoorden. Sleutel-waardeparen tussen accolades, leesbaar voor mensen en machines. Zo ziet een antwoord op 'wat is de temperatuur nu' eruit:
+
+```json
+{
+  "latitude": 52.09,
+  "longitude": 5.12,
+  "current": {
+    "time": "2026-10-05T14:00",
+    "temperature_2m": 14.2
+  }
+}
+```
+
+Je hoeft dit niet te kunnen schrijven. Je moet het kunnen lezen: er is een plek, een tijdstip en een temperatuur van 14,2. Dat is alles wat 'JSON lezen' betekent.
+
+<Callout kind="warning" title="De sleutel is het geld">
+Een API-sleutel van een betaalde dienst, zoals een AI-model, is een creditcardnummer zonder limiet. Wie hem heeft, gebruikt de dienst op jouw rekening. Een sleutel in code die naar de browser gaat, staat in een openbare bron. Dit is de meest voorkomende fout in gegenereerde apps, en de eerste vraag die je stelt bij elke koppeling.
+</Callout>
+
+## Zo werkt het
+
+Een API aansluiten in je app, in de volgorde die een developer ook hanteert.
+
+1. **Lees de documentatie van de API.** Elke serieuze API heeft een pagina met endpoints, parameters en voorbeeldantwoorden. Je zoekt drie dingen: welk endpoint heb ik nodig, welke authenticatie wordt gevraagd, en wat kost een verzoek (geld of een limiet per minuut).
+2. **Vraag een sleutel aan en bewaar hem als omgevingsvariabele.** Niet in een chatvenster plakken, niet in code, niet in een gedeeld document. In de instellingen van je hostingdienst, aan de serverkant.
+3. **Laat de aanroep vanuit de backend doen.** De frontend vraagt jouw server; jouw server roept met de sleutel de API aan en geeft het antwoord door. Zo blijft de sleutel waar hij hoort.
+4. **Lees het antwoord met de statuscode erbij.** Wat gebeurt er bij 400, 401, 500? Een app die bij een fout stil blijft hangen of iets verzint, is niet klaar.
+5. **Documenteer de koppeling.** Welke API, welk endpoint, welke sleutel (de naam, nooit de waarde), waar hij staat, en wie hem kan intrekken.
+
+### De API andersom: webhooks
+
+Bij een API vraag jij iets aan een ander systeem. Bij een webhook is het omgekeerd: het andere systeem roept jouw app aan zodra er iets gebeurt. Een betaling is gelukt, een formulier is ingevuld, een pakket is geleverd. Jouw app heeft dan een endpoint waar die berichten binnenkomen.
+
+Dat maakt een webhook een open deur, en daarom hoort er een controle bij: komt dit bericht echt van wie het zegt te komen? Serieuze diensten ondertekenen elk bericht met een geheim dat alleen jullie twee kennen; jouw app controleert die handtekening voordat hij iets doet. Vraag je tool daarnaar als hij een webhook aanmaakt. 'Verwerkt elk binnenkomend bericht' is geen antwoord.
+
+<MistakeCard mistake="De AI-tool zet de API-sleutel in de frontend, omdat de aanroep dan direct vanuit het scherm kan." fix="De aanroep via de backend laten lopen, met de sleutel in een omgevingsvariabele aan de serverkant. Vraag het letterlijk: welke sleutels gebruikt deze app, en zijn ze zichtbaar in de browser?" />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord wil in de projectentool per project automatisch de actuele prijzen van een vaste meubelleverancier tonen. De leverancier heeft een API. Sam leest de documentatie en vindt: een endpoint voor artikelen, authenticatie met een API-sleutel, een limiet van een vast aantal verzoeken per minuut.
+
+De eerste versie van de tool roept de API rechtstreeks vanuit het scherm aan, met de sleutel erin. Sam ziet dat bij de inspectievraag en keurt af. Tweede versie: de app vraagt de eigen server, de server haalt met de sleutel de prijzen op en geeft ze door. De sleutel staat in een omgevingsvariabele bij de hostingdienst. Bij een fout toont de app 'prijs tijdelijk niet beschikbaar' in plaats van een leeg veld of een verzonnen bedrag.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Lees deze API-documentatie voor me" goal="Een assistent de documentatie van een API laten samenvatten in de vijf begrippen, zodat je weet wat je aan je bouwtool of developer vraagt." variables={["doel", "documentatie"]}>
+Ik wil het volgende bereiken met een API: \{doel\}.
+
+Hieronder staat (een deel van) de documentatie. Vat samen in gewone taal, voor iemand zonder programmeerervaring:
+
+1. Welk endpoint heb ik nodig en welke methode (GET, POST, enzovoort)?
+2. Welke parameters zijn verplicht?
+3. Hoe werkt de authenticatie, en welke sleutel of token heb ik nodig?
+4. Hoe ziet een geslaagd antwoord eruit, en welke velden heb ik nodig voor mijn doel?
+5. Welke limieten of kosten gelden er, en welke foutcodes moet ik afvangen?
+
+Sluit af met één zin die ik aan mijn bouwtool kan geven, inclusief de eis dat de sleutel aan de serverkant blijft.
+
+Documentatie:
+\{documentatie\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Een koppeling geeft statuscode 401 terug. Wat is er waarschijnlijk aan de hand?
+2. Waarom hoort een API-aanroep met een sleutel via de backend te lopen?
+3. Wat is het verschil tussen een API en een webhook, en welke controle hoort bij een webhook?
+
+*Antwoorden: 1 — de authenticatie klopt niet: ontbrekende, verlopen of verkeerde sleutel. 2 — de frontend is openbaar; een sleutel daar is voor iedereen, en bij een betaalde dienst op jouw rekening. 3 — bij een API vraag jij; bij een webhook roept het andere systeem jou aan. Je controleert de handtekening van elk binnenkomend bericht voordat je iets doet.*
+
+## Samengevat
+
+- Vijf begrippen: endpoint (adres), verzoek (vraag plus methode), antwoord (met statuscode), authenticatie (sleutel of token), JSON (het formaat).
+- JSON lezen is genoeg; schrijven hoef je niet.
+- De sleutel hoort aan de serverkant, in een omgevingsvariabele. Wie de sleutel heeft, is jij.
+- Een webhook is de API andersom en vraagt om een handtekeningcontrole.
+
+## Volgende les
+
+Je kent de begrippen. In **Je eerste API-aanroep** doe je er zelf één: een openbare API zonder sleutel, vanuit je browser, en je leest het JSON-antwoord. Geen code nodig, wel een kwartier.

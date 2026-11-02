@@ -1,0 +1,135 @@
+## Wat je leert
+
+- Hoe een interne tool van beschrijving tot werkend prototype gaat, in één schermopname van een halfuur.
+- Wat we afkeuren en opnieuw laten doen, en waarom precies dat de belangrijkste minuten zijn.
+- De letterlijke opdrachten en inspectievragen, zodat je ze zelf kunt overnemen.
+
+## Wat je ziet
+
+We bouwen een materiaalaanvragen-tool voor Van Dijk Installatie. Monteurs vragen vanuit de bus materiaal aan voor een klus. Kantoor ziet alle aanvragen, keurt goed en bestelt. Nu gaat dat via appjes en een notitieblok; elke week raakt er iets kwijt.
+
+De tool die je ziet is Lovable, maar elke stap werkt hetzelfde in vergelijkbare producten. We laten de video op twee momenten bewust mislopen, omdat dat is wat er in de praktijk gebeurt.
+
+<ExampleBusiness id="van-dijk">
+Twee rollen: monteur en kantoor. Een monteur ziet alleen zijn eigen aanvragen en kan nieuwe aanmaken. Kantoor ziet alles, kan de status wijzigen en een notitie toevoegen. Gegevens: aanvragen (monteur, klusadres, artikel, aantal, urgentie, status, datum, notitie kantoor) en gebruikers met hun rol.
+</ExampleBusiness>
+
+<BuildStep n={1} title="De opdracht schrijven, buiten de tool" minutes={5}>
+We beginnen in een leeg tekstdocument, niet in de tool. Drie lagen plus rechten, tien regels. Dit is de opdracht die we letterlijk plakken:
+
+<PromptBlock title="Opdracht ronde 1" goal="De eerste beschrijving van de materiaalaanvragen-tool, alleen de kerntaak.">
+Bouw een interne webapp voor een installatiebedrijf met acht monteurs en één kantoormedewerker.
+
+Rollen: monteur en kantoor.
+
+Een monteur kan een materiaalaanvraag aanmaken met: klusadres, artikel, aantal, urgentie (vandaag, deze week, kan wachten) en een opmerking. Een monteur ziet alleen zijn eigen aanvragen.
+
+Kantoor ziet alle aanvragen in een lijst, gesorteerd op urgentie en datum, kan de status wijzigen (nieuw, besteld, geleverd, afgewezen) en een notitie toevoegen.
+
+Status en urgentie zijn keuzelijsten met vaste opties. Bouw nog geen inloggen; dat komt in een volgende ronde. Geen extra functies.
+</PromptBlock>
+</BuildStep>
+
+<WatchPoint at="02:10">
+We vragen expliciet om nog géén inloggen. Een tool zonder inloggen is makkelijker te inspecteren. Rollen en rechten voegen we toe als de kerntaak klopt.
+</WatchPoint>
+
+<BuildStep n={2} title="Genereren en de eerste inspectie" minutes={6}>
+De tool bouwt in een paar minuten een lijst, een formulier en een detailscherm. Het werkt: we maken een aanvraag aan, hij verschijnt in de lijst.
+
+Dan stoppen we met klikken en stellen drie vragen in het chatvenster:
+
+- 'Welke tabellen heb je aangemaakt en welke kolommen hebben ze?'
+- 'Zijn status en urgentie afgedwongen als vaste opties in de database, of alleen in het formulier?'
+- 'Gebruikt deze app externe diensten of sleutels? Waar staan die?'
+
+Antwoord één is concreet: één tabel 'aanvragen' met de gevraagde kolommen. Antwoord twee onthult het eerste probleem: urgentie is in het formulier een keuzelijst, maar in de database een vrij tekstveld. Antwoord drie: geen externe diensten, geen sleutels. Goed.
+</BuildStep>
+
+<WatchPoint at="08:40">
+Het formulier toont netjes drie opties. De database accepteert alles. Dat merk je nooit door te klikken; je merkt het alleen door te vragen. Dit is het verschil tussen testen en inspecteren.
+</WatchPoint>
+
+<BuildStep n={3} title="Eerste afkeuring: vaste opties afdwingen" minutes={3}>
+Eén wijziging, gericht:
+
+<PromptBlock title="Opdracht ronde 2" goal="Een keuzelijst die ook in de database alleen de vaste opties accepteert.">
+Urgentie en status moeten in de database zelf beperkt zijn tot de vaste opties, niet alleen in het formulier. Pas de tabel aan zodat andere waarden worden geweigerd. Verander verder niets.
+</PromptBlock>
+
+We klikken daarna opnieuw door het formulier en de lijst. Alles werkt nog. 'Verander verder niets' is geen beleefdheid; het beperkt de kans dat de tool ongevraagd iets anders aanpast.
+</BuildStep>
+
+<BuildStep n={4} title="Inloggen en rollen toevoegen" minutes={6}>
+Nu pas inloggen. De opdracht:
+
+<PromptBlock title="Opdracht ronde 3" goal="Inloggen per persoon en twee rollen, met rechten afgedwongen in de database.">
+Voeg inloggen toe met e-mail en wachtwoord. Elke gebruiker heeft een rol: monteur of kantoor.
+
+Een monteur mag alleen aanvragen zien, aanmaken en bewerken waarvan hij zelf de maker is. Kantoor mag alle aanvragen zien en de status en notitie wijzigen.
+
+Dwing deze regels af in de database met Row Level Security op de tabel aanvragen, niet alleen in de interface. Laat me daarna de regels zien die je hebt ingesteld.
+</PromptBlock>
+
+De tool voegt een inlogscherm toe, een rol per gebruiker, en toont de regels. We maken drie testaccounts: twee monteurs en één kantoor.
+</BuildStep>
+
+<WatchPoint at="17:20">
+We lezen de getoonde toegangsregels hardop. Je hoeft de syntaxis niet te begrijpen. Je controleert één ding: staat er voor de tabel 'aanvragen' een regel die zegt dat lezen alleen mag als de maker de ingelogde gebruiker is, of als de rol kantoor is? Dat is er. Volgende stap: bewijzen dat het werkt.
+</WatchPoint>
+
+<BuildStep n={5} title="Testen als elke rol, en de tweede afkeuring" minutes={6}>
+Ingelogd als monteur A maken we een aanvraag. Ingelogd als monteur B zien we die niet in de lijst. Goed. Dan kopiëren we de URL van de aanvraag van A en plakken die terwijl we ingelogd zijn als B.
+
+De pagina laadt. Met alle gegevens.
+
+Dit is de tweede afkeuring, en de belangrijkste van de video. De lijst filterde netjes, maar het detailscherm haalde de aanvraag rechtstreeks op zonder dat de database het weigerde. De regel voor lezen bleek alleen op de lijst te zijn toegepast via een filter in de app, niet in de database zelf.
+
+<PromptBlock title="Opdracht ronde 4" goal="De toegangsregel laten afdwingen door de database, voor elke manier waarop de app gegevens ophaalt.">
+Ingelogd als een monteur kan ik via de URL de aanvraag van een andere monteur openen. Dat mag niet. De beperking moet in de database zitten, zodat elke query automatisch alleen toegestane rijen teruggeeft, ook op het detailscherm. Controleer of Row Level Security daadwerkelijk is ingeschakeld op de tabel en toon me de regels.
+</PromptBlock>
+
+Na deze ronde geeft dezelfde URL als monteur B een lege pagina met 'niet gevonden'. Als kantoor laadt hij wel. Dat is het gedrag dat we willen.
+</BuildStep>
+
+<WatchPoint at="24:05">
+Let op het verschil tussen de eerste en tweede test. De lijst filteren is wat de app doet. De URL weigeren is wat de database doet. Alleen het tweede telt. Alles wat de app doet, kan een gebruiker omzeilen.
+</WatchPoint>
+
+<BuildStep n={6} title="Documentatie en de laatste controle" minutes={4}>
+Laatste opdracht: 'Schrijf één pagina documentatie: welke tabellen er zijn, welke rollen, welke toegangsregels gelden, en of er externe diensten of sleutels in gebruik zijn.' We lezen hem. Hij klopt met wat we hebben gezien.
+
+Dan de controle die je altijd doet: is er iets in de code dat naar de browser gaat en eruitziet als een sleutel of wachtwoord? De tool bevestigt dat alleen de publieke databasesleutel wordt gebruikt, die bedoeld is voor de browser en alleen werkt in combinatie met de toegangsregels. Dat is correct. De geheime beheersleutel staat nergens in de app.
+
+De tool werkt. Hij staat nog niet live, en er zit geen echte klus in. Twee weken naast het notitieblok, met nepgegevens de eerste dagen, en dan pas overstappen.
+</BuildStep>
+
+## Wat we afkeurden en waarom
+
+<MistakeCard mistake="Ronde 1: urgentie als keuzelijst in het formulier, maar als vrij tekstveld in de database." fix="Vaste opties afdwingen in de database. Het formulier is een gemak; de database is de regel." />
+
+<MistakeCard mistake="Ronde 3: de lijst filterde per monteur, maar het detailscherm gaf via de URL elke aanvraag vrij." fix="Toegang afdwingen met Row Level Security in de database, en dat bewijzen met een URL-test als de verkeerde rol." />
+
+Twee afkeuringen in een halfuur. Geen van beide was zichtbaar door te klikken. Allebei kwamen boven door te vragen en door te proberen wat niet mag.
+
+## Klaar als
+
+<Checklist id="bouwen-met-ai-van-prompt-naar-werkende-app-1" title="Je prototype is klaar voor nepgegevens als" items={[
+  "Elke keuzelijst is ook in de database beperkt tot vaste opties",
+  "Er is een testaccount per rol en je hebt als elke rol geprobeerd wat niet mag",
+  "Een URL van andermans gegevens geeft als verkeerde rol 'niet gevonden' terug",
+  "De tool heeft de toegangsregels getoond en je hebt gecontroleerd dat ze per tabel bestaan",
+  "Er staat één pagina documentatie die iemand anders in je bedrijf begrijpt",
+  "Er staan geen geheime sleutels in code die naar de browser gaat",
+]} />
+
+## Samengevat
+
+- Opdracht buiten de tool schrijven, in drie lagen plus rechten, kerntaak eerst.
+- Na elke generatie inspecteren: tabellen, vaste opties, sleutels, toegangsregels.
+- Rollen testen door te proberen wat niet mag, ook via de URL.
+- Twee afkeuringen per bouwdag is normaal. Ze zijn het werk, niet de uitzondering.
+
+## Volgende les
+
+Je hebt gezien dat 'de app' uit lagen bestaat: een scherm, een database, inloggen, en een plek waar hij draait. In module 3, **Frontend, backend, database, authenticatie, hosting**, geven we die lagen een naam en een taak, zodat je een gesprek met een developer kunt volgen en weet waar een controle thuishoort.

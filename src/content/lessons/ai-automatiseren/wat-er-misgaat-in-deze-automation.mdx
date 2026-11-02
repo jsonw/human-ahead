@@ -1,0 +1,85 @@
+## Wat je leert
+
+- Hoe een agent-opzet die in de demo overtuigt, in productie op vier plekken misgaat.
+- Welke van de vijf vragen uit de vorige les zijn overgeslagen, en waar dat zichtbaar wordt.
+- Hoe de ombouw naar een workflow eruitziet, en wat er van de agent overblijft.
+
+## Waarom dit belangrijk is
+
+Fouten in automatiseringen zijn zelden spectaculair. Ze zijn klein, logisch achteraf, en ze stapelen. Deze les ontleedt één opzet van begin tot eind, zodat je het patroon herkent voordat je het zelf bouwt. Het voorbeeld is fictief maar bestaat uit onderdelen die elk apart heel vaak voorkomen.
+
+## De opzet
+
+<ExampleBusiness id="van-dijk">
+Een leverancier bouwt voor Van Dijk een 'storingsagent'. Elke mail in de storingen-inbox gaat naar een agent met het doel: handel deze melding af. De agent heeft vijf tools: lees mail, zoek klant in het klantenbestand, bekijk beschikbaarheid monteurs, maak afspraak aan in de planning, verstuur mail naar klant. In de demo met drie nette testmails werkt het vlekkeloos: klant herkend, monteur gekozen, afspraak gepland, bevestiging verstuurd. De kantoormedewerker hoeft niets meer te doen. Het gaat live op een maandag.
+</ExampleBusiness>
+
+<WorkflowMap title="De opzet zoals gebouwd" nodes={[
+  { kind: "trigger", label: "Mail in storingen-inbox" },
+  { kind: "ai", label: "Agent: handel deze melding af" },
+  { kind: "action", label: "Tool: zoek klant" },
+  { kind: "action", label: "Tool: bekijk beschikbaarheid" },
+  { kind: "action", label: "Tool: maak afspraak" },
+  { kind: "action", label: "Tool: verstuur mail" },
+]} />
+
+Wat opvalt aan deze tekening: er is geen logica-blok, geen mens, geen uitzondering. Alles zit in één AI-stap die zelf kiest. En de laatste twee tools zijn onomkeerbaar.
+
+## Wat er misging, in volgorde
+
+**Dinsdag: de dubbele afspraak.** Een klant mailt over een lekkende cv-ketel, krijgt geen antwoord binnen een uur (de agent was nog bezig met de vorige) en mailt opnieuw met 'zie onder'. Twee mails, twee agent-runs, twee afspraken bij twee verschillende monteurs. De klant krijgt twee bevestigingen en belt verward. Geen ontdubbeling op klant plus klacht, en geen stap die vraagt 'is hier al een afspraak voor?'.
+
+<MistakeCard mistake="Elke binnenkomende mail als een nieuwe, losse zaak behandelen." fix="Vóór de AI-stap een logica-blok: is er voor dit e-mailadres een open melding van de afgelopen 48 uur? Ja: voeg toe aan de bestaande zaak, maak niets nieuws aan." />
+
+**Woensdag: de belofte.** Een klant vraagt in zijn mail 'wat gaat dit kosten?' De agent, met het doel om de melding af te handelen, beantwoordt de vraag in de bevestigingsmail met een bedrag dat hij in een oude mail in de inbox had gelezen. Het bedrag klopte voor een ander toestel. De klant houdt Van Dijk aan de prijs. Dit is vraag 2 uit de beslisboom: een fout bereikt de klant én geld, en er zat niemand voor de verzending.
+
+<MistakeCard mistake="De tool 'verstuur mail naar klant' in de lijst van een agent zetten." fix="De agent schrijft een concept dat in de concepten-map komt. De kantoormedewerker leest, past aan en verstuurt. Prijzen staan nooit in een concept; de instructie verbiedt het expliciet." />
+
+**Donderdag: de lus.** De planningssoftware is twintig minuten in onderhoud. De tool 'maak afspraak' geeft een foutmelding terug. De agent, die zijn doel nog niet heeft bereikt, probeert het opnieuw. En opnieuw. Veertig keer in twintig minuten, voor dezelfde melding, elk met een nieuwe aanroep van het model. De kosten van die ene run waren hoger dan die van de hele week ervoor. Geen plafond op stappen, geen timeout, geen onderscheid tussen 'even wachten' en 'stoppen en melden'.
+
+<MistakeCard mistake="Een agent zonder maximum aantal stappen en zonder regel voor wat hij doet als een tool een fout geeft." fix="Plafond van tien stappen per run. Bij een fout van een systeem: twee keer opnieuw met wachttijd, daarna stoppen en een mens waarschuwen. Dat hoort in de workflow om de agent heen, niet in de instructie van de agent." />
+
+**Vrijdag: de stilte.** De monteur die vrijdag ingepland stond voor een afspraak die de agent woensdag maakte, bleek die dag vrij te hebben. De beschikbaarheidstool gaf de roosterdata van de verkeerde week terug; een fout in hoe de datum werd meegestuurd. Niemand had het gezien, omdat niemand de afspraken las die de agent maakte. De klant wachtte een ochtend op een monteur die niet kwam.
+
+<MistakeCard mistake="Afspraken aanmaken zonder dat een mens ze ziet, 'omdat dat het punt van automatiseren is'." fix="Een afspraak is een belofte aan een klant: onomkeerbaar in de praktijk. De agent stelt voor (monteur, tijdstip, reden), de kantoormedewerker bevestigt met één klik. Dertig seconden per melding, en de fout van vrijdag was in die dertig seconden opgevallen." />
+
+## De ombouw
+
+Van Dijk zette de agent niet weg; ze zetten hem op de juiste plek. De vraag was niet 'agent of niet' maar: welke stappen hebben vaste regels, welke zijn variabel, en welke raken de klant.
+
+<BeforeAfter beforeLabel="Agent-opzet" afterLabel="Workflow met AI-stap en mens" before={<p>Eén agent met vijf tools, inclusief afspraak aanmaken en mail versturen. Geen ontdubbeling, geen plafond, geen mens. Vier incidenten in de eerste week, kosten onvoorspelbaar, kantoormedewerker besteedt haar tijd aan herstellen.</p>} after={<p>Logica vooraf: bestaande zaak of nieuw. AI-stap classificeert urgentie en type. Vaste regels kiezen de monteur op regio en specialisme. Een agent-stap met alleen leestools stelt een tijdstip voor en schrijft een concept. De kantoormedewerker bevestigt afspraak en mail met één klik. Plafond, retries en melding bij storing.</p>} metric="Van vier incidenten per week naar nul, bij dertig seconden handwerk per melding" />
+
+<WorkflowMap title="De ombouw" nodes={[
+  { kind: "trigger", label: "Mail in storingen-inbox" },
+  { kind: "logic", label: "Open zaak voor dit adres? → toevoegen" },
+  { kind: "ai", label: "Classificeer: type + urgentie" },
+  { kind: "logic", label: "Monteur op regio en specialisme (regels)" },
+  { kind: "ai", label: "Agent (lezen): tijdstipvoorstel + concept" },
+  { kind: "human", label: "Kantoor bevestigt afspraak en mail" },
+  { kind: "exception", label: "Planning onbereikbaar → 2x retry, dan melding" },
+]} />
+
+Wat er van de agent overbleef is het deel dat echt variabel is: op basis van beschikbaarheid, reisafstand en de inhoud van de melding een goed tijdstip voorstellen en een passend concept schrijven. Alleen lezen. Alles wat een regel kon zijn, werd een regel. Alles wat de klant raakt, kreeg een mens ervoor.
+
+<Callout kind="tip" title="Wat je hieruit overneemt">
+Teken bij elke opzet die je krijgt aangeboden de workflow-kaart. Als er geen logica-blok, geen mens en geen uitzondering in staat, is het geen opzet maar een demo. Vraag dan: wat gebeurt er bij een dubbele mail, bij een systeem dat niet antwoordt, en wie leest wat er naar de klant gaat.
+</Callout>
+
+## Controleer jezelf
+
+1. Welke van de vier incidenten had ontdubbeling voorkomen, en op welk kenmerk?
+2. Waarom hoort het plafond op stappen in de workflow om de agent heen, en niet in de instructie van de agent?
+3. Wat bleef er over van de agent na de ombouw, en waarom juist dat deel?
+
+*Antwoorden: 1 — de dubbele afspraak van dinsdag; op e-mailadres plus een open melding binnen 48 uur. 2 — een instructie is een verzoek aan het model en kan worden genegeerd of verkeerd gelezen; een plafond in de workflow is een harde grens die altijd geldt. 3 — het tijdstipvoorstel en het concept: de echt variabele stappen waar een fout hooguit een scheef voorstel is dat een mens leest voordat het wordt bevestigd.*
+
+## Samengevat
+
+- Een opzet zonder logica-blok, mens en uitzondering is een demo, geen productie.
+- De vier klassieke fouten: geen ontdubbeling, onomkeerbare tools bij de agent, geen plafond of timeout, niemand die het resultaat leest.
+- De ombouw haalt alles wat een regel kan zijn uit de agent, en zet een mens vóór elke actie die de klant raakt.
+- Wat overblijft is een agent-stap met leestools op de ene plek waar variatie waarde heeft.
+
+## Volgende les
+
+Alle vier de incidenten hadden te maken met betrouwbaarheid, niet met intelligentie. Module 6 begint daar: **Retries, logging, timeouts en ontdubbeling** zijn de vier dingen die je toevoegt voordat iets in productie gaat, ongeacht of er AI in zit.

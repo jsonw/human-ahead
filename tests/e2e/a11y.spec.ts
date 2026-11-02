@@ -1,0 +1,38 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const pages = ["/", "/membership", "/pricing", "/courses", "/courses/ai-voor-ondernemers", "/blog/wat-is-geo", "/contact", "/login", "/register"];
+
+for (const path of pages) {
+  test(`no serious/critical axe violations on ${path}`, async ({ page }) => {
+    await page.addInitScript(() => {
+      document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+    });
+    await page.goto(path);
+    // Let reveal/blur-in animations settle so contrast is measured on the final colours.
+    await page.waitForTimeout(2500);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
+  });
+}
+
+test("demo dashboard and lesson pass axe", async ({ page }) => {
+  await page.goto("/demo");
+  const skip = page.getByRole("button", { name: /Overslaan/ });
+  if (await skip.isVisible().catch(() => false)) await skip.click();
+  for (const path of ["/app", "/app/courses/ai-voor-ondernemers/ai-zonder-jargon", "/app/visibility"]) {
+    await page.goto(path);
+    // Let reveal/blur-in animations settle so contrast is measured on the final colours.
+    await page.waitForTimeout(2500);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+    const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    expect(serious.map((v) => `${path} ${v.id}`)).toEqual([]);
+  }
+});
+
+test("keyboard: skip link and focus order on the homepage", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: /Naar de inhoud/ })).toBeFocused();
+});

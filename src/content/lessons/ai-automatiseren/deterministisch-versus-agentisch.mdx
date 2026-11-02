@@ -1,0 +1,104 @@
+## Wat je leert
+
+- Het verschil tussen een workflow die elke keer hetzelfde doet en een agent die zelf de stappen kiest.
+- Wat dat verschil betekent voor voorspelbaarheid, testen en kosten.
+- Hoe een agent zijn werk doet (tools, rechten) en waarom dat het echte risico bepaalt.
+
+## Waarom dit belangrijk is
+
+'Agent' staat op elke productpagina. Wat je in module 4 bouwde, een workflow met een AI-stap, wordt door leveranciers soms ook zo genoemd. Als je het onderscheid niet scherp hebt, betaal je voor onvoorspelbaarheid die je niet nodig had, of je geeft een systeem rechten in je bedrijf zonder te weten wat het daarmee kan doen. Deze les maakt het verschil concreet genoeg om in een verkoopgesprek de juiste vraag te stellen.
+
+## De kern
+
+<Definition term="Deterministische workflow">
+Een vaste reeks stappen in een vaste volgorde. Dezelfde input leidt elke keer tot dezelfde stappen en dezelfde output. Een AI-stap erin verandert dat niet: het model vult één stap in, de workflow bepaalt wat er daarna gebeurt.
+</Definition>
+
+<Definition term="Agent">
+Een systeem dat een doel krijgt en zelf bepaalt welke stappen nodig zijn: welke informatie het opzoekt, welke tools het gebruikt, in welke volgorde, en wanneer het klaar is. Dezelfde input kan leiden tot andere stappen. Het model kiest.
+</Definition>
+
+Het verschil is dus niet of er AI in zit. Beide gebruiken een model. Het verschil is wie de volgorde bepaalt: jij bij het bouwen, of het model tijdens het draaien.
+
+<ComparisonCards items={[
+  {
+    title: "Workflow",
+    sub: "Jij bepaalt de stappen vooraf",
+    strong: ["Voorspelbaar: dezelfde input, dezelfde route", "Testbaar: twintig gevallen, twintig verwachte uitkomsten", "Kosten per run bekend en constant", "Een fout gaat elke keer op dezelfde manier fout, dus je vindt hem"],
+    weak: ["Elke nieuwe situatie is een nieuwe vertakking die jij bouwt", "Kan niet improviseren bij een onverwachte input", "Bij heel variabele taken wordt de boom onhoudbaar"],
+    verdict: "Voor alles met vaste regels, en dat zijn de meeste bedrijfsprocessen.",
+  },
+  {
+    title: "Agent",
+    sub: "Het model bepaalt de stappen tijdens het draaien",
+    strong: ["Kan omgaan met open, variabele taken", "Kan tussentijds bijsturen op wat hij vindt", "Minder vooraf uit te tekenen"],
+    weak: ["Onvoorspelbaar: dezelfde input, mogelijk een andere route", "Moeilijk te testen; een fout gaat elke keer anders fout", "Kosten per run variëren, soms sterk (lussen, herhaalde pogingen)", "Elke tool die hij mag gebruiken, is een actie die hij kan nemen"],
+    verdict: "Voor open taken met lage foutkosten waar een mens het resultaat leest.",
+  },
+]} />
+
+### Hoe een agent zijn werk doet
+
+Een agent zonder tools is een chatbot. Wat hem tot agent maakt, is dat hij dingen kan doen: zoeken, lezen, aanmaken, versturen. Die mogelijkheden worden hem aangeboden als tools: afgebakende acties met een naam en een omschrijving ('zoek klant op e-mailadres', 'maak taak aan', 'verstuur mail'). Het model leest de lijst, kiest een tool, krijgt het resultaat terug, en kiest opnieuw, tot het vindt dat het doel bereikt is.
+
+Steeds vaker worden die tools aangeboden via MCP, het Model Context Protocol: een open standaard waarbij een MCP-server tools van een systeem beschikbaar maakt (je agenda, je CRM, je kennisbank) en de assistent of agent ze gebruikt binnen de rechten die jij hebt gegeven. Het principe is hetzelfde als in de vorige module: de server biedt alleen aan wat hij aanbiedt, en de rechten van de sleutel bepalen wat er kan.
+
+Dat maakt de toollijst het belangrijkste ontwerpdocument van een agent. Een agent met alleen leestools kan hooguit een verkeerde samenvatting maken. Een agent met 'verstuur mail' kan een klant mailen. Een agent met 'verwijder record' kan je CRM opschonen op een manier die je niet bedoelde. Least privilege: lezen eerst, voorstellen daarna, schrijven alleen met bevestiging per actie, verwijderen niet.
+
+<ConceptDiagram title="Een agent-ronde" steps={[
+  { label: "Doel", sub: "Zorg dat deze lead is opgevolgd" },
+  { label: "Kies tool", sub: "Zoek klant in CRM", accent: true },
+  { label: "Resultaat", sub: "Bestaande klant, laatste contact maart" },
+  { label: "Kies opnieuw", sub: "Schrijf concept, maak taak, of stop" },
+]} caption="Elke ronde kiest het model; het aantal rondes staat niet vast. Dat is de kracht en de kostenpost." />
+
+<Callout kind="warning" title="Waarom kosten bij agents anders werken">
+Een workflow van zes stappen kost elke run ongeveer hetzelfde. Een agent kan in drie rondes klaar zijn of in dertig, bijvoorbeeld omdat hij een tool herhaaldelijk probeert die een foutmelding geeft. In module 6 bouw je daarom een maximum per run in: aantal stappen, aantal tokens, euro's. Zonder plafond is een agent een rekening met een onbekend bedrag.
+</Callout>
+
+## Zo werkt het
+
+Zo herken je wat je voor je hebt, in een demo of in je eigen bouw:
+
+1. **Staan de stappen vast vóór hij draait?** Ja: workflow, ook als er AI in zit. Nee: agent.
+2. **Kun je twintig testgevallen maken met een verwachte uitkomst per geval?** Ja: workflow, en doe dat ook. Nee of 'dat hangt ervan af': agent.
+3. **Welke tools heeft hij, en welke daarvan zijn onomkeerbaar?** Verstuur, betaal, publiceer, verwijder. Elk daarvan vraagt een mens ervoor, of hoort niet in de lijst.
+4. **Wat kost een slechte run?** Vraag naar het maximum, niet het gemiddelde.
+5. **Wat zie je achteraf?** Elke tool-aanroep en elke keuze gelogd, leesbaar voor een niet-technisch persoon. Zonder dat kun je niet leren van wat misging.
+
+<MistakeCard mistake="Een workflow met één AI-stap een 'agent' noemen, of omgekeerd: een agent inzetten voor een proces dat drie vaste regels heeft." fix="Benoem het naar wie de volgorde bepaalt. Vaste regels: bouw een workflow, eventueel met een AI-stap. Open taak met lage foutkosten: overweeg een agent-stap binnen een workflow, met alleen leesrechten om te beginnen." />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord heeft één agent-stap in gebruik, binnen een gewone workflow. Trigger: nieuwe afspraak met een nieuwe klant in de agenda. De agent krijgt het doel 'maak een voorbereiding van tien regels over dit bedrijf en hun huidige kantoorsituatie' en twee tools: zoeken op het web en lezen in het CRM. Hij kiest zelf hoeveel hij zoekt en wat hij leest. Het resultaat komt als notitie in de afspraak; Sam leest het vóór het gesprek. Geen schrijfrechten, geen verzending. De rest van de workflow (afspraak in CRM, melding naar het team) is deterministisch. Het variabele deel is precies het deel waar variatie waarde heeft, en waar een fout hooguit een scheve notitie is.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="ai-automatiseren-deterministisch-versus-agentisch-1" title="Workflow of agent? Vijf vragen bij elke demo" items={[
+  "Staan de stappen vast vóór het draait? Dan is het een workflow, hoe het ook heet",
+  "Kan ik twintig testgevallen met verwachte uitkomst maken? Dan bouw ik een workflow en test ik die",
+  "Welke tools heeft de agent, en welke daarvan zijn onomkeerbaar (verstuur, betaal, publiceer, verwijder)?",
+  "Wat kost de slechtste run, en zit er een plafond op stappen en tokens?",
+  "Wordt elke tool-aanroep en keuze gelogd, leesbaar voor een niet-technisch persoon?",
+]} />
+
+## Controleer jezelf
+
+1. Een workflow bevat een AI-stap die berichten classificeert. Is dat een agent?
+2. Waarom is een agent moeilijker te testen dan een workflow?
+3. Wat is het belangrijkste ontwerpdocument van een agent, en waarom?
+
+*Antwoorden: 1 — nee; de stappen staan vast, het model vult één stap in. 2 — dezelfde input kan tot andere stappen leiden, dus een testgeval heeft geen vaste verwachte route en een fout gaat elke keer anders fout. 3 — de toollijst: elke tool is een actie die hij kan nemen, en de rechten erachter bepalen de maximale schade.*
+
+## Samengevat
+
+- Workflow: jij bepaalt de stappen vooraf. Agent: het model kiest tijdens het draaien. Het verschil is niet of er AI in zit.
+- Workflows zijn voorspelbaar, testbaar en constant in kosten. Agents kunnen improviseren, en dat is precies wat ze onvoorspelbaar en variabel in kosten maakt.
+- Een agent is zo veilig als zijn toollijst en de rechten erachter. Lezen eerst, voorstellen daarna, verwijderen niet.
+- Een agent-stap hoort meestal binnen een workflow, niet in plaats ervan.
+
+## Volgende les
+
+Je kent nu het verschil. In **Wanneer wel, en wanneer niet, een agent** maken we er een beslisboom van: vijf vragen die bepalen of een agent in jouw proces zinvol is, met het antwoord 'nog niet' als volwaardige uitkomst.

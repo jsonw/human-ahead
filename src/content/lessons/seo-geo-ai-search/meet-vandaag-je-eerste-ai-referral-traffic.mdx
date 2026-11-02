@@ -1,0 +1,52 @@
+Misschien heb je in module 6 een segment, een verkenning en een dashboard gebouwd. Misschien ook niet; die module is de zwaarste van de cursus en veel mensen stellen hem uit. Dit is de versie van vijf minuten: één standaardrapport, één zoekvak, vijf bronnen. Aan het einde weet je of er nu al iets binnenkomt, en heb je het eerste getal voor je AI-referral-baseline in het eindproject.
+
+## Wat je maakt
+
+Eén regel met datum: het aantal sessies uit herkenbare AI-bronnen in de afgelopen negentig dagen, uitgesplitst per bron. Geen segment, geen verkenning. Dat kan altijd nog.
+
+<BuildStep n={1} title="Open het verkeersrapport en zet de bron als dimensie" minutes={2}>
+In Google Analytics 4: Rapporten, Acquisitie, Verkeersacquisitie. De tabel toont standaard kanaalgroepen; klik op de dimensienaam boven de eerste kolom en kies **Sessiebron**. Zet het datumbereik rechtsboven op de afgelopen 90 dagen. Een maand is te kort; AI-verkeer is bij de meeste MKB-sites nog klein en een korte periode toont vooral ruis.
+
+Andere tool? In Plausible, Matomo of Fathom heet het Bronnen of Referrers. Dezelfde stappen, andere menu's.
+</BuildStep>
+
+<BuildStep n={2} title="Zoek vijf keer" minutes={2}>
+Boven de tabel staat een zoekvak dat filtert op 'bevat'. Typ achter elkaar, en noteer per keer het aantal sessies:
+
+1. chatgpt (vangt chatgpt.com en chat.openai.com)
+2. perplexity
+3. copilot
+4. gemini
+5. claude
+
+Nul treffers is ook een meting. Zie je een bron die je niet kent met 'ai' of 'chat' in de naam, noteer hem apart; de lijst groeit. AI Visibility op dit platform herkent naast deze vijf ook Le Chat van Mistral, You.com, Meta AI en DuckDuckGo AI Chat als AI-bron. Heb je verkeer uit een van die, dan tel je het mee.
+</BuildStep>
+
+<BuildStep n={3} title="Noteer één regel" minutes={1}>
+Schrijf op, in je definitie-document of in je dashboard: datum van vandaag, periode (90 dagen), per bron het aantal, het totaal, en het woord 'minstens' ervoor. Dus: 'Minstens 41 sessies uit herkenbare AI-bronnen in de 90 dagen tot vandaag: ChatGPT 28, Perplexity 9, Copilot 4, Gemini 0, Claude 0.' Dat is je eerste regel. Over een maand komt de tweede.
+</BuildStep>
+
+<Callout kind="warning" title="Wat dit getal mist">
+Vier dingen, en ze zijn alle vier groot. Veel assistenten en apps sturen geen verwijzing mee; die bezoeken staan onder direct. Een klant die je naam leest en later je adres intypt, is nooit herleidbaar. Een vermelding zonder klik is in verkeersdata per definitie onzichtbaar. En klikken uit AI Overviews in Google komen binnen als gewoon Google-verkeer; je kunt ze er niet uit halen. Daarom staat er 'minstens' voor het getal, en daarom meet je in module 7 ook zichtbaarheid in de antwoorden zelf.
+</Callout>
+
+<ExampleBusiness id="mira">
+Mira had module 6 overgeslagen; één persoon, geen tijd voor verkenningen. In zes minuten: Verkeersacquisitie, Sessiebron, 90 dagen, vijf zoekopdrachten. Resultaat: chatgpt 11, perplexity 3, de rest 0. Veertien sessies op ruim achthonderd. Ze schreef: 'Minstens 14, derde kwartaal.' Twee weken later vulde ze het aan met de drie cliënten die in het kennismakingsgesprek een AI-assistent noemden, op een aparte regel. Veertien sessies zei weinig. Veertien sessies naast drie cliënten zei: tweede kanaal, en het rapport ziet het grootste deel niet.
+</ExampleBusiness>
+
+<Checklist id="seo-geo-ai-search-meet-vandaag-je-eerste-ai-referral-traffic-1" title="Klaar als" items={[
+  "Verkeersrapport open met Sessiebron als dimensie en 90 dagen als bereik",
+  "Vijf zoekopdrachten gedaan en per bron het aantal sessies genoteerd, ook als het nul is",
+  "Eén regel vastgelegd met datum, periode, per bron, totaal en het woord 'minstens'",
+]} />
+
+## Samengevat
+
+- Eén standaardrapport, Sessiebron als dimensie, 90 dagen, vijf zoekopdrachten. Zes minuten.
+- Nul is ook een meting. Schrijf 'minstens' voor elk getal.
+- Het getal mist alles zonder klik, zonder verwijzing of via AI Overviews. Daarom meet je zichtbaarheid apart.
+- Dit is de eerste regel van je AI-referral-baseline. De tweede komt over een maand.
+
+## Volgende les
+
+Alles ligt klaar: SEO-baseline, deze AI-referral-baseline, de visibility baseline, de benchmark, de audit en de actielijst. In het **Eindproject: AI Search Growth System** bind je ze in één document met een meetdashboard en een 90-dagenplan in drie blokken, en test je of iemand anders ermee aan het werk kan.

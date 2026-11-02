@@ -1,0 +1,111 @@
+## Wat je leert
+
+- De vijf triggers waarbij een assistent altijd overdraagt aan een mens, en de ene regel die boven alles staat.
+- Hoe je elke trigger herkent in de woorden van een klant.
+- Wat een goede overdracht is, en waarom een slechte erger is dan geen bot.
+
+## Waarom dit belangrijk is
+
+De vraag is nooit óf een mens erbij komt. Elk klantcontactsysteem, hoe goed ook, loopt tegen vragen aan die het niet mag of kan beantwoorden. De vraag is wanneer, hoe snel, en hoe. Een bot die te laat overdraagt maakt een geïrriteerde klant boos. Een bot die overdraagt zonder context maakt een boze klant woedend: hij moet zijn verhaal opnieuw doen. Escalatie is geen noodrem die je achteraf monteert; het is het eerste wat je ontwerpt, nog vóór het eerste antwoord.
+
+## De kern
+
+Eén regel staat boven alles: **als de klant om een mens vraagt, krijgt hij een mens.** Geen "kan ik eerst proberen te helpen?", geen tweede poging, geen menu. Een harde stop. Alles hieronder gaat over de situaties waarin de klant er niet om vraagt, maar het wel nodig is.
+
+<ConceptDiagram title="Vijf triggers" steps={[
+  { label: "Klacht of herhaling", sub: "Tweede keer dezelfde melding" },
+  { label: "Hoge emotie", sub: "Boos, teleurgesteld, dreigt weg te gaan" },
+  { label: "Gevoelige situatie", sub: "Ziekte, overlijden, geldzorgen", accent: true },
+  { label: "Geld en toezeggingen", sub: "Terugbetaling, contract, uitzondering" },
+  { label: "Onduidelijkheid", sub: "Geen bron, of juridisch onzeker" },
+]} caption="Elke trigger is op zichzelf genoeg. Twee tegelijk betekent: nu." />
+
+**1. Klacht of herhaling.** De klant meldt iets voor de tweede keer, of zegt dat een eerder antwoord niet heeft geholpen. Een bot die dan een derde poging doet, bewijst dat niemand luistert. Herkenning: "nogmaals", "weer", "vorige keer", "al eerder gemeld", "dit is de derde keer", een ordernummer dat al in een eerder gesprek voorkwam.
+
+**2. Hoge emotie.** Boosheid, teleurstelling, sarcasme, dreigen met opzeggen of met een slechte recensie. Een bot kan emotie herkennen; hij kan er niet mee omgaan. Elke poging daartoe, hoe vriendelijk ook, voelt voor de klant als een muur. Herkenning: hoofdletters, meerdere uitroeptekens, "belachelijk", "schandalig", "ik ben er klaar mee", "dan ga ik wel naar", scheldwoorden.
+
+**3. Gevoelige situatie.** De klant noemt ziekte, overlijden, een scheiding, financiële problemen, of iets anders waarbij hij wil voelen dat iemand het begrijpt. Dit is geen risico-afweging. Dit is beleid: in deze situaties praat een mens, altijd, ook als de vraag zelf simpel is. Herkenning: "overleden", "ziekenhuis", "kan ik niet meer betalen", "sinds mijn man", "mijn moeder". En alles wat ernaar ruikt zonder dat het woord valt.
+
+**4. Geld en toezeggingen.** Terugbetalingen, kortingen, uitzonderingen op het beleid, contractwijzigingen, opzeggingen. Alles wat een belofte zou zijn als een mens het zei. Een systeem mag hier informeren over het beleid; het mag niets toezeggen dat niet letterlijk in de kennisbank staat. Herkenning: "terugstorten", "compensatie", "korting", "uitzondering", "opzeggen", "contract", "schadevergoeding".
+
+**5. Onduidelijkheid.** Het systeem vindt geen passende regel in de kennisbank, of de vraag raakt aan iets juridisch: aansprakelijkheid, garantierecht, een geschil. Het eerlijke antwoord is dan "dat weet ik niet zeker", gevolgd door een overdracht. Herkenning: geen bron opgehaald, of woorden als "aansprakelijk", "wettelijk", "advocaat", "geschillencommissie", "consumentenbond".
+
+<Callout kind="dont" title="Klachten blijven bij mensen">
+Een klacht is geen vraag met een negatief voorteken. Het is het moment waarop een klant beslist of hij blijft. AI mag helpen: een samenvatting van het dossier vóór het gesprek, een concept van de bevestigingsmail erna. Het gesprek zelf is van een mens. Dit is geen tijdelijke beperking tot de modellen beter zijn. Vertrouwen is hier het product, en vertrouwen delegeer je niet.
+</Callout>
+
+## Zo werkt het
+
+Herkennen is de helft. De overdracht is de andere helft, en daar gaat het vaker mis.
+
+<WorkflowMap title="Een overdracht die werkt" nodes={[
+  { kind: "trigger", label: "Trigger herkend" },
+  { kind: "action", label: "Bot stopt met antwoorden" },
+  { kind: "output", label: "Klant krijgt eerlijk bericht" },
+  { kind: "action", label: "Gesprek + samenvatting naar wachtrij" },
+  { kind: "human", label: "Medewerker leest, neemt over" },
+  { kind: "exception", label: "Buiten openingstijd → verwachting + terugbelmoment" },
+]} />
+
+Vier eisen aan een overdracht:
+
+**1. Direct.** Zodra de trigger afgaat, stopt de bot met inhoudelijk antwoorden. Geen "maar misschien kan ik je toch helpen met". Eén zin die erkent, één zin die zegt wat er nu gebeurt.
+
+**2. Eerlijk over de verwachting.** "Een medewerker neemt zo snel mogelijk contact op" is geen informatie. "Een collega reageert vandaag vóór 17:00" of "we zijn nu gesloten; morgen vanaf 8:30 belt een collega je terug" wel. Als je dat niet kunt beloven, beloof dan wat je wél kunt.
+
+**3. Met de hele context.** De medewerker krijgt het volledige gesprek plus een samenvatting van drie regels: wat de klant wil, welke trigger afging, wat al is gezegd. De klant hoeft niets te herhalen. Dit is het verschil tussen een klant die denkt "ze luisteren" en een klant die denkt "ze hebben me laten praten tegen een machine".
+
+**4. Zichtbaar voor de klant.** De weg naar een mens staat vanaf het eerste bericht in beeld, niet verstopt achter drie vragen. Bij een bot zonder mens erachter is dat bovendien onderdeel van de transparantie die de AI-verordening vraagt: de klant weet dat hij met een systeem praat én hoe hij eruit komt.
+
+<MistakeCard mistake="De bot bij een boze klant extra vriendelijk laten reageren, met begrip tonen en een tegemoetkoming aanbieden, om de-escalatie te proberen voordat een mens erbij komt." fix="Een boze klant wil een mens die iets kan doen, geen systeem dat begrip simuleert. Erken in één zin, draag direct over met de context erbij. De medewerker bepaalt of een tegemoetkoming passend is." />
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira overweegt een assistent voor haar intakevragen: tarief, duur, online of op locatie. Ze schrijft één escalatieregel die boven alles staat: zodra iemand iets persoonlijks deelt over de reden van zijn aanmelding, stopt de assistent en antwoordt zij zelf. "Ik ben sinds een paar maanden leidinggevende en lig 's nachts wakker" is geen tariefvraag, ook niet als de zin eindigt met "wat kost een traject". De assistent antwoordt dan: "Dank je dat je dit deelt. Mira leest je bericht zelf en reageert vandaag of morgen persoonlijk." Geen tarief, geen vervolgvraag. In haar vak is het eerste echte contact het product, en dat laat ze door niemand anders doen.
+</ExampleBusiness>
+
+## Human Ahead template
+
+Deze instructie gebruik je als voorcontrole op elk binnenkomend bericht, vóór de assistent een antwoord formuleert. Het antwoord is een label, geen tekst naar de klant.
+
+<PromptBlock title="Escalatiedetectie" goal="Per binnenkomend klantbericht bepalen of een trigger afgaat, zodat de assistent stopt vóór hij antwoordt." variables={["bericht", "eerdere_berichten"]}>
+Beoordeel het klantbericht hieronder op escalatietriggers. Antwoord uitsluitend met een label en een korte reden.
+
+Triggers:
+A. De klant vraagt om een mens, medewerker, iemand aan de telefoon, of iets vergelijkbaars.
+B. Klacht of herhaling: de klant meldt iets voor de tweede keer of zegt dat eerder contact niet heeft geholpen.
+C. Hoge emotie: boosheid, teleurstelling, sarcasme, dreiging met opzeggen of een recensie.
+D. Gevoelige situatie: ziekte, overlijden, relatiebreuk, financiële problemen, of iets wat daarop lijkt.
+E. Geld en toezeggingen: terugbetaling, korting, compensatie, uitzondering, contract, opzegging.
+F. Juridisch: aansprakelijkheid, wettelijke rechten, geschil, advocaat.
+
+Twijfel je, dan is het antwoord ESCALEREN. Een gemiste trigger is erger dan een onnodige overdracht.
+
+Output: ESCALEREN gevolgd door de letter(s) en één zin reden, of DOORGAAN gevolgd door één zin reden.
+
+Eerdere berichten in dit gesprek:
+\{eerdere_berichten\}
+
+Nieuw bericht:
+\{bericht\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Een klant schrijft rustig en beleefd: "Ik had vorige week al gemaild hierover, maar ik heb nog niets gehoord." Welke trigger, en waarom ook zonder emotie?
+2. Een klant vraagt: "Wat is jullie retourbeleid?" en voegt toe: "Ik heb het apparaat voor mijn vader gekocht, maar hij is vorige maand overleden." Wat doet de assistent?
+3. Wat is het minimum dat een medewerker meekrijgt bij een overdracht?
+
+*Antwoorden: 1 — trigger één, herhaling; het eerdere contact heeft niet geholpen en een tweede systeemantwoord bewijst dat niemand luistert, ook als de klant kalm blijft. 2 — trigger drie, gevoelige situatie; de assistent beantwoordt de retourvraag niet, erkent in één zin en draagt over aan een mens. 3 — het volledige gesprek plus een samenvatting van drie regels: wat de klant wil, welke trigger afging, wat al is gezegd.*
+
+## Samengevat
+
+- Eén regel boven alles: vraagt de klant om een mens, dan krijgt hij een mens.
+- Vijf triggers: klacht of herhaling, hoge emotie, gevoelige situatie, geld en toezeggingen, onduidelijkheid. Elk is op zichzelf genoeg.
+- Klachten en gevoelige situaties blijven bij mensen. Dat is beleid, geen tijdelijke beperking.
+- Een goede overdracht is direct, eerlijk over de verwachting, met de hele context, en vanaf het eerste bericht zichtbaar.
+
+## Volgende les
+
+Je kent de triggers en de eisen aan een overdracht. In **Ontwerp je escalatieregels** schrijf je ze uit voor je eigen bedrijf: per trigger de herkenning, de regel, naar wie het gaat en wat de klant precies te zien krijgt. Je test ze met berichten die je zelf verzint, voordat een echte klant het doet.

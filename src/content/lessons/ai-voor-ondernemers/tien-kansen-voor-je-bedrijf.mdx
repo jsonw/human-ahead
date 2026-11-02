@@ -1,0 +1,90 @@
+Een kansenkaart begint niet met AI. Hij begint met je eigen werkweek. In deze oefening loop je die week door, dag voor dag, en schrijf je tien plekken op waar een terugkerende taak sneller of beter kan. In taakvorm, niet in afdelingen. "De wekelijkse nieuwsbrief in twintig minuten in plaats van twee uur" kun je inschatten, plannen en meten. "AI voor marketing" niet.
+
+## Wat je maakt
+
+Een lijst van tien concrete kansen, elk geschreven als één zin in een vaste vorm, elk getoetst aan drie filters. Deze lijst is de grondstof voor de volgende les (rangschikken) en voor je eindproject. Je hebt nodig: je agenda van de afgelopen twee weken, de lijst met drie taken uit de les over je standaardtool, en 35 minuten.
+
+<BuildStep n={1} title="Loop je week door, per dag" minutes={10}>
+Open je agenda van de afgelopen twee weken. Ga dag voor dag en schrijf per dag op wat je hebt gedaan dat meer dan een kwartier kostte en dat je vaker doet. Niet alleen de afspraken: ook wat ertussen gebeurde. Mails beantwoorden, een offerte maken, een verslag uitwerken, een leverancier vergelijken, iets opzoeken, een planning aanpassen.
+
+Schrijf alles op, ook wat je niet geschikt vindt voor AI. Filteren komt later. Je zoekt nu de taken waar je tijd écht heen gaat, en dat zijn zelden de taken die je als eerste noemt als iemand ernaar vraagt.
+
+Vraag het ook aan één collega, als je die hebt. De grootste tijdvreters zitten vaak bij degene die er het minst over klaagt.
+</BuildStep>
+
+<BuildStep n={2} title="Herschrijf elke taak in de vaste vorm" minutes={8}>
+Neem de taken die vaker dan maandelijks voorkomen en schrijf ze in deze vorm:
+
+*"[Taak] in [tijd met AI] in plaats van [tijd nu], [hoe vaak]."*
+
+Bijvoorbeeld: "Het gespreksverslag na een klantafspraak in tien minuten in plaats van een half uur, drie keer per week." Of: "Inkomende mail sorteren op urgentie in vijf minuten in plaats van twintig, elke ochtend."
+
+De tijd met AI is een schatting; je weet het nog niet. Schrijf toch een getal op. De oefening werkt alleen als elke kans een taak, een tijdwinst en een frequentie heeft. Zonder die drie kun je in de volgende les niets scoren.
+
+Lukt het niet om een idee in deze vorm te krijgen? Dan is het waarschijnlijk een afdeling of een wens ("beter zichtbaar worden"), geen taak. Splits het op of streep het door.
+</BuildStep>
+
+<BuildStep n={3} title="Toets aan drie filters" minutes={7}>
+Loop elke kans na op drie vragen uit de eerdere modules:
+
+- **Patroon of feit?** Gaat het om vorm, toon, structuur, indelen, samenvatten (patroon)? Of om iets opzoeken, berekenen of beslissen (feit)? Patroon blijft staan. Feit gaat eruit, of wordt herschreven tot de patroonkant ervan ("niet: de btw berekenen; wel: de toelichting bij de btw-afwijking schrijven").
+- **Is er materiaal?** Een sjabloon, eerdere voorbeelden, een bron, een format. Nee? Dan noteer je dat als eerste stap bij de kans, niet als reden om hem te schrappen.
+- **Kan ik het in een minuut controleren?** Door te lezen of met een steekproef. Nee? Dan eruit.
+
+Toets daarna tegen je niet-lijst uit module 4: beslissingen over mensen, exacte cijfers, situaties waar vertrouwen het product is. Wat daar op staat, komt niet op de kansenkaart. Het komt wél op het eindproject, in het vak dat ervoor is.
+</BuildStep>
+
+<WatchPoint at="het toetsen">
+Als er na de filters minder dan zeven kansen over zijn, heb je bij stap 1 te snel gewerkt. Ga terug naar de agenda en kijk naar de taken ná een afspraak (vastleggen, opvolgen, doorgeven) en vóór een afspraak (voorbereiden, opzoeken, concepten). Daar zitten bijna altijd kansen die je niet als werk telt omdat ze geen eigen agendablok hebben.
+</WatchPoint>
+
+<BuildStep n={4} title="Vul aan tot tien" minutes={5}>
+Zit je onder de tien? Loop de functies uit module 4 langs: marketing, sales, service, operations, administratie, research, content, kenniswerk. Zoek per functie één terugkerende taak die je nog niet hebt genoemd. Gebruik de drie taken uit de les over je standaardtool; die horen er zeker bij.
+
+Zit je ruim boven de tien? Houd ze allemaal, maar markeer de tien waar je het meeste van verwacht. De rest bewaar je voor de herbeoordeling over een half jaar.
+
+Je mag ook je assistent als sparringpartner gebruiken, met de prompt hieronder. Hij kent je werkweek niet, dus hij kan alleen suggesties doen op basis van wat jij beschrijft. Jij beslist wat erop komt.
+</BuildStep>
+
+<PromptBlock title="Kansen aanvullen vanuit een weekbeschrijving" goal="Laat een assistent op basis van jouw beschrijving van een werkweek extra terugkerende taken aanwijzen die je zelf over het hoofd ziet, in de vaste taakvorm." variables={["weekbeschrijving", "bestaande_kansen"]}>
+Hieronder beschrijf ik een gewone werkweek in mijn bedrijf, en de kansen die ik al heb opgeschreven. Zoek in de beschrijving naar terugkerende taken die ik nog niet heb genoemd en die geschikt zijn voor een AI-assistent: taken die over vorm, toon, structuur, indelen of samenvatten gaan, waar materiaal voor is, en waarvan ik het resultaat kan controleren door te lezen.
+
+Schrijf elke suggestie in precies deze vorm: '[Taak] in [geschatte tijd met AI] in plaats van [tijd nu], [hoe vaak].' Noem geen taken die gaan over beslissingen over mensen, exacte berekeningen of gevoelige klantrelaties. Geef maximaal vijf suggesties en zet er per suggestie bij welk materiaal ik nodig heb.
+
+Mijn werkweek:
+\{weekbeschrijving\}
+
+Kansen die ik al heb:
+\{bestaande_kansen\}
+</PromptBlock>
+
+<BuildStep n={5} title="Lees de lijst als een buitenstaander" minutes={5}>
+Lees je tien kansen alsof een collega ze aan je voorlegt. Bij elke kans: kun je zien wat de taak is, hoeveel het scheelt en hoe vaak? Zou je kunnen uitleggen hoe je controleert of het goed ging? Staat er nergens een afdeling, een wens of een tool in plaats van een taak?
+
+Herschrijf wat niet door die toets komt. Nummer de kansen van 1 tot 10. De volgorde doet er nog niet toe; dat is de volgende les.
+</BuildStep>
+
+<Checklist id="ai-voor-ondernemers-tien-kansen-voor-je-bedrijf-1" title="Klaar als" items={[
+  "Tien kansen, elk in de vorm: taak, tijd met AI, tijd nu, frequentie",
+  "Elke kans is een patroontaak, of de patroonkant van een feittaak",
+  "Per kans genoteerd welk materiaal er is of nog ontbreekt",
+  "Elke kans is in een minuut te controleren door te lezen of met een steekproef",
+  "Geen kans raakt de niet-lijst: personen, exacte cijfers, vertrouwen",
+  "Geen afdelingen, wensen of toolnamen op de lijst",
+  "De drie taken uit de les over je standaardtool staan erbij",
+]} />
+
+## Wat je bewaart
+
+De lijst van tien, genummerd, met per kans het materiaal dat er is of ontbreekt. De langere lijst uit stap 1 bewaar je apart: dat is je voorraad voor de herbeoordeling. En de taken die naar de niet-lijst gingen bewaar je ook; één ervan wordt in het eindproject je bewuste "gebruik hier geen AI voor".
+
+## Samengevat
+
+- Een kans is een taak met een tijdwinst en een frequentie. Alles wat die vorm niet haalt, is nog geen kans.
+- Zoek in je agenda, niet in je hoofd. De grootste kansen zitten in het werk zonder agendablok.
+- Drie filters: patroon, materiaal, controle in een minuut. De niet-lijst gaat vóór alles.
+- Je assistent kan aanvullen op basis van jouw beschrijving; jij beslist wat op de kaart komt.
+
+## Volgende les
+
+Tien kansen, nog zonder volgorde. In **Rangschikken en kiezen** scoor je ze op impact en inspanning, zet je ze in de matrix en kies je er twee om deze maand te doen en één om bewust te laten liggen. Dat is het moment waarop een lijst een plan wordt.

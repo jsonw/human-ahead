@@ -1,0 +1,87 @@
+## Wat je leert
+
+- Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal.
+- Wat er realistisch mee te bouwen is voor een klein bedrijf — en wat niet.
+- De drie vragen die je stelt vóór je iets met echte gegevens gebruikt.
+
+## Waarom dit belangrijk is
+
+Tot kort geleden was software laten maken een project: offerte, developer, maanden, en een factuur die een klein bedrijf meestal afschrikte. Nu kun je een werkende app beschrijven in gewone taal en hem binnen een uur zien draaien. Dat opent deuren — en het opent ook een valkuil die veel ondernemers pas zien als het te laat is. Deze les laat je allebei zien.
+
+## De kern
+
+Er zijn twee soorten tools, en ze doen verschillende dingen.
+
+**Prompt-to-app-tools** (zoals Lovable en vergelijkbare producten) nemen een beschrijving — "een intern dashboard waarin medewerkers hun uren invoeren en ik per project het totaal zie" — en genereren een complete webapp: schermen, database, inlogsysteem. Je ziet het resultaat, zegt wat anders moet, en de tool past het aan.
+
+**AI-codeerassistenten** (zoals Cursor en vergelijkbare editors) werken in bestaande code. Ze schrijven, verklaren en wijzigen code op aanwijzing. Je moet code durven zien; je hoeft hem niet zelf te kunnen schrijven.
+
+Voor een ondernemer zonder technische achtergrond is de eerste soort de ingang. Wat je ermee kunt bouwen, in oplopende moeilijkheid:
+
+- **Een prototype** om een idee te laten zien aan een klant of investeerder. Realistisch in een middag.
+- **Een interne tool**: urenregistratie, een checklist-app, een eenvoudig dashboard op eigen data. Realistisch in een paar dagen, met controle.
+- **Een klantportaal** waarin klanten hun eigen gegevens zien. Mogelijk, maar hier begint het risico — want nu zijn er gegevens van anderen in het spel.
+
+<Callout kind="warning" title="De valkuil">
+Snel gebouwd is niet hetzelfde als goed gebouwd. Een app die er in een uur staat, heeft vaak geen doordachte beveiliging, geen goede toegangsregels en geen onderhoudsplan. Dat merk je niet tijdens de demo. Dat merk je als een klant de gegevens van een andere klant ziet, of als de app na drie maanden niemand meer begrijpt.
+</Callout>
+
+## Zo werkt het
+
+Drie vragen die je stelt vóór je een gegenereerde app met echte gegevens gebruikt:
+
+1. **Wie kan welke gegevens zien?** Als er gegevens van meerdere mensen in zitten (klanten, medewerkers), moet de app afdwingen dat iemand alleen zijn eigen gegevens ziet. Dat heet autorisatie, en in moderne databases Row Level Security. Vraag de tool ernaar. Als het antwoord vaag is, zet er geen echte gegevens in.
+2. **Waar staan de sleutels?** Een app praat met diensten via sleutels (API keys). Staan die in de code die naar de browser gaat, dan zijn ze van iedereen. Dit is de meest voorkomende fout in gegenereerde apps.
+3. **Wie begrijpt dit over drie maanden?** Als niemand in je bedrijf kan uitleggen wat de app doet en waar de gegevens staan, is het geen tool maar een risico. Laat de tool documentatie genereren en lees die.
+
+Je hoeft de antwoorden niet zelf te kunnen controleren. Je moet de vragen kunnen stellen — aan de tool, aan een developer, of in module 7 van deze cursus.
+
+## Voorbeeld
+
+Een schoonmaakbedrijf met twaalf medewerkers bouwt in Lovable een app waarin medewerkers per klant hun uren invoeren en de eigenaar een weekoverzicht ziet. Het werkt in een middag. Iedereen is enthousiast.
+
+Twee weken later meldt een medewerker dat ze in de app óók de uren van collega's kan zien — en de klanttarieven. De app had geen toegangsregels: elke ingelogde gebruiker zag alles.
+
+De oplossing kostte een developer twee uur: toegangsregels op de database. De les: de app was niet slecht; de vraag "wie kan wat zien" was niet gesteld vóór er echte gegevens in gingen.
+
+<DecisionMatrix xLabel={["Intern / weinig gebruikers", "Klanten / veel gebruikers"]} yLabel={["Weinig gevoelige data", "Gevoelige data of geld"]} quadrants={{
+  topLeft: { title: "Zelf bouwen", items: ["Prototype", "Intern dashboard", "Checklist-app"] },
+  topRight: { title: "Bouwen, met zorg", items: ["Afsprakenpagina", "Simpel statusportaal"] },
+  bottomLeft: { title: "Alleen met review", items: ["Urenregistratie met tarieven", "CRM met klantdossiers"] },
+  bottomRight: { title: "Niet zelf", items: ["Betalingen", "Medische of financiële data"] },
+}} />
+
+<TryIt title="Beschrijf één interne tool" minutes={15}>
+Schrijf in gewone taal een interne tool op die je bedrijf zou helpen. Beschrijf: wat doet hij, wie gebruikt hem, welke gegevens zitten erin, en wie mag wat zien.
+
+Die laatste vraag is de belangrijkste. Als je hem niet kunt beantwoorden, ben je nog niet klaar om te bouwen. Bewaar de beschrijving; in module 2 bouw je hem.
+</TryIt>
+
+## Human Ahead template
+
+<Checklist id="app-voor-echte-data" title="Vóór je echte gegevens in een gegenereerde app zet" items={[
+  "Ik weet wie welke gegevens mag zien, en de app dwingt dat af aan de serverkant (niet alleen in het scherm)",
+  "Er staan geen sleutels of wachtwoorden in code die naar de browser gaat",
+  "Er is documentatie die iemand anders in mijn bedrijf begrijpt",
+  "Ik weet waar de gegevens staan en hoe ik ze eruit krijg als ik stop met de tool",
+  "Ik heb het getest met nepgegevens vóórdat er echte gegevens in gingen",
+]} />
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen een prompt-to-app-tool en een AI-codeerassistent?
+2. Waarom is een klantportaal risicovoller dan een intern prototype?
+3. Welke vraag had het probleem van het schoonmaakbedrijf voorkomen?
+
+*Antwoorden: 1 — de eerste genereert een complete app uit een beschrijving; de tweede helpt in bestaande code. 2 — er zitten gegevens van verschillende mensen in, dus toegangsregels zijn verplicht. 3 — "wie kan welke gegevens zien, en dwingt de app dat af?"*
+
+## Samengevat
+
+- Prompt-to-app-tools maken prototypes en interne tools bereikbaar zonder developer.
+- Snel gebouwd is niet goed gebouwd: beveiliging, toegang en onderhoud zijn vaak niet doordacht.
+- Drie vragen vóór echte gegevens: wie ziet wat, waar staan de sleutels, wie begrijpt dit later.
+- Je hoeft het niet zelf te kunnen controleren; je moet de vragen kunnen stellen.
+
+## Volgende les
+
+Je weet nu wat kan en waar het risico zit. In **Grenzen, technische schuld en beveiliging** kijken we naar de rekening die later komt — en hoe je die klein houdt door vanaf dag één drie dingen goed te doen.

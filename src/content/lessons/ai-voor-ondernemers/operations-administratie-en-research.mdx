@@ -1,0 +1,98 @@
+## Wat je leert
+
+- De drie werkwoorden waar AI in operations en administratie het meest oplevert: classificeren, samenvatten, structureren.
+- Waarom rekenen en afletteren daar niet bij horen, ook al lijkt het dezelfde soort werk.
+- Hoe je een administratieve taak zó inricht dat je in een minuut kunt controleren of het klopt.
+
+## Waarom dit belangrijk is
+
+Administratie is de plek waar de meeste kleine bedrijven de meeste uren verliezen aan werk dat niemand leuk vindt. Dat maakt het aantrekkelijk om er AI op te zetten, en precies daar gaat het vaak mis: iemand laat een model bedragen optellen of bankregels koppelen, het ziet er goed uit, en drie weken later klopt de boekhouding niet. Het verschil tussen de taken die wél en níet geschikt zijn, is in deze les in één zin te vatten. Daarna zie je het zelf.
+
+## De kern
+
+De zin: **een model is sterk in taken waar je het resultaat kunt beoordelen door te lezen, en zwak in taken waar je het alleen kunt beoordelen door na te rekenen.**
+
+Drie werkwoorden vallen aan de goede kant.
+
+<ComparisonCards items={[
+  { title: "Classificeren", sub: "In welk bakje hoort dit?", strong: ["Inkomende mail naar onderwerp en urgentie", "Bonnetjes naar kostensoort", "Aanvragen naar afdeling of type"], weak: ["Twijfelgevallen krijgen toch een stellig label", "Nieuwe categorieën herkent het niet vanzelf"], verdict: "Sterk, mits je steekproeven doet en een bakje 'weet ik niet' toestaat." },
+  { title: "Samenvatten", sub: "Wat staat hier in het kort?", strong: ["Lange mailwisselingen", "Vergaderingen en gesprekken", "Rapporten en offertes van leveranciers"], weak: ["Nuances en voorbehouden verdwijnen", "Wat het model niet belangrijk vindt, valt weg"], verdict: "Sterk voor overzicht; lees het origineel als je erop gaat beslissen." },
+  { title: "Structureren", sub: "Van rommel naar vast format", strong: ["Losse notities naar actielijst", "Ingesproken tekst naar werkbon", "Ongestructureerde tekst naar tabel"], weak: ["Ontbrekende velden worden soms ingevuld in plaats van leeg gelaten", "Cijfers worden overgenomen, niet gecontroleerd"], verdict: "Sterk, met de regel: ontbreekt het, dan leeg laten." },
+]} />
+
+Alle drie zijn taalpatroontaken: het model kijkt naar tekst en produceert tekst in een andere vorm. En alle drie kun je controleren door te lezen. Je ziet in een paar seconden of een mail verkeerd is gelabeld, of een samenvatting iets mist, of een tabel klopt met de bron.
+
+Aan de andere kant staan **rekenen** en **afletteren**. Btw berekenen, een offerte optellen, marges doorrekenen, bankafschriften koppelen aan facturen. Dit lijkt op structureren, maar het is anders: het resultaat is alleen juist als elk cijfer exact klopt, en dat kun je niet zien door te lezen. Een model voorspelt een bedrag dat eruitziet als de juiste som. Meestal klopt het. Soms niet. En "meestal" is in een boekhouding niet goed genoeg.
+
+<Callout kind="dont">
+Rekenen, optellen, afletteren, btw bepalen, saldo's controleren: dit doet software die rekent, geen model dat voorspelt. Wat AI daarna wél mag doen: de toelichting schrijven bij het resultaat, de afwijkingen samenvatten, de mail aan de boekhouder opstellen. Dat is weer een taalpatroon.
+</Callout>
+
+**Research** valt in het midden. Bronnen samenvatten, een onderwerp verkennen, de juiste vragen formuleren, een lijst met partijen of regelingen opstellen om verder te onderzoeken: allemaal goed, en met een search-first product ook met verwijzingen. Maar het resultaat van onderzoek is een feit waar je op gaat bouwen, dus hier geldt de regel uit module 1 onverkort: open de bron, lees de bron. AI versnelt het vinden en het eerste begrip. Het vervangt het lezen niet.
+
+## Zo werkt het
+
+Drie vragen die bepalen of een administratieve taak geschikt is:
+
+1. **Is het een patroon?** Classificeren, samenvatten, structureren: ja. Rekenen, koppelen, saldo bepalen: nee, dat is software.
+2. **Is er brondocument?** De mail, de notities, het rapport. Het model werkt op wat jij meegeeft. Zonder bron verzint het de inhoud; met bron hoeft het alleen te verwerken.
+3. **Kan ik het in een minuut controleren?** Door te lezen, met een steekproef. Als je de controle alleen kunt doen door alles na te rekenen, is de taak niet geschikt.
+
+Twee inrichtingsregels die veel ellende voorkomen:
+
+- **Sta "weet ik niet" toe.** Bij classificeren geef je altijd een bakje "onduidelijk". Zonder dat bakje krijgt elk twijfelgeval een stellig, soms verkeerd label.
+- **Leeg is beter dan verzonnen.** Bij structureren zeg je expliciet: ontbrekende velden leeg laten en markeren. Anders vult het model het gat met iets plausibels.
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+De kantoormedewerker van Van Dijk Installatie heeft drie taken waar ze AI op heeft gezet, en één waar ze het weer vanaf heeft gehaald.
+
+**Inbox classificeren.** Elke ochtend tachtig mails: storingen, offerteaanvragen, leveranciers, planning, overig. De assistent labelt ze op onderwerp en urgentie, met een bakje "onduidelijk". Zij loopt de urgente en onduidelijke als eerste door. Controle: ze kijkt elke week tien willekeurige labels na. Scheelt haar een half uur per dag.
+
+**Werkbonnen structureren.** De ingesproken berichten van de monteurs worden omgezet in het vaste werkbon-format, met typenummers en aantallen gemarkeerd als "controleer". Zij of de monteur loopt die na. Ontbrekende velden blijven leeg.
+
+**Leveranciersofferte samenvatten.** Drie offertes voor een nieuwe bus, elk twaalf pagina's. De assistent maakt een vergelijkende tabel: prijs, levertijd, garantie, wat is inbegrepen. Ze gebruikt de tabel om te kiezen welke twee ze helemaal leest. Niet om te beslissen.
+
+**Weer vanaf gehaald: inkoopfacturen koppelen aan bankafschriften.** Het ging negen van de tien keer goed. De tiende keer koppelde het een factuur aan een betaling met een bijna gelijk bedrag van een andere leverancier. Dat zag ze pas bij de kwartaalafsluiting. Dit doet nu het boekhoudpakket, dat exact vergelijkt.
+</ExampleBusiness>
+
+<MistakeCard mistake="Een stapel bonnetjes door AI laten 'verwerken': kostensoort, bedrag en btw in één keer. De kostensoorten kloppen grotendeels; de btw-bedragen zijn soms afgerond, soms verwisseld." fix="Splits de taak. AI classificeert de kostensoort (patroon, te controleren met een blik). Het boekhoudpakket of de scanfunctie van je boekhouder leest bedragen en btw exact. Twee tools, elk voor wat ze goed kunnen." />
+
+<TryIt title="Sorteer je administratie" minutes={10}>
+Schrijf de administratieve taken van een gewone week op. Zet achter elke taak een werkwoord: classificeren, samenvatten, structureren, rekenen, koppelen, opzoeken. De eerste drie zijn kandidaten. De middelste twee gaan naar software. Opzoeken gaat naar een search-first product, met de bron erbij.
+
+Kies één kandidaat en bedenk hoe je hem in een minuut controleert. Kun je dat niet, dan is het nog geen kandidaat.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Ongestructureerd naar tabel" goal="De basisvorm voor structureren: vast format, lege velden in plaats van verzonnen velden, en een controlelijst achteraf." variables={["kolommen", "bron"]}>
+Zet de informatie uit de bron hieronder om in een tabel met precies deze kolommen: \{kolommen\}.
+
+Regels: neem alleen over wat letterlijk in de bron staat. Staat iets niet in de bron, laat het veld dan leeg en zet er [ONTBREEKT]. Rond geen cijfers af en reken niets uit; neem bedragen en aantallen letterlijk over en markeer ze met [CONTROLEER]. Als iets op meerdere manieren te lezen is, kies dan niet, maar zet beide lezingen in het veld met [ONDUIDELIJK].
+
+Sluit af met een lijst van alle velden die je hebt gemarkeerd, zodat ik die in één keer kan nalopen.
+
+Bron:
+\{bron\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen "structureren" en "rekenen" als beide over cijfers gaan?
+2. Waarom hoort er bij classificeren altijd een bakje "onduidelijk"?
+3. Een samenvatting van drie leveranciersoffertes: waarvoor gebruik je die wel, en waarvoor niet?
+
+*Antwoorden: 1 — bij structureren neemt het model cijfers over uit een bron en kun je het controleren door te vergelijken; bij rekenen produceert het een nieuw getal dat alleen klopt als het exact is, en dat zie je niet door te lezen. 2 — zonder dat bakje krijgt elk twijfelgeval een stellig label; met het bakje weet je waar je zelf moet kijken. 3 — wel om te kiezen welke offertes je helemaal leest; niet om te beslissen, want nuances en voorbehouden vallen weg in een samenvatting.*
+
+## Samengevat
+
+- Classificeren, samenvatten, structureren: taalpatronen die je controleert door te lezen. Daar zit de winst.
+- Rekenen, optellen, afletteren: software die rekent. AI schrijft daarna hooguit de toelichting.
+- Research: AI versnelt vinden en eerste begrip; de bron lees je zelf.
+- Twee inrichtingsregels: sta "weet ik niet" toe, en leeg is beter dan verzonnen.
+
+## Volgende les
+
+Van de administratie naar het werk waar je iets nieuws maakt. In **Content, software en kenniswerk** zie je hoe ver een niet-technische ondernemer komt met AI: van een eerste concept tot een werkend prototype van een intern hulpmiddel, en waar de grens ligt tussen "verrassend ver" en "hier heb je hulp nodig".

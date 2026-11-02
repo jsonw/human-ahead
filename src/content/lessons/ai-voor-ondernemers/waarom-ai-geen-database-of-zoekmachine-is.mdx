@@ -1,0 +1,89 @@
+## Wat je leert
+
+- Het verschil tussen opzoeken (database, zoekmachine) en voorspellen (taalmodel).
+- Waarom een model bijna nooit "dat weet ik niet" zegt.
+- Hoe je dat verschil gebruikt om te bepalen welke tool je voor welke vraag pakt.
+
+## Waarom dit belangrijk is
+
+De meeste teleurstellingen met AI beginnen hier: iemand gebruikt een taalmodel als zoekmachine, krijgt een overtuigend verkeerd antwoord, en concludeert dat "AI niet betrouwbaar is". Dat is alsof je een hamer afkeurt omdat hij slecht zaagt. Het model deed precies waar het voor is — het was alleen de verkeerde vraag.
+
+## De kern
+
+Drie dingen die op elkaar lijken en totaal verschillend werken.
+
+<ComparisonCards items={[
+  { title: "Database", sub: "Bewaart", strong: ["Verzint nooit", "Exact wat is ingevoerd"], weak: ["Weet alleen wat erin staat", "Kan niets formuleren"], verdict: "Voor feiten uit je eigen systemen." },
+  { title: "Zoekmachine", sub: "Vindt", strong: ["Wijst naar bronnen", "Actueel"], weak: ["Beweert zelf niets", "Jij moet lezen en wegen"], verdict: "Voor feiten die ergens vastliggen." },
+  { title: "Taalmodel", sub: "Voorspelt", strong: ["Herschrijft, vat samen, structureert", "Werkt met wat je meegeeft"], weak: ["Verzint als het antwoord ontbreekt", "Klinkt even zeker bij fout als bij goed"], verdict: "Voor vorm, toon en structuur — met bron erbij voor feiten." },
+]} />
+
+**Een database** bewaart. Je vraagt het telefoonnummer van klant Jansen, en je krijgt het nummer dat iemand ooit heeft ingevoerd. Staat het er niet, dan krijg je niets. Een database verzint nooit, maar weet ook alleen wat erin is gezet.
+
+**Een zoekmachine** vindt. Je typt "loodgieter Amersfoort" en krijgt pagina's die iemand anders heeft geschreven, gerangschikt op relevantie. De zoekmachine beweert niets zelf; hij wijst naar bronnen.
+
+**Een taalmodel** voorspelt. Je vraagt het telefoonnummer van Jansen Techniek, en je krijgt een reeks cijfers die eruitziet als een Nederlands telefoonnummer. Het model heeft dat nummer nooit gezien. Het weet alleen hoe telefoonnummers eruitzien en produceert er een die past.
+
+Het laatste is geen storing. Het model kan niet anders. Voor elke vraag bestaat er een waarschijnlijkst vervolg, ook als er geen juist antwoord bestaat. "Dat weet ik niet" is zelden het waarschijnlijkste vervolg, dus komt het zelden.
+
+<Callout kind="note" title="Waarom het zo overtuigend klinkt">
+De toon van een antwoord wordt óók voorspeld. Op een stellige vraag past een stellig antwoord. Het model klinkt dus even zeker bij een verzonnen nummer als bij een juiste hoofdstad. Zelfvertrouwen in de tekst zegt niets over juistheid.
+</Callout>
+
+## Zo werkt het
+
+Een vuistregel die je in twee seconden kunt toepassen:
+
+1. **Bestaat het antwoord ergens als vastgelegd feit?** Een nummer, een bedrag, een datum, een naam, een wetsartikel. → Database of zoekmachine, of een model mét die bron erbij.
+2. **Gaat het om vorm, toon, structuur of variatie?** Herschrijven, samenvatten, indelen, bedenken. → Taalmodel.
+3. **Weet je het niet zeker?** Vraag het model, maar behandel het antwoord als een concept dat je controleert — nooit als een bron.
+
+En een belangrijk tussengeval: **moderne assistenten kunnen zoeken.** ChatGPT Search, Perplexity en Copilot halen eerst webpagina's op en antwoorden dan op basis daarvan. Dat is een model dat een zoekmachine gebruikt — beter dan een model alleen, maar nog steeds een samenvatting van bronnen. Lees de bron als het ertoe doet.
+
+## Voorbeeld
+
+Een webshop in sportvoeding wil weten of een nieuw ingrediënt in Nederland is toegestaan.
+
+De eigenaar vraagt het aan een assistent zonder zoekfunctie. Antwoord: "Ja, dit ingrediënt is toegestaan onder de Europese Novel Food-verordening sinds 2019." Klinkt goed. Is verzonnen: de verordening bestaat, het jaartal en de goedkeuring niet.
+
+Ze vraagt het opnieuw aan een assistent met zoekfunctie. Antwoord: samenvatting van drie webpagina's, met links. Beter — maar één van de drie bronnen is een blog van een leverancier.
+
+Ze pakt uiteindelijk de bron zelf: de openbare lijst van de toezichthouder. Vijf minuten. Zekerheid.
+
+De les is niet "gebruik geen AI". De les is: *dit was een feitvraag met een officiële bron, en daar begin je*. De assistent had wél kunnen helpen om die bron te vinden, of om de juridische tekst daarna in gewone taal uit te leggen.
+
+<TryIt title="Drie vragen, drie gereedschappen" minutes={8}>
+Schrijf drie vragen op die je gisteren had kunnen stellen. Zet er per vraag bij welk gereedschap past: database (eigen systeem), zoekmachine (of assistent met zoeken), of taalmodel.
+
+Merk op hoe vaak je in eerste instantie naar het model wilde grijpen voor een feitvraag. Dat is normaal — het is de gewoonte die deze les wil doorbreken.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Feit met bron, of eerlijk 'weet ik niet'" goal="Dwingt een model om bij feitvragen onderscheid te maken tussen wat het uit de meegegeven bron haalt en wat het niet kan weten." variables={["vraag", "bron"]}>
+Beantwoord de vraag hieronder uitsluitend op basis van de meegegeven bron. Citeer letterlijk de zin uit de bron waarop je antwoord steunt. Staat het antwoord niet in de bron, zeg dan precies dat: "Dit staat niet in de bron" — en noem welke bron ik waarschijnlijk nodig heb. Verzin geen cijfers, data, namen of artikelnummers.
+
+Vraag: \{vraag\}
+
+Bron:
+\{bron\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Je vraagt een model naar het btw-tarief op een specifiek product. Welk gereedschap had je moeten pakken?
+2. Waarom zegt een model zelden "dat weet ik niet"?
+3. Wat is het verschil tussen een assistent met zoekfunctie en een zoekmachine?
+
+*Antwoorden: 1 — een officiële bron (Belastingdienst) of een assistent met die bron erbij; het is een feitvraag. 2 — omdat er voor elke vraag een waarschijnlijkst vervolg bestaat, en "weet ik niet" dat zelden is. 3 — de assistent vat gevonden bronnen samen en formuleert een antwoord; de zoekmachine wijst alleen naar bronnen. De samenvatting kan fouten bevatten; lees de bron als het telt.*
+
+## Samengevat
+
+- Een database bewaart, een zoekmachine vindt, een taalmodel voorspelt.
+- Een model verzint geen onzin uit kwade wil; het produceert het waarschijnlijkste vervolg, ook als er geen juist antwoord is.
+- Feitvragen: begin bij de bron. Vormvragen: begin bij het model.
+- Assistenten met zoekfunctie zijn beter, maar blijven samenvattingen. Lees de bron als het ertoe doet.
+
+## Volgende les
+
+Je weet nu waarom een model verzint. In **Hallucinaties, waarschijnlijkheid en betrouwbaarheid** leer je waar het precies misgaat — vijf voorspelbare plekken — en oefen je met vijf antwoorden waar elk één fout in zit. Daarna zie je ze overal.

@@ -1,0 +1,100 @@
+## Wat je leert
+
+- Wanneer een vergelijkingstabel een vraag beantwoordt die tekst niet goed kan beantwoorden.
+- Het ene criterium dat bepaalt of een FAQ waarde toevoegt of je pagina verdunt.
+- Hoe koppen en opsommingen een systeem vertellen hoe je pagina is opgebouwd, en wat het "semantisch" aan HTML is.
+
+## Waarom dit belangrijk is
+
+Nadat het antwoord bovenaan staat, moet de rest van de pagina twee dingen doen: de onderbouwing leveren, en die onderbouwing zo ordenen dat een mens én een machine er doorheen kunnen navigeren. Tabellen, FAQ's en koppen zijn daar het gereedschap voor. Ze worden ook veel misbruikt: tabellen voor dingen die geen vergelijking zijn, FAQ's met twaalf vragen die niemand stelt, koppen die als opmaak worden gebruikt in plaats van als structuur. Deze les gaat over het verschil.
+
+## De kern
+
+Structuur is niet opmaak. Opmaak zegt hoe iets eruitziet; structuur zegt wat iets is. Een kop is niet "grote tekst", het is de aankondiging van een nieuw onderdeel. Een tabel is niet "nette uitlijning", het is een stel dingen vergeleken op dezelfde kenmerken. Een FAQ is niet "een lijst extra zoekwoorden", het is een reeks vragen die echt gesteld worden met elk een kort antwoord.
+
+Systemen lezen structuur, geen opmaak. Een kop die technisch een kop is (een h2 of h3 in de HTML) vertelt een crawler dat hier een nieuw onderdeel begint en waar het over gaat. Dikgedrukte grote tekst vertelt niets.
+
+<ConceptDiagram title="Drie structuurvormen, drie vragen" steps={[
+  { label: "Tabel", sub: "Hoe verhouden A, B en C zich op dezelfde kenmerken?" },
+  { label: "FAQ", sub: "Welke korte vragen stellen klanten echt, naast de hoofdvraag?" },
+  { label: "Koppen", sub: "Uit welke onderdelen bestaat dit antwoord?", accent: true },
+]} caption="Elke vorm beantwoordt een eigen soort vraag. Gebruik de vorm die bij de vraag past, niet de vorm die er goed uitziet." />
+
+## Vergelijkingstabellen
+
+Een tabel is op zijn plek als de lezer meerdere opties wil afzetten tegen dezelfde kenmerken. Hybride versus volledig elektrische warmtepomp op kosten, isolatie-eis, geluid en subsidie. Drie coachingsvormen op duur, prijs en wanneer geschikt. Dat kan in tekst, maar een tabel doet het in één blik en laat zich letterlijk overnemen door systemen die vergelijkingsvragen beantwoorden.
+
+Een tabel is niet op zijn plek als er niets te vergelijken is. Een tabel met één kolom "kenmerk" en één kolom "beschrijving" is een opsomming in een kader. Een tabel waarin de helft van de cellen leeg is of "n.v.t." zegt, vergelijkt dingen die niet vergelijkbaar zijn.
+
+Drie regels voor een tabel die werkt:
+
+1. **De eerste rij zijn de kenmerken, de eerste kolom de opties.** Of andersom, maar consequent. De lezer moet zonder uitleg zien wat met wat vergeleken wordt.
+2. **Elke cel is kort en concreet.** Een getal, een ja/nee, een korte voorwaarde. Geen alinea's in cellen.
+3. **Onder de tabel staat het oordeel.** De tabel geeft de feiten; één zin erna zegt wat dat betekent voor wie. Zonder die zin laat je de lezer zelf concluderen, en dat is precies wat hij niet wilde.
+
+| Kenmerk | Hybride warmtepomp | Volledig elektrisch |
+| --- | --- | --- |
+| Cv-ketel blijft nodig | Ja, voor piekmomenten | Nee |
+| Minimale isolatie | Dak en glas | Dak, glas, gevel, vloer |
+| Radiatoren vervangen | Meestal niet | Vaak wel |
+| Geschikt voor woning uit 1975 zonder spouwisolatie | Meestal | Zelden zonder eerst isoleren |
+
+Een voorbeeld van de vorm; de inhoud hangt af van de woning en moet door een installateur worden beoordeeld. Zo ziet de oordeelzin eronder eruit: *Voor een gemiddeld geïsoleerde woning van vóór 1990 is hybride in de meeste gevallen de realistische eerste stap.*
+
+## FAQ's: één criterium
+
+Een FAQ voegt waarde toe als de vragen **echt gesteld worden**. Dat is het hele criterium. Als je de vraag letterlijk uit je inbox, je telefoongesprekken of je offertetrajecten kunt halen, hoort hij erin. Als je hem hebt verzonnen om een zoekwoord te dekken, hoort hij er niet in.
+
+Waarom zo streng? Omdat een FAQ met twaalf verzonnen vragen drie dingen tegelijk doet. Hij maakt de pagina langer zonder beter. Hij verdunt wat de pagina echt beantwoordt. En hij leert systemen dat deze site over alles een beetje schrijft, wat het omgekeerde is van topic authority.
+
+Wat een goede FAQ wel doet: de kleine vragen opvangen die naast de hoofdvraag leven. Op een pagina over warmtepompen in oudere woningen: "Hoeveel geluid maakt de buitenunit?", "Moet ik een vergunning aanvragen?", "Hoe lang duurt de installatie?". Drie tot zes vragen, elk met een antwoord van twee tot vier zinnen dat op zichzelf staat.
+
+<Callout kind="note" title="Over FAQ-markup en rijke resultaten">
+Google toonde FAQ's uit gestructureerde data jarenlang als uitklapbare vragen in de zoekresultaten. Sinds 2023 doet Google dat nog maar voor een beperkte groep sites (met name overheids- en gezondheidsbronnen). Een FAQ op je pagina zetten omdat het een rijk resultaat oplevert, is dus achterhaald. Een FAQ zetten omdat klanten die vragen stellen, is nog steeds goed. Module 5 behandelt wat je wel en niet markeert.
+</Callout>
+
+<MistakeCard mistake="Een FAQ van twaalf vragen onder elke pagina, allemaal variaties op de paginatitel ('Wat kost een warmtepomp?', 'Hoeveel kost een warmtepomp?', 'Warmtepomp prijs 2026?')." fix="Drie tot zes vragen die klanten echt stellen en die niet al door het antwoordblok worden beantwoord. Elk antwoord twee tot vier zinnen, zelfstandig leesbaar. Varianten van dezelfde vraag zijn één vraag." />
+
+## Semantische structuur: koppen en lijsten
+
+"Semantisch" betekent hier: de HTML zegt wat iets is. Een kop is een kopelement, een lijst is een lijstelement, een tabel is een tabelelement. Je CMS doet dit meestal goed als je de ingebouwde opmaakstijlen gebruikt (Kop 2, Kop 3, opsomming) in plaats van tekst handmatig groot en dik te maken.
+
+Vier regels die bijna elke pagina beter maken:
+
+- **Eén hoofdkop (h1) per pagina**, en die bevat de vraag of het onderwerp. Niet de bedrijfsnaam.
+- **Tussenkoppen (h2) volgen de deelvragen**, in de volgorde waarin een lezer ze stelt. Lees alleen de koppen en controleer of het verhaal klopt.
+- **Geen niveaus overslaan.** Onder een h2 komt een h3, geen h4. Systemen leiden de hiërarchie af uit de niveaus.
+- **Opsommingen voor opsommingen, tekst voor redeneringen.** Een lijst van vijf voorwaarden is een lijst. Een uitleg waarom iets zo is, is tekst. Lijsten voor alles maken een pagina leesbaar als een boodschappenbriefje en net zo overtuigend.
+
+<ExampleBusiness id="van-dijk">
+De warmtepomppagina van Van Dijk had na het antwoordblok nog één probleem: alles eronder was één lange tekst met vetgedrukte regels als "koppen". De monteur die hem schreef, zette de vetgedrukte regels om in echte tussenkoppen en herformuleerde ze als de vragen die ze beantwoordden: "Welke isolatie is minimaal nodig?", "Hybride of volledig elektrisch?", "Wat kost het, met en zonder subsidie?".
+
+De vergelijking hybride-elektrisch stond in drie alinea's; die werd de tabel hierboven, met de oordeelzin eronder. De FAQ kreeg vier vragen, letterlijk uit de aanvraagmails van de laatste maanden. Elf vragen die een bureau eerder had toegevoegd om zoekwoorden te dekken, gingen eruit.
+
+De pagina werd korter en beantwoordde meer.
+</ExampleBusiness>
+
+<TryIt title="Lees alleen de koppen" minutes={10}>
+Open je belangrijkste pagina en lees alleen de koppen, van boven naar beneden. Niets anders.
+
+Vertellen ze samen het verhaal? Weet je na de koppen welke vragen de pagina beantwoordt en in welke volgorde? Als er koppen zijn als "Meer informatie" of "Onze aanpak", herformuleer ze dan als de vraag die de sectie beantwoordt. Controleer daarna in je CMS of het echte koppen zijn (Kop 2, Kop 3) en geen vetgedrukte tekst.
+</TryIt>
+
+## Controleer jezelf
+
+1. Wanneer is een tabel niet de juiste vorm, ook al ziet hij er netjes uit?
+2. Wat is het ene criterium voor een vraag in een FAQ?
+3. Waarom maakt het uit of een kop technisch een kopelement is of alleen grote, dikke tekst?
+
+*Antwoorden: 1 — als er niets te vergelijken is: één optie, of opties die niet op dezelfde kenmerken te zetten zijn; dan is het een opsomming in een kader. 2 — de vraag wordt echt gesteld door klanten; verzonnen vragen om zoekwoorden te dekken verdunnen de pagina. 3 — systemen lezen structuur, geen opmaak; een kopelement vertelt dat hier een nieuw onderdeel begint en waar het over gaat, dikke tekst vertelt niets.*
+
+## Samengevat
+
+- Structuur zegt wat iets is; opmaak zegt hoe het eruitziet. Systemen lezen alleen het eerste.
+- Een tabel vergelijkt opties op dezelfde kenmerken, met een oordeelzin eronder. Anders is het een opsomming.
+- Een FAQ bevat alleen vragen die echt gesteld worden: drie tot zes, elk zelfstandig beantwoord.
+- Eén h1 met de vraag, h2's die de deelvragen volgen, geen niveaus overslaan, lijsten alleen voor opsommingen.
+
+## Volgende les
+
+Je hebt nu alle onderdelen: antwoordblok, bewijs, citeerbare zinnen, tabel, FAQ, structuur. In **Van gemiddelde dienstenpagina naar sterke bronpagina** zetten we ze in één sessie achter elkaar: we herschrijven samen een echte dienstenpagina, stap voor stap, met de prompts en de controles die daarbij horen.

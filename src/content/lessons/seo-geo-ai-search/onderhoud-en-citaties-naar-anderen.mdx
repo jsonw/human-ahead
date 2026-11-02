@@ -1,0 +1,82 @@
+## Wat je leert
+
+- Waarom zichtbaar onderhoud een signaal is voor systemen én mensen, en hoe je het in een kwartier per kwartaal bijhoudt.
+- Waarom verwijzen naar betrouwbare bronnen je positie versterkt in plaats van verzwakt.
+- Hoe je citeert zonder je pagina in een literatuurlijst te veranderen.
+
+## Waarom dit belangrijk is
+
+Twee van de drie zwakke punten in de teardown van de vorige les gingen hierover. Een pagina zonder datum kan drie jaar oud zijn; een systeem weet dat niet en een klant ook niet. Een pagina die beweert zonder te verwijzen, vraagt om vertrouwen zonder het te verdienen. Beide zijn in een uur te repareren, en beide worden door bijna elk MKB-bedrijf overgeslagen omdat ze niet aanvoelen als 'content maken'.
+
+## De kern
+
+Een bron is pas een bron als hij actueel is en op iets rust. Dat zijn twee aparte signalen.
+
+<ConceptDiagram title="Twee signalen die een bron geloofwaardig maken" steps={[
+  { label: "Versheid", sub: "Zichtbaar bijgewerkt, met datum" },
+  { label: "Verwijzingen", sub: "Rust op bronnen die je noemt" },
+  { label: "Geloofwaardige bron", sub: "Actueel en controleerbaar", accent: true },
+]} />
+
+### Versheid
+
+Versheid is niet 'elke week iets nieuws publiceren'. Het is laten zien dat wat er staat nog klopt. Drie onderdelen:
+
+**Een zichtbare datum.** 'Laatst gecontroleerd: maart 2026' bovenaan of onderaan de pagina. Niet alleen de publicatiedatum, want een pagina uit 2021 die in 2026 is nagelopen, is actueel. De controle-datum zegt dat.
+
+**Dezelfde datum in de markup.** Het veld dateModified in je Article- of WebPage-markup (module 5) hoort overeen te komen met de zichtbare datum. Een zichtbare datum van dit jaar en een dateModified van drie jaar geleden is een inconsistentie op je eigen pagina.
+
+**Wat er veranderd is.** Eén regel: 'Tabel bijgewerkt met opleveringen tot en met december.' Dit is voor de lezer die terugkomt, en het bewijst dat de datum niet automatisch wordt opgehoogd.
+
+<Callout kind="warning" title="Niet de datum aanpassen zonder iets te veranderen">
+Een script dat elke maand de datum ophoogt terwijl de inhoud gelijk blijft, is precies het soort truc dat systemen leren herkennen en dat lezers verliest als ze het merken. Pas de datum aan als je echt hebt gecontroleerd, en schrijf op wat je hebt gecontroleerd. Als er niets veranderde, is 'gecontroleerd, nog actueel' ook een eerlijke regel.
+</Callout>
+
+### Verwijzingen naar anderen
+
+Veel ondernemers zien een link naar een externe bron als verlies: je stuurt de bezoeker weg, of je geeft toe dat je het niet zelf wist. Beide zijn onjuist. Een bewering met een bron is controleerbaar; een bewering zonder bron is een mening. Systemen worden getraind om het verschil te zien, en lezers merken het ook.
+
+Wat je citeert: publieke instanties, onderzoeksinstellingen, branchenormen, de fabrikant voor technische specificaties. Wat je niet citeert: commerciële pagina's van concurrenten, blogs zonder auteur, en 'onderzoek toont aan' zonder te zeggen welk onderzoek.
+
+Hoe je citeert: in de tekst, met naam en jaar, en waar mogelijk een link naar de precieze pagina. 'Volgens de isolatienormen van [instantie] (2024) geldt een woning uit 1985 zonder na-isolatie als matig geïsoleerd' is een citatie. 'Experts zeggen dat jaren-80-woningen matig geïsoleerd zijn' is dat niet.
+
+<ExampleComparison beforeLabel="Zonder bron" afterLabel="Met bron" before={<p>"Onderzoek toont aan dat de meeste startende leidinggevenden in het eerste jaar vastlopen op feedback geven."</p>} after={<p>"In mijn praktijk kwam 34 van de 60 startende leidinggevenden met feedback geven als eerste vraag. Dat sluit aan bij wat [onderzoeksinstelling] in [jaar] vond in een bredere groep; hun rapport staat hier. Mijn cijfer is kleiner en specifieker: dertigers in hun eerste rol."</p>} />
+
+De tweede versie doet drie dingen tegelijk: ze geeft eigen bewijs, ze zet dat naast een externe bron, en ze is eerlijk over het verschil. Dat is wat een bron doet.
+
+## Zo houd je het bij
+
+Een kwartier per kwartaal, per bronpagina. Dat zijn er bij de meeste bedrijven drie tot vijf.
+
+1. Open de pagina en lees hem alsof je een klant bent. Klopt alles nog: prijzen, cijfers, regelgeving, namen?
+2. Controleer elke externe link. Werkt hij nog, en zegt de bron nog hetzelfde?
+3. Voeg nieuwe eigen cijfers toe als je die hebt. Van Dijk voegt elk kwartaal de nieuwe opleveringen aan de tabel toe.
+4. Pas de zichtbare datum en dateModified aan, en schrijf de wijzigingsregel.
+5. Noteer de datum in je maandafspraak uit module 6. Als de pagina in de volgende meetronde vaker wordt geciteerd, wil je weten of dit de oorzaak kan zijn.
+
+<ExampleBusiness id="mira">
+Mira's artikel over feedback geven in de eerste leidinggevende rol stond anderhalf jaar online zonder datum en zonder enige verwijzing. In de teardown-oefening schreef ze eronder: 'Laatst gecontroleerd: maart 2026. Cijfers bijgewerkt van 48 naar 60 trajecten.' In de tekst voegde ze één verwijzing toe naar een publiek rapport over startende managers, met jaar en link, en één zin over hoe haar cijfer daarvan afwijkt. Een half uur werk. Ze noteerde de datum. In de meetronde twee maanden later werd het artikel voor het eerst geciteerd; of dat hierdoor kwam, kan ze niet bewijzen. Dat het niet eerder gebeurde, weet ze wel.
+</ExampleBusiness>
+
+<TryIt title="Repareer één bronpagina" minutes={20}>
+Pak de pagina die in je nulmeting het vaakst werd geciteerd, of anders je belangrijkste dienstenpagina. Doe drie dingen: zet een zichtbare controle-datum met één wijzigingsregel, controleer of dateModified in de markup overeenkomt, en vervang één bewering zonder bron door een bewering met naam, jaar en link. Noteer de datum in je dashboard.
+</TryIt>
+
+## Controleer jezelf
+
+1. Een pagina toont 'Gepubliceerd: 2021'. Wat zegt dat over actualiteit, en wat zou je toevoegen?
+2. Waarom versterkt een verwijzing naar een extern rapport je positie als bron?
+3. Wat is het verschil tussen 'onderzoek toont aan' en een citatie?
+
+*Antwoorden: 1 — niets; de pagina kan daarna tien keer gecontroleerd zijn of nooit; voeg een controle-datum met wijzigingsregel toe en houd dateModified gelijk. 2 — het maakt je bewering controleerbaar en laat zien dat je eigen cijfer naast iets staat in plaats van in het luchtledige; beweringen zonder bron zijn wat systemen leren te wantrouwen. 3 — een citatie noemt wie, wanneer en waar, zodat de lezer het kan nakijken; 'onderzoek toont aan' claimt autoriteit zonder die te leveren.*
+
+## Samengevat
+
+- Versheid is zichtbaar onderhoud: controle-datum, dateModified gelijk, één regel wat er veranderde. Nooit de datum ophogen zonder controle.
+- Verwijzen naar betrouwbare bronnen maakt je beweringen controleerbaar en versterkt je positie.
+- Citeer met naam, jaar en link, in de tekst. Geen 'experts zeggen'.
+- Een kwartier per kwartaal per bronpagina, genoteerd in je maandafspraak.
+
+## Volgende les
+
+Je weet nu wat een pagina bronwaardig maakt. De volgende vraag is waarom een concurrent toch wordt genoemd waar jij het niet wordt. Module 10 begint met **Waarom verschijnt concurrent X wél?**: een analyseraster van zeven zichtbare factoren waarmee je het verschil kunt benoemen in plaats van raden.

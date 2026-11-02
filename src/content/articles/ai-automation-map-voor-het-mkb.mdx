@@ -1,0 +1,114 @@
+## Waarom een kaart, en geen lijst
+
+Vraag tien ondernemers wat ze willen automatiseren en je krijgt tien keer hetzelfde antwoord: "de administratie" of "de marketing". Dat zijn afdelingen, geen taken. Je kunt een afdeling niet automatiseren. Je kunt een taak automatiseren — als die herhalend is, voorspelbaar, en als een fout niet te duur is.
+
+Deze kaart doet het werk dat de meeste bedrijven overslaan. Hij breekt acht bedrijfsfuncties op in concrete taken en scoort elke taak op drie vragen die er echt toe doen. Niet "kan AI dit?" — vrijwel alles kan een beetje — maar: loont het, past het, en wat gebeurt er als het misgaat?
+
+<KeyTakeaways items={[
+  "Automatiseer taken, geen afdelingen. 'Leads classificeren' kun je bouwen; 'sales' niet.",
+  "Drie scores per taak: automatiseerbaar, AI-geschikt, risico. Samen bepalen ze of je begint, wacht of afblijft.",
+  "Hoge geschiktheid + laag risico = quick win. Hoog risico + lage geschiktheid = niet doen, ongeacht hoe verleidelijk.",
+  "Elke automatisering heeft een vorm van menselijke controle. De vraag is waar, niet of.",
+]} />
+
+## Hoe je de kaart leest
+
+Per taak zie je drie scores van één tot drie stippen.
+
+<Definition term="Automatiseerbaar">
+Hoe goed de taak zich leent voor een vaste workflow: herhalend, voorspelbaar, met duidelijke input en output. Drie stippen betekent dat een workflow zonder AI het grootste deel al kan; één stip betekent dat elke keer anders is.
+</Definition>
+
+<Definition term="AI-geschikt">
+Hoe goed een taalmodel de kern van de taak aankan. Hoog bij taalpatronen (herschrijven, samenvatten, indelen, concepten maken). Laag bij exactheid (rekenen), bij beslissingen over mensen, en waar vertrouwen het product is.
+</Definition>
+
+<Definition term="Risico">
+Wat een fout kost. Laag als jij hem ziet vóór iemand anders. Middel als een klant of de administratie hem ziet. Hoog als hij juridische, financiële of persoonlijke schade veroorzaakt.
+</Definition>
+
+De vierde kolom, menselijke controle, is geen score maar een ontwerp: waar in het proces de mens zit. Dat is bij elke taak anders, en het is nooit "nergens".
+
+## De kaart
+
+<AutomationMap />
+
+## Vier patronen die eruit springen
+
+**Concepten zijn bijna altijd een quick win.** Posts, offertes, gespreksverslagen, antwoorden op klantvragen: overal waar een mens het concept leest en verstuurt, is AI geschikt en het risico laag. Dit is waar je begint.
+
+**Classificeren en routeren is de goedkoopste echte automatisering.** Leads, vragen, facturen, meldingen — indelen op onderwerp en doorsturen naar de juiste plek. Een fout betekent dat iets bij de verkeerde collega komt. Vervelend, niet schadelijk. Daarom scoort het hoog op automatiseerbaar én laag op risico.
+
+**Alles met geld en mensen blijft bij mensen.** Rekenen, afletteren, kandidaten beoordelen, klachten afhandelen, toegangsrechten beheren. Hier is AI óf technisch ongeschikt (het voorspelt cijfers, het berekent ze niet) óf juridisch en ethisch riskant. Dat AI er wél bij kan helpen — een toelichting schrijven, een samenvatting maken — verandert niets aan wie beslist.
+
+**Zelfservice voor klanten is de verleidelijkste en de gevaarlijkste.** Een assistent die klanten zelf antwoord geeft scoort hoog op automatiseerbaar, maar het risico is hoog: er zit geen mens meer tussen. Pas als conceptantwoorden maandenlang zonder correctie gaan, en pas met escalatie naar een mens ingebouwd, is dit aan de beurt.
+
+## Een voorbeeld: Van Dijk Installatie
+
+<ExampleBusiness id="van-dijk">
+Acht monteurs, één kantoormedewerker, een inbox die elke ochtend vol staat. De eigenaar wil "de administratie automatiseren". Met de kaart komt daar uit: triage van binnenkomende mails (hoog automatiseerbaar, laag risico), afspraakbevestigingen (idem), en conceptantwoorden op de twintig meest gestelde vragen over warmtepompen (AI-geschikt, mens verstuurt).
+
+Wat níet op de lijst komt: offertebedragen berekenen (software doet dat al) en klachten over een verkeerd geplaatste ketel (altijd de eigenaar zelf). Drie automatiseringen, twee bewuste "niet doen". Dat is een plan.
+</ExampleBusiness>
+
+## Zo gebruik je de kaart voor je eigen bedrijf
+
+1. Kies één functie waar je wekelijks de meeste tijd verliest. Niet de interessantste; de duurste.
+2. Loop de taken na en schrijf per taak op hoe vaak hij voorkomt en hoeveel tijd hij kost. De kaart geeft de generieke score; jouw cijfers maken hem concreet.
+3. Markeer de taken met drie stippen op AI-geschikt en één op risico. Dat zijn je kandidaten.
+4. Kies er één. Bouw het kleinste werkende stuk: één trigger, één actie, een mens die controleert.
+5. Draai een week. Tel fouten. Pas dan de tweede.
+
+<Callout kind="dont">
+Een taak die hoog scoort op risico en laag op AI-geschiktheid is geen uitdaging voor later. Het is een grens. Wie die grens respecteert, houdt het vertrouwen van klanten en medewerkers — en dat is het kapitaal waar alle andere automatiseringen op drijven.
+</Callout>
+
+## Wat deze kaart niet is
+
+Geen voorspelling van wat over twee jaar kan. Modellen worden beter en sommige scores schuiven. We controleren de kaart elk half jaar en noteren de datum bovenaan.
+
+Geen advies over specifieke tools. Alles op deze kaart is te bouwen met n8n, Make, een assistent met projecten, of een combinatie. De tool komt na de keuze, niet ervoor.
+
+En geen garantie. De scores zijn redactionele inschattingen op basis van wat we in de praktijk bij kleine bedrijven zien werken — en misgaan. Jouw situatie kan afwijken; de drie vragen blijven hetzelfde.
+
+## Van kaart naar eerste automatisering: een voorbeeld in zes blokken
+
+De kaart zegt wat kandidaat is. Dit is hoe een kandidaat een werkende automatisering wordt — met het voorbeeld van Van Dijk hierboven, triage van binnenkomende mails.
+
+<WorkflowMap title="Mailtriage bij Van Dijk Installatie" nodes={[
+  { kind: "trigger", label: "Nieuwe mail in info@" },
+  { kind: "input", label: "Afzender, onderwerp, tekst, bijlagen" },
+  { kind: "ai", label: "Classificeer: offerte / storing / vraag / factuur / overig" },
+  { kind: "logic", label: "Storing + woord 'lekkage' of 'geen warm water' → urgent" },
+  { kind: "action", label: "Label + doorsturen naar planning / kantoor / boekhouding" },
+  { kind: "exception", label: "Onzeker → map 'handmatig'; urgent → ook sms naar dienstdoende" },
+]} />
+
+Let op wat er níet in zit: de automatisering antwoordt niemand. Ze sorteert. Daarom is het risico laag en kan ze de eerste week al draaien. Het conceptantwoord — de tweede kandidaat van Van Dijk — komt pas als de sortering een maand goed gaat, want die bouwt erop.
+
+## Hoe de scores tot stand komen
+
+Transparantie over de methode, zodat je weet wat je leest en zelf kunt afwijken.
+
+**Automatiseerbaar** is beoordeeld op drie vragen: komt de taak minimaal wekelijks voor, is de input gestructureerd of structureerbaar, en is de gewenste output vooraf te beschrijven? Drie keer ja is drie stippen.
+
+**AI-geschikt** is beoordeeld op de aard van de kern van de taak. Taalpatroon (indelen, samenvatten, herschrijven, concept maken): hoog. Exactheid (rekenen, controleren tegen regels): laag. Oordeel over mensen: laag, ongeacht technische haalbaarheid — omdat de regelgeving en de ethiek het zo stellen, niet omdat het model het niet zou kunnen.
+
+**Risico** is beoordeeld op wie een fout als eerste ziet en wat die fout kost. Intern en herstelbaar: laag. Klant of administratie: middel. Juridisch, financieel of persoonlijk: hoog.
+
+De scores zijn redactionele inschattingen, gecontroleerd door twee personen onafhankelijk van elkaar, en worden elk half jaar herzien. Waar jouw situatie afwijkt — een taak die bij jou veel vaker voorkomt, een klant die veel gevoeliger is — geldt jouw inschatting. De drie vragen blijven hetzelfde.
+
+<ExampleBusiness id="mira">
+Voor een solo-ondernemer als Mira valt de helft van de kaart weg: geen HR, geen IT, geen finance-afdeling. Wat overblijft is kennis (sessies samenvatten, met toestemming), marketing (nieuwsbriefconcepten) en operations (afspraakbevestigingen). Drie functies, drie quick wins, en één duidelijke "niet": het eerste contact met iemand in een kwetsbare situatie.
+</ExampleBusiness>
+
+## Veelgestelde vragen
+
+**Waar begin ik als ik niets heb geautomatiseerd?**
+Bij een conceptantwoord-taak: een AI-assistent die een concept maakt dat jij verstuurt. Geen koppelingen, geen risico, direct tijdwinst. Daarna pas een echte workflow.
+
+**Kan ik een agent inzetten voor de taken met drie stippen?**
+Meestal niet nodig. Taken met vaste regels zijn workflows; een agent voegt onvoorspelbaarheid toe. Agents zijn zinvol bij open, variabele taken met lage foutkosten — onderzoek, verkenning, eerste concepten.
+
+**Hoe weet ik of een automatisering werkt?**
+Door vooraf te meten: hoeveel tijd kost de taak nu, hoe vaak gaat hij fout. Zonder nulmeting is elke tijdwinst een gevoel.

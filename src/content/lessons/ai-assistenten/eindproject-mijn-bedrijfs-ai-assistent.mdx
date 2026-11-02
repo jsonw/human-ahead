@@ -1,0 +1,111 @@
+Je hebt in deze cursus vijf losse dingen gemaakt: een manier van briefen, een bedrijfscontext, een patroonbibliotheek, een werkwijze in rondes en vijf workflows. Het eindproject zet ze bij elkaar in één assistent die je bedrijf begrijpt, en bewijst dat hij werkt op drie echte taken. Niet op oefenmateriaal. Op werk dat deze week af moet.
+
+## Wat je oplevert
+
+Vijf onderdelen, samen één werkende assistent:
+
+1. **Systeeminstructie**: het vaste deel, in vier delen.
+2. **Bedrijfscontext**: wie je bent, voor wie, hoe je klinkt, wat je nooit zegt.
+3. **Toonprofiel**: je toonregels plus minimaal drie voorbeelden van je eigen hand.
+4. **Kwaliteitslijst**: de controlepunten die het model vóór elk antwoord afloopt.
+5. **Vijf standaardworkflows**: de vaste opdrachten voor je terugkerende werk.
+
+Plus een testverslag van drie echte taken. Dat verslag is het bewijs; de assistent is het product.
+
+<ConceptDiagram title="Hoe de vijf onderdelen samenhangen" steps={[
+  { label: "Bedrijfscontext", sub: "Kennisbestand" },
+  { label: "Toonprofiel", sub: "Regels in instructie, voorbeelden in kennis" },
+  { label: "Systeeminstructie", sub: "Bindt alles samen", accent: true },
+  { label: "Kwaliteitslijst", sub: "Deel vier van de instructie" },
+  { label: "Workflows", sub: "Kennisbestand, aanroepbaar" },
+]} caption="De systeeminstructie is het enige onderdeel dat naar alle andere verwijst." />
+
+<BuildStep n={1} title="Bedrijfscontext: controleer op actualiteit" minutes={5}>
+Pak `bedrijfscontext.md` uit module 2. Je hebt hem sinds die oefening waarschijnlijk een paar keer gebruikt. Lees hem nu nog één keer met drie vragen: staat er iets in dat inmiddels niet meer klopt, mist er iets dat je in de afgelopen weken steeds moest toevoegen in een gesprek, en bevat de niet-lijst inmiddels alles wat je het model hebt zien doen dat je niet wilt?
+
+Pas aan. Zet de datum bovenaan. Dit bestand is af als een nieuwe collega er na het lezen geen basisvragen meer over je bedrijf hoeft te stellen.
+</BuildStep>
+
+<BuildStep n={2} title="Toonprofiel: regels en bewijs scheiden" minutes={6}>
+Maak twee dingen. Een blok van vier tot zes toonregels, controleerbaar geformuleerd, dat straks letterlijk in de systeeminstructie komt. En een bestand `toonvoorbeelden.md` met minimaal drie teksten die je zelf hebt geschreven, elk met een kopje dat de situatie beschrijft.
+
+Drie is het minimum; vijf is beter. Verschillende situaties zijn belangrijker dan veel voorbeelden van dezelfde soort. Een offertetoelichting, een mail bij slecht nieuws en een post laten samen meer van je toon zien dan vijf nieuwsbrieven.
+
+Geen AI-teksten als voorbeeld, ook niet als je ze zelf hebt geredigeerd.
+</BuildStep>
+
+<BuildStep n={3} title="Kwaliteitslijst: verzamel wat je hebt gecorrigeerd" minutes={6}>
+Loop je briefings, je patroonkaarten en je testen van de afgelopen weken door en schrijf elke correctie op die je meer dan één keer hebt gemaakt. Te lang. Bedankje vooraan. Een belofte die niet kon. Een woord van de niet-lijst. Een aanname die niet klopte.
+
+Elke terugkerende correctie wordt één regel, geformuleerd als controlevraag die het model met ja of nee kan beantwoorden. Begin met je drie criteria uit module 1 en je niet-lijst; voeg daar de correcties aan toe. Zes tot twaalf regels is een goed begin. De lijst groeit vanzelf.
+</BuildStep>
+
+<BuildStep n={4} title="Systeeminstructie: vier delen, dan inrichten" minutes={10}>
+Vul het skelet uit **Van chat naar systeem** in met wat je in stap 1 tot 3 hebt gemaakt: identiteit en werkwijze, bedrijfscontext (verwijzing plus drie feiten), toonprofiel (de regels), kwaliteitslijst. Voeg de aanroepregel voor workflows toe.
+
+Richt dan je assistent in, zoals in de schermopname: nieuw project met een naam die bedrijf en soort werk noemt, de drie kennisbestanden uploaden (bedrijfscontext, toonvoorbeelden, workflows), de systeeminstructie plakken. Heb je geen betaald abonnement, dan maak je één tekstbestand met de systeeminstructie bovenaan en de drie kennisbestanden eronder, en plak je dat als eerste bericht. Het werkt; het kost tien seconden per gesprek.
+
+Doe één karige testopdracht. Als het antwoord klinkt als je toonvoorbeelden en afsluit met "Aangenomen:", staat de basis.
+</BuildStep>
+
+<BuildStep n={5} title="Vijf workflows: één aanscherpen" minutes={5}>
+Pak `workflows.md` uit de vorige les. Je hebt de bovenste al getest. Kies nu de tweede en loop hem na op de drie dingen die bij de eerste misgingen: onvolledige input, een te vage stap, een overgeslagen volgorde. Pas aan en upload de nieuwe versie.
+
+De andere drie laat je zoals ze zijn. Je scherpt ze aan op het moment dat je ze echt gebruikt, niet nu.
+</BuildStep>
+
+## Testen op drie echte taken
+
+<BuildStep n={6} title="Kies drie taken en voer ze uit" minutes={10}>
+Kies drie taken die deze week af moeten en die bij drie verschillende workflows horen. Niet de makkelijkste drie. Minstens één taak moet iets zijn waar het eerder misging.
+
+Voer elke taak uit via de workflow, in een nieuw gesprek in je assistent. Werk in rondes als het nodig is: concept, kritiek, verbeteren, controleren. Noteer per taak drie dingen:
+
+- Hoeveel rondes had je nodig voordat het bruikbaar was?
+- Wat moest je zelf nog veranderen voordat je het kon gebruiken?
+- Welke regel ontbreekt in je kwaliteitslijst of workflowkaart om dat de volgende keer te voorkomen?
+
+Verstuur of gebruik het resultaat echt. Een test waarvan het resultaat in een la verdwijnt, test niets.
+</BuildStep>
+
+<WatchPoint at="de derde vraag per taak">
+Hier zit het leerresultaat van het hele project. Elke correctie die je zelf nog maakte, is een regel die nog niet in je assistent staat. Voeg hem toe. Een assistent die na drie echte taken drie regels rijker is, is precies wat je wilde bouwen.
+</WatchPoint>
+
+<ExampleBusiness id="mira">
+Mira's drie taken: een nieuwsbrief over een nieuw groepstraject (Workflow Marketing), de voorbereiding van een intakegesprek op basis van een geanonimiseerd formulier (Workflow Onderzoek, aangepast naar haar werk) en een mail aan een cliënt die een sessie voor de derde keer verzet (Workflow Klantmail).
+
+De nieuwsbrief kostte twee rondes en één correctie: de assistent noemde een startdatum die nog niet vaststond. Nieuwe regel in de kwaliteitslijst: "Geen data noemen die niet in de opdracht staan; schrijf 'binnenkort' en markeer het." De intakevoorbereiding was in één ronde goed. De mail over de verzette sessie heeft ze na het concept zelf geschreven; de workflowkaart kreeg een regel bij Controle: "Als het de derde keer is, schrijf ik de mail zelf." Ook dat is een testresultaat.
+</ExampleBusiness>
+
+## Kwaliteitscriteria
+
+<Checklist id="ai-assistenten-eindproject-mijn-bedrijfs-ai-assistent-1" title="Je assistent is af als" items={[
+  "De systeeminstructie heeft vier delen en verwijst naar de drie kennisbestanden bij naam",
+  "De bedrijfscontext is deze week nagelezen en gedateerd, en de niet-lijst bevat alles wat ik het model heb zien doen dat ik niet wil",
+  "Het toonprofiel heeft controleerbare regels in de instructie en minimaal drie eigen teksten in de kennis",
+  "De kwaliteitslijst bestaat uit ja/nee-controlevragen en bevat elke correctie die ik meer dan één keer heb gemaakt",
+  "Vijf workflows staan in workflows.md, elk met input, stappen, output en controle; twee zijn getest",
+  "Drie echte taken zijn uitgevoerd via de workflows en het resultaat is daadwerkelijk gebruikt",
+  "Per taak heb ik genoteerd welke regel ontbrak, en die regels staan nu in de assistent",
+  "Er staan geen klantgegevens in de kennis of de systeeminstructie",
+]} />
+
+## Wat je bewaart
+
+Vier bestanden in één map met de naam van je assistent: `systeeminstructie.md`, `bedrijfscontext.md`, `toonvoorbeelden.md`, `workflows.md`. Plus `testverslag.md` met je drie taken en de regels die eruit kwamen.
+
+Deze map is je assistent. De tool waarin hij draait, kan volgend jaar anders zijn; de map kun je in elke tool met drie lagen opnieuw inrichten in een kwartier. Dat is het verschil tussen een chat en een systeem.
+
+Zet in je agenda: over een maand de kwaliteitslijst nalezen en elke regel die je in de tussentijd hebt moeten toevoegen aan een gesprek, alsnog in de lijst zetten.
+
+## Samengevat
+
+- Vijf onderdelen, één assistent: bedrijfscontext en toonvoorbeelden als kennis, toonregels en kwaliteitslijst in de systeeminstructie, workflows aanroepbaar.
+- Test op drie echte taken waarvan je het resultaat echt gebruikt. Elke correctie die je zelf nog maakt, wordt een regel.
+- Geen klantgegevens in de assistent. Geen AI-teksten als toonvoorbeeld.
+- Bewaar de bestanden los van de tool. De map is de assistent, niet het abonnement.
+
+## Volgende les
+
+Je assistent werkt. Nu de vraag die elke ondernemer na een paar weken krijgt: kan ik het antwoord vertrouwen? Module 6 gaat over betrouwbaarheid. In **Bronnen, onzekerheid en citaties** leer je hoe je bronnen afdwingt, het model zijn onzekerheid laat benoemen en citaten controleert voordat ze in een tekst van jou terechtkomen.

@@ -1,0 +1,189 @@
+## Voor wie deze gids is
+
+Je runt een bedrijf. Je hebt gezien wat ChatGPT kan, misschien een licentie uitgedeeld, en je merkt dat het ergens blijft steken: bij losse experimenten, bij twijfel over wat mag, bij de vraag wat het nu eigenlijk oplevert. Deze gids is het overzicht dat je mist. Niet alles wat er over AI te zeggen is, wel alles wat je nodig hebt om goede beslissingen te nemen.
+
+Lees hem van voor naar achter of spring naar het deel dat nu speelt. Elk deel eindigt met wat je morgen kunt doen.
+
+<KeyTakeaways items={[
+  "AI is vier lagen: regels, machine learning, generatieve AI, agents. Als ondernemer werk je bijna altijd op laag drie.",
+  "Een taalmodel voorspelt tekst; het weet niets. Daarom is het sterk in vorm en zwak in feiten zonder bron.",
+  "Drie gereedschappen: assistenten (praten), automatisering (laten lopen), zoeken (gevonden worden). Elk vraagt een andere aanpak.",
+  "Het risico zit niet in de techniek maar in afspraken: welke tools, welke gegevens, wie controleert.",
+  "Begin bij een herhalend probleem, meet vooraf, bouw klein, meet opnieuw.",
+]} />
+
+## Deel 1 — Wat AI is, in vier lagen
+
+"AI" is een verzamelnaam. Wie het woord hoort, moet vragen: welke?
+
+<ConceptDiagram title="Vier lagen, elk gebouwd op de vorige" steps={[
+  { label: "Regels", sub: "Als dit, dan dat" },
+  { label: "Machine learning", sub: "Patronen uit voorbeelden" },
+  { label: "Generatieve AI", sub: "Maakt iets nieuws", accent: true },
+  { label: "Agents", sub: "Voert stappen uit" },
+]} />
+
+**Regels** zijn de oudste vorm: iemand schrijft op wat er moet gebeuren. Je thermostaat, de oude spamfilter. Niet wat mensen vandaag bedoelen.
+
+**Machine learning** leert uit voorbeelden in plaats van regels. Je bank herkent zo een verdachte transactie; je webshop stelt zo producten voor. Het draait al jaren onzichtbaar in software die je hebt.
+
+**Generatieve AI** maakt iets nieuws op basis van die patronen: tekst, beeld, geluid, code. Dit is ChatGPT, Claude, Gemini, Midjourney — en dit is wat vrijwel iedereen bedoelt met "AI".
+
+**Agents** zijn generatieve AI die niet alleen antwoordt maar handelt: opzoeken, een mail opstellen, een taak aanmaken, controleren of het is gelukt. Veelbelovend, in ontwikkeling, en de laag waar fouten het duurst zijn.
+
+<Callout kind="tip" title="De weegzin">
+Vraag bij elk aanbod: welke laag is dit, en wat gebeurt er als het fout gaat? Een tekst die verkeerd is geschreven corrigeer je. Een mail die verkeerd is verstuurd niet.
+</Callout>
+
+## Deel 2 — Het ene mechanisme dat alles verklaart
+
+Een taalmodel bewaart geen feiten. Het heeft enorme hoeveelheden tekst gezien en geleerd welke woorden meestal op elkaar volgen. Als je iets vraagt, doet het één ding, steeds opnieuw: wat is hier het waarschijnlijkste volgende stukje tekst?
+
+Dat het antwoord vaak klopt, komt doordat waar en waarschijnlijk meestal samenvallen. "De hoofdstad van Frankrijk is" wordt vrijwel altijd gevolgd door "Parijs". Maar "het telefoonnummer van Jansen Techniek is" wordt gevolgd door *een* Nederlands telefoonnummer — niet het juiste, want dat heeft het model nooit gezien.
+
+<PullQuote>Een taalmodel is sterk in vorm en zwak in feiten. Herschrijven, samenvatten, structureren: uitstekend. Een cijfer, een bron, een wetsartikel zonder materiaal erbij: wantrouw het.</PullQuote>
+
+Vier gevolgen voor je werk:
+
+- **Het klinkt even zeker bij fout als bij goed.** Zelfvertrouwen in de toon zegt niets over juistheid.
+- **Het heeft geen geheugen tussen gesprekken**, tenzij je context opnieuw meegeeft of de tool het bewaart.
+- **Meer context geeft betere antwoorden.** Geef je eigen tekst mee en het voorspelt verder in jouw stijl.
+- **Patroon of feit?** Patroontaken kun je morgen doen. Feitvragen vragen om bronmateriaal of een ander gereedschap.
+
+<MistakeCard mistake="Een assistent als zoekmachine gebruiken: 'Wat is het btw-tarief op dit product?' Het antwoord klinkt stellig en kan verzonnen zijn." fix="Feitvragen beginnen bij de bron (Belastingdienst, je eigen systeem). Laat de assistent daarna de uitleg in gewone taal schrijven — dat is een patroontaak." />
+
+## Deel 3 — Assistenten: van losse prompts naar een collega
+
+De meeste mensen gebruiken een assistent als betere Google. De winst zit elders: in een assistent die je bedrijf kent en vaste taken doet.
+
+### Een briefing, geen trucje
+
+Er bestaat geen magische prompt. Er bestaat een briefing — dezelfde die je een nieuwe collega geeft:
+
+<ConceptDiagram title="De zes onderdelen van een briefing" steps={[
+  { label: "Doel" }, { label: "Context" }, { label: "Grenzen" }, { label: "Materiaal", accent: true }, { label: "Vorm" }, { label: "Criteria" },
+]} caption="Materiaal — eigen voorbeelden en bronnen — wordt het vaakst vergeten en maakt het grootste verschil." />
+
+Test: zou een nieuwe collega hieruit begrijpen wat je bedoelt? Zo nee, dan het model ook niet.
+
+### Tien patronen dekken bijna alles
+
+Herschrijven, samenvatten, analyseren, vergelijken, genereren, bekritiseren, extraheren, transformeren, classificeren, plannen. Wie deze tien kent, heeft 90% van zijn tekstwerk afgedekt. Het meest onderschatte: **bekritiseren**. "Noem drie dingen die aan deze tekst onduidelijk zijn" levert bijna altijd een betere tekst op dan "schrijf het beter".
+
+### Van chat naar systeem
+
+Projecten, custom GPT's, Claude Projects, Gems: allemaal manieren om context één keer vast te leggen. Een bedrijfsassistent heeft een systeeminstructie (wie je bent, voor wie, hoe je klinkt, wat je nooit doet), bedrijfscontext, een toonprofiel en een kwaliteitslijst. Daarna hoef je je context nooit meer te typen.
+
+<ExampleBusiness id="mira">
+Mira schrijft wekelijks een nieuwsbrief en beantwoordt intakemails. Haar assistent heeft vijf van haar eigen nieuwsbrieven als stijlvoorbeeld, een beschrijving van haar typische cliënt en één harde regel: nooit een diagnose of belofte over uitkomsten. Een nieuwsbrief kost nu twintig minuten in plaats van twee uur, en klinkt nog steeds als Mira.
+</ExampleBusiness>
+
+**Morgen:** pak één taak van deze week, schrijf de briefing uit in zes regels, vergelijk met je oude losse prompt.
+
+## Deel 4 — Automatiseren: werk dat vanzelf loopt
+
+Automatisering is de stap van gesprekken naar processen. Elke automatisering, hoe complex ook, bestaat uit zes blokken.
+
+<WorkflowMap title="Website-lead naar opvolging" nodes={[
+  { kind: "trigger", label: "Formulier verstuurd" },
+  { kind: "input", label: "Naam, e-mail, bericht" },
+  { kind: "ai", label: "Classificeer: warm / info / spam" },
+  { kind: "action", label: "Rij in CRM + label" },
+  { kind: "ai", label: "Conceptmail in eigen toon" },
+  { kind: "human", label: "Collega leest en verstuurt" },
+  { kind: "exception", label: "Onvolledig → melding" },
+]} />
+
+Drie dingen die bepalen of automatiseren loont:
+
+1. **Herhalend en voorspelbaar.** Vier keer per jaar met andere uitzonderingen? Checklist, geen workflow.
+2. **Een uitzonderingspad.** Het zesde blok wordt het vaakst vergeten en is de reden dat automatiseringen stilletjes stukgaan.
+3. **Een mens vóór elke onomkeerbare actie.** Verzenden, betalen, publiceren, verwijderen.
+
+**Agent of workflow?** Vaste regels vragen om een workflow — voorspelbaar, testbaar, goedkoop. Een agent bepaalt zelf de stappen en is zinvol bij open, variabele taken met lage foutkosten. Voor de meeste bedrijfsprocessen is een agent het verkeerde antwoord.
+
+**Morgen:** teken één wekelijks proces uit in zes blokken. Besteed de meeste tijd aan blok drie (beslissingen) en zes (wat kan misgaan).
+
+## Deel 5 — Zoeken verandert: SEO en GEO
+
+Steeds meer klanten stellen een vraag aan een assistent vóór ze een website openen. Het antwoord noemt drie bedrijven. Sta jij daartussen?
+
+<ConceptDiagram title="Van zoeken naar antwoord" steps={[
+  { label: "Vraag", sub: "Niet 'boekhouder Utrecht' maar 'welke boekhouder past bij een startende zzp'er?'" },
+  { label: "AI-antwoord", sub: "Leest meerdere bronnen" },
+  { label: "Citatie", sub: "Noemt — soms — waar het vandaan komt", accent: true },
+  { label: "Website", sub: "Of géén klik, maar wel je naam" },
+]} />
+
+<Definition term="GEO (Generative Engine Optimization)">
+Je content en aanwezigheid zo inrichten dat AI-systemen je bedrijf begrijpen, als betrouwbare bron kiezen en citeren wanneer mensen vragen stellen. Er is geen officieel algoritme; er zijn principes die bij alle systemen terugkomen.
+</Definition>
+
+Wat blijft: de technische basis. Wat niet crawlbaar is, kan niet als bron gekozen worden. Wat erbij komt: entiteitshelderheid (weet een systeem wie je bent, overal hetzelfde), antwoordbaarheid (beantwoorden je pagina's een echte vraag, bovenaan), bewijs (eigen cijfers, voorbeelden, auteur), en consistentie over kanalen.
+
+En meten: twee dingen apart. **AI-verkeer** (technisch herleidbaar bezoek, altijd een ondergrens) en **AI-zichtbaarheid** (word je genoemd en geciteerd bij een vaste set vragen). Wie ze optelt, meet niets.
+
+**Morgen:** schrijf drie vragen op die een klant zou stellen vóór hij jou kent, stel ze aan een assistent met zoekfunctie, noteer wie wordt genoemd.
+
+## Deel 6 — Content zonder je stem kwijt te raken
+
+AI-content klinkt als iedereen omdat niemand het model vertelt hoe jij klinkt. Vijf eigen teksten als voorbeeld, een lijst met do's en don'ts, zinslengte, woorden die typisch jou zijn: dat is een stemprofiel. Verbeter het profiel als het niet klopt, niet elke losse tekst.
+
+Daarbovenop: zes vragen per contentstuk vóór je iets maakt — doel, doelgroep, welke vraag het beantwoordt, vorm, verspreiding, volgende stap. Kun je er één niet beantwoorden, maak het stuk niet. Meer content zonder deze zes is ruis op schaal.
+
+<BeforeAfter before={<p>"Laat AI tien posts per week maken over actuele onderwerpen." Veel likes van vakgenoten, nul aanvragen.</p>} after={<p>Eén post per week, voor één doelgroep, met één vraag en één volgende stap. Zelfde model, andere briefing.</p>} metric="Van ruis naar reden" />
+
+## Deel 7 — Waar het mis kan gaan
+
+Het risico van AI zit zelden in de techniek. Het zit in het ontbreken van afspraken.
+
+**Gegevens.** Gratis consumentenaccounts zijn geen plek voor klantdossiers, cv's of medische gegevens. Zakelijke abonnementen en API-gebruik met verwerkersovereenkomst wel, mits ingericht. Verdeel gegevens in drie categorieën: groen (mag), oranje (alleen zakelijke omgeving), rood (nooit).
+
+**Beslissingen over mensen.** Wie je aanneemt, wie krediet krijgt, wiens klacht eerst. Hier is modelbias een aantoonbaar risico en de regelgeving streng. Ondersteunen mag; beslissen laat je bij mensen.
+
+**Verantwoordelijkheid.** Wat jij verstuurt, is van jou. Dat een AI het schreef is tegenover een klant of toezichthouder geen argument. Dat maakt het eenvoudig: controleer op de vijf plekken waar modellen verzinnen — bronnen, precieze cijfers, wetsartikelen, citaten, lokale details — en vraag je af of je erachter staat.
+
+**AI-geletterdheid.** De Europese AI-verordening vraagt van organisaties dat medewerkers die met AI werken er voldoende kennis van hebben. Er hoort geen keurmerk bij; je moet het zelf kunnen aantonen. Een leerplan met toetsing en registratie is de praktische invulling.
+
+<Callout kind="dont">
+"Gebruik hier geen AI voor" is een volwaardige conclusie. Wie dat kan benoemen voor rekenen, personeelsbeslissingen en gesprekken waar vertrouwen het product is, laat zien dat hij het gereedschap begrijpt.
+</Callout>
+
+## Deel 8 — Invoeren: van experiment naar manier van werken
+
+De meeste bedrijven zitten na een jaar hier: licenties, enthousiasme bij enkelen, geen afspraken, geen idee wat het oplevert. De omslag is de volgorde omdraaien: niet tool-first maar probleem-first.
+
+<DecisionMatrix xLabel={["Lage inspanning", "Hoge inspanning"]} yLabel={["Lage impact", "Hoge impact"]} quadrants={{
+  topLeft: { title: "Quick wins — nu", items: ["Conceptantwoorden klantmails", "Vergaderingen samenvatten", "Offertes herschrijven"] },
+  topRight: { title: "Strategisch — dit kwartaal", items: ["Leadflow automatiseren", "Kennisbank + assistent", "GEO voor de kernpagina's"] },
+  bottomLeft: { title: "Experimenteel — als er tijd is", items: ["Beeld voor social", "Interne tool in Lovable"] },
+  bottomRight: { title: "Vermijden", items: ["Kandidaten rangschikken", "Zelfservice zonder escalatie"] },
+}} />
+
+1. **Inventariseer eerlijk** wat er al wordt gebruikt — ook de onofficiële accounts.
+2. **Benoem drie problemen** in de woorden van wie er last van heeft: waar verlies je wekelijks tijd aan iets dat elke keer hetzelfde is?
+3. **Koppel tools aan problemen**, niet andersom. Vaak heb je de tool al; vaak is het geen AI-probleem.
+4. **Eén experiment**: één taak, één week, een meting vooraf en achteraf.
+5. **Schrijf één A4** beleid: goedgekeurde tools, drie categorieën gegevens, controle vóór verzending, één eigenaar.
+
+**ROI** reken je in vijf soorten: tijd, omzet, vermeden kosten, kwaliteit, risico — nooit alleen tijdwinst, want een gewonnen uur is pas waarde als het ergens naartoe gaat.
+
+## Wat je nu kunt doen
+
+- **Vandaag:** de weegzin op het laatste AI-aanbod dat je kreeg. Welke laag, wat als het fout gaat?
+- **Deze week:** één briefing in zes regels voor een taak die echt af moet.
+- **Deze maand:** één proces in zes blokken, één quick win uit de matrix, één A4 beleid.
+- **Dit kwartaal:** nulmeting van je AI-zichtbaarheid en je belangrijkste dienstenpagina herschreven als antwoord op een echte vraag.
+
+Elk van deze stappen is een les in Human Ahead. De gids geeft het overzicht; de cursussen geven de handen.
+
+## Veelgestelde vragen
+
+**Welke tool moet ik kiezen?**
+Begin bij je drie meest voorkomende taken, bepaal harde eisen (privacy, integratie, budget), scoor kandidaten op acht criteria en test de winnaar een week. De meeste kleine bedrijven hebben aan één zakelijke assistent en één onderzoekstool genoeg.
+
+**Moet ik bang zijn dat AI mijn werk overneemt?**
+Het verschuift werk: minder maken, meer briefen en controleren. Wie dat leert, wordt waardevoller. De vraag is niet of je AI gebruikt, maar of je het beter gebruikt dan de concurrent.
+
+**Hoe blijf ik bij als het zo snel gaat?**
+Door principes te leren in plaats van tools. De briefing, de zes blokken, de vijf plekken waar modellen verzinnen — die blijven gelden als de productnamen veranderen.

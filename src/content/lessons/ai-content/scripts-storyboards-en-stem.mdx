@@ -1,0 +1,83 @@
+## Wat je leert
+
+- De drie lagen van een korte video: script, storyboard, stem, en in welke volgorde je ze maakt.
+- Waar AI de meeste tijd scheelt en waar jij zelf voor de camera moet.
+- Hoe je een kernstuk omzet in een script dat klinkt als spreken, niet als voorlezen.
+
+## Waarom dit belangrijk is
+
+Video is de vorm waar ondernemers het langst mee wachten, en de reden is zelden de camera. Het is het lege scherm ervoor: wat zeg ik, in welke volgorde, en hoe lang. Dat is precies het deel dat AI goed kan, mits je het de juiste bron geeft. Het deel dat AI niet kan, is het deel dat werkt: jouw gezicht, jouw stem, jouw manier van iets uitleggen. Deze les trekt de grens scherp, zodat je de ene helft uitbesteedt en de andere helft zelf doet.
+
+## De kern
+
+<ConceptDiagram title="Van kernstuk naar video" steps={[
+  { label: "Kernstuk", sub: "Artikel of lange opname" },
+  { label: "Script", sub: "Wat je zegt, in spreektaal", accent: true },
+  { label: "Storyboard", sub: "Wat je ziet, per zin" },
+  { label: "Opname", sub: "Jij, telefoon, daglicht" },
+  { label: "Montage", sub: "Knippen, ondertitels, kop" },
+]} caption="AI werkt vooral in stap 2, 3 en 5. Stap 4 is van jou." />
+
+**Script.** Een script is geen artikel dat je voorleest. Het is wat je zou zeggen als een klant het aan de keukentafel vroeg. Korte zinnen, één idee per dertig seconden, de conclusie in de eerste zin. Een artikel van 1.000 woorden levert geen video van zeven minuten op, maar drie video's van anderhalve minuut, elk over één inzicht.
+
+**Storyboard.** Per zin of alinea van het script: wat ziet de kijker? Jouw gezicht, een foto van het project, een getal op het scherm, je handen bij een installatie. Het storyboard voorkomt dat je zes minuten alleen een pratend hoofd filmt, en het is wat je meeneemt als boodschappenlijst naar de opname.
+
+**Stem.** Wie spreekt, en hoe. Voor video waarin vertrouwen het punt is (en dat is bij een klein bedrijf bijna alles), is dat jij, hoorbaar en zichtbaar. Voor uitlegvideo's over een scherm of een proces kan een voice-over volstaan. Een synthetische stem is daar technisch mogelijk, en de regel is eenvoudig: alleen je eigen stem (met toestemming vastgelegd), en je zegt erbij dat hij gegenereerd is. Nooit de stem van iemand anders.
+
+## Zo werkt het
+
+1. **Kies één inzicht uit het kernstuk.** Niet het hele artikel. De alinea waar klanten het vaakst op reageren, of de fout die je het vaakst ziet.
+2. **Laat het script schrijven in spreektaal**, met je stemprofiel, maximaal 200 woorden voor anderhalve minuut. Vraag expliciet om de conclusie in de eerste zin en om geen inleiding.
+3. **Lees het hardop.** Alles waar je over struikelt of wat je nooit zo zou zeggen, strepen. Dit is de redactieronde voor video; hij duurt drie minuten en hij is niet optioneel.
+4. **Laat een storyboard maken**: per zin één regel over wat er in beeld is, met als keuzes alleen wat je echt hebt: jijzelf, eigen foto's, een getal op scherm, je werkplek.
+5. **Neem op** met de telefoon, bij daglicht, met het script naast de lens. Drie takes, kies de beste; perfectie is hier een nadeel.
+6. **Monteer**: knip de haperingen, zet ondertitels erop (volgende les), begin met de sterkste zin.
+
+<MistakeCard mistake="Het artikel inkorten en voorlezen. Het resultaat klinkt als een nieuwslezer die jouw tekst voorleest, en kijkers haken af bij de tweede zin." fix="Laat het script schrijven alsof je het aan één klant uitlegt, met de conclusie vooraan en één idee per video. Lees het hardop en streep alles wat je niet zo zou zeggen. Als het nog niet klinkt als jij, is het probleem het stemprofiel, niet de video." />
+
+<Callout kind="dont" title="Een gegenereerde versie van jou">
+Een avatar of volledig gegenereerde video van jezelf is technisch mogelijk. Voor een klein bedrijf is het bijna altijd een slecht idee: het haalt precies weg wat de kijker zoekt, namelijk of hij jou vertrouwt. Gebruik AI voor script, storyboard, ondertitels en knippen. Sta zelf voor de camera. Een iets onhandige echte opname wint het van een gladde gegenereerde.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira heeft een artikel over waarom een eerste leidinggevende rol zwaarder voelt dan hij is. Ze kiest één inzicht: de meeste nieuwe leidinggevenden hebben niemand om mee te sparren, en verwarren dat met ongeschiktheid.
+
+Het script, 170 woorden, begint met: "Als je na drie maanden denkt dat je niet geschikt bent, is dat meestal niet zo. Je hebt alleen niemand om het tegen te zeggen." Daarna één geanonimiseerde situatie, één vraag die ze cliënten stelt, en als slot: "Stel die vraag deze week aan jezelf." Storyboard: Mira in beeld voor de eerste en laatste alinea, de vraag als tekst op scherm in het midden. Opname op haar telefoon, bij het raam, drie takes.
+
+Wat AI deed: het script uit het artikel halen, in haar stemprofiel, met de conclusie vooraan. Wat Mira deed: twee zinnen schrappen die ze nooit zo zou zeggen, en voor de camera gaan staan.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Van kernstuk naar videoscript" goal="Eén inzicht uit een artikel omzetten in een script van anderhalve minuut in spreektaal, met storyboard." variables={["inzicht", "artikelFragment", "doelgroep", "volgendeStap"]}>
+Maak een videoscript van maximaal 200 woorden (ongeveer anderhalve minuut spreektijd) over dit ene inzicht: \{inzicht\}
+
+Bron, gebruik alleen dit: \{artikelFragment\}
+Kijker: \{doelgroep\}
+Volgende stap voor de kijker aan het eind: \{volgendeStap\}
+
+Regels: spreektaal, alsof ik het aan één klant uitleg. De conclusie staat in de eerste zin. Geen inleiding, geen begroeting, geen 'in deze video'. Korte zinnen. Mijn stemprofiel geldt.
+
+Daarna een storyboard: per zin of alinea één regel over wat er in beeld is. Kies alleen uit: ik in beeld, een eigen foto, een getal of zin als tekst op scherm, mijn werkplek.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Waarom levert een artikel van 1.000 woorden geen video van zeven minuten op?
+2. Welke stap uit het proces kun je niet aan AI geven, en waarom niet?
+3. Wanneer is een synthetische stem acceptabel?
+
+*Antwoorden: 1 — één idee per video; een artikel bevat er meerdere en wordt dus drie korte video's. 2 — de opname: vertrouwen komt van een echt gezicht en een echte stem. 3 — alleen je eigen stem, met vastgelegde toestemming, bij uitlegvideo's zonder jou in beeld, en met vermelding dat hij gegenereerd is; nooit de stem van een ander.*
+
+## Samengevat
+
+- Drie lagen: script (wat je zegt), storyboard (wat je ziet), stem (wie het zegt). In die volgorde.
+- Eén inzicht per video, conclusie in de eerste zin, spreektaal. Hardop lezen is de redactieronde.
+- AI doet script, storyboard, knippen en ondertitels. Jij doet de opname.
+- Geen gegenereerde versie van jezelf; een echte, iets onhandige opname wint.
+
+## Volgende les
+
+Je hebt nu één opname. In **Short-form hergebruik en ondertitels** zie je hoe één langere opname tien korte wordt, en waarom ondertitels geen extra zijn maar de standaard.

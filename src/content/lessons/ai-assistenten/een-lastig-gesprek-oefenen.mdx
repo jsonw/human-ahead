@@ -1,0 +1,102 @@
+Er is een gesprek dat je uitstelt. Een klant die niet betaalt, een medewerker die structureel te laat is, een leverancier die je wilt verlaten, een prijsverhoging die je moet aankondigen. Je weet ongeveer wat je wilt zeggen en je hebt geen idee hoe de ander reageert. Een assistent kan die ander spelen, zo vaak als je wilt, zonder dat het iets kost als het misgaat.
+
+## Wat je maakt
+
+Een geoefend gesprek: een rolinstructie, tien minuten rollenspel, een nabespreking en drie zinnen die je in het echte gesprek gaat gebruiken. Rollenspel met een assistent is onderschat. Het is veilig, herhaalbaar en verrassend realistisch, zolang je de rol goed instrueert.
+
+<Callout kind="warning" title="Beschrijf de ander, noem hem niet">
+Je oefent een gesprek met een echt persoon, maar die persoon hoort niet in je assistent. Geen naam, geen bedrijfsnaam, geen details die naar iemand te herleiden zijn. Beschrijf de rol: "een klant van een installatiebedrijf die een factuur van vier maanden oud niet betaalt en vindt dat het werk niet goed is opgeleverd." Dat is genoeg voor een realistisch gesprek en het houdt persoonsgegevens buiten een tool waar ze niet horen. Module 6 gaat hier verder op in.
+</Callout>
+
+<BuildStep n={1} title="Kies het gesprek en je doel" minutes={3}>
+Kies het gesprek waar je het meest tegenop ziet. Niet het makkelijkste; daar leer je niets van.
+
+Schrijf dan in één zin op wat je aan het eind van het gesprek wilt hebben. Niet "dat het goed gaat" maar iets controleerbaars: "de klant zegt toe het openstaande bedrag binnen twee weken te betalen, of we hebben een concreet plan voor wat er eerst hersteld moet worden". Dat doel bepaalt hoe je het gesprek voert én hoe je straks beoordeelt of het is gelukt.
+
+Schrijf ook op wat je het meest vreest dat de ander zegt. Dat moment komt in het rollenspel, en dan ben je er klaar voor.
+</BuildStep>
+
+<BuildStep n={2} title="Schrijf de rolinstructie" minutes={6}>
+Een goede tegenspeler heeft vier dingen nodig: wie hij is, wat hij wil, waar hij geïrriteerd over is, en hoe hij zich gedraagt in een gesprek. Gebruik het sjabloon hieronder.
+
+Twee instructies maken het verschil tussen een oefening en een theaterstuk. Ten eerste: het model mag niet te snel toegeven. Een tegenspeler die na twee zinnen zegt "je hebt gelijk, ik betaal morgen" leert je niets. Ten tweede: één reactie per beurt, van realistische lengte. Mensen praten in twee of drie zinnen, niet in alinea's.
+</BuildStep>
+
+<PromptBlock title="Rolinstructie voor een lastig gesprek" goal="Zet dit als eerste bericht in een nieuw gesprek. Vul de ander in als rol, zonder naam of herleidbare details." variables={["rol", "wat_hij_wil", "irritatie", "gedrag", "jouw_rol", "situatie"]}>
+We oefenen een gesprek. Jij speelt \{rol\}. Ik ben \{jouw_rol\}.
+
+Situatie: \{situatie\}.
+
+Jij wilt: \{wat_hij_wil\}. Je bent geïrriteerd omdat: \{irritatie\}. In een gesprek gedraag je je zo: \{gedrag\}.
+
+Regels voor het rollenspel:
+- Blijf in je rol tot ik 'stop' zeg. Geef geen uitleg over wat je doet en geen tips tussendoor.
+- Geef één reactie per beurt, twee tot vier zinnen, zoals iemand echt zou praten.
+- Geef niet snel toe. Je verandert alleen van standpunt als ik iets zeg dat voor jou echt overtuigend is, en dan geleidelijk.
+- Als ik iets zeg dat je zou kwetsen of waar je dicht van zou gaan, reageer dan ook zo.
+
+Begin het gesprek: ik heb je net gebeld en jij neemt op.
+</PromptBlock>
+
+<BuildStep n={3} title="Voer het gesprek, tien minuten" minutes={10}>
+Typ wat je echt zou zeggen. Niet de nette versie; de versie die je onder spanning zou zeggen. Als je merkt dat je een zin typt die je nooit hardop zou durven, typ hem dan toch en kijk wat er gebeurt.
+
+Stop pas als je je doel hebt bereikt, of als het gesprek vastloopt. Allebei is goed. Een gesprek dat vastloopt, laat precies zien waar je in het echt ook zou vastlopen.
+
+Doe het daarna nog een keer, in een nieuw gesprek, met dezelfde rolinstructie en één ding anders. Een andere opening, of het bezwaar dat je vreest meteen zelf benoemen.
+</BuildStep>
+
+<WatchPoint at="het moment dat de tegenspeler boos of stil wordt">
+Dit is het moment waarvoor je oefent. Let op wat je eerste reflex is: verdedigen, toegeven, uitleggen, van onderwerp veranderen. Schrijf die reflex na het gesprek op. Het is zelden de reflex die je in het echt wilt hebben.
+</WatchPoint>
+
+<BuildStep n={4} title="Vraag een nabespreking" minutes={4}>
+Zeg "stop" en laat het model uit zijn rol stappen. Vraag dan een nabespreking met vier vaste vragen:
+
+1. Op welk moment was ik het overtuigendst, en waarom?
+2. Op welk moment verloor ik je, en wat had ik toen moeten zeggen?
+3. Wat dacht je als tegenspeler maar zei je niet?
+4. Welke ene zin van mij zou de echte persoon zich morgen nog herinneren?
+
+Vraag drie is de belangrijkste. Een echte klant vertelt je nooit wat hij dacht maar niet zei. De assistent wel.
+</BuildStep>
+
+<BuildStep n={5} title="Schrijf drie zinnen op" minutes={2}>
+Uit de twee gesprekken en de nabespreking haal je drie zinnen die je in het echte gesprek gaat gebruiken: je openingszin, je antwoord op het bezwaar dat je vreest, en de zin waarmee je het gesprek afsluit richting je doel.
+
+In je eigen woorden. Als het model een formulering voorstelde die je niet uit je mond krijgt, verander hem tot dat wel zo is.
+</BuildStep>
+
+<ExampleBusiness id="mira">
+Mira moet een cliënt vertellen dat ze het traject beëindigt: de cliënt komt steeds onvoorbereid en Mira merkt dat ze het traject meer wil dan de cliënt zelf. Ze stelt het gesprek al drie weken uit.
+
+De rolinstructie beschrijft "een dertiger in een eerste leidinggevende rol die coaching heeft aangevraagd omdat zijn werkgever het voorstelde, vriendelijk maar ontwijkend, voelt zich snel afgewezen". In het eerste rollenspel geeft Mira binnen vier beurten toe en biedt een pauze aan in plaats van een einde. Haar reflex is bekend.
+
+In het tweede gesprek benoemt ze in haar openingszin dat ze stopt en waarom, en laat ze de stilte staan. De nabespreking op vraag drie: "Ik dacht: eindelijk zegt iemand het hardop." Dat had ze niet verwacht. Het echte gesprek, een week later, duurde twaalf minuten.
+</ExampleBusiness>
+
+<Checklist id="ai-assistenten-een-lastig-gesprek-oefenen-1" title="Klaar als" items={[
+  "Mijn doel voor het gesprek is controleerbaar in één zin",
+  "De rolinstructie beschrijft de ander als rol, zonder naam of herleidbare details",
+  "De tegenspeler geeft niet te snel toe en praat in realistische beurten",
+  "Ik heb het gesprek twee keer gevoerd, met één ding anders",
+  "Ik heb de nabespreking gevraagd en het antwoord op vraag drie opgeschreven",
+  "Ik heb drie zinnen in mijn eigen woorden: opening, antwoord op het gevreesde bezwaar, afsluiting",
+]} />
+
+## Wat je bewaart
+
+De rolinstructie, met de persoonsbeschrijving vervangen door een algemene variant. De volgende keer dat je een gesprek van dit type moet voeren, hoef je alleen de situatie aan te passen. Veel ondernemers eindigen met drie of vier van deze instructies: de klant die niet betaalt, de medewerker die niet functioneert, de leverancier, de prijsverhoging.
+
+Bewaar ook je reflex uit de WatchPoint. Die verandert niet door één oefening, maar hij verandert wel als je hem kent.
+
+## Samengevat
+
+- Een assistent kan je lastigste gesprekspartner spelen, zo vaak als je wilt, zonder gevolgen.
+- De rol werkt als hij wat wil, ergens over geïrriteerd is, niet snel toegeeft en in korte beurten praat.
+- Beschrijf de ander als rol, nooit met naam of herleidbare details.
+- De nabespreking is het leerresultaat, vooral de vraag wat de ander dacht maar niet zei.
+
+## Volgende les
+
+Je hebt nu alles wat je nodig hebt om goed met een assistent te werken: briefing, context, patronen, rondes. Het probleem is dat je dat allemaal elke keer opnieuw moet aanleveren. Module 5 lost dat op. In **Van chat naar systeem** kijken we naar wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben, en hoe je ze zo inricht dat je je context nooit meer twee keer typt.

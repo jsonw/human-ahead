@@ -1,0 +1,88 @@
+## Wat je leert
+
+- Op welke vier plekken gegevens in een AI-tool achterblijven, en hoe lang.
+- Welke rechten klanten en medewerkers hebben, en wat dat betekent voor wat je in een tool zet.
+- De twaalf vragen die je een leverancier stelt vóór je tekent.
+
+Ook deze les is educatief, geen juridisch advies.
+
+## Waarom dit belangrijk is
+
+De meeste mensen denken bij een AI-tool aan het gesprek van nu. Maar wat je invoert, blijft staan: in je chatgeschiedenis, in geüploade bestanden, in het geheugen van de assistent, en in de logs van de leverancier. Een klant die vraagt "welke gegevens hebben jullie van mij?" heeft recht op een antwoord dat die plekken meeneemt. Als je niet weet waar het staat, kun je het niet vinden, en dus ook niet verwijderen.
+
+## De kern
+
+<ConceptDiagram title="Waar je invoer terechtkomt" steps={[
+  { label: "Chatgeschiedenis", sub: "Bij jou, zolang je het bewaart" },
+  { label: "Uploads en geheugen", sub: "Bestanden, projecten, kennisbanken" },
+  { label: "Logs bij de leverancier", sub: "Beperkte periode, verschilt per tool", accent: true },
+  { label: "Training", sub: "Alleen als dat aanstaat" },
+]} caption="De eerste twee beheer jij. De derde beheer je via de overeenkomst. De vierde zet je uit." />
+
+**Chatgeschiedenis en uploads** staan onder jouw controle. Zakelijke omgevingen hebben vaak beheerdersinstellingen voor hoe lang gesprekken bewaard blijven; sommige bieden automatisch verwijderen na een periode. Geüploade bestanden en het "geheugen" van een assistent blijven staan tot iemand ze weghaalt. Een project waarin een jaar aan klantbriefings zit, is een gegevensverzameling met een bewaartermijn, ook al voelt het niet zo.
+
+**Logs bij de leverancier** zijn de plek waar je het minst zicht op hebt. Leveranciers bewaren invoer vaak een beperkte tijd, bijvoorbeeld om misbruik te kunnen onderzoeken, ook als je zelf het gesprek hebt verwijderd. De termijn verschilt per leverancier en per abonnement; bij sommige zakelijke varianten is hij korter of in te stellen. Dit hoort in je verwerkersovereenkomst te staan. Staat het er niet, vraag het.
+
+**Training** is het punt waar het misging bij de gratis accounts in je register. In een zakelijke omgeving kun je het meestal uitzetten of staat het standaard uit. Controleer het, neem het niet aan.
+
+### Wie kan erbij
+
+Meer mensen dan je denkt. Collega's in een gedeelde werkruimte zien gedeelde projecten. Beheerders zien vaak meer dan gebruikers denken. Bij de leverancier kunnen medewerkers onder voorwaarden invoer bekijken, bijvoorbeeld bij een misbruikmelding. En sub-verwerkers (hostingpartijen, ondersteunende diensten) verwerken gegevens namens je leverancier. Een goede verwerkersovereenkomst noemt die sub-verwerkers en informeert je als er een bijkomt.
+
+### Rechten van betrokkenen
+
+Klanten, medewerkers en andere mensen van wie je gegevens verwerkt, hebben onder de AVG onder meer recht op **inzage**, **rectificatie**, **verwijdering**, **beperking** van de verwerking, **bezwaar** en **overdraagbaarheid**. In de praktijk betekent dat: als iemand vraagt wat je van hem hebt, moet je het kunnen vinden, ook in de AI-tool. Als iemand verwijdering vraagt, moet je het kunnen weghalen, ook uit projecten en geheugen.
+
+Hier zit ook de reden dat training uit moet staan. Gegevens die in een model zijn verwerkt, haal je er niet meer uit. Je kunt dan een verwijderverzoek niet volledig uitvoeren. Dat is geen theoretisch probleem; het is de praktische vertaling van een recht dat mensen hebben.
+
+<Callout kind="tip" title="Eigen bewaartermijn: korter dan je denkt">
+De AVG zegt: niet langer dan nodig voor het doel. Voor een AI-gesprek over een klantmail is het doel bereikt zodra de mail is verstuurd. Een werkafspraak als "gesprekken met klantgegevens verwijderen we na dertig dagen; projecten met klantmateriaal ruimen we op bij afronding van de opdracht" is concreet, haalbaar en verdedigbaar. Zet hem in je beleid onder gegevensomgang.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord had na een jaar twaalf projecten in de assistent, één per klant, met briefings, plattegronden en gespreksnotities. Handig voor het werk, maar drie van die klanten waren al een half jaar afgerond. Een oud-klant vroeg welke gegevens de studio nog had. De eigenaar vond de mails en de offertes in het CRM, en pas na een dag ook het project in de assistent. Sindsdien staat in het A4: project opruimen is onderdeel van de opleveringschecklist, en de beheerder controleert elk kwartaal welke projecten nog openstaan. De leverancier kreeg de twaalf vragen alsnog; het antwoord op de vraag over logs stond niet in de verwerkersovereenkomst en kwam per mail. Die mail zit nu in de map.
+</ExampleBusiness>
+
+## De twaalf leveranciersvragen
+
+Dit is de lijst uit de cursusmaterialen, als checklist. Stel ze vóór je tekent, en opnieuw als je overstapt op een ander abonnement. De antwoorden bewaar je bij de verwerkersovereenkomst.
+
+<Checklist id="ai-operating-system-bewaartermijnen-en-rechten-1" title="Twaalf vragen aan je leverancier" items={[
+  "Is er een verwerkersovereenkomst, en kan ik die vooraf lezen?",
+  "Waar worden onze gegevens opgeslagen en verwerkt? Als dat buiten de EER is: op welke basis?",
+  "Wordt onze invoer gebruikt voor het trainen of verbeteren van modellen, en kan dat uit?",
+  "Hoe lang bewaren jullie gesprekken, uploads en logs, en kunnen wij dat instellen?",
+  "Wie bij jullie kan onze invoer inzien, en onder welke voorwaarden?",
+  "Welke sub-verwerkers zetten jullie in, en hoe informeren jullie ons bij wijzigingen?",
+  "Hoe verwijderen wij gegevens op verzoek, en hoe lang duurt het voor het overal weg is?",
+  "Kunnen wij onze gegevens exporteren, in welk formaat?",
+  "Welke beveiligingsmaatregelen gelden: encryptie, toegangsbeheer, tweestapsverificatie, certificeringen?",
+  "Binnen welke termijn melden jullie een datalek aan ons, zodat wij onze eigen meldplicht kunnen halen?",
+  "Wat gebeurt er met onze gegevens als wij opzeggen?",
+  "Kunnen wij als beheerder zien wie wat heeft gedaan: gebruikers, projecten, gedeelde bestanden?",
+]} />
+
+Vraag tien verdient toelichting. Als jij als verantwoordelijke een datalek moet melden bij de Autoriteit Persoonsgegevens, geldt in beginsel een termijn van 72 uur na ontdekking. Dat lukt alleen als je leverancier je snel informeert. Een verwerkersovereenkomst die alleen "zonder onredelijke vertraging" zegt, is beter dan niets, maar een concrete termijn is beter.
+
+<MistakeCard mistake="De twaalf vragen stellen, de antwoorden in een mailwisseling laten staan en over een jaar niet meer weten wat er is afgesproken." fix="Eén map per leverancier: verwerkersovereenkomst, de antwoorden op de twaalf vragen, de datum, en wie het heeft gecontroleerd. Bij de halfjaarlijkse herziening van het A4 loop je de map langs." />
+
+## Controleer jezelf
+
+1. Je verwijdert een gesprek met klantgegevens uit je chatgeschiedenis. Is het daarmee overal weg?
+2. Waarom maakt training op je gegevens een verwijderverzoek van een klant moeilijk uitvoerbaar?
+3. Een leverancier zegt "wij zijn AVG-compliant". Welke vijf dingen vraag je als minimum?
+
+*Antwoorden: 1 — nee; de leverancier kan logs nog een periode bewaren, en gedeelde projecten of geheugen kunnen de gegevens ook nog bevatten. 2 — gegevens die in een model zijn verwerkt, kun je er niet gericht uit halen; je kunt dan niet volledig aan het verzoek voldoen. 3 — verwerkersovereenkomst, gegevenslocatie, gebruik voor training, bewaartermijn, sub-verwerkers; de volledige lijst heeft er twaalf.*
+
+## Samengevat
+
+- Invoer blijft op vier plekken: chatgeschiedenis, uploads en geheugen, logs bij de leverancier, en training als dat aanstaat.
+- Betrokkenen hebben rechten op inzage en verwijdering; je moet dus kunnen vinden en weghalen wat je in een tool hebt gezet.
+- Een eigen bewaartermijn is concreet en kort: na verzending, na afronding, na dertig dagen.
+- Twaalf vragen vóór je tekent, antwoorden in één map, jaarlijks nalopen.
+
+## Volgende les
+
+Governance en privacy zijn nu geregeld op papier. Of het werkt, hangt af van mensen. In module 5, **Aanvulling, controle, vaardigheden, verandering**, kijk je naar hoe je team met AI werkt: wat AI aanvult en wat bij mensen blijft, hoe controle een normaal onderdeel van het werk wordt, en hoe je weerstand serieus neemt zonder erdoor te verlammen.

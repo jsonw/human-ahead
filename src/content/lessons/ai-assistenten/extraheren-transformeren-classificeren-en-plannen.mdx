@@ -1,0 +1,117 @@
+## Wat je leert
+
+- De vier structuurpatronen: extraheren, transformeren, classificeren en plannen.
+- De ene regel die bij alle vier geldt: geef het schema vooraf.
+- Waarom je 200 klantreacties niet samenvat maar eerst indeelt.
+
+## Waarom dit belangrijk is
+
+Veel werk in een bedrijf is geen schrijven maar ordenen. Gegevens uit mails halen en in een lijst zetten. Notulen omzetten naar actiepunten. Reacties indelen in soorten. Een vaag plan omzetten in stappen met een volgorde. Dit werk kost veel tijd, is saai, en gaat met een assistent verrassend goed, mits je één ding doet dat bijna niemand doet: zeggen hoe het resultaat eruit moet zien vóórdat het model begint.
+
+## De kern
+
+De vier patronen hebben gemeen dat ze tekst omzetten in structuur. En bij structuur geldt: als jij het schema niet geeft, bedenkt het model er zelf een. Dat schema is dan elke keer anders, en dus onbruikbaar om mee verder te werken.
+
+| Patroon | Van | Naar | Het schema dat je vooraf geeft |
+|---|---|---|---|
+| Extraheren | Lopende tekst | Lijst van gegevens | De velden die je wilt, met naam |
+| Transformeren | Formaat A | Formaat B | Eén ingevuld voorbeeld van B |
+| Classificeren | Losse items | Items in categorieën | De categorieën, plus 'overig' |
+| Plannen | Doel | Stappen met volgorde | De randvoorwaarden en de vorm van een stap |
+
+### Extraheren: noem de velden
+
+"Haal de belangrijkste informatie uit deze mail" levert een samenvatting op. "Haal uit deze mail: naam, bedrijf, wat ze vragen, deadline, en of er een budget wordt genoemd; schrijf 'niet genoemd' als een veld ontbreekt" levert vijf velden op die je in een spreadsheet kunt plakken. Het verschil is dat je de velden hebt benoemd, en hebt gezegd wat er moet staan als iets ontbreekt. Zonder die laatste regel vult het model het gat met een gok.
+
+### Transformeren: laat één voorbeeld zien
+
+Van notulen naar actiepunten. Van een productbeschrijving naar een tabel met specificaties. Van een lange mail naar drie bulletpoints voor een collega. Beschrijven hoe het doelformaat eruitziet, werkt matig. Eén ingevuld voorbeeld laten zien, werkt vrijwel altijd. "Zo ziet een actiepunt eruit: [wie] [doet wat] [voor wanneer]. Voorbeeld: 'Sam stuurt het aangepaste voorstel voor vrijdag.' Zet deze notulen om in actiepunten in precies dat formaat."
+
+### Classificeren: geef de categorieën en een vluchtroute
+
+Dit is het patroon dat het vaakst verkeerd gaat, omdat mensen het model vragen om zelf categorieën te bedenken. Dat kan als verkenning, één keer. Maar zodra je wilt dat de indeling bruikbaar is, geef je de categorieën zelf. En je geeft er altijd een extra bij: "overig, met reden". Zonder die vluchtroute duwt het model elk item in de dichtstbijzijnde categorie, ook als het er niet in past.
+
+<ExampleComparison
+  before={<p>&ldquo;Hier zijn 200 klantreacties. Vat samen wat klanten vinden.&rdquo;</p>}
+  after={<p>&ldquo;Hieronder staan 200 klantreacties. Deel elke reactie in bij precies één van deze categorieën: planning en communicatie, kwaliteit van het werk, prijs en facturatie, gedrag van de monteur, overig (met in één woord waarom). Geef eerst het aantal per categorie. Vat daarna per categorie in drie regels samen wat er het vaakst wordt gezegd, met twee letterlijke citaten per categorie. Behandel 'overig' apart en noem elke reactie daarin.&rdquo;</p>}
+/>
+
+Waarom niet direct samenvatten? Omdat een samenvatting van 200 reacties een gemiddelde geeft, en het gemiddelde zegt dat klanten "over het algemeen tevreden" zijn. De vijftien reacties over de ene monteur die te laat komt, verdwijnen in dat gemiddelde. Na indelen zie je ze als groep.
+
+<WorkflowMap title="Van 200 reacties naar een beslissing" nodes={[
+  { kind: "input", label: "200 losse reacties" },
+  { kind: "ai", label: "Indelen in vijf categorieën" },
+  { kind: "logic", label: "Tellen per categorie" },
+  { kind: "ai", label: "Samenvatten per categorie" },
+  { kind: "human", label: "Jij leest 'overig' en beslist" },
+]} />
+
+### Plannen: geef de randvoorwaarden
+
+"Maak een plan voor de lancering van onze nieuwe dienst" levert een generiek stappenplan op dat voor elk bedrijf zou gelden. Het model mist wat jij weet: hoeveel tijd je hebt, wie het gaat doen, wat er al ligt, wat er absoluut niet kan. Geef die randvoorwaarden mee, en geef de vorm van een stap: wat, wie, wanneer, wat is af als het af is.
+
+Vraag daarna om de aannames. "Noem aan het eind vijf dingen die je hebt aangenomen omdat ik ze niet heb verteld." Daar staat vrijwel altijd iets tussen dat niet klopt, en dat is dan goedkoop te corrigeren.
+
+<MistakeCard
+  mistake="Het model vraagt zelf om categorieën te bedenken of velden te kiezen, en de uitkomst daarna gebruiken alsof het een vaste indeling is. Volgende week, met nieuwe reacties, bedenkt het model andere categorieën en kun je niets vergelijken."
+  fix="Verkennen mag het model doen, één keer. Daarna leg jij het schema vast: de velden, het voorbeeldformaat, de categorieën. Dat schema gebruik je elke keer letterlijk opnieuw. Alleen dan kun je week op week vergelijken."
+/>
+
+## Zo werkt het
+
+Zo pak je een structuurtaak aan, in vier stappen:
+
+1. **Bepaal wat je met het resultaat gaat doen.** In een spreadsheet plakken? Dan extraheren met velden. Doorsturen? Dan transformeren met een voorbeeld. Tellen en vergelijken? Dan classificeren met vaste categorieën. Uitvoeren? Dan plannen met randvoorwaarden.
+2. **Schrijf het schema vóór je de tekst plakt.** Velden, voorbeeld, categorieën of randvoorwaarden. Dit kost twee minuten en bepaalt de kwaliteit.
+3. **Voeg de ontbrekende-waarde-regel toe.** "Schrijf 'niet genoemd' als het ontbreekt." "Gebruik 'overig' als het nergens past." "Noem je aannames." Dit voorkomt gokken.
+4. **Controleer steekproefsgewijs.** Bij extraheren en classificeren: pak vijf willekeurige items en controleer of ze goed zijn verwerkt. Vijf goed is geen bewijs, vijf fout is wel een signaal.
+
+<Callout kind="warning" title="Structuur is geen rekenwerk">
+Tellen per categorie laat je het model doen als indicatie, niet als eindcijfer. Bij meer dan een paar dozijn items wil je de indeling in een spreadsheet hebben en daar laten tellen. Het model deelt in; software rekent.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Na elke oplevering stuurt Van Dijk een kort evaluatieformulier met één open vraag. Na een jaar lagen er ruim 150 antwoorden, nooit gelezen behalve de boze.
+
+De kantoormedewerker deelde ze in met vijf vaste categorieën en 'overig'. Planning en communicatie bleek de grootste groep, en binnen die groep ging het vrijwel altijd over één ding: niemand wist hoe laat de monteur zou komen. Niet of hij kwam, maar hoe laat.
+
+De oplossing was geen AI maar een sms de avond ervoor met een tijdvak van twee uur. De 'overig'-categorie bevatte drie reacties die apart werden opgevolgd, waaronder één over een factuur die nooit was ontvangen. Die had in een samenvatting van 150 reacties nooit het licht gezien.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Extraheren naar een vaste tabel" goal="Het extractiepatroon met benoemde velden en een ontbrekende-waarde-regel. Geschikt voor mails, formulieren, aanvragen. Hergebruik het schema elke keer letterlijk." variables={["velden", "bronteksten"]}>
+Hieronder staan een of meer teksten. Haal uit elke tekst precies deze velden: \{velden\}.
+
+Regels:
+- Eén rij per tekst, als tabel met de velden als kolommen, in deze volgorde.
+- Als een veld in een tekst niet voorkomt, schrijf dan 'niet genoemd'. Vul niets in op basis van een vermoeden.
+- Als een veld dubbelzinnig is (bijvoorbeeld twee mogelijke deadlines), neem dan beide op, gescheiden door een schuine streep, en zet er een vraagteken achter.
+- Verzin geen velden erbij en laat geen velden weg.
+
+Geef na de tabel één regel: hoeveel teksten je hebt verwerkt en bij hoeveel daarvan minstens één veld 'niet genoemd' is.
+
+Teksten:
+\{bronteksten\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat hebben de vier structuurpatronen gemeen in hoe je de opdracht formuleert?
+2. Waarom voeg je bij classificeren altijd een categorie 'overig' toe?
+3. Je wilt elke maand klantreacties indelen en vergelijken met de vorige maand. Wat moet er vast liggen?
+
+*Antwoorden: 1 — je geeft het schema vooraf: velden, voorbeeldformaat, categorieën of randvoorwaarden, plus een regel voor wat er gebeurt als iets ontbreekt. 2 — anders duwt het model elk item in de dichtstbijzijnde categorie, ook als het er niet past; 'overig' is bovendien vaak de interessantste groep. 3 — de categorieën, letterlijk hetzelfde elke maand; laat het model ze niet opnieuw bedenken.*
+
+## Samengevat
+
+- Extraheren: noem de velden. Transformeren: laat één voorbeeld zien. Classificeren: geef de categorieën plus 'overig'. Plannen: geef de randvoorwaarden en vraag naar aannames.
+- Geef het schema vóór je de tekst plakt, en gebruik hetzelfde schema elke keer opnieuw.
+- Een ontbrekende-waarde-regel voorkomt dat het model gaten vult met gokken.
+- Eerst indelen, dan samenvatten per groep. Direct samenvatten verliest de kleine, vaak belangrijkste groep.
+
+## Volgende les
+
+Je kent nu alle tien patronen. De meeste ga je zelden gebruiken; vijf ervan komen in jouw werk waarschijnlijk elke week terug. In **Bouw je patroonbibliotheek** kies je die vijf, schrijft ze uit in je eigen woorden met een voorbeeld uit je eigen werk, en test er twee. Dit wordt de kern van de workflows die je in module 5 bouwt.

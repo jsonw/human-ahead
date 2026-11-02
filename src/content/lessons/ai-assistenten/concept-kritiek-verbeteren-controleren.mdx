@@ -1,0 +1,101 @@
+## Wat je leert
+
+- Waarom het eerste antwoord een concept is en geen eindproduct, ook bij een goede briefing.
+- De vier rondes: concept, kritiek, verbeteren, controleren, en wat elke ronde van jou vraagt.
+- Wanneer je stopt, en wanneer je juist opnieuw begint.
+
+## Waarom dit belangrijk is
+
+De meeste mensen gebruiken een assistent in één poging. Ze geven een opdracht, lezen het antwoord, en doen één van twee dingen: ze nemen het over met wat kleine aanpassingen, of ze beginnen opnieuw met een andere prompt. Het eerste levert middelmatig werk op. Het tweede gooit alle context weg die het model net had opgebouwd. Er is een derde manier, en die kost nauwelijks meer tijd: werken in rondes.
+
+## De kern
+
+Een goede schrijver schrijft ook geen eindversie in één keer. Hij maakt een concept, leest het kritisch, verbetert, en controleert voordat het de deur uitgaat. Het verschil met een assistent is dat je elk van die stappen expliciet moet vragen. Het model doet uit zichzelf alleen stap één.
+
+<ConceptDiagram title="Vier rondes" steps={[
+  { label: "Concept", sub: "Je briefing, het eerste antwoord" },
+  { label: "Kritiek", sub: "Het model leest, jij leest", accent: true },
+  { label: "Verbeteren", sub: "Gericht, alleen wat moet" },
+  { label: "Controleren", sub: "Tegen je criteria en je niet-lijst" },
+]} caption="Ronde twee is de ronde die iedereen overslaat, en de ronde die het verschil maakt." />
+
+**Ronde 1: concept.** Je briefing uit module 1, uitgevoerd. Verwacht een zeven. Een zeven is goed; het is grondstof. Lees het één keer, zonder meteen te corrigeren.
+
+**Ronde 2: kritiek.** Twee lezers. Eerst jij: wat zou je veranderen voordat je dit verstuurt? Schrijf dat op in twee of drie punten, concreet, met de zin waar het om gaat. Dan het model, met het kritiekpatroon uit module 3: een perspectief, drie punten, geen complimenten, citaten. Leg beide lijsten naast elkaar. Wat jullie allebei zien, moet zeker anders. Wat alleen het model ziet, beoordeel je. Wat alleen jij ziet, is vaak smaak; dat mag ook.
+
+**Ronde 3: verbeteren.** Niet "verwerk de kritiek" maar gericht: welke punten, wat moet het worden, wat blijft onaangeraakt. "Verwerk punt 1 en 3. Punt 2 laat je zitten, dat is een bewuste keuze. Verander verder niets." Zonder die laatste zin herschrijft het model ook wat al goed was.
+
+**Ronde 4: controleren.** De laatste ronde is geen leesronde maar een afvinkronde. Je laat het model de tekst controleren tegen je kwaliteitscriteria en je niet-lijst uit je bedrijfscontext, punt voor punt, met een ja of nee per punt. Daarna kijk jij zelf nog één keer naar de plekken waar modellen voorspelbaar fouten maken: cijfers, namen, beloftes, bronnen.
+
+<PullQuote>Het eerste antwoord is niet het product. Het is het begin van het gesprek.</PullQuote>
+
+<MistakeCard
+  mistake="Na een matig concept opnieuw beginnen met een 'betere prompt'. Je verliest de context die er al staat en begint weer bij een zeven, alleen een andere."
+  fix="Doorvragen in hetzelfde gesprek: wat moet anders, waarom, met welk voorbeeld. Opnieuw beginnen is alleen zinvol als het concept het verkeerde probleem oplost, of als het gesprek zo lang is dat het begin uit het venster valt."
+/>
+
+## Zo werkt het
+
+Zo ziet een volledige cyclus eruit voor een tekst die naar buiten gaat. Reken op tien tot vijftien minuten.
+
+1. **Briefing en concept.** Zes onderdelen, bedrijfscontext vooraan. Lees het concept één keer en noteer je eigen twee of drie punten.
+2. **Kritiek vragen.** Kritiekpatroon, één perspectief (de ontvanger). Vergelijk met je eigen punten.
+3. **Gericht verbeteren.** Noem de punten die het model moet verwerken, de punten die het moet laten zitten, en de zin "verander verder niets".
+4. **Tweede kritiek alleen als het nodig is.** Bij een tekst met gevolgen (offerte, moeilijke klantmail) een tweede ronde vanuit een ander perspectief, bijvoorbeeld een collega die het moet uitvoeren. Bij een gewone mail sla je dit over.
+5. **Controleren.** Criteria en niet-lijst afvinken, dan je eigen check op cijfers, namen, beloftes.
+
+**De stopregel.** Je stopt na ronde vier, of eerder als een kritiekronde alleen nog opmerkingen over stijl oplevert. Meer dan twee kritiek-verbeterlussen is zelden nuttig: na de tweede lus verbeter je niet meer, je verschuift alleen nog. Als je na twee lussen nog niet tevreden bent, ligt het probleem bij de briefing of bij het doel, niet bij het model.
+
+<Callout kind="note" title="Niet elke tekst verdient vier rondes">
+Een interne notitie van vier regels krijgt één ronde. Een offerte van drie pagina's krijgt alle vier, met twee perspectieven in ronde twee. De werkwijze is niet dat je altijd alles doet, maar dat je weet welke rondes je overslaat en waarom.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Een klant mailt dat de warmtepomp na installatie meer lawaai maakt dan beloofd en dat hij overweegt de laatste factuur niet te betalen. De eigenaar laat een concept schrijven: erkenning, uitleg over inregelen, voorstel voor een bezoek. Een zeven.
+
+Zijn eigen kritiek: te lang, en de factuur wordt nergens genoemd. De kritiek van het model vanuit de klant: de uitleg over inregelen klinkt als een excuus, en er staat geen datum in. Twee van de vier punten overlappen.
+
+Verbeteren: "Verwerk alle vier. Houd de eerste twee zinnen, die zijn goed. Noem de factuur in één zin aan het eind, zonder dreigen. Verander verder niets." Controleren: tegen de niet-lijst blijkt dat het concept "we garanderen" bevat. Dat woord gaat eruit. De eigen check: de genoemde geluidswaarde staat ook in de offerte, dus die mag blijven.
+
+Twaalf minuten. De mail van de klant is de eerste in weken die niet escaleert.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Controleronde" goal="Ronde vier. Laat het model de tekst afvinken tegen jouw criteria en niet-lijst, met een ja of nee per punt. Je eigen check op cijfers en beloftes komt daarna." variables={["criteria", "niet_lijst", "tekst"]}>
+Controleer de tekst hieronder. Geef geen mening en stel geen verbeteringen voor. Loop alleen de volgende punten af en geef per punt ja of nee, met bij elke nee het citaat uit de tekst waar het misgaat.
+
+Kwaliteitscriteria:
+\{criteria\}
+
+Dingen die er nooit in mogen staan:
+\{niet_lijst\}
+
+Sluit af met een lijst van elk getal, elke naam, elke datum en elke belofte in de tekst, zodat ik die zelf kan controleren.
+
+Tekst:
+\{tekst\}
+</PromptBlock>
+
+Die laatste alinea is de overdracht naar jou. Het model vindt de getallen en beloftes; jij controleert of ze kloppen. Dat kan het model niet voor je doen.
+
+## Controleer jezelf
+
+1. Het concept is een zeven. Wat doe je als eerste?
+2. Waarom zeg je bij het verbeteren expliciet wat er níet mag veranderen?
+3. Na twee kritiek-verbeterlussen ben je nog niet tevreden. Waar zit het probleem waarschijnlijk?
+
+*Antwoorden: 1 — één keer lezen en je eigen twee of drie punten noteren, vóór je het model om kritiek vraagt. 2 — anders herschrijft het model ook wat al goed was, en verlies je wat je in ronde één had gewonnen. 3 — bij de briefing of het doel; na twee lussen verbeter je niet meer maar verschuif je alleen.*
+
+## Samengevat
+
+- Het eerste antwoord is een concept. Een zeven is de bedoeling.
+- Vier rondes: concept, kritiek (jij én het model), gericht verbeteren, controleren. Ronde twee wordt het vaakst overgeslagen.
+- Doorvragen in hetzelfde gesprek; opnieuw beginnen alleen als het concept het verkeerde probleem oplost.
+- Stopregel: na ronde vier, of eerder als de kritiek alleen nog over stijl gaat. Nooit meer dan twee lussen.
+
+## Volgende les
+
+De rondes werken alleen als je vervolgvragen iets opleveren. "Maak het beter" doet dat niet. In **Doorvragen dat werkt** krijg je zes zinnen die vrijwel altijd verbetering opleveren, en twee die het juist slechter maken, met de reden waarom.

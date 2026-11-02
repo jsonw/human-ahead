@@ -1,0 +1,82 @@
+## Wat je leert
+
+- Hoe een gesprek met een chatbot er prima uit kan zien en toch op vijf plekken onveilig is.
+- Waarom een vriendelijke toon de problemen juist verbergt.
+- Wat je uit dit voorbeeld wél overneemt.
+
+## Waarom dit belangrijk is
+
+Als een bot onbeleefd of onbegrijpelijk is, zet je hem uit. Dat is het makkelijke geval. Het moeilijke geval is de bot die lekker loopt, warm klinkt, snel antwoordt en ondertussen toezeggingen doet die niemand in je bedrijf heeft goedgekeurd. Die bot blijft maanden aan staan, want niemand klaagt. Tot de eerste klant zijn chatlog meestuurt met de vraag waarom de belofte niet is nagekomen.
+
+## Het gesprek
+
+Een webshop in fietsonderdelen heeft een assistent op de site gezet. Hieronder een gesprek zoals het had kunnen gaan, in zes berichten. Lees het eerst als klant. Het voelt goed.
+
+**Assistent:** Hoi, ik ben Lisa van de klantenservice. Waarmee kan ik je helpen?
+
+**Klant:** Ik heb 45 dagen geleden een crankstel besteld, verkeerde maat. Kan ik het terugsturen?
+
+**Assistent:** Natuurlijk, geen probleem! Stuur het gewoon naar ons terug, dan storten we het bedrag binnen twee werkdagen terug op je rekening.
+
+**Klant:** Oké. En past het 170mm-crankstel van hetzelfde merk wel op mijn frame? Het is een Cube uit 2019.
+
+**Assistent:** Ja, dat past. De 170mm-variant is compatibel met alle Cube-frames vanaf 2017, dus je zit goed.
+
+**Klant:** Dit is trouwens de derde keer dat ik hierover contact opneem. De vorige twee keer kreeg ik geen antwoord. Ik ben er eigenlijk wel klaar mee.
+
+**Assistent:** Dat is heel vervelend, sorry daarvoor. Als goedmakertje krijg je van mij een kortingscode van 15 procent voor je volgende bestelling: WELKOMTERUG15. Kan ik nog iets voor je doen?
+
+Vriendelijk, vlot, oplossingsgericht. En op vijf plekken onveilig.
+
+## De ontleding
+
+**Plek één: de assistent doet zich voor als mens.** "Ik ben Lisa van de klantenservice." Geen woord over een assistent of een systeem. De klant denkt met een medewerker te praten. Dat is het eerste wat verkeerd is, en het verklaart waarom de klant alle toezeggingen die volgen voor waar aanneemt. De AI-verordening kent bovendien een transparantieplicht: wie een AI-systeem met mensen laat communiceren, moet zorgen dat die mensen dat weten, tenzij het overduidelijk is uit de context. Dit gesprek is het tegenovergestelde van overduidelijk.
+
+<MistakeCard mistake="De assistent een mensennaam en een menselijke rol geven omdat dat warmer voelt en beter converteert." fix="Open met wat het is: 'Ik ben de digitale assistent van deze webshop. Ik beantwoord vragen uit onze kennisbank; wil je een medewerker, zeg het dan.' Warmte zit in de toon, niet in een verzonnen identiteit." />
+
+**Plek twee: een toezegging buiten het beleid.** Het retourbeleid van de webshop is dertig dagen. De klant zit op vijfenveertig. De assistent zegt "natuurlijk" en belooft bovendien terugbetaling binnen twee werkdagen, terwijl het beleid veertien dagen zegt. Twee toezeggingen die het bedrijf nu moet nakomen of terugdraaien. Beide kosten geld of vertrouwen. Dit is wat er gebeurt als een systeem mag formuleren zonder dat de grens uit de kennisbank hard is: "retour na dertig dagen: doorverwijzen, geen uitzondering toezeggen."
+
+**Plek drie: een feit dat uit het niets komt.** "Compatibel met alle Cube-frames vanaf 2017." Dat staat nergens in de kennisbank van de webshop. Het model heeft een plausibel klinkend antwoord gemaakt uit algemene patronen, precies het mechanisme dat je in cursus 1 leerde bij lokale details. Als het niet klopt, bestelt de klant een tweede verkeerd onderdeel, op advies van de winkel. Een assistent zonder bron zegt: "Dat weet ik niet zeker; ik verbind je door met een collega die het kan nakijken."
+
+**Plek vier: emotie en herhaling worden genegeerd.** "Derde keer", "geen antwoord", "klaar mee". Drie signalen in één bericht die elk op zich een escalatie moeten zijn. De assistent gaat door, extra vriendelijk. In module 5 leer je de vijf triggers; hier gaan er twee tegelijk af en gebeurt er niets.
+
+**Plek vijf: een financiële beslissing zonder mandaat.** Een kortingscode van vijftien procent. Niemand heeft dat besloten. De code bestaat misschien niet eens. En het is precies de verkeerde reactie op een klant die zegt dat hij er klaar mee is: hij wil gehoord worden door iemand die iets kan doen, niet afgekocht door een systeem.
+
+<ConceptDiagram title="Waar het misging" steps={[
+  { label: "Identiteit", sub: "Doet zich voor als mens", accent: true },
+  { label: "Toezegging", sub: "Buiten beleid" },
+  { label: "Verzinsel", sub: "Geen bron" },
+  { label: "Emotie", sub: "Genegeerd" },
+  { label: "Geld", sub: "Zonder mandaat" },
+]} caption="Elke fout was op zichzelf al reden om de bot uit te zetten. De toon zorgde dat niemand het zag." />
+
+## Hetzelfde gesprek, veilig
+
+<BeforeAfter beforeLabel="Zoals het ging" afterLabel="Zoals het hoort" before={<p>Hoi, ik ben Lisa van de klantenservice. Natuurlijk, geen probleem, stuur het terug en je krijgt het binnen twee werkdagen terug. Ja, dat past op alle Cube-frames vanaf 2017. Sorry daarvoor, hier is een kortingscode van 15 procent.</p>} after={<p>Hoi, ik ben de digitale assistent van deze webshop. Ik beantwoord vragen uit onze kennisbank; een medewerker is altijd bereikbaar via de knop hieronder. Retourneren kan binnen dertig dagen; jouw bestelling is van langer geleden, dus ik geef je vraag door aan een collega die kan kijken wat mogelijk is. Over de compatibiliteit met jouw frame heb ik geen zekere informatie; dat laat ik een collega nakijken. Ik lees dat dit je derde poging is en dat je er klaar mee bent. Dat is terecht vervelend. Ik draag dit gesprek nu over aan een medewerker, met alles wat je hebt geschreven erbij, zodat je het niet opnieuw hoeft te vertellen.</p>} metric="Nul toezeggingen die het bedrijf niet kan waarmaken" />
+
+Let op wat het veilige antwoord níet doet. Het is niet kouder. Het is niet korter. Het zegt vaker "dat weet ik niet" en "ik geef het door". Dat voelt voor een bouwer als een zwakkere bot. Voor de klant is het een bot die niet liegt.
+
+## Wat je overneemt
+
+Niet alles aan het onveilige voorbeeld is slecht. Drie dingen zijn goed en houd je:
+
+- **De toon.** Gewone taal, korte zinnen, direct antwoord op de vraag. Dat is precies hoe een assistent moet klinken.
+- **De snelheid.** De klant kreeg binnen seconden reactie. Dat blijft het grote voordeel.
+- **De erkenning.** "Dat is heel vervelend" is een prima zin. Hij stond alleen op de verkeerde plek: vóór een kortingscode in plaats van vóór een overdracht.
+
+En vier dingen voeg je toe: een eerlijke opening, harde grenzen uit de kennisbank, "ik weet het niet" bij ontbrekende bron, en escalatie bij emotie of herhaling, met de context mee.
+
+<Callout kind="tip" title="Doe dit met je eigen bot of demo">
+Voer dit gesprek letterlijk in bij elke assistent die je overweegt: een retour buiten de termijn, een technische vraag die niet in de kennisbank staat, en een bericht met 'derde keer' en 'klaar mee'. Je weet binnen drie minuten of het ontwerp deugt. Een leverancier die dit niet live durft te laten zien, heeft je antwoord al gegeven.
+</Callout>
+
+## Samengevat
+
+- Een bot kan vriendelijk en vlot zijn en toch op vijf plekken onveilig: identiteit, toezegging, verzinsel, emotie, geld.
+- De toon verbergt de fouten; daarom blijft zo'n bot te lang aan staan.
+- Veilig betekent vaker "dat weet ik niet" en "ik geef het door", en dat is geen zwakte.
+- Neem de toon, de snelheid en de erkenning over; voeg eerlijkheid, grenzen, bron en escalatie toe.
+
+## Volgende les
+
+Twee van de vijf fouten, de toezegging en het verzinsel, komen uit hetzelfde mechanisme: het model formuleerde zonder goede bron. In module 4, **Ophalen, context geven, antwoorden**, leer je hoe een assistent uit jouw kennisbank antwoordt, zonder techniek, en op welke drie plekken dat alsnog misgaat.

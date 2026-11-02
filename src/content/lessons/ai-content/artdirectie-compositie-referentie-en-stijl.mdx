@@ -1,0 +1,101 @@
+## Wat je leert
+
+- Waarom een beeldbriefing dezelfde logica volgt als een tekstbriefing.
+- De vier onderdelen van een beeldbriefing en hoe je er één variabele per keer aan verandert.
+- Wanneer je géén gegenereerd beeld gebruikt, ook als het makkelijk kan.
+
+## Waarom dit belangrijk is
+
+Beeldgeneratie heeft hetzelfde probleem als tekstgeneratie, alleen zie je het sneller. Typ "modern kantoor" en je krijgt het gemiddelde van alle moderne kantoren: veel glas, een plant, warm zonlicht van links, niemand aan het werk. Herkenbaar als AI binnen een seconde, en herkenbaar als niet-van-jou binnen twee.
+
+Een fotograaf die je inhuurt, krijgt een briefing. Wat moet erop, voor wie, hoe moet het aanvoelen, wat is de referentie, wat mag niet. Een beeldgenerator heeft precies dezelfde briefing nodig. Het verschil is dat de fotograaf doorvraagt als de briefing dun is, en het model gewoon het gemiddelde levert.
+
+## De kern
+
+<ConceptDiagram title="De vier onderdelen van een beeldbriefing" steps={[
+  { label: "Onderwerp", sub: "Wat er letterlijk op staat" },
+  { label: "Compositie", sub: "Kader, afstand, hoek, waar het oog heen gaat" },
+  { label: "Licht en stijl", sub: "Lichtbron, kleur, materiaal, sfeer", accent: true },
+  { label: "Referentie", sub: "Je eigen beeldstijlgids, geen fotograaf" },
+]} caption="De meeste mensen vullen alleen het eerste onderdeel in. Het derde bepaalt of het beeld van jou is." />
+
+**Onderwerp.** Wat staat erop, in concrete termen. Niet "een kantoor" maar "een vergaderruimte voor zes personen met een tafel van hergebruikt eiken, aan het eind van een werkdag, één laptop nog open". Hoe specifieker, hoe minder het model invult.
+
+**Compositie.** Van hoe dichtbij, vanuit welke hoek, wat staat centraal, hoeveel lucht eromheen. "Ooghoogte, drie kwart aanzicht, de tafel vult twee derde van het beeld, ruimte boven voor tekst." Dit is wat een artdirecteur aan een fotograaf vertelt en wat bijna niemand aan een model vertelt.
+
+**Licht en stijl.** Natuurlijk licht van een raam links, bewolkt; of hard kunstlicht; of avond. Kleurtemperatuur, contrast, korrel, of het eruit moet zien als een foto, een illustratie, een technische tekening. Dit onderdeel maakt het verschil tussen "een beeld" en "een beeld van jullie".
+
+**Referentie.** Je eigen beeldstijlgids (die maak je in de volgende les) en eventueel een eigen foto als uitgangspunt. Geen naam van een fotograaf of illustrator. Daarover hieronder meer.
+
+<Definition term="Artdirectie">
+De keuzes die bepalen hoe iets eruitziet voordat het gemaakt wordt: onderwerp, compositie, licht, stijl. Bij een fotoshoot doe je dat vooraf; bij beeldgeneratie ook. Wie het overslaat, laat het model artdirecteur zijn.
+</Definition>
+
+## Zo werkt het
+
+Itereren is waar de meeste tijd verloren gaat, omdat mensen na een tegenvallend beeld de hele briefing omgooien. Doe het zo:
+
+1. **Schrijf de vier onderdelen uit** vóór je iets genereert. Vier regels.
+2. **Genereer twee tot vier varianten** van dezelfde briefing. Bekijk ze samen. Wat klopt in alle vier? Dat zit goed in de briefing. Wat klopt in geen van de vier? Dat ontbreekt in de briefing.
+3. **Verander één onderdeel.** Bijvoorbeeld alleen het licht. Genereer opnieuw. Zo leer je wat welk woord doet, en kun je dat volgende keer hergebruiken.
+4. **Stop na drie rondes.** Als het dan nog niet klopt, is het onderwerp waarschijnlijk niet geschikt voor generatie (zie hieronder) of ontbreekt je beeldstijlgids.
+5. **Bewaar de briefing** bij het beeld dat je gebruikt. Over een maand wil je iets soortgelijks maken.
+
+<MistakeCard mistake="'In de stijl van [bekende fotograaf]' of '[bekend merk]' als referentie. Het werkt vaak verrassend goed, en dat is het probleem." fix="Beschrijf wat je in die stijl aantrekt in eigen woorden: 'zacht daglicht, gedempte kleuren, veel negatieve ruimte, geen mensen'. Dat levert een beeld op dat van jou is in plaats van een herkenbare kopie, en het is de basis van je eigen stijlgids." />
+
+<Callout kind="warning" title="Gegenereerd is niet vrij">
+Een beeld dat herkenbaar lijkt op het werk van een bestaande fotograaf, illustrator of merk is een reputatierisico en mogelijk een juridisch probleem, ook al is het gegenereerd. Hetzelfde geldt voor herkenbare personen en logo's. De voorwaarden voor commercieel gebruik verschillen per tool en veranderen; controleer de actuele voorwaarden van de tool die je gebruikt voordat je iets publiceert.
+</Callout>
+
+## Wanneer wel, wanneer niet
+
+<ComparisonCards items={[
+  { title: "Eigen foto", sub: "Telefoon of fotograaf", strong: ["Echte projecten, echte mensen, echte producten", "Bewijs dat niemand kan kopiëren", "Vertrouwen"], weak: ["Kost tijd of geld", "Niet altijd beschikbaar op het moment dat je het nodig hebt"], verdict: "Standaard voor alles wat over jullie werk gaat." },
+  { title: "Gegenereerd beeld", sub: "Met beeldbriefing en stijlgids", strong: ["Concepten, sfeer, abstracties, illustraties bij artikelen", "Snel en herhaalbaar in één stijl", "Geen rechtenvragen over stockmodellen"], weak: ["Nooit voor echte projecten of teamleden", "Herkenbaar als AI zonder goede briefing", "Voorwaarden per tool"], verdict: "Voor beeld dat iets uitlegt of een sfeer zet, nooit voor beeld dat iets bewijst." },
+  { title: "Stockbeeld", sub: "Gekocht of gratis", strong: ["Snel", "Juridisch helder bij een goede licentie"], weak: ["Iedereen gebruikt dezelfde", "Past zelden bij je stijlgids"], verdict: "Noodoplossing. Als je het gebruikt, bewerk het dan naar je stijl." },
+]} />
+
+De regel die eruit volgt: alles wat bewijst dat jullie iets hebben gedaan, is echt. Een opgeleverd kantoor, een geplaatste warmtepomp, Mira in gesprek. Alles wat iets uitlegt of een sfeer zet, mag gegenereerd. Een gegenereerd "team" op je over-ons-pagina is het eerste wat een klant doorziet, en daarmee ondermijn je precies het vertrouwen waar al je andere content voor werkt.
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord wil beeld bij een artikel over hoeveel ruimte je nodig hebt na hybride werken. Eerste poging: "modern kantoor met flexibele werkplekken". Het resultaat zou van elk kantoorinrichtingsbedrijf ter wereld kunnen zijn.
+
+Tweede poging, vier onderdelen. Onderwerp: een half lege kantoorvloer op een dinsdagmiddag, acht bureaus waarvan drie bezet, jassen over stoelen. Compositie: vanaf de ingang, ooghoogte, de lege bureaus vooraan, ruimte boven voor de kop. Licht en stijl: bewolkt daglicht door hoge ramen, gedempte kleuren, lichte korrel, fotografisch, geen warme gloed. Referentie: de eigen stijlgids, met als vaste regel dat ruimtes in gebruik zijn, nooit showroom-leeg.
+
+Drie rondes, alleen het licht aangepast. Het beeld bij het artikel ziet er nu uit als een echte kantoorvloer op een echte dinsdag. Voor de foto's van het opgeleverde project ernaast gebruikt Sam zijn telefoon. Dat is het bewijs; het gegenereerde beeld zet alleen de sfeer.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Beeldbriefing in vier onderdelen" goal="De vaste briefing voor elk gegenereerd beeld. Vul in, genereer twee tot vier varianten, verander daarna één onderdeel per ronde." variables={["onderwerp", "compositie", "lichtEnStijl", "stijlgidsRegels", "formaat"]}>
+Maak een beeld volgens deze briefing.
+
+Onderwerp (letterlijk wat erop staat): \{onderwerp\}
+Compositie (afstand, hoek, wat centraal, ruimte voor tekst): \{compositie\}
+Licht en stijl (lichtbron, kleur, materiaal, fotografisch of illustratief): \{lichtEnStijl\}
+Vaste regels uit onze beeldstijlgids: \{stijlgidsRegels\}
+Formaat: \{formaat\}
+
+Geen tekst in het beeld. Geen herkenbare personen, logo's of merken. Geen verwijzing naar de stijl van bestaande fotografen of merken.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Welk van de vier onderdelen laten mensen het vaakst weg, en wat is het gevolg?
+2. Waarom verander je per iteratie maar één onderdeel?
+3. Mag je een gegenereerd beeld gebruiken voor de foto van je team op de over-ons-pagina?
+
+*Antwoorden: 1 — licht en stijl (en compositie); zonder die krijg je het gemiddelde beeld dat iedereen krijgt. 2 — anders weet je niet welk woord welk effect had en kun je niets hergebruiken. 3 — nee: alles wat bewijst dat jullie iets zijn of hebben gedaan, is echt; een gegenereerd team ondermijnt het vertrouwen waar je content voor werkt.*
+
+## Samengevat
+
+- Een beeldgenerator heeft dezelfde briefing nodig als een fotograaf: onderwerp, compositie, licht en stijl, referentie.
+- Itereer met één onderdeel per ronde en stop na drie rondes.
+- Referentie is je eigen stijlgids, nooit de naam van een fotograaf of merk. Gegenereerd is niet vrij van rechten of reputatierisico.
+- Wat bewijst is echt; wat uitlegt of sfeer zet mag gegenereerd.
+
+## Volgende les
+
+Je kunt nu één goed beeld briefen. In **Merkconsistentie in beeld** zorg je dat het tiende beeld bij het eerste past: een beeldstijlgids van vijf regels, en drie beelden die eraan voldoen.

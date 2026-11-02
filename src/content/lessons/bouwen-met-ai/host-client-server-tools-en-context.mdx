@@ -1,0 +1,88 @@
+## Wat je leert
+
+- De vijf onderdelen van MCP (host, client, server, tools, context) en wat elk doet, zonder jargon.
+- Hoe één vraag aan een assistent via MCP bij jouw systeem terechtkomt, en waar in die keten de controles zitten.
+- Vijf vragen die je stelt vóór je een MCP-server aansluit op iets met bedrijfsgegevens.
+
+## Waarom dit belangrijk is
+
+Een AI-assistent zonder toegang tot je systemen is een slimme gesprekspartner die niets van je bedrijf weet. Tot nu toe was elke koppeling maatwerk. MCP maakt het een standaard: één manier waarop een assistent tools en gegevens van andere systemen kan gebruiken. Dat is de reden dat je het de komende jaren in elke tool tegenkomt. En omdat het toegang geeft tot jouw systemen, is het ook de plek waar een verkeerd ontwerp de grootste schade doet. Je hoeft geen server te bouwen. Je moet wel kunnen beoordelen wat je aansluit.
+
+## De kern
+
+<Definition term="MCP (Model Context Protocol)">
+Een open standaard waarmee een AI-assistent op een gecontroleerde manier tools en gegevens van andere systemen kan gebruiken. Een MCP-server biedt een vaste lijst mogelijkheden aan, bijvoorbeeld 'zoek in de kennisbank' of 'lees afspraken'. De assistent kan alleen gebruiken wat de server aanbiedt, en alleen met de rechten die de server heeft gekregen.
+</Definition>
+
+<ConceptDiagram title="De keten van een MCP-aanroep" steps={[
+  { label: "Host", sub: "De app waarin je met de assistent praat" },
+  { label: "Client", sub: "Het onzichtbare deel dat met één server praat" },
+  { label: "Server", sub: "Biedt tools en context van één systeem aan", accent: true },
+  { label: "Jouw systeem", sub: "Agenda, CRM, kennisbank" },
+]} caption="De server is de grens. Wat hij niet aanbiedt, bestaat voor de assistent niet." />
+
+**Host.** De applicatie waarin je met de assistent werkt: een desktop-app, een code-editor, een eigen bedrijfsapp. De host bepaalt welke servers mogen meedoen en vraagt jou om toestemming als de assistent een tool wil gebruiken. De host is de plek waar jij de knop 'ja' of 'nee' ziet.
+
+**Client.** Een onderdeel in de host dat het gesprek voert met één server. Je ziet hem niet. Hij vertaalt 'de assistent wil tool X aanroepen met deze gegevens' naar een bericht dat de server begrijpt, en het antwoord weer terug. Elke server heeft zijn eigen client.
+
+**Server.** Het stukje software dat één systeem beschikbaar maakt. Een MCP-server voor je agenda biedt bijvoorbeeld twee tools aan: 'lees afspraken' en 'stel afspraak voor'. De server draait op je eigen computer of bij een leverancier, en werkt met een account of een sleutel voor het systeem waar hij bij hoort. Welke tools hij aanbiedt en met welke rechten dat account werkt, bepaalt wie de server inricht. Dat ben jij, of je leverancier.
+
+**Tools.** Dingen die de assistent via de server kan doen. Elke tool heeft een naam, een beschrijving en een vaste set invoervelden. 'Zoek in handleiding' met het veld 'zoekterm'. 'Maak afspraak' met de velden datum, tijd, titel. De assistent kiest op basis van jouw vraag welke tool past en vult de velden in.
+
+**Context.** Informatie die de server beschikbaar stelt om te lezen: een document, een lijst, een klantkaart. Waar een tool iets doet, geeft context iets te lezen. Samen bepalen ze wat de assistent over jouw systeem weet en kan.
+
+<Callout kind="note" title="MCP is geen model en geen app">
+Een MCP-server is geen AI. Hij denkt niet, hij biedt aan. Het model zit in de host. Dat is precies wat MCP veilig kan maken: de intelligentie en de toegang zijn gescheiden, en de grens tussen de twee is een lijst die jij kunt lezen.
+</Callout>
+
+## Zo werkt het
+
+Volg één vraag door de keten. De kantoormedewerker van Van Dijk vraagt: 'Wie kan donderdag in Leusden?'
+
+1. **Host:** de vraag komt binnen bij de assistent. De assistent ziet welke servers er zijn aangesloten en welke tools die aanbieden.
+2. **Keuze:** de assistent besluit dat de tool 'lees planning' van de planningsserver past, en vult de velden in: datum donderdag, regio Leusden.
+3. **Toestemming:** de host toont wat de assistent wil doen. Afhankelijk van de instelling vraagt hij per keer om goedkeuring, of is lezen voor deze server vooraf toegestaan.
+4. **Client → server:** de client stuurt de aanroep naar de planningsserver. De server vraagt met zijn eigen account de planningssoftware om de gegevens. Dat account kan alleen lezen.
+5. **Antwoord:** de server geeft de planning van donderdag terug. De assistent leest het en antwoordt: twee monteurs zijn donderdag in de buurt, één heeft een gat van twee uur.
+6. **Grens:** vraagt de medewerker daarna 'zet die klus bij hem in de agenda', dan gebeurt er niets. De server biedt geen schrijftool aan. De assistent zegt dat, en verzint niet dat het gelukt is.
+
+Stap 3, 4 en 6 zijn de controles. De host vraagt toestemming; het account van de server beperkt wat er kan; de lijst met tools beperkt wat er wordt aangeboden. Drie lagen, en de assistent zit achter alle drie.
+
+<MistakeCard mistake="De server aansluiten met je eigen beheerdersaccount, omdat dat het snelste werkt." fix="Een apart account per server, met alleen de rechten die de aangeboden tools nodig hebben. De assistent erft de rechten van dat account. Geef je hem alles, dan kan een fout of misbruik ook alles." />
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Van Dijk sloot als eerste de planningssoftware aan, via een server van de leverancier van die software. De server biedt twee tools: 'lees planning' en 'zoek monteur op kwalificatie'. Beide alleen lezen. Het account dat de server gebruikt, is een apart leesaccount dat de kantoormedewerker heeft aangemaakt.
+
+Resultaat na een maand: de medewerker opent voor planningsvragen geen drie schermen meer. Ze stelt de vraag en controleert het antwoord in één scherm. Schrijven, dus klussen inplannen via de assistent, komt pas als een kwartaal lezen zonder verrassingen is verlopen. En dan als voorstel dat zij bevestigt, niet als directe actie.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="bouwen-met-ai-host-client-server-tools-en-context-1" title="Vijf vragen vóór je een MCP-server aansluit" items={[
+  "Wie heeft de server gemaakt: je eigen leverancier, een bekende partij, of een onbekende? Bij een onbekende: niet op iets met klantgegevens",
+  "Welke tools biedt hij precies aan? Lees de lijst. 'Lees afspraken' is iets anders dan 'beheer agenda'",
+  "Met welk account of welke sleutel werkt de server, en heeft dat account alleen de rechten die de tools nodig hebben?",
+  "Waar gaan de gegevens heen: blijven ze tussen jouw systeem en jouw assistent, of lopen ze via een derde partij?",
+  "Is er logging van wat de assistent heeft opgevraagd en gedaan, zodat je achteraf kunt controleren?",
+]} />
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen een tool en context?
+2. Waar in de keten zit de toestemmingsvraag, en waar zit de beperking van rechten?
+3. De assistent krijgt de vraag om iets te verwijderen, maar de server biedt geen verwijdertool aan. Wat gebeurt er?
+
+*Antwoorden: 1 — een tool doet iets (zoeken, aanmaken); context is informatie die de assistent kan lezen. 2 — toestemming bij de host, waar jij de vraag ziet; rechten bij het account waarmee de server werkt. 3 — niets: de assistent kan alleen gebruiken wat de server aanbiedt, en hoort te melden dat het niet kan.*
+
+## Samengevat
+
+- Host (waar je praat), client (het verkeer), server (de grens), tools (doen), context (lezen).
+- De assistent kan alleen wat de server aanbiedt, met de rechten van het account van de server.
+- Drie controlelagen: toestemming in de host, rechten van het account, de lijst met tools.
+- Vijf vragen vóór je aansluit: wie maakte hem, welke tools, welk account, waar gaan de gegevens heen, is er logging.
+
+## Volgende les
+
+Je kent de onderdelen. In **Permissies en beveiligingsgrenzen** gaan we dieper in op de vraag die alles bepaalt: wat mag een server, wie beslist dat, en waarom 'de AI kan overal bij' nooit het ontwerp mag zijn, ook niet voor het gemak.

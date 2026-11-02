@@ -1,0 +1,92 @@
+## Wat je leert
+
+- Hoe je in een analytics-omgeving een segment bouwt dat alleen AI-verwijzingen bevat.
+- Hoe je daar een rapport van maakt met bronnen, landingspagina's en conversies.
+- Waar je de meting vastlegt zodat je er volgende maand mee kunt vergelijken.
+
+## Wat je ziet in de video
+
+We werken in Google Analytics 4, omdat de meeste MKB-sites daarop draaien. De stappen zijn in elke serieuze analytics-tool hetzelfde: filter op verwijzende bron, bewaar het filter, zet er landingspagina en conversies naast. Alleen de menu's heten anders. De opname duurt 22 minuten; de stappen hieronder zijn de geschreven versie, zodat je kunt meelezen of het later zonder video nog eens doet.
+
+Je hebt nodig: toegang tot de analytics van je site (of die van een klant) en je definitie van AI-verkeer uit de vorige les.
+
+<BuildStep n={1} title="Zet je definitie klaar" minutes={3}>
+Open het document met je definitie uit de vorige les. Daar staan minimaal deze domeinen in: chatgpt.com, chat.openai.com, perplexity.ai, copilot.microsoft.com, gemini.google.com, claude.ai. Vul aan met wat je in je eigen bronnenlijst hebt gevonden.
+
+Vertaal de lijst naar één patroon dat we straks als filter gebruiken:
+
+```
+.*(chatgpt.com|chat.openai.com|perplexity.ai|copilot.microsoft.com|gemini.google.com|claude.ai).*
+```
+
+De `.*` aan beide kanten zorgt dat ook subdomeinen en varianten meetellen. De punt in een domeinnaam staat in een patroon voor 'elk teken'; voor dit doel is dat precies genoeg.
+</BuildStep>
+
+<WatchPoint at="02:40">
+In de video staat chatgpt.com twee keer in de bronnenlijst: één keer onder medium referral en één keer onder een ander medium. Dat tweede komt door een parameter die de assistent aan de link toevoegt. Het patroon pakt beide, omdat we op bron filteren en niet op medium. Controleer bij jezelf of je die splitsing ook ziet.
+</WatchPoint>
+
+<BuildStep n={2} title="Open een nieuwe verkenning in vrije vorm" minutes={4}>
+Ga naar het onderdeel Verkennen en maak een nieuwe verkenning in vrije vorm. Dat is een leeg rapport waarin je zelf dimensies (waarop je indeelt) en statistieken (wat je telt) kiest.
+
+Voeg toe als dimensies: **Sessiebron**, **Sessiebron/medium** en **Landingspagina**. Voeg toe als statistieken: **Sessies**, **Betrokken sessies** en je conversies. In GA4 heten conversies op het moment van opname 'belangrijke gebeurtenissen'; de naam verandert geregeld, de betekenis niet.
+
+Zet voorlopig alleen Sessiebron in de rijen en Sessies in de waarden. Je ziet nu je volledige bronnenlijst, gesorteerd op aantal.
+</BuildStep>
+
+<BuildStep n={3} title="Filter op AI-bronnen" minutes={4}>
+Voeg een filter toe op de dimensie Sessiebron, kies de voorwaarde die een reguliere expressie accepteert en plak het patroon uit stap 1.
+
+Pas toe. De tabel krimpt tot alleen AI-bronnen. Bij Van Dijk, het voorbeeld in de video, blijven er vier regels over: chatgpt.com twee keer, perplexity.ai en copilot.microsoft.com. Bij jou kan het nul zijn. Dat is ook een meting.
+</BuildStep>
+
+<WatchPoint at="08:15">
+Let op het datumbereik rechtsboven. Standaard staat dat op 28 dagen. Zet het op de laatste 90 dagen vóór je conclusies trekt: AI-verkeer is bij de meeste MKB-sites nog klein en een maand is te kort om iets te zien.
+</WatchPoint>
+
+<BuildStep n={4} title="Bewaar het filter als segment" minutes={3}>
+Een filter geldt voor één tabblad. Een segment kun je in elk rapport hergebruiken. Maak daarom een nieuw segment op sessieniveau met dezelfde voorwaarde (Sessiebron komt overeen met het patroon), noem het **AI-verwijzingen** en bewaar het.
+
+Zet het segment aan in je verkenning en haal het losse filter weg. Het resultaat is hetzelfde, maar nu kun je het segment ook naast 'Organisch zoeken' zetten om te vergelijken.
+</BuildStep>
+
+<BuildStep n={5} title="Bouw drie tabbladen" minutes={5}>
+Maak binnen dezelfde verkenning drie tabbladen, allemaal met het segment AI-verwijzingen actief:
+
+1. **Bronnen.** Rijen: Sessiebron/medium. Waarden: Sessies, Betrokken sessies. Dit is je verdeling over assistenten.
+2. **Landingspagina's.** Rijen: Landingspagina. Waarden: Sessies, conversies. Dit vertelt welke pagina's als bron worden gebruikt; daar gaat de volgende les over.
+3. **Trend.** Een lijngrafiek met Sessies per week over de laatste 90 dagen. Zet 'Organisch zoeken' als tweede segment ernaast.
+
+Geef de verkenning een naam met een datum erin, zodat je volgende maand weet welke versie je bekijkt.
+</BuildStep>
+
+<WatchPoint at="16:30">
+In het tabblad Landingspagina's staat bij Van Dijk de warmtepomppagina bovenaan, met twee derde van alle AI-sessies. De homepage staat op plek vier. Bij Google-verkeer is dat omgekeerd. Dit verschil is het eerste echte inzicht uit het rapport, en het komt in de volgende les terug.
+</WatchPoint>
+
+<BuildStep n={6} title="Controleer en leg vast" minutes={3}>
+Open twee of drie losse sessies uit het segment (via de gebruikersverkenning) en kijk of de bron klopt. Een patroon dat te breed is, zie je zo.
+
+Noteer dan drie getallen met datum: totaal AI-sessies laatste 90 dagen, aandeel van alle sessies, en de top drie landingspagina's. Zet ze in je definitie-document. In AI Visibility op dit platform verschijnt het blok Traffic zodra je analytics gekoppeld is; tot die tijd is dit je handmatige logboek.
+</BuildStep>
+
+<Callout kind="note" title="Geen GA4?">
+In Plausible, Matomo, Fathom en vergelijkbare tools filter je op 'verwijzende bron' of 'referrer' en zoek je op dezelfde domeinen. Een filter met reguliere expressies is er niet altijd; dan filter je per domein en tel je op. Laat een assistent de vertaling maken met de prompt hieronder.
+</Callout>
+
+<PromptBlock title="Vertaal de opzet naar jouw analytics-tool" goal="Krijg stapsgewijze instructies voor een AI-verwijzingensegment in een andere tool dan GA4." variables={["tool","domeinen"]}>
+Ik gebruik \{tool\} als analytics voor mijn website. Ik wil een herbruikbaar segment of filter maken dat alleen sessies toont waarvan de verwijzende bron een van deze domeinen is: \{domeinen\}.
+
+Geef me de stappen in de interface van \{tool\}, in volgorde. Als de tool geen reguliere expressies ondersteunt, geef dan de methode met losse filters per domein. Vertel ook hoe ik daarna landingspagina's en conversies voor alleen dat segment kan bekijken. Als je iets niet zeker weet over de huidige interface, zeg dat dan in plaats van te gokken.
+</PromptBlock>
+
+## Samengevat
+
+- Een segment op Sessiebron met een patroon van AI-domeinen isoleert het herkenbare AI-verkeer.
+- Drie tabbladen: bronnen, landingspagina's, trend naast organisch.
+- Datumbereik 90 dagen; steekproefcontrole op losse sessies.
+- Drie getallen met datum vastleggen. Dit is je AI-referral-baseline in wording.
+
+## Volgende les
+
+Het tabblad Landingspagina's is het interessantste deel van wat je net bouwde. In **Landingspagina's uit AI-assistenten** lees je wat die lijst zegt over welke content systemen bij jou als bron gebruiken, en wat de afwezigen op die lijst betekenen.

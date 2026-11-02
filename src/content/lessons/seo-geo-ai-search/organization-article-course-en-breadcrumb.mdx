@@ -1,0 +1,157 @@
+## Wat je leert
+
+- De vier schema-types die bijna elk bedrijf nodig heeft, en op welke pagina's ze horen.
+- Per type: de velden die ertoe doen, en de velden die je weglaat als je ze niet zeker weet.
+- Hoe de vier samenhangen, zodat ze samen één entiteit beschrijven in plaats van vier losse blokjes.
+
+## Waarom dit belangrijk is
+
+Schema.org telt honderden types. Je hebt er vier nodig om te beginnen, en voor de meeste MKB-sites zijn die vier ook genoeg. Ze beschrijven wie je bent (Organization), wat je publiceert (Article), wat je aanbiedt als leeraanbod (Course, als je dat hebt) en waar een pagina staat in je site (BreadcrumbList). Samen vertellen ze een systeem wat het anders moet raden. De rest van deze les is praktisch: wat erin moet, wat erin mag, en wat je laat.
+
+## De kern
+
+<ConceptDiagram title="Vier types, vier vragen" steps={[
+  { label: "Organization", sub: "Wie is dit? Op elke pagina", accent: true },
+  { label: "Article", sub: "Wat is dit stuk, wie schreef het, wanneer?" },
+  { label: "Course", sub: "Wat is dit leeraanbod, van wie?" },
+  { label: "BreadcrumbList", sub: "Waar staat deze pagina in de site?" },
+]} caption="Organization is de basis waar de andere drie naar verwijzen. Zo weet een systeem dat het artikel, de cursus en het pad bij hetzelfde bedrijf horen." />
+
+Een principe dat voor alle vier geldt: **verwijs naar elkaar met één identiteit.** Geef je organisatie een vast `@id` (een URL op je eigen domein, bijvoorbeeld je homepage met `#organization` erachter) en gebruik dat `@id` overal waar de organisatie als uitgever of aanbieder voorkomt. Zo worden vier blokken één samenhangende beschrijving.
+
+## Organization
+
+Hoort op elke pagina, meestal in de template zodat hij overal gelijk is. Dit is de machineversie van je entiteitskaart.
+
+Velden die ertoe doen: `name` (de ene gekozen schrijfwijze), `url`, `logo`, `description` (de ene zin), `address`, `telephone` of `email` als die zichtbaar op de site staan, en `sameAs` met je profielen. Heb je een fysieke locatie waar klanten komen, overweeg dan het subtype `LocalBusiness` of een specifieker subtype uit schema.org (voor een installateur bestaat bijvoorbeeld `HVACBusiness`); dat erft alles van Organization en voegt openingstijden en werkgebied toe.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://www.vandijk-installatie.example/#organization",
+  "name": "Van Dijk Installatie",
+  "url": "https://www.vandijk-installatie.example",
+  "logo": "https://www.vandijk-installatie.example/logo.png",
+  "description": "Installatiebedrijf voor warmtepompen, cv en elektra, voor particulieren en kleine bedrijven in de regio Amersfoort.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Voorbeeldstraat 12",
+    "postalCode": "3811 AB",
+    "addressLocality": "Amersfoort",
+    "addressCountry": "NL"
+  },
+  "areaServed": "Amersfoort en omgeving",
+  "sameAs": [
+    "https://www.linkedin.com/company/van-dijk-installatie-example",
+    "https://maps.google.com/?cid=voorbeeld"
+  ]
+}
+```
+
+Wat je weglaat: `aggregateRating` met je eigen reviews (Google toont zelfbeoordelingen van een organisatie niet als rijke weergave en ziet ze als zelfpromotie), `foundingDate` als je het niet zeker weet, en elke eigenschap die niet zichtbaar op de pagina staat.
+
+## Article
+
+Hoort op elke pagina die een artikel, blogpost of kennisstuk is. Niet op dienstenpagina's: die zijn geen artikelen, en ze als zodanig markeren is onjuist.
+
+Velden die ertoe doen: `headline` (de zichtbare titel), `datePublished` en `dateModified` (alleen aanpassen bij echte wijzigingen, zie module 3), `author` (een Person met naam, en liefst een URL naar een auteurspagina), `publisher` (verwijzing naar je Organization via het `@id`), en `image`.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Is een warmtepomp rendabel in een woning uit de jaren zeventig?",
+  "datePublished": "2026-03-14",
+  "dateModified": "2026-09-02",
+  "author": {
+    "@type": "Person",
+    "name": "Naam van de monteur",
+    "url": "https://www.vandijk-installatie.example/over-ons/naam-monteur"
+  },
+  "publisher": {
+    "@id": "https://www.vandijk-installatie.example/#organization"
+  },
+  "image": "https://www.vandijk-installatie.example/afbeeldingen/warmtepomp-jaren-70.jpg"
+}
+```
+
+De auteur is de belangrijkste regel voor deze cursus. Een artikel met een herkenbare, echte auteur die ook zichtbaar op de pagina staat, koppelt het bewijs uit module 3 (wie schrijft dit en waarom weet die het) aan de machinelaag. De auteur moet de tekst ook echt geschreven of inhoudelijk verantwoord hebben. "Redactie" als auteur zegt niets.
+
+<Callout kind="note" title="Over de datum">
+`dateModified` is de datum waarop de inhoud echt is gewijzigd. Een CMS dat deze datum bij elke opslag vernieuwt, ook als er alleen een komma veranderde, maakt het veld waardeloos. Controleer wat jouw systeem doet. Als het niet te sturen is, is een correcte `datePublished` zonder `dateModified` eerlijker dan een `dateModified` die niets betekent.
+</Callout>
+
+## Course
+
+Alleen als je echt een cursus, training of opleiding aanbiedt, met een eigen pagina per cursus. Een workshop van een middag telt; een adviesgesprek niet.
+
+Velden die ertoe doen: `name`, `description`, en `provider` (je Organization via het `@id`). Google ondersteunt rijke weergaven voor cursussen, maar stelt daarvoor aanvullende eisen, onder meer over cursusdata, duur en prijs, die veranderen. Controleer de actuele documentatie van Google voordat je meer velden toevoegt dan deze drie, en voeg alleen toe wat ook zichtbaar op de pagina staat.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Leidinggeven voor het eerst: een traject van zes weken",
+  "description": "Begeleiding voor dertigers in hun eerste leidinggevende rol. Zes gesprekken, online of in Utrecht.",
+  "provider": {
+    "@id": "https://www.miracoaching.example/#organization"
+  }
+}
+```
+
+<ExampleBusiness id="mira">
+Mira biedt naast individuele coaching één groepstraject aan met een eigen pagina, vaste duur en vaste prijs. Dat is een Course. Haar losse coachingsgesprekken zijn dat niet; die blijven zonder Course-markup. De verleiding is om alles wat op leren lijkt te markeren, omdat het een rijke weergave zou kunnen opleveren. Het resultaat zou een machinelaag zijn die iets anders zegt dan haar aanbod. Eén juist gemarkeerde cursus is meer waard dan vijf twijfelgevallen.
+</ExampleBusiness>
+
+## BreadcrumbList
+
+Hoort op elke pagina die een pad heeft in je site: Home → Diensten → Warmtepompen → Oudere woningen. Het beschrijft het pad dat de bezoeker ook zichtbaar ziet in de broodkruimels op de pagina. Google toont dit pad vaak in de zoekresultaten in plaats van de URL, en het bevestigt de hiërarchie uit module 2 voor elk systeem dat je site in kaart brengt.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.vandijk-installatie.example/" },
+    { "@type": "ListItem", "position": 2, "name": "Warmtepompen", "item": "https://www.vandijk-installatie.example/warmtepompen/" },
+    { "@type": "ListItem", "position": 3, "name": "Oudere woningen" }
+  ]
+}
+```
+
+Het laatste item is de huidige pagina en heeft geen `item`-URL nodig. De namen zijn de zichtbare namen uit je navigatie, niet verzonnen zoekwoorden.
+
+<MistakeCard mistake="Broodkruimels in het schema zetten die niet op de pagina staan, of een pad verzinnen dat zoekwoorden bevat ('Home › Beste installateur Amersfoort › Warmtepomp kosten')." fix="Het schema beschrijft de zichtbare broodkruimels, met dezelfde namen en dezelfde volgorde. Staan er geen broodkruimels op de pagina, zet ze dan eerst zichtbaar neer en markeer ze daarna." />
+
+## Human Ahead template
+
+<Checklist id="seo-geo-ai-search-organization-article-course-en-breadcrumb-1" title="De vier types ingericht" items={[
+  "Organization (of een LocalBusiness-subtype) met vast @id op elke pagina, gevuld vanuit de entiteitskaart",
+  "sameAs bevat elk profiel dat je actief gebruikt; verouderde profielen verwijderd of bijgewerkt",
+  "Article alleen op echte artikelen, met een echte auteur die ook zichtbaar op de pagina staat",
+  "publisher en provider verwijzen naar het @id van de Organization, niet naar een los blok met een andere naam",
+  "dateModified verandert alleen bij inhoudelijke wijzigingen; anders weggelaten",
+  "Course alleen op pagina's van een echt leeraanbod; aanvullende velden pas na controle van Googles actuele eisen",
+  "BreadcrumbList komt overeen met de zichtbare broodkruimels in naam en volgorde",
+  "Alle vier gecontroleerd met de Schema Markup Validator en de Rich Results Test",
+]} />
+
+## Controleer jezelf
+
+1. Waarom geef je je Organization een vast `@id` en verwijs je daarnaar vanuit Article en Course?
+2. Mag je een dienstenpagina als Article markeren?
+3. Wat is het probleem met een `dateModified` die bij elke opslag verandert?
+
+*Antwoorden: 1 — zodat vier blokken één samenhangende entiteit beschrijven en een systeem weet dat het artikel en de cursus bij hetzelfde bedrijf horen, in plaats van vier losse beschrijvingen die net van elkaar verschillen. 2 — nee: een dienstenpagina is geen artikel, en markup moet beschrijven wat iets werkelijk is. 3 — het veld zegt dan niets meer over echte inhoudelijke wijzigingen; een correcte publicatiedatum zonder wijzigingsdatum is dan eerlijker.*
+
+## Samengevat
+
+- Vier types voor bijna elk bedrijf: Organization op elke pagina, Article op artikelen, Course alleen bij echt leeraanbod, BreadcrumbList op alles met een pad.
+- Eén vast `@id` voor de organisatie, waar publisher en provider naar verwijzen.
+- De auteur is echt, zichtbaar en gekoppeld aan een auteurspagina.
+- Alles wat in het schema staat, staat ook zichtbaar op de pagina en is waar.
+
+## Volgende les
+
+Twee types blijven over die vaak verkeerd gaan: **Person, Product en wanneer je het laat**. Wanneer een persoon een eigen beschrijving verdient, wanneer een dienst wel of niet een Product is, en waarom niet markeren soms de beste keuze is.

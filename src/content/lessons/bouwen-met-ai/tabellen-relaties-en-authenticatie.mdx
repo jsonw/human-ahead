@@ -1,0 +1,91 @@
+## Wat je leert
+
+- Hoe een database gegevens organiseert in tabellen, rijen en kolommen, en waarom dat anders is dan een spreadsheet.
+- Wat een relatie is en waarom je klantgegevens niet in elke rij herhaalt.
+- Hoe een systeem weet wie je bent (authenticatie) en hoe dat verschilt van wat je mag (autorisatie).
+
+## Waarom dit belangrijk is
+
+Elke app die je laat genereren, maakt een database aan. De tool beslist in seconden welke tabellen er komen en hoe ze samenhangen. Die beslissing bepaalt of je straks een maandoverzicht kunt maken, of een klant kunt verwijderen zonder zijn projecten te verliezen, en of de toegangsregels uit de volgende les überhaupt mogelijk zijn. Je hoeft geen datamodel te kunnen tekenen. Je moet er wel een kunnen lezen en de verkeerde kunnen herkennen.
+
+## De kern
+
+<ConceptDiagram title="Van spreadsheet naar database" steps={[
+  { label: "Werkblad", sub: "wordt een tabel" },
+  { label: "Rij", sub: "wordt een record: één ding" },
+  { label: "Kolom", sub: "wordt een veld met een vast type" },
+  { label: "Verwijzing", sub: "wordt een relatie", accent: true },
+]} caption="Het verschil zit in de laatste stap. Een spreadsheet herhaalt; een database verwijst." />
+
+**Tabel.** Een verzameling van hetzelfde soort ding: klanten, projecten, uren, aanvragen. Eén tabel per soort. De fout die je het vaakst ziet in spreadsheets en in snel gegenereerde apps: alles in één tabel, met de klantnaam in elke rij herhaald.
+
+**Rij.** Eén ding. Eén klant, één project, één urenregel. Elke rij heeft een unieke sleutel, meestal een nummer of een code die de database zelf uitdeelt. Die sleutel verandert nooit, ook niet als de klant van naam verandert.
+
+**Kolom.** Een eigenschap met een vast type: tekst, getal, datum, ja/nee, of een keuze uit een vaste lijst. Dat type is afgedwongen. In een spreadsheet kun je in een datumkolom 'volgende week' typen; in een database niet. Dat is geen beperking maar een belofte: alles wat erin staat, heeft het formaat dat je verwacht.
+
+**Relatie.** Een rij in de ene tabel verwijst naar een rij in een andere tabel via die unieke sleutel. Een urenregel bevat niet de naam van het project, maar het nummer van het project. Wil je de naam weten, dan kijkt de database in de projectentabel. Zo staat elke naam één keer, en een wijziging gebeurt op één plek.
+
+<Definition term="Relatie (één-op-veel)">
+De meest voorkomende relatie: één project heeft veel urenregels; elke urenregel hoort bij precies één project. De urenregel draagt het projectnummer als verwijzing. Zo kun je per project optellen, per persoon optellen, en een project hernoemen zonder duizend rijen aan te passen.
+</Definition>
+
+Zo ziet het datamodel van de projectentool van Studio Noord eruit, in drie tabellen:
+
+| Tabel | Belangrijkste kolommen | Verwijst naar |
+|---|---|---|
+| gebruikers | id, naam, e-mail, rol (ontwerper of eigenaar) | — |
+| projecten | id, klantnaam, start, status, budget, eigenaar_id | gebruikers |
+| uren | id, project_id, gebruiker_id, datum, aantal, omschrijving | projecten, gebruikers |
+
+Lees de kolommen die eindigen op `_id`: dat zijn de verwijzingen. Een urenregel weet bij welk project hij hoort en wie hem heeft geschreven. Die twee verwijzingen zijn straks precies wat de toegangsregels nodig hebben.
+
+<MistakeCard mistake="Eén grote tabel 'uren' met daarin klantnaam, projectnaam, medewerkersnaam en tarief in elke rij." fix="Drie tabellen met verwijzingen. Een tarief wijzigen gebeurt dan op één plek, en 'alleen je eigen uren zien' wordt een regel op één kolom in plaats van een filter op namen die mensen verkeerd spellen." />
+
+## Zo werkt het: wie ben je, en wat mag je
+
+De database weet wat er staat. Hij moet ook weten wie er vraagt. Dat gaat in twee stappen die je uit elkaar houdt.
+
+1. **Authenticatie: wie ben je.** Je logt in met e-mail en wachtwoord, een link in je mail, of via een account bij een andere dienst. De authenticatiedienst controleert dat en geeft een toegangsbewijs terug: een versleuteld stukje tekst met jouw gebruikers-id, soms je rol, en een vervaltijd. Je browser stuurt het bij elk volgend verzoek mee. In Supabase heet dit onderdeel Auth; de gebruikers staan in een aparte, beschermde tabel die de dienst zelf beheert.
+2. **Autorisatie: wat mag je.** Met het toegangsbewijs weet de database wie vraagt. Nu komt de regel: mag deze gebruiker deze rij lezen, aanpassen, verwijderen? Die regel koppelt de gebruikers-id uit het bewijs aan een kolom in de tabel: 'je mag een urenregel zien als gebruiker_id gelijk is aan jouw id, of als jouw rol eigenaar is.'
+3. **Waar de controle gebeurt.** Stap 1 doet de authenticatiedienst. Stap 2 hoort in de database zelf, zodat hij geldt voor elke manier waarop de app gegevens ophaalt. Dat is Row Level Security, de volgende les.
+4. **Wat je controleert bij een gegenereerde app.** Vraag: 'Welke tabellen zijn er, welke kolommen verwijzen naar de gebruiker, en hoe weet de database wie er is ingelogd?' Een goed antwoord noemt de tabellen, wijst de `_id`-kolommen aan en zegt dat de ingelogde gebruiker via het toegangsbewijs bekend is bij de database.
+
+<Callout kind="note" title="Inloggen is het makkelijke deel">
+Bijna elke tool regelt authenticatie goed; het is een standaardonderdeel. Autorisatie gaat vaak mis, omdat het per tabel een ontwerpbeslissing is die iemand moet nemen. Als jij niet zegt wie wat mag, beslist de tool het, en de tool kiest voor 'het werkt'.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+De materiaalaanvragen-tool van Van Dijk heeft twee tabellen: gebruikers (met rol monteur of kantoor) en aanvragen (met een kolom monteur_id die verwijst naar de gebruiker die de aanvraag maakte). Toen de kantoormedewerker later wilde zien hoeveel per klusadres was aangevraagd, bleek het adres in elke aanvraag als los tekstveld te staan: 'Dorpsstraat 12', 'dorpsstraat 12', 'Dorpsstr. 12'. Drie spellingen, drie adressen volgens de database. De oplossing was een derde tabel 'klussen' met een adres per klus, en een verwijzing klus_id in elke aanvraag. Het adres staat nu één keer, en optellen per klus klopt.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Ontwerp mijn datamodel" goal="Een assistent of bouwtool een datamodel laten voorstellen in tabellen met verwijzingen, inclusief de kolommen die straks nodig zijn voor toegangsregels." variables={["beschrijving", "rollen"]}>
+Ik bouw een interne app. Dit is wat hij doet en welke gegevens erin zitten:
+\{beschrijving\}
+
+De rollen zijn: \{rollen\}.
+
+Stel een datamodel voor in gewone taal, als lijst van tabellen met per tabel de kolommen en het type (tekst, getal, datum, keuze uit vaste lijst, verwijzing). Gebruik verwijzingen in plaats van herhaalde namen. Zorg dat elke tabel met gegevens van een persoon een kolom heeft die naar die persoon verwijst, zodat ik later per rij kan bepalen wie hem mag zien. Leg bij elke verwijzing in één zin uit waarom hij er is. Noem tot slot welke tabellen gegevens van meerdere personen bevatten; daar heb ik toegangsregels nodig.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Waarom staat in de urentabel een projectnummer en niet de projectnaam?
+2. Wat is het verschil tussen authenticatie en autorisatie, in één zin elk?
+3. Welke kolom in de tabel aanvragen van Van Dijk maakt 'alleen je eigen aanvragen zien' mogelijk?
+
+*Antwoorden: 1 — een verwijzing: de naam staat één keer in de projectentabel, dus hernoemen gebeurt op één plek en optellen per project klopt. 2 — authenticatie: wie ben je (inloggen, toegangsbewijs); autorisatie: wat mag je (regels per rij). 3 — monteur_id, de verwijzing naar de gebruiker die de aanvraag maakte.*
+
+## Samengevat
+
+- Een tabel per soort ding, een rij per ding, een kolom per eigenschap met een vast type.
+- Relaties verwijzen via een unieke sleutel. Namen staan één keer.
+- Authenticatie geeft een toegangsbewijs met je id. Autorisatie koppelt dat id aan een kolom in de tabel.
+- De `_id`-kolommen die naar een gebruiker verwijzen, zijn de basis voor de toegangsregels.
+
+## Volgende les
+
+Je weet nu hoe gegevens zijn georganiseerd en hoe de database weet wie er vraagt. In **Row Level Security uitgelegd** komt de regel die die twee verbindt: welke rijen mag deze gebruiker zien, afgedwongen in de database zelf. Dit is de les waarin het URL-experiment uit de schermopname zijn verklaring krijgt.

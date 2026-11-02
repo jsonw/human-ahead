@@ -1,0 +1,108 @@
+## Wat je leert
+
+- Wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben, los van de naam die elke leverancier eraan geeft.
+- De drie lagen van een herbruikbare assistent en wat in welke laag thuishoort.
+- Hoe je er meerdere inricht zonder dat het één onoverzichtelijk archief wordt.
+
+## Waarom dit belangrijk is
+
+Tot nu toe heb je alles per gesprek aangeleverd: bedrijfscontext vooraan, patroon erbij, rondes erachter. Dat werkt, en het is vermoeiend. Elke grote assistent heeft inmiddels een manier om het vaste deel één keer vast te leggen, zodat elk nieuw gesprek begint met een model dat je bedrijf al kent. De namen verschillen, de functies verschillen in details, maar het idee is overal hetzelfde. Als je het idee begrijpt, kun je het in elke tool inrichten, ook in de tool van volgend jaar.
+
+## De kern
+
+Een losse chat heeft één laag: het gesprek. Alles wat het model moet weten, staat erin, en verdwijnt als het gesprek voorbij is. Een herbruikbare assistent heeft drie lagen.
+
+<ConceptDiagram title="De drie lagen van een assistent" steps={[
+  { label: "Systeeminstructie", sub: "Wat altijd geldt", accent: true },
+  { label: "Kennis", sub: "Wat het model raadpleegt" },
+  { label: "Gesprek", sub: "Wat per taak verschilt" },
+]} caption="Elke tool heeft deze drie lagen, onder verschillende namen." />
+
+**Laag 1: de systeeminstructie.** Tekst die bij elk gesprek onzichtbaar vooraan staat. Wie het model is in deze rol, voor wie het werkt, hoe het klinkt, wat het nooit doet, en waarop het zichzelf controleert. Dit is het vaste deel. Het verandert zelden.
+
+**Laag 2: kennis.** Bestanden die het model kan raadplegen: je bedrijfscontext, toonvoorbeelden, sjablonen, een prijsopbouw, veelgestelde vragen. Het model leest ze niet elke keer helemaal, maar zoekt erin wat relevant is voor de vraag. Daarom werken korte, goed gestructureerde bestanden beter dan één groot archief.
+
+**Laag 3: het gesprek.** De taak van vandaag, met het materiaal van vandaag als bijlage. Dit wisselt per keer en blijft niet hangen.
+
+De regel voor wat waar hoort: **geldt het altijd, dan in de systeeminstructie. Raadpleeg je het, dan in de kennis. Verschilt het per keer, dan in het gesprek.** De vraag uit module 2 ("hoe lang geldt dit?") is dezelfde vraag.
+
+### Hoe de tools het noemen
+
+| Tool | Hoe de assistent heet | Laag 1 | Laag 2 |
+|---|---|---|---|
+| ChatGPT | Project, of custom GPT | Instructies | Bestanden |
+| Claude | Project | Projectinstructies | Projectkennis |
+| Gemini | Gem | Instructies | Bestanden, afhankelijk van je abonnement |
+
+De details verschuiven regelmatig: wat wel en niet kan, hoeveel bestanden, in welk abonnement. Controleer de actuele voorwaarden van je tool. Wat niet verschuift, is de indeling in drie lagen. Deze functies zitten doorgaans in betaalde abonnementen. Heb je die niet, dan is je alternatief een tekstbestand met je systeeminstructie dat je als eerste bericht plakt. Minder elegant, zelfde effect.
+
+<Definition term="Systeeminstructie">
+De vaste tekst die bij elk gesprek met een assistent vooraan staat en bepaalt wie het model in deze rol is, voor wie het werkt, hoe het klinkt, wat het nooit doet en waarop het zichzelf controleert. Taken en klantgegevens horen er niet in; die wisselen per gesprek.
+</Definition>
+
+<MistakeCard
+  mistake="Eén assistent voor alles: 'Mijn bedrijf', met de hele bedrijfscontext, alle sjablonen en elke mail van het afgelopen jaar als kennis. Het model vist willekeurig uit het archief en vermengt de toon van offertes met die van socialmediaposts."
+  fix="Eén assistent per soort werk. Elke assistent krijgt dezelfde kern (bedrijfscontext, toonprofiel, niet-lijst) plus alleen de kennis die voor dat werk telt. Drie tot vijf assistenten is voor de meeste bedrijven genoeg."
+/>
+
+## Zo werkt het
+
+De systeeminstructie is de laag waar het meeste van afhangt. Een goede heeft vier delen, en die vier delen zijn precies de deliverables van je eindproject.
+
+1. **Identiteit en werkwijze.** Wie het model is in deze rol en hoe het werkt: eerst vragen bij onduidelijkheid, dan concept, altijd afsluiten met wat het heeft aangenomen. Vijf tot acht regels.
+2. **Bedrijfscontext.** Een korte verwijzing naar het kennisbestand uit module 2, met de drie feiten die het model altijd paraat moet hebben. De rest leest het in de kennis.
+3. **Toonprofiel.** Je toonregels, letterlijk. De voorbeelden zelf gaan in de kennis; de regels staan hier zodat ze altijd gelden.
+4. **Kwaliteitslijst.** De punten waarop het model zichzelf controleert vóór het antwoordt: je criteria uit module 1, je niet-lijst uit module 2, en alles wat je in de praktijk steeds moest corrigeren. Vergeet de assistent steeds jullie disclaimer? Dan staat die hier.
+
+Die laatste lijst is de plek waar een assistent beter wordt in de loop van de tijd. Elke terugkerende fout wordt één regel in de kwaliteitslijst, en komt daarna niet meer terug.
+
+<Callout kind="tip" title="Begin met één">
+Richt eerst één assistent in voor het werk dat je het meeste tijd kost. Gebruik hem twee weken. Pas dan de tweede. De verleiding is om in één middag vijf assistenten te bouwen; de werkelijkheid is dat je van de eerste leert wat de andere vier nodig hebben.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira heeft twee assistenten. **Cliëntwerk** heeft een systeeminstructie die begint met "Je ondersteunt een loopbaancoach bij voorbereiding en verslaglegging. Je geeft nooit zelf coachingadvies aan cliënten en doet geen uitspraken over diagnoses." Kennis: haar bedrijfscontext, de structuur van een sessieverslag, haar intakevragen. Gesprek: per cliënt het geanonimiseerde intakeformulier.
+
+**Zichtbaarheid** heeft dezelfde identiteit maar een andere werkwijze: altijd eerst drie invalshoeken, dan pas schrijven. Kennis: dezelfde bedrijfscontext, haar tien beste posts, haar lijst met onderwerpen waar ze niet over schrijft. Gesprek: het onderwerp van deze week.
+
+Beide kwaliteitslijsten bevatten "geen beloftes over uitkomsten van coaching". De lijst van Zichtbaarheid bevat ook "geen post begint met een vraag", omdat het model dat de eerste maand elke keer deed.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Skelet voor een systeeminstructie" goal="De vier delen van een systeeminstructie, als invulsjabloon. In de volgende les zie je hoe dit in een echte tool wordt ingericht. Het volledige sjabloon staat ook bij de downloads van deze cursus." variables={["rol", "bedrijf", "drie_feiten", "toonregels", "kwaliteitslijst"]}>
+Identiteit en werkwijze
+Je bent \{rol\} voor \{bedrijf\}. Je werkt zo: als een opdracht onduidelijk is, stel je eerst één vraag. Daarna lever je een concept. Je sluit elk antwoord af met de aannames die je hebt gedaan omdat ze niet in de opdracht stonden.
+
+Bedrijfscontext
+De volledige bedrijfscontext staat in het bestand bedrijfscontext.md in je kennis; raadpleeg het bij elke taak. De drie dingen die je altijd paraat hebt: \{drie_feiten\}.
+
+Toonprofiel
+\{toonregels\}
+Voorbeelden van hoe wij klinken staan in toonvoorbeelden.md. Schrijf zoals die voorbeelden, niet zoals een gemiddelde tekst.
+
+Kwaliteitslijst
+Controleer elk antwoord hierop vóór je het geeft, en pas aan wat niet klopt:
+\{kwaliteitslijst\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Je wilt dat de assistent de prijsopbouw van jullie diensten kent. Systeeminstructie, kennis of gesprek?
+2. De assistent vergeet steeds jullie standaarddisclaimer. Waar los je dat op?
+3. Waarom bouw je niet één assistent voor je hele bedrijf?
+
+*Antwoorden: 1 — kennis: het is iets wat het model raadpleegt, niet iets wat altijd in elke zin meespeelt. 2 — in de kwaliteitslijst van de systeeminstructie; alles wat altijd moet gelden hoort in het vaste deel. 3 — het model vist dan willekeurig uit een archief en vermengt de toon van verschillende soorten werk; één assistent per soort werk, met dezelfde kern.*
+
+## Samengevat
+
+- Elke herbruikbare assistent heeft drie lagen: systeeminstructie (altijd), kennis (raadplegen), gesprek (per taak). De namen verschillen per tool, de indeling niet.
+- De systeeminstructie heeft vier delen: identiteit en werkwijze, bedrijfscontext, toonprofiel, kwaliteitslijst.
+- Elke terugkerende fout wordt één regel in de kwaliteitslijst.
+- Eén assistent per soort werk, en begin met één.
+
+## Volgende les
+
+Je kent de lagen en het skelet. In **We bouwen een bedrijfsassistent** zie je het van begin tot eind gebeuren: een schermopname waarin een leeg project verandert in een werkende assistent met systeeminstructie, bedrijfscontext, toonprofiel en kwaliteitslijst, inclusief de tests die laten zien wat nog niet klopt.

@@ -1,0 +1,94 @@
+## Wat je leert
+
+- De drie soorten gegevens die je niet zomaar in een assistent plakt: persoonsgegevens, bedrijfsgeheimen en vertrouwelijke gegevens van anderen.
+- Een ladder van vier vragen die bepaalt wat je wel, niet en na anonimiseren mag gebruiken.
+- Wat het verschil is tussen een gratis consumentenaccount en een zakelijke omgeving, en waarom dat verschil juridisch is.
+
+## Waarom dit belangrijk is
+
+De verleiding is groot. Je hebt een klantdossier, een boze mail met naam en adres, een spreadsheet met salarissen, en een assistent die er in tien seconden iets zinnigs over zegt. De vraag is niet of het werkt. De vraag is waar die gegevens heen gaan, wie ze mag zien, en of jij dat aan de klant, de medewerker of de toezichthouder kunt uitleggen. Dit is geen les over bang zijn voor AI. Het is een les over dezelfde zorgvuldigheid die je ook bij een nieuwe boekhouder of een extern bureau zou toepassen.
+
+## De kern
+
+Drie soorten gegevens vragen om een pauze voordat je plakt.
+
+**Persoonsgegevens.** Alles wat naar een levend persoon te herleiden is: naam, adres, e-mail, telefoonnummer, maar ook een combinatie van functie en bedrijf, een foto, een kenteken. De AVG regelt hoe je hiermee omgaat, en een assistent is een derde partij die deze gegevens namens jou verwerkt. Daar hoort een verwerkersovereenkomst bij. Een gratis consumentenaccount biedt die doorgaans niet.
+
+**Bedrijfsgeheimen.** Je prijsopbouw, je marges, een offerte die nog niet is verstuurd, een plan voor een nieuwe dienst, een conceptcontract. Hier is geen wet die je verbiedt het te plakken. Wel de vraag of je wilt dat deze tekst wordt opgeslagen bij een partij waar je geen zicht op hebt, en in sommige gevallen wordt gebruikt om modellen te verbeteren.
+
+**Vertrouwelijke gegevens van anderen.** Het rapport dat een klant je onder geheimhouding gaf. De cijfers van een leverancier. Een mail die aan jou is gericht maar over een derde gaat. Hier is het niet jouw risico maar dat van iemand anders, en jij hebt beloofd ervoor te zorgen.
+
+<Callout kind="note" title="Gratis versus zakelijk, in grote lijnen">
+Gratis consumentenaccounts kunnen je invoer gebruiken om modellen te trainen, al is dat soms uit te zetten, en bieden doorgaans geen verwerkersovereenkomst. Zakelijke abonnementen en teamomgevingen bieden die overeenkomst meestal wel en gebruiken invoer standaard niet voor training. De details verschillen per leverancier en veranderen: controleer de actuele voorwaarden van je tool voordat je erop vertrouwt. Dit is geen juridisch advies; bij twijfel over persoonsgegevens raadpleeg je iemand die dat wel mag geven.
+</Callout>
+
+## Zo werkt het
+
+Vier vragen, in deze volgorde. Je stopt bij de eerste die je een uitweg geeft.
+
+<ConceptDiagram title="De ladder van vier vragen" steps={[
+  { label: "1. Nodig?", sub: "Moet het model dit weten voor de taak?" },
+  { label: "2. Anonimiseren?", sub: "Kan het zonder herleidbare details?", accent: true },
+  { label: "3. Zakelijke omgeving?", sub: "Verwerkersovereenkomst, geen training" },
+  { label: "4. Twijfel?", sub: "Dan niet" },
+]} caption="De meeste taken eindigen bij vraag 1 of 2. Vraag 3 is voor wat echt niet anders kan." />
+
+**1. Moet het model dit weten voor de taak?** Meestal niet. Om een antwoord op een klacht te schrijven, hoeft het model de naam en het adres van de klant niet te kennen. Het hoeft te weten wat de klacht is en hoe boos de klant is. Laat weg wat niet nodig is; dit lost het grootste deel op.
+
+**2. Kan het geanonimiseerd?** Vervang namen door rollen ("de klant", "monteur A"). Rond bedragen af of vervang ze door een orde van grootte. Verschuif data. Haal adressen weg. Een goed geanonimiseerde tekst is voor het model even bruikbaar en voor niemand herleidbaar. Let op combinaties: "de bakker op de hoek in een dorp van 800 inwoners" is zonder naam alsnog herleidbaar.
+
+**3. Alleen in een zakelijke omgeving.** Kan het niet zonder de echte gegevens, dan alleen in een omgeving met verwerkersovereenkomst waar invoer niet voor training wordt gebruikt, en alleen als dit gebruik past binnen wat je met je klanten hebt afgesproken. Dit is de uitzondering, niet de regel.
+
+**4. Twijfel je?** Dan niet. "Gebruik hier geen AI voor" is een volwaardige conclusie. Een klantdossier samenvatten kost je zelf twintig minuten. Een datalek kost je meer.
+
+<Callout kind="dont" title="Nooit, in geen enkele omgeving">
+Medische gegevens, strafrechtelijke gegevens, gegevens over kinderen, financiële gegevens van personen (rekeningnummers, schulden), wachtwoorden en toegangscodes, en alles wat onder een geheimhoudingsverklaring valt die derden uitsluit. Hier helpt een zakelijk abonnement niet; hier is de afweging al gemaakt.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Een klant klaagt in een lange mail over een installatie, met naam, adres, telefoonnummer, het bedrag van de factuur en de opmerking dat zijn vrouw ziek is en de kou daardoor extra zwaar valt. De kantoormedewerker wil de mail laten analyseren en een antwoord laten opstellen.
+
+Vraag 1: moet het model de naam, het adres en het telefoonnummer kennen? Nee. Moet het de ziekte van de partner kennen? Nee, het volstaat dat er "een dringende persoonlijke reden" is waarom snelheid telt. Vraag 2: de mail wordt ingekort tot de klacht zelf, met "de klant" in plaats van de naam, het bedrag afgerond en de medische opmerking vervangen.
+
+Het antwoord dat de assistent oplevert, is net zo goed als met de volledige mail. De medewerker zet de naam er zelf weer in bij het versturen. Dertig seconden extra werk, geen persoonsgegevens de deur uit.
+</ExampleBusiness>
+
+<TryIt title="Anonimiseer één tekst" minutes={10}>
+Pak een mail of document dat je onlangs in een assistent hebt geplakt of had willen plakken. Loop de ladder af. Bij vraag 2: schrijf de geanonimiseerde versie uit en lees hem als een buitenstaander. Kun je nog steeds raden om wie het gaat? Dan ben je nog niet klaar.
+
+Noteer hoeveel seconden het anonimiseren kostte. Bij de meeste teksten is dat minder dan een minuut, en dat is het argument tegen "geen tijd voor".
+</TryIt>
+
+## Human Ahead template
+
+<Checklist id="ai-assistenten-gevoelige-gegevens-1" title="Vóór je iets plakt" items={[
+  "Ik heb nagegaan of het model deze gegevens echt nodig heeft voor de taak; wat niet nodig is, heb ik weggelaten",
+  "Namen zijn rollen geworden, adressen en telefoonnummers zijn weg, bedragen afgerond, data verschoven",
+  "Ik heb gecontroleerd dat de combinatie van resterende details niet alsnog naar één persoon of bedrijf wijst",
+  "Als echte persoonsgegevens onvermijdelijk zijn: ik werk in een zakelijke omgeving met verwerkersovereenkomst en training uitgeschakeld, en dit past binnen wat ik met klanten heb afgesproken",
+  "Niets uit de nooit-lijst: medisch, strafrechtelijk, kinderen, persoonlijke financiën, wachtwoorden, geheimhouding die derden uitsluit",
+  "Bij twijfel heb ik het niet gedaan",
+]} />
+
+Deze checklist staat ook bij de downloads van deze cursus. Zet hem op een plek waar je team hem ziet; dit is de les die het vaakst door een goedbedoelende collega wordt overgeslagen.
+
+## Controleer jezelf
+
+1. Je wilt een klantdossier laten samenvatten in een gratis account. Wat doe je?
+2. Waarom is "alleen de naam weghalen" niet genoeg?
+3. Welke vraag van de ladder lost de meeste gevallen op, en waarom?
+
+*Antwoorden: 1 — niet doen; gebruik een zakelijke omgeving met verwerkersovereenkomst of anonimiseer eerst, en vraag je af of het model het dossier überhaupt nodig heeft. 2 — een combinatie van overige details (functie, bedrijf, plaats, situatie) kan alsnog naar één persoon wijzen; anonimiseren gaat over herleidbaarheid, niet over namen. 3 — vraag 1: voor de meeste taken heeft het model de gevoelige gegevens niet nodig, dus weglaten is het eenvoudigst en het veiligst.*
+
+## Samengevat
+
+- Drie soorten gegevens vragen om een pauze: persoonsgegevens, bedrijfsgeheimen, vertrouwelijke gegevens van anderen.
+- Vier vragen: nodig? anonimiseren? zakelijke omgeving? twijfel? Stop bij de eerste uitweg.
+- Gratis consumentenaccounts bieden doorgaans geen verwerkersovereenkomst; dit is een AVG-kwestie, geen handigheidskwestie.
+- Sommige gegevens gaan in geen enkele omgeving in een assistent.
+
+## Volgende les
+
+Je weet nu wat erin mag en hoe je beoordeelt wat eruit komt. De laatste les gaat over de stap die beide bewaakt: de mens. In **Menselijke controle inbouwen** bepaal je waar in je workflows de controlestap zit, hoeveel controle een taak verdient, en hoe je voorkomt dat die stap na drie weken een stempelautomaat wordt.

@@ -1,0 +1,111 @@
+## Wat je leert
+
+- De drie manieren om context in het venster te krijgen: bijlagen, projectkennis en gespreksstatus.
+- Eén regel die bepaalt welke manier je wanneer gebruikt.
+- Hoe je een lang gesprek overdraagt naar een nieuw gesprek zonder iets te verliezen.
+
+## Waarom dit belangrijk is
+
+In de vorige les zag je dat het model alleen weet wat in het venster staat. De logische reactie is: dan plak ik alles er elke keer in. Dat werkt, tot je merkt dat je drie keer per dag dezelfde bedrijfsbeschrijving kopieert, dat je venster volloopt met dingen die er niet toe doen, en dat je na een lang gesprek niet durft te stoppen omdat je bang bent de voortgang te verliezen. Elk van die drie problemen heeft een eigen oplossing. Deze les zet ze naast elkaar.
+
+## De kern
+
+Context komt op drie manieren in het venster. Ze verschillen in hoe lang ze gelden.
+
+<ComparisonCards items={[
+  {
+    title: "Bijlage",
+    sub: "Geldt voor deze taak",
+    strong: ["Precies het materiaal dat nu nodig is", "Werkt in elke tool, ook gratis", "Niets blijft hangen in een volgend gesprek"],
+    weak: ["Elke keer opnieuw aanleveren", "Lange bijlagen worden ongelijk gelezen", "Verleidelijk om te veel mee te geven"],
+    verdict: "Voor het brondocument van deze ene taak: de offerte, de notulen, de klantmail.",
+  },
+  {
+    title: "Projectkennis",
+    sub: "Geldt altijd, binnen een project",
+    strong: ["Eén keer opschrijven, in elk gesprek aanwezig", "Dwingt je om je bedrijfscontext goed te formuleren", "Vaste instructies blijven gelden, ook in lange gesprekken"],
+    weak: ["Meestal alleen in betaalde abonnementen", "Verouderde kennis blijft stilletjes meespelen", "Niet de plek voor klantgegevens"],
+    verdict: "Voor wat altijd waar is: wie je bent, voor wie, hoe je klinkt, wat je nooit doet.",
+  },
+  {
+    title: "Gespreksstatus",
+    sub: "Geldt vanaf nu, in dit gesprek",
+    strong: ["Vangt beslissingen en correcties uit het gesprek", "Maakt een nieuw gesprek mogelijk zonder verlies", "Laat je zien wat het model denkt dat er is afgesproken"],
+    weak: ["Moet je zelf vragen; gebeurt niet automatisch", "Alleen zo goed als het gesprek zelf", "Vergeten tot het te laat is"],
+    verdict: "Voor de overdracht: wat is er besloten, wat is afgekeurd, waar staan we.",
+  },
+]} />
+
+**Bijlage** is alles wat je meegeeft voor deze ene taak: een document uploaden of tekst plakken. Het hoort bij de taak, niet bij jou.
+
+**Projectkennis** is wat de meeste betaalde assistenten bieden onder namen als Projects, custom GPT of Gem: een plek waar je instructies en documenten één keer vastlegt, die daarna in elk gesprek binnen dat project meespelen. Het hoort bij jou en je bedrijf, niet bij één taak.
+
+**Gespreksstatus** is geen functie van een tool maar een werkwijze. Je vraagt het model om samen te vatten wat er tot nu toe is besloten, gecorrigeerd en afgekeurd. Die samenvatting plak je in een nieuw gesprek. Zo neem je de voortgang mee en laat je de ruis achter.
+
+<Callout kind="tip" title="De regel">
+Vraag je bij elk stuk context af hoe lang het geldt. Geldt het altijd? Projectkennis. Geldt het voor deze taak? Bijlage. Geldt het vanaf nu in dit gesprek? Gespreksstatus. Twijfel je, kies dan bijlage: dat is het veiligste, want er blijft niets hangen.
+</Callout>
+
+## Zo werkt het
+
+Zo richt je het in, in deze volgorde.
+
+1. **Schrijf je vaste context één keer uit.** Een halve tot één pagina: wat je bedrijf doet, voor wie, hoe je klinkt, wat je nooit zegt. In de volgende les doe je precies dit. Dit wordt je projectkennis, of als je geen betaald abonnement hebt, een tekstbestand dat je aan het begin van elk gesprek plakt.
+2. **Maak per terugkerend soort werk een project.** Niet één groot project "mijn bedrijf" maar aparte projecten voor offertes, marketing, klantmails. Elk project krijgt de vaste context plus wat specifiek is voor dat soort werk: offertesjabloon, voorbeeldposts, mailvoorbeelden.
+3. **Geef per taak alleen het taakmateriaal als bijlage.** De offerte van deze klant. De notulen van dit overleg. Niet je hele klantenbestand.
+4. **Vraag om de gespreksstatus als het gesprek lang wordt.** Of als je morgen verder wilt. Of als het model begint te herhalen wat je al had afgekeurd.
+
+<MistakeCard
+  mistake="Alles in de projectkennis zetten: klantlijsten, oude offertes, elke mail van het afgelopen jaar. Het project wordt een archief en het model vist er willekeurig uit."
+  fix="Projectkennis bevat alleen wat altijd geldt en wat je bewust hebt geschreven of geselecteerd: bedrijfscontext, toonvoorbeelden, kwaliteitslijst, sjablonen. Alles wat per klant of per taak verschilt, gaat als bijlage mee."
+/>
+
+<Callout kind="warning" title="Klantgegevens horen niet in projectkennis">
+Projectkennis is permanent en geldt in elk gesprek. Persoonsgegevens van klanten horen daar niet, ook niet voor het gemak. Je geeft ze per taak mee, in een omgeving die daarvoor geschikt is. Module 6 gaat hier dieper op in.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord heeft drie projecten in zijn assistent. **Offertes en voorstellen** bevat de bedrijfscontext, twee eerdere voorstellen die goed vielen en de prijsopbouw in hoofdlijnen. **Klantcommunicatie** bevat dezelfde bedrijfscontext plus vijf mails van Sam die de toon zetten. **Marketing** bevat de context, de laatste tien posts en de lijst met onderwerpen waar ze niet over schrijven.
+
+Per klantproject krijgt het model een bijlage: de briefing van die klant, de plattegrond, het budget. Als een gesprek over een voorstel langer dan een middag loopt, vraagt Sam aan het eind om de gespreksstatus en plakt die de volgende dag in een nieuw gesprek in hetzelfde project.
+
+Het resultaat is dat Sam zijn bedrijf nooit meer uitlegt, elke taak begint met precies het juiste materiaal, en geen enkel gesprek lang genoeg wordt om instructies te verliezen.
+</ExampleBusiness>
+
+## Human Ahead template
+
+De gespreksstatus moet je vragen; het model doet het niet zelf. Dit is de vraag.
+
+<PromptBlock title="Gespreksstatus opvragen" goal="Aan het eind van een lang gesprek, of voordat je morgen verder gaat. Het resultaat plak je in een nieuw gesprek als eerste bericht." variables={["onderwerp"]}>
+We stoppen dit gesprek over \{onderwerp\} hier en gaan straks verder in een nieuw gesprek. Schrijf een overdracht van maximaal 250 woorden met precies deze vier kopjes:
+
+Besloten: wat we hebben vastgesteld en waar we niet meer op terugkomen.
+Afgekeurd: wat ik heb afgewezen en waarom, zodat je het niet opnieuw voorstelt.
+Open: wat nog niet is besloten of waar ik nog over twijfel.
+Huidige versie: de laatste goedgekeurde versie van het werk, letterlijk.
+
+Geen samenvatting van het gesprek zelf, alleen de stand van zaken.
+</PromptBlock>
+
+Het kopje **Afgekeurd** is het belangrijkste. Zonder dat kopje stelt het model in het nieuwe gesprek vrolijk opnieuw voor wat je gisteren al hebt weggestreept.
+
+## Controleer jezelf
+
+1. Je wilt dat de assistent altijd weet dat jullie geen kortingen aanbieden. Bijlage, projectkennis of gespreksstatus?
+2. Je hebt een middag gewerkt aan een voorstel en wilt morgen verder. Wat doe je voordat je stopt?
+3. Waarom maak je aparte projecten voor offertes en marketing in plaats van één project voor je hele bedrijf?
+
+*Antwoorden: 1 — projectkennis: het geldt altijd. 2 — vraag de gespreksstatus op met de vier kopjes en plak die morgen in een nieuw gesprek. 3 — elk soort werk heeft eigen voorbeelden en sjablonen; in één groot project vist het model willekeurig uit een archief en vermengt het de toon van verschillende taken.*
+
+## Samengevat
+
+- Drie manieren, drie houdbaarheden: bijlage geldt voor de taak, projectkennis geldt altijd, gespreksstatus geldt vanaf nu.
+- Regel: vraag je af hoe lang het geldt. Twijfel? Bijlage.
+- Projectkennis bevat alleen wat je bewust hebt geschreven of geselecteerd. Geen archief, geen klantgegevens.
+- Vraag de gespreksstatus op met vier kopjes; het kopje Afgekeurd voorkomt herhaling.
+
+## Volgende les
+
+Je weet nu wáár je vaste context thuishoort. Nu moet hij nog geschreven worden. In **Een gestructureerde briefing schrijven** zet je je bedrijfscontext één keer goed op papier: wie je bent, voor wie, hoe je klinkt en wat je nooit zegt. Dit document gebruik je de rest van de cursus, en daarna.

@@ -1,0 +1,118 @@
+## Wat je leert
+
+- Drie patronen voor keuzes maken en werk beoordelen: vergelijken, genereren en bekritiseren.
+- Wanneer je welk van de drie inzet, aan de hand van twee vragen.
+- Waarom het model laten lezen vaak meer oplevert dan het model laten schrijven.
+
+## Waarom dit belangrijk is
+
+De vorige drie patronen bewerkten tekst die er al was. Deze drie helpen je beslissen en beoordelen, en daar zit voor de meeste ondernemers de grootste winst. Niet omdat genereren zo bijzonder is (dat kan iedereen), maar omdat bijna niemand het model gebruikt om zijn eigen werk af te breken voordat het de deur uitgaat. Wie dat wel doet, verstuurt betere teksten, met minder correcties achteraf.
+
+## De kern
+
+De drie patronen beantwoorden drie verschillende vragen.
+
+**Vergelijken** beantwoordt: welke van deze opties past het beste? Je hebt al opties en wilt ze naast elkaar zien op criteria die jij bepaalt.
+
+**Genereren** beantwoordt: wat zijn mogelijke opties? Je hebt nog niets en wilt snel veel om uit te kiezen.
+
+**Bekritiseren** beantwoordt: wat is er mis met dit? Je hebt één ding (vaak je eigen werk) en wilt weten waar het rammelt voordat iemand anders dat ziet.
+
+Welke je nodig hebt, volgt uit twee vragen: heb je al opties, en weet je al waarop je beoordeelt?
+
+<DecisionMatrix
+  xLabel={["Nog geen opties", "Opties liggen er al"]}
+  yLabel={["Criteria vaag", "Criteria scherp"]}
+  quadrants={{
+    topLeft: { title: "Genereren", items: ["Vraag veel meer dan je nodig hebt", "Kies daarna zelf", "Verfijn alleen de winnaar"] },
+    topRight: { title: "Vergelijken", items: ["Geef je criteria expliciet mee", "Vraag een tabel", "Laat het model geen winnaar kiezen zonder jouw weging"] },
+    bottomLeft: { title: "Eerst criteria genereren", items: ["Vraag: waarop zou ik dit moeten beoordelen?", "Kies drie criteria", "Dan pas opties genereren"] },
+    bottomRight: { title: "Bekritiseren", items: ["Laat het model de opties afbreken", "In de kritiek zie je je criteria", "Dan vergelijken"] },
+  }}
+/>
+
+### Vergelijken: jij bepaalt de criteria
+
+"Wat is beter, A of B?" levert een mening op van het model, gebaseerd op criteria die het zelf heeft gekozen. Dat is zelden wat je wilt. De sterke versie geeft de criteria mee en vraagt om een tabel, zodat je zelf kunt wegen. Laat het model gerust een aanbeveling doen, maar pas na de tabel en met de weging erbij die het heeft gebruikt.
+
+### Genereren: vraag te veel en kies zelf
+
+Het genereerpatroon werkt het beste als je er geen kwaliteit van verwacht. Vraag twintig koppen in plaats van drie. Vraag tien openingszinnen, vijftien namen, acht invalshoeken. Het meeste is onbruikbaar. Dat is de bedoeling: je wilt variatie om uit te kiezen, en het model is goed in variatie en matig in kiezen.
+
+Twee regels. Vraag altijd meer dan je nodig hebt. En zeg wat de varianten van elkaar moeten laten verschillen ("tien koppen, elk met een andere emotie: nieuwsgierigheid, urgentie, herkenning, …"), anders krijg je tien keer dezelfde kop met een ander werkwoord.
+
+### Bekritiseren: laat het model lezen in plaats van schrijven
+
+Dit is het patroon dat bij de meeste ondernemers de grootste sprong oplevert. Je hebt een concept, van jezelf of van het model, en voordat je het verstuurt vraag je: wat is hier onduidelijk, wat klopt niet, waar zou de lezer afhaken?
+
+Een model is een opmerkelijk goede lezer. Het ziet een zin die twee dingen tegelijk zegt, een belofte die je niet kunt waarmaken, een opening die niets zegt. Maar alleen als je het daarom vraagt. Ongevraagd is een model beleefd.
+
+<ExampleComparison
+  before={<p>&ldquo;Wat vind je van deze offertetoelichting?&rdquo;</p>}
+  after={<p>&ldquo;Lees deze offertetoelichting als een klant die drie offertes vergelijkt en weinig tijd heeft. Geef geen complimenten. Noem precies drie dingen: de zin die je het eerst zou doen afhaken, de claim die je het minst zou geloven, en de vraag die je na het lezen nog hebt. Citeer bij elk punt de zin waar het om gaat.&rdquo;</p>}
+/>
+
+<MistakeCard
+  mistake="De kritiek is te aardig: 'Over het geheel genomen is dit een sterke tekst, een paar kleine suggesties …' en daarna drie opmerkingen over komma's."
+  fix="Verbied complimenten, geef een getal (precies drie punten), geef een perspectief (een sceptische klant, een drukke inkoper) en vraag om citaten. Het model wordt dan scherper dan de meeste collega's durven te zijn."
+/>
+
+## Zo werkt het
+
+De drie patronen zijn op hun sterkst in deze volgorde, als één werkwijze:
+
+1. **Genereer breed.** Twintig varianten, bewust verschillend. Lees ze snel en kies er drie.
+2. **Vergelijk de drie op jouw criteria.** Tabel, drie kolommen, jouw weging. Kies er één.
+3. **Bekritiseer de winnaar.** Drie punten, geen complimenten, met citaten. Verwerk wat terecht is.
+4. **Bekritiseer nog een keer vanuit een ander perspectief.** De eerste ronde vanuit de klant, de tweede vanuit een collega die moet uitleggen wat je hebt beloofd.
+
+Vier opdrachten, een kwartier, en een tekst die beter is dan wat je in een uur alleen had gemaakt. In module 4 wordt dit de vaste werkwijze.
+
+<Callout kind="note" title="Kritiek op je eigen tekst, niet alleen op die van het model">
+De meeste mensen gebruiken bekritiseren alleen op AI-concepten. Gebruik het ook op wat je zelf hebt geschreven. Een offerte die je al tien keer hebt verstuurd, een pagina op je website, de mail die je elke week aan nieuwe klanten stuurt. De kritiek is gratis en de lezer is onvermoeibaar.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord schrijft voor elk voorstel een openingsalinea die de klant het gevoel moet geven dat ze zijn ruimte al begrijpen. Sam liet er twaalf genereren voor een tandartspraktijk, elk vanuit een ander aspect: de wachtkamer, het personeel, de patiënt die zenuwachtig is, het licht, het geluid.
+
+Drie waren bruikbaar. Hij vergeleek ze op twee criteria die voor hem tellen: zegt het iets wat alleen over deze praktijk kan gaan, en kan het in één adem worden voorgelezen. Daarna liet hij de winnaar afbreken door een "tandarts die dertig voorstellen van inrichters heeft gezien". Punt twee van de kritiek was dat de alinea een belofte deed over akoestiek die pas na een meting kon worden gedaan. Die zin ging eruit voordat de klant hem zag.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Kritiekronde vanuit één perspectief" goal="Het bekritiseerpatroon in zijn sterkste vorm. Gebruik hem op elk concept dat naar buiten gaat, en herhaal hem met een tweede perspectief." variables={["perspectief", "doel_van_de_tekst", "tekst"]}>
+Lees de tekst hieronder als \{perspectief\}. De tekst moet bereiken dat \{doel_van_de_tekst\}.
+
+Geef geen complimenten en geen algemene indruk. Noem precies drie dingen:
+1. De zin waar je als lezer het eerst zou afhaken, en waarom.
+2. De bewering die je het minst gelooft of die niet onderbouwd is.
+3. De vraag die je na het lezen nog hebt en die de tekst had moeten beantwoorden.
+
+Citeer bij elk punt letterlijk de zin waar het om gaat. Stel nog geen verbeteringen voor; dat doen we in de volgende ronde.
+
+Tekst:
+\{tekst\}
+</PromptBlock>
+
+De laatste regel is bewust. Als je kritiek en verbetering in één opdracht vraagt, krijg je halve kritiek en een halve herschrijving. Eerst lezen, dan pas schrijven.
+
+## Controleer jezelf
+
+1. Je hebt drie offertevarianten en wilt kiezen. Welk patroon, en wat moet je zelf aanleveren?
+2. Waarom vraag je twintig koppen als je er één nodig hebt?
+3. De kritiek van het model is beleefd en gaat over komma's. Wat was er mis met je opdracht?
+
+*Antwoorden: 1 — vergelijken; jij levert de criteria en de weging, het model levert de tabel. 2 — het model is goed in variatie en matig in kiezen; jij kiest, dus je wilt veel om uit te kiezen. 3 — geen verbod op complimenten, geen getal, geen perspectief, geen vraag om citaten; het model vult beleefdheid in als jij geen scherpte vraagt.*
+
+## Samengevat
+
+- Vergelijken: jij geeft de criteria, het model maakt de tabel. Genereren: vraag te veel, bewust verschillend, en kies zelf. Bekritiseren: geen complimenten, drie punten, een perspectief, citaten.
+- Twee vragen bepalen het patroon: heb je al opties, en weet je al waarop je beoordeelt?
+- De grootste sprong zit in bekritiseren: het model laten lezen in plaats van schrijven.
+- Kritiek en verbetering altijd in aparte rondes.
+
+## Volgende les
+
+Zes patronen van de tien. De laatste vier gaan over structuur: van rommel naar iets wat je kunt gebruiken. **Extraheren, transformeren, classificeren en plannen** laat zien hoe je gegevens uit tekst haalt, van formaat verandert, indeelt en omzet in een stappenplan, en waarom je bij elk van die vier het schema vooraf moet geven.

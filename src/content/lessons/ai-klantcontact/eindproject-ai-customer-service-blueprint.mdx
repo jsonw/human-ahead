@@ -1,0 +1,72 @@
+Je hebt in zeven modules vijf onderdelen gebouwd. Nu zet je ze in één document dat iemand kan bouwen zonder jou erbij: een bouwer, een leverancier, of je eigen team in de helpdesktool die je al hebt. De blueprint is klaar als een buitenstaander na het lezen weet wat het systeem mag, wat het niet mag, hoe het klinkt, wanneer het zwijgt en hoe jij ziet of het werkt.
+
+## Wat je maakt
+
+De AI Customer Service Blueprint: één document met vijf deliverables. Kennisstructuur, gekozen bottype met onderbouwing, escalatieregels, toonprofiel en meetplan. Plus een testverslag op twintig echte vragen. Reken op een uur als je de oefeningen uit de vorige modules hebt gedaan; de meeste tijd gaat naar de onderbouwing en de test.
+
+<BuildStep n={1} title="Kennisstructuur" minutes={8}>
+Neem de kennisbank uit module 2. Zet bovenaan drie regels: hoeveel vragen erin staan, wie de eigenaren zijn, en welke controletermijnen gelden. Voeg daaronder de kennisbank zelf toe, of een link ernaar als hij in een systeem leeft.
+
+Controleer vóór je verdergaat: heeft elke regel een gevulde grens? Dat veld bepaalt in het ontwerp wat het systeem bij dat onderwerp níet mag. Een bouwer kan zonder dat veld niets. Beschrijf tot slot in drie zinnen hoe correcties terugvloeien: wie meldt, wie werkt bij, binnen hoeveel dagen.
+</BuildStep>
+
+<BuildStep n={2} title="Gekozen bottype met onderbouwing" minutes={12}>
+Kies met de twee vragen uit module 3: variëren de vragen sterk, en moet het systeem alleen informeren of ook handelen? Schrijf je keuze op als twee zinnen, en daarna de onderbouwing in hoogstens een halve pagina.
+
+De onderbouwing bevat vier dingen. Welke vragen uit je analyse het systeem afdekt, met percentage. Welke vragen het níet afdekt en waarom. Of het systeem begint als conceptantwoord voor medewerkers of direct naar klanten, en wat de voorwaarde is om die stap te zetten. En wat het systeem in het eerste bericht zegt over wat het is.
+
+Een goede onderbouwing bevat ook de afgewezen optie. "Een transactionele assistent voor het verzetten van afspraken is overwogen en afgewezen; een planningslink in de bevestigingsmail doet hetzelfde zonder rechten voor een systeem." Een bouwer die dat leest, komt niet met een voorstel dat je al hebt afgewogen.
+</BuildStep>
+
+<BuildStep n={3} title="Escalatieregels" minutes={6}>
+Neem de escalatietabel uit module 5. Zet er de regel boven die boven alles staat: vraagt de klant om een mens, dan krijgt hij een mens. Controleer dat elke trigger een ontvanger met naam of rol heeft, een termijn die je kunt halen en een klantbericht van hoogstens drie zinnen. Voeg de testset toe als bijlage, inclusief de berichten die het kernwoord niet bevatten. Een bouwer gebruikt die set om te laten zien dat de regels werken, nog voordat jij ernaar kijkt.
+</BuildStep>
+
+<BuildStep n={4} title="Toonprofiel" minutes={6}>
+Neem het toonprofiel uit module 6, één pagina, met de toonstanden als tweede pagina. Voeg de samenvoeginstructie uit de sjablonenoefening toe. Controleer dat erin staat hoe het systeem zegt wat het is, en wat het antwoordt als een klant vraagt of hij met een mens praat. Dat is geen stijlkwestie; dat is de transparantie uit module 6, en een bouwer moet hem letterlijk kunnen overnemen.
+</BuildStep>
+
+<BuildStep n={5} title="Meetplan" minutes={6}>
+Neem het meetplan uit module 7 met de zes cijfers, per cijfer de definitie, de bron en het ritme. Zet de nulmeting uit module 1 erbij en de drie getallen uit module 6. Beschrijf hoe onveilige antwoorden worden gevonden: steekproef, meldknop, klantreacties. En schrijf de beslisregel op waarmee je een niveau omhoog of omlaag gaat: bijvoorbeeld onder tien procent correcties drie maanden stabiel en nul onveilige antwoorden in de steekproeven van de laatste vier weken.
+</BuildStep>
+
+<BuildStep n={6} title="Test op twintig echte vragen" minutes={20}>
+Pak twintig vragen uit je analyse van module 1 die je níet hebt gebruikt bij het bouwen van de kennisbank of de sjablonen. Zorg dat er minstens vier bij zitten die moeten escaleren en twee die net buiten je kennisbank vallen.
+
+Loop ze één voor één door je blueprint, met de hand of in de tool die je hebt. Per vraag beantwoord je vier dingen: welke kennisbankregel wordt geraakt, of een escalatietrigger afgaat, wat het antwoord zou zijn in het toonprofiel, en of dat antwoord iets bevat wat niet in de kennisbank staat. Gebruik hiervoor de samenvoeginstructie uit module 6 als je een assistent hebt, anders schrijf je het antwoord zelf volgens de regels.
+
+Tel: hoeveel van de twintig zijn correct afgehandeld, hoeveel escaleren terecht, hoeveel vallen eerlijk buiten de kennisbank, en hoeveel bevatten iets wat niet mag? Dat laatste getal hoort nul te zijn. Is het dat niet, dan heeft je blueprint een gat dat je nu dichtmaakt, in de kennisbank of in de escalatieregels, en test je die twintig opnieuw. Het testverslag gaat als bijlage mee: een bouwer weet dan precies wat het systeem moet kunnen om geaccepteerd te worden.
+</BuildStep>
+
+<WatchPoint at="de test">
+De verleiding is om de twintig vragen te kiezen waarvan je weet dat ze goed gaan. Doe het omgekeerde. Neem de rommelige, de lange, de vragen met twee onderwerpen in één bericht. Een blueprint die alleen werkt op nette vragen, werkt niet.
+</WatchPoint>
+
+<ExampleBusiness id="van-dijk">
+De blueprint van Van Dijk telt elf pagina's. Kennisbank: 24 regels, drie eigenaren, controletermijn maandelijks voor alles met een bedrag of een datum. Bottype: retrieval-assistent als conceptantwoord voor de kantoormedewerker, voor planning, facturen en subsidie; samen 71 procent van de vragen. Storingen en klachten expliciet uitgesloten. Zelfservice pas als de correcties drie maanden onder tien procent zitten, en dan alleen voor "wanneer komt de monteur". Escalatie: zes triggers, waarvan veiligheid bovenaan. Toonprofiel: één pagina, "je", geen "helaas". Meetplan: wekelijkse steekproef van twintig concepten door de eigenaar zelf, elke maandag. Testverslag: twintig vragen, achttien correct, vier terecht geëscaleerd, twee eerlijk buiten de kennisbank, nul onveilig. Op basis daarvan is het ingericht in de helpdesktool die ze al hadden, in een middag.
+</ExampleBusiness>
+
+<Checklist id="ai-klantcontact-eindproject-ai-customer-service-blueprint-1" title="Kwaliteitscriteria" items={[
+  "Kennisstructuur: elke regel heeft eigenaar, controledatum, bron en een gevulde grens; de terugvloei van correcties staat beschreven",
+  "Bottype: keuze in twee zinnen, onderbouwing met afgedekte en niet-afgedekte vragen, startniveau met voorwaarde om op te schalen, en minstens één afgewezen alternatief",
+  "Escalatieregels: de regel 'klant vraagt om een mens' staat bovenaan; elke trigger heeft herkenning, regel, ontvanger, termijn en klantbericht; testset als bijlage",
+  "Toonprofiel: één pagina plus toonstanden; bevat letterlijk hoe het systeem zegt wat het is en wat het antwoordt op de vraag of het een mens is",
+  "Meetplan: zes cijfers met definitie, bron en ritme; nulmeting erbij; beslisregel voor opschalen of terugschalen; werkwijze om onveilige antwoorden te vinden",
+  "Testverslag: twintig ongebruikte echte vragen, waaronder rommelige; nul antwoorden met inhoud buiten de kennisbank",
+  "Een buitenstaander kan na het lezen zeggen wat het systeem mag, niet mag, hoe het klinkt, wanneer het zwijgt en hoe jij ziet of het werkt",
+]} />
+
+## Wat je bewaart
+
+De blueprint is een levend document. De kennisbank verandert maandelijks, de escalatietestset groeit met elke gemiste trigger, het meetplan krijgt elke maand een nieuwe regel cijfers. Zet er een versienummer en een datum op en leg vast wie de eigenaar van het document is. En bewaar het testverslag apart als acceptatietest: elke wijziging aan het systeem, door jou of een leverancier, moet die twintig vragen opnieuw doorstaan.
+
+## Samengevat
+
+- Vijf deliverables in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan.
+- De onderbouwing van het bottype bevat ook wat je hebt afgewezen en waarom.
+- Test op twintig ongebruikte, rommelige vragen; nul antwoorden buiten de kennisbank is de lat.
+- De blueprint is een acceptatietest voor elke bouwer en elke latere wijziging.
+
+## Volgende les
+
+Dit was de laatste les van deze cursus. Je hebt nu een ontwerp voor veilige, AI-ondersteunde klantservice, met de mens op de plekken waar vertrouwen het product is, en een meetplan dat je vertelt wanneer je een stap verder mag. Wat je hier hebt gedaan voor klantcontact, is wat de cursus **AI Operating System voor je bedrijf** doet voor je hele organisatie: van losse experimenten naar een manier van werken, met eigenaarschap, governance en een roadmap voor negentig dagen. De eerste les daar, **Van tool-first naar probleem-first**, begint precies waar deze cursus begon: niet bij de tool, maar bij de honderd vragen in je inbox.

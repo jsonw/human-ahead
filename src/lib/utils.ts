@@ -1,0 +1,55 @@
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+/** Merge Tailwind classes; later classes win. */
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+/** Format a number the Dutch way: 1.840 */
+export function formatNumber(value: number) {
+  return value.toLocaleString("nl-NL");
+}
+
+/** Format euros: € 349 or € 29,08 */
+export function formatEuro(value: number, decimals: 0 | 2 = 0) {
+  return (
+    "€ " +
+    value.toLocaleString("nl-NL", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })
+  );
+}
+
+/** Format a date in Dutch: 12 oktober 2026 */
+export function formatDate(value: string | Date) {
+  const date = typeof value === "string" ? new Date(value) : value;
+  return date.toLocaleDateString("nl-NL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+/** Estimated reading time in minutes from a word count. */
+export function readingTime(words: number) {
+  return Math.max(1, Math.round(words / 220));
+}
+
+/** Only allow internal paths for redirects — never open redirects. */
+export function safeInternalPath(value: unknown, fallback = "/app") {
+  if (typeof value !== "string") return fallback;
+  if (!value.startsWith("/") || value.startsWith("//")) return fallback;
+  return value;
+}
+
+/** Turn a title into a URL slug. */
+export function slugify(input: string) {
+  return input
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}

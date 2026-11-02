@@ -1,0 +1,82 @@
+## Wat je leert
+
+- Wat het contextvenster is en waarom alles wat erbuiten valt voor het model niet bestaat.
+- Waarom lange gesprekken afdwalen en lange documenten ongelijk worden gelezen.
+- Drie werkregels die daaruit volgen voor je dagelijkse werk.
+
+## Waarom dit belangrijk is
+
+De meeste frustratie met assistenten komt niet van domme antwoorden maar van vergeten antwoorden. Het model wist het een uur geleden nog. Nu herhaalt het een fout die je al had gecorrigeerd, of het vat een rapport samen en slaat precies de pagina over waar het om ging. Dat is geen storing. Het is de belangrijkste eigenschap van hoe deze modellen werken, en als je haar kent, kun je er omheen werken.
+
+## De kern
+
+<Definition term="Contextvenster">
+De totale hoeveelheid tekst die een model op één moment kan zien: je instructies, alles wat je hebt geplakt of bijgevoegd, het hele gesprek tot nu toe en het antwoord dat het aan het schrijven is. Alles wat daarbuiten valt, bestaat voor het model niet.
+</Definition>
+
+Het model heeft geen geheugen in de zin waarin jij dat hebt. Het heeft een venster. Bij elk antwoord kijkt het opnieuw naar alles wat in dat venster staat en maakt daar het waarschijnlijkste vervolg op. Wat er in het venster staat, is het hele universum van het model op dat moment.
+
+Drie dingen volgen daaruit.
+
+**Een nieuw gesprek is blanco.** Wat je gisteren hebt uitgelegd, staat niet in het venster van vandaag. Tenzij de tool het expliciet bewaart (projectkennis, een geheugenfunctie, een bewaard profiel), begint het model elke keer zonder jou te kennen.
+
+**Een lang gesprek verliest het begin.** Het venster is groot, maar niet oneindig. Als een gesprek te lang wordt, valt het oudste deel eraf of wordt het samengevat. Je instructie van het begin ("nooit uitroeptekens") verdwijnt dan uit zicht, en het model gaat precies dat weer doen.
+
+**Lang is niet gelijkmatig.** Ook binnen het venster krijgt niet alles even veel aandacht. Wat helemaal aan het begin of helemaal aan het eind staat, weegt doorgaans zwaarder dan wat in het midden zit. Een rapport van tachtig pagina's inplakken en vragen naar pagina 3 werkt daarom slechter dan pagina 3 inplakken.
+
+<ConceptDiagram title="Wat er in het venster zit" steps={[
+  { label: "Vaste instructies", sub: "Systeem, project, profiel" },
+  { label: "Bijlagen", sub: "Documenten, geplakte tekst" },
+  { label: "Gesprek tot nu toe", sub: "Elke vraag en elk antwoord", accent: true },
+  { label: "Je laatste vraag", sub: "Krijgt de meeste aandacht" },
+  { label: "Het antwoord", sub: "Telt ook mee" },
+]} caption="Het gesprek groeit bij elke beurt. Als het venster vol is, verdwijnt het oudste deel uit zicht." />
+
+<Callout kind="note" title="Over geheugenfuncties">
+Sommige assistenten hebben een geheugenfunctie die dingen uit eerdere gesprekken onthoudt. Handig, maar onvoorspelbaar: jij bepaalt niet precies wat er wordt bewaard en wat niet. Voor bedrijfscontext die altijd moet gelden, vertrouw je niet op geheugen maar op iets dat je zelf hebt opgeschreven en bewust meegeeft. Daar gaat de volgende les over.
+</Callout>
+
+## Zo werkt het
+
+Drie werkregels die rechtstreeks uit het venster volgen.
+
+**1. Eén taak per gesprek.** Begin een nieuw gesprek voor elk nieuw onderwerp. Een gesprek dat van offerte naar nieuwsbrief naar vacature springt, raakt de instructies van het begin kwijt en vermengt de toon van drie taken. Je verliest niets door opnieuw te beginnen, zolang je de context opnieuw meegeeft.
+
+**2. Herhaal wat moet blijven gelden.** Loopt een gesprek lang, herhaal dan je belangrijkste grenzen in je volgende vraag. "Nog steeds: maximaal 100 woorden, geen uitroeptekens." Dat voelt overbodig. Het is het niet.
+
+**3. Geef alleen mee wat ertoe doet.** Niet het hele rapport, maar de twee relevante secties. Niet alle twintig mails, maar de drie die de situatie uitleggen. Minder tekst in het venster betekent meer aandacht per zin. Als je toch een lang document moet behandelen, deel het op en vraag per deel.
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Sam gebruikt één lang gesprek als "projectgesprek" voor een kantoorinrichting. Dag één: briefing van de klant, materiaalkeuzes, budgetgrenzen. Dag drie: de assistent stelt een conceptpresentatie voor met een materiaal dat op dag één expliciet was uitgesloten omdat de klant er allergisch voor was.
+
+Niemand heeft een fout gemaakt. Het gesprek was zo lang geworden dat de uitsluiting van dag één uit het venster was verdwenen.
+
+De oplossing was niet "beter opletten". Sam zette de vaste feiten van het project (klant, budget, uitgesloten materialen, stijlrichting) in één document van een halve pagina en plakt dat nu aan het begin van elk nieuw gesprek over dat project. Elk gesprek doet één ding. Het projectdocument wordt bijgewerkt als er iets verandert.
+</ExampleBusiness>
+
+<TryIt title="Zie het venster vollopen" minutes={10}>
+Begin een nieuw gesprek. Geef als eerste instructie: "Beantwoord alles in maximaal twee zinnen en eindig elk antwoord met het woord 'klaar'." Stel daarna acht tot tien losse vragen over uiteenlopende onderwerpen, en plak ergens halverwege een lang stuk tekst (een paar pagina's) met de vraag om een samenvatting.
+
+Kijk wanneer het model de regel van twee zinnen of het woord "klaar" vergeet. Bij de meeste assistenten gebeurt dat eerder dan je denkt. Dat moment is je venster dat volloopt, of de aandacht die verschuift. Noteer wat je zag: dit vertelt je hoe lang je gesprekken in de praktijk mag laten worden voordat je je grenzen moet herhalen.
+</TryIt>
+
+## Controleer jezelf
+
+1. Je begint een nieuw gesprek met dezelfde assistent als gisteren. Wat weet het model nog van gisteren?
+2. Waarom werkt "pagina 3 inplakken" beter dan "het hele rapport inplakken en naar pagina 3 vragen"?
+3. Welke drie werkregels volgen uit het contextvenster?
+
+*Antwoorden: 1 — niets, tenzij de tool het expliciet bewaart via projectkennis of een geheugenfunctie; het gesprek van gisteren staat niet in het venster van vandaag. 2 — lange invoer wordt ongelijk gelezen; het midden krijgt minder aandacht, en bij heel lange invoer valt een deel buiten het venster. 3 — één taak per gesprek, herhaal wat moet blijven gelden, geef alleen mee wat ertoe doet.*
+
+## Samengevat
+
+- Het model heeft geen geheugen maar een venster: alles wat het ziet, en niets daarbuiten.
+- Elk nieuw gesprek begint blanco. Lange gesprekken verliezen het begin. Lange invoer wordt ongelijk gelezen.
+- Werkregels: één taak per gesprek, herhaal grenzen, geef alleen het relevante mee.
+- Vaste bedrijfscontext hoort niet in je geheugen of dat van het model, maar in een document dat je bewust meegeeft.
+
+## Volgende les
+
+Je weet nu dat alles wat het model moet weten in het venster moet staan. Maar hoe krijg je het daar, op een manier die je niet elke keer opnieuw hoeft te typen? **Bijlagen, projectkennis en gespreksstatus** zet de drie manieren naast elkaar en geeft een simpele regel voor wanneer je welke gebruikt.

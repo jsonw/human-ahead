@@ -1,0 +1,93 @@
+## Wat je leert
+
+- Hoe je een assistent dwingt om onderscheid te maken tussen wat hij weet, wat hij vermoedt en wat hij gokt.
+- Hoe je bronnen afdwingt en wat je ermee doet als ze er zijn.
+- Waarom een citaat zonder vindbare bron niet bestaat.
+
+## Waarom dit belangrijk is
+
+In cursus 1 zag je waar een model voorspelbaar verzint: bronnen, precieze cijfers, wetsartikelen, citaten, lokale details. Die les ging over herkennen. Deze les gaat over voorkomen: hoe je je opdrachten en je assistent zo inricht dat het model zelf aangeeft waar het onzeker is, zodat jij weet waar je moet kijken in plaats van alles te controleren. Dat scheelt tijd, en belangrijker: het haalt de fouten eruit die je anders had gemist omdat de rest klopte.
+
+## De kern
+
+Een model klinkt even stellig als het iets uit je bijlage herhaalt als wanneer het een jaartal gokt. Die gelijkmatige stelligheid is het probleem. De oplossing is het model te vragen om zijn eigen beweringen in drie categorieën te delen.
+
+<ConceptDiagram title="Drie soorten beweringen" steps={[
+  { label: "Zeker", sub: "Staat letterlijk in het materiaal dat jij gaf" },
+  { label: "Waarschijnlijk", sub: "Algemene kennis, geen specifieke bron" },
+  { label: "Onzeker", sub: "Afgeleid, geschat of ingevuld", accent: true },
+]} caption="Alleen de eerste categorie mag zonder eigen check naar buiten. De derde is waar je altijd kijkt." />
+
+**Zeker** is alles wat het model rechtstreeks uit jouw bijlagen of de opdracht haalt. Dat kun je controleren door terug te zoeken, en het model kan je vertellen waar het staat.
+
+**Waarschijnlijk** is algemene kennis zonder specifieke bron: hoe een warmtepomp in grote lijnen werkt, wat een verwerkersovereenkomst is. Meestal juist, soms verouderd, en nooit precies genoeg voor een getal of een artikelnummer.
+
+**Onzeker** is alles wat het model heeft afgeleid, geschat of ingevuld omdat jij het niet hebt gegeven. Hier zitten de verzonnen bronnen, de te precieze percentages en de citaten die nooit zijn uitgesproken.
+
+Het model kan dit onderscheid maken, maar alleen als je het vraagt. Ongevraagd schrijft het alles in dezelfde toon.
+
+### Bronnen afdwingen
+
+Vraag bij elk feitelijk antwoord om de bron per bewering, en maak onderscheid tussen twee soorten. Een bron in jouw materiaal ("pagina 4 van de offerte") kun je direct controleren. Een externe bron (een website, een rapport, een wet) moet je zelf openen. Assistenten met zoekfunctie geven links; open ze. Een link die niet werkt of niet zegt wat het model beweert, telt als geen bron.
+
+Een model zonder zoekfunctie dat een externe bron noemt met titel, auteur en jaar, verdient extra wantrouwen. Het heeft die bron niet geraadpleegd. Het heeft een bron geproduceerd die eruitziet als een bron.
+
+### Onzekerheid laten benoemen
+
+De krachtigste regel die je in een systeeminstructie kunt zetten, is dat het model elke bewering uit de derde categorie moet markeren. Niet met een disclaimer onderaan, maar in de zin zelf: "(onzeker: niet in het materiaal)". Dan zie jij in één oogopslag waar je moet kijken.
+
+### Citaten controleren
+
+Een citaat is de gevaarlijkste vorm van de derde categorie, omdat het zo overtuigend is. De toon past bij de persoon, de boodschap past bij je verhaal, en het is nooit gezegd. De regel is eenvoudig: een citaat gebruik je alleen als je zelf de oorspronkelijke bron hebt gevonden. "Weet je het zeker?" is geen controle; het model zegt ja. Niet gevonden is niet gebruiken, hoe goed het ook past.
+
+<Callout kind="warning" title="Een goed passend citaat is een waarschuwing">
+Als het model een citaat levert dat precies zegt wat jij nodig had, is dat eerder een reden tot argwaan dan tot opluchting. Het model heeft geproduceerd wat bij je vraag past. Echte citaten passen zelden zo goed.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+De eigenaar laat een pagina schrijven over subsidie op warmtepompen. Het concept noemt een subsidiebedrag, een percentage en een voorwaarde over het bouwjaar van de woning, alles in dezelfde stellige toon.
+
+Met de markeerregel in de systeeminstructie ziet het concept er anders uit. Het bedrag staat gemarkeerd als "onzeker: regeling wijzigt, controleer de actuele voorwaarden". Het percentage is "waarschijnlijk, geen specifieke bron". Alleen de werking van de warmtepomp zelf is "zeker", omdat die uit het productblad komt dat als bijlage was meegegeven.
+
+De pagina gaat online zonder bedrag en zonder percentage, met een verwijzing naar de actuele regeling en een aanbod om het samen uit te rekenen. Minder stellig, wel verdedigbaar als een klant er over een jaar op terugkomt.
+</ExampleBusiness>
+
+<TryIt title="Laat het model zichzelf indelen" minutes={10}>
+Pak een feitelijk antwoord dat een assistent je onlangs gaf, over je branche, een regeling of een product. Plak het in een nieuw gesprek met de vraag: "Deel elke bewering in deze tekst in als zeker (uit meegegeven materiaal), waarschijnlijk (algemene kennis) of onzeker (afgeleid of ingevuld). Geef per bewering de categorie en in één zin waarom."
+
+Tel hoeveel beweringen in de derde categorie vallen. Controleer er twee. De uitkomst zegt iets over hoeveel je de afgelopen weken ongecontroleerd hebt overgenomen.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Markeerregel voor je kwaliteitslijst" goal="Voeg dit toe aan de kwaliteitslijst van je systeeminstructie. Het model markeert dan zelf waar jij moet kijken.">
+Bij elke feitelijke bewering (getal, datum, naam, regel, bron, citaat) geef je aan waar hij vandaan komt:
+- Uit het meegegeven materiaal: noem de plek, bijvoorbeeld (bron: offerte, p. 2).
+- Algemene kennis zonder specifieke bron: markeer als (algemeen).
+- Afgeleid, geschat of ingevuld: markeer in de zin zelf als (onzeker) en zeg waarom.
+
+Citaten geef je alleen als je de oorspronkelijke bron kunt noemen. Kun je dat niet, dan schrijf je "geen controleerbaar citaat beschikbaar" in plaats van een citaat.
+
+Sluit elk antwoord met feitelijke beweringen af met een lijst van alles wat je als (onzeker) hebt gemarkeerd, zodat ik dat kan controleren.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Het model noemt een rapport met titel, auteur en jaar, zonder dat het een zoekfunctie heeft. Wat weet je dan?
+2. Welke van de drie categorieën mag zonder eigen controle naar buiten, en waarom?
+3. Een citaat past perfect bij je verhaal maar je vindt de bron niet. Wat doe je?
+
+*Antwoorden: 1 — dat het model de bron niet heeft geraadpleegd maar geproduceerd; hij kan bestaan, maar je weet het pas na zelf zoeken. 2 — alleen 'zeker': die beweringen komen uit jouw eigen materiaal en zijn direct terug te vinden. 3 — niet gebruiken; een citaat zonder vindbare bron bestaat niet, en hoe beter het past, hoe groter de kans dat het is geproduceerd in plaats van gevonden.*
+
+## Samengevat
+
+- Een model klinkt even stellig bij een feit uit je bijlage als bij een gok. Laat het zelf indelen: zeker, waarschijnlijk, onzeker.
+- Vraag bronnen per bewering en open elke externe bron zelf. Niet werkend of niet kloppend is geen bron.
+- Een markeerregel in je kwaliteitslijst laat het model aangeven waar jij moet kijken.
+- Citaten alleen met een gevonden bron. Niet gevonden is niet gebruiken.
+
+## Volgende les
+
+Betrouwbaarheid gaat niet alleen over wat eruit komt, maar ook over wat erin gaat. In **Gevoelige gegevens** kijken we naar persoonsgegevens, bedrijfsgeheimen en klantdata: wat nooit in een gratis account hoort, waarom dat een AVG-kwestie is en geen handigheidskwestie, en wat het alternatief is.

@@ -1,0 +1,117 @@
+## Wat je leert
+
+- Waarom tien patronen vrijwel al je tekstwerk afdekken, en wat een patroon precies is.
+- De drie patronen die je dagelijks gebruikt: herschrijven, samenvatten en analyseren.
+- Per patroon de ene vraag die een zwakke opdracht sterk maakt.
+
+## Waarom dit belangrijk is
+
+Een briefing schrijven voor elke taak is goed, maar je taken lijken meer op elkaar dan je denkt. Een mail korter maken, een rapport samenvatten, uitzoeken wat er in een klacht echt wordt gezegd: dat zijn geen honderd verschillende opdrachten maar een handvol terugkerende bewegingen. Als je die bewegingen kent, hoef je niet elke keer na te denken over hoe je de opdracht formuleert. Je herkent het patroon, weet welke informatie het nodig heeft en vult in.
+
+## De kern
+
+<Definition term="Promptpatroon">
+Een terugkerende soort opdracht met een vaste vorm en een vaste set informatie die het model nodig heeft. Herschrijven heeft bijvoorbeeld altijd een brontekst, een doel en iets dat behouden moet blijven. Wie het patroon kent, vergeet die drie niet.
+</Definition>
+
+Deze cursus onderscheidt tien patronen. Drie van de tien gebruik je dagelijks:
+
+| Patroon | Wat je ermee doet | Wat het model altijd nodig heeft |
+|---|---|---|
+| Herschrijven | Bestaande tekst beter, korter, anders maken | De tekst, het doel van de wijziging, wat behouden blijft |
+| Samenvatten | Lange tekst terugbrengen tot wat ertoe doet | De tekst, voor wie, welke beslissing eruit volgt |
+| Analyseren | Uitzoeken wat er in een tekst gebeurt of ontbreekt | De tekst, de vraag, het kader waarmee je kijkt |
+
+De rechterkolom is de les. Bij elk patroon is er één stuk informatie dat mensen weglaten, en precies dat weglaten maakt de opdracht zwak.
+
+### Herschrijven: zeg wat behouden moet blijven
+
+"Herschrijf dit" is de meest gegeven opdracht en de minst bruikbare. Het model weet niet wat er mis is met de tekst, dus verandert het alles een beetje. De toon verschuift, de kernboodschap verdwijnt, en je bent langer bezig met terugdraaien dan je kwijt was geweest met zelf schrijven.
+
+De sterke versie benoemt drie dingen: wat het doel van de wijziging is, wat er behouden moet blijven, en wat er niet in mag komen.
+
+<ExampleComparison
+  before={<p>&ldquo;Herschrijf deze mail zodat hij professioneler klinkt.&rdquo;</p>}
+  after={<p>&ldquo;Maak deze mail korter: maximaal 120 woorden. Behoud de drie afspraken die erin staan en de persoonlijke opening over het gesprek van dinsdag. Verander de toon niet; hij moet blijven klinken als een collega, niet als een afdeling. Laat de bijzin over de offerte van vorig jaar weg.&rdquo;</p>}
+/>
+
+### Samenvatten: zeg welke beslissing eruit volgt
+
+Een samenvatting zonder doel is een kortere versie van alles. Dat is zelden wat je nodig hebt. Je wilt weten wat er in het rapport staat *omdat je iets moet beslissen*, of *omdat je het aan iemand moet doorgeven die alleen één ding hoeft te weten*.
+
+De sterke versie noemt voor wie de samenvatting is en welke beslissing of actie eruit moet volgen. Het model selecteert dan niet op "belangrijk in het algemeen" maar op "belangrijk voor deze vraag".
+
+<ExampleComparison
+  before={<p>&ldquo;Vat dit rapport van de accountant samen.&rdquo;</p>}
+  after={<p>&ldquo;Ik moet morgen beslissen of we een extra monteur aannemen. Haal uit dit rapport van de accountant alleen wat voor die beslissing relevant is: marge per opdracht, bezettingsgraad, en wat de accountant zegt over de liquiditeit. Maximaal tien regels, als opsomming. Noem bij elk punt de pagina waar het staat. Als het rapport niets zegt over een van deze drie, zeg dat dan expliciet.&rdquo;</p>}
+/>
+
+### Analyseren: zeg met welk kader je kijkt
+
+"Wat vind je van deze tekst?" levert een beleefde opsomming op van dingen die goed gaan en dingen die beter kunnen. Nuttig voor niemand. Analyseren wordt pas scherp als je het model vertelt waar het op moet letten.
+
+De sterke versie geeft een kader: een lijst van aspecten, een vraag die beantwoord moet worden, of een rol vanuit welk perspectief gekeken wordt. Niet omdat een rol magisch werkt, maar omdat hij het kader impliciet meegeeft.
+
+<ExampleComparison
+  before={<p>&ldquo;Analyseer deze klacht van een klant.&rdquo;</p>}
+  after={<p>&ldquo;Hieronder staat een klacht van een klant over een installatie. Beantwoord vier vragen, elk in maximaal twee zinnen: wat is het feitelijke probleem, wat is de emotie eronder, wat vraagt de klant letterlijk, en wat vraagt hij waarschijnlijk eigenlijk. Wijs daarna aan welke zin uit de klacht ik in mijn antwoord moet herhalen om te laten merken dat ik het heb gelezen.&rdquo;</p>}
+/>
+
+<MistakeCard
+  mistake="Het patroon kiezen op basis van het werkwoord dat je in je hoofd hebt. 'Ik wil dit samengevat' terwijl je eigenlijk wilt weten of er iets in staat dat je zorgen moet baren."
+  fix="Kies het patroon op basis van wat je ermee gaat doen. Ga je beslissen? Samenvatten met de beslissing erbij. Wil je weten wat er mis is? Analyseren met een kader. Wil je het versturen? Herschrijven met behoud."
+/>
+
+## Zo werkt het
+
+Zo maak je van een zwakke opdracht in drie stappen een sterke, bij elk van de drie patronen:
+
+1. **Benoem wat je ermee gaat doen.** Versturen, beslissen, doorgeven, beoordelen. Dit bepaalt het patroon én het doel.
+2. **Vul het ontbrekende stuk in.** Herschrijven: wat blijft. Samenvatten: welke beslissing. Analyseren: welk kader.
+3. **Geef een vorm met een getal erin.** Maximaal 120 woorden. Tien regels. Vier vragen. Een getal maakt het resultaat controleerbaar en voorkomt dat het model uitwaaiert.
+
+<Callout kind="tip" title="Combineer ze">
+De drie patronen volgen elkaar vaak op. Eerst analyseren wat er in een klacht staat, dan een antwoord herschrijven, dan de hele kwestie samenvatten voor je collega. Drie opdrachten in één gesprek, elk met zijn eigen ontbrekende stuk ingevuld. Dat werkt beter dan één grote opdracht "handel deze klacht af".
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira krijgt na elk kennismakingsgesprek een intakeformulier van drie pagina's terug. Ze gebruikte "vat dit samen" en kreeg een kortere versie van alles, met evenveel aandacht voor de woonplaats als voor de reden van aanmelding.
+
+Nu gebruikt ze twee patronen na elkaar. Eerst analyseren: "Welke drie dingen noemt deze persoon als probleem, en welk woord gebruikt ze het vaakst als ze over haar werk praat?" Dan samenvatten: "Schrijf vijf regels die ik vlak voor sessie één lees, zodat ik weet waar ik moet beginnen."
+
+Het eerste antwoord geeft haar het thema. Het tweede geeft haar de opening van het gesprek. Allebei in twee minuten, allebei bruikbaar zonder redactie.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Samenvatten voor een beslissing" goal="Het samenvatpatroon in zijn sterkste vorm. Vul de beslissing in en het model selecteert op relevantie in plaats van op lengte." variables={["beslissing", "aspecten", "aantal_regels", "document"]}>
+Ik moet binnenkort beslissen over: \{beslissing\}.
+
+Haal uit het document hieronder alleen wat voor die beslissing relevant is, met name over: \{aspecten\}.
+
+Vorm: maximaal \{aantal_regels\} regels als opsomming. Noem bij elk punt waar het in het document staat. Als het document over een van de genoemde aspecten niets zegt, meld dat dan expliciet in plaats van het over te slaan. Sluit af met één zin: wat het document niet beantwoordt en ik dus ergens anders moet uitzoeken.
+
+Document:
+\{document\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Een collega vraagt "herschrijf dit professioneler". Welk stuk informatie ontbreekt het hardst?
+2. Waarom levert "vat dit rapport samen" een kortere versie van alles op?
+3. Je wilt weten of een contract risico's bevat. Welk patroon, en wat geef je mee?
+
+*Antwoorden: 1 — wat er behouden moet blijven, en wat het doel van de wijziging is; "professioneler" is geen criterium. 2 — zonder beslissing of lezer selecteert het model op algemeen belang in plaats van op jouw vraag. 3 — analyseren, met een kader: welke soorten risico, vanuit welk perspectief (huurder, opdrachtgever), en in welke vorm je het antwoord wilt.*
+
+## Samengevat
+
+- Een patroon is een terugkerende opdracht met een vaste set informatie die het model nodig heeft.
+- Herschrijven: zeg wat behouden blijft. Samenvatten: zeg welke beslissing eruit volgt. Analyseren: zeg met welk kader je kijkt.
+- Kies het patroon op wat je met het resultaat gaat doen, niet op het werkwoord in je hoofd.
+- Een getal in de vorm (woorden, regels, vragen) maakt elk resultaat controleerbaar.
+
+## Volgende les
+
+Drie patronen om bestaande tekst te bewerken. De volgende drie gaan over keuzes maken en nieuw werk beoordelen: **Vergelijken, genereren en bekritiseren**. Vooral dat laatste patroon is bij de meeste ondernemers de grootste kwaliteitssprong, omdat het het model niet laat schrijven maar laat lezen.

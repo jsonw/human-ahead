@@ -1,0 +1,76 @@
+## Wat je leert
+
+- Vijf vragen die bepalen of een agent in een proces zinvol is.
+- Waarom 'nog niet' het meest voorkomende goede antwoord is.
+- Hoe je een agent klein begint als het antwoord wél ja is.
+
+## Waarom dit belangrijk is
+
+De vorige les gaf je het onderscheid. Deze les geeft je de beslissing. Want in de praktijk komt de vraag niet als 'workflow of agent?' maar als een leverancier die iets aanbiedt, een collega die enthousiast is over een demo, of jouw eigen gevoel dat dit proces 'te variabel is voor regels'. Vijf vragen, in vaste volgorde, maken daar een onderbouwd antwoord van. Ze staan ook als beslisboom bij de downloads van deze cursus.
+
+## De kern
+
+Een agent is zinvol bij open, variabele taken met lage foutkosten, waar een mens het resultaat leest voordat er iets mee gebeurt. Elk van die vier voorwaarden is een vraag. De vijfde gaat over of je er klaar voor bent.
+
+<ConceptDiagram title="Beslisboom in vijf vragen" steps={[
+  { label: "1. Vaste regels?", sub: "Ja → workflow" },
+  { label: "2. Fout bereikt klant of geld?", sub: "Ja → mens ervoor, of niet" },
+  { label: "3. Leest een mens het resultaat?", sub: "Nee → niet" },
+  { label: "4. Alleen leestools genoeg?", sub: "Nee → eerst wel" },
+  { label: "5. Logging en plafond?", sub: "Nee → nog niet", accent: true },
+]} caption="Elke vraag kan de boom afsluiten. Alleen wie alle vijf passeert, bouwt een agent-stap." />
+
+**1. Heeft de taak vaste regels, of kun je ze opschrijven?** Lead naar collega A of B op drie criteria. Factuur klaarzetten. Retour verwerken. Als jij de stappen kunt opschrijven, kan een workflow ze uitvoeren, en die is goedkoper en voorspelbaarder. 'Het hangt ervan af' is pas een argument voor een agent als je ook na een uur nadenken de regels niet kunt opschrijven.
+
+**2. Bereikt een fout een klant, de boekhouding of iets dat niet terug te draaien is?** Dan hoort er een mens vóór die actie. Dat is geen nee tegen de agent, maar een nee tegen de agent als laatste stap. De agent mag onderzoeken en voorstellen; een mens verstuurt, boekt of verwijdert.
+
+**3. Leest een mens het resultaat voordat er iets mee gebeurt?** Een voorbereiding voor een gesprek, een eerste concept, een analyse van retouren. Allemaal dingen die iemand leest en dan pas gebruikt. Als het resultaat direct een vervolgactie in gang zet zonder dat iemand kijkt, zit je bij vraag 2.
+
+**4. Kan de agent zijn werk doen met alleen leestools?** Zoeken, lezen, samenvatten. Als het antwoord ja is, begin je daar, en blijf je daar tot maanden aan logs laten zien dat het goed gaat. Als het antwoord nee is ('hij moet ook kunnen aanmaken'), bouw je eerst de leesversie en voeg je schrijven toe als voorstel met bevestiging.
+
+**5. Heb je logging en een kostenplafond?** Elke tool-aanroep en elke keuze zichtbaar, en een maximum aan stappen en kosten per run. Zonder die twee is het antwoord 'nog niet', ongeacht hoe geschikt de taak is. Module 6 bouwt ze.
+
+<Callout kind="note" title="Nog niet is een volwaardig antwoord">
+De meeste processen in een klein bedrijf eindigen bij vraag 1 (workflow) of vraag 5 (nog niet). Dat is geen gebrek aan ambitie. Het betekent dat je weet wat je bouwt, en dat je de agent bewaart voor de plek waar hij echt iets toevoegt.
+</Callout>
+
+### Waar het antwoord wél ja is
+
+Drie soorten taken komen steeds terug als zinvolle agent-stap, allemaal binnen een gewone workflow:
+
+- **Onderzoek vóór een beslissing.** Een bedrijf opzoeken vóór een gesprek, een leverancier vergelijken, een vraag van een klant uitzoeken in meerdere bronnen. Open, variabel, een mens leest het.
+- **Een eerste concept waarvan je de vorm niet kent.** Drie varianten van een aanpak met voor- en nadelen. De stappen hangen af van wat hij onderweg vindt.
+- **Verkenning van een probleem.** 'Waarom lopen onze retouren op?' Reviews, retourredenen en productpagina's naast elkaar leggen en hypotheses formuleren. Niet om te beslissen, maar om de vraag scherper te krijgen.
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira overwoog een agent die elk intakegesprek voorbereidt: LinkedIn-profiel bekijken, het bedrijf opzoeken, de aanmeldtekst lezen en een gespreksopzet maken. Door de vijf vragen: 1, de stappen variëren per cliënt, dus niet in regels te vangen; 2, een fout is een scheve voorbereiding die zij leest, geen klantcontact; 3, ja, ze leest het vóór elk gesprek; 4, ja, alleen zoeken en lezen; 5, haar platform logt elke tool-aanroep en ze zette een plafond van tien stappen per run. Antwoord: ja, als agent-stap met alleen leestools. Wat ze bewust niet doet: de agent de bevestigingsmail laten sturen. Dat is vraag 2, en bij haar werk is dat eerste bericht het product.
+</ExampleBusiness>
+
+Het andere voorbeeld is net zo belangrijk. Van Dijk overwoog een agent die storingsmeldingen volledig afhandelt: lezen, monteur kiezen, inplannen, klant mailen. Vraag 1: de regels voor monteurkeuze zijn opschrijfbaar (regio, specialisme, beschikbaarheid). Vraag 2: inplannen en mailen raken de klant. Antwoord: workflow met een AI-stap voor classificatie, en de kantoormedewerker bevestigt de afspraak. De volgende les ontleedt wat er gebeurt als je die keuze andersom maakt.
+
+<TryIt title="Vijf vragen op jouw kandidaat" minutes={10}>
+Neem het proces dat je in module 1 hebt uitgetekend, of een taak waarvan je denkt dat hij 'te variabel is voor regels'. Loop de vijf vragen af en schrijf per vraag het antwoord in één zin op. Stop bij de eerste vraag die de boom afsluit en noteer wat je in plaats daarvan bouwt: workflow, workflow met AI-stap, agent-stap met leestools, of nog niet.
+
+Als je bij vraag 5 uitkomt met 'nog niet': dat is het huiswerk voor module 6.
+</TryIt>
+
+## Controleer jezelf
+
+1. Een taak is heel variabel, maar een fout kost een klant. Agent?
+2. Wat is het verschil tussen 'nee' en 'nog niet' in deze beslisboom?
+3. Waarom begin je een agent met alleen leestools, ook als hij uiteindelijk moet kunnen aanmaken?
+
+*Antwoorden: 1 — alleen als agent-stap die onderzoekt of voorstelt, met een mens vóór de actie die de klant raakt; nooit als laatste stap. 2 — nee komt uit de taak zelf (vaste regels, of niemand leest het resultaat); nog niet komt uit wat jij nog niet hebt gebouwd (logging, plafond) en kan later ja worden. 3 — een fout met leestools is een verkeerde samenvatting; met schrijftools een verkeerde actie. Je wilt eerst maanden logs zien voordat je dat risico toevoegt.*
+
+## Samengevat
+
+- Vijf vragen in vaste volgorde: vaste regels, foutkosten, leest een mens het, alleen leestools, logging en plafond.
+- De meeste processen eindigen bij vraag 1 (workflow) of 5 (nog niet). Dat is een goed resultaat.
+- Zinvolle agent-stappen: onderzoek, een eerste concept zonder vaste vorm, verkenning van een probleem. Altijd binnen een workflow, met een mens die leest.
+- Begin met lezen. Schrijven als voorstel. Verwijderen niet.
+
+## Volgende les
+
+In **Wat er misgaat in deze automation** halen we een agent-opzet uit elkaar die er in de demo slim uitzag en in productie misging: de volledige storingsafhandeling van Van Dijk. Je ziet precies waar de vijf vragen zijn overgeslagen, en hoe de ombouw naar een workflow eruitziet.

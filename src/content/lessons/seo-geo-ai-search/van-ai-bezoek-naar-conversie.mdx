@@ -1,0 +1,71 @@
+Een bezoeker uit een AI-antwoord komt controleren of jij klopt, en wil dan iets doen. Als je niet meet wat hij doet, kun je over een half jaar wel zeggen dat AI je vindt, maar niet of dat iets oplevert. Deze oefening zet die meting op. Hij is bewust klein: vier conversies, één segment, één vraag op je formulier.
+
+## Wat je maakt
+
+Een conversiemeting voor AI-verkeer: de vier acties die het dichtst bij omzet liggen, gemeten als gebeurtenis, zichtbaar in je AI-verwijzingensegment, aangevuld met de goedkoopste vorm van attributie die er is. Je hebt het segment uit de vorige les nodig en toegang tot je analytics en je websiteformulieren.
+
+<BuildStep n={1} title="Kies je conversies" minutes={5}>
+Schrijf de acties op die een bezoeker kan doen die direct met omzet te maken hebben. Voor de meeste MKB-bedrijven zijn dat er vier: **bellen** (klik op een telefoonnummer), **offerte aanvragen** (formulier verzonden), **contact opnemen** (contactformulier of e-maillink) en **inschrijven** (nieuwsbrief, kennismaking, webinar).
+
+Rangschik ze op afstand tot omzet. Een offerteaanvraag staat boven een nieuwsbriefinschrijving. 'Tijd op pagina' en 'scrolldiepte' staan niet op de lijst; dat is gedrag, geen conversie.
+</BuildStep>
+
+<BuildStep n={2} title="Controleer of ze gemeten worden" minutes={8}>
+Open in je analytics de lijst met gebeurtenissen en zoek per conversie of er een gebeurtenis bestaat: een klik op een tel-link, een formulierverzending, een klik op een mailto-link.
+
+Ontbreekt er een, dan zet je hem op. In GA4 kan dat via verbeterde meting of via een tagbeheerder; in andere tools via een doel of een aangepaste gebeurtenis. Markeer de vier gebeurtenissen daarna als conversie (in GA4 'belangrijke gebeurtenis'). Wie dit niet zelf doet, geeft deze stap als opdracht aan de websitebouwer, met de lijst uit stap 1 erbij.
+
+Test elke gebeurtenis zelf: klik op het nummer, verstuur een testformulier, kijk of de gebeurtenis binnenkomt. Een meting die je niet hebt getest, bestaat niet.
+</BuildStep>
+
+<WatchPoint at="het testen van het formulier">
+Veel formulieren sturen een gebeurtenis bij het klikken op 'verzenden', ook als het formulier daarna een foutmelding geeft. Controleer dat de gebeurtenis pas vuurt bij een geslaagde verzending (bijvoorbeeld op de bedankpagina). Anders tel je mislukte pogingen als klanten.
+</WatchPoint>
+
+<BuildStep n={3} title="Koppel ze aan het AI-segment" minutes={5}>
+Open de verkenning uit de vorige les. Voeg in het tabblad Landingspagina's de vier conversies toe als statistiek. Maak een vierde tabblad, **Conversies**, met in de rijen Sessiebron/medium en in de waarden Sessies plus de vier conversies.
+
+Zet 'Organisch zoeken' als tweede segment ernaast. Je ziet nu per bron hoeveel bezoekers tot een actie kwamen, en of AI-bezoekers vaker of minder vaak bellen dan Google-bezoekers.
+</BuildStep>
+
+<WatchPoint at="het lezen van percentages">
+Negenentwintig AI-sessies en twee offerteaanvragen is geen conversiepercentage van 7%. Het zijn twee offerteaanvragen. Rapporteer absolute aantallen tot je ruim honderd sessies in het segment hebt; daaronder is elk percentage ruis die je als inzicht gaat behandelen.
+</WatchPoint>
+
+<BuildStep n={4} title="Voeg de goedkoopste attributie toe" minutes={5}>
+Analytics ziet niet wie je naam in een antwoord hoorde en later belde. Mensen weten dat zelf wel. Voeg aan je offerte- en contactformulier één optionele vraag toe: **Hoe heeft u ons gevonden?** met als opties minimaal: Google, AI-assistent (ChatGPT, Perplexity, Copilot of vergelijkbaar), aanbeveling, anders.
+
+Voor telefoon: één regel op het notitieblok of in het CRM van wie opneemt. Vraag het aan het einde van het gesprek en turf het. Dit is de enige meting die de vierde route uit de eerste les van deze module zichtbaar maakt.
+</BuildStep>
+
+<BuildStep n={5} title="Leg vast" minutes={2}>
+Noteer in je definitie-document: de vier conversies, hoe ze gemeten worden, de datum waarop de meting werkt, en de datum waarop de formuliervraag live ging. Vanaf nu rapporteer je AI-verkeer altijd met conversies erbij, en de formulierantwoorden ernaast.
+</BuildStep>
+
+<ExampleBusiness id="van-dijk">
+Van Dijk koos drie conversies: klik op telefoonnummer, offerteformulier verzonden, en de knop 'plan een adviesgesprek'. Na een maand: 31 AI-sessies, 4 telefoonklikken, 1 offerteaanvraag. Op het formulier kozen in dezelfde maand 6 mensen 'AI-assistent' als vindbron, waarvan 3 niet in het AI-segment voorkwamen. De kantoormedewerker turfde 5 bellers die een AI-assistent noemden. Drie bronnen, drie verschillende getallen, samen een eerlijk beeld: AI levert aanvragen op, en ruim de helft daarvan is in analytics onzichtbaar.
+</ExampleBusiness>
+
+<Checklist id="seo-geo-ai-search-van-ai-bezoek-naar-conversie-1" title="Klaar als" items={[
+  "Vier (of minder) conversies gekozen, gerangschikt op afstand tot omzet",
+  "Elke conversie bestaat als gebeurtenis, is getest en gemarkeerd als conversie",
+  "Het tabblad Conversies toont AI-verwijzingen naast Organisch zoeken",
+  "Het offerte- of contactformulier vraagt hoe de klant ons heeft gevonden, met AI-assistent als optie",
+  "Wie de telefoon opneemt, turft AI-vermeldingen",
+  "Definities en datums staan in het definitie-document",
+]} />
+
+## Wat je bewaart voor later
+
+De vier conversiedefinities komen terug in het AI Traffic Dashboard aan het einde van deze module en vormen het criterium Conversie in de GEO-audit van module 11. De formulierantwoorden zijn bovendien een bron voor je monitorset in module 7: wie 'AI-assistent' aankruist, kun je vragen wat hij precies vroeg.
+
+## Samengevat
+
+- Meet de acties die het dichtst bij omzet liggen: bellen, offerte, contact, inschrijven.
+- Test elke gebeurtenis zelf en laat hem pas vuren bij een geslaagde actie.
+- Rapporteer absolute aantallen tot het segment groot genoeg is voor percentages.
+- 'Hoe heeft u ons gevonden?' is de goedkoopste attributie die er is en de enige die de onzichtbare route meet.
+
+## Volgende les
+
+Je hebt nu drie manieren om AI-verkeer en het resultaat ervan te zien, en alle drie zijn onvolledig. In **Waarom je niet alles kunt meten** zetten we precies op een rij wat je mist, waarom, en hoe je daar eerlijk over rapporteert zonder AI te onderschatten of te overschatten.

@@ -1,0 +1,94 @@
+## Wat je leert
+
+- Hoe je honderden reviews en een handvol interviews terugbrengt tot thema's, pijnpunten en letterlijke klanttaal.
+- Waarom "vat samen" de verkeerde eerste opdracht is en "classificeer" de juiste.
+- Een werkwijze in vier stappen die je op elke bron kunt herhalen.
+
+## Waarom dit belangrijk is
+
+Het beste marketingmateriaal dat je hebt, heb je al: wat klanten over je zeggen in reviews, mails, intakegesprekken en opzeggingen. Daar staat het probleem in hun woorden, de twijfel vóór de koop, en de reden dat ze bleven. Niemand leest het, want het zijn driehonderd losse stukjes tekst.
+
+AI kan dat lezen. Het kan het ook kapotlezen. Vraag een model om driehonderd reviews samen te vatten en je krijgt: "Klanten zijn overwegend tevreden over de service en de kwaliteit; enkele klanten noemen de levertijd." Dat klopt en het is waardeloos. Alles wat marketing nodig heeft, is weggemiddeld.
+
+## De kern
+
+Samenvatten middelt uit. Marketing leeft van het specifieke: de ene klacht die twintig mensen in bijna dezelfde woorden noemen, de zin die een klant gebruikte waar jij nooit op zou komen. Daarom draai je de volgorde om. Eerst classificeren: elke uiting krijgt een thema en een lading. Dan tellen: welke thema's komen hoe vaak voor. Dan pas lezen, per thema, met de letterlijke zinnen erbij.
+
+<ConceptDiagram title="Classificeren, tellen, lezen, citeren" steps={[
+  { label: "Verzamelen", sub: "Reviews, mails, interviews, één bestand" },
+  { label: "Classificeren", sub: "Thema + lading per uiting", accent: true },
+  { label: "Tellen", sub: "Hoe vaak, hoe negatief" },
+  { label: "Lezen per thema", sub: "Letterlijke zinnen bewaren" },
+  { label: "Vijf pijnpunten", sub: "In klanttaal, met citaat" },
+]} caption="Samenvatten is de laatste stap, niet de eerste. En zelfs dan: per thema, met citaten." />
+
+<Definition term="Review mining">
+Het systematisch doorzoeken van klantuitingen (reviews, mails, gesprekken) op terugkerende thema's, pijnpunten en de letterlijke taal die klanten gebruiken. Het doel is niet een tevredenheidscijfer; het doel is te weten wat je klant zegt als jij er niet bij bent.
+</Definition>
+
+**Interviews werken anders dan reviews.** Een review is kort en eenzijdig. Een interview is lang en genuanceerd; een klant zegt in een half uur drie dingen die elkaar tegenspreken. Bij interviews laat je het model eerst per gesprek de uitspraken eruit halen (wat zei de klant letterlijk over het probleem, de zoektocht, de twijfel, de keuze) en pas daarna over gesprekken heen clusteren. Sla je die eerste stap over, dan verdwijnt de nuance in het gemiddelde.
+
+<Callout kind="warning" title="De letterlijke zin is het product">
+Een thema als "onduidelijke communicatie" kun je niet in een advertentie zetten. "Ik wist drie weken niet of mijn aanvraag nou was aangekomen" wel. Vraag bij elke stap om letterlijke citaten en controleer steekproefsgewijs of ze echt in de bron staan. Een model dat clustert, herformuleert graag. Herformuleerde citaten zijn verzonnen citaten.
+</Callout>
+
+## Zo werkt het
+
+1. **Verzamel in één bestand.** Reviews van alle platforms, klantmails over een bepaald onderwerp, uitgeschreven interviews. Eén regel per uiting, met bron en datum. Haal namen en contactgegevens eruit voordat je het in een tool plakt; je hebt ze voor de analyse niet nodig.
+2. **Classificeer.** Vraag het model om per uiting een thema (uit een lijst die het eerst zelf voorstelt en die jij inkort tot acht à tien), een lading (positief, negatief, gemengd) en het letterlijke zinsdeel dat het thema draagt. Laat het dit als tabel teruggeven. Bij meer dan een paar honderd uitingen: in batches.
+3. **Tel en kijk waar het pijn doet.** Welke thema's zijn het grootst? Welke zijn klein maar fel negatief? Die kleine, felle groep is vaak het pijnpunt dat je in de campagne wilt wegnemen, want dat is wat twijfelende klanten ook vrezen.
+4. **Lees per thema en formuleer het pijnpunt in klanttaal.** Nu pas vraag je om een samenvatting: per thema, in drie zinnen, met de vijf meest representatieve citaten erbij. Jij kiest per thema de zin die het best verwoordt wat klanten voelen.
+
+<MistakeCard mistake="Driehonderd reviews in één prompt plakken met 'vat samen wat klanten vinden' en de uitkomst gebruiken als klantinzicht." fix="Eerst classificeren per uiting (thema, lading, letterlijk citaat), dan tellen, dan per thema lezen. Het inzicht zit in de verdeling en in de zinnen, niet in het gemiddelde." />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord had 84 reviews en zes intakegesprekken van het afgelopen jaar. De samenvatting die Sam eerst vroeg: "Klanten waarderen de creativiteit en de persoonlijke aanpak." Dat wist hij al.
+
+De classificatie leverde negen thema's op. Het grootste was inderdaad "creatief ontwerp" (positief). Maar het thema "budget en verrassingen" was klein, elf uitingen, en fel: zeven negatief, met zinnen als "halverwege bleek dat de vloer niet in de prijs zat" en "ik durfde niet te vragen wat het zou worden". In de intakegesprekken bleek diezelfde angst de belangrijkste reden om een studio níet in te huren en het zelf te doen.
+
+Dat werd het pijnpunt voor de campagne. Niet "wij zijn creatief", maar: je weet vooraf wat het kost, inclusief vloer. Zeven negatieve reviews waren marketingmateriaal geworden, omdat ze de twijfel van toekomstige klanten benoemden.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Review-classificatie" goal="Laat een assistent klantuitingen classificeren op thema en lading, met letterlijke citaten, in plaats van samen te vatten." variables={["uitingen", "themas"]}>
+Hieronder staan klantuitingen (reviews, mails, gespreksfragmenten), één per regel, met bron en datum.
+
+Vat niets samen. Maak een tabel met per uiting vier kolommen: nummer, thema, lading (positief, negatief, gemengd), letterlijk zinsdeel dat het thema draagt. Het zinsdeel moet woord voor woord uit de uiting komen; herformuleer niet.
+
+Gebruik deze thema's en voeg alleen een thema toe als iets echt niet past: \{themas\}
+
+Geef na de tabel per thema: aantal uitingen, verdeling positief/negatief/gemengd, en de drie meest representatieve letterlijke zinnen.
+
+Uitingen:
+\{uitingen\}
+</PromptBlock>
+
+<Checklist id="ai-marketing-review-mining-en-interviewsynthese-1" title="Kwaliteitscontrole op je synthese" items={[
+  "Namen en contactgegevens verwijderd vóór het plakken",
+  "Classificatie gedaan vóór samenvatting, met thema en lading per uiting",
+  "Minstens vijf citaten steekproefsgewijs teruggevonden in de bron, woord voor woord",
+  "Kleine maar felle thema's apart bekeken, niet weggemiddeld",
+  "Elk pijnpunt geformuleerd in een zin die een klant letterlijk zei",
+]} />
+
+## Controleer jezelf
+
+1. Waarom is "vat deze reviews samen" de verkeerde eerste opdracht?
+2. Wat doe je anders bij interviews dan bij reviews?
+3. Een thema komt maar elf keer voor op 84 reviews. Waarom kan dat toch het belangrijkste thema voor je campagne zijn?
+
+*Antwoorden: 1 — samenvatten middelt uit; het specifieke pijnpunt en de letterlijke klanttaal verdwijnen. Eerst classificeren, dan tellen, dan lezen. 2 — eerst per gesprek de uitspraken eruit halen, dan pas over gesprekken heen clusteren, anders verdwijnt de nuance. 3 — omdat een kleine, fel negatieve groep vaak de twijfel benoemt die toekomstige klanten ook hebben; dat is wat een campagne moet wegnemen.*
+
+## Samengevat
+
+- Je beste marketingmateriaal is wat klanten al over je zeggen; AI maakt het leesbaar, mits je het goed vraagt.
+- Volgorde: classificeren, tellen, per thema lezen, dan pas samenvatten.
+- De letterlijke klantzin is het product. Controleer citaten tegen de bron.
+- Kleine, felle thema's zijn vaak de pijnpunten waar je campagne op rust.
+
+## Volgende les
+
+Je weet nu wat je eigen klanten zeggen. In **Concurrentie en zoekvragen** kijk je naar buiten: wat beloven concurrenten, wat typen klanten in als ze zoeken, en waar zit het gat tussen die twee dat jij kunt vullen?

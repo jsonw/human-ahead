@@ -1,0 +1,97 @@
+## Wat je leert
+
+- De zes blokken waar elke automatisering uit bestaat.
+- Waarom "welke tool?" de verkeerde eerste vraag is.
+- Hoe je een proces zó beschrijft dat je het daarna in elk platform kunt bouwen.
+
+## Waarom dit belangrijk is
+
+De meeste automatiseringen mislukken niet in de tool. Ze mislukken ervoor: iemand begint te klikken in n8n of Make zonder dat het proces helder is, bouwt iets dat in de demo werkt, en ontdekt in productie dat er een geval is waar niemand aan had gedacht. Wie eerst in workflows leert denken, bouwt sneller én bouwt dingen die blijven werken.
+
+## De kern
+
+Elke automatisering — van een simpele "mail bij nieuw formulier" tot een leadflow met AI-classificatie — bestaat uit dezelfde zes blokken.
+
+**1. Trigger.** Wat zet het in gang? Een formulier dat wordt ingevuld, een e-mail die binnenkomt, een vast tijdstip, een nieuwe rij in een spreadsheet.
+
+**2. Input.** Welke gegevens komen er binnen? Naam, e-mailadres, bericht, bijlage. Precies welke velden, in welk formaat.
+
+**3. Logica.** Wat moet er beslist worden? Is dit een warme lead of spam? Hoort dit bij afdeling A of B? Is het bedrag hoger dan X?
+
+**4. Actie.** Wat gebeurt er? Rij in het CRM, bericht naar een collega, conceptmail klaarzetten, taak aanmaken.
+
+**5. Output.** Wat is het resultaat, en waar is het terug te vinden? Een log, een melding, een status.
+
+**6. Uitzondering.** Wat als de input niet is wat je verwachtte? Formulier half ingevuld, bijlage te groot, API die niet antwoordt.
+
+Het zesde blok wordt het vaakst vergeten, en is de meest voorkomende reden dat automatiseringen stilletjes stukgaan.
+
+<WorkflowMap title="De zes blokken, toegepast op een website-lead" nodes={[
+  { kind: "trigger", label: "1. Formulier verstuurd" },
+  { kind: "input", label: "2. Naam, e-mail, bedrijf, bericht" },
+  { kind: "logic", label: "3. Zakelijk adres? Al bekend?" },
+  { kind: "action", label: "4. Rij in CRM, label, melding" },
+  { kind: "output", label: "5. Lead zichtbaar met bron" },
+  { kind: "exception", label: "6. Geen e-mail → melding 'onvolledig'" },
+]} />
+
+<Callout kind="tip" title="Waarom tools de verkeerde eerste vraag zijn">
+n8n, Make en Zapier bouwen allemaal dezelfde zes blokken. Als je het proces kent, kun je het in elk van die tools bouwen. Als je het proces niet kent, helpt geen enkele tool. Begin dus bij de blokken, kies daarna pas de tool.
+</Callout>
+
+## Zo werkt het
+
+Zo beschrijf je een proces in zes blokken, vóórdat je iets bouwt:
+
+1. Schrijf de **trigger** op in één zin. "Zodra iemand het contactformulier op de website verstuurt."
+2. Noteer de **input** als lijst. "Naam, e-mail, bedrijf, bericht, pagina waar het formulier stond."
+3. Beschrijf de **logica** als vragen met ja/nee. "Is het e-mailadres zakelijk? Staat er een concrete vraag in het bericht? Is dit adres al bekend?"
+4. Noem de **acties** in volgorde. "Rij in CRM, label toekennen, bericht naar sales-kanaal, conceptmail klaarzetten."
+5. Bepaal de **output**. "Lead zichtbaar in CRM met label en bron; melding met link."
+6. Loop de **uitzonderingen** na. "Geen e-mail ingevuld → niet in CRM, wel melding 'onvolledig'. CRM onbereikbaar → opnieuw proberen na 5 minuten, daarna melding naar beheerder."
+
+Als je dit op papier hebt, is bouwen nog een uur. Zonder dit is bouwen een week met verrassingen.
+
+## Voorbeeld
+
+Een webshop in kantoormeubilair wil retourverzoeken automatiseren. De eigenaar opent Make en begint te klikken. Na een middag werkt het: retourformulier → mail naar magazijn.
+
+Twee weken later blijkt: klanten die het formulier twee keer versturen krijgen twee retourlabels. Klanten zonder ordernummer komen in een mailbox die niemand leest. En op de dag dat het magazijnsysteem onderhoud had, verdwenen zeven verzoeken.
+
+Alle drie de problemen zitten in blok zes — de uitzonderingen — en in blok drie, de logica die ontbrak ("is dit ordernummer al behandeld?"). Niets ervan had met Make te maken. Alles ervan had voorkomen kunnen worden door het proces eerst in zes blokken op te schrijven.
+
+<TryIt title="Zes blokken voor één proces" minutes={20}>
+Kies een proces in je bedrijf dat minstens wekelijks terugkomt en meer dan tien minuten handwerk kost. Beschrijf het in de zes blokken. Besteed de meeste tijd aan blok drie (welke beslissingen) en blok zes (wat kan er misgaan).
+
+Je hebt het goed gedaan als iemand anders het proces zou kunnen bouwen zonder je iets te vragen. Bewaar dit — in module 7 bouw je het.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Proces ontleden in zes blokken" goal="Laat een assistent een procesbeschrijving omzetten in de zes blokken en de uitzonderingen aanvullen die je zelf vergeet." variables={["procesbeschrijving"]}>
+Hieronder beschrijf ik een proces in mijn bedrijf dat ik wil automatiseren. Zet het om in zes blokken: Trigger, Input (als lijst van velden), Logica (als ja/nee-vragen), Actie (in volgorde), Output, Uitzondering.
+
+Bij Uitzondering: noem minstens vijf dingen die mis kunnen gaan — onvolledige input, dubbele triggers, systemen die niet antwoorden, onverwachte waarden, tijdsgebonden problemen — en wat er dan moet gebeuren. Stel aan het eind drie vragen die ik moet beantwoorden voordat ik ga bouwen.
+
+Proces:
+\{procesbeschrijving\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Welk van de zes blokken wordt het vaakst vergeten, en wat is het gevolg?
+2. Waarom is "welke tool gebruik ik?" niet de eerste vraag?
+3. Een klant verstuurt een formulier twee keer en krijgt twee bevestigingen. In welk blok zit de fout?
+
+*Antwoorden: 1 — Uitzondering; de automatisering gaat stilletjes stuk bij het eerste onverwachte geval. 2 — alle tools bouwen dezelfde zes blokken; zonder helder proces helpt geen tool. 3 — Logica: de vraag "is deze inzending al behandeld?" ontbrak (ontdubbeling).*
+
+## Samengevat
+
+- Elke automatisering bestaat uit zes blokken: trigger, input, logica, actie, output, uitzondering.
+- Schrijf de blokken op vóór je bouwt. Dan is bouwen een uur in plaats van een week.
+- Het uitzonderingsblok wordt het vaakst vergeten en veroorzaakt de meeste productiefouten.
+- Tools zijn uitwisselbaar; het proces niet.
+
+## Volgende les
+
+Je hebt nu een proces in zes blokken. In **Het proces uittekenen** gaan we dieper: tot op de losse handeling, want pas dan zie je waar de tijd écht weglekt — en of automatiseren wel het antwoord is.

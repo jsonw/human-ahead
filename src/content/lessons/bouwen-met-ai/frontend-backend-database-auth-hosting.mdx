@@ -1,0 +1,91 @@
+## Wat je leert
+
+- De vijf lagen waaruit elke moderne webapp bestaat, en wat elke laag wel en niet mag.
+- Waar een controle als 'mag deze gebruiker dit zien' thuishoort, en waarom nooit alleen in het scherm.
+- Hoe Next.js, Supabase en Vercel op die lagen passen, zodat je een gesprek met een developer kunt volgen.
+
+## Waarom dit belangrijk is
+
+Als je een app laat genereren, krijg je in één keer alle lagen tegelijk. Dat is handig en gevaarlijk: je ziet een scherm en denkt dat het scherm de app is. De beslissingen die ertoe doen, wie mag wat, waar staan de gegevens, waar staan de sleutels, spelen zich af in lagen die je niet ziet. Wie de lagen kent, weet waar hij moet kijken en welke vraag hij stelt. Wie ze niet kent, beoordeelt een app op zijn knoppen.
+
+## De kern
+
+<ConceptDiagram title="De vijf lagen van een webapp" steps={[
+  { label: "Frontend", sub: "Wat de gebruiker ziet, draait in de browser" },
+  { label: "Backend", sub: "Logica aan de serverkant, buiten bereik van de gebruiker", accent: true },
+  { label: "Database", sub: "Waar de gegevens staan" },
+  { label: "Authenticatie", sub: "Wie ben je, en wat mag je" },
+  { label: "Hosting", sub: "Waar het draait, hoe het bereikbaar is" },
+]} caption="De frontend is de enige laag die de gebruiker aanraakt. Alles wat daar gebeurt, kan hij zien en veranderen." />
+
+**Frontend.** Alles wat in de browser van de gebruiker draait: schermen, knoppen, formulieren. De belangrijkste eigenschap voor jou als ondernemer is deze: de frontend staat op de computer van de gebruiker. Hij kan er alles in lezen en alles in aanpassen. Een knop verbergen is daarom geen beveiliging. Een sleutel in de frontend is een sleutel voor iedereen.
+
+**Backend.** Code die op een server draait, buiten bereik van de gebruiker. Hier hoort alles wat de gebruiker niet mag zien of omzeilen: controles, berekeningen die moeten kloppen, gesprekken met externe diensten. De backend heeft de sleutels; de frontend vraagt de backend om iets te doen.
+
+**Database.** De plek waar de gegevens staan, in tabellen. De database is de laatste verdedigingslinie: als de frontend en de backend allebei een fout maken, kan de database nog steeds weigeren rijen vrij te geven die niet van deze gebruiker zijn. Hoe dat werkt, is module 6.
+
+**Authenticatie en autorisatie.** Twee woorden die vaak door elkaar lopen. Authenticatie: wie ben je (inloggen). Autorisatie: wat mag je (rechten). Inloggen is het makkelijke deel; de meeste tools regelen dat goed. Rechten zijn waar het misgaat, omdat ze op meerdere lagen moeten worden afgedwongen.
+
+**Hosting.** De dienst die je app op internet zet en draaiend houdt. Hosting bepaalt ook waar je omgevingsvariabelen staan: de instellingen en sleutels die de backend nodig heeft, buiten de code.
+
+<Definition term="Omgevingsvariabele">
+Een instelling die buiten de code staat en bij het starten wordt ingelezen, bijvoorbeeld een databasesleutel of het adres van een externe dienst. Zo staat de sleutel niet in de broncode, en kan hij per omgeving (test, productie) anders zijn. Waar de variabelen staan, bepaalt je hostingdienst.
+</Definition>
+
+## Zo werkt het
+
+Volg één handeling door de lagen. Sam de Vries van Studio Noord logt in en opent een project.
+
+1. **Frontend:** Sam typt e-mail en wachtwoord. De browser stuurt die naar de authenticatiedienst.
+2. **Authenticatie:** de dienst controleert de gegevens en geeft een toegangsbewijs terug, een versleuteld stukje tekst dat zegt 'dit is Sam, rol eigenaar, geldig tot vanavond'. De browser bewaart het en stuurt het mee bij elk volgend verzoek.
+3. **Frontend:** Sam klikt op een project. De browser vraagt de gegevens op, met het toegangsbewijs erbij.
+4. **Backend of database:** hier wordt gecontroleerd of Sam dit project mag zien. Niet omdat de knop zichtbaar was, maar omdat de regel zegt: eigenaren zien alle projecten, ontwerpers alleen hun eigen. De database geeft alleen rijen terug die bij die regel passen.
+5. **Frontend:** het project wordt getoond.
+6. **Hosting:** dit alles draait op een dienst die zorgt dat de app bereikbaar is, snel laadt en de omgevingsvariabelen veilig bewaart.
+
+De controle in stap 4 is het hart van de les. Zet je hem alleen in stap 3, dus 'de frontend toont alleen de projecten van Sam', dan kan een ontwerper met wat kennis van URL's alsnog elk project opvragen. De frontend is zijn computer.
+
+<MistakeCard mistake="De app toont per gebruiker alleen zijn eigen gegevens, dus de rechten zijn geregeld." fix="Dat is een filter in de frontend. Rechten zijn pas geregeld als de backend of de database een verzoek om andermans gegevens weigert, ongeacht wat de frontend vraagt." />
+
+## Voorbeeld: Next.js, Supabase, Vercel
+
+Drie namen die je vaak samen ziet, ook in gegenereerde apps. Zo passen ze op de lagen.
+
+**Next.js** is een raamwerk voor frontend én backend in één project. Een deel van de code draait in de browser, een deel op de server. Dat onderscheid is belangrijk: in Next.js is een omgevingsvariabele met het voorvoegsel `NEXT_PUBLIC_` zichtbaar in de browser; alle andere blijven op de server. Een geheime sleutel die per ongeluk dat voorvoegsel krijgt, is openbaar.
+
+**Supabase** levert de database (PostgreSQL), de authenticatie en de toegangsregels per rij. Het heeft twee soorten sleutels. De publieke sleutel mag in de browser, omdat hij alleen werkt binnen de toegangsregels. De 'service role'-sleutel omzeilt alle toegangsregels en hoort uitsluitend op de server, in een omgevingsvariabele zonder publiek voorvoegsel.
+
+**Vercel** host de app, voert de servercode uit en bewaart de omgevingsvariabelen. Het is de plek waar je controleert welke sleutels waar staan.
+
+<Callout kind="note" title="Andere namen, dezelfde lagen">
+Je kunt elke naam vervangen. Een andere database, een andere host, een ander raamwerk. De vijf lagen en de regel waar de controle hoort, blijven precies hetzelfde. Daarom leren we de lagen, niet de merken.
+</Callout>
+
+## Human Ahead template
+
+<Checklist id="bouwen-met-ai-frontend-backend-database-auth-hosting-1" title="Vijf vragen voor een gesprek met een developer of met je tool" items={[
+  "Welke controles gebeuren in de browser, en welke op de server of in de database?",
+  "Waar staan de sleutels, en welke daarvan zijn zichtbaar voor de gebruiker?",
+  "Welke sleutel omzeilt de toegangsregels, en waar staat die?",
+  "Hoe weet de database wie er is ingelogd, en welke regels past hij daarop toe?",
+  "Waar draait de app, en wie heeft toegang tot de omgevingsvariabelen?",
+]} />
+
+## Controleer jezelf
+
+1. Waarom is een verborgen knop geen beveiliging?
+2. Wat is het verschil tussen authenticatie en autorisatie?
+3. Waarom mag de publieke Supabase-sleutel in de browser en de service-role-sleutel niet?
+
+*Antwoorden: 1 — de frontend draait op de computer van de gebruiker; hij kan alles lezen en aanpassen, dus ook een verborgen knop vinden of het verzoek zelf doen. 2 — authenticatie is wie je bent (inloggen); autorisatie is wat je mag (rechten). 3 — de publieke sleutel werkt alleen binnen de toegangsregels; de service-role-sleutel omzeilt ze en geeft dus toegang tot alles.*
+
+## Samengevat
+
+- Vijf lagen: frontend, backend, database, authenticatie, hosting. Elk met één taak.
+- De frontend is de computer van de gebruiker. Niets daar is geheim of afgedwongen.
+- Rechten horen in de backend en de database. De database is de laatste verdedigingslinie.
+- Sleutels staan in omgevingsvariabelen aan de serverkant. Eén verkeerd voorvoegsel maakt een sleutel openbaar.
+
+## Volgende les
+
+Lagen praten met elkaar via verzoeken en antwoorden. Dat is wat een API is. In module 4, **Endpoint, verzoek, antwoord, authenticatie, JSON**, leer je de vijf begrippen die elke API-uitleg gebruikt, en daarna doe je zelf een aanroep, zonder code.

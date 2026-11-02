@@ -1,0 +1,86 @@
+Een beleid dat op papier staat is stap één. Dat collega's het begrijpen en ernaar handelen is stap twee, en die wordt het vaakst overgeslagen. Deze oefening doet beide: je vult het sjabloon *AI-beleid op één A4* in met je eigen register erbij, en je test het op twee lezers vóór je het deelt. Veertig minuten.
+
+## Wat je maakt
+
+Een AI-beleid op één A4 met de vijf onderdelen uit de vorige les, ingevuld met jouw tools, jouw voorbeelden en jouw risiconiveaus, en getest op begrijpelijkheid. Dit is het tweede onderdeel van je eindproject.
+
+<BuildStep n={1} title="Vul het sjabloon in met het register ernaast" minutes={15}>
+Open het register uit module 1 en het sjabloon naast elkaar. Werk de vijf onderdelen af:
+
+1. **Eigenaar en herzieningsdatum.** Eén naam, twee data per jaar.
+2. **Tools.** Elke tool uit het register krijgt een status: goedgekeurd (met accounttype), uitfaseren (met alternatief), of beoordelen (met wie beslist en wanneer). De route voor nieuwe voorstellen in één zin.
+3. **Gegevens.** Groen, oranje, rood. Laat de voorbeelden nog even leeg; die komen in stap 2.
+4. **Controle.** De kernregel, de vijf aandachtspunten, de grens bij beslissingen over mensen, en één zin over transparantie naar klanten.
+5. **Risiconiveaus.** Laat ook dit nog leeg; stap 3.
+
+Schrijf zoals je praat. "Alles wat naar een klant gaat, leest een mens" is beter dan "Output bestemd voor externe communicatie wordt onderworpen aan menselijke verificatie".
+</BuildStep>
+
+<BuildStep n={2} title="Haal de voorbeelden uit je eigen bedrijf" minutes={5}>
+Per categorie twee voorbeelden, en ze moeten herkenbaar zijn voor het team. Loop het register door: wat gaat er nu feitelijk in de tools? Dat zijn je oranje voorbeelden. Wat zou er in kúnnen gaan en mag dat nooit? Dat zijn je rode. Groen is het makkelijkst en het minst belangrijk.
+
+Test: lees elk voorbeeld voor aan jezelf en vraag "zou mijn nieuwste collega dit herkennen?" Zo niet, concreter.
+</BuildStep>
+
+<BuildStep n={3} title="Deel je top-vijf toepassingen in op risiconiveau" minutes={10}>
+Pak de vijf meest gebruikte regels uit het register. Zet per regel: laag, midden of hoog, met één woord waarom. Bijvoorbeeld: "Offertes herschrijven: midden, gaat naar klant." "Storingscodes opzoeken: laag, intern, geen gegevens." "Klantbericht met adres opstellen: midden, oranje gegevens, alleen zakelijk account."
+
+Kom je een regel tegen die hoog scoort? Dan heb je waarschijnlijk iets gevonden dat nu al gebeurt en niet zou moeten. Noteer het als eerste actie onder het beleid; dat is geen schande maar precies waarvoor je dit doet.
+</BuildStep>
+
+<BuildStep n={4} title="De leestest met twee collega's" minutes={10}>
+Geef het A4 aan twee mensen: één die veel met AI werkt en één die er weinig mee doet. Geen toelichting vooraf. Laat ze het lezen en stel daarna drie vragen:
+
+1. Mag je een klantmail met naam in [tool X] plakken? Waarom wel of niet?
+2. Je wilt morgen een nieuwe tool proberen. Wat doe je?
+3. Welke toepassing die jij doet, valt onder midden, en wat betekent dat voor jou?
+
+Werk je alleen? Geef het A4 aan iemand uit je netwerk die je bedrijf kent, of lees het de volgende ochtend hardop voor en beantwoord de drie vragen zelf, zonder spieken.
+</BuildStep>
+
+<WatchPoint at="stap 4">
+Als een lezer een vraag niet kan beantwoorden, is dat een tekstprobleem, geen leesprobleem. Herschrijf de zin, niet de lezer. En let op de collega die weinig met AI doet: diens vragen zijn de vragen die het hele team straks heeft.
+</WatchPoint>
+
+<BuildStep n={5} title="Pas aan en leg het op de goede plek" minutes={5}>
+Verwerk wat je in stap 4 hoorde. Zet versie en datum erop. Deel het op de plek waar mensen het tegenkomen: het gedeelde kanaal, de onboarding van nieuwe collega's, en ja, de keuken. Zet de herzieningsdata in de agenda van de eigenaar.
+</BuildStep>
+
+## Human Ahead template
+
+<PromptBlock title="Leestest door een nieuwe collega" goal="Laat een assistent je conceptbeleid lezen als iemand die net is begonnen, en aanwijzen waar het onduidelijk, te streng of te vaag is." variables={["beleid", "rollen"]}>
+Hieronder staat het AI-beleid van mijn bedrijf. Lees het als een medewerker die vorige week is begonnen, in een van deze rollen: \{rollen\}. Geen voorkennis over AI.
+
+Doe drie dingen. (1) Beantwoord vanuit die rol: mag ik een klantmail met naam in een AI-tool plakken, en in welke? Wat doe ik als ik een nieuwe tool wil proberen? Welke van mijn taken vallen onder midden risico? Geef aan waar je het antwoord niet uit de tekst kunt halen. (2) Wijs elke zin aan die je twee keer moest lezen en herschrijf hem korter. (3) Wijs aan waar het beleid alleen verbiedt zonder te zeggen wat wél mag. Verander de inhoud niet; alleen de formulering.
+
+Beleid:
+\{beleid\}
+</PromptBlock>
+
+<Callout kind="note" title="Dit is een interne afspraak, geen juridisch document">
+Voor een klein bedrijf zonder hoog-risicotoepassingen is dit A4 een redelijke interne werkafspraak. De verwerkersovereenkomsten met je leveranciers zijn wél formele documenten; controleer in module 4 dat die er zijn. Gebruik je AI bij werving, kredietbeoordeling of beslissingen over toegang tot diensten, dan geldt veel meer en is dit A4 niet genoeg. Win dan advies in.
+</Callout>
+
+<Checklist id="ai-operating-system-schrijf-je-ai-beleid-1" title="Klaar als" items={[
+  "Elke tool uit het register heeft een status: goedgekeurd met accounttype, uitfaseren met alternatief, of beoordelen met datum",
+  "Groen, oranje en rood hebben elk twee voorbeelden die een nieuwe collega herkent",
+  "Je vijf meest gebruikte toepassingen hebben een risiconiveau met één woord waarom",
+  "Twee lezers konden de drie testvragen beantwoorden uit de tekst, zonder jouw uitleg",
+  "Versie, datum, eigenaar en twee herzieningsdata staan erop",
+  "Het staat waar mensen het tegenkomen, inclusief de onboarding",
+]} />
+
+## Wat je bewaart voor later
+
+Het A4 zelf, als tweede onderdeel van je eindproject. De lijst met toepassingen die op *hoog* uitkwamen: die worden acties in je roadmap, meestal onder "Nu". En de antwoorden uit de leestest: de vragen die je collega's stelden, zijn precies de onderwerpen voor het leerplan in module 5.
+
+## Samengevat
+
+- Vul het sjabloon in met het register ernaast; de voorbeelden komen uit wat er echt gebeurt.
+- Risiconiveaus voor je top-vijf toepassingen maken het beleid bruikbaar in het dagelijks werk.
+- Test op twee lezers met drie vragen; onduidelijkheid is een tekstprobleem.
+- Het beleid werkt omdat mensen het kennen, niet omdat het bestaat.
+
+## Volgende les
+
+Je beleid zegt dat oranje gegevens alleen in een zakelijke omgeving met verwerkersovereenkomst mogen. In **Persoonsgegevens, bedrijfsvertrouwelijke data en verwerkers** leer je wat die termen betekenen, wat je zelf kunt regelen en wanneer je advies inwint. Op educatief niveau, geen juridisch advies.

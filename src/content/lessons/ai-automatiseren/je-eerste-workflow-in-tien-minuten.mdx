@@ -1,0 +1,62 @@
+Alles wat je hierna in deze cursus bouwt, is een variant op wat je nu in tien minuten doet: iets gebeurt in systeem A, en systeem B doet daarop iets. Vandaag: een formulier wordt ingevuld, en er verschijnt een bericht in je teamchat. Geen AI, geen logica. Eén trigger, één actie.
+
+## Wat je maakt
+
+Een werkende workflow in het platform dat je in de vorige les koos. Een formulierinzending (naam, e-mail, bericht) leidt binnen een paar seconden tot een bericht in een chatkanaal, met die drie velden erin. Je hebt nodig: een account op je automatiseringsplatform en een chatomgeving waarin je een kanaal mag aanmaken (Slack, Teams of vergelijkbaar).
+
+<WorkflowMap title="Wat je bouwt" nodes={[
+  { kind: "trigger", label: "Formulier verstuurd" },
+  { kind: "input", label: "Naam, e-mail, bericht" },
+  { kind: "action", label: "Bericht in chatkanaal" },
+]} />
+
+<BuildStep n={1} title="Maak de trigger: een formulier" minutes={4}>
+Open de node-editor en maak een nieuwe, lege workflow. Voeg als eerste blok een trigger toe. De meeste platforms hebben een ingebouwde formulier-trigger: je definieert velden en krijgt een webadres waar het formulier draait. Gebruik die; het is de snelste weg. Heb je al een formuliertool die je wilt koppelen, dan kies je de trigger van die tool, maar bewaar dat voor je tweede workflow.
+
+Maak drie velden: naam (tekst), e-mail (e-mail), bericht (lange tekst). Sla op en open het testadres van het formulier in een nieuw venster. Vul het in met herkenbare testgegevens, bijvoorbeeld je eigen naam en het bericht 'test 1'.
+
+Terug in de editor zie je nu de inzending binnenkomen als een set velden. Dit is je input. Kijk goed hoe de veldnamen heten; die gebruik je zo.
+</BuildStep>
+
+<BuildStep n={2} title="Maak de actie: een chatbericht" minutes={4}>
+Maak in je chatomgeving een testkanaal, bijvoorbeeld 'automatisering-test'. Nooit direct in een kanaal waar collega's werken; de eerste tien berichten zijn rommel.
+
+Voeg in de editor een tweede blok toe na de trigger: de chat-actie van jouw platform. De eerste keer vraagt het platform je om toestemming te geven aan je chatomgeving; doorloop dat met een account dat alleen berichten mag plaatsen, niet je beheerdersaccount. Kies het testkanaal.
+
+Schrijf de berichttekst en sleep of kies daarin de velden uit de trigger: 'Nieuw bericht via het formulier van *naam* (*e-mail*): *bericht*', waarbij de cursieve woorden de velden zijn. Ze verschijnen in de editor als verwijzingen naar de input. Dat is het hele idee: gegevens uit blok één stromen naar blok twee.
+</BuildStep>
+
+<BuildStep n={3} title="Test, zet aan, en test opnieuw" minutes={2}>
+Voer de workflow één keer uit in testmodus met de inzending die al binnen is. Kijk in je chatkanaal: staat het bericht er, met de juiste velden op de juiste plek? Zo niet, kijk naar de veldverwijzingen; negen van de tien keer is een veldnaam net anders.
+
+Zet de workflow aan (activeer hem). Let op: de meeste platforms hebben een testadres en een productieadres voor het formulier. Vanaf nu gebruik je het productieadres. Vul het formulier nog één keer in. Het bericht moet nu verschijnen zonder dat jij in de editor iets doet.
+
+Dat is het. Je eerste automatisering draait.
+</BuildStep>
+
+<Callout kind="tip" title="Wat je net hebt geleerd zonder het te merken">
+Een trigger die een webadres oplevert waar iets naartoe gestuurd kan worden: dat is een webhook. Een actie die met toestemming een bericht plaatst in een ander systeem: dat is een API-aanroep. In module 3 krijgen die twee dingen een naam en een uitleg. Je hebt ze nu al gebruikt.
+</Callout>
+
+<Checklist id="ai-automatiseren-je-eerste-workflow-in-tien-minuten-1" title="Klaar als" items={[
+  "Een formulier met drie velden draait op een eigen adres",
+  "Een inzending verschijnt in een testkanaal, met naam, e-mail en bericht op de juiste plek",
+  "De workflow staat aan en werkt zonder dat de editor open is",
+  "De chatkoppeling loopt via een account dat alleen berichten mag plaatsen",
+  "Het testkanaal is niet een kanaal waar collega's werken",
+]} />
+
+## Wat je bewaart
+
+Laat deze workflow staan. In module 4 voeg je er een AI-stap aan toe die het bericht classificeert, en in module 6 bouw je er ontdubbeling en een noodstop in. Hij groeit mee met de cursus. Noteer waar het formulieradres staat en in welk kanaal de berichten komen.
+
+## Samengevat
+
+- Elke automatisering is een variant hierop: iets gebeurt in A, B doet iets.
+- Gegevens uit de trigger zijn velden die je in de actie gebruikt. Veldnamen zijn de meest voorkomende fout.
+- Test in een testkanaal, met een account met beperkte rechten, en wissel van testadres naar productieadres als je activeert.
+- Je hebt zonder het te weten een webhook en een API-aanroep gebruikt.
+
+## Volgende les
+
+Module 3 legt uit wat er net gebeurde. In **Webhooks: de deurbel** zie je hoe een systeem bij een ander systeem aanbelt zodra er iets gebeurt, en waarom dat het begin is van bijna elke workflow die op een gebeurtenis reageert.

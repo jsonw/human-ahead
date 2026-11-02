@@ -1,0 +1,76 @@
+## Wat je leert
+
+- Drie begrippen uit de AVG die bepalen wat je met klantgegevens mag doen: grondslag, doelbinding, dataminimalisatie.
+- Hoe je je personalisatieregels uit de vorige les daaraan toetst, in gewone taal.
+- Wat er verandert als je AI-tools inzet op klantgegevens, en waar je als ondernemer de verantwoordelijkheid houdt.
+
+## Waarom dit belangrijk is
+
+Dit is geen juridisch advies. Human Ahead is geen advocatenkantoor en elke situatie verschilt; bij twijfel vraag je een specialist of raadpleeg je de Autoriteit Persoonsgegevens. Maar de meeste marketingvragen rond de AVG zijn niet ingewikkeld. Ze zijn ongemakkelijk, omdat het eerlijke antwoord vaak is: dit mag niet met wat je hebt, en je moet het eerst anders regelen. Wie de drie begrippen uit deze les kent, herkent dat antwoord zelf en hoeft niet achteraf te schrikken.
+
+## De kern
+
+De AVG draait voor marketing om drie vragen die je per gegevensgebruik moet kunnen beantwoorden.
+
+<ConceptDiagram title="Drie vragen per gegevensgebruik" steps={[
+  { label: "Grondslag", sub: "Waarom mag ik dit verwerken?", accent: true },
+  { label: "Doelbinding", sub: "Is dit waarvoor ik het kreeg?" },
+  { label: "Dataminimalisatie", sub: "Heb ik dit echt nodig?" },
+]} caption="Elke personalisatieregel moet alle drie doorstaan. Eén nee is genoeg om de regel te schrappen of anders in te richten." />
+
+**Grondslag.** Je mag persoonsgegevens alleen verwerken als je daar een wettelijke reden voor hebt. Voor marketing zijn er in de praktijk twee die ertoe doen. Toestemming: de klant heeft actief ja gezegd tegen precies dit gebruik, en kan dat even makkelijk weer intrekken. Gerechtvaardigd belang: jij hebt een redelijk belang (bijvoorbeeld bestaande klanten informeren over een gerelateerde dienst), dat belang weegt op tegen de privacy van de klant, en de klant kon dit redelijkerwijs verwachten. Dat laatste is de toets die marketeers het vaakst te ruim nemen. Een bestaande klant mailen over een onderhoudsbeurt: verwachtbaar. Diezelfde klant mailen op basis van wat je op zijn LinkedIn zag: niet.
+
+**Doelbinding.** Gegevens die je voor doel A hebt gekregen, mag je niet zomaar voor doel B gebruiken. Een adres dat iemand invulde om een offerte te ontvangen, heb je gekregen voor die offerte. Hem daarna in een nieuwsbrief zetten is een ander doel; daar heb je een eigen grondslag voor nodig (meestal toestemming, via een apart vinkje). Dit is de regel die de meeste personalisatie-ideeën stopt: "we hebben die data toch al" is geen grondslag.
+
+**Dataminimalisatie.** Je verzamelt en gebruikt alleen wat je nodig hebt voor het doel. Voor een segment "heeft een berekening aangevraagd en is stil" heb je nodig: dat de aanvraag er was en de datum. Geen leeftijd, geen gezinssituatie, geen woonwijk. Alles wat je niet nodig hebt, vraag je niet en bewaar je niet. Minder data is minder risico en minder uitleg.
+
+<Callout kind="note" title="Openbaar is niet vrij">
+Dat iets openbaar op internet staat (een LinkedIn-profiel, een post, een foto) betekent niet dat jij het mag verzamelen en gebruiken voor marketing. Het blijven persoonsgegevens; je hebt een grondslag nodig en de persoon moet het kunnen verwachten. Voor AI-tools die 'leads verrijken' met openbare data geldt dat onverminderd. De tool doet het; jij bent verantwoordelijk.
+</Callout>
+
+## Wat AI-tools eraan veranderen
+
+Twee dingen, en ze worden vaak over het hoofd gezien.
+
+Ten eerste: zodra je klantgegevens in een externe AI-tool plakt, is die tool een verwerker van die gegevens. Dan moet je weten wat de leverancier ermee doet (worden ze bewaard, gebruikt voor training, in welk land), en heb je in de regel een verwerkersovereenkomst nodig. Veel zakelijke abonnementen regelen dat; de gratis variant meestal niet. Controleer de actuele voorwaarden van je tool; die veranderen.
+
+Ten tweede: AI-synthese van klantuitingen, zoals in module 2, is ook verwerking. Daarom anonimiseerde je daar vóór het plakken. Voor klantonderzoek is anonimiseren bijna altijd haalbaar. Voor personalisatie per definitie niet; daar is de persoon het punt. Dus daar gelden de drie vragen volledig.
+
+<MistakeCard mistake="Een AI-tool laten bepalen welke klant welke mail krijgt, op basis van 'alles wat we over de klant weten', zonder op te schrijven welke gegevens dat zijn." fix="Schrijf per regel op welke gegevens hij gebruikt, met de grondslag en het doel waarvoor je ze kreeg. Wat je niet kunt opschrijven, gebruik je niet. Dat is geen juridische formaliteit; het is hoe je zelf weet wat je doet." />
+
+## De toets op je regels
+
+Pak de personalisatieregels uit de vorige les. Per regel vul je een regel in een tabel in: welke gegevens, met welke grondslag verkregen, voor welk doel, en is dit gebruik binnen dat doel. Een voorbeeld van hoe dat eruitziet:
+
+<ExampleBusiness id="van-dijk">
+Regel 1: wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2. Gegevens: aanvraagdatum, e-mailadres. Grondslag: de klant vroeg de berekening aan; opvolging daarvan is wat hij verwacht (gerechtvaardigd belang, verdedigbaar). Doel: de aanvraag afhandelen. Binnen doel: ja. Regel blijft.
+
+Regel 2: bestaande klanten met een installatie ouder dan twee jaar krijgen de onderhoudsmail. Gegevens: installatiedatum, adres. Grondslag: bestaande klantrelatie, verwachtbaar. Binnen doel: ja, mits de mail over hún installatie gaat en niet over een nieuw product. Regel blijft, met die beperking.
+
+Regel 3 (geschrapt): mensen die een offerte kregen, na een jaar in de nieuwsbrief zetten. Gegevens kregen ze voor de offerte, niet voor een nieuwsbrief. Ander doel, geen toestemming. Oplossing: bij de offerte een apart, niet-aangevinkt vinkje voor de nieuwsbrief. Wie het aanvinkt, mag erin. Wie niet, niet.
+</ExampleBusiness>
+
+Daarnaast horen bij elke campagne drie praktische dingen die geen juridische finesse zijn maar gewoon netjes: elke mail heeft een werkende afmeldlink; je privacyverklaring beschrijft wat je doet met gegevens uit formulieren; en je weet waar je klantgegevens staan, zodat je een vraag om inzage of verwijdering kunt uitvoeren.
+
+<TryIt title="Toets je regels" minutes={20}>
+Maak de tabel voor al je personalisatieregels uit de vorige les: gegevens, grondslag, doel, binnen doel. Streep elke regel die een nee krijgt. Voor elke gestreepte regel: kun je hem anders inrichten (apart vinkje, minder gegevens, alleen binnen de bestaande relatie), of valt hij weg? Voeg de tabel toe aan je personalisatieregels; samen zijn ze deliverable vijf van het eindproject. Noteer bij elke twijfel dat je die voorlegt aan iemand die het weet, in plaats van hem weg te redeneren.
+</TryIt>
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen toestemming en gerechtvaardigd belang, en welke toets hoort bij de tweede?
+2. Iemand vulde zijn mailadres in voor een offerte. Mag je hem daarna de nieuwsbrief sturen?
+3. Wat verandert er als je klantgegevens in een externe AI-tool plakt?
+
+*Antwoorden: 1 — toestemming is actief ja zeggen tegen precies dit gebruik, intrekbaar; gerechtvaardigd belang is jouw redelijke belang dat opweegt tegen de privacy, met als toets of de klant het redelijkerwijs kon verwachten. 2 — niet zonder eigen grondslag: het adres kreeg je voor de offerte (doelbinding); een apart, niet-aangevinkt vinkje regelt het. 3 — de tool wordt verwerker: je moet weten wat de leverancier met de gegevens doet en hebt in de regel een verwerkersovereenkomst nodig; jij blijft verantwoordelijk.*
+
+## Samengevat
+
+- Drie vragen per gegevensgebruik: grondslag, doelbinding, dataminimalisatie. Eén nee is genoeg.
+- "We hebben die data toch al" en "het staat openbaar" zijn geen grondslag.
+- Een AI-tool die klantgegevens verwerkt is een verwerker; jij blijft verantwoordelijk. Controleer de voorwaarden.
+- Dit is geen juridisch advies: bij twijfel vraag je het, in plaats van het weg te redeneren.
+
+## Volgende les
+
+Je campagne is gebouwd en je weet wat je mag. Nu de vraag die alles bepaalt: werkt het? In module 6, **Doel, nulmeting en conversie**, leer je waarom je vóór de start moet meten, welke ene conversie telt, en hoe je voorkomt dat elke stijging een gevoel blijft.

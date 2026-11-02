@@ -1,0 +1,91 @@
+Je hebt honderd vragen geanalyseerd en je weet hoe een kennisbank eruit moet zien. Nu bouw je versie één: twintig vragen, twintig antwoorden, elk met een eigenaar en een controledatum. Dit is het saaiste onderdeel van de cursus en het onderdeel dat het meest bepaalt of de rest werkt.
+
+## Wat je maakt
+
+Een kennisbank met twintig regels in een spreadsheet of een tabel in je helpdesktool, volgens het sjabloon Kennisbankstructuur bij deze cursus: vraag, antwoord, eigenaar, controledatum, bron, grens. Vijfendertig minuten als je alleen werkt; sneller als je de eigenaren erbij haalt.
+
+<BuildStep n={1} title="Kies de twintig vragen" minutes={5}>
+Open je analyse uit module 1. Neem de twintig vragen die het vaakst voorkomen, verdeeld over je grootste onderwerpen. Schrijf elke vraag op zoals een klant hem stelt. Als een onderwerp vijf varianten van dezelfde vraag bevat ("waar blijft mijn bestelling", "is mijn pakket al verstuurd", "wanneer krijg ik mijn spullen"), is dat één regel met de meest voorkomende formulering. De varianten bewaar je; die komen later van pas bij het testen.
+
+Sla de vragen van je nooit-lijst over. Die krijgen wel een regel, maar daar staat als antwoord alleen: doorverwijzen naar een mens. Daar komen we bij stap 4 op terug.
+</BuildStep>
+
+<BuildStep n={2} title="Verzamel wat er al staat" minutes={8}>
+Zoek per vraag op waar het antwoord nu staat: website, voorwaarden, een oude mail die je steeds kopieert, een collega. Plak alles wat je vindt onder de vraag. Verschillende versies naast elkaar is precies wat je wilt zien.
+
+Hier mag AI helpen, met één taak: tegenstrijdigheden vinden.
+
+<PromptBlock title="Vind de tegenstrijdigheden" goal="Uit meerdere bestaande teksten over één onderwerp de verschillen en gaten halen, zonder zelf een antwoord te verzinnen." variables={["vraag", "bronteksten"]}>
+Hieronder staat een klantvraag en daaronder meerdere teksten uit mijn bedrijf die er iets over zeggen. Vergelijk de teksten. Geef terug: (1) waar ze elkaar tegenspreken, met een citaat uit elke tekst; (2) welke informatie een klant nodig heeft om de vraag beantwoord te zien maar in geen van de teksten staat; (3) welke tekst het meest compleet is.
+
+Schrijf zelf geen antwoord op de klantvraag en vul geen ontbrekende informatie aan. Alleen vergelijken.
+
+Klantvraag: \{vraag\}
+
+Teksten:
+\{bronteksten\}
+</PromptBlock>
+
+Je zult verbaasd zijn hoe vaak de website iets anders zegt dan de voorwaarden.
+</BuildStep>
+
+<BuildStep n={3} title="Schrijf per vraag één antwoord" minutes={12}>
+Nu het echte werk. Per vraag één antwoord, in de toon waarin je het een klant aan de telefoon zou zeggen. Volledig, inclusief de voorwaarden: "Retourneren kan binnen dertig dagen. Het artikel moet ongebruikt zijn. De verzendkosten van de retour zijn voor jou, tenzij het artikel beschadigd aankwam."
+
+Drie regels voor het schrijven:
+
+- Beslis bij een tegenstrijdigheid wat het beleid ís. Zoek de eigenaar erbij als je het niet zelf mag beslissen. Een kennisbank met "meestal dertig dagen" is geen kennisbank.
+- Schrijf wat de klant moet weten, niet wat intern gebeurt. "We checken dit in het systeem van de vervoerder" is intern. "Je ontvangt een track-and-trace-link zodra het pakket is verstuurd" is voor de klant.
+- Houd het bij één alinea. Als het langer wordt, zijn het waarschijnlijk twee vragen.
+
+Laat AI hier hooguit een eerste versie opstellen uit de meest complete brontekst. Jij leest, past aan, keurt goed. Wat je goedkeurt, is wat straks aan klanten wordt gezegd.
+</BuildStep>
+
+<BuildStep n={4} title="Eigenaar, controledatum, bron, grens" minutes={7}>
+Vul per regel de resterende velden in.
+
+**Eigenaar:** een naam. Wie weet het als dit verandert? Als je alleen werkt, ben jij het; vul het toch in, want over een jaar werkt er misschien iemand bij.
+
+**Controledatum:** vandaag, want je hebt het antwoord net goedgekeurd. Zet er een controletermijn naast: maandelijks voor prijzen, levertijden en openingstijden; per kwartaal voor beleid; per half jaar voor uitleg over het product.
+
+**Bron:** waar het antwoord op gebaseerd is. De voorwaarden, artikel zoveel. Een afspraak met een leverancier. Een besluit in het teamoverleg van die datum.
+
+**Grens:** wat een systeem hier niet mag doen. Dit is het veld dat mensen overslaan. Voor "retour na dertig dagen": geen uitzondering toezeggen, doorverwijzen. Voor "factuur klopt niet": geen bedrag bevestigen of corrigeren, doorverwijzen. Voor de vragen van je nooit-lijst is de grens het hele antwoord.
+</BuildStep>
+
+<BuildStep n={5} title="Test met de varianten" minutes={3}>
+Pak de vraagvarianten uit stap 1. Lees per variant het antwoord dat je hebt geschreven en vraag je af: beantwoordt dit ook deze formulering? "Is mijn pakket al verstuurd" vraagt om een status, "wanneer krijg ik mijn spullen" om een datum. Als het antwoord beide dekt, is het goed. Zo niet, dan voeg je een zin toe. Dit is de goedkoopste test die je ooit op een kennisbank zult doen.
+</BuildStep>
+
+<WatchPoint at="het veld eigenaar">
+De verleiding is groot om overal "kantoor" of "team" in te vullen. Dan is niemand eigenaar. Een kennisbank zonder namen is over drie maanden een kennisbank zonder waarheid.
+</WatchPoint>
+
+<ExampleBusiness id="mira">
+Mira's twintig vragen gaan bijna allemaal over hetzelfde: wat kost een traject, hoe lang duurt het, werkt het ook online, wat als ik na twee gesprekken wil stoppen. Haar bronnen waren twaalf mails waarin ze dit net iets anders had uitgelegd. De tegenstrijdigheid die de prompt vond: in drie mails stond dat stoppen na het tweede gesprek kosteloos kon, in twee mails dat het eerste gesprek gratis was en daarna niet meer. Ze koos, schreef het op, en zette als grens bij alle tariefvragen: geen korting of maatwerkafspraak via een systeem, dat bespreekt zij zelf.
+</ExampleBusiness>
+
+<Checklist id="ai-klantcontact-bouw-je-kennisstructuur-1" title="Klaar als" items={[
+  "Twintig vragen, geformuleerd zoals een klant ze stelt",
+  "Per vraag één antwoord zonder 'meestal' of 'in principe'",
+  "Elke tegenstrijdigheid tussen bestaande bronnen is beslist, niet omzeild",
+  "Elke regel heeft een naam als eigenaar en een controletermijn",
+  "Elke regel heeft een grens, ook als die grens 'altijd doorverwijzen' is",
+  "De antwoorden dekken ook de vraagvarianten",
+  "Geen gegevens van individuele klanten in de kennisbank",
+]} />
+
+## Wat je bewaart
+
+Deze kennisbank is deliverable één van je eindproject. Bewaar hem waar je team hem kan bewerken, niet in een bijlage. Zet de controletermijnen in een agenda. En bewaar de vraagvarianten apart: in module 4 gebruik je ze om te testen of een assistent de juiste regel ophaalt bij een vraag die anders is geformuleerd.
+
+## Samengevat
+
+- Twintig vragen, één antwoord per vraag, beslist en niet omzeild.
+- AI helpt tegenstrijdigheden vinden en een eerste versie opstellen; jij keurt goed.
+- Eigenaar is een naam, controledatum is van vandaag, de grens staat erbij.
+- Test met vraagvarianten voordat je een systeem laat testen.
+
+## Volgende les
+
+Met een kennisbank die klopt, wordt de vraag welk systeem erop mag draaien. In module 3, **FAQ-bot, retrieval-assistent, transactionele assistent, agent**, leer je vier types onderscheiden met oplopende kracht en oplopend risico. Je zult zien dat de keuze minder over techniek gaat dan over hoeveel het systeem mag doen zonder dat een mens meekijkt.

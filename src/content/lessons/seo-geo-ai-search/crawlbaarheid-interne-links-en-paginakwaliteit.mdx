@@ -1,0 +1,108 @@
+## Wat je leert
+
+- De drie stappen waarmee een systeem je pagina vindt, leest en opslaat, en waar het meestal misgaat.
+- Wat robots.txt, canonical, sitemap en noindex precies doen, en wat niet.
+- Waarom interne links de goedkoopste verbetering zijn die je kunt doorvoeren.
+- Wat "paginakwaliteit" concreet betekent als een machine je tekst leest.
+
+## Waarom dit belangrijk is
+
+Alles wat later in deze cursus komt (antwoorden bovenaan, bewijs, gestructureerde data, entiteitshelderheid) werkt alleen op pagina's die een crawler kan bereiken en lezen. Een pagina die per ongeluk geblokkeerd is, die alleen via JavaScript laadt of waar geen enkele link naartoe wijst, bestaat voor een zoekmachine niet. En een antwoordmachine bouwt op dezelfde infrastructuur: wat niet in een index staat, kan niet als bron gekozen worden. Dit is geen onderdeel van GEO. Het is de voorwaarde ervoor.
+
+## De kern
+
+Een systeem doet drie dingen met je pagina, in deze volgorde.
+
+<ConceptDiagram title="Van URL naar bron" steps={[
+  { label: "Crawlen", sub: "De URL vinden en ophalen" },
+  { label: "Renderen en lezen", sub: "HTML verwerken, tekst eruit halen", accent: true },
+  { label: "Indexeren", sub: "Opslaan onder onderwerp en entiteit" },
+  { label: "Kiezen", sub: "Pas hier speelt kwaliteit" },
+]} caption="Elke stap kan stuklopen. De meeste problemen zitten in de eerste twee en zijn gratis op te lossen." />
+
+**Crawlen.** De crawler moet weten dat de URL bestaat (via een link of je sitemap) en moet hem mogen ophalen (robots.txt). Een pagina zonder inkomende links en buiten de sitemap wordt zelden gevonden.
+
+**Renderen en lezen.** De crawler haalt HTML op en leest de tekst. Googlebot kan JavaScript uitvoeren, met vertraging. Veel andere crawlers, waaronder die van AI-diensten, doen dat beperkt of niet. Staat je kerntekst alleen in content die pas na JavaScript verschijnt, dan leest een deel van de systemen een lege pagina. Beste praktijk: de tekst die ertoe doet staat in de HTML die de server stuurt.
+
+**Indexeren.** De pagina wordt opgeslagen, gekoppeld aan onderwerpen en, als het goed is, aan jouw bedrijf als entiteit. Hier spelen canonical en noindex: ze bepalen óf en onder welke URL de pagina wordt opgeslagen.
+
+## Zo werkt het: de vier instrumenten
+
+Vier bestanden en tags die je moet kennen. Ze worden vaak door elkaar gehaald, met vervelende gevolgen.
+
+| Instrument | Wat het doet | Wat het niet doet | Veelgemaakte fout |
+| --- | --- | --- | --- |
+| **robots.txt** | Vertelt crawlers welke paden ze niet mogen ophalen, per crawler (user-agent) | Houdt een URL niet uit de index; een geblokkeerde URL kan via links toch bekend zijn, dan zonder inhoud | Hele site of de map met afbeeldingen en CSS blokkeren |
+| **meta robots noindex** | Vraagt om de pagina niet in de index op te nemen | Werkt niet als de pagina ook in robots.txt geblokkeerd is: de crawler ziet de tag dan nooit | Noindex op pagina's die wel gevonden moeten worden, achtergebleven uit de bouwfase |
+| **rel=canonical** | Geeft aan welke URL de voorkeursversie is bij dubbele of bijna-dubbele pagina's | Is een hint, geen bevel; systemen kunnen afwijken als signalen tegenstrijdig zijn | Canonical die naar de homepage wijst op elke pagina, of ontbreekt bij URL's met parameters |
+| **XML-sitemap** | Lijst van URL's die je geïndexeerd wilt hebben, met datum van laatste wijziging | Garandeert geen indexering en geen ranking; het is een lijst, geen opdracht | Verouderde sitemap met verwijderde pagina's en zonder nieuwe |
+
+Twee dingen die je direct kunt controleren. Open `jouwdomein.nl/robots.txt` en lees wat er staat. Open `jouwdomein.nl/sitemap.xml` (of de locatie die in robots.txt genoemd wordt) en kijk of je belangrijkste pagina's erin staan. Daarna: Google Search Console, rapport Pagina's, waar je per URL ziet of hij geïndexeerd is en zo niet, waarom niet.
+
+<Callout kind="note" title="AI-crawlers in robots.txt">
+Veel AI-diensten gebruiken eigen crawlers met eigen namen. Sommige zijn voor training, sommige voor de zoekfunctie. Google gebruikt voor AI Overviews de gewone Googlebot; het aparte Google-Extended regelt alleen gebruik voor training. Blokkeer je een zoekcrawler, dan kan die dienst je niet citeren. Blokkeer je alleen een trainingscrawler, dan blijf je wél vindbaar via zoeken. Dit is een bewuste keuze, geen standaard. Controleer de actuele namen in de documentatie van elke dienst; ze veranderen.
+</Callout>
+
+## Interne links: de goedkoopste verbetering
+
+Interne links doen drie dingen tegelijk. Ze laten crawlers nieuwe pagina's ontdekken. Ze vertellen welke pagina's jij belangrijk vindt (meer links, hogere prioriteit). En de linktekst vertelt waar de pagina over gaat.
+
+De praktijk op MKB-sites: de homepage en "Over ons" krijgen de meeste links, omdat ze in elk menu staan. De dienstenpagina die commercieel het meest telt, krijgt er twee: één uit het menu en één uit de footer. Een blogartikel dat precies de vraag beantwoordt waar klanten mee komen, krijgt er nul, behalve vanuit het blogoverzicht.
+
+Wat je doet:
+
+1. Bepaal je drie belangrijkste pagina's (commercieel, niet gevoelsmatig).
+2. Zoek in je eigen content elke plek waar het onderwerp van die pagina ter sprake komt, en link daar met beschrijvende tekst. Niet "lees meer" maar "wat een warmtepomp in een jaren-70-woning oplevert".
+3. Laat elke informatieve pagina linken naar de dienstenpagina waar hij bij hoort, en andersom.
+4. Zoek pagina's zonder inkomende links (weespagina's). Link ze, of verwijder ze.
+
+<MistakeCard mistake="De belangrijkste dienstenpagina alleen bereikbaar via een uitklapmenu dat met JavaScript wordt opgebouwd, en nergens anders gelinkt." fix="Minimaal drie tekstlinks vanuit inhoudelijk verwante pagina's, met linktekst die zegt waar de pagina over gaat. Het menu is een extra, niet de enige route." />
+
+## Paginakwaliteit als een machine leest
+
+Een systeem kan geen ontwerp waarderen. Het leest tekst en structuur. Paginakwaliteit betekent dan:
+
+- **Eén duidelijke hoofdkop** die zegt wat de pagina beantwoordt, met tussenkoppen die de deelvragen volgen.
+- **Tekst in HTML**, niet in afbeeldingen of alleen in scripts.
+- **Een eigen titel en beschrijving per pagina**, geen "Home | Bedrijfsnaam" op twintig pagina's.
+- **Geen bijna-dubbele pagina's**: tien plaatsnaampagina's met dezelfde tekst en een andere stad verwateren elkaar en worden door systemen als lage kwaliteit herkend.
+- **Snelheid en stabiliteit**: Core Web Vitals (laadtijd van het grootste element, reactiesnelheid op interactie, visuele stabiliteit) worden door Google gemeten bij echte bezoekers. Een trage pagina wordt minder vaak gecrawld en slechter beoordeeld. Hierover meer in de volgende les.
+
+<ExampleBusiness id="van-dijk">
+Van Dijk liet een audit doen. Resultaten: de dienstenpagina over warmtepompen stond op noindex, achtergebleven uit de bouwfase van de site twee jaar eerder. De sitemap bevatte nog veertien pagina's die niet meer bestonden en miste de zes nieuwste artikelen. Het blogartikel dat in de vorige module bleek te worden geciteerd, had precies één inkomende link: vanuit het blogoverzicht.
+
+Drie wijzigingen, allemaal zonder nieuwe tekst: noindex weg, sitemap opnieuw gegenereerd vanuit het CMS, en acht interne links vanuit bestaande pagina's naar de warmtepomppagina en het artikel. De pagina die twee jaar onzichtbaar was, verscheen binnen enkele weken in Search Console als geïndexeerd. Wat het daarna doet in AI-antwoorden is een aparte meting, maar de voorwaarde is nu vervuld.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="seo-geo-ai-search-crawlbaarheid-interne-links-en-paginakwaliteit-1" title="Technische basiscontrole in dertig minuten" items={[
+  "robots.txt gelezen: geen onbedoelde Disallow op belangrijke paden, CSS of afbeeldingen",
+  "Bewust besloten welke AI-crawlers wel en niet worden toegelaten, met de actuele documentatie erbij",
+  "sitemap.xml bevat alle belangrijke pagina's en geen verwijderde URL's",
+  "Search Console, rapport Pagina's: de drie belangrijkste pagina's zijn geïndexeerd",
+  "Geen noindex op pagina's die gevonden moeten worden",
+  "Elke pagina heeft een eigen canonical naar zichzelf, of naar de juiste voorkeursversie",
+  "Kerntekst staat in de HTML en is leesbaar met JavaScript uitgeschakeld",
+  "De drie belangrijkste pagina's hebben elk minimaal drie beschrijvende interne links",
+  "Geen weespagina's: elke pagina heeft minstens één inkomende link",
+]} />
+
+## Controleer jezelf
+
+1. Waarom werkt een noindex-tag niet op een pagina die ook in robots.txt geblokkeerd is?
+2. Wat is het verschil tussen een canonical en een redirect?
+3. Een belangrijk artikel heeft alleen een link vanuit het blogoverzicht. Wat is het effect, en wat doe je?
+
+*Antwoorden: 1 — robots.txt verbiedt het ophalen van de pagina, dus de crawler ziet de HTML met de noindex-tag nooit; de URL kan dan via links toch bekend blijven, zonder inhoud. 2 — een canonical is een hint dat een andere URL de voorkeursversie is, terwijl beide pagina's blijven bestaan; een redirect stuurt bezoeker en crawler daadwerkelijk door. 3 — weinig links betekent lage prioriteit en late ontdekking; je voegt beschrijvende tekstlinks toe vanuit inhoudelijk verwante pagina's, inclusief de dienstenpagina waar het artikel bij hoort.*
+
+## Samengevat
+
+- Drie stappen: crawlen, lezen, indexeren. Pas daarna speelt kwaliteit een rol.
+- robots.txt blokkeert ophalen, noindex houdt uit de index, canonical kiest de voorkeurs-URL, de sitemap is een lijst. Geen van de vier is een rankingknop.
+- Kerntekst in HTML; veel crawlers voeren geen JavaScript uit.
+- Interne links met beschrijvende tekst zijn de goedkoopste verbetering die er is.
+
+## Volgende les
+
+Je pagina's zijn nu bereikbaar en leesbaar. In **Autoriteit en prestaties** kijken we naar de twee signalen die bepalen of ze ook serieus genomen worden: wie er naar je verwijst, en hoe snel en stabiel je pagina's laden. Beide tellen nog steeds, ook voor antwoordmachines.

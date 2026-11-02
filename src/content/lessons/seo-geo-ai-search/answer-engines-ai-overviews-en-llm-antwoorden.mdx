@@ -1,0 +1,94 @@
+## Wat je leert
+
+- De drie soorten AI-zoeken die je klanten gebruiken, en waarin ze fundamenteel verschillen.
+- Hoe elk type aan zijn bronnen komt — en waarom dat bepaalt wat jij moet doen.
+- Waarom "in ChatGPT staan" geen zinnige doelstelling is, en wat je in plaats daarvan meet.
+
+## Waarom dit belangrijk is
+
+"AI-zoeken" is geen ding. Het zijn minstens drie verschillende systemen die toevallig allemaal een antwoord in tekst geven. Een AI Overview bovenaan Google werkt anders dan Perplexity, en Perplexity werkt anders dan een chatgesprek met ChatGPT waarin iemand toevallig naar een installateur vraagt. Wie ze op één hoop gooit, optimaliseert voor iets dat niet bestaat. Wie ze uit elkaar houdt, ziet dat er één gemene deler is waar je wél aan kunt werken.
+
+## De kern
+
+Elk AI-antwoord komt uit een van twee plekken, of een combinatie: uit wat het model tijdens de training heeft gelezen (**parametrische kennis**), of uit pagina's die het systeem op het moment van de vraag ophaalt (**retrieval**). Dat onderscheid is belangrijker dan welk logo er boven het antwoord staat.
+
+<Definition term="Retrieval">
+Het systeem zoekt bij een vraag eerst in een webindex, haalt een handvol pagina's op, leest ze en formuleert daaruit het antwoord. De bronnen zijn in principe te noemen. Alleen pagina's die in die index staan, kunnen gekozen worden.
+</Definition>
+
+Bij parametrische kennis is er geen bron om te noemen: het model "weet" iets omdat het vaak genoeg is voorgekomen in de trainingsdata. Een klein installatiebedrijf in Amersfoort komt daar zelden in voor. Een bekend merk wel. Dat is waarom grote merken soms worden genoemd zonder dat er een link bij staat, en kleine bedrijven alleen via retrieval een kans maken.
+
+<ConceptDiagram title="Waar een AI-antwoord vandaan komt" steps={[
+  { label: "Vraag", sub: "'Welke interieurstudio in Rotterdam richt kleine kantoren in?'" },
+  { label: "Kiezen", sub: "Weet ik dit, of moet ik zoeken?" },
+  { label: "Retrieval", sub: "Index raadplegen, pagina's ophalen", accent: true },
+  { label: "Antwoord", sub: "Samenvatten, soms met bronnen" },
+]} caption="Voor het MKB is de retrieval-stap de enige plek waar je invloed hebt. Daar moet je pagina vindbaar, leesbaar en bruikbaar zijn." />
+
+## Zo werkt het
+
+De drie types, met hun bronkeuze.
+
+**1. AI Overviews en AI Mode in Google.** Google blijft een zoekmachine, met een antwoordlaag erbovenop. De bronnen komen uit Googles eigen index; het systeem splitst je vraag in meerdere deelvragen, zoekt daar apart op en voegt de resultaten samen. Google beschrijft dit zelf als een fan-out-techniek. Praktisch gevolg: wat niet in de normale Google-index staat, staat ook niet in een AI Overview. En pagina's die goed scoren op de deelvragen maken meer kans dan pagina's die alleen op de hoofdterm scoren.
+
+**2. Answer engines zoals Perplexity.** Hier is retrieval geen optie maar de standaard. Elke vraag leidt tot een zoekactie, en het antwoord verwijst zichtbaar naar de gebruikte bronnen, vaak met nummers in de tekst. Dit is het type waar citatie het meest zichtbaar is en het makkelijkst te meten.
+
+**3. LLM-assistenten met zoekfunctie.** ChatGPT, Copilot, Gemini, Claude. Ze beginnen bij parametrische kennis en schakelen over naar zoeken als het model inschat dat dat nodig is: actuele informatie, lokale bedrijven, specifieke cijfers. Of en wanneer ze zoeken verschilt per systeem, per vraag en per dag. Dit is het type met de meeste variatie, en dus het lastigst om over te generaliseren.
+
+<ComparisonCards items={[
+  { title: "AI Overviews / AI Mode", sub: "Google", strong: ["Bouwt op de bestaande Google-index", "Beloont pagina's die deelvragen beantwoorden", "Klassieke SEO telt direct mee"], weak: ["Verschijnt niet bij elke zoekopdracht", "Bronvermelding soms ingeklapt", "Google bepaalt wanneer de laag verschijnt"], verdict: "Je SEO-werk is hier het startpunt" },
+  { title: "Answer engines", sub: "Perplexity en vergelijkbaar", strong: ["Zoekt altijd, citeert zichtbaar", "Makkelijkst te meten op citatie", "Kleine bronnen maken een echte kans"], weak: ["Kleiner publiek dan Google", "Eigen crawler die je moet toelaten", "Antwoord verandert per keer"], verdict: "Beste plek om te testen of je content citeerbaar is" },
+  { title: "LLM-assistenten", sub: "ChatGPT, Copilot, Gemini, Claude", strong: ["Grootste gebruik in gesprekken", "Noemt bedrijven ook zonder link", "Zoekt bij lokale en actuele vragen"], weak: ["Schakelt onvoorspelbaar tussen weten en zoeken", "Bronnen niet altijd zichtbaar", "Meeste variatie tussen metingen"], verdict: "Meet herhaald, trek geen conclusie uit één antwoord" },
+]} />
+
+Wat de drie delen: ze kunnen alleen kiezen uit wat ze kunnen ophalen en begrijpen. Een pagina die niet crawlbaar is, geen duidelijke vraag beantwoordt of over het bedrijf iets anders zegt dan het Google Business Profile, is bij alle drie een zwakke kandidaat. Dat is de gemene deler waar de rest van deze cursus op bouwt.
+
+<Callout kind="note" title="Welke crawler is welke">
+De systemen gebruiken verschillende crawlers, en die kun je apart toelaten of blokkeren in je robots.txt. Google gebruikt voor AI Overviews de gewone Googlebot; Google-Extended regelt alleen het gebruik voor modeltraining, niet de zichtbaarheid in Search. OpenAI maakt onderscheid tussen een crawler voor training en een voor de zoekfunctie. Namen en gedrag veranderen; controleer de actuele documentatie van elke dienst voordat je iets blokkeert. In module 2 komt dit terug bij crawlbaarheid.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Sam stelt dezelfde vraag in drie systemen: "Welke interieurstudio in Rotterdam is goed voor een klein kantoor met beperkt budget?"
+
+Google AI Overview: verschijnt niet. Gewone resultaten, met twee grote inrichtingsbedrijven en een vergelijkingssite bovenaan. Studio Noord staat op plek zeven.
+
+Perplexity: noemt vier studio's, elk met een bronnummer. Studio Noord zit erbij, met een link naar een blogartikel over hergebruik van kantoormeubilair. Niet naar de dienstenpagina.
+
+ChatGPT met zoeken: noemt drie bedrijven en een algemeen advies om offertes te vergelijken. Studio Noord wordt niet genoemd. Een dag later, zelfde vraag, nieuw gesprek: wel genoemd, zonder link.
+
+Drie systemen, drie uitkomsten. Het ene bruikbare signaal: het blogartikel over hergebruik is blijkbaar de pagina die systemen begrijpen en citeren. De dienstenpagina niet. Dat is waar Sam in module 4 begint.
+</ExampleBusiness>
+
+<MistakeCard mistake="Eén vraag, één keer, in één assistent stellen en op basis daarvan concluderen dat je 'niet in AI staat'." fix="Minimaal twee systemen, elke vraag drie keer in een nieuw gesprek, en noteren wat je ziet. Variatie is normaal; één antwoord is ruis. Module 7 maakt hier een vaste methode van." />
+
+## Human Ahead template
+
+<Checklist id="seo-geo-ai-search-answer-engines-ai-overviews-en-llm-antwoorden-1" title="Snelle verkenning in drie systemen" items={[
+  "Eén commerciële vraag opgeschreven die een klant zou stellen, zonder je eigen bedrijfsnaam erin",
+  "Gesteld in Google (let op of er een AI Overview verschijnt) en genoteerd wie er staat",
+  "Gesteld in een answer engine met zichtbare bronnen en genoteerd welke pagina's geciteerd worden",
+  "Gesteld in een LLM-assistent met zoekfunctie, in een nieuw gesprek zonder geschiedenis",
+  "Per systeem genoteerd: word ik genoemd, word ik gelinkt, welke pagina, wie nog meer",
+  "Opvallend patroon opgeschreven (bijvoorbeeld: alleen mijn blog wordt geciteerd, nooit mijn dienstenpagina)",
+]} />
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen parametrische kennis en retrieval, en waarom doet dat ertoe voor een klein bedrijf?
+2. Waarom is klassieke SEO direct relevant voor AI Overviews?
+3. Waarom levert een answer engine als Perplexity het duidelijkste meetsignaal op?
+
+*Antwoorden: 1 — parametrische kennis zit in het model zelf en bevat vooral wat vaak voorkomt in trainingsdata; retrieval haalt pagina's op bij de vraag. Een klein bedrijf komt bijna alleen via retrieval in een antwoord, dus daar moet het vindbaar en begrijpelijk zijn. 2 — AI Overviews putten uit de gewone Google-index en belonen pagina's die ook op deelvragen goed scoren; wat niet geïndexeerd is, komt er niet in. 3 — het zoekt altijd en toont zijn bronnen zichtbaar, zodat je kunt zien welke pagina geciteerd wordt en wie je concurrenten zijn.*
+
+## Samengevat
+
+- Drie types AI-zoeken: Googles antwoordlaag, answer engines die altijd zoeken, en LLM-assistenten die schakelen tussen weten en zoeken.
+- Voor het MKB telt de retrieval-stap: alleen pagina's die opgehaald en begrepen kunnen worden, komen in aanmerking.
+- De systemen verschillen in bronkeuze en zichtbaarheid van citaties, maar delen één eis: crawlbaar, duidelijk, consistent.
+- Eén antwoord is geen meting. Herhaal, vergelijk, noteer.
+
+## Volgende les
+
+Je weet nu hoe de antwoorden tot stand komen. In **Zero-click en citatiegedrag** kijken we naar wat er daarna gebeurt: steeds vaker komt er geen klik. Waarom genoemd worden soms meer waard is dan bezocht worden, en wat dat betekent voor hoe je succes definieert.

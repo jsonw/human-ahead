@@ -1,0 +1,97 @@
+## Wat je leert
+
+- Hoe je uit vijf eigen teksten een stemprofiel haalt dat een model kan volgen.
+- Welke onderdelen erin moeten en welke je kunt weglaten.
+- Waarom de voorbeeldteksten het meeste werk doen en de regels de rest.
+
+## Waarom dit belangrijk is
+
+Je correctiedocument uit module 2 laat zien wat er gebeurt zonder profiel: dezelfde correcties, elke keer opnieuw. Een stemprofiel verplaatst die correcties van de tekst naar één document dat je eenmaal maakt en daarna onderhoudt. In deze schermopname bouw ik er een voor Studio Noord, van vijf losse teksten tot een profiel dat in een project of custom assistent staat. Je ziet elke prompt, en je ziet waar ik de analyse van het model niet vertrouw.
+
+<ConceptDiagram title="Van teksten naar profiel" steps={[
+  { label: "Vijf teksten", sub: "Die écht zo klinken", accent: true },
+  { label: "Analyse", sub: "Het model benoemt patronen" },
+  { label: "Correctie", sub: "Jij schrapt wat iedereen kon zeggen" },
+  { label: "Profiel", sub: "Sjabloon in negen delen" },
+  { label: "Vast in project", sub: "Nooit meer plakken" },
+]} caption="De analyse van het model is een begin, geen uitkomst. De correctie door jou is waar het profiel van jou wordt." />
+
+<BuildStep n={1} title="Vijf teksten kiezen" minutes={4}>
+Op het scherm: een map met teksten van Sam de Vries, eigenaar van Studio Noord. Ik kies er vijf, bewust uit verschillende vormen: een mail aan een klant na een eerste gesprek, de inleiding van een offerte, een LinkedIn-post over een afgerond project, de over-ons-tekst van de website, en een nieuwsbriefintro.
+
+Het criterium is niet "beste tekst". Het is: bij welke tekst denkt Sam "zo klink ik". Twee teksten die hij zelf matig vindt, laat ik liggen, hoe goed ze ook presteerden.
+
+Vijf is genoeg. Meer teksten geven het model niet meer patroon, wel meer ruis. Minder dan vier en het patroon is toeval.
+</BuildStep>
+
+<BuildStep n={2} title="De analyse laten maken" minutes={5}>
+Ik plak de vijf teksten in een nieuw gesprek, elk met een label (mail, offerte, post, website, nieuwsbrief), en geef deze opdracht.
+
+<PromptBlock title="Stemanalyse van vijf teksten" goal="Stap 2 van de schermopname: het model benoemt concrete, controleerbare patronen in je teksten." variables={["vijfTeksten"]}>
+Hieronder staan vijf teksten die ik zelf heb geschreven en waarvan ik vind dat ze klinken zoals ik wil klinken. Analyseer ze als een redacteur die mijn stijl moet kunnen nadoen.
+
+Beschrijf per onderdeel wat je ziet, met per observatie een letterlijk voorbeeld uit de teksten:
+1. Aanspreekvorm: je/u, ik/wij, hoe direct.
+2. Zinslengte en ritme: gemiddelde lengte, afwisseling, gebruik van gedachtestreepjes of dubbele punten.
+3. Hoe de teksten beginnen en hoe ze eindigen.
+4. Woorden en uitdrukkingen die terugkomen.
+5. Structuurgewoontes: eerst voorbeeld dan les, of andersom; opsommingen of lopende tekst.
+6. Wat er opvallend níet in staat (geen uitroeptekens, geen vakjargon, geen superlatieven).
+
+Vermijd algemene typeringen als 'professioneel maar toegankelijk' of 'helder en betrokken'. Alleen observaties die ik kan controleren in de tekst.
+
+Teksten:
+\{vijfTeksten\}
+</PromptBlock>
+</BuildStep>
+
+<WatchPoint at="de eerste analyse">
+Kijk naar wat het model schrijft bij onderdeel 4 en 6. Dit is waar het de neiging heeft om terug te vallen op typeringen die voor iedereen gelden: "warm", "deskundig", "persoonlijk". Alles wat ook over een willekeurig ander bedrijf gezegd kan worden, haal ik in de volgende stap weg. Een profielregel is pas bruikbaar als hij iets uitsluit.
+</WatchPoint>
+
+<BuildStep n={3} title="De analyse controleren en aanscherpen" minutes={5}>
+De analyse van Studio Noord bevat goede observaties: Sam schrijft "je", begint bijna elke tekst met een concrete ruimte of een concreet probleem ("de vergaderzaal die niemand gebruikt"), gebruikt korte zinnen afgewisseld met één lange, en eindigt met een vraag of een voorstel voor een afspraak, nooit met een samenvatting.
+
+Er staat ook: "De toon is warm en professioneel." Weg. En: "Gebruikt af en toe humor." Ik vraag door: waar dan? Het model wijst twee zinnen aan; één ervan is inderdaad een droge opmerking over een directiestoel. Dat wordt een regel: "Hooguit één droge opmerking per tekst, nooit een grap als opening."
+
+Dan leg ik mijn correctiedocument uit module 2 ernaast. Daar staat drie keer "opening weg" en twee keer "te veel bijvoeglijk". Dat worden twee regels in de don't-lijst.
+</BuildStep>
+
+<BuildStep n={4} title="Do's en don'ts formuleren" minutes={4}>
+Regels werken als ze concreet zijn en iets uitsluiten. Op het scherm schrijf ik ze zo:
+
+- Do: "Begin met een concrete ruimte, situatie of vraag van een klant. Nooit met een stelling over de branche."
+- Do: "Zeg wat iets kost of oplevert in cijfers uit eigen projecten. Anders laat je het weg."
+- Don't: "Geen 'inspirerende werkplek', 'beleving', 'maatwerk', 'passie'. Zeg wat we doen."
+- Don't: "Geen uitroeptekens, geen emoji, maximaal één bijvoeglijk naamwoord per zin."
+- Don't: "Geen inleidende alinea die het onderwerp aankondigt. De eerste zin is al inhoud."
+
+De AI-patronen uit het artikel over merkstem (aanloop vóór de kern, drieslagen, retorische vragen als overgang, samenvattende slotalinea, woorden als naadloos en cruciaal) zet ik standaard in elke don't-lijst. Die zijn niet specifiek voor Sam, maar ze zijn wel wat lezers als eerste herkennen.
+</BuildStep>
+
+<BuildStep n={5} title="Het profiel samenstellen in het sjabloon" minutes={4}>
+Ik vul het stemprofiel-sjabloon in dat ook bij de cursusbronnen staat. Negen delen: wie spreekt, aanspreekvorm, ritme, woorden die van ons zijn, woorden die we nooit gebruiken, hoe we beginnen, hoe we eindigen, structuurregels, en de vijf voorbeeldteksten volledig als bijlage.
+
+Het profiel van Studio Noord is anderhalve pagina plus de bijlage. Langer hoeft niet. Als een regel niet in één zin past, is hij nog niet scherp.
+
+Bovenaan zet ik versie en datum: "Stemprofiel Studio Noord, v1". Over een maand is het v3.
+</BuildStep>
+
+<BuildStep n={6} title="Vastzetten en één keer testen" minutes={2}>
+Het profiel gaat als instructie in een project (of custom assistent, afhankelijk van je tool; de werking is overal hetzelfde: een vaste context die je niet steeds hoeft te plakken). Daarna één test: "Schrijf een LinkedIn-post van 120 woorden over het project bij de accountant in Kralingen, materiaal hieronder." De post begint met de lege vergaderzaal, bevat één getal, eindigt met een vraag. Twee bijvoeglijke naamwoorden in één zin; die regel moet dus duidelijker. Dat is het werk van de volgende les.
+</BuildStep>
+
+<ExampleBusiness id="studio-noord">
+Het verschil tussen v0 (geen profiel) en v1 zit vooral in de opening en in het weglaten. Zonder profiel begon elke tekst met "In de huidige werkomgeving is flexibiliteit belangrijker dan ooit." Met profiel begint hij met "De vergaderzaal van twaalf personen werd vorig jaar drie keer gebruikt." Dat is Sam. Het model heeft hem niet bedacht; het heeft hem uit de vijf teksten gehaald omdat wij er precies naar vroegen.
+</ExampleBusiness>
+
+## Samengevat
+
+- Vijf teksten uit verschillende vormen, gekozen op "zo klink ik", niet op prestaties.
+- Laat het model observeren met letterlijke voorbeelden; schrap alles wat ook over een ander bedrijf gezegd kan worden.
+- Een regel is pas bruikbaar als hij iets uitsluit. "Warm en professioneel" sluit niets uit.
+- Zet het profiel vast in een project of custom assistent, met versienummer. Het is nooit af.
+
+## Volgende les
+
+Het profiel staat op v1 en de eerste test liet al één zwakke regel zien. In **Het profiel testen en bijstellen** laat je drie teksten schrijven, markeer je alles wat niet klopt, en verbeter je het profiel in plaats van de tekst.

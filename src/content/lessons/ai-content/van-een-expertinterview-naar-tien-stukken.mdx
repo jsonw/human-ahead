@@ -1,0 +1,110 @@
+## Wat je leert
+
+- Hoe je één interview van twintig minuten omzet in tien contentstukken in verschillende vormen.
+- De volgorde die ervoor zorgt dat de tien stukken bij elkaar horen in plaats van tien keer hetzelfde te zeggen.
+- Waar in het proces het origineel bewaakt moet worden, zodat er niet tien keer niets uitkomt.
+
+## Waarom dit belangrijk is
+
+Hergebruik vermenigvuldigt wat erin zit. Stop er een echt gesprek in met eigen kennis, eigen cijfers en eigen fouten, dan komen er tien stukken uit die niemand anders had kunnen maken. Stop er een gegenereerd artikel in, dan krijg je tien keer het gemiddelde. In deze sessie bouw je mee met het interview dat Van Dijk opnam in de vorige module: de eigenaar, twintig minuten, bevraagd over warmtepompen in oudere huizen. Pauzeer de video bij elke stap en doe hetzelfde met je eigen opname.
+
+<ConceptDiagram title="Van één opname naar tien stukken" steps={[
+  { label: "Opname + transcript", sub: "Het origineel", accent: true },
+  { label: "Inzichtenlijst", sub: "Wat er écht gezegd is" },
+  { label: "Kernstuk", sub: "Het artikel" },
+  { label: "Afgeleiden", sub: "Post, nieuwsbrief, FAQ, onepager" },
+  { label: "Fragmenten", sub: "Drie clips, twee quotes" },
+]} caption="Dezelfde piramide als in de rest van de cursus. Alles stroomt van het transcript naar beneden; niets wordt uit het niets gemaakt." />
+
+<BuildStep n={1} title="Transcript en inzichtenlijst" minutes={5}>
+Op het scherm: het transcript van twintig minuten met tijdstempels. Eerste opdracht aan de assistent is niet "schrijf een artikel". Het is: haal eruit wat er echt gezegd is.
+
+<PromptBlock title="Inzichtenlijst uit een interview" goal="Stap 1: het transcript omzetten in een gestructureerde lijst van wat er letterlijk is gezegd, als bron voor alle tien stukken." variables={["transcript"]}>
+Hieronder staat het transcript van een interview met tijdstempels. Maak er een inzichtenlijst van. Voeg niets toe uit algemene kennis.
+
+Geef:
+1. Elk inhoudelijk inzicht of standpunt, met tijdstempel, in één zin.
+2. Elk concreet voorbeeld, cijfer of situatie die genoemd wordt, met tijdstempel, letterlijk.
+3. Elke vraag die in het gesprek wordt gesteld of impliciet beantwoord.
+4. Vijf tot acht zinnen die letterlijk citeerbaar zijn (kort, op zichzelf staand, in de woorden van de spreker), met tijdstempel.
+
+Markeer wat de spreker met nadruk of herhaling zegt. Dat zijn waarschijnlijk de belangrijkste punten.
+
+Transcript:
+\{transcript\}
+</PromptBlock>
+
+De lijst voor Van Dijk heeft veertien inzichten, negen concrete situaties met cijfers, elf vragen en zeven citeerbare zinnen. Dit is de bron voor alles wat volgt.
+</BuildStep>
+
+<WatchPoint at="de inzichtenlijst">
+Lees de lijst met het transcript ernaast. Elke keer dat het model samenvat in andere woorden dan de spreker, verlies je iets. "De eigenaar benadrukt het belang van goede isolatie" is niet wat hij zei. Hij zei: "Zonder isolatie verkoop ik je een dure kachel." Zet dat terug. De letterlijke zin is het origineel; de samenvatting is het gemiddelde.
+</WatchPoint>
+
+<BuildStep n={2} title="Het kernstuk: artikel" minutes={10}>
+Nu de werkwijze uit module 2, met de inzichtenlijst als materiaal. Zes vragen: doelgroep is de huiseigenaar met een jaren-70-woning die twijfelt; de vraag is "is mijn huis geschikt, en wat als niet"; volgende stap is de isolatiecheck. Outline eerst, zeven koppen, één geschrapt omdat er geen eigen materiaal onder zat. Dan het concept in het stemprofiel van Van Dijk.
+
+Op het scherm zie je de redactieronde: twee bedachte overgangszinnen eruit, één standpunt van de eigenaar erin dat het model had afgezwakt ("soms raad ik het af" was "het is niet voor iedereen geschikt" geworden), en de factcheck van de drie cijfers tegen de inzichtenlijst. Alle drie staan letterlijk in het transcript.
+
+Het artikel is 950 woorden. Dit is stuk één.
+</BuildStep>
+
+<BuildStep n={3} title="LinkedIn-post en nieuwsbrief" minutes={6}>
+Twee afgeleiden, elk met één aangewezen invalshoek. Niet "maak een post over het artikel" maar: "De post gaat alleen over inzicht 4: waarom hij soms nee zegt. Begin met het citaat op 12:40." En: "De nieuwsbrief opent met waarom dit onderwerp nu speelt (de offertes die klanten krijgen), geeft de drie situaties uit het artikel in drie alinea's, en linkt naar het artikel."
+
+Beide in het stemprofiel. Beide krijgen hun eigen zes vragen in één regel. De post eindigt met een vraag aan de lezer, de nieuwsbrief met de link. Stuk twee en drie.
+</BuildStep>
+
+<BuildStep n={4} title="FAQ uit de gestelde vragen" minutes={4}>
+Onderdeel 3 van de inzichtenlijst, de elf vragen, wordt een FAQ voor de website. Opdracht: per vraag het antwoord in twee tot vier zinnen, uitsluitend uit het transcript, in het stemprofiel, met de tijdstempel erbij zodat de kantoormedewerker kan controleren. Vragen waar het transcript geen antwoord op geeft, blijven open staan met de markering [NIET BEANTWOORD IN INTERVIEW], voor een volgend gesprek.
+
+Acht vragen beantwoord, drie open. Stuk vier.
+</BuildStep>
+
+<BuildStep n={5} title="Drie videoclips" minutes={4}>
+De werkwijze uit de vorige module. Het model krijgt de citeerbare zinnen en de tijdstempels uit onderdeel 4 van de inzichtenlijst en wijst zes kandidaten aan van dertig tot negentig seconden. De kantoormedewerker kiest drie: het "nee zeggen", de isolatiefout, en de rekensom van één klant. Knippen, ondertitelen, controleren op "COP" en op bedragen.
+
+Stuk vijf, zes en zeven.
+</BuildStep>
+
+<WatchPoint at="het kiezen van de clips">
+Het model stelt steevast de clips voor die het meest afgerond klinken. Dat zijn niet altijd de clips waar klanten op reageren. De clip waarin de eigenaar iets afraadt, is rommeliger dan de andere vijf en wordt toch gekozen, omdat hij iets zegt wat een concurrent niet zou zeggen. Dat oordeel is van jou.
+</WatchPoint>
+
+<BuildStep n={6} title="Sales-onepager en twee quotes" minutes={6}>
+De onepager is de afgeleide die het vaakst wordt vergeten en het meest direct geld oplevert. Eén A4 dat de monteur meeneemt naar een offertegesprek: de drie situaties uit het artikel in drie kaders, de rekensom, de isolatiecheck als volgende stap. Opdracht aan het model: alleen uit de inzichtenlijst, in het stemprofiel, maximaal 250 woorden, met een structuur die op één A4 past. Beeld: eigen foto's van de monteurs, geen gegenereerd beeld, want dit stuk moet bewijzen.
+
+De twee quotes zijn letterlijke zinnen uit onderdeel 4, met naam van de spreker, voor social en voor de website. Niet herschreven. Als een citaat herschreven moet worden om te werken, is het geen citaat.
+
+Stuk acht, negen en tien.
+</BuildStep>
+
+<Callout kind="note" title="Laat de spreker meelezen">
+Alles wat als citaat of in de naam van de eigenaar naar buiten gaat, leest hij vooraf. Niet omdat het model het mis zou hebben, maar omdat een interview spreektaal is en een citaat geschreven tekst wordt. Vijf minuten, en het voorkomt dat iemand zich niet herkent in zijn eigen woorden.
+</Callout>
+
+<Checklist id="ai-content-van-een-expertinterview-naar-tien-stukken-1" title="Klaar als" items={[
+  "De inzichtenlijst is tegen het transcript gelegd en samenvattingen zijn teruggezet naar letterlijke zinnen",
+  "Het artikel is via outline en redactie gemaakt, met de cijfers gecontroleerd tegen het transcript",
+  "Post en nieuwsbrief hebben elk één aangewezen invalshoek en eigen zes vragen",
+  "De FAQ bevat alleen antwoorden uit het transcript; open vragen zijn gemarkeerd",
+  "Drie clips gekozen op wat klanten raakt, niet op wat het meest afgerond klinkt; ondertitels gecontroleerd",
+  "De onepager past op één A4 en gebruikt echte foto's",
+  "De twee quotes zijn letterlijk en door de spreker gezien",
+  "Alle tien stukken staan ingepland over minstens vier weken",
+]} />
+
+## Wat je bewaart
+
+De inzichtenlijst is het waardevolste document van deze sessie, waardevoller dan de tien stukken. Over drie maanden maak je er een nieuw artikel van onder een andere invalshoek, of je combineert twee interviews. Bewaar hem met de opname en het transcript in één map, met datum. In de cursusbronnen staat de Hergebruikmatrix: één bron, tien vormen, met per vorm de invalshoek. Vul hem in voor dit interview; in module 7 wordt hij een van je sjablonen.
+
+## Samengevat
+
+- Hergebruik vermenigvuldigt wat erin zit: een echt gesprek levert tien originele stukken, een gegenereerd artikel tien keer niets.
+- De inzichtenlijst met letterlijke zinnen en tijdstempels is de bron voor alles; samenvattingen zijn het gemiddelde.
+- Elke afgeleide krijgt één aangewezen invalshoek en zijn eigen zes vragen.
+- Citaten blijven letterlijk, de spreker leest mee, en wat moet bewijzen gebruikt echte foto's.
+
+## Volgende les
+
+Je hebt alle onderdelen één keer gedaan. In module 7, **Idee → brief → concept → review → publiceren → hergebruiken → meten**, zet je ze in een vaste volgorde met per stap wie het doet, hoe lang het duurt en wat de controle is, zodat dit volgende maand opnieuw gebeurt zonder dat jij het hoeft te starten.

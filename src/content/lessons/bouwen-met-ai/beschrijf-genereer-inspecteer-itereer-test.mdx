@@ -1,0 +1,91 @@
+## Wat je leert
+
+- De vijf stappen die bij Lovable, Bolt, v0, Replit en elke volgende tool hetzelfde zijn.
+- Waarom de kwaliteit van je app wordt bepaald in stap één en stap drie, niet in de generatie.
+- Een opdrachtsjabloon in drie lagen en een vaste set inspectievragen die je elke ronde stelt.
+
+## Waarom dit belangrijk is
+
+De tools veranderen elk kwartaal. De werkwijze niet. Wie de vijf stappen beheerst, kan morgen overstappen naar een ander product zonder opnieuw te leren. Wie alleen de knoppen van één tool kent, begint elke keer opnieuw. En belangrijker: twee van de vijf stappen bepalen of je straks iets hebt dat je kunt vertrouwen. Die twee zijn precies de stappen die het minst spectaculair zijn.
+
+## De kern
+
+<ConceptDiagram title="De vijf stappen" steps={[
+  { label: "Beschrijf", sub: "Gebruikers, taken, data, rechten" },
+  { label: "Genereer", sub: "De tool bouwt" },
+  { label: "Inspecteer", sub: "Wat is er gebouwd, niet alleen of het werkt", accent: true },
+  { label: "Itereer", sub: "Eén aanpassing per ronde" },
+  { label: "Test", sub: "Als elke rol, met nepgegevens" },
+]} caption="Genereren is de stap waar jij het minst te doen hebt. Beschrijven en inspecteren zijn de stappen waar jij het verschil maakt." />
+
+**Beschrijf.** Niet in functies maar in drie lagen: wie gebruikt het (en in welke rol), wat moeten ze kunnen doen, welke gegevens zitten erin en hoe hangen die samen. Plus één regel die bijna iedereen vergeet: wie mag wat zien en doen. Schermen en knoppen volgen hieruit. Begin je bij knoppen, dan krijg je knoppen.
+
+**Genereer.** De tool bouwt een eerste versie. Dit duurt minuten en vraagt niets van jou. Precies daarom voelt het als het belangrijkste moment. Dat is het niet.
+
+**Inspecteer.** Kijk wat er is gebouwd. Niet alleen of de schermen werken, maar: welke tabellen zijn aangemaakt, welke externe diensten worden gebruikt, waar staan sleutels, is er een toegangsregel per tabel. Je hoeft de code niet te lezen. Je stelt de tool vragen en beoordeelt of de antwoorden concreet zijn.
+
+**Itereer.** Eén aanpassing per ronde. 'De status moet een keuzelijst zijn met vier opties.' Niet vijf wensen in één bericht. Na elke ronde klik je opnieuw door de schermen die de wijziging raakt, want een aanpassing hier breekt soms iets daar.
+
+**Test.** Maak per rol een testaccount. Log in als elke rol en probeer te doen wat die rol niet mag. Vul onzin in. Klik twee keer op opslaan. Pas als dit goed gaat met nepgegevens, denk je over echte gegevens na.
+
+<MistakeCard mistake="Na het genereren direct doorklikken naar 'werkt het?' en bij ja doorgaan naar de volgende wens." fix="Na elke generatie eerst drie inspectievragen: welke tabellen zijn er, wie kan welke rijen zien, waar staan sleutels. Een app die werkt én onveilig is, ziet er precies hetzelfde uit als een app die werkt én veilig is." />
+
+## Zo werkt het
+
+Een ronde van beschrijven tot testen, zoals je hem in de praktijk doorloopt.
+
+1. **Schrijf de opdracht in drie lagen plus rechten.** Maximaal tien regels. Gebruik het sjabloon onderaan deze les. Laat functies weg die je niet nodig hebt voor de kerntaak.
+2. **Vraag om de kleinste versie.** Alleen de kerntaak, zonder inloggen als dat nog niet nodig is. Een tool die één ding goed doet, is makkelijker te inspecteren dan een tool die acht dingen half doet.
+3. **Stel na het genereren de inspectievragen.** Letterlijk, in het chatvenster van de tool: 'Welke tabellen heb je aangemaakt en welke kolommen hebben ze?', 'Welke externe diensten of API-sleutels gebruikt deze app, en waar staan die?', 'Is Row Level Security ingeschakeld op elke tabel, en welke regels gelden er?' Als het antwoord vaag is of je begrijpt het niet, noteer dat. Het is een open punt, geen detail.
+4. **Eén wijziging, dan weer kijken.** Beschrijf wat anders moet en waarom. Klik na de wijziging door de schermen die geraakt zijn. Vijf tot acht rondes voor een eerste versie is normaal.
+5. **Voeg pas nu inloggen en rollen toe.** Maak per rol een testaccount. Probeer als de ene rol te doen wat alleen de andere mag, ook door de URL aan te passen.
+6. **Documentatie bijwerken.** Vraag de tool om één pagina bij te werken: wat doet de app, welke gegevens staan waar, wie mag wat. Lees hem. Dit is je verzekering tegen de technische schuld uit de vorige les.
+
+<Callout kind="tip" title="Afkeuren is onderdeel van het werk">
+Een gegenereerde versie afkeuren en opnieuw laten doen is geen mislukking. Het is de stap die in de demo's wordt weggeknipt. Reken op twee of drie afkeuringen per bouwdag: een veld dat vrij tekst werd, een functie die je niet vroeg, een scherm dat iedereen alles laat zien.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Sam de Vries beschrijft een projecten- en urentool: twee rollen (ontwerper, eigenaar), ontwerpers zien hun eigen projecten en loggen uren, de eigenaar ziet alles en een maandoverzicht. Alleen de eigenaar maakt projecten aan.
+
+De eerste generatie werkt. Bij het inspecteren blijkt: er is één tabel met projecten en één met uren, maar de rechten zijn niet ingesteld. Elke ingelogde ontwerper kan via de URL het project van een collega openen. Sam keurt af en beschrijft: 'Ontwerpers mogen alleen rijen zien en wijzigen waarvan zij de eigenaar zijn. Dwing dit af in de database, niet alleen in het scherm.' Tweede ronde: de tool voegt toegangsregels toe. Sam test met twee accounts. Nu werkt het, en nu klopt het.
+</ExampleBusiness>
+
+Het verschil tussen ronde één en ronde twee zag je niet aan de schermen. Je zag het alleen door te inspecteren.
+
+## Human Ahead template
+
+<PromptBlock title="Bouwopdracht in drie lagen" goal="Een eerste beschrijving voor een prompt-to-app-tool die gebruikers, taken, data en rechten vastlegt, zodat de tool iets bouwt dat je kunt inspecteren." variables={["bedrijf", "gebruikers", "taken", "data", "rechten"]}>
+Bouw een interne webapp voor \{bedrijf\}.
+
+Gebruikers en rollen: \{gebruikers\}
+
+Wat elke rol moet kunnen doen: \{taken\}
+
+Gegevens en hoe ze samenhangen: \{data\}
+
+Wie mag wat zien en doen: \{rechten\}. Dwing dit af in de database met toegangsregels per tabel, niet alleen in de interface.
+
+Bouw eerst alleen de kerntaak, zonder extra functies. Gebruik een keuzelijst voor elk veld met een vaste set opties. Zet geen sleutels of wachtwoorden in code die naar de browser gaat. Maak na het bouwen een korte pagina documentatie: welke tabellen er zijn, welke externe diensten worden gebruikt, en welke toegangsregels gelden.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Welke twee van de vijf stappen bepalen de kwaliteit, en waarom niet de generatie?
+2. Wat is het verschil tussen testen en inspecteren?
+3. Waarom één wijziging per ronde?
+
+*Antwoorden: 1 — beschrijven en inspecteren: de beschrijving bepaalt wat er wordt gebouwd, de inspectie of je het kunt vertrouwen; genereren vraagt niets van jou. 2 — testen is kijken of het werkt; inspecteren is kijken wat er is gebouwd: tabellen, sleutels, toegangsregels. 3 — een wijziging raakt soms iets anders; met één wijziging per ronde weet je wat de oorzaak is als er iets breekt.*
+
+## Samengevat
+
+- Vijf stappen die bij elke tool gelijk zijn: beschrijf, genereer, inspecteer, itereer, test.
+- Beschrijf in drie lagen plus rechten: gebruikers, taken, data, wie mag wat.
+- Inspecteren is de stap die beginners overslaan: welke tabellen, welke sleutels, welke toegangsregels.
+- Eén wijziging per ronde, testaccounts per rol, documentatie na elke grote ronde.
+
+## Volgende les
+
+Je hebt de werkwijze. In **Van prompt naar werkende app** zie je hem in een schermopname van begin tot eind: een interne tool voor Van Dijk Installatie, van beschrijving tot werkend prototype, inclusief de twee versies die we afkeuren en opnieuw laten doen.

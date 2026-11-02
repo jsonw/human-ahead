@@ -1,0 +1,87 @@
+## Wat je leert
+
+- Wat een reasoning-model anders doet dan een standaardmodel, en wat het níet anders doet.
+- Drie kenmerken van een taak die bepalen of nadenken loont.
+- Waarom "altijd het sterkste model" een dure gewoonte is.
+
+## Waarom dit belangrijk is
+
+De meeste assistenten bieden tegenwoordig een keuze: een snel standaardmodel of een model dat "nadenkt" voordat het antwoordt. Veel mensen kiezen uit voorzichtigheid altijd het zwaarste. Dat kost tijd per antwoord, kost geld als je per gebruik betaalt, en levert bij het meeste dagelijkse werk niets extra op. Andersom komt ook voor: iemand laat een standaardmodel een lastige planning maken, krijgt een antwoord met tegenstrijdigheden en concludeert dat AI het niet kan. In beide gevallen is niet het model het probleem, maar de keuze ervoor.
+
+## De kern
+
+Een standaardmodel voorspelt direct het antwoord, woord voor woord, zoals je in module 1 hebt gezien. Een **reasoning-model** doet iets ertussen: het produceert eerst een reeks tussenstappen (het probleem uiteenleggen, opties afwegen, zichzelf corrigeren) en schrijft pas daarna het antwoord. Soms krijg je die tussenstappen te zien, soms alleen een samenvatting ervan.
+
+Belangrijk om scherp te houden: die tussenstappen zijn óók voorspelde tekst. Het model gaat niet ineens iets weten wat het eerder niet wist. Het geeft zichzelf meer ruimte om een probleem in delen op te lossen, en dat helpt aantoonbaar bij problemen die uit delen bestaan. Bij een feit dat het model niet heeft, helpt nadenken niets. Dan verzint het alleen uitgebreider.
+
+<ComparisonCards items={[
+  { title: "Standaardmodel", sub: "Antwoordt direct", strong: ["Snel", "Goedkoper", "Uitstekend in toon, stijl, herschrijven, samenvatten", "Prima voor korte vragen en varianten"], weak: ["Verliest de draad bij veel voorwaarden tegelijk", "Checkt zichzelf niet"], verdict: "Je werkpaard voor het meeste dagelijkse tekstwerk." },
+  { title: "Reasoning-model", sub: "Denkt eerst, antwoordt dan", strong: ["Meerstapsproblemen", "Afwegingen met randvoorwaarden", "Fouten vinden in redeneringen, code of berekeningen", "Plannen en structureren van iets complex"], weak: ["Traag en duurder", "Soms omslachtig bij simpele vragen", "Weet nog steeds niets wat het niet heeft meegekregen"], verdict: "Voor de taken waar je een collega ook 'even op zou laten kauwen'." },
+]} />
+
+<Callout kind="note" title="De collega-test">
+Zou je deze taak aan een collega geven met de woorden "typ dat even uit" of met "denk daar eens rustig over na"? Het eerste is een standaardmodel. Het tweede een reasoning-model. Die intuïtie klopt verrassend vaak.
+</Callout>
+
+## Zo werkt het
+
+Drie kenmerken. Heeft je taak er twee of meer, kies dan het reasoning-model.
+
+1. **Meerdere stappen die van elkaar afhangen.** Een planning waarin stap drie afhangt van de uitkomst van stap twee. Een offerte-opbouw met kortingsregels die elkaar beïnvloeden. Niet: "schrijf dit vriendelijker".
+2. **Randvoorwaarden die tegelijk moeten gelden.** Maximaal zes weken, elke sessie op een dinsdag, geen twee zware onderwerpen na elkaar, budget onder een bedrag. Hoe meer voorwaarden, hoe sneller een standaardmodel er één laat vallen.
+3. **Een controleerbaar antwoord.** Je kunt achteraf nagaan of het klopt: de planning past wel of niet, de redenering heeft wel of geen gat. Nadenken loont het meest als je het resultaat kunt toetsen.
+
+En de omgekeerde regel: bij stijl, toon, varianten, samenvatten en herschrijven kies je het standaardmodel. Daar is niets om over na te denken; het is een patroon.
+
+<MistakeCard mistake="Tien productomschrijvingen laten herschrijven in dezelfde stijl met het zwaarste reasoning-model, 'want dat is het beste'. Het duurt vijf keer zo lang, kost meer en het resultaat is niet beter." fix="Dit is een taalpatroontaak: standaardmodel. Bewaar het reasoning-model voor de vraag die ervóór komt: welke tien producten in welke volgorde op de pagina, gegeven marge, voorraad en seizoen." />
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira ontwerpt een groepstraject van zes weken voor nieuwe teamleiders. Randvoorwaarden: zes sessies, elke sessie bouwt op de vorige, twee van de zes deelnemers kunnen niet op donderdag, de zwaarste thema's (feedback geven, een slecht functionerende medewerker) mogen niet in week één en niet achter elkaar, en elke week hoort een huiswerkopdracht te hebben van maximaal een half uur.
+
+Met een standaardmodel krijgt ze een vlot leesbaar programma waarin de twee zware thema's toch in week vier en vijf staan en de donderdag drie keer voorkomt. Met een reasoning-model krijgt ze een programma dat alle voorwaarden haalt, met een toelichting waarom week drie een lichter thema heeft gekregen. Dat is kenmerk één, twee en drie tegelijk.
+
+Diezelfde week laat ze haar nieuwsbrief herschrijven in een warmere toon. Standaardmodel, twintig seconden, klaar.
+</ExampleBusiness>
+
+<TryIt title="Sorteer je week" minutes={8}>
+Pak de lijst met vijf taken uit de les over machine learning en LLM's (of maak er nu een). Zet achter elke taak hoeveel van de drie kenmerken erop van toepassing zijn: stappen, randvoorwaarden, controleerbaar.
+
+Nul of één: standaardmodel. Twee of drie: reasoning-model. Waarschijnlijk zie je dat het grootste deel van je werk nul of één scoort. Dat is normaal, en het is precies waarom "altijd het zwaarste" verspilling is.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Denkopdracht met randvoorwaarden" goal="De vorm die het meeste uit een reasoning-model haalt: een expliciet doel, alle voorwaarden op een rij en een verzoek om de eigen controle te laten zien." variables={["doel", "randvoorwaarden", "materiaal"]}>
+Ik heb een opgave waarbij meerdere voorwaarden tegelijk moeten gelden. Werk hem stap voor stap uit.
+
+Doel: \{doel\}
+
+Randvoorwaarden (allemaal verplicht):
+\{randvoorwaarden\}
+
+Materiaal:
+\{materiaal\}
+
+Werkwijze: maak eerst een voorstel. Controleer daarna zelf elke randvoorwaarde en zet er expliciet 'voldoet' of 'voldoet niet' achter. Pas het voorstel aan tot alles voldoet. Als twee voorwaarden met elkaar botsen, zeg dat dan en laat de keuze aan mij in plaats van er stilzwijgend één te laten vallen. Verzin geen gegevens die niet in het materiaal staan.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat doet een reasoning-model anders dan een standaardmodel, en wat doet het niet anders?
+2. Je wilt het uurtarief van een concurrent weten. Helpt een reasoning-model hier?
+3. Een offerte opbouwen met drie kortingsregels die elkaar beïnvloeden: welk model, en waarom?
+
+*Antwoorden: 1 — het produceert eerst tussenstappen en controleert zichzelf voordat het antwoordt; het weet niet méér dan een standaardmodel. 2 — nee: het is een feit dat het model niet heeft; nadenken verandert daar niets aan, zoeken of vragen wel. 3 — reasoning-model: meerdere afhankelijke stappen, randvoorwaarden die tegelijk gelden en een controleerbaar resultaat.*
+
+## Samengevat
+
+- Een reasoning-model redeneert in tussenstappen voordat het antwoordt; die stappen zijn ook voorspelde tekst, geen nieuwe kennis.
+- Kies het bij twee of meer van: afhankelijke stappen, gelijktijdige randvoorwaarden, controleerbaar resultaat.
+- Stijl, toon, herschrijven en samenvatten: standaardmodel. Sneller, goedkoper, even goed.
+- De collega-test: "typ dat even uit" of "denk daar eens over na".
+
+## Volgende les
+
+Een reasoning-model denkt na en geeft dan een antwoord terug. De volgende stap is een model dat na het nadenken ook iets dóet. In **AI-agents** zie je wat dat betekent, waarom het verschil met een assistent niet in slimheid zit, en waarom je er voorlopig voorzichtig mee omgaat.

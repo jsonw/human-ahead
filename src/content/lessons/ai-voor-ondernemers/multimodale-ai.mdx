@@ -1,0 +1,87 @@
+## Wat je leert
+
+- Wat "multimodaal" betekent en waarom het meer is dan plaatjes genereren.
+- De vraag die elke multimodale toepassing samenvat: van wat naar wat?
+- Waar beeld en geluid lezen in een klein bedrijf direct tijd oplevert, en waar je extra controleert.
+
+## Waarom dit belangrijk is
+
+De eerste golf generatieve AI ging over tekst in, tekst uit. Veel ondernemers hebben daar hun beeld bij gevormd en zijn blijven typen. Ondertussen kunnen dezelfde assistenten een foto lezen, een gesproken bericht verwerken, een screenshot omzetten in een tabel en een schets beschrijven. Voor bedrijven waar het werk niet achter een toetsenbord gebeurt (op locatie, in een winkel, in een gesprek) zit hier vaak meer winst dan in nog een tekstprompt.
+
+## De kern
+
+**Multimodaal** betekent dat één model met meerdere soorten informatie werkt: tekst, beeld, audio, video en documenten met opmaak. Het hoeft niet eerst alles naar tekst te vertalen via een los programma; het leest de foto zelf.
+
+De meest bruikbare manier om erover na te denken is de vraag: **van wat naar wat?** Elke toepassing is een vertaling van de ene vorm naar de andere.
+
+<ComparisonCards items={[
+  { title: "Beeld naar tekst", sub: "Foto, screenshot, schets, document", strong: ["Beschrijven wat er te zien is", "Handschrift en whiteboards uitwerken", "Tabellen uit screenshots halen"], weak: ["Kleine cijfers en serienummers worden soms verkeerd gelezen", "Onzekerheid wordt zelden gemeld"], verdict: "De grootste praktische winst voor bedrijven die op locatie werken." },
+  { title: "Audio naar tekst", sub: "Spraakbericht, opname, dictaat", strong: ["Inspreken in plaats van typen", "Gesprekken samenvatten", "Snel notities op locatie"], weak: ["Namen en vaktermen gaan mis", "Toestemming nodig bij opnemen van anderen"], verdict: "Sterk voor eigen notities; voorzichtig met gesprekken van anderen." },
+  { title: "Tekst naar beeld", sub: "Illustratie, moodboard, concept", strong: ["Snel een visueel idee", "Varianten om over te praten"], weak: ["Tekst in beeld gaat vaak fout", "Merkconsistentie is lastig", "Rechten en herkenbaarheid controleren"], verdict: "Voor conceptwerk; zelden voor het eindproduct." },
+]} />
+
+De richting bepaalt het risico. Beeld en audio **lezen** is een patroontaak op materiaal dat je zelf aanlevert. Dat is de veilige kant uit module 1: het model hoeft niets te weten, alleen te verwerken wat het ziet. Beeld **maken** is iets nieuws produceren, en daar gelden andere vragen: klopt het met je merk, mag je het gebruiken, herkent een klant het als gegenereerd?
+
+<Callout kind="warning" title="Lezen is niet hetzelfde als meten">
+Een model dat een foto van een meterstand "leest", voorspelt welke cijfers er waarschijnlijk staan. Meestal klopt dat. Bij een vlekkerige foto, een ongewoon lettertype of een serienummer met veel tekens niet altijd. Alles wat exact moet zijn (standen, nummers, bedragen op een bon) controleer je tegen het origineel voordat het een administratie in gaat.
+</Callout>
+
+## Zo werkt het
+
+Zo beoordeel je of een multimodale toepassing iets voor je is:
+
+1. **Benoem de vertaling.** Van wat naar wat? "Van foto van de installatie naar conceptwerkbon." "Van whiteboard-foto naar actielijst." "Van ingesproken bericht naar klantmail."
+2. **Bepaal de richting.** Lezen (beeld of audio in) is laag risico. Maken (beeld uit) vraagt om merk- en rechtenvragen.
+3. **Zoek de exacte onderdelen.** Welke cijfers, namen of nummers in het resultaat moeten precies kloppen? Die controleer je altijd zelf.
+4. **Check wie er op staat.** Foto's en opnames met mensen erop zijn persoonsgegevens. Gezichten, kentekens, namen op whiteboards: anonimiseer of laat weg, en gebruik een zakelijk account waarvan je de voorwaarden kent.
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Een monteur van Van Dijk Installatie rondt een klus af en moet een werkbon invullen: wat is er gedaan, welke materialen, bijzonderheden. Dat gebeurt nu 's avonds, uit het hoofd, en de kantoormedewerker belt regelmatig terug met vragen.
+
+Nieuwe werkwijze: de monteur maakt twee foto's van de installatie en spreekt dertig seconden in: "Cv-ketel vervangen, oude afgevoerd, nieuwe rookgasafvoer, klant wil nog een offerte voor een slimme thermostaat." De assistent maakt daar een conceptwerkbon van in het vaste format van Van Dijk. De monteur leest hem na, corrigeert het typenummer van de ketel (dat las het model verkeerd van de foto) en verstuurt.
+
+Van wat naar wat: foto plus spraak naar gestructureerde werkbon. Richting: lezen. Exact onderdeel: het typenummer. Wie staat erop: niemand, de foto's tonen alleen de installatie.
+</ExampleBusiness>
+
+<ExampleBusiness id="studio-noord">
+Studio Noord gebruikt de andere richting. Sam fotografeert tijdens een klantgesprek de schets op het whiteboard en laat de assistent er een gestructureerd gespreksverslag van maken: wensen, twijfels, budgetindicatie, vervolgstappen. Dat gaat dezelfde middag naar de klant. Beeld genereren doen ze ook, maar alleen intern: snelle sfeerbeelden om met de klant over richting te praten. Het uiteindelijke ontwerp maken ze zelf.
+</ExampleBusiness>
+
+<TryIt title="Vind je eerste vertaling" minutes={10}>
+Schrijf drie momenten in je werkweek op waar informatie niet als tekst binnenkomt: een foto, een gesprek, een scherm, een papier. Formuleer per moment de vertaling ("van … naar …") en markeer de onderdelen die exact moeten kloppen.
+
+Probeer er vandaag één: maak een foto van een handgeschreven notitie of een whiteboard en vraag je assistent om er een actielijst van te maken. Let op wat hij goed leest en waar hij gokt.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Van foto naar gestructureerde tekst" goal="Laat een assistent een foto of screenshot omzetten in een vast format, met expliciete markering van wat hij niet zeker kon lezen." variables={["format", "onzekere_onderdelen"]}>
+Ik stuur een foto of screenshot mee. Zet de informatie erop om in dit format:
+
+\{format\}
+
+Regels: neem alleen over wat er zichtbaar staat. Verzin geen ontbrekende velden; zet daar [ONTBREEKT]. Bij alles wat je niet met zekerheid kunt lezen (cijfers, serienummers, namen, handschrift) zet je [CONTROLEER] achter de waarde. Let extra op: \{onzekere_onderdelen\}.
+
+Sluit af met een lijst van alles wat je hebt gemarkeerd, zodat ik dat in één keer kan nalopen.
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat is het verschil in risico tussen "een foto laten beschrijven" en "een afbeelding laten genereren"?
+2. Een monteur laat een foto van een meterstand uitlezen. Wat is de verplichte controlestap?
+3. Waarom is een opname van een klantgesprek een ander geval dan een ingesproken eigen notitie?
+
+*Antwoorden: 1 — beschrijven is een patroontaak op eigen materiaal met laag risico; genereren maakt iets nieuws en roept vragen op over merk, rechten en herkenbaarheid. 2 — de stand zelf vergelijken met de foto of het origineel: het model voorspelt cijfers, het meet ze niet. 3 — bij een gesprek neem je iemand anders op: dat vraagt toestemming en het zijn persoonsgegevens; een eigen notitie is alleen van jou.*
+
+## Samengevat
+
+- Multimodaal: één model dat tekst, beeld, audio en documenten leest en soms maakt.
+- Elke toepassing is een vertaling: van wat naar wat? Lezen is laag risico, maken vraagt om merk- en rechtenvragen.
+- Alles wat exact moet zijn (standen, nummers, bedragen) controleer je zelf.
+- Foto's en opnames met mensen erop zijn persoonsgegevens; ga daar net zo mee om als met een klantdossier.
+
+## Volgende les
+
+Tot nu toe ging het over wat een model kan lezen en maken. De volgende les gaat over hoe lang het mag nadenken. In **Reasoning-modellen** zie je wanneer een model dat eerst redeneert zijn geld waard is, en wanneer je ermee betaalt voor denktijd die je niet nodig had.

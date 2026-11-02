@@ -1,0 +1,97 @@
+## Wat je leert
+
+- Wat een webhook is, in één beeld dat je aan een collega kunt doorgeven.
+- Wat er precies wordt meegestuurd en hoe je dat in je workflow gebruikt.
+- De drie dingen die je regelt voordat een webhook productie in gaat.
+
+## Waarom dit belangrijk is
+
+In de vorige les kreeg je formulier een webadres. Dat adres is het begin van bijna elke workflow die op een gebeurtenis reageert: nieuwe bestelling, betaling binnen, formulier verstuurd, afspraak verplaatst. Als je begrijpt hoe dat adres werkt, kun je elk systeem dat 'webhooks ondersteunt' aan je workflow hangen, zonder te wachten op een kant-en-klaar blokje. En je begrijpt waarom een webhook soms twee keer aanbelt, wat in module 6 een eigen les verdient.
+
+## De kern
+
+<Definition term="Webhook">
+Een webhook is een afspraak tussen twee systemen: zodra er bij systeem A iets gebeurt, stuurt A direct een bericht naar een webadres van systeem B. B hoeft niet te vragen; A belt aan. Het bericht bevat de gegevens over wat er gebeurde.
+</Definition>
+
+Denk aan een deurbel. Jij (je workflow) zit binnen. De bezorger (het formulier, de webshop, het betaalsysteem) staat buiten en drukt op de bel zodra er een pakket is. Je hoeft niet elke vijf minuten naar de deur te lopen om te kijken. De bel gaat, jij reageert.
+
+Drie onderdelen:
+
+**Het adres.** Je workflow stelt een uniek webadres beschikbaar: de webhook-URL. Dat is de bel. Je plakt dat adres in het andere systeem, bij de instelling die meestal 'webhook' of 'notificatie-URL' heet. Vanaf dan weet dat systeem waar het moet aanbellen.
+
+**Het bericht.** Als de gebeurtenis plaatsvindt, stuurt het systeem een bericht naar dat adres. Technisch is dat een HTTP-verzoek, meestal van het type POST, met daarin de gegevens als gestructureerde tekst (JSON). Voor jou ziet dat eruit als een lijst velden: naam, e-mail, bedrag, ordernummer, tijdstip. Dit is je input-blok.
+
+**De reactie.** Je workflow ontvangt het bericht en start. Het verzendende systeem krijgt een korte bevestiging terug ('ontvangen') en gaat door met zijn werk. Wat jij vervolgens met de gegevens doet, is aan jou.
+
+<ConceptDiagram title="De deurbel" steps={[
+  { label: "Gebeurtenis", sub: "Bestelling geplaatst in de webshop" },
+  { label: "Bericht naar je adres", sub: "POST met ordernummer, klant, bedrag", accent: true },
+  { label: "Workflow start", sub: "Trigger-node ontvangt de velden" },
+  { label: "Bevestiging terug", sub: "Ontvangen; webshop gaat door" },
+]} caption="Duwen in plaats van halen: het systeem waar iets gebeurt, neemt het initiatief." />
+
+<Callout kind="note" title="Duwen versus halen">
+Een webhook duwt informatie naar jou zodra iets gebeurt. Bij een API-aanroep (volgende les) vraag jij zelf om informatie, op een moment dat jij kiest. Dat onderscheid bepaalt hoe je een workflow begint: op een gebeurtenis (webhook) of op een schema (periodiek halen). Webhooks zijn directer en goedkoper; halen is nodig als het systeem geen webhooks aanbiedt.
+</Callout>
+
+## Zo werkt het
+
+Zo sluit je een systeem aan via een webhook:
+
+1. **Maak de trigger-node.** Kies in de node-editor de webhook-trigger. Je krijgt een webadres. Veel platforms geven er twee: een testadres dat alleen werkt terwijl je in de editor luistert, en een productieadres dat werkt zodra de workflow aan staat. Gebruik eerst het testadres.
+2. **Plak het adres in het bronsysteem.** Zoek in je webshop, formuliertool of betaalsysteem de instelling voor webhooks. Plak het adres, kies de gebeurtenis (bijvoorbeeld alleen 'bestelling betaald', niet alles).
+3. **Veroorzaak één gebeurtenis.** Doe een testbestelling of vul het formulier in. In de editor zie je het bericht binnenkomen, met alle velden. Bekijk ze goed: dit is de echte input, en die ziet er vaak anders uit dan de documentatie beloofde.
+4. **Gebruik de velden.** Alles wat in het bericht zit, is vanaf nu beschikbaar voor de volgende nodes. Het ordernummer wordt je ontdubbelingssleutel, het e-mailadres je zoekterm in het CRM.
+5. **Wissel naar productie.** Zet de workflow aan en vervang in het bronsysteem het testadres door het productieadres. Test nog één keer.
+
+### Drie dingen die je regelt vóór productie
+
+**Het adres is een sleutel.** Iedereen die het adres kent, kan erop aanbellen en nepgegevens in je workflow duwen. Behandel het als een wachtwoord: niet in een gedeeld document, niet in een chatbericht. Veel bronsystemen ondersteunen daarnaast een geheime handtekening of token bij elk bericht; zet die aan als het kan en controleer hem als eerste stap.
+
+**De bel gaat soms twee keer.** Als jouw bevestiging niet snel genoeg terugkomt, stuurt het bronsysteem het bericht vaak opnieuw. Dat is bedoeld gedrag, geen fout. Jouw workflow moet daar tegen kunnen: controleer op het ordernummer of een ander uniek kenmerk vóór je iets doet. Module 6 gaat hier dieper op in.
+
+**Wat als jij niet thuis bent?** Als je workflow uit staat of het platform even onbereikbaar is, komt het bericht niet aan. Sommige bronsystemen proberen het later opnieuw, andere niet. Weet welke van de twee het is, en bouw bij de tweede een periodieke controle ('zijn er bestellingen van gisteren die ik niet heb gezien?').
+
+<MistakeCard mistake="Het webhook-adres in de projectdocumentatie zetten, 'zodat iedereen het kan vinden'." fix="Het adres staat op precies twee plekken: in je workflow en in het bronsysteem. In de documentatie schrijf je wáár het staat, niet wat het is." />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord gebruikt een afsprakentool waarin klanten zelf een kennismakingsgesprek boeken. De tool heeft geen kant-en-klaar blokje in hun automatiseringsplatform, maar wel een webhook-instelling. Sam plakte het productieadres van een webhook-trigger bij de gebeurtenis 'afspraak geboekt'. Het bericht bevat naam, e-mail, gekozen tijdstip en het antwoord op de vraag 'waar gaat het over'. De workflow zet de afspraak in het CRM en stuurt een melding naar het teamkanaal. Bij de eerste test kwam het bericht twee keer binnen: de tool had niet snel genoeg een bevestiging gekregen. Sinds de ontdubbeling op het afspraak-id is dat opgelost.
+</ExampleBusiness>
+
+<TryIt title="Leg het uit aan een collega" minutes={5}>
+Pak een collega die niets met automatisering doet en leg in twee minuten uit wat een webhook is, zonder de woorden HTTP, POST of JSON. Gebruik de deurbel of een eigen beeld. Vraag daarna: 'Wat gebeurt er als de bel twee keer gaat?' Als de collega het antwoord weet, heb je het goed uitgelegd.
+</TryIt>
+
+## Human Ahead template
+
+<Checklist id="ai-automatiseren-webhooks-de-deurbel-1" title="Webhook klaar voor productie" items={[
+  "Het bronsysteem stuurt alleen de gebeurtenis die ik nodig heb, niet alles",
+  "Ik heb één echt bericht bekeken en weet welke velden erin zitten",
+  "Het productieadres staat in het bronsysteem, het testadres is verwijderd",
+  "Het adres staat nergens in gedeelde documenten of chats",
+  "Handtekening of token van het bronsysteem staat aan en wordt gecontroleerd",
+  "Een dubbel bericht leidt niet tot een dubbele actie (uniek kenmerk gecontroleerd)",
+  "Ik weet of het bronsysteem opnieuw probeert als mijn workflow niet bereikbaar is",
+]} />
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen een webhook en een API-aanroep?
+2. Waarom moet je het webhook-adres behandelen als een wachtwoord?
+3. Een webhook-bericht komt twee keer binnen. Is dat een fout in het bronsysteem?
+
+*Antwoorden: 1 — een webhook duwt informatie naar jou zodra iets gebeurt; bij een API vraag jij zelf om informatie. 2 — iedereen die het adres kent, kan berichten naar je workflow sturen en zo acties veroorzaken. 3 — nee, dat is bedoeld gedrag bij een uitgebleven bevestiging; je workflow moet ontdubbelen op een uniek kenmerk.*
+
+## Samengevat
+
+- Een webhook is een deurbel: systeem A belt aan bij een adres van jou zodra er iets gebeurt, met de gegevens erbij.
+- Het bericht is je input-blok; bekijk één echt bericht voordat je bouwt.
+- Het adres is een sleutel. Twee keer aanbellen is normaal. Weet wat er gebeurt als je niet thuis bent.
+- Duwen (webhook) of halen (API) bepaalt hoe je workflow begint.
+
+## Volgende les
+
+De deurbel werkt één richting op. In **API's: het loket** draaien we het om: jouw workflow stelt een vraag aan een systeem en krijgt een antwoord. Endpoint, verzoek, antwoord, sleutel, met een voorbeeld dat je in je browser kunt proberen.

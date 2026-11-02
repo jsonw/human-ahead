@@ -1,0 +1,78 @@
+Je weet uit de vorige les waar AI in klantcontact helpt. Nu kijk je naar je eigen inbox. Honderd echte vragen, geclassificeerd, zodat je niet op gevoel maar op cijfers beslist waar je begint. Dit is het fundament voor alles wat je in deze cursus bouwt: je kennisbank, je bottype, je escalatieregels.
+
+## Wat je maakt
+
+Een analyse van honderd klantvragen uit de afgelopen maand: per onderwerp het aantal, de urgentie, en of het antwoord nu al ergens staat. Plus een korte lijst met vragen die je nooit automatisch wilt beantwoorden. Reken op dertig minuten, iets meer als je mailbox rommelig is.
+
+<BuildStep n={1} title="Verzamel honderd vragen" minutes={8}>
+Pak de laatste honderd inkomende klantvragen. Mails, chatberichten, telefoonnotities, berichten via social — alles telt, zolang het een echte vraag van een echte klant is. Zet ze in een spreadsheet, één vraag per regel, alleen de vraag zelf.
+
+Voordat je ze in een AI-tool plakt: haal namen, e-mailadressen, telefoonnummers, adressen en ordernummers eruit. De vraag "waar blijft mijn bestelling" is genoeg; wie het vroeg doet er voor deze analyse niet toe. Minder gegevens delen is hier niet alleen netjes, het is de AVG. Controleer ook of je tool de gegevens niet gebruikt voor training; de voorwaarden van je abonnement vertellen dat.
+</BuildStep>
+
+<BuildStep n={2} title="Bepaal je eigen categorieën" minutes={5}>
+Laat de tool niet zelf categorieën kiezen. Dat levert labels op als "algemene vraag" waar je niets mee kunt. Bedenk zelf vijf tot acht onderwerpen die passen bij jouw bedrijf. Voor een installatiebedrijf: storing, offerte, planning, factuur, onderhoud, subsidie, overig. Voor een webshop: levertijd, retour, product, betaling, account, klacht, overig.
+
+"Overig" moet erbij. Als daar na het classificeren meer dan vijftien vragen in zitten, mis je een categorie.
+</BuildStep>
+
+<BuildStep n={3} title="Laat classificeren" minutes={5}>
+Gebruik de prompt hieronder. Je krijgt per vraag een onderwerp en een urgentie terug, en een telling per onderwerp.
+
+<PromptBlock title="Honderd vragen in jouw categorieën" goal="Elke vraag indelen in een vooraf bepaald onderwerp en een urgentie, met telling." variables={["categorieen", "vragen"]}>
+Ik geef je klantvragen van mijn bedrijf, één per regel. Deel elke vraag in bij precies één van deze onderwerpen: \{categorieen\}. Kies alleen 'overig' als geen enkel onderwerp past.
+
+Geef per vraag ook een urgentie: laag (informatief), normaal (de klant wacht op actie), hoog (klacht, boosheid, geld, juridisch, of de klant meldt iets voor de tweede keer).
+
+Output: eerst een tabel met per vraag het regelnummer, onderwerp en urgentie. Daarna een telling per onderwerp met percentage. Sluit af met de regelnummers van alle vragen met urgentie hoog.
+
+Vragen:
+\{vragen\}
+</PromptBlock>
+</BuildStep>
+
+<BuildStep n={4} title="Controleer twintig regels met de hand" minutes={6}>
+Kies twintig willekeurige regels en beoordeel zelf of onderwerp en urgentie kloppen. Tel hoeveel je anders had ingedeeld.
+
+Drie of minder van de twintig: de classificatie is bruikbaar. Meer dan drie: kijk waar het misgaat. Meestal zijn twee categorieën te veel op elkaar gaan lijken ("offerte" en "prijsvraag"), of staat urgentie te ruim ingesteld. Pas de categorieën aan en laat opnieuw indelen. Deze twintig minuten zijn geen controle op de tool; ze zijn een controle op je eigen indeling.
+</BuildStep>
+
+<BuildStep n={5} title="Vind de twee onderwerpen en de nooit-lijst" minutes={6}>
+Sorteer de telling. Welke twee of drie onderwerpen samen meer dan de helft van de vragen vormen? Dat zijn de kandidaten voor je eerste conceptantwoorden.
+
+Loop daarna de vragen met urgentie hoog na. Schrijf op welke daarvan je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker checkt. Klachten over een monteur die te laat kwam. Een klant die vraagt of hij zijn contract kan opzeggen omdat zijn partner is overleden. Die lijst is kort, en hij is het belangrijkste wat je vandaag maakt.
+
+Voor je twee grootste onderwerpen beantwoord je tot slot één vraag: staat het juiste antwoord nu ergens opgeschreven, en klopt het nog? Zoek het op. Als je het op drie plekken vindt met drie verschillende versies, heb je je eerste werk voor module 2 gevonden.
+</BuildStep>
+
+<WatchPoint at="de telling">
+Een model telt slordig. Als de percentages niet bij honderd uitkomen of de aantallen niet kloppen met je regels, tel dan zelf in de spreadsheet. Laat het model indelen; laat de spreadsheet rekenen.
+</WatchPoint>
+
+<ExampleBusiness id="van-dijk">
+De kantoormedewerker van Van Dijk verzamelde honderd mails uit september. Uitkomst: 34 over planning ("wanneer komt de monteur"), 27 over facturen en 18 over storingen. Planning en facturen samen 61 procent. Zeven vragen met urgentie hoog, waarvan vier klachten over een afspraak die niet doorging. Die vier gingen op de nooit-lijst. Voor "wanneer komt de monteur" bleek geen enkel standaardantwoord te bestaan; iedereen typte het elke keer opnieuw, en elke keer net anders.
+</ExampleBusiness>
+
+<Checklist id="ai-klantcontact-analyseer-je-eigen-klantvragen-1" title="Klaar als" items={[
+  "Honderd vragen in een spreadsheet, zonder persoonsgegevens",
+  "Vijf tot acht eigen categorieën, met hooguit vijftien vragen in overig",
+  "Twintig regels handmatig gecontroleerd, hooguit drie afwijkingen",
+  "De twee of drie onderwerpen die samen meer dan de helft vormen staan genoteerd",
+  "Een nooit-lijst met vragen die altijd bij een mens blijven",
+  "Per groot onderwerp: ik weet of het antwoord ergens staat en of het klopt",
+]} />
+
+## Wat je bewaart
+
+Bewaar de spreadsheet en de nooit-lijst. De spreadsheet is je nulmeting: in module 7 vergelijk je er je cijfers mee. De nooit-lijst komt letterlijk terug in je escalatieregels (module 5) en in je eindproject. En de onderwerpen waarvoor geen goed antwoord bestaat, zijn de eerste regels van je kennisbank.
+
+## Samengevat
+
+- Honderd echte vragen, geanonimiseerd, in je eigen categorieën.
+- Controleer twintig regels zelf voordat je de telling vertrouwt.
+- Twee of drie onderwerpen vormen meestal meer dan de helft; daar begin je.
+- De nooit-lijst is kort en het belangrijkste resultaat van vandaag.
+
+## Volgende les
+
+Je weet nu waar de vragen over gaan en waarschijnlijk ook dat het antwoord niet altijd klopt of nergens staat. Dat is precies waar module 2 over gaat. In **Kennisbank, kwaliteit, eigenaarschap en versheid** leer je hoe je kennis structureert zodat een systeem er iets mee kan, wie het bijhoudt, en hoe je verouderde antwoorden opspoort voordat een klant ze krijgt.

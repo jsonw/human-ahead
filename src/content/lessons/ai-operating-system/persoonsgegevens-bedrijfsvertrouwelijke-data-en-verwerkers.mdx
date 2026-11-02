@@ -1,0 +1,115 @@
+## Wat je leert
+
+- Het verschil tussen persoonsgegevens, bedrijfsvertrouwelijke data en openbare informatie, en welke regels bij welke soort horen.
+- Wat een verwerker is, waarom je een verwerkersovereenkomst nodig hebt en waarom een gratis account daar meestal niet aan voldoet.
+- Wat de AI-verordening op dit moment van een klein bedrijf vraagt, en wanneer je advies inwint.
+
+Deze les is educatief. Het is geen juridisch advies; voor je eigen situatie raadpleeg je zo nodig een specialist.
+
+## Waarom dit belangrijk is
+
+Je beleid zegt: oranje gegevens alleen in een zakelijke omgeving met verwerkersovereenkomst. Dat is de juiste regel. Maar als je niet weet wat een verwerker is, kun je niet beoordelen of je leverancier er een is, en als je niet weet wat de AVG van jou vraagt, kun je de claim "wij zijn compliant" niet toetsen. Je hoeft geen jurist te worden. Je moet genoeg weten om de juiste vragen te stellen en te herkennen wanneer je er een nodig hebt.
+
+## De kern
+
+### Drie soorten gegevens, drie regimes
+
+<ConceptDiagram title="Welke regels horen bij welke gegevens" steps={[
+  { label: "Openbaar", sub: "Geen bijzondere regels; wel je eigen reputatie" },
+  { label: "Bedrijfsvertrouwelijk", sub: "Contracten, NDA's, bedrijfsgeheimen" },
+  { label: "Persoonsgegevens", sub: "AVG, en soms de AI-verordening", accent: true },
+]} caption="De drie categorieën groen, oranje en rood uit je beleid zijn een praktische vertaling van dit onderscheid." />
+
+<Definition term="Persoonsgegeven">
+Alle informatie over een geïdentificeerde of identificeerbare natuurlijke persoon. Een naam, een e-mailadres, een telefoonnummer, maar ook een combinatie van gegevens waaruit je kunt afleiden om wie het gaat. Een gespreksverslag zonder naam maar met "de eigenaar van de bakkerij op de hoek" is nog steeds een persoonsgegeven.
+</Definition>
+
+Binnen persoonsgegevens zijn er **bijzondere categorieën** die extra streng worden beschermd: gezondheid, religie, etniciteit, politieke opvattingen, seksuele geaardheid, vakbondslidmaatschap, genetische en biometrische gegevens. Strafrechtelijke gegevens en het BSN hebben hun eigen strenge regels. Dit is je rode categorie: niet in een AI-tool, punt.
+
+**Bedrijfsvertrouwelijke data** valt niet onder de AVG als er geen persoon in voorkomt, maar wel onder contracten, NDA's en de bescherming van bedrijfsgeheimen. Een plattegrond van een klant onder NDA, je eigen marges, een conceptovereenkomst: oranje, en sommige NDA's sluiten verwerking door derden expliciet uit. Lees ze.
+
+### Wie is wat: verantwoordelijke en verwerker
+
+<Definition term="Verwerkingsverantwoordelijke en verwerker">
+Jij bepaalt waarom en hoe persoonsgegevens worden verwerkt: jij bent de **verwerkingsverantwoordelijke**. Een leverancier die gegevens uitsluitend in jouw opdracht verwerkt, is een **verwerker**. Met een verwerker sluit je een **verwerkersovereenkomst** (artikel 28 AVG), die onder meer vastlegt wat de verwerker mag, hoe hij beveiligt, welke sub-verwerkers hij inzet en wat er bij beëindiging met de gegevens gebeurt.
+</Definition>
+
+Hier zit de reden dat gratis consumentenaccounts afvallen voor oranje gegevens. Bij veel consumentenversies gebruikt de leverancier je invoer voor eigen doelen, bijvoorbeeld het trainen van modellen. Dan handelt hij niet uitsluitend in jouw opdracht, er is doorgaans geen verwerkersovereenkomst, en jij hebt als verantwoordelijke een probleem dat je niet kunt oplossen. Zakelijke abonnementen bieden meestal wel een verwerkersovereenkomst en de mogelijkheid om training op je gegevens uit te zetten. Controleer de actuele voorwaarden van je tool; ze veranderen.
+
+### Zes AVG-beginselen die je zelf kunt toepassen
+
+Je hoeft de hele verordening niet te kennen. Deze zes bepalen in de praktijk of je AI-gebruik verdedigbaar is:
+
+1. **Grondslag.** Je mag persoonsgegevens alleen verwerken met een geldige reden, zoals een overeenkomst met de klant of een gerechtvaardigd belang. Een klantmail beantwoorden met hulp van een assistent valt doorgaans binnen de verwerking die je toch al deed; een nieuw profiel van die klant bouwen niet zomaar.
+2. **Doelbinding.** Gegevens die je voor een offerte hebt gekregen, gebruik je niet ineens voor iets anders.
+3. **Minimalisatie.** Alleen wat nodig is. Een assistent die een mail herschrijft, heeft het telefoonnummer en het adres van de klant niet nodig. Haal ze eruit.
+4. **Bewaartermijn.** Niet langer dan nodig. De volgende les gaat hierover.
+5. **Beveiliging.** Passende maatregelen, bij jou (wie heeft toegang, tweestapsverificatie) en bij je verwerker.
+6. **Transparantie.** Betrokkenen moeten kunnen weten wat je met hun gegevens doet. Als AI-tools onderdeel zijn van je verwerking, hoort dat in je privacyverklaring thuis.
+
+### Buiten de EU
+
+Veel AI-leveranciers verwerken gegevens buiten de Europese Economische Ruimte. Dat mag alleen met een geldige basis: een adequaatheidsbesluit voor het land, of passende waarborgen zoals standaardcontractbepalingen. De praktische vraag aan je leverancier: waar worden onze gegevens opgeslagen en verwerkt, en op welke basis als dat buiten de EER is? Sommige leveranciers bieden verwerking binnen de EU als optie. Vraag ernaar.
+
+### De AI-verordening, op educatief niveau
+
+De AI-verordening is gefaseerd van kracht. Twee onderdelen gelden sinds februari 2025 en raken ook kleine bedrijven direct:
+
+- **Verboden praktijken.** Bepaalde toepassingen mogen niet, zoals manipulatieve systemen en emotieherkenning op de werkvloer buiten strikte uitzonderingen. Voor een gemiddeld MKB-bedrijf speelt dit zelden, maar het bestaat.
+- **AI-geletterdheid (artikel 4).** Wie AI-systemen inzet, zorgt dat de mensen die ermee werken voldoende kennis hebben, passend bij hun rol en de systemen. Geen verplicht certificaat; wel aantoonbaar. Module 5 maakt hier het leerplan voor.
+
+Daarnaast kent de verordening **hoog-risicotoepassingen**, met zwaardere verplichtingen voor aanbieders én voor organisaties die ze gebruiken. Denk aan AI bij werving en selectie, kredietbeoordeling, onderwijs en toegang tot essentiële diensten. De bijbehorende verplichtingen worden gefaseerd van kracht; controleer de actuele stand als dit je raakt. En er zijn **transparantieverplichtingen**: wie met een AI-systeem praat, moet dat kunnen weten.
+
+<Callout kind="warning" title="Wanneer je advies inwint">
+Bij elk van deze situaties is deze les niet genoeg: je verwerkt bijzondere persoonsgegevens, je wilt AI inzetten bij beslissingen over mensen (werving, beoordeling, krediet, klachten), je verwerkt grote volumes klantgegevens, je leverancier verwerkt buiten de EU zonder duidelijke basis, of je twijfelt of een verwerking een gegevensbeschermingseffectbeoordeling (DPIA) vraagt. Een uur met een privacyjurist of een functionaris gegevensbescherming kost minder dan één datalek.
+</Callout>
+
+## Zo werkt het
+
+Zo breng je je AI-gebruik in één middag op orde, voor zover je dat zelf kunt:
+
+1. **Loop het register door op gegevens.** Elke regel met oranje gegevens in een omgeving zonder verwerkersovereenkomst krijgt een alternatief of stopt.
+2. **Verzamel de verwerkersovereenkomsten.** Download ze van je leveranciers, sla ze op in een vaste map, noteer de datum. Geen overeenkomst beschikbaar? Dan is dat je antwoord over die tool.
+3. **Zet training uit.** In elke zakelijke omgeving, voor het hele team, in de beheerdersinstellingen. Controleer het, neem het niet aan.
+4. **Pas minimalisatie toe in je standaardbriefings.** Zet in je werkafspraken: namen, adressen en nummers eruit tenzij de taak ze echt nodig heeft.
+5. **Werk je privacyverklaring bij** als AI-tools onderdeel zijn geworden van hoe je klantgegevens verwerkt.
+6. **Noteer de open vragen** voor een specialist. De vragen opschrijven is al de helft van het werk.
+
+<MistakeCard mistake="Een leverancier zegt 'wij zijn AVG-compliant' en dat als afdoende beschouwen." fix="Compliant is een claim over de leverancier, geen garantie voor jouw verwerking. Vraag de verwerkersovereenkomst, de gegevenslocatie, het gebruik voor training, de bewaartermijn en de sub-verwerkers. De volgende les geeft je de volledige lijst van twaalf vragen." />
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Van Dijk werkt voor particulieren: namen, adressen, soms een opmerking over een bewoner die slecht ter been is. Dat laatste raakt gezondheid en is rood. De oplossing was niet een nieuwe tool maar een werkafspraak: de kantoormedewerker haalt zulke opmerkingen uit de tekst vóór de assistent eraan rekent, en de planningssoftware (waar ze wel in horen) had al een verwerkersovereenkomst. De monteurs kregen toegang tot de zakelijke assistent op hun telefoon, met training uit, zodat het gratis account overbodig werd. De verwerkersovereenkomsten staan in een map met datum. Eén open vraag ging naar een adviseur: of hun klantportaal met AI-chatfunctie een DPIA nodig had.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="ai-operating-system-persoonsgegevens-bedrijfsvertrouwelijke-data-en-verwerkers-1" title="Wat je zelf kunt regelen" items={[
+  "Elke regel in het register met oranje gegevens staat in een omgeving met verwerkersovereenkomst, of is gestopt",
+  "De verwerkersovereenkomsten staan in één map, met datum",
+  "Training op jullie gegevens staat uit, gecontroleerd in de beheerdersinstellingen",
+  "Rode gegevens komen nergens in een AI-tool; de werkafspraak zegt hoe je ze eruit haalt",
+  "Je weet per tool waar de gegevens worden verwerkt en op welke basis als dat buiten de EER is",
+  "Je privacyverklaring noemt AI-tools als die onderdeel zijn van de verwerking",
+  "De open vragen voor een specialist staan op papier",
+]} />
+
+## Controleer jezelf
+
+1. Een gespreksverslag zonder naam, maar met "de eigenaar van het tankstation aan de A28". Persoonsgegeven of niet?
+2. Waarom valt een gratis consumentenaccount meestal af voor oranje gegevens?
+3. Welke twee onderdelen van de AI-verordening gelden sinds februari 2025 en raken ook kleine bedrijven?
+
+*Antwoorden: 1 — ja, de persoon is identificeerbaar; anonimiseren vraagt meer dan de naam weglaten. 2 — de leverancier gebruikt de invoer vaak voor eigen doelen zoals training, is dan geen verwerker in jouw opdracht en biedt doorgaans geen verwerkersovereenkomst; jij blijft verantwoordelijk. 3 — de verboden praktijken en de AI-geletterdheidsplicht van artikel 4.*
+
+## Samengevat
+
+- Drie soorten gegevens, drie regimes: openbaar, bedrijfsvertrouwelijk (contracten), persoonsgegevens (AVG). Bijzondere persoonsgegevens zijn rood.
+- Jij bent verantwoordelijke; een leverancier die alleen in jouw opdracht werkt is verwerker, en daar hoort een verwerkersovereenkomst bij.
+- Zes beginselen die je zelf toepast: grondslag, doelbinding, minimalisatie, bewaartermijn, beveiliging, transparantie.
+- AI-verordening: verboden praktijken en geletterdheid gelden nu; hoog-risico vraagt veel meer en dan win je advies in.
+
+## Volgende les
+
+Je weet nu welke gegevens waar mogen en wie waarvoor verantwoordelijk is. In **Bewaartermijnen en rechten** kijk je naar de tijdsdimensie: hoe lang blijven gegevens in AI-tools staan, wie kan erbij, wat kunnen klanten van je vragen, en de twaalf vragen die je een leverancier stelt vóór je tekent.

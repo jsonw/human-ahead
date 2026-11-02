@@ -1,0 +1,82 @@
+Je hebt in de vorige les vijf begrippen geleerd. Nu voer je er zelf een aanroep mee uit. Je gebruikt een openbare API die geen sleutel vraagt, vanuit je gewone browser. Je schrijft geen code. Na deze oefening heb je een endpoint aangeroepen, een JSON-antwoord gelezen, een parameter veranderd en een foutmelding gezien, en weet je uit ervaring wat elk begrip betekent.
+
+## Wat je maakt
+
+Een eigen notitie van één pagina: het endpoint dat je aanriep, het antwoord dat je kreeg, wat elke regel betekent, en wat er gebeurde toen je het verzoek bewust fout maakte. Die notitie is je referentie voor elke volgende koppeling.
+
+<Callout kind="note" title="Welke API we gebruiken">
+We gebruiken Open-Meteo, een openbare weer-API die geen sleutel vraagt en in de browser werkt. De documentatie staat op open-meteo.com. Parameters en velden kunnen in de loop van de tijd veranderen; klopt iets niet met wat hieronder staat, controleer dan de actuele documentatie. De werkwijze blijft gelijk.
+</Callout>
+
+<BuildStep n={1} title="Roep het endpoint aan" minutes={4}>
+Plak dit adres in de adresbalk van je browser en druk op enter:
+
+```
+https://api.open-meteo.com/v1/forecast?latitude=52.09&longitude=5.12&current=temperature_2m
+```
+
+Ontleed wat je hebt getypt. Alles vóór het vraagteken is het endpoint: het loket voor weersverwachtingen. Alles erna zijn parameters, gescheiden door een ampersand: een breedtegraad, een lengtegraad (dit is Utrecht) en de vraag om de huidige temperatuur. Je browser doet een GET-verzoek, omdat je iets ophaalt.
+
+Je krijgt tekst terug, geen webpagina. Dat is het JSON-antwoord. Sommige browsers tonen hem netjes ingesprongen, andere als één lange regel. Allebei prima.
+</BuildStep>
+
+<BuildStep n={2} title="Lees het antwoord" minutes={5}>
+Zoek in de tekst naar drie dingen en schrijf ze op in je notitie:
+
+- De plek: de waarden achter `latitude` en `longitude`. Ze kunnen een fractie afwijken van wat je invoerde, omdat de API afrondt naar het dichtstbijzijnde punt in zijn raster.
+- De tijd: zoek `time` binnen het blok `current`.
+- De temperatuur: zoek `temperature_2m` binnen datzelfde blok. Dat is de temperatuur op twee meter hoogte, de standaard voor weerberichten.
+
+Je ziet ook een blok met eenheden, waarin staat dat de temperatuur in graden Celsius is. Dat is JSON: een paar sleutels met waarden, soms genest in een blok. Je hebt het nu gelezen.
+</BuildStep>
+
+<WatchPoint at="het geneste blok">
+De temperatuur staat niet bovenaan, maar binnen `current`. Dat nesten is het enige lastige aan JSON lezen: een waarde kan in een blok staan, dat weer in een blok staat. Lees van buiten naar binnen. Als je het pad kunt opschrijven, 'current, dan temperature_2m', snap je het formaat.
+</WatchPoint>
+
+<BuildStep n={3} title="Verander een parameter" minutes={4}>
+Pas in de adresbalk de coördinaten aan naar een andere plek. Rotterdam is ongeveer breedtegraad 51.92 en lengtegraad 4.48. Druk op enter. Vergelijk de temperatuur.
+
+Voeg daarna een parameter toe: vervang `current=temperature_2m` door `current=temperature_2m,wind_speed_10m`. Nu krijg je ook de windsnelheid terug. Je hebt het verzoek veranderd en het antwoord veranderde mee. Dat is wat een parameter doet.
+</BuildStep>
+
+<BuildStep n={4} title="Maak het bewust kapot" minutes={4}>
+Verwijder de parameter `latitude` helemaal uit het adres en druk op enter. Je krijgt nu een ander antwoord: een JSON-blok dat een fout meldt en uitlegt wat er ontbreekt. Als je de ontwikkelaarshulpmiddelen van je browser opent (meestal met F12, tab Netwerk), zie je ook de statuscode: een getal in de 400-reeks, omdat jouw verzoek niet klopte.
+
+Dit is precies wat een app meemaakt als een koppeling stuk is. De vraag die je vanaf nu altijd stelt: wat doet mijn app met dit antwoord? Toont hij een nette melding, of een leeg veld, of iets wat hij verzint?
+</BuildStep>
+
+<BuildStep n={5} title="Laat een assistent het antwoord uitleggen" minutes={5}>
+Kopieer het volledige JSON-antwoord uit stap 3 en plak het in je AI-assistent met de vraag: 'Leg dit JSON-antwoord uit voor iemand zonder programmeerervaring. Welke velden zijn er, wat betekenen ze, en welke zou ik gebruiken als ik alleen de temperatuur wil tonen?'
+
+Vergelijk de uitleg met je eigen notitie. Klopt het? Dit is hoe je straks de documentatie van een echte API leest: niet zelf ontcijferen, maar laten uitleggen en controleren of je het begrijpt.
+</BuildStep>
+
+<WatchPoint at="het einde van de oefening">
+Je hebt geen sleutel gebruikt. Dat kon omdat deze API openbaar is. Bij bijna elke API die je in je bedrijf gebruikt, komt er een sleutel bij. Alles wat je nu deed, blijft hetzelfde, plus één regel: de sleutel gaat mee met het verzoek, en daarom mag dat verzoek niet meer vanuit de browser.
+</WatchPoint>
+
+## Klaar als
+
+<Checklist id="bouwen-met-ai-je-eerste-api-aanroep-1" title="Je bent klaar met deze oefening als" items={[
+  "Je kunt in het adres aanwijzen wat het endpoint is en wat de parameters zijn",
+  "Je kunt het pad naar de temperatuur opschrijven, van buiten naar binnen",
+  "Je hebt een parameter veranderd en gezien dat het antwoord mee veranderde",
+  "Je hebt een foutantwoord gezien en weet welke vraag je daarover aan je app stelt",
+  "Je notitie van één pagina staat ergens waar je hem terugvindt",
+]} />
+
+## Wat je bewaart voor later
+
+Je notitie. In het eindproject beschrijf je een AI-stap, en die loopt via een API met een sleutel. Je weet dan al wat een endpoint, een parameter, een antwoord en een foutcode zijn. Het enige nieuwe is de sleutel, en waar die hoort: in module 7.
+
+## Samengevat
+
+- Een GET-verzoek kun je in je browser doen: endpoint plus parameters, enter, JSON terug.
+- JSON lees je van buiten naar binnen. Het pad naar een waarde opschrijven is begrijpen.
+- Een fout verzoek geeft een foutantwoord met statuscode. Je app moet daar iets fatsoenlijks mee doen.
+- Zonder sleutel mag het vanuit de browser. Met sleutel niet meer.
+
+## Volgende les
+
+API's zijn hoe systemen met elkaar praten. MCP is hoe een AI-assistent op een gecontroleerde manier met jouw systemen praat. In module 5, **Host, client, server, tools en context**, zie je de onderdelen en wie wat mag, zodat je MCP kunt uitleggen zonder jargon.

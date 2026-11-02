@@ -1,0 +1,100 @@
+## Wat je leert
+
+- De zeven dimensies van de GEO-audit en welke controles per dimensie waarneembaar zijn.
+- Hoe de score tot stand komt, en wat 73 van 100 wel en niet betekent.
+- Hoe je de automatische controles in AI Visibility combineert met je eigen beoordeling, en welke drie pagina's je als eerste auditeert.
+
+## Waarom dit belangrijk is
+
+Negen modules lang heb je losse dingen geleerd: crawlbaarheid, entiteit, antwoordblokken, bewijs, schema, clusters, conversie. De audit is de plek waar dat één meetlat wordt. Niet omdat een score op zichzelf iets waard is, maar omdat je over drie maanden wilt weten of je werk iets heeft verschoven, en dat kan alleen als je nu op dezelfde manier meet als straks.
+
+De audit is ook de vijfde dimensie van het benchmarkframework van Human Ahead, naast organisch verkeer, AI-referral-verkeer, vermelding en citatie. De eerste vier meten wat er gebeurt; de audit meet of je pagina's daarvoor klaar zijn.
+
+## De kern
+
+<Definition term="GEO-audit">
+Een score van 0 tot 100 op zeven zichtbare dimensies van een pagina: vindbaarheid, entiteitshelderheid, antwoordbaarheid, bewijs, structuur, onderwerpdekking en conversie. Een interne meetlat met een transparante checklist, zodat twee beoordelaars tot ongeveer dezelfde score komen. Geen rankingfactor en geen oordeel van een zoekmachine of assistent.
+</Definition>
+
+<ConceptDiagram title="Zeven dimensies, in de volgorde waarin ze ertoe doen" steps={[
+  { label: "Vindbaarheid", sub: "Kan een systeem de pagina lezen?" },
+  { label: "Entiteit", sub: "Weet het wie je bent?" },
+  { label: "Antwoordbaarheid", sub: "Staat het antwoord bovenaan?", accent: true },
+  { label: "Bewijs", sub: "Waarom zou het je geloven?" },
+  { label: "Structuur", sub: "Is het machineleesbaar?" },
+  { label: "Onderwerpdekking", sub: "Eén pagina of een cluster?" },
+  { label: "Conversie", sub: "Kan de bezoeker iets doen?" },
+]} caption="De volgorde is logisch, niet een gewicht: wat niet vindbaar is, hoeft niet antwoordbaar te zijn. Elke dimensie telt even zwaar in het totaal." />
+
+### Wat per dimensie wordt gecontroleerd
+
+In AI Visibility vind je de audit onder GEO-audit, in twee delen. Bij Automatische audit voer je een URL in; de controles kijken naar wat op die pagina en op het domein waarneembaar is. Bij Zelfbeoordeling scoor je elke dimensie zelf, voor wat een machine niet kan beoordelen, en noteer je bevindingen, één per regel. Dit is wat de automatische controles doen:
+
+| Dimensie | Automatisch gecontroleerd | Wat je zelf beoordeelt |
+| --- | --- | --- |
+| Vindbaarheid | HTTP-status 200, geen noindex, robots.txt en sitemap.xml aanwezig, canonical ingesteld, tekst leesbaar zonder JavaScript, taal gedeclareerd | Staat deze pagina in de sitemap en krijgt hij interne links? (module 2) |
+| Entiteitshelderheid | Titel en meta description, Organization- of LocalBusiness-schema, link naar over-ons, contactgegevens, Open Graph | Is de beschrijving identiek aan je andere kanalen? (module 3 en 8) |
+| Antwoordbaarheid | Precies één H1, kop als vraag, eerste alinea van 60 tot 400 tekens, FAQ-schema, minstens drie tussenkoppen | Beantwoordt die eerste alinea de vraag echt, of beschrijft hij jou? (module 4) |
+| Bewijs | Auteursignaal, publicatie- of bijwerkdatum, concrete cijfers in de tekst, verwijzingen naar externe bronnen | Zijn de cijfers van jou, en klopt de datum met wat er veranderde? (module 3 en 9) |
+| Structuur | Paginatype in gestructureerde data, BreadcrumbList, kopstructuur van H1 naar H2, alt-teksten | Markeert het schema alleen wat zichtbaar op de pagina staat? (module 5) |
+| Onderwerpdekking | Minstens 400 woorden, minstens vijf interne links, minstens twee vraagkoppen | Dekt het cluster de vragen uit je monitorset? (module 3) |
+| Conversie | Knop of link met een volgende stap, contactmogelijkheid genoemd in de tekst | Is binnen drie seconden duidelijk wat een bezoeker uit een AI-antwoord kan doen? (module 6) |
+
+De rechterkolom is niet optioneel. Een machine kan zien dát er een auteursregel staat; of die auteur reden heeft om het te weten, zie jij. Een machine kan tellen dat er veertig getallen in de tekst staan; of het jouw getallen zijn of overgenomen van een fabrikant, zie jij.
+
+### Zo komt de score tot stand
+
+Elke automatische controle heeft een gewicht van 1, 2 of 3. Een pagina die geen 200 geeft of op noindex staat, verliest meer dan een pagina zonder breadcrumbs. Per dimensie: het behaalde gewicht gedeeld door het maximale gewicht, als percentage. Het totaal is het gemiddelde van de zeven dimensies, elk even zwaar.
+
+De controles die niet slagen, worden bevindingen, gesorteerd op gewicht en gelabeld met impact: hoogste, medium, laag. Elke bevinding linkt naar de les in deze cursus die uitlegt hoe je het oplost. Dat blok heet Actieplan, en het is het ruwe materiaal voor de volgende les.
+
+<MistakeCard mistake="De score lezen als 'Google geeft ons een 7,3' of 'we zijn beter dan 73% van de concurrenten'." fix="73 betekent: op deze checklist van zichtbare factoren slaagt 73% van het gewogen aantal controles. Niets meer. Het zegt niets over ranking, niets over concurrenten, en een 100 garandeert geen vermelding. Het zegt wel precies welke 27% je nog kunt bouwen, en daar is de score voor." />
+
+### Welke pagina's je auditeert
+
+Een audit is per pagina, geen oordeel over 'de site'. Drie pagina's, in deze volgorde:
+
+1. De pagina die in je nulmeting het vaakst werd geciteerd. Dit is je sterkste pagina; je wilt weten waarom, en wat er nog ontbreekt.
+2. De pagina die de vraag beantwoordt die jij het liefst zou winnen, uit je monitorset. Vaak is dit de pagina met de laagste score en de hoogste urgentie.
+3. Je homepage. Hij trekt meestal weinig AI-verkeer, maar de entiteitsdimensie is daar het meest zichtbaar.
+
+Doe de audit voor elke pagina apart en bewaar de drie scores met datum. Over drie maanden herhaal je precies deze drie.
+
+### Human Ahead template: de audit in zeven regels
+
+Voor als je zonder tool wilt kijken, of een pagina van een concurrent met dezelfde lat wilt beoordelen.
+
+<Checklist id="seo-geo-ai-search-de-complete-geo-audit-1" title="GEO-audit in zeven regels" items={[
+  "Vindbaarheid: 200, geen noindex, in de sitemap, canonical, tekst in de HTML, taal gedeclareerd",
+  "Entiteit: titel en beschrijving specifiek, Organization-schema, over-ons en contact bereikbaar, overal dezelfde beschrijving",
+  "Antwoordbaarheid: één H1 als klantvraag, antwoord in de eerste alinea, drie of meer tussenkoppen, echte FAQ",
+  "Bewijs: auteur met reden, zichtbare bijwerkdatum, eigen cijfers, minstens één externe bron",
+  "Structuur: paginatype-schema dat klopt met de inhoud, BreadcrumbList, H1 naar H2 zonder sprongen, alt-teksten",
+  "Onderwerpdekking: diep genoeg, vijf of meer interne links naar verwante pagina's, meerdere deelvragen",
+  "Conversie: één duidelijke volgende stap, contact in de tekst genoemd",
+]} />
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+De warmtepomppagina van Van Dijk, die in module 9 uit elkaar is gehaald, kreeg in de audit 75 van 100. Vindbaarheid, antwoordbaarheid en conversie: 100. Bewijs 83, omdat de externe bron ontbrak. Entiteit 63: geen Organization-schema en geen og:image. Onderwerpdekking 60: twee interne links waar er vijf nodig zijn; dezelfde bevinding als in de benchmark, nu met een getal. Structuur 20: geen paginatype-schema, geen breadcrumbs, en de tabel als afbeelding zonder alt-tekst. In het blok Actieplan stonden Organization-schema en interne links bovenaan met medium impact. Bij de zelfbeoordeling zette Sam van Dijk entiteit nog lager dan de machine, want hij wist dat het bedrijfsprofiel warmtepompen niet noemde. De machine kon dat niet zien. Dat is precies waarom je beide doet.
+</ExampleBusiness>
+
+## Controleer jezelf
+
+1. Je audit geeft 73 van 100. Wat mag je zeggen, en wat niet?
+2. Waarom scoor je elke dimensie ook zelf, als de automatische controles al een score geven?
+3. Welke drie pagina's auditeer je als eerste, en waarom die?
+
+*Antwoorden: 1 — wel: op onze checklist van zichtbare factoren slagen we voor 73% van het gewogen aantal controles, en dit zijn de bevindingen; niet: Google beoordeelt ons met een 7,3, of we zijn beter dan 73% van de concurrenten. 2 — een machine ziet of iets aanwezig is, niet of het waar, consistent of van jou is; de zelfbeoordeling vult precies dat aan. 3 — de vaakst geciteerde pagina (waarom werkt hij), de pagina voor je waardevolste vraag (grootste urgentie), de homepage (entiteit het meest zichtbaar); zodat je over drie maanden dezelfde drie opnieuw kunt doen.*
+
+## Samengevat
+
+- Zeven dimensies, elk even zwaar; per dimensie gewogen controles van wat waarneembaar is, plus je eigen beoordeling van wat een machine niet ziet.
+- De score is een interne meetlat met transparante methode. Nooit presenteren als oordeel van een zoekmachine.
+- Bevindingen zijn gesorteerd op impact en gelinkt aan de les die ze oplost. Dat is het ruwe materiaal voor je actieplan.
+- Drie pagina's, met datum. Over drie maanden dezelfde drie.
+
+## Volgende les
+
+Je hebt nu bevindingen uit vier bronnen: de audit, de benchmark, de visibility baseline en de presence audit. Dat zijn nog geen taken. In **Van audit naar actieplan** maak je van elke bevinding een taak met impact, inspanning, een les en een datum, en zie je waarom 'entiteit eenduidig maken' vóór 'breadcrumbs toevoegen' gaat, ook al kost het meer werk.

@@ -1,0 +1,100 @@
+## Wat je leert
+
+- Wat Row Level Security (RLS) doet, in één zin en in één voorbeeld.
+- Waarom het de laatste verdedigingslinie is en niet optioneel bij gegevens van meerdere mensen.
+- Hoe je zonder code controleert of RLS aan staat en of de regels kloppen.
+
+## Waarom dit belangrijk is
+
+In de schermopname van module 2 kon een monteur via de URL de aanvraag van een collega openen, terwijl de lijst netjes gefilterd was. Dat was geen bug in de lijst. Het was het ontbreken van één regel in de database. Deze les legt die regel uit. Als je één technisch begrip uit deze cursus onthoudt, laat het dit zijn: het is de regel die bepaalt of een app met klantgegevens een tool is of een datalek in wording.
+
+## De kern
+
+<Definition term="Row Level Security (RLS)">
+Een functie van de database (PostgreSQL, en dus ook Supabase) waarmee je per tabel regels vastlegt die bepalen welke rijen een ingelogde gebruiker mag lezen, toevoegen, wijzigen of verwijderen. De database past die regels toe op elk verzoek, ongeacht hoe of vanuit welk scherm het verzoek binnenkomt.
+</Definition>
+
+<ConceptDiagram title="Wat er gebeurt bij een verzoek met RLS" steps={[
+  { label: "Verzoek", sub: "'Geef me aanvraag 42', met toegangsbewijs" },
+  { label: "App", sub: "Stuurt het door, filtert eventueel" },
+  { label: "Database past regel toe", sub: "Is monteur_id gelijk aan jouw id, of ben je kantoor?", accent: true },
+  { label: "Antwoord", sub: "De rij, of niets" },
+]} caption="De app mag fouten maken. De database geeft toch alleen rijen terug waar de regel ja op zegt." />
+
+Zonder RLS vertrouwt de database de app: wat de app vraagt, krijgt hij. De app moet dan zelf bij elk verzoek onthouden te filteren. Op de lijst lukt dat meestal. Op het detailscherm, in een export, in een zoekfunctie die later wordt toegevoegd: één vergeten filter en alles ligt open.
+
+Met RLS vertrouwt de database niemand. Elke rij wordt getoetst aan de regel. De app kan vragen wat hij wil; hij krijgt alleen de rijen die bij de ingelogde gebruiker horen. Daarom heet het de laatste verdedigingslinie: hij werkt ook als alles vóór hem faalt.
+
+Drie eigenschappen die je moet kennen:
+
+- **Aan of uit, per tabel.** RLS is standaard uit. Iemand moet het aanzetten, voor elke tabel afzonderlijk. Een gegenereerde app heeft het soms op de ene tabel wel en op de andere niet.
+- **Aan zonder regels betekent: niemand ziet iets.** Zet je RLS aan en maak je geen regel, dan geeft de database geen rijen vrij aan gewone gebruikers. Dat is veilig en onbruikbaar. Het verklaart waarom een tool soms zegt 'er laadde niets, dus ik heb RLS uitgezet'. Dat is de verkeerde oplossing.
+- **De beheersleutel omzeilt alles.** In Supabase heet die de service-role-sleutel. Hij is bedoeld voor de server, voor taken die over alle gebruikers heen gaan. Staat hij in de browser, dan is RLS betekenisloos. Dit is de combinatie die je altijd samen controleert: RLS aan én geen beheersleutel in de frontend.
+
+<MistakeCard mistake="De tool zette RLS uit omdat 'de pagina anders leeg bleef'." fix="Een lege pagina na het aanzetten van RLS betekent dat de regels nog ontbreken, niet dat RLS fout is. Vraag om de juiste regels per tabel. Uitzetten is kiezen voor 'het werkt' boven 'het klopt'." />
+
+## Zo werkt het
+
+Zo ziet een regel eruit voor de tabel aanvragen van Van Dijk. Je hoeft dit niet te kunnen schrijven. Je moet het kunnen herkennen als de tool het toont.
+
+```sql
+alter table aanvragen enable row level security;
+
+create policy "monteur ziet eigen aanvragen"
+  on aanvragen for select
+  using (monteur_id = auth.uid());
+```
+
+Lees het als een zin. Eerste regel: zet RLS aan op de tabel aanvragen. Tweede blok: maak een regel met een naam, voor het lezen (select) van aanvragen, die alleen rijen doorlaat waarvan de kolom monteur_id gelijk is aan de id van de ingelogde gebruiker. Die laatste, `auth.uid()`, is hoe Supabase de id uit het toegangsbewijs beschikbaar maakt.
+
+Voor kantoor komt er een tweede regel bij die zegt: of de rol van de ingelogde gebruiker is kantoor. En voor toevoegen, wijzigen en verwijderen komen aparte regels, elk met de vraag: wie mag dit, en onder welke voorwaarde.
+
+De stappen die jij doorloopt bij een gegenereerde app:
+
+1. **Benoem de tabellen met gegevens van meer dan één persoon.** Dat zijn de tabellen waar RLS niet optioneel is.
+2. **Vraag de tool per tabel: is RLS ingeschakeld, en welke regels gelden er voor lezen, toevoegen, wijzigen en verwijderen?** Laat de regels tonen.
+3. **Lees elke regel als een zin.** Staat er een voorwaarde die naar de ingelogde gebruiker verwijst? Een regel die 'altijd waar' is, is geen regel maar een open deur.
+4. **Vraag waar de beheersleutel staat.** Het antwoord moet zijn: alleen aan de serverkant, in een omgevingsvariabele, nooit in code die naar de browser gaat.
+5. **Bewijs het.** Twee testaccounts. Log in als de ene, probeer via de URL de rij van de andere te openen. Niets of 'niet gevonden' is goed. De rij zien is fout, hoe netjes de lijst ook filtert.
+
+<Callout kind="warning" title="Wanneer RLS niet optioneel is">
+Zodra een tabel gegevens bevat van meer dan één persoon die niet allemaal alles mogen zien: klanten, medewerkers, cliënten, aanvragers. Dan is RLS geen 'nice to have' voor later maar een voorwaarde om er echte gegevens in te zetten. Een intern prototype met alleen jouw eigen testgegevens kan zonder. Alles daarna niet.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira overweegt een versie van haar intaketool die antwoorden opslaat, zodat ze een dossier per cliënt heeft. Dat verandert de app van kwadrant 'zelf bouwen' naar 'alleen met review': er komen nu gegevens van veel mensen in één tabel, en het zijn gevoelige gegevens.
+
+Ze laat de tool bouwen en vraagt: 'Is RLS ingeschakeld op de tabel antwoorden, en welke regels gelden er?' Het antwoord toont RLS aan, met één regel voor lezen: alleen de gebruiker met rol coach. Cliënten loggen niet in; hun antwoorden komen binnen via een server-functie die als enige mag toevoegen. Mira kan de regel lezen als zin en begrijpt hem. Ze laat hem alsnog een uur nakijken door iemand die Supabase kent, omdat het hier om gevoelige gegevens gaat. De review bevestigt het ontwerp en voegt een bewaartermijn toe.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="bouwen-met-ai-row-level-security-uitgelegd-1" title="RLS-controle vóór echte gegevens" items={[
+  "Ik heb de tabellen benoemd die gegevens van meer dan één persoon bevatten",
+  "Op elk van die tabellen is RLS ingeschakeld; de tool heeft dat bevestigd",
+  "Per tabel zijn er regels voor lezen, toevoegen, wijzigen en verwijderen, en elke regel verwijst naar de ingelogde gebruiker of zijn rol",
+  "Er is geen regel die altijd waar is",
+  "De beheersleutel (service role) staat alleen aan de serverkant, nooit in de browser",
+  "Ik heb met twee testaccounts geprobeerd via de URL andermans rij te openen en kreeg niets terug",
+]} />
+
+## Controleer jezelf
+
+1. Waarom is filteren in de app niet genoeg, ook als het op elk scherm goed werkt?
+2. RLS staat aan, maar de pagina blijft leeg. Wat is er aan de hand en wat is de juiste oplossing?
+3. Waarom controleer je RLS en de beheersleutel altijd samen?
+
+*Antwoorden: 1 — één vergeten filter op een nieuw scherm, export of zoekfunctie legt alles open; RLS werkt op elk verzoek, ook op de verzoeken die nog niet bestaan. 2 — er zijn nog geen regels, dus de database geeft niets vrij; de oplossing is regels toevoegen, niet RLS uitzetten. 3 — de beheersleutel omzeilt RLS; staat hij in de browser, dan beschermt RLS niets.*
+
+## Samengevat
+
+- RLS is een regel per tabel in de database die bepaalt welke rijen een ingelogde gebruiker mag zien of wijzigen.
+- Het werkt op elk verzoek, ook op de schermen en exports die later komen. Daarom is het de laatste verdedigingslinie.
+- Aan zonder regels is veilig maar leeg; de oplossing is regels toevoegen, niet uitzetten.
+- Altijd samen controleren: RLS aan, regels per tabel, beheersleutel alleen aan de serverkant, en bewijzen met twee testaccounts.
+
+## Volgende les
+
+RLS is één van vier regels die je nooit overslaat. In module 7, **Omgevingsvariabelen, autorisatie, validatie, least privilege**, zetten we ze alle vier op een rij: sleutels nooit in code, rechten aan de serverkant, geen enkele invoer vertrouwen, en minimale rechten voor alles en iedereen. Daarna begint het eindproject.

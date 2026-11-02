@@ -1,0 +1,112 @@
+## Wat je leert
+
+- Wat gestructureerde data is: een machineleesbare laag over wie je bent en wat een pagina is.
+- Wat het wel doet (begrijpelijkheid, rijke weergaven) en wat het niet doet (ranking).
+- Hoe het technisch in je pagina zit, en hoe je controleert of het klopt.
+
+## Waarom dit belangrijk is
+
+Een mens ziet in één blik dat "Sam de Vries" een naam is, "Rotterdam" een plaats en "€ 95 per uur" een prijs. Een machine ziet tekst. Hij kan het meestal raden, en systemen worden daar steeds beter in, maar raden is niet weten. Gestructureerde data is de manier om het expliciet te zeggen: dit is een organisatie, dit is haar naam, dit is haar adres, dit is een artikel, dit is de auteur. Het is een van de weinige onderdelen van vindbaarheid waar je precies kunt controleren of je het goed hebt gedaan. Het is ook een onderdeel waar veel over wordt beloofd dat het niet waarmaakt.
+
+## De kern
+
+<Definition term="Gestructureerde data">
+Een gestandaardiseerde beschrijving van de inhoud van een pagina, in een vorm die machines zonder interpretatie kunnen lezen. Op het web gebeurt dat met de woordenschat van schema.org (een gezamenlijk project van de grote zoekmachines) en meestal in het formaat JSON-LD, een blokje code in de pagina dat bezoekers niet zien.
+</Definition>
+
+Drie begrippen die vaak door elkaar lopen:
+
+- **schema.org** is de woordenschat: de lijst van types (Organization, Article, Person, Product) en hun eigenschappen (name, address, author, price).
+- **JSON-LD** is het formaat waarin je die woordenschat opschrijft. Het is het formaat dat Google aanbeveelt; de alternatieven (Microdata, RDFa) werken ook maar zitten verweven in je HTML en zijn lastiger te onderhouden.
+- **Rich results** (rijke resultaten) zijn de uitgebreide weergaven die Google soms toont op basis van gestructureerde data: sterren, broodkruimels, een auteur en datum bij een artikel. Welke types een rijk resultaat kunnen opleveren, bepaalt Google, en die lijst verandert.
+
+<ConceptDiagram title="Wat gestructureerde data doet" steps={[
+  { label: "Zichtbare pagina", sub: "Tekst, koppen, afbeeldingen" },
+  { label: "JSON-LD-blok", sub: "Dit is een Organization, dit is haar naam, adres, logo", accent: true },
+  { label: "Systeem leest beide", sub: "Vergelijkt de laag met de zichtbare inhoud" },
+  { label: "Begrip", sub: "Entiteit herkend; soms een rijke weergave" },
+]} caption="De laag beschrijft wat er al op de pagina staat. Hij voegt geen informatie toe die er niet is, en hij mag dat ook niet." />
+
+## Wat het wel en niet doet
+
+**Wel:** het maakt expliciet wat een pagina is en over wie hij gaat. Dat helpt bij entiteitshelderheid (module 3): als je Organization-schema dezelfde naam, hetzelfde adres en dezelfde beschrijving heeft als je zichtbare pagina, je Google Business Profile en LinkedIn, is er één ding minder te raden. Het kan rijke weergaven in Google mogelijk maken voor de types die Google ondersteunt. En het is controleerbaar: je kunt met een validator zien of je markup geldig is en of Google er iets mee kan.
+
+**Niet:** het is geen rankingfactor op zichzelf. Google zegt dat expliciet. Een pagina met perfect schema en zonder antwoord wint niets van een pagina met een goed antwoord en zonder schema. Het dwingt ook geen rijke weergave af: Google beslist per zoekopdracht of die getoond wordt. En voor AI-assistenten buiten Google is de rol onduidelijk. Het is plausibel dat systemen die entiteiten herkennen baat hebben bij een expliciete beschrijving, maar niemand buiten de makers kan zeggen hoeveel gewicht het krijgt. Je doet het omdat het je pagina ondubbelzinniger maakt, niet omdat het je in een antwoord zet.
+
+<Callout kind="warning" title="De harde regel">
+Gestructureerde data mag alleen beschrijven wat zichtbaar op de pagina staat en waar is. Een prijs in het schema die niet op de pagina staat, een beoordeling die niemand kan zien, een auteur die de tekst niet schreef: dat is in strijd met Googles richtlijnen en kan leiden tot het verlies van rijke weergaven of een handmatige maatregel. En een systeem dat betrouwbaarheid inschat, vindt een pagina waarvan de machinelaag iets anders zegt dan de zichtbare laag niet betrouwbaarder, maar minder.
+</Callout>
+
+## Zo werkt het
+
+Technisch is het een blokje in de HTML van je pagina, meestal in de kop of onderaan, in een scriptelement met het type `application/ld+json`. Zo ziet een minimale beschrijving van een organisatie eruit:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Studio Noord",
+  "url": "https://www.studionoord.example",
+  "logo": "https://www.studionoord.example/logo.png",
+  "description": "Interieurontwerpstudio in Rotterdam. Richt kantoren en winkels in voor het MKB en hergebruikt waar het kan bestaand meubilair.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Rotterdam",
+    "addressCountry": "NL"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/studio-noord-example"
+  ]
+}
+```
+
+Lees het als een formulier. `@type` zegt wat het is. Elke regel daarna is een eigenschap uit schema.org met een waarde. `sameAs` verwijst naar andere plekken op het web waar dezelfde entiteit staat, en is daarmee een directe koppeling voor entiteitshelderheid. De beschrijving is letterlijk de zin uit de entiteitskaart.
+
+Hoe het op je site komt, hangt af van je systeem:
+
+1. **CMS met ingebouwde ondersteuning of een plugin.** De meeste websitesystemen hebben een instelling of uitbreiding die Organization, Article en BreadcrumbList automatisch genereert uit je bestaande velden. Controleer wat hij genereert; standaardinstellingen zijn vaak onvolledig of noemen de verkeerde naam.
+2. **Handmatig blok per pagina.** Bij een eigen gebouwde site of voor types die je CMS niet kent. Je bouwer zet het blok in de template; jij levert de inhoud.
+3. **Via een tagmanager.** Kan, maar is kwetsbaar: het blok verschijnt pas na JavaScript, en veel crawlers voeren dat niet uit. Liever in de HTML zelf.
+
+Controle in twee stappen. Eerst de **Schema Markup Validator** (validator.schema.org): is de code geldig volgens schema.org? Daarna Googles **Rich Results Test**: herkent Google de types, en komt een pagina in aanmerking voor een rijke weergave? Daarna, als de site live is, Search Console: onder Verbeteringen zie je per type hoeveel pagina's geldig zijn en welke fouten er zijn.
+
+<MistakeCard mistake="Een plugin installeren, alles aanvinken en nooit kijken wat er gegenereerd wordt. Resultaat: een Organization met de naam van de webbouwer, een leeg logo-veld en een adres van drie verhuizingen geleden." fix="Eén keer de gegenereerde code bekijken met de validator, vergelijken met de entiteitskaart, en elk veld corrigeren. Daarna per kwartaal controleren in Search Console. Een plugin is een hulpmiddel; de inhoud blijft jouw verantwoordelijkheid." />
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+De site van Van Dijk had al gestructureerde data, gegenereerd door een plugin die de bouwer twee jaar eerder had geïnstalleerd. Niemand had er ooit naar gekeken. De validator liet zien: type Organization, naam "Van Dijk Installatietechniek" (de oude naam), adres van het vorige pand, geen beschrijving, geen sameAs, en op elke pagina hetzelfde blok, ook op de artikelen die als Article gemarkeerd hadden moeten zijn.
+
+De kantoormedewerker corrigeerde met de entiteitskaart ernaast: naam, adres, beschrijving in één zin, sameAs naar het Google Business Profile en LinkedIn. De bouwer zette Article-markup aan voor de blogpagina's, met de monteur als auteur. Een uur werk, geen nieuwe tekst. De machinelaag zegt nu hetzelfde als de zichtbare laag en als de andere kanalen. Of het iets doet in AI-antwoorden, meet hij in module 7; dat het één bron van verwarring minder is, staat vast.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="seo-geo-ai-search-wat-gestructureerde-data-is-en-waarom-het-helpt-1" title="Eerste controle van je bestaande markup" items={[
+  "Een belangrijke pagina door de Schema Markup Validator gehaald en genoteerd welke types er al in staan",
+  "Naam, adres en beschrijving in het Organization-blok vergeleken met de entiteitskaart; verschillen gecorrigeerd",
+  "sameAs verwijst naar je Google Business Profile, LinkedIn en andere profielen die je actief gebruikt",
+  "Elk veld in de markup staat ook zichtbaar op de pagina en is waar",
+  "Het blok staat in de HTML zelf, niet alleen via een tagmanager",
+  "Rich Results Test uitgevoerd; fouten en waarschuwingen genoteerd",
+  "Afgesproken wie per kwartaal het rapport Verbeteringen in Search Console bekijkt",
+]} />
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen schema.org, JSON-LD en rich results?
+2. Waarom is gestructureerde data geen rankingfactor, en waarom doe je het dan toch?
+3. Je plugin genereert een prijs in het Product-schema die niet op de pagina staat. Wat is het probleem?
+
+*Antwoorden: 1 — schema.org is de woordenschat (types en eigenschappen), JSON-LD het formaat waarin je die opschrijft, rich results de uitgebreide weergaven die Google soms toont op basis daarvan. 2 — Google zegt expliciet dat markup op zichzelf niet rankt; je doet het omdat het je entiteit en je pagina's ondubbelzinnig maakt voor machines, rijke weergaven mogelijk kan maken, en controleerbaar is. 3 — markup mag alleen beschrijven wat zichtbaar en waar is; een onzichtbare prijs is misleidend volgens Googles richtlijnen en maakt je pagina voor elk systeem minder betrouwbaar.*
+
+## Samengevat
+
+- Gestructureerde data is een machineleesbare laag die zegt wat een pagina is en over wie hij gaat, in de woordenschat van schema.org, meestal als JSON-LD.
+- Het verduidelijkt en kan rijke weergaven mogelijk maken. Het rankt niet op zichzelf en dwingt niets af.
+- Harde regel: alleen markeren wat zichtbaar en waar is.
+- Controleer met de validator en de Rich Results Test; vertrouw nooit blind op een plugin.
+
+## Volgende les
+
+Je weet wat de laag doet. In **Organization, Article, Course en BreadcrumbList** gaan we de vier types door die bijna elk bedrijf nodig heeft, met per type de velden die ertoe doen en een voorbeeld dat je kunt aanpassen.

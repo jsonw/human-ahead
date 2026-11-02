@@ -1,0 +1,102 @@
+## Wat je leert
+
+- Wat alle no-code automatiseringsplatforms gemeen hebben, zodat je er maar één hoeft te leren.
+- De drie assen waarop ze echt verschillen: hosting, prijsmodel en flexibiliteit.
+- Hoe je kiest op basis van je eisen, niet op basis van de demo.
+
+## Waarom dit belangrijk is
+
+Elke tool in deze categorie heeft een landingspagina met dezelfde belofte: koppel alles aan alles, zonder code. Dat klopt grotendeels, en juist daarom is het de verkeerde basis om op te kiezen. Het verschil zit in dingen die je pas merkt na drie maanden: waar je gegevens staan, wat een drukke maand kost, en of je vastloopt zodra je iets wilt dat niet in een kant-en-klaar blokje zit. Wie dat vooraf weet, kiest één keer en bouwt daarna.
+
+## De kern
+
+Onder de verschillende namen zit hetzelfde model. Een workflow is een keten van blokken. Het eerste blok is een trigger (iets gebeurt), de volgende blokken zijn acties (haal op, bewerk, beslis, verstuur). Gegevens stromen van blok naar blok als velden die je in het volgende blok kunt gebruiken. n8n noemt de blokken nodes en de keten een workflow; Make noemt ze modules en een scenario; Zapier spreekt van triggers en actions in een Zap. Zelfde ding, andere woorden.
+
+Dat betekent twee dingen. Je zes blokken uit module 1 passen in elk van deze tools. En wat je leert in de ene, neem je grotendeels mee naar de andere.
+
+<ComparisonCards items={[
+  {
+    title: "n8n",
+    sub: "Node-editor, zelf te hosten of als cloud-dienst",
+    strong: ["Broncode openbaar; je kunt het op je eigen server draaien", "Veel vrijheid: eigen HTTP-aanroepen, code-stappen, complexe vertakkingen", "Cloud-variant rekent per workflow-uitvoering, niet per stap"],
+    weak: ["Zelf hosten betekent zelf updaten, back-uppen en beveiligen", "Steilere leercurve dan de twee andere", "Minder kant-en-klare koppelingen voor nicheprogramma's"],
+    verdict: "Kies dit als gegevenslocatie een eis is of als je veel logica nodig hebt.",
+  },
+  {
+    title: "Make",
+    sub: "Visuele scenario-editor, cloud",
+    strong: ["Zeer visueel; je ziet de gegevens door de keten stromen", "Sterk in lijsten verwerken en gegevens omvormen", "Veel koppelingen, redelijke prijs bij gemiddeld volume"],
+    weak: ["Rekent per operatie: elke module die draait telt mee", "Cloud-only; je gegevens gaan door hun servers", "Foutafhandeling vraagt bewust ontwerp"],
+    verdict: "Kies dit als je visueel wilt bouwen en je volume overzichtelijk is.",
+  },
+  {
+    title: "Zapier en vergelijkbaar",
+    sub: "Eenvoud eerst, cloud",
+    strong: ["Snelst te leren; een eerste koppeling staat in minuten", "Grootste bibliotheek aan kant-en-klare koppelingen", "Weinig onderhoud"],
+    weak: ["Rekent per taak; wordt bij volume de duurste optie", "Minder ruimte voor complexe logica en vertakkingen", "Cloud-only"],
+    verdict: "Kies dit voor eenvoudige koppelingen met laag volume, of om het principe te leren.",
+  },
+]} />
+
+Prijzen en limieten veranderen regelmatig. Controleer de actuele voorwaarden van je tool voordat je rekent.
+
+### De drie assen
+
+**Hosting.** Waar draait de workflow en waar staan de gegevens die erdoorheen gaan? Bij een cloud-platform staan ze bij de leverancier, meestal versleuteld, maar buiten je eigen beheer. Als je klantgegevens, personeelsgegevens of medische informatie verwerkt, is dit geen voorkeur maar een eis uit de AVG: je moet kunnen verantwoorden waar het staat en wie erbij kan. Een platform dat je zelf kunt hosten geeft die controle, tegen de prijs van beheer.
+
+**Prijsmodel.** Drie modellen kom je tegen: per taak of operatie (elke stap die draait telt), per uitvoering (elke keer dat de workflow start telt, hoeveel stappen er ook in zitten), en vast per maand of per server (zelf hosten). Het verschil wordt zichtbaar bij lange workflows en hoog volume. Een workflow van twaalf stappen die 500 keer per maand draait, is 6.000 operaties of 500 uitvoeringen. Reken per verwerking, niet per maand; in module 6 doen we dat precies.
+
+**Flexibiliteit.** Hoe ver kom je zonder dat een developer nodig is? Elke tool heeft een lijst kant-en-klare koppelingen. Zodra je systeem er niet bij staat, heb je een generieke HTTP-stap nodig die met de API van dat systeem praat (module 3). Sommige tools maken dat makkelijk, andere verstoppen het. Hetzelfde geldt voor code-stappen voor het geval dat je een berekening of bewerking nodig hebt die niet in een blokje past.
+
+<Callout kind="note" title="Microsoft-omgeving?">
+Werk je volledig in Microsoft 365, dan is Power Automate een logische kandidaat: het zit in je omgeving en kent je systemen. Dezelfde drie assen gelden. Een agentschap met Google Workspace komt vaak bij Make of n8n uit. Het beste platform is het platform dat past bij waar je gegevens al staan.
+</Callout>
+
+## Zo werkt het
+
+Zo kies je, in deze volgorde:
+
+1. **Begin bij de eis.** Verwerk je gegevens die niet buiten je beheer mogen? Dan zoek je een self-hosted optie, en dat beperkt je keuze vóór je naar prijs of gemak kijkt.
+2. **Tel je verwerkingen.** Neem het proces uit module 1: hoe vaak per maand, hoeveel stappen. Reken het door in de drie prijsmodellen. Vaak is het verschil klein bij laag volume en groot bij hoog volume.
+3. **Controleer je systemen.** Maak een lijst van de drie tot vijf systemen die je wilt koppelen (formulier, CRM, mail, chat, boekhouding). Zoek per platform of ze een kant-en-klare koppeling hebben, of dat je via de API moet.
+4. **Bouw hetzelfde proefje in twee tools.** Een trigger en één actie, in een uur. Je merkt dan direct of de manier van werken bij je past. De demo van de leverancier zegt daar niets over.
+5. **Kies en blijf.** Wisselen is duur, niet in geld maar in tijd. Kies voor minstens een jaar.
+
+<MistakeCard mistake="Kiezen op het aantal koppelingen: 'die heeft er 6.000, die maar 400'." fix="Je gebruikt er vijf. Controleer of jouw vijf erbij zitten en of de rest via een HTTP-stap bereikbaar is. Dat is de hele vraag." />
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Van Dijk verwerkt storingsmeldingen met adressen, telefoonnummers en soms foto's van meterkasten. De kantoormedewerker en een neef die IT doet legden de drie assen naast elkaar. Hosting: klantgegevens, dus liefst in eigen beheer. Volume: zo'n vijftien meldingen per week, workflow van acht stappen; in geen enkel prijsmodel een groot bedrag. Flexibiliteit: hun planningssoftware had geen kant-en-klare koppeling, wel een API. De doorslag gaf hosting plus die API: ze kozen een platform dat ze zelf konden hosten, met een generieke HTTP-stap. De neef beheert de server, een uur per maand. Was de planningssoftware wél standaard gekoppeld geweest en waren het geen klantadressen, dan had Make net zo goed gekund.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="ai-automatiseren-n8n-make-en-zapier-achtige-platforms-1" title="Platformkeuze in zeven vinkjes" items={[
+  "Welke gegevens gaan door de workflow, en mogen die buiten eigen beheer? (eis, geen voorkeur)",
+  "Hoeveel verwerkingen per maand, met hoeveel stappen? Doorgerekend in per taak, per uitvoering en vast",
+  "Mijn drie tot vijf systemen: kant-en-klaar gekoppeld, of via API?",
+  "Is er een generieke HTTP-stap en een code-stap voor als het blokje er niet is?",
+  "Wat kost een drukke maand (dubbel volume) in dit prijsmodel?",
+  "Wie beheert het als ik zelf host, en hoeveel tijd kost dat per maand?",
+  "Hetzelfde proefje in twee tools gebouwd en één gekozen voor minstens een jaar",
+]} />
+
+## Controleer jezelf
+
+1. Je wilt gevoelige gegevens verwerken en het platform zelf hosten. Welke eigenschap zoek je als eerste?
+2. Een workflow van tien stappen draait 800 keer per maand. Wat is het verschil tussen per operatie en per uitvoering rekenen?
+3. Waarom is 'het aantal koppelingen' een slechte keuzebasis?
+
+*Antwoorden: 1 — een open-source of self-hosted optie; gegevenslocatie bepaalt de keuze vóór prijs of gemak. 2 — per operatie tel je 8.000 operaties, per uitvoering 800; bij lange workflows en hoog volume loopt dat uiteen. 3 — je gebruikt er maar een handvol; het gaat erom of jouw systemen erbij zitten en of de rest via een HTTP-stap bereikbaar is.*
+
+## Samengevat
+
+- Alle platforms bouwen dezelfde keten van trigger en acties; je zes blokken passen overal in.
+- Ze verschillen op drie assen: hosting (waar staan je gegevens), prijsmodel (per taak, per uitvoering, vast) en flexibiliteit (HTTP- en code-stappen).
+- Gegevenslocatie is een eis die vóór prijs en gemak komt.
+- Bouw hetzelfde proefje in twee tools, kies, en blijf minstens een jaar.
+
+## Volgende les
+
+Genoeg vergeleken. In **Je eerste workflow in tien minuten** bouw je een werkende koppeling: een formulierinzending die een bericht in je chat oplevert. Eén trigger, één actie. Daarna snap je het principe en kun je elk platform lezen.

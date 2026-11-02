@@ -1,0 +1,89 @@
+Je weet hoe review mining werkt en waar het misgaat. Nu doe je het voor je eigen bedrijf. Het eindresultaat is klein en hard: vijf pijnpunten, elk in een zin die een klant letterlijk heeft gezegd, met erbij hoe vaak het voorkwam en wie je nog niet hebt gehoord.
+
+## Wat je maakt
+
+Een document van één pagina: vijf pijnpunten in klanttaal, elk met een letterlijk citaat, een indicatie van hoe vaak het terugkwam, en een regel over de betrouwbaarheid. Dit is deliverable twee van het eindproject en de grondstof voor je boodschaphiërarchie in module 3.
+
+<WorkflowMap title="Van losse uitingen naar vijf pijnpunten" nodes={[
+  { kind: "input", label: "Reviews, mails, gesprekken, afhakers" },
+  { kind: "human", label: "Anonimiseren, in één bestand" },
+  { kind: "ai", label: "Classificeren: thema, lading, citaat" },
+  { kind: "logic", label: "Tellen, klein-en-fel apart" },
+  { kind: "human", label: "Citaten controleren, bias noteren" },
+  { kind: "output", label: "Vijf pijnpunten in klanttaal" },
+]} />
+
+<BuildStep n={1} title="Verzamel uit minstens drie bronnen" minutes={10}>
+Zet in één tekstbestand, één uiting per regel, met bron en datum erbij:
+
+- Alle reviews van het afgelopen jaar, van elk platform waar je ze hebt.
+- Klantmails waarin iemand een vraag, klacht of compliment uitte. Zoek in je inbox op woorden als "vraag", "jammer", "bedankt", "wanneer".
+- Aantekeningen van intake- of verkoopgesprekken, als je die hebt.
+- De antwoorden van de stille groep en de afhakers die je na de vorige les hebt gebeld of gemaild.
+
+Streef naar minstens dertig uitingen. Heb je er minder, dan is dat zelf een bevinding: je bedrijf bewaart klanttaal niet. Noteer het en werk met wat je hebt.
+</BuildStep>
+
+<BuildStep n={2} title="Anonimiseer" minutes={3}>
+Haal namen, mailadressen, bedrijfsnamen van klanten en andere herleidbare details weg. Vervang ze door "klant" of "bedrijf X". Je analyseert thema's en taal; identiteit heb je niet nodig en je wilt geen persoonsgegevens in een externe tool plakken zonder dat daar een reden en een grondslag voor is. Twijfel je of iets herleidbaar is, haal het weg.
+</BuildStep>
+
+<BuildStep n={3} title="Classificeer met de template uit les 1" minutes={8}>
+Gebruik de prompt Review-classificatie uit de les over review mining. Laat het model eerst zelf acht à tien thema's voorstellen op basis van een snelle lezing; kort die lijst in of pas hem aan tot hij klopt met jouw bedrijf. Draai daarna de classificatie: tabel met nummer, thema, lading, letterlijk zinsdeel.
+
+Meer dan honderd uitingen? Doe het in batches van veertig en gebruik dezelfde themalijst voor elke batch.
+</BuildStep>
+
+<WatchPoint at="de kolom met citaten">
+Pak vijf willekeurige rijen uit de tabel en zoek het citaat op in je bronbestand. Staat het er woord voor woord? Zo niet, dan herformuleert het model. Zeg het expliciet ("het zinsdeel moet letterlijk uit de uiting komen, kopieer het") en draai de batch opnieuw. Een geparafraseerd citaat is geen citaat.
+</WatchPoint>
+
+<BuildStep n={4} title="Tel en zoek de kleine, felle thema's" minutes={5}>
+Vraag per thema: aantal, verdeling positief/negatief/gemengd, drie representatieve citaten. Sorteer op twee manieren: op grootte, en op aandeel negatief. Een thema dat klein is maar vrijwel alleen negatieve uitingen heeft, markeer je apart. Dat is vaak de twijfel die toekomstige klanten ook hebben.
+</BuildStep>
+
+<BuildStep n={5} title="Kies vijf pijnpunten en schrijf ze in klanttaal" minutes={7}>
+Kies vijf thema's die een probleem of twijfel van de klant beschrijven; complimenten tellen hier niet. Schrijf per pijnpunt:
+
+- Eén zin in klanttaal, letterlijk overgenomen of zo dicht mogelijk bij een echt citaat.
+- Hoe vaak het voorkwam (aantal uitingen van het totaal).
+- Uit welke bronnen het kwam.
+- Eén regel betrouwbaarheid: welke groep ontbreekt hier, en wat zou die kunnen zeggen?
+
+Zet bovenaan de pagina: totaal aantal uitingen, bronnen, periode, en wie je niet hebt gehoord.
+</BuildStep>
+
+<Callout kind="tip" title="Als het model een pijnpunt voorstelt dat je niet herkent">
+Dat is geen reden om het te schrappen en geen reden om het over te nemen. Zoek de uitingen op waar het thema aan hangt. Staan ze er echt en zijn ze van verschillende klanten, dan heb je iets geleerd. Hangt het thema aan één uiting die het model heeft opgeblazen, dan niet. Jij kijkt; het model sorteert.
+</Callout>
+
+<ExampleBusiness id="studio-noord">
+Sam kwam uit op vijf pijnpunten. Nummer één, uit elf uitingen: "ik wist niet wat het uiteindelijk zou kosten, inclusief de dingen die niet in het ontwerp stonden." Nummer vier, uit drie uitingen van afhakers: "ik dacht dat een studio alleen voor grote kantoren was." Dat laatste thema zou in een samenvatting van alle reviews nooit zijn opgevallen, want afhakers schrijven geen reviews. Het stond op zijn lijst omdat hij vijf mensen had gemaild die na de offerte stil werden.
+</ExampleBusiness>
+
+<Checklist id="ai-marketing-onderzoek-je-eigen-klanten-1" title="Klaar als" items={[
+  "Minstens dertig uitingen uit minstens drie bronnen, geanonimiseerd",
+  "Minstens één bron bevat stemmen van de stille groep of afhakers",
+  "Classificatie gedaan vóór samenvatting; vijf citaten steekproefsgewijs teruggevonden in de bron",
+  "Vijf pijnpunten, elk een probleem of twijfel, geen compliment",
+  "Elk pijnpunt in een zin die een klant letterlijk zei of bijna letterlijk",
+  "Per pijnpunt: aantal, bronnen en één regel over wie ontbreekt",
+  "Bovenaan de pagina: totaal, bronnen, periode, wie je niet hebt gehoord",
+]} />
+
+## Wat je bewaart
+
+Bewaar twee dingen. De pagina met vijf pijnpunten gaat naar module 3; daar wordt elk pijnpunt een onderbouwing of een bezwaar in je boodschaphiërarchie. Het bronbestand met de volledige classificatie bewaar je ook: in module 4 pluk je er letterlijke zinnen uit voor koppen en e-mailonderwerpen, en over een jaar herhaal je deze oefening en vergelijk je.
+
+Ga ook terug naar je strategiecanvas. Pas het vak "probleem" aan als de pijnpunten iets anders zeggen dan je dacht. Meestal is dat zo.
+
+## Samengevat
+
+- Vijf pijnpunten in klanttaal, met aantal en bron, zijn meer waard dan een rapport van veertig pagina's.
+- Anonimiseer vóór je plakt; classificeer vóór je samenvat; controleer citaten tegen de bron.
+- Kleine, felle thema's en stemmen van afhakers verdienen een eigen plek.
+- Noteer wie je niet hebt gehoord; dat is onderdeel van het resultaat.
+
+## Volgende les
+
+Je hebt nu vijf pijnpunten in de woorden van je klant. In module 3, **Waardepropositie en boodschaphiërarchie**, bouw je daarop één hoofdbelofte met drie onderbouwingen en bewijs per onderbouwing. AI maakt varianten; jij kiest met je onderzoek in de hand.

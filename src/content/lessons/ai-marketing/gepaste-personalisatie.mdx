@@ -1,0 +1,85 @@
+## Wat je leert
+
+- Het verschil tussen personaliseren op gedrag en context en personaliseren op wie iemand is.
+- Waar de grens ligt tussen behulpzaam en opdringerig, en hoe je die vooraf vastlegt.
+- Hoe AI je helpt segmenten en regels te bedenken zonder dat het over je klanten gaat speculeren.
+
+## Waarom dit belangrijk is
+
+Personalisatie klinkt als het volgende logische niveau: je hebt een campagne, nu laat je elke klant de versie zien die bij hem past. AI maakt dat technisch makkelijk. Het maakt ook makkelijk wat je niet moet doen: afleiden wie iemand is uit sporen die hij niet voor jou achterliet, en hem dat laten merken. Klanten voelen het verschil tussen "dit bedrijf let op wat ik nodig heb" en "dit bedrijf weet dingen over mij". Het eerste bouwt vertrouwen, het tweede breekt het af, en je ziet het pas in je cijfers als het te laat is.
+
+## De kern
+
+Er zijn twee soorten personalisatie, en ze voelen voor de klant totaal verschillend.
+
+**Op gedrag en context.** Wat iemand bij jou deed en waar hij nu is in het proces. Hij bekeek de pagina over warmtepompen voor oude huizen; hij vroeg een berekening aan maar reageerde niet; hij is al klant en zijn installatie is twee jaar oud; hij komt via de zoekvraag over geluid. Dat is informatie die de klant jou gaf door iets te doen, en personalisatie daarop voelt als aandacht.
+
+**Op persoonskenmerken.** Wie iemand is of lijkt te zijn: leeftijd, gezinssituatie, inkomen, woonwijk, wat hij op social media deelt, wat je uit zijn naam afleidt. Dat is informatie die hij niet voor jou bedoelde, en personalisatie daarop voelt als observatie. Ook als je het goed raadt. Juist als je het goed raadt.
+
+<Definition term="Gepaste personalisatie">
+Aanpassen van boodschap, moment of aanbod op basis van wat de klant in jouw kanalen heeft gedaan of jou heeft verteld, op een manier die hij zou herkennen en begrijpen als je uitlegde waarom hij dit ziet. De test: zou je het hem durven vertellen?
+</Definition>
+
+<DecisionMatrix xLabel={["Klant gaf het jou", "Jij leidde het af"]} yLabel={["Gaat over de persoon", "Gaat over de situatie"]} quadrants={{
+  topLeft: { title: "Doe dit", items: ["Welke pagina's bekeken", "Welke vraag gesteld", "Klant of nog niet", "Waar in het proces"] },
+  topRight: { title: "Voorzichtig", items: ["Interesse afgeleid uit klikgedrag", "Fase afgeleid uit timing", "Alleen binnen jouw kanalen, uitlegbaar"] },
+  bottomLeft: { title: "Alleen met reden", items: ["Zelf opgegeven voorkeuren", "Bedrijfsgrootte uit het formulier", "Gebruik waarvoor het is gegeven"] },
+  bottomRight: { title: "Niet doen", items: ["Gezinssituatie uit social media", "Inkomen uit postcode", "Leeftijd uit naam of foto", "Alles wat als surveillance voelt"] },
+}} />
+
+Het linkerbovenvak is waar bijna alle waarde zit. Voor de meeste MKB-bedrijven zijn drie of vier segmenten op gedrag genoeg: nieuw en oriënterend, heeft een vraag gesteld, heeft een offerte en reageert niet, is al klant. Elk segment krijgt een andere volgorde van de boodschap of een ander startpunt. Meer dan dat levert zelden iets op en kost altijd onderhoud.
+
+<Callout kind="warning" title="Het griezelgevoel is data">
+Als je zelf twijfelt of een klant het eng zou vinden, is het antwoord ja. Dat gevoel is geen gebrek aan lef. Het is de beste eerste toets die je hebt. Daarna check je het tegen de AVG; daar gaat de volgende les over. Maar een personalisatie die juridisch mag en toch griezelig voelt, kost je klanten die je nooit meer terugziet in je data.
+</Callout>
+
+## Zo werkt het
+
+1. **Begin bij wat je al hebt.** Welke gedragssignalen zitten in je eigen systemen? Pagina's bezocht, formulieren ingevuld, mails geopend, klant of niet, product of dienst afgenomen. Maak een lijst. Alles wat er niet op staat, heb je niet en ga je niet verzamelen voor deze campagne.
+2. **Laat AI segmenten voorstellen, alleen op die lijst.** Geef het model je signalenlijst en je kanaalplan. Vraag drie tot vijf segmenten op basis van gedrag en fase, met per segment welk deel van je boodschaphiërarchie voorop moet. Verbied expliciet aannames over wie mensen zijn.
+3. **Schrijf per segment één regel.** "Wie de pagina over oude huizen bekeek, krijgt mail 1 met het projectvoorbeeld van het jaren-30-huis." "Wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2 met het grootste bezwaar." Een regel is klein, uitlegbaar en te controleren. Een algoritme dat 'het beste moment kiest' is dat niet.
+4. **Doe de uitlegtest.** Per regel: zou je de klant kunnen vertellen waarom hij dit ziet, in één zin, zonder je te schamen? "Je bekeek onze pagina over geluid, dus hier is hoe we meten na installatie." Prima. "We zagen op LinkedIn dat je net vader bent geworden." Niet.
+5. **Leg vast wat je níet doet.** Een lijst van signalen en gegevens die je bewust niet gebruikt, met reden. Die lijst hoort bij je personalisatieregels en is in het eindproject even belangrijk als de regels zelf.
+
+<MistakeCard mistake="AI vragen om 'klantprofielen te verrijken' met wat er online over leads te vinden is, en daarop de mails aanpassen." fix="Personaliseer op wat de klant bij jou deed. Drie segmenten op gedrag, één regel per segment, en een lijst van wat je bewust niet gebruikt. Minder slim, veel effectiever, en je kunt het uitleggen." />
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira's eerste idee was om LinkedIn-profielen te gebruiken: wie net een promotie had aangekondigd, zou een persoonlijke mail krijgen. Technisch kon het. Bij de uitlegtest strandde het: "ik zag dat je promotie maakte, dus misschien heb je mij nodig" is precies het bericht dat ze zelf zou wegklikken.
+
+Haar segmenten werden: wie haar artikel over de eerste zes maanden las (krijgt de post over zelftwijfel voorop), wie een kennismaking aanvroeg en stil werd (krijgt het bezwaar 'is mijn probleem groot genoeg' beantwoord, met het verhaal van een afhaker die alsnog startte), en oud-cliënten (krijgen niets uit de campagne, wel een mail of ze iemand kennen). Drie regels, allemaal uitlegbaar in één zin. Haar niet-lijst: geen profieldata van buiten, geen afleidingen uit naam of foto, geen timing op basis van iemands LinkedIn-activiteit.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Segmenten op gedrag, niet op persoon" goal="Laat een assistent segmenten en personalisatieregels voorstellen op basis van alleen de gedragssignalen die je al hebt." variables={["signalen", "hierarchie", "kanaalplan"]}>
+Ik wil mijn campagne personaliseren op gedrag en context, niet op wie mensen zijn. Hieronder de gedragssignalen die ik in mijn eigen systemen heb, mijn boodschaphiërarchie en mijn kanaalplan.
+
+Stel drie tot vijf segmenten voor, uitsluitend op basis van deze signalen. Per segment: naam, welk signaal het definieert, welk deel van de hiërarchie of welk bezwaar voorop moet, en één regel in de vorm 'wie X deed, krijgt Y'. Voeg per regel de uitleg toe die ik aan de klant zou kunnen geven in één zin.
+
+Doe geen aannames over leeftijd, gezin, inkomen, functie of iets anders dat niet in de signalen staat. Stel geen externe databronnen voor. Als een segment te klein lijkt om iets mee te doen, zeg dat.
+
+Signalen: \{signalen\}
+Hiërarchie: \{hierarchie\}
+Kanaalplan: \{kanaalplan\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen personaliseren op gedrag en op persoonskenmerken, vanuit de klant gezien?
+2. Wat is de uitlegtest?
+3. Waarom is een regel beter dan een algoritme dat 'het beste moment kiest'?
+
+*Antwoorden: 1 — gedrag is wat de klant jou gaf door iets te doen en voelt als aandacht; persoonskenmerken zijn afgeleid of niet voor jou bedoeld en voelen als observatie. 2 — kun je de klant in één zin vertellen waarom hij dit ziet, zonder je te schamen? 3 — een regel is klein, uitlegbaar en controleerbaar; een algoritme kun je niet uitleggen aan de klant en niet controleren op wat het eigenlijk gebruikt.*
+
+## Samengevat
+
+- Personaliseer op wat de klant bij jou deed, niet op wie hij is of lijkt te zijn.
+- Drie tot vijf segmenten op gedrag en fase, één regel per segment, uitlegbaar in één zin.
+- Het griezelgevoel is een geldige toets; daarna pas de juridische check.
+- Leg vast wat je bewust niet gebruikt. Die lijst hoort bij je regels.
+
+## Volgende les
+
+Je hebt regels die goed voelen. In **AVG en personalisatie** kijk je of ze ook mogen: grondslag, doelbinding, dataminimalisatie, in gewone taal, zodat je weet wat je met de gegevens die je hebt wel en niet kunt doen. Geen juridisch advies, wel de vragen die je moet kunnen beantwoorden.

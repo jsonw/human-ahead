@@ -1,0 +1,97 @@
+## Wat je leert
+
+- Waarom "de perfecte prompt" niet bestaat, en wat er wél bestaat.
+- Het verschil tussen een trucje en een briefing.
+- Hoe je in één zin kunt zien of een opdracht gaat werken.
+
+## Waarom dit belangrijk is
+
+Er zijn duizenden lijstjes met "de beste prompts". Ze werken zelden, en als ze werken, werken ze voor iemand anders. De reden is simpel: een prompt is geen toverspreuk, het is een briefing. En een briefing werkt alleen als hij de context van jóuw werk bevat. Deze les maakt dat onderscheid, zodat je nooit meer een lijstje hoeft te zoeken.
+
+## De kern
+
+Stel je neemt een nieuwe collega aan. Slim, snel, goed in schrijven. Op de eerste dag zeg je: "Schrijf een nieuwsbrief." Wat krijg je?
+
+Iets algemeens. Niet omdat de collega slecht is, maar omdat je niets hebt verteld: voor wie, waarover, hoe lang, in welke toon, met welk doel, wat er vorige keer in stond.
+
+Precies dat gebeurt met een AI-assistent. Het model heeft geen gebrek aan vaardigheid. Het heeft een gebrek aan context. En context krijgt het maar op één manier: doordat jij het meegeeft.
+
+**Een trucje** is een formulering die het model zou moeten "ontsluiten": een magisch zinnetje, een rol die je toekent, een vaste structuur. Soms helpt het een beetje. Meestal helpt het niet, omdat het probleem niet de formulering was.
+
+**Een briefing** is wat je een goede collega zou geven: het doel, de situatie, de grenzen, het materiaal, de gewenste vorm en hoe je beoordeelt of het goed is. Dat is geen trucje. Dat is gewoon duidelijk zijn.
+
+<ConceptDiagram title="De zes onderdelen van een briefing" steps={[
+  { label: "Doel" }, { label: "Context" }, { label: "Grenzen" }, { label: "Materiaal", accent: true }, { label: "Vorm" }, { label: "Criteria" },
+]} caption="Materiaal wordt het vaakst vergeten en maakt het grootste verschil." />
+
+<Callout kind="tip" title="De snelle test">
+Lees je opdracht hardop en vraag je af: *als ik dit aan een nieuwe collega zou sturen, zou die dan weten wat ik bedoel?* Zo nee, dan weet het model het ook niet. Zo ja, dan komt er waarschijnlijk iets bruikbaars uit.
+</Callout>
+
+## Zo werkt het
+
+Dezelfde taak, drie keer. Kijk wat er verandert.
+
+**Trucje:** *"Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief."*
+Resultaat: een nieuwsbrief die bij elk bedrijf zou passen. Veel bijvoeglijke naamwoorden.
+
+**Halve briefing:** *"Schrijf een nieuwsbrief voor onze klanten over ons nieuwe product."*
+Resultaat: beter, maar het model gokt wie je klanten zijn, wat het product is en hoe je klinkt.
+
+**Briefing:** *"Schrijf een nieuwsbrief van 200 woorden voor onze bestaande klanten (zzp'ers in de bouw) over onze nieuwe urenregistratie-app. Doel: ze laten overstappen van de oude versie. Toon: direct, geen marketingtaal, je-vorm. Hieronder onze vorige nieuwsbrief als voorbeeld van onze stijl, en de drie belangrijkste verbeteringen van de app."*
+Resultaat: bruikbaar na één kleine redactieronde.
+
+Het verschil zit niet in slimme woorden. Het zit in wat je hebt verteld.
+
+<ExampleComparison
+  beforeLabel="Trucje"
+  afterLabel="Briefing"
+  before={<p>&ldquo;Gedraag je als een ervaren jurist en beoordeel dit contract kritisch.&rdquo;</p>}
+  after={<p>&ldquo;Hieronder staat een huurcontract voor onze nieuwe bedrijfsruimte. Ik ben geen jurist. Wijs de drie clausules aan die voor een huurder het meeste risico opleveren, leg per clausule in twee zinnen uit waarom, en formuleer per clausule één vraag die ik aan onze advocaat moet stellen. Geef geen juridisch advies; help me de juiste vragen te stellen.&rdquo;</p>}
+/>
+
+## Voorbeeld
+
+Een eigenaar van een fysiotherapiepraktijk probeert al weken om bruikbare socialmediaposts uit een assistent te krijgen. Ze heeft twintig "beste prompts voor fysiotherapeuten" geprobeerd. Alles klinkt als een folder.
+
+Dan verandert ze één ding: ze plakt vijf van haar eigen beste posts erbij, met de opmerking "zo klink ik". Daarna beschrijft ze haar praktijk in drie zinnen en haar typische patiënt in twee.
+
+De volgende post is in één keer bruikbaar. Niet omdat ze eindelijk de goede prompt vond, maar omdat het model eindelijk wist voor wie en als wie het schreef.
+
+<TryIt title="Van trucje naar briefing" minutes={15}>
+Pak de laatste opdracht die je aan een assistent gaf en die tegenviel. Herschrijf hem alsof je hem naar een nieuwe collega stuurt: wat is het doel, voor wie is het, wat zijn de grenzen, welk materiaal hoort erbij, in welke vorm wil je het, en hoe beoordeel je of het goed is?
+
+Voer beide versies uit en leg de resultaten naast elkaar. Het verschil is meestal groter dan je verwacht.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Briefing in zes regels" goal="Het skelet dat je bij vrijwel elke opdracht kunt gebruiken. Vul in wat van toepassing is; laat weg wat niet telt." variables={["doel", "context", "grenzen", "materiaal", "vorm", "criteria"]}>
+Doel: \{doel\}
+Context (voor wie, waarover, situatie): \{context\}
+Grenzen (wat niet, wat nooit, lengte): \{grenzen\}
+Vorm (opmaak, structuur, toon): \{vorm\}
+Kwaliteitscriteria (waar beoordeel ik op): \{criteria\}
+
+Materiaal:
+\{materiaal\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Waarom werken "de beste prompts"-lijstjes zelden?
+2. Wat is het verschil tussen een trucje en een briefing?
+3. Welke snelle test vertelt je of een opdracht gaat werken?
+
+*Antwoorden: 1 — ze bevatten geen context van jouw werk, en context is wat het model mist. 2 — een trucje probeert het model te "ontsluiten" met een formulering; een briefing geeft het de informatie die een goede collega ook nodig zou hebben. 3 — zou een nieuwe collega hieruit begrijpen wat ik bedoel?*
+
+## Samengevat
+
+- Een assistent heeft geen gebrek aan vaardigheid, maar aan context.
+- De perfecte prompt bestaat niet; een goede briefing wel.
+- Doel, context, grenzen, materiaal, vorm, criteria — dezelfde dingen die je een collega vertelt.
+- Test: zou een nieuwe collega dit begrijpen?
+
+## Volgende les
+
+Je weet nu waarom een briefing werkt. In **De zes onderdelen van een briefing** zetten we ze één voor één uit elkaar, met een voorbeeld dat je meteen kunt kopiëren en aanpassen.

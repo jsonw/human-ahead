@@ -1,0 +1,122 @@
+## Wat je leert
+
+- De vier beveiligingsregels die je bij elke app controleert, ongeacht wie of wat hem bouwde.
+- Per regel: wat het betekent, waarom AI-tools er juist hier de fout in gaan, en hoe je het zonder code controleert.
+- Een reviewprompt en een checklist die je vóór elke echte ingebruikname doorloopt.
+
+## Waarom dit belangrijk is
+
+Alles uit deze cursus komt hier samen. De lagen uit module 3, de sleutels uit module 4, de rechten uit module 5, de toegangsregels uit module 6: het zijn vier regels. Ze zijn niet nieuw en niet ingewikkeld. Ze worden alleen overgeslagen, omdat een app zonder deze regels precies hetzelfde werkt als een app met deze regels, tot het moment dat iemand ze test die niet jouw collega is.
+
+## De kern
+
+<ConceptDiagram title="Vier regels die je nooit overslaat" steps={[
+  { label: "Omgevingsvariabelen", sub: "Sleutels nooit in code" },
+  { label: "Autorisatie", sub: "Rechten aan de serverkant", accent: true },
+  { label: "Validatie", sub: "Vertrouw geen invoer" },
+  { label: "Least privilege", sub: "Minimale rechten, voor alles" },
+]} caption="Elke regel beantwoordt één vraag: waar staan de sleutels, wie mag wat, wat komt er binnen, hoeveel kan er mis." />
+
+### Regel 1: sleutels nooit in code
+
+Een omgevingsvariabele is een instelling die buiten de code staat en bij het starten wordt ingelezen. Sleutels, wachtwoorden en adressen van externe diensten horen daar. In de code staat alleen de naam; de waarde staat bij je hostingdienst, aan de serverkant.
+
+Zo ziet een bestand met omgevingsvariabelen eruit tijdens het ontwikkelen. De waarden zijn verzonnen; echte waarden deel je nooit, ook niet in een les:
+
+```
+SUPABASE_URL=https://voorbeeld.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=publieke-sleutel-mag-in-browser
+SUPABASE_SERVICE_ROLE_KEY=geheim-alleen-server
+AI_API_KEY=geheim-alleen-server
+```
+
+Twee dingen om op te letten. Het voorvoegsel `NEXT_PUBLIC_` maakt een variabele in Next.js zichtbaar in de browser; alleen de publieke databasesleutel hoort dat voorvoegsel te hebben. En dit bestand hoort niet in je versiebeheer of in een gedeelde map. Bij de hostingdienst voer je de waarden apart in.
+
+Waarom AI-tools hier de fout in gaan: de snelste manier om 'het te laten werken' is de sleutel direct in het scherm zetten. De tool optimaliseert voor werkend, niet voor veilig, tenzij jij het vraagt.
+
+### Regel 2: rechten aan de serverkant
+
+Alles wat in de browser gebeurt, kan de gebruiker lezen en veranderen. Een controle die alleen daar staat, is een suggestie. Rechten horen in de backend en in de database, waar de gebruiker niet bij kan. Row Level Security uit de vorige les is de concrete vorm voor gegevens; voor acties (betalen, versturen, verwijderen) geldt hetzelfde: de server controleert vóór hij iets doet, los van wat de frontend beweert.
+
+Waarom AI-tools hier de fout in gaan: een knop verbergen is één regel code; een regel in de database is een ontwerpbeslissing. De tool kiest het eerste als jij het tweede niet vraagt.
+
+### Regel 3: vertrouw geen invoer
+
+Alles wat van buiten komt, is verdacht tot het is gecontroleerd. Formuliervelden, URL-parameters, bestanden, berichten van een webhook, antwoorden van een externe API. De controle gebeurt aan de serverkant: is dit een getal waar een getal hoort, een datum die bestaat, een keuze uit de vaste lijst, een bestand van het verwachte type en formaat? Bij een webhook komt daar de handtekeningcontrole bij: is dit bericht echt van de afzender die het beweert te zijn?
+
+Ook antwoorden van een AI-model zijn invoer. Een model dat een bedrag, een status of een e-mailadres teruggeeft, kan zich vergissen. Een app die dat ongecontroleerd opslaat of verstuurt, heeft een gat.
+
+Waarom AI-tools hier de fout in gaan: validatie in het formulier is zichtbaar en voelt af. Validatie op de server is onzichtbaar en wordt vergeten.
+
+### Regel 4: least privilege
+
+Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gebruiker ziet alleen zijn eigen rijen. Een server-functie die e-mails verstuurt, kan niets verwijderen. Een API-sleutel voor het lezen van prijzen kan geen bestellingen plaatsen. Een MCP-server werkt met een leesaccount. Een collega die alleen rapportages bekijkt, is geen beheerder.
+
+Het principe is simpel en de uitwerking is werk: per onderdeel vragen wat het minimaal nodig heeft, en dát geven. De winst zit in het moment dat iets misgaat. Een gelekte leessleutel is vervelend. Een gelekte sleutel met alle rechten is een incident.
+
+<MistakeCard mistake="Eén sleutel met alle rechten voor de hele app, 'dan hoeven we niet steeds nieuwe aan te maken'." fix="Per externe dienst en per taak een eigen sleutel met alleen de rechten die die taak nodig heeft. Geef ze een herkenbare naam. Dan kun je er één intrekken zonder dat de rest stilvalt." />
+
+## Zo werkt het: de review vóór echte gegevens
+
+Je doet dit één keer grondig vóór de eerste echte ingebruikname, en daarna na elke grotere wijziging.
+
+1. **Vraag de tool naar alle sleutels.** 'Welke sleutels, wachtwoorden of tokens gebruikt deze app, hoe heten ze, en welke daarvan zijn zichtbaar in de browser?' Elke sleutel die zichtbaar is en niet de publieke databasesleutel, is een fout.
+2. **Vraag per tabel en per actie wie wat mag.** Laat RLS-regels en servercontroles tonen. Lees ze als zinnen.
+3. **Vul onzin in.** Letters in getalvelden, een datum in het jaar 1800, tienduizend tekens in een naamveld, twee keer snel op opslaan klikken. Kijk wat er gebeurt: een nette foutmelding is goed; een vastgelopen pagina of een opgeslagen onzinrij is een gat.
+4. **Loop de rechten af.** Per gebruiker, per sleutel, per gekoppelde dienst: wat heeft het, wat heeft het nodig, wat kan eraf.
+5. **Lees de documentatie na.** Staan alle koppelingen, sleutelnamen en regels erin? Kan een collega hem volgen?
+
+<Callout kind="warning" title="Als je dit niet kunt beoordelen">
+Het is geen schande om bij stap 2 of 3 vast te lopen. Het is wel een signaal. Een review van een uur of twee door iemand die Supabase en webbeveiliging kent, kost minder dan één dag opruimen na een lek, en veel minder dan het vertrouwen van een klant. Plan die review vóór echte gegevens, niet erna.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+De projectentool van Studio Noord kreeg een AI-stap: een conceptomschrijving per project op basis van de uren en notities. De eerste versie stuurde de notities rechtstreeks vanuit de browser naar de AI-dienst, met de sleutel erbij. Sam zag het bij stap 1 van de review.
+
+De tweede versie laat de server de aanroep doen, met de sleutel in een omgevingsvariabele. De server controleert eerst of de ingelogde gebruiker het project mag zien (regel 2), stuurt alleen de velden mee die nodig zijn, en controleert het antwoord op lengte en op onverwachte inhoud vóór het wordt getoond (regel 3). De sleutel voor de AI-dienst heeft een maandlimiet ingesteld bij de leverancier (regel 4). Als de dienst niet antwoordt, staat er 'omschrijving tijdelijk niet beschikbaar' en blijft het veld leeg.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Beveiligingsreview van mijn app" goal="Je bouwtool of een assistent laten rapporteren op de vier regels, in gewone taal, met concrete bevindingen die je kunt controleren." variables={["app"]}>
+Doe een beveiligingsreview van deze app op vier regels en rapporteer in gewone taal, voor iemand zonder programmeerervaring. Beschrijving van de app: \{app\}.
+
+1. Omgevingsvariabelen: noem elke sleutel, elk wachtwoord en elk token dat de app gebruikt, bij naam (nooit de waarde). Zeg per stuk of het zichtbaar is in de browser.
+2. Autorisatie: noem per tabel of Row Level Security is ingeschakeld en welke regels gelden. Noem per actie die geld, verzending of verwijdering raakt waar de controle aan de serverkant staat.
+3. Validatie: noem per invoerpunt (formulieren, URL-parameters, webhooks, API-antwoorden, AI-antwoorden) welke controle aan de serverkant gebeurt.
+4. Least privilege: noem per sleutel, gebruiker en gekoppelde dienst welke rechten het heeft en welke daarvan niet nodig zijn.
+
+Sluit af met een lijst van wat je zou aanpassen, gesorteerd op ernst, en met per punt één zin die uitlegt wat er mis kan gaan als ik het niet doe.
+</PromptBlock>
+
+<Checklist id="bouwen-met-ai-omgevingsvariabelen-autorisatie-validatie-least-privilege-1" title="Beveiligingschecklist vóór echte gegevens" items={[
+  "Alle sleutels staan in omgevingsvariabelen aan de serverkant; alleen de publieke databasesleutel is zichtbaar in de browser",
+  "Het bestand met omgevingsvariabelen staat niet in versiebeheer of een gedeelde map",
+  "Rechten voor gegevens zijn afgedwongen met RLS per tabel; rechten voor acties worden op de server gecontroleerd",
+  "Elke invoer wordt op de server gecontroleerd op type, bereik en vaste opties; webhooks op handtekening; AI-antwoorden op inhoud",
+  "Elke sleutel, gebruiker en gekoppelde dienst heeft alleen de rechten die nodig zijn, met een herkenbare naam",
+  "Ik heb onzin ingevuld en dubbel geklikt, en de app gaf nette foutmeldingen",
+  "De documentatie noemt alle koppelingen, sleutelnamen en regels",
+  "Bij twijfel is een review door iemand met kennis van zaken ingepland vóór echte gegevens",
+]} />
+
+## Controleer jezelf
+
+1. Welke omgevingsvariabele uit het voorbeeldbestand mag in de browser, en waarom alleen die?
+2. Waarom is validatie in het formulier niet genoeg?
+3. Wat verandert least privilege aan de gevolgen van een gelekte sleutel?
+
+*Antwoorden: 1 — alleen de publieke databasesleutel met het voorvoegsel NEXT_PUBLIC_: hij werkt alleen binnen de RLS-regels, dus hij geeft op zichzelf geen toegang. 2 — het formulier draait in de browser en kan worden omzeild; de server moet elke invoer opnieuw controleren. 3 — een sleutel met minimale rechten kan bij een lek alleen doen wat die ene taak mocht; een sleutel met alle rechten kan alles.*
+
+## Samengevat
+
+- Vier regels: sleutels in omgevingsvariabelen, rechten aan de serverkant, geen invoer vertrouwen, minimale rechten voor alles.
+- AI-tools optimaliseren voor 'het werkt'. Veilig wordt het alleen als jij het vraagt en controleert.
+- Review vóór echte gegevens: sleutels opvragen, regels lezen, onzin invullen, rechten aflopen, documentatie nalezen.
+- Kun je het niet beoordelen, dan is een review van een paar uur de goedkoopste optie die er is.
+
+## Volgende les
+
+Je hebt alle onderdelen: werkwijze, lagen, API's, MCP, database, RLS en de vier regels. In het **Eindproject: Mijn eerste AI-enabled business app** kies je een van drie startprojecten, schrijft de specificatie, bouwt een prototype en vinkt de beveiligingschecklist af. Alles wat je in deze cursus hebt bewaard, komt daar terug.

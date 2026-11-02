@@ -1,0 +1,86 @@
+## Wat je leert
+
+- Wat autoriteit in zoeken concreet betekent: links, vermeldingen en aantoonbare expertise.
+- Waarom die signalen ook meewegen bij antwoordmachines, en waar dat een hypothese blijft.
+- Wat Core Web Vitals meten, en hoeveel aandacht snelheid verdient.
+
+## Waarom dit belangrijk is
+
+Twee pagina's beantwoorden dezelfde vraag even goed. Welke wordt gekozen? Daar komt autoriteit in beeld: de redenen die een systeem heeft om de ene bron meer te vertrouwen dan de andere. Dat was al zo bij Google en het is logischerwijs ook zo bij systemen die uit meerdere bronnen één antwoord bouwen. Ze moeten kiezen, en ze kiezen niet willekeurig.
+
+## De kern
+
+Autoriteit is geen score die je kunt opzoeken. Het is een verzameling signalen van buiten je eigen site, die samen zeggen: anderen vinden deze bron de moeite waard.
+
+<ConceptDiagram title="Drie lagen van autoriteit" steps={[
+  { label: "Links", sub: "Andere sites verwijzen naar je pagina's" },
+  { label: "Vermeldingen", sub: "Je naam komt voor zonder link: pers, directories, reviews" },
+  { label: "Aantoonbare expertise", sub: "Wie schrijft het, en waarom weet die het?", accent: true },
+]} caption="Links zijn het oudste signaal. Vermeldingen en expertise wegen zwaarder naarmate systemen beter worden in het herkennen van entiteiten." />
+
+**Links.** Een verwijzing van een andere site is nog steeds een stem. Niet alle stemmen zijn gelijk: een link van een brancheorganisatie, een gemeente, een vakblad of een leverancier zegt meer dan honderd links uit een gekochte directory. Google heeft hier twintig jaar ervaring in, en gekochte of geautomatiseerde links werken tegen je.
+
+**Vermeldingen.** Je bedrijfsnaam in een krantenartikel, een review, een KvK-vermelding, een ledenlijst van een branchevereniging of een gastbijdrage, ook zonder link. Voor systemen die entiteiten herkennen, bevestigt elke consistente vermelding dat jij bestaat, wat je doet en waar. Dit is de plek waar SEO en GEO in elkaar overlopen; module 8 gaat hier dieper op in.
+
+**Aantoonbare expertise.** Google beschrijft in zijn richtlijnen voor kwaliteitsbeoordelaars het begrip E-E-A-T: ervaring, expertise, autoriteit en betrouwbaarheid. Het is geen rankingfactor die je aan- of uitzet, maar een omschrijving van wat beoordelaars moeten herkennen in goede content. Concreet: een herkenbare auteur met een echte achtergrond, eigen ervaring in de tekst, bronnen bij beweringen, en contactgegevens en bedrijfsinformatie die kloppen.
+
+## Wat dit betekent voor antwoordmachines
+
+Hier is eerlijkheid nodig over wat we weten en wat we vermoeden.
+
+**Bekend:** Google AI Overviews bouwen op de Google-index en de bijbehorende kwaliteitssignalen. Wat voor Google telt, telt hier dus ook.
+
+**Plausibel:** systemen die bronnen ophalen, geven vaker de voorkeur aan bronnen die elders vaak genoemd en gelinkt worden, omdat die signalen al in de onderliggende webindex zitten. Een pagina met autoriteit staat hoger in de resultaten die het systeem ophaalt, en komt dus eerder in de selectie.
+
+**Hypothese:** dat vermeldingen zonder link een eigen gewicht hebben in de bronkeuze van LLM-assistenten, los van ranking. Het past bij hoe deze systemen entiteiten verwerken, maar niemand buiten de makers kan het aantonen. Je werkt eraan omdat het ook voor klassieke vindbaarheid en voor klanten goed is, niet omdat het gegarandeerd effect heeft.
+
+<Callout kind="warning" title="Wat je niet koopt">
+Linkpakketten, "autoriteitsboost" en gastblogs op sites die alleen bestaan om links te verkopen. Dit heeft Google jaren geleden al leren herkennen, en een bedrijf dat in antwoordmachines wil verschijnen als betrouwbare bron, heeft niets aan een netwerk van onbetrouwbare verwijzingen. Autoriteit die werkt, komt uit dingen die je ook zonder zoekmachines zou willen: vakpublicaties, samenwerkingen, pers, tevreden klanten die het opschrijven.
+</Callout>
+
+## Prestaties: wat Core Web Vitals meten
+
+Google meet bij echte bezoekers (via de Chrome User Experience Report-data) drie dingen per pagina, en kijkt naar de ervaring van het trage kwart van je bezoekers:
+
+- **LCP, Largest Contentful Paint**: hoe lang het duurt voordat het grootste zichtbare element is geladen. Richtwaarde: binnen 2,5 seconden.
+- **INP, Interaction to Next Paint**: hoe snel de pagina reageert als iemand klikt of typt. Richtwaarde: binnen 200 milliseconden. Deze metriek verving in 2024 de oudere First Input Delay.
+- **CLS, Cumulative Layout Shift**: hoeveel de pagina verspringt tijdens het laden. Richtwaarde: lager dan 0,1.
+
+Je vindt ze in Google Search Console onder Core Web Vitals, en per pagina via PageSpeed Insights. Snelheid is een bevestigde rankingfactor bij Google, maar een bescheiden: een trage pagina met het beste antwoord wint nog steeds van een snelle pagina zonder antwoord. Voor crawlers geldt daarnaast iets praktischer: een trage server wordt minder vaak en minder diep gecrawld.
+
+<MetricExplainer name="Core Web Vitals" measures="Laadtijd van het grootste element, reactiesnelheid en visuele stabiliteit, bij echte bezoekers, voor het trage kwart" misses="Of de pagina iets zinnigs zegt; een lege snelle pagina scoort perfect" readAs="Een drempel die je moet halen, geen wedstrijd die je moet winnen. Groen is genoeg; daarna gaat de tijd naar inhoud" />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord had vier inkomende links: twee van leveranciers, één van een lokale ondernemersvereniging en één van een oud-stagiair. Daarnaast bleek de studio in drie artikelen van een vakblad voor kantoorinrichting te zijn genoemd, telkens zonder link, en één keer onder een oude bedrijfsnaam.
+
+Sam deed drie dingen. Hij vroeg het vakblad de oude naam te corrigeren (één mail). Hij schreef een gastbijdrage voor de nieuwsbrief van de ondernemersvereniging over hergebruik van kantoormeubilair, met zijn naam en functie erbij. En hij zette op elke pagina van de site een korte auteursvermelding bij artikelen, met een link naar een pagina over wie Studio Noord is en wat de mensen hebben gedaan.
+
+Geen van de drie is spectaculair. Samen maken ze de studio voor elk systeem beter herkenbaar als een echte, consistente, deskundige bron. Of dat de bronkeuze beïnvloedt, meet hij in module 7. Dat het de studio geloofwaardiger maakt voor klanten die de naam opzoeken, staat vast.
+</ExampleBusiness>
+
+<TryIt title="Inventariseer wat er al is" minutes={15}>
+Zoek je bedrijfsnaam tussen aanhalingstekens in Google, en daarna je naam gecombineerd met je plaatsnaam. Noteer elke site die je noemt: met link of zonder, correct of verouderd. Daarnaast: open Search Console, rapport Links, en kijk welke sites naar je verwijzen.
+
+Je hebt nu een lijst van wat er al is. Markeer de vermeldingen die onjuist of verouderd zijn. Die corrigeren is het eerste autoriteitswerk, en het kost een mail.
+</TryIt>
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen een link en een vermelding, en waarom tellen beide?
+2. Waarom is E-E-A-T geen instelling die je kunt aanzetten?
+3. Je Core Web Vitals zijn groen. Wat doe je met de tijd die je aan snelheid had willen besteden?
+
+*Antwoorden: 1 — een link verwijst technisch naar je pagina; een vermelding noemt je naam zonder link. Links zijn het klassieke autoriteitssignaal; vermeldingen bevestigen je als entiteit en worden belangrijker naarmate systemen entiteiten beter herkennen. 2 — het is een beschrijving uit Googles richtlijnen van wat goede content kenmerkt (ervaring, expertise, autoriteit, betrouwbaarheid), die je alleen kunt laten blijken via auteur, bronnen, ervaring en kloppende bedrijfsinformatie. 3 — aan inhoud: groen is een drempel, geen wedstrijd. Een snelle pagina zonder antwoord wint niets.*
+
+## Samengevat
+
+- Autoriteit komt van buiten: links, vermeldingen en aantoonbare expertise.
+- Voor AI Overviews tellen Googles signalen direct; voor andere systemen is het plausibel, deels hypothese.
+- Gekochte autoriteit werkt tegen je. Echte autoriteit komt uit dingen die je ook zonder zoekmachines zou willen.
+- Core Web Vitals zijn een drempel: haal groen, en besteed de rest van je tijd aan inhoud.
+
+## Volgende les
+
+Dit was de SEO-basis: bereikbaar, leesbaar, geloofwaardig, snel. Module 3 gaat over wat GEO daaraan toevoegt. In **Entiteitshelderheid en antwoordbaarheid** beginnen we met de twee principes die het meest bepalen of een systeem je begrijpt: weet het wie je bent, en beantwoorden je pagina's een duidelijke vraag?

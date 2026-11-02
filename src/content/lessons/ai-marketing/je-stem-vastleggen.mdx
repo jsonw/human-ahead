@@ -1,0 +1,94 @@
+Alles wat je tot nu toe hebt gebouwd, is inhoud: wie, welk probleem, welke belofte, welk bewijs. Het ontbrekende stuk is hoe het klinkt. Zonder dat stuk schrijft een model je boodschap in de stem van het gemiddelde, en herkent niemand je. In deze oefening bouw je een stemprofiel uit je eigen beste teksten. Een uur werk, daarna gebruik je het in elke prompt van de rest van de cursus.
+
+## Wat je maakt
+
+Een stemprofiel van één pagina plus bijlage: vijf eigen teksten, do's en don'ts, zinslengte en ritme, aanspreekvorm, hoe je begint en eindigt, en structuurregels. Je test het door een model er een stuk mee te laten schrijven en te beoordelen of het klinkt als jij.
+
+<ConceptDiagram title="Wat in een stemprofiel staat" steps={[
+  { label: "Vijf eigen teksten", sub: "Waarvan je denkt: zo klink ik", accent: true },
+  { label: "Do's en don'ts", sub: "Concrete woorden en constructies" },
+  { label: "Ritme", sub: "Zinslengte, afwisseling, alinealengte" },
+  { label: "Aanspreekvorm", sub: "Je/u, ik/wij, hoe direct" },
+  { label: "Begin, einde, structuur", sub: "Hoe je opent, afsluit, opbouwt" },
+]} caption="De voorbeeldteksten doen het meeste werk. De regels maken expliciet wat een model uit de voorbeelden mist." />
+
+<BuildStep n={1} title="Kies vijf teksten waarvan je denkt: zo klink ik" minutes={10}>
+Zoek in je eigen archief: mails aan klanten, een offertebegeleiding, een nieuwsbrief, een post, een pagina op je website die je zelf schreef. Kies vijf. Criterium is niet welke het beste scoorden; criterium is welke jij herleest en denkt "ja, dat ben ik". Hoe diverser de vorm, hoe beter.
+
+Heb je niets dat zo klinkt, omdat alles door een bureau of door een model is geschreven? Schrijf dan nu één mail van tien zinnen aan een klant die je goed kent, over je dienst, zonder hulp. Dat is je eerste voorbeeldtekst.
+</BuildStep>
+
+<BuildStep n={2} title="Laat een model het patroon beschrijven" minutes={8}>
+Plak de vijf teksten in een nieuw gesprek met de prompt hieronder. Je krijgt een beschrijving van je stem terug: zinslengte, aanspreekvorm, typische woorden, hoe je begint en eindigt, wat je nooit doet.
+
+Lees het kritisch. Het model beschrijft wat het ziet; soms ziet het iets dat toevallig in deze vijf zat en niet typisch is. Streep weg wat niet klopt, vul aan wat ontbreekt.
+</BuildStep>
+
+<PromptBlock title="Stemanalyse" goal="Laat een assistent de kenmerken van je eigen schrijfstijl beschrijven, zodat je ze expliciet kunt vastleggen." variables={["teksten"]}>
+Hieronder staan vijf teksten die ik zelf heb geschreven. Analyseer mijn schrijfstijl en beschrijf concreet, met voorbeelden uit de teksten:
+
+1. Gemiddelde zinslengte en of ik afwissel tussen kort en lang.
+2. Aanspreekvorm: je of u, ik of wij, hoe direct ik instructies geef.
+3. Vijf tot tien woorden of uitdrukkingen die typisch voor mij zijn.
+4. Hoe ik begin: met een situatie, een stelling, een vraag, de conclusie.
+5. Hoe ik eindig: met een actie, een vraag, een conclusie, of gewoon stoppen.
+6. Structuur: in welke volgorde bouw ik een tekst op.
+7. Wat ik opvallend níet doe (geen opsommingen, geen bijvoeglijke naamwoorden, geen uitroeptekens, enzovoort).
+
+Schrijf geen nieuwe tekst in mijn stijl. Beschrijf alleen.
+
+Teksten:
+\{teksten\}
+</PromptBlock>
+
+<BuildStep n={3} title="Schrijf de don'ts" minutes={8}>
+Dit is het deel dat het model niet voor je kan doen, want het gaat over wat je níet wilt. Maak een lijst van minstens tien dingen. Begin met de bekende AI-patronen: aanloopzinnen als "in een wereld waarin", drieslagen overal, retorische vragen als overgang, woorden als naadloos en cruciaal en ontgrendelen, emoji, uitroeptekens, een samenvattende slotalinea die niets toevoegt.
+
+Voeg je eigen allergieën toe. Lees drie teksten die je eerder met AI maakte en noteer wat je toen hebt weggehaald. Alles wat je twee keer hebt weggehaald, wordt een don't.
+</BuildStep>
+
+<WatchPoint at="het schrijven van do's">
+"Professioneel maar toegankelijk" is geen do; dat zegt iedereen en een model kan er niets mee. Schrijf regels die je kunt controleren: "Begin met de conclusie, niet met een aanloop." "Noem altijd een bedrag of een aantal als dat kan." "Maximaal één bijvoeglijk naamwoord per zin." Als je niet kunt aanwijzen of een zin de regel volgt, is het geen regel.
+</WatchPoint>
+
+<BuildStep n={4} title="Zet het profiel in elkaar" minutes={5}>
+Eén pagina, in deze volgorde: wie spreekt en voor wie; aanspreekvorm; ritme; woorden die van jou zijn; woorden die je nooit gebruikt; hoe je begint; hoe je eindigt; structuurregels. Daaronder als bijlage de vijf teksten, volledig.
+
+Zet het bovenaan een datum en een versienummer. Dit document groeit.
+</BuildStep>
+
+<BuildStep n={5} title="Test het" minutes={9}>
+Nieuw gesprek. Plak het profiel en je boodschaphiërarchie. Vraag om een korte tekst, bijvoorbeeld de openingsalinea van een landingspagina of een mail aan een klant die twijfelt. Lees het als redacteur: klopt de stem? Markeer elke zin die niet van jou is.
+
+Elke markering is informatie. Herschrijf de zin niet alleen; vraag je af welke regel in het profiel ontbrak waardoor het model dit kon doen. Voeg die regel toe. Draai de test opnieuw. Twee of drie rondes zijn normaal.
+</BuildStep>
+
+<ExampleBusiness id="van-dijk">
+Van Dijks profiel is kort en daardoor sterk. "Wij zijn monteurs, geen marketeers. Korte zinnen. Zeg wat iets kost en wat het oplevert. Geen 'duurzame toekomst', wel 'lagere energierekening'. Begin met het probleem van de klant, eindig met wat we doen. Nooit beloven wat we niet kunnen meten." Plus vijf mails van de eigenaar. De eerste test leverde een tekst op met "uw comfort staat bij ons voorop". Weggehaald, en er kwam een regel bij: geen zinnen over wat bij ons vooropstaat; zeg wat we doen.
+</ExampleBusiness>
+
+<Checklist id="ai-marketing-je-stem-vastleggen-1" title="Klaar als" items={[
+  "Vijf eigen teksten gekozen waarvan jij vindt dat ze zo klinken als jij, in minstens twee vormen",
+  "Minstens tien don'ts, waarvan minstens drie uit je eigen eerdere correcties",
+  "Elke do is controleerbaar: je kunt per zin aanwijzen of hij de regel volgt",
+  "Aanspreekvorm, ritme, begin en einde expliciet beschreven",
+  "Profiel getest met een echte tekst; elke afwijking heeft een nieuwe regel opgeleverd",
+  "Datum en versienummer bovenaan",
+]} />
+
+## Wat je bewaart
+
+Het stemprofiel gaat vanaf nu in elke prompt waarin je iets laat schrijven: in module 4 bij de campagne, in het eindproject, en in cursus 5 als fundament van je contentsysteem. Zet het in een project of custom assistent als je tool dat ondersteunt, zodat je het niet elke keer hoeft te plakken.
+
+Verbeter het profiel, niet de losse teksten. Als je voor de derde keer dezelfde correctie maakt, hoort die correctie in het profiel. Na een maand corrigeer je bijna niets meer.
+
+## Samengevat
+
+- Een stemprofiel is een document: vijf eigen teksten plus controleerbare regels over woorden, ritme, aanspreekvorm, begin en einde.
+- De voorbeeldteksten doen het meeste werk; de don'ts doen de rest.
+- Test met een echte tekst en vertaal elke correctie naar een regel.
+- Verbeter het profiel, niet de tekst.
+
+## Volgende les
+
+Je hebt nu alles wat een campagne nodig heeft voordat je iets maakt: strategie, pijnpunten, boodschap met bewijs, stem. In module 4, **Het grote idee en het kanaalplan**, kies je het ene idee waar de hele campagne op rust en bepaal je per kanaal wat het moet doen.

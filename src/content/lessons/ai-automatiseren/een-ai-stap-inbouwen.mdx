@@ -1,0 +1,84 @@
+Je formulier-naar-chat-workflow uit module 2 behandelt elk bericht hetzelfde. Vandaag leer je hem het verschil zien tussen een offerteaanvraag, een vraag en spam, en test je of dat klopt op twintig echte berichten. Niet op drie zelfgemaakte voorbeelden; op twintig echte.
+
+## Wat je maakt
+
+Dezelfde workflow, met een AI-stap die elk bericht indeelt in een vaste lijst categorieën, een controlestap die het antwoord nakijkt, en een routering per categorie. Plus een testlog van twintig berichten waarin je ziet hoe vaak het model goed zat, fout zat, en 'onzeker' koos.
+
+Je hebt nodig: de workflow uit module 2, toegang tot een AI-model via je platform (een AI-node met een sleutel in de credential-opslag), en twintig echte berichten uit je formulier of inbox van de afgelopen maanden.
+
+<BuildStep n={1} title="Verzamel twintig echte berichten en label ze zelf" minutes={8}>
+Pak de laatste twintig berichten die via je formulier of algemene inbox binnenkwamen. Zet ze in een spreadsheet: één rij per bericht, kolom A de tekst, kolom B jouw eigen label. Dit is je antwoordsleutel.
+
+Bepaal nu pas je categorieën, op basis van wat je ziet. Drie tot vijf is genoeg, plus altijd 'onzeker'. Voor de meeste bedrijven: OFFERTE, VRAAG, LEVERANCIER, OVERIG, ONZEKER. Schrijf per categorie één zin wat erin valt. Als je zelf twijfelt bij een bericht, is dat je eerste bevinding: dat bericht gaat het model ook niet goed doen.
+</BuildStep>
+
+<BuildStep n={2} title="Voeg de AI-node toe met een vaste antwoordvorm" minutes={7}>
+Open de workflow en voeg na de trigger een AI-node toe. Verwijs voor de sleutel naar de credential-opslag van je platform, niet naar een geplakte tekst. Als de node een instelling voor creativiteit of temperatuur heeft, zet die zo laag mogelijk.
+
+Plak als instructie de template hieronder, vul je bedrijf en je categorieën in, en verwijs bij 'bericht' naar het berichtveld uit de trigger. De kern van de instructie is de laatste alinea: precies één woord, in hoofdletters, zonder uitleg. Alles wat je daarna bouwt, leunt op die vorm.
+
+<PromptBlock title="Classificatie met vaste antwoordvorm" goal="De instructie voor de AI-node. Vul de variabelen in; de antwoordregels blijven ongewijzigd." variables={["bedrijf en context", "categorieën met omschrijving", "bericht"]}>
+Je classificeert berichten die via het contactformulier binnenkomen bij \{bedrijf en context\}.
+
+Categorieën:
+\{categorieën met omschrijving\}
+ONZEKER: het bericht past in geen categorie, in meerdere categorieën, of je twijfelt.
+
+Antwoord met precies één categorienaam uit de lijst, in hoofdletters, zonder uitleg, zonder leestekens en zonder andere tekst. Bij twijfel: ONZEKER.
+
+Bericht:
+\{bericht\}
+</PromptBlock>
+</BuildStep>
+
+<BuildStep n={3} title="Controleer het antwoord vóór je het gebruikt" minutes={5}>
+Voeg na de AI-node een logica-node toe die het antwoord nakijkt. Verwijder eerst witruimte aan begin en eind (modellen voegen soms een regeleinde toe). Controleer dan: staat het antwoord letterlijk in je lijst van categorieën?
+
+Ja: ga door met dat label. Nee: zet het label op ONZEKER en ga door. Zo kan de rest van je workflow erop vertrouwen dat het label altijd één van je eigen woorden is, wat het model ook teruggaf. Dit ene blokje voorkomt de meest voorkomende storing in AI-workflows: een antwoord als 'Dit lijkt een OFFERTE-aanvraag' dat nergens op past en de workflow laat vastlopen.
+</BuildStep>
+
+<WatchPoint at="de eerste testrun">
+Kijk niet alleen of het label klopt. Kijk naar de ruwe tekst die het model teruggaf vóór je controle. Als daar regelmatig meer in staat dan één woord, is je instructie niet strak genoeg; scherp hem aan vóór je verder bouwt. Een controlestap is een vangnet, geen excuus voor een slordige instructie.
+</WatchPoint>
+
+<BuildStep n={4} title="Routeer per categorie" minutes={5}>
+Voeg een vertakking toe op het label. OFFERTE en VRAAG gaan naar je chatkanaal, met het label vooraan in het bericht zodat de ontvanger het verschil in één blik ziet. LEVERANCIER gaat nergens heen, of naar een apart kanaal dat je één keer per week bekijkt. ONZEKER gaat naar het chatkanaal met de tekst 'niet ingedeeld, lees zelf'.
+
+Let op wat hier níet gebeurt: geen antwoord naar de inzender, geen rij in een CRM, niets wat een klant raakt. Dat komt in module 7, met een mens ervoor. Vandaag doet het model alleen iets wat jij ziet.
+</BuildStep>
+
+<BuildStep n={5} title="Draai de twintig berichten en tel" minutes={10}>
+Stuur de twintig berichten één voor één door het formulier (of gebruik de testfunctie van je platform om een bericht als input te geven). Noteer per bericht in kolom C het label dat de workflow gaf.
+
+Tel drie getallen: hoe vaak kolom C gelijk is aan kolom B (goed), hoe vaak anders (fout), en hoe vaak ONZEKER. Bekijk elke fout: was het bericht zelf dubbelzinnig, of is je categorieomschrijving onduidelijk? Pas de omschrijvingen aan, niet het model. Draai nog een keer.
+
+Een goede eerste score voor vijf categorieën: zestien of meer goed, en de fouten zitten in berichten waar jij zelf ook twijfelde. Als ONZEKER meer dan een kwart is, zijn je categorieën te fijn of overlappen ze.
+</BuildStep>
+
+<Callout kind="warning" title="Wat je hier leert over een AI-stap">
+Het model is in deze opzet nooit de laatste stap. Er staat een controle achter die het antwoord in een vaste vorm dwingt, en een mens aan het eind die het bericht alsnog leest. Pas als je logboek weken laat zien dat een categorie altijd goed gaat, kun je overwegen voor díe categorie een vervolgactie toe te voegen. Eerst meten.
+</Callout>
+
+<Checklist id="ai-automatiseren-een-ai-stap-inbouwen-1" title="Klaar als" items={[
+  "Twintig echte berichten staan in een spreadsheet met mijn eigen label als antwoordsleutel",
+  "De AI-node gebruikt een sleutel uit de credential-opslag en een lage temperatuur",
+  "De instructie dwingt precies één woord uit een vaste lijst af, met ONZEKER als uitweg",
+  "Een controle-node zet alles wat niet in de lijst staat om naar ONZEKER",
+  "Elke categorie heeft een route; niets gaat naar een klant of een systeem buiten mijn zicht",
+  "De score staat genoteerd: goed, fout, onzeker, met de datum en de versie van de instructie",
+]} />
+
+## Wat je bewaart
+
+De spreadsheet met twintig berichten en je score is je testset. Elke keer dat je de instructie of het model verandert, draai je dezelfde twintig opnieuw en vergelijk je. Zonder testset weet je nooit of een aanpassing iets heeft verbeterd of alleen iets anders heeft gemaakt. Bewaar ook de instructietekst als versie 1 met datum; in het eindproject komt hij in je documentatie.
+
+## Samengevat
+
+- Een AI-stap in een workflow is een afgebakende vraag met een antwoord in een vaste vorm, gevolgd door een controle.
+- Test op twintig echte berichten, met je eigen label als antwoordsleutel. Drie voorbeelden zeggen niets.
+- Fouten los je op in de categorieomschrijving, niet door een ander model te proberen.
+- Het model doet vandaag alleen iets dat jij ziet. Acties richting klanten komen pas na weken meten, met een mens ervoor.
+
+## Volgende les
+
+Je hebt nu een workflow met een AI-stap die elke keer hetzelfde doet. In module 5, **Deterministisch versus agentisch**, zetten we daar het alternatief naast: een agent die zelf bepaalt welke stappen hij neemt. Wat dat betekent voor voorspelbaarheid, kosten en testen, en waarom de meeste bedrijfsprocessen beter af zijn met wat je net hebt gebouwd.

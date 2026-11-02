@@ -1,0 +1,88 @@
+Eén goed beeld is geen probleem. Tien beelden die bij elkaar horen wel. Zonder vaste regels krijgt elk beeld een ander licht, een andere kleur en een andere sfeer, en ziet je feed eruit als een moodboard van tien verschillende bedrijven. Deze oefening levert een beeldstijlgids van vijf regels en drie beelden die bewijzen dat de regels werken.
+
+## Wat je maakt
+
+Een beeldstijlgids van vijf regels (kleur, licht, compositie, onderwerp, nooit), een vaste briefingkop die je bij elke beeldopdracht plakt, en drie gegenereerde beelden voor drie verschillende doelen die naast elkaar duidelijk van hetzelfde merk zijn. Dertig minuten.
+
+<BuildStep n={1} title="Verzamel wat je al hebt" minutes={5}>
+Zoek tien beelden die nu al bij je merk horen en die je goed vindt: van je website, een brochure, je beste posts, foto's van projecten. Zet ze in één raster naast elkaar. Zoek ook vijf beelden die je hebt gebruikt maar eigenlijk niet bij je vindt passen.
+
+Kijk naar de tien goede als geheel. Wat hebben ze gemeen? Daglicht of kunstlicht, veel of weinig kleur, mensen of geen mensen, dichtbij of overzicht, druk of rustig. En kijk naar de vijf foute: wat maakt dat ze niet passen? Meestal is dat de snelste weg naar je "nooit"-regel.
+</BuildStep>
+
+<BuildStep n={2} title="Schrijf vijf regels" minutes={8}>
+Eén regel per onderdeel, elk één zin, elk iets uitsluitend.
+
+- **Kleur**: welk palet, hoe verzadigd, welke kleur nooit. "Gedempte aardetinten en grijs, lage verzadiging, nooit fel blauw of oranje."
+- **Licht**: welke lichtbron, welke tijd. "Daglicht, bij voorkeur bewolkt of vroege ochtend. Geen gouden avondgloed, geen flits."
+- **Compositie**: afstand, hoek, hoeveel rust. "Ooghoogte of licht van boven. Eén onderwerp, veel negatieve ruimte, altijd ruimte voor tekst aan één kant."
+- **Onderwerp**: wat er wel op staat en in welke staat. "Ruimtes en materialen in gebruik: een jas over een stoel, een kop koffie. Nooit showroom-leeg."
+- **Nooit**: de harde grens. "Geen gegenereerde mensen met herkenbare gezichten, geen tekst in beeld, geen glanzende 3D-look, geen stockgevoel."
+
+Test elke regel tegen je tien goede beelden. Als drie van de tien de regel breken, is de regel niet van jou; pas hem aan of kies andere referentiebeelden.
+</BuildStep>
+
+<WatchPoint at="het schrijven van de regels">
+"Warm en professioneel" is geen beeldregel, net zo min als het een stemregel was. Elke regel moet iets uitsluiten dat je anders wél zou krijgen. Een goede test: kun je van een willekeurig beeld in tien seconden zeggen of het de regel haalt? Zo niet, dan is de regel te vaag.
+</WatchPoint>
+
+<BuildStep n={3} title="Maak de vaste briefingkop" minutes={5}>
+De vijf regels worden de vaste tekst die je bovenaan elke beeldbriefing plakt, bij het onderdeel "Vaste regels uit onze beeldstijlgids" uit de vorige les. Daaronder komt per beeld alleen nog wat wisselt: onderwerp en compositie voor dit specifieke beeld.
+
+<PromptBlock title="Vaste briefingkop beeldstijl" goal="Plak dit bovenaan elke beeldopdracht. Alleen onderwerp en compositie wisselen per beeld." variables={["kleur", "licht", "compositie", "onderwerpRegel", "nooit", "ditBeeld"]}>
+Vaste beeldstijl, geldt voor elk beeld:
+Kleur: \{kleur\}
+Licht: \{licht\}
+Compositie: \{compositie\}
+Onderwerp: \{onderwerpRegel\}
+Nooit: \{nooit\}
+
+Dit specifieke beeld:
+\{ditBeeld\}
+
+Fotografisch tenzij anders vermeld. Geen tekst in beeld, geen herkenbare personen, logo's of merken, geen verwijzing naar bestaande fotografen of merken.
+</PromptBlock>
+</BuildStep>
+
+<BuildStep n={4} title="Genereer drie beelden voor drie doelen" minutes={10}>
+Kies drie verschillende toepassingen: een kopbeeld bij een artikel, een achtergrond voor een quote-post, en een beeld voor de nieuwsbrief. Drie doelen, één stijl.
+
+Per beeld: twee tot drie varianten, dan één onderdeel aanpassen, maximaal drie rondes. Houd het eerste beeld dat je goedkeurt open terwijl je aan het tweede werkt. Je vergelijkt niet met je regels maar met je vorige beeld; dat is strenger.
+</BuildStep>
+
+<BuildStep n={5} title="De lijntest" minutes={2}>
+Zet de drie gegenereerde beelden in het raster tussen je tien echte beelden. Laat iemand die je merk niet kent aanwijzen welke drie gegenereerd zijn. Lukt dat meteen, dan breken ze een regel die je nog niet hebt opgeschreven. Zoek die regel, voeg hem toe. Vijf regels mogen er zes worden; zeven is te veel om te onthouden.
+</BuildStep>
+
+<ExampleBusiness id="van-dijk">
+Van Dijk had tot nu toe beeld gebruikt dat uit de catalogus van de fabrikant kwam: glanzende warmtepompen tegen een witte muur. De stijlgids werd: kleur gedempt en koel, licht bewolkt daglicht of een werklamp, compositie dichtbij op handen en materiaal, onderwerp een installatie halverwege het werk (open leidingen, gereedschap, een monteur van achteren), nooit een glanzend product op een witte achtergrond en nooit een gegenereerd gezicht. Drie gegenereerde beelden voor artikelkoppen passen nu naast de eigen telefoonfoto's van de monteurs, en dat is precies de bedoeling: de echte foto's blijven het bewijs.
+</ExampleBusiness>
+
+<Callout kind="tip" title="Echte foto's volgen dezelfde regels">
+Je stijlgids geldt niet alleen voor gegenereerd beeld. Geef hem aan wie bij jullie foto's maakt met de telefoon: dezelfde vijf regels, dezelfde lijntest. Dan hoort alles bij elkaar, en zie je het verschil tussen echt en gegenereerd alleen nog aan wat erop staat.
+</Callout>
+
+<Checklist id="ai-content-merkconsistentie-in-beeld-1" title="Klaar als" items={[
+  "Tien eigen referentiebeelden staan in één raster, plus vijf die niet passen",
+  "Vijf regels: kleur, licht, compositie, onderwerp, nooit; elk één zin die iets uitsluit",
+  "Elke regel klopt met minstens acht van de tien referentiebeelden",
+  "De vaste briefingkop staat in je project of sjablonenmap",
+  "Drie beelden voor drie doelen zijn in maximaal drie rondes per beeld gemaakt",
+  "Een buitenstaander kon de gegenereerde beelden niet direct aanwijzen in het raster",
+  "De briefing per goedgekeurd beeld is bewaard bij het beeld",
+]} />
+
+## Wat je bewaart
+
+De beeldstijlgids komt naast je stemprofiel in dezelfde map of hetzelfde project: dat zijn samen de twee documenten die bepalen hoe jullie eruitzien en klinken. In module 7 wordt de stijlgids een van de sjablonen in je 30-Day Content Engine. Bewaar ook het raster; het is de referentie voor iedereen die straks beeld maakt, met of zonder AI.
+
+## Samengevat
+
+- Consistentie komt uit vijf regels die iets uitsluiten: kleur, licht, compositie, onderwerp, nooit.
+- Leid de regels af uit beelden die je al goed vindt, en test ze ertegen.
+- De regels worden een vaste briefingkop; per beeld wisselt alleen onderwerp en compositie.
+- De lijntest: een buitenstaander mag de gegenereerde beelden niet zomaar kunnen aanwijzen.
+
+## Volgende les
+
+Tekst en beeld hebben nu een systeem. In module 5, **Scripts, storyboards en stem**, kijken we naar video en audio: van kernstuk naar script naar beeldvolgorde, waar AI helpt, en waar jij zelf voor de camera moet.

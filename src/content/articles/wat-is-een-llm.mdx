@@ -1,0 +1,115 @@
+## Wat is een LLM?
+
+**Een LLM — Large Language Model — is een taalmodel dat op enorme hoeveelheden tekst is getraind om het meest waarschijnlijke volgende stuk tekst te voorspellen.** ChatGPT, Claude, Gemini en Copilot zijn producten; het LLM eronder is de motor.
+
+Dat ene woord, *voorspellen*, verklaart alles wat je met deze tools wel en niet moet doen. Wie het begrijpt, hoeft nooit meer te twijfelen waar een assistent betrouwbaar is.
+
+<KeyTakeaways items={[
+  "Een LLM bewaart geen feiten. Het produceert plausibele taal.",
+  "Daarom: uitstekend in herschrijven, samenvatten en structureren; onbetrouwbaar in cijfers, bronnen en wetsartikelen zonder materiaal.",
+  "Context is alles. Wat je meegeeft, bepaalt wat je terugkrijgt.",
+  "Tokens en contextvensters zijn de twee technische termen die je echt moet kennen.",
+]} />
+
+## Waarom "voorspellen" het hele verhaal is
+
+Tijdens de training heeft het model miljarden zinnen gezien en geleerd welke woorden na elkaar komen. Niet als regels, maar als waarschijnlijkheden. Als je het een begin van een zin geeft, kiest het het waarschijnlijkste vervolg. Dan het volgende. En zo door.
+
+"De hoofdstad van Frankrijk is" wordt gevolgd door "Parijs" — niet omdat het model Parijs kent, maar omdat die combinatie in de trainingsdata ontelbare keren voorkomt. Waar en waarschijnlijk vallen hier samen.
+
+"Het telefoonnummer van Van Dijk Installatie is" wordt gevolgd door *een* Nederlands telefoonnummer. In de juiste vorm, met het juiste aantal cijfers. En vrijwel zeker het verkeerde — want het echte nummer stond nooit in de trainingsdata.
+
+<Definition term="Hallucinatie">
+Een antwoord dat vloeiend en zelfverzekerd klinkt maar niet klopt. Geen storing maar een eigenschap: het model doet precies wat het hoort te doen — plausibele tekst maken — op een plek waar plausibel en waar uiteenlopen.
+</Definition>
+
+## Vier gevolgen voor je werk
+
+<ConceptDiagram title="Wat volgt uit 'voorspellen'" steps={[
+  { label: "Even zeker bij fout als bij goed", sub: "Toon zegt niets over juistheid" },
+  { label: "Geen geheugen", sub: "Tenzij jij context meegeeft" },
+  { label: "Meer context, beter antwoord", sub: "Je eigen tekst stuurt de voorspelling", accent: true },
+  { label: "Patroon of feit?", sub: "De vraag die alles bepaalt" },
+]} />
+
+Die laatste is de praktische toets. Vraag je het model om een patroon te herkennen of te produceren — herschrijf dit, vat dat samen, zet dit in een tabel — dan kun je het morgen inzetten. Vraag je naar een feit — een cijfer, een bron, een naam, een wetsartikel — dan heb je materiaal nodig waarin dat feit staat, of een ander gereedschap.
+
+## Tokens en contextvenster
+
+Twee technische termen die je in elke tooldocumentatie tegenkomt.
+
+<Definition term="Token">
+Het stukje tekst waarin een model denkt en rekent. Grofweg driekwart woord in het Engels; Nederlands kost iets meer tokens per woord. Je betaalt per token en limieten worden in tokens uitgedrukt.
+</Definition>
+
+<Definition term="Contextvenster">
+Hoeveel tokens het model tegelijk kan "zien": jouw vraag, het materiaal dat je meegeeft en het gesprek tot nu toe. Wat buiten het venster valt, bestaat voor het model niet. Grotere vensters laten je hele rapporten meegeven; ze maken het model niet slimmer, alleen beter geïnformeerd.
+</Definition>
+
+## Een voorbeeld
+
+<ExampleBusiness id="mira">
+Mira vroeg een assistent naar de regels voor btw-vrijstelling bij coaching. Het antwoord was helder, gestructureerd en deels verkeerd. Nu doet ze het andersom: ze haalt de pagina van de Belastingdienst op, plakt die in het gesprek en vraagt: "Leg uit wat dit voor mijn situatie betekent, en citeer de zin waarop je dat baseert." Patroontaak, met bron. Juiste antwoorden.
+</ExampleBusiness>
+
+<MistakeCard mistake="'Het model zei het zo stellig, dus zal het wel kloppen.'" fix="Stelligheid is een eigenschap van de tekstvorm, niet van de inhoud. Controleer op de vijf plekken waar modellen verzinnen: bronnen, precieze cijfers, wetsartikelen, citaten, lokale details." />
+
+## Wat een LLM goed kan, en waarom
+
+Als je het mechanisme kent, kun je zelf voorspellen waar het model sterk is. Overal waar taal een patroon volgt dat het model vaak heeft gezien.
+
+- **Herschrijven in een andere toon of lengte.** Een offerte formeler, een mail korter, een vacature zonder jargon. Het patroon "formele offerte" heeft het model miljoenen keren gezien.
+- **Samenvatten en structureren.** Van transcript naar besluitenlijst, van twintig reviews naar vijf thema's, van losse aantekeningen naar een plan. Het model herkent wat bij elkaar hoort.
+- **Vertalen en uitleggen.** Van juridisch Nederlands naar gewoon Nederlands, van technisch naar begrijpelijk. Patroon in, patroon uit.
+- **Varianten en invalshoeken bedenken.** Tien titels, drie openingen, vijf tegenwerpingen van een klant. Niet om te gebruiken zoals het komt, maar om uit te kiezen.
+- **Bekritiseren.** "Wat is onduidelijk aan deze tekst?" levert bijna altijd een betere tekst op dan "schrijf het beter". Het model is een goede eerste lezer.
+
+## Wat het niet kan, en waarom
+
+- **Rekenen.** Het voorspelt cijfers zoals het woorden voorspelt. 17 × 23 lukt vaak omdat die combinatie veel voorkomt; een btw-berekening op jouw offerte is een voorspelling, geen uitkomst. Software rekent; het model licht toe.
+- **Weten wat er gisteren gebeurde.** De trainingsdata stopt op een moment. Assistenten met zoekfunctie halen actuele pagina's op, maar dat is een samenvatting van bronnen, geen kennis.
+- **Onthouden tussen gesprekken.** Tenzij de tool het expliciet bewaart (projecten, geheugenfuncties), begint elk gesprek leeg. Daarom leg je context op één plek vast.
+- **Weten wanneer het iets niet weet.** "Dat weet ik niet" is zelden het waarschijnlijkste vervolg. Je moet er zelf om vragen — en dan nog is het antwoord een voorspelling.
+
+<ConceptDiagram title="De toets vóór elke vraag" steps={[
+  { label: "Patroon?", sub: "Vorm, toon, structuur, variatie", accent: true },
+  { label: "Feit?", sub: "Cijfer, naam, datum, regel" },
+  { label: "Patroon → doe het", sub: "Lees als concept" },
+  { label: "Feit → bron erbij", sub: "Of ander gereedschap" },
+]} />
+
+## Redeneermodellen en contextvensters: wat er verandert
+
+Twee ontwikkelingen die het mechanisme niet veranderen maar de grenzen wel verschuiven.
+
+**Redeneermodellen** "denken" eerst in zichtbare tussenstappen vóór ze antwoorden. Bij complexe vragen — een planning met afhankelijkheden, een analyse met meerdere criteria — levert dat merkbaar betere resultaten. Ze zijn langzamer en duurder, en ze verzinnen nog steeds als het antwoord ontbreekt; alleen gestructureerder.
+
+**Grote contextvensters** laten je hele documenten, een complete mailgeschiedenis of een handboek meegeven. Dat maakt het model niet slimmer, wel beter geïnformeerd — en het verandert feitvragen in patroontaken, omdat het feit nu in de context staat. Dat is de praktische reden waarom "geef materiaal mee" het belangrijkste advies in dit hele artikel is.
+
+## Drie vragen om morgen te stellen
+
+Zo pas je dit toe zonder iets nieuws te leren.
+
+**"Hier is mijn materiaal; wat valt je op?"** Plak een document, een mailwisseling of je laatste drie offertes en vraag om patronen. Het model is sterk in zien wat bij elkaar hoort; jij beslist wat ermee gebeurt.
+
+**"Herschrijf dit in de toon van het voorbeeld."** Geef één eigen tekst als voorbeeld en één tekst die beter moet. Je merkt direct hoeveel het model uit een voorbeeld haalt — en hoe weinig uit een instructie als "professioneel maar toegankelijk".
+
+**"Wat staat hier niet in dat ik zou moeten weten?"** Op een conceptmail, een offerte, een plan. Het model als eerste lezer die de gaten aanwijst. Dit is de goedkoopste kwaliteitscontrole die er bestaat — en een patroontaak, dus betrouwbaar.
+
+## Wat je nu kunt doen
+
+1. Neem je laatste drie vragen aan een assistent. Was het een patroontaak of een feitvraag?
+2. Bij feitvragen: zoek de bron, plak die erbij, vraag opnieuw.
+3. Bij elk antwoord dat naar buiten gaat: loop de vijf plekken na.
+4. Begin één taak met "Hier is hoe ik het zelf zou schrijven:" en kijk hoeveel beter het resultaat wordt.
+
+## Veelgestelde vragen
+
+**Begrijpt een LLM wat het zegt?**
+Niet zoals een mens. Het heeft geen bedoeling en geen wereldbeeld. Maar de patronen zijn zo rijk dat het resultaat voor de meeste taaltaken niet te onderscheiden is van begrip — en dat is wat telt voor je werk.
+
+**Waarom geeft hetzelfde model soms verschillende antwoorden?**
+Omdat het kiest uit waarschijnlijke vervolgen, niet uit één vast antwoord. Dat maakt het creatief en maakt het onbetrouwbaar als rekenmachine.
+
+**Zijn redeneermodellen anders?**
+Ze doen hetzelfde maar "denken" eerst zichtbaar in tussenstappen, wat bij complexe vragen betere resultaten geeft. Het mechanisme — voorspellen — blijft gelijk.

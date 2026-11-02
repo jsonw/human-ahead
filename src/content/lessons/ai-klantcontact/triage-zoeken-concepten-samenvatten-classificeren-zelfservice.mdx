@@ -1,0 +1,96 @@
+## Wat je leert
+
+- De zes plekken waar AI klantcontact sneller én beter maakt.
+- Per plek: het voorbeeld uit een klein bedrijf en de controle die erbij hoort.
+- Waarom je begint bij concepten voor medewerkers, niet bij een chatbot.
+
+## Waarom dit belangrijk is
+
+Klantcontact is waar AI het snelst tijd wint — en het snelst vertrouwen verliest. Een verkeerd antwoord aan een klant kost meer dan tien goede antwoorden opleveren. Daarom begin je niet bij "een chatbot die alles beantwoordt", maar bij de plekken waar AI de medewerker helpt en de medewerker de klant. Deze les zet ze op een rij.
+
+## De kern
+
+Zes toepassingen, van veilig naar gevoelig.
+
+<ConceptDiagram title="Van veilig naar gevoelig" steps={[
+  { label: "Triage" }, { label: "Zoeken" }, { label: "Concepten", sub: "Begin hier", accent: true }, { label: "Samenvatten" }, { label: "Classificeren" }, { label: "Zelfservice", sub: "Pas als 1–5 werken" },
+]} />
+
+**1. Triage.** Binnenkomende vragen indelen op onderwerp en urgentie, en naar de juiste collega sturen. AI classificeert; een mens beantwoordt. Fout? Dan komt een vraag bij de verkeerde collega — vervelend, niet schadelijk.
+
+**2. Zoeken.** De medewerker typt de klantvraag en krijgt de relevante passages uit jullie handleidingen, voorwaarden en eerdere antwoorden. AI vindt; de medewerker formuleert. Veilig, mits de kennisbank klopt.
+
+**3. Concepten.** AI schrijft een conceptantwoord in jullie toon, op basis van de klantvraag en de gevonden kennis. De medewerker leest, past aan, verstuurt. Dit is waar de meeste tijdwinst zit, met de mens als verzender.
+
+**4. Samenvatten.** Een lange klantgeschiedenis of een boze mail van zes alinea's in vijf regels, zodat de medewerker snel weet wat er speelt. Controle: bij emotie of klachten de originele mail alsnog lezen.
+
+**5. Classificeren.** Achteraf: welke onderwerpen komen het meest voor, welke klachten herhalen zich, wat zegt dat over je product? Geen klantcontact, wel klantinzicht.
+
+**6. Zelfservice.** Een assistent die klanten zelf antwoord geeft, op basis van jullie kennisbank. Het meest zichtbaar, het meest risicovol: hier is geen mens meer tussen. Alleen als 1 tot 5 goed werken, en alleen met escalatie naar een mens ingebouwd.
+
+<Callout kind="tip" title="De veiligste start">
+Begin bij 3: conceptantwoorden die een medewerker controleert en verstuurt. De klant merkt alleen dat het antwoord sneller komt. De medewerker houdt de controle. En je leert in de praktijk wat je kennisbank mist — voordat een chatbot dat aan klanten laat merken.
+</Callout>
+
+## Zo werkt het
+
+Zo bepaal je waar je begint:
+
+1. Verzamel honderd echte klantvragen van de afgelopen maand.
+2. Laat ze classificeren op onderwerp. Welke 20% van de onderwerpen veroorzaakt 80% van de vragen?
+3. Voor die onderwerpen: staat het antwoord in jullie kennisbank, en klopt het nog? Zo nee, dan is dát je eerste werk.
+4. Pas daarna: conceptantwoorden voor die onderwerpen, met een medewerker die verstuurt.
+5. Zelfservice overweeg je pas als de concepten drie maanden lang bijna zonder correctie zijn verstuurd.
+
+## Voorbeeld
+
+Een webshop in fietsonderdelen krijgt dagelijks veertig mails. De eigenaar wil een chatbot "zodat we 's avonds niet meer hoeven te antwoorden".
+
+Ze beginnen met classificeren: 60% van de vragen gaat over levertijd en retourneren. Het retourbeleid blijkt op drie plekken op de site anders te staan. Eerst dat opgelost. Dan conceptantwoorden voor levertijd en retour, verstuurd door de medewerker. Na zes weken: antwoordtijd van een dag naar een uur, correcties op concepten bijna nul.
+
+Pas toen zetten ze zelfservice aan — alleen voor die twee onderwerpen, met een knop "ik wil een mens spreken" bovenaan. De chatbot kwam er. Maar hij kwam er goed.
+
+<WorkflowMap title="Conceptantwoord met mens als verzender" nodes={[
+  { kind: "trigger", label: "Klantmail komt binnen" },
+  { kind: "ai", label: "Classificeer onderwerp + urgentie" },
+  { kind: "input", label: "Zoek passages in kennisbank" },
+  { kind: "ai", label: "Conceptantwoord met bron" },
+  { kind: "human", label: "Medewerker leest, past aan, verstuurt" },
+  { kind: "exception", label: "Klacht of emotie → direct naar mens" },
+]} />
+
+<TryIt title="Honderd vragen, twee onderwerpen" minutes={30}>
+Verzamel honderd klantvragen (mails, chats, telefoonnotities) en laat ze classificeren op onderwerp. Welke twee onderwerpen domineren? Controleer voor die twee of het antwoord in jullie kennisbank staat en nog klopt.
+
+Dat zijn je eerste twee conceptantwoorden. Niet meer. Begin klein, meet, breid uit.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Klantvragen classificeren" goal="Honderd vragen indelen op onderwerp en urgentie, zodat je weet waar je begint." variables={["vragen"]}>
+Hieronder staan klantvragen, één per regel. Deel ze in op onderwerp (maak zelf 5 tot 8 onderwerpen) en op urgentie (laag / normaal / hoog, waarbij hoog = klacht, emotie, geld of juridisch). Geef een tabel met per onderwerp: aantal, percentage, en één typerend voorbeeld.
+
+Sluit af met: welke twee onderwerpen samen het grootste deel dekken, en welke vragen je nooit automatisch zou willen beantwoorden — en waarom.
+
+Vragen:
+\{vragen\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Waarom begin je bij conceptantwoorden en niet bij een chatbot?
+2. Wat is het verschil tussen triage en zelfservice qua risico?
+3. Wat doe je als de kennisbank voor je belangrijkste onderwerp niet klopt?
+
+*Antwoorden: 1 — de mens blijft verzender, de klant merkt alleen snelheid, en je ontdekt wat je kennisbank mist zonder dat klanten dat merken. 2 — bij triage komt een fout bij de verkeerde collega; bij zelfservice komt een fout bij de klant. 3 — eerst de kennis repareren; een bot op slechte kennis geeft slechte antwoorden met zelfvertrouwen.*
+
+## Samengevat
+
+- Zes toepassingen: triage, zoeken, concepten, samenvatten, classificeren, zelfservice — van veilig naar gevoelig.
+- Begin bij concepten die een medewerker controleert en verstuurt.
+- Classificeer eerst honderd echte vragen; begin bij de twee grootste onderwerpen.
+- Zelfservice pas als concepten maandenlang bijna zonder correctie gaan — en altijd met een mens bereikbaar.
+
+## Volgende les
+
+Je weet nu waar je begint. In **Analyseer je eigen klantvragen** doe je de classificatie op je eigen inbox — en ontdek je waarschijnlijk dat je kennisbank het eerste werk is. Daarover gaat module 2.

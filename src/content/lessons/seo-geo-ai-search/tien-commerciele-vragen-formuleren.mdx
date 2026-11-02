@@ -1,0 +1,83 @@
+Alles wat je over zichtbaarheid gaat meten, hangt af van de vragen die je stelt. Verkeerde vragen geven een nulmeting die niets zegt en een trend die je verkeerd bijstuurt. Deze oefening levert tien vragen op die klanten echt stellen vóór ze kiezen, en legt ze vast op de plek waar je ze elke maand opnieuw gebruikt.
+
+## Wat je maakt
+
+Je monitorset: tien commerciële vragen, vijf met plaatsnaam en vijf zonder, elk met onderwerp, intentie en locatie, en per vraag de concurrenten die je verwacht. Vastgelegd in AI Visibility op dit platform (het blok Gemonitorde vragen) en in het sjabloon 'Monitorset: tien commerciële vragen' bij de cursusbronnen. De set verandert daarna een jaar niet.
+
+<BuildStep n={1} title="Verzamel ruwe vragen" minutes={8}>
+Je hebt er al drie: de reflectievraag uit module 1. Voeg toe uit vier bronnen: de laatste tien offerte- of kennismakingsgesprekken (wat vroeg de klant als eerste?), je inbox (de vragen die steeds terugkomen), de formulierantwoorden van wie 'AI-assistent' aankruiste (module 6), en een brainstorm met een assistent via de prompt hieronder.
+
+Streef naar twintig tot dertig ruwe vragen. Schrijf ze op zoals een klant ze zou uitspreken, als volledige zin met vraagteken. Niet 'warmtepomp Amersfoort' maar 'welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?'
+</BuildStep>
+
+<PromptBlock title="Brainstorm klantvragen" goal="Een lange lijst ruwe vragen die je daarna zelf filtert. De assistent kent je klanten niet; jij wel." variables={["bedrijf","diensten","klant","regio"]}>
+Ik run \{bedrijf\}. We bieden \{diensten\} aan \{klant\}, in en rond \{regio\}.
+
+Geef me 25 vragen die zo'n klant aan een AI-assistent zou kunnen stellen in de fase vlak vóór hij een aanbieder kiest. Volledige zinnen, in gewone spreektaal, zoals iemand het echt zou typen. Geen vragen met onze bedrijfsnaam erin. Mix vragen met en zonder plaatsnaam. Mix vragen over kosten, keuze, geschiktheid, aanpak en vergelijking. Geen definitievragen zoals 'wat is een warmtepomp'; alleen vragen van iemand die op het punt staat te kiezen.
+
+Zet achter elke vraag tussen haakjes het onderwerp in één of twee woorden.
+</PromptBlock>
+
+<BuildStep n={2} title="Filter op de drie regels" minutes={7}>
+Loop de lijst door en streep weg wat niet voldoet aan de drie regels uit het benchmarkframework van Human Ahead:
+
+**Commercieel.** De vraag wordt gesteld door iemand die gaat kiezen. 'Wat is een warmtepomp?' valt af; 'welke installateur kies ik voor een warmtepomp in een oudere woning?' blijft.
+
+**Vast.** Je kunt deze vraag over een jaar nog precies zo stellen. Vragen over een actie, een seizoen of een actuele regeling vallen af.
+
+**Niet gestuurd.** Geen bedrijfsnaam, ook niet van een concurrent. 'Is Studio Noord goed?' meet herkenning, niet vindbaarheid.
+
+Houd er twaalf tot vijftien over. Kies daaruit de tien die het dichtst bij een opdracht liggen. Een vraag over kosten weegt zwaarder dan een vraag over een detail.
+</BuildStep>
+
+<WatchPoint at="het kiezen van de laatste tien">
+De verleiding is groot om vragen te kiezen waarvan je denkt dat je ze nu al wint, zodat de nulmeting er goed uitziet. Doe dat niet. De set is een meetinstrument, geen rapportcijfer. Een vraag die je nu verliest en over een jaar wint, is precies het bewijs dat je zoekt.
+</WatchPoint>
+
+<BuildStep n={3} title="Verdeel en label" minutes={5}>
+Verdeel de tien: vijf met plaatsnaam of regio, vijf zonder. Geef elke vraag drie labels:
+
+- **Onderwerp:** het thema in één of twee woorden (warmtepomp, kantoorinrichting, loopbaancoaching).
+- **Intentie:** kiezen, vergelijken, kosten, geschiktheid of aanpak. Allemaal commercieel; dit label helpt je straks zien op welk type vraag je wint.
+- **Locatie:** de plaatsnaam, of 'landelijk' bij de generieke vijf.
+
+Controleer of minimaal zes verschillende onderwerpen voorkomen. Tien vragen over hetzelfde onderwerp meten één pagina, geen bedrijf.
+</BuildStep>
+
+<BuildStep n={4} title="Noteer verwachte concurrenten" minutes={3}>
+Schrijf per vraag op wie je verwacht dat genoemd wordt: de twee of drie bedrijven die je in offertes tegenkomt. Dit is een voorspelling, geen meting. In de nulmeting zie je of hij klopt, en de verrassingen zijn de interessantste bevindingen van module 10.
+</BuildStep>
+
+<BuildStep n={5} title="Leg vast in AI Visibility" minutes={7}>
+Ga naar AI Visibility en voeg elke vraag toe bij Gemonitorde vragen: de vraag letterlijk, het onderwerp, de locatie en de verwachte concurrenten. De intentie staat standaard op commercieel; dat is de enige soort die in de set hoort.
+
+Zet dezelfde tien ook in het sjabloon bij de cursusbronnen, met de datum van vandaag. Dat is je papieren versie, voor als je de set aan een collega of bureau geeft.
+</BuildStep>
+
+<ExampleBusiness id="mira">
+Mira's set, vier van de tien: 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' (kiezen, Utrecht), 'Wat kost een coachingstraject van zes gesprekken voor een startende manager?' (kosten, landelijk), 'Hoe kies ik tussen een loopbaancoach en een managementtraining als ik net leidinggevende ben geworden?' (vergelijken, landelijk), 'Is online loopbaancoaching even goed als in de praktijk?' (geschiktheid, landelijk). Zeven onderwerpen over de hele set. Geen vraag met haar naam. Twee vragen die ze zeker verliest van grote coachingsplatforms, bewust erin gelaten.
+</ExampleBusiness>
+
+<Checklist id="seo-geo-ai-search-tien-commerciele-vragen-formuleren-1" title="Klaar als" items={[
+  "Tien vragen als volledige zinnen, in spreektaal, met vraagteken",
+  "Elke vraag is commercieel, vast en zonder bedrijfsnaam",
+  "Vijf met plaatsnaam of regio, vijf zonder",
+  "Elke vraag heeft onderwerp, intentie en locatie; minimaal zes verschillende onderwerpen",
+  "Per vraag twee of drie verwachte concurrenten genoteerd",
+  "Alle tien staan in AI Visibility en in het sjabloon, met datum",
+]} />
+
+## Wat je bewaart voor later
+
+De set is een jaar lang bevroren. Wil je een vraag veranderen, doe dat dan één keer per jaar en schrijf op welke en waarom, anders is de trend onleesbaar. De verwachte concurrenten komen terug in module 10, waar je ze door het benchmarkraster haalt. En de set is wat je deelt met de Human Ahead-benchmark zodra je dat aanzet: per branche worden alleen bedrijven vergeleken die op vergelijkbare vragen zijn gemeten.
+
+## Samengevat
+
+- Tien vragen: commercieel, vast, zonder bedrijfsnaam. Vijf lokaal, vijf generiek.
+- Verzamel breed (gesprekken, inbox, formulier, brainstorm), filter streng.
+- Kies geen vragen die je nu al wint; de set is een instrument, geen rapportcijfer.
+- Vastleggen in AI Visibility en in het sjabloon, en een jaar niet aanraken.
+
+## Volgende les
+
+De set staat. In **Een nulmeting doen en vastleggen** stel je elke vraag drie keer aan twee assistenten, onder vaste omstandigheden, en noteer je per antwoord of je genoemd wordt, geciteerd wordt, en wie nog meer. Het is het meest arbeidsintensieve uur van de cursus, en het levert het getal op waar alles daarna tegen afgezet wordt.

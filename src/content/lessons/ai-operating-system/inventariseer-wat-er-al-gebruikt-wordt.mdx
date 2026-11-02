@@ -1,0 +1,78 @@
+Je kunt geen beleid schrijven voor tools die je niet kent, geen privacy regelen voor gegevens waarvan je niet weet waar ze staan, en geen ROI berekenen zonder te weten wat er nu al wordt betaald. Daarom begint alles bij een register. Niet een audit, geen controle: een eerlijke lijst van wat er in je bedrijf met AI gebeurt, inclusief de tools waar niemand toestemming voor heeft gevraagd. In een uur staat hij er.
+
+## Wat je maakt
+
+Een **toepassingenregister**: één tabel met per AI-toepassing wie het gebruikt, waarvoor, met welk account en met welke gegevens. Dit register is de grondstof voor je AI-beleid (module 3), je privacyvragen (module 4), je ROI-case (module 6) en je roadmap (module 7). Het sjabloon staat bij de cursusmaterialen als *Toepassingenregister*.
+
+<ConceptDiagram title="Kolommen van het register" steps={[
+  { label: "Tool", sub: "Naam en accounttype" },
+  { label: "Wie", sub: "Persoon of rol" },
+  { label: "Waarvoor", sub: "De taak, concreet" },
+  { label: "Gegevens", sub: "Wel of geen persoonsgegevens", accent: true },
+  { label: "Hoe vaak", sub: "Per week" },
+  { label: "Status", sub: "Goedgekeurd, beoordelen, uitfaseren" },
+]} caption="De kolom Gegevens is de reden dat dit register bestaat. De rest is context." />
+
+<BuildStep n={1} title="Kondig een amnestie aan" minutes={5}>
+Stuur het team een kort bericht, in je eigen woorden: "Ik wil weten welke AI-tools we gebruiken, ook privé-accounts en gratis versies voor werk. Niemand krijgt hier gedoe over. Ik heb het nodig om goede afspraken te maken, niet om te controleren."
+
+Meen het. Als iemand na deze oproep alsnog een reprimande krijgt voor een gratis account, is dit de laatste eerlijke inventarisatie die je ooit doet.
+</BuildStep>
+
+<BuildStep n={2} title="Vraag per persoon drie dingen" minutes={20}>
+Loop langs, bel, of vraag het in een overleg. Drie vragen, meer niet:
+
+1. Welke AI-tools gebruik je voor werk, ook af en toe? (Denk ook aan AI-functies ín bestaande software: je mailprogramma, je CRM, je planningstool.)
+2. Waarvoor precies? Noem de taak, niet de categorie. "Offertes herschrijven", niet "schrijven".
+3. Wat gaat erin? Klantnamen, mails, cijfers, interne documenten, of alleen algemene vragen?
+
+Schrijf de antwoorden op in hun woorden. Als je alleen werkt: beantwoord de drie vragen voor jezelf, per dag van de afgelopen week. Ook solo-ondernemers verrassen zichzelf hier.
+</BuildStep>
+
+<WatchPoint at="stap 2">
+De vraag "wat gaat erin?" is de vraag die mensen laten schrikken. Vrijwel iedereen heeft wel eens een klantmail met naam in een gratis account geplakt. Reageer neutraal: noteren, niet oordelen. Je gaat dit in module 3 oplossen door het goedgekeurde account de makkelijkste route te maken, niet door nu een gezicht te trekken.
+</WatchPoint>
+
+<BuildStep n={3} title="Vul het register" minutes={15}>
+Zet alles in de tabel. Eén regel per combinatie van tool en taak; dezelfde tool kan dus vaker voorkomen. Vul bij accounttype één van drie in: *privé/gratis*, *zakelijk zonder verwerkersovereenkomst*, *zakelijk met verwerkersovereenkomst*. Weet je het niet? Schrijf "onbekend". Dat is ook informatie.
+
+Bij Gegevens kies je voorlopig uit twee opties: *geen persoonsgegevens* of *wel persoonsgegevens of vertrouwelijk*. De fijnere indeling in groen, oranje en rood komt in module 3.
+</BuildStep>
+
+<BuildStep n={4} title="Markeer de regels die aandacht vragen" minutes={10}>
+Markeer elke regel waar *wel persoonsgegevens* samenvalt met *privé/gratis* of *onbekend*. Dit zijn geen schandalen; het zijn de regels die als eerste een goed alternatief nodig hebben.
+
+Markeer ook de regels met status *beoordelen*: tools die niemand officieel heeft gekozen maar die wel wekelijks worden gebruikt. Vaak zit daar een echte behoefte achter die je straks netjes kunt invullen.
+</BuildStep>
+
+<BuildStep n={5} title="Tel wat het kost" minutes={10}>
+Voeg een kolom toe met het maandbedrag per tool, uit de bankafschriften of de creditcardafrekening. Niet geschat. Tel op. Dit getal gebruik je in module 6 als kostenkant van je ROI-case, en het is bijna altijd hoger dan je dacht.
+</BuildStep>
+
+<ExampleBusiness id="van-dijk">
+Van Dijk Installatie verwachtte twee tools: de zakelijke assistent op kantoor en de AI-functies in de planningssoftware. Het register telde zeven regels. Twee monteurs gebruikten een gratis assistent op hun telefoon om storingscodes op te zoeken en om berichten aan klanten te formuleren, met naam en adres erin. De kantoormedewerker had een losse transcriptietool voor telefoonnotities. Niemand had iets verkeerd gedaan; niemand had ooit gevraagd wat er mocht. De twee monteurs-regels kregen de markering, en de eigenaar wist nu precies waar het beleid in module 3 over moest gaan.
+</ExampleBusiness>
+
+<Checklist id="ai-operating-system-inventariseer-wat-er-al-gebruikt-wordt-1" title="Klaar als" items={[
+  "Iedereen die met AI werkt is gevraagd, en wist dat er geen consequenties aan hangen",
+  "Elke regel heeft een tool, een accounttype, een concrete taak en een gegevenskolom die is ingevuld (of eerlijk op onbekend staat)",
+  "AI-functies binnen bestaande software staan er ook in",
+  "Regels met persoonsgegevens in een privé- of onbekend account zijn gemarkeerd",
+  "Het totale maandbedrag staat onderaan",
+  "Eén persoon is eigenaar van het register en weet dat het elk kwartaal wordt bijgewerkt",
+]} />
+
+## Wat je bewaart voor later
+
+Het register zelf, met datum. Je gebruikt het vier keer opnieuw in deze cursus: de gemarkeerde regels bepalen waar je beleid over gaat (module 3), de kolom Gegevens levert de vragen aan je leveranciers (module 4), het maandbedrag is je kostenkant (module 6), en de regels met status *beoordelen* zijn kandidaten voor je roadmap (module 7). Het register is ook het eerste onderdeel van de volwassenheidsmeting in de volgende module.
+
+## Samengevat
+
+- Zonder register kun je geen beleid, privacy of ROI regelen: je weet dan niet waarover.
+- Amnestie is geen aardigheid maar een voorwaarde voor een eerlijke lijst.
+- Eén regel per tool-en-taak, met accounttype en of er persoonsgegevens in gaan.
+- Het maandbedrag optellen is vijf minuten werk en bijna altijd een verrassing.
+
+## Volgende les
+
+Je weet nu wat er gebeurt. In **Verkennen, adopteren, integreren, opschalen** leer je de vier fasen van AI-volwassenheid, met per fase wat typisch is en wat de valkuil is. Je register geeft je daarbij meteen een eerste indruk van waar je bedrijf staat.

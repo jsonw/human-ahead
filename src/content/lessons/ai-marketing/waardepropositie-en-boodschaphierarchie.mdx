@@ -1,0 +1,82 @@
+## Wat je leert
+
+- Wat een boodschaphiërarchie is: één hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing.
+- Hoe je AI twintig varianten laat maken en er met je onderzoek één uit kiest.
+- Waarom bewijs het schaarse onderdeel is, en wat je doet als je het niet hebt.
+
+## Waarom dit belangrijk is
+
+Je hebt vijf pijnpunten in klanttaal. Als je die nu rechtstreeks in een campagne gooit, krijg je vijf losse boodschappen die elkaar beconcurreren. Een klant onthoudt er nul. Een boodschaphiërarchie dwingt je te kiezen: wat is de ene belofte, wat zijn de drie redenen om die te geloven, en wat is per reden het bewijs. Alles wat je daarna maakt, van een landingspagina tot een advertentie van tien woorden, komt uit die ene structuur.
+
+## De kern
+
+<ConceptDiagram title="De boodschaphiërarchie" steps={[
+  { label: "Hoofdbelofte", sub: "Eén zin, één pijnpunt opgelost", accent: true },
+  { label: "Drie onderbouwingen", sub: "Waarom je dat kunt beloven" },
+  { label: "Bewijs per onderbouwing", sub: "Cijfer, case, garantie, demonstratie" },
+  { label: "Alle uitingen", sub: "Pagina, mail, post, advertentie" },
+]} caption="Van boven naar beneden wordt het concreter. Van beneden naar boven moet alles terug te voeren zijn op de ene belofte." />
+
+**De hoofdbelofte** is het antwoord op het grootste pijnpunt uit je onderzoek, in de taal van de klant, als resultaat. Niet wat je doet ("wij ontwerpen kantoren") maar wat de klant daarna heeft ("een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur"). Eén zin. Als er een "en" in staat, zijn het twee beloftes.
+
+**De drie onderbouwingen** zijn de redenen waarom de klant de belofte kan geloven. Elke onderbouwing haakt bij voorkeur aan op een ander pijnpunt uit je lijst. Drie is geen magisch getal; het is het maximum dat iemand onthoudt. Twee mag ook.
+
+**Het bewijs** is het schaarse onderdeel. Een onderbouwing zonder bewijs is een bewering, en beweringen doet je concurrent ook. Bewijs komt in vier vormen, van sterk naar zwak: iets dat de klant kan controleren (een vaste prijs op papier, een garantie), een cijfer uit je eigen administratie (gemiddelde doorlooptijd van je laatste twintig projecten), een concreet voorbeeld met toestemming (een case met naam), en een demonstratie (laat zien hoe het werkt). Een klantquote zonder naam is nauwelijks bewijs.
+
+<Callout kind="warning" title="Als je geen bewijs hebt">
+Dan heb je twee opties, en "verzin iets" is geen van beide. Of je schrapt de onderbouwing, of je gaat het bewijs eerst maken: tel je doorlooptijden, vraag drie klanten om een case met naam, zet je garantie op papier. Dat is geen vertraging van de campagne. Dat is de campagne.
+</Callout>
+
+## Zo werkt het
+
+1. **Kies het pijnpunt voor de hoofdbelofte.** Pak je vijf pijnpunten. Welk is het grootst én kun jij het geloofwaardig oplossen? Dat zijn twee criteria; het grootste pijnpunt waar je niets aan kunt doen, is niet je belofte.
+2. **Laat AI twintig formuleringen maken.** Geef het model het pijnpunt met de letterlijke klantcitaten, je aanbod en je positionering. Vraag twintig hoofdbeloftes van één zin, als resultaat voor de klant geformuleerd, zonder jargon en zonder bijvoeglijke naamwoorden als "uniek" of "professioneel".
+3. **Kies met het onderzoek, niet met je smaak.** Loop de twintig af met twee vragen: gebruikt deze variant de woorden uit de klantcitaten? En kan een concurrent dit zeggen? Meestal blijven er twee of drie over. Kies er één. Mooi vinden is geen criterium.
+4. **Bouw de onderbouwingen en koppel bewijs.** Voor elk van de drie onderbouwingen: welk pijnpunt lost het op, en welk bewijs heb je nu, vandaag? Zet het in een tabel. Lege bewijscel: onderbouwing schrappen of bewijs maken.
+5. **Test op herleidbaarheid.** Vraag het model om uit de hiërarchie een advertentie van tien woorden, een e-mailonderwerp en een openingszin voor een landingspagina te schrijven. Is in elk van de drie de hoofdbelofte herkenbaar? Dan werkt de hiërarchie.
+
+<MistakeCard mistake="De twintig varianten lezen en de mooiste kiezen. Meestal is dat de variant met de beste ritmiek en de meeste bijvoeglijke naamwoorden." fix="Leg de klantcitaten ernaast. Welke variant gebruikt hun woorden? Welke kan geen concurrent zeggen? Kies die, ook als hij lelijker klinkt. Klanten kopen geen ritme." />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Hoofdbelofte na het kiezen uit twintig varianten: "Een kantoor dat past bij hoe je nu werkt, met een prijs die vooraf vaststaat, inclusief alles." Het woord "inclusief" kwam rechtstreeks uit de reviews ("bleek dat de vloer niet in de prijs zat").
+
+Drie onderbouwingen met bewijs: (1) we tellen eerst wat je al hebt en hergebruiken wat kan, bewijs: de inventarisatielijst van een afgerond project, met toestemming; (2) de offerte is de eindprijs, bewijs: dat staat als garantie in de voorwaarden, en de laatste twaalf projecten zijn geen euro afgeweken, gecontroleerd in de administratie; (3) je ziet het ontwerp in 3D vóór je ja zegt, bewijs: demonstratie op de landingspagina.
+
+Een vierde onderbouwing, "we zijn creatief", sneuvelde: geen bewijs dat een klant kan controleren, en elke concurrent zegt het.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Twintig hoofdbeloftes, geen keuze" goal="Laat een assistent varianten maken op basis van echte klanttaal, zodat jij kunt kiezen met je onderzoek in de hand." variables={["pijnpunt", "citaten", "aanbod", "positionering"]}>
+Ik wil één hoofdbelofte voor mijn marketing. Hieronder het pijnpunt van mijn klant, letterlijke citaten van klanten, mijn aanbod en mijn positionering.
+
+Schrijf twintig varianten van de hoofdbelofte. Regels: één zin per variant, geformuleerd als resultaat voor de klant (wat heeft hij daarna), gebruik waar mogelijk de woorden uit de citaten, geen jargon, geen woorden als uniek, professioneel, kwaliteit, persoonlijk, maatwerk. Geen 'en' in de zin.
+
+Kies niets voor me en rangschik niet. Zet achter elke variant tussen haakjes welk citaat erin terugkomt.
+
+Pijnpunt: \{pijnpunt\}
+Citaten: \{citaten\}
+Aanbod: \{aanbod\}
+Positionering: \{positionering\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat zijn de twee criteria voor het pijnpunt waar je je hoofdbelofte op bouwt?
+2. Noem de vier vormen van bewijs, van sterk naar zwak.
+3. Je hebt een onderbouwing waar je geen bewijs voor hebt. Wat zijn je opties?
+
+*Antwoorden: 1 — het grootste pijnpunt dat jij geloofwaardig kunt oplossen; grootte alleen is niet genoeg. 2 — controleerbaar door de klant (prijs op papier, garantie), cijfer uit eigen administratie, concrete case met naam, demonstratie. 3 — schrappen, of het bewijs eerst maken. Verzinnen is geen optie.*
+
+## Samengevat
+
+- Eén hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing: alles wat je maakt komt hieruit.
+- De hoofdbelofte is een resultaat voor de klant, in klanttaal, zonder "en".
+- AI maakt twintig varianten; jij kiest met de klantcitaten ernaast, niet met je smaak.
+- Geen bewijs is geen onderbouwing. Maak het bewijs of schrap de regel.
+
+## Volgende les
+
+Je hebt nu een boodschap met bewijs. Je klant heeft bezwaren die daar dwars doorheen gaan. In **Bezwaren en bewijs** laat je AI je klant spelen, verzamel je alle redenen om niet te kopen, en zoek je per bezwaar het antwoord met bewijs. Daarmee is je hiërarchie compleet.

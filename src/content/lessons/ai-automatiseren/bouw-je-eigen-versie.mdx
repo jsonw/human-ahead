@@ -1,0 +1,96 @@
+## Wat je leert
+
+- Hoe je de leadflow uit de vorige les vertaalt naar je eigen formulier, CRM en categorieën.
+- Waar je afwijkt van het voorbeeld en waar je dat beter niet doet.
+- Hoe je stap voor stap test, zodat je aan het eind weet dat het werkt en niet hoopt dat het werkt.
+
+## Waarom dit belangrijk is
+
+Meekijken is begrijpen. Meebouwen is kunnen. In deze les bouw je dezelfde flow als in de vorige les, maar dan met jouw systemen en jouw aanvragen. De video pauzeert na elke stap; deze tekst is je checklist tijdens het bouwen. Reken op een uur, langer als een koppeling tegenwerkt. Dat is normaal, en de uitzonderingen die je onderweg tegenkomt zijn precies de dingen die je in productie anders pas zou merken.
+
+Voordat je begint, leg je drie dingen naast je: de procestekening uit module 1, de testset van twintig berichten uit module 4, en de workflow die je in module 2 begon en in module 4 en 6 hebt uitgebreid. Je bouwt verder op die workflow; je begint niet opnieuw.
+
+<WorkflowMap title="Jouw versie, dezelfde blokken" nodes={[
+  { kind: "trigger", label: "Jouw formulier (webhook of trigger-node)" },
+  { kind: "logic", label: "Noodstop + ontdubbeling" },
+  { kind: "ai", label: "Kwalificatie in jouw categorieën" },
+  { kind: "action", label: "Jouw CRM of spreadsheet" },
+  { kind: "ai", label: "Concept in jouw toon" },
+  { kind: "human", label: "Jij of een collega verstuurt" },
+  { kind: "exception", label: "Onvolledig, dubbel, systeem weg" },
+]} />
+
+<BuildStep n={1} title="Vertaal de zes blokken naar jouw situatie" minutes={8}>
+Pauzeer de video en vul op papier in: welk formulier (of welke inbox) is je trigger en welke velden komen er binnen? Welke categorieën passen bij jouw aanvragen (drie tot vijf, plus ONZEKER), en welke velden wil je extraheren? Waar moet de lead terechtkomen: een CRM, of voorlopig een spreadsheet? Wie leest en verstuurt het concept, en in welke mailbox? Wie krijgt de opvolgtaak?
+
+Een spreadsheet als CRM is voor je eerste versie prima. Het gaat erom dat de flow werkt; het systeem waar de lead landt, wissel je later zonder de rest te raken. Dat is het voordeel van denken in blokken.
+</BuildStep>
+
+<BuildStep n={2} title="Trigger, noodstop, ontdubbeling en eerste log" minutes={10}>
+Als je in module 2 een ingebouwde formulier-trigger hebt gebruikt, vervang je die nu door de trigger van je echte formulier: een webhook-trigger waarvan je het adres in je formuliertool zet, of de kant-en-klare trigger-node van die tool. Stuur één testinzending en noteer de veldnamen; ze verschillen per tool en dit is waar de meeste fouten later vandaan komen.
+
+Zet de noodstop-controle en de ontdubbeling uit module 6 direct achter de trigger, in die volgorde. Kies het unieke kenmerk: het inzending-id van je formuliertool, of anders e-mail plus tijdstip op het uur plus de eerste vijftig tekens. Schrijf weg vóór je verder gaat. Log: ontvangen, kenmerk, tijdstip.
+
+Test: twee inzendingen binnen een paar seconden. De tweede moet stoppen met 'dubbel'. Zet de noodstop op UIT, stuur er een, zet hem terug.
+</BuildStep>
+
+<WatchPoint at="de veldnamen uit je formuliertool">
+Een veld dat in je formulier 'E-mailadres' heet, komt in de webhook soms binnen als 'email', 'fields.email' of een nummer. Kopieer de veldverwijzingen uit de echte testinzending in de editor, typ ze niet over uit het formulier.
+</WatchPoint>
+
+<BuildStep n={3} title="Kwalificatie met jouw categorieën" minutes={12}>
+Neem de kwalificatie-instructie uit de vorige les en vervang drie dingen: de bedrijfscontext in de eerste regel, de categorieën met hun omschrijving, en de velden die je wilt extraheren. Laat de antwoordregels staan: vaste volgorde, veld dubbele punt waarde, leeg als onbekend, verzin niets. Knip het bericht af op 3.000 tekens vóór de node.
+
+Bouw de controle-node die de regels uitleest en CATEGORIE toetst aan je lijst. Log het label en de velden.
+
+Test met je twintig berichten uit module 4. Noteer de score. Zestien of meer goed, en fouten alleen bij berichten waar jij ook twijfelde: door. Minder: pas de omschrijvingen aan, draai opnieuw. Dit is de stap waar je de meeste tijd kwijt bent, en terecht.
+</BuildStep>
+
+<BuildStep n={4} title="Routering, CRM en de controle op onvolledige leads" minutes={12}>
+Bouw de vertakking op CATEGORIE. Bepaal per categorie: stop, melding, of door. Alleen de categorieën die een echte aanvraag zijn, gaan door naar het CRM en het concept.
+
+Vóór de CRM-stap: controleer of het e-mailadres geldig is (bevat een apenstaart en een punt erna). Zo niet: melding 'onvolledige lead' met wat er wél is, en stop. Dan de CRM-stap: zoek op e-mail, bestaat het dan notitie toevoegen, anders aanmaken met bron en geëxtraheerde velden. Timeout 20 seconden, drie retries. Faalt het: rij in het tabblad 'wachtrij' en melding naar het storingskanaal.
+
+Test: een inzending met een nep-e-mailadres (moet stoppen met melding), een inzending van een bestaand contact (moet een notitie geven, geen dubbel contact), en een inzending terwijl je de CRM-sleutel tijdelijk ongeldig hebt gemaakt (moet in de wachtrij komen).
+</BuildStep>
+
+<BuildStep n={5} title="Concept, melding en taak" minutes={10}>
+Neem de concept-instructie uit de vorige les. Vervang het stemprofiel door het jouwe (heb je er geen, schrijf dan drie regels: hoe formeel, welke aanspreekvorm, wat je nooit zegt) en vervang Sam door jezelf of de collega die verstuurt. De verboden blijven: geen prijzen, geen termijnen, geen beloftes. Het concept gaat naar de concepten-map van degene die verstuurt. Nooit naar de lead.
+
+Daarna de interne melding (label, naam, bedrijf, velden, links) en de opvolgtaak in je takensysteem, toegewezen op basis van het label, met een deadline. Laatste logregel.
+
+Test met drie echte aanvragen uit je testset: lees de drie concepten. Zou je ze met één aanpassing versturen? Zo niet, is het meestal het stemprofiel, niet de instructie.
+</BuildStep>
+
+<WatchPoint at="het concept dat te goed is">
+Als een concept zo compleet is dat je het blind zou versturen, is dat een reden voor extra aandacht, geen reden om de goedkeuring te schrappen. Een model dat iets beweert over wat jouw bedrijf kan of wanneer, doet dat met evenveel overtuiging als wanneer het klopt. Lees elke zin met een belofte erin.
+</WatchPoint>
+
+<BuildStep n={6} title="Samenvatting, stilte-alarm en live" minutes={8}>
+Kopieer de samenvatting-workflow uit module 6 en richt hem op de log van deze flow. Controleer het stilte-alarm. Zet de workflow aan en wissel in je formuliertool van testadres naar productieadres. Stuur één echte testinzending via de live website. Volg hem door de log: ontvangen, label, CRM, concept, melding, taak.
+
+Laat hem daarna een week draaien met de goedkeuring erin en kijk elke ochtend naar de vijf regels. Pas daarna is het eindproject aan de beurt.
+</BuildStep>
+
+<Checklist id="ai-automatiseren-bouw-je-eigen-versie-1" title="Checklist die meeloopt" items={[
+  "Zes blokken op papier vertaald naar mijn formulier, categorieën, CRM, verzender en opvolger",
+  "Trigger van mijn echte formulier werkt; veldnamen gekopieerd uit een echte testinzending",
+  "Noodstop en ontdubbeling direct na de trigger, getest met dubbele inzending en met UIT",
+  "Kwalificatie scoort zestien of meer op mijn twintig testberichten; fouten zitten in twijfelgevallen",
+  "Ongeldig e-mailadres stopt met een melding; bestaand contact krijgt een notitie, geen dubbel",
+  "CRM-stap heeft timeout, retries en een wachtrij; getest met een ongeldige sleutel",
+  "Concept gaat naar de concepten-map van de verzender, nooit naar de lead; verboden op prijzen en beloftes staan erin",
+  "Interne melding en opvolgtaak komen aan met label, velden en links",
+  "Dagelijkse samenvatting en stilte-alarm draaien; productieadres staat in het formulier",
+]} />
+
+## Samengevat
+
+- Dezelfde blokken, jouw systemen. Een spreadsheet als CRM is voor de eerste versie prima; blokken wissel je later.
+- Veldnamen kopieer je uit een echte inzending. Dit is de meest voorkomende bouwfout.
+- Test elke stap door de uitzondering te veroorzaken: dubbel, UIT, ongeldig adres, bestaand contact, ongeldige sleutel.
+- Een week draaien met goedkeuring en dagelijks vijf regels lezen, vóór je het eindproject afrondt.
+
+## Volgende les
+
+Je flow draait. In het **Eindproject: My First AI Automation** maak je er iets van dat een collega kan overnemen: het architectuurcanvas, de afgevinkte betrouwbaarheidschecklist, documentatie op één pagina, en een noodstop die iemand anders durft te gebruiken. Dat is het verschil tussen iets dat werkt en iets dat in productie is.

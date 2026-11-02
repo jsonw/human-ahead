@@ -1,0 +1,101 @@
+In deze sessie herschrijven we samen één dienstenpagina, van begin tot eind. Niet een voorbeeldpagina uit een cursusboek, maar de pagina van Studio Noord over kantoorinrichting: een gemiddelde MKB-dienstenpagina die zichzelf beschrijft, en die aan het eind een vraag beantwoordt, bewijs levert en zinnen bevat die een systeem kan overnemen. Je doet elke stap mee met je eigen pagina. Houd je entiteitskaart uit module 3 en het eigen cijfer uit de les over bewijs bij de hand.
+
+## Wat je maakt
+
+Een herschreven dienstenpagina met: een hoofdkop die de vraag van de klant stelt, een direct antwoordblok, tussenkoppen die deelvragen volgen, minstens één stuk eigen bewijs, een vergelijking of FAQ waar die past, drie citeerbare zinnen, een auteur en een duidelijke volgende stap. Plus een controlelijst die je bij elke volgende pagina opnieuw gebruikt.
+
+<ExampleBusiness id="studio-noord">
+De uitgangspagina heet "Kantoorinrichting". Hoofdkop: "Kantoorinrichting door Studio Noord". Eerste alinea: de visie van de studio op werkplekken waar mensen graag zijn. Daarna: een opsomming van wat de studio doet (ontwerp, meubilair, uitvoering, nazorg), een alinea over duurzaamheid, zes foto's en een contactformulier. Geen vraag, geen cijfer, geen auteur, geen prijsindicatie. Een nette pagina die niets beantwoordt.
+</ExampleBusiness>
+
+<BuildStep n={1} title="De vraag vaststellen en de pagina doormeten" minutes={4}>
+We beginnen niet met schrijven maar met de diagnose uit module 3. Sam schrijft de vraag op die klanten stellen vóór ze bellen: "Wat kost het om een klein kantoor opnieuw in te richten, en kan ik mijn bestaande meubilair hergebruiken?" Twee vragen in één, en dat is prima: ze worden altijd samen gesteld.
+
+Daarna de tweeminutentest op de bestaande pagina: welke vraag beantwoordt hij (geen), wat staat er in de eerste twee zinnen (de visie), klopt de hoofdkop los van de site (het is een bedrijfsnaam met een dienst, geen vraag). Drie keer nee. Doe dit nu met jouw pagina en noteer de uitkomst; dit is je voor-meting.
+</BuildStep>
+
+<WatchPoint at="03:10">
+Let op hoe Sam de vraag formuleert in de woorden van de klant, inclusief "klein kantoor" en "bestaand meubilair". Dat zijn de termen uit de aanvraagmails, niet de termen uit de dienstenlijst van de studio. De hoofdkop wordt straks letterlijk deze vraag.
+</WatchPoint>
+
+<BuildStep n={2} title="Het antwoordblok schrijven" minutes={6}>
+Sam heeft zijn kernpunten: een prijsindicatie per werkplek voor advies, een bandbreedte voor volledige herinrichting, en het cijfer uit zijn projectoverzicht dat in de meeste projecten ongeveer de helft van het meubilair blijft. Die drie punten gaan in de prompt. Het model schrijft, Sam controleert elke bewering tegen zijn eigen lijst.
+</BuildStep>
+
+<PromptBlock title="Antwoordblok voor de dienstenpagina" goal="Drie tot vier openingszinnen die de klantvraag direct beantwoorden, uitsluitend uit eigen kernpunten" variables={["vraag", "kernpunten"]}>
+De pagina beantwoordt deze vraag van een klant: \{vraag\}
+
+Dit zijn mijn feiten en mijn oordeel, in eigen woorden:
+\{kernpunten\}
+
+Schrijf een antwoordblok van drie tot vier zinnen. Zin 1: het directe antwoord met de belangrijkste voorwaarde. Zin 2: wanneer het anders ligt. Zin 3: wat de lezer hieronder op de pagina krijgt. Gebruik alleen informatie uit mijn kernpunten; voeg geen bedragen, percentages of beweringen toe. Geen zin over het bedrijf of zijn ervaring. Nederlands, je-vorm, kort.
+</PromptBlock>
+
+<WatchPoint at="08:40">
+De eerste versie van het model bevat "al meer dan tien jaar ervaring". Dat stond niet in de kernpunten. Sam haalt het weg en vraagt niet om een nieuwe versie; hij corrigeert zelf. Elke bewering die je niet hebt aangeleverd, gaat eruit, hoe plausibel ook.
+</WatchPoint>
+
+<BuildStep n={3} title="Structuur: koppen als deelvragen" minutes={5}>
+De bestaande pagina had vetgedrukte regels als koppen. Sam maakt een nieuwe koppenstructuur, eerst alleen de koppen, zonder tekst. Hoofdkop: de vraag. Tussenkoppen: "Waar het bedrag van afhangt", "Wat hergebruik in de praktijk betekent", "Drie recente projecten", "Hoe een traject bij ons verloopt", "Veelgestelde vragen". Hij leest alleen de koppen terug: klopt het verhaal? Ja. Dan pas verhuist hij de bestaande tekst naar de juiste secties en gooit weg wat nergens past (de visie-alinea gaat naar de Over-pagina).
+</BuildStep>
+
+<BuildStep n={4} title="Bewijs toevoegen: het eigen cijfer en drie projecten" minutes={6}>
+Onder "Wat hergebruik in de praktijk betekent" komt het cijfer uit het projectoverzicht, volgens de drie regels uit module 3: omvang, periode, wat het niet zegt. Sam schrijft het zelf, zonder model: "In 14 van onze laatste 18 kantoorprojecten (2024–2026) kon minstens de helft van het bestaande meubilair blijven. De vier uitzonderingen waren kantoren met meubilair ouder dan vijftien jaar." Onder "Drie recente projecten" komen drie korte beschrijvingen met wat de klant vroeg, wat bleef, wat nieuw kwam. Geen namen van klanten zonder toestemming; wel type bedrijf, aantal werkplekken en uitkomst.
+</BuildStep>
+
+<WatchPoint at="16:20">
+Sam twijfelt of hij de vier uitzonderingen moet noemen. Hij noemt ze. Dat is het moment waarop de pagina geloofwaardiger wordt dan die van concurrenten die alleen successen tonen. Een systeem dat betrouwbaarheid inschat, en een klant die het leest, zien dit als een signaal, niet als een zwakte.
+</WatchPoint>
+
+<BuildStep n={5} title="Citeerbare zinnen en FAQ" minutes={5}>
+Drie zinnen moeten los kunnen staan: de eerste zin van het antwoordblok, de eerste zin onder "Waar het bedrag van afhangt", en de cijferzin over hergebruik. Sam controleert ze met de vier eigenschappen uit module 3 (op zichzelf, stellig, onderbouwd, één gedachte) en herschrijft de tweede, die begon met "Dit hangt af van".
+
+De FAQ: vier vragen uit de aanvraagmails. "Hoe lang duurt een herinrichting?", "Werken jullie ook buiten Rotterdam?", "Kan het kantoor tijdens de verbouwing in gebruik blijven?", "Doen jullie ook alleen advies?". Elk antwoord twee tot drie zinnen. De zeven zoekwoordvragen die een bureau eerder had toegevoegd, gaan eruit.
+</BuildStep>
+
+<BuildStep n={6} title="Auteur, volgende stap en controle" minutes={6}>
+Onderaan komt: "Geschreven door Sam de Vries, eigenaar van Studio Noord, op basis van 18 kantoorprojecten tussen 2024 en 2026. Bijgewerkt na afronding van het laatste project." Met een link naar de Over-pagina waar de entiteitskaart-zin staat. De volgende stap is één duidelijke actie: een gesprek van een half uur aanvragen, met wat de klant daarvoor moet meenemen (plattegrond, aantal werkplekken, foto's van het huidige meubilair). Geen drie knoppen.
+
+Dan de controle: de pagina door de checklist hieronder, en de tweeminutentest opnieuw. Drie keer ja.
+</BuildStep>
+
+<WatchPoint at="27:50">
+De pagina is korter geworden dan het origineel, terwijl er een tabel, een FAQ en drie projectbeschrijvingen bij zijn gekomen. Wat eruit ging: de visie, de algemene duurzaamheidsalinea en de zeven verzonnen vragen. Korter en meer antwoorden is de normale uitkomst van deze oefening, geen toeval.
+</WatchPoint>
+
+<BeforeAfter beforeLabel="Kantoorinrichting door Studio Noord" afterLabel="Klein kantoor opnieuw inrichten: wat het kost en wat je kunt hergebruiken" before={<p>Visie-alinea, opsomming van diensten, alinea over duurzaamheid, zes foto's, contactformulier. Geen vraag, geen cijfer, geen auteur, geen prijsindicatie.</p>} after={<p>Vraag als hoofdkop. Antwoordblok met prijsindicatie en hergebruikcijfer. Vijf tussenkoppen als deelvragen. Eigen telling uit 18 projecten met de uitzonderingen erbij. Drie projectbeschrijvingen. FAQ met vier echte vragen. Auteur met reden. Eén volgende stap.</p>} metric="Korter, en beantwoordt zes vragen in plaats van nul" />
+
+<Callout kind="warning" title="Wat je hierna meet, en wat niet">
+Of deze pagina vaker als bron wordt gekozen, weet je pas na de nulmeting in module 7 en drie maanden herhaling. Trek geen conclusie uit één zoekopdracht morgen. Wat je wél direct kunt meten: of de pagina geïndexeerd is (Search Console), of bezoekers langer blijven en vaker de volgende stap zetten (analytics), en of klanten aan de telefoon de pagina noemen.
+</Callout>
+
+## Human Ahead template
+
+<Checklist id="seo-geo-ai-search-van-gemiddelde-dienstenpagina-naar-sterke-bronpagina-1" title="Bronpagina klaar als" items={[
+  "Hoofdkop is de vraag van de klant, in zijn woorden",
+  "Antwoordblok: oordeel, voorwaarde, wat volgt, in de eerste drie tot vier zinnen",
+  "Elke bewering in het antwoordblok komt uit mijn eigen kernpunten en staat verderop onderbouwd",
+  "Tussenkoppen zijn echte kopelementen en volgen de deelvragen in logische volgorde",
+  "Minstens één eigen cijfer met omvang, periode en wat het niet zegt",
+  "Minstens één concreet voorbeeld uit eigen praktijk met details",
+  "Drie zinnen die los van hun alinea kunnen staan, gecontroleerd op de vier eigenschappen",
+  "FAQ bevat alleen vragen die klanten echt stellen; verzonnen zoekwoordvragen verwijderd",
+  "Auteur genoemd met reden waarom die het kan weten, gelinkt naar de Over-pagina",
+  "Eén duidelijke volgende stap, met wat de klant daarvoor nodig heeft",
+  "Wat de pagina over het bedrijf zegt, klopt met de entiteitskaart",
+]} />
+
+## Wat je bewaart
+
+Drie dingen. De checklist hierboven, want elke volgende pagina gaat er doorheen. De voor-meting uit stap 1 met de datum, want in module 7 vergelijk je. En de drie citeerbare zinnen in een apart document: die gebruik je ook op LinkedIn, in offertes en in je Google Business Profile, letterlijk, zodat je verhaal overal hetzelfde is.
+
+## Samengevat
+
+- Een dienstenpagina herschrijven begint met de vraag en de diagnose, niet met tekst.
+- Het model schrijft uit jouw kernpunten; alles wat het toevoegt, gaat eruit.
+- Bewijs met uitzonderingen erbij is geloofwaardiger dan alleen successen.
+- De pagina wordt korter en beantwoordt meer. Dat is de normale uitkomst.
+
+## Volgende les
+
+Je pagina is nu voor mensen en voor systemen leesbaar. Module 5 voegt er een laag aan toe die alleen machines zien. In **Wat gestructureerde data is en waarom het helpt** leer je wat schema.org doet, wat het niet doet, en waarom het een verduidelijking is en geen rankingknop.

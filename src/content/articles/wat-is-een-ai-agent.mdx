@@ -1,0 +1,110 @@
+## Wat is een AI-agent?
+
+**Een AI-agent is een systeem dat niet alleen antwoordt, maar zelfstandig meerdere stappen en acties uitvoert om een doel te bereiken: iets opzoeken, een bericht opstellen, een taak aanmaken, controleren of het is gelukt, en zo nodig een andere route proberen.**
+
+Het verschil met een chatbot zit niet in intelligentie. Het zit in handelen. Een chatbot geeft je een tekst terug; een agent doet iets in andere systemen. Dat maakt agents krachtig — en maakt hun fouten duurder.
+
+## Chatbot, workflow, agent
+
+Drie dingen die vaak door elkaar lopen.
+
+Een **chatbot** of assistent antwoordt. Jij vraagt, hij produceert tekst. Jij beslist wat ermee gebeurt.
+
+Een **workflow** voert vaste stappen uit. Zodra een formulier binnenkomt: classificeer, zet in CRM, stuur melding. Elke keer hetzelfde, in dezelfde volgorde. Deterministisch: dezelfde input geeft dezelfde output.
+
+Een **agent** krijgt een doel en bepaalt zelf de stappen. "Zorg dat deze lead wordt opgevolgd." De agent bedenkt: eerst opzoeken wie het is, dan een conceptmail, dan een taak voor de accountmanager, dan controleren of de taak is aangemaakt. Volgende keer kiest hij misschien een andere volgorde.
+
+Dat laatste is de kracht en het risico in één. Een workflow die fout gaat, gaat elke keer op dezelfde manier fout, en dat merk je snel. Een agent die fout gaat, gaat elke keer anders fout.
+
+## Wanneer je géén agent nodig hebt
+
+Dit is de belangrijkste alinea van dit artikel.
+
+Als je proces vaste regels heeft — en de meeste bedrijfsprocessen hebben die — dan wil je een workflow, geen agent. Een lead naar de juiste collega sturen op basis van drie criteria? Workflow. Facturen uit e-mails halen en klaarzetten? Workflow met één AI-stap voor de extractie. Retourverzoeken afhandelen? Workflow.
+
+Een agent voegt daar alleen onvoorspelbaarheid en kosten aan toe. Je betaalt voor denkwerk dat je niet nodig hebt, en je krijgt gedrag dat je niet kunt testen.
+
+Agents zijn zinvol bij **open, variabele taken met lage foutkosten**: onderzoek doen, een eerste concept van iets maken, een probleem verkennen. Niet bij: geld overmaken, iets verwijderen, een klant mailen zonder controle.
+
+## De vraag die je altijd stelt
+
+*Wat gebeurt er als de agent een fout maakt, en wie merkt dat als eerste?*
+
+Als het antwoord is "de klant" of "de boekhouding", dan hoort er een mens tussen. Niet als vinkje, maar als echte controlestap vóór de actie die niet terug te draaien is: verzenden, betalen, publiceren, verwijderen.
+
+## Een voorbeeld
+
+Een adviesbureau wil dat binnenkomende aanvragen automatisch worden opgevolgd. Een leverancier biedt een "AI-agent" die de aanvraag leest, de klant onderzoekt, een persoonlijk voorstel schrijft en dat verstuurt.
+
+Het bureau ontleedt het proces: lezen (vast), classificeren (vast, één AI-stap), onderzoeken (variabel — hier is een agent nuttig), voorstel schrijven (AI-stap, maar als concept), versturen (onomkeerbaar — hier moet een mens kijken).
+
+Ze bouwen een workflow met één agent-stap voor het onderzoek en een goedkeuringsstap vóór verzending. Goedkoper, testbaar, en de klant krijgt nooit een voorstel dat niemand heeft gelezen.
+
+## Hoe een agent eruitziet in een klein bedrijf
+
+Abstract is het helder. Concreet wordt het pas bruikbaar. Drie voorbeelden van agent-stappen die zinvol zijn, naast de workflow die eromheen zit.
+
+**Onderzoek vóór een gesprek.** Trigger: afspraak met een nieuwe klant in de agenda. Agent-stap: zoek openbare informatie over het bedrijf, de sector en recente ontwikkelingen, en vat samen in tien regels met bronnen. Mens: leest het vóór het gesprek. Foutkosten: laag — een scheve samenvatting wordt gezien door degene die hem leest.
+
+**Een eerste concept van iets waarvan je niet weet hoe het eruit moet zien.** Een agent die drie varianten van een projectaanpak uitwerkt, met per variant voor- en nadelen, is zinvoller dan een workflow — omdat de stappen afhangen van wat hij onderweg vindt. De mens kiest.
+
+**Verkenning van een probleem.** "Waarom lopen onze retouren op?" Een agent die reviews, retourredenen en productpagina's naast elkaar legt en hypotheses formuleert. Niet om te beslissen, maar om de vraag scherper te krijgen.
+
+Wat alle drie gemeen hebben: open taak, variabele stappen, een mens die het resultaat leest voordat er iets mee gebeurt. En in alle drie zit de agent als één stap in een gewone workflow, niet als het hele proces.
+
+<WorkflowMap title="Agent als één stap in een workflow" nodes={[
+  { kind: "trigger", label: "Nieuwe afspraak in agenda" },
+  { kind: "logic", label: "Nieuwe klant? Anders: stop" },
+  { kind: "ai", label: "Agent: onderzoek bedrijf, 10 regels, bronnen" },
+  { kind: "action", label: "Samenvatting in de afspraak" },
+  { kind: "human", label: "Accountmanager leest vóór gesprek" },
+  { kind: "exception", label: "Niets gevonden → melding, geen verzinsel" },
+]} />
+
+## Rechten: de regel die alles bepaalt
+
+Het verschil tussen een nuttige agent en een gevaarlijke zit niet in het model maar in de rechten die je geeft. Vier trappen, in deze volgorde en niet sneller.
+
+1. **Lezen.** De agent mag informatie ophalen: agenda, CRM, documentatie. Een fout is een verkeerde samenvatting.
+2. **Voorstellen.** De agent mag een concept klaarzetten: een mail in concepten, een afspraak als voorstel, een taak als suggestie. Een mens bevestigt. Dit is waar de meeste bedrijven zouden moeten blijven.
+3. **Schrijven met goedkeuring per actie.** De agent voert uit, maar elke onomkeerbare actie vraagt een expliciete bevestiging. Niet één keer vooraf, maar per keer.
+4. **Zelfstandig schrijven.** Alleen voor acties die goedkoop terug te draaien zijn en waarvan maanden aan logs laten zien dat ze goed gaan. Verwijderen hoort hier nooit bij.
+
+<Callout kind="warning" title="Least privilege">
+Dezelfde regel als bij een nieuwe medewerker: je geeft niet op dag één de sleutels van alles. Begin bij lezen. Elke trap omhoog is een bewuste beslissing met een reden — en met logging, zodat je kunt zien wat de agent deed en waarom.
+</Callout>
+
+<ExampleBusiness id="studio-noord">
+Studio Noord gebruikt één agent-stap: vóór elk eerste klantgesprek onderzoekt hij het bedrijf en de huidige kantoorsituatie uit openbare bronnen en zet tien regels in de agenda-afspraak. Alleen lezen. Twee keer per maand levert dat een inzicht op dat het gesprek verandert — en nul keer heeft het iets kunnen aanrichten.
+</ExampleBusiness>
+
+## Wat je een leverancier vraagt
+
+"Wij hebben een AI-agent" is een verkoopzin, geen specificatie. Vijf vragen die het gesprek concreet maken.
+
+1. **Welke stappen kiest de agent zelf, en welke staan vast?** Als alles vaststaat, is het een workflow met een duur woord. Prima — maar betaal er dan niet voor als agent.
+2. **Welke acties kan hij uitvoeren in onze systemen?** Lezen, voorstellen, schrijven, verwijderen? Per systeem.
+3. **Waar zit de mens?** Vóór welke acties is een bevestiging nodig, en hoe ziet die eruit?
+4. **Wat zien we achteraf?** Logging van elke stap en elke beslissing, leesbaar voor een niet-technisch persoon.
+5. **Wat gebeurt er als hij vastloopt?** Stopt hij en meldt hij dat, of probeert hij iets anders — en wat dan?
+
+Een leverancier die deze vijf helder beantwoordt, verkoopt waarschijnlijk iets goeds. Een leverancier die bij vraag 3 begint over "volledig autonoom" verkoopt een risico.
+
+## Wat je nu kunt doen
+
+1. Pak één proces dat je wilt automatiseren en schrijf het op als stappen.
+2. Markeer per stap: vast (altijd hetzelfde) of variabel (hangt af van de situatie).
+3. Vaste stappen: workflow. Variabele stappen met lage foutkosten: eventueel een agent.
+4. Elke onomkeerbare actie krijgt een menselijke goedkeuring ervoor.
+5. Bouw het kleinste werkende stuk eerst. Voeg pas een agent toe als een workflow echt tekortschiet.
+
+## Veelgestelde vragen
+
+**Is een agent slimmer dan een chatbot?**
+Nee. Hetzelfde model kan beide zijn. Het verschil is of het mag handelen.
+
+**Zijn agents gevaarlijk?**
+Niet op zichzelf. Agents zonder begrensde rechten en zonder controlestap wel. Geef alleen de rechten die nodig zijn — lezen vóór schrijven — en zet een mens voor elke onomkeerbare actie.
+
+**Wanneer wordt een agent wél het juiste antwoord?**
+Als de taak open en variabel is, een fout goedkoop en herstelbaar is, en je het resultaat sowieso controleert. Onderzoek, concepten, verkenning.

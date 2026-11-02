@@ -1,0 +1,79 @@
+Je hebt in de vorige les een proces in zes blokken beschreven. Dat is de architectuur. Deze oefening gaat een laag dieper: naar de losse handelingen die een mens nu uitvoert. Pas op dat niveau zie je waar de tijd weglekt, welke stap eigenlijk een beslissing is, en of automatiseren überhaupt het antwoord is.
+
+## Wat je maakt
+
+Een procestekening van één echt proces uit je bedrijf, tot op de klik. Met per handeling: wie, hoe lang, welke systemen, en wat er misgaat. Aan het eind weet je welke drie handelingen de meeste tijd kosten en of ze te automatiseren zijn.
+
+Je hebt nodig: een proces dat minstens wekelijks terugkomt, een vel papier of een leeg document, en toegang tot de persoon die het nu uitvoert (dat mag jijzelf zijn).
+
+<BuildStep n={1} title="Kies het proces en de persoon" minutes={3}>
+Neem het proces uit de TryIt van de vorige les, of kies opnieuw: wekelijks of vaker, meer dan tien minuten handwerk per keer, en iemand die het nu doet en er niet van houdt.
+
+Schrijf bovenaan: naam van het proces, hoe vaak per week, wie het doet. Als het antwoord op 'wie' meer dan één persoon is, kies er één. Verschillende mensen doen hetzelfde proces vaak verschillend, en dat is op zich al een bevinding.
+</BuildStep>
+
+<BuildStep n={2} title="Doe het proces één keer, en noteer elke handeling" minutes={10}>
+Voer het proces uit (of kijk mee) en schrijf elke losse handeling op een eigen regel. Een handeling is iets dat je in één systeem doet zonder te wisselen: 'open de mail', 'kopieer het e-mailadres', 'open het CRM', 'zoek op naam', 'maak een nieuwe kaart', 'plak het adres'.
+
+Wees onbarmhartig concreet. 'Zet de lead in het CRM' is geen handeling; dat zijn er zes. De fout die iedereen maakt is te grof noteren, waardoor de tekening eruitziet als een proces van vier stappen dat 'maar vijf minuten' kost. Tel je de echte handelingen, dan zijn het er vaak twintig tot dertig.
+
+Noteer per handeling drie dingen: het systeem (mail, CRM, spreadsheet, agenda, hoofd), de geschatte tijd in seconden, en of het een beslissing is (de uitvoerder moet iets beoordelen) of een overdracht (iets van A naar B brengen).
+</BuildStep>
+
+<WatchPoint at="handelingen die in het hoofd gebeuren">
+Let op de regels waar het systeem 'hoofd' is: 'beoordeel of dit een serieuze aanvraag is', 'bedenk wie dit moet oppakken'. Dat zijn je logica-blokken. Schrijf er direct bij op grond van welke informatie die beoordeling wordt gemaakt. Als de uitvoerder het niet kan uitleggen, kun jij het niet automatiseren, en is dat een punt voor het gesprek, geen reden om te gokken.
+</WatchPoint>
+
+<BuildStep n={3} title="Markeer de drie soorten handelingen" minutes={5}>
+Loop je lijst door en geef elke regel een letter.
+
+**O** voor overdracht: kopiëren, plakken, overtypen, doorsturen, een veld invullen met informatie die al ergens anders staat. Dit is de categorie waar automatisering het meest oplevert en het minst risico heeft.
+
+**B** voor beslissing: beoordelen, kiezen, inschatten. Hier komt eventueel een AI-stap of een vaste regel, met de controle die erbij hoort.
+
+**M** voor mens-moment: iets wat je bewust bij een mens wilt houden. Een persoonlijk antwoord, een bedrag goedkeuren, een klant bellen.
+
+Tel de seconden per letter op. In de meeste processen zit zestig tot tachtig procent van de tijd in de O-regels. Dat is je businesscase, en die staat nu op papier.
+</BuildStep>
+
+<BuildStep n={4} title="Teken de uitzonderingen erbij" minutes={7}>
+Vraag per handeling: wat gebeurt er als dit niet lukt of niet klopt? Het e-mailadres ontbreekt. De klant staat al in het CRM. De bijlage opent niet. Het systeem is traag. De aanvraag is eigenlijk spam.
+
+Zet elke uitzondering als een zijtak naast de handeling waar hij ontstaat, met wat de uitvoerder nu doet. Vaak is het antwoord 'dan laat ik het liggen tot morgen' of 'dan vraag ik het aan Sam'. Dat zijn precies de plekken waar een automatisering stilletjes stukgaat als je ze niet ontwerpt.
+
+Als je minder dan vijf uitzonderingen vindt, heb je niet goed genoeg gekeken. Vraag de uitvoerder: wat was de laatste keer dat dit gedoe gaf?
+</BuildStep>
+
+<BuildStep n={5} title="Vat samen in zes blokken en drie kandidaten" minutes={5}>
+Zet onder je tekening de zes blokken uit de vorige les, nu gevuld vanuit de losse handelingen. De trigger is de eerste regel. De input zijn alle velden die je hebt zien kopiëren. De logica zijn de B-regels. De acties zijn de O-regels gebundeld per systeem. De uitzonderingen zijn je zijtakken.
+
+Kies tot slot de drie handelingen die samen de meeste seconden kosten en de letter O hebben. Dat zijn de kandidaten voor je eerste automatisering. Niet het hele proces: deze drie.
+</BuildStep>
+
+<ExampleBusiness id="van-dijk">
+De kantoormedewerker van Van Dijk tekende het proces 'storingsmelding verwerken' uit. Op het oog vier stappen. Op de klik: 23 handelingen, waarvan 16 overdrachten (adres en toestelgegevens overtypen uit de mail naar de planning, en terug in de bevestigingsmail), 4 beslissingen (welke monteur, hoe urgent, garantie of niet, is dit een bestaande klant) en 3 mens-momenten (de klant bellen bij een lekkage, een prijs noemen, een afspraak bevestigen). Zeven uitzonderingen, waarvan 'klant stuurt geen adres' en 'klant mailt twee keer' het vaakst. De 16 overdrachten kostten samen ruim zes minuten per melding, bij vijftien meldingen per week. Dat werd de eerste automatisering. De beslissingen en de belmomenten bleven bij haar.
+</ExampleBusiness>
+
+<Checklist id="ai-automatiseren-het-proces-uittekenen-1" title="Klaar als" items={[
+  "Het proces staat op papier tot op de losse handeling, minstens vijftien regels",
+  "Elke handeling heeft een systeem, een tijdschatting en een letter O, B of M",
+  "Bij elke B-regel staat op grond waarvan de beslissing wordt genomen",
+  "Minstens vijf uitzonderingen staan als zijtak ingetekend, met wat er nu gebeurt",
+  "De zes blokken zijn ingevuld vanuit de handelingen, niet uit het hoofd",
+  "Drie O-handelingen zijn gekozen als eerste kandidaat, met de seconden erbij",
+]} />
+
+## Wat je bewaart
+
+Deze tekening is de basis voor het architectuurcanvas in het eindproject en voor het uitzonderingspad dat je in module 6 bouwt. Bewaar hem als foto of document, met de datum en de naam van de uitvoerder. Als je over drie maanden wilt weten of de automatisering iets heeft opgeleverd, is dit je nulmeting: zoveel handelingen, zoveel seconden, zo vaak per week.
+
+## Samengevat
+
+- Een proces van 'vier stappen' bestaat op de klik uit twintig tot dertig handelingen. Pas op dat niveau zie je de tijd weglekken.
+- Drie soorten handelingen: overdracht (automatiseer), beslissing (regel of AI-stap met controle), mens-moment (laat staan).
+- Uitzonderingen teken je erbij op de plek waar ze ontstaan. Minder dan vijf betekent niet goed gekeken.
+- Begin met de drie overdrachten die de meeste tijd kosten, niet met het hele proces.
+
+## Volgende les
+
+Je hebt nu een proces dat op papier klaar is om te bouwen. Voordat je dat doet: in **Wanneer je juist niet automatiseert** kijken we naar drie stopsignalen die zeggen dat een checklist, een betere afspraak of gewoon een mens de betere oplossing is. Soms is dat het resultaat van deze tekening, en dat is een goed resultaat.

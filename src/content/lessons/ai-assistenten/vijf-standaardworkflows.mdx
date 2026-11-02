@@ -1,0 +1,93 @@
+Een assistent met een goede systeeminstructie weet wie je bent. Hij weet nog niet wat hij op maandagochtend moet doen. Dat leg je vast in standaardworkflows: vaste opdrachten voor terugkerend werk, die je met één regel aanroept in plaats van elke keer opnieuw formuleert. In deze oefening schrijf je er vijf.
+
+## Wat je maakt
+
+Vijf **workflowkaarten**, één voor elk soort werk dat in bijna elk bedrijf terugkomt: marketing, offertes, klantmails, onderzoek en vergaderingen. Elke kaart beschrijft wat erin gaat, welke patronen het model achter elkaar toepast, wat eruit komt en waar jij controleert. Samen vormen ze het vijfde onderdeel van je eindproject.
+
+<Definition term="Standaardworkflow">
+Een vaste opdracht voor een terugkerend soort werk: wat je aanlevert, welke patronen het model in welke volgorde toepast, wat het oplevert en waar de menselijke controle zit. Je schrijft hem één keer en roept hem daarna aan met één regel.
+</Definition>
+
+<BuildStep n={1} title="Kies de volgorde" minutes={3}>
+Zet de vijf soorten werk in volgorde van hoeveel tijd ze je per week kosten. Het soort werk bovenaan bouw je als eerste en test je het grondigst. Een werkende workflow die je dagelijks gebruikt, is meer waard dan vijf halve.
+
+Als een van de vijf in jouw bedrijf niet voorkomt (je doet geen offertes, of je vergadert niet), vervang hem dan door iets wat wel wekelijks terugkomt: planning, inkoop, sollicitaties.
+</BuildStep>
+
+<BuildStep n={2} title="Leer de kaartvorm" minutes={4}>
+Elke workflowkaart heeft dezelfde vijf regels:
+
+- **Naam.** Kort, zodat je hem kunt aanroepen: "Workflow Offerte".
+- **Input.** Wat jij aanlevert, als lijst. Zonder deze input begint de assistent niet; hij vraagt ernaar.
+- **Stappen.** De patronen uit je bibliotheek, in volgorde, elk in één regel. Twee tot vier stappen; meer wordt onbetrouwbaar.
+- **Output.** Precies wat eruit komt, met vorm en lengte.
+- **Controle.** Waar jij kijkt voordat het verder gaat. Dit is geen formaliteit; het is de stap die bepaalt of je de workflow kunt vertrouwen.
+
+Zo ziet dat eruit voor een offerte bij een installatiebedrijf:
+</BuildStep>
+
+<WorkflowMap title="Workflow Offerte" nodes={[
+  { kind: "input", label: "Aantekeningen bezoek + prijsopbouw" },
+  { kind: "ai", label: "Extraheren: wat, waar, wensen, zorgen" },
+  { kind: "ai", label: "Transformeren naar offertesjabloon" },
+  { kind: "ai", label: "Genereren: begeleidende mail" },
+  { kind: "human", label: "Jij: bedragen, data, beloftes" },
+  { kind: "output", label: "Offerte + mail, klaar voor verzending" },
+]} />
+
+<BuildStep n={3} title="Schrijf de vijf kaarten" minutes={18}>
+Gebruik de tabel als startpunt en pas elke regel aan je eigen werk aan. De patronen komen uit je bibliotheek; als je er een gebruikt die je niet hebt uitgewerkt, schrijf dan nu die kaart alsnog.
+
+| Workflow | Input | Stappen (patronen) | Output | Controle |
+|---|---|---|---|---|
+| Marketing | Onderwerp, doel, kanaal, laatste drie posts | Genereren (tien invalshoeken) → jij kiest → herschrijven in toonprofiel → bekritiseren als lezer | Eén post, klaar voor plaatsing, plus twee varianten van de openingszin | Claims en cijfers; past het bij wat we deze maand al zeiden |
+| Offertes | Aantekeningen bezoek, prijsopbouw, sjabloon | Extraheren → transformeren naar sjabloon → genereren begeleidende mail | Ingevulde offerte en mail | Elk bedrag, elke datum, elke belofte |
+| Klantmails | De mail van de klant, vorige correspondentie, wat je wilt bereiken | Analyseren (feit, emotie, vraag, eigenlijke vraag) → genereren antwoord → controleren tegen kwaliteitslijst | Antwoord van maximaal 150 woorden plus de zin uit de klantmail die je herhaalt | Toon bij emotie; beloftes; is dit een mail die ik zelf moet schrijven |
+| Onderzoek | De vraag, waarvoor je het antwoord nodig hebt, wat je al weet | Plannen (welke deelvragen) → samenvatten per bron → bekritiseren (wat is onzeker, wat ontbreekt) | Eén pagina: antwoord, onderbouwing per deelvraag, open vragen, bronnen | Elke bron zelf geopend; elk cijfer gecontroleerd |
+| Vergaderingen | Aantekeningen of transcript, deelnemers als rol, doel van het overleg | Extraheren (besluiten, acties, open punten) → transformeren naar actielijst (wie, wat, wanneer) → samenvatten in vijf regels | Actielijst en samenvatting voor wie er niet was | Staat elke actie bij de juiste persoon; mist er een besluit dat wel is genomen |
+
+Schrijf per kaart ook één regel op die de stappen samenvat in jouw woorden. Dat is de regel die je straks typt om de workflow te starten.
+</BuildStep>
+
+<WatchPoint at="de kolom Controle">
+Als je bij een workflow geen controlestap kunt bedenken, is dat geen teken dat hij veilig is. Het is een teken dat je nog niet hebt bedacht wat er mis kan gaan. Bij offertes zijn het bedragen. Bij klantmails is het de vraag of dit een mail is die je zelf moet schrijven. Bij onderzoek zijn het de bronnen. Elke workflow heeft er een.
+</WatchPoint>
+
+<BuildStep n={4} title="Test de bovenste" minutes={7}>
+Voer de workflow die bovenaan staat uit op een echte taak van deze week, in je assistent uit de vorige les. Plak de kaart als opdracht, lever de input aan, en kijk of het model de stappen in de juiste volgorde doet en de output levert die op de kaart staat.
+
+Gaat er iets mis, dan is dat meestal één van drie dingen. De input was onvolledig (vul de kaart aan). Een stap was te vaag (gebruik de sterke versie van de patroonkaart). Of het model sloeg de volgorde over (zet "doe deze stappen één voor één en laat per stap het resultaat zien" bovenaan).
+</BuildStep>
+
+<BuildStep n={5} title="Bewaar ze in je assistent" minutes={3}>
+Zet de vijf kaarten in één bestand `workflows.md` en upload het als kennis in je assistent. Voeg aan de systeeminstructie één regel toe: "Als ik een workflow bij naam noem, voer je de stappen uit workflows.md uit in die volgorde en vraag je eerst om de input die ontbreekt."
+
+Vanaf nu is "Workflow Klantmail, hier is de mail" een complete opdracht.
+</BuildStep>
+
+<ExampleBusiness id="van-dijk">
+Bij Van Dijk staat Offerte bovenaan: vijftien per week. De kaart heeft als input de bezoekaantekeningen van de monteur (vaak een foto van een notitieblok), de prijsopbouw en het sjabloon. De eerste test ging mis omdat de aantekeningen een vraagteken bevatten bij het aantal groepen in de meterkast, en het model vulde "acht" in. Nu staat bovenaan de kaart: "Alles wat in de aantekeningen een vraagteken heeft, komt in de offerte als 'nader te bepalen bij uitvoering' en in een aparte lijst voor de monteur." De controle van de kantoormedewerker gaat sinds die regel alleen nog over bedragen.
+</ExampleBusiness>
+
+<Checklist id="ai-assistenten-vijf-standaardworkflows-1" title="Klaar als" items={[
+  "De vijf soorten werk staan in volgorde van tijd die ze me kosten",
+  "Elke kaart heeft naam, input, twee tot vier stappen, output en een controlestap",
+  "Elke stap verwijst naar een patroon dat ik in mijn bibliotheek heb uitgewerkt",
+  "De bovenste workflow is getest op echt werk en de kaart is daarna aangepast",
+  "De kaarten staan als workflows.md in de kennis van mijn assistent, met de aanroepregel in de systeeminstructie",
+]} />
+
+## Wat je bewaart
+
+Het bestand `workflows.md`. Het is het vijfde onderdeel van je eindproject en het onderdeel dat je het vaakst gaat aanpassen. Zet een datum bovenaan en noteer bij elke wijziging in één regel waarom.
+
+## Samengevat
+
+- Een standaardworkflow is een vaste opdracht met input, stappen, output en een controlestap. Eén keer schrijven, met één regel aanroepen.
+- Twee tot vier patronen per workflow. Meer wordt onbetrouwbaar.
+- Geen controlestap kunnen bedenken betekent dat je nog niet weet wat er mis kan gaan.
+- Bouw en test de workflow die het meeste tijd kost als eerste.
+
+## Volgende les
+
+Je hebt nu alle vijf de onderdelen: systeeminstructie, bedrijfscontext, toonprofiel, kwaliteitslijst en workflows. In **Eindproject: Mijn bedrijfs-AI-assistent** zet je ze bij elkaar in één werkende assistent en test je hem op drie echte taken van deze week. Niet op voorbeelden, op werk dat af moet.

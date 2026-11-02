@@ -1,0 +1,131 @@
+import type { Course } from "@/content/types";
+
+export const aiOperatingSystem: Course = {
+  number: 9,
+  slug: "ai-operating-system",
+  title: "AI Operating System voor je bedrijf",
+  subtitle: "Van losse experimenten naar een bedrijf dat AI bewust inzet.",
+  category: "strategie",
+  level: "intermediate",
+  hours: "6–8 uur",
+  outcome: "Na deze cursus heb je een realistische AI-roadmap voor 90 dagen, met governance, privacy en ROI erin.",
+  builds: "90-Day AI Operating Roadmap",
+  description:
+    "De slotcursus. Je hebt dingen geprobeerd; nu maak je er een manier van werken van. Van tool-first naar probleem-first, een volwassenheidsmeting, governance die medewerkers begrijpen, privacy en beveiliging in de Europese context, mensen en AI naast elkaar, een ROI-raamwerk zonder luchtkastelen, en een Nu/Volgende/Later-roadmap.",
+  forWho: ["Eigenaren en directie", "Managers die AI-gebruik in hun team willen organiseren", "Iedereen die klaar is met losse experimenten"],
+  youLearn: [
+    "Van tool-first naar probleem-first denken",
+    "Je AI-volwassenheid meten: verkennen, adopteren, integreren, opschalen",
+    "Governance: eigenaarschap, goedgekeurde tools, gegevensomgang, controle, risiconiveaus",
+    "Privacy en beveiliging in NL/EU-context, op educatief niveau",
+    "Mensen en AI: aanvulling, controle, vaardigheden, verandering",
+    "ROI: tijd, omzet, vermeden kosten, kwaliteit, risico",
+    "Een Nu/Volgende/Later-roadmap maken",
+  ],
+  prerequisites: ["Cursus 1 en minstens één praktijkcursus (2–8)"],
+  topics: ["Probleem-first", "Volwassenheid", "Governance", "Privacy", "Verandering", "ROI", "Roadmap"],
+  modules: [
+    {
+      slug: "stop-met-losse-tools",
+      title: "Stop met losse tools",
+      promise: "Je begint bij het probleem, niet bij de tool.",
+      lessons: [
+        { slug: "van-tool-first-naar-probleem-first", title: "Van tool-first naar probleem-first", kind: "read", minutes: 12, free: true, summary: "Waarom 'we hebben nu Copilot' geen strategie is, en wat wel." },
+        { slug: "inventariseer-wat-er-al-gebruikt-wordt", title: "Inventariseer wat er al gebruikt wordt", kind: "exercise", minutes: 30, summary: "Inclusief de tools waar niemand toestemming voor heeft gevraagd. Een register in een uur." },
+      ],
+      quiz: [
+        { id: "c9m1q1", kind: "single", prompt: "Wat is de eerste vraag van een probleem-first aanpak?", options: [{ id: "a", text: "Welke tool is het beste?" }, { id: "b", text: "Waar verliezen we tijd, geld of kwaliteit, en is dat herhalend?", correct: true }, { id: "c", text: "Wat doet de concurrent?" }], explanation: "Tools zijn antwoorden. Zonder vraag koop je antwoorden op problemen die je niet hebt." },
+      ],
+    },
+    {
+      slug: "ai-volwassenheid",
+      title: "AI-volwassenheid",
+      promise: "Je weet waar je staat en wat de volgende stap is.",
+      lessons: [
+        { slug: "verkennen-adopteren-integreren-opschalen", title: "Verkennen, adopteren, integreren, opschalen", kind: "explain", minutes: 14, summary: "Vier fasen, met per fase wat typisch is en wat de valkuil is." },
+        { slug: "doe-de-volwassenheidsmeting", title: "Doe de volwassenheidsmeting", kind: "exercise", minutes: 25, summary: "Twintig vragen, eerlijk beantwoord. Het resultaat bepaalt je roadmap." },
+      ],
+      quiz: [
+        { id: "c9m2q1", kind: "scenario", prompt: "Drie collega's gebruiken AI dagelijks, de rest niet, er zijn geen afspraken. Welke fase?", options: [{ id: "a", text: "Integreren" }, { id: "b", text: "Verkennen: individueel gebruik zonder structuur", correct: true }, { id: "c", text: "Opschalen" }], explanation: "Intensief gebruik door enkelen is nog geen adoptie. De stap naar adopteren is: afspraken, goedgekeurde tools en gedeelde werkwijzen." },
+      ],
+    },
+    {
+      slug: "governance",
+      title: "Governance",
+      promise: "Je hebt regels die medewerkers begrijpen en gebruiken.",
+      lessons: [
+        { slug: "eigenaarschap-goedgekeurde-tools-gegevensomgang-controle-risiconiveaus", title: "Eigenaarschap, goedgekeurde tools, gegevensomgang, controle, risiconiveaus", kind: "explain", minutes: 18, summary: "Vijf onderdelen van een AI-beleid op één A4. Geen juridisch document, een werkafspraak." },
+        { slug: "schrijf-je-ai-beleid", title: "Schrijf je AI-beleid", kind: "exercise", minutes: 40, summary: "Vul het sjabloon in, laat het door twee collega's lezen en pas aan tot ze het snappen." },
+      ],
+      quiz: [
+        { id: "c9m3q1", kind: "single", prompt: "Wat is het doel van risiconiveaus in een AI-beleid?", options: [{ id: "a", text: "Alles verbieden" }, { id: "b", text: "Per soort toepassing bepalen hoeveel controle nodig is, zodat laag risico vrij kan en hoog risico bewaakt wordt", correct: true }, { id: "c", text: "Juridische dekking" }], explanation: "Eén regel voor alles werkt niet: te streng voor herschrijven, te los voor klantgegevens. Risiconiveaus maken beleid werkbaar." },
+      ],
+    },
+    {
+      slug: "privacy-en-beveiliging",
+      title: "Privacy en beveiliging",
+      promise: "Je kent de Europese context goed genoeg om de juiste vragen te stellen.",
+      lessons: [
+        { slug: "persoonsgegevens-bedrijfsvertrouwelijke-data-en-verwerkers", title: "Persoonsgegevens, bedrijfsvertrouwelijke data en verwerkers", kind: "explain", minutes: 18, summary: "AVG-basis en de AI-verordening op educatief niveau. Wat je zelf kunt regelen en wanneer je advies inwint. Geen juridisch advies." },
+        { slug: "bewaartermijnen-en-rechten", title: "Bewaartermijnen en rechten", kind: "read", minutes: 12, summary: "Hoe lang gegevens in AI-tools blijven, wie erbij kan, en de twaalf vragen die je een leverancier stelt." },
+      ],
+      quiz: [
+        { id: "c9m4q1", kind: "scenario", prompt: "Een leverancier zegt 'wij zijn AVG-compliant'. Wat vraag je?", options: [{ id: "a", text: "Niets, dat is genoeg" }, { id: "b", text: "Verwerkersovereenkomst, gegevenslocatie, gebruik voor training, bewaartermijn, sub-verwerkers", correct: true }, { id: "c", text: "Of ze een certificaat hebben" }], explanation: "'Compliant' is een claim. De vragen maken hem controleerbaar. Dit is geen wantrouwen maar zorgvuldigheid." },
+      ],
+    },
+    {
+      slug: "mensen-en-ai",
+      title: "Mensen en AI",
+      promise: "Je team werkt mét AI, niet ernaast of ertegen.",
+      lessons: [
+        { slug: "aanvulling-controle-vaardigheden-verandering", title: "Aanvulling, controle, vaardigheden, verandering", kind: "explain", minutes: 16, summary: "AI als versterking van mensen, controle als vast onderdeel van het werk, en hoe je weerstand serieus neemt." },
+        { slug: "een-leerplan-voor-je-team", title: "Een leerplan voor je team", kind: "exercise", minutes: 30, summary: "Per rol: wat moet iemand kunnen, welke cursus past, en wanneer." },
+      ],
+      quiz: [
+        { id: "c9m5q1", kind: "single", prompt: "Een medewerker weigert AI te gebruiken uit angst voor zijn baan. Wat is de beste reactie?", options: [{ id: "a", text: "Verplichten" }, { id: "b", text: "Het gesprek aangaan, laten zien welk werk vervalt en welk werk belangrijker wordt, en beginnen met iets kleins", correct: true }, { id: "c", text: "Negeren" }], explanation: "Weerstand is informatie. Verplichting zonder gesprek levert sabotage of stiekem gebruik op. Verandermanagement is onderdeel van de strategie, niet een bijzaak." },
+      ],
+    },
+    {
+      slug: "roi",
+      title: "ROI",
+      promise: "Je kunt onderbouwen wat het oplevert — zonder luchtkastelen.",
+      lessons: [
+        { slug: "tijd-omzet-vermeden-kosten-kwaliteit-risico", title: "Tijd, omzet, vermeden kosten, kwaliteit, risico", kind: "explain", minutes: 16, summary: "Vijf soorten opbrengst, hoe je elk meet, en waarom je nooit alleen op tijdwinst rekent." },
+        { slug: "reken-je-eerste-use-case-door", title: "Reken je eerste use case door", kind: "exercise", minutes: 30, summary: "Nulmeting, kosten, opbrengst per categorie, en de aannames eerlijk erbij." },
+      ],
+      quiz: [
+        { id: "c9m6q1", kind: "scenario", prompt: "'Het scheelt elke medewerker een uur per dag.' Wat ontbreekt aan deze ROI-claim?", options: [{ id: "a", text: "Niets" }, { id: "b", text: "Een nulmeting, een meting erna, en wat er met dat uur gebeurt", correct: true }, { id: "c", text: "Een percentage" }], explanation: "Tijdwinst is pas waarde als die ergens naartoe gaat. Zonder meting is het een gevoel, zonder bestemming is het een pauze." },
+      ],
+    },
+    {
+      slug: "ai-roadmap",
+      title: "AI-roadmap",
+      promise: "Je hebt een plan voor 90 dagen dat je maandag kunt starten.",
+      lessons: [
+        { slug: "nu-volgende-later", title: "Nu, Volgende, Later", kind: "explain", minutes: 14, summary: "Drie horizonten, met per horizon wat erin hoort en wat je eruit laat." },
+        { slug: "eindproject-human-ahead-ai-roadmap", title: "Eindproject: Human Ahead AI Roadmap", kind: "project", minutes: 60, summary: "Volwassenheid, beleid, leerplan, ROI-case en roadmap in één document voor je MT of voor jezelf." },
+      ],
+      quiz: [
+        { id: "c9m7q1", kind: "reflection", prompt: "Wat staat er bij 'Nu' in jouw roadmap, en wie is de eigenaar?", explanation: "Eén item, één eigenaar, één datum. Meer is geen roadmap maar een wensenlijst." },
+      ],
+    },
+  ],
+  resources: [
+    { title: "Toepassingenregister", kind: "template", description: "Wat wordt er gebruikt, door wie, met welke gegevens.", file: "toepassingenregister.md" },
+    { title: "Volwassenheidsmeting (20 vragen)", kind: "workbook", description: "Zelfassessment met fasebepaling.", file: "volwassenheidsmeting.md" },
+    { title: "AI-beleid op één A4", kind: "template", description: "Eigenaarschap, tools, gegevens, controle, risiconiveaus.", file: "ai-beleid-sjabloon.md" },
+    { title: "Twaalf leveranciersvragen", kind: "checklist", description: "Wat je vraagt vóór je tekent.", file: "leveranciersvragen.md" },
+    { title: "ROI-rekenblad", kind: "template", description: "Vijf categorieën, nulmeting, aannames.", file: "roi-rekenblad.md" },
+    { title: "Roadmap Nu/Volgende/Later", kind: "canvas", description: "Het canvas voor het eindproject.", file: "roadmap-canvas.md" },
+  ],
+  finalProject: {
+    title: "Human Ahead AI Roadmap",
+    description: "Een realistische 90-dagen implementatieroadmap met governance, privacy, leerplan en ROI-onderbouwing.",
+    deliverables: ["Volwassenheidsmeting", "AI-beleid op één A4", "Leerplan per rol", "ROI-case voor de eerste use case", "Nu/Volgende/Later-roadmap"],
+  },
+  status: "published",
+  publishedAt: "2026-10-01",
+  updatedAt: "2026-10-01",
+  reviewedAt: "2026-10-01",
+  contentVersion: 1,
+};

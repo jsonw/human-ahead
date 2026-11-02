@@ -1,0 +1,111 @@
+## Wat je leert
+
+- De drie plekken in een workflow waar menselijke controle kan zitten, en welke bij welk werk past.
+- Hoe je bepaalt hoeveel controle een taak verdient, met twee vragen.
+- Vier manieren om te voorkomen dat je controlestap een stempelautomaat wordt.
+
+## Waarom dit belangrijk is
+
+Elke workflow uit module 5 heeft een controlestap. Op papier. In de praktijk gebeurt er iets voorspelbaars: de eerste week lees je elk concept zorgvuldig, de tweede week scan je het, de derde week klik je op verzenden omdat het de vorige twintig keer ook goed was. De controlestap bestaat nog, maar controleert niets meer. Dat is het moment waarop de ene fout die er wel in zat, de deur uitgaat met jouw naam eronder. Deze les gaat over een controlestap die blijft werken.
+
+## De kern
+
+Controle kan op drie plekken zitten.
+
+<WorkflowMap title="Drie plekken voor controle in een workflow" nodes={[
+  { kind: "human", label: "Vooraf: briefing en input" },
+  { kind: "ai", label: "Concept" },
+  { kind: "human", label: "Tussen: kritiek en keuze" },
+  { kind: "ai", label: "Verbeterde versie" },
+  { kind: "human", label: "Achteraf: vóór verzending" },
+  { kind: "output", label: "Naar buiten" },
+]} />
+
+**Vooraf** controleer je wat erin gaat: is de briefing compleet, is het materiaal juist, zijn er gevoelige gegevens weggelaten. Dit is de goedkoopste controle, want een fout die hier wordt gevangen, hoeft nergens anders meer gevangen te worden.
+
+**Tussen** controleer je het concept: de kritiekronde uit module 4, waarin jij en het model lezen voordat er wordt verbeterd. Hier maak je de inhoudelijke keuzes.
+
+**Achteraf** controleer je wat naar buiten gaat: de laatste blik op cijfers, namen, beloftes en de niet-lijst. Dit is de controle die iedereen kent en die het snelst slijt.
+
+Niet elke taak heeft alle drie nodig. Hoeveel controle een taak verdient, volgt uit twee vragen: hoe groot is het gevolg als het misgaat, en hoe makkelijk is het te herstellen?
+
+<DecisionMatrix
+  xLabel={["Makkelijk te herstellen", "Moeilijk te herstellen"]}
+  yLabel={["Klein gevolg", "Groot gevolg"]}
+  quadrants={{
+    topLeft: { title: "Achteraf, steekproef", items: ["Interne samenvatting", "Conceptpost die een collega nog ziet", "Eén op vijf volledig lezen"] },
+    topRight: { title: "Alle drie, elke keer", items: ["Offerte, contract, prijsverhoging", "Mail aan boze klant", "Twee perspectieven in de kritiekronde"] },
+    bottomLeft: { title: "Alleen achteraf, licht", items: ["Interne notitie", "Eerste versie die je zelf herschrijft", "Scan op niet-lijst"] },
+    bottomRight: { title: "Vooraf en achteraf, elke keer", items: ["Publicatie op website", "Mail aan hele klantenbestand", "Herstellen kost een rectificatie"] },
+  }}
+/>
+
+De matrix leest zo: linksboven is een interne samenvatting met klein gevolg die je makkelijk corrigeert; daar volstaat een steekproef achteraf. Rechtsonder is een pagina op je website die lang blijft staan en waarvan herstel een rectificatie betekent; daar controleer je vooraf (klopt het materiaal?) en achteraf (klopt de tekst?), elke keer. Rechtsboven, groot gevolg en moeilijk herstelbaar, krijgt alle drie, altijd.
+
+<Definition term="Stempelautomaat">
+Een controlestap die formeel bestaat maar feitelijk niets meer vangt, omdat de controleur na een reeks goede resultaten niet meer leest maar goedkeurt. De stap kost nog wel tijd en geeft nog wel een gevoel van veiligheid; alleen de controle zelf is verdwenen.
+</Definition>
+
+## Zo werkt het
+
+Vier manieren om te voorkomen dat je controlestap een stempelautomaat wordt. Kies er minstens twee per workflow.
+
+**1. Controleer tegen een lijst, niet op gevoel.** "Is dit goed?" wordt na drie weken altijd ja. "Staat er een bedrag in dat niet in de offerte staat? Staat er een datum in die niet is bevestigd? Komt er een woord van de niet-lijst in voor?" blijven vragen die je echt moet beantwoorden. Je kwaliteitslijst uit module 5 is die lijst.
+
+**2. Laat het model aanwijzen waar je moet kijken.** De controleronde uit module 4 sluit af met een opsomming van elk getal, elke naam, elke datum en elke belofte in de tekst. Jij controleert alleen die lijst, niet de hele tekst. Dat is sneller én grondiger, want je leest niet meer over de passages heen die "er goed uitzien".
+
+**3. Steekproef met een vast ritme bij volume.** Bij werk dat vaak terugkomt (vijftien offertes per week) lees je niet alles volledig. Je leest één op vijf volledig, en de rest op de lijst uit punt 1. Welke één op vijf: niet de eerste van de dag en niet degene die er het slechtst uitziet, maar een vaste regel, bijvoorbeeld elke offerte waarvan het nummer op een 0 of 5 eindigt. Een steekproef die je zelf kiest, kiest altijd de makkelijke.
+
+**4. Houd afstand tussen maken en controleren.** Wie een concept net heeft laten schrijven en verbeteren, leest het als maker, niet als controleur. Laat er een kwartier tussen zitten, of laat een collega de achteraf-controle doen bij alles rechtsboven in de matrix. Bij een eenmansbedrijf: controleer de ochtendteksten na de lunch.
+
+<MistakeCard
+  mistake="De controlestap bestaat uit 'nog even snel doorlezen voor verzenden'. Na twintig goede resultaten duurt dat vijf seconden en vangt het niets meer."
+  fix="Vervang doorlezen door afvinken: de kwaliteitslijst, de opsomming van getallen en beloftes die het model zelf levert, en bij volume een vaste steekproef. Controleren wordt dan een handeling met een uitkomst, niet een gevoel."
+/>
+
+<Callout kind="note" title="Controle is ook: beslissen dat het model dit niet doet">
+Soms is de uitkomst van de controlestap niet "goed" of "aanpassen" maar "dit schrijf ik zelf". Mira's workflowkaart kreeg in het eindproject de regel: bij de derde verzetting schrijf ik de mail zelf. Dat is menselijke controle in zijn sterkste vorm: de mens die beslist dat de relatie belangrijker is dan de snelheid.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord verstuurt per week een handvol voorstellen (rechtsboven in de matrix) en een paar dozijn korte klantmails (linksboven). Sam had voor beide dezelfde controle: zelf doorlezen voor verzenden. Bij de voorstellen bleef dat werken, omdat elk voorstel anders is. Bij de klantmails niet; na een maand las hij ze niet meer.
+
+Nu hebben de twee soorten werk een andere controle. Voorstellen: vooraf (is de klantbriefing compleet en zijn er geen gegevens van andere klanten in het materiaal), tussen (kritiekronde vanuit de klant én vanuit de collega die het moet uitvoeren), achteraf (de opsomming van bedragen en beloftes, afgevinkt door een collega, niet door Sam). Klantmails: alleen achteraf, tegen de kwaliteitslijst, met elke vijfde mail volledig gelezen.
+
+De tijd die hij per week aan controle besteedt, is ongeveer gelijk gebleven. Hij zit nu op de plekken waar hij iets vangt.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<Checklist id="ai-assistenten-menselijke-controle-inbouwen-1" title="Controle per workflow, in te vullen voor elk van je vijf" items={[
+  "Ik heb de workflow in de matrix geplaatst: gevolg en herstelbaarheid",
+  "Ik weet welke van de drie plekken (vooraf, tussen, achteraf) deze workflow krijgt, en waarom de andere niet",
+  "De achteraf-controle is een lijst met ja/nee-vragen, geen 'doorlezen'",
+  "Het model levert de opsomming van getallen, namen, data en beloftes die ik controleer",
+  "Bij volume: een vaste steekproefregel die niet van mijn stemming afhangt",
+  "Bij werk rechtsboven in de matrix: afstand in tijd of een tweede persoon tussen maken en controleren",
+  "Ik heb opgeschreven in welk geval de uitkomst is: dit doet het model niet, dit doe ik zelf",
+]} />
+
+## Controleer jezelf
+
+1. Een interne samenvatting van een overleg, die een collega nog corrigeert. Hoeveel controle, en waar?
+2. Waarom vervang je "doorlezen" door "afvinken"?
+3. Je bent alleen en moet een offerte controleren die je net hebt laten schrijven. Wat doe je?
+
+*Antwoorden: 1 — linksboven in de matrix: alleen achteraf, als steekproef; klein gevolg en makkelijk te herstellen. 2 — doorlezen wordt na een reeks goede resultaten een gevoel dat altijd ja zegt; afvinken tegen een lijst blijft een handeling met een uitkomst. 3 — afstand inbouwen: een kwartier of na de lunch, en controleren tegen de opsomming van bedragen en beloftes die het model heeft geleverd, niet door de hele tekst nog eens te lezen.*
+
+## Samengevat
+
+- Controle kan vooraf, tussen en achteraf. Vooraf is het goedkoopst, achteraf slijt het snelst.
+- Twee vragen bepalen hoeveel controle: hoe groot is het gevolg, hoe makkelijk het herstel.
+- Vier middelen tegen de stempelautomaat: een lijst in plaats van gevoel, het model laten aanwijzen waar je kijkt, een vaste steekproef, afstand tussen maken en controleren.
+- De sterkste controle is soms de beslissing dat het model dit niet doet.
+
+## Volgende les
+
+Dit was de laatste les van deze cursus. Je hebt nu een werkende bedrijfsassistent met systeeminstructie, bedrijfscontext, toonprofiel, kwaliteitslijst en vijf workflows, en je weet waar de mens in elk van die workflows zit. Als je het eindproject nog niet hebt afgerond, is dit het moment: drie echte taken, deze week.
+
+Daarna volgt logisch cursus 3, **SEO + GEO: gevonden worden in Google én AI**. Daar draai je het perspectief om: niet hoe jij een assistent gebruikt, maar hoe assistenten over jouw bedrijf praten als een klant ernaar vraagt, en wat je daaraan kunt doen zonder valse zekerheden.

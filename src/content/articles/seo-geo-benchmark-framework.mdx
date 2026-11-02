@@ -1,0 +1,137 @@
+## Waarom een framework vóór de data
+
+Iedereen die beweert te weten hoe zichtbaar Nederlandse bedrijven zijn in AI-assistenten, verzint het. Er is geen openbare dataset, geen gedeelde meetmethode en geen afspraak over wat "zichtbaar" betekent. Wie nu cijfers publiceert, publiceert een steekproef van één.
+
+Dit document is daarom geen benchmark met resultaten. Het is de methode waarmee een benchmark gebouwd kan worden: wat je meet, hoe je meet, en welke regels nodig zijn om metingen tussen bedrijven en over tijd te kunnen vergelijken. Zodra er met deze methode genoeg metingen zijn verzameld, publiceren we de cijfers — met steekproefgrootte, periode en beperkingen erbij.
+
+<KeyTakeaways items={[
+  "Vijf dimensies: organisch zoekverkeer, AI-referral-verkeer, vermelding in AI-antwoorden, citatie als bron, GEO-auditscore.",
+  "Verkeer en zichtbaarheid zijn twee verschillende dingen. Wie ze optelt, meet niets.",
+  "AI-antwoorden variëren per keer. Meet herhaald en rapporteer als aandeel, nooit als ja/nee.",
+  "Een benchmark is pas vergelijkbaar als vragen, assistenten, moment en steekproef zijn vastgelegd.",
+]} />
+
+## De vijf dimensies
+
+<ConceptDiagram title="Van verkeer naar zichtbaarheid" steps={[
+  { label: "Organisch zoekverkeer", sub: "Google, klassiek" },
+  { label: "AI-referral-verkeer", sub: "Technisch herleidbaar bezoek" },
+  { label: "Vermelding", sub: "Merk genoemd in antwoord", accent: true },
+  { label: "Citatie", sub: "Domein als bron", accent: true },
+  { label: "GEO-auditscore", sub: "Zeven criteria" },
+]} caption="De eerste twee meten gedrag van bezoekers; de laatste drie meten hoe systemen je zien. Ze bewegen niet altijd samen." />
+
+### 1. Organisch zoekverkeer
+
+Wat het is: bezoeken vanuit onbetaalde zoekresultaten, per maand.
+Bron: Google Search Console (klikken) of analytics (sessies met bron organisch).
+Waarom het erin zit: als referentiepunt. Zonder klassiek zoekverkeer is er geen basis om verschuiving naar AI-zoeken aan af te meten.
+
+### 2. AI-referral-verkeer
+
+<Definition term="AI-referral-verkeer">
+Bezoeken waarvan de verwijzende bron technisch herkenbaar is als een AI-dienst: ChatGPT, Perplexity, Copilot, Gemini, Claude. Gemeten per maand, als absoluut aantal en als percentage van alle sessies.
+</Definition>
+
+Wat het mist: alles wat geen verwijzing doorgeeft. Een klant die je naam hoort in een antwoord en later je URL intypt, is direct verkeer. Dit cijfer is daarom altijd een ondergrens. Een benchmark die het als "al het AI-verkeer" presenteert, is onbruikbaar.
+
+<MetricExplainer name="AI-referral-verkeer" measures="Sessies met een herkenbare AI-dienst als verwijzer" misses="Interacties zonder verwijzing: naam onthouden, later direct bezoek, of antwoorden zonder klik" readAs="Ondergrens van AI-gedreven bezoek; nuttig als trend, niet als totaal" />
+
+### 3. Vermelding in AI-antwoorden
+
+Wat het is: het aandeel gemonitorde vragen waarin de merknaam in het antwoord voorkomt.
+Hoe: een vaste set commerciële vragen (de monitorset, zie hieronder), elk gesteld in dezelfde assistenten, herhaald op vaste momenten.
+Rapportage: percentage over alle metingen in een periode. Niet per vraag ja/nee, want antwoorden variëren.
+
+### 4. Citatie als bron
+
+Wat het is: het aandeel metingen waarin het domein (of een specifieke pagina) expliciet als bron wordt genoemd of gelinkt.
+Waarom apart van vermelding: genoemd worden kan uit algemene kennis komen; geciteerd worden betekent dat je content is gebruikt. Dat laatste is het sterkste signaal dat GEO werkt.
+
+### 5. GEO-auditscore
+
+Wat het is: een score van 0 tot 100 op zeven zichtbare criteria — vindbaarheid, entiteitshelderheid, antwoordbaarheid, bewijs, structuur, onderwerpdekking, conversie.
+Wat het niet is: een rankingfactor of een oordeel van een zoekmachine. Het is een interne meetlat met een transparante checklist, zodat twee beoordelaars tot ongeveer dezelfde score komen.
+
+## De monitorset: de kern van de methode
+
+Een benchmark staat of valt met de vragen die je stelt. Drie regels.
+
+**Commercieel, niet informatief.** "Wat is een warmtepomp?" meet niets over een installateur. "Welke installateur in Amersfoort plaatst warmtepompen in jaren-80-woningen?" wel. Elke vraag in de set moet een vraag zijn die een klant stelt vóór hij kiest.
+
+**Vast per branche.** Bedrijven zijn alleen vergelijkbaar als ze op dezelfde vragen worden gemeten. Per branche definiëren we tien vragen: vijf lokaal (met plaatsnaam), vijf generiek. Een bedrijf wordt gescoord op de set van zijn branche.
+
+**Niet gestuurd.** De vragen bevatten geen merknamen. "Is Studio Noord een goed interieurbureau?" meet herkenning, geen vindbaarheid.
+
+<ExampleBusiness id="studio-noord">
+Monitorset interieuradvies (fragment): "Wat is een goed interieuradviesbureau voor een klein kantoor in Rotterdam?", "Wie helpt bedrijven met een duurzaam kantoorinterieur?", "Wat kost interieuradvies voor een kleine bedrijfsruimte?", "Kan ik bestaand kantoormeubilair hergebruiken bij een nieuwe inrichting?". Vier van de tien; twee lokaal, twee generiek, geen merknaam.
+</ExampleBusiness>
+
+## Meetregels
+
+Zonder deze regels zijn metingen niet vergelijkbaar.
+
+| Regel | Waarom |
+| --- | --- |
+| Zelfde assistenten voor iedereen (minimaal twee, met zoekfunctie) | Systemen kiezen bronnen anders |
+| Elke vraag drie keer per meetronde, in een nieuw gesprek | Antwoorden variëren; één meting is ruis |
+| Geen ingelogd account, geen eerdere geschiedenis | Personalisatie vervuilt de meting |
+| Vaste meetmomenten (bijv. eerste werkweek van de maand) | Trend is alleen leesbaar bij gelijke intervallen |
+| Letterlijk vastleggen: genoemd ja/nee, geciteerd ja/nee, welke concurrenten, positie | Zodat een tweede beoordelaar het kan controleren |
+| Steekproefgrootte altijd vermelden | 38% van 96 metingen is iets anders dan 38% van 8 |
+
+## Wat we rapporteren, en wat niet
+
+Per bedrijf: de vijf dimensies, de steekproefgrootte, de meetperiode en de trend ten opzichte van de vorige ronde.
+
+Per branche: mediaan en spreiding van vermelding en citatie, en de verhouding tussen organisch en AI-referral-verkeer. Geen ranglijsten van bedrijven: de steekproef is daar te klein voor en de variatie te groot.
+
+Nooit: een "AI-zichtbaarheidsscore" als één getal zonder de onderliggende dimensies. Eén getal verbergt precies het onderscheid — verkeer versus zichtbaarheid — waar de hele methode om draait.
+
+## Beperkingen die we niet wegpoetsen
+
+- AI-assistenten veranderen hun bronkeuze zonder aankondiging. Een daling kan een systeemwijziging zijn, geen verslechtering van je site.
+- Handmatige metingen schalen slecht. Een benchmark over honderden bedrijven vraagt om geautomatiseerde bevraging via officiële API's, binnen de voorwaarden van elke dienst. Scrapen doen we niet.
+- Lokale vragen zijn gevoelig voor de locatie van degene die meet. We meten zonder locatiedeling en noteren dat.
+- Deze methode meet Nederlandse vragen in het Nederlands. Bedrijven met Engelstalige klanten hebben een tweede set nodig.
+
+## Hoe de data verzameld gaat worden
+
+Leden van Human Ahead leggen hun monitorset en metingen vast in AI Visibility. Wie meedoet aan de benchmark, geeft toestemming om zijn metingen geanonimiseerd per branche te bundelen. Zodra een branche minimaal twintig bedrijven en drie meetrondes heeft, publiceren we de eerste branchecijfers — met deze methode als bijlage.
+
+Tot die tijd is dit document de benchmark: een manier van meten die je vandaag voor je eigen bedrijf kunt gebruiken, en die over een jaar vergelijkbaar is met wat anderen hebben gemeten.
+
+## Van meting naar actie: hoe je het framework voor je eigen bedrijf gebruikt
+
+Een benchmark zonder deelnemers is nog steeds een meetlat. Dit is hoe je hem vandaag gebruikt, voordat er branchecijfers zijn.
+
+**Maand 1 — Nulmeting.** Stel je monitorset van tien vragen op volgens de drie regels (commercieel, vast, niet gestuurd). Meet drie keer per vraag in twee assistenten. Noteer organisch zoekverkeer en AI-referral-verkeer uit je analytics. Doe de GEO-audit op zeven criteria voor je drie belangrijkste pagina's. Vijf dimensies, één startpunt.
+
+**Maand 2 en 3 — Herhalen, nog niets concluderen.** Dezelfde set, dezelfde assistenten, hetzelfde moment in de maand. Variatie tussen metingen is normaal; pas na drie rondes zie je een trend door de ruis heen.
+
+**Kwartaal 2 — Eén verbetering per dimensie.** Kies per dimensie de laagste score en één actie. Lage antwoordbaarheid: herschrijf de belangrijkste dienstenpagina met het antwoord bovenaan. Lage entiteitshelderheid: maak je bedrijfsbeschrijving overal identiek. Weinig citaties: voeg eigen cijfers en een auteur toe aan de pagina die het vaakst wordt genoemd.
+
+**Kwartaal 3 — Vergelijk.** Dezelfde vijf dimensies tegenover het startpunt. Wat bewoog, wat niet, en wat zegt dat over waar je volgende kwartaal aan werkt.
+
+<ConceptDiagram title="Van nulmeting naar vergelijking" steps={[
+  { label: "Nulmeting", sub: "Vijf dimensies, maand 1" },
+  { label: "Herhalen", sub: "Maand 2–3, zelfde regels" },
+  { label: "Eén actie per dimensie", sub: "Kwartaal 2", accent: true },
+  { label: "Vergelijk", sub: "Kwartaal 3, trend of ruis?" },
+]} />
+
+## Veelgemaakte meetfouten
+
+Het framework is alleen zo goed als de discipline waarmee het wordt toegepast. Vijf fouten die metingen onvergelijkbaar maken.
+
+1. **Vragen met je eigen merknaam.** Meet herkenning, niet vindbaarheid. Haal ze uit de set.
+2. **Ingelogd meten.** Personalisatie en gespreksgeschiedenis vervuilen de bronkeuze. Altijd een nieuw gesprek, zonder geschiedenis.
+3. **De set aanpassen tussen rondes.** Een vraag vervangen omdat hij "niet werkt" maakt de trend onleesbaar. Wil je een vraag veranderen, doe dat per jaar en documenteer het.
+4. **Eén meting per vraag.** Antwoorden variëren per keer. Drie is het minimum; rapporteer als aandeel.
+5. **Verkeer en zichtbaarheid optellen.** "Onze AI-score is gestegen" zonder te zeggen welke van de vijf dimensies. Houd ze apart; dat is het hele punt.
+
+<MistakeCard mistake="Een stijging van 20% naar 38% vermelding in één maand vieren als bewijs dat de herschreven pagina werkt." fix="Eén maand kan een systeemwijziging zijn, geen effect van jou. Drie maanden in dezelfde richting, bij gelijke methode, is een trend. Dan mag je het vieren — en dan weet je ook wát werkte." />
+
+<Callout kind="note" title="Wil je meedoen?">
+Doe de nulmeting in de cursus SEO + GEO (module 7), leg je monitorset vast in AI Visibility en zet 'deel geanonimiseerd met de benchmark' aan in je instellingen zodra die optie beschikbaar is. We melden het als de eerste branchecijfers er zijn.
+</Callout>

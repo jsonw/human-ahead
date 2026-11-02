@@ -1,0 +1,101 @@
+## Wat je leert
+
+- De vijf plekken waar een AI-stap een workflow slimmer maakt, en wat ze gemeen hebben.
+- Per plek de controle die erbij hoort, want een model voorspelt en beslist niet.
+- Hoe je een AI-stap zó vraagt dat de rest van je workflow het antwoord kan gebruiken.
+
+## Waarom dit belangrijk is
+
+Tot nu toe bouwde je workflows met vaste regels: als dit veld leeg is, dan dat. Vaste regels werken zolang de input gestructureerd is. Zodra er mensentaal binnenkomt (een bericht, een mail, een PDF) houden regels op. Daar komt het model. Maar een model in een workflow is iets anders dan een model in een chatvenster: er zit geen mens die het antwoord leest voordat de volgende stap het gebruikt. Daarom hoort bij elke AI-stap een vaste vorm van het antwoord en een controle erna.
+
+## De kern
+
+Een AI-stap in een workflow is een node die tekst in krijgt en tekst teruggeeft. Wat hem bruikbaar maakt, is dat je het antwoord dwingt in een vorm die de volgende node kan lezen: een label uit een vaste lijst, een getal, een korte tekst met een maximale lengte. Vrije tekst terug krijgen is prima voor een mens; voor een workflow is het ruis.
+
+Vijf plekken komen in bijna elke zinvolle automatisering terug.
+
+| Plek | Wat het model doet | Antwoordvorm | Controle die erbij hoort |
+|---|---|---|---|
+| Classificeren | Bericht indelen in een vaste categorie | Eén label uit een lijst, plus 'onzeker' | Onzeker gaat naar een mens; steekproef wekelijks |
+| Samenvatten | Lange tekst terugbrengen tot de kern | Vast aantal regels, vaste onderdelen | Kop 'concept, controleer'; bron blijft gekoppeld |
+| Routeren | Bepalen wie of wat dit moet oppakken | Naam of kanaal uit een vaste lijst | Fallback-ontvanger; mens kan omleiden |
+| Extraheren | Velden uit tekst halen (bedrag, datum, nummer) | Gestructureerde velden, leeg als niet gevonden | Bevestiging door mens of harde controle vóór boeken |
+| Concepten | Een eerste versie schrijven (mail, antwoord) | Tekst in jouw toon, gemarkeerd als concept | Mens leest en verstuurt; nooit automatisch verzenden |
+
+**Classificeren** is de plek om te beginnen. De vraag is klein ('is dit een offerteaanvraag, een vraag, een klacht, een factuur of overig?'), het antwoord is één woord, en een fout is goedkoop zolang er een categorie 'onzeker' is die naar een mens gaat. In de volgende les bouw je er een.
+
+**Samenvatten** levert het meest op bij lange input die een mens anders helemaal moet lezen: een transcript, een lange klachtmail, een week aan reviews. Dwing de vorm af: drie regels, dan besluiten, dan acties met naam. En houd de bron bij de samenvatting, zodat wie twijfelt kan terugkijken.
+
+**Routeren** is classificeren met een actie eraan: niet alleen 'dit is een klacht' maar 'dit gaat naar Sam'. Het risico zit in de ontvanger die niet bestaat of met vakantie is. Werk met een vaste lijst en een fallback-ontvanger voor alles wat niet past.
+
+**Extraheren** is de plek waar het vaakst misgaat, omdat het antwoord er zo zeker uitziet. Een bedrag van 1.250,00 ziet er net zo stellig uit als een bedrag van 12.500,00. Een model leest; het rekent niet en het weet niet of het goed las. Bij geld, data en nummers hoort altijd een bevestiging door een mens of een harde controle (klopt het totaal met de regels, bestaat dit factuurnummer al) vóór er iets wordt geboekt.
+
+**Concepten** zijn waar de meeste tijd wordt gewonnen: een conceptantwoord dat een medewerker in twintig seconden leest en met één aanpassing verstuurt. De regel is absoluut: het concept komt in de concepten-map of in een goedkeuringsstap, nooit direct bij de klant. Een mens vóór elke onomkeerbare actie.
+
+<WorkflowMap title="Vier van de vijf in één leadflow" nodes={[
+  { kind: "trigger", label: "Formulier verstuurd" },
+  { kind: "ai", label: "Classificeer: offerte / vraag / spam / onzeker" },
+  { kind: "logic", label: "Onzeker? → mens. Spam? → stop" },
+  { kind: "ai", label: "Extraheer: bedrijf, locatie, budgetindicatie" },
+  { kind: "ai", label: "Concept: eerste reactie in eigen toon" },
+  { kind: "action", label: "Rij in CRM + concept in concepten-map" },
+  { kind: "human", label: "Collega leest en verstuurt" },
+  { kind: "exception", label: "Model antwoordt niet → melding, geen concept" },
+]} />
+
+<Callout kind="note" title="Wat de vijf gemeen hebben">
+In alle vijf is de AI-stap één node in een workflow die verder uit gewone logica bestaat. Het model krijgt een afgebakende vraag, geeft een antwoord in een vaste vorm, en de volgende node controleert of dat antwoord in de vorm past. Past het niet, dan gaat het naar het uitzonderingspad. Het model beslist nooit zelf wat er vervolgens gebeurt.
+</Callout>
+
+## Zo werkt het
+
+Zo vraag je een model binnen een workflow:
+
+1. **Geef context in één alinea.** Wat is dit bedrijf, wat voor berichten komen er binnen, waarvoor wordt het antwoord gebruikt.
+2. **Geef de vaste lijst.** Bij classificeren en routeren: de categorieën, met per categorie één zin wat erin valt en een voorbeeld. Altijd met een categorie voor twijfel.
+3. **Dwing de antwoordvorm af.** 'Antwoord met precies één woord uit deze lijst, zonder uitleg.' Of: 'Geef de velden terug in deze volgorde, en laat een veld leeg als het er niet staat.'
+4. **Verbied verzinnen.** 'Als het bedrag niet in de tekst staat, laat het veld leeg. Gok niet.'
+5. **Controleer het antwoord in de volgende node.** Staat het label in de lijst? Is het bedrag een getal? Zo niet: uitzonderingspad.
+6. **Houd de temperatuur laag.** Als je platform de instelling aanbiedt: zet de creativiteit van het model zo laag mogelijk voor classificeren en extraheren. Je wilt voorspelbaarheid, geen variatie.
+
+<MistakeCard mistake="Het model vragen 'wat is dit voor bericht?' en het vrije antwoord gebruiken om te routeren." fix="Een vaste lijst van vijf labels, de instructie om met precies één label te antwoorden, en een node die controleert of het antwoord in de lijst staat. Alles wat niet past, gaat naar een mens." />
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira krijgt via haar website drie soorten berichten: aanmeldingen voor een kennismaking, vragen over tarieven en programma, en aanbiedingen van leveranciers. De workflow classificeert in die drie plus 'onzeker'. Aanmeldingen krijgen een geëxtraheerde samenvatting (functie, hoe lang leidinggevend, wat speelt er) in haar CRM en een conceptantwoord in haar eigen toon in de concepten-map. Vragen krijgen een conceptantwoord op basis van haar FAQ-document. Leveranciers krijgen niets. Onzeker gaat ongewijzigd naar haar inbox met een label. Ze leest en verstuurt elk concept zelf; dat is bij haar werk geen beperking maar het product.
+</ExampleBusiness>
+
+## Human Ahead template
+
+<PromptBlock title="Classificatie-instructie voor een workflow" goal="De AI-stap die berichten indeelt in een vaste lijst en altijd een bruikbaar antwoord geeft. Vul de categorieën en het bedrijf in; de rest blijft staan." variables={["bedrijf en context", "categorieën met omschrijving", "bericht"]}>
+Je classificeert binnenkomende berichten voor \{bedrijf en context\}.
+
+Categorieën:
+\{categorieën met omschrijving\}
+ONZEKER: gebruik dit als het bericht in geen categorie past, in meerdere past, of als je twijfelt.
+
+Antwoord met precies één categorienaam uit de lijst hierboven, in hoofdletters, zonder uitleg, zonder leestekens, zonder extra tekst. Bij twijfel kies je ONZEKER.
+
+Bericht:
+\{bericht\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Waarom is vrije tekst als antwoord van een AI-stap een probleem in een workflow?
+2. Je laat AI het factuurbedrag uit e-mails halen en direct in de boekhouding zetten. Wat ontbreekt?
+3. Wat is het verschil tussen classificeren en routeren?
+
+*Antwoorden: 1 — de volgende node kan het niet betrouwbaar lezen; je wilt een antwoord in een vaste vorm dat je kunt controleren. 2 — een controlestap: geëxtraheerde bedragen worden bevestigd door een mens of door een harde controle voordat ze geboekt worden. 3 — classificeren geeft een label; routeren koppelt daar een ontvanger aan, met een fallback voor wie niet beschikbaar is.*
+
+## Samengevat
+
+- Vijf plekken: classificeren, samenvatten, routeren, extraheren, concepten. Begin met classificeren.
+- Elke AI-stap krijgt een afgebakende vraag, geeft een antwoord in een vaste vorm, en de volgende node controleert of het past.
+- Altijd een categorie 'onzeker' of een leeg veld. Verzinnen is verboden; twijfel gaat naar een mens.
+- Extractie van geld en cijfers wordt bevestigd vóór het boeken; concepten worden gelezen vóór het verzenden.
+
+## Volgende les
+
+Theorie genoeg. In **Een AI-stap inbouwen** voeg je classificatie toe aan de workflow uit module 2 en test je hem op twintig echte berichten uit je eigen inbox. Dan zie je hoe vaak 'onzeker' voorkomt, en dat is precies het getal dat je wilt kennen.

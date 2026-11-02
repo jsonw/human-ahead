@@ -1,0 +1,99 @@
+Een workflow die werkt op jouw laptop, in jouw hoofd, met jouw kennis van waar alles staat, is een hobbyproject. Een workflow die een collega kan uitleggen, stopzetten en herstarten zonder jou te bellen, is in productie. Het eindproject van deze cursus is die stap: van werkend naar overdraagbaar.
+
+## Wat je maakt
+
+Vijf dingen, en ze horen bij elkaar.
+
+1. **Architectuurcanvas**: de zes blokken van jouw automatisering, ingevuld, op één pagina.
+2. **Werkende workflow met uitzonderingspad**: de flow uit de vorige les, aantoonbaar getest op de uitzonderingen.
+3. **Betrouwbaarheidschecklist afgevinkt**: retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten, noodstop; elk punt met bewijs.
+4. **Documentatie voor een collega**: één pagina waarmee iemand anders de flow begrijpt, bewaakt en stopt.
+5. **Noodstop**: op een plek zonder platformtoegang, getest, met een tweede persoon die hem durft te gebruiken.
+
+Het canvas, de checklist en het kostenrekenblad staan als invulbare bestanden bij de downloads van deze cursus.
+
+<BuildStep n={1} title="Architectuurcanvas" minutes={8}>
+Vul het canvas in vanuit je werkende flow, niet vanuit je plan van module 1. Wat is de trigger precies (welk systeem, welke gebeurtenis, welk adres)? Welke velden komen binnen, met hun echte veldnamen? Welke beslissingen worden genomen, door regels of door een AI-stap, en in welke categorieën? Welke acties, in volgorde, in welke systemen? Wat is de output en waar is die terug te vinden? En de uitzonderingen: alle paden die je hebt gebouwd, met wat er dan gebeurt.
+
+Leg het naast je tekening uit module 1. De verschillen zijn interessant: dat zijn de dingen die je tijdens het bouwen hebt ontdekt. Noteer ze onderaan in drie regels; het is het begin van je documentatie.
+</BuildStep>
+
+<BuildStep n={2} title="Werkende workflow met bewijs van het uitzonderingspad" minutes={10}>
+De flow draait al. Nu maak je aantoonbaar dat de uitzonderingen werken. Veroorzaak ze één voor één en maak van elk een schermafbeelding van de logregel: dubbele inzending (gestopt als dubbel), noodstop UIT (gestopt), ongeldig e-mailadres (melding onvolledig), ONZEKER (naar mens, geen concept), CRM onbereikbaar (wachtrij plus melding), AI-stap onbereikbaar (geen concept, melding, flow gaat door).
+
+Zet de zes schermafbeeldingen bij je canvas. Dit is geen bureaucratie: wie over een half jaar iets wijzigt, kan deze zes opnieuw veroorzaken en zien of alles nog werkt. Het is je regressietest.
+</BuildStep>
+
+<BuildStep n={3} title="Betrouwbaarheidschecklist met bewijs" minutes={8}>
+Loop de acht punten van de checklist af en zet bij elk punt niet alleen een vinkje maar één regel bewijs: waar het zit en hoe je het hebt getest. 'Retries: CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober.' 'Kosten: normaal scenario 200 leads, lange input, piek 2.000, doorgerekend op het rekenblad; plafond 100 runs per dag; budgetmelding bij de leverancier op het dubbele.'
+
+Een punt dat je niet kunt onderbouwen, is niet afgevinkt. Dat is geen falen; het is je takenlijst voor volgende week.
+</BuildStep>
+
+<BuildStep n={4} title="Documentatie voor een collega" minutes={12}>
+Eén pagina, geschreven voor iemand die de cursus niet heeft gedaan. In deze volgorde:
+
+**Wat doet het, in drie zinnen.** Wat komt binnen, wat gebeurt er, wat komt eruit.
+
+**Waar staat alles.** Het platform en de naam van de workflow, de spreadsheet of tabel met log, wachtrij en noodstop, het meldingskanaal, de concepten-map. Geen adressen of sleutels; wel waar ze staan.
+
+**De normale dag.** Wat de dagelijkse samenvatting laat zien als alles goed gaat, met de getallen van de afgelopen week. Wat de verzender 's ochtends doet met de concepten.
+
+**Als er een melding komt.** Per soort melding (storing, onvolledige lead, onzeker, stilte-alarm, wachtrij) wat de ontvanger doet, in één of twee regels.
+
+**De noodstop.** Waar hij staat, wat UIT doet, wat het niet doet (niets terugdraaien), en wanneer je hem gebruikt zonder eerst te overleggen: bij dubbele berichten naar klanten, bij een lus, bij iets dat naar klanten gaat dat niet klopt.
+
+**Wat je nooit doet.** De goedkeuringsstap verwijderen. Het concept direct naar de lead sturen. De sleutel van je eigen account gebruiken.
+
+Laat de pagina lezen door de collega die hem moet kunnen gebruiken. Elke vraag die diegene stelt, is een zin die ontbreekt.
+</BuildStep>
+
+<BuildStep n={5} title="Noodstop overdragen" minutes={7}>
+De noodstop bestaat sinds module 6. Nu draag je hem over. Loop met een collega naar de plek waar hij staat. Laat diegene de schakelaar zelf op UIT zetten, een testinzending sturen, de logregel 'gestopt' zien, en hem terugzetten. Vraag daarna: 'Als morgenochtend een klant belt dat hij twee mails kreeg, en ik ben niet bereikbaar, wat doe je?' Het antwoord moet zijn: noodstop om, melding in het storingskanaal, en wachten. Als er twijfel is, is de documentatie nog niet af of staat de schakelaar op de verkeerde plek.
+
+Noteer onder de documentatie: naam van de tweede persoon en de datum waarop die het heeft geoefend.
+</BuildStep>
+
+<WorkflowMap title="Wat er in productie staat" nodes={[
+  { kind: "trigger", label: "Jouw trigger" },
+  { kind: "logic", label: "Noodstop, ontdubbeling, log" },
+  { kind: "ai", label: "Kwalificatie, vaste vorm, gecontroleerd" },
+  { kind: "action", label: "CRM met timeout, retries, wachtrij" },
+  { kind: "ai", label: "Concept, nooit verzonden" },
+  { kind: "human", label: "Mens verstuurt; tweede mens kent noodstop" },
+  { kind: "exception", label: "Zes paden, zes schermafbeeldingen" },
+]} />
+
+## Kwaliteitscriteria
+
+<Checklist id="ai-automatiseren-eindproject-my-first-ai-automation-1" title="Klaar voor productie als" items={[
+  "Het canvas is ingevuld vanuit de werkende flow, met echte veldnamen en alle gebouwde uitzonderingspaden",
+  "Zes uitzonderingen zijn veroorzaakt en vastgelegd met een schermafbeelding van de logregel",
+  "Elk van de acht checklistpunten heeft één regel bewijs: waar het zit, hoe getest, wanneer",
+  "Kosten zijn doorgerekend in drie scenario's en begrensd met een plafond en een budgetmelding",
+  "De documentatie is één pagina, gelezen door de collega die hem moet gebruiken, zonder open vragen",
+  "Een tweede persoon heeft de noodstop zelf bediend en weet wat te doen bij een klacht over dubbele mails",
+  "De goedkeuringsstap vóór het verzenden staat erin en staat in de documentatie als iets dat je nooit verwijdert",
+  "De flow heeft minstens een week gedraaid met dagelijkse samenvatting, en de getallen staan in de documentatie",
+]} />
+
+## Zo test je het op echte taken
+
+Een week draaien is de echte test, en je hebt hem al achter de rug als je de vorige les hebt gevolgd. Kijk nu terug in de log van die week en beantwoord vier vragen. Hoeveel inzendingen kwamen binnen en hoeveel daarvan kregen het juiste label? (Steekproef: pak er tien en vergelijk met wat jij ervan vindt.) Hoeveel concepten zijn zonder aanpassing verstuurd, hoeveel met één aanpassing, hoeveel herschreven? Hoeveel uitzonderingen waren er, en zat daar iets bij dat je niet had voorzien? En hoeveel tijd kostte een lead nu, tegenover je nulmeting uit module 1?
+
+Die vier antwoorden komen onderaan de documentatie. Ze zijn je bewijs dat het werkt, en je uitgangspunt voor de volgende maand.
+
+<Callout kind="tip" title="Wat je bewaart, en wat je over een maand doet">
+Bewaar canvas, checklist, documentatie, de zes schermafbeeldingen en de testset van twintig berichten bij elkaar, met een datum. Zet één terugkerende taak in je agenda: elke maand een half uur. Log doornemen, de steekproef van tien herhalen, de categorie-omschrijvingen bijstellen als dat nodig is, en de vraag stellen of de goedkeuring voor één categorie eraf kan. Eén categorie, met een steekproef die blijft.
+</Callout>
+
+## Samengevat
+
+- Van werkend naar overdraagbaar: canvas, bewijs van de uitzonderingen, checklist met bewijs, documentatie op één pagina, een noodstop die iemand anders heeft geoefend.
+- Elk checklistpunt krijgt een regel bewijs; wat je niet kunt onderbouwen, is je takenlijst.
+- De documentatie is af als de collega die hem moet gebruiken geen vragen meer heeft.
+- Een week log, vier vragen, en een maandelijks half uur. Daarmee blijft het werken als jij er niet bent.
+
+## Volgende les
+
+Je hebt nu één betrouwbare automatisering in productie, met alles wat erbij hoort, en je kent de blokken om er meer te bouwen. De logische volgende stap is cursus 7, **Bouwen met AI: Lovable, API's, MCP & moderne apps**. Daar ga je van processen koppelen naar zelf dingen maken: een interne tool uit een beschrijving, API's die je zelf aanroept, en MCP als de standaard waarmee assistenten en agents aan je systemen hangen. De zes blokken, de goedkeuringsstap en least privilege neem je mee.

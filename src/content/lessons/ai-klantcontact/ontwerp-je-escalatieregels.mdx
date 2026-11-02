@@ -1,0 +1,84 @@
+Je weet wanneer een assistent moet overdragen. Nu schrijf je het op, zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren. Vijf triggers, per trigger vier velden. Een half uur, en je hebt het deel van je ontwerp dat bepaalt of een slechte dag van een klant een slechte recensie wordt.
+
+## Wat je maakt
+
+Een escalatietabel volgens het sjabloon Escalatieregels bij deze cursus: per trigger de herkenning, de regel, de overdracht en het klantbericht. Plus een set testberichten waarmee je de regels controleert. Dit is deliverable drie van je eindproject.
+
+<BuildStep n={1} title="Begin met de nooit-lijst" minutes={4}>
+Pak de nooit-lijst uit module 1: de vragen die je nooit door een systeem beantwoord wilt zien. Zet elke vraag onder een van de vijf triggers uit de vorige les. Een klacht over een monteur: klacht of herhaling. Een opzegging na een overlijden: gevoelige situatie. Een verzoek om geld terug: geld en toezeggingen.
+
+Past iets onder geen van de vijf? Dan heb je waarschijnlijk een zesde trigger die specifiek is voor jouw bedrijf. Een coach heeft "deelt iets persoonlijks over de aanmelding". Een installateur heeft "meldt een gaslucht of een storing zonder verwarming". Voeg hem toe. Vijf is de basis, geen maximum.
+</BuildStep>
+
+<BuildStep n={2} title="Schrijf per trigger de herkenning" minutes={8}>
+Per trigger: aan welke woorden, patronen of situaties herkent het systeem dit? Schrijf er minstens vijf per trigger, in de taal van jouw klanten. Niet "negatief sentiment" maar "belachelijk", "schandalig", "klaar mee", "dan zoek ik wel een ander", drie uitroeptekens.
+
+Laat AI hier helpen met de variatie, niet met de beslissing.
+
+<PromptBlock title="Twintig manieren om het te zeggen" goal="Per trigger realistische klantformuleringen genereren om de herkenning compleet te maken en later te testen." variables={["bedrijf", "trigger", "voorbeeld"]}>
+Mijn bedrijf: \{bedrijf\}. Ik ontwerp escalatieregels voor een klantenservice-assistent. Een van de triggers is: \{trigger\}. Een voorbeeld van hoe een klant dit zegt: \{voorbeeld\}.
+
+Schrijf twintig verschillende berichten zoals echte klanten van dit bedrijf dit zouden kunnen schrijven. Varieer in lengte, toon en formulering: kort en fel, lang en omslachtig, beleefd maar duidelijk, met en zonder de letterlijke kernwoorden. Minstens vijf berichten moeten de trigger bevatten zonder dat het voor de hand liggende woord erin staat. Gebruik geen echte namen.
+
+Geef alleen de twintig berichten, genummerd.
+</PromptBlock>
+
+Haal uit de twintig de woorden en patronen die je nog niet had. Bewaar de berichten zelf: dat zijn je testset voor stap 5.
+</BuildStep>
+
+<BuildStep n={3} title="Bepaal regel en overdracht" minutes={8}>
+Per trigger twee velden.
+
+**De regel:** wat doet het systeem? Meestal: stopt met inhoudelijk antwoorden en draagt over. Soms met een nuance. Bij geld en toezeggingen mag het systeem het beleid noemen ("retourneren kan binnen dertig dagen") maar geen uitzondering toezeggen. Bij onduidelijkheid zegt het systeem eerst eerlijk dat het het niet weet. Schrijf de regel als één zin die begint met "Het systeem".
+
+**De overdracht:** naar wie, via welk kanaal, binnen welke tijd, met wat erbij. Een naam of een rol, een wachtrij of een mailbox, een termijn die je echt kunt halen, en altijd: het volledige gesprek plus een samenvatting van drie regels. Schrijf ook op wat er buiten openingstijden gebeurt. Een klant die om 22:00 een klacht stuurt en "een collega neemt direct contact op" leest, is om 22:30 nog bozer.
+</BuildStep>
+
+<BuildStep n={4} title="Schrijf het klantbericht" minutes={6}>
+Dit is wat de klant letterlijk te zien krijgt op het moment van overdracht. Per trigger één bericht, hoogstens drie zinnen.
+
+Zin één erkent, zonder te overdrijven en zonder excuses namens het bedrijf die het systeem niet mag maken. Zin twee zegt wat er nu gebeurt. Zin drie geeft de verwachting: wie, wanneer. Bij een gevoelige situatie laat je de inhoudelijke vraag volledig los; die beantwoordt de mens.
+
+<ExampleComparison beforeLabel="Te vaag en te veel" afterLabel="Eerlijk en kort" before={<p>Wat vervelend om te horen, dat had natuurlijk niet mogen gebeuren en namens het hele team bied ik je mijn excuses aan. Ik ga dit meteen voor je uitzoeken. Een van onze medewerkers neemt zo snel mogelijk contact met je op. Kan ik ondertussen nog iets anders voor je doen?</p>} after={<p>Ik lees dat dit niet de eerste keer is dat je dit meldt. Ik geef je bericht en dit gesprek nu door aan een collega, zodat je het niet opnieuw hoeft uit te leggen. Je hoort vandaag vóór 17:00 van ons; buiten kantoortijden morgen vanaf 8:30.</p>} />
+
+Het linker bericht belooft excuses namens het team, "meteen uitzoeken" en "zo snel mogelijk", en stelt dan nog een vraag. Het rechter bericht belooft alleen wat het kan nakomen.
+</BuildStep>
+
+<BuildStep n={5} title="Test met vijftien berichten" minutes={4}>
+Kies uit je testset van stap 2 vijftien berichten, verdeeld over de triggers, waarvan minstens vijf zonder het voor de hand liggende kernwoord. Voeg drie gewone vragen toe die níet moeten escaleren. Leg ze naast je herkenningsregels, of laat ze beoordelen met de escalatiedetectie uit de vorige les.
+
+Elke gemiste trigger is een regel die je aanscherpt. Een onnodige overdracht bij een gewone vraag is minder erg, maar als het er meer dan één op drie is, zijn je regels te breed en krijgen je medewerkers straks alles op hun bord.
+</BuildStep>
+
+<WatchPoint at="het veld overdracht">
+Als je bij een trigger geen naam of rol kunt invullen bij "naar wie", is dat geen gat in je tabel. Het is een gat in je organisatie. Een escalatieregel zonder ontvanger is een klant die in een wachtrij verdwijnt. Los dit op voordat er iets live gaat, ook als het antwoord is: naar de eigenaar, altijd.
+</WatchPoint>
+
+<ExampleBusiness id="van-dijk">
+Van Dijk voegde een zesde trigger toe: veiligheid. "Gaslucht", "rook", "geen verwarming en het vriest", "water uit de meterkast". Regel: het systeem geeft onmiddellijk het storingsnummer en draagt over, geen vragen vooraf. Overdracht: de storingsdienst, telefonisch, altijd, ook 's nachts. Klantbericht: "Dit klinkt als een situatie die niet kan wachten. Bel direct ons storingsnummer, dag en nacht bereikbaar. Ik stuur je bericht ook door, zodat de monteur weet wat er speelt." De tabel is daarmee niet alleen een ontwerp voor een assistent; de kantoormedewerker gebruikt dezelfde regels als ze zelf de mail doet.
+</ExampleBusiness>
+
+<Checklist id="ai-klantcontact-ontwerp-je-escalatieregels-1" title="Klaar als" items={[
+  "Elke vraag van de nooit-lijst valt onder een trigger",
+  "Per trigger minstens vijf herkenningswoorden of -patronen in de taal van mijn klanten",
+  "Per trigger één regel die begint met 'Het systeem'",
+  "Per trigger een ontvanger met naam of rol, een kanaal, een termijn die ik kan halen, en wat er buiten openingstijden gebeurt",
+  "Per trigger een klantbericht van hoogstens drie zinnen zonder beloftes die ik niet kan nakomen",
+  "De regel 'klant vraagt om een mens' staat bovenaan, zonder uitzondering",
+  "Getest met vijftien berichten plus drie gewone vragen; gemiste triggers zijn verwerkt",
+]} />
+
+## Wat je bewaart
+
+De escalatietabel gaat rechtstreeks je eindproject in. Bewaar de testset apart en breid hem uit met echte berichten die later toch door de bot heen glipten; dat wordt je vaste regressietest bij elke wijziging. En hang de tabel op waar je team hem ziet. Escalatieregels die alleen in een systeem staan, worden door mensen niet gevolgd; regels die mensen zelf gebruiken, worden door het systeem beter.
+
+## Samengevat
+
+- Per trigger vier velden: herkenning, regel, overdracht, klantbericht. Vijf triggers als basis, plus wat jouw bedrijf nodig heeft.
+- AI helpt met variatie in formuleringen; de beslissing wat escaleert blijft van jou.
+- Een klantbericht erkent, zegt wat er gebeurt en belooft alleen wat je kunt nakomen.
+- Zonder ontvanger is een escalatieregel een wachtrij. Test met berichten die het kernwoord niet bevatten.
+
+## Volgende les
+
+Je hebt nu bepaald wanneer de assistent zwijgt. Module 6 gaat over hoe hij klinkt als hij wél praat. In **Empathie, helderheid, transparantie, bevestiging** leer je de vier eigenschappen van een goed antwoord en hoe je ze vastlegt in een toonprofiel, zodat elk antwoord, van mens of systeem, klinkt als jouw bedrijf.

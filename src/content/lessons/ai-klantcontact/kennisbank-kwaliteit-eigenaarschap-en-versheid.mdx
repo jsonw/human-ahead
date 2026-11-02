@@ -1,0 +1,102 @@
+## Wat je leert
+
+- Waarom een AI-assistent nooit beter wordt dan de kennis waaruit hij antwoordt.
+- De vijf velden die van een stapel documenten een kennisbank maken.
+- Hoe je eigenaarschap en versheid regelt zonder dat het een project op zich wordt.
+
+## Waarom dit belangrijk is
+
+De meeste mislukte chatbots zijn geen technisch probleem. De bot werkte prima; hij antwoordde alleen uit een map met oude PDF's, drie versies van het retourbeleid en een handleiding uit 2021. Een model dat uit slechte bronnen antwoordt, geeft slechte antwoorden met volledig zelfvertrouwen. Daarom komt de kennis eerst. Niet omdat het netjes is, maar omdat het de enige knop is waarmee je de kwaliteit van de antwoorden echt bepaalt.
+
+## De kern
+
+<Definition term="Kennisbank">
+Eén plek waar per klantvraag één goedgekeurd antwoord staat, met wie ervoor verantwoordelijk is, wanneer het voor het laatst is gecontroleerd en waar het antwoord vandaan komt. Geen map met documenten, maar een lijst met antwoorden.
+</Definition>
+
+Het verschil met wat de meeste bedrijven nu hebben is groter dan het lijkt.
+
+<ComparisonCards items={[
+  { title: "Map met documenten", sub: "Wat je waarschijnlijk hebt", strong: ["Bestaat al", "Veel informatie"], weak: ["Antwoord staat verspreid over pagina's", "Drie versies van hetzelfde beleid", "Niemand weet wat verouderd is", "Een model pakt de verkeerde versie zonder te twijfelen"], verdict: "Goed als bronmateriaal, ongeschikt als basis voor antwoorden." },
+  { title: "Lijst met veelgestelde vragen", sub: "De tussenstap", strong: ["Eén antwoord per vraag", "Snel gemaakt"], weak: ["Geen eigenaar, dus veroudert stil", "Geen grenzen: wat de bot niet mag zeggen staat er niet in", "Groeit niet mee met nieuwe vragen"], verdict: "Prima start, maar na drie maanden onbetrouwbaar als niemand hem bijhoudt." },
+  { title: "Kennisbank", sub: "Waar je naartoe werkt", strong: ["Vraag, antwoord, eigenaar, controledatum, bron", "Expliciete grenzen per onderwerp", "Correcties uit de praktijk vloeien terug"], weak: ["Vraagt discipline: een kwartier per week per eigenaar"], verdict: "De enige vorm waarop je een assistent veilig kunt bouwen." },
+]} />
+
+Vijf velden per antwoord. Meer hoeft niet; minder werkt niet.
+
+1. **Vraag.** Zoals de klant hem stelt, niet zoals jullie hem intern noemen. "Wanneer komt de monteur" en niet "planningsstatus".
+2. **Antwoord.** Eén versie, volledig, in de toon waarin je het zelf zou zeggen. Als het antwoord afhangt van de situatie, schrijf je de voorwaarden erbij: "Bij bestellingen boven honderd euro gratis, daaronder betaalt de klant de verzendkosten."
+3. **Eigenaar.** Een naam. Degene die het weet als het beleid verandert. Bij "retour" is dat wie de retouren afhandelt, niet de directeur.
+4. **Controledatum.** Wanneer de eigenaar het antwoord voor het laatst heeft bevestigd. Niet wanneer het is geschreven. Dit veld bepaalt of een antwoord vers is.
+5. **Bron.** Waar het antwoord vandaan komt: de algemene voorwaarden, een leveranciersafspraak, een besluit van het team. Zodat je bij twijfel kunt terugzoeken.
+
+En één veld dat er vaak niet staat maar er wel hoort: **de grens.** Wat het systeem bij dit onderwerp níet mag doen. "Bij een retour na dertig dagen: altijd doorverwijzen naar een medewerker, geen uitzondering toezeggen." De grens is waar je kennisbank en je escalatieregels uit module 5 elkaar raken.
+
+<MistakeCard mistake="De kennisbank vullen door alle bestaande documenten erin te laden en te hopen dat het model het juiste eruit pikt." fix="Schrijf per vraag één antwoord, met de hand of met AI-hulp, en keur het goed. De documenten blijven bron; de kennisbank is wat je daaruit hebt besloten." />
+
+## Zo werkt het
+
+Zo houd je een kennisbank vers zonder dat het een baan wordt.
+
+**1. Begin met twintig.** De twintig vragen uit je analyse die het meest voorkomen. Niet alles. Een kennisbank van twintig goede antwoorden is bruikbaarder dan een van tweehonderd waarvan je de helft niet vertrouwt.
+
+**2. Verdeel eigenaarschap langs het werk.** Wie de facturen maakt, is eigenaar van de factuurantwoorden. Wie de planning doet, van de planningsantwoorden. Eigenaarschap volgt kennis, niet hiërarchie.
+
+**3. Zet een controletermijn per onderwerp.** Openingstijden en prijzen: elke maand. Retourbeleid en garantie: elk kwartaal. Hoe het product werkt: elk half jaar. De eigenaar krijgt een herinnering en bevestigt of past aan. Vijf minuten per antwoord.
+
+**4. Laat correcties terugvloeien.** Zodra medewerkers conceptantwoorden krijgen (module 1, niveau 2), passen ze die soms aan. Elke aanpassing die twee keer voorkomt, is een signaal dat het antwoord in de kennisbank niet volledig is. Dat is geen fout van de medewerker; dat is de kennisbank die groeit.
+
+**5. Verwijder wat niet meer wordt gevraagd.** Een antwoord dat in een half jaar niet is gebruikt, is een kandidaat om te schrappen. Minder antwoorden betekent minder kans dat het model een verouderd antwoord oppikt.
+
+<ConceptDiagram title="De kringloop van een verse kennisbank" steps={[
+  { label: "Vraag komt binnen" },
+  { label: "Concept uit kennisbank" },
+  { label: "Medewerker past aan", sub: "Signaal", accent: true },
+  { label: "Eigenaar werkt antwoord bij" },
+  { label: "Controledatum vernieuwd" },
+]} caption="Een aanpassing door een medewerker is informatie over de kennisbank, niet over de medewerker." />
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord krijgt veel vragen van opdrachtgevers die midden in een project zitten: wanneer wordt het meubilair geleverd, kan de kleur nog worden aangepast, wat gebeurt er met het oude meubilair. De antwoorden stonden in offertes, mails en in het hoofd van Sam.
+
+Ze schreven twintig antwoorden op. Eigenaar van de leverantwoorden werd de projectleider, want die belt met de leveranciers. Eigenaar van de vragen over hergebruik werd de ontwerper die daarover met klanten praat. Controletermijn: elke maand voor levertijden, elk kwartaal voor de rest.
+
+De eerste maand paste de projectleider zes van de twintig antwoorden aan. Niet omdat ze fout waren, maar omdat ze onvolledig waren: de levertijd klopte, maar de uitzondering voor maatwerk stond er niet bij. Na drie maanden paste ze er nog één aan. Dat was het moment waarop Sam voor het eerst serieus over een assistent voor klanten ging nadenken.
+</ExampleBusiness>
+
+<Callout kind="warning" title="Wat je niet in de kennisbank zet">
+Persoonsgegevens van klanten horen er niet in. De kennisbank beschrijft beleid en werkwijze, niet dossiers. "Mevrouw Jansen heeft in maart een uitzondering gekregen" is geen kennis, dat is een casus. Houd die in je klantsysteem, met de toegangsrechten die daarbij horen.
+</Callout>
+
+## Human Ahead template
+
+<Checklist id="ai-klantcontact-kennisbank-kwaliteit-eigenaarschap-en-versheid-1" title="Is dit antwoord goed genoeg voor de kennisbank?" items={[
+  "De vraag staat erbij zoals een klant hem stelt",
+  "Er is één antwoord, inclusief de voorwaarden waaronder het anders is",
+  "Er staat een naam als eigenaar, geen afdeling",
+  "De controledatum is van na de laatste beleidswijziging",
+  "De bron is terug te vinden",
+  "De grens staat erbij: wat het systeem hier niet mag toezeggen",
+  "Er staan geen gegevens van individuele klanten in",
+]} />
+
+## Controleer jezelf
+
+1. Waarom is een map met alle documenten geen kennisbank?
+2. Wat zegt het als een medewerker een conceptantwoord drie keer op dezelfde manier aanpast?
+3. Wie is de juiste eigenaar van de antwoorden over facturen?
+
+*Antwoorden: 1 — het antwoord staat verspreid en in meerdere versies; een model pakt dan de verkeerde zonder twijfel. Een kennisbank heeft per vraag één goedgekeurd antwoord. 2 — dat het antwoord in de kennisbank onvolledig is; de eigenaar werkt het bij. 3 — degene die de facturen maakt en weet wanneer het beleid verandert, niet de leidinggevende.*
+
+## Samengevat
+
+- Een assistent is zo goed als de kennis erachter; de kennisbank is de knop waarmee je kwaliteit bepaalt.
+- Vijf velden per antwoord: vraag, antwoord, eigenaar, controledatum, bron. Plus de grens.
+- Begin met twintig antwoorden; eigenaarschap volgt het werk, controletermijn volgt hoe snel iets verandert.
+- Elke aanpassing van een conceptantwoord is informatie over de kennisbank.
+
+## Volgende les
+
+Je kent de structuur. In **Bouw je kennisstructuur** maak je hem: de twintig meest gestelde vragen uit je analyse, elk met antwoord, eigenaar en controledatum. Vijfendertig minuten, en je hebt het fundament waarop elke bot in deze cursus moet staan.

@@ -1,0 +1,76 @@
+## Wat je leert
+
+- De vijf redenen waarom een deel van je AI-verkeer nooit in analytics verschijnt.
+- Hoe je over een onvolledige meting rapporteert zonder te overdrijven of te bagatelliseren.
+- Waarom dit de reden is dat de cursus in de volgende module iets anders gaat meten.
+
+## Waarom dit belangrijk is
+
+Een rapport dat 31 AI-bezoeken toont, verleidt tot twee verkeerde conclusies. De eerste: "AI doet niks voor ons, 31 is niks." De tweede: "AI levert ons 31 klanten per maand." Beide komen uit hetzelfde misverstand, namelijk dat het getal compleet is. Het is een ondergrens. Wie dat begrijpt, kan er goed mee werken. Wie dat niet begrijpt, zet een budget op een cijfer dat de helft van de werkelijkheid mist.
+
+## De kern
+
+Attributie betekent: een bezoek of een klant toeschrijven aan de bron die hem bracht. Bij AI-assistenten lukt dat maar gedeeltelijk, om vijf redenen die je allemaal al bent tegengekomen in deze module.
+
+<ConceptDiagram title="Waar de meting lekt" steps={[
+  { label: "Geen klik", sub: "Naam onthouden, later direct" },
+  { label: "Referrer weg", sub: "Apps en privacy-instellingen" },
+  { label: "Verstopt in Google", sub: "AI Overviews tellen als organisch" },
+  { label: "Antwoorden variëren", sub: "Vandaag genoemd, morgen niet" },
+  { label: "Ondergrens", sub: "Wat overblijft in je rapport", accent: true },
+]} caption="Elke stap haalt een stuk van het werkelijke AI-effect uit je zicht. Wat je meet, is wat na vier lekken overblijft." />
+
+**1. Geen klik.** De grootste. Een antwoord noemt drie bedrijven; de klant leest, onthoudt en gaat verder. Als hij later komt, is het via je adres of via een zoekopdracht op je naam. Analytics ziet direct of organisch verkeer, en heeft gelijk: dat is het ook.
+
+**2. Referrer weg.** Mobiele apps en browsers met strenge privacy-instellingen geven het verwijzingsadres niet door. Een klik vanuit een AI-app komt dan binnen als direct.
+
+**3. Verstopt in Google.** Klikken vanuit AI Overviews hebben Google als verwijzer. Je kunt ze niet van klassieke zoekresultaten scheiden, in analytics niet en op dit moment in Search Console ook niet.
+
+**4. Antwoorden variëren.** Dezelfde vraag geeft vandaag een antwoord met jouw naam en morgen een zonder. Een maandcijfer is daardoor deels toeval, zeker bij kleine aantallen.
+
+**5. Geen gedeelde definitie.** Welke domeinen tellen, of een parameter meetelt, wat een 'AI-bezoek' is: elk bedrijf kiest zelf. Jouw 31 is niet vergelijkbaar met de 31 van een ander, tenzij jullie dezelfde definitie gebruiken. Daarom legde je die vast.
+
+<MetricExplainer name="AI-referral-verkeer in je rapport" measures="Sessies met een herkenbaar AI-domein als verwijzer, volgens jouw definitie" misses="Alles zonder klik, alles zonder referrer, alles via AI Overviews, en de variatie tussen dagen" readAs="Ondergrens van wat AI oplevert. Bruikbaar als trend over maanden, niet als totaal en niet voor vergelijking met andere bedrijven." />
+
+## Hoe je er eerlijk over rapporteert
+
+Het verschil tussen een betrouwbaar en een onbetrouwbaar rapport zit in vier woorden. Vergelijk:
+
+<ExampleComparison beforeLabel="Overdreven" afterLabel="Precies" before={<p>"AI leverde ons deze maand 31 bezoekers en 5 aanvragen op."</p>} after={<p>"Minstens 31 bezoeken zijn herleidbaar naar een AI-dienst. Daarnaast noemden 6 aanvragers een AI-assistent als vindbron, waarvan 3 niet in dat segment zaten. Het werkelijke aantal ligt hoger; hoeveel weten we niet."</p>} />
+
+De tweede versie is langer, en hij is de enige die klopt. Drie regels:
+
+1. **Zeg 'minstens'.** Elk AI-verkeerscijfer is een ondergrens. Het woord hoort erbij.
+2. **Zet de formulierantwoorden ernaast, niet erbij.** Ze overlappen deels met het segment en deels niet. Optellen geeft een getal dat niets betekent.
+3. **Rapporteer de trend, niet de maand.** Drie maanden dezelfde richting zegt iets. Eén maand zegt dat het een maand was.
+
+<Callout kind="tip" title="De vraag die wel werkt">
+De enige meting die lek 1 en 2 dicht, is de klant zelf vragen. 'Hoe heeft u ons gevonden?' op het formulier en aan de telefoon kost niets, en levert bij de meeste bedrijven het eerste bewijs dat AI meer doet dan analytics laat zien. Gebruik het, en behandel het als een aparte bron.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira zag in een kwartaal 14 sessies uit AI-diensten. Te weinig om iets mee te doen, dacht ze. In hetzelfde kwartaal zeiden drie nieuwe cliënten in het kennismakingsgesprek dat ze haar naam van een AI-assistent hadden. Drie cliënten op een praktijk van één persoon is een kwart van haar nieuwe instroom. Geen van de drie zat in de 14 sessies: twee hadden haar naam gegoogeld, één had het adres gekregen van een vriendin die het antwoord had doorgestuurd. Het rapport zei 14. De werkelijkheid zei: dit is nu mijn tweede kanaal.
+</ExampleBusiness>
+
+Dit is ook waarom de cursus in de volgende module iets anders gaat meten. Als bezoek de helft van het verhaal mist, moet je het andere deel meten op de plek waar het ontstaat: in de antwoorden zelf. Word je genoemd, word je geciteerd, en wie nog meer? Dat is zichtbaarheid, en die meet je los van verkeer.
+
+## Controleer jezelf
+
+1. Een klant leest je naam in een antwoord, zoekt die naam op Google en klikt. Hoe staat dat bezoek in analytics, en is dat fout?
+2. Waarom mag je de formulierantwoorden niet optellen bij het AI-segment?
+3. Wat is het verschil tussen "AI leverde 31 bezoekers" en "minstens 31 bezoeken zijn herleidbaar naar AI"?
+
+*Antwoorden: 1 — als organisch verkeer op een merkzoekopdracht; dat is technisch correct, de AI-stap ervoor is alleen niet zichtbaar. 2 — ze overlappen deels met het segment; optellen telt dezelfde mensen dubbel en de rest niet. 3 — het eerste presenteert een ondergrens als totaal; het tweede zegt wat je weet en laat open wat je niet weet.*
+
+## Samengevat
+
+- Vijf lekken: geen klik, referrer weg, verstopt in Google, variatie, geen gedeelde definitie.
+- Elk AI-verkeerscijfer is een ondergrens. Rapporteer met 'minstens' en als trend.
+- Formulier- en telefoonantwoorden zijn een aparte bron; zet ze ernaast, tel ze niet op.
+- Omdat bezoek maar de helft meet, meet je in de volgende module zichtbaarheid apart.
+
+## Volgende les
+
+Je kent nu de grenzen van je meting. In **Maak je eigen AI Traffic Dashboard** zet je alles uit deze module in één overzicht dat je elke maand in een kwartier bijwerkt: bezoeken, bronnen, landingspagina's, conversies en trend, met de ondergrens erbij geschreven.

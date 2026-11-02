@@ -1,0 +1,100 @@
+Tien standaardmails per onderwerp, voor elke stemming een andere, en na een beleidswijziging mag je ze alle tien aanpassen. Dat is hoe de meeste bedrijven sjablonen gebruiken, en waarom ze na een jaar niet meer kloppen. In deze oefening bouw je het anders: één sjabloon per onderwerp met een vaste kern uit de kennisbank en een schil die meebeweegt met de klant.
+
+## Wat je maakt
+
+Vijf meebewegende sjablonen voor je vijf meest gestelde vragen. Elk sjabloon bestaat uit een vaste kern (de feiten, letterlijk uit je kennisbank) en een schil met drie toonstanden (de erkenning en afsluiting die passen bij de situatie). Plus de instructie die ze samenvoegt tot een conceptantwoord. Dertig minuten.
+
+<BuildStep n={1} title="Kies vijf vragen en haal de kern uit de kennisbank" minutes={5}>
+Neem de vijf meest gestelde vragen uit je analyse. Kopieer per vraag het antwoord uit je kennisbank, letterlijk, inclusief voorwaarden en grens. Dat is de vaste kern. De kern mag door niemand worden herschreven behalve de eigenaar van die kennisbankregel. Als de kern verandert, verandert hij op één plek, en alle sjablonen bewegen mee.
+
+Controleer één ding: staat in de kern wat de klant moet doen, of alleen wat het beleid is? "Retourneren kan binnen dertig dagen" is beleid. "Meld je retour via de link in je bevestigingsmail; retourneren kan binnen dertig dagen" is een antwoord. Zo nodig vul je de kennisbankregel aan.
+</BuildStep>
+
+<BuildStep n={2} title="Definieer drie toonstanden" minutes={7}>
+De schil heeft drie standen. Niet meer; bij vijf standen kiest niemand meer bewust.
+
+**Neutraal.** De klant stelt een gewone vraag. Geen erkenning nodig; direct het antwoord, dan de bevestiging.
+
+**Wachtend.** De klant wacht al op iets, of vraagt voor de tweede keer zonder boos te zijn. Eén zin erkenning van het wachten, dan het antwoord, dan een concrete verwachting met tijdstip.
+
+**Teleurgesteld.** De klant is duidelijk ontevreden maar binnen de grens, zonder dat een escalatietrigger afgaat. Eén zin erkenning die benoemt wat er misging, het antwoord, de volgende stap, en wie het oppakt. Zodra het verder gaat dan teleurstelling, is het geen toonstand meer maar een escalatie: dan grijpen de regels uit module 5 in en komt er geen sjabloon aan te pas.
+
+Schrijf per stand twee openingszinnen en twee afsluitingen in je eigen toonprofiel. Dat zijn twaalf zinnen in totaal. Ze mogen generiek zijn; de kern maakt het bericht specifiek.
+</BuildStep>
+
+<BuildStep n={3} title="Bouw de samenvoeginstructie" minutes={8}>
+Dit is het sjabloon. Niet een tekst met gaten, maar een instructie die kern, toonstand en klantbericht samenvoegt.
+
+<PromptBlock title="Meebewegend antwoordsjabloon" goal="Uit een vaste kennisbankkern, een toonstand en het klantbericht één conceptantwoord maken dat een medewerker controleert en verstuurt." variables={["toonprofiel", "kern", "toonstanden", "klantbericht"]}>
+Je schrijft een conceptantwoord voor een medewerker, die het leest en verstuurt. Je werkt met drie onderdelen: ons toonprofiel, een vaste kern en drie toonstanden.
+
+Stap 1. Lees het klantbericht en bepaal de toonstand: neutraal, wachtend of teleurgesteld. Als het bericht boosheid, een herhaalde klacht, een gevoelige situatie, een verzoek om geld of een juridische vraag bevat, schrijf dan geen antwoord maar alleen: ESCALEREN, met de reden.
+
+Stap 2. Schrijf het antwoord in deze volgorde: de opening die bij de toonstand hoort (bij neutraal geen opening), daarna de kern, daarna de afsluiting die bij de toonstand hoort.
+
+Stap 3. Pas de kern alleen aan in formulering, zodat hij aansluit op de vraag van de klant. Verander geen feiten, termijnen, bedragen of voorwaarden. Voeg niets toe wat niet in de kern staat. Als de klant iets vraagt wat de kern niet beantwoordt, schrijf dan onder het antwoord tussen vierkante haken wat de medewerker zelf moet nakijken.
+
+Stap 4. Houd je aan het toonprofiel, inclusief de nooit-lijst. Maximaal honderd woorden.
+
+Toonprofiel:
+\{toonprofiel\}
+
+Vaste kern:
+\{kern\}
+
+Toonstanden met openings- en afsluitzinnen:
+\{toonstanden\}
+
+Klantbericht:
+\{klantbericht\}
+</PromptBlock>
+
+Dit sjabloon is voor alle vijf vragen hetzelfde. Alleen de kern wisselt. Dat is het hele idee.
+</BuildStep>
+
+<BuildStep n={4} title="Test elk sjabloon met drie berichten" minutes={8}>
+Schrijf per vraag drie klantberichten: één neutraal, één wachtend, één teleurgesteld. Vijftien berichten. Voer ze door het sjabloon en beoordeel elk concept op drie punten.
+
+- **Feiten:** staat er iets in dat niet in de kern staat? Elke toevoeging is een fout, ook als hij klopt.
+- **Toonstand:** is de juiste stand gekozen, en klinkt de opening niet overdreven?
+- **Verzendbaar:** zou je dit zonder aanpassing versturen? Zo nee, wat zou je veranderen?
+
+Tel. Hoeveel van de vijftien zou je ongewijzigd versturen? Hoeveel met een kleine aanpassing? Hoeveel zou je herschrijven? Deze drie getallen zijn je eerste meting van het aanpassingspercentage, het cijfer uit de volgende module dat bepaalt of je verder mag.
+</BuildStep>
+
+<BuildStep n={5} title="Herleid elke aanpassing" minutes={2}>
+Elke aanpassing die je in stap 4 wilde doen, heeft een oorzaak. Een ontbrekend feit: de kennisbankregel is onvolledig, de eigenaar werkt hem bij. Een verkeerde toon: een openingszin in je toonstanden klopt niet, pas hem aan. Een verkeerde stand gekozen: het klantbericht was ambigu, en dat is informatie over waar het sjabloon naar een mens moet verwijzen. Niets van dit alles is een fout van het sjabloon zelf; het is een fout in een van de drie onderdelen, en die repareer je op één plek.
+</BuildStep>
+
+<WatchPoint at="de kern">
+Het sjabloon mag de kern herformuleren, nooit aanvullen. Als een concept ineens een termijn bevat die niet in de kern staat, is dat geen handige aanvulling. Het is een toezegging die niemand heeft goedgekeurd. Markeer de regel in je instructie en test die specifiek met een klantbericht dat om een uitzondering vraagt.
+</WatchPoint>
+
+<ExampleBusiness id="mira">
+Mira's vijf vragen gaan over tarief, duur, online of op locatie, wat een eerste gesprek inhoudt en wat als het niet klikt. Haar toonstanden heten anders: nieuwsgierig, twijfelend, en al bijna afgehaakt. Bij "twijfelend" opent het sjabloon met een zin die de twijfel normaal maakt; bij "al bijna afgehaakt" schrijft het geen antwoord maar markeert het ESCALEREN, want dan wil ze zelf reageren. De kern blijft overal gelijk: één tarief, één duur, één werkwijze. Toen ze haar tarief aanpaste, veranderde ze één regel in haar kennisbank en waren alle sjablonen bijgewerkt.
+</ExampleBusiness>
+
+<Checklist id="ai-klantcontact-antwoordsjablonen-die-meebewegen-1" title="Klaar als" items={[
+  "Vijf vaste kernen, letterlijk uit de kennisbank, elk met wat de klant moet doen",
+  "Drie toonstanden met per stand twee openingen en twee afsluitingen in mijn toonprofiel",
+  "Eén samenvoeginstructie die voor alle vijf vragen hetzelfde is",
+  "De instructie weigert te antwoorden bij escalatietriggers",
+  "Vijftien testberichten doorlopen; geen enkel concept bevat feiten buiten de kern",
+  "Ik weet hoeveel van de vijftien ik ongewijzigd, licht aangepast of herschreven zou versturen",
+  "Elke gewenste aanpassing is herleid naar kern, toonstand of klantbericht en daar opgelost",
+]} />
+
+## Wat je bewaart
+
+De vijf kernen leven in je kennisbank, niet in een apart document. De toonstanden voeg je toe aan je toonprofiel als tweede pagina. De samenvoeginstructie is wat je aan je helpdesktool of assistent meegeeft, en het is onderdeel van deliverable vier van je eindproject. En bewaar de drie getallen uit stap 4: ongewijzigd, aangepast, herschreven. In de volgende module worden dat je eerste meetpunten.
+
+## Samengevat
+
+- Eén sjabloon per onderwerp: vaste kern uit de kennisbank, schil met drie toonstanden, één samenvoeginstructie.
+- De kern wordt herformuleerd, nooit aangevuld. Elke toevoeging is een toezegging zonder goedkeuring.
+- Teleurstelling is een toonstand; boosheid, herhaling, gevoeligheid, geld en juridisch zijn escalaties.
+- Test met vijftien berichten en herleid elke aanpassing naar kern, toonstand of klantbericht.
+
+## Volgende les
+
+Je hebt nu drie getallen: ongewijzigd, aangepast, herschreven. In module 7, **Oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige antwoorden**, zet je die in een meetplan met zes cijfers die samen het verhaal vertellen. En je leert waarom het zesde cijfer, onveilige antwoorden, het enige is waarzonder je niet live gaat.

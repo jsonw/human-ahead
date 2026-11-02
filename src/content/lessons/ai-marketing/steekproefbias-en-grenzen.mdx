@@ -1,0 +1,74 @@
+## Wat je leert
+
+- Wie reviews schrijft en wie niet, en wat dat betekent voor wat je eruit kunt halen.
+- Waarom AI-synthese een vertekende steekproef nog vertekender maakt.
+- Drie correcties die je toepast voordat je op het onderzoek gaat bouwen.
+
+## Waarom dit belangrijk is
+
+Je hebt in de vorige twee lessen een berg materiaal gesorteerd. Dat voelt als weten. Het is weten over een specifieke groep: mensen die de moeite namen iets op te schrijven. Dat zijn niet je klanten. Dat zijn de uitersten van je klanten. Wie daar een campagne op bouwt zonder te corrigeren, maakt marketing voor de boze en de blije, en mist de grote stille groep die gewoon twijfelt.
+
+## De kern
+
+Reviews schrijven de zeer tevreden en de zeer ontevreden. De klant die het prima vond en verder is gegaan met zijn leven, schrijft niets. Die middengroep is in de meeste bedrijven de grootste groep, en hij is onzichtbaar in je data.
+
+Dat is de eerste vertekening. Er zijn er meer:
+
+- **Wie je spreekt.** Interviews doe je met klanten die ja zeiden op een uitnodiging. Dat zijn je fans en je klagers, zelden de twijfelaars die uiteindelijk ergens anders kochten.
+- **Wat mensen typen.** Zoekvragen tonen wat mensen durven zoeken, niet wat ze voelen. Niemand typt "ik schaam me voor mijn kantoor".
+- **Wat concurrenten schrijven.** Websites zijn door een bureau geschreven of vijf jaar oud. Ze zeggen wat een bedrijf wil uitstralen, niet wat het doet.
+- **Wie afhaakt.** De klant die een offerte kreeg en nooit meer reageerde, staat in geen enkele bron. Terwijl juist die weet waarom je verliest.
+
+<ConceptDiagram title="Wie je ziet en wie je mist" steps={[
+  { label: "Zeer tevreden", sub: "Schrijft reviews, zegt ja op interviews" },
+  { label: "Prima, verder geen mening", sub: "Onzichtbaar, meestal de grootste groep", accent: true },
+  { label: "Zeer ontevreden", sub: "Schrijft reviews, fel" },
+  { label: "Afgehaakt vóór de koop", sub: "In geen enkele bron" },
+]} caption="Je data komt van de buitenste groepen. Je campagne is voor de middelste en de laatste." />
+
+**Waarom AI dit versterkt.** Een model dat clustert, zoekt patronen. Felle uitingen zijn duidelijke patronen: ze gebruiken sterke woorden en herhalen zich. De genuanceerde review ("prima, een beetje duur, zou het weer doen") past in geen enkel cluster goed en wordt bij "gemengd" geveegd. Vraag je daarna om een samenvatting, dan beschrijft het model de clusters die het goed kon vormen. De uitersten dus. En het doet dat in zelfverzekerde taal, zonder te vermelden dat de steekproef scheef is. Een model zegt nooit uit zichzelf "deze 84 reviews zeggen niets over de 600 klanten die niets schreven."
+
+<Callout kind="warning" title="Zelfverzekerd klinkt als representatief">
+Een AI-synthese leest als een onderzoeksrapport. Dat is vorm, geen inhoud. Zet boven elke synthese met de hand wat de bron was, hoeveel uitingen, uit welke periode, en wie er ontbreekt. Als je dat niet kunt invullen, weet je niet wat je hebt.
+</Callout>
+
+## Drie correcties
+
+**1. Gebruik reviews voor taal en pijnpunten, niet voor cijfers.** "Klanten noemen onduidelijkheid over de prijs als pijnpunt" is een geldige conclusie. "80 procent van onze klanten is tevreden" is geen conclusie uit reviews; het is een conclusie uit de mensen die reviews schrijven. Wil je tevredenheid meten, stuur dan een korte vraag naar álle klanten van het afgelopen jaar.
+
+**2. Zoek actief de stille groep en de afhakers op.** Bel drie klanten die nooit iets hebben geschreven en vraag wat ze zouden zeggen tegen een vriend die jou overweegt. Mail vijf mensen die een offerte kregen en niet reageerden, met één vraag: "wat gaf de doorslag?" Je krijgt niet veel antwoorden; de antwoorden die je krijgt, zijn de waardevolste van je hele onderzoek.
+
+**3. Laat het model de bias benoemen.** Voeg aan elke syntheseprompt toe: "Benoem welke klantgroepen in deze data waarschijnlijk ondervertegenwoordigd zijn en welke conclusies daardoor niet getrokken kunnen worden." Een model kan dat prima, als je het vraagt. Uit zichzelf doet het dat niet.
+
+<MistakeCard mistake="Uit 84 reviews concluderen dat 'klanten vooral prijs belangrijk vinden' en de hele campagne op prijs bouwen." fix="Reviews geven je de taal en het pijnpunt van de uitersten. Toets het bij de stille groep: bel drie klanten die niets schreven. Blijft prijs overeind, dan heb je bewijs. Anders had je een campagne voor je klagers gemaakt." />
+
+## Voorbeeld
+
+<ExampleBusiness id="mira">
+Mira's reviews waren bijna allemaal lyrisch. Vijf sterren, "heeft mijn carrière veranderd". Daar kun je geen campagne op bouwen; niemand gelooft het, en het zegt niets over waarom mensen níet instappen.
+
+Ze mailde acht mensen die een kennismakingsgesprek hadden gehad en daarna stil werden. Drie antwoordden. Alle drie zeiden een variant van: "ik wist niet of mijn probleem groot genoeg was voor een coach." Dat stond in geen enkele review, omdat mensen die dat denken geen klant worden en dus geen review schrijven. Het werd het eerste bezwaar in haar boodschaphiërarchie: je hoeft niet vast te zitten om te beginnen.
+</ExampleBusiness>
+
+<TryIt title="Wie mis je?" minutes={15}>
+Pak je synthese uit de vorige twee lessen. Schrijf er boven: bron, aantal uitingen, periode. Schrijf er onder, zelf: welke groepen klanten ontbreken? Kies daarna één concrete actie om de grootste ontbrekende groep te horen (drie telefoontjes, vijf mails met één vraag) en plan die in vóór de volgende les. De oefening daar wordt er beter van.
+</TryIt>
+
+## Controleer jezelf
+
+1. Wie schrijft reviews, en wie niet?
+2. Waarom maakt AI-synthese een scheve steekproef schever?
+3. Welke conclusie mag je uit reviews trekken en welke niet?
+
+*Antwoorden: 1 — de zeer tevreden en de zeer ontevreden; de middengroep en de afhakers schrijven niets. 2 — clusteren zoekt duidelijke patronen; felle uitingen zijn dat, genuanceerde niet. De samenvatting beschrijft de uitersten in zelfverzekerde taal zonder de bias te melden. 3 — wel: taal en pijnpunten. Niet: percentages of tevredenheid; daarvoor moet je álle klanten bevragen.*
+
+## Samengevat
+
+- Reviews, interviews en zoekvragen komen van de uitersten; de stille middengroep en de afhakers ontbreken.
+- AI-synthese versterkt dat: duidelijke clusters winnen, nuance verdwijnt, en het klinkt alsof het representatief is.
+- Gebruik reviews voor taal en pijnpunten, nooit voor cijfers.
+- Zoek de stille groep actief op en laat het model de bias benoemen.
+
+## Volgende les
+
+Je kent nu de methode en de grenzen. In **Onderzoek je eigen klanten** doe je het echt: je verzamelt echte klantuitingen uit je eigen bedrijf, classificeert ze, corrigeert voor wie ontbreekt, en komt uit op vijf pijnpunten in de taal van de klant. Dat is deliverable twee van je eindproject.

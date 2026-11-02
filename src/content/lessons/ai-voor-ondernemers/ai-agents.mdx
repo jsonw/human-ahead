@@ -1,0 +1,85 @@
+## Wat je leert
+
+- Wat een agent onderscheidt van een chatbot — en waarom dat niet intelligentie is.
+- Wanneer een agent zinvol is en wanneer een workflow beter is.
+- De vraag die je stelt vóór je een agent iets laat doen.
+
+## Waarom dit belangrijk is
+
+"Agent" is het woord van het moment. Elke leverancier heeft er een. Als je niet weet wat het betekent, koop je óf iets dat je niet nodig had, óf je laat een systeem handelen in je bedrijf zonder te weten wat het kan aanrichten. Deze les maakt het onderscheid scherp, zodat je volgende week in één zin kunt zeggen of je er een nodig hebt.
+
+## De kern
+
+Een **assistent** antwoordt. Jij vraagt, hij geeft tekst terug. Jij beslist wat ermee gebeurt.
+
+Een **agent** handelt. Je geeft hem een doel — "zorg dat deze lead wordt opgevolgd" — en hij bepaalt zelf de stappen: opzoeken wie het is, een conceptmail schrijven, die in het CRM zetten, een taak aanmaken, controleren of het gelukt is, en zo nodig een andere route proberen.
+
+Het verschil zit dus niet in slimheid. Hetzelfde model kan beide zijn. Het verschil is of het mag handelen in andere systemen — en dat verandert alles aan de risico's.
+
+Een assistent die een fout maakt, levert een verkeerde tekst op. Jij ziet het, jij corrigeert het. Een agent die een fout maakt, heeft al iets gedaan: een mail verstuurd, een afspraak geboekt, een record gewijzigd. Vaak zie je het pas als de klant het ziet.
+
+<WorkflowMap title="Zo ziet het ontwerp uit het voorbeeld eruit" nodes={[
+  { kind: "trigger", label: "Aanvraag komt binnen" },
+  { kind: "ai", label: "Classificeer (vaste AI-stap)" },
+  { kind: "ai", label: "Agent: onderzoek de klant (variabel)" },
+  { kind: "ai", label: "Conceptvoorstel" },
+  { kind: "human", label: "Mens leest en verstuurt" },
+  { kind: "exception", label: "Onbekend bedrijf → handmatig" },
+]} />
+
+<Callout kind="warning" title="Workflow of agent?">
+Een **workflow** doet elke keer hetzelfde, in dezelfde volgorde. Een **agent** kiest zelf de stappen, en kiest volgende keer misschien anders. Voor processen met vaste regels — en dat zijn de meeste — wil je een workflow. Een agent voegt daar alleen onvoorspelbaarheid en kosten aan toe.
+</Callout>
+
+## Zo werkt het
+
+Zo bepaal je of een agent zinvol is:
+
+1. **Is de taak open en variabel?** Onderzoek doen, een probleem verkennen, een eerste concept maken waarvan je niet weet hoe het eruit moet zien. → Agent kan zinvol zijn.
+2. **Heeft de taak vaste regels?** Lead naar collega A of B op basis van drie criteria; factuur klaarzetten; retour verwerken. → Workflow, eventueel met één AI-stap erin.
+3. **Wat zijn de foutkosten?** Als een fout goedkoop en herstelbaar is (een concept dat je toch leest), mag een agent. Als een fout een klant bereikt of geld raakt, hoort er een mens tussen vóór de actie.
+4. **Welke rechten krijgt hij?** Lezen vóór schrijven. Schrijven alleen met goedkeuringsstap. Verwijderen niet, of per actie bevestigd.
+
+## Voorbeeld
+
+Een adviesbureau krijgt een aanbod voor een "AI-agent die aanvragen volledig opvolgt": lezen, klant onderzoeken, voorstel schrijven, versturen.
+
+Ze ontleden het. Lezen en classificeren: vaste stappen, één AI-stap. Klant onderzoeken: variabel — hier helpt een agent. Voorstel schrijven: AI-stap, maar als concept. Versturen: onomkeerbaar en klantgericht — hier moet een mens kijken.
+
+Ze bouwen een workflow met één agent-stap voor het onderzoek en een goedkeuringsstap vóór verzending. Goedkoper dan het aanbod, testbaar, en geen klant krijgt ooit een voorstel dat niemand heeft gelezen.
+
+<TryIt title="Ontleed één proces" minutes={12}>
+Pak een proces dat je zou willen automatiseren en schrijf de stappen op. Zet per stap: **vast** (altijd hetzelfde) of **variabel** (hangt af van de situatie). Markeer elke stap die niet terug te draaien is.
+
+Vaste stappen: workflow. Variabele stappen met lage foutkosten: eventueel een agent. Elke onomkeerbare stap: een mens ervoor. Je hebt nu een ontwerp — nog geen tool.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Agent of workflow?" goal="Laat een assistent een proces ontleden en per stap adviseren: vast of variabel, agent of workflow, en waar de menselijke controle hoort." variables={["proces"]}>
+Hieronder beschrijf ik een proces dat ik wil automatiseren. Deel het op in losse stappen. Zet per stap: (a) vast of variabel, (b) workflow-stap, AI-stap of agent-stap, (c) of de stap onomkeerbaar is en dus een menselijke goedkeuring ervoor nodig heeft.
+
+Wees terughoudend met agents: adviseer er alleen een bij open, variabele stappen met lage foutkosten. Sluit af met de kleinste werkende versie waarmee ik morgen kan beginnen.
+
+Proces:
+\{proces\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat onderscheidt een agent van een assistent?
+2. Een lead op drie vaste criteria naar de juiste collega sturen — agent of workflow?
+3. Waar in een proces hoort een menselijke goedkeuring?
+
+*Antwoorden: 1 — handelen: een agent voert zelfstandig stappen uit in andere systemen; intelligentie is niet het verschil. 2 — workflow: vaste regels vragen om voorspelbaar gedrag. 3 — vóór elke onomkeerbare of klantgerichte actie: verzenden, betalen, publiceren, verwijderen.*
+
+## Samengevat
+
+- Een assistent antwoordt; een agent handelt. Het verschil is rechten, niet slimheid.
+- Vaste regels → workflow. Open, variabel, lage foutkosten → eventueel agent.
+- Stel altijd: wat gebeurt er als het fout gaat, en wie merkt dat als eerste?
+- Lezen vóór schrijven; een mens vóór elke onomkeerbare actie.
+
+## Volgende les
+
+Agents zijn het nieuwste laagje op wat er nu kan. In **AI, AGI en superintelligentie** kijken we naar de termen die daar bovenuit steken — en scheiden we wat vandaag bestaat van wat speculatie is, zodat je krantenkoppen en verkoopverhalen op waarde kunt schatten.

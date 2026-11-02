@@ -1,0 +1,81 @@
+Je hebt bevindingen uit vier bronnen: het Actieplan-blok van de GEO-audit, de factor waarop je in de benchmark verliest, de bevindingen uit je visibility baseline en de afwijkingen uit je AI Presence Audit. Samen zijn dat er al snel twintig of meer. Bevindingen zijn geen taken. Deze oefening maakt er taken van, rangschikt ze op impact en geeft elke taak een les en een datum. Dertig minuten; het resultaat is de ruwe versie van je 90-dagenplan.
+
+## Wat je maakt
+
+Een actielijst met per regel: de taak als controleerbaar resultaat, impact (hoog, medium, laag), inspanning (uur, dag, week), de les waar de uitleg staat, een eigenaar en een datum. Gesorteerd op impact, dan op inspanning. Het sjabloon staat bij de cursusmaterialen als 90-dagen actieplan; in het eindproject verdeel je deze lijst over drie blokken van dertig dagen.
+
+<BuildStep n={1} title="Verzamel alle bevindingen op één lijst" minutes={5}>
+Vier bronnen, één lijst, één regel per bevinding, in de woorden waarin je ze hebt opgeschreven:
+
+- GEO-audit: alle bevindingen uit het blok Actieplan, voor elk van je drie pagina's. Hetzelfde probleem op drie pagina's wordt één regel met 'drie pagina's' erachter.
+- Benchmark: de factor waarop je tegen twee of drie concurrenten verliest, en de hypotheses per concurrent.
+- Visibility baseline: de maximaal vijf bevindingen met hun modulelabel.
+- Presence audit: elke afwijking tussen kanalen.
+
+Nog niets wegstrepen en nog niets sorteren. Tel het aantal regels en schrijf het bovenaan.
+</BuildStep>
+
+<BuildStep n={2} title="Herschrijf elke bevinding als taak" minutes={8}>
+Een bevinding zegt wat er mis is; een taak zegt wat er straks staat en hoe je dat controleert. 'Organization-schema ontbreekt' wordt: 'Organization-schema op alle pagina's met naam, adres, telefoon en sameAs-links naar bedrijfsprofiel en LinkedIn; gecontroleerd in een testtool voor gestructureerde data.' 'Verliest op onderwerpdekking' wordt: 'Cluster warmtepompen: drie nieuwe pagina's (jaren 70, 80, 90) die naar elkaar en naar de hoofdpagina linken, elk met eigen opleveringen.'
+
+De regel: een taak is af als iemand anders kan controleren dat hij af is. Als je dat niet kunt opschrijven, is het nog een bevinding. Sommige bevindingen worden twee taken; sommige taken dekken drie bevindingen.
+</BuildStep>
+
+<BuildStep n={3} title="Geef impact en inspanning" minutes={7}>
+Impact gaat over wat de taak raakt, niet over hoe groot hij voelt:
+
+- **Hoog:** raakt je entiteit of vindbaarheid (alles wat een systeem belet je te lezen of te herkennen), of de pagina voor de vraag die je het liefst wilt winnen.
+- **Medium:** verbetert één dimensie op één belangrijke pagina.
+- **Laag:** netjes, maar verandert niets aan wat een systeem over je begrijpt.
+
+Inspanning in drie stappen: een uur, een dag, een week of meer. Niet preciezer; dat kun je toch niet.
+
+<DecisionMatrix xLabel={["Lage inspanning","Hoge inspanning"]} yLabel={["Lage impact","Hoge impact"]} quadrants={{
+  topLeft: { title: "Eerst: deze week", items: ["Bedrijfsbeschrijving overal identiek maken", "Organization-schema toevoegen", "Noindex of 404 op een kernpagina repareren"] },
+  topRight: { title: "Daarna: plannen in blokken", items: ["Cluster van drie pagina's met eigen cijfers", "Belangrijkste dienstenpagina herschrijven met antwoord bovenaan", "Reviews structureel ophalen"] },
+  bottomLeft: { title: "Tussendoor: in de gaten", items: ["BreadcrumbList toevoegen", "Alt-teksten aanvullen", "og:image instellen"] },
+  bottomRight: { title: "Niet nu, misschien nooit", items: ["Site volledig herbouwen", "Twaalf FAQ-vragen die niemand stelt", "Engelstalige versie zonder Engelstalige klanten"] },
+}} />
+</BuildStep>
+
+<WatchPoint at="het rangschikken">
+De verleiding is om de snelle taken bovenaan te zetten, omdat ze zo lekker afgestreept worden. Weersta dat. 'Entiteit eenduidig maken' kost een dag en gaat vóór 'breadcrumbs toevoegen' dat een uur kost, omdat het eerste bepaalt of een systeem je herkent en het tweede niet. Snel en klein hoort in de gaten tussen de grote taken, niet erboven.
+</WatchPoint>
+
+<BuildStep n={4} title="Koppel elke taak aan een les" minutes={3}>
+Zet achter elke taak de les waar de uitleg staat. De audit heeft dat voor zijn bevindingen al gedaan; voor de rest: entiteit en kanalen naar module 3 en 8, antwoordbaarheid naar module 4, bewijs naar module 3 en 9, schema naar module 5, clusters naar module 3, conversie naar module 6. Dit lijkt administratie. Het is wat het plan uitvoerbaar maakt voor iemand die de cursus niet heeft gevolgd, of voor jezelf over twee maanden.
+</BuildStep>
+
+<BuildStep n={5} title="Rangschik, dateer, schrap" minutes={7}>
+Sorteer op impact, binnen impact op inspanning (laag eerst). Geef de bovenste drie een datum binnen twee weken en een eigenaar, ook als die eigenaar jij bent. Geef de rest een blok: dag 1 tot 30, 31 tot 60, 61 tot 90.
+
+Dan schrappen. Een solo-ondernemer doet in negentig dagen misschien acht tot twaalf taken naast het gewone werk; een bedrijf met iemand voor marketing het dubbele. Wat niet past, gaat naar een lijst 'na dag 90', zonder schuldgevoel. Een plan met veertig taken is een lijst; een plan met tien gedateerde taken is een systeem.
+</BuildStep>
+
+<ExampleBusiness id="studio-noord">
+Studio Noord telde 22 bevindingen en maakte er 17 taken van. De top drie, allemaal hoog: de bedrijfsbeschrijving identiek maken op zes kanalen (een dag, module 8, Sam, dag 5); Organization-schema met sameAs op alle pagina's (een uur, module 5, de webbouwer, dag 7); en het cluster hergebruik: drie pagina's met de besparingscijfers uit veertig projecten die al in de offertes stonden maar nergens online (weken, module 3 en 9, Sam en een tekstschrijver, blok 2). Breadcrumbs: laag, een uur, blok 3, in een gat. Vijf taken gingen naar 'na dag 90', waaronder de Engelstalige versie. Twaalf taken, drie blokken, elke taak een les en een datum.
+</ExampleBusiness>
+
+<Checklist id="seo-geo-ai-search-van-audit-naar-actieplan-1" title="Klaar als" items={[
+  "Alle bevindingen uit audit, benchmark, baseline en presence audit op één lijst, met het aantal bovenaan",
+  "Elke bevinding herschreven als taak die iemand anders kan controleren",
+  "Elke taak heeft impact (hoog, medium, laag) en inspanning (uur, dag, week)",
+  "Elke taak verwijst naar de les waar de uitleg staat",
+  "Gesorteerd op impact, dan inspanning; de bovenste drie hebben een eigenaar en een datum binnen twee weken",
+  "Geschrapt tot wat in negentig dagen past; de rest staat op 'na dag 90'",
+]} />
+
+## Wat je bewaart voor later
+
+Deze lijst is het 90-dagen actieplan in je eindproject; daar verdeel je hem over drie blokken en koppel je per blok de meting die zou moeten bewegen. Na negentig dagen doe je de audit van dezelfde drie pagina's opnieuw en lees je de lijst na: wat af is, wat niet, en wat de audit en de meetrondes daarover zeggen. De lijst 'na dag 90' is het begin van het volgende plan.
+
+## Samengevat
+
+- Vier bronnen, één lijst. Bevindingen worden taken met een controleerbaar resultaat.
+- Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is.
+- Elke taak een les, een eigenaar en een datum of blok. Schrappen tot het past.
+- Snel en klein in de gaten, niet bovenaan.
+
+## Volgende les
+
+Voor je het eindproject begint, één quick-win van zes minuten. In **Meet vandaag je eerste AI referral traffic** open je één standaardrapport, zoek je op vijf bronnen en noteer je één getal met datum. Heb je het segment uit module 6 gebouwd, dan is het een controle; heb je dat overgeslagen, dan is dit je eerste meting.

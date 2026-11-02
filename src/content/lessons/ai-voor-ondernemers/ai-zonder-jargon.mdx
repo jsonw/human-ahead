@@ -1,0 +1,97 @@
+## Wat je leert
+
+- Wat mensen bedoelen als ze "AI" zeggen — en waarom dat vier verschillende dingen tegelijk is.
+- Welke van die vier jij als ondernemer eigenlijk gebruikt.
+- Een zin waarmee je elk AI-verkoopverhaal kunt wegen.
+
+## Waarom dit belangrijk is
+
+Je krijgt elke week een nieuwsbrief, een LinkedIn-post of een leverancier die "AI" zegt. Zolang je niet weet welke AI, kun je niet beoordelen of het iets voor je bedrijf is. Dat kost je óf geld aan dingen die je niet nodig hebt, óf kansen die je laat liggen omdat alles op hetzelfde lijkt.
+
+Na deze les hoor je in één zin welke soort iemand bedoelt. Dat scheelt gesprekken, abonnementen en vergissingen.
+
+## De kern
+
+"AI" is geen ding. Het is een verzamelnaam voor vier lagen die op elkaar bouwen.
+
+<ConceptDiagram title="Vier lagen, elk gebouwd op de vorige" steps={[
+  { label: "1. Regels", sub: "Als dit, dan dat" },
+  { label: "2. Machine learning", sub: "Patronen uit voorbeelden" },
+  { label: "3. Generatieve AI", sub: "Maakt iets nieuws", accent: true },
+  { label: "4. Agents", sub: "Voert stappen uit" },
+]} caption="Als ondernemer werk je bijna altijd op laag drie." />
+
+**1. Regels.** De oudste vorm. Iemand schrijft op: als dit, dan dat. Je spamfilter van tien jaar geleden, de routeplanner, de thermostaat. Nuttig, maar niet wat mensen vandaag bedoelen.
+
+**2. Machine learning.** In plaats van regels te schrijven geef je het systeem duizenden voorbeelden en laat je het zelf de patronen vinden. Je bank herkent zo een verdachte transactie; je webshop stelt zo producten voor. Dit draait al jaren onzichtbaar op de achtergrond van bijna alles.
+
+**3. Generatieve AI.** De sprong van de laatste jaren. Het systeem herkent niet alleen patronen — het maakt iets nieuws op basis van die patronen. Tekst, beeld, geluid, code. Dit is wat ChatGPT, Claude, Gemini en Midjourney doen, en dit is wat vrijwel iedereen bedoelt als ze nu "AI" zeggen.
+
+**4. Agents.** Het nieuwste laagje. Generatieve AI die niet alleen antwoordt, maar stappen zet: iets opzoeken, een bericht opstellen, een taak aanmaken, nog eens kijken of het gelukt is. Veelbelovend en nog volop in ontwikkeling.
+
+Als ondernemer werk je bijna altijd op laag drie. Laag vier komt eraan, laag twee zit al in je software, laag één is geen gespreksonderwerp meer.
+
+## Zo werkt het
+
+Zo plaats je een gesprek of een aanbod in de juiste laag:
+
+1. **Maakt het iets nieuws?** Een tekst, een afbeelding, een samenvatting die er nog niet was? Dan is het generatieve AI (laag drie).
+2. **Voert het zelfstandig stappen uit** in andere systemen — mailen, boeken, aanpassen? Dan is het een agent (laag vier), en wil je weten wie er controleert.
+3. **Herkent of voorspelt het alleen** — fraude, voorkeuren, verkoopcijfers? Dan is het machine learning (laag twee). Zit waarschijnlijk al in software die je hebt.
+4. **Niets van dit alles,** maar wel "slim"? Dan zijn het regels met een AI-sticker.
+
+<Callout kind="note" title="De weegzin">
+Vraag bij elk aanbod: *"Welke laag is dit, en wat gebeurt er als het fout gaat?"* Een generatieve tool die een tekst verkeerd schrijft, corrigeer je. Een agent die een verkeerde mail verstuurt, niet.
+</Callout>
+
+## Voorbeeld
+
+Een installatiebedrijf met acht medewerkers krijgt drie aanbiedingen in één maand.
+
+- Een leverancier van de planningssoftware kondigt "AI-planning" aan: het systeem voorspelt hoe lang een klus duurt op basis van eerdere klussen. **Laag twee.** Nuttig, waarschijnlijk gewoon een update van wat ze al hebben.
+- Een marketingbureau biedt "AI-content" aan: wekelijks posts en nieuwsbrieven, gegenereerd op basis van hun website. **Laag drie.** De vraag is of die content van hén klinkt, en wie controleert.
+- Een startup biedt een "AI-receptionist" die binnenkomende e-mails leest, afspraken inplant en bevestigingen stuurt. **Laag vier.** Hier wil je precies weten wat er gebeurt als de agent een afspraak op het verkeerde adres plant.
+
+Drie keer "AI". Drie totaal verschillende gesprekken.
+
+<ExampleBusiness id="van-dijk">
+Dit is precies de maand die Van Dijk Installatie had. De eigenaar hing de weegzin boven zijn bureau en beantwoordt sindsdien elk aanbod met twee vragen: welke laag, en wie merkt een fout als eerste? De "AI-receptionist" kreeg een proef — met lezen en voorstellen, zonder definitief inplannen.
+</ExampleBusiness>
+
+<TryIt title="Sorteer wat je al hebt" minutes={10}>
+Pak de drie meest recente berichten, mails of advertenties waarin "AI" voorkwam. Zet er per stuk een laag bij (1 tot 4) en beantwoord de weegzin: wat gebeurt er als het fout gaat?
+
+Dit is geen oefening om tools af te wijzen. Het is een oefening om ze te kunnen plaatsen — zodat je volgende week sneller "nee" of "vertel verder" kunt zeggen.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Een AI-aanbod laten plaatsen" goal="Laat een assistent een aanbieding in de vier lagen plaatsen en de risicovraag beantwoorden." variables={["aanbod"]}>
+Hieronder staat een aanbieding of beschrijving van een AI-product. Plaats het in één van vier lagen: (1) regels, (2) machine learning / voorspellen, (3) generatieve AI / iets nieuws maken, (4) agent / zelfstandig stappen uitvoeren.
+
+Geef daarna in twee zinnen antwoord op: wat gebeurt er in dit geval als het systeem een fout maakt, en wie merkt dat als eerste?
+
+Wees nuchter. Als de beschrijving te vaag is om de laag te bepalen, zeg dat en noem de vraag die ik de aanbieder moet stellen.
+
+Aanbod:
+\{aanbod\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Een boekhoudpakket "herkent automatisch welke bonnetjes bij welke klant horen". Welke laag is dit?
+2. Een tool "schrijft op basis van drie steekwoorden een complete productpagina". Welke laag?
+3. Waarom is de vraag "wat gebeurt er als het fout gaat" belangrijker bij laag vier dan bij laag drie?
+
+*Antwoorden: 1 — laag twee, machine learning: het herkent patronen, maakt niets nieuws. 2 — laag drie, generatieve AI. 3 — omdat een agent handelt in andere systemen; een fout bereikt een klant of een administratie voordat jij hem ziet.*
+
+## Samengevat
+
+- "AI" is een verzamelnaam voor vier lagen: regels, machine learning, generatieve AI en agents.
+- Als ondernemer gebruik je vrijwel altijd laag drie; laag twee zit al in je software.
+- Plaats elk aanbod in een laag en stel de weegzin: wat gebeurt er als het fout gaat?
+- Hoe hoger de laag, hoe belangrijker de vraag wie er controleert.
+
+## Volgende les
+
+Nu je weet dat je op laag drie werkt, is de volgende vraag: wat zit daar eigenlijk onder? In **Machine learning, generatieve AI en LLM's** kijken we één laag dieper — net genoeg om te begrijpen waarom een taalmodel zo overtuigend kan liegen.

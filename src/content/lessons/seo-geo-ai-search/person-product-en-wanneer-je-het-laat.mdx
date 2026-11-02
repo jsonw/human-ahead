@@ -1,0 +1,94 @@
+## Wat je leert
+
+- Wanneer een Person-beschrijving zinvol is, en hoe die het bewijs van expertise ondersteunt.
+- Waarom de meeste diensten geen Product zijn, en wat er gebeurt als je ze toch zo markeert.
+- Drie situaties waarin niet markeren de juiste keuze is.
+
+## Waarom dit belangrijk is
+
+Na de vier basistypes komt de verleiding: er is zoveel meer te markeren. Reviews, prijzen, veelgestelde vragen, instructies, evenementen, personen. Voor sommige daarvan bestaat een goede reden. Voor de meeste geldt dat ze óf niet van toepassing zijn op wat je doet, óf dat Google er geen rijke weergave meer voor toont, óf dat je ze alleen kunt invullen door iets te beweren dat niet zichtbaar op de pagina staat. Deze les gaat over de twee types die het vaakst goed én fout gaan, en over de discipline om het soms te laten.
+
+## De kern
+
+<ConceptDiagram title="Markeren of laten" steps={[
+  { label: "Staat het zichtbaar op de pagina?", sub: "Nee: niet markeren" },
+  { label: "Is het waar en controleerbaar?", sub: "Nee: niet markeren" },
+  { label: "Is dit echt wat het type beschrijft?", sub: "Een dienst is geen Product", accent: true },
+  { label: "Markeren", sub: "En controleren met de validator" },
+]} caption="Drie vragen, in deze volgorde. Als een van de drie nee is, laat je het. Dat is geen gemiste kans; het is de reden dat je overige markup geloofwaardig blijft." />
+
+## Person
+
+Een Person-beschrijving zegt wie iemand is: naam, functie, bij welke organisatie, en waar dezelfde persoon elders op het web te vinden is. Hij hoort op twee plekken: als `author` in een Article (vorige les), en op een eigen auteurs- of teampagina als volledig blok.
+
+Waarom dit ertoe doet voor deze cursus: in module 3 was "wie schrijft dit en waarom kan die het weten" een van de drie soorten bewijs. Een Person-blok met `jobTitle`, `worksFor` (verwijzing naar je Organization via het `@id`) en `sameAs` naar een LinkedIn-profiel maakt die koppeling expliciet voor machines. Het bevestigt dat de monteur die over warmtepompen schrijft, bij het installatiebedrijf werkt en een echt profiel heeft.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.studionoord.example/over-ons/sam-de-vries#person",
+  "name": "Sam de Vries",
+  "jobTitle": "Eigenaar en interieurontwerper",
+  "worksFor": {
+    "@id": "https://www.studionoord.example/#organization"
+  },
+  "url": "https://www.studionoord.example/over-ons/sam-de-vries",
+  "sameAs": [
+    "https://www.linkedin.com/in/sam-de-vries-example"
+  ]
+}
+```
+
+Wanneer je het laat: als de persoon niet zichtbaar op de site staat met naam en functie, als iemand niet wil dat zijn naam gekoppeld wordt (dat recht heeft hij), of als "de auteur" in werkelijkheid een bureau of een model is. In dat laatste geval is de oplossing niet een verzonnen auteur maar een echte: iemand uit het bedrijf die de tekst inhoudelijk verantwoordt en dat ook doet.
+
+<Callout kind="note" title="Persoonsgegevens">
+Een Person-blok bevat persoonsgegevens. Naam en functie van een medewerker op een bedrijfswebsite zijn gebruikelijk, maar bespreek het met de persoon zelf en zet er niets in wat niet ook zichtbaar op de pagina staat. Geen privé-e-mailadres, geen geboortedatum, geen woonadres. Wat je niet zichtbaar publiceert, hoort ook niet in de machinelaag.
+</Callout>
+
+## Product
+
+Product beschrijft iets dat je verkoopt met een prijs, een beschikbaarheid en eventueel beoordelingen. Google toont daarvoor rijke weergaven met prijs en voorraad, bedoeld voor webshops en productpagina's.
+
+De meeste MKB-diensten zijn geen Product. Een warmtepompinstallatie op maat, een interieurontwerp, een coachingstraject: ze hebben geen vaste prijs die op de pagina staat, geen voorraad, en geen productbeoordelingen die bij dat ene item horen. Wie zo'n dienst toch als Product markeert, moet velden invullen die niet kloppen: een prijs die "vanaf" is of niet op de pagina staat, een beschikbaarheid die niets betekent, beoordelingen die over het bedrijf gaan en niet over het product.
+
+Dat is precies het scenario uit de quizvraag van deze module: misleidende markup. Googles richtlijnen eisen dat wat je markeert overeenkomt met de zichtbare inhoud. De gevolgen lopen van het negeren van je markup tot een handmatige maatregel die al je rijke weergaven uitschakelt. En voor elk systeem dat betrouwbaarheid inschat, is een machinelaag die iets anders zegt dan de pagina een reden om je minder te vertrouwen, niet meer.
+
+Wanneer Product wél klopt: je verkoopt iets met een vaste, zichtbare prijs. Een workshopkaart van een vast bedrag, een pakket met een vaste prijs, een fysiek product in een webshop. Dan vul je `name`, `description`, `offers` met `price`, `priceCurrency` en `availability`, en alleen `aggregateRating` als er zichtbare beoordelingen van dat specifieke product op de pagina staan.
+
+Voor diensten zonder vaste prijs bestaat het type `Service`. Het beschrijft wat je aanbiedt en voor wie, zonder prijs- of voorraadvelden. Google toont er geen rijke weergave voor, en dat is prima: het doel is een juiste beschrijving, niet een sterretje.
+
+<MistakeCard mistake="Alle dienstenpagina's als Product markeren met een 'vanaf'-prijs die nergens zichtbaar staat en de Google-reviews van het bedrijf als productbeoordeling, omdat 'dat sterren oplevert in Google'." fix="Diensten als Service beschrijven, zonder prijs als die niet vast en zichtbaar is. Product alleen voor wat echt een product met vaste prijs is. Bedrijfsreviews blijven waar ze zijn: bij het bedrijf, niet bij een product." />
+
+## Drie keer laten
+
+**1. FAQ-markup voor een gewone bedrijfssite.** Google toont rijke FAQ-weergaven sinds 2023 alleen nog voor een beperkte groep sites, vooral overheid en gezondheidszorg. Een FAQ op je pagina zetten omdat klanten die vragen stellen is goed (module 4). De markup toevoegen in de verwachting van een rijke weergave is tijd die je beter aan de inhoud besteedt. Hetzelfde geldt voor HowTo, waarvoor Google de rijke weergave heeft beëindigd.
+
+**2. Beoordelingen van jezelf.** `aggregateRating` op je eigen Organization of LocalBusiness, gevuld met je eigen verzamelde reviews, toont Google niet als rijke weergave. Reviews horen op het platform waar ze zijn gegeven; je kunt er zichtbaar naar linken, en dat is voor een systeem controleerbaarder dan een getal in je eigen code.
+
+**3. Alles waarvan je niet zeker weet of het waar is.** Oprichtingsjaar, aantal medewerkers, prijzen die volgende maand anders zijn, een auteur die het misschien schreef. Twijfel is een reden om het veld leeg te laten. Een onvolledig maar correct schema is beter dan een volledig schema met één fout, want die ene fout maakt de rest verdacht.
+
+<ExampleBusiness id="studio-noord">
+Een bureau had Sam voorgesteld om "het maximale uit structured data te halen": Product op elke dienst met vanafprijzen, FAQPage op elke pagina, aggregateRating met de Google-reviews en HowTo op het stappenplan van een interieurtraject. Het klonk grondig.
+
+Sam liep de drie vragen af. De vanafprijzen stonden niet op de pagina's: laten. FAQ en HowTo leveren voor zijn type site geen rijke weergave meer op: laten, de FAQ zelf blijft gewoon zichtbaar staan. De bedrijfsreviews als beoordeling: laten, met een zichtbare link naar het Google-profiel in plaats daarvan. Wat overbleef: een Person-blok voor hemzelf en zijn twee ontwerpers op hun teampagina, en Service-beschrijvingen zonder prijs voor de drie diensten. Minder markup dan voorgesteld, en alles ervan klopt.
+</ExampleBusiness>
+
+## Controleer jezelf
+
+1. Waarom hoort een Person-blok bij het bewijs van expertise uit module 3?
+2. Je coachingstraject kost "vanaf € 1.200" en dat staat niet op de pagina. Mag je het als Product met die prijs markeren?
+3. Waarom is een onvolledig maar correct schema beter dan een volledig schema met één fout?
+
+*Antwoorden: 1 — het maakt expliciet dat de auteur een echte persoon is met een functie bij jouw organisatie en een controleerbaar profiel elders, zodat machines de koppeling tussen tekst, schrijver en bedrijf kunnen leggen. 2 — nee: de prijs staat niet zichtbaar op de pagina en is geen vaste prijs, dus de markup zou iets beweren dat de pagina niet laat zien; gebruik Service zonder prijs, of zet een echte vaste prijs zichtbaar neer en markeer die. 3 — één aantoonbare fout maakt de hele machinelaag onbetrouwbaar voor systemen die de laag met de zichtbare inhoud vergelijken; wat je weglaat kan niet fout zijn.*
+
+## Samengevat
+
+- Person koppelt een echte, zichtbare auteur aan je organisatie en zijn profiel elders. Alleen met instemming, alleen wat zichtbaar is.
+- De meeste diensten zijn Service, geen Product. Product alleen bij een vaste, zichtbare prijs.
+- Drie keer laten: FAQ- en HowTo-markup voor gewone bedrijfssites, beoordelingen van jezelf, alles waarvan je niet zeker bent.
+- Drie vragen vóór elk type: zichtbaar, waar, en is dit echt wat het type beschrijft?
+
+## Volgende les
+
+Dit was module 5: de machinelaag staat, en hij zegt alleen wat waar is. Module 6 verlegt de blik van je site naar je cijfers. In **Waar komt AI-verkeer vandaan?** kijken we hoe ChatGPT, Perplexity, Copilot en Gemini als verwijzende bron in je analytics verschijnen, wat technisch herkenbaar is en wat niet.

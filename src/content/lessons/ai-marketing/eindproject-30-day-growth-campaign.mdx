@@ -1,0 +1,128 @@
+Je hebt in zes modules zes dingen gebouwd. Los van elkaar zijn het oefeningen. Samen zijn het een campagne die je morgen kunt starten. Het eindproject is het samenvoegen, aanscherpen en testen van die zes op de enige vraag die telt: kun je hiermee dertig dagen lang elke dag weten wat je moet doen en op dag 30 eerlijk zeggen of het werkte?
+
+## Wat je maakt
+
+Eén document, de 30-Day Growth Campaign, met zes onderdelen die precies de deliverables van de cursus zijn:
+
+1. Strategie op één pagina
+2. Vijf pijnpunten in klanttaal
+3. Boodschaphiërarchie met bewijs
+4. Kanaalplan met varianten
+5. Personalisatieregels
+6. Meetplan met nulmeting
+
+Plus een voorblad van tien regels: wat de campagne is, voor wie, het idee, de ene conversie, het doel, de startdatum. Iemand die alleen het voorblad leest, weet wat er gaat gebeuren.
+
+<Callout kind="note" title="Wat AI hier doet en niet doet">
+Je hebt alles al. AI helpt in dit project op drie manieren: het leest je document als criticus, het speelt de persoon die het moet uitvoeren, en het controleert of de zes onderdelen elkaar niet tegenspreken. Het schrijft geen onderdeel voor je. Als een onderdeel ontbreekt of zwak is, ga je terug naar de bijbehorende les.
+</Callout>
+
+<WorkflowMap title="De dertig dagen in blokken" nodes={[
+  { kind: "trigger", label: "Dag 0: nulmeting vast, briefing klaar" },
+  { kind: "action", label: "Dag 1–3: landingspagina live, meting getest" },
+  { kind: "action", label: "Dag 4–25: kanalen volgens plan" },
+  { kind: "logic", label: "Dag 10 en 20: tussenstand, één bijsturing max" },
+  { kind: "exception", label: "Afwijking van briefing → terug naar idee" },
+  { kind: "human", label: "Dag 30: vergelijken met nulmeting" },
+  { kind: "output", label: "Eén geleerde les voor campagne 2" },
+]} />
+
+<BuildStep n={1} title="Strategie op één pagina" minutes={8}>
+Pak het canvas uit module 1. Lees het met je onderzoek uit module 2 ernaast. Klopt het probleem nog met de pijnpunten? Klopt de positionering nog met wat concurrenten zeggen en wat je bezwarenlijst zei? Pas aan wat niet meer klopt. Elk vak maximaal drie zinnen.
+
+Kwaliteitstoets: iemand van buiten kan na het lezen zeggen wie je klant is en waarom die bij jou koopt.
+</BuildStep>
+
+<BuildStep n={2} title="Vijf pijnpunten in klanttaal" minutes={5}>
+De pagina uit module 2, met per pijnpunt het citaat, het aantal, de bronnen en wie ontbreekt. Controleer nog één keer vijf citaten tegen je bronbestand. Bovenaan: totaal, bronnen, periode, wie je niet hebt gehoord.
+
+Kwaliteitstoets: elk pijnpunt staat in een zin die een klant letterlijk zei.
+</BuildStep>
+
+<BuildStep n={3} title="Boodschaphiërarchie met bewijs" minutes={8}>
+Hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing, en de bezwarentabel uit module 3. Per onderbouwing en per bezwaar is de bewijscel gevuld, of de regel is geschrapt, of er staat een eerlijk antwoord dat niets wegpraat.
+
+Kwaliteitstoets: geen bewering zonder iets dat de klant kan controleren. Geen enkele onderbouwing die een concurrent ook kan zeggen.
+</BuildStep>
+
+<BuildStep n={4} title="Kanaalplan met varianten" minutes={10}>
+Het grote idee in één zin. Per kanaal: rol, deel van de boodschap, actie, waarheen. Per kanaal de gekozen uiting en de bewaarde testvariant uit module 4, met het keuzeblad. Alles verwijst naar dezelfde actie op dezelfde plek.
+
+Doe de koppentest nog een keer: lees alle koppen, onderwerpregels en openingszinnen achter elkaar. Eén campagne hoorbaar.
+
+Kwaliteitstoets: elke uiting eindigt bij de ene conversie; alleen de landingspagina draagt de hele hiërarchie.
+</BuildStep>
+
+<BuildStep n={5} title="Personalisatieregels" minutes={7}>
+De drie tot vijf regels uit module 5 ('wie X deed, krijgt Y'), met per regel de uitleg in één zin voor de klant en de tabel uit de AVG-les: gegevens, grondslag, doel, binnen doel. Daaronder de niet-lijst: signalen en gegevens die je bewust niet gebruikt, met reden.
+
+Kwaliteitstoets: elke regel heeft een ja op alle drie de AVG-vragen; elke regel kun je de klant vertellen zonder te schamen.
+</BuildStep>
+
+<BuildStep n={6} title="Meetplan met nulmeting" minutes={10}>
+Doel in een getal, de ene primaire conversie, de nulmeting per bron over drie maanden met wat er speelde, de tussenstappen als context, hoe je telt (eigen link per kanaal, bronvraag op het formulier), het ene experiment (twee varianten, één verschil, wat beter betekent, hoe lang), en letterlijk wat je op dag 30 met wat vergelijkt.
+
+Kwaliteitstoets: de nulmeting staat er met getallen, niet met 'we gaan uit van'. Er is precies één conversie en één experiment.
+</BuildStep>
+
+<BuildStep n={7} title="Voorblad en de uitvoerbaarheidstest" minutes={12}>
+Schrijf het voorblad: tien regels, zie boven. Zet dan het hele document in een nieuw gesprek met de prompt hieronder en laat een assistent de persoon spelen die de campagne moet uitvoeren zonder jou. Elke vraag die hij stelt en die het document niet beantwoordt, is een gat. Vul het, of noteer het bewust als beslissing die je zelf neemt op dat moment.
+
+Laat daarna een collega, partner of andere ondernemer het voorblad en het kanaalplan lezen en vraag: "Wat zou jij op dag 1 doen?" Als het antwoord klopt met je plan, ben je klaar.
+</BuildStep>
+
+<PromptBlock title="Uitvoerder zonder context" goal="Laat een assistent je campagnedocument lezen als iemand die het moet uitvoeren en jou niet kan bereiken, zodat elk gat zichtbaar wordt." variables={["document"]}>
+Hieronder staat mijn complete campagnedocument voor dertig dagen: strategie, pijnpunten, boodschaphiërarchie, kanaalplan met varianten, personalisatieregels en meetplan.
+
+Speel een freelance marketeer die deze campagne vanaf morgen moet uitvoeren. Je kent mijn bedrijf niet en je kunt mij dertig dagen niet bereiken. Lees alles en geef:
+1. Wat je op dag 1, dag 2 en dag 3 precies zou doen, op basis van het document alleen.
+2. Elke vraag die je zou willen stellen en die het document niet beantwoordt.
+3. Elke plek waar twee onderdelen elkaar tegenspreken (bijvoorbeeld een kanaal in het kanaalplan dat niet in de strategie staat, of een belofte in een uiting die niet in de hiërarchie staat).
+4. Elk cijfer, elke naam en elke belofte waarvan je niet ziet waar hij vandaan komt.
+5. Wat je op dag 30 zou rapporteren, en of het document je genoeg geeft om dat eerlijk te doen.
+
+Verbeter niets. Vraag en wijs aan.
+
+Document:
+\{document\}
+</PromptBlock>
+
+<ExampleBusiness id="studio-noord">
+Sams uitvoerder-test leverde zeven vragen op. Vier waren gaten: wie keurt een post goed voordat hij live gaat, wat gebeurt er als een projectklant zijn toestemming intrekt, welke dag van de week gaan de mails, en wie beantwoordt aanvragen uit het formulier binnen welke tijd. Twee waren tegenstrijdigheden: het kanaalplan noemde een nieuwsbrief die niet in het strategiecanvas stond, en één advertentievariant beloofde "binnen een week een ontwerp", wat nergens in de hiërarchie of de bewijstabel voorkwam. Eén vraag was geen gat maar een beslissing die hij bewust op dag 10 neemt. Alles in een half uur gevonden; zonder de test had hij het op dag 12 gemerkt.
+</ExampleBusiness>
+
+## Hoe je het test op echte taken
+
+Een document is pas een campagne als het dertig dagen overleeft. Drie tests vóór dag 1:
+
+- **De dag-1-test.** Open het document en doe wat er voor dag 1 staat. Als je moet nadenken wat dat is, staat het er niet duidelijk genoeg.
+- **De meettest.** Vul het formulier zelf in via elke kanaallink. Komt het binnen met de juiste bron? Staat de bronvraag erop? Zo niet, repareer het nu; op dag 30 is het te laat.
+- **De afwijkingstest.** Laat een assistent in het project één nieuwe uiting maken en controleer: komt die uit de briefing, volgt hij de stem, eindigt hij bij de conversie? Als dat werkt, kun je tijdens de campagne bijmaken zonder te verwateren.
+
+<Checklist id="ai-marketing-eindproject-30-day-growth-campaign-1" title="Kwaliteitscriteria 30-Day Growth Campaign" items={[
+  "Voorblad van tien regels: iemand van buiten weet wat er gaat gebeuren",
+  "Strategie op één pagina, bijgewerkt met het onderzoek, elk vak maximaal drie zinnen",
+  "Vijf pijnpunten in letterlijke klanttaal, met aantal, bron en wie ontbreekt",
+  "Hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing; bezwarentabel zonder lege cellen of met eerlijk antwoord",
+  "Eén idee; per kanaal rol, boodschap, actie; koppentest doorstaan; testvarianten bewaard",
+  "Personalisatieregels met uitleg in één zin, AVG-tabel met drie keer ja, en een niet-lijst",
+  "Meetplan met nulmeting in getallen, één primaire conversie, één experiment, letterlijke vergelijking op dag 30",
+  "Uitvoerder-test gedaan: alle gaten gevuld of bewust als beslissing genoteerd",
+  "Meettest gedaan: elk kanaal levert een aanvraag met de juiste bron",
+  "Geen cijfer, naam of belofte in het document zonder herleidbare bron",
+]} />
+
+## Wat je bewaart
+
+Het document zelf, met datum en versienummer. Op dag 10 en dag 20 een tussenstand van vijf regels. Op dag 30 een evaluatie van één pagina: het getal naast de nulmeting, wat er verder speelde, de uitkomst van het experiment, en één geleerde les voor campagne twee. Die ene les is het waardevolste dat je uit dertig dagen haalt. Bewaar hem bij het keuzeblad uit module 4, zodat je bij de volgende campagne kunt zien waar je onderzoek gelijk had en waar niet.
+
+## Samengevat
+
+- Zes deliverables, één document, één voorblad. Iemand anders moet het kunnen uitvoeren.
+- AI leest als criticus en speelt de uitvoerder; het schrijft geen onderdeel.
+- Drie tests vóór dag 1: dag-1-test, meettest, afwijkingstest.
+- Op dag 30 vergelijk je met de nulmeting en neem je één les mee. Dat is het rendement.
+
+## Volgende les
+
+Dit was de laatste les van AI Marketing. Je hebt nu een campagne die van jou is, gebouwd op echt klantonderzoek, met bewijs, in je eigen stem, en met een meetplan dat eerlijk is over wat je kunt weten. Wat je waarschijnlijk tijdens de campagne merkt: content maken blijft het meeste werk vragen. Daar gaat cursus 5, **AI Content Engine**, over: een herhaalbaar contentsysteem dat elke maand draait, in jouw stem, van idee tot publicatie tot hergebruik tot meting. Je stemprofiel en je boodschaphiërarchie neem je mee; ze zijn daar het fundament.

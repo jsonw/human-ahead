@@ -1,0 +1,76 @@
+## Wat je leert
+
+- Wat technische schuld is en waarom AI-gegenereerde apps er in hoog tempo veel van opbouwen.
+- De drie plekken waar de rekening later terugkomt: begrip, beveiliging en afhankelijkheid.
+- Drie gewoontes vanaf dag één die die rekening klein houden.
+
+## Waarom dit belangrijk is
+
+Een app die in een middag staat, voelt gratis. Dat is hij niet. Je betaalt alleen later, en in een andere munt: uren van iemand die moet uitzoeken wat er is gebouwd, een datalek dat je had kunnen voorkomen, of een tool waar je niet meer vanaf komt. Deze les laat je zien waar die kosten precies ontstaan, zodat je ze ziet aankomen in plaats van ze te ontdekken.
+
+## De kern
+
+<Definition term="Technische schuld">
+Alles wat je nu snel oplost en later duurder moet herstellen. Een veld dat 'even' een tekstvak werd in plaats van een keuzelijst. Een toegangsregel die 'later' komt. Code die niemand heeft gelezen. Net als financiële schuld is het niet per se verkeerd, zolang je weet dat je hem hebt en wat de rente is.
+</Definition>
+
+Developers bouwen al decennia technische schuld op. Het nieuwe is het tempo. Een prompt-to-app-tool genereert in een uur wat een team vroeger in weken maakte, en genereert daarmee ook in een uur de schuld van weken. Jij hebt niets geschreven, dus jij hebt ook niets gezien.
+
+De rekening komt op drie plekken terug.
+
+<ConceptDiagram title="Waar de kosten later terugkomen" steps={[
+  { label: "Begrip", sub: "Niemand weet wat er is gebouwd" },
+  { label: "Beveiliging", sub: "Wat ontbreekt, zie je niet in de demo", accent: true },
+  { label: "Afhankelijkheid", sub: "Je kunt niet weg, of niet verder" },
+]} caption="De eerste twee ontstaan tijdens het bouwen. De derde merk je pas als je iets wilt veranderen." />
+
+**Begrip.** De tool heeft honderden bestanden gemaakt. Jij hebt er nul gelezen. Zolang alles werkt, maakt dat niet uit. Zodra iets moet veranderen, de btw, een nieuwe collega met een andere rol, een veld erbij, moet iemand begrijpen hoe het in elkaar zit. Als die iemand er niet is, begin je elke wijziging bij nul: je beschrijft opnieuw, de tool genereert opnieuw, en soms gaat er iets anders stuk dat gisteren nog werkte.
+
+**Beveiliging.** Dit is de duurste categorie, omdat je de schuld niet voelt tot hij wordt geïnd. Een app zonder goede toegangsregels werkt precies hetzelfde als een app mét toegangsregels, tot het moment dat iemand een URL aanpast en de gegevens van een ander ziet. Een API-sleutel in de browsercode werkt perfect, tot iemand hem kopieert en op jouw kosten gebruikt. De demo laat geen van beide zien.
+
+**Afhankelijkheid.** Twee richtingen. Je raakt afhankelijk van de tool: als de prijs verandert of de dienst stopt, moet je weten of je de code en de gegevens kunt meenemen. En je raakt afhankelijk van de ene persoon die de app 'snapt'. Als die vertrekt, vertrekt het begrip mee.
+
+<Callout kind="warning" title="Beveiliging is geen functie die je later toevoegt">
+Een ontbrekende knop voeg je later toe. Een ontbrekende toegangsregel is anders: alle gegevens die er in de tussentijd in stonden, waren in die periode voor iedereen zichtbaar die wist waar hij moest kijken. Dat draai je niet terug.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Van Dijk Installatie bouwt in een middag een app waarin monteurs per klus de gebruikte materialen invoeren. Het werkt. Na drie maanden wil de kantoormedewerker een extra veld: of het materiaal uit de bus kwam of is bijbesteld. Ze beschrijft het, de tool past het aan. Het veld komt erbij. Alleen verdwijnen ook de totalen per maand, die de eigenaar elke eerste van de maand gebruikt. Niemand weet waarom, want niemand weet hoe de totalen werden berekend. De oplossing kost een developer een halve dag: een uur zoeken, een kwartier herstellen, de rest documenteren wat er eigenlijk staat. Die documentatie had de tool in de eerste middag in vijf minuten kunnen genereren.
+</ExampleBusiness>
+
+De schuld hier was niet de app. De schuld was dat niemand één pagina had waarop stond wat de app doet, waar de gegevens staan en hoe de belangrijkste overzichten worden berekend.
+
+## Drie gewoontes vanaf dag één
+
+Je hoeft geen developer te worden. Je hoeft drie dingen te doen die een developer ook zou doen.
+
+1. **Laat documentatie meegenereren, en lees die.** Vraag de tool na elke grotere ronde om één pagina bij te werken: wat doet de app, welke gegevens staan waar, wie mag wat, welke externe diensten worden gebruikt. Begrijp je de pagina niet, dan is dat het signaal, niet een detail.
+2. **Nepgegevens tot de controles klaar zijn.** Bouw en test met verzonnen klanten en verzonnen bedragen. Echte gegevens gaan er pas in als je de drie vragen uit de vorige les hebt beantwoord: wie ziet wat, waar staan de sleutels, wie begrijpt dit later.
+3. **Benoem een eigenaar en een exit.** Eén persoon in je bedrijf is eigenaar van de app, ook als een developer hem onderhoudt. En je weet hoe je de gegevens eruit krijgt als je stopt met de tool. Vraag dat vóór je begint, niet als het nodig is.
+
+<TryIt title="Schat de rente op je eigen idee" minutes={10}>
+Neem de interne tool die je in de vorige les hebt beschreven. Beantwoord per categorie één vraag. Begrip: wie in je bedrijf zou over drie maanden een aanpassing kunnen beschrijven en controleren? Beveiliging: zitten er gegevens van meer dan één persoon in? Afhankelijkheid: wat doe je als de tool volgende maand drie keer zo duur wordt?
+
+Een eerlijk 'weet ik niet' is een prima antwoord. Het is precies de plek waar je schuld opbouwt.
+</TryIt>
+
+## Controleer jezelf
+
+1. Waarom bouwen AI-gegenereerde apps sneller technische schuld op dan handgeschreven code?
+2. Welke van de drie categorieën is het duurst, en waarom merk je die niet tijdens de demo?
+3. Wat had het probleem bij Van Dijk voorkomen?
+
+*Antwoorden: 1 — het tempo: in een uur ontstaat de schuld van weken, en jij hebt niets van de code gezien. 2 — beveiliging: een app zonder toegangsregels werkt identiek aan een app met toegangsregels, tot iemand misbruik maakt. 3 — één pagina documentatie, meegegenereerd en gelezen, waarin stond hoe de maandtotalen werden berekend.*
+
+## Samengevat
+
+- Technische schuld is uitgestelde kosten. AI-tools maken hem in uren in plaats van weken.
+- De rekening komt terug bij begrip, beveiliging en afhankelijkheid. Beveiliging is de duurste, omdat je hem pas voelt als hij wordt geïnd.
+- Drie gewoontes: documentatie meegenereren en lezen, nepgegevens tot de controles klaar zijn, een eigenaar en een exit benoemen.
+- Je hoeft de code niet te kunnen lezen. Je moet weten wat je niet weet.
+
+## Volgende les
+
+Je kent nu de kosten. In module 2 leer je de werkwijze die ze klein houdt. **Beschrijf, genereer, inspecteer, itereer, test** zijn vijf stappen die bij elke prompt-to-app-tool hetzelfde zijn, en de twee waar het misgaat zijn precies de twee die beginners overslaan.

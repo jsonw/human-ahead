@@ -1,0 +1,87 @@
+## Wat je leert
+
+- Het verschil tussen tool-first en probleem-first denken, en waarom het eerste zo verleidelijk is.
+- De drie vragen waarmee een probleem-first aanpak begint.
+- Hoe je losse experimenten omzet in een manier van werken.
+
+## Waarom dit belangrijk is
+
+"We hebben nu Copilot" is geen strategie. "Drie collega's gebruiken ChatGPT" ook niet. De meeste bedrijven zitten na een jaar experimenteren precies hier: licenties, enthousiasme bij enkelen, geen afspraken, geen idee wat het oplevert. Deze les is het omslagpunt van losse tools naar een bedrijf dat AI bewust inzet — en het begint met de volgorde omdraaien.
+
+## De kern
+
+**Tool-first** gaat zo: er verschijnt een nieuwe tool, iemand is enthousiast, er komt een licentie, en daarna gaat men op zoek naar wat je ermee kunt. Dit is hoe vrijwel iedereen begint, en het is niet dom — het is nieuwsgierigheid. Maar het schaalt niet. Na een jaar heb je vijf tools, drie overlappen, niemand weet wat er in welke zit, en de directie vraagt wat het heeft opgeleverd.
+
+**Probleem-first** draait het om. Je begint bij drie vragen:
+
+1. **Waar verliezen we tijd, geld of kwaliteit?** Niet in het algemeen, maar concreet: welk proces, welke taak, hoe vaak, hoeveel.
+2. **Is dat herhalend en voorspelbaar?** Alleen dan loont automatiseren of standaardiseren. Eenmalige problemen los je anders op.
+3. **Wat is het kleinste experiment dat aantoont of AI hier helpt?** Niet een tool uitrollen, maar één taak, één week, één meting.
+
+Pas na die drie vragen komt de tool. En vaak blijkt dan dat je er al een hebt.
+
+<BeforeAfter beforeLabel="Tool-first" afterLabel="Probleem-first" before={<p>Nieuwe tool → licentie → "wat kunnen we ermee?" → na een jaar vijf tools, drie overlappen, niemand weet wat het oplevert.</p>} after={<p>Waar verliezen we tijd? → is het herhalend? → kleinste experiment → dan pas de tool. Vaak heb je hem al; vaak is het geen AI-probleem.</p>} metric="Dezelfde tools, andere volgorde" />
+
+<Callout kind="note" title="Waarom dit zo lastig is">
+Tools zijn concreet en opwindend. Problemen zijn vaag en ongemakkelijk. Het is prettiger om een demo te bekijken dan om op te schrijven waar je bedrijf elke week tijd verliest. Daarom begint deze cursus bij het ongemakkelijke deel — het is het enige deel dat werkt.
+</Callout>
+
+## Zo werkt het
+
+Zo maak je de omslag in één middag:
+
+1. **Inventariseer wat er al is.** Welke tools worden gebruikt — ook de onofficiële, ook de privé-accounts voor werk. Zonder oordeel; je wilt de waarheid.
+2. **Benoem drie problemen.** Vraag drie mensen uit verschillende rollen: "waar verlies jij elke week de meeste tijd aan iets dat elke keer hetzelfde is?" Schrijf hun antwoorden op in hun woorden.
+3. **Koppel tools aan problemen — niet andersom.** Welke van de drie problemen kan een tool die je al hebt oplossen? Welke vraagt om iets nieuws? Welke vraagt helemaal geen AI maar een betere afspraak?
+4. **Kies één experiment.** Eén probleem, één tool, één week, één meting vooraf en achteraf.
+
+## Voorbeeld
+
+Een groothandel met dertig medewerkers heeft licenties voor Copilot, ChatGPT Team en een AI-functie in hun CRM. Gebruik: wisselend. Resultaat: onbekend. De directeur overweegt nóg een tool, voor "AI in de klantenservice".
+
+De omslag: ze vragen drie medewerkers naar hun grootste wekelijkse tijdverlies. Verkoop: "offertes overtypen uit mails van klanten". Administratie: "inkoopfacturen matchen aan bestellingen". Klantenservice: "steeds dezelfde vragen over levertijden".
+
+Drie problemen. Het eerste blijkt oplosbaar met Copilot dat ze al hebben, mits iemand een vaste werkwijze opzet. Het tweede is geen AI-probleem maar een koppelingsprobleem tussen twee systemen. Het derde vraagt om een kennisbank vóór welke tool dan ook.
+
+Geen nieuwe tool. Wel drie concrete projecten, waarvan één deze week kan starten.
+
+<MistakeCard mistake="Nóg een tool aanschaffen voor 'AI in de klantenservice' terwijl de kennisbank op drie plekken iets anders zegt." fix="Eerst het probleem: de kennis klopt niet. Dat los je op met een document en een eigenaar, niet met een abonnement. Daarna past elke tool." />
+
+<TryIt title="Drie mensen, drie problemen" minutes={30}>
+Vraag drie collega's uit verschillende rollen (of, als je alleen werkt: beschrijf drie delen van je eigen week): "Waar verlies je wekelijks de meeste tijd aan iets dat elke keer hetzelfde is?" Noteer het in hun woorden, met hoe vaak en hoe lang.
+
+Koppel daarna per probleem: bestaande tool, nieuwe tool, of geen AI maar een betere afspraak. Kies er één voor een experiment van een week. Dit wordt de eerste regel van je roadmap in module 7.
+</TryIt>
+
+## Human Ahead template
+
+<PromptBlock title="Van tool-lijst naar probleem-lijst" goal="Laat een assistent je toolinventaris en je drie problemen naast elkaar leggen en aanwijzen waar overlap, gaten en niet-AI-oplossingen zitten." variables={["tools", "problemen"]}>
+Hieronder staan de AI-tools die in mijn bedrijf worden gebruikt, en drie problemen waar we wekelijks tijd aan verliezen.
+
+Doe drie dingen. (1) Wijs per probleem aan of een tool die we al hebben het kan oplossen, en zo ja welke en hoe. (2) Wijs aan welk probleem waarschijnlijk géén AI-probleem is maar een proces- of afspraakprobleem. (3) Stel voor elk probleem het kleinste experiment voor: één taak, één week, één meetbare uitkomst. Geen nieuwe tools voorstellen tenzij er echt geen bestaande past.
+
+Tools in gebruik:
+\{tools\}
+
+Problemen:
+\{problemen\}
+</PromptBlock>
+
+## Controleer jezelf
+
+1. Wat is het verschil tussen tool-first en probleem-first?
+2. Waarom is "we hebben nu Copilot" geen strategie?
+3. Wat doe je met een probleem dat herhalend is maar geen AI-probleem blijkt?
+
+*Antwoorden: 1 — tool-first begint bij een tool en zoekt een toepassing; probleem-first begint bij tijdverlies en zoekt dan pas een oplossing. 2 — het is een aankoop, geen antwoord op een vraag; zonder probleem en meting weet je niet wat het oplevert. 3 — oplossen met een betere afspraak of proces; dat je dit kunt zien, is het bewijs dat probleem-first werkt.*
+
+## Samengevat
+
+- Tool-first is natuurlijk maar schaalt niet; probleem-first begint bij tijdverlies.
+- Drie vragen: waar verliezen we, is het herhalend, wat is het kleinste experiment?
+- Inventariseer eerlijk wat er al gebruikt wordt — ook onofficieel.
+- Vaak heb je de tool al; vaak is het geen AI-probleem.
+
+## Volgende les
+
+Je hebt nu drie problemen en één experiment. In **Inventariseer wat er al gebruikt wordt** maak je het toepassingenregister dat elke latere stap nodig heeft — beleid, privacy, roadmap — en dat je in een uur kunt opstellen.

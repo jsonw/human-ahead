@@ -1,0 +1,97 @@
+## Wat je leert
+
+- Hoe je uit één briefing een landingspagina-concept, een e-mailreeks van drie, socialposts en betaalde varianten laat maken, in één werksessie.
+- Waar een model afdrijft van de briefing, en hoe je dat ziet voordat het in alle kanalen zit.
+- De volgorde die werkt: eerst de pagina waar alles naartoe leidt, dan pas de kanalen die ernaartoe leiden.
+
+## Wat je ziet in de video
+
+Een schermopname van een half uur. Eén assistent, één project waarin de briefing van Studio Noord staat (strategie, idee, boodschaphiërarchie, bezwaren, stemprofiel, kanaalplan). We maken achtereenvolgens de landingspagina, drie e-mails, vier socialposts en drie advertentievarianten. Alles komt uit dezelfde briefing; per stuk vragen we alleen om de vorm.
+
+Het idee van Studio Noord: "Alles inclusief, ook de vloer." Elke uiting laat een echt project zien met de offerteprijs en de eindfactuur naast elkaar, en eindigt bij een gratis inventarisatie op locatie.
+
+<ConceptDiagram title="De volgorde in de sessie" steps={[
+  { label: "Briefing in project", sub: "Eenmalig, alles erin" },
+  { label: "Landingspagina", sub: "Het eindpunt eerst", accent: true },
+  { label: "E-mailreeks", sub: "Drie mails naar de pagina" },
+  { label: "Socialposts", sub: "Eén onderbouwing per post" },
+  { label: "Betaalde varianten", sub: "Hoofdbelofte in tien woorden" },
+]} caption="Eerst de plek waar alles naartoe leidt. Anders schrijf je mails naar een pagina die nog niet bestaat en veranderen ze als de pagina er is." />
+
+<BuildStep n={1} title="Briefing in een project zetten" minutes={3}>
+We maken een nieuw project (of custom assistent, afhankelijk van je tool; controleer wat de jouwe ondersteunt) en zetten er zes documenten in: strategiecanvas, vijf pijnpunten, boodschaphiërarchie met bezwarentabel, stemprofiel, kanaalplan, campagnebriefing. Als systeeminstructie: "Alles wat je schrijft komt uit de campagnebriefing. Verzin geen cijfers, cases of beloftes die er niet in staan. Volg het stemprofiel. Vraag als iets ontbreekt."
+
+Dat laatste is belangrijk. Een model dat niet mag verzinnen en wel mag vragen, vraagt.
+</BuildStep>
+
+<WatchPoint at="02:40">
+De eerste vraag die het model stelt: welke projecten mag het als voorbeeld noemen. Dat staat niet in de briefing. We voegen een document toe met twee projecten waarvoor Sam toestemming heeft, met offerteprijs en eindfactuur. Zonder dat document had het model er een verzonnen. Niet uit kwade wil; uit het patroon dat landingspagina's voorbeelden hebben.
+</WatchPoint>
+
+<BuildStep n={2} title="Landingspagina-concept" minutes={8}>
+De eerste echte opdracht. We vragen geen "landingspagina" maar een structuur in blokken, met per blok de functie en de tekst.
+</BuildStep>
+
+<PromptBlock title="Landingspagina uit de briefing" goal="Laat een assistent een landingspagina-concept opbouwen vanuit de boodschaphiërarchie, blok voor blok, met de bezwaren erin." variables={["idee", "actie"]}>
+Maak een landingspagina-concept voor de campagne met het idee '\{idee\}'. De pagina heeft één doel: \{actie\}.
+
+Bouw de pagina in blokken en geef per blok: functie (wat moet dit blok bij de lezer bereiken), kop, tekst, en welk onderdeel van de boodschaphiërarchie of welk bezwaar het draagt. Verplichte blokken: opening met de hoofdbelofte in klanttaal; drie onderbouwingen, elk met het bewijs uit de briefing; de twee grootste bezwaren, eerlijk beantwoord; de twee projectvoorbeelden met offerteprijs en eindfactuur; één duidelijke actie, twee keer op de pagina.
+
+Gebruik alleen cijfers, namen en beloftes die in de briefing staan. Volg het stemprofiel. Als je iets nodig hebt dat ontbreekt, zeg dat in plaats van het te verzinnen.
+</PromptBlock>
+
+<WatchPoint at="07:15">
+Het eerste concept opent met "Ontdek hoe wij jouw kantoor transformeren". Dat staat in het stemprofiel als don't (geen 'ontdek', geen 'transformeren'). We herschrijven de zin niet. We wijzen op het profiel en vragen de hele pagina opnieuw te lezen op don'ts. Het model vindt er zelf nog drie. Dat is de werkwijze: profiel laten toepassen, niet zelf corrigeren.
+</WatchPoint>
+
+<BuildStep n={3} title="E-mailreeks van drie" minutes={7}>
+Drie mails voor mensen die zich via de pagina hebben aangemeld maar nog geen inventarisatie hebben aangevraagd. We geven de rol per mail uit het kanaalplan: mail 1 draagt onderbouwing één met bewijs, mail 2 beantwoordt het grootste bezwaar met een projectvoorbeeld, mail 3 is de uitnodiging met de kleinst mogelijke stap. Elke mail eindigt bij dezelfde actie als de pagina.
+
+De prompt is kort, omdat alles al in het project staat: "Schrijf mail 1 van de reeks volgens het kanaalplan. Onderwerpregel in klanttaal, maximaal acht woorden. Tekst maximaal 150 woorden. Eén link, naar de landingspagina."
+</BuildStep>
+
+<WatchPoint at="14:30">
+Mail 2 bevat de zin "net als honderden tevreden klanten". Dat cijfer staat nergens. Studio Noord heeft vijf mensen en doet twintig projecten per jaar. We laten het model de bron aanwijzen; het kan dat niet en haalt de zin weg. Elk cijfer in elke uiting controleren tegen de briefing is geen optionele stap. Het is de stap.
+</WatchPoint>
+
+<BuildStep n={4} title="Vier socialposts" minutes={6}>
+Rol uit het kanaalplan: LinkedIn trekt aandacht van kantooreigenaren en leidt naar de pagina. Per post één onderbouwing of één bezwaar; nooit de hele hiërarchie. We vragen vier posts, elk vanuit één projectvoorbeeld, elk met de offerteprijs en de eindfactuur als het concrete element, elk eindigend met dezelfde link.
+
+De posts moeten familie van elkaar zijn én van de pagina. We leggen ze naast elkaar: herkent iemand die alle vier ziet het idee? Zo niet, dan is het idee te vaag of de posts te vrij.
+</BuildStep>
+
+<BuildStep n={5} title="Drie betaalde varianten" minutes={4}>
+Advertenties dragen alleen de hoofdbelofte. Tien tot vijftien woorden, één concreet element, de actie. Drie varianten voor een test, elk met een ander concreet element: de eindfactuur, de inventarisatie op locatie, het 3D-ontwerp vooraf. Welke wint, bepaalt straks de data, niet onze smaak.
+</BuildStep>
+
+<WatchPoint at="26:00">
+We leggen alles naast elkaar: pagina, drie mails, vier posts, drie advertenties. Eén test: lees alleen de koppen en onderwerpregels, achter elkaar. Hoor je één campagne of twaalf losse stukken? In de video horen we één campagne, met één uitzondering: post drie is afgedreven naar "creativiteit". Die gaat terug naar het idee.
+</WatchPoint>
+
+<Callout kind="warning" title="Wat je in de video niet ziet">
+Dertig minuten levert concepten op, geen publicatieklare campagne. Daarna: Sam leest alles als redacteur, controleert elk cijfer en elke naam tegen de bron, past zinnen aan die niet van hem zijn, en laat de twee projectklanten hun voorbeeld goedkeuren voordat het online gaat. Dat is een uur of twee. De tijdwinst zit niet in het overslaan van die stap. Hij zit in het feit dat alle twaalf stukken in één keer dezelfde boodschap dragen.
+</Callout>
+
+<ExampleBusiness id="studio-noord">
+Het resultaat na de sessie en de redactie: een landingspagina met twee echte projecten (offerte en eindfactuur zichtbaar), drie mails, vier posts, drie advertenties om te testen. Alles verwijst naar één actie: een gratis inventarisatie op locatie. De boodschap is op elk kanaal dezelfde, de vorm verschilt. Wat Sam vooraf vreesde, dat alles als een folder zou klinken, gebeurde niet, omdat het stemprofiel en de twee echte projecten het model geen ruimte gaven voor het gemiddelde.
+</ExampleBusiness>
+
+<Checklist id="ai-marketing-we-bouwen-een-campagne-1" title="Na de sessie, vóór publicatie" items={[
+  "Elk cijfer, elke naam en elke belofte in elke uiting teruggevonden in de briefing of de bron",
+  "Alle koppen en onderwerpregels achter elkaar gelezen: één campagne hoorbaar",
+  "Elke uiting eindigt bij dezelfde actie op dezelfde plek",
+  "Stemprofiel toegepast op alles; terugkerende afwijkingen als regel aan het profiel toegevoegd",
+  "Projectvoorbeelden goedgekeurd door de betreffende klanten",
+  "Geen enkele uiting draagt de hele hiërarchie behalve de landingspagina",
+]} />
+
+## Samengevat
+
+- Eén briefing in een project, met de instructie: niet verzinnen, wel vragen. Alles komt daaruit.
+- Volgorde: landingspagina eerst, dan de kanalen die ernaartoe leiden.
+- Per uiting één rol en één deel van de boodschap; alleen de pagina draagt alles.
+- Elk cijfer en elke naam controleren tegen de bron. Afwijkingen van de stem worden regels in het profiel.
+
+## Volgende les
+
+Je hebt per kanaal één versie. In **Varianten maken zonder te verwateren** maak je er drie per kanaal en kies je met een vast criterium, zodat je straks kunt testen zonder dat de boodschap uit elkaar valt.

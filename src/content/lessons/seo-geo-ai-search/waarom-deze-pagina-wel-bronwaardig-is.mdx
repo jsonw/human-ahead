@@ -1,0 +1,84 @@
+## Wat je leert
+
+- Hoe een pagina die in AI-antwoorden wordt geciteerd van boven naar beneden is opgebouwd, en waarom elk onderdeel er staat.
+- Welke van de vier eigenschappen uit de vorige les elk onderdeel bedient.
+- Wat er aan deze pagina nog zwak is, zodat je niet denkt dat 'goed' hetzelfde is als 'af'.
+
+## Wat je ziet in de video
+
+We nemen de warmtepomppagina van Van Dijk Installatie uit elkaar. In module 6 zag je dat die pagina twee derde van alle AI-verkeer van het bedrijf trekt, en in de nulmeting van module 7 was het de enige pagina die geciteerd werd. Het is een gewone pagina van een gewoon installatiebedrijf; dat is precies waarom hij geschikt is. Veertien minuten, van kop tot voettekst, met daarna de drie dingen die nog beter kunnen.
+
+<ExampleBusiness id="van-dijk">
+De pagina heet 'Is een warmtepomp zinvol voor mijn woning uit de jaren 80?' en is in module 4 herschreven vanuit een pagina die 'Warmtepompen' heette. Het bedrijf had de cijfers al; ze stonden in een spreadsheet van de monteur die de opleveringen deed.
+</ExampleBusiness>
+
+## Van boven naar beneden
+
+<BeforeAfter beforeLabel="De oude pagina" afterLabel="De huidige pagina" before={<p>Kop: 'Warmtepompen'. Eerste alinea over 25 jaar ervaring en vakmanschap. Opsomming van merken. Contactformulier. Geen auteur, geen cijfers, geen datum.</p>} after={<p>Kop als klantvraag. Antwoord in de eerste twee zinnen. Tabel uit veertig eigen projecten. Nuance per woningtype. Monteur met naam en aantal installaties als auteur. Drie veelgestelde vragen. Datum laatst gecontroleerd. Eén duidelijke volgende stap.</p>} metric="Zelfde bedrijf, zelfde kennis, andere volgorde" />
+
+**De kop (00:45).** 'Is een warmtepomp zinvol voor mijn woning uit de jaren 80?' Dit is letterlijk een vraag uit de monitorset, in de woorden van de klant. Niet 'Warmtepompen jaren 80' en niet 'Onze warmtepompoplossingen'. Eigenschap: directheid. De kop belooft een antwoord, en een systeem dat een vraag matcht op een pagina, herkent de vraag.
+
+<WatchPoint at="01:30">
+Kijk naar wat er niet boven de kop staat: geen banner, geen slogan, geen 'welkom bij'. De kop is het eerste wat je leest. Dat lijkt een detail, maar het bepaalt wat een systeem als onderwerp van de pagina ziet.
+</WatchPoint>
+
+**De eerste alinea (02:10).** Twee zinnen: 'Een warmtepomp is in een goed geïsoleerde woning uit 1990 of later meestal rendabel; in een slecht geïsoleerde woning van vóór 1975 vaak niet zonder extra maatregelen. Woningen uit de jaren 80 zitten daar tussenin, en bij ons hangt het oordeel af van drie dingen die hieronder staan.' Dit is het antwoord. Stellig, met voorbehoud dat klopt, en met een belofte van wat volgt. Eigenschap: directheid. Dit is de alinea die in de nulmeting letterlijk werd geciteerd.
+
+**De tabel (04:00).** Veertig projecten, per rij bouwjaar, isolatieniveau, verbruik vooraf berekend, verbruik na een jaar. Geanonimiseerd, maar echt. Eigenschappen: bewijs én originele bijdrage. Deze tabel staat nergens anders op internet, omdat alleen Van Dijk deze veertig woningen heeft gedaan. Dit is de reden dat deze pagina de bron is en niet de pagina van de fabrikant.
+
+<WatchPoint at="05:20">
+Let op de zin boven de tabel: 'Dit zijn onze eigen opleveringen van 2022 tot en met 2024; de verbruikscijfers komen van de klant na twaalf maanden.' Dat is één zin methode. Hij maakt de tabel controleerbaar en vertelt een systeem dat dit primaire data is, geen overgenomen cijfers.
+</WatchPoint>
+
+**De nuance (06:30).** Drie kopjes: woningen met spouwmuurisolatie, zonder, en met vloerverwarming. Per kopje drie tot vier zinnen over wanneer wel en wanneer niet. Eigenschappen: bewijs en expertise. Dit is waar een klassieke SEO-pagina diepte zoekt, en waar een AI-systeem de voorbehouden vindt die het nodig heeft om een genuanceerd antwoord te geven.
+
+**De auteur (08:15).** 'Geschreven door Kees Brouwer, monteur bij Van Dijk, 140 warmtepompen geplaatst sinds 2019. Gecontroleerd door Sam van Dijk, eigenaar.' Naam, rol, reden. Eigenschap: expertise. Het is één regel, en het ontbrak op de oude pagina volledig.
+
+**De veelgestelde vragen (09:30).** Drie, geen twaalf. 'Hoe lang duurt de installatie?', 'Wat als mijn isolatie onvoldoende blijkt?', 'Wat kost het gemiddeld bij een jaren-80-rijtjeshuis?' Allemaal vragen die aan de telefoon gesteld worden, elk met een antwoord van twee tot drie zinnen, gemarkeerd als FAQ in de gestructureerde data. Eigenschap: directheid, voor de vervolgvragen.
+
+**De datum (10:40).** 'Laatst gecontroleerd: [maand jaar]. Tabel bijgewerkt met opleveringen tot en met december.' Zichtbaar voor de lezer, en als dateModified in de markup. Dit bedient geen van de vier eigenschappen direct; het ondersteunt bewijs en komt in de volgende les terug als versheid.
+
+**De volgende stap (11:20).** Eén knop: 'Plan een beoordeling aan huis'. Geen drie knoppen, geen pop-up. Een AI-bezoeker komt controleren en wil dan handelen. Hier kan hij dat.
+
+## Wat er nog zwak is
+
+<MistakeCard mistake="De tabel staat als afbeelding op de pagina, omdat dat er netter uitzag." fix="Een afbeelding is voor een systeem een plaatje zonder inhoud. Zet de tabel als echte HTML-tabel op de pagina, met een kop per kolom. Dat is minder mooi en veel bruikbaarder. Dit is de eerste taak voor Van Dijk." />
+
+<MistakeCard mistake="De pagina verwijst nergens naar een bron van buiten, terwijl de uitspraak over isolatie en rendement op een publieke richtlijn is gebaseerd." fix="Noem die bron met naam en jaar. Een verwijzing naar een onafhankelijke bron versterkt je positie, verzwakt hem niet. Daar gaat de volgende les over." />
+
+<WatchPoint at="12:50">
+Het derde zwakke punt: de pagina noemt 'Amersfoort en omgeving' maar niet de plaatsnamen uit het werkgebied in de bron van waarheid. Voor de lokale vragen uit de monitorset scheelt dat. Eén zin in de nuance-sectie met de vijf plaatsnamen is genoeg.
+</WatchPoint>
+
+## Wat je overneemt
+
+Niet de pagina, wel de volgorde en de keuzes:
+
+1. Kop als klantvraag, in de woorden van de klant.
+2. Antwoord in twee zinnen, met een voorbehoud dat klopt.
+3. Eigen cijfers in een echte tabel, met één zin methode erboven.
+4. Nuance per situatie, drie tot vier zinnen per kopje.
+5. Auteur met naam, rol en reden; één regel.
+6. Drie echte veelgestelde vragen, niet twaalf.
+7. Zichtbare datum en één volgende stap.
+
+<Checklist id="seo-geo-ai-search-waarom-deze-pagina-wel-bronwaardig-is-1" title="Toets je eigen bronpagina hierop" items={[
+  "Kop is een letterlijke klantvraag",
+  "Eerste twee zinnen beantwoorden die vraag",
+  "Minimaal één eigen cijfer of tabel die nergens anders staat, als tekst en niet als afbeelding",
+  "Eén zin methode bij elk eigen cijfer",
+  "Auteur met naam, rol en reden",
+  "Hooguit vijf veelgestelde vragen die echt gesteld worden",
+  "Zichtbare datum van laatste controle en één duidelijke volgende stap",
+]} />
+
+## Samengevat
+
+- Een bronwaardige pagina is een gewone pagina met de juiste volgorde: vraag, antwoord, bewijs, nuance, auteur, vervolgvragen, datum, stap.
+- De tabel uit eigen projecten is het onderdeel dat deze pagina tot bron maakt; alles eromheen maakt hem vindbaar en geloofwaardig.
+- 'Goed' is niet 'af': tabel als afbeelding, geen externe bron, geen plaatsnamen. Elke bronpagina heeft zulke punten.
+- Neem de structuur over, niet de tekst.
+
+## Volgende les
+
+Twee van de drie zwakke punten gaan over hetzelfde: laten zien dat de pagina onderhouden wordt en dat hij op meer rust dan alleen jouw woord. In **Onderhoud en citaties naar anderen** zie je hoe een zichtbare datum en verwijzingen naar betrouwbare bronnen je positie als bron versterken, en hoe je dat in een kwartier per kwartaal bijhoudt.

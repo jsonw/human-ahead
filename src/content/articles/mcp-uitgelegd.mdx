@@ -1,0 +1,110 @@
+## Wat is MCP?
+
+**MCP — Model Context Protocol — is een open standaard waarmee een AI-assistent op een gecontroleerde manier tools en gegevens van andere systemen kan gebruiken. Een MCP-server biedt tools aan ("lees mijn agenda", "zoek in de kennisbank"), en de assistent gebruikt die binnen de rechten die jij hebt gegeven.**
+
+Zonder MCP is een assistent een slimme gesprekspartner die niets van jouw systemen weet. Met MCP kan hij in je agenda kijken, je CRM raadplegen of je documentatie doorzoeken — zonder dat je alles hoeft te kopiëren en plakken.
+
+## De onderdelen, zonder jargon
+
+Drie rollen, één gesprek.
+
+De **host** is de app waarin je met de assistent praat: Claude Desktop, een IDE, een eigen bedrijfsapp. De host bepaalt welke servers er mogen meedoen.
+
+De **client** zit in de host en voert het gesprek met een server. Je ziet hem niet; hij regelt het verkeer.
+
+De **server** is het stukje software dat een systeem beschikbaar maakt. Een MCP-server voor je agenda biedt bijvoorbeeld twee tools aan: "lees afspraken" en "maak afspraak". Welke tools hij aanbiedt, en met welke rechten, bepaal jij (of de leverancier van de server).
+
+Wat de server aanbiedt, heet **tools** (dingen die de assistent kan doen) en **context** (informatie die de assistent kan lezen). De assistent ziet alleen wat de server aanbiedt. Niets meer.
+
+## Waarom dit relevant is voor een klein bedrijf
+
+Tot nu toe was "AI koppelen aan onze systemen" een project voor een developer, per systeem opnieuw. MCP maakt het een standaard: één manier van koppelen, die bij steeds meer tools werkt.
+
+Praktisch betekent dat op termijn:
+
+- Een assistent die je agenda leest en afspraken voorstelt, zonder dat je je agenda hoeft te plakken.
+- Een assistent die antwoorden baseert op jullie eigen handleidingen, zonder dat die openbaar worden.
+- Een assistent die een lead opzoekt in je CRM en een conceptmail klaarzet.
+
+Veel van deze koppelingen bestaan al; MCP maakt ze uitwisselbaar en controleerbaar.
+
+## De ene regel die je nooit overslaat
+
+**Least privilege: geef alleen de rechten die nodig zijn.**
+
+Een assistent toegang geven tot je boekhouding "met alle rechten, voor het gemak" is het ontwerp dat je nooit mag kiezen. Een fout, een misverstand of misbruik heeft dan volledige impact.
+
+Begin met lezen. Voeg schrijven pas toe met een goedkeuringsstap ervoor. Verwijderen geef je niet, of pas na een expliciete bevestiging per actie.
+
+Dit is geen wantrouwen tegenover de assistent. Het is dezelfde regel die je bij een nieuwe medewerker hanteert: je geeft niet op de eerste dag de sleutels van alles.
+
+## Een voorbeeld
+
+Een boekhoudkantoor wil dat hun assistent vragen van medewerkers kan beantwoorden over interne procedures, en afspraken kan inplannen met klanten.
+
+Ze zetten twee MCP-servers op. De eerste biedt één tool: "zoek in de procedurehandleiding" (alleen lezen). De tweede biedt twee tools: "lees agenda" en "stel afspraak voor" — waarbij het voorstel in de agenda komt als concept dat een mens bevestigt.
+
+De assistent kan nu procedures uitleggen en afspraken voorstellen. Hij kan geen procedures wijzigen, geen afspraken definitief maken en niets verwijderen. Dat is geen beperking van de assistent; dat is het ontwerp.
+
+## Wat dit concreet mogelijk maakt
+
+Drie situaties uit een klein bedrijf, met en zonder MCP.
+
+**Een voorstel schrijven.** Zonder: je opent het CRM, kopieert de klantgegevens en de gespreksnotities, plakt ze in de assistent, schrijft het voorstel, kopieert het terug. Met: de assistent leest de klantkaart via de MCP-server van je CRM, schrijft het voorstel in je toon en zet het als concept klaar. Jij leest en verstuurt.
+
+**Een vraag van een collega over een procedure.** Zonder: zoeken in een gedeelde map, drie versies vinden, de goede raden. Met: de assistent zoekt in de kennisbank via een MCP-server met leesrechten, antwoordt met het citaat en de link naar het document. De bron is altijd zichtbaar.
+
+**Een afspraak inplannen.** Zonder: agenda openen, beschikbaarheid checken, mail typen. Met: de assistent leest de agenda, stelt drie opties voor en zet de afspraak als voorstel klaar — waarbij jij bevestigt. Dat laatste is geen beperking; dat is het ontwerp.
+
+<WorkflowMap title="Assistent met twee MCP-servers" nodes={[
+  { kind: "input", label: "Vraag van medewerker" },
+  { kind: "ai", label: "Assistent bepaalt welke tool nodig is" },
+  { kind: "action", label: "Server 1: zoek in handleiding (lezen)" },
+  { kind: "action", label: "Server 2: lees agenda, stel voor (lezen + voorstel)" },
+  { kind: "human", label: "Mens bevestigt afspraak" },
+  { kind: "exception", label: "Server onbereikbaar → zeg dat, verzin niets" },
+]} />
+
+## Wat je controleert vóór je een server aansluit
+
+Een MCP-server is software die toegang geeft tot je systemen. Dezelfde zorg als bij elke koppeling, in vijf vragen.
+
+1. **Wie heeft hem gemaakt?** Je eigen leverancier, een bekende partij, of een onbekende op internet? Bij de laatste: niet aansluiten op iets met klantgegevens.
+2. **Welke tools biedt hij aan?** Lees de lijst. "Lees afspraken" is iets anders dan "beheer agenda". Als de server meer kan dan je nodig hebt, zoek een beperktere of beperk de rechten.
+3. **Welke rechten gebruikt hij?** De server werkt met een account of token. Geef dat account alleen de rechten die de tools nodig hebben — niet jouw eigen beheerdersaccount.
+4. **Waar gaan de gegevens heen?** Blijven ze tussen jouw systeem en jouw assistent, of gaan ze via een derde partij? Dat bepaalt of klantgegevens erdoor mogen.
+5. **Wat zie je achteraf?** Is er logging van wat de assistent heeft opgevraagd en gedaan? Zonder logging kun je niet controleren en niet leren.
+
+<ExampleBusiness id="van-dijk">
+Van Dijk sloot als eerste de planningssoftware aan, alleen lezen: de assistent kan zien welke monteur wanneer waar is. De kantoormedewerker vraagt nu "wie kan donderdag in Leusden?" in plaats van drie schermen te openen. Schrijfrechten komen pas als een kwartaal lezen zonder verrassingen is verlopen — en dan alleen als voorstel dat zij bevestigt.
+</ExampleBusiness>
+
+<MistakeCard mistake="De assistent koppelen met je eigen beheerdersaccount, 'omdat dat het snelste werkt'." fix="Een apart account per server met alleen de rechten die de aangeboden tools nodig hebben. Lezen eerst. Schrijven als voorstel. Verwijderen niet." />
+
+## Wat MCP niet oplost
+
+Een standaard voor koppelen is geen antwoord op de vraag wát je koppelt en waarom. Drie dingen die MCP niet voor je doet.
+
+**Je kennis op orde brengen.** Een assistent die in een kennisbank zoekt waar drie versies van het retourbeleid staan, geeft drie verschillende antwoorden. De koppeling werkt; de bron niet.
+
+**Beslissen wie wat mag.** MCP maakt rechten instelbaar; het stelt ze niet in. Dat blijft jouw ontwerp: lezen eerst, voorstellen daarna, schrijven alleen met bevestiging.
+
+**Het proces verbeteren.** Een slecht proces dat sneller gaat, is nog steeds een slecht proces. Eerst het proces in zes blokken; dan de koppeling die het ondersteunt.
+
+## Wat je nu kunt doen
+
+1. Schrijf op welke drie systemen je het vaakst handmatig raadpleegt terwijl je met een assistent werkt.
+2. Per systeem: welke informatie zou de assistent moeten kunnen lézen? Alleen dat.
+3. Controleer of je tool MCP ondersteunt en of er een server voor je systeem bestaat.
+4. Begin met één server, alleen lezen, en test een week.
+
+## Veelgestelde vragen
+
+**Is MCP van één bedrijf?**
+Het is een open standaard, oorspronkelijk gepubliceerd door Anthropic, en wordt inmiddels door meerdere partijen ondersteund. Of jouw tool het ondersteunt, controleer je bij die tool.
+
+**Is dit veilig?**
+Zo veilig als de rechten die je geeft en de server die je gebruikt. Een server van een onbekende partij met schrijfrechten op je CRM is niet veilig. Een server van je eigen leverancier met leesrechten op je documentatie wel.
+
+**Heb ik een developer nodig?**
+Voor bestaande servers meestal niet. Voor een server op je eigen systeem meestal wel — maar het is een beperkt, afgebakend stuk werk.

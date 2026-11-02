@@ -1,0 +1,119 @@
+## Wat je leert
+
+- Hoe alle onderdelen uit deze cursus samenkomen in één complete, werkende leadflow.
+- Waar in de bouw de keuzes zitten die het verschil maken tussen een demo en productie.
+- De letterlijke instructies en instellingen, zodat je ze in de volgende les kunt overnemen.
+
+## Waarom dit belangrijk is
+
+Je hebt zes modules lang losse onderdelen geleerd: zes blokken, webhooks, AI-stappen, ontdubbeling, goedkeuring, noodstop. In deze schermopname bouwen we ze in dertig minuten aaneen tot de leadflow van Studio Noord: van een formulier op de website tot een opvolgtaak bij de juiste collega, met een concept dat Sam alleen nog hoeft te lezen. Dit is de geschreven versie van de video. Kijk de video voor het klikken; lees dit voor de keuzes.
+
+<ExampleBusiness id="studio-noord">
+Studio Noord krijgt vijftien tot twintig aanvragen per week via het contactformulier: kantoren, winkels, soms een particulier die een woonkamer wil, en wekelijks een paar leveranciers. Nu beoordeelt Sam elke aanvraag zelf, zet hem in het CRM en schrijft een eerste reactie: tien minuten per lead. Doel: twee minuten per lead, nul leads die kwijtraken, en geen enkel bericht naar een klant dat Sam niet heeft gelezen.
+</ExampleBusiness>
+
+<WorkflowMap title="Wat we bouwen" nodes={[
+  { kind: "trigger", label: "Webhook: contactformulier" },
+  { kind: "logic", label: "Noodstop AAN? Inzending-id nieuw?" },
+  { kind: "ai", label: "Classificeer + extraheer" },
+  { kind: "logic", label: "Route per label; onzeker → mens" },
+  { kind: "action", label: "CRM: zoek of maak contact + label" },
+  { kind: "ai", label: "Concept eerste reactie, toon Sam" },
+  { kind: "action", label: "Concept in concepten-map + melding + taak" },
+  { kind: "human", label: "Sam leest, past aan, verstuurt" },
+  { kind: "exception", label: "Onvolledig / CRM weg / AI weg → apart pad" },
+]} />
+
+<BuildStep n={1} title="Trigger, noodstop en ontdubbeling" minutes={5}>
+De workflow begint met een webhook-trigger. Het productieadres plakken we in de webhook-instelling van het websiteformulier bij de gebeurtenis 'inzending verstuurd'. Eén testinzending laat zien welke velden binnenkomen: naam, e-mail, bedrijf, telefoon (optioneel), bericht, pagina, en een inzending-id.
+
+Direct daarna twee logica-nodes. De eerste haalt de cel 'Leadflow actief' op uit de gedeelde spreadsheet van Studio Noord en stopt bij UIT, met een logregel. De tweede kijkt in het tabblad 'gezien' of het inzending-id al voorkomt; zo ja, log 'dubbel' en stop; zo nee, schrijf het id weg en ga door. Daarna de eerste logregel: ontvangen, id, tijdstip, e-mail.
+</BuildStep>
+
+<WatchPoint at="04:10">
+De ontdubbeling schrijft het id weg vóórdat er verder iets gebeurt. In de video zie je waarom: we sturen twee inzendingen binnen een seconde. De tweede stopt. Had het wegschrijven aan het eind gestaan, dan waren beide doorgegaan.
+</WatchPoint>
+
+<BuildStep n={2} title="Kwalificatie: één AI-stap, twee vragen" minutes={7}>
+Eén AI-node doet classificeren en extraheren tegelijk, met een strak gedefinieerde antwoordvorm: vijf regels, elk een veld. De sleutel komt uit de credential-opslag, de temperatuur staat zo laag mogelijk, en het bericht wordt afgeknipt op 3.000 tekens voordat het naar het model gaat.
+
+<PromptBlock title="Kwalificatie-instructie leadflow" goal="Classificeert de aanvraag en haalt vier velden eruit, in een vaste vorm die de volgende node regel voor regel kan lezen." variables={["naam", "bedrijf", "bericht"]}>
+Je kwalificeert aanvragen die binnenkomen via het contactformulier van Studio Noord, een interieurontwerpstudio in Rotterdam die kantoren en winkels inricht voor het MKB.
+
+Categorieën:
+OFFERTE: iemand wil een ruimte laten inrichten of ontwerpen en vraagt naar mogelijkheden, aanpak of prijs.
+VRAAG: een algemene vraag over werkwijze, portfolio, samenwerking of iets anders zonder concrete opdracht.
+PARTICULIER: een woning of privéruimte; Studio Noord doet alleen zakelijke ruimtes.
+LEVERANCIER: iemand biedt producten of diensten aan.
+ONZEKER: past nergens, past in meerdere, of je twijfelt.
+
+Geef precies vijf regels terug, in deze volgorde, elk met het veld, een dubbele punt en de waarde. Laat een waarde leeg als het niet in het bericht staat. Verzin niets.
+CATEGORIE: één categorienaam in hoofdletters
+TYPE_RUIMTE: kantoor, winkel, horeca, anders, of leeg
+LOCATIE: plaats of regio, of leeg
+OMVANG: aantal vierkante meters of werkplekken als genoemd, of leeg
+URGENTIE: een datum of termijn als genoemd, of leeg
+
+Afzender: \{naam\}, \{bedrijf\}
+Bericht:
+\{bericht\}
+</PromptBlock>
+
+De node erna leest de vijf regels uit en controleert of CATEGORIE een van de vijf namen is. Alles anders wordt ONZEKER. Daarna een logregel met het label en de velden.
+</BuildStep>
+
+<BuildStep n={3} title="Routeren en het CRM bijwerken" minutes={6}>
+Een vertakking op CATEGORIE. LEVERANCIER: log en stop. PARTICULIER: een vriendelijk standaardconcept dat uitlegt dat Studio Noord alleen zakelijk werkt, in de concepten-map; geen CRM. ONZEKER: melding in het teamkanaal met het volledige bericht en de tekst 'niet ingedeeld, lees zelf'; geen CRM, geen concept. OFFERTE en VRAAG gaan door.
+
+De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een timeout van 20 seconden en drie retries met oplopende wachttijd. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
+</BuildStep>
+
+<WatchPoint at="15:40">
+Het ontbrekende e-mailadres. Het formulier verplicht het veld, maar in de video komt er een inzending binnen met een spatie als e-mailadres: iemand omzeilde de validatie. De workflow vangt het af in een controle vóór de CRM-stap: geen geldig adres, dan melding 'onvolledige lead' met het telefoonnummer als het er is, en stop. Dit is het uitzonderingsblok uit module 1, zes modules later in actie.
+</WatchPoint>
+
+<BuildStep n={4} title="Het persoonlijke concept" minutes={6}>
+De tweede AI-node schrijft een eerste reactie in de toon van Sam. Hij krijgt het stemprofiel van Studio Noord (uit cursus 5), de geëxtraheerde velden en het bericht. De instructie verbiedt prijzen, termijnen en beloftes, en vraagt om één concrete vervolgvraag en een voorstel voor een kennismaking.
+
+<PromptBlock title="Concept eerste reactie" goal="Een kort, persoonlijk conceptantwoord dat Sam in twintig seconden leest en met één aanpassing verstuurt. Nooit automatisch verzenden." variables={["stemprofiel", "naam", "type_ruimte", "locatie", "omvang", "bericht"]}>
+Schrijf een eerste reactie namens Sam de Vries van Studio Noord op de aanvraag hieronder. Houd je aan dit stemprofiel:
+\{stemprofiel\}
+
+Regels: maximaal 120 woorden. Begin met iets specifieks uit de aanvraag, niet met een standaardzin. Stel precies één concrete vraag die Sam nodig heeft om een goed voorstel te doen. Sluit af met een voorstel voor een kennismakingsgesprek van een half uur, zonder datum. Noem geen prijzen, geen doorlooptijden, geen beloftes over wat mogelijk is. Onderteken met Sam. Als iets uit de aanvraag onduidelijk is, vraag ernaar in plaats van aan te nemen.
+
+Aanvraag van \{naam\}. Type ruimte: \{type_ruimte\}. Locatie: \{locatie\}. Omvang: \{omvang\}.
+Bericht:
+\{bericht\}
+</PromptBlock>
+
+Het concept gaat via de mailkoppeling naar de concepten-map van Sam, als nieuw concept gericht aan het e-mailadres van de lead, met het onderwerp 'Je aanvraag bij Studio Noord'. Faalt de AI-node (timeout of storing): geen concept, wel een melding 'geen concept, zelf schrijven' met de CRM-link. De workflow gaat door.
+</BuildStep>
+
+<BuildStep n={5} title="Interne melding en opvolgtaak" minutes={4}>
+Een bericht in het teamkanaal: label, naam, bedrijf, type ruimte, locatie, en twee links: het CRM-contact en het concept. Daarna een taak in het projectsysteem van Studio Noord: 'Opvolgen: aanvraag van [bedrijf]', toegewezen aan Sam bij OFFERTE en aan de officemanager bij VRAAG, deadline de volgende werkdag. De laatste logregel: concept aangemaakt, melding verstuurd, taak-id.
+
+Daarmee is de run klaar. Sam opent 's ochtends zijn concepten-map, leest, past een zin aan en verstuurt. Dat is de goedkeuringsstap: zijn eigen mailprogramma.
+</BuildStep>
+
+<WatchPoint at="26:30">
+De test met twintig echte aanvragen uit de afgelopen maand. Zeventien keer het juiste label, twee keer ONZEKER (beide aanvragen waar Sam zelf ook over twijfelde), één keer VRAAG waar het OFFERTE had moeten zijn. Die laatste leidde tot een aanpassing van één zin in de categorieomschrijving, niet tot een ander model.
+</WatchPoint>
+
+<BuildStep n={6} title="Monitoring en live" minutes={4}>
+Het laatste deel bouwt de dagelijkse samenvatting (runs, per label, onzeker, uitzonderingen, wachtrij, dubbel) met het stilte-alarm bij nul runs, en test de noodstop: cel op UIT, inzending, logregel 'gestopt', niets anders. Daarna gaat de workflow aan, wordt het productieadres in het formulier gezet, en komt de eerste echte lead binnen.
+</BuildStep>
+
+<Callout kind="tip" title="Wat je in deze dertig minuten niet zag">
+Het proces uittekenen, de categorieën bepalen op basis van echte aanvragen, het stemprofiel schrijven. Dat werk was al gedaan en kostte meer tijd dan de bouw. Wie dat overslaat, bouwt in dertig minuten iets dat er goed uitziet en in een week stuk is.
+</Callout>
+
+## Samengevat
+
+- De complete leadflow is een keten van blokken die je elk apart al kent; de volgorde en de controles maken hem productierijp.
+- Eén AI-node kwalificeert en extraheert in een vaste vorm; een tweede schrijft een concept dat nooit automatisch wordt verstuurd.
+- Noodstop en ontdubbeling staan vooraan, de mens staat vlak vóór het verzenden, en elk extern systeem heeft een timeout, retries en een fallback.
+- Twintig echte aanvragen als test, en fouten oplossen in de omschrijving, niet in het model.
+
+## Volgende les
+
+Nu jij. In **Bouw je eigen versie** bouw je dezelfde flow met je eigen formulier, je eigen CRM en je eigen categorieën. Pauzeer tussen de stappen; de checklist loopt mee, en aan het eind heb je het grootste deel van je eindproject staan.

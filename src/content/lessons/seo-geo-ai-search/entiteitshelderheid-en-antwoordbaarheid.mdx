@@ -1,0 +1,120 @@
+## Wat je leert
+
+- Wat een entiteit is in de ogen van een zoeksysteem, en waarom jouw bedrijf er een moet zijn.
+- De vijf plekken waar je bedrijfsbeschrijving hetzelfde moet zijn, en hoe je dat vastlegt.
+- Wat antwoordbaarheid betekent op paginaniveau, met een test die je in twee minuten doet.
+
+## Waarom dit belangrijk is
+
+Van de tien GEO-principes die deze module behandelt, zijn dit de twee waar het vaakst iets misgaat, en de twee die het meest bepalen of de rest überhaupt werkt. Een systeem dat niet zeker weet wie je bent, kiest liever een bron waarvan het dat wél weet. En een pagina die geen vraag beantwoordt, is voor een antwoordmachine geen kandidaat, hoe goed de tekst ook is.
+
+## De kern
+
+<Definition term="Entiteit">
+Een ding dat een systeem als één afgebakend iets herkent: een bedrijf, een persoon, een plaats, een product. Een entiteit heeft een naam, eigenschappen (wat, waar, voor wie) en relaties met andere entiteiten. Zoeksystemen bouwen hier al jaren een netwerk van; AI-systemen gebruiken het om te bepalen waar een naam naar verwijst.
+</Definition>
+
+Entiteitshelderheid is de vraag: kan een systeem met zekerheid vaststellen dat "Van Dijk Installatie" op je website, "Van Dijk Installatie B.V." in de KvK, "Installatiebedrijf Van Dijk" op Google Maps en "Van Dijk" in een review allemaal hetzelfde bedrijf zijn, dat warmtepompen plaatst in Amersfoort? Als het antwoord nee is, of twijfel, dan versnipperen je signalen over meerdere halve entiteiten. Elk daarvan is zwakker dan het geheel.
+
+Antwoordbaarheid is de vraag op paginaniveau: welke vraag beantwoordt deze pagina, en staat dat antwoord zodanig dat een systeem het kan vinden en overnemen?
+
+<ConceptDiagram title="Twee vragen die een systeem stelt" steps={[
+  { label: "Wie is dit?", sub: "Naam, wat, waar, voor wie: overal gelijk?", accent: true },
+  { label: "Wat beantwoordt deze pagina?", sub: "Eén vraag, antwoord bovenaan", accent: true },
+  { label: "Is het betrouwbaar?", sub: "Bewijs, auteur, bronnen (volgende les)" },
+  { label: "Bron gekozen", sub: "Vermelding of citatie" },
+]} caption="De eerste twee vragen zijn voorwaarden. Pas als ze positief beantwoord zijn, kijkt een systeem naar de kwaliteit van het bewijs." />
+
+## Zo werkt het: entiteit vastleggen
+
+Vijf plekken waar je bedrijfsbeschrijving voorkomt en gelijk moet zijn:
+
+1. **Je website**: footer, Over-pagina, contactpagina.
+2. **Gestructureerde data**: het Organization-schema op je site (module 5).
+3. **Google Business Profile**: naam, categorie, beschrijving, diensten, adres.
+4. **LinkedIn-bedrijfspagina** en andere profielen die je actief gebruikt.
+5. **Externe vermeldingen**: KvK, branchevereniging, directories, leveranciers.
+
+Wat daar gelijk moet zijn, is niet de hele tekst maar een vaste kern:
+
+- **Exacte naam**, inclusief rechtsvorm als je die gebruikt. Kies één schrijfwijze en houd je eraan.
+- **Eén zin die zegt wat je doet en voor wie.** Niet "wij maken dromen werkelijkheid" maar "installatiebedrijf voor warmtepompen, cv en elektra, voor particulieren en kleine bedrijven in de regio Amersfoort".
+- **Dienstenlijst**: dezelfde diensten, dezelfde benamingen, overal.
+- **Locatie(s)**: adres en werkgebied.
+- **Mensen**: wie zijn de gezichten, met dezelfde naam en functie overal.
+
+Deze kern leg je vast in één document: je entiteitskaart. Niet omdat een systeem dat document leest, maar omdat jij en je collega's het anders na een jaar op vier manieren hebben opgeschreven.
+
+<PromptBlock title="Entiteitskaart opstellen" goal="Uit je bestaande teksten één consistente bedrijfsbeschrijving halen" variables={["website-tekst", "gbp-beschrijving", "linkedin-tekst"]}>
+Hieronder staan drie beschrijvingen van hetzelfde bedrijf, van drie verschillende kanalen.
+
+Website: \{website-tekst\}
+Google Business Profile: \{gbp-beschrijving\}
+LinkedIn: \{linkedin-tekst\}
+
+Doe het volgende:
+1. Zet in een tabel naast elkaar: bedrijfsnaam zoals geschreven, omschrijving van wat het bedrijf doet, genoemde diensten, genoemde locaties, genoemde personen. Eén rij per kanaal.
+2. Markeer elk verschil tussen de kanalen, ook kleine (spelling, volgorde, een dienst die ontbreekt).
+3. Stel één voorkeursversie voor van: naam, één zin over wat het bedrijf doet en voor wie, dienstenlijst, locaties. Gebruik alleen informatie die in minstens één van de drie teksten staat; verzin niets.
+4. Geef aan welk kanaal het verst van de voorkeursversie afstaat.
+</PromptBlock>
+
+<Callout kind="warning" title="Wat AI hier niet mag doen">
+De voorkeursversie laten verzinnen. Het model mag ordenen en verschillen vinden; wat je bedrijf doet, bepaal jij. Controleer elke dienst en locatie in de output tegen de werkelijkheid. Een dienst die je niet meer levert, hoort niet in de kaart, hoe mooi de zin ook is.
+</Callout>
+
+## Zo werkt het: antwoordbaarheid testen
+
+De tweeminutentest voor elke belangrijke pagina:
+
+1. Schrijf in één zin op welke vraag de pagina beantwoordt. Lukt dat niet, dan is dat het probleem.
+2. Lees alleen de eerste twee zinnen onder de hoofdkop. Staat daar het antwoord, of staat daar wie jullie zijn en hoe lang al?
+3. Haal de hoofdkop en de eerste alinea uit hun context en lees ze los. Is het nog steeds duidelijk waar het over gaat, zonder de rest van de site?
+
+Drie keer ja is een antwoordbare pagina. Dit is wat module 4 verder uitwerkt in schrijftechniek; hier gaat het om de diagnose.
+
+<ExampleComparison beforeLabel="Beschrijft zichzelf" afterLabel="Beantwoordt de vraag" before={<p>Welkom bij Van Dijk Installatie. Al meer dan 25 jaar zijn wij uw betrouwbare partner voor duurzame installaties in Amersfoort en omgeving. Ons team van ervaren monteurs staat voor u klaar met advies op maat.</p>} after={<p>Een warmtepomp is in een woning uit 1990 of later meestal rendabel zonder extra maatregelen. Bij woningen van vóór 1975 hangt het af van isolatie en radiatoren; wij beoordelen dat met een warmteverliesberekening voordat we een offerte maken. Hieronder: wat we meten, wat het kost en wat onze laatste 40 projecten lieten zien.</p>} />
+
+De linker tekst is niet fout. Hij beantwoordt alleen geen vraag die iemand stelt. De rechter tekst beantwoordt "is een warmtepomp zinvol voor mijn woning" in de eerste zin en zegt daarna wat de lezer verder krijgt.
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+De entiteitskaart van Studio Noord leverde vier verschillen op. Op de website heette de studio "Studio Noord", op LinkedIn "Studio Noord Interieur", in het Google Business Profile stond nog een oud adres, en de dienstenlijst telde zeven diensten op de site tegen drie in het profiel. De oude naam uit het vakblad (vorige les) was een vijfde.
+
+Eén middag werk: één naam gekozen, adres gecorrigeerd, dienstenlijst teruggebracht tot vijf diensten die ze echt leveren, en die vijf overal doorgevoerd. De Over-pagina kreeg bovenaan de ene zin uit de kaart, letterlijk dezelfde als in het profiel en op LinkedIn.
+
+Of dit de bronkeuze verandert, blijkt uit de maandelijkse meting. Wat direct veranderde: een nieuwe klant die de studio opzocht, zag op elk kanaal hetzelfde bedrijf.
+</ExampleBusiness>
+
+<MistakeCard mistake="Op elk kanaal een iets andere beschrijving schrijven, omdat 'variatie beter is voor SEO' of omdat elk kanaal een ander tekstvak heeft." fix="De kern (naam, één zin, diensten, locaties) is overal letterlijk gelijk. Variatie mag in de toelichting eromheen, nooit in de feiten." />
+
+## Human Ahead template
+
+<Checklist id="seo-geo-ai-search-entiteitshelderheid-en-antwoordbaarheid-1" title="Entiteit en antwoordbaarheid: de eerste controle" items={[
+  "Eén exacte schrijfwijze van de bedrijfsnaam gekozen en genoteerd",
+  "Eén zin over wat je doet en voor wie, zonder slogan, vastgelegd in de entiteitskaart",
+  "Dienstenlijst vastgesteld: dezelfde diensten met dezelfde namen op website, Google Business Profile en LinkedIn",
+  "Adres en werkgebied overal gelijk, inclusief externe vermeldingen die je kunt corrigeren",
+  "Voor je drie belangrijkste pagina's in één zin opgeschreven welke vraag ze beantwoorden",
+  "Bij elk van die drie staat het antwoord in de eerste twee zinnen onder de hoofdkop",
+]} />
+
+## Controleer jezelf
+
+1. Waarom is een bedrijf dat op vier kanalen vier namen gebruikt zwakker dan een bedrijf met één naam, ook als alle vier de namen correct zijn?
+2. Wat mag AI wel en niet doen bij het opstellen van je entiteitskaart?
+3. Een pagina begint met drie alinea's over de geschiedenis van het bedrijf en beantwoordt daarna uitgebreid de vraag. Is de pagina antwoordbaar?
+
+*Antwoorden: 1 — de signalen (vermeldingen, reviews, links) verdelen zich over meerdere halve entiteiten; een systeem kan niet met zekerheid vaststellen dat het één bedrijf is en kiest eerder een bron waar het dat wél van weet. 2 — wel: verschillen vinden, ordenen, een samenvoeging voorstellen uit bestaande tekst. Niet: diensten, locaties of beweringen verzinnen; de voorkeursversie bepaal en controleer jij. 3 — nauwelijks: het antwoord staat er, maar niet waar mensen, zoekmachines en antwoordmachines het zoeken. Zet het antwoord bovenaan en de geschiedenis eronder, of op een eigen pagina.*
+
+## Samengevat
+
+- Een entiteit is een afgebakend ding met naam, eigenschappen en relaties; jouw bedrijf moet er één zijn, niet vier halve.
+- Vijf plekken, één vaste kern: naam, één zin, diensten, locaties, mensen. Letterlijk gelijk.
+- Antwoordbaarheid: elke belangrijke pagina beantwoordt één vraag, in de eerste twee zinnen.
+- AI mag ordenen en vergelijken; wat je bedrijf is, bepaal jij.
+
+## Volgende les
+
+Een systeem weet nu wie je bent en wat je pagina beantwoordt. Dan komt de vraag of het je gelooft. In **Bronkwaliteit, bewijs en originele data** kijken we waarom eigen cijfers, voorbeelden en ervaring zwaarder wegen dan een nette samenvatting van wat anderen al schreven.

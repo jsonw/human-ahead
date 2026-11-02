@@ -1,0 +1,73 @@
+Een automatisering die niemand bekijkt, is binnen drie maanden stuk zonder dat iemand het weet. En een automatisering die op hol slaat (dubbele mails, een lus, een verkeerd label op honderd berichten) moet je kunnen stoppen zonder eerst de editor te openen en uit te zoeken welke node het is. Deze oefening bouwt beide: je merkt het vóór je klant, en je stopt het met één handeling.
+
+## Wat je maakt
+
+Vier dingen aan je bestaande workflow uit module 4: een noodstop die iedereen in je bedrijf kan bedienen, een foutmelding die bij jou aankomt met de informatie die je nodig hebt, een dagelijkse samenvatting van wat er draaide, en een stilte-alarm voor als er niets meer binnenkomt terwijl dat wel zou moeten. Plus een test van elk van de vier.
+
+Je hebt nodig: de workflow met log uit de vorige lessen, een plek voor één instelling die iedereen kan bereiken (een spreadsheet, een gedeeld document, of een variabele in je platform), en een chatkanaal of mailadres voor meldingen.
+
+<BuildStep n={1} title="Bouw de noodstop" minutes={7}>
+Maak op een plek die iedereen kan bereiken één schakelaar: een cel in een gedeelde spreadsheet met de tekst AAN of UIT, een variabele in je platform, of een rij in een tabel. Noem hem duidelijk: 'Leadflow actief'. Zet er in gewone taal naast wat hij doet en wie hem mag omzetten.
+
+Voeg in je workflow direct na de trigger (vóór de ontdubbeling, want ook die moet niet draaien als het mis is) een logica-node toe die deze waarde ophaalt. Staat hij op UIT: log 'gestopt door noodstop' met het unieke kenmerk en stop de run. De inzending blijft bewaard in de log, zodat je hem later alsnog kunt verwerken.
+
+Waarom niet simpelweg de workflow uitzetten in het platform? Omdat dat alleen kan door wie inlogrechten op het platform heeft en weet welke workflow het is. Een cel in een spreadsheet kan de kantoormedewerker om acht uur 's ochtends omzetten als de eerste klant belt over een dubbele mail. Dat is het punt: de noodstop is voor de persoon die het als eerste merkt, en dat ben jij meestal niet.
+</BuildStep>
+
+<BuildStep n={2} title="Maak de foutmelding bruikbaar" minutes={5}>
+Je uitzonderingspad uit module 6 stuurt al een melding. Kijk nu naar wat erin staat. Een melding 'Workflow mislukt' is waardeloos om drie uur 's nachts. Een bruikbare melding bevat: de naam van de workflow, het unieke kenmerk van de inzending, welke node faalde, de letterlijke foutmelding van het systeem, het tijdstip, en een link naar de log of de uitvoering. Bouw de meldingstekst zo om.
+
+Voeg één regel toe: wat de ontvanger kan doen. 'Controleer of het CRM bereikbaar is. Zo niet: niets doen, de wachtrij probeert elk uur. Zo wel: zet de noodstop op UIT en meld het bij Sam.' Die regel is het verschil tussen een melding die paniek geeft en een melding die werk oplevert.
+</BuildStep>
+
+<WatchPoint at="het kiezen van het meldingskanaal">
+Stuur storingsmeldingen niet naar het kanaal waar de gewone resultaten komen; ze verdrinken daar. Een apart kanaal of een apart mailadres, en zorg dat minstens twee mensen het volgen. Een melding die alleen jij ontvangt, is tijdens jouw vakantie geen melding.
+</WatchPoint>
+
+<BuildStep n={3} title="Bouw de dagelijkse samenvatting" minutes={6}>
+Maak een tweede, kleine workflow met een tijd-trigger: elke werkdag om een vast tijdstip, bijvoorbeeld 08:30. Hij leest de log van de afgelopen 24 uur en telt: aantal runs, aantal per label, aantal 'onzeker', aantal uitzonderingen, aantal in de wachtrij, aantal afgewezen als dubbel. Hij stuurt dat als vijf regels naar het gewone kanaal.
+
+Dit is monitoring in zijn eenvoudigste vorm, en het werkt omdat het een gewoonte wordt: iemand leest elke ochtend vijf regels. Na een week weet die persoon wat normaal is (vijftien runs, twee onzeker, nul uitzonderingen) en valt elke afwijking op. Vijftig runs op een dinsdag: campagne, of een lus? Twintig onzeker: is er iets veranderd aan het formulier? Dat zijn precies de vragen die je anders drie maanden te laat stelt.
+</BuildStep>
+
+<BuildStep n={4} title="Voeg het stilte-alarm toe" minutes={4}>
+De gevaarlijkste storing is de stille: de webhook is per ongeluk losgekoppeld, de workflow is uitgezet, de sleutel is verlopen. Er komt niets binnen, er is geen fout, en de dagelijkse samenvatting zegt braaf 'nul runs'. Niemand reageert op nul.
+
+Voeg aan de samenvatting-workflow een controle toe: als het aantal runs op een werkdag nul is terwijl het gemiddelde van de afgelopen twee weken hoger ligt dan drie, stuur dan een aparte melding naar het storingskanaal: 'Geen inzendingen in 24 uur, controleer of het formulier en de webhook nog werken.' Pas de drempel aan je volume aan; het gaat erom dat stilte een melding wordt in plaats van een leeg vakje.
+</BuildStep>
+
+<BuildStep n={5} title="Test alle vier, en wijs een tweede persoon aan" minutes={3}>
+Zet de noodstop op UIT en stuur een inzending: hij moet in de log verschijnen als 'gestopt door noodstop' en er mag niets anders gebeuren. Zet hem terug op AAN. Maak de sleutel van het CRM tijdelijk ongeldig en stuur een inzending: de foutmelding moet binnenkomen met alle onderdelen. Draai de samenvatting handmatig: kloppen de getallen met je log? Zet de drempel van het stilte-alarm tijdelijk hoog en draai hem nog een keer: komt de melding?
+
+Loop daarna naar een collega. Laat zien waar de noodstop staat en wat UIT doet. Vraag of die persoon het zonder jou zou durven. Als het antwoord nee is, is je uitleg nog niet goed genoeg, of staat de schakelaar op de verkeerde plek.
+</BuildStep>
+
+<Callout kind="warning" title="Wat de noodstop niet doet">
+De noodstop stopt nieuwe runs. Hij draait niets terug. Mails die al zijn verstuurd, zijn verstuurd. Daarom hoort de noodstop bij een mens vóór elke onomkeerbare actie, niet in plaats daarvan. Samen zorgen ze dat een fout één keer gebeurt en niet honderd keer.
+</Callout>
+
+<Checklist id="ai-automatiseren-monitoring-en-noodstop-1" title="Klaar als" items={[
+  "Er is één schakelaar op een plek die collega's zonder platformtoegang kunnen bereiken, met uitleg ernaast",
+  "De workflow controleert de schakelaar als eerste stap en logt gestopte inzendingen",
+  "De foutmelding bevat workflow, uniek kenmerk, node, letterlijke fout, tijdstip, link en wat de ontvanger kan doen",
+  "Storingsmeldingen gaan naar een apart kanaal dat minstens twee mensen volgen",
+  "Een dagelijkse samenvatting van vijf regels komt elke werkdag op een vast tijdstip",
+  "Nul runs op een werkdag geeft een aparte melding",
+  "Alle vier zijn getest door ze te veroorzaken",
+  "Een tweede persoon weet waar de noodstop staat en durft hem te gebruiken",
+]} />
+
+## Wat je bewaart
+
+Schrijf op één pagina: waar de noodstop staat, wie hem mag omzetten, waar meldingen binnenkomen, wat de normale getallen in de samenvatting zijn, en wat je doet bij elk van de drie soorten meldingen. Dit wordt de documentatie voor een collega in het eindproject. Als je over een jaar wordt gebeld over deze workflow terwijl je op een camping staat, is dit de pagina die je doorstuurt.
+
+## Samengevat
+
+- Een noodstop is een schakelaar voor de persoon die het als eerste merkt, dus op een plek zonder platformtoegang, als eerste stap in de workflow.
+- Een foutmelding is pas bruikbaar als hij zegt wat er faalde en wat de ontvanger kan doen.
+- Vijf regels per ochtend maken afwijkingen zichtbaar; een stilte-alarm maakt nul runs een melding.
+- De noodstop draait niets terug. Hij hoort naast de mens vóór de onomkeerbare actie, niet in plaats ervan.
+
+## Volgende les
+
+Alles wat je in zes modules hebt geleerd, komt nu samen. In module 7, **Van formulier naar automatische leadflow**, kijk je mee terwijl de complete leadflow van Studio Noord wordt gebouwd: website-lead, kwalificatie, CRM, persoonlijk concept, interne melding, opvolgtaak, met uitzonderingspad, goedkeuring en noodstop. Daarna bouw je je eigen versie.

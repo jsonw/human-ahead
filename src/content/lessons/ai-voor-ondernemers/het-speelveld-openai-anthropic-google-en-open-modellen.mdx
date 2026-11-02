@@ -1,0 +1,82 @@
+## Wat je leert
+
+- Wie de belangrijkste modellen maakt en waar elke aanbieder zich op richt.
+- Het verschil tussen een model, een product en een distributiekanaal, en waarom je dat uit elkaar moet houden.
+- Waarom "welk model is het beste?" geen antwoord heeft, en welke vraag wel.
+
+## Waarom dit belangrijk is
+
+Elke maand verschijnt er een nieuw model dat "alle andere verslaat". Als je je keuze daarop baseert, wissel je elke maand, of je raakt verlamd en kiest niets. Deze les geeft je een kaart van het speelveld die langer meegaat dan de ranglijsten: vier soorten aanbieders, drie lagen waarop je kiest, en de reden dat de beste keuze per taak verschilt. Namen en versies veranderen; die structuur niet.
+
+## De kern
+
+Op het moment van schrijven zijn er vier groepen die ertoe doen voor een klein bedrijf. Lees dit als een momentopname; de details verschuiven, de indeling blijft.
+
+<ComparisonCards items={[
+  { title: "OpenAI", sub: "ChatGPT", strong: ["Het bekendste consumentenproduct, dus de meeste uitleg en voorbeelden online", "Breed: tekst, beeld, spraak, zoeken, eigen assistenten bouwen", "Veel koppelingen van derden"], weak: ["Snelle productwijzigingen; wat je vandaag ziet kan volgende maand anders heten", "Controleer de gegevensinstellingen van je accounttype"], verdict: "De breedste allrounder en het makkelijkste om mee te beginnen." },
+  { title: "Anthropic", sub: "Claude", strong: ["Nadruk op zorgvuldigheid en veiligheid", "Sterk in schrijven, lange documenten en gestructureerd denkwerk", "Projecten om materiaal en instructies vast te zetten"], weak: ["Minder consumentenfuncties dan de concurrentie", "Kleiner ecosysteem van kant-en-klare koppelingen"], verdict: "Sterk voor wie veel met tekst en documenten werkt." },
+  { title: "Google", sub: "Gemini", strong: ["Verweven met Workspace: Gmail, Docs, Drive, Meet", "Verbonden met Google Zoeken en Android", "Grote documenten en multimodaal"], weak: ["De meerwaarde hangt sterk af van of je al in Google werkt", "Veel productnamen en varianten naast elkaar"], verdict: "De logische keuze als je bedrijf in Google Workspace leeft." },
+  { title: "Open modellen", sub: "Meta Llama, Mistral, DeepSeek en anderen", strong: ["Gewichten zijn downloadbaar: zelf hosten of via een aanbieder van je keuze", "Maximale controle over waar je gegevens staan", "Vaak goedkoper bij groot volume"], weak: ["Je hebt een partij nodig die het voor je draait, of technische kennis", "'Open' betekent niet altijd vrij te gebruiken: lees de licentie"], verdict: "Interessant zodra privacy of volume de doorslag geeft, meestal via een leverancier." },
+]} />
+
+Daarnaast is er **Microsoft Copilot**: geen eigen modelmaker in deze zin, maar het kanaal waarmee modellen van OpenAI (en andere) in Word, Outlook, Teams en Windows terechtkomen. Voor veel kantoren is dat de plek waar ze AI voor het eerst tegenkomen, zonder er bewust voor te kiezen.
+
+### Model, product, kanaal
+
+Dit onderscheid scheelt veel verwarring.
+
+<ConceptDiagram title="Drie lagen waarop je iets kiest" steps={[
+  { label: "Model", sub: "De motor: wat het kan" },
+  { label: "Product", sub: "De app: ChatGPT, Claude, Gemini", accent: true },
+  { label: "Kanaal", sub: "Waar het verschijnt: Copilot in Word, Gemini in Gmail" },
+]} caption="Hetzelfde model kan in meerdere producten en kanalen zitten. Jij kiest meestal op de middelste laag." />
+
+Het **model** is de motor: hoe goed het redeneert, schrijft, leest. Het **product** is de app eromheen: projecten, geheugen, bijlagen, zoekfunctie, delen met collega's. Het **kanaal** is waar het in je dagelijkse software opduikt. Een "beter model" in een slechter product levert je minder op dan andersom. En een prima model in een kanaal dat je team al gebruikt, wint het vaak van een beter model in een losse app die niemand opent.
+
+<Callout kind="warning" title="Over ranglijsten en benchmarks">
+Benchmarks meten prestaties op gestandaardiseerde tests. Nuttig voor onderzoekers, beperkt bruikbaar voor jou: ze meten niet jouw offertes, jouw klantmails of jouw privacy-eisen. Een paar procent verschil op een test merk je in de praktijk niet. Het verschil tussen een product dat je team wél en níet gebruikt, merk je elke dag.
+</Callout>
+
+## Zo werkt het
+
+Zo plaats je een nieuwsbericht, een aanbod of een tip van een collega op de kaart:
+
+1. **Over welke laag gaat het?** Een nieuw model (motor), een nieuwe functie (product) of een nieuwe plek waar het verschijnt (kanaal)? Modelnieuws is het minst relevant voor je dagelijkse keuze.
+2. **Welke groep?** Allrounder, tekst-en-documenten, Google-ecosysteem, of open model via een leverancier? Dat zegt meteen iets over wat je mag verwachten.
+3. **Wat verandert er voor mijn drie belangrijkste taken?** Niets? Dan is het nieuws, geen reden om te wisselen.
+4. **Schrijf de datum erbij.** Alles wat je over het speelveld opschrijft is een momentopname. Een datum erbij voorkomt dat je over een jaar beslissingen neemt op een oude kaart.
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+Studio Noord werkt volledig in Google Workspace: offertes in Docs, planning in Sheets, klantmail in Gmail. Een ontwerper leest dat een ander model "beter schrijft" en wil overstappen.
+
+Sam legt het op de kaart. Het nieuws gaat over de modellaag. Hun belangrijkste drie taken zijn: klantmail beantwoorden vanuit Gmail, ontwerpvoorstellen opbouwen uit gespreksverslagen in Docs, en moodboard-teksten schrijven. Twee van de drie gebeuren in Google-software. Een beter model in een losse app betekent kopiëren en plakken, elke dag.
+
+Besluit: Gemini in Workspace blijft de standaard voor het team, met de datum erbij. Voor de langere ontwerpvoorstellen test één ontwerper een maand het andere product. Als het verschil groot genoeg is om het kopiëren waard te maken, horen ze het dan.
+</ExampleBusiness>
+
+<TryIt title="Teken je eigen kaart" minutes={10}>
+Schrijf op welke producten jij en je team nu al gebruiken, en via welk kanaal (losse app, in Office, in Google, in je CRM). Zet er achter in welke van de vier groepen de maker valt.
+
+Waarschijnlijk zie je dat je al in een ecosysteem zit zonder dat je er bewust voor hebt gekozen. Dat is geen probleem. Het is wel iets om te wéten voordat je in de volgende lessen een standaardtool kiest.
+</TryIt>
+
+## Controleer jezelf
+
+1. Waarom is "model X scoort hoger op een benchmark" meestal geen reden om te wisselen?
+2. Wat is het verschil tussen een product en een kanaal, met een voorbeeld?
+3. Wanneer wordt een open model interessant voor een klein bedrijf?
+
+*Antwoorden: 1 — een benchmark meet niet jouw taken, privacy-eisen of integraties; een klein verschil op een test weegt niet op tegen het gemak van een product dat je team al gebruikt. 2 — het product is de app met zijn functies (ChatGPT, Claude, Gemini); het kanaal is waar het model in je bestaande software verschijnt (Copilot in Word, Gemini in Gmail). 3 — zodra privacy of volume de doorslag geeft, meestal via een leverancier die het model voor je draait; "open" vraagt wel om het lezen van de licentie.*
+
+## Samengevat
+
+- Vier groepen: OpenAI (breedste allrounder), Anthropic (tekst en documenten), Google (Workspace-ecosysteem), open modellen (controle en volume, via een leverancier). Copilot is het kanaal waarmee veel kantoren AI tegenkomen.
+- Kies op drie lagen: model (motor), product (app), kanaal (waar het verschijnt). Je dagelijkse keuze zit meestal op product en kanaal.
+- Benchmarks meten tests, niet jouw taken.
+- Zet een datum bij elke kaart die je tekent.
+
+## Volgende les
+
+Eén soort product hebben we nog niet goed bekeken: assistenten die eerst zoeken en dan antwoorden, met bronnen erbij. In **Search-first AI-producten** zie je hoe Perplexity, AI Overviews en ChatGPT Search werken, wat dat betekent voor jouw feitvragen, en wat het betekent voor hoe klanten jouw bedrijf vinden.

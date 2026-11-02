@@ -1,0 +1,218 @@
+import type { Course } from "@/content/types";
+
+export const seoGeoAiSearch: Course = {
+  number: 3,
+  slug: "seo-geo-ai-search",
+  title: "SEO + GEO: gevonden worden in Google én AI",
+  subtitle: "Vindbaarheid wanneer mensen niet meer alleen zoeken, maar vragen stellen.",
+  category: "vindbaarheid",
+  level: "intermediate",
+  hours: "10–12 uur",
+  outcome: "Na deze cursus heb je een meetbaar plan om beter zichtbaar te worden in Google én in AI-assistenten.",
+  builds: "AI Search Growth System",
+  description:
+    "De vlaggenschipcursus. Zoeken verandert: steeds meer klanten stellen een vraag aan een AI-assistent voordat ze ooit een website zien. Je leert wat er van SEO overeind blijft, wat GEO toevoegt, hoe je schrijft voor mensen, zoekmachines én antwoordmachines, hoe je gestructureerde data inzet, hoe je AI-verkeer en AI-zichtbaarheid meet, en hoe je je kanalen AI-ready maakt. Het eindproject is een compleet groeisysteem met nulmeting, audit, concurrentiebenchmark en 90-dagenplan.",
+  forWho: ["Ondernemers wiens klanten online zoeken", "Marketeers en bureaus die GEO erbij willen", "Iedereen die zich afvraagt of ChatGPT zijn bedrijf kent"],
+  youLearn: [
+    "Hoe zoekgedrag verschuift van zoeken naar vragen, en wat dat voor jou betekent",
+    "Welke SEO-fundamenten blijven en welke niet meer werken",
+    "Wat Generative Engine Optimization is — zonder valse zekerheden",
+    "Schrijven voor mensen, zoekmachines én AI tegelijk",
+    "Gestructureerde data begrijpen en toepassen",
+    "AI-verkeer herkennen in analytics en AI-zichtbaarheid meten",
+    "Je kanalen buiten je website consistent en bruikbaar maken",
+    "Concurrenten analyseren op citeerbaarheid",
+  ],
+  prerequisites: ["Cursus 1", "Toegang tot je eigen website en analytics (of die van een klant)"],
+  topics: ["SEO", "GEO", "AI Search", "Structured data", "Citatie-optimalisatie", "AI referral", "AI visibility", "Benchmark", "90-dagenplan"],
+  flagship: true,
+  modules: [
+    {
+      slug: "search-verandert",
+      title: "Search verandert",
+      promise: "Je snapt wat er écht verandert — en wat verkoopverhaal is.",
+      lessons: [
+        { slug: "wat-is-geo-en-wat-verandert-er-werkelijk", title: "Wat is GEO en wat verandert er werkelijk?", kind: "read", minutes: 14, free: true, summary: "Van tien blauwe links naar één antwoord met bronnen. Wat dat betekent voor wie gevonden wil worden." },
+        { slug: "answer-engines-ai-overviews-en-llm-antwoorden", title: "Answer engines, AI Overviews en LLM-antwoorden", kind: "explain", minutes: 14, summary: "Drie soorten AI-zoeken naast elkaar, en hoe elk zijn bronnen kiest." },
+        { slug: "zero-click-en-citatiegedrag", title: "Zero-click en citatiegedrag", kind: "read", minutes: 12, summary: "Steeds vaker komt er geen klik. Waarom genoemd worden soms meer waard is dan bezocht worden." },
+      ],
+      quiz: [
+        { id: "c3m1q1", kind: "truefalse", prompt: "Waar of niet waar: er bestaat één algemeen aanvaard GEO-algoritme dat je kunt optimaliseren.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "Elk systeem kiest bronnen anders en de werking is grotendeels niet openbaar. Wie je een gegarandeerd recept verkoopt, verkoopt je iets anders. Wat wél werkt zijn principes die bij alle systemen terugkomen." },
+        { id: "c3m1q2", kind: "single", prompt: "Wat is 'zero-click' zoekgedrag?", options: [{ id: "a", text: "Zoeken zonder muis" }, { id: "b", text: "De zoeker krijgt het antwoord in de zoekomgeving en klikt niet door naar een website", correct: true }, { id: "c", text: "Een advertentie zonder klikken" }], explanation: "Dit verschuift de waarde van bezoek naar vermelding. Daarom meet de cursus straks beide: AI-verkeer én AI-zichtbaarheid." },
+        { id: "c3m1q3", kind: "reflection", prompt: "Stel drie vragen die een potentiële klant aan een AI-assistent zou kunnen stellen vóór hij jouw bedrijf vindt.", explanation: "Dit zijn de eerste drie van de tien gemonitorde vragen die je in module 9 vastlegt." },
+      ],
+    },
+    {
+      slug: "seo-fundamentals-blijven-belangrijk",
+      title: "SEO-fundamenten blijven belangrijk",
+      promise: "Je weet welk SEO-werk nog steeds loont.",
+      lessons: [
+        { slug: "zoekintentie-en-informatiearchitectuur", title: "Zoekintentie en informatiearchitectuur", kind: "read", minutes: 14, summary: "Welke vraag zit achter de zoekterm, en hoe je site daarop is ingedeeld." },
+        { slug: "crawlbaarheid-interne-links-en-paginakwaliteit", title: "Crawlbaarheid, interne links en paginakwaliteit", kind: "explain", minutes: 16, summary: "De technische basis waar ook AI-systemen op leunen. Zonder dit bestaat je content niet." },
+        { slug: "autoriteit-en-prestaties", title: "Autoriteit en prestaties", kind: "read", minutes: 12, summary: "Waarom links, vermeldingen en snelheid nog steeds meetellen — ook voor antwoordmachines." },
+      ],
+      quiz: [
+        { id: "c3m2q1", kind: "single", prompt: "Een pagina staat niet in de sitemap, heeft geen interne links en is traag. Wat is het effect op AI-zoeken?", options: [{ id: "a", text: "Geen: AI leest alles" }, { id: "b", text: "Groot: wat niet crawlbaar is, kan niet als bron gekozen worden", correct: true }, { id: "c", text: "Alleen effect op Google" }], explanation: "AI-systemen bouwen op dezelfde crawl- en indexinfrastructuur. Technische vindbaarheid is de voorwaarde, niet een optie." },
+        { id: "c3m2q2", kind: "scenario", prompt: "Je dienstenpagina heet 'Oplossingen'. Wat is het probleem vanuit zoekintentie?", options: [{ id: "a", text: "Te kort" }, { id: "b", text: "Niemand zoekt op 'oplossingen'; de pagina beantwoordt geen herkenbare vraag", correct: true }, { id: "c", text: "Hoofdletter verkeerd" }], explanation: "Zoekintentie start bij de vraag van de klant, niet bij je interne jargon. 'Boekhouder voor zzp in Utrecht' is een intentie; 'Oplossingen' niet." },
+        { id: "c3m2q3", kind: "reflection", prompt: "Welke pagina op je site krijgt de meeste interne links, en is dat ook je belangrijkste pagina?", explanation: "Vaak niet. Interne links zijn de goedkoopste SEO-verbetering die er is." },
+      ],
+    },
+    {
+      slug: "geo",
+      title: "GEO: Generative Engine Optimization",
+      promise: "Je kent de tien principes die bij elke antwoordmachine terugkomen.",
+      lessons: [
+        { slug: "entiteitshelderheid-en-antwoordbaarheid", title: "Entiteitshelderheid en antwoordbaarheid", kind: "explain", minutes: 16, summary: "Weet een systeem wie je bent, wat je doet en voor wie? En beantwoorden je pagina's een duidelijke vraag?" },
+        { slug: "bronkwaliteit-bewijs-en-originele-data", title: "Bronkwaliteit, bewijs en originele data", kind: "read", minutes: 14, summary: "Waarom eigen cijfers, voorbeelden en expertise zwaarder wegen dan samenvattingen van anderen." },
+        { slug: "citeerbare-uitspraken-merkconsistentie-en-versheid", title: "Citeerbare uitspraken, merkconsistentie en versheid", kind: "read", minutes: 14, summary: "Zinnen die buiten hun alinea blijven staan, één verhaal op elk kanaal, en zichtbaar onderhoud." },
+        { slug: "topic-authority-opbouwen", title: "Topic authority opbouwen", kind: "explain", minutes: 14, summary: "Niet één pagina over alles, maar een samenhangend cluster dat een onderwerp afdekt." },
+      ],
+      quiz: [
+        { id: "c3m3q1", kind: "single", prompt: "Je 'Over ons', footer en gestructureerde data beschrijven je bedrijf alle drie anders. Wat is het risico?", options: [{ id: "a", text: "Geen, variatie is goed" }, { id: "b", text: "Het systeem kan je entiteit niet eenduidig vaststellen en kiest een ander als bron", correct: true }, { id: "c", text: "Google straft dubbele content" }], explanation: "Entiteitshelderheid is de basis van GEO: één naam, één beschrijving, één set diensten en locaties, overal hetzelfde." },
+        { id: "c3m3q2", kind: "scenario", prompt: "Je schrijft een artikel dat vijf andere artikelen samenvat. Hoe citeerbaar is dat?", options: [{ id: "a", text: "Zeer: het is compleet" }, { id: "b", text: "Beperkt: zonder eigen bijdrage is er geen reden om jou te citeren in plaats van de bronnen", correct: true }, { id: "c", text: "Dat hangt af van de lengte" }], explanation: "Originele waarde — eigen data, voorbeelden, raamwerken, ervaring — is waar citaties vandaan komen. Samenvatten is geen bijdrage." },
+        { id: "c3m3q3", kind: "reflection", prompt: "Formuleer één uitspraak over je vakgebied die op zichzelf staat en die je zou willen dat een AI citeert.", explanation: "Een citeerbare uitspraak is kort, stellig, onderbouwd en zonder context begrijpelijk. Deze oefening is lastiger dan hij lijkt." },
+      ],
+    },
+    {
+      slug: "schrijven-voor-mensen-search-en-ai",
+      title: "Schrijven voor mensen, search en AI",
+      promise: "Je pagina's beantwoorden vragen in plaats van jezelf te beschrijven.",
+      lessons: [
+        { slug: "directe-antwoordblokken-en-definities", title: "Directe antwoordblokken en definities", kind: "explain", minutes: 14, summary: "Beantwoord de vraag in de eerste twee zinnen. Daarna mag je uitleggen." },
+        { slug: "vergelijkingstabellen-faqs-en-semantische-structuur", title: "Vergelijkingstabellen, FAQ's en semantische structuur", kind: "read", minutes: 14, summary: "Wanneer een tabel of FAQ echt helpt, en wanneer het SEO-rommel is." },
+        { slug: "van-gemiddelde-dienstenpagina-naar-sterke-bronpagina", title: "Van gemiddelde dienstenpagina naar sterke bronpagina", kind: "build-with-me", minutes: 32, summary: "Volledige voor-en-na: we herschrijven samen een dienstenpagina tot een pagina die vragen beantwoordt, bewijs levert en citeerbaar is.", video: { provider: "placeholder", id: "c3-service-page", durationSeconds: 1920 } },
+      ],
+      quiz: [
+        { id: "c3m4q1", kind: "single", prompt: "Waar hoort het directe antwoord op de hoofdvraag van een pagina te staan?", options: [{ id: "a", text: "In de conclusie" }, { id: "b", text: "Bovenaan, binnen de eerste twee zinnen", correct: true }, { id: "c", text: "In de FAQ" }], explanation: "Mensen scannen, zoekmachines nemen fragmenten, antwoordmachines citeren. Alle drie belonen een antwoord dat vooraan staat." },
+        { id: "c3m4q2", kind: "scenario", prompt: "Je voegt een FAQ toe met twaalf vragen die niemand stelt, om maar zoekwoorden te dekken. Wat gebeurt er?", options: [{ id: "a", text: "Meer verkeer" }, { id: "b", text: "Lagere paginakwaliteit en verwatering van wat je echt beantwoordt", correct: true }, { id: "c", text: "Niets" }], explanation: "Een FAQ is nuttig als de vragen echt gesteld worden. Anders verdunt hij je pagina en leert hij systemen dat je over alles een beetje schrijft." },
+        { id: "c3m4q3", kind: "reflection", prompt: "Welke dienstenpagina ga je in de Build With Me-les herschrijven?", explanation: "Kies de pagina die commercieel het meest telt, niet de makkelijkste." },
+      ],
+    },
+    {
+      slug: "structured-data",
+      title: "Gestructureerde data",
+      promise: "Je begrijpt wat schema.org doet — en wat het niet doet.",
+      lessons: [
+        { slug: "wat-gestructureerde-data-is-en-waarom-het-helpt", title: "Wat gestructureerde data is en waarom het helpt", kind: "explain", minutes: 14, summary: "Een leesbare laag voor machines over wie je bent en wat een pagina is. Geen rankingmagie." },
+        { slug: "organization-article-course-en-breadcrumb", title: "Organization, Article, Course en BreadcrumbList", kind: "read", minutes: 16, summary: "De vier types die bijna elk bedrijf nodig heeft, met voorbeelden." },
+        { slug: "person-product-en-wanneer-je-het-laat", title: "Person, Product en wanneer je het laat", kind: "read", minutes: 10, summary: "Alleen markeren wat waar is. Misleidende schema's werken tegen je." },
+      ],
+      quiz: [
+        { id: "c3m5q1", kind: "truefalse", prompt: "Waar of niet waar: gestructureerde data toevoegen zorgt automatisch voor hogere rankings.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "Schema maakt je pagina begrijpelijker voor machines en kan rijke weergaven mogelijk maken. Het is een verduidelijking, geen rankingfactor op zichzelf." },
+        { id: "c3m5q2", kind: "scenario", prompt: "Je markeert je dienstenpagina als 'Product' met een prijs die niet op de pagina staat. Wat is het probleem?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Misleidende markup: wat niet zichtbaar is mag je niet markeren, en het kan tegen je werken", correct: true }, { id: "c", text: "Product bestaat niet in schema.org" }], explanation: "Richtlijnen eisen dat markup overeenkomt met zichtbare inhoud. Eerlijkheid is hier geen deugd maar een vereiste." },
+        { id: "c3m5q3", kind: "reflection", prompt: "Welke vier schema-types ga je als eerste toevoegen, en op welke pagina's?", explanation: "Organization op elke pagina, BreadcrumbList op alles met een pad, Article op artikelen en Course op cursuspagina's — als je die hebt." },
+      ],
+    },
+    {
+      slug: "ai-traffic-meten",
+      title: "AI-verkeer meten",
+      promise: "Je ziet welk verkeer uit AI-assistenten komt — en begrijpt wat je niet ziet.",
+      lessons: [
+        { slug: "waar-komt-ai-verkeer-vandaan", title: "Waar komt AI-verkeer vandaan?", kind: "explain", minutes: 12, summary: "ChatGPT, Perplexity, Copilot en Gemini als verwijzende bronnen. Wat technisch herkenbaar is." },
+        { slug: "ai-verkeer-herkennen-in-analytics", title: "AI-verkeer herkennen in analytics", kind: "watch-me-build", minutes: 22, summary: "Schermopname: we bouwen een segment en een rapport voor AI-verwijzingen in een analytics-omgeving.", video: { provider: "placeholder", id: "c3-analytics-ai", durationSeconds: 1320 } },
+        { slug: "landingspaginas-uit-ai-assistenten", title: "Landingspagina's uit AI-assistenten", kind: "read", minutes: 12, summary: "Welke content trekt AI-verkeer, en wat zegt dat over wat systemen bij jou waarderen?" },
+        { slug: "van-ai-bezoek-naar-conversie", title: "Van AI-bezoek naar conversie", kind: "exercise", minutes: 25, summary: "Zet conversiemeting op voor AI-verkeer: bellen, offerte, contact, inschrijven." },
+        { slug: "waarom-je-niet-alles-kunt-meten", title: "Waarom je niet alles kunt meten", kind: "read", minutes: 10, summary: "Niet elke AI-interactie geeft een verwijzing door. Attributie is onvolledig, en dat moet je eerlijk zeggen." },
+        { slug: "maak-je-eigen-ai-traffic-dashboard", title: "Maak je eigen AI Traffic Dashboard", kind: "exercise", minutes: 30, summary: "Bezoeken, bronnen, landingspagina's, conversies en trend in één overzicht." },
+      ],
+      quiz: [
+        { id: "c3m6q1", kind: "single", prompt: "Een klant hoort over je bedrijf in een AI-antwoord, onthoudt de naam en typt later je URL in. Hoe verschijnt dat in analytics?", options: [{ id: "a", text: "Als AI-verwijzing" }, { id: "b", text: "Als direct verkeer: de AI-interactie is niet meetbaar als referral", correct: true }, { id: "c", text: "Als organisch" }], explanation: "Dit is de kern van de attributiegrens. Daarom meet je naast verkeer ook zichtbaarheid — anders onderschat je structureel wat AI oplevert." },
+        { id: "c3m6q2", kind: "scenario", prompt: "Je rapport toont 312 AI-bezoeken. Wat is de juiste claim?", options: [{ id: "a", text: "312 mensen hebben ons via AI gevonden" }, { id: "b", text: "Minstens 312 bezoeken zijn technisch herleidbaar naar een AI-dienst; het werkelijke aantal is hoger", correct: true }, { id: "c", text: "AI levert 312 klanten op" }], explanation: "Precies formuleren is onderdeel van betrouwbaar meten. Een ondergrens is bruikbaar, een overschatting niet." },
+        { id: "c3m6q3", kind: "reflection", prompt: "Welke conversie ga je als eerste meten voor AI-verkeer?", explanation: "Kies de actie die het dichtst bij omzet ligt: offerteaanvraag of telefoongesprek, niet 'tijd op pagina'." },
+      ],
+    },
+    {
+      slug: "ai-visibility-meten",
+      title: "AI-zichtbaarheid meten",
+      promise: "Je hebt een nulmeting van hoe AI jouw bedrijf ziet.",
+      lessons: [
+        { slug: "verkeer-vermelding-citatie-zichtbaarheid-conversie", title: "Verkeer, vermelding, citatie, zichtbaarheid, conversie", kind: "explain", minutes: 14, summary: "Vijf begrippen die door elkaar worden gebruikt, één keer scherp uit elkaar gehaald." },
+        { slug: "tien-commerciele-vragen-formuleren", title: "Tien commerciële vragen formuleren", kind: "exercise", minutes: 30, summary: "De vragen die klanten echt stellen, met onderwerp, intentie en locatie. Dit wordt je monitorset." },
+        { slug: "een-nulmeting-doen-en-vastleggen", title: "Een nulmeting doen en vastleggen", kind: "exercise", minutes: 35, summary: "Per vraag: word je genoemd, geciteerd, en wie nog meer? Leg het vast met datum." },
+        { slug: "mijn-ai-visibility-baseline", title: "Mijn AI Visibility Baseline", kind: "project", minutes: 30, summary: "Zet de nulmeting om in een baseline-document dat je elke maand opnieuw kunt doen." },
+      ],
+      quiz: [
+        { id: "c3m7q1", kind: "single", prompt: "Wat is het verschil tussen een vermelding en een citatie?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Bij een vermelding wordt je naam genoemd; bij een citatie wordt je domein of pagina als bron aangewezen", correct: true }, { id: "c", text: "Een citatie is langer" }], explanation: "Beide tellen, maar anders. Citatie betekent dat je content als bron is gebruikt — dat is het sterkste signaal dat GEO werkt." },
+        { id: "c3m7q2", kind: "scenario", prompt: "Je stelt dezelfde vraag drie keer en krijgt drie verschillende antwoorden. Wat betekent dat voor je meting?", options: [{ id: "a", text: "De meting is waardeloos" }, { id: "b", text: "Antwoorden variëren; meet herhaald en rapporteer als aandeel, niet als ja/nee", correct: true }, { id: "c", text: "Je moet een ander model gebruiken" }], explanation: "Variatie is inherent. Een eerlijke zichtbaarheidsscore is een aandeel over meerdere metingen, met vermelding van de steekproef." },
+        { id: "c3m7q3", kind: "reflection", prompt: "Welke van je tien vragen is het meest waard om te winnen?", explanation: "Die vraag bepaalt welke pagina je als eerste verbetert in module 10." },
+      ],
+    },
+    {
+      slug: "je-kanalen-ai-ready-maken",
+      title: "Je kanalen AI-ready maken",
+      promise: "Je digitale aanwezigheid vertelt overal hetzelfde verhaal.",
+      lessons: [
+        { slug: "ai-leert-niet-alleen-van-je-website", title: "AI leert niet alleen van je website", kind: "explain", minutes: 12, summary: "Google Business Profile, LinkedIn, reviews, directories en bronnen van derden: waar systemen nog meer kijken." },
+        { slug: "per-kanaal-wat-consistent-moet-zijn", title: "Per kanaal: wat consistent moet zijn", kind: "read", minutes: 16, summary: "Naam, beschrijving, diensten, locaties, bewijs. Een checklist per kanaal." },
+        { slug: "ai-presence-audit", title: "AI Presence Audit", kind: "exercise", minutes: 40, summary: "Loop al je kanalen na op consistentie, volledigheid en geloofwaardigheid. Noteer afwijkingen." },
+      ],
+      quiz: [
+        { id: "c3m8q1", kind: "truefalse", prompt: "Waar of niet waar: elk kanaal waarop je actief bent is een directe rankingfactor voor AI-antwoorden.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "We weten niet welke bronnen welk gewicht krijgen. Wat we wel weten: inconsistente informatie over meerdere kanalen maakt je entiteit onduidelijk. Consistentie is het doel, niet 'overal zijn'." },
+        { id: "c3m8q2", kind: "scenario", prompt: "Je Google Business Profile noemt drie diensten, je website zeven, LinkedIn 'alles op maat'. Wat doe je eerst?", options: [{ id: "a", text: "Niets, variatie is normaal" }, { id: "b", text: "Eén dienstenlijst vaststellen en die overal doorvoeren", correct: true }, { id: "c", text: "LinkedIn verwijderen" }], explanation: "Eén bron van waarheid voor je bedrijfsbeschrijving, overal hetzelfde. Dit is de goedkoopste GEO-verbetering die er is." },
+        { id: "c3m8q3", kind: "reflection", prompt: "Op welk kanaal is je bedrijfsinformatie het meest verouderd?", explanation: "Begin daar. Verouderde informatie is erger dan ontbrekende: het ondermijnt alles wat wel klopt." },
+      ],
+    },
+    {
+      slug: "content-dat-wordt-gebruikt-als-bron",
+      title: "Content die wordt gebruikt als bron",
+      promise: "Je weet wat een pagina bronwaardig maakt.",
+      lessons: [
+        { slug: "directheid-bewijs-expertise-en-originele-bijdrage", title: "Directheid, bewijs, expertise en originele bijdrage", kind: "explain", minutes: 16, summary: "De vier eigenschappen van content die geciteerd wordt, met voorbeelden uit het MKB." },
+        { slug: "waarom-deze-pagina-wel-bronwaardig-is", title: "Waarom deze pagina wél bronwaardig is", kind: "teardown", minutes: 14, summary: "We ontleden een echte pagina die het goed doet, en benoemen precies waarom.", video: { provider: "placeholder", id: "c3-teardown-source", durationSeconds: 846 } },
+        { slug: "onderhoud-en-citaties-naar-anderen", title: "Onderhoud en citaties naar anderen", kind: "read", minutes: 10, summary: "Zichtbaar bijgewerkt, en verwijzen naar betrouwbare bronnen is een signaal, geen zwakte." },
+      ],
+      quiz: [
+        { id: "c3m9q1", kind: "single", prompt: "Welke pagina is waarschijnlijker een bron: een algemene uitleg van 2.000 woorden, of een korte pagina met eigen cijfers uit 40 klantprojecten?", options: [{ id: "a", text: "De lange uitleg" }, { id: "b", text: "De korte pagina met eigen cijfers", correct: true }, { id: "c", text: "Even waarschijnlijk" }], explanation: "Originele data is schaars en daardoor citeerwaardig. Algemene uitleg is er al duizend keer." },
+        { id: "c3m9q2", kind: "scenario", prompt: "Je verwijst in een artikel naar een onderzoek van een universiteit. Verzwakt dat je positie als bron?", options: [{ id: "a", text: "Ja, je stuurt mensen weg" }, { id: "b", text: "Nee, bewijs leveren versterkt je geloofwaardigheid", correct: true }, { id: "c", text: "Alleen als het onderzoek Nederlands is" }], explanation: "Bronnen noemen is een kwaliteitssignaal. Beweringen zonder bron zijn precies wat systemen leren te wantrouwen." },
+        { id: "c3m9q3", kind: "reflection", prompt: "Welk eigen cijfer, voorbeeld of ervaring heb jij dat nog nergens op je site staat?", explanation: "Daar zit je bronwaarde. Bijna elk bedrijf heeft dit en zet het niet online." },
+      ],
+    },
+    {
+      slug: "concurrenten-analyseren",
+      title: "Concurrenten analyseren",
+      promise: "Je weet waarom zij genoemd worden waar jij het niet wordt.",
+      lessons: [
+        { slug: "waarom-verschijnt-concurrent-x-wel", title: "Waarom verschijnt concurrent X wél?", kind: "explain", minutes: 14, summary: "Onderwerpdekking, autoriteit, vermeldingen elders, structuur, entiteit, bewijs, citaties. Een analyseraster." },
+        { slug: "een-benchmark-uitvoeren", title: "Een benchmark uitvoeren", kind: "exercise", minutes: 40, summary: "Drie concurrenten door het raster, naast jezelf. Waar zit het verschil echt?" },
+        { slug: "wat-je-niet-kunt-weten", title: "Wat je niet kunt weten", kind: "read", minutes: 8, summary: "Verborgen rankingfactoren bestaan, maar wie zegt ze te kennen, raadt. Werk met wat zichtbaar is." },
+      ],
+      quiz: [
+        { id: "c3m10q1", kind: "single", prompt: "Een concurrent wordt consequent genoemd bij een onderwerp waar jij ook over schrijft. Wat is de meest waarschijnlijke verklaring?", options: [{ id: "a", text: "Ze betalen ervoor" }, { id: "b", text: "Ze dekken het onderwerp dieper, worden elders vaker genoemd of zijn als entiteit duidelijker", correct: true }, { id: "c", text: "Toeval" }], explanation: "Zichtbare, controleerbare verschillen verklaren het grootste deel. Daar kun je aan werken; aan verborgen factoren niet." },
+        { id: "c3m10q2", kind: "reflection", prompt: "Welke concurrent ga je als eerste benchmarken, en op welk onderwerp?", explanation: "Kies de concurrent die wint op de vraag die jij het liefst zou winnen." },
+      ],
+    },
+    {
+      slug: "geo-audit-en-groeisysteem",
+      title: "GEO-audit en groeisysteem",
+      promise: "Je hebt een compleet, meetbaar systeem — niet alleen een score.",
+      lessons: [
+        { slug: "de-complete-geo-audit", title: "De complete GEO-audit", kind: "explain", minutes: 18, summary: "Vindbaarheid, entiteit, antwoordbaarheid, bewijs, structuur, onderwerpdekking en conversie. De checklist en hoe je scoort." },
+        { slug: "van-audit-naar-actieplan", title: "Van audit naar actieplan", kind: "exercise", minutes: 30, summary: "Zet bevindingen om in taken met impact, en koppel elke taak aan een les." },
+        { slug: "meet-vandaag-je-eerste-ai-referral-traffic", title: "Meet vandaag je eerste AI referral traffic", kind: "quick-win", minutes: 6, summary: "Eén filter, één rapport, vijf minuten. Dan weet je of er nu al iets binnenkomt.", video: { provider: "placeholder", id: "c3-quickwin-referral", durationSeconds: 348 } },
+        { slug: "eindproject-ai-search-growth-system", title: "Eindproject: AI Search Growth System", kind: "project", minutes: 60, summary: "SEO-baseline, AI-referral-baseline, AI-visibility-baseline, concurrentiebenchmark, GEO-audit, 90-dagenplan en meetdashboard in één document." },
+      ],
+      quiz: [
+        { id: "c3m11q1", kind: "single", prompt: "Je audit geeft 73/100. Wat is de juiste interpretatie?", options: [{ id: "a", text: "Google beoordeelt ons met een 7,3" }, { id: "b", text: "Op onze eigen checklist van zichtbare factoren halen we 73%; de score zegt niets over ranking op zichzelf", correct: true }, { id: "c", text: "We zijn beter dan 73% van de concurrenten" }], explanation: "Een auditscore is een interne meetlat met transparante methode. Nooit presenteren als een officieel oordeel van een zoekmachine." },
+        { id: "c3m11q2", kind: "scenario", prompt: "Twee verbeteringen: 'organisatie-entiteit eenduidig maken' en 'BreadcrumbList toevoegen'. Welke eerst?", options: [{ id: "a", text: "Breadcrumbs, dat is sneller" }, { id: "b", text: "Entiteit: hoge impact gaat vóór lage impact, ook als het meer werk is", correct: true }, { id: "c", text: "Tegelijk" }], explanation: "Een actieplan rangschikt op impact. Snel-maar-klein hoort erbij, maar niet bovenaan." },
+        { id: "c3m11q3", kind: "reflection", prompt: "Wat is de eerste taak uit je 90-dagenplan, en wanneer is hij af?", explanation: "Een plan zonder eerste datum is een document. Met datum is het een systeem." },
+      ],
+    },
+  ],
+  resources: [
+    { title: "GEO-auditchecklist", kind: "checklist", description: "Zeven categorieën, scorebaar, met toelichting per punt.", file: "geo-audit-checklist.md" },
+    { title: "Monitorset: tien commerciële vragen", kind: "template", description: "Sjabloon voor vraag, onderwerp, intentie, locatie en meting.", file: "monitorset-vragen.md" },
+    { title: "Benchmarkraster concurrenten", kind: "canvas", description: "Analyseraster voor drie concurrenten naast jezelf.", file: "benchmark-concurrenten.md" },
+    { title: "Kanaalchecklist AI-ready", kind: "checklist", description: "Per kanaal wat consistent, volledig en geloofwaardig moet zijn.", file: "kanaalchecklist.md" },
+    { title: "90-dagen actieplan", kind: "workbook", description: "Het werkboek voor het eindproject.", file: "90-dagen-actieplan.md" },
+  ],
+  finalProject: {
+    title: "AI Search Growth System",
+    description: "Een compleet, meetbaar systeem om beter zichtbaar te worden in Google én AI-assistenten.",
+    deliverables: ["SEO-baseline", "AI-referral-baseline", "AI-visibility-baseline", "Concurrentiebenchmark", "GEO-audit", "90-dagen actieplan", "Meetdashboard"],
+  },
+  status: "published",
+  publishedAt: "2026-10-01",
+  updatedAt: "2026-10-01",
+  reviewedAt: "2026-10-01",
+  contentVersion: 1,
+};

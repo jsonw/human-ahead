@@ -1,0 +1,96 @@
+## Wat je leert
+
+- De zeven zichtbare factoren waarmee je verklaart waarom een concurrent wordt genoemd waar jij het niet wordt.
+- Hoe je van een vermoeden ('ze zijn groter') een waarneming maakt die je kunt controleren en nabouwen.
+- Welke factor in welke les van deze cursus wordt gerepareerd, zodat elke bevinding meteen een plek heeft.
+
+## Waarom dit belangrijk is
+
+In je AI Visibility Baseline staan drie namen: bedrijven die vaker werden genoemd dan jij, op vragen die je wilt winnen. De eerste verklaring die opkomt is bijna altijd onbruikbaar. 'Ze zijn groter.' 'Ze doen al jaren SEO.' 'Ze betalen ervoor.' Misschien, maar er zit geen taak in. Je kunt niet morgen groter zijn.
+
+Wat je wel kunt, is kijken wat er op hun pagina staat dat op de jouwe ontbreekt. Antwoordmachines kiezen bronnen op basis van wat ze kunnen lezen, en wat zij kunnen lezen, kun jij ook lezen. Het analyseraster in deze les is daarvoor: zeven factoren die je bij een concurrent kunt waarnemen, naast jezelf. Het grootste verschil is je hypothese. In de volgende les doe je het voor drie concurrenten tegelijk.
+
+## De kern
+
+Een antwoordmachine 'ziet' een bedrijf op drie plekken: op de eigen site, buiten de eigen site, en in de antwoorden die het systeem al geeft. Het raster volgt die drie plekken.
+
+<ConceptDiagram title="Waar je kijkt" steps={[
+  { label: "Op hun site", sub: "Onderwerpdekking, structuur, entiteit, bewijs" },
+  { label: "Buiten hun site", sub: "Autoriteit, vermeldingen elders" },
+  { label: "In de antwoorden", sub: "Citaties uit je eigen metingen", accent: true },
+]} caption="Vier factoren lees je van de pagina af, twee vind je door hun naam te zoeken, één staat al in je nulmeting." />
+
+### De zeven factoren
+
+| Factor | Wat je waarneemt | Waar het in de cursus zit |
+| --- | --- | --- |
+| Onderwerpdekking | Hoeveel pagina's over het onderwerp, welke deelvragen, hangen ze samen als cluster | Module 3, Topic authority opbouwen |
+| Autoriteit | Wie naar ze linkt en ze noemt: branchemedia, leveranciers, instanties, pers | Module 2, Autoriteit en prestaties |
+| Vermeldingen elders | Bedrijfsprofiel, reviews, directories, LinkedIn: aanwezig, actueel, consistent | Module 8 |
+| Structuur | Koppen als vragen, echte tabellen, FAQ, gestructureerde data | Module 4 en 5 |
+| Entiteit | Eén naam, één beschrijving, dezelfde diensten en plaatsen op elke plek | Module 3, Entiteitshelderheid |
+| Bewijs | Eigen cijfers, auteur met reden, zichtbare datum, verwijzingen naar bronnen | Module 3 en 9 |
+| Citaties | Welke pagina van hen in jouw metingen als bron stond, en wat die pagina heeft | Module 7 en 9 |
+
+Deze zeven overlappen bewust met de zeven dimensies van de GEO-audit in module 11. Het verschil: de audit scoort jouw pagina's op een vaste checklist; het raster vergelijkt. Onderwerpdekking, structuur, entiteit en bewijs komen in beide voor. Autoriteit en vermeldingen elders zitten in de audit onder entiteit en vindbaarheid; citaties haal je uit je nulmeting.
+
+### Wat een factor wel en niet verklaart
+
+Het raster verklaart zichtbare verschillen. Het verklaart niet hoe een specifiek systeem weegt; dat weet niemand buiten dat systeem, en daar gaat de laatste les van deze module over. Maar zichtbare verschillen verklaren in de praktijk het grootste deel. Een concurrent die op vijf van zeven factoren sterker is, wordt niet genoemd vanwege een geheim. Hij wordt genoemd omdat er meer te lezen is, en het beter leesbaar is.
+
+## Zo werkt het
+
+Eén concurrent, één vraag, een halfuur.
+
+1. **Pak de vraag.** Eén vraag uit je monitorset waarop de concurrent won en jij niet. Niet de vraag waarop hij het vaakst voorkwam; de vraag die jij het liefst zou winnen.
+2. **Vind de pagina.** Zoek in je schermafbeeldingen uit de nulmeting welke pagina van hem als bron stond. Was hij alleen genoemd en niet geciteerd, zoek dan op zijn site de pagina die de vraag het dichtst beantwoordt. Noteer de URL; het raster gaat over die pagina, niet over 'hun site'.
+3. **Loop de zeven factoren af.** Per factor één zin over hem en één zin over jou. Waarnemingen, geen oordelen. 'Tabel met 40 opleveringen, kolomkoppen, zin met methode erboven' is een waarneming. 'Veel beter onderbouwd' is een oordeel dat je volgende maand niet meer kunt controleren.
+4. **Markeer het verschil.** Per factor: gelijk, hij sterker, jij sterker. Drie woorden volstaan.
+5. **Benoem het grootste verschil.** Dat is je hypothese: 'Hij wordt geciteerd op deze vraag omdat zijn pagina X heeft en de mijne niet.' Een hypothese, geen conclusie. Je toetst hem door X te bouwen en de volgende meetrondes te lezen.
+
+<MistakeCard mistake="Concluderen dat de concurrent wint omdat hij groter is, langer bestaat of een bureau heeft." fix="Groot, oud en bureau zijn geen factoren in het raster, omdat je er niets mee kunt. Open de geciteerde pagina en benoem wat erop staat dat bij jou ontbreekt. Meestal is dat een tabel, een auteursregel, drie plaatsnamen of een cluster van vijf pagina's. Dat kun je allemaal bouwen." />
+
+### Human Ahead template: laat een assistent meekijken
+
+Een AI-assistent is goed in het naast elkaar leggen van twee teksten, zolang je hem geen vragen stelt die hij niet kan beantwoorden. Plak de tekst van beide pagina's en laat hem niet gokken wat een zoekmachine ervan vindt.
+
+<PromptBlock title="Twee pagina's naast elkaar op vier factoren" goal="Krijg per factor een feitelijke waarneming over een concurrentpagina en je eigen pagina, zonder speculatie over ranking." variables={["vraag","tekst_concurrent","tekst_eigen"]}>
+Ik vergelijk twee webpagina's die allebei deze klantvraag zouden moeten beantwoorden: \{vraag\}.
+
+Pagina A (concurrent):
+\{tekst_concurrent\}
+
+Pagina B (mijn pagina):
+\{tekst_eigen\}
+
+Vergelijk ze op vier factoren die je uit de tekst kunt aflezen: onderwerpdekking (welke deelvragen worden beantwoord), structuur (koppen als vragen, tabellen, veelgestelde vragen), entiteit (hoe duidelijk staat er wie het bedrijf is, wat het doet, voor wie en waar) en bewijs (eigen cijfers, auteur, datum, verwijzingen naar bronnen).
+
+Geef per factor één feitelijke waarneming over A en één over B, en zeg daarna welke sterker is of dat ze gelijk zijn. Geen aannames over hoe zoekmachines of AI-assistenten dit beoordelen; alleen wat in de tekst staat. Sluit af met het ene verschil dat het grootst is.
+</PromptBlock>
+
+Autoriteit, vermeldingen elders en citaties kan de assistent niet uit twee teksten halen. Die drie doe je zelf, in de volgende les.
+
+## Voorbeeld
+
+<ExampleBusiness id="studio-noord">
+In de baseline van Studio Noord werd een landelijke kantoorinrichter in 41 van 60 antwoorden genoemd, en op de twee vragen over hergebruik van bestaand meubilair kwam Studio Noord nergens voor. Sam pakte de vraag 'Kan ik bestaand kantoormeubilair hergebruiken bij een nieuwe inrichting?' en de geciteerde pagina van de concurrent. Het raster: onderwerpdekking, hij sterker (zes pagina's over circulair inrichten, onderling gelinkt; Studio Noord één artikel). Structuur, hij sterker (vraagkoppen, een tabel met besparingen per meubelcategorie). Entiteit, gelijk. Bewijs, hij sterker (cijfers uit eigen projecten, auteur met functie, datum van dit jaar; Studio Noord geen cijfers, geen auteur). Autoriteit, hij sterker (genoemd in twee branchepublicaties). Vermeldingen elders, gelijk. Citaties: zijn pagina stond in vijf van zes metingen als bron. Grootste verschil: bewijs en onderwerpdekking samen. Hypothese: 'Hij wordt geciteerd omdat hij eigen cijfers over hergebruik publiceert in een cluster; wij hebben de cijfers wel, maar ze staan niet online.' Dat werd de eerste contenttaak in module 11.
+</ExampleBusiness>
+
+## Controleer jezelf
+
+1. Een concurrent wordt consequent genoemd op een vraag waarover jij ook schrijft. Welke verklaringen zijn controleerbaar, en welke niet?
+2. Waarom vergelijk je een specifieke pagina en niet 'hun site'?
+3. Wat is het verschil tussen een waarneming en een oordeel in het raster, en waarom doet dat ertoe voor volgende maand?
+
+*Antwoorden: 1 — controleerbaar: ze dekken het onderwerp dieper, worden elders vaker genoemd, zijn als entiteit duidelijker, hebben meer structuur of bewijs, hun pagina is geciteerd; niet controleerbaar: ze betalen ervoor, ze hebben een truc, toeval. 2 — systemen citeren pagina's, geen sites; de geciteerde pagina laat zien wat precies werkte, en alleen een pagina kun je factor voor factor naast de jouwe leggen. 3 — een waarneming ('tabel met 40 rijen en een methodezin') kun je volgende maand opnieuw vaststellen en nabouwen; een oordeel ('beter onderbouwd') niet, en dan weet je bij de volgende meting niet wat er veranderd is.*
+
+## Samengevat
+
+- Zeven zichtbare factoren: onderwerpdekking, autoriteit, vermeldingen elders, structuur, entiteit, bewijs, citaties. Drie plekken: hun site, buiten hun site, de antwoorden.
+- Vergelijk een pagina, geen bedrijf. Per factor één waarneming over hem en één over jou.
+- Het grootste verschil is een hypothese die je toetst door te bouwen en te meten.
+- 'Ze zijn groter' is geen factor, omdat er geen taak in zit.
+
+## Volgende les
+
+Eén concurrent op één vraag geeft een hypothese. Drie concurrenten naast jezelf geven een patroon: de factor waarop je het vaakst verliest. In **Een benchmark uitvoeren** vul je het raster voor drie bedrijven in, in veertig minuten, en lees je af waar het verschil echt zit.

@@ -1,0 +1,94 @@
+## Wat je leert
+
+- Wat zero-click precies betekent en waarom het al bestond vóór AI.
+- Hoe antwoordmachines bronnen noemen, en waarom dat gedrag per systeem verschilt.
+- Waarom je verkeer en zichtbaarheid vanaf nu als twee aparte cijfers behandelt.
+
+## Waarom dit belangrijk is
+
+Als je succes afmeet aan bezoekers, zie je een deel van wat er gebeurt. Een klant die jouw naam leest in een AI-antwoord, de naam onthoudt en twee dagen later belt, heeft je website misschien nooit bezocht. In je analytics bestaat die klant niet, of hij staat er als "direct" zonder herkomst. Wie alleen op verkeer stuurt, concludeert dan dat AI niets oplevert. Dat kan kloppen. Het kan ook precies verkeerd zijn.
+
+## De kern
+
+<Definition term="Zero-click">
+Een zoekopdracht waarbij de zoeker het antwoord krijgt in de zoekomgeving zelf en niet doorklikt naar een website. De vraag is beantwoord; er is geen bezoek.
+</Definition>
+
+Dit is niet nieuw. Google toont al jaren weerberichten, openingstijden, rekensommen en kennisblokken direct in de resultaten. Wie "openingstijden gemeentehuis Amersfoort" zoekt, klikt zelden. Onafhankelijke metingen laten al langer zien dat een groot deel van de zoekopdrachten zonder klik naar het open web eindigt. AI-antwoorden maken dat deel groter, omdat ze ook complexe vragen afhandelen die vroeger wél een klik vereisten.
+
+Het verschil met vroeger zit in het soort vraag. "Hoe laat sluit het gemeentehuis" zonder klik kost niemand omzet. "Welke installateur in Amersfoort is goed in warmtepompen voor oudere woningen" zonder klik is iets anders: hier wordt een keuze voorbereid, en jouw naam staat er wel of niet in.
+
+<ConceptDiagram title="Twee uitkomsten van hetzelfde antwoord" steps={[
+  { label: "Vraag gesteld", sub: "In een AI-assistent" },
+  { label: "Antwoord met drie namen", sub: "Jij staat erbij, of niet", accent: true },
+  { label: "Soms: klik", sub: "Zichtbaar als AI-verwijzing" },
+  { label: "Vaker: geen klik", sub: "Naam onthouden, later direct of via Google" },
+]} caption="De klik is meetbaar in analytics. De vermelding niet. Daarom meet je ze apart." />
+
+## Hoe systemen bronnen noemen
+
+Niet elk systeem citeert op dezelfde manier, en dat bepaalt hoeveel je er van terugziet.
+
+**Nummers in de tekst.** Answer engines zoals Perplexity zetten achter zinnen een bronnummer dat naar een pagina linkt. Als jij bron 2 bent, is dat zichtbaar en controleerbaar.
+
+**Een bronnenlijst onder of naast het antwoord.** AI Overviews tonen gebruikte pagina's als kaarten, soms ingeklapt. De zoeker ziet eerst het antwoord en pas daarna, als hij uitklapt, waar het vandaan komt.
+
+**Namen zonder link.** Een LLM-assistent noemt "Van Dijk Installatie in Amersfoort" als onderdeel van een zin, zonder link en zonder bronvermelding. Dit is een vermelding, geen citatie. Het komt uit retrieval, uit parametrische kennis of uit een combinatie, en je kunt het niet terugleiden.
+
+Dit onderscheid is de basis van de meting die je in module 7 opzet:
+
+- **Vermelding**: je naam komt voor in het antwoord.
+- **Citatie**: je domein of een pagina wordt expliciet als bron aangewezen.
+
+Beide tellen, maar anders. Citatie is het sterkste signaal dat je content daadwerkelijk is gebruikt. Vermelding zonder citatie zegt dat het systeem je kent, maar niet per se dat het je pagina heeft gelezen.
+
+<MetricExplainer name="Vermelding in AI-antwoorden" measures="Of je bedrijfsnaam voorkomt in het antwoord op een vaste set vragen, herhaald gemeten" misses="Of de klant daar iets mee doet, en welke pagina het antwoord heeft gevoed" readAs="Herkenning door het systeem. Nuttig als trend over maanden, niet als bewijs van verkeer of omzet" />
+
+## Wat dit betekent voor hoe je succes meet
+
+Twee cijfers, strikt apart.
+
+**AI-verkeer**: bezoeken met een herkenbare AI-dienst als verwijzer. Technisch meetbaar in je analytics, maar altijd een ondergrens. Alles zonder klik en alles wat als direct bezoek binnenkomt, ontbreekt.
+
+**AI-zichtbaarheid**: hoe vaak je wordt genoemd en geciteerd bij vragen die klanten stellen. Alleen te meten door die vragen zelf te stellen en vast te leggen. Niet in analytics te vinden.
+
+Wie ze optelt, of het ene als vervanging van het andere ziet, meet niets. Een pagina kan veel AI-verkeer trekken en nooit geciteerd worden bij de vragen die commercieel tellen. Een bedrijf kan vaak genoemd worden en nauwelijks klikken krijgen. Beide situaties zijn echt, en ze vragen om verschillende acties.
+
+<Callout kind="warning" title="De verleiding van één getal">
+Een bureau dat je "AI-zichtbaarheidsscore van 64" rapporteert zonder te zeggen wat erin zit, verbergt precies het onderscheid dat ertoe doet. Vraag altijd: is dit verkeer, vermelding of citatie? Bij hoeveel vragen, hoe vaak gemeten, in welke systemen? Zonder die antwoorden is het getal decoratie.
+</Callout>
+
+## Voorbeeld
+
+<ExampleBusiness id="van-dijk">
+Van Dijk vergelijkt twee maanden. In de analytics: achttien bezoeken met Perplexity of ChatGPT als verwijzer, bijna allemaal op één artikel over de isolatie-eisen voor een warmtepomp. Weinig, zou je zeggen.
+
+De kantoormedewerker houdt sinds kort bij hoe bellers het bedrijf hebben gevonden. Zes bellers in diezelfde maand zeggen iets als "ik had het gevraagd aan ChatGPT" of "jullie stonden in een AI-antwoord". Geen van die zes staat in de analytics als AI-verwijzing; vijf kwamen binnen als direct bezoek, één via een Google-zoekopdracht op de bedrijfsnaam.
+
+Achttien meetbare bezoeken, zes aanvragen die via een ander spoor binnenkwamen. Welk cijfer is het echte effect? Allebei, en geen van beide volledig. De les: de vraag "hoe heb je ons gevonden" aan de telefoon is op dit moment een serieuzer meetinstrument dan het verwijzingsrapport.
+</ExampleBusiness>
+
+<TryIt title="Vraag het aan je laatste vijf klanten" minutes={15}>
+Pak je laatste vijf aanvragen of nieuwe klanten. Als je het nog niet weet: vraag ze hoe ze op jouw naam zijn gekomen. Niet "hoe heb je ons gevonden" in het algemeen, maar: "Heb je ergens gezocht of een vraag gesteld voordat je bij ons terechtkwam? Waar?"
+
+Noteer de antwoorden letterlijk. Als er ook maar één keer een AI-assistent in voorkomt, heb je een reden om deze vraag standaard te stellen. Als het nul keer voorkomt, weet je dat ook. Beide uitkomsten zijn data.
+</TryIt>
+
+## Controleer jezelf
+
+1. Waarom is zero-click bij een commerciële vraag een ander probleem dan bij een feitelijke vraag?
+2. Wat is het verschil tussen een vermelding en een citatie, en welke is het sterkere signaal?
+3. Waarom mag je AI-verkeer en AI-zichtbaarheid niet bij elkaar optellen?
+
+*Antwoorden: 1 — bij een feitelijke vraag is de klik nooit omzet geweest; bij een commerciële vraag wordt een keuze voorbereid en bepaalt het antwoord of jij in beeld bent. 2 — vermelding: je naam staat in het antwoord; citatie: je domein of pagina wordt als bron aangewezen. Citatie is sterker, want het bewijst dat je content is gebruikt. 3 — ze meten verschillende dingen met verschillende methoden; verkeer is een ondergrens uit analytics, zichtbaarheid is een aandeel uit herhaalde metingen. Opgeteld verbergen ze wat je moet weten.*
+
+## Samengevat
+
+- Zero-click bestond al; AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid.
+- Systemen citeren verschillend: bronnummers, bronkaarten of alleen een naam zonder link.
+- Vermelding en citatie zijn twee signalen; citatie bewijst dat je content is gebruikt.
+- Verkeer en zichtbaarheid meet je apart. Eén getal dat ze samenvoegt, verbergt wat je moet weten.
+
+## Volgende les
+
+Dit was module 1: wat er verandert. Module 2 gaat over wat blijft. In **Zoekintentie en informatiearchitectuur** kijken we naar de vraag achter de zoekterm en hoe je site daarop is ingedeeld, want zonder die basis heeft geen enkel systeem iets om te citeren.
