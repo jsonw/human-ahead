@@ -12,9 +12,7 @@ import { Badge, MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Breadcrumbs } from "@/components/ui/Nav";
-import { ProgressRing } from "@/components/ui/Progress";
 import { LESSON_KIND_LABEL, findLesson, flatLessons, getCourse, lessonXp } from "@/content/courses";
-import { percentDone } from "@/lib/learning";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
@@ -81,13 +79,12 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
     loadLesson(course.slug, lesson.slug),
   ]);
   const done = progress.get(course.slug) ?? new Set<string>();
-  const pct = percentDone(course, done);
 
   const quizHref = courseModule.quiz && courseModule.quiz.length > 0 ? `/app/courses/${course.slug}/quiz/${courseModule.slug}` : null;
   const isLastInModule = courseModule.lessons[courseModule.lessons.length - 1].slug === lesson.slug;
 
   return (
-    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[15rem_minmax(0,1fr)_15rem]">
+    <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
       <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
 
       <article className="min-w-0">
@@ -139,7 +136,27 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
           )}
         </div>
 
-        <nav aria-label="Lesnavigatie" className="mt-6 grid gap-3 sm:grid-cols-2">
+        {/* Notities en materiaal stonden in een derde kolom mee te kijken. Ze
+            horen hier: onder de les, op het moment dat je ze nodig hebt. */}
+        <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />
+          {course.resources.length > 0 && (
+            <Card variant="quiet" padding="md">
+              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal bij deze cursus</p>
+              <ul className="mt-3 space-y-2 text-copy">
+                {course.resources.map((r) => (
+                  <li key={r.title}>
+                    <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
+                      {r.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+        </div>
+
+        <nav aria-label="Lesnavigatie" className="mt-8 grid gap-3 sm:grid-cols-2">
           {prev ? (
             <Card as={Link} href={`/app/courses/${course.slug}/${prev.slug}`} variant="outline" padding="sm" className="group transition-colors hover:border-line-strong">
               <span className="inline-flex items-center gap-1.5 text-copy text-fg-subtle">
@@ -169,34 +186,6 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
         </nav>
       </article>
 
-      <aside className="mt-10 space-y-5 xl:mt-0 xl:sticky xl:top-6 xl:self-start">
-        <Card variant="quiet" padding="sm">
-          <div className="flex items-center gap-3.5">
-            <ProgressRing value={pct} size={52} stroke={5} />
-            <div className="min-w-0">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Voortgang</p>
-              <p className="mt-0.5 text-copy font-medium">
-                {done.size} van {all.length} lessen
-              </p>
-            </div>
-          </div>
-        </Card>
-        <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />
-        {course.resources.length > 0 && (
-          <Card variant="quiet" padding="sm">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal</p>
-            <ul className="mt-2.5 space-y-1.5 text-copy">
-              {course.resources.map((r) => (
-                <li key={r.title}>
-                  <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        )}
-      </aside>
     </div>
   );
 }

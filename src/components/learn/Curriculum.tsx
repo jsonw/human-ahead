@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, ChevronDown, Clock, Lock, PlayCircle } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { LESSON_KIND_LABEL } from "@/content/courses";
+import { courseStyle } from "@/content/hues";
 import type { Course } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -42,7 +43,7 @@ export function Curriculum({
   const openIndex = currentSlug ? course.modules.findIndex((m) => m.lessons.some((l) => l.slug === currentSlug)) : nextModule;
 
   return (
-    <ol className={cn("surface-outline divide-y divide-line overflow-hidden", className)}>
+    <ol style={courseStyle(course.slug)} className={cn("surface-outline divide-y divide-line overflow-hidden", className)}>
       {course.modules.map((m, i) => {
         const minutes = m.lessons.reduce((n, l) => n + l.minutes, 0);
         const moduleDone = m.lessons.filter((l) => completed.has(l.slug)).length;
@@ -50,11 +51,11 @@ export function Curriculum({
         return (
           <li key={m.slug}>
             <details open={i === openIndex} className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-bg-muted/50 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-[var(--hue-tint)]/40 [&::-webkit-details-marker]:hidden">
                 <span
                   className={cn(
                     "grid size-7 shrink-0 place-items-center rounded-full font-mono text-micro tabular-nums",
-                    allDone ? "bg-accent text-white" : "bg-bg-muted text-fg-muted",
+                    allDone ? "bg-[var(--hue-ink)] text-white" : "bg-[var(--hue-tint)] text-fg-muted",
                   )}
                   aria-hidden
                 >
@@ -86,7 +87,7 @@ export function Curriculum({
                     <span className="flex items-start gap-3 py-2.5">
                       <span className="mt-0.5 shrink-0" aria-hidden>
                         {isDone ? (
-                          <Check className="size-4 text-accent" strokeWidth={2.5} />
+                          <Check className="size-4 text-[var(--hue-ink)]" strokeWidth={2.5} />
                         ) : unlocked ? (
                           <PlayCircle className="size-4 text-fg-subtle" />
                         ) : (

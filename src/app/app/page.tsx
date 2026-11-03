@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Award, Bookmark, CheckCircle2, Circle, Flame, Hammer, Sparkles, TrendingUp } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
 import { DemoTour } from "@/components/learn/DemoTour";
@@ -12,6 +12,7 @@ import { Card } from "@/components/ui/Card";
 import { EmptyState, PageHeader } from "@/components/ui/Nav";
 import { ProgressRing } from "@/components/ui/Progress";
 import { getCourse } from "@/content/courses";
+import { courseStyle } from "@/content/hues";
 import { getBadge } from "@/content/gamification";
 import { levelInfo, nextLesson, percentDone, recommendNext, streakFrom, weekLessons } from "@/lib/learning";
 import { requireSession } from "@/lib/session";
@@ -136,24 +137,28 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {isDemo && <DemoTour initiallyOpen={params.tour === "1"} />}
 
+      {/* Eén kolom, van boven naar beneden in volgorde van belang. Geen
+          panelen naast elkaar: die lazen als een derde kolom naast de
+          navigatie en maakten het scherm druk. Kleur scheidt de blokken,
+          niet een rand om elk blok heen. */}
       <PageHeader title={`${greeting()}, ${firstName}.`} intro="Waar wil je vandaag mee verder?" />
 
-      {/* 1 — Verdergaan: het dominante blok, de enige primaire actie van de pagina. */}
+      {/* 1 — Verdergaan: het grootste blok, in het pigment van de cursus. */}
       {current && currentNext ? (
-        <Card variant="raised" padding="none" className="overflow-hidden">
-          <div className="grid gap-6 p-6 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-7 sm:p-7">
-            <ProgressRing value={percentDone(current.course, currentDone)} size={76} stroke={7} className="hidden sm:inline-grid" />
+        <section style={courseStyle(current.course.slug)} className="wash-themed overflow-hidden rounded-xl">
+          <div className="grid gap-6 p-7 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:p-9">
+            <ProgressRing value={percentDone(current.course, currentDone)} size={84} stroke={7} className="hidden sm:inline-grid" />
             <div className="min-w-0">
               <Label>Verdergaan</Label>
-              <h2 className="mt-2 font-display text-h2 font-bold leading-tight">{current.course.title}</h2>
-              <p className="mt-2 text-copy text-fg-muted">
+              <h2 className="mt-2 font-display text-h1 font-bold leading-[1.1]">{current.course.title}</h2>
+              <p className="mt-3 text-lead text-fg-muted">
                 {currentNext.moduleTitle} · <span className="text-fg">{currentNext.title}</span>
               </p>
               <p className="mt-1 text-copy text-fg-subtle sm:hidden">{percentDone(current.course, currentDone)}% afgerond</p>
-              <div className="mt-5 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3">
                 <Button href={`/app/courses/${current.course.slug}/${currentNext.slug}`} size="lg">
                   Ga verder
                   <ArrowRight className="size-4" aria-hidden />
@@ -163,111 +168,132 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
                 </Button>
               </div>
             </div>
-            <CourseVisual slug={current.course.slug} className="hidden size-32 lg:block" />
+            <CourseVisual slug={current.course.slug} className="hidden size-36 lg:block" />
           </div>
-        </Card>
+        </section>
       ) : (
-        <Card variant="raised" padding="md">
+        <section className="wash overflow-hidden rounded-xl p-9">
           <Label>Verdergaan</Label>
-          <h2 className="mt-2 font-display text-h2 font-bold">Alles afgerond. Kies je volgende cursus.</h2>
-          <div className="mt-5">
-            <Button href="/app/learn">
+          <h2 className="mt-2 font-display text-h1 font-bold">Alles afgerond. Kies je volgende cursus.</h2>
+          <div className="mt-6">
+            <Button href="/app/learn" size="lg">
               Naar de cursussen
               <ArrowRight className="size-4" aria-hidden />
             </Button>
           </div>
-        </Card>
+        </section>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        {/* 2 — Uitvoeren: wat je vandaag doet en wat er al staat, in één blok. */}
-        <Card variant="card" padding="none">
-          <div className="p-6">
-            <Label icon={Hammer}>Vandaag uitvoeren</Label>
-            {todayTask ? (
-              <>
-                <p className="mt-2.5 font-display text-h3 font-semibold">{todayTask.title}</p>
+      {/* 2 — Uitvoeren: de ene taak van vandaag, met wat er al staat eronder. */}
+      <section>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <h2 className="rule-accent font-display text-h2 font-bold" style={{ "--rule": "var(--ink-peach)" } as CSSProperties}>
+            Uitvoeren
+          </h2>
+          <Link href="/app/growth" className="text-copy text-accent-text underline underline-offset-4">
+            Alles over je groei
+          </Link>
+        </div>
+
+        {todayTask ? (
+          <Card variant="card" padding="md" className="mt-5">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+              <div className="min-w-0">
+                <Label icon={Hammer}>Vandaag</Label>
+                <p className="mt-2 font-display text-h3 font-semibold">{todayTask.title}</p>
                 <p className="mt-1 text-copy text-fg-subtle">
                   {getCourse(todayTask.courseSlug)?.builds} · {doneTasks.filter((t) => t.courseSlug === todayTask.courseSlug).length} van{" "}
                   {tasks.filter((t) => t.courseSlug === todayTask.courseSlug).length} af
                 </p>
-                <div className="mt-4">
-                  <Button href="/app/execute" variant="secondary" size="sm">
-                    Naar uitvoeren
-                    <ArrowRight className="size-3.5" aria-hidden />
-                  </Button>
-                </div>
-              </>
-            ) : (
-              <p className="mt-2.5 text-copy text-fg-muted">Geen open taak. Je volgende eindproject maakt nieuwe taken aan.</p>
-            )}
-          </div>
+              </div>
+              <Button href="/app/execute" variant="secondary" className="shrink-0">
+                Naar uitvoeren
+                <ArrowRight className="size-4" aria-hidden />
+              </Button>
+            </div>
 
-          <div className="border-t border-line p-6">
-            <Label>Gebouwd voor je bedrijf</Label>
-            {tasks.length === 0 ? (
-              <p className="mt-2.5 text-copy text-fg-muted">Nog niets. Je eerste eindproject vult dit.</p>
-            ) : (
-              <ul className="mt-3 space-y-2 text-copy">
+            {tasks.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5 text-copy">
                 {doneTasks.slice(0, 3).map((t) => (
-                  <li key={t.id} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                    <span className="text-fg-muted">{t.title}</span>
+                  <li key={t.id} className="inline-flex items-center gap-2 text-fg-muted">
+                    <CheckCircle2 className="size-4 shrink-0 text-accent" aria-hidden />
+                    {t.title}
                   </li>
                 ))}
-                {openTasks.slice(0, 2).map((t) => (
-                  <li key={t.id} className="flex items-start gap-2.5 text-fg-subtle">
-                    <Circle className="mt-0.5 size-4 shrink-0 opacity-60" aria-hidden />
+                {openTasks.slice(1, 3).map((t) => (
+                  <li key={t.id} className="inline-flex items-center gap-2 text-fg-subtle">
+                    <Circle className="size-4 shrink-0 opacity-50" aria-hidden />
                     {t.title}
                   </li>
                 ))}
               </ul>
             )}
-            <Link href="/app/growth" className="mt-4 inline-flex items-center gap-1 text-copy text-accent-text underline underline-offset-4">
-              Alles over je groei
-            </Link>
-          </div>
-        </Card>
+          </Card>
+        ) : (
+          <EmptyState
+            className="mt-5"
+            icon={Hammer}
+            title="Geen open taak"
+            body="Je volgende eindproject maakt nieuwe implementatietaken aan."
+            action={
+              <Button href="/app/learn" variant="secondary" size="sm">
+                Kies een cursus
+              </Button>
+            }
+          />
+        )}
+      </section>
 
-        {/* 3 — Je week: ritme, niet een scorebord. */}
-        <Card variant="card" padding="md" className="lg:self-start">
-          <div className="flex items-center gap-4">
-            <ProgressRing value={weekPct} size={60} stroke={6} />
-            <div className="min-w-0">
-              <Label>Weekdoel</Label>
-              <p className="mt-1 font-display text-h3 font-bold">
-                {thisWeek} van {goal} lessen
-              </p>
-              <p className="text-copy text-fg-subtle">{thisWeek >= goal ? "Gehaald." : "Verder wanneer het jou uitkomt."}</p>
+      {/* 3 — Je week: één liggende strook in plaats van een paneel ernaast. */}
+      <section>
+        <h2 className="rule-accent font-display text-h2 font-bold" style={{ "--rule": "var(--ink-mint)" } as CSSProperties}>
+          Je week
+        </h2>
+        <Card variant="plain" padding="md" className="mt-5 rounded-card bg-tint-mint">
+          <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+            <div className="flex items-center gap-4">
+              <ProgressRing value={weekPct} size={60} stroke={6} />
+              <div>
+                <p className="font-display text-h3 font-bold">
+                  {thisWeek} van {goal} lessen
+                </p>
+                <p className="text-copy text-fg-subtle">{thisWeek >= goal ? "Gehaald." : "Verder wanneer het jou uitkomt."}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-6 text-copy">
+              <span className="inline-flex items-center gap-2">
+                <Flame className="size-4 text-coral" aria-hidden />
+                {streak} {streak === 1 ? "dag" : "dagen"} op rij
+              </span>
+              <span className="inline-flex items-center gap-2 text-fg-muted">
+                <Sparkles className="size-4 text-accent-text" aria-hidden />
+                {formatNumber(level.xp)} XP · {level.current.name}
+              </span>
+            </div>
+
+            <div className="ml-auto flex flex-wrap items-center gap-x-8 gap-y-4">
+              <div>
+                <p className="mb-2 font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">Afgelopen 28 dagen</p>
+                <div
+                  className="grid grid-flow-col grid-rows-2 gap-1"
+                  role="img"
+                  aria-label={`Activiteit afgelopen 28 dagen: ${days.filter((d) => d.active).length} actieve dagen`}
+                >
+                  {days.map((d) => (
+                    <span key={d.key} title={d.key} className={d.active ? "size-3 rounded-[3px] bg-accent" : "size-3 rounded-[3px] bg-line-strong/45"} />
+                  ))}
+                </div>
+              </div>
+              <WeeklyGoalPicker current={goal} />
             </div>
           </div>
-          <div className="mt-4">
-            <WeeklyGoalPicker current={goal} />
-          </div>
-          <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4 text-copy">
-            <span className="inline-flex items-center gap-1.5">
-              <Flame className="size-4 text-coral" aria-hidden />
-              {streak} {streak === 1 ? "dag" : "dagen"}
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-fg-muted">
-              <Sparkles className="size-4 text-accent-text" aria-hidden />
-              {formatNumber(level.xp)} XP · {level.current.name}
-            </span>
-          </div>
-          <div className="mt-4">
-            <p className="mb-2 font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">Afgelopen 28 dagen</p>
-            <div className="grid grid-cols-14 gap-1" aria-label={`Activiteit afgelopen 28 dagen: ${days.filter((d) => d.active).length} actieve dagen`} role="img">
-              {days.map((d) => (
-                <span key={d.key} title={d.key} className={d.active ? "aspect-square rounded-sm bg-accent" : "aspect-square rounded-sm bg-bg-muted"} />
-              ))}
-            </div>
-          </div>
         </Card>
-      </div>
+      </section>
 
-      {/* 4 — AI Visibility: het enige donkere vlak, dus het valt op zonder te schreeuwen. */}
-      <Card variant="plain" padding="md" className="rounded-card bg-bg-inverse text-fg-inverse">
-        <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+      {/* 4 — AI Visibility: het enige donkere vlak op de pagina. */}
+      <section className="rounded-xl bg-bg-inverse p-7 text-fg-inverse sm:p-9">
+        <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
           <div>
             <p className="inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.14em] opacity-60">
               <TrendingUp className="size-3.5" aria-hidden />
@@ -275,7 +301,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
             </p>
             {referral ? (
               <>
-                <p className="mt-2 font-display text-h2 font-bold">{referral.visits} AI-verwijzingen</p>
+                <p className="mt-2 font-display text-h1 font-bold">{referral.visits} AI-verwijzingen</p>
                 <p className="mt-1 text-copy text-accent-bright">
                   +{referral.trendPct}% t.o.v. vorige periode
                   {referral.demo ? " · demodata" : ""}
@@ -283,7 +309,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
               </>
             ) : (
               <>
-                <p className="mt-2 font-display text-h2 font-bold">Nog geen meting</p>
+                <p className="mt-2 font-display text-h1 font-bold">Nog geen meting</p>
                 <p className="mt-1 text-copy opacity-75">Leg tien commerciële vragen vast en doe een nulmeting.</p>
               </>
             )}
@@ -293,14 +319,16 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
             <ArrowRight className="size-4" aria-hidden />
           </Button>
         </div>
-      </Card>
+      </section>
 
-      {/* 5 — Hierna: lichter dan het bovenstaande, want het is een suggestie. */}
+      {/* 5 — Hierna: een suggestie, dus lichter dan al het bovenstaande. */}
       <section>
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <h2 className="font-display text-h3 font-bold">Hierna</h2>
-            <p className="mt-0.5 text-copy text-fg-subtle">Op basis van je interesses en wat je al hebt gedaan.</p>
+            <h2 className="rule-accent font-display text-h2 font-bold" style={{ "--rule": "var(--ink-lavender)" } as CSSProperties}>
+              Hierna
+            </h2>
+            <p className="mt-2 text-copy text-fg-subtle">Op basis van je interesses en wat je al hebt gedaan.</p>
           </div>
           <Link href="/app/learn" className="text-copy text-accent-text underline underline-offset-4">
             Alle cursussen
@@ -308,7 +336,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
         </div>
         {recommended.length === 0 ? (
           <EmptyState
-            className="mt-4"
+            className="mt-5"
             title="Je hebt alles al in beeld"
             body="Je bent ingeschreven voor alle cursussen die bij je profiel passen. Verfijn je interesses om andere suggesties te krijgen."
             action={
@@ -318,16 +346,20 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
             }
           />
         ) : (
-          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
             {recommended.map((c) => (
-              <li key={c.slug} className="min-w-0">
-                <Card as={Link} href={`/app/courses/${c.slug}`} variant="outline" padding="sm" className="flex h-full min-w-0 items-center gap-4 transition-colors hover:border-line-strong">
-                  <CourseVisual slug={c.slug} className="size-12 shrink-0" />
+              <li key={c.slug}>
+                <Link
+                  href={`/app/courses/${c.slug}`}
+                  style={courseStyle(c.slug)}
+                  className="flex h-full flex-col gap-3 rounded-card bg-[var(--hue-tint)] p-5 transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+                >
+                  <CourseVisual slug={c.slug} className="size-12" />
                   <span className="min-w-0">
-                    <span className="block truncate text-copy font-semibold">{c.title}</span>
-                    <span className="mt-0.5 block text-copy text-fg-subtle">Je bouwt: {c.builds}</span>
+                    <span className="block text-copy font-semibold">{c.title}</span>
+                    <span className="mt-1 block text-copy text-fg-muted">Je bouwt: {c.builds}</span>
                   </span>
-                </Card>
+                </Link>
               </li>
             ))}
           </ul>

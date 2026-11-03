@@ -11,6 +11,7 @@ import { MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Nav";
 import { ProgressRing } from "@/components/ui/Progress";
 import { getCourse, lessonCount } from "@/content/courses";
+import { courseStyle } from "@/content/hues";
 import { nextLesson, percentDone } from "@/lib/learning";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
@@ -40,7 +41,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
       <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: course.title }]} />
 
       {/* Koptekst: wie, wat, en de ene volgende stap — zonder los kaartje per onderdeel. */}
-      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+      <header style={courseStyle(course.slug)} className="wash-themed grid gap-8 rounded-xl p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:p-8">
         <div className="flex gap-5">
           <CourseVisual slug={course.slug} className="hidden size-20 shrink-0 sm:block" />
           <div className="min-w-0">
@@ -112,49 +113,49 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
         )}
       </header>
 
-      {/* Programma + context naast elkaar: lezen links, verwijzingen rechts. */}
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10">
-        <section>
-          <h2 className="font-display text-h2 font-bold tracking-[-0.01em]">Het programma</h2>
-          <p className="mt-2 text-copy text-fg-muted">
-            {course.modules.length} modules, {total} lessen. De eerstvolgende module staat open.
-          </p>
-          <Curriculum course={course} mode="learn" done={done} paid={paid} className="mt-6" />
-        </section>
+      {/* Eén leeskolom. Het programma eerst, de context eronder: een derde
+          kolom naast de navigatie maakte het scherm onrustig. */}
+      <section>
+        <h2 className="font-display text-h2 font-bold tracking-[-0.01em]">Het programma</h2>
+        <p className="mt-2 text-copy text-fg-muted">
+          {course.modules.length} modules, {total} lessen. De eerstvolgende module staat open.
+        </p>
+        <Curriculum course={course} mode="learn" done={done} paid={paid} className="mt-6" />
+      </section>
 
-        <aside className="space-y-5 lg:sticky lg:top-6 lg:self-start">
+      <div className="grid gap-5 lg:grid-cols-2">
+        <Card variant="quiet" padding="md">
+          <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Eindproject</p>
+          <p className="mt-2 font-display text-h3 font-semibold">{course.finalProject.title}</p>
+          <ul className="mt-3 space-y-1.5 text-copy text-fg-muted">
+            {course.finalProject.deliverables.map((d) => (
+              <li key={d} className="flex items-start gap-2">
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle" />
+                {d}
+              </li>
+            ))}
+          </ul>
+          <Link href="/app/execute" className="mt-4 inline-flex items-center gap-1 text-copy text-accent-text underline underline-offset-4">
+            Implementatietaken
+          </Link>
+        </Card>
+
+        {course.resources.length > 0 && (
           <Card variant="quiet" padding="md">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Eindproject</p>
-            <p className="mt-2 font-display text-copy font-semibold">{course.finalProject.title}</p>
-            <ul className="mt-3 space-y-1.5 text-copy text-fg-muted">
-              {course.finalProject.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-2">
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-fg-subtle" />
-                  {d}
+            <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal</p>
+            <ul className="mt-3 space-y-1.5 text-copy">
+              {course.resources.map((r) => (
+                <li key={r.title}>
+                  <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
+                    {r.title}
+                  </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/app/execute" className="mt-4 inline-flex items-center gap-1 text-copy text-accent-text underline underline-offset-4">
-              Implementatietaken
-            </Link>
           </Card>
-
-          {course.resources.length > 0 && (
-            <Card variant="quiet" padding="md">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal</p>
-              <ul className="mt-2.5 space-y-1.5 text-copy">
-                {course.resources.map((r) => (
-                  <li key={r.title}>
-                    <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
-                      {r.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-        </aside>
+        )}
       </div>
+
     </div>
   );
 }

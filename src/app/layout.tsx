@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import { Analytics } from "@/components/consent/Analytics";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { site } from "@/config/site";
 import { ogImage } from "@/lib/og";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Geometrische sans voor koppen: cirkels en rechte lijnen, in de lijn van
+// de Bauhaus-letters van Bayer. Rustiger dan een wonky grotesk en op groot
+// formaat scherper van vorm.
+const display = Outfit({
+  variable: "--font-display-family",
   subsets: ["latin"],
   display: "swap",
 });

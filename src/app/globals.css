@@ -71,6 +71,16 @@
   --color-tint-lemon: var(--tint-lemon);
   --color-tint-rose: var(--tint-rose);
 
+  /* Bij elke wassing hoort een inkt: de kleur waarin tekst en lijnwerk op
+     die wassing staan. Zonder dat paar wordt kleur decoratie in plaats van
+     betekenis, en haalt tekst de contrasteis niet. */
+  --color-ink-sky: var(--ink-sky);
+  --color-ink-peach: var(--ink-peach);
+  --color-ink-mint: var(--ink-mint);
+  --color-ink-lavender: var(--ink-lavender);
+  --color-ink-lemon: var(--ink-lemon);
+  --color-ink-rose: var(--ink-rose);
+
   /* Typografische schaal — semantisch, zodat pagina's geen willekeurige
      text-[1.0625rem] meer gebruiken. Tailwinds eigen sm/base/lg blijven staan. */
   --text-display: 3.25rem;
@@ -96,7 +106,7 @@
   --text-micro--line-height: 1.2;
   --text-micro--letter-spacing: 0.1em;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
@@ -121,16 +131,17 @@
   color-scheme: light;
   /* Canvas en surface zijn bewust verschillend: daardoor leest een witte
      kaart op het canvas al als groep en heeft niet elk blok een rand nodig. */
-  --bg: #f7f7f5;
+  --bg: #f8f5f0;
   --bg-elevated: #ffffff;
-  --bg-muted: #eeeeea;
+  --bg-muted: #efeae1;
   --bg-inverse: #0a0a0a;
   --fg: #0a0a0a;
   --fg-muted: #52524e;
-  --fg-subtle: #6b6b66;
+  /* Donker genoeg om ook op de diepste aquarelwassing 4.5:1 te halen. */
+  --fg-subtle: #62625b;
   --fg-inverse: #fafafa;
-  --line: #e6e6e1;
-  --line-strong: #d3d3cd;
+  --line: #e7e1d7;
+  --line-strong: #d5cdbf;
   --accent: #0066ff;
   --accent-fg: #ffffff;
   --accent-text: #0052cc;
@@ -141,12 +152,18 @@
   --coral: #f97066;
   --coral-text: #b03a0a;
   --coral-soft: rgba(249, 112, 102, 0.12);
-  --tint-sky: #e4f1fb;
-  --tint-peach: #fbeade;
-  --tint-mint: #e2f2e8;
-  --tint-lavender: #eae8fa;
-  --tint-lemon: #fbf1d7;
-  --tint-rose: #fbe6e7;
+  --tint-sky: #d6e7fa;
+  --tint-peach: #fbdfc9;
+  --tint-mint: #d5ecdf;
+  --tint-lavender: #e2ddf9;
+  --tint-lemon: #fbecc4;
+  --tint-rose: #fbdbe1;
+  --ink-sky: #0b4a9e;
+  --ink-peach: #9a4510;
+  --ink-mint: #136046;
+  --ink-lavender: #4a37bf;
+  --ink-lemon: #81560a;
+  --ink-rose: #a62b4e;
 }
 
 /* Donker — bewust ontworpen, niet geïnverteerd */
@@ -172,12 +189,18 @@
   --coral: #f97066;
   --coral-text: #fda4af;
   --coral-soft: rgba(249, 112, 102, 0.16);
-  --tint-sky: #0f2a3a;
-  --tint-peach: #3a2616;
-  --tint-mint: #122e22;
-  --tint-lavender: #221f3d;
-  --tint-lemon: #332c12;
-  --tint-rose: #3a1c22;
+  --tint-sky: #12304c;
+  --tint-peach: #452819;
+  --tint-mint: #15362a;
+  --tint-lavender: #272255;
+  --tint-lemon: #3d3114;
+  --tint-rose: #471f2b;
+  --ink-sky: #9cc8fb;
+  --ink-peach: #f2b183;
+  --ink-mint: #86d7af;
+  --ink-lavender: #b6abfb;
+  --ink-lemon: #ecc46b;
+  --ink-rose: #f4a0b6;
 }
 
 html {
@@ -248,6 +271,43 @@ p {
 /* Leesbreedte voor lopende tekst (±68 tekens). */
 @utility measure {
   max-width: 68ch;
+}
+
+/* ------------------------------------------------------------------
+   Aquarelwassingen
+
+   Kleur komt op deze site uit pigment dat in papier trekt, niet uit
+   verlopen over een knop. Drie zachte plassen die elkaar overlappen
+   geven de ongelijke rand van een wassing; de pagina eronder blijft
+   gewoon papier. Puur CSS, dus geen extra bestanden en scherp op elk
+   scherm. Tekst staat er nooit direct op zonder eigen ondergrond.
+------------------------------------------------------------------- */
+@utility wash {
+  background-image:
+    radial-gradient(58% 64% at 8% 16%, color-mix(in oklab, var(--tint-sky) 92%, transparent), transparent 68%),
+    radial-gradient(46% 56% at 88% 6%, color-mix(in oklab, var(--tint-lemon) 86%, transparent), transparent 66%),
+    radial-gradient(54% 60% at 72% 84%, color-mix(in oklab, var(--tint-peach) 80%, transparent), transparent 70%);
+}
+
+/* Rustiger variant voor een sectie midden op de pagina. */
+@utility wash-quiet {
+  background-image:
+    radial-gradient(70% 90% at 0% 0%, color-mix(in oklab, var(--tint-mint) 70%, transparent), transparent 62%),
+    radial-gradient(60% 80% at 100% 30%, color-mix(in oklab, var(--tint-lavender) 62%, transparent), transparent 64%);
+}
+
+/* Wassing in de kleur van het onderwerp zelf; `--wash` zet de pagina. */
+@utility wash-themed {
+  background-image:
+    radial-gradient(64% 70% at 6% 10%, color-mix(in oklab, var(--wash, var(--tint-sky)) 95%, transparent), transparent 70%),
+    radial-gradient(50% 58% at 94% 28%, color-mix(in oklab, var(--wash, var(--tint-sky)) 55%, transparent), transparent 68%);
+}
+
+/* Bauhaus-regel: een gekleurde balk die een kop aan het raster verankert. */
+@utility rule-accent {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rule, var(--accent));
 }
 
 /* Formulierveld — één vorm voor elk tekstveld, selectievak en textarea in de
