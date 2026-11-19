@@ -29,7 +29,7 @@ export const aiAutomatiseren: Course = {
       title: "Denk in workflows, niet in tools",
       promise: "Je kunt elk proces uittekenen voordat je het automatiseert.",
       lessons: [
-        { slug: "denk-in-workflows-niet-in-tools", title: "Denk in workflows, niet in tools", kind: "read", minutes: 12, free: true, summary: "Trigger, input, logica, actie, output, uitzondering. Zes blokken waar elke automatisering uit bestaat." },
+        { slug: "denk-in-workflows-niet-in-tools", scene: "workflow-zes-blokken", title: "Denk in workflows, niet in tools", kind: "read", minutes: 12, free: true, summary: "Trigger, input, logica, actie, output, uitzondering. Zes blokken waar elke automatisering uit bestaat." },
         { slug: "het-proces-uittekenen", title: "Het proces uittekenen", kind: "exercise", minutes: 30, summary: "Breng een echt proces in kaart tot op de losse handeling. Pas dan zie je waar de tijd weglekt." },
         { slug: "wanneer-je-juist-niet-automatiseert", title: "Wanneer je juist niet automatiseert", kind: "read", minutes: 10, summary: "Te weinig volume, te veel uitzonderingen, te hoge kosten bij een fout. Drie stopsignalen." },
       ],

@@ -37,6 +37,8 @@ export const PRIMITIVE_KINDS = [
   "result",
   "security",
   "approval",
+  "server",
+  "website",
 ] as const;
 export type PrimitiveKind = (typeof PRIMITIVE_KINDS)[number];
 
@@ -98,6 +100,30 @@ export type TimelineEvent = z.infer<typeof timelineEventSchema>;
 
 export const metricSchema = z.object({ id: z.string(), label: z.string(), value: z.string() });
 
+/**
+ * Een keuze in een stap. De lezer kiest, de scène speelt het gevolg. Dient
+ * voor simulaties ("wat gebeurt er als…"), vergelijkingen (variant A/B),
+ * beslisbomen (welke tak) en kennischecks (`correct`). Een keuze verandert
+ * de scène niet blijvend: de volgende stap begint vanuit de basistoestand
+ * van deze stap, zodat de les deterministisch blijft.
+ */
+export const choiceOptionSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  /** Bij een kennischeck: is dit het juiste antwoord? */
+  correct: z.boolean().optional(),
+  /** Uitleg bij deze keuze, zichtbaar na het kiezen. */
+  note: z.string().min(1),
+  timeline: z.array(timelineEventSchema).default([]),
+  metrics: z.array(metricSchema).default([]),
+});
+export const choiceSchema = z.object({
+  prompt: z.string().min(1),
+  options: z.array(choiceOptionSchema).min(2).max(4),
+});
+export type ChoiceOption = z.infer<typeof choiceOptionSchema>;
+export type Choice = z.infer<typeof choiceSchema>;
+
 export const stepDefSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -110,6 +136,8 @@ export const stepDefSchema = z.object({
   changes: z.array(z.string()).default([]),
   metrics: z.array(metricSchema).default([]),
   timeline: z.array(timelineEventSchema).default([]),
+  /** Optionele keuze ná de tijdlijn van de stap. */
+  choice: choiceSchema.optional(),
   /** Tekstalternatief voor wie de animatie niet ziet. */
   alt: z.string().min(1),
 });
@@ -124,6 +152,8 @@ export const sceneDefSchema = z
     steps: z.array(stepDefSchema).min(1),
     /** Wat je na afloop kunt. Vinkt af bij de samenvattingsstap. */
     outcomes: z.array(z.string()).default([]),
+    /** Lay-outuitzonderingen: paren die bewust dezelfde plek delen omdat ze elkaar afwisselen. */
+    layout: z.object({ allowOverlap: z.array(z.tuple([z.string(), z.string()])).default([]) }).default({ allowOverlap: [] }),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));
@@ -132,7 +162,8 @@ export const sceneDefSchema = z
       if (!ids.has(c.from) || !ids.has(c.to)) ctx.addIssue({ code: "custom", message: `verbinding ${c.id} wijst naar een onbekend object` });
     }
     scene.steps.forEach((s, i) => {
-      for (const e of s.timeline) {
+      const events = [...s.timeline, ...(s.choice?.options.flatMap((o) => o.timeline) ?? [])];
+      for (const e of events) {
         if (e.action === "focus") {
           for (const id of e.on) if (!ids.has(id)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: camera focust op onbekend object ${id}` });
         } else if (e.action === "draw" || e.action === "undraw" || e.action === "travel") {

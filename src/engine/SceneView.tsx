@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
-import { Clock, endState, evaluate, initialState, stepDuration } from "./timeline";
-import type { SceneDef, SceneState } from "./types";
+import { Clock, endState, evaluate, evaluateEvents, eventsDuration, initialState, stepDuration } from "./timeline";
+import type { SceneDef, SceneState, TimelineEvent } from "./types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,10 +32,15 @@ export function SceneView({
   controls = true,
   compact = false,
   className,
+  variant = null,
+  variantKey = "",
 }: {
   scene: SceneDef;
   step: number;
   onStepChange?: (next: number) => void;
+  /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
+  variant?: TimelineEvent[] | null;
+  variantKey?: string;
   /** Speelt na afloop van een stap automatisch de volgende; met `loop` opnieuw vanaf het begin. */
   autoplay?: boolean;
   loop?: boolean;
@@ -56,6 +61,7 @@ export function SceneView({
   const loopRef = useRef(loop);
   const onStepRef = useRef(onStepChange);
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const variantRef = useRef<TimelineEvent[] | null>(null);
 
   const [playing, setPlaying] = useState(true);
   const [rate, setRate] = useState(1);
@@ -86,8 +92,10 @@ export function SceneView({
     const first = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY).camera ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
+    camera.current.setLegibility(wrap.clientWidth);
     const ro = new ResizeObserver(() => {
       camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
+      camera.current?.setLegibility(wrap.clientWidth);
     });
     ro.observe(wrap);
 
@@ -105,11 +113,12 @@ export function SceneView({
       if (r && cam) {
         const t = clock.current.elapsed();
         const idx = stepRef.current;
-        const state = evaluate(scene, idx, base.current, t);
+        const v = variantRef.current;
+        const state = v ? evaluateEvents(scene, v, base.current, t) : evaluate(scene, idx, base.current, t);
         r.render(state);
         svg.setAttribute("viewBox", cam.update(now));
 
-        const dur = stepDuration(scene.steps[idx] ?? scene.steps[0]);
+        const dur = v ? eventsDuration(v) : stepDuration(scene.steps[idx] ?? scene.steps[0]);
         if (clock.current.isRunning && t >= dur) {
           clock.current.pause();
           if (autoplayRef.current) holdUntil.current = now + 1100;
@@ -140,6 +149,7 @@ export function SceneView({
   useEffect(() => {
     const cam = camera.current;
     if (!cam) return;
+    variantRef.current = null;
     base.current = step === 0 ? initialState(scene) : endState(scene, step - 1);
     const final = evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
     const focus = scene.steps[step]?.timeline.find((e) => e.action === "focus");
@@ -165,12 +175,39 @@ export function SceneView({
     clock.current.rate = rate;
   }, [rate]);
 
+  // Keuze gemaakt: speel het gevolg vanuit de eindtoestand van de stap.
+  useEffect(() => {
+    const cam = camera.current;
+    if (!cam) return;
+    if (!variant) {
+      variantRef.current = null;
+      return;
+    }
+    const stepEnd = evaluate(scene, step, step === 0 ? initialState(scene) : endState(scene, step - 1), Number.POSITIVE_INFINITY);
+    base.current = stepEnd;
+    variantRef.current = variant;
+    const final = evaluateEvents(scene, variant, stepEnd, Number.POSITIVE_INFINITY);
+    const focus = variant.find((e) => e.action === "focus");
+    holdUntil.current = null;
+    if (reduced.current) {
+      clock.current.start(Number.MAX_SAFE_INTEGER);
+      clock.current.pause();
+      if (final.camera) cam.jump(final.camera);
+      setPlaying(false);
+      return;
+    }
+    if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
+    clock.current.start(0);
+    setPlaying(true);
+  }, [scene, step, variant, variantKey]);
+
   const replay = useCallback(() => {
     const cam = camera.current;
     if (!cam) return;
-    const final = evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
-    const focus = scene.steps[step]?.timeline.find((e) => e.action === "focus");
-    const start = endState(scene, step - 1).camera ?? final.camera;
+    const v = variantRef.current;
+    const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
+    const focus = (v ?? scene.steps[step]?.timeline ?? []).find((e) => e.action === "focus");
+    const start = base.current.camera ?? final.camera;
     if (start) cam.jump(start);
     if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
     holdUntil.current = null;
@@ -255,7 +292,7 @@ export function SceneView({
       onKeyDown={onKeyDown}
       className={cn(
         "scene relative isolate select-none overflow-hidden rounded-card border border-line bg-bg-elevated outline-none focus-visible:ring-2 focus-visible:ring-accent",
-        compact ? "aspect-[16/10]" : "aspect-[16/10] lg:aspect-[3/2]",
+        compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
         fullscreen && "aspect-auto h-full w-full",
         className,
       )}

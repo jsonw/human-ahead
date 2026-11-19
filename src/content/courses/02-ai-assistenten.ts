@@ -30,7 +30,7 @@ export const aiAssistenten: Course = {
       promise: "Je krijgt bruikbaar werk terug in plaats van gebabbel.",
       lessons: [
         { slug: "hoe-werkt-een-ai-assistent", title: "Hoe werkt een AI-assistent?", kind: "explain", minutes: 10, free: true, scene: "ai-assistent", summary: "Wat er gebeurt tussen jouw vraag en het antwoord — stap voor stap in beeld. Eén regel om te onthouden: het antwoord is nooit slimmer dan het venster." },
-        { slug: "waarom-context-belangrijker-is-dan-de-perfecte-prompt", title: "Waarom context belangrijker is dan de perfecte prompt", kind: "read", minutes: 12, free: true, summary: "Er bestaat geen magische formule. Er bestaat wel een briefing die werkt — dezelfde die je een nieuwe collega geeft." },
+        { slug: "waarom-context-belangrijker-is-dan-de-perfecte-prompt", scene: "trucje-of-briefing", title: "Waarom context belangrijker is dan de perfecte prompt", kind: "read", minutes: 12, free: true, summary: "Er bestaat geen magische formule. Er bestaat wel een briefing die werkt — dezelfde die je een nieuwe collega geeft." },
         { slug: "de-zes-onderdelen-van-een-briefing", title: "De zes onderdelen van een briefing", kind: "explain", minutes: 15, summary: "Doel, context, grenzen, bronmateriaal, vorm en kwaliteitscriteria. Met één voorbeeld dat je meteen kunt kopiëren." },
         { slug: "bouw-je-eerste-briefing", title: "Bouw je eerste briefing", kind: "exercise", minutes: 25, summary: "Neem een taak van deze week en schrijf de briefing uit. Vergelijk het resultaat met je eerdere losse prompt." },
       ],

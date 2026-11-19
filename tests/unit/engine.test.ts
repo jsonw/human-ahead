@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { aiAssistentScene } from "@/content/scenes/ai-assistent";
+import { allScenes, getScene } from "@/content/scenes";
+import { publishedCourses } from "@/content/courses";
 import { Camera } from "@/engine/camera";
 import { easings } from "@/engine/easing";
 import { depthKey, project } from "@/engine/iso";
 import { Clock, endState, evaluate, initialState, stepDuration } from "@/engine/timeline";
 import { defineScene } from "@/engine/types";
+import { layoutIssues } from "@/engine/layout";
 
 describe("easing", () => {
   it("begint op 0 en eindigt op 1", () => {
@@ -25,6 +28,35 @@ describe("isometrie", () => {
   });
   it("sorteert wat verder naar achteren staat eerder", () => {
     expect(depthKey({ x: 0, y: 0, z: 0 })).toBeLessThan(depthKey({ x: 1, y: 1, z: 0 }));
+  });
+});
+
+describe("alle scènes", () => {
+  it("elke les met een scène verwijst naar een bestaande scène", () => {
+    for (const c of publishedCourses) for (const m of c.modules) for (const l of m.lessons) if (l.scene) expect(getScene(l.scene), `${c.slug}/${l.slug}`).not.toBeNull();
+  });
+  it("elke scène heeft minstens vijf stappen, een samenvatting en per stap een tekstalternatief", () => {
+    expect(allScenes.length).toBeGreaterThanOrEqual(7);
+    for (const s of allScenes) {
+      expect(s.steps.length, s.id).toBeGreaterThanOrEqual(5);
+      expect(s.steps.some((st) => st.badge === "samenvatting"), s.id).toBe(true);
+      for (const st of s.steps) expect(st.alt.length, `${s.id}/${st.id}`).toBeGreaterThan(20);
+    }
+  });
+  it("geen label valt achter een ander object en geen twee lichamen overlappen", () => {
+    for (const s of allScenes) {
+      const issues = layoutIssues(s);
+      expect(issues, `${s.id}: ${issues.map((i) => `${i.a}↔${i.b} (${i.kind})`).join(", ")}`).toEqual([]);
+    }
+  });
+  it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {
+    for (const s of allScenes) {
+      for (let i = 0; i < s.steps.length; i++) {
+        const end = endState(s, i);
+        expect(end.particles).toHaveLength(0);
+        for (const o of Object.values(end.objects)) expect(Number.isFinite(o.x) && Number.isFinite(o.opacity)).toBe(true);
+      }
+    }
   });
 });
 

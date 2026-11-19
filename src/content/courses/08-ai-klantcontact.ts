@@ -30,7 +30,7 @@ export const aiKlantcontact: Course = {
       title: "Waar AI helpt",
       promise: "Je ziet de zes plekken waar AI klantcontact beter maakt.",
       lessons: [
-        { slug: "triage-zoeken-concepten-samenvatten-classificeren-zelfservice", title: "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice", kind: "explain", minutes: 16, free: true, summary: "Zes toepassingen, elk met een voorbeeld uit een klein bedrijf en de controle die erbij hoort." },
+        { slug: "triage-zoeken-concepten-samenvatten-classificeren-zelfservice", scene: "klantcontact-zes-toepassingen", title: "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice", kind: "explain", minutes: 16, free: true, summary: "Zes toepassingen, elk met een voorbeeld uit een klein bedrijf en de controle die erbij hoort." },
         { slug: "analyseer-je-eigen-klantvragen", title: "Analyseer je eigen klantvragen", kind: "exercise", minutes: 30, summary: "Classificeer honderd echte vragen. Welke 20% van de onderwerpen veroorzaakt 80% van de vragen?" },
       ],
       quiz: [

@@ -24,12 +24,7 @@ export function initialState(scene: SceneDef): SceneState {
 }
 
 export function stepDuration(step: StepDef) {
-  let end = 0;
-  for (const e of step.timeline) {
-    const extra = e.action === "travel" ? (e.count - 1) * e.stagger : e.action === "pulse" ? 0 : 0;
-    end = Math.max(end, e.start + e.duration + extra);
-  }
-  return end;
+  return eventsDuration(step.timeline);
 }
 
 function cloneState(s: SceneState): SceneState {
@@ -162,11 +157,21 @@ export function endState(scene: SceneDef, stepIndex: number): SceneState {
 /** Toestand van stap `index` op tijd `t` (ms sinds het begin van de stap), vanuit de gegeven basis. */
 export function evaluate(scene: SceneDef, index: number, base: SceneState, t: number): SceneState {
   const step = scene.steps[index];
+  return evaluateEvents(scene, step?.timeline ?? [], base, t);
+}
+
+export function eventsDuration(events: TimelineEvent[]) {
+  let end = 0;
+  for (const e of events) end = Math.max(end, e.start + e.duration + (e.action === "travel" ? (e.count - 1) * e.stagger : 0));
+  return end;
+}
+
+/** Toestand van een willekeurige gebeurtenissenlijst op tijd `t`, vanuit de gegeven basis. */
+export function evaluateEvents(scene: SceneDef, events: TimelineEvent[], base: SceneState, t: number): SceneState {
   const out = cloneState(base);
   out.particles = [];
-  if (!step) return out;
   const lastCamera = base.camera;
-  for (const e of step.timeline) applyEvent(scene, base, out, e, t, lastCamera);
+  for (const e of events) applyEvent(scene, base, out, e, t, lastCamera);
   if (!out.camera) {
     // Geen expliciete camera: kader alles wat zichtbaar is, zonder te bewegen.
     const visible = Object.keys(out.objects).filter((id) => out.objects[id].opacity > 0.01);

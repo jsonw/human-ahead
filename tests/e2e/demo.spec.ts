@@ -111,6 +111,46 @@ test.describe("demo member experience", () => {
     await expect(page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ })).toBeVisible();
   });
 
+  test("every animated lesson plays all steps and choices without errors or leftovers", async ({ page }) => {
+    test.setTimeout(180000);
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    const lessons = [
+      "ai-assistenten/hoe-werkt-een-ai-assistent",
+      "ai-automatiseren/denk-in-workflows-niet-in-tools",
+      "bouwen-met-ai/frontend-backend-database-auth-hosting",
+      "ai-assistenten/waarom-context-belangrijker-is-dan-de-perfecte-prompt",
+      "ai-klantcontact/triage-zoeken-concepten-samenvatten-classificeren-zelfservice",
+      "bouwen-met-ai/van-prompt-naar-app",
+      "ai-content/een-stemprofiel-bouwen-uit-je-eigen-teksten",
+    ];
+    for (const path of lessons) {
+      await page.goto(`/app/courses/${path}`);
+      const stage = page.locator("[data-scene]");
+      await expect(stage, path).toBeVisible();
+      const tabs = page.getByRole("tab");
+      const total = await tabs.count();
+      expect(total, path).toBeGreaterThanOrEqual(5);
+      for (let i = 0; i < total; i++) {
+        await tabs.nth(i).click();
+        await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
+        const opts = page.locator("[data-choice] button");
+        const n = await opts.count();
+        for (let k = 0; k < n; k++) {
+          await opts.nth(k).click();
+          await expect(opts.nth(k)).toHaveAttribute("aria-pressed", "true");
+          await expect(page.locator("[data-choice] [role=status]")).toBeVisible();
+        }
+      }
+      // Na de laatste stap: wachten tot de scène uitgespeeld is en niets achterblijft.
+      await expect(stage).toHaveAttribute("data-playing", "false", { timeout: 15000 });
+      const particles = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
+      expect(particles, path).toBe(0);
+      await expect(page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ })).toBeVisible();
+    }
+    expect(errors).toEqual([]);
+  });
+
   test("animated lesson: reduced motion shows the end state at once", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent#stap-4");

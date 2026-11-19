@@ -30,7 +30,7 @@ export const bouwenMetAi: Course = {
       title: "AI verandert hoe software wordt gemaakt",
       promise: "Je snapt wat er kan, wat er niet kan, en wat de rekening is.",
       lessons: [
-        { slug: "van-prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal." },
+        { slug: "van-prompt-naar-app", scene: "prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal." },
         { slug: "grenzen-technische-schuld-en-beveiliging", title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Waar de kosten later terugkomen." },
       ],
       quiz: [
@@ -54,7 +54,7 @@ export const bouwenMetAi: Course = {
       title: "De moderne webstack",
       promise: "Je kunt een gesprek met een developer volgen.",
       lessons: [
-        { slug: "frontend-backend-database-auth-hosting", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
+        { slug: "frontend-backend-database-auth-hosting", scene: "vijf-lagen-webapp", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
       ],
       quiz: [
         { id: "c7m3q1", kind: "single", prompt: "Waar hoort de controle 'mag deze gebruiker deze gegevens zien' thuis?", options: [{ id: "a", text: "In de frontend" }, { id: "b", text: "In de backend en de database, nooit alleen in de frontend", correct: true }, { id: "c", text: "Bij de hosting" }], explanation: "Alles in de frontend kan door een gebruiker worden omzeild. Autorisatie hoort aan de kant die de gebruiker niet kan aanpassen." },

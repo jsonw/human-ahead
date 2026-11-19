@@ -1,0 +1,5101 @@
+[
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Wat AI eigenlijk is",
+  "lesson": "ai-zonder-jargon",
+  "title": "AI zonder jargon",
+  "kind": "read",
+  "minutes": 12,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "nee",
+  "priority": 1
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Wat AI eigenlijk is",
+  "lesson": "machine-learning-generatieve-ai-en-llms",
+  "title": "Machine learning, generatieve AI en LLM's",
+  "kind": "read",
+  "minutes": 14,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "nee",
+  "priority": 1
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Wat AI eigenlijk is",
+  "lesson": "waarom-ai-geen-database-of-zoekmachine-is",
+  "title": "Waarom AI geen database of zoekmachine is",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Wat AI eigenlijk is",
+  "lesson": "hallucinaties-waarschijnlijkheid-en-betrouwbaarheid",
+  "title": "Hallucinaties, waarschijnlijkheid en betrouwbaarheid",
+  "kind": "exercise",
+  "minutes": 20,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 2
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Het nieuwe AI-landschap",
+  "lesson": "chatbots-en-ai-assistants",
+  "title": "Chatbots en AI-assistenten",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Het nieuwe AI-landschap",
+  "lesson": "multimodale-ai",
+  "title": "Multimodale AI",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Het nieuwe AI-landschap",
+  "lesson": "reasoning-modellen",
+  "title": "Reasoning-modellen",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Het nieuwe AI-landschap",
+  "lesson": "ai-agents",
+  "title": "AI-agents",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Het nieuwe AI-landschap",
+  "lesson": "ai-agi-en-superintelligence",
+  "title": "AI, AGI en superintelligentie",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Callout": 1,
+   "Definition": 3
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "De belangrijkste modellen",
+  "lesson": "het-speelveld-openai-anthropic-google-en-open-modellen",
+  "title": "Het speelveld: OpenAI, Anthropic, Google en open modellen",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ComparisonCards": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "De belangrijkste modellen",
+  "lesson": "search-first-ai-producten",
+  "title": "Search-first AI-producten",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "De belangrijkste modellen",
+  "lesson": "acht-criteria-om-een-model-te-kiezen",
+  "title": "Acht criteria om een model te kiezen",
+  "kind": "explain",
+  "minutes": 15,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "De belangrijkste modellen",
+  "lesson": "kies-je-eigen-standaardtool",
+  "title": "Kies je eigen standaardtool",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Waar AI waarde oplevert",
+  "lesson": "marketing-sales-en-service",
+  "title": "Marketing, sales en service",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Waar AI waarde oplevert",
+  "lesson": "operations-administratie-en-research",
+  "title": "Operations, administratie en research",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Waar AI waarde oplevert",
+  "lesson": "content-software-en-kenniswerk",
+  "title": "Content, software en kenniswerk",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Waar AI waarde oplevert",
+  "lesson": "gebruik-hier-geen-ai-voor",
+  "title": "Gebruik hier geen AI voor",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Vind jouw eerste use cases",
+  "lesson": "de-impact-inspanning-matrix",
+  "title": "De impact × inspanning-matrix",
+  "kind": "explain",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "DecisionMatrix": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Vind jouw eerste use cases",
+  "lesson": "tien-kansen-voor-je-bedrijf",
+  "title": "Tien kansen voor je bedrijf",
+  "kind": "exercise",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Vind jouw eerste use cases",
+  "lesson": "rangschikken-en-kiezen",
+  "title": "Rangschikken en kiezen",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-voor-ondernemers",
+  "courseTitle": "AI voor ondernemers",
+  "module": "Vind jouw eerste use cases",
+  "lesson": "eindproject-mijn-ai-opportunity-map",
+  "title": "Eindproject: Mijn AI Opportunity Map",
+  "kind": "project",
+  "minutes": 40,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Hoe je het test op echte taken",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Goede instructies geven",
+  "lesson": "hoe-werkt-een-ai-assistent",
+  "title": "Hoe werkt een AI-assistent?",
+  "kind": "explain",
+  "minutes": 10,
+  "free": true,
+  "components": {
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "ja",
+  "priority": 1
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Goede instructies geven",
+  "lesson": "waarom-context-belangrijker-is-dan-de-perfecte-prompt",
+  "title": "Waarom context belangrijker is dan de perfecte prompt",
+  "kind": "read",
+  "minutes": 12,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "ja",
+  "priority": 1
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Goede instructies geven",
+  "lesson": "de-zes-onderdelen-van-een-briefing",
+  "title": "De zes onderdelen van een briefing",
+  "kind": "explain",
+  "minutes": 15,
+  "free": false,
+  "components": {
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Goede instructies geven",
+  "lesson": "bouw-je-eerste-briefing",
+  "title": "Bouw je eerste briefing",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Context is belangrijker dan trucs",
+  "lesson": "het-contextvenster-uitgelegd",
+  "title": "Het contextvenster uitgelegd",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Context is belangrijker dan trucs",
+  "lesson": "bijlagen-projectkennis-en-gespreksstatus",
+  "title": "Bijlagen, projectkennis en gespreksstatus",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 2
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Context is belangrijker dan trucs",
+  "lesson": "een-gestructureerde-briefing-schrijven",
+  "title": "Een gestructureerde briefing schrijven",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Promptpatronen",
+  "lesson": "herschrijven-samenvatten-en-analyseren",
+  "title": "Herschrijven, samenvatten en analyseren",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ExampleComparison": 3,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Promptpatronen",
+  "lesson": "vergelijken-genereren-en-bekritiseren",
+  "title": "Vergelijken, genereren en bekritiseren",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "DecisionMatrix": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Promptpatronen",
+  "lesson": "extraheren-transformeren-classificeren-en-plannen",
+  "title": "Extraheren, transformeren, classificeren en plannen",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Promptpatronen",
+  "lesson": "bouw-je-patroonbibliotheek",
+  "title": "Bouw je patroonbibliotheek",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 4,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "AI als sparringpartner",
+  "lesson": "concept-kritiek-verbeteren-controleren",
+  "title": "Concept → kritiek → verbeteren → controleren",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "AI als sparringpartner",
+  "lesson": "doorvragen-dat-werkt",
+  "title": "Doorvragen dat werkt",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "conceptdiagram met een stroom van links naar rechts",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "AI als sparringpartner",
+  "lesson": "een-lastig-gesprek-oefenen",
+  "title": "Een lastig gesprek oefenen",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Projecten en herbruikbare assistenten",
+  "lesson": "van-chat-naar-systeem",
+  "title": "Van chat naar systeem",
+  "kind": "explain",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Projecten en herbruikbare assistenten",
+  "lesson": "we-bouwen-een-bedrijfsassistent",
+  "title": "We bouwen een bedrijfsassistent",
+  "kind": "watch-me-build",
+  "minutes": 28,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 3,
+   "PromptBlock": 3,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Wat je ziet",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Projecten en herbruikbare assistenten",
+  "lesson": "vijf-standaardworkflows",
+  "title": "Vijf standaardworkflows",
+  "kind": "exercise",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Projecten en herbruikbare assistenten",
+  "lesson": "eindproject-mijn-bedrijfs-ai-assistent",
+  "title": "Eindproject: Mijn bedrijfs-AI-assistent",
+  "kind": "project",
+  "minutes": 45,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 6,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je oplevert",
+   "Testen op drie echte taken",
+   "Kwaliteitscriteria",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Betrouwbaarheid",
+  "lesson": "bronnen-onzekerheid-en-citaties",
+  "title": "Bronnen, onzekerheid en citaties",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Betrouwbaarheid",
+  "lesson": "gevoelige-gegevens",
+  "title": "Gevoelige gegevens",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 2
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-assistenten",
+  "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
+  "module": "Betrouwbaarheid",
+  "lesson": "menselijke-controle-inbouwen",
+  "title": "Menselijke controle inbouwen",
+  "kind": "explain",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "DecisionMatrix": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Search verandert",
+  "lesson": "wat-is-geo-en-wat-verandert-er-werkelijk",
+  "title": "Wat is GEO en wat verandert er werkelijk?",
+  "kind": "read",
+  "minutes": 14,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "BeforeAfter": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 1
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Search verandert",
+  "lesson": "answer-engines-ai-overviews-en-llm-antwoorden",
+  "title": "Answer engines, AI Overviews en LLM-antwoorden",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Search verandert",
+  "lesson": "zero-click-en-citatiegedrag",
+  "title": "Zero-click en citatiegedrag",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Hoe systemen bronnen noemen",
+   "Wat dit betekent voor hoe je succes meet",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "SEO-fundamenten blijven belangrijk",
+  "lesson": "zoekintentie-en-informatiearchitectuur",
+  "title": "Zoekintentie en informatiearchitectuur",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Informatiearchitectuur: elke vraag één plek",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "SEO-fundamenten blijven belangrijk",
+  "lesson": "crawlbaarheid-interne-links-en-paginakwaliteit",
+  "title": "Crawlbaarheid, interne links en paginakwaliteit",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het: de vier instrumenten",
+   "Interne links: de goedkoopste verbetering",
+   "Paginakwaliteit als een machine leest",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "SEO-fundamenten blijven belangrijk",
+  "lesson": "autoriteit-en-prestaties",
+  "title": "Autoriteit en prestaties",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Wat dit betekent voor antwoordmachines",
+   "Prestaties: wat Core Web Vitals meten",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO: Generative Engine Optimization",
+  "lesson": "entiteitshelderheid-en-antwoordbaarheid",
+  "title": "Entiteitshelderheid en antwoordbaarheid",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het: entiteit vastleggen",
+   "Zo werkt het: antwoordbaarheid testen",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO: Generative Engine Optimization",
+  "lesson": "bronkwaliteit-bewijs-en-originele-data",
+  "title": "Bronkwaliteit, bewijs en originele data",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Drie soorten bewijs die je al hebt",
+   "Eerlijk presenteren",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO: Generative Engine Optimization",
+  "lesson": "citeerbare-uitspraken-merkconsistentie-en-versheid",
+  "title": "Citeerbare uitspraken, merkconsistentie en versheid",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO: Generative Engine Optimization",
+  "lesson": "topic-authority-opbouwen",
+  "title": "Topic authority opbouwen",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "DecisionMatrix": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Schrijven voor mensen, search en AI",
+  "lesson": "directe-antwoordblokken-en-definities",
+  "title": "Directe antwoordblokken en definities",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "De valkuil: het antwoord uitstellen om spanning op te bouwen",
+   "Definities: wanneer wel, wanneer niet",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Schrijven voor mensen, search en AI",
+  "lesson": "vergelijkingstabellen-faqs-en-semantische-structuur",
+  "title": "Vergelijkingstabellen, FAQ's en semantische structuur",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Vergelijkingstabellen",
+   "FAQ's: één criterium",
+   "Semantische structuur: koppen en lijsten",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Schrijven voor mensen, search en AI",
+  "lesson": "van-gemiddelde-dienstenpagina-naar-sterke-bronpagina",
+  "title": "Van gemiddelde dienstenpagina naar sterke bronpagina",
+  "kind": "build-with-me",
+  "minutes": 32,
+  "free": false,
+  "components": {
+   "BeforeAfter": 1,
+   "BuildStep": 6,
+   "WatchPoint": 4,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Human Ahead template",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Gestructureerde data",
+  "lesson": "wat-gestructureerde-data-is-en-waarom-het-helpt",
+  "title": "Wat gestructureerde data is en waarom het helpt",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Wat het wel en niet doet",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Gestructureerde data",
+  "lesson": "organization-article-course-en-breadcrumb",
+  "title": "Organization, Article, Course en BreadcrumbList",
+  "kind": "read",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Organization",
+   "Article",
+   "Course",
+   "BreadcrumbList",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Gestructureerde data",
+  "lesson": "person-product-en-wanneer-je-het-laat",
+  "title": "Person, Product en wanneer je het laat",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Person",
+   "Product",
+   "Drie keer laten",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-verkeer meten",
+  "lesson": "waar-komt-ai-verkeer-vandaan",
+  "title": "Waar komt AI-verkeer vandaan?",
+  "kind": "explain",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-verkeer meten",
+  "lesson": "ai-verkeer-herkennen-in-analytics",
+  "title": "AI-verkeer herkennen in analytics",
+  "kind": "watch-me-build",
+  "minutes": 22,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 3,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Wat je ziet in de video",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-verkeer meten",
+  "lesson": "landingspaginas-uit-ai-assistenten",
+  "title": "Landingspagina's uit AI-assistenten",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-verkeer meten",
+  "lesson": "van-ai-bezoek-naar-conversie",
+  "title": "Van AI-bezoek naar conversie",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 2,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-verkeer meten",
+  "lesson": "waarom-je-niet-alles-kunt-meten",
+  "title": "Waarom je niet alles kunt meten",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 1,
+   "ExampleComparison": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Hoe je er eerlijk over rapporteert",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-verkeer meten",
+  "lesson": "maak-je-eigen-ai-traffic-dashboard",
+  "title": "Maak je eigen AI Traffic Dashboard",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-zichtbaarheid meten",
+  "lesson": "verkeer-vermelding-citatie-zichtbaarheid-conversie",
+  "title": "Verkeer, vermelding, citatie, zichtbaarheid, conversie",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Definition": 2
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Waarom je ze apart houdt",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-zichtbaarheid meten",
+  "lesson": "tien-commerciele-vragen-formuleren",
+  "title": "Tien commerciële vragen formuleren",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-zichtbaarheid meten",
+  "lesson": "een-nulmeting-doen-en-vastleggen",
+  "title": "Een nulmeting doen en vastleggen",
+  "kind": "exercise",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 2,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "AI-zichtbaarheid meten",
+  "lesson": "mijn-ai-visibility-baseline",
+  "title": "Mijn AI Visibility Baseline",
+  "kind": "project",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Zo test je het",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Je kanalen AI-ready maken",
+  "lesson": "ai-leert-niet-alleen-van-je-website",
+  "title": "AI leert niet alleen van je website",
+  "kind": "explain",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "De kanalen die ertoe doen",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Je kanalen AI-ready maken",
+  "lesson": "per-kanaal-wat-consistent-moet-zijn",
+  "title": "Per kanaal: wat consistent moet zijn",
+  "kind": "read",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Per kanaal",
+   "De bron van waarheid",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Je kanalen AI-ready maken",
+  "lesson": "ai-presence-audit",
+  "title": "AI Presence Audit",
+  "kind": "exercise",
+  "minutes": 40,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 2,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Content die wordt gebruikt als bron",
+  "lesson": "directheid-bewijs-expertise-en-originele-bijdrage",
+  "title": "Directheid, bewijs, expertise en originele bijdrage",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Content die wordt gebruikt als bron",
+  "lesson": "waarom-deze-pagina-wel-bronwaardig-is",
+  "title": "Waarom deze pagina wél bronwaardig is",
+  "kind": "teardown",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "BeforeAfter": 1,
+   "WatchPoint": 3,
+   "MistakeCard": 2,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Wat je ziet in de video",
+   "Van boven naar beneden",
+   "Wat er nog zwak is",
+   "Wat je overneemt",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Content die wordt gebruikt als bron",
+  "lesson": "onderhoud-en-citaties-naar-anderen",
+  "title": "Onderhoud en citaties naar anderen",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo houd je het bij",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Concurrenten analyseren",
+  "lesson": "waarom-verschijnt-concurrent-x-wel",
+  "title": "Waarom verschijnt concurrent X wél?",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Concurrenten analyseren",
+  "lesson": "een-benchmark-uitvoeren",
+  "title": "Een benchmark uitvoeren",
+  "kind": "exercise",
+  "minutes": 40,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "Concurrenten analyseren",
+  "lesson": "wat-je-niet-kunt-weten",
+  "title": "Wat je niet kunt weten",
+  "kind": "read",
+  "minutes": 8,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO-audit en groeisysteem",
+  "lesson": "de-complete-geo-audit",
+  "title": "De complete GEO-audit",
+  "kind": "explain",
+  "minutes": 18,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO-audit en groeisysteem",
+  "lesson": "van-audit-naar-actieplan",
+  "title": "Van audit naar actieplan",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "DecisionMatrix": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO-audit en groeisysteem",
+  "lesson": "meet-vandaag-je-eerste-ai-referral-traffic",
+  "title": "Meet vandaag je eerste AI referral traffic",
+  "kind": "quick-win",
+  "minutes": 6,
+  "free": false,
+  "components": {
+   "BuildStep": 3,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "seo-geo-ai-search",
+  "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
+  "module": "GEO-audit en groeisysteem",
+  "lesson": "eindproject-ai-search-growth-system",
+  "title": "Eindproject: AI Search Growth System",
+  "kind": "project",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "BuildStep": 7,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Zo test je het op echte taken",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "AI-marketingstrategie",
+  "lesson": "markt-doelgroep-probleem-aanbod",
+  "title": "Markt, doelgroep, probleem, aanbod",
+  "kind": "explain",
+  "minutes": 16,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "nee",
+  "priority": 1
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "AI-marketingstrategie",
+  "lesson": "positionering-en-kanaal",
+  "title": "Positionering en kanaal",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Wat AI hier doet",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "AI-marketingstrategie",
+  "lesson": "je-strategie-op-een-pagina",
+  "title": "Je strategie op één pagina",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Klantonderzoek",
+  "lesson": "review-mining-en-interviewsynthese",
+  "title": "Review mining en interviewsynthese",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Klantonderzoek",
+  "lesson": "concurrentie-en-zoekvragen",
+  "title": "Concurrentie en zoekvragen",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Het gat",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Klantonderzoek",
+  "lesson": "steekproefbias-en-grenzen",
+  "title": "Steekproefbias en grenzen",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Drie correcties",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Klantonderzoek",
+  "lesson": "onderzoek-je-eigen-klanten",
+  "title": "Onderzoek je eigen klanten",
+  "kind": "exercise",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Positionering en boodschap",
+  "lesson": "waardepropositie-en-boodschaphierarchie",
+  "title": "Waardepropositie en boodschaphiërarchie",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Positionering en boodschap",
+  "lesson": "bezwaren-en-bewijs",
+  "title": "Bezwaren en bewijs",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "BeforeAfter": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo doe je het",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Positionering en boodschap",
+  "lesson": "je-stem-vastleggen",
+  "title": "Je stem vastleggen",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Campagneontwikkeling",
+  "lesson": "het-grote-idee-en-het-kanaalplan",
+  "title": "Het grote idee en het kanaalplan",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Campagneontwikkeling",
+  "lesson": "we-bouwen-een-campagne-van-idee-tot-landingspagina",
+  "title": "We bouwen een campagne: van idee tot landingspagina",
+  "kind": "watch-me-build",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 5,
+   "WatchPoint": 4,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Wat je ziet in de video",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Campagneontwikkeling",
+  "lesson": "varianten-maken-zonder-te-verwateren",
+  "title": "Varianten maken zonder te verwateren",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Personalisatie",
+  "lesson": "gepaste-personalisatie",
+  "title": "Gepaste personalisatie",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "DecisionMatrix": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Personalisatie",
+  "lesson": "avg-en-personalisatie",
+  "title": "AVG en personalisatie",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Wat AI-tools eraan veranderen",
+   "De toets op je regels",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Meting",
+  "lesson": "doel-nulmeting-en-conversie",
+  "title": "Doel, nulmeting en conversie",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Meting",
+  "lesson": "cac-attributiegrenzen-en-experimenten",
+  "title": "CAC, attributiegrenzen en experimenten",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Experimenten: hoe je toch leert",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-marketing",
+  "courseTitle": "AI Marketing",
+  "module": "Meting",
+  "lesson": "eindproject-30-day-growth-campaign",
+  "title": "Eindproject: 30-Day Growth Campaign",
+  "kind": "project",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 7,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Hoe je het test op echte taken",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Strategie vóór generatie",
+  "lesson": "doel-doelgroep-onderwerp-vorm-verspreiding-conversie",
+  "title": "Doel, doelgroep, onderwerp, vorm, verspreiding, conversie",
+  "kind": "explain",
+  "minutes": 16,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "nee",
+  "priority": 1
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Strategie vóór generatie",
+  "lesson": "contentpijlers-kiezen",
+  "title": "Contentpijlers kiezen",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 4,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Schrijven met AI",
+  "lesson": "briefing-outline-concept",
+  "title": "Briefing, outline, concept",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Schrijven met AI",
+  "lesson": "menselijke-redactie-en-factcheck",
+  "title": "Menselijke redactie en factcheck",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Een redactiepas in drie rondes",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Schrijven met AI",
+  "lesson": "schrijf-een-artikel-in-vijf-rondes",
+  "title": "Schrijf een artikel in vijf rondes",
+  "kind": "exercise",
+  "minutes": 40,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Merkstemsysteem",
+  "lesson": "een-stemprofiel-bouwen-uit-je-eigen-teksten",
+  "title": "Een stemprofiel bouwen uit je eigen teksten",
+  "kind": "watch-me-build",
+  "minutes": 24,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 6,
+   "WatchPoint": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "ja",
+  "priority": 2
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Merkstemsysteem",
+  "lesson": "het-profiel-testen-en-bijstellen",
+  "title": "Het profiel testen en bijstellen",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "ExampleComparison": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Beeld",
+  "lesson": "artdirectie-compositie-referentie-en-stijl",
+  "title": "Artdirectie, compositie, referentie en stijl",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Wanneer wel, wanneer niet",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Beeld",
+  "lesson": "merkconsistentie-in-beeld",
+  "title": "Merkconsistentie in beeld",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Video en audio",
+  "lesson": "scripts-storyboards-en-stem",
+  "title": "Scripts, storyboards en stem",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Video en audio",
+  "lesson": "short-form-hergebruik-en-ondertitels",
+  "title": "Short-form hergebruik en ondertitels",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Hergebruik",
+  "lesson": "van-een-expertinterview-naar-tien-stukken",
+  "title": "Van één expertinterview naar tien stukken",
+  "kind": "build-with-me",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 6,
+   "WatchPoint": 2,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Contentworkflow",
+  "lesson": "idee-brief-concept-review-publiceren-hergebruiken-meten",
+  "title": "Idee → brief → concept → review → publiceren → hergebruiken → meten",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "MetricExplainer": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "De twee stappen die iedereen overslaat",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-content",
+  "courseTitle": "AI Content Engine",
+  "module": "Contentworkflow",
+  "lesson": "eindproject-30-day-content-engine",
+  "title": "Eindproject: 30-Day Content Engine",
+  "kind": "project",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Kwaliteitscriteria",
+   "Zo test je het op echte taken",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Denk in workflows, niet in tools",
+  "lesson": "denk-in-workflows-niet-in-tools",
+  "title": "Denk in workflows, niet in tools",
+  "kind": "read",
+  "minutes": 12,
+  "free": true,
+  "components": {
+   "WorkflowMap": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "ja",
+  "priority": 1
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Denk in workflows, niet in tools",
+  "lesson": "het-proces-uittekenen",
+  "title": "Het proces uittekenen",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Denk in workflows, niet in tools",
+  "lesson": "wanneer-je-juist-niet-automatiseert",
+  "title": "Wanneer je juist niet automatiseert",
+  "kind": "read",
+  "minutes": 10,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "No-code automatisering",
+  "lesson": "n8n-make-en-zapier-achtige-platforms",
+  "title": "n8n, Make en Zapier-achtige platforms",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "No-code automatisering",
+  "lesson": "je-eerste-workflow-in-tien-minuten",
+  "title": "Je eerste workflow in tien minuten",
+  "kind": "quick-win",
+  "minutes": 6,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 3,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Webhooks en API's",
+  "lesson": "webhooks-de-deurbel",
+  "title": "Webhooks: de deurbel",
+  "kind": "explain",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Webhooks en API's",
+  "lesson": "apis-het-loket",
+  "title": "API's: het loket",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "AI toevoegen",
+  "lesson": "classificeren-samenvatten-routeren-extraheren-concepten",
+  "title": "Classificeren, samenvatten, routeren, extraheren, concepten",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "AI toevoegen",
+  "lesson": "een-ai-stap-inbouwen",
+  "title": "Een AI-stap inbouwen",
+  "kind": "exercise",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Agents versus workflows",
+  "lesson": "deterministisch-versus-agentisch",
+  "title": "Deterministisch versus agentisch",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 2
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Agents versus workflows",
+  "lesson": "wanneer-wel-en-wanneer-niet-een-agent",
+  "title": "Wanneer wel, en wanneer niet, een agent",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Agents versus workflows",
+  "lesson": "wat-er-misgaat-in-deze-automation",
+  "title": "Wat er misgaat in deze automation",
+  "kind": "teardown",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "WorkflowMap": 2,
+   "BeforeAfter": 1,
+   "MistakeCard": 4,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De opzet",
+   "Wat er misging, in volgorde",
+   "De ombouw",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Betrouwbaarheid",
+  "lesson": "retries-logging-timeouts-en-ontdubbeling",
+  "title": "Retries, logging, timeouts en ontdubbeling",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Betrouwbaarheid",
+  "lesson": "menselijke-goedkeuring-fallback-en-kosten",
+  "title": "Menselijke goedkeuring, fallback en kosten",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Betrouwbaarheid",
+  "lesson": "monitoring-en-noodstop",
+  "title": "Monitoring en noodstop",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Bouwen",
+  "lesson": "van-formulier-naar-automatische-leadflow",
+  "title": "Van formulier naar automatische leadflow",
+  "kind": "watch-me-build",
+  "minutes": 32,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 6,
+   "WatchPoint": 3,
+   "PromptBlock": 2,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Bouwen",
+  "lesson": "bouw-je-eigen-versie",
+  "title": "Bouw je eigen versie",
+  "kind": "build-with-me",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 6,
+   "WatchPoint": 2,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-automatiseren",
+  "courseTitle": "Automatiseren met AI, n8n & Make",
+  "module": "Bouwen",
+  "lesson": "eindproject-my-first-ai-automation",
+  "title": "Eindproject: My First AI Automation",
+  "kind": "project",
+  "minutes": 45,
+  "free": false,
+  "components": {
+   "WorkflowMap": 1,
+   "BuildStep": 5,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Kwaliteitscriteria",
+   "Zo test je het op echte taken",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "AI verandert hoe software wordt gemaakt",
+  "lesson": "van-prompt-naar-app",
+  "title": "Van prompt naar app",
+  "kind": "read",
+  "minutes": 12,
+  "free": true,
+  "components": {
+   "DecisionMatrix": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "ja",
+  "priority": 1
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "AI verandert hoe software wordt gemaakt",
+  "lesson": "grenzen-technische-schuld-en-beveiliging",
+  "title": "Grenzen, technische schuld en beveiliging",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "TryIt": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "Drie gewoontes vanaf dag één",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "Apps bouwen in Lovable-stijl",
+  "lesson": "beschrijf-genereer-inspecteer-itereer-test",
+  "title": "Beschrijf, genereer, inspecteer, itereer, test",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "Apps bouwen in Lovable-stijl",
+  "lesson": "van-prompt-naar-werkende-app",
+  "title": "Van prompt naar werkende app",
+  "kind": "watch-me-build",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 4,
+   "MistakeCard": 2,
+   "Checklist": 1,
+   "PromptBlock": 4
+  },
+  "headings": [
+   "Wat je leert",
+   "Wat je ziet",
+   "Wat we afkeurden en waarom",
+   "Klaar als",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "De moderne webstack",
+  "lesson": "frontend-backend-database-auth-hosting",
+  "title": "Frontend, backend, database, authenticatie, hosting",
+  "kind": "explain",
+  "minutes": 18,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld: Next.js, Supabase, Vercel",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "ja",
+  "priority": 2
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "API's",
+  "lesson": "endpoint-verzoek-antwoord-authenticatie-json",
+  "title": "Endpoint, verzoek, antwoord, authenticatie, JSON",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "API's",
+  "lesson": "je-eerste-api-aanroep",
+  "title": "Je eerste API-aanroep",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 2,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Klaar als",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "MCP: Model Context Protocol",
+  "lesson": "host-client-server-tools-en-context",
+  "title": "Host, client, server, tools en context",
+  "kind": "explain",
+  "minutes": 18,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "MCP: Model Context Protocol",
+  "lesson": "permissies-en-beveiligingsgrenzen",
+  "title": "Permissies en beveiligingsgrenzen",
+  "kind": "read",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "De rechtenladder",
+   "Voorbeeld",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "MCP: Model Context Protocol",
+  "lesson": "praktische-scenarios-voor-een-klein-bedrijf",
+  "title": "Praktische scenario's voor een klein bedrijf",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Scenario 1: de agenda",
+   "Scenario 2: het CRM",
+   "Scenario 3: de documentatie",
+   "Wat MCP niet voor je doet",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "Database en Supabase",
+  "lesson": "tabellen-relaties-en-authenticatie",
+  "title": "Tabellen, relaties en authenticatie",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het: wie ben je, en wat mag je",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "Database en Supabase",
+  "lesson": "row-level-security-uitgelegd",
+  "title": "Row Level Security uitgelegd",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "Beveiliging",
+  "lesson": "omgevingsvariabelen-autorisatie-validatie-least-privilege",
+  "title": "Omgevingsvariabelen, autorisatie, validatie, least privilege",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het: de review vóór echte gegevens",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "bouwen-met-ai",
+  "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
+  "module": "Beveiliging",
+  "lesson": "eindproject-mijn-eerste-ai-enabled-business-app",
+  "title": "Eindproject: Mijn eerste AI-enabled business app",
+  "kind": "project",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "ComparisonCards": 1,
+   "BuildStep": 4,
+   "WatchPoint": 2,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Kies een startproject",
+   "Kwaliteitscriteria",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Waar AI helpt",
+  "lesson": "triage-zoeken-concepten-samenvatten-classificeren-zelfservice",
+  "title": "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice",
+  "kind": "explain",
+  "minutes": 16,
+  "free": true,
+  "components": {
+   "ConceptDiagram": 1,
+   "WorkflowMap": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "ja",
+  "priority": 1
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Waar AI helpt",
+  "lesson": "analyseer-je-eigen-klantvragen",
+  "title": "Analyseer je eigen klantvragen",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Kennis komt eerst",
+  "lesson": "kennisbank-kwaliteit-eigenaarschap-en-versheid",
+  "title": "Kennisbank, kwaliteit, eigenaarschap en versheid",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Kennis komt eerst",
+  "lesson": "bouw-je-kennisstructuur",
+  "title": "Bouw je kennisstructuur",
+  "kind": "exercise",
+  "minutes": 35,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Chatbots en assistenten",
+  "lesson": "faq-bot-retrieval-assistent-transactioneel-agent",
+  "title": "FAQ-bot, retrieval-assistent, transactionele assistent, agent",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "DecisionMatrix": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "decision-tree",
+  "rationale": "keuze tussen opties met gevolgen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Chatbots en assistenten",
+  "lesson": "deze-chatbot-klinkt-goed-maar-is-onveilig",
+  "title": "Deze chatbot klinkt goed, maar is onveilig — waarom?",
+  "kind": "teardown",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BeforeAfter": 1,
+   "MistakeCard": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "Het gesprek",
+   "De ontleding",
+   "Hetzelfde gesprek, veilig",
+   "Wat je overneemt",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "RAG, conceptueel",
+  "lesson": "ophalen-context-geven-antwoorden",
+  "title": "Ophalen, context geven, antwoorden",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "WorkflowMap": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Escalatie",
+  "lesson": "wanneer-ai-moet-overdragen",
+  "title": "Wanneer AI moet overdragen",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "WorkflowMap": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "animated-process",
+  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Escalatie",
+  "lesson": "ontwerp-je-escalatieregels",
+  "title": "Ontwerp je escalatieregels",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "ExampleComparison": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Toon en klantervaring",
+  "lesson": "empathie-helderheid-transparantie-bevestiging",
+  "title": "Empathie, helderheid, transparantie, bevestiging",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ExampleComparison": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Transparantie, precies",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Toon en klantervaring",
+  "lesson": "antwoordsjablonen-die-meebewegen",
+  "title": "Antwoordsjablonen die meebewegen",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Meting",
+  "lesson": "oplossingsgraad-escalatie-tevredenheid-reactietijd-correcties",
+  "title": "Oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige antwoorden",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 3,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "progressive-concept",
+  "rationale": "begrip dat laag voor laag wordt opgebouwd",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-klantcontact",
+  "courseTitle": "AI voor klantcontact & KCC",
+  "module": "Meting",
+  "lesson": "eindproject-ai-customer-service-blueprint",
+  "title": "Eindproject: AI Customer Service Blueprint",
+  "kind": "project",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "BuildStep": 6,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Stop met losse tools",
+  "lesson": "van-tool-first-naar-probleem-first",
+  "title": "Van tool-first naar probleem-first",
+  "kind": "read",
+  "minutes": 12,
+  "free": true,
+  "components": {
+   "BeforeAfter": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "TryIt": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 1
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Stop met losse tools",
+  "lesson": "inventariseer-wat-er-al-gebruikt-wordt",
+  "title": "Inventariseer wat er al gebruikt wordt",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "AI-volwassenheid",
+  "lesson": "verkennen-adopteren-integreren-opschalen",
+  "title": "Verkennen, adopteren, integreren, opschalen",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "AI-volwassenheid",
+  "lesson": "doe-de-volwassenheidsmeting",
+  "title": "Doe de volwassenheidsmeting",
+  "kind": "exercise",
+  "minutes": 25,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Governance",
+  "lesson": "eigenaarschap-goedgekeurde-tools-gegevensomgang-controle-risiconiveaus",
+  "title": "Eigenaarschap, goedgekeurde tools, gegevensomgang, controle, risiconiveaus",
+  "kind": "explain",
+  "minutes": 18,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 3
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Governance",
+  "lesson": "schrijf-je-ai-beleid",
+  "title": "Schrijf je AI-beleid",
+  "kind": "exercise",
+  "minutes": 40,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Human Ahead template",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Privacy en beveiliging",
+  "lesson": "persoonsgegevens-bedrijfsvertrouwelijke-data-en-verwerkers",
+  "title": "Persoonsgegevens, bedrijfsvertrouwelijke data en verwerkers",
+  "kind": "explain",
+  "minutes": 18,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1,
+   "Definition": 2
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Privacy en beveiliging",
+  "lesson": "bewaartermijnen-en-rechten",
+  "title": "Bewaartermijnen en rechten",
+  "kind": "read",
+  "minutes": 12,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Voorbeeld",
+   "De twaalf leveranciersvragen",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Mensen en AI",
+  "lesson": "aanvulling-controle-vaardigheden-verandering",
+  "title": "Aanvulling, controle, vaardigheden, verandering",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "ComparisonCards": 1,
+   "MistakeCard": 1,
+   "PromptBlock": 1,
+   "Definition": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "Mensen en AI",
+  "lesson": "een-leerplan-voor-je-team",
+  "title": "Een leerplan voor je team",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "ROI",
+  "lesson": "tijd-omzet-vermeden-kosten-kwaliteit-risico",
+  "title": "Tijd, omzet, vermeden kosten, kwaliteit, risico",
+  "kind": "explain",
+  "minutes": 16,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "MetricExplainer": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "system-architecture",
+  "rationale": "onderdelen en hun verbindingen",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "ROI",
+  "lesson": "reken-je-eerste-use-case-door",
+  "title": "Reken je eerste use case door",
+  "kind": "exercise",
+  "minutes": 30,
+  "free": false,
+  "components": {
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Wat je bewaart voor later",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "AI-roadmap",
+  "lesson": "nu-volgende-later",
+  "title": "Nu, Volgende, Later",
+  "kind": "explain",
+  "minutes": 14,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BeforeAfter": 1,
+   "MistakeCard": 1,
+   "Checklist": 1,
+   "Callout": 1
+  },
+  "headings": [
+   "Wat je leert",
+   "Waarom dit belangrijk is",
+   "De kern",
+   "Zo werkt het",
+   "Voorbeeld",
+   "Human Ahead template",
+   "Controleer jezelf",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "interactive-comparison",
+  "rationale": "twee of meer varianten naast elkaar",
+  "scene": "nee",
+  "priority": 2
+ },
+ {
+  "course": "ai-operating-system",
+  "courseTitle": "AI Operating System voor je bedrijf",
+  "module": "AI-roadmap",
+  "lesson": "eindproject-human-ahead-ai-roadmap",
+  "title": "Eindproject: Human Ahead AI Roadmap",
+  "kind": "project",
+  "minutes": 60,
+  "free": false,
+  "components": {
+   "ConceptDiagram": 1,
+   "BuildStep": 5,
+   "WatchPoint": 1,
+   "Checklist": 1,
+   "PromptBlock": 1
+  },
+  "headings": [
+   "Wat je maakt",
+   "Kwaliteitscriteria",
+   "Zo test je het op echte taken",
+   "Wat je bewaart",
+   "Samengevat",
+   "Volgende les"
+  ],
+  "pattern": "practical-workflow",
+  "rationale": "hands-on: stappen die de lezer zelf uitvoert",
+  "scene": "nee",
+  "priority": 3
+ }
+]

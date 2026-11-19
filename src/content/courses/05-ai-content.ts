@@ -56,7 +56,7 @@ export const aiContent: Course = {
       title: "Merkstemsysteem",
       promise: "Je hebt een stemprofiel dat AI kan volgen en jij kan bewaken.",
       lessons: [
-        { slug: "een-stemprofiel-bouwen-uit-je-eigen-teksten", title: "Een stemprofiel bouwen uit je eigen teksten", kind: "watch-me-build", minutes: 24, summary: "Schermopname: van vijf eigen teksten naar een profiel met do's, don'ts, zinslengte, woordkeuze, persoonlijkheid en voorbeelden.", video: { provider: "placeholder", id: "c5-voice-profile", durationSeconds: 1440 } },
+        { slug: "een-stemprofiel-bouwen-uit-je-eigen-teksten", scene: "stemprofiel-bouwen", title: "Een stemprofiel bouwen uit je eigen teksten", kind: "watch-me-build", minutes: 24, summary: "Schermopname: van vijf eigen teksten naar een profiel met do's, don'ts, zinslengte, woordkeuze, persoonlijkheid en voorbeelden.", video: { provider: "placeholder", id: "c5-voice-profile", durationSeconds: 1440 } },
         { slug: "het-profiel-testen-en-bijstellen", title: "Het profiel testen en bijstellen", kind: "exercise", minutes: 30, summary: "Laat AI drie teksten schrijven met het profiel. Markeer wat niet klopt en verbeter het profiel, niet de tekst." },
       ],
       quiz: [

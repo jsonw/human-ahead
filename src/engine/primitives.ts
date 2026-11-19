@@ -33,6 +33,8 @@ export const KIND_HUE: Record<PrimitiveKind, ObjectDef["hue"]> = {
   result: "mint",
   security: "rose",
   approval: "peach",
+  server: "lavender",
+  website: "sky",
 };
 
 export const KIND_LABEL: Record<PrimitiveKind, string> = {
@@ -54,6 +56,8 @@ export const KIND_LABEL: Record<PrimitiveKind, string> = {
   result: "Resultaat",
   security: "Beveiliging",
   approval: "Goedkeuring",
+  server: "Hosting",
+  website: "Website",
 };
 
 const TOP = "var(--prim-top)";
@@ -156,6 +160,8 @@ const glyphs: Record<PrimitiveKind, string> = {
   result: `<path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -40)"/>`,
   security: `<g transform="translate(0 -46)"><path d="M0 -10 L9 -6 V2 C9 7 5 10 0 12 C-5 10 -9 7 -9 2 V-6 Z" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M-4 1 L-1 4 L5 -3" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/></g>`,
   approval: `<path d="M-7 0 L-2 5 L8 -6" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -74)"/>`,
+  server: `<g transform="translate(-8 -50)"><rect x="0" y="0" width="16" height="5" rx="1.5" fill="none" stroke="${INK}" stroke-width="1.6"/><rect x="0" y="7" width="16" height="5" rx="1.5" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="3" cy="2.5" r="1" fill="${INK}"/><circle cx="3" cy="9.5" r="1" fill="${INK}"/></g>`,
+  website: `<g transform="translate(-9 -40)"><rect x="0" y="0" width="18" height="13" rx="2" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M0 4 h18" stroke="${INK}" stroke-width="1.4"/><path d="M3 8 h7 M3 10.5 h10" stroke="${INK}" stroke-width="1.3"/></g>`,
 };
 
 /** Hoogte van de top in tegels, voor de camera en de positie van labels en ringen. */
@@ -178,6 +184,8 @@ export const KIND_HEIGHT: Record<PrimitiveKind, number> = {
   result: 0.62,
   security: 0.72,
   approval: 1.3,
+  server: 0.8,
+  website: 0.95,
 };
 
 function body(kind: PrimitiveKind): string {
@@ -202,6 +210,10 @@ function body(kind: PrimitiveKind): string {
       return box(0.8, 0.8, 0.7, 0);
     case "security":
       return box(0.95, 0.95, 0.72, 0);
+    case "server":
+      return box(0.8, 0.8, 0.8, 0);
+    case "website":
+      return screen();
     default:
       return box(0.9, 0.9, 0.62, 0);
   }

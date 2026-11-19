@@ -22,6 +22,8 @@ export class Camera {
 
   readonly minW: number;
   readonly maxW: number;
+  /** Bovengrens uit de leesbaarheid: breder dan dit worden labels te klein. */
+  private legibleMaxW = Infinity;
 
   constructor(initial: CameraState, private aspect: number, opts: { minW?: number; maxW?: number } = {}) {
     this.from = { ...initial };
@@ -33,6 +35,15 @@ export class Camera {
 
   setAspect(aspect: number) {
     this.aspect = aspect;
+  }
+
+  /**
+   * Houd tekst leesbaar: bij `widthPx` beeldpixels mag de viewBox hooguit
+   * `widthPx / minScale` eenheden breed zijn. Op een telefoon kadert de
+   * camera dan strakker en kan de lezer slepen.
+   */
+  setLegibility(widthPx: number, minScale = 0.85) {
+    this.legibleMaxW = widthPx > 0 ? widthPx / minScale : Infinity;
   }
 
   /** Vraag een nieuw kader. Verwaarloosbare verschillen worden genegeerd. */
@@ -77,7 +88,7 @@ export class Camera {
   update(now: number): string {
     const p = this.duration <= 0 ? 1 : easings.easeInOutCubic(clamp01((now - this.t0) / this.duration));
     this.current = { cx: lerp(this.from.cx, this.to.cx, p), cy: lerp(this.from.cy, this.to.cy, p), w: lerp(this.from.w, this.to.w, p) };
-    const w = Math.min(Math.max(this.current.w / this.userOffset.zoom, this.minW), this.maxW);
+    const w = Math.min(Math.max(this.current.w / this.userOffset.zoom, this.minW), this.maxW, this.legibleMaxW / this.userOffset.zoom);
     const h = w / this.aspect;
     const cx = this.current.cx + this.userOffset.dx;
     const cy = this.current.cy + this.userOffset.dy;

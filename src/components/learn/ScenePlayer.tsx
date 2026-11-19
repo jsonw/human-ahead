@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Info, Plus } from "lucide-react";
+import { Check, Info, Plus, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Compass, SCENE_BADGES, StepRail } from "@/components/learn/LessonChrome";
 import { SceneView } from "@/engine/SceneView";
 import type { SceneDef } from "@/engine/types";
@@ -38,6 +39,7 @@ export function ScenePlayer({
   finale: ReactNode;
 }) {
   const [active, setActive] = useState(0);
+  const [picked, setPicked] = useState<string | null>(null);
   const finaleRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const previous = useRef<number | null>(null);
@@ -70,7 +72,14 @@ export function ScenePlayer({
     previous.current = active;
   }, [active]);
 
-  const go = useCallback((index: number) => setActive(Math.min(Math.max(index, 0), last)), [last]);
+  const go = useCallback(
+    (index: number) => {
+      setPicked(null);
+      setActive(Math.min(Math.max(index, 0), last));
+    },
+    [last],
+  );
+  const option = step.choice?.options.find((o) => o.id === picked) ?? null;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -93,8 +102,9 @@ export function ScenePlayer({
     scene.steps.slice(0, active + 1).forEach((s, i) => {
       for (const m of s.metrics) map.set(m.id, { label: m.label, value: m.value, fresh: i === active });
     });
+    for (const m of option?.metrics ?? []) map.set(m.id, { label: m.label, value: m.value, fresh: true });
     return Array.from(map.values());
-  }, [scene, active]);
+  }, [scene, active, option]);
 
   const summaryIndex = Math.max(
     scene.steps.findIndex((s) => s.badge === "samenvatting"),
@@ -123,7 +133,7 @@ export function ScenePlayer({
             </ul>
           )}
 
-          <SceneView scene={scene} step={active} onStepChange={go} />
+          <SceneView scene={scene} step={active} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} />
 
           {step.changes.length > 0 && (
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-copy text-fg-muted">
@@ -164,6 +174,39 @@ export function ScenePlayer({
             <p key={p}>{p}</p>
           ))}
         </div>
+        {step.choice && (
+          <div className="mt-4" data-choice>
+            <p className="text-copy font-medium">{step.choice.prompt}</p>
+            <div className="mt-2 grid gap-1.5" role="group" aria-label={step.choice.prompt}>
+              {step.choice.options.map((o) => {
+                const on = o.id === picked;
+                const isCheck = step.choice!.options.some((x) => x.correct !== undefined);
+                const tone = on && isCheck ? (o.correct ? "border-[var(--line-mint)] bg-tint-mint" : "border-[var(--line-rose)] bg-tint-rose") : on ? "border-edge bg-bg-elevated shadow-pop" : "border-line bg-bg-elevated hover:border-line-strong";
+                return (
+                  <button
+                    key={o.id}
+                    type="button"
+                    onClick={() => setPicked(o.id)}
+                    aria-pressed={on}
+                    className={cn("flex items-start gap-2.5 rounded-md border px-3 py-2 text-left text-copy transition-colors", tone)}
+                  >
+                    <span className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-line-strong text-micro" aria-hidden>
+                      {on && isCheck ? o.correct ? <Check className="size-3" strokeWidth={3} /> : <X className="size-3" strokeWidth={3} /> : on ? <Check className="size-3" strokeWidth={3} /> : null}
+                    </span>
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+            {option && (
+              <p className="mt-2.5 text-copy leading-relaxed text-fg-muted" role="status">
+                {option.correct === true && <span className="font-medium text-[var(--ink-mint)]">Klopt. </span>}
+                {option.correct === false && <span className="font-medium text-[var(--ink-rose)]">Niet helemaal. </span>}
+                {option.note}
+              </p>
+            )}
+          </div>
+        )}
         {step.callout && (
           <div className="mt-4 rounded-md border border-info/40 bg-info-soft p-4">
             <p className="flex items-center gap-2 text-sm font-semibold text-info-text">

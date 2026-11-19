@@ -21,9 +21,9 @@ export const aiAssistentScene = defineScene({
     { id: "jij", kind: "human", label: "Jij", sub: "ondernemer", at: { x: -2.4, y: 1.6, z: 0 }, visible: true },
     { id: "chat", kind: "chat", label: "Assistent", sub: "chatvenster", at: { x: -0.6, y: 0.6, z: 0 }, visible: true },
     { id: "model", kind: "ai-model", label: "Taalmodel", sub: "voorspelt tekst", at: { x: 1.8, y: -0.6, z: 0 } },
-    { id: "venster", kind: "memory", label: "Contextvenster", sub: "alles wat het model ziet", at: { x: 1.8, y: 1.6, z: 0 } },
+    { id: "venster", kind: "memory", label: "Contextvenster", sub: "wat het model ziet", at: { x: 1.8, y: 1.6, z: 0 } },
     { id: "briefing", kind: "document", label: "Briefing", sub: "doel, toon, grenzen", at: { x: 0.2, y: 3.2, z: 0 } },
-    { id: "kennis", kind: "knowledge-base", label: "Bedrijfscontext", sub: "3 documenten", at: { x: 2.2, y: 3.6, z: 0 } },
+    { id: "kennis", kind: "knowledge-base", label: "Bedrijfscontext", sub: "3 documenten", at: { x: 4.0, y: 2.0, z: 0 } },
     { id: "antwoord", kind: "result", label: "Antwoord", at: { x: -3.6, y: -1.6, z: 0 } },
   ],
   connections: [
