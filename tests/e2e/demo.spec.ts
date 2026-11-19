@@ -19,6 +19,38 @@ test.describe("demo member experience", () => {
     await expect(page.getByText(/Studio Noord/).first()).toBeVisible();
   });
 
+  test("lesson: the step rail maps the sections and jumps to one", async ({ page }) => {
+    await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
+    const rail = page.getByRole("tablist", { name: "Secties in deze les" });
+    await expect(rail).toBeVisible();
+
+    // De stappen komen uit de koppen van de les zelf.
+    const headings = await page.locator("#lesbody h2").allTextContents();
+    const tabs = rail.getByRole("tab");
+    await expect(tabs).toHaveCount(headings.length);
+    await expect(tabs.first()).toHaveText(new RegExp(headings[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+
+    // De eerste stap is actief tot je ergens heen springt.
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+
+    const target = tabs.nth(headings.length - 1);
+    const label = (await target.textContent())!.trim();
+    await target.click();
+    await expect(target).toHaveAttribute("aria-selected", "true");
+    // De sectie is deelbaar: de URL wijst er nu naar.
+    expect(page.url()).toContain("#");
+    expect(label.length).toBeGreaterThan(0);
+  });
+
+  test("lesson: sidebar collapses modules and pins progress", async ({ page }) => {
+    await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
+    const nav = page.getByRole("navigation", { name: "Cursusnavigatie" });
+    // Alleen de module van deze les staat open; de rest is ingeklapt.
+    const open = nav.locator("details[open]");
+    await expect(open).toHaveCount(1);
+    await expect(nav.getByRole("progressbar")).toBeVisible();
+  });
+
   test("lesson: complete, bookmark and note", async ({ page }) => {
     await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
     await expect(page.locator("h1")).toContainText("AI zonder jargon");

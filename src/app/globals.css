@@ -80,6 +80,13 @@
   --color-ink-lavender: var(--ink-lavender);
   --color-ink-lemon: var(--ink-lemon);
   --color-ink-rose: var(--ink-rose);
+  --color-line-sky: var(--line-sky);
+  --color-line-peach: var(--line-peach);
+  --color-line-mint: var(--line-mint);
+  --color-line-lavender: var(--line-lavender);
+  --color-line-lemon: var(--line-lemon);
+  --color-line-rose: var(--line-rose);
+  --color-edge: var(--edge);
 
   /* Typografische schaal — semantisch, zodat pagina's geen willekeurige
      text-[1.0625rem] meer gebruiken. Tailwinds eigen sm/base/lg blijven staan. */
@@ -112,18 +119,24 @@
 
   /* Eén radiusfamilie: velden klein, kaarten middel, panelen groot. Knoppen
      en chips blijven pill-vormig; dat is het merkkenmerk. */
-  --radius-sm: 0.5rem;
+  /* Eén radius voor elk vlak. Een consistente hoek over de hele site doet
+     meer voor samenhang dan een familie van vier maten. Knoppen en chips
+     blijven pill-vormig; dat is het merkkenmerk. */
+  --radius-sm: 0.625rem;
   --radius-field: 0.75rem;
   --radius-md: 0.75rem;
-  --radius-card: 1rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
+  --radius-card: 0.75rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 
   /* Drie niveaus diepte. Rust: een kaart op het canvas heeft bijna geen
      schaduw nodig, alleen wat écht boven de pagina zweeft krijgt gewicht. */
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.03);
   --shadow-raised: 0 2px 4px rgba(16, 24, 40, 0.04), 0 10px 24px -10px rgba(16, 24, 40, 0.1);
   --shadow-float: 0 4px 8px rgba(16, 24, 40, 0.05), 0 24px 48px -16px rgba(16, 24, 40, 0.14);
+  /* Eén tactiel detail: een harde offset in inkt, alsof het element uit het
+     papier is geknipt. Alleen op de primaire knop en de actieve stap. */
+  --shadow-pop: 2px 2px 0 var(--edge);
 }
 
 /* Licht — standaard */
@@ -164,6 +177,15 @@
   --ink-lavender: #4a37bf;
   --ink-lemon: #81560a;
   --ink-rose: #a62b4e;
+  /* Elke wassing krijgt een eigen randlijn: dezelfde kleur, een slag dieper.
+     Een gekleurd vlak met een grijze rand valt uit elkaar. */
+  --line-sky: #a9c8ec;
+  --line-peach: #efc29c;
+  --line-mint: #a8d4bd;
+  --line-lavender: #bdb2ef;
+  --line-lemon: #ecd394;
+  --line-rose: #eeb3c0;
+  --edge: #3a3733;
 }
 
 /* Donker — bewust ontworpen, niet geïnverteerd */
@@ -201,6 +223,13 @@
   --ink-lavender: #b6abfb;
   --ink-lemon: #ecc46b;
   --ink-rose: #f4a0b6;
+  --line-sky: #1e4a70;
+  --line-peach: #6a3f26;
+  --line-mint: #22523f;
+  --line-lavender: #3b3479;
+  --line-lemon: #5b4820;
+  --line-rose: #68303f;
+  --edge: #000000;
 }
 
 html {
@@ -301,6 +330,14 @@ p {
   background-image:
     radial-gradient(64% 70% at 6% 10%, color-mix(in oklab, var(--wash, var(--tint-sky)) 95%, transparent), transparent 70%),
     radial-gradient(50% 58% at 94% 28%, color-mix(in oklab, var(--wash, var(--tint-sky)) 55%, transparent), transparent 68%);
+}
+
+/* Gekleurde tegel: wassing plus de bijbehorende randlijn. Eén klasse, zodat
+   een gekleurd vlak nooit een losse grijze rand krijgt. */
+@utility tile {
+  background-color: var(--hue-tint, var(--bg-muted));
+  border: 1px solid var(--hue-line, var(--line));
+  border-radius: var(--radius-card);
 }
 
 /* Bauhaus-regel: een gekleurde balk die een kop aan het raster verankert. */

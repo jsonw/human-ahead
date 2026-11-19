@@ -6,9 +6,9 @@ import { CorrectionNote } from "@/components/content/CorrectionNote";
 import { BookmarkButton } from "@/components/learn/BookmarkButton";
 import { LessonCompleteButton } from "@/components/learn/LessonCompleteButton";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
+import { LessonSteps } from "@/components/learn/LessonSteps";
 import { NotesPanel } from "@/components/learn/NotesPanel";
 import { VideoPlayer } from "@/components/learn/VideoPlayer";
-import { Badge, MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Breadcrumbs } from "@/components/ui/Nav";
@@ -99,17 +99,23 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
 
         <header className="mt-6">
           <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{lesson.title}</h1>
-          <MetaRow className="mt-4">
-            <MetaItem>
-              <Badge tone="neutral">{LESSON_KIND_LABEL[lesson.kind]}</Badge>
-            </MetaItem>
-            <MetaItem>
-              Les {flat.index + 1} van {all.length}
-            </MetaItem>
-            <MetaItem icon={Clock}>{lesson.minutes} min</MetaItem>
-            <MetaItem icon={Sparkles}>{lessonXp(lesson)} XP</MetaItem>
-            <MetaItem>Gecontroleerd {formatDate(lesson.reviewedAt ?? course.reviewedAt)}</MetaItem>
-          </MetaRow>
+          <ul className="mt-4 flex flex-wrap items-center gap-2">
+            {[
+              { label: LESSON_KIND_LABEL[lesson.kind] },
+              { label: `Les ${flat.index + 1} van ${all.length}` },
+              { icon: Clock, label: `${lesson.minutes} min` },
+              { icon: Sparkles, label: `${lessonXp(lesson)} XP` },
+              { label: `Gecontroleerd ${formatDate(lesson.reviewedAt ?? course.reviewedAt)}` },
+            ].map((chip) => (
+              <li
+                key={chip.label}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-micro uppercase tracking-[0.1em] text-fg-muted"
+              >
+                {chip.icon && <chip.icon className="size-3 text-fg-subtle" aria-hidden />}
+                {chip.label}
+              </li>
+            ))}
+          </ul>
           <p className="measure mt-5 text-lead leading-relaxed text-fg-muted">{lesson.summary}</p>
         </header>
 
@@ -119,10 +125,12 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
           </div>
         )}
 
-        <div className="measure mt-10">
+        <div id="lesbody" className="measure mt-10">
           {Body ? <Body /> : notFound()}
           <CorrectionNote path={`/app/courses/${course.slug}/${lesson.slug}`} />
         </div>
+
+        <LessonSteps containerId="lesbody" />
 
         {/* Eén primaire actie: de les afronden. De rest is secundair. */}
         <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-line pt-8">

@@ -38,6 +38,7 @@ export function hueStyle(hue: Hue): CSSProperties {
     "--rule": `var(--ink-${hue})`,
     "--hue-tint": `var(--tint-${hue})`,
     "--hue-ink": `var(--ink-${hue})`,
+    "--hue-line": `var(--line-${hue})`,
   } as CSSProperties;
 }
 

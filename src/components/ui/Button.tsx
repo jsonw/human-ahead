@@ -11,7 +11,7 @@ type Variant = "primary" | "secondary" | "ghost" | "inverse" | "coral";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-bg-inverse text-fg-inverse hover:opacity-85 active:opacity-75",
+  primary: "bg-bg-inverse text-fg-inverse shadow-pop hover:opacity-85 active:translate-x-px active:translate-y-px active:shadow-none",
   secondary: "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted active:bg-bg-muted",
   ghost: "text-fg-muted hover:bg-bg-muted hover:text-fg active:bg-bg-muted",
   // Voor gebruik óp een donker vlak: licht vlak, donkere tekst.
