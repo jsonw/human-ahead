@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/marketing/CtaBand";
 import { JourneyPath } from "@/components/marketing/JourneyPath";
 import { PhotoSplit, photos } from "@/components/marketing/PhotoBlock";
 import { PricingSection } from "@/components/marketing/PricingSection";
-import { ProductShowcase } from "@/components/marketing/ProductShowcase";
+import { HeroScene } from "@/components/marketing/HeroScene";
 import { VisibilityPreview } from "@/components/marketing/VisibilityPreview";
 import { Eyebrow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -67,15 +67,15 @@ export default function HomePage() {
 
           <div className="mt-12 grid items-end gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
             <Reveal delay={200}>
-              <p className="max-w-lg text-lead text-fg-muted">Je leert het. Je bouwt het voor je eigen bedrijf. Je ziet wat het oplevert.</p>
+              <p className="max-w-lg text-lead text-fg-muted">Leer AI door te zien hoe het werkt. Stap voor stap, in beeld, en daarna voor je eigen bedrijf.</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Button href="/register" size="lg">
-                  Start gratis
-                  <ArrowRight className="size-4" aria-hidden />
-                </Button>
-                <Button href={demoEnabled ? "/demo" : "/membership"} variant="secondary" size="lg">
-                  {demoEnabled ? "Bekijk de demo" : "Bekijk membership"}
-                </Button>
+                <Button href="/courses/ai-assistenten/preview/hoe-werkt-een-ai-assistent" size="lg">
+                    Probeer een interactieve les
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Button>
+                <Button href={demoEnabled ? "/demo" : "/courses"} variant="secondary" size="lg">
+                    {demoEnabled ? "Bekijk de demo" : "Bekijk de Academy"}
+                  </Button>
               </div>
               {/* Alleen natrekbare feiten; geen verzonnen gebruikersaantallen. */}
               <dl className="mt-9 grid grid-cols-3 gap-x-5 border-t border-line pt-6 text-copy">
@@ -92,7 +92,7 @@ export default function HomePage() {
               </dl>
             </Reveal>
             <Reveal delay={300} distance={32}>
-              <ProductShowcase />
+              <HeroScene />
             </Reveal>
           </div>
         </div>

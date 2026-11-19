@@ -64,6 +64,18 @@ test.describe("public site", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
+  test("interactive lesson is playable without an account and leads to registration", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: /Probeer een interactieve les/ }).first().click();
+    await expect(page).toHaveURL(/\/courses\/ai-assistenten\/preview\/hoe-werkt-een-ai-assistent/);
+    const stage = page.locator("[data-scene]");
+    await expect(stage).toBeVisible();
+    await page.getByRole("tab", { name: /Samengevat/ }).click();
+    const cta = page.getByRole("link", { name: /Maak een gratis account/ });
+    await expect(cta).toBeVisible();
+    expect(await cta.getAttribute("href")).toContain(encodeURIComponent("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent"));
+  });
+
   test("legal pages exist", async ({ page }) => {
     for (const path of ["/privacy", "/cookies", "/terms", "/abonnementsvoorwaarden", "/disclaimer"]) {
       const res = await page.goto(path);

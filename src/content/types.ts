@@ -50,6 +50,8 @@ export type Lesson = {
   /** Free lessons are readable by Explore members and visitors (preview). */
   free?: boolean;
   video?: VideoRef;
+  /** Geanimeerde scène (src/content/scenes) die de les stap voor stap vertelt. */
+  scene?: string;
   xp?: number;
   reviewedAt?: string;
 };

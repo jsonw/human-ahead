@@ -1,0 +1,314 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
+import { Camera } from "./camera";
+import { SceneRenderer } from "./renderer";
+import { Clock, endState, evaluate, initialState, stepDuration } from "./timeline";
+import type { SceneDef, SceneState } from "./types";
+import { cn } from "@/lib/utils";
+
+/**
+ * Het podium.
+ *
+ * Speelt één stap van een scène af en laat zich van buiten besturen: de
+ * les bepaalt welke stap, het podium bepaalt hoe die eruitziet. Per frame
+ * wordt de toestand opnieuw uit de data berekend; de renderer werkt alleen
+ * attributen bij. React komt in de frame-lus niet voor.
+ *
+ * Spelregels:
+ *  - Een nieuwe stap annuleert alles van de vorige. Omdat de toestand een
+ *    functie van (stap, tijd) is, bestaan er geen halfafgemaakte deeltjes.
+ *  - prefers-reduced-motion: de eindtoestand staat er meteen; de camera
+ *    springt in plaats van te glijden.
+ *  - Tab op de achtergrond: de klok pauzeert en loopt door waar hij was.
+ */
+export function SceneView({
+  scene,
+  step,
+  onStepChange,
+  autoplay = false,
+  loop = false,
+  controls = true,
+  compact = false,
+  className,
+}: {
+  scene: SceneDef;
+  step: number;
+  onStepChange?: (next: number) => void;
+  /** Speelt na afloop van een stap automatisch de volgende; met `loop` opnieuw vanaf het begin. */
+  autoplay?: boolean;
+  loop?: boolean;
+  controls?: boolean;
+  compact?: boolean;
+  className?: string;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const renderer = useRef<SceneRenderer | null>(null);
+  const camera = useRef<Camera | null>(null);
+  const clock = useRef(new Clock());
+  const base = useRef<SceneState>(initialState(scene));
+  const reduced = useRef(false);
+  const stepRef = useRef(step);
+  const holdUntil = useRef<number | null>(null);
+  const autoplayRef = useRef(autoplay);
+  const loopRef = useRef(loop);
+  const onStepRef = useRef(onStepChange);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+
+  const [playing, setPlaying] = useState(true);
+  const [rate, setRate] = useState(1);
+  const [fullscreen, setFullscreen] = useState(false);
+
+  const playingRef = useRef(true);
+
+  // Props en state die de frame-lus nodig heeft, zonder de lus te herstarten.
+  useEffect(() => {
+    autoplayRef.current = autoplay;
+    loopRef.current = loop;
+    onStepRef.current = onStepChange;
+    stepRef.current = step;
+    playingRef.current = playing;
+  });
+
+  const duration = useMemo(() => stepDuration(scene.steps[step] ?? scene.steps[0]), [scene, step]);
+  const current = scene.steps[Math.min(step, scene.steps.length - 1)];
+
+  // Opbouwen en afbreken.
+  useEffect(() => {
+    const svg = svgRef.current;
+    const wrap = wrapRef.current;
+    if (!svg || !wrap) return;
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    renderer.current = new SceneRenderer(svg, scene);
+    const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
+    const first = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY).camera ?? { cx: 0, cy: 0, w: 640 };
+    camera.current = new Camera(first, aspect);
+
+    const ro = new ResizeObserver(() => {
+      camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
+    });
+    ro.observe(wrap);
+
+    const onVis = () => {
+      if (document.hidden) clock.current.pause();
+      else if (playingRef.current) clock.current.resume();
+    };
+    document.addEventListener("visibilitychange", onVis);
+
+    let raf = 0;
+    const frame = () => {
+      const now = performance.now();
+      const r = renderer.current;
+      const cam = camera.current;
+      if (r && cam) {
+        const t = clock.current.elapsed();
+        const idx = stepRef.current;
+        const state = evaluate(scene, idx, base.current, t);
+        r.render(state);
+        svg.setAttribute("viewBox", cam.update(now));
+
+        const dur = stepDuration(scene.steps[idx] ?? scene.steps[0]);
+        if (clock.current.isRunning && t >= dur) {
+          clock.current.pause();
+          if (autoplayRef.current) holdUntil.current = now + 1100;
+          else setPlaying(false);
+        }
+        if (holdUntil.current !== null && now >= holdUntil.current) {
+          holdUntil.current = null;
+          const last = scene.steps.length - 1;
+          if (idx < last) onStepRef.current?.(idx + 1);
+          else if (loopRef.current) onStepRef.current?.(0);
+          else setPlaying(false);
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      renderer.current?.destroy();
+      renderer.current = null;
+    };
+  }, [scene]);
+
+  // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
+  useEffect(() => {
+    const cam = camera.current;
+    if (!cam) return;
+    base.current = step === 0 ? initialState(scene) : endState(scene, step - 1);
+    const final = evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
+    const focus = scene.steps[step]?.timeline.find((e) => e.action === "focus");
+    const now = performance.now();
+    holdUntil.current = null;
+
+    if (reduced.current) {
+      clock.current.start(Number.MAX_SAFE_INTEGER);
+      clock.current.pause();
+      if (final.camera) cam.jump(final.camera);
+      setPlaying(false);
+      return;
+    }
+    if (final.camera) cam.request(final.camera, now + (focus?.start ?? 0), focus?.duration ?? 650);
+    clock.current.rate = rate;
+    clock.current.start(0);
+    setPlaying(true);
+    // `rate` hoort bij de klok, niet bij de stapwissel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene, step]);
+
+  useEffect(() => {
+    clock.current.rate = rate;
+  }, [rate]);
+
+  const replay = useCallback(() => {
+    const cam = camera.current;
+    if (!cam) return;
+    const final = evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
+    const focus = scene.steps[step]?.timeline.find((e) => e.action === "focus");
+    const start = endState(scene, step - 1).camera ?? final.camera;
+    if (start) cam.jump(start);
+    if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
+    holdUntil.current = null;
+    clock.current.start(0);
+    setPlaying(true);
+  }, [scene, step]);
+
+  const togglePlay = useCallback(() => {
+    const c = clock.current;
+    if (c.isRunning) {
+      c.pause();
+      setPlaying(false);
+    } else {
+      if (c.elapsed() >= duration) c.start(0);
+      c.resume();
+      setPlaying(true);
+    }
+  }, [duration]);
+
+  const toggleFullscreen = useCallback(async () => {
+    const el = wrapRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await el.requestFullscreen?.();
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => setFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "r") {
+      e.preventDefault();
+      replay();
+    } else if (k === " ") {
+      e.preventDefault();
+      togglePlay();
+    } else if (k === "f") {
+      e.preventDefault();
+      void toggleFullscreen();
+    } else if (k === "+" || k === "=") {
+      camera.current?.zoomBy(1.2);
+    } else if (k === "-") {
+      camera.current?.zoomBy(1 / 1.2);
+    } else if (k === "0") {
+      camera.current?.resetUser();
+    }
+  }
+
+  function onPointerDown(e: React.PointerEvent) {
+    drag.current = { x: e.clientX, y: e.clientY };
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  }
+  function onPointerMove(e: React.PointerEvent) {
+    if (!drag.current || !camera.current || !wrapRef.current) return;
+    camera.current.pan(e.clientX - drag.current.x, e.clientY - drag.current.y, wrapRef.current.clientWidth);
+    drag.current = { x: e.clientX, y: e.clientY };
+  }
+  function onPointerUp() {
+    drag.current = null;
+  }
+  function onWheel(e: React.WheelEvent) {
+    // Alleen met ctrl/cmd (of pinch): een gewone scroll hoort de pagina te scrollen.
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    camera.current?.zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1);
+  }
+
+  const btn = "grid size-8 place-items-center rounded-full border border-line bg-bg-elevated/90 text-fg-muted transition-colors hover:border-line-strong hover:text-fg";
+
+  return (
+    <div
+      ref={wrapRef}
+      data-scene={scene.id}
+      data-step={step}
+      data-playing={playing ? "true" : "false"}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      className={cn(
+        "scene relative isolate select-none overflow-hidden rounded-card border border-line bg-bg-elevated outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        compact ? "aspect-[16/10]" : "aspect-[16/10] lg:aspect-[3/2]",
+        fullscreen && "aspect-auto h-full w-full",
+        className,
+      )}
+    >
+      <svg
+        ref={svgRef}
+        role="img"
+        aria-label={current?.alt ?? scene.title}
+        className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onWheel={onWheel}
+      />
+      <p className="sr-only" aria-live="polite">
+        {current?.title}. {current?.alt}
+      </p>
+
+      {controls && (
+        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <button type="button" onClick={replay} className={btn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
+              <RotateCcw className="size-3.5" aria-hidden />
+            </button>
+            <button type="button" onClick={togglePlay} className={btn} aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"} title={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}>
+              {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setRate((r) => (r === 1 ? 2 : r === 2 ? 0.5 : 1))}
+              className="h-8 rounded-full border border-line bg-bg-elevated/90 px-2.5 font-mono text-micro text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
+              aria-label={`Afspeelsnelheid ${rate}×`}
+            >
+              {rate}×
+            </button>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button type="button" onClick={() => camera.current?.zoomBy(1.2)} className={btn} aria-label="Inzoomen (+)">
+              <ZoomIn className="size-3.5" aria-hidden />
+            </button>
+            <button type="button" onClick={() => camera.current?.zoomBy(1 / 1.2)} className={btn} aria-label="Uitzoomen (−)">
+              <ZoomOut className="size-3.5" aria-hidden />
+            </button>
+            <button type="button" onClick={() => camera.current?.resetUser()} className={btn} aria-label="Passend maken (0)">
+              <Scan className="size-3.5" aria-hidden />
+            </button>
+            <button type="button" onClick={() => void toggleFullscreen()} className={btn} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
+              {fullscreen ? <Minimize2 className="size-3.5" aria-hidden /> : <Maximize2 className="size-3.5" aria-hidden />}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

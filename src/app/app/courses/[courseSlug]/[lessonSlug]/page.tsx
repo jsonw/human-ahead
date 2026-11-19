@@ -6,6 +6,7 @@ import { CorrectionNote } from "@/components/content/CorrectionNote";
 import { BookmarkButton } from "@/components/learn/BookmarkButton";
 import { LessonCompleteButton } from "@/components/learn/LessonCompleteButton";
 import { LessonPlayer } from "@/components/learn/LessonPlayer";
+import { ScenePlayer } from "@/components/learn/ScenePlayer";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { NotesPanel } from "@/components/learn/NotesPanel";
 import { VideoPlayer } from "@/components/learn/VideoPlayer";
@@ -14,6 +15,7 @@ import { Card } from "@/components/ui/Card";
 import { Breadcrumbs } from "@/components/ui/Nav";
 import { LESSON_KIND_LABEL, findLesson, flatLessons, getCourse, lessonXp } from "@/content/courses";
 import { courseStyle } from "@/content/hues";
+import { getScene } from "@/content/scenes";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
@@ -84,6 +86,8 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
   const quizHref = courseModule.quiz && courseModule.quiz.length > 0 ? `/app/courses/${course.slug}/quiz/${courseModule.slug}` : null;
   const isLastInModule = courseModule.lessons[courseModule.lessons.length - 1].slug === lesson.slug;
 
+  const scene = getScene(lesson.scene);
+
   const chips: Array<{ icon?: typeof Clock; label: string }> = [
     { label: LESSON_KIND_LABEL[lesson.kind] },
     { label: `Les ${flat.index + 1} van ${all.length}` },
@@ -92,14 +96,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
     { label: `Gecontroleerd ${formatDate(lesson.reviewedAt ?? course.reviewedAt)}` },
   ];
 
-  return (
-    <div data-wide style={courseStyle(course.slug)} className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
-      <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
-
-      <article className="min-w-0">
-        <LessonPlayer
-          bodyId="lesbody"
-          header={
+  const header = (
             <>
               <Breadcrumbs
                 items={[
@@ -129,13 +126,9 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
                 </div>
               )}
             </>
-          }
-          body={
-            <div id="lesbody" className="measure">
-              {Body ? <Body /> : notFound()}
-            </div>
-          }
-          finale={
+  );
+
+  const finale = (
             <>
               <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-8">
                 <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done.has(lesson.slug)} />
@@ -198,8 +191,42 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
                 )}
               </nav>
             </>
-          }
-        />
+  );
+
+  return (
+    <div data-wide style={courseStyle(course.slug)} className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
+      <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
+
+      <article className="min-w-0">
+        {scene ? (
+          <ScenePlayer
+            scene={scene}
+            header={header}
+            extra={
+              <details className="surface-outline group p-5">
+                <summary className="cursor-pointer list-none font-display text-copy font-semibold [&::-webkit-details-marker]:hidden">
+                  Verdieping: de uitleg als tekst
+                  <span className="ml-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle group-open:hidden">openen</span>
+                </summary>
+                <div id="lesbody" className="measure mt-4">
+                  {Body ? <Body /> : null}
+                </div>
+              </details>
+            }
+            finale={finale}
+          />
+        ) : (
+          <LessonPlayer
+            bodyId="lesbody"
+            header={header}
+            body={
+              <div id="lesbody" className="measure">
+                {Body ? <Body /> : notFound()}
+              </div>
+            }
+            finale={finale}
+          />
+        )}
       </article>
     </div>
   );

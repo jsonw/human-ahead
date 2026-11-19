@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, CornerRightDown } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Compass, StepRail, type StepBadge } from "@/components/learn/LessonChrome";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,10 +25,9 @@ import { cn } from "@/lib/utils";
  * alleen de actieve groep te tonen.
  */
 
-type Step = { id: string; title: string; badge: Badge; nodes: HTMLElement[]; callout: string | null };
-type Badge = { label: string; hue: string };
+type Step = { id: string; title: string; badge: StepBadge; nodes: HTMLElement[]; callout: string | null };
 
-const badges: Array<[RegExp, Badge]> = [
+const badges: Array<[RegExp, StepBadge]> = [
   [/^wat je leert/i, { label: "Doel", hue: "sky" }],
   [/^waarom/i, { label: "Waarom", hue: "lemon" }],
   [/^de kern/i, { label: "Kern", hue: "lavender" }],
@@ -46,7 +44,7 @@ const badges: Array<[RegExp, Badge]> = [
   [/^volgende les/i, { label: "Volgende", hue: "lemon" }],
 ];
 
-function badgeFor(title: string): Badge {
+function badgeFor(title: string): StepBadge {
   return badges.find(([re]) => re.test(title))?.[1] ?? { label: "Stap", hue: "sky" };
 }
 
@@ -90,7 +88,6 @@ export function LessonPlayer({
   const [active, setActive] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const finaleRef = useRef<HTMLDivElement>(null);
-  const tabsRef = useRef<Array<HTMLButtonElement | null>>([]);
   const mounted = useRef(false);
 
   // 1. Indelen. Na de eerste schildering, zodat de server-HTML er staat.
@@ -166,7 +163,6 @@ export function LessonPlayer({
       });
     });
     history.replaceState(null, "", `#stap-${active + 1}`);
-    tabsRef.current[active]?.scrollIntoView({ block: "nearest", inline: "nearest" });
 
     if (mounted.current) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -175,14 +171,7 @@ export function LessonPlayer({
     mounted.current = true;
   }, [steps, active]);
 
-  const go = useCallback(
-    (index: number, focusTab = false) => {
-      const next = Math.min(Math.max(index, 0), steps.length - 1);
-      setActive(next);
-      if (focusTab) window.setTimeout(() => tabsRef.current[next]?.focus(), 0);
-    },
-    [steps.length],
-  );
+  const go = useCallback((index: number) => setActive(Math.min(Math.max(index, 0), steps.length - 1)), [steps.length]);
 
   // Terug/vooruit in de browser en links naar #stap-n volgen de hash.
   useEffect(() => {
@@ -208,15 +197,6 @@ export function LessonPlayer({
     return () => window.removeEventListener("keydown", onKey);
   }, [active, go]);
 
-  function onTabKey(event: React.KeyboardEvent<HTMLDivElement>) {
-    const map: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: steps.length - 1 };
-    const next = map[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    event.stopPropagation();
-    go(next, true);
-  }
-
   const last = steps.length - 1;
   const step = steps[active];
   const summaryIndex = Math.max(
@@ -228,164 +208,32 @@ export function LessonPlayer({
 
   return (
     <div data-wide className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-10">
-      {/* ------------------------------------------------------------ podium */}
       <div className="min-w-0">
         {header}
-
         <div ref={stageRef} className={cn("step-stage scroll-mt-20", ready ? "mt-8" : "mt-10")}>
           {body}
         </div>
-
-        {ready && (
-          <div className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-line bg-bg/90 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6">
-            <div className="flex items-center justify-between gap-4">
-              <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">In deze les</p>
-              <p className="font-mono text-micro tabular-nums text-fg-subtle">
-                Stap {active + 1} van {steps.length}
-              </p>
-            </div>
-            <div className="mt-2 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => go(active - 1)}
-                disabled={active === 0}
-                aria-label="Vorige stap"
-                className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-fg-muted transition-colors hover:border-line-strong hover:text-fg disabled:opacity-35"
-              >
-                <ChevronLeft className="size-4" aria-hidden />
-              </button>
-              <div role="tablist" aria-label="Stappen in deze les" onKeyDown={onTabKey} className="scroll-thin flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1">
-                {steps.map((s, i) => {
-                  const on = i === active;
-                  const done = i < active;
-                  return (
-                    <button
-                      key={s.id}
-                      ref={(el) => {
-                        tabsRef.current[i] = el;
-                      }}
-                      type="button"
-                      role="tab"
-                      aria-selected={on}
-                      aria-controls={s.id}
-                      tabIndex={on ? 0 : -1}
-                      onClick={() => go(i)}
-                      title={s.title}
-                      className={cn(
-                        "flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-copy transition-colors",
-                        on ? "border-edge bg-bg-elevated font-medium text-fg shadow-pop" : "border-line text-fg-muted hover:border-line-strong hover:text-fg",
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "grid size-5 shrink-0 place-items-center rounded-full font-mono text-micro tabular-nums",
-                          on ? "bg-accent text-white" : done ? "bg-accent-soft text-accent-text" : "bg-bg-muted text-fg-subtle",
-                        )}
-                        aria-hidden
-                      >
-                        {done ? <Check className="size-3" strokeWidth={3} /> : i + 1}
-                      </span>
-                      <span className="max-w-[11rem] truncate">{s.title}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <button
-                type="button"
-                onClick={() => go(active + 1)}
-                disabled={active === last}
-                aria-label="Volgende stap"
-                className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-fg-muted transition-colors hover:border-line-strong hover:text-fg disabled:opacity-35"
-              >
-                <ChevronRight className="size-4" aria-hidden />
-              </button>
-            </div>
-          </div>
-        )}
-
+        {ready && <StepRail steps={steps} active={active} onSelect={go} className="mt-10" />}
         <div ref={finaleRef} hidden={ready && active !== last} className="scroll-mt-20">
           {finale}
         </div>
       </div>
 
-      {/* ------------------------------------------------------------ kompas */}
       {ready && step && (
-        <aside aria-label="Stapinformatie" className="min-w-0 xl:sticky xl:top-20 xl:self-start">
-          <div className="surface-outline p-5">
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">
-                Stap {active + 1} / {steps.length}
-              </p>
-              <span
-                className="rounded-full border px-2 py-0.5 font-mono text-micro uppercase tracking-[0.12em]"
-                style={{
-                  backgroundColor: `var(--tint-${step.badge.hue})`,
-                  borderColor: `var(--line-${step.badge.hue})`,
-                  color: `var(--ink-${step.badge.hue})`,
-                }}
-              >
-                {step.badge.label}
-              </span>
-            </div>
-            <h2 className="mt-3 font-display text-h3 font-bold leading-snug">{step.title}</h2>
-
-            {step.callout && <div className="step-callout mt-4" dangerouslySetInnerHTML={{ __html: step.callout }} />}
-
-            {active < last ? (
-              <p className="mt-4 text-copy text-fg-muted">
-                <span className="text-fg-subtle">Hierna: </span>
-                {steps[active + 1].title}
-              </p>
-            ) : (
-              <p className="mt-4 text-copy text-fg-muted">
-                <span className="text-fg-subtle">Laatste stap. </span>
-                Rond de les hieronder af.
-              </p>
-            )}
-            <div className="mt-3 flex items-center gap-2">
-              <Button variant="secondary" size="sm" onClick={() => go(active - 1)} disabled={active === 0} className="shrink-0">
-                <ArrowLeft className="size-3.5" aria-hidden />
-                Terug
-              </Button>
-              {active < last ? (
-                <Button size="sm" onClick={() => go(active + 1)} className="flex-1 justify-center">
-                  Volgende stap
-                  <ArrowRight className="size-3.5 shrink-0" aria-hidden />
-                </Button>
-              ) : (
-                <Button size="sm" onClick={() => finaleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} className="flex-1 justify-center">
-                  Naar afronden
-                  <CornerRightDown className="size-3.5 shrink-0" aria-hidden />
-                </Button>
-              )}
-            </div>
-            <p className="mt-3 font-mono text-micro text-fg-subtle">
-              <kbd className="rounded border border-line px-1 py-0.5">←</kbd> <kbd className="rounded border border-line px-1 py-0.5">→</kbd> stap
-            </p>
-          </div>
-
-          {outcomes.length > 0 && (
-            <div className="mt-4 px-1">
-              <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">Wat je leert</p>
-              <ul className="mt-2.5 space-y-2">
-                {outcomes.map((o) => (
-                  <li key={o} className="flex items-start gap-2.5 text-copy leading-snug">
-                    <span
-                      className={cn(
-                        "mt-0.5 grid size-4 shrink-0 place-items-center rounded-[4px] border transition-colors duration-300",
-                        learned ? "border-accent bg-accent text-white" : "border-line-strong bg-bg-elevated",
-                      )}
-                      aria-hidden
-                    >
-                      {learned && <Check className="size-3" strokeWidth={3} />}
-                    </span>
-                    <span className={cn(learned ? "text-fg-muted" : "text-fg")}>{o}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </aside>
+        <Compass
+          index={active}
+          total={steps.length}
+          badge={step.badge}
+          title={step.title}
+          nextTitle={steps[active + 1]?.title}
+          onPrev={() => go(active - 1)}
+          onNext={() => go(active + 1)}
+          onFinish={() => finaleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          outcomes={outcomes}
+          learned={learned}
+        >
+          {step.callout && <div className="step-callout mt-4" dangerouslySetInnerHTML={{ __html: step.callout }} />}
+        </Compass>
       )}
     </div>
   );

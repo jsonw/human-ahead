@@ -1,0 +1,182 @@
+import { z } from "zod";
+
+/**
+ * Scène-schema van de animatie-engine.
+ *
+ * Een les-scène is data, geen code. Zeven lagen, bewust gescheiden zodat een
+ * nieuwe les geschreven kan worden zonder de engine aan te raken:
+ *
+ *   1. objecten      wat er op het podium staat (soort, plek, label)
+ *   2. verbindingen  welke objecten met elkaar praten
+ *   3. stappen       de uitleg per stap: titel, soort, tekst, notitie
+ *   4. choreografie  per stap een tijdlijn van gebeurtenissen in ms
+ *   5. camera        waar de camera per stap naar kijkt
+ *   6. meetwaarden   wat er per stap bijkomt op het dashboard
+ *   7. toegankelijk  een tekstuele samenvatting van wat er gebeurt
+ *
+ * Milliseconden zijn de eenheid van de configuratie, niet een belofte van
+ * frame-exacte weergave: de engine rekent op de klok van de browser.
+ */
+
+export const PRIMITIVE_KINDS = [
+  "human",
+  "ai-model",
+  "chat",
+  "document",
+  "knowledge-base",
+  "database",
+  "email",
+  "spreadsheet",
+  "api",
+  "app",
+  "workflow",
+  "trigger",
+  "decision",
+  "agent",
+  "memory",
+  "result",
+  "security",
+  "approval",
+] as const;
+export type PrimitiveKind = (typeof PRIMITIVE_KINDS)[number];
+
+export const EASINGS = ["linear", "easeOutCubic", "easeInOutCubic", "easeOutQuint", "easeInOutSine", "easeOutBack"] as const;
+export type EasingName = (typeof EASINGS)[number];
+
+const vec3 = z.object({ x: z.number(), y: z.number(), z: z.number().default(0) });
+
+export const objectDefSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(PRIMITIVE_KINDS),
+  label: z.string().optional(),
+  sub: z.string().optional(),
+  at: vec3,
+  size: z.number().positive().default(1),
+  /** Pigment uit het ontwerpsysteem; standaard de kleur van de soort. */
+  hue: z.enum(["sky", "peach", "mint", "lavender", "lemon", "rose", "ink"]).optional(),
+  /** Objecten die bij de start van de scène al zichtbaar zijn. */
+  visible: z.boolean().default(false),
+});
+export type ObjectDef = z.infer<typeof objectDefSchema>;
+
+export const connectionDefSchema = z.object({
+  id: z.string().min(1),
+  from: z.string().min(1),
+  to: z.string().min(1),
+  /** Rechte lijn of een zachte boog. */
+  shape: z.enum(["straight", "arc"]).default("straight"),
+  label: z.string().optional(),
+  visible: z.boolean().default(false),
+});
+export type ConnectionDef = z.infer<typeof connectionDefSchema>;
+
+/** Eén gebeurtenis op de tijdlijn. `start` en `duration` in ms vanaf het begin van de stap. */
+export const timelineEventSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("enter"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(480), easing: z.enum(EASINGS).default("easeOutCubic"), from: z.enum(["below", "above", "left", "right", "scale"]).default("below") }),
+  z.object({ action: z.literal("exit"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(360), easing: z.enum(EASINGS).default("easeInOutCubic") }),
+  z.object({ action: z.literal("move"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(600), easing: z.enum(EASINGS).default("easeInOutCubic"), to: vec3 }),
+  z.object({ action: z.literal("highlight"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(320), easing: z.enum(EASINGS).default("easeOutCubic"), on: z.boolean().default(true) }),
+  z.object({ action: z.literal("pulse"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(900), easing: z.enum(EASINGS).default("easeInOutSine") }),
+  z.object({ action: z.literal("state"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(0), easing: z.enum(EASINGS).default("linear"), state: z.enum(["idle", "busy", "ok", "warn", "error", "waiting"]) }),
+  z.object({ action: z.literal("draw"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(440), easing: z.enum(EASINGS).default("easeInOutCubic") }),
+  z.object({ action: z.literal("undraw"), target: z.string(), start: z.number().min(0), duration: z.number().min(0).default(300), easing: z.enum(EASINGS).default("easeInOutCubic") }),
+  z.object({
+    action: z.literal("travel"),
+    target: z.string(),
+    start: z.number().min(0),
+    duration: z.number().min(0).default(850),
+    easing: z.enum(EASINGS).default("easeInOutSine"),
+    /** Aantal pakketjes, en de tussenafstand in ms. */
+    count: z.number().int().min(1).max(12).default(1),
+    stagger: z.number().min(0).default(140),
+    direction: z.enum(["forward", "back"]).default("forward"),
+    tone: z.enum(["request", "response", "ok", "error"]).default("request"),
+  }),
+  z.object({ action: z.literal("focus"), target: z.literal("camera"), start: z.number().min(0), duration: z.number().min(0).default(650), easing: z.enum(EASINGS).default("easeInOutCubic"), on: z.array(z.string()).min(1), padding: z.number().min(0).default(1.25) }),
+]);
+export type TimelineEvent = z.infer<typeof timelineEventSchema>;
+
+export const metricSchema = z.object({ id: z.string(), label: z.string(), value: z.string() });
+
+export const stepDefSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  /** Soort stap, voor het kompas: Probleem, Techniek, Voorbeeld, Check, Samenvatting. */
+  badge: z.enum(["probleem", "idee", "techniek", "voorbeeld", "check", "samenvatting"]).default("idee"),
+  /** Alinea's uitleg. Kort: de scène vertelt het meeste. */
+  body: z.array(z.string()).min(1),
+  callout: z.object({ title: z.string(), body: z.string() }).optional(),
+  /** Wat er in deze stap bijkomt of verandert. */
+  changes: z.array(z.string()).default([]),
+  metrics: z.array(metricSchema).default([]),
+  timeline: z.array(timelineEventSchema).default([]),
+  /** Tekstalternatief voor wie de animatie niet ziet. */
+  alt: z.string().min(1),
+});
+export type StepDef = z.infer<typeof stepDefSchema>;
+
+export const sceneDefSchema = z
+  .object({
+    id: z.string().min(1),
+    title: z.string().min(1),
+    objects: z.array(objectDefSchema).min(1),
+    connections: z.array(connectionDefSchema).default([]),
+    steps: z.array(stepDefSchema).min(1),
+    /** Wat je na afloop kunt. Vinkt af bij de samenvattingsstap. */
+    outcomes: z.array(z.string()).default([]),
+  })
+  .superRefine((scene, ctx) => {
+    const ids = new Set(scene.objects.map((o) => o.id));
+    const conns = new Set(scene.connections.map((c) => c.id));
+    for (const c of scene.connections) {
+      if (!ids.has(c.from) || !ids.has(c.to)) ctx.addIssue({ code: "custom", message: `verbinding ${c.id} wijst naar een onbekend object` });
+    }
+    scene.steps.forEach((s, i) => {
+      for (const e of s.timeline) {
+        if (e.action === "focus") {
+          for (const id of e.on) if (!ids.has(id)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: camera focust op onbekend object ${id}` });
+        } else if (e.action === "draw" || e.action === "undraw" || e.action === "travel") {
+          if (!conns.has(e.target)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: ${e.action} op onbekende verbinding ${e.target}` });
+        } else if (!ids.has(e.target)) {
+          ctx.addIssue({ code: "custom", message: `stap ${i + 1}: ${e.action} op onbekend object ${e.target}` });
+        }
+      }
+    });
+  });
+export type SceneDef = z.infer<typeof sceneDefSchema>;
+export type SceneInput = z.input<typeof sceneDefSchema>;
+
+/** Valideert en vult standaardwaarden in. Gooit bij een fout, met de reden. */
+export function defineScene(input: SceneInput): SceneDef {
+  const result = sceneDefSchema.safeParse(input);
+  if (!result.success) {
+    throw new Error(`Scène "${input.id}" is ongeldig:\n${result.error.issues.map((i) => `  - ${i.path.join(".")}: ${i.message}`).join("\n")}`);
+  }
+  return result.data;
+}
+
+/** Toestand van één object op een moment in de tijd. */
+export type ObjectState = {
+  x: number;
+  y: number;
+  z: number;
+  opacity: number;
+  scale: number;
+  lift: number;
+  highlight: number;
+  pulse: number;
+  status: "idle" | "busy" | "ok" | "warn" | "error" | "waiting";
+};
+
+export type ConnectionState = { drawn: number; active: number };
+
+export type Particle = { id: string; connection: string; progress: number; tone: "request" | "response" | "ok" | "error"; direction: "forward" | "back" };
+
+export type CameraState = { cx: number; cy: number; w: number };
+
+export type SceneState = {
+  objects: Record<string, ObjectState>;
+  connections: Record<string, ConnectionState>;
+  particles: Particle[];
+  camera: CameraState | null;
+};

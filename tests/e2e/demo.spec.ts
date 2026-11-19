@@ -58,6 +58,70 @@ test.describe("demo member experience", () => {
     await expect(complete).toBeVisible();
   });
 
+  test("animated lesson: scene plays, steps sync text and camera, rapid input leaves nothing behind", async ({ page }) => {
+    await page.goto("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent");
+    const stage = page.locator("[data-scene]");
+    await expect(stage).toBeVisible();
+    const svg = stage.locator("> svg");
+    await expect(svg).toHaveAttribute("role", "img");
+
+    // Stap 1: twee objecten zichtbaar, de rest wacht.
+    const visibleObjects = async () => page.evaluate(() => [...document.querySelectorAll("[data-object]")].filter((g) => (g as HTMLElement).style.display !== "none").length);
+    await page.waitForTimeout(1900);
+    expect(await visibleObjects()).toBe(2);
+    const compass = page.getByRole("complementary", { name: "Stapinformatie" });
+    await expect(compass).toContainText("Stap 1 / 8");
+    await expect(compass).toContainText("Je typt een vraag");
+
+    // Stap 2: nieuw object, nieuwe tekst, camera bewoog.
+    const vb1 = await svg.getAttribute("viewBox");
+    await page.keyboard.press("ArrowRight");
+    await expect(compass).toContainText("Stap 2 / 8");
+    await expect(compass).toContainText("taalmodel");
+    await page.waitForTimeout(2500);
+    expect(await visibleObjects()).toBe(3);
+    expect(await svg.getAttribute("viewBox")).not.toBe(vb1);
+    await expect(page.getByLabel("Meetwaarden")).toContainText("vraag");
+
+    // Deeltjes reizen tijdens een stap en zijn daarna weg.
+    await page.getByRole("tab", { name: /Context erbij/ }).click();
+    await page.waitForTimeout(1500);
+    const particlesDuring = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
+    expect(particlesDuring).toBeGreaterThan(0);
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press(i % 2 ? "ArrowLeft" : "ArrowRight");
+      await page.waitForTimeout(40);
+    }
+    await page.waitForTimeout(4000);
+    const particlesAfter = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
+    expect(particlesAfter).toBe(0);
+
+    // Pauze, opnieuw, en de URL volgt de stap.
+    await stage.focus();
+    await page.keyboard.press(" ");
+    await expect(stage).toHaveAttribute("data-playing", "false");
+    await page.keyboard.press("r");
+    await expect(stage).toHaveAttribute("data-playing", "true");
+    expect(page.url()).toMatch(/#stap-\d+$/);
+
+    // Laatste stap: alles in beeld, leerdoelen afgevinkt, afronden beschikbaar.
+    await page.getByRole("tab", { name: /Samengevat/ }).click();
+    await page.waitForTimeout(3500);
+    expect(await visibleObjects()).toBe(7);
+    await expect(page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ })).toBeVisible();
+  });
+
+  test("animated lesson: reduced motion shows the end state at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent#stap-4");
+    const stage = page.locator("[data-scene]");
+    await expect(stage).toBeVisible();
+    await page.waitForTimeout(400);
+    const visible = await page.evaluate(() => [...document.querySelectorAll("[data-object]")].filter((g) => (g as HTMLElement).style.display !== "none").length);
+    expect(visible).toBe(6);
+    await expect(stage).toHaveAttribute("data-playing", "false");
+  });
+
   test("lesson: sidebar collapses modules and pins progress", async ({ page }, testInfo) => {
     // Op mobiel is de cursusboom ingeklapt; de stappenbalk en het kruimelpad dragen daar de oriëntatie.
     test.skip(testInfo.project.name === "mobile", "cursusboom staat alleen op brede schermen");
@@ -82,8 +146,13 @@ test.describe("demo member experience", () => {
     await expect.poll(async () => (await complete.textContent())?.trim()).not.toBe(before);
     await page.getByRole("button", { name: /Opslaan|Bookmark|Bewaar/i }).first().click();
     const note = page.getByRole("textbox").last();
+    // Wacht op de daadwerkelijke serveractie in plaats van een vaste pauze: onder
+    // belasting (meerdere workers) duurt opslaan langer dan anderhalve seconde.
+    // Afronden en bladwijzer posten naar dezelfde URL; match daarom op de inhoud van het verzoek.
+    const saved = page.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("Testnotitie"), { timeout: 15000 });
     await note.fill("Testnotitie uit de e2e-run");
-    await page.waitForTimeout(1500);
+    await note.blur();
+    await saved;
     await page.reload();
     await expect(page.getByRole("textbox").last()).toHaveValue(/Testnotitie/);
   });

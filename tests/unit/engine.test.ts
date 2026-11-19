@@ -1,0 +1,138 @@
+import { describe, expect, it } from "vitest";
+import { aiAssistentScene } from "@/content/scenes/ai-assistent";
+import { Camera } from "@/engine/camera";
+import { easings } from "@/engine/easing";
+import { depthKey, project } from "@/engine/iso";
+import { Clock, endState, evaluate, initialState, stepDuration } from "@/engine/timeline";
+import { defineScene } from "@/engine/types";
+
+describe("easing", () => {
+  it("begint op 0 en eindigt op 1", () => {
+    for (const fn of Object.values(easings)) {
+      expect(fn(0)).toBeCloseTo(0, 5);
+      expect(fn(1)).toBeCloseTo(1, 5);
+    }
+  });
+});
+
+describe("isometrie", () => {
+  it("projecteert symmetrisch rond de oorsprong", () => {
+    const a = project({ x: 1, y: 0, z: 0 });
+    const b = project({ x: 0, y: 1, z: 0 });
+    expect(a.x).toBeCloseTo(-b.x);
+    expect(a.y).toBeCloseTo(b.y);
+    expect(project({ x: 0, y: 0, z: 1 }).y).toBeLessThan(0);
+  });
+  it("sorteert wat verder naar achteren staat eerder", () => {
+    expect(depthKey({ x: 0, y: 0, z: 0 })).toBeLessThan(depthKey({ x: 1, y: 1, z: 0 }));
+  });
+});
+
+describe("scène-schema", () => {
+  it("valideert de voorbeeldscène", () => {
+    expect(aiAssistentScene.steps.length).toBeGreaterThanOrEqual(5);
+    expect(aiAssistentScene.outcomes.length).toBeGreaterThan(0);
+  });
+  it("weigert verwijzingen naar onbekende objecten", () => {
+    expect(() =>
+      defineScene({
+        id: "kapot",
+        title: "Kapot",
+        objects: [{ id: "a", kind: "human", at: { x: 0, y: 0 } }],
+        steps: [{ id: "s", title: "S", body: ["x"], alt: "x", timeline: [{ action: "enter", target: "bestaat-niet", start: 0 }] }],
+      }),
+    ).toThrow(/onbekend object/);
+  });
+});
+
+describe("tijdlijn", () => {
+  const scene = aiAssistentScene;
+
+  it("is deterministisch: springen geeft dezelfde toestand als afspelen", () => {
+    const base = initialState(scene);
+    const a = evaluate(scene, 1, base, 1200);
+    const b = evaluate(scene, 1, base, 1200);
+    expect(a).toEqual(b);
+    expect(endState(scene, 1)).toEqual(evaluate(scene, 1, endState(scene, 0), Number.POSITIVE_INFINITY));
+  });
+
+  it("laat objecten binnenkomen en verbindingen tekenen in de tijd", () => {
+    const base = initialState(scene);
+    expect(evaluate(scene, 1, base, 0).objects.model.opacity).toBe(0);
+    const mid = evaluate(scene, 1, base, 260).objects.model.opacity;
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    expect(evaluate(scene, 1, base, 2000).objects.model.opacity).toBe(1);
+    const drawn = evaluate(scene, 1, base, 700).connections["chat-model"].drawn;
+    expect(drawn).toBeGreaterThan(0);
+    expect(drawn).toBeLessThan(1);
+  });
+
+  it("deeltjes bestaan alleen tijdens hun reis en volgen de verdeling", () => {
+    const base = endState(scene, 2);
+    const step = 3; // context: 1 + 3 pakketjes
+    expect(evaluate(scene, step, base, 0).particles).toHaveLength(0);
+    const during = evaluate(scene, step, base, 1500).particles;
+    expect(during.length).toBeGreaterThan(0);
+    expect(during.every((p) => p.progress >= 0 && p.progress <= 1)).toBe(true);
+    expect(evaluate(scene, step, base, Number.POSITIVE_INFINITY).particles).toHaveLength(0);
+  });
+
+  it("berekent de duur van een stap uit de laatste gebeurtenis", () => {
+    const s = scene.steps[3];
+    const d = stepDuration(s);
+    expect(d).toBeGreaterThan(2000);
+    expect(d).toBe(Math.max(...s.timeline.map((e) => e.start + e.duration + (e.action === "travel" ? (e.count - 1) * e.stagger : 0))));
+  });
+
+  it("geeft elke stap een camerakader", () => {
+    for (let i = 0; i < scene.steps.length; i++) {
+      const cam = endState(scene, i).camera;
+      expect(cam).not.toBeNull();
+      expect(cam!.w).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("klok", () => {
+  it("pauzeert, hervat en respecteert de snelheid", () => {
+    let now = 0;
+    const c = new Clock(() => now);
+    c.start(0);
+    now = 500;
+    expect(c.elapsed()).toBe(500);
+    c.pause();
+    now = 900;
+    expect(c.elapsed()).toBe(500);
+    c.rate = 2;
+    c.resume();
+    now = 1000;
+    expect(c.elapsed()).toBe(700);
+    c.seek(0);
+    expect(c.elapsed()).toBe(0);
+  });
+});
+
+describe("camera", () => {
+  it("negeert verwaarloosbare verschuivingen en glijdt naar een echt nieuw kader", () => {
+    const cam = new Camera({ cx: 0, cy: 0, w: 600 }, 1.5);
+    cam.request({ cx: 3, cy: 2, w: 610 }, 0);
+    expect(cam.isMoving).toBe(false);
+    cam.request({ cx: 300, cy: 0, w: 900 }, 0, 600);
+    cam.update(300);
+    const mid = cam.state;
+    expect(mid.cx).toBeGreaterThan(0);
+    expect(mid.cx).toBeLessThan(300);
+    cam.update(600);
+    expect(cam.state.cx).toBeCloseTo(300, 3);
+    expect(cam.update(600)).toMatch(/^-150\.00 -300\.00 900\.00 600\.00$/);
+  });
+  it("laat de gebruiker pannen en zoomen binnen grenzen", () => {
+    const cam = new Camera({ cx: 0, cy: 0, w: 600 }, 1.5);
+    cam.zoomBy(10);
+    expect(cam.update(0).split(" ")[2]).toBe("240.00");
+    cam.resetUser();
+    cam.pan(60, 0, 600);
+    expect(cam.update(0).split(" ")[0]).toBe("-360.00");
+  });
+});

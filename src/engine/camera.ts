@@ -1,0 +1,90 @@
+import { clamp01, easings, lerp } from "./easing";
+import type { CameraState } from "./types";
+
+/**
+ * Camera.
+ *
+ * De camera is een viewBox: middelpunt en breedte. De tijdlijn geeft per
+ * stap een gewenst kader; de camera glijdt daar in een vaste tijd naartoe
+ * en blijft verder stil. Een gebruiker mag slepen en zoomen; zodra een
+ * nieuwe stap begint, neemt de scène de regie weer over, zonder sprong.
+ *
+ * Bewegen alleen als het helpt: een kader dat vrijwel gelijk is aan het
+ * huidige wordt genegeerd, zodat de camera niet bij elke stap "ademt".
+ */
+export class Camera {
+  private from: CameraState;
+  private to: CameraState;
+  private t0 = 0;
+  private duration = 650;
+  private current: CameraState;
+  private userOffset = { dx: 0, dy: 0, zoom: 1 };
+
+  readonly minW: number;
+  readonly maxW: number;
+
+  constructor(initial: CameraState, private aspect: number, opts: { minW?: number; maxW?: number } = {}) {
+    this.from = { ...initial };
+    this.to = { ...initial };
+    this.current = { ...initial };
+    this.minW = opts.minW ?? 220;
+    this.maxW = opts.maxW ?? 2400;
+  }
+
+  setAspect(aspect: number) {
+    this.aspect = aspect;
+  }
+
+  /** Vraag een nieuw kader. Verwaarloosbare verschillen worden genegeerd. */
+  request(target: CameraState, now: number, duration = 650) {
+    const dw = Math.abs(target.w - this.to.w) / this.to.w;
+    const dc = Math.hypot(target.cx - this.to.cx, target.cy - this.to.cy) / this.to.w;
+    if (dw < 0.04 && dc < 0.03) return;
+    this.from = { ...this.current };
+    this.to = { ...target };
+    this.t0 = now;
+    this.duration = duration;
+    this.userOffset = { dx: 0, dy: 0, zoom: 1 };
+  }
+
+  /** Verplaats direct, zonder animatie: bij een sprong tussen stappen of bij voorkeur voor minder beweging. */
+  jump(target: CameraState) {
+    this.from = { ...target };
+    this.to = { ...target };
+    this.current = { ...target };
+    this.userOffset = { dx: 0, dy: 0, zoom: 1 };
+  }
+
+  pan(dxScreen: number, dyScreen: number, viewportWidth: number) {
+    const scale = this.current.w / viewportWidth;
+    this.userOffset.dx -= dxScreen * scale;
+    this.userOffset.dy -= dyScreen * scale;
+  }
+
+  zoomBy(factor: number) {
+    this.userOffset.zoom = Math.min(Math.max(this.userOffset.zoom * factor, 0.5), 2.5);
+  }
+
+  resetUser() {
+    this.userOffset = { dx: 0, dy: 0, zoom: 1 };
+  }
+
+  get isMoving() {
+    return this.current.cx !== this.to.cx || this.current.cy !== this.to.cy || this.current.w !== this.to.w;
+  }
+
+  /** Werk de camera bij en geef de viewBox-string voor dit frame. */
+  update(now: number): string {
+    const p = this.duration <= 0 ? 1 : easings.easeInOutCubic(clamp01((now - this.t0) / this.duration));
+    this.current = { cx: lerp(this.from.cx, this.to.cx, p), cy: lerp(this.from.cy, this.to.cy, p), w: lerp(this.from.w, this.to.w, p) };
+    const w = Math.min(Math.max(this.current.w / this.userOffset.zoom, this.minW), this.maxW);
+    const h = w / this.aspect;
+    const cx = this.current.cx + this.userOffset.dx;
+    const cy = this.current.cy + this.userOffset.dy;
+    return `${(cx - w / 2).toFixed(2)} ${(cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`;
+  }
+
+  get state(): CameraState {
+    return { ...this.current };
+  }
+}
