@@ -24,7 +24,7 @@ export const aiAssistentScene = defineScene({
     { id: "venster", kind: "memory", label: "Contextvenster", sub: "alles wat het model ziet", at: { x: 1.8, y: 1.6, z: 0 } },
     { id: "briefing", kind: "document", label: "Briefing", sub: "doel, toon, grenzen", at: { x: 0.2, y: 3.2, z: 0 } },
     { id: "kennis", kind: "knowledge-base", label: "Bedrijfscontext", sub: "3 documenten", at: { x: 2.2, y: 3.6, z: 0 } },
-    { id: "antwoord", kind: "result", label: "Antwoord", at: { x: -2.4, y: -0.8, z: 0 } },
+    { id: "antwoord", kind: "result", label: "Antwoord", at: { x: -3.6, y: -1.6, z: 0 } },
   ],
   connections: [
     { id: "jij-chat", from: "jij", to: "chat" },
