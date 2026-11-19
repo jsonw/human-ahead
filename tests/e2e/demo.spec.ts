@@ -19,30 +19,48 @@ test.describe("demo member experience", () => {
     await expect(page.getByText(/Studio Noord/).first()).toBeVisible();
   });
 
-  test("lesson: the step rail maps the sections and jumps to one", async ({ page }) => {
+  test("lesson: the player shows one step at a time and steps through", async ({ page }) => {
     await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
-    const rail = page.getByRole("tablist", { name: "Secties in deze les" });
+    const rail = page.getByRole("tablist", { name: "Stappen in deze les" });
     await expect(rail).toBeVisible();
 
     // De stappen komen uit de koppen van de les zelf.
-    const headings = await page.locator("#lesbody h2").allTextContents();
+    const headings = page.locator("#lesbody h2");
+    const total = await headings.count();
     const tabs = rail.getByRole("tab");
-    await expect(tabs).toHaveCount(headings.length);
-    await expect(tabs.first()).toHaveText(new RegExp(headings[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    await expect(tabs).toHaveCount(total);
 
-    // De eerste stap is actief tot je ergens heen springt.
+    // Eén stap tegelijk: alleen de eerste kop is zichtbaar.
+    await expect(headings.first()).toBeVisible();
+    await expect(headings.nth(1)).toBeHidden();
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
 
-    const target = tabs.nth(headings.length - 1);
-    const label = (await target.textContent())!.trim();
-    await target.click();
-    await expect(target).toHaveAttribute("aria-selected", "true");
-    // De sectie is deelbaar: de URL wijst er nu naar.
-    expect(page.url()).toContain("#");
-    expect(label.length).toBeGreaterThan(0);
+    // Het kompas rechts vertelt waar je bent en wat de volgende stap is.
+    const compass = page.getByRole("complementary", { name: "Stapinformatie" });
+    await expect(compass).toContainText("Stap 1 /");
+    await expect(compass).toContainText("Hierna:");
+    await compass.getByRole("button", { name: "Volgende stap" }).click();
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(headings.first()).toBeHidden();
+    await expect(headings.nth(1)).toBeVisible();
+    expect(page.url()).toContain("#stap-2");
+
+    // Pijltoetsen bladeren ook.
+    await page.keyboard.press("ArrowRight");
+    await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("ArrowLeft");
+    await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+
+    // De afrondknop staat pas op de laatste stap.
+    const complete = page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ });
+    await expect(complete).toBeHidden();
+    await tabs.nth(total - 1).click();
+    await expect(complete).toBeVisible();
   });
 
-  test("lesson: sidebar collapses modules and pins progress", async ({ page }) => {
+  test("lesson: sidebar collapses modules and pins progress", async ({ page }, testInfo) => {
+    // Op mobiel is de cursusboom ingeklapt; de stappenbalk en het kruimelpad dragen daar de oriëntatie.
+    test.skip(testInfo.project.name === "mobile", "cursusboom staat alleen op brede schermen");
     await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
     const nav = page.getByRole("navigation", { name: "Cursusnavigatie" });
     // Alleen de module van deze les staat open; de rest is ingeklapt.
@@ -52,11 +70,12 @@ test.describe("demo member experience", () => {
   });
 
   test("lesson: complete, bookmark and note", async ({ page }) => {
-    await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
+    // De afrondknop hoort bij de laatste stap van de les; #stap-99 klemt daarop vast.
+    await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon#stap-99");
     await expect(page.locator("h1")).toContainText("AI zonder jargon");
     await expect(page.getByText(/wordt nog geschreven/)).toHaveCount(0);
     // The seeded demo has this course at 100%, so the button toggles from "Afgerond" back to "Les afronden" and vice versa.
-    const complete = page.getByRole("button", { name: /Les afronden|Afgerond/ }).first();
+    const complete = page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ });
     await complete.scrollIntoViewIfNeeded();
     const before = (await complete.textContent())?.trim();
     await complete.click();

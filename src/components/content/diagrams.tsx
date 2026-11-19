@@ -13,20 +13,37 @@ export function ConceptDiagram({ title, steps, caption }: { title?: string; step
   return (
     <figure className="surface my-8 p-5 sm:p-6">
       {title && <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
-      <ol className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-stretch">
+      <ol data-build className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-stretch">
         {steps.map((s, i) => (
           <li key={s.label} className="flex flex-1 items-center gap-2">
-            <div className={cn("flex-1 rounded-lg border px-4 py-3", s.accent ? "border-accent bg-accent-soft/40" : "border-line bg-bg")}>
-              <p className="text-sm font-semibold">{s.label}</p>
+            <div
+              className={cn(
+                "flex-1 rounded-md border px-4 py-3",
+                s.accent ? "border-[var(--hue-line,var(--line-strong))] bg-[var(--hue-tint,var(--accent-soft))]" : "border-line bg-bg",
+              )}
+            >
+              <p className={cn("text-sm font-semibold", s.accent && "text-[var(--hue-ink,var(--accent-text))]")}>{s.label}</p>
               {s.sub && <p className="mt-0.5 text-xs text-fg-subtle">{s.sub}</p>}
             </div>
-            {i < steps.length - 1 && <ArrowRight className="hidden size-4 shrink-0 text-accent-text sm:block" aria-hidden />}
-            {i < steps.length - 1 && <span className="ml-5 block h-3 w-px bg-line sm:hidden" aria-hidden />}
+            {i < steps.length - 1 && <Connector />}
           </li>
         ))}
       </ol>
       {caption && <figcaption className="mt-3 text-xs text-fg-subtle">{caption}</figcaption>}
     </figure>
+  );
+}
+
+/** Verbindingslijn met pijlpunt tussen twee knopen; tekent zichzelf in de lesspeler. */
+function Connector() {
+  return (
+    <>
+      <span
+        aria-hidden
+        className="connector relative hidden h-px w-7 shrink-0 bg-fg-subtle/60 sm:block after:absolute after:right-0 after:top-1/2 after:size-1.5 after:-translate-y-1/2 after:rotate-45 after:border-r after:border-t after:border-fg-subtle/80"
+      />
+      <span className="ml-5 block h-3 w-px bg-line sm:hidden" aria-hidden />
+    </>
   );
 }
 
@@ -36,7 +53,7 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
     trigger: { name: "Trigger", cls: "border-info bg-info-soft" },
     input: { name: "Input", cls: "border-line bg-bg" },
     logic: { name: "Logica", cls: "border-line bg-bg" },
-    ai: { name: "AI-stap", cls: "border-accent bg-accent-soft/40" },
+    ai: { name: "AI-stap", cls: "border-[var(--hue-line,var(--line-strong))] bg-[var(--hue-tint,var(--accent-soft))]" },
     action: { name: "Actie", cls: "border-line bg-bg" },
     output: { name: "Output", cls: "border-line bg-bg" },
     exception: { name: "Uitzondering", cls: "border-coral bg-coral-soft" },
@@ -45,14 +62,19 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
   return (
     <figure className="surface my-8 overflow-x-auto p-5 sm:p-6">
       {title && <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
-      <ol className="mt-4 flex min-w-max items-center gap-2">
+      <ol data-build className="mt-4 flex min-w-max items-center gap-2">
         {nodes.map((n, i) => (
           <li key={i} className="flex items-center gap-2">
-            <div className={cn("w-40 rounded-lg border px-3 py-2.5", kinds[n.kind].cls)}>
+            <div className={cn("w-40 rounded-md border px-3 py-2.5", kinds[n.kind].cls)}>
               <p className="font-mono text-micro uppercase tracking-[0.12em] opacity-70">{kinds[n.kind].name}</p>
               <p className="mt-0.5 text-sm font-medium">{n.label}</p>
             </div>
-            {i < nodes.length - 1 && <ArrowRight className="size-4 shrink-0 text-fg-subtle" aria-hidden />}
+            {i < nodes.length - 1 && (
+              <span
+                aria-hidden
+                className="connector relative h-px w-6 shrink-0 bg-fg-subtle/60 after:absolute after:right-0 after:top-1/2 after:size-1.5 after:-translate-y-1/2 after:rotate-45 after:border-r after:border-t after:border-fg-subtle/80"
+              />
+            )}
           </li>
         ))}
       </ol>
@@ -63,7 +85,7 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
 /** Before / after with optional metric. */
 export function BeforeAfter({ before, after, beforeLabel = "Voor", afterLabel = "Na", metric }: { before: ReactNode; after: ReactNode; beforeLabel?: string; afterLabel?: string; metric?: string }) {
   return (
-    <figure className="my-8 grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
+    <figure data-build className="my-8 grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
       <div className="rounded-lg border border-line bg-bg-muted/60 p-5">
         <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{beforeLabel}</p>
         <div className="mt-2 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{before}</div>
@@ -99,7 +121,7 @@ export function DecisionMatrix({ xLabel, yLabel, quadrants }: { xLabel: [string,
           <span>{yLabel[1]}</span>
           <span>{yLabel[0]}</span>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div data-build className="grid grid-cols-2 gap-3">
           <MatrixCell q={quadrants.topLeft} accent />
           <MatrixCell q={quadrants.topRight} />
           <MatrixCell q={quadrants.bottomLeft} />
@@ -117,7 +139,7 @@ export function DecisionMatrix({ xLabel, yLabel, quadrants }: { xLabel: [string,
 /** Side-by-side cards for comparing models, tools or approaches. */
 export function ComparisonCards({ items }: { items: Array<{ title: string; sub?: string; strong: string[]; weak: string[]; verdict?: string }> }) {
   return (
-    <div className="my-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    <div data-build className="my-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       {items.map((it) => (
         <div key={it.title} className="surface flex flex-col p-5">
           <p className="font-display text-base font-semibold">{it.title}</p>
@@ -141,7 +163,7 @@ export function MetricExplainer({ name, measures, misses, readAs }: { name: stri
         <HumanIcon icon={Eye} tone="info" size="sm" />
         <p className="font-display text-base font-semibold">{name}</p>
       </div>
-      <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+      <dl data-build className="mt-4 grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">Meet</dt><dd className="mt-1 text-sm">{measures}</dd></div>
         <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">Mist</dt><dd className="mt-1 text-sm">{misses}</dd></div>
         <div className="rounded-lg bg-accent-soft/30 p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Lees als</dt><dd className="mt-1 text-sm">{readAs}</dd></div>
@@ -202,7 +224,7 @@ export function WatchPoint({ at, children }: { at: string; children: ReactNode }
 /** A common mistake and its correction. */
 export function MistakeCard({ mistake, fix }: { mistake: string; fix: string }) {
   return (
-    <figure className="my-7 grid gap-3 sm:grid-cols-2">
+    <figure data-build className="my-7 grid gap-3 sm:grid-cols-2">
       <div className="flex gap-3 rounded-lg border border-coral/40 bg-coral-soft p-4">
         <HumanIcon icon={AlertTriangle} tone="coral" size="sm" />
         <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-coral-text">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>

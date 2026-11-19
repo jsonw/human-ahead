@@ -340,6 +340,58 @@ p {
   border-radius: var(--radius-card);
 }
 
+/* ------------------------------------------------------------------
+   Lesspeler: opbouwen in beeld
+
+   Een stap komt niet in één keer, maar blok voor blok — en een diagram
+   daarbinnen knoop voor knoop. Dat geeft de lezer de volgorde van de uitleg
+   cadeau zonder dat er iets uitgelegd hoeft te worden. Alles via
+   transform/opacity, en uit bij prefers-reduced-motion.
+------------------------------------------------------------------- */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.step-stage > [data-step] {
+  animation: reveal 340ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+[data-build] > * {
+  animation: reveal 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 120ms);
+}
+[data-build] .connector {
+  transform-origin: left center;
+  animation: draw 320ms ease-out both;
+  animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 120ms + 140ms);
+}
+/* De verhuisde notitie in het kompas: compact, zonder eigen buitenmarge. */
+.step-callout > * {
+  margin: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-stage > [data-step],
+  [data-build] > *,
+  [data-build] .connector {
+    animation: none;
+  }
+}
+
 /* Bauhaus-regel: een gekleurde balk die een kop aan het raster verankert. */
 @utility rule-accent {
   position: relative;

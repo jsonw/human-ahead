@@ -5,14 +5,15 @@ import { ArrowLeft, ArrowRight, Clock, Lock, Sparkles } from "lucide-react";
 import { CorrectionNote } from "@/components/content/CorrectionNote";
 import { BookmarkButton } from "@/components/learn/BookmarkButton";
 import { LessonCompleteButton } from "@/components/learn/LessonCompleteButton";
+import { LessonPlayer } from "@/components/learn/LessonPlayer";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
-import { LessonSteps } from "@/components/learn/LessonSteps";
 import { NotesPanel } from "@/components/learn/NotesPanel";
 import { VideoPlayer } from "@/components/learn/VideoPlayer";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Breadcrumbs } from "@/components/ui/Nav";
 import { LESSON_KIND_LABEL, findLesson, flatLessons, getCourse, lessonXp } from "@/content/courses";
+import { courseStyle } from "@/content/hues";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
@@ -83,117 +84,123 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
   const quizHref = courseModule.quiz && courseModule.quiz.length > 0 ? `/app/courses/${course.slug}/quiz/${courseModule.slug}` : null;
   const isLastInModule = courseModule.lessons[courseModule.lessons.length - 1].slug === lesson.slug;
 
+  const chips: Array<{ icon?: typeof Clock; label: string }> = [
+    { label: LESSON_KIND_LABEL[lesson.kind] },
+    { label: `Les ${flat.index + 1} van ${all.length}` },
+    { icon: Clock, label: `${lesson.minutes} min` },
+    { icon: Sparkles, label: `${lessonXp(lesson)} XP` },
+    { label: `Gecontroleerd ${formatDate(lesson.reviewedAt ?? course.reviewedAt)}` },
+  ];
+
   return (
-    <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+    <div data-wide style={courseStyle(course.slug)} className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
       <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
 
       <article className="min-w-0">
-        {/* Waar ben ik: kruimelpad voor terugnavigatie, teller voor positie in de cursus. */}
-        <Breadcrumbs
-          items={[
-            { label: "Leren", href: "/app/learn" },
-            { label: course.title, href: `/app/courses/${course.slug}` },
-            { label: courseModule.title },
-          ]}
+        <LessonPlayer
+          bodyId="lesbody"
+          header={
+            <>
+              <Breadcrumbs
+                items={[
+                  { label: "Leren", href: "/app/learn" },
+                  { label: course.title, href: `/app/courses/${course.slug}` },
+                  { label: courseModule.title },
+                ]}
+              />
+              <header className="mt-5">
+                <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{lesson.title}</h1>
+                <ul className="mt-4 flex flex-wrap items-center gap-2">
+                  {chips.map((chip) => (
+                    <li
+                      key={chip.label}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-2.5 py-1 font-mono text-micro uppercase tracking-[0.1em] text-fg-muted"
+                    >
+                      {chip.icon && <chip.icon className="size-3 text-fg-subtle" aria-hidden />}
+                      {chip.label}
+                    </li>
+                  ))}
+                </ul>
+                <p className="measure mt-4 text-copy leading-relaxed text-fg-muted">{lesson.summary}</p>
+              </header>
+              {lesson.video && (
+                <div className="mt-6">
+                  <VideoPlayer video={lesson.video} title={lesson.title} />
+                </div>
+              )}
+            </>
+          }
+          body={
+            <div id="lesbody" className="measure">
+              {Body ? <Body /> : notFound()}
+            </div>
+          }
+          finale={
+            <>
+              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-8">
+                <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done.has(lesson.slug)} />
+                <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} />
+                {isLastInModule && quizHref && (
+                  <Button href={quizHref} variant="secondary">
+                    Controleer jezelf
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Button>
+                )}
+                <div className="ml-auto [&>p]:mt-0">
+                  <CorrectionNote path={`/app/courses/${course.slug}/${lesson.slug}`} />
+                </div>
+              </div>
+
+              <div className="mt-8 grid gap-5 lg:grid-cols-2">
+                <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />
+                {course.resources.length > 0 && (
+                  <Card variant="quiet" padding="md">
+                    <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal bij deze cursus</p>
+                    <ul className="mt-3 space-y-2 text-copy">
+                      {course.resources.map((r) => (
+                        <li key={r.title}>
+                          <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
+                            {r.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                )}
+              </div>
+
+              <nav aria-label="Lesnavigatie" className="mt-8 grid gap-3 sm:grid-cols-2">
+                {prev ? (
+                  <Card as={Link} href={`/app/courses/${course.slug}/${prev.slug}`} variant="outline" padding="sm" className="group transition-colors hover:border-line-strong">
+                    <span className="inline-flex items-center gap-1.5 text-copy text-fg-subtle">
+                      <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5 motion-reduce:transition-none" aria-hidden />
+                      Vorige les
+                    </span>
+                    <p className="mt-1 text-copy font-medium">{prev.title}</p>
+                  </Card>
+                ) : (
+                  <span />
+                )}
+                {next && (
+                  <Card
+                    as={Link}
+                    href={`/app/courses/${course.slug}/${next.slug}`}
+                    variant="outline"
+                    padding="sm"
+                    className="group text-right transition-colors hover:border-line-strong sm:col-start-2"
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-copy text-fg-subtle">
+                      Volgende les
+                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
+                    </span>
+                    <p className="mt-1 text-copy font-medium">{next.title}</p>
+                  </Card>
+                )}
+              </nav>
+            </>
+          }
         />
-
-        <header className="mt-6">
-          <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{lesson.title}</h1>
-          <ul className="mt-4 flex flex-wrap items-center gap-2">
-            {[
-              { label: LESSON_KIND_LABEL[lesson.kind] },
-              { label: `Les ${flat.index + 1} van ${all.length}` },
-              { icon: Clock, label: `${lesson.minutes} min` },
-              { icon: Sparkles, label: `${lessonXp(lesson)} XP` },
-              { label: `Gecontroleerd ${formatDate(lesson.reviewedAt ?? course.reviewedAt)}` },
-            ].map((chip) => (
-              <li
-                key={chip.label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 font-mono text-micro uppercase tracking-[0.1em] text-fg-muted"
-              >
-                {chip.icon && <chip.icon className="size-3 text-fg-subtle" aria-hidden />}
-                {chip.label}
-              </li>
-            ))}
-          </ul>
-          <p className="measure mt-5 text-lead leading-relaxed text-fg-muted">{lesson.summary}</p>
-        </header>
-
-        {lesson.video && (
-          <div className="mt-8">
-            <VideoPlayer video={lesson.video} title={lesson.title} />
-          </div>
-        )}
-
-        <div id="lesbody" className="measure mt-10">
-          {Body ? <Body /> : notFound()}
-          <CorrectionNote path={`/app/courses/${course.slug}/${lesson.slug}`} />
-        </div>
-
-        <LessonSteps containerId="lesbody" />
-
-        {/* Eén primaire actie: de les afronden. De rest is secundair. */}
-        <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-line pt-8">
-          <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done.has(lesson.slug)} />
-          <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} />
-          {isLastInModule && quizHref && (
-            <Button href={quizHref} variant="secondary">
-              Controleer jezelf
-              <ArrowRight className="size-4" aria-hidden />
-            </Button>
-          )}
-        </div>
-
-        {/* Notities en materiaal stonden in een derde kolom mee te kijken. Ze
-            horen hier: onder de les, op het moment dat je ze nodig hebt. */}
-        <div className="mt-8 grid gap-5 lg:grid-cols-2">
-          <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />
-          {course.resources.length > 0 && (
-            <Card variant="quiet" padding="md">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal bij deze cursus</p>
-              <ul className="mt-3 space-y-2 text-copy">
-                {course.resources.map((r) => (
-                  <li key={r.title}>
-                    <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
-                      {r.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-        </div>
-
-        <nav aria-label="Lesnavigatie" className="mt-8 grid gap-3 sm:grid-cols-2">
-          {prev ? (
-            <Card as={Link} href={`/app/courses/${course.slug}/${prev.slug}`} variant="outline" padding="sm" className="group transition-colors hover:border-line-strong">
-              <span className="inline-flex items-center gap-1.5 text-copy text-fg-subtle">
-                <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5 motion-reduce:transition-none" aria-hidden />
-                Vorige les
-              </span>
-              <p className="mt-1 text-copy font-medium">{prev.title}</p>
-            </Card>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Card
-              as={Link}
-              href={`/app/courses/${course.slug}/${next.slug}`}
-              variant="outline"
-              padding="sm"
-              className="group text-right transition-colors hover:border-line-strong sm:col-start-2"
-            >
-              <span className="inline-flex items-center gap-1.5 text-copy text-fg-subtle">
-                Volgende les
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden />
-              </span>
-              <p className="mt-1 text-copy font-medium">{next.title}</p>
-            </Card>
-          )}
-        </nav>
       </article>
-
     </div>
   );
 }

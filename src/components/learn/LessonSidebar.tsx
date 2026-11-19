@@ -35,7 +35,7 @@ export function LessonSidebar({
 
   return (
     <nav aria-label="Cursusnavigatie" className="hidden lg:block" style={courseStyle(course.slug)}>
-      <div className="sticky top-6 flex max-h-[calc(100vh-3rem)] flex-col">
+      <div className="sticky top-20 flex max-h-[calc(100vh-6rem)] flex-col">
         <Link href={`/app/courses/${course.slug}`} className="tile block p-3.5 transition-opacity hover:opacity-80">
           <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">Cursus {String(course.number).padStart(2, "0")}</p>
           <p className="mt-1 font-display text-copy font-semibold">{course.title}</p>

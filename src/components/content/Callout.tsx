@@ -15,7 +15,7 @@ export function Callout({ kind = "tip", title, children }: { kind?: Kind; title?
   const s = styles[kind];
   const Icon = s.icon;
   return (
-    <aside className={cn("my-7 rounded-lg border p-5", s.border, s.bg)}>
+    <aside data-callout className={cn("my-7 rounded-md border p-5", s.border, s.bg)}>
       <p className={cn("flex items-center gap-2 text-sm font-semibold", s.text)}>
         <Icon className="size-4" aria-hidden />
         {title ?? s.label}
