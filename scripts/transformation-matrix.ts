@@ -13,6 +13,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { publishedCourses } from "../src/content/courses";
 import { allScenes } from "../src/content/scenes";
+import { layoutIssues } from "../src/engine/layout";
 
 type Pattern = "animated-process" | "system-architecture" | "interactive-comparison" | "interactive-simulation" | "decision-tree" | "practical-workflow" | "progressive-concept";
 
@@ -33,6 +34,12 @@ const sceneByLesson = new Set(publishedCourses.flatMap((c) => c.modules.flatMap(
 const sceneIds = new Set(allScenes.map((s) => s.id));
 
 type Row = {
+  objective: string;
+  problems: string[];
+  interaction: string;
+  sequence: string;
+  engineParts: string;
+  status: string;
   course: string;
   courseTitle: string;
   module: string;
@@ -74,11 +81,42 @@ for (const c of publishedCourses) {
         if (n) components[name] = n;
       }
       const headings = [...raw.matchAll(/^## (.+)$/gm)].map((x) => x[1].trim());
+      const objective = (raw.split(/^## Wat je leert/m)[1] ?? raw.split(/^## Wat je maakt/m)[1] ?? "").split(/^## /m)[0].match(/^- (.+)$/m)?.[1]?.trim() ?? l.summary;
+      const diagramLabels = [...raw.matchAll(/label: "([^"]+)"/g)].map((x) => x[1]).slice(0, 8);
+      const words = raw.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+      const problems: string[] = [];
+      if (words > 1500) problems.push("lang");
+      if (!/<(ConceptDiagram|WorkflowMap|AutomationMap|BeforeAfter|DecisionMatrix|ComparisonCards|MetricExplainer|ExampleComparison)\b/.test(raw) && l.kind !== "exercise" && l.kind !== "project") problems.push("alleen tekst");
+      if (!/^## Controleer jezelf/m.test(raw) && !m.quiz?.length) problems.push("geen kennischeck");
+      if (!/<ExampleBusiness|^## Voorbeeld/m.test(raw)) problems.push("geen voorbeeld");
       const { pattern, rationale } = classify(l.kind, components, c.slug, l.title);
       const hasScene = Boolean(l.scene && sceneIds.has(l.scene)) || sceneByLesson.has(`${c.slug}/${l.slug}`);
       // Prioriteit: 1 = eerste les van een cursus of gratis (publiek zichtbaar); 2 = eerste les van een module; 3 = overig.
       const priority: 1 | 2 | 3 = (mi === 0 && li === 0) || l.free ? 1 : li === 0 ? 2 : 3;
-      rows.push({ course: c.slug, courseTitle: c.title, module: m.title, lesson: l.slug, title: l.title, kind: l.kind, minutes: l.minutes, free: Boolean(l.free), components, headings, pattern, rationale, scene: hasScene ? "ja" : "nee", priority });
+      const INTERACTION: Record<Pattern, string> = {
+        "animated-process": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+        "system-architecture": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+        "interactive-comparison": "keuze: variant A/B/C met meetwaarden per variant",
+        "interactive-simulation": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+        "decision-tree": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+        "practical-workflow": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+        "progressive-concept": "objecten laag voor laag; kennischeck op het kernbegrip",
+      };
+      const sequence = diagramLabels.length
+        ? `objecten: ${diagramLabels.join(" → ")}; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt`
+        : "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld";
+      const ENGINE_PARTS: Record<Pattern, string> = {
+        "animated-process": "trigger, workflow, decision, app/database, result · travel, state",
+        "system-architecture": "app, api, database, security, server · draw, travel heen/terug",
+        "interactive-comparison": "document ×n, memory, ai-model, result · choice met exit/enter",
+        "interactive-simulation": "human, email/chat, ai-model, approval · choice met error/ok",
+        "decision-tree": "decision, app, database, security · choice met highlight",
+        "practical-workflow": "document ×n, ai-model, memory, result · enter stagger",
+        "progressive-concept": "memory, document, knowledge-base, ai-model · enter, highlight",
+      };
+      const sceneObj = l.scene ? allScenes.find((sc) => sc.id === l.scene) : undefined;
+      const status = sceneObj ? `scène v${sceneObj.version} (${sceneObj.steps.length} stappen, ${layoutIssues(sceneObj).length} lay-outfouten)` : priority === 1 ? "gepland · prioriteit 1" : "nog tekstles";
+      rows.push({ objective, problems, interaction: INTERACTION[pattern], sequence, engineParts: ENGINE_PARTS[pattern], status, course: c.slug, courseTitle: c.title, module: m.title, lesson: l.slug, title: l.title, kind: l.kind, minutes: l.minutes, free: Boolean(l.free), components, headings, pattern, rationale, scene: hasScene ? "ja" : "nee", priority });
     });
   });
 }
@@ -88,6 +126,8 @@ for (const r of rows) byPattern.set(r.pattern, [...(byPattern.get(r.pattern) ?? 
 
 const lines: string[] = [];
 lines.push("# Visuele transformatiematrix — alle lessen");
+lines.push("");
+lines.push("Per les: huidige presentatie, leerdoel, gesignaleerde problemen, aanbevolen patroon, voorgestelde interactie, voorgestelde animatievolgorde, benodigde engine-onderdelen, prioriteit en status.");
 lines.push("");
 lines.push(`Gegenereerd door \`scripts/transformation-matrix.ts\` op ${new Date().toISOString().slice(0, 10)}. ${rows.length} lessen in ${publishedCourses.length} cursussen. Niet met de hand bewerken; pas het script of de content aan.`);
 lines.push("");
@@ -114,8 +154,8 @@ lines.push("");
 for (const c of publishedCourses) {
   lines.push(`### ${c.title} (\`${c.slug}\`)`);
   lines.push("");
-  lines.push("| # | Les | Soort | Patroon | Bestaande visuals | Scène | Prio |");
-  lines.push("|---:|---|---|---|---|:---:|:---:|");
+  lines.push("| # | Les | Nu | Leerdoel | Problemen | Patroon | Interactie | Animatievolgorde | Engine-onderdelen | Prio | Status |");
+  lines.push("|---:|---|---|---|---|---|---|---|---|:---:|---|");
   rows
     .filter((r) => r.course === c.slug)
     .forEach((r, i) => {
@@ -123,7 +163,8 @@ for (const c of publishedCourses) {
         .filter(([k]) => ["ConceptDiagram", "WorkflowMap", "AutomationMap", "BeforeAfter", "DecisionMatrix", "ComparisonCards", "MetricExplainer", "ExampleComparison", "BuildStep", "TryIt"].includes(k))
         .map(([k, n]) => (n > 1 ? `${k}×${n}` : k))
         .join(", ");
-      lines.push(`| ${i + 1} | ${r.title}${r.free ? " (gratis)" : ""} | ${r.kind} | ${PATTERN_LABEL[r.pattern]} | ${comps || "—"} | ${r.scene} | ${r.priority} |`);
+      const now = `${r.kind}, ${comps || "tekst"}`;
+      lines.push(`| ${i + 1} | ${r.title}${r.free ? " (gratis)" : ""} | ${now} | ${r.objective.replace(/\|/g, "/")} | ${r.problems.join(", ") || "—"} | ${PATTERN_LABEL[r.pattern]} | ${r.interaction} | ${r.sequence.replace(/\|/g, "/")} | ${r.engineParts} | ${r.priority} | ${r.status} |`);
     });
   lines.push("");
 }
@@ -139,7 +180,7 @@ lines.push("7. `ConceptDiagram` met een stroomtitel → geanimeerd proces; ander
 lines.push("");
 lines.push("Prioriteit 1 = eerste les van een cursus of gratis les (publiek zichtbaar, meeste bereik); 2 = eerste les van een module; 3 = overige.");
 
-const outDir = path.join(root, "docs/human-ahead");
+const outDir = path.join(root, "docs/learning");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(path.join(outDir, "visual-transformation-matrix.md"), lines.join("\n") + "\n");
 writeFileSync(path.join(outDir, "visual-transformation-matrix.json"), JSON.stringify(rows, null, 1));

@@ -32,7 +32,7 @@ export const seoGeoAiSearch: Course = {
       title: "Search verandert",
       promise: "Je snapt wat er écht verandert — en wat verkoopverhaal is.",
       lessons: [
-        { slug: "wat-is-geo-en-wat-verandert-er-werkelijk", title: "Wat is GEO en wat verandert er werkelijk?", kind: "read", minutes: 14, free: true, summary: "Van tien blauwe links naar één antwoord met bronnen. Wat dat betekent voor wie gevonden wil worden." },
+        { slug: "wat-is-geo-en-wat-verandert-er-werkelijk", sources: [{ title: "Google Search Central, AI features and your website", url: "https://developers.google.com/search/docs/appearance/ai-features", accessed: "2026-11-19", note: "geen aparte markup of AI-bestanden nodig; bestaande SEO-praktijk geldt; pagina moet geïndexeerd zijn" }], title: "Wat is GEO en wat verandert er werkelijk?", kind: "read", minutes: 14, free: true, summary: "Van tien blauwe links naar één antwoord met bronnen. Wat dat betekent voor wie gevonden wil worden." },
         { slug: "answer-engines-ai-overviews-en-llm-antwoorden", title: "Answer engines, AI Overviews en LLM-antwoorden", kind: "explain", minutes: 14, summary: "Drie soorten AI-zoeken naast elkaar, en hoe elk zijn bronnen kiest." },
         { slug: "zero-click-en-citatiegedrag", title: "Zero-click en citatiegedrag", kind: "read", minutes: 12, summary: "Steeds vaker komt er geen klik. Waarom genoemd worden soms meer waard is dan bezocht worden." },
       ],

@@ -45,7 +45,7 @@ export const aiAssistenten: Course = {
       title: "Context is belangrijker dan trucs",
       promise: "Je weet wat een model wel en niet 'weet' op het moment dat je iets vraagt.",
       lessons: [
-        { slug: "het-contextvenster-uitgelegd", title: "Het contextvenster uitgelegd", kind: "read", minutes: 12, summary: "Alles wat het model ziet, zit in één venster. Wat erbuiten valt bestaat niet. Wat dat betekent voor lange gesprekken." },
+        { slug: "het-contextvenster-uitgelegd", sources: [{ title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "definitie; chatinterfaces beheren het venster rollend (first in, first out); nauwkeurigheid daalt bij grote context" }], title: "Het contextvenster uitgelegd", kind: "read", minutes: 12, summary: "Alles wat het model ziet, zit in één venster. Wat erbuiten valt bestaat niet. Wat dat betekent voor lange gesprekken." },
         { slug: "bijlagen-projectkennis-en-gespreksstatus", title: "Bijlagen, projectkennis en gespreksstatus", kind: "explain", minutes: 14, summary: "Drie manieren om context mee te geven, en wanneer je welke gebruikt." },
         { slug: "een-gestructureerde-briefing-schrijven", title: "Een gestructureerde briefing schrijven", kind: "exercise", minutes: 25, summary: "Zet je bedrijfscontext één keer goed op papier: wie je bent, voor wie, hoe je klinkt, wat je nooit zegt." },
       ],

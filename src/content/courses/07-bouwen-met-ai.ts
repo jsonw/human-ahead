@@ -54,7 +54,7 @@ export const bouwenMetAi: Course = {
       title: "De moderne webstack",
       promise: "Je kunt een gesprek met een developer volgen.",
       lessons: [
-        { slug: "frontend-backend-database-auth-hosting", scene: "vijf-lagen-webapp", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
+        { slug: "frontend-backend-database-auth-hosting", sources: [{ title: "Supabase, Understanding API keys", url: "https://supabase.com/docs/guides/api/api-keys", accessed: "2026-11-19", note: "publishable vs secret key; secret key omzeilt RLS en hoort nooit in een browser" }, { title: "Next.js, Environment variables", url: "https://nextjs.org/docs/app/guides/environment-variables", accessed: "2026-11-19", note: "alleen NEXT_PUBLIC_-variabelen komen in de browserbundel" }], scene: "vijf-lagen-webapp", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
       ],
       quiz: [
         { id: "c7m3q1", kind: "single", prompt: "Waar hoort de controle 'mag deze gebruiker deze gegevens zien' thuis?", options: [{ id: "a", text: "In de frontend" }, { id: "b", text: "In de backend en de database, nooit alleen in de frontend", correct: true }, { id: "c", text: "Bij de hosting" }], explanation: "Alles in de frontend kan door een gebruiker worden omzeild. Autorisatie hoort aan de kant die de gebruiker niet kan aanpassen." },

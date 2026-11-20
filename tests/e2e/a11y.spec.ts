@@ -21,7 +21,7 @@ test("demo dashboard and lesson pass axe", async ({ page }) => {
   await page.goto("/demo");
   const skip = page.getByRole("button", { name: /Overslaan/ });
   if (await skip.isVisible().catch(() => false)) await skip.click();
-  for (const path of ["/app", "/app/courses/ai-voor-ondernemers/ai-zonder-jargon", "/app/visibility"]) {
+  for (const path of ["/app", "/app/courses/ai-voor-ondernemers/ai-zonder-jargon", "/app/courses/ai-klantcontact/ophalen-context-geven-antwoorden", "/app/visibility"]) {
     await page.goto(path);
     // Let reveal/blur-in animations settle so contrast is measured on the final colours.
     await page.waitForTimeout(2500);

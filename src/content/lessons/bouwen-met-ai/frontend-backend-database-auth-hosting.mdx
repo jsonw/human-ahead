@@ -53,7 +53,7 @@ Drie namen die je vaak samen ziet, ook in gegenereerde apps. Zo passen ze op de 
 
 **Next.js** is een raamwerk voor frontend én backend in één project. Een deel van de code draait in de browser, een deel op de server. Dat onderscheid is belangrijk: in Next.js is een omgevingsvariabele met het voorvoegsel `NEXT_PUBLIC_` zichtbaar in de browser; alle andere blijven op de server. Een geheime sleutel die per ongeluk dat voorvoegsel krijgt, is openbaar.
 
-**Supabase** levert de database (PostgreSQL), de authenticatie en de toegangsregels per rij. Het heeft twee soorten sleutels. De publieke sleutel mag in de browser, omdat hij alleen werkt binnen de toegangsregels. De 'service role'-sleutel omzeilt alle toegangsregels en hoort uitsluitend op de server, in een omgevingsvariabele zonder publiek voorvoegsel.
+**Supabase** levert de database (PostgreSQL), de authenticatie en de toegangsregels per rij. Het heeft twee soorten sleutels. De publieke sleutel (Supabase noemt hem tegenwoordig *publishable key*, voorheen *anon key*) mag in de browser, omdat hij alleen werkt binnen de toegangsregels. De geheime sleutel (*secret key*, voorheen *service role key*) omzeilt alle toegangsregels en hoort uitsluitend op de server, in een omgevingsvariabele zonder publiek voorvoegsel. Supabase zegt het zelf zo: nooit in een browser, een uitgeleverde app of in broncode.
 
 **Vercel** host de app, voert de servercode uit en bewaart de omgevingsvariabelen. Het is de plek waar je controleert welke sleutels waar staan.
 

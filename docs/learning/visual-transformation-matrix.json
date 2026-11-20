@@ -1,5 +1,11 @@
 [
  {
+  "objective": "Wat mensen bedoelen als ze \"AI\" zeggen — en waarom dat vier verschillende dingen tegelijk is.",
+  "problems": [],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten: 1. Regels → 2. Machine learning → 3. Generatieve AI → 4. Agents; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "gepland · prioriteit 1",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Wat AI eigenlijk is",
@@ -31,6 +37,12 @@
   "priority": 1
  },
  {
+  "objective": "Hoe machine learning, generatieve AI en een LLM zich tot elkaar verhouden.",
+  "problems": [],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten: Jouw vraag + context → Voorspel volgend stukje → Voeg toe, herhaal → Tekst; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "gepland · prioriteit 1",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Wat AI eigenlijk is",
@@ -63,6 +75,12 @@
   "priority": 1
  },
  {
+  "objective": "Het verschil tussen opzoeken (database, zoekmachine) en voorspellen (taalmodel).",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Wat AI eigenlijk is",
@@ -94,6 +112,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf plekken waar een model voorspelbaar de mist in gaat.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Bronnen → Precieze cijfers → Wetsartikelen → Citaten → Lokale details; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Wat AI eigenlijk is",
@@ -125,6 +149,12 @@
   "priority": 3
  },
  {
+  "objective": "Het verschil tussen de FAQ-bot van tien jaar geleden en een assistent die jouw documenten meeleest.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: 1. FAQ-bot → 2. Chat-assistent → 3. Assistent met context; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -156,6 +186,12 @@
   "priority": 2
  },
  {
+  "objective": "Wat \"multimodaal\" betekent en waarom het meer is dan plaatjes genereren.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -187,6 +223,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een reasoning-model anders doet dan een standaardmodel, en wat het níet anders doet.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -219,6 +261,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een agent onderscheidt van een chatbot — en waarom dat niet intelligentie is.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Aanvraag komt binnen → Classificeer (vaste AI-stap) → Agent: onderzoek de klant (variabel) → Conceptvoorstel → Mens leest en verstuurt → Onbekend bedrijf → handmatig; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -250,6 +298,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat AI, AGI en superintelligentie betekenen, en waarom alleen de eerste term iets beschrijft dat je kunt kopen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Aangetoond → In ontwikkeling → Speculatie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -279,6 +333,12 @@
   "priority": 3
  },
  {
+  "objective": "Wie de belangrijkste modellen maakt en waar elke aanbieder zich op richt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Model → Product → Kanaal; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "De belangrijkste modellen",
@@ -309,6 +369,12 @@
   "priority": 2
  },
  {
+  "objective": "Hoe een search-first product werkt: eerst zoeken, dan antwoorden, met bronnen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Vraag → Zoeken → Bronnen kiezen → Antwoord + citaties → Klik (misschien); per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "De belangrijkste modellen",
@@ -340,6 +406,12 @@
   "priority": 3
  },
  {
+  "objective": "De acht criteria waarop je een model of product beoordeelt, en waarom drie ervan poortwachters zijn.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Drie taken → Poortwachters → Weging → Proef → Datum; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "De belangrijkste modellen",
@@ -371,6 +443,14 @@
   "priority": 3
  },
  {
+  "objective": "**Privacy:** komen er persoonsgegevens of vertrouwelijke bedrijfsgegevens in deze taak? Zo ja: gebruikt dit accounttype mijn invoer voor training, en is er een verwerkersovereenkomst? Controleer dit in de instellingen en de actuele voorwaarden, niet in je geheugen.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "De belangrijkste modellen",
@@ -397,6 +477,12 @@
   "priority": 3
  },
  {
+  "objective": "Waar AI in marketing, sales en service tijd wint zonder dat de klant iets merkt dat hij niet wil merken.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Vóór het klantmoment → Het klantmoment → Ná het klantmoment; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Waar AI waarde oplevert",
@@ -428,6 +514,12 @@
   "priority": 2
  },
  {
+  "objective": "De drie werkwoorden waar AI in operations en administratie het meest oplevert: classificeren, samenvatten, structureren.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Waar AI waarde oplevert",
@@ -460,6 +552,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe ver je als niet-technische ondernemer komt met AI in content, software en kenniswerk, en waar het ophoudt.",
+  "problems": [],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten: 1. Concept → 2. Intern prototype → 3. Productie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Waar AI waarde oplevert",
@@ -492,6 +590,12 @@
   "priority": 3
  },
  {
+  "objective": "De drie soorten situaties waar AI niet het antwoord is.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Beslissingen over mensen → Cijfers die moeten kloppen → Vertrouwen is het product; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Waar AI waarde oplevert",
@@ -523,6 +627,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier vakken van de impact × inspanning-matrix en wat je in elk vak doet.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Vind jouw eerste use cases",
@@ -554,6 +664,14 @@
   "priority": 2
  },
  {
+  "objective": "**Patroon of feit?** Gaat het om vorm, toon, structuur, indelen, samenvatten (patroon)? Of om iets opzoeken, berekenen of beslissen (feit)? Patroon blijft staan. Feit gaat eruit, of wordt herschreven tot de patroonkant ervan (\"niet: de btw berekenen; wel: de toelichting bij de btw-afwijking schrijven\").",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Vind jouw eerste use cases",
@@ -580,6 +698,12 @@
   "priority": 3
  },
  {
+  "objective": "**Hoeveel uur per maand scheelt het?** Reken het uit met de tijden en frequentie die je in de vorige les hebt opgeschreven. Minder dan een uur per maand: 1. Een tot vier uur: 2. Meer dan vier uur: 3.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Vind jouw eerste use cases",
@@ -606,6 +730,15 @@
   "priority": 3
  },
  {
+  "objective": "**De taak**, in de vaste vorm.",
+  "problems": [
+   "lang",
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Vind jouw eerste use cases",
@@ -633,6 +766,14 @@
   "priority": 3
  },
  {
+  "objective": "Wat er gebeurt tussen jouw vraag en het antwoord van een AI-assistent.",
+  "problems": [
+   "alleen tekst"
+  ],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "scène v1 (8 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Goede instructies geven",
@@ -659,6 +800,12 @@
   "priority": 1
  },
  {
+  "objective": "Waarom \"de perfecte prompt\" niet bestaat, en wat er wél bestaat.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Doel → Context → Grenzen → Materiaal → Vorm → Criteria; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "scène v1 (8 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Goede instructies geven",
@@ -691,6 +838,12 @@
   "priority": 1
  },
  {
+  "objective": "Wat elk van de zes onderdelen van een briefing precies doet, en wat er misgaat als het ontbreekt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Goede instructies geven",
@@ -723,6 +876,12 @@
   "priority": 3
  },
  {
+  "objective": "**Context:** voor wie, wat weet die persoon al, wat is er eerder gebeurd. Alleen wat niet uit het materiaal blijkt.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Goede instructies geven",
@@ -749,6 +908,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat het contextvenster is en waarom alles wat erbuiten valt voor het model niet bestaat.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Vaste instructies → Bijlagen → Gesprek tot nu toe → Je laatste vraag → Het antwoord; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Context is belangrijker dan trucs",
@@ -779,6 +944,12 @@
   "priority": 2
  },
  {
+  "objective": "De drie manieren om context in het venster te krijgen: bijlagen, projectkennis en gespreksstatus.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Context is belangrijker dan trucs",
@@ -810,6 +981,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat je doet, in de woorden die een klant zou gebruiken. Niet \"integrale interieuroplossingen\" maar \"we richten kantoren en winkels in\".",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Context is belangrijker dan trucs",
@@ -835,6 +1012,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom tien patronen vrijwel al je tekstwerk afdekken, en wat een patroon precies is.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Promptpatronen",
@@ -867,6 +1050,12 @@
   "priority": 2
  },
  {
+  "objective": "Drie patronen voor keuzes maken en werk beoordelen: vergelijken, genereren en bekritiseren.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Promptpatronen",
@@ -899,6 +1088,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier structuurpatronen: extraheren, transformeren, classificeren en plannen.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: 200 losse reacties → Indelen in vijf categorieën → Tellen per categorie → Samenvatten per categorie → Jij leest 'overig' en beslist; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Promptpatronen",
@@ -931,6 +1126,12 @@
   "priority": 3
  },
  {
+  "objective": "Herschrijven, samenvatten, analyseren",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Promptpatronen",
@@ -957,6 +1158,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom het eerste antwoord een concept is en geen eindproduct, ook bij een goede briefing.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Concept → Kritiek → Verbeteren → Controleren; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "AI als sparringpartner",
@@ -988,6 +1195,12 @@
   "priority": 2
  },
  {
+  "objective": "Waaruit een vervolgvraag bestaat die het model echt kan gebruiken.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Wat → Waarom → Voorbeeld; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "AI als sparringpartner",
@@ -1016,6 +1229,12 @@
   "priority": 3
  },
  {
+  "objective": "Blijf in je rol tot ik 'stop' zeg. Geef geen uitleg over wat je doet en geen tips tussendoor.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "AI als sparringpartner",
@@ -1043,6 +1262,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben, los van de naam die elke leverancier eraan geeft.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Systeeminstructie → Kennis → Gesprek; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Projecten en herbruikbare assistenten",
@@ -1075,6 +1300,14 @@
   "priority": 2
  },
  {
+  "objective": "Hoe een leeg project in ongeveer een half uur een werkende bedrijfsassistent wordt.",
+  "problems": [
+   "alleen tekst"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Projecten en herbruikbare assistenten",
@@ -1101,6 +1334,12 @@
   "priority": 3
  },
  {
+  "objective": "**Naam.** Kort, zodat je hem kunt aanroepen: \"Workflow Offerte\".",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Aantekeningen bezoek + prijsopbouw → Extraheren: wat, waar, wensen, zorgen → Transformeren naar offertesjabloon → Genereren: begeleidende mail → Jij: bedragen, data, beloftes → Offerte + mail, klaar voor verzending; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Projecten en herbruikbare assistenten",
@@ -1128,6 +1367,12 @@
   "priority": 3
  },
  {
+  "objective": "Zet alles bij elkaar in een werkende assistent en test hem op drie echte taken van deze week.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Bedrijfscontext → Toonprofiel → Systeeminstructie → Kwaliteitslijst → Workflows; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Projecten en herbruikbare assistenten",
@@ -1156,6 +1401,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe je een assistent dwingt om onderscheid te maken tussen wat hij weet, wat hij vermoedt en wat hij gokt.",
+  "problems": [],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten: Zeker → Waarschijnlijk → Onzeker; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Betrouwbaarheid",
@@ -1186,6 +1437,12 @@
   "priority": 2
  },
  {
+  "objective": "De drie soorten gegevens die je niet zomaar in een assistent plakt: persoonsgegevens, bedrijfsgeheimen en vertrouwelijke gegevens van anderen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: 1. Nodig? → 2. Anonimiseren? → 3. Zakelijke omgeving? → 4. Twijfel?; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Betrouwbaarheid",
@@ -1217,6 +1474,12 @@
   "priority": 3
  },
  {
+  "objective": "De drie plekken in een workflow waar menselijke controle kan zitten, en welke bij welk werk past.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Vooraf: briefing en input → Concept → Tussen: kritiek en keuze → Verbeterde versie → Achteraf: vóór verzending → Naar buiten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Betrouwbaarheid",
@@ -1250,6 +1513,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat GEO is, in één zin die je aan een collega kunt uitleggen.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Vraag → AI leest bronnen → Eén antwoord → Soms een klik; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "gepland · prioriteit 1",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Search verandert",
@@ -1282,6 +1551,12 @@
   "priority": 1
  },
  {
+  "objective": "De drie soorten AI-zoeken die je klanten gebruiken, en waarin ze fundamenteel verschillen.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Vraag → Kiezen → Retrieval → Antwoord; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Search verandert",
@@ -1315,6 +1590,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat zero-click precies betekent en waarom het al bestond vóór AI.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Vraag gesteld → Antwoord met drie namen → Soms: klik → Vaker: geen klik; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Search verandert",
@@ -1347,6 +1628,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe je de vraag achter een zoekterm herkent, en waarom die vraag je pagina bepaalt.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Zoekterm → Intentie → Vraag → Pagina; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "SEO-fundamenten blijven belangrijk",
@@ -1378,6 +1665,12 @@
   "priority": 2
  },
  {
+  "objective": "De drie stappen waarmee een systeem je pagina vindt, leest en opslaat, en waar het meestal misgaat.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Crawlen → Renderen en lezen → Indexeren → Kiezen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "SEO-fundamenten blijven belangrijk",
@@ -1410,6 +1703,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat autoriteit in zoeken concreet betekent: links, vermeldingen en aantoonbare expertise.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Links → Vermeldingen → Aantoonbare expertise; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "SEO-fundamenten blijven belangrijk",
@@ -1441,6 +1740,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een entiteit is in de ogen van een zoeksysteem, en waarom jouw bedrijf er een moet zijn.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Wie is dit? → Wat beantwoordt deze pagina? → Is het betrouwbaar? → Bron gekozen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO: Generative Engine Optimization",
@@ -1476,6 +1781,12 @@
   "priority": 2
  },
  {
+  "objective": "Waarom een samenvatting van andermans kennis geen reden is om jou te citeren.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Samenvatting → Eigen voorbeeld → Eigen cijfers → Eigen raamwerk; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO: Generative Engine Optimization",
@@ -1508,6 +1819,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een zin citeerbaar maakt, en hoe je er een schrijft.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Uit de alinea gehaald → Naast andere bronnen gezet → Op datum beoordeeld → Geciteerd; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO: Generative Engine Optimization",
@@ -1538,6 +1855,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat topic authority is en waarom het iets anders is dan veel content hebben.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten: Kernpagina → Deelvraag 1 → Deelvraag 2 → Deelvraag 3 → Deelvraag 4; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO: Generative Engine Optimization",
@@ -1571,6 +1894,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een direct antwoordblok is en waarom het bovenaan hoort, voor drie soorten lezers tegelijk.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Hoofdkop → Antwoordblok → Uitleg → Bewijs → Volgende stap; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Schrijven voor mensen, search en AI",
@@ -1607,6 +1936,12 @@
   "priority": 2
  },
  {
+  "objective": "Wanneer een vergelijkingstabel een vraag beantwoordt die tekst niet goed kan beantwoorden.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Tabel → FAQ → Koppen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Schrijven voor mensen, search en AI",
@@ -1638,6 +1973,12 @@
   "priority": 3
  },
  {
+  "objective": "Volledige voor-en-na: we herschrijven samen een dienstenpagina tot een pagina die vragen beantwoordt, bewijs levert en citeerbaar is.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Schrijven voor mensen, search en AI",
@@ -1667,6 +2008,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat gestructureerde data is: een machineleesbare laag over wie je bent en wat een pagina is.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Zichtbare pagina → JSON-LD-blok → Systeem leest beide → Begrip; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Gestructureerde data",
@@ -1700,6 +2047,12 @@
   "priority": 2
  },
  {
+  "objective": "De vier schema-types die bijna elk bedrijf nodig heeft, en op welke pagina's ze horen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Organization → Article → Course → BreadcrumbList; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Gestructureerde data",
@@ -1733,6 +2086,12 @@
   "priority": 3
  },
  {
+  "objective": "Wanneer een Person-beschrijving zinvol is, en hoe die het bewijs van expertise ondersteunt.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Staat het zichtbaar op de pagina? → Is het waar en controleerbaar? → Is dit echt wat het type beschrijft? → Markeren; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Gestructureerde data",
@@ -1763,6 +2122,12 @@
   "priority": 3
  },
  {
+  "objective": "Langs welke vier routes een bezoeker vanuit een AI-assistent op je site komt, en welke daarvan je in analytics terugziet.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Klik met referrer → Klik zonder referrer → AI Overview in Google → Geen klik, naam onthouden; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -1795,6 +2160,15 @@
   "priority": 2
  },
  {
+  "objective": "Hoe je in een analytics-omgeving een segment bouwt dat alleen AI-verwijzingen bevat.",
+  "problems": [
+   "alleen tekst",
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -1821,6 +2195,12 @@
   "priority": 3
  },
  {
+  "objective": "Welk soort pagina's AI-verkeer trekt, en waarom dat zelden je homepage is.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Klant stelt vraag → Assistent kiest bron → Antwoord met link → Klik landt diep → Jij leest terug; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -1849,6 +2229,12 @@
   "priority": 3
  },
  {
+  "objective": "Zet conversiemeting op voor AI-verkeer: bellen, offerte, contact, inschrijven.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -1874,6 +2260,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf redenen waarom een deel van je AI-verkeer nooit in analytics verschijnt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Geen klik → Referrer weg → Verstopt in Google → Antwoorden variëren → Ondergrens; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -1904,6 +2296,12 @@
   "priority": 3
  },
  {
+  "objective": "Bezoeken, bronnen, landingspagina's, conversies en trend in één overzicht.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -1929,6 +2327,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat verkeer, vermelding, citatie, zichtbaarheid en conversie precies betekenen, en waar je elk meet.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Vermelding → Citatie → Zichtbaarheid → Verkeer → Conversie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-zichtbaarheid meten",
@@ -1961,6 +2365,12 @@
   "priority": 2
  },
  {
+  "objective": "**Onderwerp:** het thema in één of twee woorden (warmtepomp, kantoorinrichting, loopbaancoaching).",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-zichtbaarheid meten",
@@ -1987,6 +2397,12 @@
   "priority": 3
  },
  {
+  "objective": "Welke twee assistenten, en of je de zoekfunctie expliciet aanzet.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-zichtbaarheid meten",
@@ -2013,6 +2429,12 @@
   "priority": 3
  },
  {
+  "objective": "**Vermelding:** aantal metingen waarin je genoemd werd, gedeeld door zestig. Schrijf het als 'x van 60 (y%)'. Beide, altijd.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-zichtbaarheid meten",
@@ -2039,6 +2461,12 @@
   "priority": 3
  },
  {
+  "objective": "Waar AI-systemen over je bedrijf lezen behalve op je website, en hoe die bronnen samen één beeld vormen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Je website → Google Bedrijfsprofiel → LinkedIn en social → Reviews en directories → Bronnen van derden → Eén entiteit; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Je kanalen AI-ready maken",
@@ -2071,6 +2499,12 @@
   "priority": 2
  },
  {
+  "objective": "De vijf elementen die op elk kanaal hetzelfde moeten zijn, en wat per kanaal juist mag verschillen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Naam → Beschrijving → Diensten → Locaties → Bewijs; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Je kanalen AI-ready maken",
@@ -2100,6 +2534,12 @@
   "priority": 3
  },
  {
+  "objective": "**Consistentie.** Komen naam, kernzin, dienstenlijst en locatie overeen met de bron van waarheid? 2 is letterlijk gelijk, 1 is herkenbaar maar met andere woorden, 0 is afwijkend of tegenstrijdig.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Je kanalen AI-ready maken",
@@ -2125,6 +2565,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier eigenschappen die content bronwaardig maken: directheid, bewijs, expertise en originele bijdrage.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Directheid → Bewijs → Expertise → Originele bijdrage; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Content die wordt gebruikt als bron",
@@ -2157,6 +2603,12 @@
   "priority": 2
  },
  {
+  "objective": "Hoe een pagina die in AI-antwoorden wordt geciteerd van boven naar beneden is opgebouwd, en waarom elk onderdeel er staat.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Content die wordt gebruikt als bron",
@@ -2186,6 +2638,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom zichtbaar onderhoud een signaal is voor systemen én mensen, en hoe je het in een kwartier per kwartaal bijhoudt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Versheid → Verwijzingen → Geloofwaardige bron; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Content die wordt gebruikt als bron",
@@ -2215,6 +2673,12 @@
   "priority": 3
  },
  {
+  "objective": "De zeven zichtbare factoren waarmee je verklaart waarom een concurrent wordt genoemd waar jij het niet wordt.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Op hun site → Buiten hun site → In de antwoorden; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Concurrenten analyseren",
@@ -2244,6 +2708,12 @@
   "priority": 2
  },
  {
+  "objective": "Eén die wint op de vraag die jij het liefst zou winnen. Dit is de belangrijkste.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Concurrenten analyseren",
@@ -2269,6 +2739,12 @@
   "priority": 3
  },
  {
+  "objective": "Welke vier dingen over antwoordmachines je van buiten niet kunt zien, en waarom dat geen reden is om te raden.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Concurrenten analyseren",
@@ -2296,6 +2772,12 @@
   "priority": 3
  },
  {
+  "objective": "De zeven dimensies van de GEO-audit en welke controles per dimensie waarneembaar zijn.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Vindbaarheid → Entiteit → Antwoordbaarheid → Bewijs → Structuur → Onderwerpdekking → Conversie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO-audit en groeisysteem",
@@ -2325,6 +2807,12 @@
   "priority": 2
  },
  {
+  "objective": "GEO-audit: alle bevindingen uit het blok Actieplan, voor elk van je drie pagina's. Hetzelfde probleem op drie pagina's wordt één regel met 'drie pagina's' erachter.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO-audit en groeisysteem",
@@ -2351,6 +2839,14 @@
   "priority": 3
  },
  {
+  "objective": "Eén filter, één rapport, vijf minuten. Dan weet je of er nu al iets binnenkomt.",
+  "problems": [
+   "alleen tekst"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO-audit en groeisysteem",
@@ -2375,6 +2871,12 @@
   "priority": 3
  },
  {
+  "objective": "SEO-baseline, AI-referral-baseline, AI-visibility-baseline, concurrentiebenchmark, GEO-audit, 90-dagenplan en meetdashboard in één document.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO-audit en groeisysteem",
@@ -2401,6 +2903,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier vragen die vóór elke campagne beantwoord moeten zijn.",
+  "problems": [],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten: Markt → Doelgroep → Probleem → Aanbod; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "gepland · prioriteit 1",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "AI-marketingstrategie",
@@ -2432,6 +2940,12 @@
   "priority": 1
  },
  {
+  "objective": "Wat positionering is: de ene reden waarom een klant jou kiest en niet de buurman.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Markt, doelgroep, probleem, aanbod → Positionering → Kanaal → Strategie op één pagina; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "AI-marketingstrategie",
@@ -2462,6 +2976,12 @@
   "priority": 3
  },
  {
+  "objective": "Zou een klant dit zo zeggen, of klinkt het als een brochure?",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "AI-marketingstrategie",
@@ -2489,6 +3009,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe je honderden reviews en een handvol interviews terugbrengt tot thema's, pijnpunten en letterlijke klanttaal.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Verzamelen → Classificeren → Tellen → Lezen per thema → Vijf pijnpunten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Klantonderzoek",
@@ -2522,6 +3048,12 @@
   "priority": 2
  },
  {
+  "objective": "Hoe je in een uur in kaart brengt wat concurrenten beloven en wat ze allemaal hetzelfde zeggen.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Klantonderzoek",
@@ -2551,6 +3083,12 @@
   "priority": 3
  },
  {
+  "objective": "Wie reviews schrijft en wie niet, en wat dat betekent voor wat je eruit kunt halen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Zeer tevreden → Prima, verder geen mening → Zeer ontevreden → Afgehaakt vóór de koop; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Klantonderzoek",
@@ -2581,6 +3119,12 @@
   "priority": 3
  },
  {
+  "objective": "Alle reviews van het afgelopen jaar, van elk platform waar je ze hebt.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Reviews, mails, gesprekken, afhakers → Anonimiseren, in één bestand → Classificeren: thema, lading, citaat → Tellen, klein-en-fel apart → Citaten controleren, bias noteren → Vijf pijnpunten in klanttaal; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Klantonderzoek",
@@ -2608,6 +3152,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een boodschaphiërarchie is: één hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Hoofdbelofte → Drie onderbouwingen → Bewijs per onderbouwing → Alle uitingen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Positionering en boodschap",
@@ -2639,6 +3189,12 @@
   "priority": 2
  },
  {
+  "objective": "Waarom bezwaren het deel van je boodschap zijn dat je het liefst overslaat, en waarom dat precies verkeerd is.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Positionering en boodschap",
@@ -2669,6 +3225,12 @@
   "priority": 3
  },
  {
+  "objective": "Een toonprofiel dat AI kan volgen, gebouwd uit je eigen beste teksten.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Vijf eigen teksten → Do's en don'ts → Ritme → Aanspreekvorm → Begin, einde, structuur; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Positionering en boodschap",
@@ -2696,6 +3258,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een campagne-idee is, en waarom \"we gaan onze warmtepompen promoten\" er geen is.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Hoofdbelofte + bezwaren → Het grote idee → Kanaalplan → Eén briefing → Uitingen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Campagneontwikkeling",
@@ -2728,6 +3296,12 @@
   "priority": 2
  },
  {
+  "objective": "Hoe je uit één briefing een landingspagina-concept, een e-mailreeks van drie, socialposts en betaalde varianten laat maken, in één werksessie.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Briefing in project → Landingspagina → E-mailreeks → Socialposts → Betaalde varianten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Campagneontwikkeling",
@@ -2756,6 +3330,12 @@
   "priority": 3
  },
  {
+  "objective": "**Welke onderbouwing voorop:** variant A opent met bewijs één, B met bewijs twee, C met bewijs drie.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Campagneontwikkeling",
@@ -2783,6 +3363,12 @@
   "priority": 3
  },
  {
+  "objective": "Het verschil tussen personaliseren op gedrag en context en personaliseren op wie iemand is.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Personalisatie",
@@ -2815,6 +3401,12 @@
   "priority": 2
  },
  {
+  "objective": "Drie begrippen uit de AVG die bepalen wat je met klantgegevens mag doen: grondslag, doelbinding, dataminimalisatie.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Grondslag → Doelbinding → Dataminimalisatie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Personalisatie",
@@ -2845,6 +3437,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom een campagne zonder nulmeting niet te beoordelen is, hoe goed de cijfers achteraf ook lijken.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Doel → Nulmeting → Primaire conversie → Tussenstappen → Meetplan; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Meting",
@@ -2877,6 +3475,12 @@
   "priority": 2
  },
  {
+  "objective": "Wat een klant je kost (CAC), hoe je het grof maar eerlijk berekent, en waarom het getal er alleen toe doet naast wat een klant opbrengt.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Totaal → Per bron, grof → Per uiting → Exacte bijdrage; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Meting",
@@ -2909,6 +3513,12 @@
   "priority": 3
  },
  {
+  "objective": "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document — klaar om morgen te starten.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Dag 0: nulmeting vast, briefing klaar → Dag 1–3: landingspagina live, meting getest → Dag 4–25: kanalen volgens plan → Dag 10 en 20: tussenstand, één bijsturing max → Afwijking van briefing → terug naar idee → Dag 30: vergelijken met nulmeting → Eén geleerde les voor campagne 2; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Meting",
@@ -2937,6 +3547,12 @@
   "priority": 3
  },
  {
+  "objective": "De zes vragen die elk contentstuk moet kunnen beantwoorden.",
+  "problems": [],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten: Doel → Doelgroep → Onderwerp → Vorm → Verspreiding → Conversie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "gepland · prioriteit 1",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Strategie vóór generatie",
@@ -2968,6 +3584,12 @@
   "priority": 1
  },
  {
+  "objective": "**Naam**, in de woorden van de klant. Niet \"Duurzaamheid\" maar \"Wat een lagere energierekening je echt kost\".",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Wat klanten vragen → Wat jij verkoopt → Waar jij iets over weet → Pijler; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Strategie vóór generatie",
@@ -2994,6 +3616,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom \"schrijf een artikel over X\" de duurste opdracht is die je een model kunt geven.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Briefing → Outline → Concept → Redactie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Schrijven met AI",
@@ -3026,6 +3654,12 @@
   "priority": 2
  },
  {
+  "objective": "De vier dingen die een concept van jou maken en die geen model kan toevoegen.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Ervaring → Voorbeelden → Mening → Controle; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Schrijven met AI",
@@ -3057,6 +3691,14 @@
   "priority": 3
  },
  {
+  "objective": "**Kop**: de vraag van de lezer, of het antwoord erop. Laat het model vijf varianten geven en kies er zelf een; schrijf hem desnoods zelf.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Schrijven met AI",
@@ -3083,6 +3725,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe je uit vijf eigen teksten een stemprofiel haalt dat een model kan volgen.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Vijf teksten → Analyse → Correctie → Profiel → Vast in project; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Merkstemsysteem",
@@ -3109,6 +3757,12 @@
   "priority": 2
  },
  {
+  "objective": "**woord**: een woord of uitdrukking die niet van jou is",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Merkstemsysteem",
@@ -3136,6 +3790,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom een beeldbriefing dezelfde logica volgt als een tekstbriefing.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Onderwerp → Compositie → Licht en stijl → Referentie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Beeld",
@@ -3170,6 +3830,12 @@
   "priority": 2
  },
  {
+  "objective": "**Kleur**: welk palet, hoe verzadigd, welke kleur nooit. \"Gedempte aardetinten en grijs, lage verzadiging, nooit fel blauw of oranje.\"",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Beeld",
@@ -3197,6 +3863,12 @@
   "priority": 3
  },
  {
+  "objective": "De drie lagen van een korte video: script, storyboard, stem, en in welke volgorde je ze maakt.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Kernstuk → Script → Storyboard → Opname → Montage; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Video en audio",
@@ -3228,6 +3900,12 @@
   "priority": 2
  },
  {
+  "objective": "Waarom één lange opname de beste bron is voor tien korte video's.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Lange opname → Transcript → Momenten → Knippen → Ondertitels → Plaatsen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Video en audio",
@@ -3259,6 +3937,14 @@
   "priority": 3
  },
  {
+  "objective": "Hoe je één interview van twintig minuten omzet in tien contentstukken in verschillende vormen.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Opname + transcript → Inzichtenlijst → Kernstuk → Afgeleiden → Fragmenten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Hergebruik",
@@ -3288,6 +3974,12 @@
   "priority": 2
  },
  {
+  "objective": "De zeven stappen van een contentworkflow en wat er bij elke stap gecontroleerd wordt.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: 1. Idee (uit pijler) → 2. Brief (zes vragen + materiaal) → 3. Concept (outline → tekst) → 4. Review (redactie + factcheck) → 5. Publiceren → 6. Hergebruiken (afgeleiden) → 7. Meten (3 signalen); per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Contentworkflow",
@@ -3320,6 +4012,12 @@
   "priority": 2
  },
  {
+  "objective": "**Contentbriefing** in zes regels (module 1), met de regel \"schrijf nog niets, stel eerst drie vragen\"",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Pijlers → Stemprofiel + stijlgids → Kalender → Workflow → Sjablonen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Contentworkflow",
@@ -3348,6 +4046,12 @@
   "priority": 3
  },
  {
+  "objective": "De zes blokken waar elke automatisering uit bestaat.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: 1. Formulier verstuurd → 2. Naam, e-mail, bedrijf, bericht → 3. Zakelijk adres? Al bekend? → 4. Rij in CRM, label, melding → 5. Lead zichtbaar met bron → 6. Geen e-mail → melding 'onvolledig'; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "scène v1 (9 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Denk in workflows, niet in tools",
@@ -3379,6 +4083,12 @@
   "priority": 1
  },
  {
+  "objective": "Breng een echt proces in kaart tot op de losse handeling. Pas dan zie je waar de tijd weglekt.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Denk in workflows, niet in tools",
@@ -3404,6 +4114,12 @@
   "priority": 3
  },
  {
+  "objective": "De drie stopsignalen die zeggen dat je dit proces niet moet automatiseren.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Te weinig volume → Te veel uitzonderingen → Te hoge foutkosten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Denk in workflows, niet in tools",
@@ -3432,6 +4148,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat alle no-code automatiseringsplatforms gemeen hebben, zodat je er maar één hoeft te leren.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "No-code automatisering",
@@ -3463,6 +4185,14 @@
   "priority": 2
  },
  {
+  "objective": "Formulierinzending → bericht in je chat. Eén trigger, één actie, en je snapt het principe.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Formulier verstuurd → Naam, e-mail, bericht → Bericht in chatkanaal; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "No-code automatisering",
@@ -3489,6 +4219,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat een webhook is, in één beeld dat je aan een collega kunt doorgeven.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Gebeurtenis → Bericht naar je adres → Workflow start → Bevestiging terug; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Webhooks en API's",
@@ -3522,6 +4258,12 @@
   "priority": 2
  },
  {
+  "objective": "Wat een API is, met de vier woorden die in elke uitleg terugkomen: endpoint, verzoek, antwoord, sleutel.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Verzoek → Endpoint → Antwoord → Volgende node; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Webhooks en API's",
@@ -3554,6 +4296,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf plekken waar een AI-stap een workflow slimmer maakt, en wat ze gemeen hebben.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Formulier verstuurd → Classificeer: offerte / vraag / spam / onzeker → Onzeker? → mens. Spam? → stop → Extraheer: bedrijf, locatie, budgetindicatie → Concept: eerste reactie in eigen toon → Rij in CRM + concept in concepten-map → Collega leest en verstuurt → Model antwoordt niet → melding, geen concept; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "AI toevoegen",
@@ -3585,6 +4333,14 @@
   "priority": 2
  },
  {
+  "objective": "Voeg classificatie toe aan je eerste workflow en test op twintig echte berichten.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "AI toevoegen",
@@ -3612,6 +4368,12 @@
   "priority": 3
  },
  {
+  "objective": "Het verschil tussen een workflow die elke keer hetzelfde doet en een agent die zelf de stappen kiest.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Doel → Kies tool → Resultaat → Kies opnieuw; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Agents versus workflows",
@@ -3645,6 +4407,12 @@
   "priority": 2
  },
  {
+  "objective": "Vijf vragen die bepalen of een agent in een proces zinvol is.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten: 1. Vaste regels? → 2. Fout bereikt klant of geld? → 3. Leest een mens het resultaat? → 4. Alleen leestools genoeg? → 5. Logging en plafond?; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Agents versus workflows",
@@ -3673,6 +4441,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe een agent-opzet die in de demo overtuigt, in productie op vier plekken misgaat.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Mail in storingen-inbox → Agent: handel deze melding af → Tool: zoek klant → Tool: bekijk beschikbaarheid → Tool: maak afspraak → Tool: verstuur mail → Mail in storingen-inbox → Open zaak voor dit adres? → toevoegen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Agents versus workflows",
@@ -3703,6 +4477,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier dingen die je aan elke workflow toevoegt voordat hij in productie gaat.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Webhook: formulier → Ontdubbeling: inzending-id al gezien? → stop → Log: ontvangen, id, tijdstip → CRM-aanroep met timeout 15 s en 3 retries → Log: resultaat, duur, status → Na 3 retries → melding beheerder, in wachtrij; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Betrouwbaarheid",
@@ -3733,6 +4513,12 @@
   "priority": 2
  },
  {
+  "objective": "Waar de menselijke goedkeuringsstap zit, en hoe je hem bouwt zodat hij niet vervelend wordt.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Lead binnen → Classificeer + concept → Rij in CRM (omkeerbaar) → Goedkeuren: concept + klantnaam + bron → Verstuur (onomkeerbaar) → Na 2 dagen geen beslissing → melding; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Betrouwbaarheid",
@@ -3763,6 +4549,14 @@
   "priority": 3
  },
  {
+  "objective": "Hoe je merkt dat het misgaat vóór je klant het merkt, en hoe je het stopt met één knop.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Betrouwbaarheid",
@@ -3789,6 +4583,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe alle onderdelen uit deze cursus samenkomen in één complete, werkende leadflow.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Webhook: contactformulier → Noodstop AAN? Inzending-id nieuw? → Classificeer + extraheer → Route per label; onzeker → mens → CRM: zoek of maak contact + label → Concept eerste reactie, toon Sam → Concept in concepten-map + melding + taak → Sam leest, past aan, verstuurt; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Bouwen",
@@ -3816,6 +4616,14 @@
   "priority": 2
  },
  {
+  "objective": "Hoe je de leadflow uit de vorige les vertaalt naar je eigen formulier, CRM en categorieën.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Jouw formulier (webhook of trigger-node) → Noodstop + ontdubbeling → Kwalificatie in jouw categorieën → Jouw CRM of spreadsheet → Concept in jouw toon → Jij of een collega verstuurt → Onvolledig, dubbel, systeem weg; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Bouwen",
@@ -3842,6 +4650,14 @@
   "priority": 3
  },
  {
+  "objective": "Architectuurcanvas, werkende workflow, documentatie en een noodstop die iedereen kan bedienen.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Jouw trigger → Noodstop, ontdubbeling, log → Kwalificatie, vaste vorm, gecontroleerd → CRM met timeout, retries, wachtrij → Concept, nooit verzonden → Mens verstuurt; tweede mens kent noodstop → Zes paden, zes schermafbeeldingen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Bouwen",
@@ -3869,6 +4685,12 @@
   "priority": 3
  },
  {
+  "objective": "Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "AI verandert hoe software wordt gemaakt",
@@ -3900,6 +4722,12 @@
   "priority": 1
  },
  {
+  "objective": "Wat technische schuld is en waarom AI-gegenereerde apps er in hoog tempo veel van opbouwen.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Begrip → Beveiliging → Afhankelijkheid; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "AI verandert hoe software wordt gemaakt",
@@ -3930,6 +4758,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf stappen die bij Lovable, Bolt, v0, Replit en elke volgende tool hetzelfde zijn.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Beschrijf → Genereer → Inspecteer → Itereer → Test; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Apps bouwen in Lovable-stijl",
@@ -3961,6 +4795,14 @@
   "priority": 2
  },
  {
+  "objective": "Hoe een interne tool van beschrijving tot werkend prototype gaat, in één schermopname van een halfuur.",
+  "problems": [
+   "alleen tekst"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Apps bouwen in Lovable-stijl",
@@ -3990,6 +4832,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf lagen waaruit elke moderne webapp bestaat, en wat elke laag wel en niet mag.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Frontend → Backend → Database → Authenticatie → Hosting; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "De moderne webstack",
@@ -4022,6 +4870,12 @@
   "priority": 2
  },
  {
+  "objective": "De vijf begrippen die in elke API-uitleg terugkomen, en wat ze in gewone taal betekenen.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Verzoek → Endpoint → Authenticatie → Verwerking → Antwoord; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "API's",
@@ -4054,6 +4908,14 @@
   "priority": 2
  },
  {
+  "objective": "De plek: de waarden achter `latitude` en `longitude`. Ze kunnen een fractie afwijken van wat je invoerde, omdat de API afrondt naar het dichtstbijzijnde punt in zijn raster.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "API's",
@@ -4081,6 +4943,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf onderdelen van MCP (host, client, server, tools, context) en wat elk doet, zonder jargon.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Host → Client → Server → Jouw systeem; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "MCP: Model Context Protocol",
@@ -4113,6 +4981,12 @@
   "priority": 2
  },
  {
+  "objective": "De drie lagen waarop rechten voor een MCP-server worden bepaald, en wie elke laag instelt.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Wat de server aanbiedt → Wat het account mag → Wat jij goedkeurt; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "MCP: Model Context Protocol",
@@ -4143,6 +5017,12 @@
   "priority": 3
  },
  {
+  "objective": "Drie koppelingen die voor een klein bedrijf het meest opleveren: agenda, CRM, documentatie.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "MCP: Model Context Protocol",
@@ -4174,6 +5054,12 @@
   "priority": 3
  },
  {
+  "objective": "Hoe een database gegevens organiseert in tabellen, rijen en kolommen, en waarom dat anders is dan een spreadsheet.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Werkblad → Rij → Kolom → Verwijzing; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Database en Supabase",
@@ -4206,6 +5092,12 @@
   "priority": 2
  },
  {
+  "objective": "Wat Row Level Security (RLS) doet, in één zin en in één voorbeeld.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Verzoek → App → Database past regel toe → Antwoord; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Database en Supabase",
@@ -4238,6 +5130,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier beveiligingsregels die je bij elke app controleert, ongeacht wie of wat hem bouwde.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Omgevingsvariabelen → Autorisatie → Validatie → Least privilege; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Beveiliging",
@@ -4270,6 +5168,14 @@
   "priority": 2
  },
  {
+  "objective": "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Beveiliging",
@@ -4299,6 +5205,12 @@
   "priority": 3
  },
  {
+  "objective": "De zes plekken waar AI klantcontact sneller én beter maakt.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Triage → Zoeken → Concepten → Samenvatten → Classificeren → Zelfservice → Klantmail komt binnen → Classificeer onderwerp + urgentie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "scène v1 (8 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Waar AI helpt",
@@ -4331,6 +5243,12 @@
   "priority": 1
  },
  {
+  "objective": "Classificeer honderd echte vragen. Welke 20% van de onderwerpen veroorzaakt 80% van de vragen?",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Waar AI helpt",
@@ -4357,6 +5275,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom een AI-assistent nooit beter wordt dan de kennis waaruit hij antwoordt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Vraag komt binnen → Concept uit kennisbank → Medewerker past aan → Eigenaar werkt antwoord bij → Controledatum vernieuwd; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Kennis komt eerst",
@@ -4390,6 +5314,12 @@
   "priority": 2
  },
  {
+  "objective": "Beslis bij een tegenstrijdigheid wat het beleid ís. Zoek de eigenaar erbij als je het niet zelf mag beslissen. Een kennisbank met \"meestal dertig dagen\" is geen kennisbank.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Kennis komt eerst",
@@ -4416,6 +5346,12 @@
   "priority": 3
  },
  {
+  "objective": "Vier types klantcontactsystemen, van een menu met vaste antwoorden tot een agent die zelf handelt.",
+  "problems": [],
+  "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
+  "sequence": "objecten: FAQ-bot → Retrieval-assistent → Transactionele assistent → Agent; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "decision, app, database, security · choice met highlight",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Chatbots en assistenten",
@@ -4449,6 +5385,14 @@
   "priority": 2
  },
  {
+  "objective": "Hoe een gesprek met een chatbot er prima uit kan zien en toch op vijf plekken onveilig is.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Identiteit → Toezegging → Verzinsel → Emotie → Geld; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Chatbots en assistenten",
@@ -4479,6 +5423,14 @@
   "priority": 3
  },
  {
+  "objective": "Hoe een assistent uit jouw kennisbank antwoordt, in drie stappen en zonder techniek.",
+  "problems": [
+   "alleen tekst"
+  ],
+  "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
+  "status": "scène v1 (10 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "RAG, conceptueel",
@@ -4488,30 +5440,34 @@
   "minutes": 16,
   "free": false,
   "components": {
-   "ConceptDiagram": 1,
-   "WorkflowMap": 1,
    "MistakeCard": 1,
    "PromptBlock": 1,
    "TryIt": 1,
+   "Callout": 1,
    "Definition": 1
   },
   "headings": [
    "Wat je leert",
-   "Waarom dit belangrijk is",
    "De kern",
-   "Zo werkt het",
+   "De drie missers in één tabel",
    "Voorbeeld",
    "Human Ahead template",
    "Controleer jezelf",
    "Samengevat",
    "Volgende les"
   ],
-  "pattern": "animated-process",
-  "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "pattern": "interactive-simulation",
+  "rationale": "de lezer probeert invoer en ziet het effect",
+  "scene": "ja",
   "priority": 2
  },
  {
+  "objective": "De vijf triggers waarbij een assistent altijd overdraagt aan een mens, en de ene regel die boven alles staat.",
+  "problems": [],
+  "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
+  "sequence": "objecten: Klacht of herhaling → Hoge emotie → Gevoelige situatie → Geld en toezeggingen → Onduidelijkheid → Trigger herkend → Bot stopt met antwoorden → Klant krijgt eerlijk bericht; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Escalatie",
@@ -4544,6 +5500,12 @@
   "priority": 2
  },
  {
+  "objective": "Schrijf per trigger de regel, de overdracht en wat de klant te zien krijgt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Escalatie",
@@ -4571,6 +5533,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier eigenschappen die een klantantwoord goed maken, of het nu van een mens of een systeem komt.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Empathie → Helderheid → Transparantie → Bevestiging; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Toon en klantervaring",
@@ -4603,6 +5571,12 @@
   "priority": 2
  },
  {
+  "objective": "**Feiten:** staat er iets in dat niet in de kern staat? Elke toevoeging is een fout, ook als hij klopt.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Toon en klantervaring",
@@ -4629,6 +5603,12 @@
   "priority": 3
  },
  {
+  "objective": "Zes cijfers die samen vertellen of je AI-ondersteunde klantcontact beter wordt, en waar het onveilig is.",
+  "problems": [],
+  "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
+  "sequence": "objecten: Oplossingsgraad → Escalatie → Tevredenheid → Reactietijd → Correcties → Onveilige antwoorden; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Meting",
@@ -4662,6 +5642,12 @@
   "priority": 2
  },
  {
+  "objective": "Kennisstructuur, bottype, escalatieregels, toonprofiel en meetplan in één ontwerp dat je kunt laten bouwen.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Meting",
@@ -4687,6 +5673,12 @@
   "priority": 3
  },
  {
+  "objective": "Het verschil tussen tool-first en probleem-first denken, en waarom het eerste zo verleidelijk is.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "gepland · prioriteit 1",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Stop met losse tools",
@@ -4719,6 +5711,12 @@
   "priority": 1
  },
  {
+  "objective": "Inclusief de tools waar niemand toestemming voor heeft gevraagd. Een register in een uur.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Tool → Wie → Waarvoor → Gegevens → Hoe vaak → Status; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Stop met losse tools",
@@ -4745,6 +5743,12 @@
   "priority": 3
  },
  {
+  "objective": "De vier fasen van AI-volwassenheid en waaraan je ze herkent.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Verkennen → Adopteren → Integreren → Opschalen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "AI-volwassenheid",
@@ -4776,6 +5780,12 @@
   "priority": 2
  },
  {
+  "objective": "**0 tot 10: verkennen.** Individueel gebruik, geen structuur. Volgende stap: register, zakelijke omgeving, één taak meten.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "AI-volwassenheid",
@@ -4801,6 +5811,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf onderdelen van een AI-beleid dat op één A4 past.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Eigenaarschap → Goedgekeurde tools → Gegevensomgang → Controle → Risiconiveaus; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Governance",
@@ -4833,6 +5849,14 @@
   "priority": 2
  },
  {
+  "objective": "Vul het sjabloon in, laat het door twee collega's lezen en pas aan tot ze het snappen.",
+  "problems": [
+   "geen voorbeeld"
+  ],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Governance",
@@ -4861,6 +5885,12 @@
   "priority": 3
  },
  {
+  "objective": "Het verschil tussen persoonsgegevens, bedrijfsvertrouwelijke data en openbare informatie, en welke regels bij welke soort horen.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Openbaar → Bedrijfsvertrouwelijk → Persoonsgegevens; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Privacy en beveiliging",
@@ -4893,6 +5923,12 @@
   "priority": 2
  },
  {
+  "objective": "Op welke vier plekken gegevens in een AI-tool achterblijven, en hoe lang.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Chatgeschiedenis → Uploads en geheugen → Logs bij de leverancier → Training; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Privacy en beveiliging",
@@ -4923,6 +5959,12 @@
   "priority": 3
  },
  {
+  "objective": "Waarom AI taken verandert en niet banen vervangt, en wat dat per rol betekent.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Aanvulling → Controle → Vaardigheden → Verandering; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Mensen en AI",
@@ -4955,6 +5997,12 @@
   "priority": 2
  },
  {
+  "objective": "**Basis:** *AI voor ondernemers* (cursus 1), plus het eigen A4-beleid lezen en de drie leestestvragen beantwoorden.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Basis → Gebruiker → Bouwer of eigenaar; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Mensen en AI",
@@ -4981,6 +6029,12 @@
   "priority": 3
  },
  {
+  "objective": "De vijf soorten opbrengst van AI en hoe je elk meet.",
+  "problems": [],
+  "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
+  "sequence": "objecten: Tijd → Omzet → Vermeden kosten → Kwaliteit → Risico; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "app, api, database, security, server · draw, travel heen/terug",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "ROI",
@@ -5013,6 +6067,12 @@
   "priority": 2
  },
  {
+  "objective": "**Tijd:** nulmeting min nieuwe tijd, maal frequentie, min controletijd. Conservatief: de helft van het verschil. Erbij: de bestemming van die tijd, in woorden.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "ROI",
@@ -5038,6 +6098,12 @@
   "priority": 3
  },
  {
+  "objective": "De drie horizonten van een roadmap en wat in elke horizon hoort.",
+  "problems": [],
+  "interaction": "keuze: variant A/B/C met meetwaarden per variant",
+  "sequence": "objecten: Nu → Volgende → Later; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "AI-roadmap",
@@ -5070,6 +6136,12 @@
   "priority": 2
  },
  {
+  "objective": "Komt het uit de volwassenheidsmeting (zwakste domein)? Dan hoort het in Nu.",
+  "problems": [],
+  "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
+  "sequence": "objecten: Meting → Beleid → Leerplan → ROI-case → Roadmap; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
+  "engineParts": "document ×n, ai-model, memory, result · enter stagger",
+  "status": "nog tekstles",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "AI-roadmap",

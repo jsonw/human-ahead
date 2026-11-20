@@ -105,6 +105,11 @@ export function SceneView({
     };
     document.addEventListener("visibilitychange", onVis);
 
+    // Eerste beeld meteen tekenen: in een verborgen tabblad komt er geen
+    // animatieframe, en dan hoort het podium niet leeg te staan.
+    renderer.current.render(evaluate(scene, 0, initialState(scene), 0));
+    svg.setAttribute("viewBox", camera.current.update(performance.now()));
+
     let raf = 0;
     const frame = () => {
       const now = performance.now();

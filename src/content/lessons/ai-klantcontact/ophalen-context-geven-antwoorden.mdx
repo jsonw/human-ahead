@@ -4,70 +4,49 @@
 - Waarom dit verzinsels vermindert maar niet wegneemt.
 - De drie plekken waar het alsnog misgaat, en hoe je elk ervan opmerkt.
 
-## Waarom dit belangrijk is
-
-In de vorige les deed een assistent twee dingen fout die op hetzelfde neerkwamen: hij formuleerde een antwoord zonder dat zijn kennisbank er iets over zei. Het mechanisme dat dit moet voorkomen heet RAG, en vrijwel elke serieuze klantcontacttool gebruikt het. Je hoeft het niet te kunnen bouwen. Je moet wel begrijpen wat het doet, want anders geloof je de leverancier die zegt dat "de bot alleen uit jullie eigen documenten antwoordt" en denk je dat je daarmee klaar bent.
-
 ## De kern
 
 <Definition term="RAG (Retrieval-Augmented Generation)">
-Een werkwijze waarbij het model niet uit zijn algemene kennis antwoordt, maar eerst de relevante stukken uit jouw kennisbank ophaalt, die als context meekrijgt, en daar zijn antwoord op baseert. Letterlijk: ophalen, context geven, antwoorden. Het model wordt een lezer van jouw kennisbank in plaats van een alleswetende gesprekspartner.
+Een werkwijze waarbij het model niet uit zijn algemene kennis antwoordt, maar eerst de relevante stukken uit jouw kennisbank ophaalt, die als context meekrijgt, en daar zijn antwoord op baseert. Ophalen, context geven, antwoorden. Het model wordt een lezer van jouw kennisbank in plaats van een alleswetende gesprekspartner.
 </Definition>
 
-Denk aan een nieuwe medewerker op zijn eerste dag. Je zegt niet: beantwoord alle klantvragen uit je hoofd. Je zegt: hier is de map met antwoorden, zoek het op, lees voor wat er staat, en als het er niet in staat kom je naar mij. RAG is precies die instructie, maar dan voor een model.
+De scène hierboven laat het zien aan de hand van één klantvraag over subsidie. Drie dingen om te onthouden:
 
-<ConceptDiagram title="Drie stappen" steps={[
-  { label: "Ophalen", sub: "Welke regels uit de kennisbank gaan over deze vraag?" },
-  { label: "Context geven", sub: "Die regels gaan mee met de vraag naar het model", accent: true },
-  { label: "Antwoorden", sub: "Het model formuleert, alleen op basis daarvan" },
-]} caption="Elke stap kan apart misgaan. Daarom controleer je ze apart." />
+1. **Ophalen gaat op betekenis, niet op trefwoord.** "Waar blijft mijn spul" en "is mijn bestelling al verstuurd" vinden allebei de regel over levertijd. Meestal komen er drie tot vijf regels terug.
+2. **Het model ziet alleen het pakket.** Instructie, opgehaalde regels en de vraag. Niet je hele kennisbank, niet het vorige gesprek.
+3. **Het antwoord hoort een bron te hebben.** Het nummer van de regel onder het conceptantwoord is wat de medewerker straks controleert.
 
-**Stap 1: ophalen.** De klantvraag komt binnen. Het systeem zoekt in je kennisbank naar de regels die er het meest op lijken, niet op trefwoord maar op betekenis. "Waar blijft mijn spul" en "is mijn bestelling al verstuurd" vinden allebei de regel over levertijd, ook al delen ze geen woord. Meestal komen er drie tot vijf regels terug.
+<Callout kind="note" title="Waar de metafoor van de nieuwe medewerker stopt">
+Een medewerker zegt uit zichzelf "dat weet ik niet". Een model doet dat niet vanzelf. De instructie "antwoord alleen uit de context" wordt bijna altijd gevolgd, niet altijd. Daarom is "geen passende regel gevonden" een expliciete uitzondering in het ontwerp, en geen hoop dat het model het zelf wel zegt.
+</Callout>
 
-**Stap 2: context geven.** Die regels worden, samen met de klantvraag en jouw instructies, als één pakket aan het model gegeven. De instructie zegt in essentie: beantwoord deze vraag uitsluitend met wat hieronder staat, verwijs naar de regel die je gebruikt, en als het antwoord er niet in staat, zeg dat dan.
+## De drie missers in één tabel
 
-**Stap 3: antwoorden.** Het model schrijft het antwoord. Als alles goed gaat, is dat jouw kennisbankregel, herschreven naar de vraag van de klant, in jouw toon, met bron.
+| Misser | Wat ging mis | Symptoom | Hoe je het ziet |
+|---|---|---|---|
+| Eén · verkeerd opgehaald | De zoekstap vond de verkeerde regel of miste de juiste | Antwoord klopt met de kennisbank, maar gaat over een andere vraag | Bron naast de klantvraag leggen |
+| Twee · verkeerd gecombineerd | Juiste regels, onjuist aan elkaar geplakt | Elk onderdeel staat in de kennisbank; het geheel klopt niet | De lastigste: de bron lijkt te kloppen |
+| Drie · verouderde bron | Alles ging goed; de regel was niet meer waar | "Dat is toch veranderd?" | Controledatum naast de bron |
 
-## Zo werkt het
-
-Zo gaat het mis, op drie plekken. Elke plek heeft een eigen symptoom.
-
-**Mis één: verkeerd opgehaald.** De zoekstap vindt de verkeerde regels, of mist de juiste. Dat gebeurt als twee regels sterk op elkaar lijken ("retour binnen dertig dagen" en "garantie binnen twee jaar"), of als de klant iets vraagt in woorden die nergens in je kennisbank voorkomen. Symptoom: het antwoord klopt wel met de kennisbank, maar beantwoordt een andere vraag dan de klant stelde. Je ziet dit alleen door de opgehaalde bron naast de klantvraag te leggen.
-
-**Mis twee: verkeerd gecombineerd.** De juiste regels zijn opgehaald, maar het model plakt ze onjuist aan elkaar. De dertig dagen van de retourregel landen in het antwoord over garantie. Of twee voorwaarden uit verschillende regels worden samengevoegd tot een voorwaarde die niet bestaat. Symptoom: elk los onderdeel van het antwoord staat in de kennisbank, maar het geheel klopt niet. Dit is het lastigste geval, want de bron lijkt te kloppen.
-
-**Mis drie: verouderde bron.** Ophalen en combineren gingen goed. Alleen was de regel die werd opgehaald niet meer waar. Het model doet precies wat het moet doen, en het antwoord is fout. Symptoom: een medewerker of klant zegt "dat is toch veranderd?". Dit is geen fout van het systeem; dit is een kennisbank zonder eigenaar en controledatum, het onderwerp van module 2.
-
-<WorkflowMap title="Waar je in de keten controleert" nodes={[
-  { kind: "trigger", label: "Klantvraag" },
-  { kind: "input", label: "Ophalen: 3–5 regels" },
-  { kind: "logic", label: "Instructie + regels + vraag" },
-  { kind: "ai", label: "Formuleer antwoord met bron" },
-  { kind: "exception", label: "Geen passende regel → doorverwijzen" },
-  { kind: "human", label: "Medewerker ziet antwoord én bron" },
-]} />
-
-En er is nog iets dat je moet weten. De instructie "antwoord alleen uit de context" is een instructie, geen slot. Een model volgt haar bijna altijd. Niet altijd. Bij een vraag die net buiten de context valt, vult het soms aan uit algemene kennis, in dezelfde zelfverzekerde toon. Daarom is "geen passende regel gevonden" een expliciete uitzondering in het ontwerp, en geen hoop dat het model het zelf wel zegt.
+Mis drie is geen fout van het systeem. Het is een kennisbank zonder eigenaar en controledatum, het onderwerp van module 2.
 
 <MistakeCard mistake="Denken dat een assistent met RAG geen onjuiste antwoorden meer kan geven, omdat hij alleen uit je eigen documenten antwoordt." fix="RAG vermindert verzinsels door bronnen mee te geven. Het model kan nog steeds verkeerd ophalen, verkeerd combineren of een verouderde bron gebruiken. Controle op de bron en meting blijven nodig, zeker in de eerste maanden." />
 
 ## Voorbeeld
 
 <ExampleBusiness id="van-dijk">
-Een klant mailt: "Krijg ik nog subsidie als ik de warmtepomp pas in januari laat plaatsen?" De assistent haalt drie regels op: de subsidieregel, de levertijdregel en de regel over plandata. Het conceptantwoord voor de kantoormedewerker luidt dat de subsidie geldt bij plaatsing binnen het kalenderjaar van de aanvraag, met als bron de subsidieregel.
-
-De medewerker leest de bron ernaast en ziet de controledatum: elf maanden geleden. De regeling is sindsdien aangepast. Mis drie. Ze corrigeert het concept, en belangrijker: ze zet de eigenaar van de subsidieregel aan het werk. Een week later haalt dezelfde vraag de nieuwe regel op. Zonder de bron naast het antwoord had ze het concept waarschijnlijk verstuurd; het klonk volkomen aannemelijk.
+Een klant mailt: "Krijg ik nog subsidie als ik de warmtepomp pas in januari laat plaatsen?" Het conceptantwoord zegt dat de subsidie geldt bij plaatsing binnen het kalenderjaar van de aanvraag, met als bron de subsidieregel. De medewerker ziet de controledatum ernaast: elf maanden geleden. De regeling is sindsdien aangepast. Ze corrigeert het concept en zet de eigenaar van de regel aan het werk. Zonder de bron naast het antwoord had ze het waarschijnlijk verstuurd; het klonk volkomen aannemelijk.
 </ExampleBusiness>
 
 <TryIt title="Test met je vraagvarianten" minutes={15}>
-Pak de vraagvarianten die je in module 2 hebt bewaard. Als je een tool hebt die op je kennisbank zoekt (veel helpdesktools hebben dit, of een assistent waar je je kennisbank als document aan meegeeft), stel dan per onderwerp drie varianten en kijk alleen naar één ding: welke regel wordt opgehaald als bron?
+Pak de vraagvarianten die je in module 2 hebt bewaard. Als je een tool hebt die op je kennisbank zoekt, stel dan per onderwerp drie varianten en kijk alleen naar één ding: welke regel wordt opgehaald als bron?
 
-Verkeerde regel bij een variant die anders is geformuleerd: mis één. Noteer welke woorden de klant gebruikt die niet in je kennisbankregel staan, en voeg die toe aan de vraagformulering in je kennisbank. Je verbetert zo het ophalen zonder iets technisch te doen.
+Verkeerde regel bij een anders geformuleerde variant: mis één. Noteer de woorden die de klant gebruikt en die niet in je kennisbankregel staan, en voeg ze toe aan de vraagformulering in je kennisbank. Zo verbeter je het ophalen zonder iets technisch te doen.
 </TryIt>
 
 ## Human Ahead template
 
-Dit is de kerninstructie voor een retrieval-assistent, voor als je zelf een assistent inricht of wilt controleren wat je leverancier heeft ingesteld.
+De kerninstructie voor een retrieval-assistent, voor als je er zelf een inricht of wilt controleren wat je leverancier heeft ingesteld.
 
 <PromptBlock title="Instructie voor een retrieval-assistent" goal="Het model dwingen alleen uit meegegeven kennisbankregels te antwoorden, met bron, en bij ontbreken door te verwijzen." variables={["bedrijfsnaam", "kennisbankregels", "klantvraag"]}>
 Je bent de digitale assistent van \{bedrijfsnaam\}. Je beantwoordt klantvragen uitsluitend op basis van de kennisbankregels hieronder. Regels:
@@ -103,4 +82,4 @@ Klantvraag:
 
 ## Volgende les
 
-Je weet nu hoe een assistent antwoordt en waar hij zich kan vergissen. De volgende vraag is wanneer hij helemaal níet moet antwoorden. In module 5, **Wanneer AI moet overdragen**, leer je vijf triggers waarbij een mens het overneemt: klachten, hoge emotie, gevoelige situaties, geld en onduidelijkheid. En hoe je ze herkent voordat het gesprek escaleert.
+Je weet nu hoe een assistent antwoordt en waar hij zich kan vergissen. De volgende vraag is wanneer hij helemaal níet moet antwoorden. In module 5, **Wanneer AI moet overdragen**, leer je vijf triggers waarbij een mens het overneemt: klachten, hoge emotie, gevoelige situaties, geld en onduidelijkheid.

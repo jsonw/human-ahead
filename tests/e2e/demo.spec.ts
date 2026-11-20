@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { publishedCourses } from "../../src/content/courses";
 
 /** The demo runs through the real app on an in-memory repo; these are the member flows. */
 test.describe("demo member experience", () => {
@@ -115,15 +116,9 @@ test.describe("demo member experience", () => {
     test.setTimeout(180000);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
-    const lessons = [
-      "ai-assistenten/hoe-werkt-een-ai-assistent",
-      "ai-automatiseren/denk-in-workflows-niet-in-tools",
-      "bouwen-met-ai/frontend-backend-database-auth-hosting",
-      "ai-assistenten/waarom-context-belangrijker-is-dan-de-perfecte-prompt",
-      "ai-klantcontact/triage-zoeken-concepten-samenvatten-classificeren-zelfservice",
-      "bouwen-met-ai/van-prompt-naar-app",
-      "ai-content/een-stemprofiel-bouwen-uit-je-eigen-teksten",
-    ];
+    // Elke les met een scène, uit de content zelf: een nieuwe scène wordt vanzelf getest.
+    const lessons = publishedCourses.flatMap((c) => c.modules.flatMap((m) => m.lessons.filter((l) => l.scene).map((l) => `${c.slug}/${l.slug}`)));
+    expect(lessons.length).toBeGreaterThanOrEqual(8);
     for (const path of lessons) {
       await page.goto(`/app/courses/${path}`);
       const stage = page.locator("[data-scene]");

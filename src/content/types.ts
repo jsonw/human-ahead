@@ -41,12 +41,21 @@ export type QuizQuestion = {
   explanation: string;
 };
 
+/** Bronverwijzing bij een feitelijke claim; `accessed` is de controledatum. */
+export type SourceRef = { title: string; url: string; accessed: string; note?: string };
+
 export type Lesson = {
   slug: string;
   title: string;
   kind: LessonKind;
   minutes: number;
   summary: string;
+  /** Leerdoelen in één zin elk; gebruikt door de lesspeler als afvinklijst. */
+  objectives?: string[];
+  /** Bronnen waarop de les leunt, met controledatum. */
+  sources?: SourceRef[];
+  /** Inhoudelijke versie van de les; verhoog bij een betekenisvolle herschrijving. */
+  version?: number;
   /** Free lessons are readable by Explore members and visitors (preview). */
   free?: boolean;
   video?: VideoRef;
