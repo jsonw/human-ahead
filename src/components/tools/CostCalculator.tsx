@@ -55,7 +55,7 @@ export function CostCalculator() {
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
             <dt className="text-fg-subtle">Waarde van die tijd</dt><dd className="text-right font-medium">{eur(yearlyValue)}</dd>
             <dt className="text-fg-subtle">Software + bouw + onderhoud</dt><dd className="text-right font-medium">{eur(yearlyCost)}</dd>
-            <dt className="text-fg-subtle">Verschil</dt><dd className={`text-right font-semibold ${net >= 0 ? "text-accent-text" : "text-coral-text"}`}>{eur(net)}</dd>
+            <dt className="text-fg-subtle">Verschil</dt><dd className={`text-right font-semibold ${net >= 0 ? "text-accent-text" : "text-error-text"}`}>{eur(net)}</dd>
             <dt className="text-fg-subtle">Terugverdientijd</dt><dd className="text-right font-medium">{payback === null || payback < 0 || !Number.isFinite(payback) ? "—" : payback > 104 ? "meer dan twee jaar" : `± ${payback} weken`}</dd>
           </dl>
         </div>

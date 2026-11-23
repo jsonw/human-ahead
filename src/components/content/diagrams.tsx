@@ -56,7 +56,7 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
     ai: { name: "AI-stap", cls: "border-[var(--hue-line,var(--line-strong))] bg-[var(--hue-tint,var(--accent-soft))]" },
     action: { name: "Actie", cls: "border-line bg-bg" },
     output: { name: "Output", cls: "border-line bg-bg" },
-    exception: { name: "Uitzondering", cls: "border-coral bg-coral-soft" },
+    exception: { name: "Uitzondering", cls: "border-error bg-error-soft" },
     human: { name: "Mens", cls: "border-bg-inverse bg-bg-inverse text-fg-inverse" },
   };
   return (
@@ -146,7 +146,7 @@ export function ComparisonCards({ items }: { items: Array<{ title: string; sub?:
           {it.sub && <p className="text-xs text-fg-subtle">{it.sub}</p>}
           <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Sterk in</p>
           <ul className="mt-1 space-y-1 text-sm text-fg-muted">{it.strong.map((s) => <li key={s}>+ {s}</li>)}</ul>
-          <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-coral-text">Let op</p>
+          <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-error-text">Let op</p>
           <ul className="mt-1 space-y-1 text-sm text-fg-muted">{it.weak.map((s) => <li key={s}>− {s}</li>)}</ul>
           {it.verdict && <p className="mt-auto border-t border-line pt-3 text-sm font-medium">{it.verdict}</p>}
         </div>
@@ -225,9 +225,9 @@ export function WatchPoint({ at, children }: { at: string; children: ReactNode }
 export function MistakeCard({ mistake, fix }: { mistake: string; fix: string }) {
   return (
     <figure data-build className="my-7 grid gap-3 sm:grid-cols-2">
-      <div className="flex gap-3 rounded-lg border border-coral/40 bg-coral-soft p-4">
+      <div className="flex gap-3 rounded-lg border border-error/40 bg-error-soft p-4">
         <HumanIcon icon={AlertTriangle} tone="coral" size="sm" />
-        <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-coral-text">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>
+        <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-error-text">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>
       </div>
       <div className="flex gap-3 rounded-lg border border-accent/50 bg-accent-soft/30 p-4">
         <HumanIcon icon={Lightbulb} tone="accent" size="sm" />

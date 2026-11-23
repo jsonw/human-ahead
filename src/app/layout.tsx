@@ -1,31 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@/components/consent/Analytics";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 import { site } from "@/config/site";
 import { ogImage } from "@/lib/og";
 import "./globals.css";
 
-// Geometrische sans voor koppen: cirkels en rechte lijnen, in de lijn van
-// de Bauhaus-letters van Bayer. Rustiger dan een wonky grotesk en op groot
-// formaat scherper van vorm.
-const display = Outfit({
-  variable: "--font-display-family",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const sans = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  display: "swap",
-});
+// Visual Laboratory: Bricolage Grotesque voor koppen, Instrument Sans voor
+// tekst en interface, JetBrains Mono voor labels, cijfers en het podium.
+const display = Bricolage_Grotesque({ variable: "--font-display-family", subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap" });
+const sans = Instrument_Sans({ variable: "--font-body-family", subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
+const mono = JetBrains_Mono({ variable: "--font-mono-family", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -57,8 +42,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f3eadd" },
+    { media: "(prefers-color-scheme: dark)", color: "#16140f" },
   ],
   width: "device-width",
   initialScale: 1,

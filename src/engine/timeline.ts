@@ -1,5 +1,6 @@
 import { lerp, progressAt } from "./easing";
-import { bounds, project } from "./iso";
+import { bounds } from "./iso";
+import { footprintCorners } from "./primitives";
 import type { CameraState, ObjectState, SceneDef, SceneState, StepDef, TimelineEvent } from "./types";
 
 /**
@@ -41,21 +42,14 @@ export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padd
     const o = state.objects[id];
     const def = scene.objects.find((d) => d.id === id);
     if (!o || !def) return [];
-    const s = def.size;
-    // Hoekpunten van voet en top, zodat hoge objecten niet worden afgesneden.
-    return [
-      project({ x: o.x - s / 2, y: o.y - s / 2, z: o.z }),
-      project({ x: o.x + s / 2, y: o.y + s / 2, z: o.z }),
-      project({ x: o.x + s / 2, y: o.y - s / 2, z: o.z }),
-      project({ x: o.x - s / 2, y: o.y + s / 2, z: o.z }),
-      project({ x: o.x, y: o.y, z: o.z + s * 1.2 }),
-      // Pil en ondertitel hangen onder de vloertegel.
-      project({ x: o.x, y: o.y, z: o.z - 1.05 * s }),
-    ];
+    // Hoekpunten van voet en top, plus 40 px onder de voet voor het label.
+    const c = footprintCorners(def, o);
+    const lowest = c.floor.reduce((a, b) => (b.y > a.y ? b : a));
+    return [...c.floor, ...c.top, { x: lowest.x, y: lowest.y + 40 }];
   });
-  const b = bounds(pts, 48 * padding);
-  // Onderaan extra ruimte voor de bedieningsbalk van het podium.
-  const maxY = b.maxY + 36;
+  const b = bounds(pts, 34 * padding);
+  // Onderaan extra ruimte voor de zwevende bedieningsbalk van het podium.
+  const maxY = b.maxY + 56;
   const w = Math.max(b.maxX - b.minX, 240);
   return { cx: (b.minX + b.maxX) / 2, cy: (b.minY + maxY) / 2, w, h: maxY - b.minY };
 }
@@ -179,7 +173,7 @@ export function evaluateEvents(scene: SceneDef, events: TimelineEvent[], base: S
   if (!out.camera) {
     // Geen expliciete camera: kader alles wat zichtbaar is, zonder te bewegen.
     const visible = Object.keys(out.objects).filter((id) => out.objects[id].opacity > 0.01);
-    out.camera = lastCamera ?? (visible.length ? frameFor(scene, out, visible, 1.25) : { cx: 0, cy: 0, w: 640 });
+    out.camera = lastCamera ?? (visible.length ? frameFor(scene, out, visible, 1) : { cx: 0, cy: 0, w: 640 });
   }
   return out;
 }

@@ -32,9 +32,9 @@ export function AheadField({ className }: { className?: string }) {
     const colors = () => {
       const styles = getComputedStyle(document.documentElement);
       return {
-        dot: styles.getPropertyValue("--fg").trim() || "#0b0d0f",
-        accent: styles.getPropertyValue("--accent").trim() || "#0066ff",
-        info: styles.getPropertyValue("--info").trim() || "#5977ff",
+        dot: styles.getPropertyValue("--fg").trim() || "black",
+        accent: styles.getPropertyValue("--accent").trim() || "black",
+        info: styles.getPropertyValue("--info").trim() || "gray",
       };
     };
     let palette = colors();

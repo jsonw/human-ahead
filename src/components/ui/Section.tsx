@@ -10,8 +10,6 @@ import { cn } from "@/lib/utils";
  *  default  het canvas zelf (standaard, het rustigst)
  *  surface  een witte band die de sectie naar voren haalt
  *  muted    iets dieper dan het canvas, voor een adempauze
- *  wash     een aquarelwassing: kleur zonder rand, voor een sectie die
- *           eruit mag springen zonder luid te worden
  *  inverse  donker, voor één accentmoment per pagina
  */
 export function Section({
@@ -26,7 +24,7 @@ export function Section({
   className?: string;
   id?: string;
   width?: "default" | "wide" | "narrow";
-  tone?: "default" | "surface" | "muted" | "wash" | "inverse";
+  tone?: "default" | "surface" | "muted" | "inverse";
   spacing?: "default" | "tight" | "flush";
 }) {
   const w = { default: "max-w-6xl", wide: "max-w-7xl", narrow: "max-w-3xl" }[width];
@@ -34,7 +32,6 @@ export function Section({
     default: "",
     surface: "bg-bg-elevated",
     muted: "bg-bg-muted/70",
-    wash: "wash-quiet",
     inverse: "bg-bg-inverse text-fg-inverse",
   }[tone];
   const p = { default: "py-16 sm:py-24", tight: "py-10 sm:py-14", flush: "" }[spacing];

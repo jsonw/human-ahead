@@ -67,3 +67,18 @@ Checks: typecheck en lint groen; 50 unittests (lay-outcontrole met de nieuwe mat
 E2e tegen de productiebuild (`next start`, poort 3211): demo-, publieke, responsive- en a11y-suites groen op desktop, tablet en mobiel, met twee uitzonderingen die niet uit dit werk komen. (1) "demo cannot reach admin and can be left" faalt alleen tegen de productiebuild over http: de verlaten-route wist de cookie correct (`Set-Cookie: ha-demo=; Max-Age=0; Secure; HttpOnly; SameSite=lax`, attributen nu gelijk aan het zetten), maar `/app` stuurt daarna niet door naar `/login`; op de dev-server slaagt dezelfde test. Te onderzoeken in de sessiecontrole van `proxy.ts` bij een productiebuild zonder https. (2) De eerste versie van de bouwstenen gebruikte `feGaussianBlur`; onder drie parallelle headless-browsers liep de pagina daarop vast. Vervangen door radiale verlopen; de test die alle scènes doorloopt kreeg een ruimere tijd (360 s) omdat hij meegroeit met het aantal scènes.
 
 Bekend en open: een scène die hoog is gebouwd voor een podium van 3:2 (bijvoorbeeld `ai-assistent`, stap 8) past op een breed, laag podium niet volledig binnen de leesbaarheidsgrens; de camera toont dan een uitsnede en de lezer kan slepen. Oplossing per scène: breder en minder diep uitleggen, zoals bij de RAG-scène.
+
+
+## Aanvulling 2026-11-23 (2) — Visual Laboratory: engine en leskader
+
+Aanleiding: het bord "Human Ahead Visual System" (handoff). Het podium en de lespagina zijn opnieuw gebouwd naar dat bord; zie `docs/human-ahead/visual-lab-plan.md` voor wat per fase is gedaan.
+
+| Onderdeel | Vóór | Na |
+|---|---|---|
+| Projectie | isometrisch 30°, tegel 64 px | dimetrisch 2:1 (az 45°, el 30°), 24 px per eenheid, vaste footprints |
+| Bouwstenen | 21 soorten, zeshoekige prisma's met de naam ín het blok, verlopen en schaduw | 74 soorten uit box/cilinder/bol, materiaal-triplet, glyph op het vlak, naam in mono-kapitalen eronder met botsingscontrole; catalogus [visual-library.svg](visual-library.svg) |
+| Verbindingen en deeltjes | lijnen van hart tot hart met pijlpunt; ronde deeltjes | op de vloer met groef; kubussen in de kleur van hun herkomst; legenda |
+| Toestanden | statusstip | vloerring + badge; `waiting` dimt |
+| Leskader | kop, podium, legenda, stappenbalk, kompas | bord 1h: kop met stappillen, boom 288, podium met zwevende bediening, paneel 360 met vaste voet |
+
+Checks: typecheck en lint groen; 50 unittests (lay-outcontrole deelt de labelplaatsing met de renderer; 0 overlappingen in 8 scènes); §9-zoekopdrachten leeg behalve de Google-G; e2e en visuele basislijnen: zie de commit.

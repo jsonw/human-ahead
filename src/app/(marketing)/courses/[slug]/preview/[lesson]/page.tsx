@@ -42,23 +42,6 @@ async function loadLesson(courseSlug: string, lessonSlug: string) {
 }
 
 /** Kop boven het podium van een scèneles. */
-function SceneLessonHeader({ course, found }: { course: NonNullable<ReturnType<typeof getCourse>>; found: NonNullable<ReturnType<typeof findLesson>> }) {
-  return (
-                <header>
-    <Link href={`/courses/${course.slug}`} className="inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg">
-      <ArrowLeft className="size-3.5" aria-hidden />
-      {course.title}
-    </Link>
-    <div className="mt-5 flex flex-wrap items-center gap-2">
-      <Badge tone="accent"><Unlock className="size-3" aria-hidden />Gratis les</Badge>
-      <Badge tone="neutral">{LESSON_KIND_LABEL[found.lesson.kind]}</Badge>
-      <span className="inline-flex items-center gap-1 font-mono text-xs text-fg-subtle"><Clock className="size-3" aria-hidden />{found.lesson.minutes} min</span>
-    </div>
-    <h1 className="mt-3 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{found.lesson.title}</h1>
-    <p className="measure mt-3 text-copy leading-relaxed text-fg-muted">{found.lesson.summary}</p>
-                </header>
-  );
-}
 
 export default async function PreviewLessonPage({ params }: PageProps<"/courses/[slug]/preview/[lesson]">) {
   const { slug, lesson } = await params;
@@ -91,7 +74,11 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
           <div style={courseStyle(course.slug)}>
             <ScenePlayer
               scene={scene}
-              header={<SceneLessonHeader course={course} found={found} />}
+              title={found.lesson.title}
+              courseTitle={course.title}
+              courseHref={`/courses/${course.slug}`}
+              prev={null}
+              next={null}
               extra={
                 <details className="surface-outline group p-5">
                   <summary className="cursor-pointer list-none font-display text-copy font-semibold [&::-webkit-details-marker]:hidden">

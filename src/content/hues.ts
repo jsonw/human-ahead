@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
  *
  * Bij elke wassing hoort een inkt met voldoende contrast voor tekst.
  */
-export type Hue = "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose";
+export type Hue = "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose" | "clay";
 
 export const COURSE_HUE: Record<string, Hue> = {
   "ai-voor-ondernemers": "sky",
@@ -20,8 +20,8 @@ export const COURSE_HUE: Record<string, Hue> = {
   "ai-content": "lemon",
   "ai-automatiseren": "sky",
   "bouwen-met-ai": "lavender",
-  "ai-klantcontact": "rose",
-  "ai-operating-system": "mint",
+  "ai-klantcontact": "peach",
+  "ai-operating-system": "clay",
 };
 
 export function courseHue(slug: string): Hue {
@@ -34,11 +34,13 @@ export function courseHue(slug: string): Hue {
  */
 export function hueStyle(hue: Hue): CSSProperties {
   return {
-    "--wash": `var(--tint-${hue})`,
     "--rule": `var(--ink-${hue})`,
     "--hue-tint": `var(--tint-${hue})`,
     "--hue-ink": `var(--ink-${hue})`,
     "--hue-line": `var(--line-${hue})`,
+    "--hue-mat-top": `var(--mat-${hue}-top)`,
+    "--hue-mat-left": `var(--mat-${hue}-left)`,
+    "--hue-mat-right": `var(--mat-${hue}-right)`,
   } as CSSProperties;
 }
 

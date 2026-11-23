@@ -156,7 +156,10 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
           {groups.map(([name, g]) => (
             <li key={name} role="presentation">
               <div className="flex items-center justify-between gap-3 px-3 pb-1 pt-3">
-                <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">{name}</p>
+                <p className="eyebrow flex items-center gap-2">
+                  {g.hue && <span className="size-2 rounded-[2px]" style={{ backgroundColor: `var(--line-${g.hue})` }} aria-hidden />}
+                  {name}
+                </p>
                 {g.sub && <p className="font-mono text-micro tabular-nums text-fg-subtle">{g.sub}</p>}
               </div>
               <ul role="presentation">
@@ -170,7 +173,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                         onClick={() => go(hit)}
                         className={cn(
                           "flex w-full items-start gap-3 rounded-md border px-3 py-2 text-left transition-colors",
-                          i === active ? "border-edge bg-bg-elevated shadow-pop" : "border-transparent hover:bg-bg-muted/60",
+                          i === active ? "border-transparent bg-accent-soft" : "border-transparent hover:bg-bg-muted/60",
                         )}
                       >
                         <span

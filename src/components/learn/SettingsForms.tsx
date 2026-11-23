@@ -14,7 +14,7 @@ function Submit({ label = "Opslaan", variant = "primary" }: { label?: string; va
 
 function Status({ s }: { s: Result }) {
   if (!s?.message) return null;
-  return <span className={s.ok ? "text-xs text-accent-text" : "text-xs text-coral-text"} role="status">{s.message}</span>;
+  return <span className={s.ok ? "text-xs text-accent-text" : "text-xs text-error-text"} role="status">{s.message}</span>;
 }
 
 const input = "field sm:max-w-sm";
@@ -72,7 +72,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
         </form>
       </section>
 
-      <section className="rounded-xl border border-coral/40 bg-bg-elevated p-6">
+      <section className="rounded-xl border border-error/40 bg-bg-elevated p-6">
         <h2 className="font-display text-lg font-bold">Account verwijderen</h2>
         <p className="mt-1 text-sm text-fg-muted">Verwijdert je account, voortgang, notities, metingen en certificaten direct en definitief. Een lopend lidmaatschap wordt eerst opgezegd. Betaalgegevens bij onze betaalprovider blijven bewaard zolang de wet dat voorschrijft.</p>
         <form action={a5} className="mt-4 space-y-4">

@@ -13,7 +13,7 @@ type Size = "sm" | "md" | "lg";
 const tones: Record<Tone, string> = {
   accent: "bg-accent-soft text-accent-text",
   info: "bg-info-soft text-info-text",
-  coral: "bg-coral-soft text-coral-text",
+  coral: "bg-error-soft text-error-text",
   neutral: "bg-bg-muted text-fg",
   inverse: "bg-bg-inverse text-fg-inverse",
 };

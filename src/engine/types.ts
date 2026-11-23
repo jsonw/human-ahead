@@ -18,32 +18,13 @@ import { z } from "zod";
  * frame-exacte weergave: de engine rekent op de klok van de browser.
  */
 
-export const PRIMITIVE_KINDS = [
-  "human",
-  "ai-model",
-  "chat",
-  "document",
-  "knowledge-base",
-  "database",
-  "email",
-  "spreadsheet",
-  "api",
-  "app",
-  "workflow",
-  "trigger",
-  "decision",
-  "agent",
-  "memory",
-  "result",
-  "security",
-  "approval",
-  "server",
-  "website",
-  "crowd",
-] as const;
-export type PrimitiveKind = (typeof PRIMITIVE_KINDS)[number];
+import { KIND_ALIASES, LIBRARY_KINDS } from "./visuals/library";
 
-export const EASINGS = ["linear", "easeOutCubic", "easeInOutCubic", "easeOutQuint", "easeInOutSine", "easeOutBack"] as const;
+/** Alle soorten uit de bibliotheek, plus de oudere namen die bestaande scènes gebruiken. */
+export const PRIMITIVE_KINDS = [...LIBRARY_KINDS, ...Object.keys(KIND_ALIASES)] as [string, ...string[]];
+export type PrimitiveKind = string;
+
+export const EASINGS = ["linear", "easeOutCubic", "easeInOutCubic", "easeOutQuint", "easeInOutSine"] as const;
 export type EasingName = (typeof EASINGS)[number];
 
 const vec3 = z.object({ x: z.number(), y: z.number(), z: z.number().default(0) });
@@ -55,8 +36,10 @@ export const objectDefSchema = z.object({
   sub: z.string().optional(),
   at: vec3,
   size: z.number().positive().default(1),
-  /** Pigment uit het ontwerpsysteem; standaard de kleur van de soort. */
-  hue: z.enum(["sky", "peach", "mint", "lavender", "lemon", "rose", "ink"]).optional(),
+  /** Afwijkende footprint in eenheden, voor rekbare soorten (contextvenster, plateau, grens). */
+  footprint: z.tuple([z.number().positive(), z.number().positive()]).optional(),
+  /** Pigment uit het ontwerpsysteem; standaard de kleur van de familie van de soort. */
+  hue: z.enum(["sky", "peach", "mint", "lavender", "lemon", "rose", "clay", "ink", "paper"]).optional(),
   /** Objecten die bij de start van de scène al zichtbaar zijn. */
   visible: z.boolean().default(false),
 });
@@ -70,8 +53,8 @@ export const connectionDefSchema = z.object({
   shape: z.enum(["straight", "arc", "route"]).default("straight"),
   /** Gestippeld voor optionele of asynchrone verbindingen. */
   style: z.enum(["solid", "dashed"]).default("solid"),
-  /** Pijlpunt aan het einde; zonder pijl voor een verbinding zonder richting. */
-  arrow: z.boolean().default(true),
+  /** Pijlpunt aan het einde. Standaard uit: de richting blijkt uit de deeltjes. */
+  arrow: z.boolean().default(false),
   label: z.string().optional(),
   visible: z.boolean().default(false),
 });
@@ -97,9 +80,9 @@ export const timelineEventSchema = z.discriminatedUnion("action", [
     count: z.number().int().min(1).max(12).default(1),
     stagger: z.number().min(0).default(140),
     direction: z.enum(["forward", "back"]).default("forward"),
-    tone: z.enum(["request", "response", "ok", "error", "event"]).default("request"),
+    tone: z.enum(["request", "response", "data", "ok", "error", "event"]).default("request"),
   }),
-  z.object({ action: z.literal("focus"), target: z.literal("camera"), start: z.number().min(0), duration: z.number().min(0).default(650), easing: z.enum(EASINGS).default("easeInOutCubic"), on: z.array(z.string()).min(1), padding: z.number().min(0).default(1.25) }),
+  z.object({ action: z.literal("focus"), target: z.literal("camera"), start: z.number().min(0), duration: z.number().min(0).default(650), easing: z.enum(EASINGS).default("easeInOutCubic"), on: z.array(z.string()).min(1), padding: z.number().min(0).default(1) }),
 ]);
 export type TimelineEvent = z.infer<typeof timelineEventSchema>;
 
@@ -157,6 +140,8 @@ export const sceneDefSchema = z
     steps: z.array(stepDefSchema).min(1),
     /** Wat je na afloop kunt. Vinkt af bij de samenvattingsstap. */
     outcomes: z.array(z.string()).default([]),
+    /** Ondertitels: alleen bij een actieve toestand (standaard) of altijd. */
+    subs: z.enum(["active", "all"]).default("active"),
     /** Lay-outuitzonderingen: paren die bewust dezelfde plek delen omdat ze elkaar afwisselen. */
     layout: z.object({ allowOverlap: z.array(z.tuple([z.string(), z.string()])).default([]) }).default({ allowOverlap: [] }),
     /** Bronnen waarop de uitleg in de scène leunt, met controledatum. */
@@ -210,7 +195,7 @@ export type ObjectState = {
 
 export type ConnectionState = { drawn: number; active: number };
 
-export type Particle = { id: string; connection: string; progress: number; tone: "request" | "response" | "ok" | "error" | "event"; direction: "forward" | "back" };
+export type Particle = { id: string; connection: string; progress: number; tone: "request" | "response" | "data" | "ok" | "error" | "event"; direction: "forward" | "back" };
 
 export type CameraState = { cx: number; cy: number; w: number; /** Hoogte van het kader; de camera verbreedt zodat ook die past. */ h?: number };
 

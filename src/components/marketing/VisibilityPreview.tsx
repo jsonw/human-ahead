@@ -29,9 +29,9 @@ export function VisibilityPreview() {
             </div>
           </div>
           <svg viewBox={`0 0 ${w} ${h}`} className="mt-3 h-24 w-full" role="img" aria-label="Wekelijkse AI-bezoeken, stijgend van 31 naar 94">
-            <defs><linearGradient id="vp-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#7ab8ff" stopOpacity="0.35" /><stop offset="100%" stopColor="#7ab8ff" stopOpacity="0" /></linearGradient></defs>
+            <defs><linearGradient id="vp-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="var(--ok)" stopOpacity="0.35" /><stop offset="100%" stopColor="var(--ok)" stopOpacity="0" /></linearGradient></defs>
             <path d={`M${pts.join(" L")} L${w - 6},${h - 6} L6,${h - 6} Z`} fill="url(#vp-fill)" />
-            <path d={`M${pts.join(" L")}`} fill="none" stroke="#7ab8ff" strokeWidth="2" strokeLinecap="round" />
+            <path d={`M${pts.join(" L")}`} fill="none" stroke="var(--ok)" strokeWidth="2" strokeLinecap="round" />
           </svg>
           <ul className="mt-2 space-y-1.5">
             {sources.map(([n, v]) => (

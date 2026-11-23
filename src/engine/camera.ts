@@ -24,6 +24,8 @@ export class Camera {
   readonly maxW: number;
   /** Bovengrens uit de leesbaarheid: breder dan dit worden labels te klein. */
   private legibleMaxW = Infinity;
+  /** Ondergrens: dichterbij dan dit wordt een object een close-up zonder reden. */
+  private legibleMinW = 0;
 
   constructor(initial: CameraState, private aspect: number, opts: { minW?: number; maxW?: number } = {}) {
     this.from = { ...initial };
@@ -42,8 +44,9 @@ export class Camera {
    * `widthPx / minScale` eenheden breed zijn. Op een telefoon kadert de
    * camera dan strakker en kan de lezer slepen.
    */
-  setLegibility(widthPx: number, minScale = 0.85) {
+  setLegibility(widthPx: number, minScale = 0.8, maxScale = 1.8) {
     this.legibleMaxW = widthPx > 0 ? widthPx / minScale : Infinity;
+    this.legibleMinW = widthPx > 0 ? widthPx / maxScale : 0;
   }
 
   /** Vraag een nieuw kader. Verwaarloosbare verschillen worden genegeerd. */
@@ -90,7 +93,7 @@ export class Camera {
     this.current = { cx: lerp(this.from.cx, this.to.cx, p), cy: lerp(this.from.cy, this.to.cy, p), w: lerp(this.from.w, this.to.w, p), h: lerp(this.from.h ?? 0, this.to.h ?? 0, p) };
     // Het kader moet in beide richtingen passen: verbreed als de hoogte de maat is.
     const fitW = Math.max(this.current.w, (this.current.h ?? 0) * this.aspect);
-    const w = Math.min(Math.max(fitW / this.userOffset.zoom, this.minW), this.maxW, this.legibleMaxW / this.userOffset.zoom);
+    const w = Math.min(Math.max(fitW / this.userOffset.zoom, this.minW, this.legibleMinW / this.userOffset.zoom), this.maxW, this.legibleMaxW / this.userOffset.zoom);
     const h = w / this.aspect;
     const cx = this.current.cx + this.userOffset.dx;
     const cy = this.current.cy + this.userOffset.dy;

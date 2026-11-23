@@ -71,13 +71,13 @@ test.describe("demo member experience", () => {
     await page.waitForTimeout(1900);
     expect(await visibleObjects()).toBe(2);
     const compass = page.getByRole("complementary", { name: "Stapinformatie" });
-    await expect(compass).toContainText("Stap 1 / 8");
+    await expect(compass).toContainText(/Stap 1 (\/|van) 8/);
     await expect(compass).toContainText("Je typt een vraag");
 
     // Stap 2: nieuw object, nieuwe tekst, camera bewoog.
     const vb1 = await svg.getAttribute("viewBox");
     await page.keyboard.press("ArrowRight");
-    await expect(compass).toContainText("Stap 2 / 8");
+    await expect(compass).toContainText(/Stap 2 (\/|van) 8/);
     await expect(compass).toContainText("taalmodel");
     await page.waitForTimeout(2500);
     expect(await visibleObjects()).toBe(3);
@@ -86,9 +86,10 @@ test.describe("demo member experience", () => {
 
     // Deeltjes reizen tijdens een stap en zijn daarna weg.
     await page.getByRole("tab", { name: /Context erbij/ }).click();
-    await page.waitForTimeout(1500);
-    const particlesDuring = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
-    expect(particlesDuring).toBeGreaterThan(0);
+    // Deeltjes verschijnen tijdens de stap; onder belasting kan dat later zijn dan op de klok, dus we peilen.
+    await expect
+      .poll(() => page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length), { timeout: 6000 })
+      .toBeGreaterThan(0);
     for (let i = 0; i < 6; i++) {
       await page.keyboard.press(i % 2 ? "ArrowLeft" : "ArrowRight");
       await page.waitForTimeout(40);

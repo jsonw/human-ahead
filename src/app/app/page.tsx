@@ -148,7 +148,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
 
       {/* 1 — Verdergaan: het grootste blok, in het pigment van de cursus. */}
       {current && currentNext ? (
-        <section style={courseStyle(current.course.slug)} className="wash-themed overflow-hidden rounded-xl">
+        <section style={courseStyle(current.course.slug)} className="tile overflow-hidden">
           <div className="grid gap-6 p-7 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:p-9">
             <ProgressRing value={percentDone(current.course, currentDone)} size={84} stroke={7} className="hidden sm:inline-grid" />
             <div className="min-w-0">
@@ -172,7 +172,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
           </div>
         </section>
       ) : (
-        <section className="wash overflow-hidden rounded-xl p-9">
+        <section className="surface-quiet overflow-hidden p-9">
           <Label>Verdergaan</Label>
           <h2 className="mt-2 font-display text-h1 font-bold">Alles afgerond. Kies je volgende cursus.</h2>
           <div className="mt-6">
@@ -263,7 +263,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
 
             <div className="flex items-center gap-6 text-copy">
               <span className="inline-flex items-center gap-2">
-                <Flame className="size-4 text-coral" aria-hidden />
+                <Flame className="size-4 text-error" aria-hidden />
                 {streak} {streak === 1 ? "dag" : "dagen"} op rij
               </span>
               <span className="inline-flex items-center gap-2 text-fg-muted">

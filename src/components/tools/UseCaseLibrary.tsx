@@ -7,7 +7,7 @@ import { getCourse } from "@/content/courses";
 import { cn } from "@/lib/utils";
 
 const Dots = ({ n, tone }: { n: number; tone: "accent" | "coral" }) => (
-  <span className="inline-flex gap-0.5" aria-hidden>{[1, 2, 3].map((i) => <span key={i} className={cn("size-1.5 rounded-full", i <= n ? (tone === "accent" ? "bg-accent" : "bg-coral") : "bg-bg-muted")} />)}</span>
+  <span className="inline-flex gap-0.5" aria-hidden>{[1, 2, 3].map((i) => <span key={i} className={cn("size-1.5 rounded-full", i <= n ? (tone === "accent" ? "bg-accent" : "bg-error") : "bg-bg-muted")} />)}</span>
 );
 
 export function UseCaseLibrary() {

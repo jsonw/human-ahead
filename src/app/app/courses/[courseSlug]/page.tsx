@@ -41,7 +41,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
       <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: course.title }]} />
 
       {/* Koptekst: wie, wat, en de ene volgende stap — zonder los kaartje per onderdeel. */}
-      <header style={courseStyle(course.slug)} className="wash-themed grid gap-8 rounded-xl p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:p-8">
+      <header style={courseStyle(course.slug)} className="tile grid gap-8 p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:p-8">
         <div className="flex gap-5">
           <CourseVisual slug={course.slug} className="hidden size-20 shrink-0 sm:block" />
           <div className="min-w-0">

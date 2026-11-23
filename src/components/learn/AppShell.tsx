@@ -100,7 +100,7 @@ function GroupPill({ group, active }: { group: Group; active: boolean }) {
 
   const pill = cn(
     "inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-copy transition-colors",
-    active ? "border border-edge bg-bg-elevated font-medium text-fg shadow-pop" : "text-fg-muted hover:bg-bg-muted hover:text-fg",
+    active ? "surface font-medium text-fg" : "text-fg-muted hover:bg-bg-muted hover:text-fg",
   );
 
   if (!group.items) {
@@ -221,16 +221,16 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
   return (
     <div className="flex min-h-screen flex-col">
       {isDemo && (
-        <div className="flex items-center justify-center gap-3 bg-bg-inverse px-4 py-2 text-xs text-fg-inverse">
-          <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-micro font-semibold uppercase text-white">Demo</span>
-          <span className="opacity-80">Je kijkt mee als Sam de Vries (Studio Noord). Alles wat je doet werkt, maar wordt na de sessie gewist.</span>
-          <a href="/demo?exit=1" className="underline underline-offset-4 opacity-80 hover:opacity-100">
+        <div className="flex items-center justify-center gap-3 bg-bg-muted px-4 py-1.5 text-ui text-fg-muted">
+          <span className="eyebrow">Demo</span>
+          <span>Je kijkt mee als Sam de Vries (Studio Noord). Alles wat je doet werkt, maar wordt na de sessie gewist.</span>
+          <a href="/demo?exit=1" className="rounded-[8px] px-2 py-1 font-medium text-fg hover:bg-bg-elevated">
             Verlaten
           </a>
         </div>
       )}
 
-      <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-line bg-bg">
         <div className="mx-auto flex h-14 max-w-[96rem] items-center gap-3 px-4 sm:px-6">
           <Logo href="/app" className="shrink-0" />
 
@@ -365,7 +365,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       )}
 
       {/* Breed genoeg voor drie zones in een les; gewone pagina's begrenzen zichzelf. */}
-      <main id="main" className="flex-1 px-4 py-6 sm:px-6 sm:py-8" style={{ "--shell-offset": isDemo ? "9.75rem" : "7.5rem" } as React.CSSProperties}>
+      <main id="main" className="flex-1 px-4 py-6 sm:px-6 sm:py-8" style={{ "--shell-offset": isDemo ? "9.5rem" : "7.5rem" } as React.CSSProperties}>
         <div className="mx-auto max-w-5xl has-[[data-wide]]:max-w-[96rem]">{children}</div>
       </main>
 

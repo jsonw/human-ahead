@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           De database is nog niet gekoppeld. Zie <code className="font-mono text-xs">.env.example</code>.
         </p>
       )}
-      {params.error === "link" && <p className="mt-6 rounded-md border border-coral/40 bg-coral-soft px-4 py-3 text-sm" role="alert">Deze link is verlopen of al gebruikt. Vraag een nieuwe aan of log in met je wachtwoord.</p>}
+      {params.error === "link" && <p className="mt-6 rounded-md border border-error/40 bg-error-soft px-4 py-3 text-sm" role="alert">Deze link is verlopen of al gebruikt. Vraag een nieuwe aan of log in met je wachtwoord.</p>}
       <div className="mt-8 space-y-5">
         <GoogleButton next={next} label="Inloggen met Google" />
         <LoginForm next={next} />

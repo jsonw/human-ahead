@@ -14,7 +14,7 @@ export function LeadStatusForm({ leadId, status }: { leadId: string; status: str
         <option value="closed">Afgerond</option>
       </select>
       <button type="submit" className="rounded-full bg-bg-inverse px-3 py-1 text-xs font-medium text-fg-inverse">Opslaan</button>
-      {state?.message && <span className={state.ok ? "text-accent-text" : "text-coral-text"}>{state.message}</span>}
+      {state?.message && <span className={state.ok ? "text-accent-text" : "text-error-text"}>{state.message}</span>}
     </form>
   );
 }

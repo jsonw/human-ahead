@@ -62,7 +62,7 @@ const levelLabel: Record<Level, string> = { 1: "laag", 2: "middel", 3: "hoog" };
 const Dots = ({ n, tone }: { n: Level; tone: "accent" | "info" | "coral" }) => (
   <span className="inline-flex gap-0.5" aria-label={levelLabel[n]}>
     {[1, 2, 3].map((i) => (
-      <span key={i} className={cn("size-2 rounded-full", i <= n ? (tone === "accent" ? "bg-accent" : tone === "info" ? "bg-info" : "bg-coral") : "bg-bg-muted")} />
+      <span key={i} className={cn("size-2 rounded-full", i <= n ? (tone === "accent" ? "bg-accent" : tone === "info" ? "bg-info" : "bg-error") : "bg-bg-muted")} />
     ))}
   </span>
 );

@@ -1,46 +1,61 @@
-import { TILE, depthKey, project, type Vec2 } from "./iso";
-import { KIND_FAMILY, KIND_HEIGHT, KIND_HUE, KIND_RADIUS, hueVars, primitiveMarkup } from "./primitives";
+import { UNIT, depthKey, hull, polygon, project, type Vec2 } from "./iso";
+import { footprint, footprintCorners, hueOf, primitiveMarkup, topOf } from "./primitives";
 import type { ConnectionDef, ObjectDef, ObjectState, SceneDef, SceneState } from "./types";
-import { sceneDefs } from "./visuals/defs";
+import { placeLabels, type LabelInput } from "./labels";
+import { EDGE, escape } from "./visuals/shapes";
 
 /**
  * SVG-renderer.
  *
  * Bouwt de scène één keer op in de DOM en werkt daarna per frame alleen
- * attributen bij: transform, opacity, dashoffset, cx/cy. Geen React in de
- * frame-lus, geen hertekenen van vormen. Deeltjes komen uit een pool en
- * volgen de werkelijk getekende paden via getPointAtLength, zodat ze ook
- * kloppen als een verbinding net nog getekend wordt of een object beweegt.
+ * attributen bij. Lagen, van onder naar boven: groeven en verbindingen op
+ * de vloer, vloerringen (toestand), objecten (op diepte gesorteerd),
+ * deeltjes, en daaroverheen labels, badges en aanwijslijnen. Objecten zijn
+ * eenmalig getekend op hun startpositie; omdat de projectie lineair is,
+ * is verplaatsen een `translate`. Alleen deeltjes en labels worden per
+ * frame opnieuw berekend.
  */
 const SVG = "http://www.w3.org/2000/svg";
 
-type ObjectNode = { def: ObjectDef; g: SVGGElement; ring: SVGGElement; status: SVGGElement; body: SVGGElement };
-type ConnectionNode = { def: ConnectionDef; path: SVGPathElement; length: number; lastD: string; dashed: boolean };
+type ObjectNode = { def: ObjectDef; g: SVGGElement; base: Vec2; ring: SVGPolygonElement; badge: SVGGElement; label: SVGGElement; labelText: SVGTextElement; labelSub: SVGTextElement; labelPill: SVGRectElement; leader: SVGPolylineElement };
+type ConnectionNode = { def: ConnectionDef; groove: SVGPolylineElement; line: SVGPolylineElement; path: Vec2[]; floor: [number, number][]; length: number; lastKey: string };
 
-const STATUS_COLOR: Record<ObjectState["status"], string> = {
+/** Toestand → kleur van ring en badge. */
+const STATE_COLOR: Record<ObjectState["status"], string> = {
   idle: "transparent",
-  busy: "var(--accent)",
-  ok: "var(--pkt-response)",
-  warn: "var(--pkt-event)",
-  error: "var(--coral)",
-  waiting: "var(--fg-subtle)",
+  busy: "var(--info)",
+  ok: "var(--ok)",
+  warn: "var(--warn)",
+  error: "var(--error)",
+  waiting: "transparent",
 };
 
-export const TONE: Record<string, string> = {
-  request: "var(--pkt-request)",
-  response: "var(--pkt-response)",
-  ok: "var(--pkt-response)",
-  event: "var(--pkt-event)",
-  error: "var(--coral)",
+/** Deeltjes: kleur = herkomst van wat er reist. */
+export const TONE: Record<string, { top: string; side: string }> = {
+  request: { top: "var(--mat-peach-top)", side: "var(--mat-peach-left)" },
+  response: { top: "var(--mat-lavender-top)", side: "var(--mat-lavender-left)" },
+  data: { top: "var(--mat-sky-top)", side: "var(--mat-sky-left)" },
+  event: { top: "var(--mat-lemon-top)", side: "var(--mat-lemon-left)" },
+  ok: { top: "var(--mat-mint-top)", side: "var(--mat-mint-left)" },
+  error: { top: "var(--mat-error-top)", side: "var(--mat-error-left)" },
 };
+export const TONE_LABEL: Record<string, string> = { request: "mens", response: "AI", data: "data", event: "gebeurtenis", ok: "gelukt", error: "fout" };
 
-export const TONE_LABEL: Record<string, string> = { request: "verzoek", response: "antwoord", ok: "antwoord", event: "gebeurtenis", error: "fout" };
+const LABEL_FONT = "var(--font-mono)";
+const SUB_FONT = "var(--font-sans)";
+
+
+function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}): SVGElementTagNameMap[K] {
+  const e = document.createElementNS(SVG, tag);
+  for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+  return e;
+}
 
 export class SceneRenderer {
   private objects = new Map<string, ObjectNode>();
   private connections = new Map<string, ConnectionNode>();
-  private particlePool: SVGCircleElement[] = [];
-  private layers: { floor: SVGGElement; connections: SVGGElement; objects: SVGGElement; particles: SVGGElement };
+  private particles: SVGGElement[] = [];
+  private layers: { floor: SVGGElement; rings: SVGGElement; objects: SVGGElement; particles: SVGGElement; over: SVGGElement };
   private lastOrder = "";
 
   constructor(
@@ -48,143 +63,129 @@ export class SceneRenderer {
     private scene: SceneDef,
   ) {
     svg.textContent = "";
-    const defs = document.createElementNS(SVG, "defs");
-    defs.innerHTML = sceneDefs();
-    svg.appendChild(defs);
     const mk = (cls: string) => {
-      const g = document.createElementNS(SVG, "g");
-      g.setAttribute("class", cls);
+      const g = el("g", { class: cls });
       svg.appendChild(g);
       return g;
     };
-    this.layers = { floor: mk("scene-floor"), connections: mk("scene-connections"), objects: mk("scene-objects"), particles: mk("scene-particles") };
-    this.buildFloor();
+    this.layers = { floor: mk("scene-floor"), rings: mk("scene-rings"), objects: mk("scene-objects"), particles: mk("scene-particles"), over: mk("scene-over") };
+    this.layers.particles.style.pointerEvents = "none";
+    this.layers.over.style.pointerEvents = "none";
     for (const c of scene.connections) this.buildConnection(c);
     for (const o of scene.objects) this.buildObject(o);
   }
 
-  /** Rastermotief dat naar de randen vervaagt: een vloer zonder de aandacht te trekken. */
-  private buildFloor() {
-    const rect = document.createElementNS(SVG, "rect");
-    rect.setAttribute("x", "-5000");
-    rect.setAttribute("y", "-5000");
-    rect.setAttribute("width", "10000");
-    rect.setAttribute("height", "10000");
-    rect.setAttribute("fill", "url(#hv-grid)");
-    rect.setAttribute("mask", "url(#hv-grid-mask)");
-    this.layers.floor.appendChild(rect);
-  }
-
   private buildObject(def: ObjectDef) {
-    const g = document.createElementNS(SVG, "g");
-    g.setAttribute("data-object", def.id);
-    g.setAttribute("style", hueVars(def.hue ?? KIND_HUE[def.kind] ?? "sky"));
+    const g = el("g", { "data-object": def.id });
     g.innerHTML = primitiveMarkup(def);
     this.layers.objects.appendChild(g);
-    this.objects.set(def.id, {
-      def,
-      g,
-      ring: g.querySelector('[data-part="ring"]') as SVGGElement,
-      status: g.querySelector('[data-part="status"]') as SVGGElement,
-      body: g.querySelector('[data-part="body"]') as SVGGElement,
-    });
+    const ring = el("polygon", { "data-part": "ring", fill: "none", "stroke-width": 1.4, "stroke-linejoin": "round", opacity: 0 });
+    this.layers.rings.appendChild(ring);
+    const label = el("g", { "data-part": "label" });
+    const pill = el("rect", { rx: 3, fill: EDGE, opacity: 0 });
+    const text = el("text", { "text-anchor": "middle", "font-family": LABEL_FONT, "font-size": 10.5, "font-weight": 500, "letter-spacing": 0.8, fill: "var(--fg)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
+    const sub = el("text", { "text-anchor": "middle", "font-family": SUB_FONT, "font-size": 11.5, fill: "var(--fg-subtle)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
+    const leader = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": 0.8, "stroke-dasharray": "2 2", opacity: 0 });
+    label.append(leader, pill, text, sub);
+    this.layers.over.appendChild(label);
+    const badge = el("g", { "data-part": "badge", opacity: 0 });
+    badge.innerHTML = `<circle r="7.5" stroke="var(--stage)" stroke-width="1.5"/><polyline data-ok points="-3.2,0 -0.8,2.4 3.4,-2.6" fill="none" stroke="var(--fg-inverse)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g data-alert><line x1="0" y1="-3.6" x2="0" y2="0.8" stroke="var(--fg-inverse)" stroke-width="1.7" stroke-linecap="round"/><circle cy="3.3" r="1" fill="var(--fg-inverse)"/></g>`;
+    this.layers.over.appendChild(badge);
+    this.objects.set(def.id, { def, g, base: project(def.at), ring, badge, label, labelText: text, labelSub: sub, labelPill: pill, leader });
   }
 
   private buildConnection(def: ConnectionDef) {
-    const path = document.createElementNS(SVG, "path");
-    path.setAttribute("data-connection", def.id);
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "var(--edge)");
-    path.setAttribute("stroke-width", "1.7");
-    path.setAttribute("stroke-linecap", "round");
-    path.setAttribute("stroke-linejoin", "round");
-    this.layers.connections.appendChild(path);
-    this.connections.set(def.id, { def, path, length: 0, lastD: "", dashed: def.style === "dashed" });
+    const groove = el("polyline", { "data-connection": def.id, fill: "none", stroke: "var(--groove)", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const line = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": 1.1, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    this.layers.floor.append(groove, line);
+    this.connections.set(def.id, { def, groove, line, path: [], floor: [], length: 0, lastKey: "" });
   }
 
-  /** Aanhechtpunt: het hart van het object, op halve lichaamshoogte. */
-  private anchor(id: string, state: SceneState) {
-    const o = state.objects[id];
-    const def = this.objects.get(id)?.def;
-    const fam = def ? KIND_FAMILY[def.kind] : "prism";
-    const h = !def ? 0.3 : fam === "prism" ? KIND_HEIGHT[def.kind] - 0.5 : fam === "cylinder" ? 0.3 : fam === "figure" ? 0.45 : fam === "crowd" ? 0.25 : 0.12;
-    return project({ x: o.x, y: o.y, z: o.z + h + o.lift });
-  }
-
-  private radius(id: string) {
-    const def = this.objects.get(id)?.def;
-    return def ? KIND_RADIUS[KIND_FAMILY[def.kind]] * def.size : 40;
-  }
-
-  /** Pad tussen twee objecten, ingekort tot aan de rand van beide silhouetten. */
-  private pathFor(c: ConnectionDef, state: SceneState) {
-    const a = this.anchor(c.from, state);
-    const b = this.anchor(c.to, state);
-    const ra = this.radius(c.from);
-    const rb = this.radius(c.to);
-    if (c.shape === "route") {
-      const oa = state.objects[c.from];
-      const ob = state.objects[c.to];
-      const corner = project({ x: ob.x, y: oa.y, z: oa.z + 0.2 });
-      const p1 = trim(a, corner, ra);
-      const p2 = trim(b, corner, rb);
-      const r = 10;
-      const c1 = towards(corner, p1, r);
-      const c2 = towards(corner, p2, r);
-      return `M ${pt(p1)} L ${pt(c1)} Q ${pt(corner)} ${pt(c2)} L ${pt(p2)}`;
-    }
-    const p1 = trim(a, b, ra);
-    const p2 = trim(b, a, rb);
-    if (c.shape === "arc") {
-      const mx = (p1.x + p2.x) / 2;
-      const my = (p1.y + p2.y) / 2 - Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.22;
-      return `M ${pt(p1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${pt(p2)}`;
-    }
-    return `M ${pt(p1)} L ${pt(p2)}`;
+  /** Pad op de vloer tussen twee objecten: orthogonaal langs het raster, eerst x dan y. */
+  private floorPath(c: ConnectionDef, state: SceneState): [number, number][] {
+    const a = state.objects[c.from];
+    const b = state.objects[c.to];
+    if (c.shape === "straight" || c.shape === "arc") return [[a.x, a.y], [b.x, b.y]];
+    return [[a.x, a.y], [b.x, a.y], [b.x, b.y]];
   }
 
   render(state: SceneState) {
-    // Verbindingen eerst: deeltjes meten hun positie langs het pad van dit frame.
+    // Verbindingen op de vloer. Deeltjes meten hun positie langs het pad van dit frame.
     for (const [id, node] of this.connections) {
       const s = state.connections[id];
-      const d = this.pathFor(node.def, state);
-      if (d !== node.lastD) {
-        node.path.setAttribute("d", d);
-        node.length = node.path.getTotalLength();
-        node.lastD = d;
+      const fp = this.floorPath(node.def, state);
+      const key = fp.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join("|");
+      if (key !== node.lastKey) {
+        node.floor = fp;
+        node.path = fp.map(([x, y]) => project({ x, y, z: 0 }));
+        node.length = 0;
+        for (let i = 1; i < node.path.length; i++) node.length += Math.hypot(node.path[i].x - node.path[i - 1].x, node.path[i].y - node.path[i - 1].y);
+        const pts = polygon(node.path);
+        node.groove.setAttribute("points", pts);
+        node.line.setAttribute("points", pts);
+        node.lastKey = key;
       }
       const visible = s.drawn > 0.001;
-      node.path.style.display = visible ? "" : "none";
+      node.groove.style.display = visible ? "" : "none";
+      node.line.style.display = visible ? "" : "none";
       if (visible) {
         const full = s.drawn > 0.995;
-        if (node.dashed && full) {
-          node.path.setAttribute("stroke-dasharray", "6 5");
-          node.path.setAttribute("stroke-dashoffset", "0");
-        } else {
-          node.path.setAttribute("stroke-dasharray", `${node.length}`);
-          node.path.setAttribute("stroke-dashoffset", `${node.length * (1 - s.drawn)}`);
-        }
-        node.path.setAttribute("stroke", s.active ? "var(--edge)" : "var(--fg-subtle)");
-        if (node.def.arrow && full) node.path.setAttribute("marker-end", s.active ? "url(#hv-arrow)" : "url(#hv-arrow-muted)");
-        else node.path.removeAttribute("marker-end");
+        const dash = `${node.length * s.drawn} ${node.length}`;
+        node.groove.setAttribute("stroke-dasharray", full ? "" : dash);
+        node.line.setAttribute("stroke-dasharray", node.def.style === "dashed" && full ? "4 4" : full ? "" : dash);
+        node.line.setAttribute("stroke", s.active ? EDGE : "var(--fg-subtle)");
+        node.line.setAttribute("stroke-width", s.active ? "1.4" : "1.1");
       }
     }
 
-    // Objecten.
+    // Objecten: verschuiven, dimmen, ring en badge.
     const order: Array<{ id: string; key: number }> = [];
+    const infos: Array<{ node: ObjectNode; o: ObjectState; floor: Vec2[]; top: Vec2[] }> = [];
     for (const [id, node] of this.objects) {
       const o = state.objects[id];
-      const p = project({ x: o.x, y: o.y, z: o.z });
-      const lift = o.lift * TILE;
-      const scale = o.scale * node.def.size * (1 + o.pulse * 0.04);
-      node.g.setAttribute("transform", `translate(${p.x.toFixed(2)} ${(p.y - lift).toFixed(2)}) scale(${scale.toFixed(3)})`);
-      node.g.setAttribute("opacity", o.opacity.toFixed(3));
+      const lift = o.lift + (o.highlight > 0.01 ? 0.12 * o.highlight : 0);
+      const p = project({ x: o.x, y: o.y, z: o.z + lift });
+      const dx = p.x - node.base.x;
+      const dy = p.y - node.base.y;
+      const scale = o.scale * (1 + o.pulse * 0.03);
+      node.g.setAttribute("transform", scale === 1 ? `translate(${dx.toFixed(2)} ${dy.toFixed(2)})` : `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${scale.toFixed(3)}) translate(${(-node.base.x).toFixed(2)} ${(-node.base.y).toFixed(2)})`);
+      const opacity = o.opacity * (o.status === "waiting" ? 0.3 : 1);
+      node.g.setAttribute("opacity", opacity.toFixed(3));
       node.g.style.display = o.opacity > 0.001 ? "" : "none";
-      node.ring.setAttribute("opacity", (o.highlight * 0.9).toFixed(2));
-      const statusOn = o.status !== "idle";
-      node.status.setAttribute("opacity", statusOn ? "1" : "0");
-      if (statusOn) node.status.style.setProperty("--prim-status", STATUS_COLOR[o.status]);
-      order.push({ id, key: depthKey(o) });
+      node.label.style.display = o.opacity > 0.02 ? "" : "none";
+      node.label.setAttribute("opacity", opacity.toFixed(3));
+
+      const corners = footprintCorners(node.def, o, lift);
+      // Vloerring bij een actieve of veranderde toestand.
+      const ringState = o.status !== "idle" && o.status !== "waiting" ? o.status : o.highlight > 0.01 ? "active" : null;
+      if (ringState && o.opacity > 0.02) {
+        const [w, d] = footprint(node.def);
+        const m = 0.35;
+        const pts = [[-w / 2 - m, -d / 2 - m], [w / 2 + m, -d / 2 - m], [w / 2 + m, d / 2 + m], [-w / 2 - m, d / 2 + m]].map(([x, y]) => project({ x: o.x + x, y: o.y + y, z: o.z + 0.005 }));
+        const hue = hueOf(node.def);
+        const col = ringState === "active" ? `var(--ink-${hue === "paper" || hue === "ink" ? "clay" : hue})` : STATE_COLOR[o.status];
+        node.ring.setAttribute("points", polygon(pts));
+        node.ring.setAttribute("stroke", col);
+        node.ring.setAttribute("fill", col);
+        node.ring.setAttribute("fill-opacity", "0.1");
+        node.ring.setAttribute("stroke-dasharray", ringState === "busy" ? "3 4" : "");
+        node.ring.setAttribute("opacity", (o.opacity * (ringState === "active" ? o.highlight : 1)).toFixed(2));
+      } else {
+        node.ring.setAttribute("opacity", "0");
+      }
+      // Badge boven het object bij gelukt, fout of waarschuwing.
+      if ((o.status === "ok" || o.status === "error" || o.status === "warn") && o.opacity > 0.02) {
+        const t = project({ x: o.x, y: o.y, z: o.z + lift + topOf(node.def) });
+        node.badge.setAttribute("transform", `translate(${t.x.toFixed(1)} ${(t.y - 16).toFixed(1)})`);
+        node.badge.setAttribute("opacity", o.opacity.toFixed(2));
+        node.badge.querySelector("circle")!.setAttribute("fill", STATE_COLOR[o.status]);
+        (node.badge.querySelector("[data-ok]") as SVGElement).style.display = o.status === "ok" ? "" : "none";
+        (node.badge.querySelector("[data-alert]") as SVGElement).style.display = o.status === "ok" ? "none" : "";
+      } else {
+        node.badge.setAttribute("opacity", "0");
+      }
+      order.push({ id, key: depthKey({ x: o.x, y: o.y, z: o.z }) });
+      infos.push({ node, o, floor: corners.floor, top: corners.top });
     }
     // Dieptesortering: alleen de DOM aanraken als de volgorde echt verandert.
     order.sort((a, b) => a.key - b.key);
@@ -194,66 +195,117 @@ export class SceneRenderer {
       this.lastOrder = sig;
     }
 
-    // Deeltjes uit de pool.
-    const n = state.particles.length;
-    while (this.particlePool.length < n) {
-      const c = document.createElementNS(SVG, "circle");
-      c.setAttribute("r", "4.4");
-      c.setAttribute("data-particle", "");
-      this.layers.particles.appendChild(c);
-      this.particlePool.push(c);
-    }
-    for (let i = 0; i < this.particlePool.length; i++) {
-      const c = this.particlePool[i];
-      const pt = state.particles[i];
-      if (!pt) {
-        c.style.display = "none";
+    this.placeLabels(infos);
+    this.renderParticles(state);
+  }
+
+  /** Labels onder het object (zie labels.ts); een uitgeweken label krijgt een aanwijslijn. */
+  private placeLabels(infos: Array<{ node: ObjectNode; o: ObjectState; floor: Vec2[]; top: Vec2[] }>) {
+    const prio = (o: ObjectState) => (o.status === "error" || o.status === "warn" || o.status === "busy" ? 3 : o.highlight > 0.5 ? 3 : o.status === "ok" ? 2 : o.status === "waiting" ? 0 : 1);
+    const inputs: LabelInput[] = infos
+      .filter((i) => i.o.opacity > 0.02)
+      .map((i) => {
+        const showSub = Boolean(i.node.def.sub) && (this.scene.subs === "all" || i.o.status !== "idle" || i.o.highlight > 0.5);
+        return { id: i.node.def.id, floor: i.floor, top: i.top, text: (i.node.def.label ?? "").toUpperCase(), sub: showSub ? i.node.def.sub! : null, priority: prio(i.o), solid: i.o.opacity > 0.2 };
+      });
+    const placements = new Map(placeLabels(inputs).map((p) => [p.id, p]));
+    for (const i of infos) {
+      const n = i.node;
+      const pl = placements.get(n.def.id);
+      if (!pl) {
+        n.label.style.display = "none";
         continue;
       }
-      const node = this.connections.get(pt.connection);
-      if (!node || node.length === 0) {
-        c.style.display = "none";
+      n.labelText.setAttribute("x", pl.x.toFixed(1));
+      n.labelText.setAttribute("y", (pl.y + 1).toFixed(1));
+      const txt = (n.def.label ?? "").toUpperCase();
+      if (n.labelText.textContent !== txt) n.labelText.textContent = txt;
+      if (pl.sub) {
+        n.labelSub.style.display = "";
+        n.labelSub.setAttribute("x", pl.x.toFixed(1));
+        n.labelSub.setAttribute("y", (pl.y + 17).toFixed(1));
+        if (n.labelSub.textContent !== pl.sub) n.labelSub.textContent = pl.sub;
+      } else {
+        n.labelSub.style.display = "none";
+      }
+      n.leader.setAttribute("opacity", pl.moved ? "1" : "0");
+      if (pl.moved) n.leader.setAttribute("points", `${pl.anchorX.toFixed(1)},${pl.anchorY.toFixed(1)} ${pl.x.toFixed(1)},${(pl.y - 12).toFixed(1)}`);
+    }
+  }
+
+  /** Deeltjes als kleine kubussen (0,34 eenheid) in de kleur van hun herkomst. */
+  private renderParticles(state: SceneState) {
+    const n = state.particles.length;
+    while (this.particles.length < n) {
+      const g = el("g", { "data-particle": "" });
+      g.innerHTML = `<polygon data-side stroke="${EDGE}" stroke-width="0.9" stroke-linejoin="round"/><polygon data-top stroke="${EDGE}" stroke-width="0.9" stroke-linejoin="round"/>`;
+      this.layers.particles.appendChild(g);
+      this.particles.push(g);
+    }
+    for (let i = 0; i < this.particles.length; i++) {
+      const g = this.particles[i];
+      const pt = state.particles[i];
+      const node = pt ? this.connections.get(pt.connection) : null;
+      if (!pt || !node || node.floor.length < 2) {
+        g.style.display = "none";
         continue;
       }
       const along = pt.direction === "forward" ? pt.progress : 1 - pt.progress;
-      const pos = node.path.getPointAtLength(along * node.length);
-      c.style.display = "";
-      c.setAttribute("cx", pos.x.toFixed(2));
-      c.setAttribute("cy", pos.y.toFixed(2));
-      c.setAttribute("fill", TONE[pt.tone]);
-      c.setAttribute("stroke", "var(--edge)");
-      c.setAttribute("stroke-width", "1.4");
+      // Vervagen binnen 0,8 eenheid van elk uiteinde.
+      const total = this.floorLength(node.floor);
+      const d = along * total;
+      const fade = Math.min(1, d / 0.8) * Math.min(1, (total - d) / 0.8);
+      if (fade <= 0.02) {
+        g.style.display = "none";
+        continue;
+      }
+      const q = this.floorAt(node.floor, d);
+      const r = 0.17;
+      const hh = 0.34;
+      const zz = 0.02;
+      const t = [[-r, -r], [r, -r], [r, r], [-r, r]].map(([dx, dy]) => project({ x: q[0] + dx, y: q[1] + dy, z: zz + hh }));
+      const b = [[r, -r], [r, r], [-r, r]].map(([dx, dy]) => project({ x: q[0] + dx, y: q[1] + dy, z: zz }));
+      const tone = TONE[pt.tone] ?? TONE.request;
+      g.style.display = "";
+      g.setAttribute("opacity", fade.toFixed(2));
+      const side = g.querySelector("[data-side]")!;
+      const top = g.querySelector("[data-top]")!;
+      side.setAttribute("points", polygon(hull(t.concat(b))));
+      side.setAttribute("fill", tone.side);
+      top.setAttribute("points", polygon(t));
+      top.setAttribute("fill", tone.top);
     }
+  }
+
+  private floorLength(p: [number, number][]) {
+    let L = 0;
+    for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+    return L;
+  }
+
+  private floorAt(p: [number, number][], d: number): [number, number] {
+    for (let i = 1; i < p.length; i++) {
+      const s = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+      if (d <= s || i === p.length - 1) {
+        const t = s ? Math.max(0, Math.min(1, d / s)) : 0;
+        return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * t, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * t];
+      }
+      d -= s;
+    }
+    return p[0];
   }
 
   /** Aantal deeltjes dat nu zichtbaar is — voor tests en foutopsporing. */
   visibleParticles() {
-    return this.particlePool.filter((c) => c.style.display !== "none").length;
+    return this.particles.filter((c) => c.style.display !== "none").length;
   }
 
   destroy() {
     this.svg.textContent = "";
     this.objects.clear();
     this.connections.clear();
-    this.particlePool = [];
+    this.particles = [];
   }
 }
 
-function pt(p: Vec2) {
-  return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-}
-
-/** Punt op afstand `r` van `from` in de richting van `to`; nooit voorbij het midden. */
-function trim(from: Vec2, to: Vec2, r: number): Vec2 {
-  const d = Math.hypot(to.x - from.x, to.y - from.y);
-  if (d === 0) return from;
-  const t = Math.min(r, d / 2 - 4) / d;
-  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
-}
-
-function towards(from: Vec2, to: Vec2, r: number): Vec2 {
-  const d = Math.hypot(to.x - from.x, to.y - from.y);
-  if (d === 0) return from;
-  const t = Math.min(r, d) / d;
-  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
-}
+export { UNIT, escape };

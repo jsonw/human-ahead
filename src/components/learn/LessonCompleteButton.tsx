@@ -63,7 +63,7 @@ export function LessonCompleteButton({ courseSlug, lessonSlug, initial }: { cour
           {toast}
         </span>
       )}
-      {error && <p role="alert" className="text-xs text-coral-text">{error}</p>}
+      {error && <p role="alert" className="text-xs text-error-text">{error}</p>}
     </div>
   );
 }

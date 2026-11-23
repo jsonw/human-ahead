@@ -19,8 +19,8 @@ export function DashboardPreview({ className }: { className?: string }) {
       <div className="surface-raised overflow-hidden">
         {/* Window chrome */}
         <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
-          <span className="size-2.5 rounded-full bg-coral/70" />
-          <span className="size-2.5 rounded-full bg-[#ffb224]/70" />
+          <span className="size-2.5 rounded-full bg-error/70" />
+          <span className="size-2.5 rounded-full bg-[var(--warn)]/70" />
           <span className="size-2.5 rounded-full bg-accent/80" />
           <span className="ml-3 font-mono text-label text-fg-subtle">app.humanahead.nl/app</span>
         </div>
@@ -79,7 +79,7 @@ export function DashboardPreview({ className }: { className?: string }) {
               <div className="rounded-lg border border-line bg-bg p-3.5">
                 <p className="text-label text-fg-subtle">Streak</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-display text-lg font-bold">
-                  <Flame className="size-4 text-coral" aria-hidden />5 dagen
+                  <Flame className="size-4 text-error" aria-hidden />5 dagen
                 </p>
               </div>
               <div className="rounded-lg border border-line bg-bg p-3.5">

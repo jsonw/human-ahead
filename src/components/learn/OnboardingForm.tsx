@@ -43,7 +43,7 @@ export function OnboardingForm({ plan = "" }: { plan?: string }) {
   return (
     <form action={action} className="space-y-10">
       {plan && <input type="hidden" name="plan" value={plan} />}
-      {state && !state.ok && <p role="alert" className="rounded-md border border-coral/40 bg-coral-soft px-4 py-3 text-sm">{state.message}</p>}
+      {state && !state.ok && <p role="alert" className="rounded-md border border-error/40 bg-error-soft px-4 py-3 text-sm">{state.message}</p>}
 
       <fieldset>
         <legend className="font-display text-lg font-bold">Wat beschrijft jou het beste?</legend>

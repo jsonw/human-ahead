@@ -51,7 +51,6 @@ export default function HomePage() {
       {/* ------------------------------------------------------------- hero */}
       <section className="relative isolate overflow-hidden">
         <AheadField className="absolute inset-0 -z-10 h-[44rem] opacity-60" />
-        <div aria-hidden className="wash absolute inset-x-0 top-0 -z-20 h-[46rem]" />
         <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[44rem] bg-gradient-to-b from-bg/10 via-bg/60 to-bg" />
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-12 sm:px-8 sm:pt-16">
           {/* De kop loopt over de volle breedte: één uitspraak in vier regels
@@ -121,7 +120,7 @@ export default function HomePage() {
       </Section>
 
       {/* ------------------------------------------------------ vier bewegingen */}
-      <Section tone="wash">
+      <Section tone="muted">
         <SectionHeading
           eyebrow="Hoe het werkt"
           title="Eén lidmaatschap, vier bewegingen."

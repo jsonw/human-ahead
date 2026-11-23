@@ -26,7 +26,7 @@ export function BusinessForm({ initial }: { initial: Record<string, string> }) {
       <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Hoe omschrijf je je merk in twee zinnen?</span><textarea name="brandDescription" rows={3} defaultValue={initial.brandDescription} className={field} /></label>
       <div className="flex items-center gap-3 sm:col-span-2">
         <Submit />
-        {state?.message && <span className={state.ok ? "text-xs text-accent-text" : "text-xs text-coral-text"} role="status">{state.message}</span>}
+        {state?.message && <span className={state.ok ? "text-xs text-accent-text" : "text-xs text-error-text"} role="status">{state.message}</span>}
       </div>
     </form>
   );

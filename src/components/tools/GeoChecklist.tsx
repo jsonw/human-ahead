@@ -67,7 +67,7 @@ export function GeoChecklist() {
                 return (
                   <li key={k}>
                     <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(k)} className={cn("flex w-full items-start gap-3 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-bg-muted", on && "text-fg-muted")}>
-                      <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded border", on ? "border-accent bg-accent text-white" : "border-line-strong")}>{on && <Check className="size-3.5" strokeWidth={3} aria-hidden />}</span>
+                      <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded border", on ? "border-accent bg-accent text-accent-fg" : "border-line-strong")}>{on && <Check className="size-3.5" strokeWidth={3} aria-hidden />}</span>
                       <span className={cn(on && "line-through decoration-line-strong")}>{item}</span>
                     </button>
                   </li>

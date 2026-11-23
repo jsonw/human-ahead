@@ -82,7 +82,7 @@ export default async function AdminPage() {
       <h1 className="text-3xl font-bold">Overzicht</h1>
 
       {blockers.length > 0 && (
-        <section className="rounded-xl border border-coral/40 bg-coral-soft/40 p-5">
+        <section className="rounded-xl border border-error/40 bg-error-soft/40 p-5">
           <h2 className="font-display text-base font-bold">Nog in te richten vóór lancering</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{blockers.map((b) => <li key={b}>{b}</li>)}</ul>
         </section>

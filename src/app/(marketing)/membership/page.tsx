@@ -245,7 +245,7 @@ export default function MembershipPage() {
                 {["Je wilt AI praktisch inzetten", "Je verbetert zelf dingen", "Je wilt begrijpen wat je gebruikt"].map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden />{t}</li>)}
               </ul>
               <ul className="surface space-y-2 p-4 text-sm text-fg-muted">
-                {["Alleen de nieuwste AI-nieuwtjes", "'Eén prompt waarmee je rijk wordt'", "Alles volledig uitbesteden"].map((t) => <li key={t} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0 text-coral-text" aria-hidden />{t}</li>)}
+                {["Alleen de nieuwste AI-nieuwtjes", "'Eén prompt waarmee je rijk wordt'", "Alles volledig uitbesteden"].map((t) => <li key={t} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0 text-error-text" aria-hidden />{t}</li>)}
               </ul>
             </div>
           </div>

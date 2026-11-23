@@ -62,12 +62,12 @@ export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string
                           "flex w-full items-start gap-3 rounded-md border px-4 py-3 text-left text-sm transition-colors",
                           !show && "border-line hover:border-line-strong",
                           show && isCorrect && "border-accent bg-accent-soft/40",
-                          show && isChosen && !isCorrect && "border-coral bg-coral-soft",
+                          show && isChosen && !isCorrect && "border-error bg-error-soft",
                           show && !isChosen && !isCorrect && "border-line opacity-60",
                         )}
                       >
                         <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-micro">
-                          {show && isCorrect ? <Check className="size-3 text-accent-text" aria-hidden /> : show && isChosen ? <X className="size-3 text-coral-text" aria-hidden /> : o.id.toUpperCase()}
+                          {show && isCorrect ? <Check className="size-3 text-accent-text" aria-hidden /> : show && isChosen ? <X className="size-3 text-error-text" aria-hidden /> : o.id.toUpperCase()}
                         </span>
                         {o.text}
                       </button>

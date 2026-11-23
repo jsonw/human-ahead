@@ -76,8 +76,8 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
             </div>
           </div>
           {tool.privacyNote && (
-            <div className="flex items-start gap-3 rounded-lg border border-coral/40 bg-coral-soft p-5 text-sm text-fg-muted">
-              <ShieldAlert className="mt-0.5 size-4 shrink-0 text-coral-text" aria-hidden />
+            <div className="flex items-start gap-3 rounded-lg border border-error/40 bg-error-soft p-5 text-sm text-fg-muted">
+              <ShieldAlert className="mt-0.5 size-4 shrink-0 text-error-text" aria-hidden />
               {tool.privacyNote}
             </div>
           )}

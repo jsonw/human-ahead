@@ -84,7 +84,7 @@ export function VisibilityQueries({ paid, limit, queries, measurements }: { paid
                   </div>
                   <div className="flex items-start gap-2">
                     <Button size="sm" variant="secondary" onClick={() => setMeasuring(measuring === q.id ? null : q.id)}>Meting toevoegen</Button>
-                    <button type="button" aria-label="Verwijderen" disabled={pending} onClick={() => start(async () => { await deleteVisibilityQuery(q.id); })} className="grid size-9 place-items-center rounded-full text-fg-subtle hover:bg-bg-muted hover:text-coral-text">
+                    <button type="button" aria-label="Verwijderen" disabled={pending} onClick={() => start(async () => { await deleteVisibilityQuery(q.id); })} className="grid size-9 place-items-center rounded-full text-fg-subtle hover:bg-bg-muted hover:text-error-text">
                       <Trash2 className="size-4" aria-hidden />
                     </button>
                   </div>

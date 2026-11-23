@@ -1,49 +1,23 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Human Ahead — design tokens
+   Human Ahead — design tokens v2 ("Visual Laboratory")
 
-   Twee lagen:
-   1. Primitieven (@theme): het palet zoals het is.
-   2. Semantiek (:root / [data-theme]): wat een kleur betekent.
-   Componenten gebruiken vrijwel uitsluitend de semantische laag, zodat
-   licht en donker één codebasis delen.
+   Vervangt de token- en utility-blokken van src/app/globals.css.
+   Tokennamen van v1 blijven bestaan (--bg, --fg, --tint-*, --ink-*,
+   --line-*, --edge, --accent …) zodat componenten blijven werken;
+   alleen de waarden en een paar regels veranderen. Nieuw:
+   - pigment `clay` (governance) → zeven pigmenten
+   - materiaal-triplet per pigment voor het podium: --mat-{hue}-top/left/right
+   - --groove (vloergroef onder verbindingen), --stage (podiumvloer)
+   - deeltjestonen --pkt-data en --pkt-error
+   - statuskleuren --ok / --warn / --error (+ -soft, -text)
+   Vervalt: blauwe accentkleur, aquarelwassingen, shadow-pop.
 ------------------------------------------------------------------- */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* Primitieven */
-  --color-paper: #ffffff;
-  --color-paper-2: #f5f5f5;
-  --color-ink: #0a0a0a;
-  --color-ink-2: #141414;
-  --color-ink-3: #171717;
-  --color-ink-4: #262626;
-
-  --color-gray-100: #f5f5f5;
-  --color-gray-200: #e5e5e5;
-  --color-gray-300: #d4d4d4;
-  --color-gray-400: #a3a3a3;
-  --color-gray-500: #737373;
-  --color-gray-600: #525252;
-  --color-gray-700: #404040;
-
-  --color-blue-300: #7ab8ff;
-  --color-blue-500: #0066ff;
-  --color-blue-600: #0052cc;
-  --color-blue-ink: #0047b3;
-  --color-accent-bright: #7ab8ff;
-
-  --color-indigo-400: #8b8cf8;
-  --color-indigo-500: #6366f1;
-  --color-indigo-ink: #4338ca;
-
-  --color-coral-400: #ff8f7f;
-  --color-coral-500: #ff7966;
-  --color-coral-ink: #c9432f;
-
-  /* Semantiek — gekoppeld aan CSS-variabelen hieronder */
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
   --color-bg-muted: var(--bg-muted);
@@ -54,6 +28,9 @@
   --color-fg-inverse: var(--fg-inverse);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-edge: var(--edge);
+  --color-groove: var(--groove);
+  --color-stage: var(--stage);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-text: var(--accent-text);
@@ -61,310 +38,456 @@
   --color-info: var(--info);
   --color-info-text: var(--info-text);
   --color-info-soft: var(--info-soft);
-  --color-coral: var(--coral);
-  --color-coral-text: var(--coral-text);
-  --color-coral-soft: var(--coral-soft);
+  --color-ok: var(--ok);
+  --color-ok-text: var(--ok-text);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-text: var(--warn-text);
+  --color-warn-soft: var(--warn-soft);
+  --color-error: var(--error);
+  --color-error-text: var(--error-text);
+  --color-error-soft: var(--error-soft);
+
+  /* Migratie-aliassen (fase 1): oude klassen blijven werken tot fase 4 ze vervangt. */
+  --color-accent-bright: var(--fg-inverse);
+  --color-ink: var(--bg-inverse);
+  --color-ink-2: var(--bg-inverse);
+  --color-ink-3: var(--bg-inverse);
+  --color-ink-4: var(--bg-inverse);
+  --color-paper: var(--fg-inverse);
+  --color-paper-2: var(--bg-muted);
+  /* v1-alias: coral = fout */
+  --color-coral: var(--error);
+  --color-coral-text: var(--error-text);
+  --color-coral-soft: var(--error-soft);
+
   --color-tint-sky: var(--tint-sky);
   --color-tint-peach: var(--tint-peach);
   --color-tint-mint: var(--tint-mint);
   --color-tint-lavender: var(--tint-lavender);
   --color-tint-lemon: var(--tint-lemon);
   --color-tint-rose: var(--tint-rose);
-
-  /* Bij elke wassing hoort een inkt: de kleur waarin tekst en lijnwerk op
-     die wassing staan. Zonder dat paar wordt kleur decoratie in plaats van
-     betekenis, en haalt tekst de contrasteis niet. */
+  --color-tint-clay: var(--tint-clay);
   --color-ink-sky: var(--ink-sky);
   --color-ink-peach: var(--ink-peach);
   --color-ink-mint: var(--ink-mint);
   --color-ink-lavender: var(--ink-lavender);
   --color-ink-lemon: var(--ink-lemon);
   --color-ink-rose: var(--ink-rose);
+  --color-ink-clay: var(--ink-clay);
   --color-line-sky: var(--line-sky);
   --color-line-peach: var(--line-peach);
   --color-line-mint: var(--line-mint);
   --color-line-lavender: var(--line-lavender);
   --color-line-lemon: var(--line-lemon);
   --color-line-rose: var(--line-rose);
-  --color-edge: var(--edge);
+  --color-line-clay: var(--line-clay);
 
-  /* Typografische schaal — semantisch, zodat pagina's geen willekeurige
-     text-[1.0625rem] meer gebruiken. Tailwinds eigen sm/base/lg blijven staan. */
-  --text-display: 3.25rem;
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.03em;
+  /* Typografie: Bricolage Grotesque (koppen), Instrument Sans (tekst, UI),
+     JetBrains Mono (labels, meta, cijfers, podium). */
+  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body-family), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, "SF Mono", monospace;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
   --text-h1: 2.5rem;
-  --text-h1--line-height: 1.06;
+  --text-h1--line-height: 1.05;
   --text-h1--letter-spacing: -0.025em;
   --text-h2: 1.875rem;
-  --text-h2--line-height: 1.15;
+  --text-h2--line-height: 1.12;
   --text-h2--letter-spacing: -0.02em;
-  --text-h3: 1.1875rem;
+  --text-h3: 1.25rem;
   --text-h3--line-height: 1.3;
   --text-h3--letter-spacing: -0.01em;
-  --text-lead: 1.0625rem;
-  --text-lead--line-height: 1.65;
-  --text-copy: 0.9375rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+  --text-copy: 1rem;
   --text-copy--line-height: 1.6;
+  --text-ui: 0.875rem;
+  --text-ui--line-height: 1.43;
   --text-label: 0.6875rem;
   --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.12em;
+  --text-label--letter-spacing: 0.08em;
   --text-micro: 0.625rem;
   --text-micro--line-height: 1.2;
   --text-micro--letter-spacing: 0.1em;
 
-  --font-display: var(--font-display-family), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
-
-  /* Eén radiusfamilie: velden klein, kaarten middel, panelen groot. Knoppen
-     en chips blijven pill-vormig; dat is het merkkenmerk. */
-  /* Eén radius voor elk vlak. Een consistente hoek over de hele site doet
-     meer voor samenhang dan een familie van vier maten. Knoppen en chips
-     blijven pill-vormig; dat is het merkkenmerk. */
-  --radius-sm: 0.625rem;
-  --radius-field: 0.75rem;
-  --radius-md: 0.75rem;
-  --radius-card: 0.75rem;
+  /* Rechte hoeken op het podium, zachte hoeken in de UI. Geen pill-knoppen
+     meer; pill alleen voor chips en statuslabels. */
+  --radius-sm: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-md: 0.5rem;
+  --radius-control: 0.625rem;
+  --radius-card: 0.625rem;
   --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  --radius-xl: 0.875rem;
 
-  /* Drie niveaus diepte. Rust: een kaart op het canvas heeft bijna geen
-     schaduw nodig, alleen wat écht boven de pagina zweeft krijgt gewicht. */
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.03);
-  --shadow-raised: 0 2px 4px rgba(16, 24, 40, 0.04), 0 10px 24px -10px rgba(16, 24, 40, 0.1);
-  --shadow-float: 0 4px 8px rgba(16, 24, 40, 0.05), 0 24px 48px -16px rgba(16, 24, 40, 0.14);
-  /* Eén tactiel detail: een harde offset in inkt, alsof het element uit het
-     papier is geknipt. Alleen op de primaire knop en de actieve stap. */
-  --shadow-pop: 2px 2px 0 var(--edge);
+  /* Diepte komt van randen, niet van schaduw. Schaduw alleen voor wat echt
+     zweeft (menu, popover, dialoog). */
+  --shadow-card: none;
+  --shadow-raised: 0 1px 2px rgba(30, 27, 23, 0.05), 0 8px 24px -12px rgba(30, 27, 23, 0.18);
+  --shadow-float: 0 2px 4px rgba(30, 27, 23, 0.06), 0 24px 48px -16px rgba(30, 27, 23, 0.22);
+  --shadow-pop: none; /* vervallen; alias blijft tot alle gebruik weg is */
+
+  /* Beweging */
+  --ease-settle: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
 }
 
-/* Licht — standaard */
 :root {
   color-scheme: light;
-  /* Canvas en surface zijn bewust verschillend: daardoor leest een witte
-     kaart op het canvas al als groep en heeft niet elk blok een rand nodig. */
-  --bg: #f8f5f0;
-  --bg-elevated: #ffffff;
-  --bg-muted: #efeae1;
-  --bg-inverse: #0a0a0a;
-  --fg: #0a0a0a;
-  --fg-muted: #52524e;
-  /* Donker genoeg om ook op de diepste aquarelwassing 4.5:1 te halen. */
-  --fg-subtle: #62625b;
-  --fg-inverse: #fafafa;
-  --line: #e7e1d7;
-  --line-strong: #d5cdbf;
-  --accent: #0066ff;
-  --accent-fg: #ffffff;
-  --accent-text: #0052cc;
-  --accent-soft: rgba(0, 102, 255, 0.08);
-  --info: #6366f1;
-  --info-text: #4f46e5;
-  --info-soft: rgba(99, 102, 241, 0.1);
-  --coral: #f97066;
-  --coral-text: #b03a0a;
-  --coral-soft: rgba(249, 112, 102, 0.12);
-  --tint-sky: #d6e7fa;
-  --tint-peach: #fbdfc9;
-  --tint-mint: #d5ecdf;
-  --tint-lavender: #e2ddf9;
-  --tint-lemon: #fbecc4;
-  --tint-rose: #fbdbe1;
-  --ink-sky: #0b4a9e;
-  --ink-peach: #9a4510;
-  --ink-mint: #136046;
-  --ink-lavender: #4a37bf;
-  --ink-lemon: #81560a;
-  --ink-rose: #a62b4e;
-  /* Elke wassing krijgt een eigen randlijn: dezelfde kleur, een slag dieper.
-     Een gekleurd vlak met een grijze rand valt uit elkaar. */
-  --line-sky: #a9c8ec;
-  --line-peach: #efc29c;
-  --line-mint: #a8d4bd;
-  --line-lavender: #bdb2ef;
-  --line-lemon: #ecd394;
-  --line-rose: #eeb3c0;
-  --edge: #3a3733;
-  /* Deeltjes op het podium: verzoek, antwoord, gebeurtenis. Verzadigd genoeg om op elke wassing te lezen. */
-  --pkt-request: #e8842e;
-  --pkt-response: #3fa36b;
-  --pkt-event: #d9a521;
+  /* Neutralen: warm papier en inkt */
+  --bg: #f3eadd;
+  --bg-elevated: #fbf7f0;
+  --bg-muted: #ebe1d2;
+  --bg-inverse: #1e1b17;
+  --fg: #1e1b17;
+  --fg-muted: #3e3830;
+  --fg-subtle: #5b5249;
+  --fg-inverse: #f3eadd;
+  --line: #e2d7c5;
+  --line-strong: #cdbfa9;
+  --edge: #1e1b17;
+  --groove: #e6dac8;
+  --stage: #f3eadd;
+
+  /* Eén actiekleur: inkt. Primaire knop, actieve stap, focus. */
+  --accent: #1e1b17;
+  --accent-fg: #f3eadd;
+  --accent-text: #1e1b17;
+  --accent-soft: rgba(30, 27, 23, 0.06);
+  /* Info = AI-violet, voor uitleg-callouts en "bezig". */
+  --info: #6b4dbe;
+  --info-text: #4f37a8;
+  --info-soft: #eae2f6;
+  /* Status */
+  --ok: #3d7d32;
+  --ok-text: #2e6126;
+  --ok-soft: #e4f1d7;
+  --warn: #b5761c;
+  --warn-text: #7a4e0e;
+  --warn-soft: #f8edc6;
+  --error: #b23a2c;
+  --error-text: #8e2a1f;
+  --error-soft: #f4d2cc;
+
+  /* Zeven pigmenten. Elk pigment heeft één betekenis op het podium en is
+     daarnaast cursuskleur. tint = wassing/vlak, ink = tekst op tint (≥ 4,5:1),
+     line = rand van een tint-vlak, mat-* = de drie vlakken van een object. */
+  /* lavender · AI */
+  --tint-lavender: #eae2f6;
+  --ink-lavender: #4f37a8;
+  --line-lavender: #c9bcea;
+  --mat-lavender-top: #eae2f6;
+  --mat-lavender-left: #d0c2eb;
+  --mat-lavender-right: #b5a3db;
+  /* peach · mensen */
+  --tint-peach: #f7e3c1;
+  --ink-peach: #7f4c10;
+  --line-peach: #e8cb9c;
+  --mat-peach-top: #f7e3c1;
+  --mat-peach-left: #edcb98;
+  --mat-peach-right: #dab27b;
+  /* sky · data en kennis */
+  --tint-sky: #e0ecf8;
+  --ink-sky: #1f4f8f;
+  --line-sky: #b9d0ec;
+  --mat-sky-top: #e0ecf8;
+  --mat-sky-left: #bed4ee;
+  --mat-sky-right: #9ebbdf;
+  /* mint · apps en kanalen */
+  --tint-mint: #e4f1d7;
+  --ink-mint: #2e6126;
+  --line-mint: #bfdba8;
+  --mat-mint-top: #e4f1d7;
+  --mat-mint-left: #c4dfae;
+  --mat-mint-right: #a4c78c;
+  /* lemon · gebeurtenissen en automatisering */
+  --tint-lemon: #f8edc6;
+  --ink-lemon: #6e530a;
+  --line-lemon: #e8d592;
+  --mat-lemon-top: #f8edc6;
+  --mat-lemon-left: #edd891;
+  --mat-lemon-right: #d9be68;
+  /* rose · design en content */
+  --tint-rose: #f6dde3;
+  --ink-rose: #94304f;
+  --line-rose: #ebc3cd;
+  --mat-rose-top: #f6dde3;
+  --mat-rose-left: #e9bcc8;
+  --mat-rose-right: #d69cad;
+  /* clay · governance, goedkeuring, grenzen */
+  --tint-clay: #f4dfcf;
+  --ink-clay: #844624;
+  --line-clay: #e6c3a9;
+  --mat-clay-top: #f4dfcf;
+  --mat-clay-left: #e7c1a6;
+  --mat-clay-right: #d3a384;
+  /* paper · infrastructuur en machines (geen cursuskleur) */
+  --mat-paper-top: #fcf8f1;
+  --mat-paper-left: #eadfcf;
+  --mat-paper-right: #d7c8b3;
+  /* ink · knoppen, sokkels, contrastdetails op het podium */
+  --mat-ink-top: #3b362f;
+  --mat-ink-left: #29251f;
+  --mat-ink-right: #191612;
+  /* error · fout, waarschuwing op het podium */
+  --mat-error-top: #f4d2cc;
+  --mat-error-left: #e7aca3;
+  --mat-error-right: #d38a80;
+  /* huid · hoofd van figuren */
+  --mat-skin-top: #fbeadb;
+  --mat-skin-left: #f1d2b9;
+  --mat-skin-right: #ddb496;
+
+  /* Deeltjes: kleur = herkomst van wat er reist. */
+  --pkt-request: var(--mat-peach-left);
+  --pkt-response: var(--mat-lavender-left);
+  --pkt-data: var(--mat-sky-left);
+  --pkt-event: var(--mat-lemon-left);
+  --pkt-ok: var(--mat-mint-left);
+  --pkt-error: #e7aca3;
 }
 
-/* Donker — bewust ontworpen, niet geïnverteerd */
+/* Donker: papier wordt inkt; objecten houden hun lichte materialen, zodat
+   een model op een donker podium hetzelfde object blijft. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0a0a0b;
-  --bg-elevated: #151517;
-  --bg-muted: #1d1d20;
-  --bg-inverse: #fafafa;
-  --fg: #fafafa;
-  --fg-muted: #a3a3a0;
-  --fg-subtle: #8a8a87;
-  --fg-inverse: #0a0a0a;
-  --line: #26262a;
-  --line-strong: #37373c;
-  --accent: #3b82f6;
-  --accent-fg: #ffffff;
-  --accent-text: #7ab8ff;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-  --info: #818cf8;
-  --info-text: #a5b4fc;
-  --info-soft: rgba(129, 140, 248, 0.16);
-  --coral: #f97066;
-  --coral-text: #fda4af;
-  --coral-soft: rgba(249, 112, 102, 0.16);
-  --tint-sky: #12304c;
-  --tint-peach: #452819;
-  --tint-mint: #15362a;
-  --tint-lavender: #272255;
-  --tint-lemon: #3d3114;
-  --tint-rose: #471f2b;
-  --ink-sky: #9cc8fb;
-  --ink-peach: #f2b183;
-  --ink-mint: #86d7af;
-  --ink-lavender: #b6abfb;
-  --ink-lemon: #ecc46b;
-  --ink-rose: #f4a0b6;
-  --line-sky: #1e4a70;
-  --line-peach: #6a3f26;
-  --line-mint: #22523f;
-  --line-lavender: #3b3479;
-  --line-lemon: #5b4820;
-  --line-rose: #68303f;
-  --edge: #000000;
-  --pkt-request: #f59e4c;
-  --pkt-response: #5cc48a;
-  --pkt-event: #e9bb47;
+  --bg: #16140f;
+  --bg-elevated: #1e1b17;
+  --bg-muted: #29251f;
+  --bg-inverse: #f3eadd;
+  --fg: #f3eadd;
+  --fg-muted: #d7c8b3;
+  --fg-subtle: #a39886;
+  --fg-inverse: #1e1b17;
+  --line: #34302a;
+  --line-strong: #4a443b;
+  --edge: #0b0a08;
+  --groove: #2e2a24;
+  --stage: #1b1914;
+  --accent: #f3eadd;
+  --accent-fg: #1e1b17;
+  --accent-text: #f3eadd;
+  --accent-soft: rgba(243, 234, 221, 0.08);
+  --info: #b5a3db;
+  --info-text: #d0c2eb;
+  --info-soft: #2b2540;
+  --ok: #8fc47c;
+  --ok-text: #b4dba3;
+  --ok-soft: #1f2e1a;
+  --warn: #e0b55e;
+  --warn-text: #ecd08e;
+  --warn-soft: #33290f;
+  --error: #e7887b;
+  --error-text: #f2b2a8;
+  --error-soft: #3a1c17;
+  --tint-lavender: #2b2540;
+  --ink-lavender: #d0c2eb;
+  --line-lavender: #463b6b;
+  --tint-peach: #3a2c18;
+  --ink-peach: #edcb98;
+  --line-peach: #5c4627;
+  --tint-sky: #1a2a3d;
+  --ink-sky: #bed4ee;
+  --line-sky: #2d4566;
+  --tint-mint: #1f2e1a;
+  --ink-mint: #c4dfae;
+  --line-mint: #35502c;
+  --tint-lemon: #33290f;
+  --ink-lemon: #edd891;
+  --line-lemon: #57461b;
+  --tint-rose: #3a1f27;
+  --ink-rose: #e9bcc8;
+  --line-rose: #5e3442;
+  --tint-clay: #3a271b;
+  --ink-clay: #e7c1a6;
+  --line-clay: #5e4130;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Basisstijlen in de base-laag, zodat utilities (text-*, bg-*) er altijd boven staan. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--tint-lavender);
+    color: var(--fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--edge);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--info-text);
+  }
 }
 
-body {
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-/* ------------------------------------------------------------------ surfaces
-   Vier manieren om iets te groeperen, in volgorde van gewicht. Gebruik de
-   lichtste die werkt; een blok dat geen groep is, krijgt géén surface. */
+/* ---------------------------------------------------------------- oppervlakken
+   Diepte via een haarlijn. Gebruik de lichtste die werkt. */
 @utility surface {
   background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
 }
 @utility surface-raised {
   background-color: var(--bg-elevated);
+  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-raised);
 }
 @utility surface-outline {
-  background-color: var(--bg-elevated);
+  background-color: transparent;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-card);
-  border: 1px solid var(--line);
 }
 @utility surface-quiet {
   background-color: var(--bg-muted);
   border-radius: var(--radius-card);
 }
-
-/* In donker thema dragen schaduwen niet; een haarlijn neemt hun rol over. */
-[data-theme="dark"] .surface,
-[data-theme="dark"] .surface-raised {
-  box-shadow: inset 0 0 0 1px var(--line);
+@utility surface-inverse {
+  background-color: var(--bg-inverse);
+  color: var(--fg-inverse);
+  border-radius: var(--radius-card);
 }
 
-/* Leesbreedte voor lopende tekst (±68 tekens). */
-@utility measure {
-  max-width: 68ch;
-}
-
-/* ------------------------------------------------------------------
-   Aquarelwassingen
-
-   Kleur komt op deze site uit pigment dat in papier trekt, niet uit
-   verlopen over een knop. Drie zachte plassen die elkaar overlappen
-   geven de ongelijke rand van een wassing; de pagina eronder blijft
-   gewoon papier. Puur CSS, dus geen extra bestanden en scherp op elk
-   scherm. Tekst staat er nooit direct op zonder eigen ondergrond.
-------------------------------------------------------------------- */
-@utility wash {
-  background-image:
-    radial-gradient(58% 64% at 8% 16%, color-mix(in oklab, var(--tint-sky) 92%, transparent), transparent 68%),
-    radial-gradient(46% 56% at 88% 6%, color-mix(in oklab, var(--tint-lemon) 86%, transparent), transparent 66%),
-    radial-gradient(54% 60% at 72% 84%, color-mix(in oklab, var(--tint-peach) 80%, transparent), transparent 70%);
-}
-
-/* Rustiger variant voor een sectie midden op de pagina. */
-@utility wash-quiet {
-  background-image:
-    radial-gradient(70% 90% at 0% 0%, color-mix(in oklab, var(--tint-mint) 70%, transparent), transparent 62%),
-    radial-gradient(60% 80% at 100% 30%, color-mix(in oklab, var(--tint-lavender) 62%, transparent), transparent 64%);
-}
-
-/* Wassing in de kleur van het onderwerp zelf; `--wash` zet de pagina. */
-@utility wash-themed {
-  background-image:
-    radial-gradient(64% 70% at 6% 10%, color-mix(in oklab, var(--wash, var(--tint-sky)) 95%, transparent), transparent 70%),
-    radial-gradient(50% 58% at 94% 28%, color-mix(in oklab, var(--wash, var(--tint-sky)) 55%, transparent), transparent 68%);
-}
-
-/* Gekleurde tegel: wassing plus de bijbehorende randlijn. Eén klasse, zodat
-   een gekleurd vlak nooit een losse grijze rand krijgt. */
+/* Gekleurd vlak in het pigment van het onderwerp: platte tint + eigen rand. */
 @utility tile {
   background-color: var(--hue-tint, var(--bg-muted));
   border: 1px solid var(--hue-line, var(--line));
   border-radius: var(--radius-card);
 }
 
-/* ------------------------------------------------------------------
-   Lesspeler: opbouwen in beeld
+/* Vervallen: aquarelwassingen. Aliassen tonen een vlakke tint tot ze weg zijn. */
+@utility wash {
+  background-color: var(--bg);
+}
+@utility wash-quiet {
+  background-color: var(--bg);
+}
+@utility wash-themed {
+  background-color: var(--wash, var(--bg));
+}
 
-   Een stap komt niet in één keer, maar blok voor blok — en een diagram
-   daarbinnen knoop voor knoop. Dat geeft de lezer de volgorde van de uitleg
-   cadeau zonder dat er iets uitgelegd hoeft te worden. Alles via
-   transform/opacity, en uit bij prefers-reduced-motion.
-------------------------------------------------------------------- */
+/* Podium: papier met een fijn isometrisch raster (2:1). */
+@utility stage {
+  background-color: var(--stage);
+  background-image:
+    linear-gradient(26.565deg, transparent calc(50% - 0.5px), color-mix(in oklab, var(--edge) 7%, transparent) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-26.565deg, transparent calc(50% - 0.5px), color-mix(in oklab, var(--edge) 7%, transparent) 50%, transparent calc(50% + 0.5px));
+  background-size: 48px 24px;
+}
+
+@utility measure {
+  max-width: 68ch;
+}
+
+/* Kopje-patroon: IN DEZE LES, WAT JE LEERT, VOORTGANG */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+@utility rule-accent {
+  position: relative;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule, var(--edge));
+}
+
+@utility field {
+  width: 100%;
+  border-radius: var(--radius-field);
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg-elevated);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--text-copy);
+  line-height: 1.55;
+  color: var(--fg);
+  transition: border-color 120ms var(--ease-settle);
+  &::placeholder {
+    color: var(--fg-subtle);
+  }
+  &:hover:not(:disabled):not(:focus) {
+    border-color: var(--fg-subtle);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--edge);
+    outline-offset: 1px;
+    border-color: var(--edge);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+}
+
+@utility grid-paper {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* ---------------------------------------------------------------- beweging
+   Zelfde tokens als het podium: settle 560 voor binnenkomst, move 700,
+   exit 380, micro 120. */
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
+.step-stage > [data-step] {
+  animation: reveal 320ms var(--ease-settle) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+[data-build] > * {
+  animation: reveal 380ms var(--ease-settle) both;
+  animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 90ms);
+}
+/* ---------------------------------------------------------------- lesspeler
+   Verbindingslijnen in een diagram tekenen zich uit, knoop voor knoop. */
 @keyframes draw {
   from {
     transform: scaleX(0);
@@ -373,95 +496,10 @@ p {
     transform: scaleX(1);
   }
 }
-
-.step-stage > [data-step] {
-  animation: reveal 340ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 45ms);
-}
-[data-build] > * {
-  animation: reveal 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 120ms);
-}
 [data-build] .connector {
   transform-origin: left center;
-  animation: draw 320ms ease-out both;
-  animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 120ms + 140ms);
-}
-/* De verhuisde notitie in het kompas: compact, zonder eigen buitenmarge. */
-.step-callout > * {
-  margin: 0 !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .step-stage > [data-step],
-  [data-build] > *,
-  [data-build] .connector {
-    animation: none;
-  }
-}
-
-/* Bauhaus-regel: een gekleurde balk die een kop aan het raster verankert. */
-@utility rule-accent {
-  position: relative;
-  padding-left: 1rem;
-  border-left: 3px solid var(--rule, var(--accent));
-}
-
-/* Formulierveld — één vorm voor elk tekstveld, selectievak en textarea in de
-   app. De focusring is onderdeel van het component: een randkleur alleen is
-   voor toetsenbordgebruikers te zwak (WCAG 2.2 focus appearance). */
-@utility field {
-  width: 100%;
-  border-radius: var(--radius-field);
-  border: 1px solid var(--line);
-  background-color: var(--bg);
-  padding: 0.625rem 0.875rem;
-  font-size: var(--text-copy);
-  line-height: 1.55;
-  color: var(--fg);
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-
-  &::placeholder {
-    color: var(--fg-subtle);
-  }
-  &:hover:not(:disabled):not(:focus) {
-    border-color: var(--line-strong);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-    border-color: var(--accent);
-  }
-  &:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-  &[aria-invalid="true"] {
-    border-color: var(--coral);
-  }
-}
-
-/* Scrollbalken rustig houden in de app */
-.scroll-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
-}
-
-/* Invliegende blokken — zie components/ui/Reveal.tsx
-   Standaard onzichtbaar via CSS, zichtbaar via data-attribuut; de <noscript>
-   in de lay-out maakt alles zichtbaar zonder JavaScript. */
-.reveal {
-  opacity: 0;
-  transform: translateY(var(--reveal-distance, 24px));
-  transition:
-    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
+  animation: draw 320ms var(--ease-move) both;
+  animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 90ms + 140ms);
 }
 
 /* Vangnet voor woord-voor-woord koptekstanimatie: na de looptijd staat alles scherp. */
@@ -470,7 +508,21 @@ p {
   filter: none !important;
   transform: none !important;
 }
-
+.step-callout > * {
+  margin: 0 !important;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance, 16px));
+  transition:
+    opacity 560ms var(--ease-settle),
+    transform 560ms var(--ease-settle);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -483,12 +535,3 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Fijn raster voor rustige achtergronden */
-@utility grid-paper {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-

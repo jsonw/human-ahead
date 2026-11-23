@@ -36,26 +36,26 @@ export function TeamsContactForm() {
   return (
     <form action={action} className="surface space-y-5 p-7" noValidate>
       {state && !state.ok && (
-        <div role="alert" className="flex items-start gap-3 rounded-md border border-coral/40 bg-coral-soft px-4 py-3.5 text-sm text-fg-muted">
-          <AlertCircle className="mt-0.5 size-4 shrink-0 text-coral-text" aria-hidden />
+        <div role="alert" className="flex items-start gap-3 rounded-md border border-error/40 bg-error-soft px-4 py-3.5 text-sm text-fg-muted">
+          <AlertCircle className="mt-0.5 size-4 shrink-0 text-error-text" aria-hidden />
           {state.message}
         </div>
       )}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm font-medium text-fg-muted">Je naam *</label>
-          <input id="name" name="name" required className={cn(field, state?.errors?.name && "border-coral")} />
-          {state?.errors?.name && <p className="mt-1.5 text-xs text-coral-text">{state.errors.name}</p>}
+          <input id="name" name="name" required className={cn(field, state?.errors?.name && "border-error")} />
+          {state?.errors?.name && <p className="mt-1.5 text-xs text-error-text">{state.errors.name}</p>}
         </div>
         <div>
           <label htmlFor="email" className="mb-2 block text-sm font-medium text-fg-muted">Zakelijk e-mailadres *</label>
-          <input id="email" name="email" type="email" required className={cn(field, state?.errors?.email && "border-coral")} />
-          {state?.errors?.email && <p className="mt-1.5 text-xs text-coral-text">{state.errors.email}</p>}
+          <input id="email" name="email" type="email" required className={cn(field, state?.errors?.email && "border-error")} />
+          {state?.errors?.email && <p className="mt-1.5 text-xs text-error-text">{state.errors.email}</p>}
         </div>
         <div>
           <label htmlFor="company" className="mb-2 block text-sm font-medium text-fg-muted">Bedrijf *</label>
-          <input id="company" name="company" required className={cn(field, state?.errors?.company && "border-coral")} />
-          {state?.errors?.company && <p className="mt-1.5 text-xs text-coral-text">{state.errors.company}</p>}
+          <input id="company" name="company" required className={cn(field, state?.errors?.company && "border-error")} />
+          {state?.errors?.company && <p className="mt-1.5 text-xs text-error-text">{state.errors.company}</p>}
         </div>
         <div>
           <label htmlFor="seats" className="mb-2 block text-sm font-medium text-fg-muted">Aantal gebruikers</label>
@@ -69,8 +69,8 @@ export function TeamsContactForm() {
       </div>
       <div>
         <label htmlFor="message" className="mb-2 block text-sm font-medium text-fg-muted">Waar wil je dat je team beter in wordt? *</label>
-        <textarea id="message" name="message" rows={4} required className={cn(field, "resize-y", state?.errors?.message && "border-coral")} />
-        {state?.errors?.message && <p className="mt-1.5 text-xs text-coral-text">{state.errors.message}</p>}
+        <textarea id="message" name="message" rows={4} required className={cn(field, "resize-y", state?.errors?.message && "border-error")} />
+        {state?.errors?.message && <p className="mt-1.5 text-xs text-error-text">{state.errors.message}</p>}
       </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <Submit />

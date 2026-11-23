@@ -28,10 +28,10 @@ function Notice({ state }: { state: AuthResult }) {
       className={
         ok
           ? "flex items-start gap-3 rounded-md border border-accent/50 bg-accent-soft/40 px-4 py-3.5 text-sm"
-          : "flex items-start gap-3 rounded-md border border-coral/40 bg-coral-soft px-4 py-3.5 text-sm text-fg-muted"
+          : "flex items-start gap-3 rounded-md border border-error/40 bg-error-soft px-4 py-3.5 text-sm text-fg-muted"
       }
     >
-      <Icon className={ok ? "mt-0.5 size-4 shrink-0 text-accent-text" : "mt-0.5 size-4 shrink-0 text-coral-text"} aria-hidden />
+      <Icon className={ok ? "mt-0.5 size-4 shrink-0 text-accent-text" : "mt-0.5 size-4 shrink-0 text-error-text"} aria-hidden />
       {state.message}
     </div>
   );

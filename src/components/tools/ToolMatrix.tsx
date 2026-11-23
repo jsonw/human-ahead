@@ -88,7 +88,7 @@ export function ToolMatrix() {
                 <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{i === 0 ? "Begin hier" : "Daarna"}</p>
                 <p className="mt-1 font-display text-lg font-bold">{r.category}</p>
                 <p className="mt-1.5 text-sm text-fg-muted">{r.why}</p>
-                {r.caution && <p className="mt-2 rounded-md border border-coral/40 bg-coral-soft px-3 py-2 text-sm">{r.caution}</p>}
+                {r.caution && <p className="mt-2 rounded-md border border-error/40 bg-error-soft px-3 py-2 text-sm">{r.caution}</p>}
                 <Link href={`/courses/${r.course}`} className="mt-3 inline-block text-sm text-accent-text underline underline-offset-4">Leer het in: {r.courseTitle}</Link>
               </li>
             ))}

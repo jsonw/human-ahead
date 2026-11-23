@@ -3,32 +3,34 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * De enige knop. Pill-vorm is het merkkenmerk; de hiërarchie zit in vulling:
- * zwart = primair, omlijnd = secundair, kaal = tertiair. Eén primaire knop
- * per scherm of sectie.
+ * De enige knop. Radius 10, geen pill, geen schaduw. De hiërarchie zit in
+ * de vulling: inkt = primair, omlijnd = secundair, kaal = tertiair, rood =
+ * gevaar. Eén primaire knop per scherm of sectie. Maten 36, 44 en 52 px.
  */
-type Variant = "primary" | "secondary" | "ghost" | "inverse" | "coral";
+type Variant = "primary" | "secondary" | "ghost" | "inverse" | "danger" | "coral";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-bg-inverse text-fg-inverse shadow-pop hover:opacity-85 active:translate-x-px active:translate-y-px active:shadow-none",
-  secondary: "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted active:bg-bg-muted",
-  ghost: "text-fg-muted hover:bg-bg-muted hover:text-fg active:bg-bg-muted",
+  primary: "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]",
+  secondary: "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted",
+  ghost: "text-fg-muted hover:bg-bg-muted hover:text-fg",
   // Voor gebruik óp een donker vlak: licht vlak, donkere tekst.
-  inverse: "bg-bg text-fg hover:opacity-90 active:opacity-80",
-  coral: "bg-coral text-white hover:opacity-90 active:opacity-80",
+  inverse: "bg-bg text-fg hover:opacity-90",
+  danger: "bg-error text-fg-inverse hover:opacity-90",
+  /** Oude naam; zelfde als danger. */
+  coral: "bg-error text-fg-inverse hover:opacity-90",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-copy gap-1.5",
+  sm: "h-9 px-3.5 text-ui gap-1.5",
   md: "h-11 px-5 text-copy gap-2",
-  lg: "h-13 px-7 text-base gap-2",
+  lg: "h-13 px-6 text-copy gap-2",
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-full font-medium select-none whitespace-nowrap " +
-  "transition-[background-color,opacity,box-shadow] duration-200 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
+  "inline-flex items-center justify-center rounded-[10px] font-medium select-none whitespace-nowrap " +
+  "transition-[background-color,opacity] duration-150 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge " +
   "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45";
 
 type Shared = { variant?: Variant; size?: Size; className?: string; children: ReactNode };

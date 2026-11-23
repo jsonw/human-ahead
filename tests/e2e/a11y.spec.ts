@@ -18,6 +18,8 @@ for (const path of pages) {
 }
 
 test("demo dashboard and lesson pass axe", async ({ page }) => {
+  // Vier pagina's met axe, elk met wachttijd voor animaties: ruimer dan de standaard.
+  test.setTimeout(150000);
   await page.goto("/demo");
   const skip = page.getByRole("button", { name: /Overslaan/ });
   if (await skip.isVisible().catch(() => false)) await skip.click();

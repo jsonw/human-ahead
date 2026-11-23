@@ -128,30 +128,39 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
             </>
   );
 
+  if (scene) {
+    return (
+      <div data-wide style={courseStyle(course.slug)}>
+        <ScenePlayer
+          scene={scene}
+          title={lesson.title}
+          courseTitle={course.title}
+          courseHref={`/app/courses/${course.slug}`}
+          prev={prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null}
+          next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null}
+          nav={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />}
+          extra={<SceneLessonExtra Body={Body} />}
+          finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div data-wide style={courseStyle(course.slug)} className={scene ? "lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6" : "lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10"}>
+    <div data-wide style={courseStyle(course.slug)} className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
       <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
 
       <article className="min-w-0">
-        {scene ? (
-          <ScenePlayer
-            scene={scene}
-            header={<SceneLessonHeader course={course} courseModule={courseModule} lesson={lesson} chips={chips} steps={scene.steps.length} />}
-            extra={<SceneLessonExtra Body={Body} />}
-            finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
-          />
-        ) : (
-          <LessonPlayer
-            bodyId="lesbody"
-            header={header}
-            body={
-              <div id="lesbody" className="measure">
-                {Body ? <Body /> : notFound()}
-              </div>
-            }
-            finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
-          />
-        )}
+        <LessonPlayer
+          bodyId="lesbody"
+          header={header}
+          body={
+            <div id="lesbody" className="measure">
+              {Body ? <Body /> : notFound()}
+            </div>
+          }
+          finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
+        />
       </article>
     </div>
   );
@@ -159,38 +168,6 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
 
 type Chip = { icon?: typeof Clock; label: string };
 
-/** Scèneles: de kop in twee regels, zodat podium, stappenbalk en kompas op één scherm passen. */
-function SceneLessonHeader({ course, courseModule, lesson, chips, steps }: { course: NonNullable<ReturnType<typeof getCourse>>; courseModule: { title: string }; lesson: { title: string }; chips: Chip[]; steps: number }) {
-  const scene = { steps: { length: steps } };
-  return (
-
-    <div className="shrink-0">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Breadcrumbs
-          items={[
-            { label: "Leren", href: "/app/learn" },
-            { label: course.title, href: `/app/courses/${course.slug}` },
-            { label: courseModule.title },
-          ]}
-        />
-      </div>
-      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h1 className="min-w-0 font-display text-h3 font-bold leading-tight tracking-[-0.02em]">{lesson.title}</h1>
-        <ul className="flex flex-wrap items-center gap-1.5">
-          {chips.slice(0, 4).map((chip) => (
-            <li key={chip.label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-2.5 py-1 font-mono text-micro uppercase tracking-[0.1em] text-fg-muted">
-              {chip.icon && <chip.icon className="size-3 text-fg-subtle" aria-hidden />}
-              {chip.label}
-            </li>
-          ))}
-          <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-2.5 py-1 font-mono text-micro uppercase tracking-[0.1em] text-fg-muted">
-            {scene.steps.length} stappen
-          </li>
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 /** Afronden, notities, materiaal en vorige/volgende les. Als servercomponent, zodat de clientspeler één element krijgt. */
 function LessonFinale({ course, lesson, done, bookmarked, note, isLastInModule, quizHref, prev, next }: {

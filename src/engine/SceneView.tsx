@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
 import { Clock, endState, evaluate, evaluateEvents, eventsDuration, initialState, stepDuration } from "./timeline";
@@ -67,7 +67,8 @@ export function SceneView({
   const variantRef = useRef<TimelineEvent[] | null>(null);
 
   const [playing, setPlaying] = useState(true);
-  const [rate, setRate] = useState(1);
+  const [rate] = useState(1);
+  const [forceReduced, setForceReduced] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
   const playingRef = useRef(true);
@@ -223,6 +224,12 @@ export function SceneView({
     setPlaying(true);
   }, [scene, step]);
 
+  // Minder beweging op verzoek van de lezer: elke stap toont meteen zijn eindtoestand.
+  useEffect(() => {
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches || forceReduced;
+    if (forceReduced) replay();
+  }, [forceReduced, replay]);
+
   const togglePlay = useCallback(() => {
     const c = clock.current;
     if (c.isRunning) {
@@ -288,7 +295,9 @@ export function SceneView({
     camera.current?.zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1);
   }
 
-  const btn = "grid size-8 place-items-center rounded-full border border-line bg-bg-elevated/90 text-fg-muted transition-colors hover:border-line-strong hover:text-fg";
+  const total = scene.steps.length;
+  const goStep = (i: number) => onStepChange?.(Math.min(Math.max(i, 0), total - 1));
+  const iconBtn = "grid size-9 place-items-center rounded-[10px] text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg disabled:opacity-35 disabled:hover:bg-transparent";
 
   return (
     <div
@@ -299,7 +308,7 @@ export function SceneView({
       tabIndex={0}
       onKeyDown={onKeyDown}
       className={cn(
-        "scene relative isolate flex select-none flex-col overflow-hidden rounded-card border border-line bg-bg-elevated outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        "scene stage relative isolate select-none overflow-hidden rounded-[10px] border border-line outline-none focus-visible:ring-2 focus-visible:ring-edge",
         // Het podium heeft altijd een vaste hoogte: anders stuurt de viewBox (die per frame
         // verandert) de hoogte van de SVG en gaat de hele pagina meebewegen.
         fill ? "aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[22rem]" : compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
@@ -311,7 +320,7 @@ export function SceneView({
         ref={svgRef}
         role="img"
         aria-label={current?.alt ?? scene.title}
-        className="min-h-0 w-full flex-1 cursor-grab touch-none active:cursor-grabbing"
+        className="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -323,38 +332,58 @@ export function SceneView({
       </p>
 
       {controls && (
-        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-line px-2.5 py-1.5">
-          <div className="flex items-center gap-1.5">
-            <button type="button" onClick={replay} className={btn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
-              <RotateCcw className="size-3.5" aria-hidden />
+        <>
+          {/* Zoom, verticaal rechtsboven. */}
+          <div className="absolute right-3 top-3 flex flex-col gap-1.5">
+            <button type="button" onClick={() => camera.current?.zoomBy(1.2)} className="surface grid size-9 place-items-center text-fg-muted transition-colors hover:text-fg" aria-label="Inzoomen (+)">
+              <ZoomIn className="size-4" aria-hidden />
             </button>
-            <button type="button" onClick={togglePlay} className={btn} aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"} title={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}>
-              {playing ? <Pause className="size-3.5" aria-hidden /> : <Play className="size-3.5" aria-hidden />}
+            <button type="button" onClick={() => camera.current?.zoomBy(1 / 1.2)} className="surface grid size-9 place-items-center text-fg-muted transition-colors hover:text-fg" aria-label="Uitzoomen (−)">
+              <ZoomOut className="size-4" aria-hidden />
+            </button>
+            <button type="button" onClick={() => void toggleFullscreen()} className="surface grid size-9 place-items-center text-fg-muted transition-colors hover:text-fg" aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
+              {fullscreen ? <Minimize2 className="size-4" aria-hidden /> : <Maximize2 className="size-4" aria-hidden />}
+            </button>
+          </div>
+
+          {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, reduced motion. */}
+          <div className="surface absolute inset-x-3 bottom-3 flex items-center gap-2 px-2.5 py-2">
+            <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
+              <ChevronLeft className="size-4" aria-hidden />
             </button>
             <button
               type="button"
-              onClick={() => setRate((r) => (r === 1 ? 2 : r === 2 ? 0.5 : 1))}
-              className="h-8 rounded-full border border-line bg-bg-elevated/90 px-2.5 font-mono text-micro text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
-              aria-label={`Afspeelsnelheid ${rate}×`}
+              onClick={togglePlay}
+              className="grid size-[42px] shrink-0 place-items-center rounded-full bg-bg-inverse text-fg-inverse transition-opacity hover:opacity-85"
+              aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}
             >
-              {rate}×
+              {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
+            </button>
+            <button type="button" onClick={() => goStep(step + 1)} disabled={step >= total - 1} className={iconBtn} aria-label="Volgende stap">
+              <ChevronRight className="size-4" aria-hidden />
+            </button>
+            <div className="mx-2 flex min-w-0 flex-1 items-center gap-1.5" aria-hidden>
+              {scene.steps.map((s, i) => (
+                <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
+              ))}
+            </div>
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-fg-muted">
+              {step + 1} / {total}
+            </span>
+            <button type="button" onClick={replay} className={iconBtn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
+              <RotateCcw className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => setForceReduced((v) => !v)}
+              aria-pressed={forceReduced}
+              className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors sm:inline-flex", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg-muted hover:text-fg")}
+              title="Minder beweging: toon elke stap meteen in de eindtoestand"
+            >
+              Reduced motion
             </button>
           </div>
-          <div className="flex items-center gap-1.5">
-            <button type="button" onClick={() => camera.current?.zoomBy(1.2)} className={btn} aria-label="Inzoomen (+)">
-              <ZoomIn className="size-3.5" aria-hidden />
-            </button>
-            <button type="button" onClick={() => camera.current?.zoomBy(1 / 1.2)} className={btn} aria-label="Uitzoomen (−)">
-              <ZoomOut className="size-3.5" aria-hidden />
-            </button>
-            <button type="button" onClick={() => camera.current?.resetUser()} className={btn} aria-label="Passend maken (0)">
-              <Scan className="size-3.5" aria-hidden />
-            </button>
-            <button type="button" onClick={() => void toggleFullscreen()} className={btn} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
-              {fullscreen ? <Minimize2 className="size-3.5" aria-hidden /> : <Maximize2 className="size-3.5" aria-hidden />}
-            </button>
-          </div>
-        </div>
+        </>
       )}
     </div>
   );

@@ -8,9 +8,9 @@ const input = "w-full rounded-md border border-line bg-bg px-3 py-2 text-sm";
 
 function Submit({ label, danger }: { label: string; danger?: boolean }) {
   const { pending } = useFormStatus();
-  return <button type="submit" disabled={pending} className={danger ? "rounded-full border border-coral px-4 py-2 text-sm font-medium text-coral-text disabled:opacity-50" : "rounded-full bg-bg-inverse px-4 py-2 text-sm font-medium text-fg-inverse disabled:opacity-50"}>{pending ? "Even geduld…" : label}</button>;
+  return <button type="submit" disabled={pending} className={danger ? "rounded-full border border-error px-4 py-2 text-sm font-medium text-error-text disabled:opacity-50" : "rounded-full bg-bg-inverse px-4 py-2 text-sm font-medium text-fg-inverse disabled:opacity-50"}>{pending ? "Even geduld…" : label}</button>;
 }
-const Msg = ({ s }: { s: AdminResult }) => (s?.message ? <p className={s.ok ? "mt-2 text-xs text-accent-text" : "mt-2 text-xs text-coral-text"} role="status">{s.message}</p> : null);
+const Msg = ({ s }: { s: AdminResult }) => (s?.message ? <p className={s.ok ? "mt-2 text-xs text-accent-text" : "mt-2 text-xs text-error-text"} role="status">{s.message}</p> : null);
 
 export function UserAdminForms({ userId, role, plan, suspended, serviceRole }: { userId: string; role: string; plan: string; suspended: boolean; serviceRole: boolean }) {
   const [r1, a1] = useActionState<AdminResult, FormData>(setUserRole, null);
@@ -54,7 +54,7 @@ export function UserAdminForms({ userId, role, plan, suspended, serviceRole }: {
         <h2 className="font-display text-base font-bold">Wachtwoord-herstelmail</h2>
         <p className="mt-1 text-xs text-fg-subtle">Stuurt de standaard herstelmail. Beheerders zien of zetten nooit een wachtwoord.</p>
         <div className="mt-3"><Submit label="Verstuur herstelmail" /></div>
-        {!serviceRole && <p className="mt-2 text-xs text-coral-text">SUPABASE_SERVICE_ROLE_KEY ontbreekt; e-mailadres kan niet worden opgehaald.</p>}
+        {!serviceRole && <p className="mt-2 text-xs text-error-text">SUPABASE_SERVICE_ROLE_KEY ontbreekt; e-mailadres kan niet worden opgehaald.</p>}
         <Msg s={r4} />
       </form>
     </aside>

@@ -29,7 +29,7 @@ export function CheckoutForm({ plan, planName, interval, amount, founding, confi
       </label>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Submit label={configured ? "Naar betalen" : "Betalen nog niet beschikbaar"} />
-        {state?.message && <span className={state.ok ? "text-sm text-accent-text" : "text-sm text-coral-text"} role="status">{state.message}</span>}
+        {state?.message && <span className={state.ok ? "text-sm text-accent-text" : "text-sm text-error-text"} role="status">{state.message}</span>}
       </div>
       {!configured && <p className="mt-3 text-xs text-fg-subtle">De betaalprovider is op deze omgeving nog niet gekoppeld (MOLLIE_API_KEY). Zodra die is ingesteld, werkt deze knop direct.</p>}
     </form>
@@ -46,7 +46,7 @@ export function CancelForm() {
       </label>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Submit label="Opzeggen" variant="secondary" />
-        {state?.message && <span className={state.ok ? "text-sm text-accent-text" : "text-sm text-coral-text"} role="status">{state.message}</span>}
+        {state?.message && <span className={state.ok ? "text-sm text-accent-text" : "text-sm text-error-text"} role="status">{state.message}</span>}
       </div>
     </form>
   );

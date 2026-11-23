@@ -23,7 +23,7 @@ export function AutoAuditForm({ perDay, defaultUrl }: { perDay: number; defaultU
         <Submit />
         <span className="text-xs text-fg-subtle">Max. {perDay} per dag. Leest alleen openbare pagina&apos;s; duurt 5–15 seconden.</span>
       </div>
-      {state?.message && <p className={state.ok ? "mt-3 text-sm text-accent-text" : "mt-3 text-sm text-coral-text"} role="status">{state.message}</p>}
+      {state?.message && <p className={state.ok ? "mt-3 text-sm text-accent-text" : "mt-3 text-sm text-error-text"} role="status">{state.message}</p>}
     </form>
   );
 }

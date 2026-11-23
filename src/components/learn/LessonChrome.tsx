@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils";
  * hetzelfde aanvoelen.
  */
 
-export type StepBadge = { label: string; hue: string };
+import type { Hue } from "@/content/hues";
+
+export type StepBadge = { label: string; hue: Hue };
 
 /**
  * Stappenbalk als tijdlijn: genummerde punten op één lijn met de titel
@@ -44,9 +46,9 @@ export function StepRail({
   }
 
   return (
-    <div className={cn("surface-outline px-4 pb-2 pt-3", className)}>
+    <div className={cn("surface px-4 pb-3 pt-3", className)}>
       <div className="flex items-center justify-between gap-4">
-        <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">In deze les</p>
+        <p className="eyebrow">In deze les</p>
         <p className="font-mono text-micro tabular-nums text-fg-subtle">
           Stap {active + 1} van {steps.length}
         </p>
@@ -75,18 +77,18 @@ export function StepRail({
               <span
                 className={cn(
                   "relative z-10 grid size-6 shrink-0 place-items-center rounded-full border font-mono text-micro tabular-nums transition-colors",
-                  on ? "border-edge bg-accent text-white shadow-pop" : done ? "border-edge bg-bg-elevated text-fg" : "border-line-strong bg-bg-elevated text-fg-subtle group-hover:border-edge",
+                  on ? "border-edge bg-bg-inverse text-fg-inverse" : done ? "border-edge bg-bg-elevated text-fg" : "border-line-strong bg-bg-elevated text-fg-subtle group-hover:border-edge",
                   "group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2",
                 )}
                 aria-hidden
               >
                 {done ? <Check className="size-3" strokeWidth={3} /> : i + 1}
               </span>
-              <span className={cn("line-clamp-2 max-w-[7.5rem] font-mono text-[11px] leading-tight", on ? "font-semibold text-fg" : "text-fg-subtle group-hover:text-fg")}>{s.title}</span>
             </button>
           );
         })}
       </div>
+      <p className="mt-1 truncate text-center text-ui font-semibold text-fg">{steps[active]?.title}</p>
     </div>
   );
 }
@@ -176,7 +178,7 @@ export function Compass({
                 <span
                   className={cn(
                     "mt-0.5 grid size-4 shrink-0 place-items-center rounded-[4px] border transition-colors duration-300",
-                    learned ? "border-accent bg-accent text-white" : "border-line-strong bg-bg-elevated",
+                    learned ? "border-accent bg-accent text-accent-fg" : "border-line-strong bg-bg-elevated",
                   )}
                   aria-hidden
                 >
@@ -194,10 +196,10 @@ export function Compass({
 
 /** Soort stap → label en pigment, voor het kompas. */
 export const SCENE_BADGES: Record<string, StepBadge> = {
-  probleem: { label: "Probleem", hue: "peach" },
+  probleem: { label: "Probleem", hue: "clay" },
   idee: { label: "Idee", hue: "lavender" },
-  techniek: { label: "Techniek", hue: "mint" },
-  voorbeeld: { label: "Voorbeeld", hue: "peach" },
-  check: { label: "Check", hue: "rose" },
-  samenvatting: { label: "Samenvatting", hue: "sky" },
+  techniek: { label: "Techniek", hue: "sky" },
+  voorbeeld: { label: "Voorbeeld", hue: "mint" },
+  check: { label: "Check", hue: "lemon" },
+  samenvatting: { label: "Samenvatting", hue: "peach" },
 };

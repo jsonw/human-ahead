@@ -16,6 +16,8 @@ for (const route of routes) {
           document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
         } catch {}
       }, theme);
+      // Het podium op de homepage speelt via requestAnimationFrame; met reduced motion staat het stil in de eindtoestand.
+      await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       // Let reveal animations settle.

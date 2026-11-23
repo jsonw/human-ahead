@@ -72,7 +72,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
                 <span>{site.editorialAuthor.name}</span>
                 <span>Gepubliceerd {formatDate(article.publishedAt)}</span>
                 {article.updatedAt !== article.publishedAt && <span>Bijgewerkt {formatDate(article.updatedAt)}</span>}
-                <span className={needsReview ? "text-coral-text" : ""}>Gecontroleerd {formatDate(article.reviewedAt)}</span>
+                <span className={needsReview ? "text-error-text" : ""}>Gecontroleerd {formatDate(article.reviewedAt)}</span>
                 <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden />{readingTime(article.words)} min</span>
               </div>
             </div>

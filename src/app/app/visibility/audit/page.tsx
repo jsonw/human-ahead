@@ -80,7 +80,7 @@ export default async function AuditPage() {
               <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
                 {obs.checks.map((c) => (
                   <li key={c.id} className="flex items-start gap-2 text-sm">
-                    {c.pass ? <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-label="geslaagd" /> : <X className="mt-0.5 size-4 shrink-0 text-coral-text" aria-label="niet geslaagd" />}
+                    {c.pass ? <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-label="geslaagd" /> : <X className="mt-0.5 size-4 shrink-0 text-error-text" aria-label="niet geslaagd" />}
                     <span><span className="font-medium">{c.label}</span> <span className="text-fg-subtle">· {DIMENSION_LABEL[c.dimension]} · {c.detail}</span></span>
                   </li>
                 ))}

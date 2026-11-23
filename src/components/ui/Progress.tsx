@@ -16,7 +16,7 @@ export function ProgressBar({
   tone?: "accent" | "info" | "coral";
 }) {
   const safe = clamp(value);
-  const fill = { accent: "bg-accent", info: "bg-info", coral: "bg-coral" }[tone];
+  const fill = { accent: "bg-accent", info: "bg-info", coral: "bg-error" }[tone];
   return (
     <div
       role="progressbar"
