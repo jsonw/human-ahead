@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, CornerRightDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CornerRightDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +14,10 @@ import { cn } from "@/lib/utils";
 
 export type StepBadge = { label: string; hue: string };
 
+/**
+ * Stappenbalk als tijdlijn: genummerde punten op één lijn met de titel
+ * eronder. In één oogopslag zie je waar je bent, wat je had en wat komt.
+ */
 export function StepRail({
   steps,
   active,
@@ -40,67 +44,48 @@ export function StepRail({
   }
 
   return (
-    <div className={cn("sticky bottom-0 z-20 -mx-4 border-t border-line bg-bg/90 px-4 py-3 backdrop-blur-sm sm:-mx-6 sm:px-6", className)}>
+    <div className={cn("surface-outline px-4 pb-2 pt-3", className)}>
       <div className="flex items-center justify-between gap-4">
         <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">In deze les</p>
         <p className="font-mono text-micro tabular-nums text-fg-subtle">
           Stap {active + 1} van {steps.length}
         </p>
       </div>
-      <div className="mt-2 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => onSelect(Math.max(active - 1, 0))}
-          disabled={active === 0}
-          aria-label="Vorige stap"
-          className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-fg-muted transition-colors hover:border-line-strong hover:text-fg disabled:opacity-35"
-        >
-          <ChevronLeft className="size-4" aria-hidden />
-        </button>
-        <div role="tablist" aria-label="Stappen in deze les" onKeyDown={onKeyDown} className="scroll-thin flex min-w-0 flex-1 gap-1.5 overflow-x-auto pb-1">
-          {steps.map((s, i) => {
-            const on = i === active;
-            const done = i < active;
-            return (
-              <button
-                key={s.id}
-                ref={(el) => {
-                  tabsRef.current[i] = el;
-                }}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                tabIndex={on ? 0 : -1}
-                onClick={() => onSelect(i)}
-                title={s.title}
+      <div role="tablist" aria-label="Stappen in deze les" onKeyDown={onKeyDown} className="scroll-thin relative mt-2 flex items-start overflow-x-auto pb-1">
+        {steps.map((s, i) => {
+          const on = i === active;
+          const done = i < active;
+          return (
+            <button
+              key={s.id}
+              ref={(el) => {
+                tabsRef.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              tabIndex={on ? 0 : -1}
+              onClick={() => onSelect(i)}
+              title={s.title}
+              className="group relative flex min-w-[4.5rem] flex-1 flex-col items-center gap-1.5 px-1 py-1 text-center outline-none"
+            >
+              {/* Lijnstukken links en rechts van de stip; gevuld tot en met de actieve stap. */}
+              {i > 0 && <span className={cn("absolute left-0 top-[1.1rem] h-px w-1/2", i <= active ? "bg-edge" : "bg-line-strong")} aria-hidden />}
+              {i < last && <span className={cn("absolute right-0 top-[1.1rem] h-px w-1/2", i < active ? "bg-edge" : "bg-line-strong")} aria-hidden />}
+              <span
                 className={cn(
-                  "flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-copy transition-colors",
-                  on ? "border-edge bg-bg-elevated font-medium text-fg shadow-pop" : "border-line text-fg-muted hover:border-line-strong hover:text-fg",
+                  "relative z-10 grid size-6 shrink-0 place-items-center rounded-full border font-mono text-micro tabular-nums transition-colors",
+                  on ? "border-edge bg-accent text-white shadow-pop" : done ? "border-edge bg-bg-elevated text-fg" : "border-line-strong bg-bg-elevated text-fg-subtle group-hover:border-edge",
+                  "group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2",
                 )}
+                aria-hidden
               >
-                <span
-                  className={cn(
-                    "grid size-5 shrink-0 place-items-center rounded-full font-mono text-micro tabular-nums",
-                    on ? "bg-accent text-white" : done ? "bg-accent-soft text-accent-text" : "bg-bg-muted text-fg-subtle",
-                  )}
-                  aria-hidden
-                >
-                  {done ? <Check className="size-3" strokeWidth={3} /> : i + 1}
-                </span>
-                <span className="max-w-[11rem] truncate">{s.title}</span>
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          onClick={() => onSelect(Math.min(active + 1, last))}
-          disabled={active === last}
-          aria-label="Volgende stap"
-          className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-fg-muted transition-colors hover:border-line-strong hover:text-fg disabled:opacity-35"
-        >
-          <ChevronRight className="size-4" aria-hidden />
-        </button>
+                {done ? <Check className="size-3" strokeWidth={3} /> : i + 1}
+              </span>
+              <span className={cn("line-clamp-2 max-w-[7.5rem] font-mono text-[11px] leading-tight", on ? "font-semibold text-fg" : "text-fg-subtle group-hover:text-fg")}>{s.title}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -117,6 +102,7 @@ export function Compass({
   onFinish,
   outcomes,
   learned,
+  scroll = false,
   children,
 }: {
   index: number;
@@ -129,12 +115,14 @@ export function Compass({
   onFinish: () => void;
   outcomes: string[];
   learned: boolean;
+  /** Scrollt zelfstandig binnen de beschikbare hoogte (lespagina op één scherm). */
+  scroll?: boolean;
   /** Inhoud van de stap: uitleg, notitie, wat er veranderde. */
   children?: ReactNode;
 }) {
   const last = index === total - 1;
   return (
-    <aside aria-label="Stapinformatie" className="min-w-0 xl:sticky xl:top-20 xl:self-start">
+    <aside aria-label="Stapinformatie" className={cn("min-w-0", scroll ? "scroll-thin flex min-h-0 flex-col xl:overflow-y-auto" : "xl:sticky xl:top-20 xl:self-start")}>
       <div className="surface-outline p-5">
         <div className="flex items-center justify-between gap-3">
           <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">
@@ -151,15 +139,10 @@ export function Compass({
 
         {children}
 
-        {!last ? (
-          <p className="mt-4 text-copy text-fg-muted">
+        {!last && nextTitle && (
+          <p className="mt-4 truncate text-sm text-fg-muted">
             <span className="text-fg-subtle">Hierna: </span>
             {nextTitle}
-          </p>
-        ) : (
-          <p className="mt-4 text-copy text-fg-muted">
-            <span className="text-fg-subtle">Laatste stap. </span>
-            Rond de les hieronder af.
           </p>
         )}
         <div className="mt-3 flex items-center gap-2">
@@ -168,7 +151,7 @@ export function Compass({
             Terug
           </Button>
           {!last ? (
-            <Button size="sm" onClick={onNext} className="flex-1 justify-center">
+            <Button size="sm" onClick={onNext} className="min-w-0 flex-1 justify-center">
               Volgende stap
               <ArrowRight className="size-3.5 shrink-0" aria-hidden />
             </Button>
@@ -180,7 +163,7 @@ export function Compass({
           )}
         </div>
         <p className="mt-3 font-mono text-micro text-fg-subtle">
-          <kbd className="rounded border border-line px-1 py-0.5">←</kbd> <kbd className="rounded border border-line px-1 py-0.5">→</kbd> stap
+          <kbd className="rounded border border-line px-1 py-0.5">←</kbd> <kbd className="rounded border border-line px-1 py-0.5">→</kbd> stap · <kbd className="rounded border border-line px-1 py-0.5">R</kbd> opnieuw · <kbd className="rounded border border-line px-1 py-0.5">spatie</kbd> pauze
         </p>
       </div>
 

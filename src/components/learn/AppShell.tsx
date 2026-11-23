@@ -365,7 +365,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       )}
 
       {/* Breed genoeg voor drie zones in een les; gewone pagina's begrenzen zichzelf. */}
-      <main id="main" className="flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main id="main" className="flex-1 px-4 py-6 sm:px-6 sm:py-8" style={{ "--shell-offset": isDemo ? "9.75rem" : "7.5rem" } as React.CSSProperties}>
         <div className="mx-auto max-w-5xl has-[[data-wide]]:max-w-[96rem]">{children}</div>
       </main>
 

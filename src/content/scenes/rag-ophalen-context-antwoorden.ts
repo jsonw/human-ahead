@@ -37,7 +37,7 @@ export const ragScene = defineScene({
   ],
   connections: [
     { id: "klant-vraag", from: "klant", to: "vraag" },
-    { id: "vraag-model", from: "vraag", to: "model", shape: "arc" },
+    { id: "vraag-model", from: "vraag", to: "model", shape: "arc", style: "dashed" },
     { id: "vraag-zoeker", from: "vraag", to: "zoeker" },
     { id: "kennis-zoeker", from: "kennis", to: "zoeker", shape: "arc" },
     { id: "zoeker-venster", from: "zoeker", to: "venster" },
@@ -48,7 +48,7 @@ export const ragScene = defineScene({
     { id: "model-concept", from: "model", to: "concept" },
     { id: "concept-medewerker", from: "concept", to: "medewerker" },
     { id: "medewerker-antwoord", from: "medewerker", to: "antwoord" },
-    { id: "model-antwoord", from: "model", to: "antwoord", shape: "arc" },
+    { id: "model-antwoord", from: "model", to: "antwoord", shape: "arc", style: "dashed" },
   ],
   steps: [
     {

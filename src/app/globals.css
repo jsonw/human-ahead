@@ -186,6 +186,10 @@
   --line-lemon: #ecd394;
   --line-rose: #eeb3c0;
   --edge: #3a3733;
+  /* Deeltjes op het podium: verzoek, antwoord, gebeurtenis. Verzadigd genoeg om op elke wassing te lezen. */
+  --pkt-request: #e8842e;
+  --pkt-response: #3fa36b;
+  --pkt-event: #d9a521;
 }
 
 /* Donker — bewust ontworpen, niet geïnverteerd */
@@ -230,6 +234,9 @@
   --line-lemon: #5b4820;
   --line-rose: #68303f;
   --edge: #000000;
+  --pkt-request: #f59e4c;
+  --pkt-response: #5cc48a;
+  --pkt-event: #e9bb47;
 }
 
 html {

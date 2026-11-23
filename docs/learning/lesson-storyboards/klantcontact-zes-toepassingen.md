@@ -21,7 +21,7 @@ Gegenereerd uit `src/content/scenes/klantcontact-zes-toepassingen.ts` door `scri
 | `concept` | Document | Conceptantwoord | met bron | (1.5, -1.5) | — |
 | `medewerker` | Goedkeuring | Medewerker | leest, past aan, verstuurt | (3, -3) | — |
 | `antwoord` | Resultaat | Antwoord | naar de klant | (-4.5, -0.5) | — |
-| `samenvatting` | Document | Samenvatting | vijf regels | (-1, -2.5) | — |
+| `samenvatting` | Document | Samenvatting | vijf regels | (-1.5, -3.1) | — |
 | `bot` | Chat | Zelfservice | klant krijgt direct antwoord | (0.2, 4.2) | — |
 
 ## Verbindingen

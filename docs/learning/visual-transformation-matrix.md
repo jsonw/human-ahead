@@ -2,7 +2,7 @@
 
 Per les: huidige presentatie, leerdoel, gesignaleerde problemen, aanbevolen patroon, voorgestelde interactie, voorgestelde animatievolgorde, benodigde engine-onderdelen, prioriteit en status.
 
-Gegenereerd door `scripts/transformation-matrix.ts` op 2026-11-20. 172 lessen in 9 cursussen. Niet met de hand bewerken; pas het script of de content aan.
+Gegenereerd door `scripts/transformation-matrix.ts` op 2026-11-23. 172 lessen in 9 cursussen. Niet met de hand bewerken; pas het script of de content aan.
 
 ## Samenvatting per patroon
 

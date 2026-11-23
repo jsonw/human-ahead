@@ -20,7 +20,7 @@ export const trucjeOfBriefingScene = defineScene({
     { id: "doel", kind: "document", label: "Doel", at: { x: 0.5, y: 3.5, z: 0 } },
     { id: "context", kind: "document", label: "Context", at: { x: 1.5, y: 2.5, z: 0 } },
     { id: "grenzen", kind: "document", label: "Grenzen", at: { x: 2.5, y: 1.5, z: 0 } },
-    { id: "materiaal", kind: "knowledge-base", label: "Materiaal", sub: "voorbeeld + verbeteringen", at: { x: 3.5, y: 0.5, z: 0 } },
+    { id: "materiaal", kind: "knowledge-base", label: "Materiaal", sub: "voorbeeld erbij", at: { x: 3.5, y: 0.5, z: 0 } },
     { id: "vorm", kind: "document", label: "Vorm", at: { x: 4.5, y: -0.5, z: 0 } },
     { id: "criteria", kind: "document", label: "Criteria", at: { x: 5.5, y: -1.5, z: 0 } },
     { id: "resultaat", kind: "result", label: "Nieuwsbrief", at: { x: -5.0, y: 0.0, z: 0 } },

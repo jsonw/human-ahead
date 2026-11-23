@@ -1,6 +1,7 @@
-import { TILE, depthKey, project } from "./iso";
-import { KIND_HEIGHT, KIND_HUE, hueVars, primitiveMarkup } from "./primitives";
+import { TILE, depthKey, project, type Vec2 } from "./iso";
+import { KIND_FAMILY, KIND_HEIGHT, KIND_HUE, KIND_RADIUS, hueVars, primitiveMarkup } from "./primitives";
 import type { ConnectionDef, ObjectDef, ObjectState, SceneDef, SceneState } from "./types";
+import { sceneDefs } from "./visuals/defs";
 
 /**
  * SVG-renderer.
@@ -14,23 +15,26 @@ import type { ConnectionDef, ObjectDef, ObjectState, SceneDef, SceneState } from
 const SVG = "http://www.w3.org/2000/svg";
 
 type ObjectNode = { def: ObjectDef; g: SVGGElement; ring: SVGGElement; status: SVGGElement; body: SVGGElement };
-type ConnectionNode = { def: ConnectionDef; path: SVGPathElement; length: number; lastD: string };
+type ConnectionNode = { def: ConnectionDef; path: SVGPathElement; length: number; lastD: string; dashed: boolean };
 
 const STATUS_COLOR: Record<ObjectState["status"], string> = {
   idle: "transparent",
   busy: "var(--accent)",
-  ok: "var(--ink-mint)",
-  warn: "var(--ink-lemon)",
+  ok: "var(--pkt-response)",
+  warn: "var(--pkt-event)",
   error: "var(--coral)",
   waiting: "var(--fg-subtle)",
 };
 
-const TONE: Record<string, string> = {
-  request: "var(--accent)",
-  response: "var(--ink-mint)",
-  ok: "var(--ink-mint)",
+export const TONE: Record<string, string> = {
+  request: "var(--pkt-request)",
+  response: "var(--pkt-response)",
+  ok: "var(--pkt-response)",
+  event: "var(--pkt-event)",
   error: "var(--coral)",
 };
+
+export const TONE_LABEL: Record<string, string> = { request: "verzoek", response: "antwoord", ok: "antwoord", event: "gebeurtenis", error: "fout" };
 
 export class SceneRenderer {
   private objects = new Map<string, ObjectNode>();
@@ -43,43 +47,32 @@ export class SceneRenderer {
     private svg: SVGSVGElement,
     private scene: SceneDef,
   ) {
+    svg.textContent = "";
+    const defs = document.createElementNS(SVG, "defs");
+    defs.innerHTML = sceneDefs();
+    svg.appendChild(defs);
     const mk = (cls: string) => {
       const g = document.createElementNS(SVG, "g");
       g.setAttribute("class", cls);
       svg.appendChild(g);
       return g;
     };
-    svg.textContent = "";
     this.layers = { floor: mk("scene-floor"), connections: mk("scene-connections"), objects: mk("scene-objects"), particles: mk("scene-particles") };
     this.buildFloor();
     for (const c of scene.connections) this.buildConnection(c);
     for (const o of scene.objects) this.buildObject(o);
   }
 
-  /** Fijn isometrisch raster: geeft het podium een vloer zonder de aandacht te trekken. */
+  /** Rastermotief dat naar de randen vervaagt: een vloer zonder de aandacht te trekken. */
   private buildFloor() {
-    const g = this.layers.floor;
-    const n = 14;
-    for (let i = -n; i <= n; i++) {
-      const a = project({ x: i, y: -n, z: 0 });
-      const b = project({ x: i, y: n, z: 0 });
-      const c = project({ x: -n, y: i, z: 0 });
-      const d = project({ x: n, y: i, z: 0 });
-      for (const [p, q] of [
-        [a, b],
-        [c, d],
-      ]) {
-        const line = document.createElementNS(SVG, "line");
-        line.setAttribute("x1", p.x.toFixed(1));
-        line.setAttribute("y1", p.y.toFixed(1));
-        line.setAttribute("x2", q.x.toFixed(1));
-        line.setAttribute("y2", q.y.toFixed(1));
-        line.setAttribute("stroke", "var(--line)");
-        line.setAttribute("stroke-width", "0.6");
-        line.setAttribute("opacity", "0.5");
-        g.appendChild(line);
-      }
-    }
+    const rect = document.createElementNS(SVG, "rect");
+    rect.setAttribute("x", "-5000");
+    rect.setAttribute("y", "-5000");
+    rect.setAttribute("width", "10000");
+    rect.setAttribute("height", "10000");
+    rect.setAttribute("fill", "url(#hv-grid)");
+    rect.setAttribute("mask", "url(#hv-grid-mask)");
+    this.layers.floor.appendChild(rect);
   }
 
   private buildObject(def: ObjectDef) {
@@ -101,31 +94,53 @@ export class SceneRenderer {
     const path = document.createElementNS(SVG, "path");
     path.setAttribute("data-connection", def.id);
     path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "var(--fg-subtle)");
-    path.setAttribute("stroke-width", "1.6");
+    path.setAttribute("stroke", "var(--edge)");
+    path.setAttribute("stroke-width", "1.7");
     path.setAttribute("stroke-linecap", "round");
-    path.setAttribute("opacity", "0.9");
+    path.setAttribute("stroke-linejoin", "round");
     this.layers.connections.appendChild(path);
-    this.connections.set(def.id, { def, path, length: 0, lastD: "" });
+    this.connections.set(def.id, { def, path, length: 0, lastD: "", dashed: def.style === "dashed" });
   }
 
-  /** Aanhechtpunt van een verbinding: het hart van het object, iets boven de vloer. */
+  /** Aanhechtpunt: het hart van het object, op halve lichaamshoogte. */
   private anchor(id: string, state: SceneState) {
     const o = state.objects[id];
     const def = this.objects.get(id)?.def;
-    const h = def ? Math.min(KIND_HEIGHT[def.kind], 0.7) * 0.5 : 0.3;
+    const fam = def ? KIND_FAMILY[def.kind] : "prism";
+    const h = !def ? 0.3 : fam === "prism" ? KIND_HEIGHT[def.kind] - 0.5 : fam === "cylinder" ? 0.3 : fam === "figure" ? 0.45 : fam === "crowd" ? 0.25 : 0.12;
     return project({ x: o.x, y: o.y, z: o.z + h + o.lift });
   }
 
+  private radius(id: string) {
+    const def = this.objects.get(id)?.def;
+    return def ? KIND_RADIUS[KIND_FAMILY[def.kind]] * def.size : 40;
+  }
+
+  /** Pad tussen twee objecten, ingekort tot aan de rand van beide silhouetten. */
   private pathFor(c: ConnectionDef, state: SceneState) {
     const a = this.anchor(c.from, state);
     const b = this.anchor(c.to, state);
-    if (c.shape === "arc") {
-      const mx = (a.x + b.x) / 2;
-      const my = (a.y + b.y) / 2 - Math.hypot(b.x - a.x, b.y - a.y) * 0.22;
-      return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    const ra = this.radius(c.from);
+    const rb = this.radius(c.to);
+    if (c.shape === "route") {
+      const oa = state.objects[c.from];
+      const ob = state.objects[c.to];
+      const corner = project({ x: ob.x, y: oa.y, z: oa.z + 0.2 });
+      const p1 = trim(a, corner, ra);
+      const p2 = trim(b, corner, rb);
+      const r = 10;
+      const c1 = towards(corner, p1, r);
+      const c2 = towards(corner, p2, r);
+      return `M ${pt(p1)} L ${pt(c1)} Q ${pt(corner)} ${pt(c2)} L ${pt(p2)}`;
     }
-    return `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    const p1 = trim(a, b, ra);
+    const p2 = trim(b, a, rb);
+    if (c.shape === "arc") {
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2 - Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.22;
+      return `M ${pt(p1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${pt(p2)}`;
+    }
+    return `M ${pt(p1)} L ${pt(p2)}`;
   }
 
   render(state: SceneState) {
@@ -141,9 +156,17 @@ export class SceneRenderer {
       const visible = s.drawn > 0.001;
       node.path.style.display = visible ? "" : "none";
       if (visible) {
-        node.path.setAttribute("stroke-dasharray", `${node.length}`);
-        node.path.setAttribute("stroke-dashoffset", `${node.length * (1 - s.drawn)}`);
-        node.path.setAttribute("stroke", s.active ? "var(--fg-muted)" : "var(--fg-subtle)");
+        const full = s.drawn > 0.995;
+        if (node.dashed && full) {
+          node.path.setAttribute("stroke-dasharray", "6 5");
+          node.path.setAttribute("stroke-dashoffset", "0");
+        } else {
+          node.path.setAttribute("stroke-dasharray", `${node.length}`);
+          node.path.setAttribute("stroke-dashoffset", `${node.length * (1 - s.drawn)}`);
+        }
+        node.path.setAttribute("stroke", s.active ? "var(--edge)" : "var(--fg-subtle)");
+        if (node.def.arrow && full) node.path.setAttribute("marker-end", s.active ? "url(#hv-arrow)" : "url(#hv-arrow-muted)");
+        else node.path.removeAttribute("marker-end");
       }
     }
 
@@ -153,7 +176,7 @@ export class SceneRenderer {
       const o = state.objects[id];
       const p = project({ x: o.x, y: o.y, z: o.z });
       const lift = o.lift * TILE;
-      const scale = o.scale * (1 + o.pulse * 0.04);
+      const scale = o.scale * node.def.size * (1 + o.pulse * 0.04);
       node.g.setAttribute("transform", `translate(${p.x.toFixed(2)} ${(p.y - lift).toFixed(2)}) scale(${scale.toFixed(3)})`);
       node.g.setAttribute("opacity", o.opacity.toFixed(3));
       node.g.style.display = o.opacity > 0.001 ? "" : "none";
@@ -175,7 +198,7 @@ export class SceneRenderer {
     const n = state.particles.length;
     while (this.particlePool.length < n) {
       const c = document.createElementNS(SVG, "circle");
-      c.setAttribute("r", "4");
+      c.setAttribute("r", "4.4");
       c.setAttribute("data-particle", "");
       this.layers.particles.appendChild(c);
       this.particlePool.push(c);
@@ -198,8 +221,8 @@ export class SceneRenderer {
       c.setAttribute("cx", pos.x.toFixed(2));
       c.setAttribute("cy", pos.y.toFixed(2));
       c.setAttribute("fill", TONE[pt.tone]);
-      c.setAttribute("stroke", "var(--bg-elevated)");
-      c.setAttribute("stroke-width", "1.5");
+      c.setAttribute("stroke", "var(--edge)");
+      c.setAttribute("stroke-width", "1.4");
     }
   }
 
@@ -214,4 +237,23 @@ export class SceneRenderer {
     this.connections.clear();
     this.particlePool = [];
   }
+}
+
+function pt(p: Vec2) {
+  return `${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+}
+
+/** Punt op afstand `r` van `from` in de richting van `to`; nooit voorbij het midden. */
+function trim(from: Vec2, to: Vec2, r: number): Vec2 {
+  const d = Math.hypot(to.x - from.x, to.y - from.y);
+  if (d === 0) return from;
+  const t = Math.min(r, d / 2 - 4) / d;
+  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+}
+
+function towards(from: Vec2, to: Vec2, r: number): Vec2 {
+  const d = Math.hypot(to.x - from.x, to.y - from.y);
+  if (d === 0) return from;
+  const t = Math.min(r, d) / d;
+  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
 }

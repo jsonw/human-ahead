@@ -1,5 +1,6 @@
 import { TILE, project } from "./iso";
-import { KIND_HEIGHT, KIND_LABEL } from "./primitives";
+import { KIND_FAMILY, KIND_HEIGHT, KIND_LABEL, belowY, labelPlacement } from "./primitives";
+import { METRICS } from "./visuals/shapes";
 import type { SceneDef } from "./types";
 
 /**
@@ -19,19 +20,30 @@ function intersects(a: Box, b: Box) {
   return a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2;
 }
 
+/** Halve breedte van het silhouet per familie, in schermeenheden. */
+const HALF_W = { prism: METRICS.HALF, cylinder: METRICS.HALF * 0.62, sheet: METRICS.HALF * 0.9, figure: 16, crowd: METRICS.HALF * 0.95 } as const;
+/** Onderkant van het silhouet onder de vloertegel. */
+const BELOW = { prism: METRICS.RISE, cylinder: METRICS.RISE * 0.62, sheet: METRICS.RISE * 0.62, figure: METRICS.RISE * 0.4, crowd: METRICS.RISE * 0.72 } as const;
+
 /** Schermkaders van lichaam en label van een object, op zijn startpositie. */
 export function objectBoxes(scene: SceneDef, id: string): { body: Box; label: Box } | null {
   const def = scene.objects.find((o) => o.id === id);
   if (!def) return null;
+  const fam = KIND_FAMILY[def.kind];
   const p = project({ x: def.at.x, y: def.at.y, z: def.at.z });
   const h = KIND_HEIGHT[def.kind] * TILE;
-  const halfW = 0.55 * TILE * def.size;
-  const body: Box = { x1: p.x - halfW, y1: p.y - h - 8, x2: p.x + halfW, y2: p.y + 0.3 * TILE };
+  const halfW = HALF_W[fam] * def.size;
+  const body: Box = { x1: p.x - halfW, y1: p.y - h - 4, x2: p.x + halfW, y2: p.y + BELOW[fam] * def.size };
   const label = def.label ?? KIND_LABEL[def.kind];
-  const labelW = Math.max(label.length * 7.4, (def.sub?.length ?? 0) * 6.4);
-  const top = p.y + 0.62 * TILE - 11;
-  const labelBox: Box = { x1: p.x - labelW / 2, y1: top, x2: p.x + labelW / 2, y2: top + (def.sub ? 32 : 16) };
-  return { body, label: labelBox };
+  const top = p.y + belowY(def.kind) * def.size;
+  if (labelPlacement(def.kind) === "inside") {
+    // De naam staat in het blok; alleen een ondertitel neemt ruimte eronder.
+    const w = (def.sub?.length ?? 0) * 6.4;
+    return { body, label: def.sub ? { x1: p.x - w / 2, y1: top - 8, x2: p.x + w / 2, y2: top + 6 } : { x1: p.x, y1: p.y, x2: p.x, y2: p.y } };
+  }
+  const pillW = label.length * 6.7 + 30;
+  const w = Math.max(pillW, (def.sub?.length ?? 0) * 6.4);
+  return { body, label: { x1: p.x - w / 2, y1: top - 10, x2: p.x + w / 2, y2: top + 10 + (def.sub ? 24 : 0) } };
 }
 
 export type LayoutIssue = { a: string; b: string; kind: "body-body" | "label-body" | "label-label" };
@@ -52,8 +64,8 @@ export function layoutIssues(scene: SceneDef): LayoutIssue[] {
       const a = boxes.get(ids[i])!;
       const b = boxes.get(ids[j])!;
       // Lichamen: pas een probleem als ze meer dan een randje delen.
-      const bodyA = shrink(a.body, 10);
-      const bodyB = shrink(b.body, 10);
+      const bodyA = shrink(a.body, 12);
+      const bodyB = shrink(b.body, 12);
       if (intersects(bodyA, bodyB)) issues.push({ a: ids[i], b: ids[j], kind: "body-body" });
       if (intersects(a.label, b.body)) issues.push({ a: ids[i], b: ids[j], kind: "label-body" });
       if (intersects(b.label, a.body)) issues.push({ a: ids[j], b: ids[i], kind: "label-body" });

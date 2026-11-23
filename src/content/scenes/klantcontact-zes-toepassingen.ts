@@ -18,7 +18,7 @@ export const klantcontactZesToepassingenScene = defineScene({
     { id: "concept", kind: "document", label: "Conceptantwoord", sub: "met bron", at: { x: 1.5, y: -1.5, z: 0 } },
     { id: "medewerker", kind: "approval", label: "Medewerker", sub: "leest, past aan, verstuurt", at: { x: 3.0, y: -3.0, z: 0 } },
     { id: "antwoord", kind: "result", label: "Antwoord", sub: "naar de klant", at: { x: -4.5, y: -0.5, z: 0 } },
-    { id: "samenvatting", kind: "document", label: "Samenvatting", sub: "vijf regels", at: { x: -1.0, y: -2.5, z: 0 }, hue: "lemon" },
+    { id: "samenvatting", kind: "document", label: "Samenvatting", sub: "vijf regels", at: { x: -1.5, y: -3.1, z: 0 }, hue: "lemon" },
     { id: "bot", kind: "chat", label: "Zelfservice", sub: "klant krijgt direct antwoord", at: { x: 0.2, y: 4.2, z: 0 }, hue: "rose" },
   ],
   connections: [

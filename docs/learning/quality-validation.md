@@ -48,3 +48,22 @@ Datum 2026-11-20. Les: `ai-klantcontact/ophalen-context-geven-antwoorden` (versi
 
 - Leereffect bij echte deelnemers (begrip vóór/ná). De les zet daarvoor de kennischeck en de keuzes klaar; de meting (welke optie gekozen, bij welke stap afgehaakt) vraagt scène-events in de analytics, die bewust nog niet zijn toegevoegd omdat `/api/analytics` alleen page_view, cta_click en demo_started accepteert. Voorstel: `scene_step` en `scene_choice` met consent, in een volgende stap.
 - Visuele regressiebaselines voor de lespagina zijn niet opnieuw gegenereerd; de bestaande baselines dekken de marketingpagina's.
+
+## Aanvulling 2026-11-23 — visuele bibliotheek en lespagina op één scherm
+
+Aanleiding: vergelijking met de referentie (designed-to-scale). Twee gebreken: de bouwstenen op het podium waren niet herkenbaar als wat ze voorstellen, en de lespagina vroeg om scrollen.
+
+| Onderdeel | Vóór | Na |
+|---|---|---|
+| Bouwstenen | Vlakke blokjes met een glyph erop en de naam eronder; één vorm voor bijna alles | Vijf families met eigen silhouet (blok, cilinder, vellen, figuur, menigte), donkere omlijning, verloop, schaduw, icoon op het blok, naam in het blok of in een pil; zie [visual-library.md](visual-library.md) en de catalogus [visual-library.svg](visual-library.svg) |
+| Verbindingen | Lijn van hart tot hart, zonder pijlpunt | Ingekort tot de rand, pijlpunt bij voltooiing, gestippeld voor de "verkeerde" route, route langs rasterassen beschikbaar |
+| Deeltjes | Blauw/groen zonder uitleg | Vier tonen met vaste betekenis en legenda onder het podium |
+| Lespagina (scène) | Kop, podium, verdieping, stappenbalk en afronden onder elkaar; scrollen nodig | Podium vult de hoogte, stappenbalk als tijdlijn eronder, kompas rechts scrolt zelfstandig; verdieping en afronden onder het scherm. Gemeten op 1440×900: stappenbalk eindigt op 856 px, podium 752×489; op 1280×720: 676 px, podium 592×352 |
+| Cursusboom | Modules als tekstregels met teller | Genummerde, gekleurde mappen per module, lessen aan een boomlijn met icoon per lessoort, voortgang als knop onderaan |
+| Zoekpalet | Platte lijst van 8 treffers | Gegroepeerd per cursus in cursuskleur, lesbeschrijving en duur/stappen per regel, telling in de voet |
+
+Checks: typecheck en lint groen; 50 unittests (lay-outcontrole met de nieuwe maten, 0 overlappingen in acht scènes); frameprofiel tijdens afspelen p50 16,7 ms, p95 16,8 ms, 0 lange frames. Schaduwen zijn radiale verlopen in plaats van SVG-filters: een eerste versie met `feGaussianBlur` per object liet de e2e-suite onder drie parallelle browsers vastlopen (softwarerendering zonder GPU), met verlopen niet; 0 consolefouten op de lespagina na het verplaatsen van kop, verdieping en afronding naar servercomponenten.
+
+E2e tegen de productiebuild (`next start`, poort 3211): demo-, publieke, responsive- en a11y-suites groen op desktop, tablet en mobiel, met twee uitzonderingen die niet uit dit werk komen. (1) "demo cannot reach admin and can be left" faalt alleen tegen de productiebuild over http: de verlaten-route wist de cookie correct (`Set-Cookie: ha-demo=; Max-Age=0; Secure; HttpOnly; SameSite=lax`, attributen nu gelijk aan het zetten), maar `/app` stuurt daarna niet door naar `/login`; op de dev-server slaagt dezelfde test. Te onderzoeken in de sessiecontrole van `proxy.ts` bij een productiebuild zonder https. (2) De eerste versie van de bouwstenen gebruikte `feGaussianBlur`; onder drie parallelle headless-browsers liep de pagina daarop vast. Vervangen door radiale verlopen; de test die alle scènes doorloopt kreeg een ruimere tijd (360 s) omdat hij meegroeit met het aantal scènes.
+
+Bekend en open: een scène die hoog is gebouwd voor een podium van 3:2 (bijvoorbeeld `ai-assistent`, stap 8) past op een breed, laag podium niet volledig binnen de leesbaarheidsgrens; de camera toont dan een uitsnede en de lezer kan slepen. Oplossing per scène: breder en minder diep uitleggen, zoals bij de RAG-scène.

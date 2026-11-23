@@ -113,7 +113,8 @@ test.describe("demo member experience", () => {
   });
 
   test("every animated lesson plays all steps and choices without errors or leftovers", async ({ page }) => {
-    test.setTimeout(180000);
+    // Groeit mee met het aantal scènes; op een telefoon met parallelle browsers kost elke les ruim tien seconden.
+    test.setTimeout(360000);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     // Elke les met een scène, uit de content zelf: een nieuwe scène wordt vanzelf getest.

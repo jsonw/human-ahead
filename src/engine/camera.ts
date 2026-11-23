@@ -87,8 +87,10 @@ export class Camera {
   /** Werk de camera bij en geef de viewBox-string voor dit frame. */
   update(now: number): string {
     const p = this.duration <= 0 ? 1 : easings.easeInOutCubic(clamp01((now - this.t0) / this.duration));
-    this.current = { cx: lerp(this.from.cx, this.to.cx, p), cy: lerp(this.from.cy, this.to.cy, p), w: lerp(this.from.w, this.to.w, p) };
-    const w = Math.min(Math.max(this.current.w / this.userOffset.zoom, this.minW), this.maxW, this.legibleMaxW / this.userOffset.zoom);
+    this.current = { cx: lerp(this.from.cx, this.to.cx, p), cy: lerp(this.from.cy, this.to.cy, p), w: lerp(this.from.w, this.to.w, p), h: lerp(this.from.h ?? 0, this.to.h ?? 0, p) };
+    // Het kader moet in beide richtingen passen: verbreed als de hoogte de maat is.
+    const fitW = Math.max(this.current.w, (this.current.h ?? 0) * this.aspect);
+    const w = Math.min(Math.max(fitW / this.userOffset.zoom, this.minW), this.maxW, this.legibleMaxW / this.userOffset.zoom);
     const h = w / this.aspect;
     const cx = this.current.cx + this.userOffset.dx;
     const cy = this.current.cy + this.userOffset.dy;

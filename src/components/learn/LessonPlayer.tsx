@@ -213,7 +213,7 @@ export function LessonPlayer({
         <div ref={stageRef} className={cn("step-stage scroll-mt-20", ready ? "mt-8" : "mt-10")}>
           {body}
         </div>
-        {ready && <StepRail steps={steps} active={active} onSelect={go} className="mt-10" />}
+        {ready && <StepRail steps={steps} active={active} onSelect={go} className="sticky bottom-2 z-20 mt-10" />}
         <div ref={finaleRef} hidden={ready && active !== last} className="scroll-mt-20">
           {finale}
         </div>

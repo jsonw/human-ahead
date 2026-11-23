@@ -13,10 +13,10 @@ export const promptNaarAppScene = defineScene({
   outcomes: ["Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal.", "Wat er realistisch mee te bouwen is voor een klein bedrijf, en wat niet.", "De drie vragen die je stelt vóór je iets met echte gegevens gebruikt."],
   objects: [
     { id: "jij", kind: "human", label: "Jij", sub: "beschrijft in gewone taal", at: { x: -3.6, y: 1.0, z: 0 }, visible: true },
-    { id: "tool", kind: "app", label: "Prompt-to-app-tool", sub: "genereert schermen, database, login", at: { x: -1.6, y: 0.2, z: 0 }, hue: "lavender" },
+    { id: "tool", kind: "app", label: "Prompt-to-app-tool", sub: "genereert de app", at: { x: -1.6, y: 0.2, z: 0 }, hue: "lavender" },
     { id: "app", kind: "website", label: "Urenregistratie-app", sub: "werkt in een middag", at: { x: 0.6, y: -0.6, z: 0 } },
-    { id: "data", kind: "database", label: "Echte gegevens", sub: "uren, klanten, tarieven", at: { x: 2.4, y: -1.6, z: 0 } },
-    { id: "tarieven", kind: "spreadsheet", label: "Klanttarieven", at: { x: 3.4, y: 0.0, z: 0 }, hue: "rose" },
+    { id: "data", kind: "database", label: "Echte gegevens", sub: "uren en klanten", at: { x: 2.4, y: -1.6, z: 0 } },
+    { id: "tarieven", kind: "spreadsheet", label: "Klanttarieven", at: { x: 3.8, y: 0.4, z: 0 }, hue: "rose" },
     { id: "collega", kind: "human", label: "Medewerker", sub: "logt in", at: { x: 1.4, y: 2.2, z: 0 }, hue: "sky" },
     { id: "regels", kind: "security", label: "Toegangsregels", sub: "wie ziet wat", at: { x: 2.8, y: 1.6, z: 0 } },
     { id: "dev", kind: "human", label: "Developer", sub: "twee uur", at: { x: 5.8, y: 2.8, z: 0 }, hue: "mint" },

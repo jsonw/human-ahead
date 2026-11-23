@@ -39,6 +39,7 @@ export const PRIMITIVE_KINDS = [
   "approval",
   "server",
   "website",
+  "crowd",
 ] as const;
 export type PrimitiveKind = (typeof PRIMITIVE_KINDS)[number];
 
@@ -65,8 +66,12 @@ export const connectionDefSchema = z.object({
   id: z.string().min(1),
   from: z.string().min(1),
   to: z.string().min(1),
-  /** Rechte lijn of een zachte boog. */
-  shape: z.enum(["straight", "arc"]).default("straight"),
+  /** Rechte lijn, een zachte boog, of een route langs de rasterassen (eerst x, dan y) met ronde hoek. */
+  shape: z.enum(["straight", "arc", "route"]).default("straight"),
+  /** Gestippeld voor optionele of asynchrone verbindingen. */
+  style: z.enum(["solid", "dashed"]).default("solid"),
+  /** Pijlpunt aan het einde; zonder pijl voor een verbinding zonder richting. */
+  arrow: z.boolean().default(true),
   label: z.string().optional(),
   visible: z.boolean().default(false),
 });
@@ -92,7 +97,7 @@ export const timelineEventSchema = z.discriminatedUnion("action", [
     count: z.number().int().min(1).max(12).default(1),
     stagger: z.number().min(0).default(140),
     direction: z.enum(["forward", "back"]).default("forward"),
-    tone: z.enum(["request", "response", "ok", "error"]).default("request"),
+    tone: z.enum(["request", "response", "ok", "error", "event"]).default("request"),
   }),
   z.object({ action: z.literal("focus"), target: z.literal("camera"), start: z.number().min(0), duration: z.number().min(0).default(650), easing: z.enum(EASINGS).default("easeInOutCubic"), on: z.array(z.string()).min(1), padding: z.number().min(0).default(1.25) }),
 ]);
@@ -205,9 +210,9 @@ export type ObjectState = {
 
 export type ConnectionState = { drawn: number; active: number };
 
-export type Particle = { id: string; connection: string; progress: number; tone: "request" | "response" | "ok" | "error"; direction: "forward" | "back" };
+export type Particle = { id: string; connection: string; progress: number; tone: "request" | "response" | "ok" | "error" | "event"; direction: "forward" | "back" };
 
-export type CameraState = { cx: number; cy: number; w: number };
+export type CameraState = { cx: number; cy: number; w: number; /** Hoogte van het kader; de camera verbreedt zodat ook die past. */ h?: number };
 
 export type SceneState = {
   objects: Record<string, ObjectState>;

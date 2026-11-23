@@ -15,7 +15,8 @@ export function GET(request: NextRequest) {
     const existing = verifyDemoToken(request.cookies.get(DEMO_COOKIE)?.value);
     if (existing) resetDemoSession(existing);
     const res = NextResponse.redirect(new URL("/membership", url));
-    res.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0 });
+    // Zelfde attributen als bij het zetten: een Secure-cookie laat zich anders niet wissen.
+    res.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
     return res;
   }
 

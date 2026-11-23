@@ -31,6 +31,7 @@ export function SceneView({
   loop = false,
   controls = true,
   compact = false,
+  fill = false,
   className,
   variant = null,
   variantKey = "",
@@ -46,6 +47,8 @@ export function SceneView({
   loop?: boolean;
   controls?: boolean;
   compact?: boolean;
+  /** Vult de hoogte van de ouder in plaats van een vaste verhouding (lespagina op één scherm). */
+  fill?: boolean;
   className?: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -296,8 +299,10 @@ export function SceneView({
       tabIndex={0}
       onKeyDown={onKeyDown}
       className={cn(
-        "scene relative isolate select-none overflow-hidden rounded-card border border-line bg-bg-elevated outline-none focus-visible:ring-2 focus-visible:ring-accent",
-        compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
+        "scene relative isolate flex select-none flex-col overflow-hidden rounded-card border border-line bg-bg-elevated outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        // Het podium heeft altijd een vaste hoogte: anders stuurt de viewBox (die per frame
+        // verandert) de hoogte van de SVG en gaat de hele pagina meebewegen.
+        fill ? "aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[22rem]" : compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
         fullscreen && "aspect-auto h-full w-full",
         className,
       )}
@@ -306,7 +311,7 @@ export function SceneView({
         ref={svgRef}
         role="img"
         aria-label={current?.alt ?? scene.title}
-        className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
+        className="min-h-0 w-full flex-1 cursor-grab touch-none active:cursor-grabbing"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -318,7 +323,7 @@ export function SceneView({
       </p>
 
       {controls && (
-        <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-line px-2.5 py-1.5">
           <div className="flex items-center gap-1.5">
             <button type="button" onClick={replay} className={btn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
               <RotateCcw className="size-3.5" aria-hidden />

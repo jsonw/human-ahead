@@ -22,7 +22,7 @@ Gegenereerd uit `src/content/scenes/trucje-of-briefing.ts` door `scripts/scene-s
 | `doel` | Document | Doel |  | (0.5, 3.5) | — |
 | `context` | Document | Context |  | (1.5, 2.5) | — |
 | `grenzen` | Document | Grenzen |  | (2.5, 1.5) | — |
-| `materiaal` | Kennisbank | Materiaal | voorbeeld + verbeteringen | (3.5, 0.5) | — |
+| `materiaal` | Kennisbank | Materiaal | voorbeeld erbij | (3.5, 0.5) | — |
 | `vorm` | Document | Vorm |  | (4.5, -0.5) | — |
 | `criteria` | Document | Criteria |  | (5.5, -1.5) | — |
 | `resultaat` | Resultaat | Nieuwsbrief |  | (-5, 0) | — |

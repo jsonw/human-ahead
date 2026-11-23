@@ -49,11 +49,15 @@ export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padd
       project({ x: o.x + s / 2, y: o.y - s / 2, z: o.z }),
       project({ x: o.x - s / 2, y: o.y + s / 2, z: o.z }),
       project({ x: o.x, y: o.y, z: o.z + s * 1.2 }),
+      // Pil en ondertitel hangen onder de vloertegel.
+      project({ x: o.x, y: o.y, z: o.z - 1.05 * s }),
     ];
   });
   const b = bounds(pts, 48 * padding);
-  const w = Math.max(b.maxX - b.minX, (b.maxY - b.minY) * 1.5, 240);
-  return { cx: (b.minX + b.maxX) / 2, cy: (b.minY + b.maxY) / 2, w };
+  // Onderaan extra ruimte voor de bedieningsbalk van het podium.
+  const maxY = b.maxY + 36;
+  const w = Math.max(b.maxX - b.minX, 240);
+  return { cx: (b.minX + b.maxX) / 2, cy: (b.minY + maxY) / 2, w, h: maxY - b.minY };
 }
 
 function applyEvent(scene: SceneDef, base: SceneState, out: SceneState, e: TimelineEvent, t: number, lastCamera: CameraState | null) {

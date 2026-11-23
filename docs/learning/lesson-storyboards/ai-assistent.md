@@ -17,7 +17,7 @@ Gegenereerd uit `src/content/scenes/ai-assistent.ts` door `scripts/scene-storybo
 | `jij` | Mens | Jij | ondernemer | (-2.4, 1.6) | zichtbaar |
 | `chat` | Chat | Assistent | chatvenster | (-0.6, 0.6) | zichtbaar |
 | `model` | AI-model | Taalmodel | voorspelt tekst | (1.8, -0.6) | — |
-| `venster` | Geheugen | Contextvenster | wat het model ziet | (1.8, 1.6) | — |
+| `venster` | Geheugen | Contextvenster | wat het model ziet | (2, 1.8) | — |
 | `briefing` | Document | Briefing | doel, toon, grenzen | (0.2, 3.2) | — |
 | `kennis` | Kennisbank | Bedrijfscontext | 3 documenten | (4, 2) | — |
 | `antwoord` | Resultaat | Antwoord |  | (-3.6, -1.6) | — |

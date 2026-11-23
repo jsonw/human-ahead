@@ -1,0 +1,689 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 1240" width="1020" height="1240">
+<style>
+  :root { --bg: #faf8f4; --bg-elevated: #ffffff; --fg: #0a0a0a; --fg-muted: #52524e; --fg-subtle: #62625b; --line: #e7e1d7; --line-strong: #d5cdbf; --edge: #3a3733; --accent: #0066ff; --coral: #f97066;
+    --tint-sky: #d6e7fa; --tint-peach: #fbdfc9; --tint-mint: #d5ecdf; --tint-lavender: #e2ddf9; --tint-lemon: #fbecc4; --tint-rose: #fbdbe1;
+    --ink-sky: #0b4a9e; --ink-peach: #9a4510; --ink-mint: #136046; --ink-lavender: #4a37bf; --ink-lemon: #81560a; --ink-rose: #a62b4e;
+    --line-sky: #a9c8ec; --line-peach: #efc29c; --line-mint: #a8d4bd; --line-lavender: #bdb2ef; --line-lemon: #ecd394; --line-rose: #eeb3c0;
+    --pkt-request: #e8842e; --pkt-response: #3fa36b; --pkt-event: #d9a521;
+    --font-sans: Inter, system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace; }</style>
+<defs>
+    
+    <linearGradient id="hv-top-sky" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-sky) 55%, var(--bg-elevated))"/><stop offset="1" style="stop-color:var(--tint-sky)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-sky) 82%, var(--ink-sky))"/><stop offset="1" style="stop-color:color-mix(in oklab, var(--tint-sky) 66%, var(--ink-sky))"/>
+    </linearGradient>
+    <linearGradient id="hv-top-peach" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-peach) 55%, var(--bg-elevated))"/><stop offset="1" style="stop-color:var(--tint-peach)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-peach" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-peach) 82%, var(--ink-peach))"/><stop offset="1" style="stop-color:color-mix(in oklab, var(--tint-peach) 66%, var(--ink-peach))"/>
+    </linearGradient>
+    <linearGradient id="hv-top-mint" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-mint) 55%, var(--bg-elevated))"/><stop offset="1" style="stop-color:var(--tint-mint)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-mint) 82%, var(--ink-mint))"/><stop offset="1" style="stop-color:color-mix(in oklab, var(--tint-mint) 66%, var(--ink-mint))"/>
+    </linearGradient>
+    <linearGradient id="hv-top-lavender" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-lavender) 55%, var(--bg-elevated))"/><stop offset="1" style="stop-color:var(--tint-lavender)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-lavender" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-lavender) 82%, var(--ink-lavender))"/><stop offset="1" style="stop-color:color-mix(in oklab, var(--tint-lavender) 66%, var(--ink-lavender))"/>
+    </linearGradient>
+    <linearGradient id="hv-top-lemon" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-lemon) 55%, var(--bg-elevated))"/><stop offset="1" style="stop-color:var(--tint-lemon)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-lemon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-lemon) 82%, var(--ink-lemon))"/><stop offset="1" style="stop-color:color-mix(in oklab, var(--tint-lemon) 66%, var(--ink-lemon))"/>
+    </linearGradient>
+    <linearGradient id="hv-top-rose" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-rose) 55%, var(--bg-elevated))"/><stop offset="1" style="stop-color:var(--tint-rose)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-rose" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--tint-rose) 82%, var(--ink-rose))"/><stop offset="1" style="stop-color:color-mix(in oklab, var(--tint-rose) 66%, var(--ink-rose))"/>
+    </linearGradient>
+    
+    <linearGradient id="hv-top-ink" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:#4a4744"/><stop offset="1" style="stop-color:#3a3733"/>
+    </linearGradient>
+    <linearGradient id="hv-side-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:#2d2b28"/><stop offset="1" style="stop-color:#1d1b18"/>
+    </linearGradient>
+    
+    <linearGradient id="hv-top-neutral" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" style="stop-color:color-mix(in oklab, var(--bg-elevated) 70%, var(--line))"/><stop offset="1" style="stop-color:var(--line)"/>
+    </linearGradient>
+    <linearGradient id="hv-side-neutral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color:var(--line)"/><stop offset="1" style="stop-color:var(--line-strong)"/>
+    </linearGradient>
+    <linearGradient id="hv-sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.08"/>
+    </linearGradient>
+    <radialGradient id="hv-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" style="stop-color:var(--edge)" stop-opacity="0.26"/><stop offset="0.6" style="stop-color:var(--edge)" stop-opacity="0.14"/><stop offset="1" style="stop-color:var(--edge)" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="hv-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1.2 L9,5 L1,8.8 Z" style="fill:var(--edge);stroke:var(--edge)" stroke-width="1" stroke-linejoin="round"/>
+    </marker>
+    <marker id="hv-arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1,1.2 L9,5 L1,8.8 Z" style="fill:var(--fg-subtle);stroke:var(--fg-subtle)" stroke-width="1" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="hv-grid" x="0" y="-16" width="55.43" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 L27.71 0 L55.43 16 L27.71 32 Z" fill="none" style="stroke:var(--line-strong)" stroke-width="0.8"/>
+    </pattern>
+    <radialGradient id="hv-grid-fade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="720">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="hv-grid-mask" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000">
+      <rect x="-5000" y="-5000" width="10000" height="10000" fill="url(#hv-grid-fade)"/>
+    </mask></defs>
+<rect width="1020" height="1240" fill="var(--bg)"/>
+<text x="20" y="28" font-family="var(--font-sans)" font-size="16" font-weight="700" fill="var(--fg)">Visuele bibliotheek — bouwstenen, pigmenten, deeltjes, pijlen, iconen</text>
+<g transform="translate(85 120)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="30.5" ry="15.2" fill="none" stroke="var(--ink-peach)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="4.00" rx="30.48" ry="17.60" fill="url(#hv-shadow)"/>
+    <ellipse cx="0" cy="0" rx="22.17" ry="12.80" fill="url(#hv-top-peach)" stroke="var(--edge)" stroke-width="1.6"/>
+    <path d="M-13,-6 a13,13 0 0 1 26,0 v-24 a4,4 0 0 0 -4,-4 h-18 a4,4 0 0 0 -4,4 Z" fill="url(#hv-side-peach)" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round" transform="translate(0 -2)"/>
+    <circle cx="0" cy="-46" r="10" fill="url(#hv-top-peach)" stroke="var(--edge)" stroke-width="1.8"/>
+    <circle cx="-3.5" cy="-49" r="3.5" fill="#fff" opacity="0.5"/>
+    </g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -55.6)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-28.40 17.44)">
+    <rect x="0" y="0" width="56.80" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Mens</text>
+  </g><text y="51.4" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">figure</text></g></g>
+<text x="85" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">human</text>
+<g transform="translate(255 120)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lavender)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-63.84 Q0.00,-67.84 6.93,-63.84 L48.50,-39.84 Q55.43,-35.84 55.43,-27.84 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-27.84 Q-55.43,-35.84 -48.50,-39.84 Z" fill="url(#hv-side-lavender)"/>
+    <polygon points="55.43,-35.84 0.00,-3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-63.84 Q0.00,-67.84 6.93,-63.84 L48.50,-39.84 Q55.43,-35.84 48.50,-31.84 L6.93,-7.84 Q0.00,-3.84 -6.93,-7.84 L-48.50,-31.84 Q-55.43,-35.84 -48.50,-39.84 Z" fill="url(#hv-top-lavender)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L36.30,-39.20 Q43.23,-35.20 36.30,-31.20 L6.93,-14.24 Q0.00,-10.24 -6.93,-14.24 L-36.30,-31.20 Q-43.23,-35.20 -36.30,-39.20 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-35.84 L-6.00,-7.34 Q0.00,-3.84 6.00,-7.34 L55.43,-35.84" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-35.84 L-6.00,-7.34 Q0.00,-3.84 6.00,-7.34 L55.43,-35.84" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-63.84 Q0.00,-67.84 6.93,-63.84 L48.50,-39.84 Q55.43,-35.84 55.43,-27.84 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-27.84 Q-55.43,-35.84 -48.50,-39.84 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -35.84) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 5.4L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z" stroke-width="1.5"/></g></g>
+    <text x="0.00" y="18.58" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">AI-model</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -65.8)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="255" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">ai-model</text>
+<g transform="translate(425 120)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-sky)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-sky)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-sky)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M8 8.5h8M8 11.5h5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Chat</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="425" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">chat</text>
+<g transform="translate(595 120)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lemon)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="8.00" rx="52.65" ry="19.20" fill="url(#hv-shadow)"/>
+    <polygon points="-40.04,-3.76 -40.04,-14.00 6.52,12.88 6.52,23.12" fill="url(#hv-side-lemon)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="6.52,23.12 6.52,12.88 40.04,-6.48 40.04,3.76" fill="url(#hv-side-lemon)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="6.52,23.12 6.52,12.88 40.04,-6.48 40.04,3.76" fill="var(--edge)" opacity="0.08"/>
+    <path d="M-11.71,-30.36 Q-6.52,-33.36 -1.32,-30.36 L34.84,-9.48 Q40.04,-6.48 34.84,-3.48 L11.71,9.88 Q6.52,12.88 1.32,9.88 L-34.84,-11.00 Q-40.04,-14.00 -34.84,-17.00 Z" fill="url(#hv-top-lemon)" stroke="var(--edge)" stroke-width="1.6"/>
+    <path d="M-10.80,-28.40 Q-5.61,-31.40 -0.41,-28.40 L29.24,-11.28 Q34.43,-8.28 29.24,-5.28 L10.80,5.36 Q5.61,8.36 0.41,5.36 L-29.24,-11.76 Q-34.43,-14.76 -29.24,-17.76 Z" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+    <g transform="translate(0 -12.24) scale(0.85)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></g></g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -17.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-41.80 21.84)">
+    <rect x="0" y="0" width="83.60" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Document</text>
+  </g><text y="55.8" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">sheet</text></g></g>
+<text x="595" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">document</text>
+<g transform="translate(765 120)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-mint)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="4.00" rx="46.39" ry="24.05" fill="url(#hv-shadow)"/>
+    <path d="M-34.36,-38.40 V0 A34.36,17.18 0 0 0 34.36,0 V-38.40 Z" fill="url(#hv-side-mint)"/>
+    <path d="M-34.36,-38.40 V0 A34.36,17.18 0 0 0 34.36,0 V-38.40 Z" fill="url(#hv-sheen)"/>
+    <ellipse cx="0" cy="-38.40" rx="34.36" ry="17.18" fill="url(#hv-top-mint)"/>
+    <path d="M-31.36,-35.90 A31.36,15.18 0 0 0 31.36,-35.90" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.9"/>
+    <path d="M-34.36,-38.40 V0 A34.36,17.18 0 0 0 34.36,0 V-38.40" fill="none" stroke="var(--edge)" stroke-width="1.8"/>
+    <ellipse cx="0" cy="-38.40" rx="34.36" ry="17.18" fill="none" stroke="var(--edge)" stroke-width="1.8"/>
+    <g transform="translate(0 -8.89) scale(0.8)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2z"/></g></g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -46.6)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-48.50 25.84)">
+    <rect x="0" y="0" width="97.00" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2z"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Kennisbank</text>
+  </g><text y="59.8" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">cylinder</text></g></g>
+<text x="765" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">knowledge-base</text>
+<g transform="translate(935 120)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-mint)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="4.00" rx="46.39" ry="24.05" fill="url(#hv-shadow)"/>
+    <path d="M-34.36,-38.40 V0 A34.36,17.18 0 0 0 34.36,0 V-38.40 Z" fill="url(#hv-side-mint)"/>
+    <path d="M-34.36,-38.40 V0 A34.36,17.18 0 0 0 34.36,0 V-38.40 Z" fill="url(#hv-sheen)"/>
+    <ellipse cx="0" cy="-38.40" rx="34.36" ry="17.18" fill="url(#hv-top-mint)"/>
+    <path d="M-31.36,-35.90 A31.36,15.18 0 0 0 31.36,-35.90" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.9"/>
+    <path d="M-34.36,-38.40 V0 A34.36,17.18 0 0 0 34.36,0 V-38.40" fill="none" stroke="var(--edge)" stroke-width="1.8"/>
+    <ellipse cx="0" cy="-38.40" rx="34.36" ry="17.18" fill="none" stroke="var(--edge)" stroke-width="1.8"/>
+    <g transform="translate(0 -8.89) scale(0.8)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -46.6)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-41.80 25.84)">
+    <rect x="0" y="0" width="83.60" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Database</text>
+  </g><text y="59.8" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">cylinder</text></g></g>
+<text x="935" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">database</text>
+<g transform="translate(85 310)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-sky)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="8.00" rx="52.65" ry="19.20" fill="url(#hv-shadow)"/>
+    <polygon points="-40.04,-3.76 -40.04,-14.00 6.52,12.88 6.52,23.12" fill="url(#hv-side-sky)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="6.52,23.12 6.52,12.88 40.04,-6.48 40.04,3.76" fill="url(#hv-side-sky)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="6.52,23.12 6.52,12.88 40.04,-6.48 40.04,3.76" fill="var(--edge)" opacity="0.08"/>
+    <path d="M-11.71,-30.36 Q-6.52,-33.36 -1.32,-30.36 L34.84,-9.48 Q40.04,-6.48 34.84,-3.48 L11.71,9.88 Q6.52,12.88 1.32,9.88 L-34.84,-11.00 Q-40.04,-14.00 -34.84,-17.00 Z" fill="url(#hv-top-sky)" stroke="var(--edge)" stroke-width="1.6"/>
+    <path d="M-10.80,-28.40 Q-5.61,-31.40 -0.41,-28.40 L29.24,-11.28 Q34.43,-8.28 29.24,-5.28 L10.80,5.36 Q5.61,8.36 0.41,5.36 L-29.24,-11.76 Q-34.43,-14.76 -29.24,-17.76 Z" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+    <g transform="translate(0 -12.24) scale(0.85)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g></g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -17.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-35.10 21.84)">
+    <rect x="0" y="0" width="70.20" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">E-mail</text>
+  </g><text y="55.8" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">sheet</text></g></g>
+<text x="85" y="214" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">email</text>
+<g transform="translate(255 310)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-mint)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="8.00" rx="52.65" ry="19.20" fill="url(#hv-shadow)"/>
+    <polygon points="-40.04,-3.76 -40.04,-14.00 6.52,12.88 6.52,23.12" fill="url(#hv-side-mint)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="6.52,23.12 6.52,12.88 40.04,-6.48 40.04,3.76" fill="url(#hv-side-mint)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="6.52,23.12 6.52,12.88 40.04,-6.48 40.04,3.76" fill="var(--edge)" opacity="0.08"/>
+    <path d="M-11.71,-30.36 Q-6.52,-33.36 -1.32,-30.36 L34.84,-9.48 Q40.04,-6.48 34.84,-3.48 L11.71,9.88 Q6.52,12.88 1.32,9.88 L-34.84,-11.00 Q-40.04,-14.00 -34.84,-17.00 Z" fill="url(#hv-top-mint)" stroke="var(--edge)" stroke-width="1.6"/>
+    <path d="M-10.80,-28.40 Q-5.61,-31.40 -0.41,-28.40 L29.24,-11.28 Q34.43,-8.28 29.24,-5.28 L10.80,5.36 Q5.61,8.36 0.41,5.36 L-29.24,-11.76 Q-34.43,-14.76 -29.24,-17.76 Z" fill="none" stroke="#fff" stroke-width="1.2" opacity="0.7"/>
+    <g transform="translate(0 -12.24) scale(0.85)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></g></g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -17.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-51.85 21.84)">
+    <rect x="0" y="0" width="103.70" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Spreadsheet</text>
+  </g><text y="55.8" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">sheet</text></g></g>
+<text x="255" y="214" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">spreadsheet</text>
+<g transform="translate(425 310)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lavender)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-lavender)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-lavender)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4.5 5L8 17M16 7l4.5 5L16 17M13.5 5l-3 14"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">API</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="425" y="214" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">api</text>
+<g transform="translate(595 310)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-sky)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-sky)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-sky)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Applicatie</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="595" y="214" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">app</text>
+<g transform="translate(765 310)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lemon)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-lemon)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-lemon)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Workflow</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="765" y="214" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">workflow</text>
+<g transform="translate(935 310)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-peach)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-peach)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-peach)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13.5h6L10 22l9-11.5h-6z"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Trigger</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="935" y="214" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">trigger</text>
+<g transform="translate(85 500)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lemon)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-lemon)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-lemon)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.5v4l2.5 2.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Beslissing</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="85" y="404" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">decision</text>
+<g transform="translate(255 500)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lavender)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-63.84 Q0.00,-67.84 6.93,-63.84 L48.50,-39.84 Q55.43,-35.84 55.43,-27.84 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-27.84 Q-55.43,-35.84 -48.50,-39.84 Z" fill="url(#hv-side-lavender)"/>
+    <polygon points="55.43,-35.84 0.00,-3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-63.84 Q0.00,-67.84 6.93,-63.84 L48.50,-39.84 Q55.43,-35.84 48.50,-31.84 L6.93,-7.84 Q0.00,-3.84 -6.93,-7.84 L-48.50,-31.84 Q-55.43,-35.84 -48.50,-39.84 Z" fill="url(#hv-top-lavender)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L36.30,-39.20 Q43.23,-35.20 36.30,-31.20 L6.93,-14.24 Q0.00,-10.24 -6.93,-14.24 L-36.30,-31.20 Q-43.23,-35.20 -36.30,-39.20 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-35.84 L-6.00,-7.34 Q0.00,-3.84 6.00,-7.34 L55.43,-35.84" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-35.84 L-6.00,-7.34 Q0.00,-3.84 6.00,-7.34 L55.43,-35.84" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-63.84 Q0.00,-67.84 6.93,-63.84 L48.50,-39.84 Q55.43,-35.84 55.43,-27.84 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-27.84 Q-55.43,-35.84 -48.50,-39.84 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -35.84) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M10 5h4"/><circle cx="9.5" cy="13.5" r="1" fill="var(--fg)"/><circle cx="14.5" cy="13.5" r="1" fill="var(--fg)"/><path d="M9.5 17h5"/></g></g>
+    <text x="0.00" y="18.58" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">AI-agent</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -65.8)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="255" y="404" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">agent</text>
+<g transform="translate(425 500)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-rose)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-53.60 Q0.00,-57.60 6.93,-53.60 L48.50,-29.60 Q55.43,-25.60 55.43,-17.60 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-17.60 Q-55.43,-25.60 -48.50,-29.60 Z" fill="url(#hv-side-rose)"/>
+    <polygon points="55.43,-25.60 0.00,6.40 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-53.60 Q0.00,-57.60 6.93,-53.60 L48.50,-29.60 Q55.43,-25.60 48.50,-21.60 L6.93,2.40 Q0.00,6.40 -6.93,2.40 L-48.50,-21.60 Q-55.43,-25.60 -48.50,-29.60 Z" fill="url(#hv-top-rose)"/>
+    <path d="M-6.93,-45.92 Q0.00,-49.92 6.93,-45.92 L36.30,-28.96 Q43.23,-24.96 36.30,-20.96 L6.93,-4.00 Q0.00,-0.00 -6.93,-4.00 L-36.30,-20.96 Q-43.23,-24.96 -36.30,-28.96 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-25.60 L-6.00,2.90 Q0.00,6.40 6.00,2.90 L55.43,-25.60" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-25.60 L-6.00,2.90 Q0.00,6.40 6.00,2.90 L55.43,-25.60" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-53.60 Q0.00,-57.60 6.93,-53.60 L48.50,-29.60 Q55.43,-25.60 55.43,-17.60 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-17.60 Q-55.43,-25.60 -48.50,-29.60 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -25.60) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></g></g>
+    <text x="0.00" y="23.70" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Geheugen</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -55.6)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="425" y="404" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">memory</text>
+<g transform="translate(595 500)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-mint)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-mint)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-mint)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Resultaat</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="595" y="404" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">result</text>
+<g transform="translate(765 500)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-rose)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-rose)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-rose)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Beveiliging</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="765" y="404" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">security</text>
+<g transform="translate(935 500)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="30.5" ry="15.2" fill="none" stroke="var(--ink-peach)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="4.00" rx="30.48" ry="17.60" fill="url(#hv-shadow)"/>
+    <ellipse cx="0" cy="0" rx="22.17" ry="12.80" fill="url(#hv-top-peach)" stroke="var(--edge)" stroke-width="1.6"/>
+    <path d="M-13,-6 a13,13 0 0 1 26,0 v-24 a4,4 0 0 0 -4,-4 h-18 a4,4 0 0 0 -4,4 Z" fill="url(#hv-side-peach)" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round" transform="translate(0 -2)"/>
+    <circle cx="0" cy="-46" r="10" fill="url(#hv-top-peach)" stroke="var(--edge)" stroke-width="1.8"/>
+    <circle cx="-3.5" cy="-49" r="3.5" fill="#fff" opacity="0.5"/>
+    <g transform="translate(15 -44)"><circle r="7.5" fill="var(--pkt-response)" stroke="var(--edge)" stroke-width="1.5"/><path d="M-3 0l2 2 4-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -55.6)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-51.85 17.44)">
+    <rect x="0" y="0" width="103.70" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Goedkeuring</text>
+  </g><text y="51.4" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">figure</text></g></g>
+<text x="935" y="404" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">approval</text>
+<g transform="translate(85 690)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lavender)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-61.28 Q0.00,-65.28 6.93,-61.28 L48.50,-37.28 Q55.43,-33.28 55.43,-25.28 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-25.28 Q-55.43,-33.28 -48.50,-37.28 Z" fill="url(#hv-side-lavender)"/>
+    <polygon points="55.43,-33.28 0.00,-1.28 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-61.28 Q0.00,-65.28 6.93,-61.28 L48.50,-37.28 Q55.43,-33.28 48.50,-29.28 L6.93,-5.28 Q0.00,-1.28 -6.93,-5.28 L-48.50,-29.28 Q-55.43,-33.28 -48.50,-37.28 Z" fill="url(#hv-top-lavender)"/>
+    <path d="M-6.93,-53.60 Q0.00,-57.60 6.93,-53.60 L36.30,-36.64 Q43.23,-32.64 36.30,-28.64 L6.93,-11.68 Q0.00,-7.68 -6.93,-11.68 L-36.30,-28.64 Q-43.23,-32.64 -36.30,-36.64 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-33.28 L-6.00,-4.78 Q0.00,-1.28 6.00,-4.78 L55.43,-33.28" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-33.28 L-6.00,-4.78 Q0.00,-1.28 6.00,-4.78 L55.43,-33.28" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-61.28 Q0.00,-65.28 6.93,-61.28 L48.50,-37.28 Q55.43,-33.28 55.43,-25.28 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-25.28 Q-55.43,-33.28 -48.50,-37.28 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -33.28) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><circle cx="7.5" cy="7" r=".9" fill="var(--fg)"/><circle cx="7.5" cy="17" r=".9" fill="var(--fg)"/></g></g>
+    <text x="0.00" y="19.86" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Hosting</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -63.3)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="85" y="594" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">server</text>
+<g transform="translate(255 690)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-sky)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-sky)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-sky)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="var(--fg)"/><circle cx="9" cy="6.5" r=".6" fill="var(--fg)"/><path d="M7 13h6M7 16h9"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">Website</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><text y="46.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">prism</text></g></g>
+<text x="255" y="594" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">website</text>
+<g transform="translate(425 690)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="61.0" ry="30.5" fill="none" stroke="var(--ink-peach)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="10.00" rx="69.28" ry="30.40" fill="url(#hv-shadow)"/>
+    <polygon points="-98.66,-7.04 -98.66,-13.44 12.19,50.56 12.19,56.96" fill="url(#hv-side-neutral)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="12.19,56.96 12.19,50.56 98.66,0.64 98.66,7.04" fill="url(#hv-side-neutral)" stroke="var(--edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M-20.85,-58.36 Q-12.19,-63.36 -3.53,-58.36 L90.00,-4.36 Q98.66,0.64 90.00,5.64 L20.85,45.56 Q12.19,50.56 3.53,45.56 L-90.00,-8.44 Q-98.66,-13.44 -90.00,-18.44 Z" fill="url(#hv-top-neutral)" stroke="var(--edge)" stroke-width="1.6"/>
+    <g transform="translate(-12.19 -28.80)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-peach)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-peach)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(-32.15 -17.28)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-sky)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-sky)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(7.76 -17.28)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-lavender)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-lavender)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(-52.10 -5.76)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-lemon)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-lemon)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(-12.19 -5.76)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-mint)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-mint)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(27.71 -5.76)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-lemon)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-lemon)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(47.67 5.76)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-rose)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-rose)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(7.76 5.76)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-peach)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-peach)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(-32.15 5.76)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-rose)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-rose)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(27.71 17.28)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-lavender)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-lavender)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(-12.19 17.28)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-sky)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-sky)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g><g transform="translate(7.76 28.80)">
+    <path d="M-5.5,-2 a5.5,5.5 0 0 1 11,0 v-10 a2.5,2.5 0 0 0 -2.5,-2.5 h-6 a2.5,2.5 0 0 0 -2.5,2.5 Z" fill="url(#hv-side-mint)" stroke="var(--edge)" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="0" cy="-19" r="4.6" fill="url(#hv-top-mint)" stroke="var(--edge)" stroke-width="1.2"/>
+  </g></g>
+    <g data-part="status" opacity="0" transform="translate(27.7 -33.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"><g data-part="pill" transform="translate(-35.10 31.04)">
+    <rect x="0" y="0" width="70.20" height="20" rx="7" fill="var(--bg-elevated)" stroke="var(--edge)" stroke-width="1.5"/>
+    <g transform="translate(13 10) scale(0.52)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><circle cx="17" cy="9" r="3"/><path d="M17 15.5a4.5 4.5 0 0 1 4.5 4.5"/></g></g>
+    <text x="24.00" y="14" font-size="10.5" font-weight="700" font-family="var(--font-mono)" fill="var(--fg)">Mensen</text>
+  </g><text y="65.0" text-anchor="middle" font-size="10.5" fill="var(--fg-subtle)" font-family="var(--font-mono)">crowd</text></g></g>
+<text x="425" y="594" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--fg-subtle)">crowd</text>
+<g transform="translate(85 910)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-sky)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-sky)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-sky)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">sky</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"></g></g>
+<g transform="translate(255 910)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-peach)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-peach)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-peach)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">peach</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"></g></g>
+<g transform="translate(425 910)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-mint)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-mint)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-mint)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">mint</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"></g></g>
+<g transform="translate(595 910)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lavender)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-lavender)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-lavender)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">lavender</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"></g></g>
+<g transform="translate(765 910)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-lemon)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-lemon)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-lemon)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">lemon</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"></g></g>
+<g transform="translate(935 910)">
+    <g data-part="ring" opacity="0">
+      <ellipse cx="0" cy="5.1" rx="38.8" ry="19.4" fill="none" stroke="var(--ink-rose)" stroke-width="2.2" stroke-dasharray="5 4"/>
+    </g>
+    <g data-part="body">
+    <ellipse cx="0.00" cy="17.60" rx="58.20" ry="19.84" fill="url(#hv-shadow)"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-side-rose)"/>
+    <polygon points="55.43,-28.16 0.00,3.84 0.00,32.00 55.43,0.00" fill="var(--edge)" opacity="0.07"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 48.50,-24.16 L6.93,-0.16 Q0.00,3.84 -6.93,-0.16 L-48.50,-24.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="url(#hv-top-rose)"/>
+    <path d="M-6.93,-48.48 Q0.00,-52.48 6.93,-48.48 L36.30,-31.52 Q43.23,-27.52 36.30,-23.52 L6.93,-6.56 Q0.00,-2.56 -6.93,-6.56 L-36.30,-23.52 Q-43.23,-27.52 -36.30,-31.52 Z" fill="#fff" opacity="0.16"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="#fff" stroke-width="1.6" transform="translate(0 1.4)" opacity="0.9"/>
+    <path d="M-55.43,-28.16 L-6.00,0.34 Q0.00,3.84 6.00,0.34 L55.43,-28.16" fill="none" stroke="var(--edge)" stroke-width="1.6" transform="translate(0 3.2)" opacity="0.45"/>
+    <path d="M-6.93,-56.16 Q0.00,-60.16 6.93,-56.16 L48.50,-32.16 Q55.43,-28.16 55.43,-20.16 L55.43,-8.00 Q55.43,0.00 48.50,4.00 L6.93,28.00 Q0.00,32.00 -6.93,28.00 L-48.50,4.00 Q-55.43,0.00 -55.43,-8.00 L-55.43,-20.16 Q-55.43,-28.16 -48.50,-32.16 Z" fill="none" stroke="var(--edge)" stroke-width="1.8" stroke-linejoin="round"/>
+    <g transform="translate(0 -28.16) scale(1)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g>
+    <text x="0.00" y="22.42" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-sans)" fill="var(--fg)">rose</text></g>
+    <g data-part="status" opacity="0" transform="translate(23.3 -58.2)">
+      <circle r="6.5" fill="var(--prim-status)" stroke="var(--bg-elevated)" stroke-width="2.2"/>
+    </g>
+    <g data-part="label"></g></g>
+<circle cx="40" cy="1020" r="4.4" fill="var(--pkt-request)" stroke="var(--edge)" stroke-width="1.4"/><text x="52" y="1024" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">request · verzoek</text>
+<circle cx="190" cy="1020" r="4.4" fill="var(--pkt-response)" stroke="var(--edge)" stroke-width="1.4"/><text x="202" y="1024" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">response · antwoord</text>
+<circle cx="340" cy="1020" r="4.4" fill="var(--pkt-response)" stroke="var(--edge)" stroke-width="1.4"/><text x="352" y="1024" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">ok · antwoord</text>
+<circle cx="490" cy="1020" r="4.4" fill="var(--pkt-event)" stroke="var(--edge)" stroke-width="1.4"/><text x="502" y="1024" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">event · gebeurtenis</text>
+<circle cx="640" cy="1020" r="4.4" fill="var(--coral)" stroke="var(--edge)" stroke-width="1.4"/><text x="652" y="1024" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">error · fout</text>
+<path d="M 40 1060 L 200 1060" stroke="var(--edge)" stroke-width="1.7" marker-end="url(#hv-arrow)"/><text x="210" y="1064" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">solid, arrow</text>
+<path d="M 340 1060 L 500 1060" stroke="var(--edge)" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#hv-arrow)"/><text x="510" y="1064" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">dashed</text>
+<path d="M 640 1080 L 700 1080 Q 710 1080 710 1070 L 710 1040" fill="none" stroke="var(--fg-subtle)" stroke-width="1.7" marker-end="url(#hv-arrow-muted)"/><text x="720" y="1064" font-family="var(--font-mono)" font-size="11" fill="var(--fg-muted)">route, muted</text>
+<g transform="translate(40 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></g></g><text x="58" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">human</text>
+<g transform="translate(132 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><circle cx="17" cy="9" r="3"/><path d="M17 15.5a4.5 4.5 0 0 1 4.5 4.5"/></g></g><text x="150" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">crowd</text>
+<g transform="translate(224 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 5.4L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.1z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z" stroke-width="1.5"/></g></g><text x="242" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">ai-model</text>
+<g transform="translate(316 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5M10 5h4"/><circle cx="9.5" cy="13.5" r="1" fill="var(--fg)"/><circle cx="14.5" cy="13.5" r="1" fill="var(--fg)"/><path d="M9.5 17h5"/></g></g><text x="334" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">agent</text>
+<g transform="translate(408 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M8 8.5h8M8 11.5h5"/></g></g><text x="426" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">chat</text>
+<g transform="translate(500 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></g></g><text x="518" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">document</text>
+<g transform="translate(592 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></g></g><text x="610" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">email</text>
+<g transform="translate(684 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 14.5h16M9.5 4v16"/></g></g><text x="702" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">spreadsheet</text>
+<g transform="translate(776 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5a2 2 0 0 1 2-2h5v15H6a2 2 0 0 0-2 2z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5v15h5a2 2 0 0 1 2 2z"/></g></g><text x="794" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">knowledge-base</text>
+<g transform="translate(868 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></g><text x="886" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">database</text>
+<g transform="translate(960 1130)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4.5 5L8 17M16 7l4.5 5L16 17M13.5 5l-3 14"/></g></g><text x="978" y="1134" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">api</text>
+<g transform="translate(40 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></g><text x="58" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">app</text>
+<g transform="translate(132 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="var(--fg)"/><circle cx="9" cy="6.5" r=".6" fill="var(--fg)"/><path d="M7 13h6M7 16h9"/></g></g><text x="150" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">website</text>
+<g transform="translate(224 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/></g></g><text x="242" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">workflow</text>
+<g transform="translate(316 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13.5h6L10 22l9-11.5h-6z"/></g></g><text x="334" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">trigger</text>
+<g transform="translate(408 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.5v4l2.5 2.5"/></g></g><text x="426" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">decision</text>
+<g transform="translate(500 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></g></g><text x="518" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">memory</text>
+<g transform="translate(592 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/></g></g><text x="610" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">result</text>
+<g transform="translate(684 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></g><text x="702" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">security</text>
+<g transform="translate(776 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M3 21v-1a6 6 0 0 1 6-6h2"/><path d="M14.5 17.5l2.2 2.2L21 15.5"/></g></g><text x="794" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">approval</text>
+<g transform="translate(868 1174)"><g transform="translate(-12 -12)" fill="none" stroke="var(--fg)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><circle cx="7.5" cy="7" r=".9" fill="var(--fg)"/><circle cx="7.5" cy="17" r=".9" fill="var(--fg)"/></g></g><text x="886" y="1178" font-family="var(--font-mono)" font-size="9.5" fill="var(--fg-subtle)">server</text>
+</svg>
