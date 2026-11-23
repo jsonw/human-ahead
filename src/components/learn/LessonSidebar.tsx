@@ -66,11 +66,11 @@ export function LessonSidebar({
 
   return (
     <nav aria-label="Cursusnavigatie" className={cn("hidden lg:block", embedded && "h-full min-h-0")} style={courseStyle(course.slug)}>
-      <div className={cn("flex flex-col", embedded ? "h-full min-h-0 p-5" : "sticky top-20 max-h-[calc(100vh-6rem)]")}>
+      <div className={cn("flex flex-col", embedded ? "h-full min-h-0 p-5" : "sticky top-24 max-h-[calc(100vh-7rem)]")}>
         <Link href={`/app/courses/${course.slug}`} className="flex items-start gap-2.5 rounded-md px-1 py-1 transition-colors hover:bg-bg-muted">
           <Folder hue={moduleHue(0)} open className="mt-0.5" />
           <span className="min-w-0 flex-1">
-            <span className="line-clamp-2 font-display text-[15px] font-semibold leading-snug">{course.title}</span>
+            <span className="line-clamp-2 font-display text-[17px] font-semibold leading-snug">{course.title}</span>
             <span className="eyebrow mt-1 block">{total} lessen</span>
           </span>
         </Link>
@@ -89,11 +89,11 @@ export function LessonSidebar({
                       <Folder hue={hue} className="group-open:hidden" />
                       <Folder hue={hue} open className="hidden group-open:inline-block" />
                     </span>
-                    <span className="min-w-0 flex-1 text-[13.5px] leading-snug">
-                      <span className="font-mono text-[11px] text-fg-subtle">{String(mi + 1).padStart(2, "0")}. </span>
+                    <span className="min-w-0 flex-1 text-[15px] leading-snug">
+                      <span className="font-mono text-[12px] text-fg-subtle">{String(mi + 1).padStart(2, "0")}. </span>
                       <span className="font-semibold">{m.title}</span>
                     </span>
-                    <span className="shrink-0 pt-0.5 font-mono text-[11px] tabular-nums text-fg-subtle">
+                    <span className="shrink-0 pt-0.5 font-mono text-[12px] tabular-nums text-fg-subtle">
                       {moduleDone}/{m.lessons.length}
                     </span>
                   </summary>
@@ -110,7 +110,7 @@ export function LessonSidebar({
                             href={locked ? "/membership" : `/app/courses/${course.slug}/${l.slug}`}
                             aria-current={active ? "page" : undefined}
                             className={cn(
-                              "flex items-start gap-2 rounded-[8px] border px-2 py-1.5 text-[13.5px] leading-snug transition-colors",
+                              "flex items-start gap-2 rounded-[8px] border px-2 py-2 text-[15px] leading-snug transition-colors",
                               active ? "border-line-lavender bg-tint-lavender font-semibold text-fg" : "border-transparent text-fg-muted hover:bg-bg-muted hover:text-fg",
                             )}
                           >
@@ -139,7 +139,7 @@ export function LessonSidebar({
         <div className="mt-4 shrink-0">
           <Link href={`/app/courses/${course.slug}`} className="surface-outline flex items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 transition-colors hover:border-edge">
             <span className="eyebrow">Voortgang</span>
-            <span className="font-mono text-[11px] tabular-nums text-fg-muted">
+            <span className="font-mono text-[12px] tabular-nums text-fg-muted">
               {done.size} / {total}
             </span>
           </Link>

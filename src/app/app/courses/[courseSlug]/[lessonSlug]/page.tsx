@@ -138,6 +138,12 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
           courseHref={`/app/courses/${course.slug}`}
           prev={prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null}
           next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null}
+          meta={
+            <p className="flex flex-col items-end gap-1">
+              <span className="inline-flex items-center gap-2 text-[15px] font-semibold"><span className="rounded-[6px] bg-bg-inverse px-1.5 py-0.5 font-mono text-[12px] font-medium text-fg-inverse">{String(course.modules.indexOf(courseModule) + 1).padStart(2, "0")}</span>{courseModule.title}</span>
+              <span className="eyebrow">Les {flat.index + 1} van {all.length} · {lesson.minutes} min</span>
+            </p>
+          }
           nav={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />}
           extra={<SceneLessonExtra Body={Body} />}
           finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
@@ -147,7 +153,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
   }
 
   return (
-    <div data-wide style={courseStyle(course.slug)} className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
+    <div data-wide style={courseStyle(course.slug)} className="surface border-line-strong p-5 sm:p-7 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
       <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
 
       <article className="min-w-0">
@@ -155,7 +161,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
           bodyId="lesbody"
           header={header}
           body={
-            <div id="lesbody" className="measure">
+            <div id="lesbody" className="measure text-[17px] leading-[1.65]">
               {Body ? <Body /> : notFound()}
             </div>
           }

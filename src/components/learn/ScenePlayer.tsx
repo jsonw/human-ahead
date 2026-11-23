@@ -40,6 +40,7 @@ export function ScenePlayer({
   courseHref,
   prev,
   next,
+  meta,
   nav,
   extra,
   finale,
@@ -50,6 +51,8 @@ export function ScenePlayer({
   courseHref: string;
   prev: LessonNeighbour;
   next: LessonNeighbour;
+  /** Rechts van de titel: module en lesnummer. */
+  meta?: ReactNode;
   /** De cursusboom (servercomponent). */
   nav?: ReactNode;
   /** Verdieping onder het kader, bijvoorbeeld de uitleg als tekst. */
@@ -137,10 +140,10 @@ export function ScenePlayer({
 
   return (
     <>
-      <section className="surface flex flex-col overflow-hidden lg:h-[calc(100dvh-var(--shell-offset,7.5rem))]" aria-label={title}>
+      <section className="surface flex flex-col overflow-hidden border-line-strong lg:h-[calc(100dvh-var(--shell-offset,7.5rem))]" aria-label={title}>
         {/* Kop: cursus en les, stappen als pillen. */}
-        <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-2">
-          <p className="flex min-w-0 items-center gap-2 text-ui">
+        <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line-strong px-5 py-2">
+          <p className="flex min-w-0 items-center gap-2 text-copy">
             <Link href={courseHref} className="truncate text-fg-muted hover:text-fg">
               {courseTitle}
             </Link>
@@ -161,8 +164,8 @@ export function ScenePlayer({
                   title={s.title}
                   aria-label={`${i + 1} · ${s.title}`}
                   className={cn(
-                    "flex h-7 shrink-0 items-center gap-1.5 rounded-full font-mono text-[11px] transition-colors",
-                    on ? "bg-bg-inverse px-3 text-fg-inverse" : "w-7 justify-center border border-line-strong text-fg-muted hover:border-edge hover:text-fg",
+                    "flex h-8 shrink-0 items-center gap-1.5 rounded-full font-mono text-[12px] transition-colors",
+                    on ? "bg-bg-inverse px-3.5 text-fg-inverse" : "w-8 justify-center border border-line-strong text-fg-muted hover:border-edge hover:text-fg",
                   )}
                 >
                   {on ? (
@@ -185,25 +188,29 @@ export function ScenePlayer({
 
         <div className={cn("grid min-h-0 flex-1", nav ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_360px]" : "xl:grid-cols-[minmax(0,1fr)_360px]")}>
           {/* Cursusboom */}
-          {nav && <div className="hidden min-h-0 border-r border-line lg:block">{nav}</div>}
+          {nav && <div className="hidden min-h-0 border-r border-line-strong lg:block">{nav}</div>}
 
           {/* Podium */}
-          <div className="relative flex min-h-0 flex-col p-3">
-            <ul className="pointer-events-none absolute left-6 right-20 top-6 z-10 flex flex-wrap gap-1.5" aria-label="Meetwaarden">
+          <div className="relative flex min-h-0 flex-col p-5">
+            <div className="mb-4 flex shrink-0 items-start justify-between gap-4">
+              <h1 className="font-display text-h1 font-semibold leading-none tracking-[-0.025em]">{title}</h1>
+              {meta && <div className="shrink-0 text-right">{meta}</div>}
+            </div>
+            <ul className="pointer-events-none absolute left-8 right-24 top-[5.75rem] z-10 flex flex-wrap gap-1.5" aria-label="Meetwaarden">
               {metrics.map((m) => (
-                <li key={m.label} className={cn("surface inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-[12.5px]", m.fresh ? "border-edge" : "")}>
+                <li key={m.label} className={cn("surface inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[14px]", m.fresh ? "border-edge" : "")}>
                   <span className="eyebrow">{m.label}</span>
                   <span className="font-medium">{m.value}</span>
                 </li>
               ))}
             </ul>
             <div className="min-h-0 flex-1">
-              <SceneView scene={scene} step={active} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} fill className="border-0" />
+              <SceneView scene={scene} step={active} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} fill className="border-line-strong" />
             </div>
             {tones.length > 0 && (
-              <ul className="pointer-events-none absolute bottom-[4.5rem] left-6 flex items-center gap-3" aria-label="Legenda">
+              <ul className="pointer-events-none absolute bottom-[5rem] left-8 flex items-center gap-3" aria-label="Legenda">
                 {tones.map((t) => (
-                  <li key={t} className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-fg-subtle">
+                  <li key={t} className="inline-flex items-center gap-1.5 font-mono text-[12px] text-fg-muted">
                     <span className="size-2.5 rounded-[2px] border border-edge" style={{ backgroundColor: TONE[t].side }} aria-hidden />
                     {TONE_LABEL[t]}
                   </li>
@@ -213,16 +220,16 @@ export function ScenePlayer({
           </div>
 
           {/* Paneel */}
-          <aside aria-label="Stapinformatie" className="flex min-h-0 flex-col border-t border-line xl:border-l xl:border-t-0">
+          <aside aria-label="Stapinformatie" className="flex min-h-0 flex-col border-t border-line-strong xl:border-l xl:border-t-0">
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-6" tabIndex={0}>
               <div className="flex items-center justify-between gap-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-info-text">
+                <p className="font-mono text-[12.5px] uppercase tracking-[0.08em] text-info-text">
                   Stap {active + 1} van {scene.steps.length}
                 </p>
                 <Badge hue={badge.hue}>{badge.label}</Badge>
               </div>
               <h2 className="mt-4 font-display text-h2 font-semibold leading-tight">{step.title}</h2>
-              <div className="mt-4 space-y-3 text-copy leading-relaxed text-fg-muted">
+              <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg-muted">
                 {step.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -231,20 +238,20 @@ export function ScenePlayer({
               {step.callout && (
                 <div className="mt-5 rounded-[10px] bg-tint-peach p-4">
                   <p className="eyebrow">{step.callout.title}</p>
-                  <p className="mt-2 text-copy leading-relaxed text-fg">{step.callout.body}</p>
+                  <p className="mt-2 text-[16px] leading-relaxed text-fg">{step.callout.body}</p>
                 </div>
               )}
 
               {step.choice && (
                 <div className="mt-5" data-choice>
-                  <p className="text-copy font-semibold">{step.choice.prompt}</p>
+                  <p className="text-[17px] font-semibold">{step.choice.prompt}</p>
                   <div className="mt-2.5 grid gap-2" role="group" aria-label={step.choice.prompt}>
                     {step.choice.options.map((o) => {
                       const on = o.id === picked;
                       const isCheck = step.choice!.options.some((x) => x.correct !== undefined);
                       const tone = on && isCheck ? (o.correct ? "border-ok bg-ok-soft" : "border-error bg-error-soft") : on ? "border-edge bg-bg-elevated" : "border-line bg-bg-elevated hover:border-line-strong";
                       return (
-                        <button key={o.id} type="button" onClick={() => setPicked(o.id)} aria-pressed={on} className={cn("flex items-start gap-3 rounded-[10px] border px-3.5 py-3 text-left text-copy transition-colors", tone)}>
+                        <button key={o.id} type="button" onClick={() => setPicked(o.id)} aria-pressed={on} className={cn("flex items-start gap-3 rounded-[10px] border px-3.5 py-3 text-left text-[16px] leading-snug transition-colors", tone)}>
                           <span className={cn("mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border", on ? "border-edge" : "border-line-strong")} aria-hidden>
                             {on && isCheck ? o.correct ? <Check className="size-3" strokeWidth={3} /> : <X className="size-3" strokeWidth={3} /> : on ? <span className="size-2 rounded-full bg-edge" /> : null}
                           </span>
@@ -254,7 +261,7 @@ export function ScenePlayer({
                     })}
                   </div>
                   {option && (
-                    <p className="mt-3 text-copy leading-relaxed text-fg-muted" role="status">
+                    <p className="mt-3 text-[16px] leading-relaxed text-fg-muted" role="status">
                       {option.correct === true && <span className="font-semibold text-ok-text">Klopt. </span>}
                       {option.correct === false && <span className="font-semibold text-error-text">Niet helemaal. </span>}
                       {option.note}
@@ -266,7 +273,7 @@ export function ScenePlayer({
               {step.changes.length > 0 && (
                 <div className="mt-5">
                   <p className="eyebrow">Wat er verandert</p>
-                  <ul className="mt-2 space-y-1 font-mono text-[11.5px] text-fg-muted">
+                  <ul className="mt-2 space-y-1 font-mono text-[13px] text-fg-muted">
                     {step.changes.map((c) => (
                       <li key={c}>+ {c}</li>
                     ))}
@@ -279,7 +286,7 @@ export function ScenePlayer({
                   <p className="eyebrow">Je leert</p>
                   <ul className="mt-2 space-y-1.5">
                     {scene.outcomes.map((o) => (
-                      <li key={o} className="flex items-start gap-2 text-ui leading-snug text-fg-muted">
+                      <li key={o} className="flex items-start gap-2 text-[15px] leading-snug text-fg-muted">
                         <span className={cn("mt-0.5 grid size-3.5 shrink-0 place-items-center rounded-[3px] border", learned ? "border-ok bg-ok text-fg-inverse" : "border-line-strong")} aria-hidden>
                           {learned && <Check className="size-2.5" strokeWidth={3} />}
                         </span>
@@ -291,7 +298,7 @@ export function ScenePlayer({
               )}
             </div>
 
-            <div className="shrink-0 border-t border-line p-6 pt-5">
+            <div className="shrink-0 border-t border-line-strong p-6 pt-5">
               <div className="flex gap-2">
                 <button type="button" onClick={() => go(active - 1)} disabled={active === 0} className="grid h-12 w-12 shrink-0 place-items-center rounded-[10px] text-fg ring-1 ring-inset ring-line-strong transition-colors hover:bg-bg-muted disabled:opacity-35" aria-label="Vorige stap">
                   <ChevronLeft className="size-4" aria-hidden />
@@ -306,7 +313,7 @@ export function ScenePlayer({
                   </button>
                 )}
               </div>
-              <div className="mt-4 flex items-center justify-between gap-3 text-ui text-fg-muted">
+              <div className="mt-4 flex items-center justify-between gap-3 text-[15px] text-fg-muted">
                 {prev ? (
                   <Link href={prev.href} className="inline-flex min-w-0 items-center gap-1 hover:text-fg">
                     <ArrowLeft className="size-3.5 shrink-0" aria-hidden />

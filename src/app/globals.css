@@ -141,15 +141,15 @@
   color-scheme: light;
   /* Neutralen: warm papier en inkt */
   --bg: #f3eadd;
-  --bg-elevated: #fbf7f0;
+  --bg-elevated: #fffdf9;
   --bg-muted: #ebe1d2;
   --bg-inverse: #1e1b17;
   --fg: #1e1b17;
   --fg-muted: #3e3830;
   --fg-subtle: #5b5249;
   --fg-inverse: #f3eadd;
-  --line: #e2d7c5;
-  --line-strong: #cdbfa9;
+  --line: #ddd2bf;
+  --line-strong: #bfae95;
   --edge: #1e1b17;
   --groove: #e6dac8;
   --stage: #f3eadd;
