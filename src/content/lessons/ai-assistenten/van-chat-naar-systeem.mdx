@@ -1,5 +1,7 @@
 ## Wat je leert
 
+*In de animatie hierboven zie je wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben: drie lagen onder verschillende namen; hieronder de definitie, het voorbeeld en wat je meeneemt.*
+
 - Wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben, los van de naam die elke leverancier eraan geeft.
 - De drie lagen van een herbruikbare assistent en wat in welke laag thuishoort.
 - Hoe je er meerdere inricht zonder dat het één onoverzichtelijk archief wordt.
@@ -18,11 +20,7 @@ Een losse chat heeft één laag: het gesprek. Alles wat het model moet weten, st
   { label: "Gesprek", sub: "Wat per taak verschilt" },
 ]} caption="Elke tool heeft deze drie lagen, onder verschillende namen." />
 
-**Laag 1: de systeeminstructie.** Tekst die bij elk gesprek onzichtbaar vooraan staat. Wie het model is in deze rol, voor wie het werkt, hoe het klinkt, wat het nooit doet, en waarop het zichzelf controleert. Dit is het vaste deel. Het verandert zelden.
-
-**Laag 2: kennis.** Bestanden die het model kan raadplegen: je bedrijfscontext, toonvoorbeelden, sjablonen, een prijsopbouw, veelgestelde vragen. Het model leest ze niet elke keer helemaal, maar zoekt erin wat relevant is voor de vraag. Daarom werken korte, goed gestructureerde bestanden beter dan één groot archief.
-
-**Laag 3: het gesprek.** De taak van vandaag, met het materiaal van vandaag als bijlage. Dit wisselt per keer en blijft niet hangen.
+De animatie laat de lagen zien in stap 2 en 3. **Laag 1, de systeeminstructie**: tekst die bij elk gesprek onzichtbaar vooraan staat en zelden verandert. **Laag 2, kennis**: bestanden die het model raadpleegt (bedrijfscontext, toonvoorbeelden, sjablonen, prijsopbouw, veelgestelde vragen); het zoekt erin wat relevant is, dus korte, goed gestructureerde bestanden werken beter dan één groot archief. **Laag 3, het gesprek**: de taak van vandaag met het materiaal van vandaag als bijlage; dit wisselt per keer en blijft niet hangen.
 
 De regel voor wat waar hoort: **geldt het altijd, dan in de systeeminstructie. Raadpleeg je het, dan in de kennis. Verschilt het per keer, dan in het gesprek.** De vraag uit module 2 ("hoe lang geldt dit?") is dezelfde vraag.
 
@@ -47,14 +45,9 @@ De vaste tekst die bij elk gesprek met een assistent vooraan staat en bepaalt wi
 
 ## Zo werkt het
 
-De systeeminstructie is de laag waar het meeste van afhangt. Een goede heeft vier delen, en die vier delen zijn precies de deliverables van je eindproject.
+De systeeminstructie is de laag waar het meeste van afhangt. Een goede heeft de vier delen uit stap 2 van de animatie, en die zijn precies de deliverables van je eindproject: **identiteit en werkwijze** (wie het model is in deze rol en hoe het werkt, vijf tot acht regels), **bedrijfscontext** (een verwijzing naar het kennisbestand uit module 2 plus de drie feiten die altijd paraat moeten zijn), **toonprofiel** (je toonregels letterlijk; de voorbeelden zelf gaan in de kennis) en **kwaliteitslijst** (je criteria uit module 1, je niet-lijst uit module 2, en alles wat je in de praktijk steeds moest corrigeren).
 
-1. **Identiteit en werkwijze.** Wie het model is in deze rol en hoe het werkt: eerst vragen bij onduidelijkheid, dan concept, altijd afsluiten met wat het heeft aangenomen. Vijf tot acht regels.
-2. **Bedrijfscontext.** Een korte verwijzing naar het kennisbestand uit module 2, met de drie feiten die het model altijd paraat moet hebben. De rest leest het in de kennis.
-3. **Toonprofiel.** Je toonregels, letterlijk. De voorbeelden zelf gaan in de kennis; de regels staan hier zodat ze altijd gelden.
-4. **Kwaliteitslijst.** De punten waarop het model zichzelf controleert vóór het antwoordt: je criteria uit module 1, je niet-lijst uit module 2, en alles wat je in de praktijk steeds moest corrigeren. Vergeet de assistent steeds jullie disclaimer? Dan staat die hier.
-
-Die laatste lijst is de plek waar een assistent beter wordt in de loop van de tijd. Elke terugkerende fout wordt één regel in de kwaliteitslijst, en komt daarna niet meer terug.
+Die laatste lijst is de plek waar een assistent beter wordt in de loop van de tijd (stap 4). Elke terugkerende fout wordt één regel in de kwaliteitslijst, en komt daarna niet meer terug.
 
 <Callout kind="tip" title="Begin met één">
 Richt eerst één assistent in voor het werk dat je het meeste tijd kost. Gebruik hem twee weken. Pas dan de tweede. De verleiding is om in één middag vijf assistenten te bouwen; de werkelijkheid is dat je van de eerste leert wat de andere vier nodig hebben.

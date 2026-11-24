@@ -48,14 +48,6 @@
   --color-error-text: var(--error-text);
   --color-error-soft: var(--error-soft);
 
-  /* Migratie-aliassen (fase 1): oude klassen blijven werken tot fase 4 ze vervangt. */
-  --color-accent-bright: var(--fg-inverse);
-  --color-ink: var(--bg-inverse);
-  --color-ink-2: var(--bg-inverse);
-  --color-ink-3: var(--bg-inverse);
-  --color-ink-4: var(--bg-inverse);
-  --color-paper: var(--fg-inverse);
-  --color-paper-2: var(--bg-muted);
   /* v1-alias: coral = fout */
   --color-coral: var(--error);
   --color-coral-text: var(--error-text);
@@ -231,6 +223,10 @@
   --mat-paper-left: #eadfcf;
   --mat-paper-right: #d7c8b3;
   /* ink · knoppen, sokkels, contrastdetails op het podium */
+  /* Het merk: inktpilaren op papier, papieren pilaren op inkt (donker). */
+  --mark-ink-top: #3b362f;
+  --mark-ink-left: #29251f;
+  --mark-ink-right: #191612;
   --mat-ink-top: #3b362f;
   --mat-ink-left: #29251f;
   --mat-ink-right: #191612;
@@ -255,6 +251,9 @@
 /* Donker: papier wordt inkt; objecten houden hun lichte materialen, zodat
    een model op een donker podium hetzelfde object blijft. */
 [data-theme="dark"] {
+  --mark-ink-top: var(--mat-paper-top);
+  --mark-ink-left: var(--mat-paper-left);
+  --mark-ink-right: var(--mat-paper-right);
   color-scheme: dark;
   --bg: #16140f;
   --bg-elevated: #1e1b17;

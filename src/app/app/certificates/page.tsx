@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { getCourse } from "@/content/courses";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
+import { EMPTY_MINI } from "@/content/mini-scenes";
 
 export const metadata: Metadata = { title: "Certificaten", robots: { index: false } };
 
@@ -21,7 +22,7 @@ export default async function CertificatesPage() {
       </header>
       {certs.length === 0 ? (
         <EmptyState
-          icon={Award}
+          scene={EMPTY_MINI.certificates}
           title="Nog geen certificaat"
           body="Rond een cursus af en je certificaat verschijnt hier."
           action={

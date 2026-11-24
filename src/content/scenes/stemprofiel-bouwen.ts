@@ -12,7 +12,7 @@ export const stemprofielBouwenScene = defineScene({
   title: "Een stemprofiel bouwen uit je eigen teksten",
   outcomes: ["Hoe je uit vijf eigen teksten een stemprofiel haalt dat een model kan volgen.", "Welke onderdelen erin moeten en welke je kunt weglaten.", "Waarom de voorbeeldteksten het meeste werk doen en de regels de rest."],
   objects: [
-    { id: "sam", kind: "human", label: "Sam", sub: "Studio Noord", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
+    { id: "sam", kind: "owner", label: "Sam", sub: "Studio Noord", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
     { id: "t1", kind: "document", label: "Mail", sub: "na eerste gesprek", at: { x: -3.6, y: 13.2, z: 0 } },
     { id: "t2", kind: "document", label: "Offerte", sub: "inleiding", at: { x: -1.2, y: 10.8, z: 0 } },
     { id: "t3", kind: "document", label: "Post", sub: "LinkedIn", at: { x: 1.2, y: 8.4, z: 0 } },
@@ -23,7 +23,7 @@ export const stemprofielBouwenScene = defineScene({
     { id: "correctie", kind: "document", label: "Correctiedocument", sub: "uit module 2", at: { x: -8.4, y: -1.2, z: 0 }, hue: "peach" },
     { id: "profiel", kind: "document", label: "Stemprofiel v1", sub: "negen delen", at: { x: 7.2, y: -7.2, z: 0 }, hue: "lemon" },
     { id: "project", kind: "memory", label: "Project", sub: "vaste context", at: { x: 12, y: -2.4, z: 0 } },
-    { id: "test", kind: "result", label: "Testpost", sub: "120 woorden", at: { x: 9.6, y: 2.4, z: 0 } },
+    { id: "test", kind: "output", label: "Testpost", sub: "120 woorden", at: { x: 9.6, y: 2.4, z: 0 } },
   ],
   connections: [
     { id: "t1-model", from: "t1", to: "model" },

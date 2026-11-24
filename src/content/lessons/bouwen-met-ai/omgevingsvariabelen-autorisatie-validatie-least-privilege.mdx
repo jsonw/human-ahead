@@ -4,6 +4,8 @@
 - Per regel: wat het betekent, waarom AI-tools er juist hier de fout in gaan, en hoe je het zonder code controleert.
 - Een reviewprompt en een checklist die je vóór elke echte ingebruikname doorloopt.
 
+*In de animatie hierboven zie je de vier regels en waar elk in de app zit, van omgevingsvariabele tot minimale rechten; hieronder per regel de uitleg, het voorbeeld, de reviewprompt en de checklist.*
+
 ## Waarom dit belangrijk is
 
 Alles uit deze cursus komt hier samen. De lagen uit module 3, de sleutels uit module 4, de rechten uit module 5, de toegangsregels uit module 6: het zijn vier regels. Ze zijn niet nieuw en niet ingewikkeld. Ze worden alleen overgeslagen, omdat een app zonder deze regels precies hetzelfde werkt als een app met deze regels, tot het moment dat iemand ze test die niet jouw collega is.
@@ -58,13 +60,7 @@ Het principe is simpel en de uitwerking is werk: per onderdeel vragen wat het mi
 
 ## Zo werkt het: de review vóór echte gegevens
 
-Je doet dit één keer grondig vóór de eerste echte ingebruikname, en daarna na elke grotere wijziging.
-
-1. **Vraag de tool naar alle sleutels.** 'Welke sleutels, wachtwoorden of tokens gebruikt deze app, hoe heten ze, en welke daarvan zijn zichtbaar in de browser?' Elke sleutel die zichtbaar is en niet de publieke databasesleutel, is een fout.
-2. **Vraag per tabel en per actie wie wat mag.** Laat RLS-regels en servercontroles tonen. Lees ze als zinnen.
-3. **Vul onzin in.** Letters in getalvelden, een datum in het jaar 1800, tienduizend tekens in een naamveld, twee keer snel op opslaan klikken. Kijk wat er gebeurt: een nette foutmelding is goed; een vastgelopen pagina of een opgeslagen onzinrij is een gat.
-4. **Loop de rechten af.** Per gebruiker, per sleutel, per gekoppelde dienst: wat heeft het, wat heeft het nodig, wat kan eraf.
-5. **Lees de documentatie na.** Staan alle koppelingen, sleutelnamen en regels erin? Kan een collega hem volgen?
+Je doet dit één keer grondig vóór de eerste echte ingebruikname, en daarna na elke grotere wijziging. De review volgt de vier regels uit de animatie: vraag de tool naar alle sleutels bij naam en welke daarvan zichtbaar zijn in de browser (alles behalve de publieke databasesleutel is een fout), laat per tabel en per actie de RLS-regels en servercontroles tonen en lees ze als zinnen, vul onzin in (letters in getalvelden, een datum in het jaar 1800, tienduizend tekens in een naamveld, twee keer snel op opslaan) en kijk of je een nette foutmelding krijgt, loop per gebruiker, sleutel en gekoppelde dienst de rechten af, en lees de documentatie na: staan alle koppelingen, sleutelnamen en regels erin, en kan een collega hem volgen?
 
 <Callout kind="warning" title="Als je dit niet kunt beoordelen">
 Het is geen schande om bij stap 2 of 3 vast te lopen. Het is wel een signaal. Een review van een uur of twee door iemand die Supabase en webbeveiliging kent, kost minder dan één dag opruimen na een lek, en veel minder dan het vertrouwen van een klant. Plan die review vóór echte gegevens, niet erna.
@@ -105,10 +101,9 @@ Sluit af met een lijst van wat je zou aanpassen, gesorteerd op ernst, en met per
 ## Controleer jezelf
 
 1. Welke omgevingsvariabele uit het voorbeeldbestand mag in de browser, en waarom alleen die?
-2. Waarom is validatie in het formulier niet genoeg?
-3. Wat verandert least privilege aan de gevolgen van een gelekte sleutel?
+2. Wat verandert least privilege aan de gevolgen van een gelekte sleutel?
 
-*Antwoorden: 1 — alleen de publieke databasesleutel met het voorvoegsel NEXT_PUBLIC_: hij werkt alleen binnen de RLS-regels, dus hij geeft op zichzelf geen toegang. 2 — het formulier draait in de browser en kan worden omzeild; de server moet elke invoer opnieuw controleren. 3 — een sleutel met minimale rechten kan bij een lek alleen doen wat die ene taak mocht; een sleutel met alle rechten kan alles.*
+*Antwoorden: 1 — alleen de publieke databasesleutel met het voorvoegsel NEXT_PUBLIC_: hij werkt alleen binnen de RLS-regels, dus hij geeft op zichzelf geen toegang. 2 — een sleutel met minimale rechten kan bij een lek alleen doen wat die ene taak mocht; een sleutel met alle rechten kan alles.*
 
 ## Samengevat
 

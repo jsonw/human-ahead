@@ -4,6 +4,8 @@
 - Hoe een API-aanroep eruitziet, met een voorbeeld dat je in de volgende les zelf uitvoert.
 - Waar de sleutel hoort, en wat een webhook is (de API andersom).
 
+*In de animatie hierboven zie je één API-aanroep van verzoek tot JSON-antwoord, en waarom de sleutel aan de serverkant blijft; hieronder de vijf begrippen, het voorbeeldantwoord en de template.*
+
 ## Waarom dit belangrijk is
 
 Elke koppeling tussen systemen loopt via een API: je boekhoudpakket dat facturen uit je webshop haalt, een AI-model dat je app aanroept, een postcodecheck in een formulier. Als je tool zegt 'ik heb de API gekoppeld', wil je kunnen vragen: welke, met welke sleutel, en waar staat die. Vijf begrippen zijn genoeg om dat gesprek te voeren.
@@ -51,19 +53,11 @@ Een API-sleutel van een betaalde dienst, zoals een AI-model, is een creditcardnu
 
 ## Zo werkt het
 
-Een API aansluiten in je app, in de volgorde die een developer ook hanteert.
-
-1. **Lees de documentatie van de API.** Elke serieuze API heeft een pagina met endpoints, parameters en voorbeeldantwoorden. Je zoekt drie dingen: welk endpoint heb ik nodig, welke authenticatie wordt gevraagd, en wat kost een verzoek (geld of een limiet per minuut).
-2. **Vraag een sleutel aan en bewaar hem als omgevingsvariabele.** Niet in een chatvenster plakken, niet in code, niet in een gedeeld document. In de instellingen van je hostingdienst, aan de serverkant.
-3. **Laat de aanroep vanuit de backend doen.** De frontend vraagt jouw server; jouw server roept met de sleutel de API aan en geeft het antwoord door. Zo blijft de sleutel waar hij hoort.
-4. **Lees het antwoord met de statuscode erbij.** Wat gebeurt er bij 400, 401, 500? Een app die bij een fout stil blijft hangen of iets verzint, is niet klaar.
-5. **Documenteer de koppeling.** Welke API, welk endpoint, welke sleutel (de naam, nooit de waarde), waar hij staat, en wie hem kan intrekken.
+Een API aansluiten in je app volgt de route uit stap 2 tot 4 van de animatie: lees de documentatie (welk endpoint, welke authenticatie, wat kost een verzoek in geld of in een limiet per minuut), vraag een sleutel aan en bewaar hem als omgevingsvariabele bij je hostingdienst (niet in een chatvenster, niet in code, niet in een gedeeld document), laat de aanroep vanuit de backend doen, lees het antwoord met de statuscode erbij (een app die bij 400, 401 of 500 stil blijft hangen of iets verzint, is niet klaar), en documenteer de koppeling: welke API, welk endpoint, welke sleutel bij naam, waar hij staat en wie hem kan intrekken.
 
 ### De API andersom: webhooks
 
-Bij een API vraag jij iets aan een ander systeem. Bij een webhook is het omgekeerd: het andere systeem roept jouw app aan zodra er iets gebeurt. Een betaling is gelukt, een formulier is ingevuld, een pakket is geleverd. Jouw app heeft dan een endpoint waar die berichten binnenkomen.
-
-Dat maakt een webhook een open deur, en daarom hoort er een controle bij: komt dit bericht echt van wie het zegt te komen? Serieuze diensten ondertekenen elk bericht met een geheim dat alleen jullie twee kennen; jouw app controleert die handtekening voordat hij iets doet. Vraag je tool daarnaar als hij een webhook aanmaakt. 'Verwerkt elk binnenkomend bericht' is geen antwoord.
+Bij een webhook roept het andere systeem jouw app aan zodra er iets gebeurt (stap 5 van de animatie): een betaling is gelukt, een formulier is ingevuld, een pakket is geleverd. Dat is een open deur, dus jouw app controleert de handtekening van elk bericht voordat hij iets doet. Vraag je tool daarnaar als hij een webhook aanmaakt. 'Verwerkt elk binnenkomend bericht' is geen antwoord.
 
 <MistakeCard mistake="De AI-tool zet de API-sleutel in de frontend, omdat de aanroep dan direct vanuit het scherm kan." fix="De aanroep via de backend laten lopen, met de sleutel in een omgevingsvariabele aan de serverkant. Vraag het letterlijk: welke sleutels gebruikt deze app, en zijn ze zichtbaar in de browser?" />
 
@@ -97,10 +91,9 @@ Documentatie:
 ## Controleer jezelf
 
 1. Een koppeling geeft statuscode 401 terug. Wat is er waarschijnlijk aan de hand?
-2. Waarom hoort een API-aanroep met een sleutel via de backend te lopen?
-3. Wat is het verschil tussen een API en een webhook, en welke controle hoort bij een webhook?
+2. Wat is het verschil tussen een API en een webhook, en welke controle hoort bij een webhook?
 
-*Antwoorden: 1 — de authenticatie klopt niet: ontbrekende, verlopen of verkeerde sleutel. 2 — de frontend is openbaar; een sleutel daar is voor iedereen, en bij een betaalde dienst op jouw rekening. 3 — bij een API vraag jij; bij een webhook roept het andere systeem jou aan. Je controleert de handtekening van elk binnenkomend bericht voordat je iets doet.*
+*Antwoorden: 1 — de authenticatie klopt niet: ontbrekende, verlopen of verkeerde sleutel. 2 — bij een API vraag jij; bij een webhook roept het andere systeem jou aan. Je controleert de handtekening van elk binnenkomend bericht voordat je iets doet.*
 
 ## Samengevat
 

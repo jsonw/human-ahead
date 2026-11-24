@@ -4,6 +4,8 @@
 - Per plek de controle die erbij hoort, want een model voorspelt en beslist niet.
 - Hoe je een AI-stap zó vraagt dat de rest van je workflow het antwoord kan gebruiken.
 
+*In de animatie hierboven zie je de vijf plekken voor een AI-stap en de controle die bij elke plek hoort; hieronder de tabel, het voorbeeld en de instructie die je overneemt.*
+
 ## Waarom dit belangrijk is
 
 Tot nu toe bouwde je workflows met vaste regels: als dit veld leeg is, dan dat. Vaste regels werken zolang de input gestructureerd is. Zodra er mensentaal binnenkomt (een bericht, een mail, een PDF) houden regels op. Daar komt het model. Maar een model in een workflow is iets anders dan een model in een chatvenster: er zit geen mens die het antwoord leest voordat de volgende stap het gebruikt. Daarom hoort bij elke AI-stap een vaste vorm van het antwoord en een controle erna.
@@ -22,15 +24,9 @@ Vijf plekken komen in bijna elke zinvolle automatisering terug.
 | Extraheren | Velden uit tekst halen (bedrag, datum, nummer) | Gestructureerde velden, leeg als niet gevonden | Bevestiging door mens of harde controle vóór boeken |
 | Concepten | Een eerste versie schrijven (mail, antwoord) | Tekst in jouw toon, gemarkeerd als concept | Mens leest en verstuurt; nooit automatisch verzenden |
 
-**Classificeren** is de plek om te beginnen. De vraag is klein ('is dit een offerteaanvraag, een vraag, een klacht, een factuur of overig?'), het antwoord is één woord, en een fout is goedkoop zolang er een categorie 'onzeker' is die naar een mens gaat. In de volgende les bouw je er een.
+De animatie loopt de vijf plekken langs (stap 2 tot 4). Wat de tabel daaraan toevoegt: classificeren is de plek om te beginnen, want de vraag is klein en een fout is goedkoop zolang 'onzeker' naar een mens gaat; in de volgende les bouw je er een. Samenvatten loont bij input die een mens anders helemaal moet lezen (een transcript, een week aan reviews), met de bron erbij zodat wie twijfelt kan terugkijken. Routeren is classificeren met een ontvanger eraan, en het risico zit in de ontvanger die niet bestaat of met vakantie is.
 
-**Samenvatten** levert het meest op bij lange input die een mens anders helemaal moet lezen: een transcript, een lange klachtmail, een week aan reviews. Dwing de vorm af: drie regels, dan besluiten, dan acties met naam. En houd de bron bij de samenvatting, zodat wie twijfelt kan terugkijken.
-
-**Routeren** is classificeren met een actie eraan: niet alleen 'dit is een klacht' maar 'dit gaat naar Sam'. Het risico zit in de ontvanger die niet bestaat of met vakantie is. Werk met een vaste lijst en een fallback-ontvanger voor alles wat niet past.
-
-**Extraheren** is de plek waar het vaakst misgaat, omdat het antwoord er zo zeker uitziet. Een bedrag van 1.250,00 ziet er net zo stellig uit als een bedrag van 12.500,00. Een model leest; het rekent niet en het weet niet of het goed las. Bij geld, data en nummers hoort altijd een bevestiging door een mens of een harde controle (klopt het totaal met de regels, bestaat dit factuurnummer al) vóór er iets wordt geboekt.
-
-**Concepten** zijn waar de meeste tijd wordt gewonnen: een conceptantwoord dat een medewerker in twintig seconden leest en met één aanpassing verstuurt. De regel is absoluut: het concept komt in de concepten-map of in een goedkeuringsstap, nooit direct bij de klant. Een mens vóór elke onomkeerbare actie.
+Bij extraheren hoort een harde controle (klopt het totaal met de regels, bestaat dit factuurnummer al) vóór er iets wordt geboekt. En een concept komt in de concepten-map of een goedkeuringsstap: een mens vóór elke onomkeerbare actie.
 
 <WorkflowMap title="Vier van de vijf in één leadflow" nodes={[
   { kind: "trigger", label: "Formulier verstuurd" },
@@ -49,14 +45,7 @@ In alle vijf is de AI-stap één node in een workflow die verder uit gewone logi
 
 ## Zo werkt het
 
-Zo vraag je een model binnen een workflow:
-
-1. **Geef context in één alinea.** Wat is dit bedrijf, wat voor berichten komen er binnen, waarvoor wordt het antwoord gebruikt.
-2. **Geef de vaste lijst.** Bij classificeren en routeren: de categorieën, met per categorie één zin wat erin valt en een voorbeeld. Altijd met een categorie voor twijfel.
-3. **Dwing de antwoordvorm af.** 'Antwoord met precies één woord uit deze lijst, zonder uitleg.' Of: 'Geef de velden terug in deze volgorde, en laat een veld leeg als het er niet staat.'
-4. **Verbied verzinnen.** 'Als het bedrag niet in de tekst staat, laat het veld leeg. Gok niet.'
-5. **Controleer het antwoord in de volgende node.** Staat het label in de lijst? Is het bedrag een getal? Zo niet: uitzonderingspad.
-6. **Houd de temperatuur laag.** Als je platform de instelling aanbiedt: zet de creativiteit van het model zo laag mogelijk voor classificeren en extraheren. Je wilt voorspelbaarheid, geen variatie.
+Zo vraag je een model binnen een workflow, in zes stappen die in stap 1 van de animatie samenkomen: context in één alinea (welk bedrijf, welke berichten, waarvoor het antwoord dient), de vaste lijst met per categorie één zin en altijd een categorie voor twijfel, de antwoordvorm afgedwongen ('antwoord met precies één woord uit deze lijst, zonder uitleg'), verzinnen verboden (een leeg veld als het er niet staat), controle van het antwoord in de volgende node (staat het label in de lijst, is het bedrag een getal, anders het uitzonderingspad), en de temperatuur zo laag mogelijk als je platform die instelling aanbiedt. De template onderaan deze les doet precies dit.
 
 <MistakeCard mistake="Het model vragen 'wat is dit voor bericht?' en het vrije antwoord gebruiken om te routeren." fix="Een vaste lijst van vijf labels, de instructie om met precies één label te antwoorden, en een node die controleert of het antwoord in de lijst staat. Alles wat niet past, gaat naar een mens." />
 
@@ -84,10 +73,9 @@ Bericht:
 ## Controleer jezelf
 
 1. Waarom is vrije tekst als antwoord van een AI-stap een probleem in een workflow?
-2. Je laat AI het factuurbedrag uit e-mails halen en direct in de boekhouding zetten. Wat ontbreekt?
-3. Wat is het verschil tussen classificeren en routeren?
+2. Wat is het verschil tussen classificeren en routeren?
 
-*Antwoorden: 1 — de volgende node kan het niet betrouwbaar lezen; je wilt een antwoord in een vaste vorm dat je kunt controleren. 2 — een controlestap: geëxtraheerde bedragen worden bevestigd door een mens of door een harde controle voordat ze geboekt worden. 3 — classificeren geeft een label; routeren koppelt daar een ontvanger aan, met een fallback voor wie niet beschikbaar is.*
+*Antwoorden: 1 — de volgende node kan het niet betrouwbaar lezen; je wilt een antwoord in een vaste vorm dat je kunt controleren. 2 — classificeren geeft een label; routeren koppelt daar een ontvanger aan, met een fallback voor wie niet beschikbaar is.*
 
 ## Samengevat
 

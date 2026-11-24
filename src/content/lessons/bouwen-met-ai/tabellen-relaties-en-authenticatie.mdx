@@ -4,6 +4,8 @@
 - Wat een relatie is en waarom je klantgegevens niet in elke rij herhaalt.
 - Hoe een systeem weet wie je bent (authenticatie) en hoe dat verschilt van wat je mag (autorisatie).
 
+*In de animatie hierboven zie je hoe drie tabellen via _id-kolommen naar elkaar verwijzen en hoe authenticatie en autorisatie daarop aansluiten; hieronder de begrippen, het datamodel van Studio Noord en de template.*
+
 ## Waarom dit belangrijk is
 
 Elke app die je laat genereren, maakt een database aan. De tool beslist in seconden welke tabellen er komen en hoe ze samenhangen. Die beslissing bepaalt of je straks een maandoverzicht kunt maken, of een klant kunt verwijderen zonder zijn projecten te verliezen, en of de toegangsregels uit de volgende les überhaupt mogelijk zijn. Je hoeft geen datamodel te kunnen tekenen. Je moet er wel een kunnen lezen en de verkeerde kunnen herkennen.
@@ -43,12 +45,11 @@ Lees de kolommen die eindigen op `_id`: dat zijn de verwijzingen. Een urenregel 
 
 ## Zo werkt het: wie ben je, en wat mag je
 
-De database weet wat er staat. Hij moet ook weten wie er vraagt. Dat gaat in twee stappen die je uit elkaar houdt.
+De database weet wat er staat. Hij moet ook weten wie er vraagt, en dat gaat in de twee stappen uit stap 4 en 5 van de animatie. Authenticatie: je logt in en de authenticatiedienst geeft een toegangsbewijs terug met jouw gebruikers-id, soms je rol en een vervaltijd, dat je browser bij elk verzoek meestuurt; in Supabase heet dit onderdeel Auth, en de gebruikers staan in een aparte, beschermde tabel die de dienst zelf beheert.
 
-1. **Authenticatie: wie ben je.** Je logt in met e-mail en wachtwoord, een link in je mail, of via een account bij een andere dienst. De authenticatiedienst controleert dat en geeft een toegangsbewijs terug: een versleuteld stukje tekst met jouw gebruikers-id, soms je rol, en een vervaltijd. Je browser stuurt het bij elk volgend verzoek mee. In Supabase heet dit onderdeel Auth; de gebruikers staan in een aparte, beschermde tabel die de dienst zelf beheert.
-2. **Autorisatie: wat mag je.** Met het toegangsbewijs weet de database wie vraagt. Nu komt de regel: mag deze gebruiker deze rij lezen, aanpassen, verwijderen? Die regel koppelt de gebruikers-id uit het bewijs aan een kolom in de tabel: 'je mag een urenregel zien als gebruiker_id gelijk is aan jouw id, of als jouw rol eigenaar is.'
-3. **Waar de controle gebeurt.** Stap 1 doet de authenticatiedienst. Stap 2 hoort in de database zelf, zodat hij geldt voor elke manier waarop de app gegevens ophaalt. Dat is Row Level Security, de volgende les.
-4. **Wat je controleert bij een gegenereerde app.** Vraag: 'Welke tabellen zijn er, welke kolommen verwijzen naar de gebruiker, en hoe weet de database wie er is ingelogd?' Een goed antwoord noemt de tabellen, wijst de `_id`-kolommen aan en zegt dat de ingelogde gebruiker via het toegangsbewijs bekend is bij de database.
+Autorisatie: de regel die dat id koppelt aan een kolom in de tabel, en die hoort in de database zelf zodat hij geldt voor elke manier waarop de app gegevens ophaalt. Dat is Row Level Security, de volgende les.
+
+Bij een gegenereerde app vraag je: 'Welke tabellen zijn er, welke kolommen verwijzen naar de gebruiker, en hoe weet de database wie er is ingelogd?' Een goed antwoord noemt de tabellen, wijst de `_id`-kolommen aan en zegt dat de ingelogde gebruiker via het toegangsbewijs bekend is bij de database.
 
 <Callout kind="note" title="Inloggen is het makkelijke deel">
 Bijna elke tool regelt authenticatie goed; het is een standaardonderdeel. Autorisatie gaat vaak mis, omdat het per tabel een ontwerpbeslissing is die iemand moet nemen. Als jij niet zegt wie wat mag, beslist de tool het, en de tool kiest voor 'het werkt'.

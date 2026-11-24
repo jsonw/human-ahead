@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
  *           witruimte of een kop gegroepeerd zijn.
  *  quiet    ingedrukt vlak op het canvas (bg-muted). Voor terzijdes.
  *  outline  wit met haarlijn. Voor lijsten en tabellen.
- *  card     wit met minimale schaduw. De standaard.
- *  raised   wit met gewicht. Alleen voor wat echt boven de pagina zweeft.
+ *  card     verhoogd vlak met haarlijn, zonder schaduw. De standaard.
+ *  raised   met `--shadow-raised`. Alleen voor popovers en wat echt zweeft.
  */
 export type CardVariant = "plain" | "quiet" | "outline" | "card" | "raised";
 export type CardPadding = "none" | "sm" | "md" | "lg";
@@ -35,7 +35,7 @@ type Props<T extends ElementType> = {
   as?: T;
   variant?: CardVariant;
   padding?: CardPadding;
-  /** Hover-lift voor aanklikbare kaarten. */
+  /** Aanklikbare kaart: de haarlijn wordt sterker bij hover; geen schaduw, geen verplaatsing (bord 2b). */
   interactive?: boolean;
   /** Accentrand voor de aanbevolen of actieve kaart. */
   highlighted?: boolean;
@@ -59,8 +59,8 @@ export function Card<T extends ElementType = "div">({
       className={cn(
         variants[variant],
         paddings[padding],
-        highlighted && "ring-1 ring-accent",
-        interactive && "transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-raised motion-reduce:hover:translate-y-0",
+        highlighted && "border-edge",
+        interactive && "transition-colors duration-150 hover:border-line-strong",
         className,
       )}
       {...rest}

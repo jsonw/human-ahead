@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/ai-assistent.ts` door `scripts/scene-storybo
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | undefined | Jij | ondernemer | (-5.76, 3.84) | zichtbaar |
+| `jij` | Ondernemer | Jij | ondernemer | (-5.76, 3.84) | zichtbaar |
 | `chat` | Chat | Assistent | chatvenster | (-1.44, 1.44) | zichtbaar |
 | `model` | Taalmodel | Taalmodel | voorspelt tekst | (4.32, -1.44) | — |
-| `venster` | Geheugen | Contextvenster | wat het model ziet | (4.8, 4.32) | — |
+| `venster` | Contextvenster | Contextvenster | wat het model ziet | (4.8, 4.32) | — |
 | `briefing` | Document | Briefing | doel, toon, grenzen | (0.48, 7.68) | — |
-| `kennis` | Kennisbank | Bedrijfscontext | 3 documenten | (9.6, 4.8) | — |
-| `antwoord` | undefined | Antwoord |  | (-8.64, -3.84) | — |
+| `kennis` | Kennisbank | Bedrijfscontext | 3 documenten | (10.08, 4.8) | — |
+| `antwoord` | Antwoord | Antwoord |  | (-8.64, -3.84) | — |
 
 ## Verbindingen
 

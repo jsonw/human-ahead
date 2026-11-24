@@ -12,10 +12,10 @@ export const trucjeOfBriefingScene = defineScene({
   layout: { allowOverlap: [["collega", "model"]] },
   outcomes: ["Waarom \"de perfecte prompt\" niet bestaat, en wat er wél bestaat.", "Het verschil tussen een trucje en een briefing.", "Hoe je in één zin kunt zien of een opdracht gaat werken."],
   objects: [
-    { id: "jij", kind: "human", label: "Jij", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
-    { id: "collega", kind: "human", label: "Nieuwe collega", sub: "slim, snel, weet niets", at: { x: -3.6, y: 3.6, z: 0 }, hue: "lavender" },
+    { id: "jij", kind: "owner", label: "Jij", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
+    { id: "collega", kind: "employee", label: "Nieuwe collega", sub: "slim, snel, weet niets", at: { x: -3.6, y: 3.6, z: 0 }, hue: "lavender" },
     { id: "model", kind: "ai-model", label: "Taalmodel", at: { x: -3.6, y: 3.6, z: 0 } },
-    { id: "venster", kind: "memory", label: "Contextvenster", sub: "wat het model ziet", at: { x: 0, y: 0, z: 0 } },
+    { id: "venster", kind: "context-window", label: "Contextvenster", sub: "wat het model ziet", at: { x: 0, y: 0, z: 0 } },
     { id: "trucje", kind: "document", label: "Trucje", sub: "'wereldklasse copywriter'", at: { x: -1.2, y: 10.8, z: 0 }, hue: "rose" },
     { id: "doel", kind: "document", label: "Doel", at: { x: 1.2, y: 8.4, z: 0 } },
     { id: "context", kind: "document", label: "Context", at: { x: 3.6, y: 6, z: 0 } },
@@ -23,7 +23,7 @@ export const trucjeOfBriefingScene = defineScene({
     { id: "materiaal", kind: "knowledge-base", label: "Materiaal", sub: "voorbeeld erbij", at: { x: 8.4, y: 1.2, z: 0 } },
     { id: "vorm", kind: "document", label: "Vorm", at: { x: 10.8, y: -1.2, z: 0 } },
     { id: "criteria", kind: "document", label: "Criteria", at: { x: 13.2, y: -3.6, z: 0 } },
-    { id: "resultaat", kind: "result", label: "Nieuwsbrief", at: { x: -12, y: 0, z: 0 } },
+    { id: "resultaat", kind: "output", label: "Nieuwsbrief", at: { x: -12, y: 0, z: 0 } },
   ],
   connections: [
     { id: "jij-model", from: "jij", to: "model" },
@@ -195,7 +195,7 @@ export const trucjeOfBriefingScene = defineScene({
       changes: ["Nadruk op materiaal"],
       alt: "Het materiaalblok licht op en stuurt een reeks pakketjes naar het venster. Het resultaat wordt groen.",
       timeline: [
-        { action: "focus", target: "camera", start: 0, duration: 650, on: ["venster", "materiaal", "resultaat"], padding: 1.4 },
+        { action: "focus", target: "camera", start: 0, duration: 650, on: ["model", "venster", "materiaal", "resultaat"], padding: 1.4 },
         { action: "highlight", target: "materiaal", start: 300, duration: 350 },
         { action: "travel", target: "materiaal-venster", start: 700, duration: 600, count: 5, stagger: 120 },
         { action: "state", target: "venster", start: 1700, state: "ok" },

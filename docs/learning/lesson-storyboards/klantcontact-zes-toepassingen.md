@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/klantcontact-zes-toepassingen.ts` door `scri
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | undefined | Klant |  | (-7.2, 7.2) | zichtbaar |
+| `klant` | Klant | Klant |  | (-7.2, 7.2) | zichtbaar |
 | `mail` | E-mail | Klantmail | levertijd? retour? | (-3.6, 3.6) | zichtbaar |
 | `ai` | Taalmodel | AI | classificeert, zoekt, schrijft | (0, 0) | — |
 | `kennis` | Kennisbank | Kennisbank | handleidingen, voorwaarden | (6.27, 6.27) | — |
 | `concept` | Document | Conceptantwoord | met bron | (3.6, -3.6) | — |
-| `medewerker` | Goedkeuring | Medewerker | leest, past aan, verstuurt | (7.2, -7.2) | — |
-| `antwoord` | undefined | Antwoord | naar de klant | (-10.8, -1.2) | — |
+| `medewerker` | KCC-medewerker | Medewerker | leest, past aan, verstuurt | (7.2, -7.2) | — |
+| `antwoord` | Antwoord | Antwoord | naar de klant | (-10.8, -1.2) | — |
 | `samenvatting` | Document | Samenvatting | vijf regels | (-3.6, -7.44) | — |
 | `bot` | Chat | Zelfservice | klant krijgt direct antwoord | (0.48, 10.08) | — |
 

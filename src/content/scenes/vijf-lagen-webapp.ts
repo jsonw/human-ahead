@@ -11,14 +11,14 @@ export const vijfLagenWebappScene = defineScene({
   title: "Frontend, backend, database, authenticatie, hosting",
   outcomes: ["De vijf lagen waaruit elke moderne webapp bestaat, en wat elke laag wel en niet mag.", "Waar een controle als 'mag deze gebruiker dit zien' thuishoort, en waarom nooit alleen in het scherm.", "Hoe Next.js, Supabase en Vercel op die lagen passen."],
   objects: [
-    { id: "sam", kind: "human", label: "Sam", sub: "eigenaar Studio Noord", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
-    { id: "frontend", kind: "app", label: "Frontend", sub: "draait in de browser", at: { x: -3.6, y: 3.6, z: 0 }, visible: true },
-    { id: "auth", kind: "security", label: "Authenticatie", sub: "wie ben je", at: { x: 1.2, y: 8.4, z: 0 } },
+    { id: "sam", kind: "owner", label: "Sam", sub: "eigenaar Studio Noord", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
+    { id: "frontend", kind: "browser", label: "Frontend", sub: "draait in de browser", at: { x: -3.6, y: 3.6, z: 0 }, visible: true },
+    { id: "auth", kind: "guardrail", label: "Authenticatie", sub: "wie ben je", at: { x: 1.2, y: 8.4, z: 0 } },
     { id: "backend", kind: "api", label: "Backend", sub: "logica op de server", at: { x: 0, y: 0, z: 0 } },
     { id: "db", kind: "database", label: "Database", sub: "toegangsregels per rij", at: { x: 3.6, y: -3.6, z: 0 } },
     { id: "hosting", kind: "server", label: "Hosting", sub: "omgevingsvariabelen", at: { x: 4.8, y: 4.8, z: 0 } },
     { id: "sleutel", kind: "document", label: "Geheime sleutel", sub: "service role", at: { x: 8.4, y: 2.4, z: 0 }, hue: "rose" },
-    { id: "project", kind: "result", label: "Project", sub: "van Sam", at: { x: -12, y: 0, z: 0 } },
+    { id: "project", kind: "output", label: "Project", sub: "van Sam", at: { x: -12, y: 0, z: 0 } },
   ],
   connections: [
     { id: "sam-frontend", from: "sam", to: "frontend" },

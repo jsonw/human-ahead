@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 export function Reveal({
   children,
   delay = 0,
-  distance = 24,
+  distance = 16,
   className,
 }: {
   children: ReactNode;

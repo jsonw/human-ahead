@@ -4,6 +4,8 @@
 - Hoe je elke trigger herkent in de woorden van een klant.
 - Wat een goede overdracht is, en waarom een slechte erger is dan geen bot.
 
+*In de animatie hierboven zie je de ene regel boven alles, de vijf triggers en hoe een overdracht met de hele context naar een mens gaat; hieronder de herkenning per trigger, het voorbeeld en de detectie-instructie.*
+
 ## Waarom dit belangrijk is
 
 De vraag is nooit óf een mens erbij komt. Elk klantcontactsysteem, hoe goed ook, loopt tegen vragen aan die het niet mag of kan beantwoorden. De vraag is wanneer, hoe snel, en hoe. Een bot die te laat overdraagt maakt een geïrriteerde klant boos. Een bot die overdraagt zonder context maakt een boze klant woedend: hij moet zijn verhaal opnieuw doen. Escalatie is geen noodrem die je achteraf monteert; het is het eerste wat je ontwerpt, nog vóór het eerste antwoord.
@@ -47,15 +49,9 @@ Herkennen is de helft. De overdracht is de andere helft, en daar gaat het vaker 
   { kind: "exception", label: "Buiten openingstijd → verwachting + terugbelmoment" },
 ]} />
 
-Vier eisen aan een overdracht:
+Vier eisen aan een overdracht, zoals stap 3 en 4 van de animatie ze laten zien. Direct: de bot stopt met inhoudelijk antwoorden, geen "maar misschien kan ik je toch helpen met". Eerlijk over de verwachting: "we zijn nu gesloten; morgen vanaf 8:30 belt een collega je terug" is informatie, "zo snel mogelijk" niet; kun je iets niet beloven, beloof dan wat je wél kunt.
 
-**1. Direct.** Zodra de trigger afgaat, stopt de bot met inhoudelijk antwoorden. Geen "maar misschien kan ik je toch helpen met". Eén zin die erkent, één zin die zegt wat er nu gebeurt.
-
-**2. Eerlijk over de verwachting.** "Een medewerker neemt zo snel mogelijk contact op" is geen informatie. "Een collega reageert vandaag vóór 17:00" of "we zijn nu gesloten; morgen vanaf 8:30 belt een collega je terug" wel. Als je dat niet kunt beloven, beloof dan wat je wél kunt.
-
-**3. Met de hele context.** De medewerker krijgt het volledige gesprek plus een samenvatting van drie regels: wat de klant wil, welke trigger afging, wat al is gezegd. De klant hoeft niets te herhalen. Dit is het verschil tussen een klant die denkt "ze luisteren" en een klant die denkt "ze hebben me laten praten tegen een machine".
-
-**4. Zichtbaar voor de klant.** De weg naar een mens staat vanaf het eerste bericht in beeld, niet verstopt achter drie vragen. Bij een bot zonder mens erachter is dat bovendien onderdeel van de transparantie die de AI-verordening vraagt: de klant weet dat hij met een systeem praat én hoe hij eruit komt.
+Met de hele context: het volledige gesprek plus een samenvatting van drie regels, zodat de klant niets hoeft te herhalen; dat is het verschil tussen "ze luisteren" en "ze hebben me laten praten tegen een machine". Zichtbaar voor de klant: de weg naar een mens staat vanaf het eerste bericht in beeld, en bij een bot zonder mens erachter is dat bovendien onderdeel van de transparantie die de AI-verordening vraagt.
 
 <MistakeCard mistake="De bot bij een boze klant extra vriendelijk laten reageren, met begrip tonen en een tegemoetkoming aanbieden, om de-escalatie te proberen voordat een mens erbij komt." fix="Een boze klant wil een mens die iets kan doen, geen systeem dat begrip simuleert. Erken in één zin, draag direct over met de context erbij. De medewerker bepaalt of een tegemoetkoming passend is." />
 
@@ -93,11 +89,10 @@ Nieuw bericht:
 
 ## Controleer jezelf
 
-1. Een klant schrijft rustig en beleefd: "Ik had vorige week al gemaild hierover, maar ik heb nog niets gehoord." Welke trigger, en waarom ook zonder emotie?
-2. Een klant vraagt: "Wat is jullie retourbeleid?" en voegt toe: "Ik heb het apparaat voor mijn vader gekocht, maar hij is vorige maand overleden." Wat doet de assistent?
-3. Wat is het minimum dat een medewerker meekrijgt bij een overdracht?
+1. Een klant vraagt: "Wat is jullie retourbeleid?" en voegt toe: "Ik heb het apparaat voor mijn vader gekocht, maar hij is vorige maand overleden." Wat doet de assistent?
+2. Wat is het minimum dat een medewerker meekrijgt bij een overdracht?
 
-*Antwoorden: 1 — trigger één, herhaling; het eerdere contact heeft niet geholpen en een tweede systeemantwoord bewijst dat niemand luistert, ook als de klant kalm blijft. 2 — trigger drie, gevoelige situatie; de assistent beantwoordt de retourvraag niet, erkent in één zin en draagt over aan een mens. 3 — het volledige gesprek plus een samenvatting van drie regels: wat de klant wil, welke trigger afging, wat al is gezegd.*
+*Antwoorden: 1 — trigger drie, gevoelige situatie; de assistent beantwoordt de retourvraag niet, erkent in één zin en draagt over aan een mens. 2 — het volledige gesprek plus een samenvatting van drie regels: wat de klant wil, welke trigger afging, wat al is gezegd.*
 
 ## Samengevat
 

@@ -14,15 +14,15 @@ Gegenereerd uit `src/content/scenes/workflow-zes-blokken.ts` door `scripts/scene
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `formulier` | undefined | Contactformulier | 1 · trigger | (-7.2, 7.2) | zichtbaar |
-| `tool` | undefined | Make / n8n / Zapier | de tool | (-12, 0) | — |
+| `formulier` | Website | Contactformulier | 1 · trigger | (-7.2, 7.2) | zichtbaar |
+| `tool` | App | Make / n8n / Zapier | de tool | (-12, 0) | — |
 | `input` | Document | Invoer | 2 · naam, e-mail, bericht | (-3.6, 3.6) | — |
 | `logica` | Beslissing | Logica | 3 · ja/nee-vragen | (0, 0) | — |
 | `crm` | Database | CRM | 4 · rij + label | (3.6, -3.6) | — |
 | `melding` | Chat | Melding sales | 4 · bericht | (7.68, 2.88) | — |
-| `output` | undefined | Lead zichtbaar | 5 · met bron | (7.2, -7.2) | — |
+| `output` | Antwoord | Lead zichtbaar | 5 · met bron | (7.2, -7.2) | — |
 | `uitzondering` | Workflow | Uitzondering | 6 · geen e-mail | (4.8, 4.8) | — |
-| `beheerder` | undefined | Beheerder | melding 'onvolledig' | (4.8, 9.6) | — |
+| `beheerder` | Medewerker | Beheerder | melding 'onvolledig' | (4.8, 9.6) | — |
 
 ## Verbindingen
 
@@ -86,6 +86,7 @@ Precies welke velden, in welk formaat. Naam, e-mail, bedrijf, bericht, en de pag
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | enter | `input` | 480 | van below |
+| 0 | focus | `camera` | 650 | op formulier, input |
 | 400 | draw | `formulier-input` | 400 |  |
 | 850 | travel | `formulier-input` | 650 | 1× request |
 | 850 | highlight | `formulier` | 300 | uit |

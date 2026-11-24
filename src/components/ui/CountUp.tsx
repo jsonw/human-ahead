@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 /**
  * Counts up to a number when it scrolls into view.
@@ -11,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
  */
 export function CountUp({
   to,
-  durationMs = 1400,
+  durationMs = 900,
   className,
   suffix = "",
   prefix = "",
@@ -46,7 +47,8 @@ export function CountUp({
       const step = (now: number) => {
         if (stopped) return;
         const p = Math.min((now - t0) / durationMs, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
+        // `--ease-move`: cubic-bezier(0.65, 0, 0.35, 1), benaderd met smoothstep-achtige in-out.
+        const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         setValue(Math.round(to * eased));
         if (p < 1) frame = requestAnimationFrame(step);
         else setValue(to);
@@ -84,7 +86,7 @@ export function CountUp({
   }, [to, durationMs]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={cn("font-mono tabular-nums", className)}>
       {prefix}
       {value.toLocaleString("nl-NL")}
       {suffix}

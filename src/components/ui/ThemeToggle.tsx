@@ -33,9 +33,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={theme === "dark" ? "Schakel naar licht thema" : "Schakel naar donker thema"}
-      className={cn("grid size-9 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg", className)}
+      className={cn("grid size-9 place-items-center rounded-[10px] text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg", className)}
     >
-      {theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
+      {theme === "dark" ? <Sun className="size-4" strokeWidth={1.6} aria-hidden /> : <Moon className="size-4" strokeWidth={1.6} aria-hidden />}
     </button>
   );
 }

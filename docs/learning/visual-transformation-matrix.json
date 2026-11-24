@@ -5576,7 +5576,7 @@
   "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, ai-model, memory, result · enter stagger",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Toon en klantervaring",
@@ -5599,7 +5599,7 @@
   ],
   "pattern": "practical-workflow",
   "rationale": "hands-on: stappen die de lezer zelf uitvoert",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {

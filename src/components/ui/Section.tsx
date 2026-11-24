@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
  *  default  het canvas zelf (standaard, het rustigst)
  *  surface  een witte band die de sectie naar voren haalt
  *  muted    iets dieper dan het canvas, voor een adempauze
+ *  tint     vlakke `tile` in het onderwerppigment (zet `hueStyle` op een ouder), zonder rand op volle breedte
  *  inverse  donker, voor één accentmoment per pagina
  */
 export function Section({
@@ -24,7 +25,7 @@ export function Section({
   className?: string;
   id?: string;
   width?: "default" | "wide" | "narrow";
-  tone?: "default" | "surface" | "muted" | "inverse";
+  tone?: "default" | "surface" | "muted" | "tint" | "inverse";
   spacing?: "default" | "tight" | "flush";
 }) {
   const w = { default: "max-w-6xl", wide: "max-w-7xl", narrow: "max-w-3xl" }[width];
@@ -32,6 +33,7 @@ export function Section({
     default: "",
     surface: "bg-bg-elevated",
     muted: "bg-bg-muted/70",
+    tint: "bg-[var(--hue-tint,var(--bg-muted))]",
     inverse: "bg-bg-inverse text-fg-inverse",
   }[tone];
   const p = { default: "py-16 sm:py-24", tight: "py-10 sm:py-14", flush: "" }[spacing];
@@ -68,8 +70,8 @@ export function SectionHeading({
 }) {
   const heading = (
     <div className={cn("flex flex-col gap-3", align === "center" && "items-center text-center")}>
-      {eyebrow && <Eyebrow className={inverse ? "text-accent-bright" : undefined}>{eyebrow}</Eyebrow>}
-      <Tag className={cn("max-w-3xl font-bold", size === "lg" ? "text-h1 sm:text-display" : "text-h2 sm:text-h1")}>{title}</Tag>
+      {eyebrow && <Eyebrow className={inverse ? "text-fg-inverse/70" : undefined}>{eyebrow}</Eyebrow>}
+      <Tag className={cn("max-w-3xl font-display font-semibold", size === "lg" ? "text-h1 sm:text-display" : "text-h2 sm:text-h1")}>{title}</Tag>
       {intro && <p className={cn("max-w-2xl text-lead", inverse ? "text-fg-inverse/70" : "text-fg-muted")}>{intro}</p>}
     </div>
   );

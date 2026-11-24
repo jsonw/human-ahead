@@ -14,14 +14,14 @@ Gegenereerd uit `src/content/scenes/vijf-lagen-webapp.ts` door `scripts/scene-st
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `sam` | undefined | Sam | eigenaar Studio Noord | (-7.2, 7.2) | zichtbaar |
-| `frontend` | undefined | Frontend | draait in de browser | (-3.6, 3.6) | zichtbaar |
-| `auth` | undefined | Authenticatie | wie ben je | (1.2, 8.4) | — |
+| `sam` | Ondernemer | Sam | eigenaar Studio Noord | (-7.2, 7.2) | zichtbaar |
+| `frontend` | Website | Frontend | draait in de browser | (-3.6, 3.6) | zichtbaar |
+| `auth` | Grens | Authenticatie | wie ben je | (1.2, 8.4) | — |
 | `backend` | API | Backend | logica op de server | (0, 0) | — |
 | `db` | Database | Database | toegangsregels per rij | (3.6, -3.6) | — |
 | `hosting` | Server | Hosting | omgevingsvariabelen | (4.8, 4.8) | — |
 | `sleutel` | Document | Geheime sleutel | service role | (8.4, 2.4) | — |
-| `project` | undefined | Project | van Sam | (-12, 0) | — |
+| `project` | Antwoord | Project | van Sam | (-12, 0) | — |
 
 ## Verbindingen
 

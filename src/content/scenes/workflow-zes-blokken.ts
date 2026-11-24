@@ -11,15 +11,15 @@ export const workflowZesBlokkenScene = defineScene({
   title: "Denk in workflows, niet in tools",
   outcomes: ["De zes blokken waar elke automatisering uit bestaat.", "Waarom \"welke tool?\" de verkeerde eerste vraag is.", "Hoe je een proces zó beschrijft dat je het daarna in elk platform kunt bouwen."],
   objects: [
-    { id: "formulier", kind: "website", label: "Contactformulier", sub: "1 · trigger", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
-    { id: "tool", kind: "app", label: "Make / n8n / Zapier", sub: "de tool", at: { x: -12, y: 0, z: 0 }, hue: "lavender" },
+    { id: "formulier", kind: "browser", label: "Contactformulier", sub: "1 · trigger", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
+    { id: "tool", kind: "tool", label: "Make / n8n / Zapier", sub: "de tool", at: { x: -12, y: 0, z: 0 }, hue: "lavender" },
     { id: "input", kind: "document", label: "Invoer", sub: "2 · naam, e-mail, bericht", at: { x: -3.6, y: 3.6, z: 0 } },
     { id: "logica", kind: "decision", label: "Logica", sub: "3 · ja/nee-vragen", at: { x: 0, y: 0, z: 0 } },
     { id: "crm", kind: "database", label: "CRM", sub: "4 · rij + label", at: { x: 3.6, y: -3.6, z: 0 } },
     { id: "melding", kind: "chat", label: "Melding sales", sub: "4 · bericht", at: { x: 7.68, y: 2.88, z: 0 } },
-    { id: "output", kind: "result", label: "Lead zichtbaar", sub: "5 · met bron", at: { x: 7.2, y: -7.2, z: 0 } },
+    { id: "output", kind: "output", label: "Lead zichtbaar", sub: "5 · met bron", at: { x: 7.2, y: -7.2, z: 0 } },
     { id: "uitzondering", kind: "workflow", label: "Uitzondering", sub: "6 · geen e-mail", at: { x: 4.8, y: 4.8, z: 0 }, hue: "rose" },
-    { id: "beheerder", kind: "human", label: "Beheerder", sub: "melding 'onvolledig'", at: { x: 4.8, y: 9.6, z: 0 } },
+    { id: "beheerder", kind: "employee", label: "Beheerder", sub: "melding 'onvolledig'", at: { x: 4.8, y: 9.6, z: 0 } },
   ],
   connections: [
     { id: "formulier-input", from: "formulier", to: "input" },
@@ -75,6 +75,7 @@ export const workflowZesBlokkenScene = defineScene({
       alt: "Een document met de invoervelden verschijnt rechts van het formulier. Een pakketje reist van het formulier naar het document.",
       timeline: [
         { action: "enter", target: "input", start: 0, duration: 480 },
+        { action: "focus", target: "camera", start: 0, duration: 650, on: ["formulier", "input"], padding: 1.6 },
         { action: "draw", target: "formulier-input", start: 400, duration: 400 },
         { action: "travel", target: "formulier-input", start: 850, duration: 650, count: 1 },
         { action: "highlight", target: "formulier", start: 850, duration: 300, on: false },

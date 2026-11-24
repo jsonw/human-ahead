@@ -3,17 +3,18 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 
+/** Foutstaat in de app: één `--error-soft`-strook, één zin, één knop. */
 export default function AppError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error("[app] error", error.digest ?? error.message);
   }, [error]);
   return (
-    <div className="surface mx-auto max-w-lg p-8 text-center">
-      <h1 className="text-2xl font-bold">Dit onderdeel laadde niet.</h1>
-      <p className="mt-2 text-sm text-fg-muted">Je voortgang is veilig. Probeer het opnieuw of ga terug naar je dashboard.{error.digest && <> Referentie: <code className="font-mono text-xs">{error.digest}</code></>}</p>
-      <div className="mt-6 flex justify-center gap-3">
+    <div role="alert" className="mx-auto max-w-lg rounded-card bg-error-soft p-5 text-error-text">
+      <h1 className="text-copy font-medium">
+        Dit onderdeel laadde niet; je voortgang is veilig{error.digest ? <> (referentie <code className="font-mono text-label">{error.digest}</code>)</> : null}.
+      </h1>
+      <div className="mt-4">
         <Button onClick={reset} size="sm">Opnieuw proberen</Button>
-        <Button href="/app" variant="secondary" size="sm">Dashboard</Button>
       </div>
     </div>
   );

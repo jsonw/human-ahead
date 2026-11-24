@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { SearchX } from "lucide-react";
+import Link from "next/link";
+import { Search, SearchX } from "lucide-react";
 import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/Nav";
+import { EmptyState, FilterPills } from "@/components/ui/Nav";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CATEGORY_LABEL, publishedCourses } from "@/content/courses";
 import { learningPaths } from "@/content/paths";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
-import { CourseFilters } from "./CourseFilters";
 
 export const metadata: Metadata = {
   title: "Cursussen",
@@ -17,6 +17,11 @@ export const metadata: Metadata = {
     "Negen AI-cursussen voor ondernemers: van AI begrijpen tot SEO + GEO, marketing, content, automatisering, bouwen, klantcontact en strategie. Elk met een eindproject voor je eigen bedrijf.",
   alternates: { canonical: "/courses" },
 };
+
+const LEVELS: Array<[string, string]> = [
+  ["beginner", "Beginner"],
+  ["intermediate", "Gevorderd"],
+];
 
 export default async function CoursesPage({ searchParams }: PageProps<"/courses">) {
   const params = await searchParams;
@@ -38,10 +43,23 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
     category: Object.fromEntries(
       Object.keys(CATEGORY_LABEL).map((k) => [k, publishedCourses.filter((c) => c.category === k && matches(c, "category")).length]),
     ),
-    level: Object.fromEntries(
-      ["beginner", "intermediate"].map((k) => [k, publishedCourses.filter((c) => c.level === k && matches(c, "level")).length]),
-    ),
+    level: Object.fromEntries(LEVELS.map(([k]) => [k, publishedCourses.filter((c) => c.level === k && matches(c, "level")).length])),
   };
+
+  // Filters als links: de URL is de staat, dus deelbaar en zonder script.
+  const hrefWith = (next: { categorie?: string; niveau?: string; q?: string }) => {
+    const sp = new URLSearchParams();
+    const cat = next.categorie ?? category;
+    const lvl = next.niveau ?? level;
+    const term = next.q ?? q;
+    if (cat) sp.set("categorie", cat);
+    if (lvl) sp.set("niveau", lvl);
+    if (term) sp.set("q", term);
+    const s = sp.toString();
+    return s ? `/courses?${s}` : "/courses";
+  };
+  const currentHref = hrefWith({});
+  const hasFilters = Boolean(category || level || q);
 
   return (
     <>
@@ -59,7 +77,61 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       </Section>
 
       <Section className="pt-0">
-        <CourseFilters categories={Object.entries(CATEGORY_LABEL)} active={{ category, level, q }} counts={counts} total={publishedCourses.length} shown={filtered.length} />
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="eyebrow w-20">Onderwerp</span>
+            <FilterPills
+              ariaLabel="Filter op onderwerp"
+              active={currentHref}
+              items={[
+                { label: "Alles", href: hrefWith({ categorie: "" }), count: publishedCourses.filter((c) => matches(c, "category")).length },
+                ...Object.entries(CATEGORY_LABEL).map(([value, label]) => ({ label, href: hrefWith({ categorie: value }), count: counts.category[value] ?? 0 })),
+              ]}
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="eyebrow w-20">Niveau</span>
+            <FilterPills
+              ariaLabel="Filter op niveau"
+              active={currentHref}
+              items={[
+                { label: "Alles", href: hrefWith({ niveau: "" }), count: publishedCourses.filter((c) => matches(c, "level")).length },
+                ...LEVELS.map(([value, label]) => ({ label, href: hrefWith({ niveau: value }), count: counts.level[value] ?? 0 })),
+              ]}
+            />
+
+            <form method="get" action="/courses" className="relative ml-auto w-full sm:w-64" role="search">
+              {category && <input type="hidden" name="categorie" value={category} />}
+              {level && <input type="hidden" name="niveau" value={level} />}
+              <label>
+                <span className="sr-only">Zoek cursus</span>
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" aria-hidden />
+                <input type="search" name="q" defaultValue={q} placeholder="Zoek in cursussen" className="field pl-10" />
+              </label>
+            </form>
+          </div>
+
+          {/* Altijd zichtbaar hoeveel er overblijft. */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3">
+            <p className="text-copy text-fg-muted">
+              {hasFilters ? (
+                <>
+                  <span className="font-mono font-medium tabular-nums text-fg">{filtered.length}</span> van {publishedCourses.length} cursussen
+                </>
+              ) : (
+                <>
+                  Alle <span className="font-mono font-medium tabular-nums text-fg">{publishedCourses.length}</span> cursussen
+                </>
+              )}
+            </p>
+            {hasFilters && (
+              <Link href="/courses" className="text-copy text-fg-subtle underline underline-offset-4 transition-colors hover:text-fg">
+                Wis filters
+              </Link>
+            )}
+          </div>
+        </div>
 
         {filtered.length === 0 ? (
           <EmptyState
@@ -89,15 +161,15 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {learningPaths.map((path) => (
             <article key={path.slug} className="surface p-6">
-              <p className="font-mono text-label uppercase tracking-[0.16em] text-fg-subtle">{path.forWho}</p>
-              <h3 className="mt-2 font-display text-lg font-bold">{path.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{path.description}</p>
-              <ol className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+              <p className="eyebrow">{path.forWho}</p>
+              <h3 className="mt-2 font-display text-h3 font-semibold">{path.title}</h3>
+              <p className="mt-2 text-copy text-fg-muted">{path.description}</p>
+              <ol className="mt-4 flex flex-wrap items-center gap-1.5 font-mono text-label">
                 {path.courses.map((slug, i) => {
                   const c = publishedCourses.find((x) => x.slug === slug);
                   return (
                     <li key={slug} className="inline-flex items-center gap-1.5">
-                      <span className="rounded-full bg-bg-muted px-2.5 py-1 font-medium">{c ? String(c.number).padStart(2, "0") : slug}</span>
+                      <span className="surface rounded-full px-2.5 py-1 tabular-nums">{c ? String(c.number).padStart(2, "0") : slug}</span>
                       {i < path.courses.length - 1 && <span className="text-fg-subtle">→</span>}
                     </li>
                   );

@@ -14,7 +14,7 @@ Gegenereerd uit `src/content/scenes/stemprofiel-bouwen.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `sam` | undefined | Sam | Studio Noord | (-7.2, 7.2) | zichtbaar |
+| `sam` | Ondernemer | Sam | Studio Noord | (-7.2, 7.2) | zichtbaar |
 | `t1` | Document | Mail | na eerste gesprek | (-3.6, 13.2) | — |
 | `t2` | Document | Offerte | inleiding | (-1.2, 10.8) | — |
 | `t3` | Document | Post | LinkedIn | (1.2, 8.4) | — |
@@ -25,7 +25,7 @@ Gegenereerd uit `src/content/scenes/stemprofiel-bouwen.ts` door `scripts/scene-s
 | `correctie` | Document | Correctiedocument | uit module 2 | (-8.4, -1.2) | — |
 | `profiel` | Document | Stemprofiel v1 | negen delen | (7.2, -7.2) | — |
 | `project` | Geheugen | Project | vaste context | (12, -2.4) | — |
-| `test` | undefined | Testpost | 120 woorden | (9.6, 2.4) | — |
+| `test` | Antwoord | Testpost | 120 woorden | (9.6, 2.4) | — |
 
 ## Verbindingen
 

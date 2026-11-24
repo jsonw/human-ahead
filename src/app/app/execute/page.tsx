@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Hammer } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
 import { ImplementationList } from "@/components/learn/ImplementationList";
 import { EmptyState } from "@/components/ui/Nav";
 import { Button } from "@/components/ui/Button";
 import { getCourse } from "@/content/courses";
 import { requireSession } from "@/lib/session";
+import { EMPTY_MINI } from "@/content/mini-scenes";
 
 export const metadata: Metadata = { title: "Uitvoeren", robots: { index: false } };
 
@@ -40,7 +41,7 @@ export default async function ExecutePage() {
 
       {byCourse.size === 0 ? (
         <EmptyState
-          icon={Hammer}
+          scene={EMPTY_MINI.tasks}
           title="Nog geen eindproject"
           body="Start een cursus; de onderdelen van het eindproject worden dan je taken."
           action={

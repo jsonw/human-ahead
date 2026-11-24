@@ -8,6 +8,7 @@ import * as aiMarketing from "./ai-marketing";
 import * as aiOperatingSystem from "./ai-operating-system";
 import * as aiVoorOndernemers from "./ai-voor-ondernemers";
 import * as bouwenMetAi from "./bouwen-met-ai";
+import { kccAgentAssistScene } from "./kcc-agent-assist";
 import { klantcontactZesToepassingenScene } from "./klantcontact-zes-toepassingen";
 import { promptNaarAppScene } from "./prompt-naar-app";
 import { ragScene } from "./rag-ophalen-context-antwoorden";
@@ -24,12 +25,12 @@ import { workflowZesBlokkenScene } from "./workflow-zes-blokken";
  * build en niet de les van een lezer.
  *
  * Elke module heeft één scène (de leadles); de losse bestanden zijn de
- * handgeschreven scènes uit de eerste lichting, de per-cursus-bestanden
- * zijn gebouwd met `buildScene`.
+ * handgeschreven scènes uit de eerste lichting plus de normscène
+ * `kcc-agent-assist`, de per-cursus-bestanden zijn gebouwd met `buildScene`.
  */
 const perCourse = [aiVoorOndernemers, aiAssistenten, seoGeo, aiMarketing, aiContent, aiAutomatiseren, bouwenMetAi, aiKlantcontact, aiOperatingSystem].flatMap((m) => Object.values(m) as SceneDef[]);
 
-const list: SceneDef[] = [aiAssistentScene, workflowZesBlokkenScene, vijfLagenWebappScene, trucjeOfBriefingScene, klantcontactZesToepassingenScene, promptNaarAppScene, stemprofielBouwenScene, ragScene, ...perCourse];
+const list: SceneDef[] = [aiAssistentScene, workflowZesBlokkenScene, vijfLagenWebappScene, trucjeOfBriefingScene, klantcontactZesToepassingenScene, promptNaarAppScene, stemprofielBouwenScene, ragScene, kccAgentAssistScene, ...perCourse];
 
 const scenes: Record<string, SceneDef> = {};
 for (const sc of list) {

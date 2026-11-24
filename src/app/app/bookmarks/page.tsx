@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Bookmark } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { EmptyState } from "@/components/ui/Nav";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
+import { EMPTY_MINI } from "@/content/mini-scenes";
 
 export const metadata: Metadata = { title: "Opgeslagen", robots: { index: false } };
 
@@ -23,7 +24,7 @@ export default async function BookmarksPage() {
       </header>
       {bookmarks.length === 0 ? (
         <EmptyState
-          icon={Bookmark}
+          scene={EMPTY_MINI.bookmarks}
           title="Nog niets opgeslagen"
           body="Bewaar lessen, guides en tools die je later opnieuw wilt gebruiken."
           action={

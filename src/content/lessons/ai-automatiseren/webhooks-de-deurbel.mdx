@@ -4,6 +4,8 @@
 - Wat er precies wordt meegestuurd en hoe je dat in je workflow gebruikt.
 - De drie dingen die je regelt voordat een webhook productie in gaat.
 
+*In de animatie hierboven zie je hoe systeem A aanbelt bij een adres van jou zodra er iets gebeurt; hieronder de definitie, het voorbeeld en wat je regelt vóór productie.*
+
 ## Waarom dit belangrijk is
 
 In de vorige les kreeg je formulier een webadres. Dat adres is het begin van bijna elke workflow die op een gebeurtenis reageert: nieuwe bestelling, betaling binnen, formulier verstuurd, afspraak verplaatst. Als je begrijpt hoe dat adres werkt, kun je elk systeem dat 'webhooks ondersteunt' aan je workflow hangen, zonder te wachten op een kant-en-klaar blokje. En je begrijpt waarom een webhook soms twee keer aanbelt, wat in module 6 een eigen les verdient.
@@ -37,19 +39,13 @@ Een webhook duwt informatie naar jou zodra iets gebeurt. Bij een API-aanroep (vo
 
 ## Zo werkt het
 
-Zo sluit je een systeem aan via een webhook:
-
-1. **Maak de trigger-node.** Kies in de node-editor de webhook-trigger. Je krijgt een webadres. Veel platforms geven er twee: een testadres dat alleen werkt terwijl je in de editor luistert, en een productieadres dat werkt zodra de workflow aan staat. Gebruik eerst het testadres.
-2. **Plak het adres in het bronsysteem.** Zoek in je webshop, formuliertool of betaalsysteem de instelling voor webhooks. Plak het adres, kies de gebeurtenis (bijvoorbeeld alleen 'bestelling betaald', niet alles).
-3. **Veroorzaak één gebeurtenis.** Doe een testbestelling of vul het formulier in. In de editor zie je het bericht binnenkomen, met alle velden. Bekijk ze goed: dit is de echte input, en die ziet er vaak anders uit dan de documentatie beloofde.
-4. **Gebruik de velden.** Alles wat in het bericht zit, is vanaf nu beschikbaar voor de volgende nodes. Het ordernummer wordt je ontdubbelingssleutel, het e-mailadres je zoekterm in het CRM.
-5. **Wissel naar productie.** Zet de workflow aan en vervang in het bronsysteem het testadres door het productieadres. Test nog één keer.
+De animatie laat de keten zien: de bel gaat, het bericht komt binnen, de bevestiging gaat terug (stap 1 tot 3). In je platform ziet dat er zo uit: maak een webhook-trigger-node en gebruik eerst het testadres (dat alleen werkt terwijl je in de editor luistert), plak dat adres in het bronsysteem bij alleen de gebeurtenis die je nodig hebt, veroorzaak één echte gebeurtenis en bekijk de velden die binnenkomen, gebruik die velden in de volgende nodes (het ordernummer wordt je ontdubbelingssleutel, het e-mailadres je zoekterm in het CRM), en wissel pas daarna naar het productieadres. Test dan nog één keer.
 
 ### Drie dingen die je regelt vóór productie
 
-**Het adres is een sleutel.** Iedereen die het adres kent, kan erop aanbellen en nepgegevens in je workflow duwen. Behandel het als een wachtwoord: niet in een gedeeld document, niet in een chatbericht. Veel bronsystemen ondersteunen daarnaast een geheime handtekening of token bij elk bericht; zet die aan als het kan en controleer hem als eerste stap.
+**Het adres is een sleutel** (stap 4 van de animatie). Behandel het als een wachtwoord: niet in een gedeeld document, niet in een chatbericht. Zet de geheime handtekening of het token van het bronsysteem aan als het kan en controleer die als eerste stap.
 
-**De bel gaat soms twee keer.** Als jouw bevestiging niet snel genoeg terugkomt, stuurt het bronsysteem het bericht vaak opnieuw. Dat is bedoeld gedrag, geen fout. Jouw workflow moet daar tegen kunnen: controleer op het ordernummer of een ander uniek kenmerk vóór je iets doet. Module 6 gaat hier dieper op in.
+**De bel gaat soms twee keer** (stap 5). Bedoeld gedrag, geen fout: controleer op het ordernummer of een ander uniek kenmerk vóór je iets doet. Module 6 gaat hier dieper op in.
 
 **Wat als jij niet thuis bent?** Als je workflow uit staat of het platform even onbereikbaar is, komt het bericht niet aan. Sommige bronsystemen proberen het later opnieuw, andere niet. Weet welke van de twee het is, en bouw bij de tweede een periodieke controle ('zijn er bestellingen van gisteren die ik niet heb gezien?').
 
@@ -81,9 +77,8 @@ Pak een collega die niets met automatisering doet en leg in twee minuten uit wat
 
 1. Wat is het verschil tussen een webhook en een API-aanroep?
 2. Waarom moet je het webhook-adres behandelen als een wachtwoord?
-3. Een webhook-bericht komt twee keer binnen. Is dat een fout in het bronsysteem?
 
-*Antwoorden: 1 — een webhook duwt informatie naar jou zodra iets gebeurt; bij een API vraag jij zelf om informatie. 2 — iedereen die het adres kent, kan berichten naar je workflow sturen en zo acties veroorzaken. 3 — nee, dat is bedoeld gedrag bij een uitgebleven bevestiging; je workflow moet ontdubbelen op een uniek kenmerk.*
+*Antwoorden: 1 — een webhook duwt informatie naar jou zodra iets gebeurt; bij een API vraag jij zelf om informatie. 2 — iedereen die het adres kent, kan berichten naar je workflow sturen en zo acties veroorzaken.*
 
 ## Samengevat
 

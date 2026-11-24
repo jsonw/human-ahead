@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SCENE_BADGES } from "@/components/learn/LessonChrome";
+import { KeyHints, SCENE_BADGES } from "@/components/learn/LessonChrome";
 import { LessonBar } from "@/components/learn/LessonBar";
 import { Badge } from "@/components/ui/Badge";
 import { SceneView } from "@/engine/SceneView";
+import { familyOf, labelOf } from "@/engine/primitives";
 import { TONE, TONE_LABEL } from "@/engine/renderer";
+import { FAMILY_LABEL } from "@/engine/visuals/library";
 import type { SceneDef } from "@/engine/types";
 
 /**
@@ -60,6 +62,7 @@ export function ScenePlayer({
 }) {
   const [active, setActive] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
   const finaleRef = useRef<HTMLDivElement>(null);
   const previous = useRef<number | null>(null);
   const last = scene.steps.length - 1;
@@ -90,10 +93,12 @@ export function ScenePlayer({
   const go = useCallback(
     (index: number) => {
       setPicked(null);
+      setSelected(null);
       setActive(Math.min(Math.max(index, 0), last));
     },
     [last],
   );
+  const selectedDef = selected ? scene.objects.find((o) => o.id === selected) ?? null : null;
   const option = step.choice?.options.find((o) => o.id === picked) ?? null;
 
   useEffect(() => {
@@ -206,6 +211,8 @@ export function ScenePlayer({
               fill
               frameless
               hud={legend || undefined}
+              selected={selected}
+              onSelect={setSelected}
             />
             <div className="pointer-events-none absolute left-[18px] right-20 top-[18px] z-10 flex flex-col items-start gap-1.5">
               {objective && (
@@ -213,6 +220,14 @@ export function ScenePlayer({
                   <span className="eyebrow shrink-0 text-[10.5px]">Doel</span>
                   <span className="truncate text-fg">{objective}</span>
                 </p>
+              )}
+              {/* Geselecteerd object: inkt-tooltipkaart met familie, naam en één zin (bord 1h). */}
+              {selectedDef && (
+                <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-70">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
+                  <p className="mt-1 font-display text-[16px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
+                  <p className="mt-1 text-[13.5px] leading-snug opacity-85">{selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
+                </div>
               )}
             </div>
           </div>
@@ -279,6 +294,19 @@ export function ScenePlayer({
                 </div>
               )}
 
+              <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Klik op een object in de scène om het te bekijken.</p>
+
+              {step.changes.length > 0 && (
+                <div className="mt-5">
+                  <p className="eyebrow text-[11px]">Wat er verandert</p>
+                  <ul className="mt-2 space-y-1 font-mono text-[12px] leading-snug text-fg-muted">
+                    {step.changes.map((c) => (
+                      <li key={c}>+ {c}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {scene.outcomes.length > 0 && (
                 <div className="mt-6">
                   <p className="eyebrow text-[11px]">Je leert</p>
@@ -322,6 +350,7 @@ export function ScenePlayer({
                   </Link>
                 )}
               </div>
+              <KeyHints scene className="mt-3 hidden xl:flex" />
             </div>
           </aside>
         </div>

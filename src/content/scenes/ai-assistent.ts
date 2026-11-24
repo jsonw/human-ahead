@@ -18,13 +18,13 @@ export const aiAssistentScene = defineScene({
     "Waarom een nieuw gesprek blanco begint, en wat je daaraan doet.",
   ],
   objects: [
-    { id: "jij", kind: "human", label: "Jij", sub: "ondernemer", at: { x: -5.76, y: 3.84, z: 0 }, visible: true },
+    { id: "jij", kind: "owner", label: "Jij", sub: "ondernemer", at: { x: -5.76, y: 3.84, z: 0 }, visible: true },
     { id: "chat", kind: "chat", label: "Assistent", sub: "chatvenster", at: { x: -1.44, y: 1.44, z: 0 }, visible: true },
     { id: "model", kind: "ai-model", label: "Taalmodel", sub: "voorspelt tekst", at: { x: 4.32, y: -1.44, z: 0 } },
-    { id: "venster", kind: "memory", label: "Contextvenster", sub: "wat het model ziet", at: { x: 4.8, y: 4.32, z: 0 } },
+    { id: "venster", kind: "context-window", label: "Contextvenster", sub: "wat het model ziet", at: { x: 4.8, y: 4.32, z: 0 } },
     { id: "briefing", kind: "document", label: "Briefing", sub: "doel, toon, grenzen", at: { x: 0.48, y: 7.68, z: 0 } },
-    { id: "kennis", kind: "knowledge-base", label: "Bedrijfscontext", sub: "3 documenten", at: { x: 9.6, y: 4.8, z: 0 } },
-    { id: "antwoord", kind: "result", label: "Antwoord", at: { x: -8.64, y: -3.84, z: 0 } },
+    { id: "kennis", kind: "knowledge-base", label: "Bedrijfscontext", sub: "3 documenten", at: { x: 10.08, y: 4.8, z: 0 } },
+    { id: "antwoord", kind: "output", label: "Antwoord", at: { x: -8.64, y: -3.84, z: 0 } },
   ],
   connections: [
     { id: "jij-chat", from: "jij", to: "chat" },

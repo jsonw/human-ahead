@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { CONSENT_COOKIE, readConsent, serializeConsent, type ConsentState } from "@/lib/consent";
 
 /**
@@ -61,25 +62,25 @@ export function CookieConsent() {
   };
 
   return (
-    <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="surface-raised fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl p-5 sm:inset-x-auto sm:right-5 sm:bottom-5">
-      <p id="consent-title" className="font-display text-base font-bold">Cookies en gegevens</p>
-      <p className="mt-1.5 text-sm text-fg-muted">We gebruiken noodzakelijke cookies om je in te loggen. Daarnaast kun je kiezen voor voorkeuren (thema) en privacyvriendelijke, first-party statistieken zonder tracking door derden. Geen advertentiecookies. <Link href="/cookies" className="underline underline-offset-4">Cookieverklaring</Link>.</p>
+    <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="surface-raised fixed inset-x-3 bottom-3 z-[70] max-w-[380px] p-5 sm:inset-x-auto sm:bottom-5 sm:left-5">
+      <p id="consent-title" className="font-display text-[16px] font-semibold">Cookies en gegevens</p>
+      <p className="mt-1.5 text-[14px] leading-[1.5] text-fg-muted">We gebruiken noodzakelijke cookies om je in te loggen. Daarnaast kun je kiezen voor voorkeuren (thema) en privacyvriendelijke, first-party statistieken zonder tracking door derden. Geen advertentiecookies. <Link href="/cookies" className="underline underline-offset-4">Cookieverklaring</Link>.</p>
       {custom && (
         <ul className="mt-4 space-y-2 text-sm">
           <li className="flex items-start gap-3"><input type="checkbox" checked disabled className="mt-1 size-4" /><span><span className="font-medium">Noodzakelijk</span><span className="block text-xs text-fg-subtle">Inloggen, beveiliging, deze keuze. Altijd aan.</span></span></li>
-          <li className="flex items-start gap-3"><input id="c-pref" type="checkbox" checked={prefs.preferences} onChange={(e) => setPrefs({ ...prefs, preferences: e.target.checked })} className="mt-1 size-4 accent-[var(--accent)]" /><label htmlFor="c-pref"><span className="font-medium">Voorkeuren</span><span className="block text-xs text-fg-subtle">Licht/donker thema en lokale checklist-vinkjes; blijven in je browser.</span></label></li>
-          <li className="flex items-start gap-3"><input id="c-ana" type="checkbox" checked={prefs.analytics} onChange={(e) => setPrefs({ ...prefs, analytics: e.target.checked })} className="mt-1 size-4 accent-[var(--accent)]" /><label htmlFor="c-ana"><span className="font-medium">Statistieken</span><span className="block text-xs text-fg-subtle">Welke pagina&apos;s en knoppen gebruikt worden, first-party, zonder profiel of fingerprint.</span></label></li>
-          <li className="flex items-start gap-3"><input id="c-mkt" type="checkbox" checked={prefs.marketing} onChange={(e) => setPrefs({ ...prefs, marketing: e.target.checked })} className="mt-1 size-4 accent-[var(--accent)]" /><label htmlFor="c-mkt"><span className="font-medium">Marketing</span><span className="block text-xs text-fg-subtle">Momenteel niet in gebruik. Mocht dat veranderen, dan vragen we het opnieuw.</span></label></li>
+          <li className="flex items-start gap-3"><input id="c-pref" type="checkbox" checked={prefs.preferences} onChange={(e) => setPrefs({ ...prefs, preferences: e.target.checked })} className="mt-1 size-4 accent-[var(--edge)]" /><label htmlFor="c-pref"><span className="font-medium">Voorkeuren</span><span className="block text-xs text-fg-subtle">Licht/donker thema en lokale checklist-vinkjes; blijven in je browser.</span></label></li>
+          <li className="flex items-start gap-3"><input id="c-ana" type="checkbox" checked={prefs.analytics} onChange={(e) => setPrefs({ ...prefs, analytics: e.target.checked })} className="mt-1 size-4 accent-[var(--edge)]" /><label htmlFor="c-ana"><span className="font-medium">Statistieken</span><span className="block text-xs text-fg-subtle">Welke pagina&apos;s en knoppen gebruikt worden, first-party, zonder profiel of fingerprint.</span></label></li>
+          <li className="flex items-start gap-3"><input id="c-mkt" type="checkbox" checked={prefs.marketing} onChange={(e) => setPrefs({ ...prefs, marketing: e.target.checked })} className="mt-1 size-4 accent-[var(--edge)]" /><label htmlFor="c-mkt"><span className="font-medium">Marketing</span><span className="block text-xs text-fg-subtle">Momenteel niet in gebruik. Mocht dat veranderen, dan vragen we het opnieuw.</span></label></li>
         </ul>
       )}
       <div className="mt-4 flex flex-wrap gap-2">
         {custom ? (
-          <button type="button" onClick={() => choose(prefs)} className="rounded-full bg-bg-inverse px-4 py-2 text-sm font-medium text-fg-inverse">Keuze opslaan</button>
+          <Button size="sm" onClick={() => choose(prefs)}>Keuze opslaan</Button>
         ) : (
           <>
-            <button type="button" onClick={() => choose({ preferences: true, analytics: true, marketing: false })} className="rounded-full bg-bg-inverse px-4 py-2 text-sm font-medium text-fg-inverse">Accepteren</button>
-            <button type="button" onClick={() => choose({ preferences: false, analytics: false, marketing: false })} className="rounded-full border border-line-strong bg-bg-elevated px-4 py-2 text-sm font-medium">Alleen noodzakelijk</button>
-            <button type="button" onClick={() => setCustom(true)} className="rounded-full px-4 py-2 text-sm font-medium text-fg-muted underline-offset-4 hover:underline">Aanpassen</button>
+            <Button size="sm" onClick={() => choose({ preferences: true, analytics: true, marketing: false })}>Accepteren</Button>
+            <Button size="sm" variant="secondary" onClick={() => setCustom(true)}>Instellen</Button>
+            <Button size="sm" variant="ghost" onClick={() => choose({ preferences: false, analytics: false, marketing: false })}>Alleen noodzakelijk</Button>
           </>
         )}
       </div>

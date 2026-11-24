@@ -71,7 +71,7 @@ export default function StoriesPage() {
               <article className={`grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14 ${i % 2 ? "lg:[&>figure]:order-2" : ""}`}>
                 <figure className="relative overflow-hidden rounded-2xl">
                   <Image src={examplePhotos[s.id].src} alt={examplePhotos[s.id].alt} width={1800} height={1200} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] h-auto w-full object-cover" />
-                  <figcaption className="absolute left-4 top-4"><Badge tone="outline" mono className="bg-white/90 text-ink">Voorbeeldbedrijf</Badge></figcaption>
+                  <figcaption className="absolute left-4 top-4"><Badge tone="outline" mono className="bg-bg-elevated/90 text-fg">Voorbeeldbedrijf</Badge></figcaption>
                 </figure>
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">{s.who}</p>

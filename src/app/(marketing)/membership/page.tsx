@@ -127,7 +127,7 @@ export default function MembershipPage() {
 
       {/* Four stages */}
       <Section tone="inverse">
-        <SectionHeading eyebrow="Waarom een membership" inverse title={<>Een cursus stopt na de laatste les.<br /><span className="text-accent-bright">Human Ahead begint daar pas.</span></>} size="lg" />
+        <SectionHeading eyebrow="Waarom een membership" inverse title={<>Een cursus stopt na de laatste les.<br /><span className="text-fg-inverse/70">Human Ahead begint daar pas.</span></>} size="lg" />
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
             [BookOpen, "Learn", "Begrijp wat er verandert — en wanneer je iets níet gebruikt."],
@@ -136,8 +136,8 @@ export default function MembershipPage() {
             [Lightbulb, "Improve", "Elke bevinding wijst naar de les die het oplost."],
           ].map(([Icon, t, d], i) => (
             <Reveal key={String(t)} delay={i * 70}>
-              <div className="h-full rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm">
-                <HumanIcon icon={Icon as typeof BookOpen} tone={i === 1 ? "accent" : "inverse"} className={i !== 1 ? "bg-white/10 text-accent-bright" : ""} />
+              <div className="h-full rounded-card border border-fg-inverse/15 bg-fg-inverse/10 p-5">
+                <HumanIcon icon={Icon as typeof BookOpen} tone={i === 1 ? "accent" : "inverse"} className={i !== 1 ? "bg-fg-inverse/10 text-fg-inverse" : ""} />
                 <p className="mt-4 font-display text-xl font-bold">{String(t)}</p>
                 <p className="mt-1 text-sm opacity-75">{String(d)}</p>
               </div>

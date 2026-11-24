@@ -1,5 +1,7 @@
 ## Wat je leert
 
+*In de animatie hierboven zie je langs welke vier routes een bezoeker vanuit een AI-assistent op je site komt en welke je in analytics terugziet; hieronder de definitie, het voorbeeld en wat je meeneemt.*
+
 - Langs welke vier routes een bezoeker vanuit een AI-assistent op je site komt, en welke daarvan je in analytics terugziet.
 - Waarom "AI-verkeer" in je rapport altijd een ondergrens is.
 - Welke verwijzende domeinen je moet kennen om straks een segment te kunnen bouwen.
@@ -25,13 +27,9 @@ Het probleem: dat verwijzingsadres komt niet altijd mee, en niet elk AI-antwoord
   { label: "Geen klik, naam onthouden", sub: "Later direct of merkzoekopdracht" },
 ]} caption="Alleen de eerste route is als AI-verkeer te labelen. De andere drie zitten verstopt in bestaande categorieën." />
 
-**Route 1: klik met referrer.** De bezoeker klikt op een bronlink in ChatGPT, Perplexity, Copilot, Gemini of Claude en de browser geeft het domein door. Dit is wat je in de volgende les isoleert. Sommige assistenten voegen bovendien een parameter aan de link toe (bijvoorbeeld een `utm_source` met hun eigen naam), waardoor het bezoek nog duidelijker gelabeld is. Controleer in je eigen data welke vorm je tegenkomt; dit verandert geregeld.
+De animatie toont de vier routes in stap 1 en 2. **Klik met referrer**: de browser geeft het domein door, soms met een extra parameter zoals een `utm_source`; dit is wat je in de volgende les isoleert. **Klik zonder referrer**: apps en sommige browsers sturen uit privacy-overwegingen geen verwijzingsadres mee, en het bezoek telt als direct.
 
-**Route 2: klik zonder referrer.** Apps en sommige browsers sturen uit privacy-overwegingen geen verwijzingsadres mee. Het bezoek komt binnen als direct, alsof iemand je adres heeft ingetypt. Je ziet het niet terug als AI-verkeer, hoewel het dat wel is.
-
-**Route 3: AI Overviews in Google.** Klikt iemand op een bron in een AI-samenvatting bovenaan Google, dan is de verwijzer gewoon Google. Analytics zet het bij organisch zoekverkeer; je kunt het niet onderscheiden van een klik op een klassiek zoekresultaat. Ook Search Console toont deze klikken op dit moment niet als aparte categorie.
-
-**Route 4: geen klik.** De assistent noemt je naam, de klant onthoudt hem en komt later. Via het intypen van je adres (direct) of via een zoekopdracht op je bedrijfsnaam (organisch, merkzoekopdracht). Dit is de route waar zero-click uit module 1 op neerkomt, en het is waarschijnlijk de grootste van de vier.
+**AI Overviews in Google**: de verwijzer is gewoon Google, dus analytics zet het bij organisch en ook Search Console toont het niet apart. **Geen klik**: de assistent noemt je naam, de klant komt later via je adres (direct) of een merkzoekopdracht (organisch). Dat laatste is zero-click uit module 1, en waarschijnlijk de grootste route van de vier.
 
 <Callout kind="warning" title="Een ondergrens, geen totaal">
 Wat je in analytics als AI-verkeer labelt, is altijd minder dan wat AI je werkelijk oplevert. Rapporteer het ook zo: "minstens X bezoeken herleidbaar naar een AI-dienst". Wie het als totaal presenteert, onderschat AI structureel en neemt daar beslissingen op.
@@ -69,9 +67,8 @@ Van Dijk Installatie opende voor het eerst het bronnenrapport en vond chatgpt.co
 
 1. Een klant klikt in Perplexity op je link via een app die geen verwijzingsadres doorgeeft. Waar belandt het bezoek in analytics?
 2. Waarom kun je klikken vanuit AI Overviews niet als AI-verkeer labelen?
-3. Wat is de juiste formulering als je rapport 29 AI-bezoeken toont?
 
-*Antwoorden: 1 — bij direct verkeer; zonder referrer is het niet te onderscheiden van een ingetypt adres. 2 — de verwijzer is Google zelf; analytics zet het bij organisch en kan het niet scheiden van klassieke zoekresultaten. 3 — "minstens 29 bezoeken zijn herleidbaar naar een AI-dienst; het werkelijke aantal ligt hoger".*
+*Antwoorden: 1 — bij direct verkeer; zonder referrer is het niet te onderscheiden van een ingetypt adres. 2 — de verwijzer is Google zelf; analytics zet het bij organisch en kan het niet scheiden van klassieke zoekresultaten.*
 
 ## Samengevat
 

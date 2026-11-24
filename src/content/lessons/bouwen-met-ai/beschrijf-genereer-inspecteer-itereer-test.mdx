@@ -4,6 +4,8 @@
 - Waarom de kwaliteit van je app wordt bepaald in stap één en stap drie, niet in de generatie.
 - Een opdrachtsjabloon in drie lagen en een vaste set inspectievragen die je elke ronde stelt.
 
+*In de animatie hierboven zie je de vijf stappen en waarom beschrijven en inspecteren de kwaliteit bepalen; hieronder het sjabloon, het voorbeeld en de inspectievragen.*
+
 ## Waarom dit belangrijk is
 
 De tools veranderen elk kwartaal. De werkwijze niet. Wie de vijf stappen beheerst, kan morgen overstappen naar een ander product zonder opnieuw te leren. Wie alleen de knoppen van één tool kent, begint elke keer opnieuw. En belangrijker: twee van de vijf stappen bepalen of je straks iets hebt dat je kunt vertrouwen. Die twee zijn precies de stappen die het minst spectaculair zijn.
@@ -18,28 +20,17 @@ De tools veranderen elk kwartaal. De werkwijze niet. Wie de vijf stappen beheers
   { label: "Test", sub: "Als elke rol, met nepgegevens" },
 ]} caption="Genereren is de stap waar jij het minst te doen hebt. Beschrijven en inspecteren zijn de stappen waar jij het verschil maakt." />
 
-**Beschrijf.** Niet in functies maar in drie lagen: wie gebruikt het (en in welke rol), wat moeten ze kunnen doen, welke gegevens zitten erin en hoe hangen die samen. Plus één regel die bijna iedereen vergeet: wie mag wat zien en doen. Schermen en knoppen volgen hieruit. Begin je bij knoppen, dan krijg je knoppen.
+De animatie loopt de vijf stappen langs (stap 2 tot 5). Wat je daaruit meeneemt: beschrijf niet in functies maar in drie lagen plus rechten, want begin je bij knoppen, dan krijg je knoppen. Genereren vraagt niets van jou en is daarom niet het belangrijkste moment. Inspecteren is kijken wat er is gebouwd, niet alleen of het werkt; je leest geen code, je stelt vragen en beoordeelt of de antwoorden concreet zijn.
 
-**Genereer.** De tool bouwt een eerste versie. Dit duurt minuten en vraagt niets van jou. Precies daarom voelt het als het belangrijkste moment. Dat is het niet.
-
-**Inspecteer.** Kijk wat er is gebouwd. Niet alleen of de schermen werken, maar: welke tabellen zijn aangemaakt, welke externe diensten worden gebruikt, waar staan sleutels, is er een toegangsregel per tabel. Je hoeft de code niet te lezen. Je stelt de tool vragen en beoordeelt of de antwoorden concreet zijn.
-
-**Itereer.** Eén aanpassing per ronde. 'De status moet een keuzelijst zijn met vier opties.' Niet vijf wensen in één bericht. Na elke ronde klik je opnieuw door de schermen die de wijziging raakt, want een aanpassing hier breekt soms iets daar.
-
-**Test.** Maak per rol een testaccount. Log in als elke rol en probeer te doen wat die rol niet mag. Vul onzin in. Klik twee keer op opslaan. Pas als dit goed gaat met nepgegevens, denk je over echte gegevens na.
+Itereren is één aanpassing per ronde ('de status moet een keuzelijst zijn met vier opties', niet vijf wensen in één bericht). Testen doe je als elke rol, met onzin in de velden en twee keer klikken op opslaan, en pas met echte gegevens als dat goed gaat.
 
 <MistakeCard mistake="Na het genereren direct doorklikken naar 'werkt het?' en bij ja doorgaan naar de volgende wens." fix="Na elke generatie eerst drie inspectievragen: welke tabellen zijn er, wie kan welke rijen zien, waar staan sleutels. Een app die werkt én onveilig is, ziet er precies hetzelfde uit als een app die werkt én veilig is." />
 
 ## Zo werkt het
 
-Een ronde van beschrijven tot testen, zoals je hem in de praktijk doorloopt.
+Een ronde in de praktijk volgt de animatie: schrijf de opdracht in drie lagen plus rechten in maximaal tien regels (het sjabloon onderaan deze les), vraag om de kleinste versie zonder inloggen als dat nog niet nodig is, stel na het genereren de inspectievragen, doe één wijziging per ronde (vijf tot acht rondes voor een eerste versie is normaal), voeg pas dan inloggen en rollen toe met een testaccount per rol, en laat de tool één pagina documentatie bijwerken die je ook leest.
 
-1. **Schrijf de opdracht in drie lagen plus rechten.** Maximaal tien regels. Gebruik het sjabloon onderaan deze les. Laat functies weg die je niet nodig hebt voor de kerntaak.
-2. **Vraag om de kleinste versie.** Alleen de kerntaak, zonder inloggen als dat nog niet nodig is. Een tool die één ding goed doet, is makkelijker te inspecteren dan een tool die acht dingen half doet.
-3. **Stel na het genereren de inspectievragen.** Letterlijk, in het chatvenster van de tool: 'Welke tabellen heb je aangemaakt en welke kolommen hebben ze?', 'Welke externe diensten of API-sleutels gebruikt deze app, en waar staan die?', 'Is Row Level Security ingeschakeld op elke tabel, en welke regels gelden er?' Als het antwoord vaag is of je begrijpt het niet, noteer dat. Het is een open punt, geen detail.
-4. **Eén wijziging, dan weer kijken.** Beschrijf wat anders moet en waarom. Klik na de wijziging door de schermen die geraakt zijn. Vijf tot acht rondes voor een eerste versie is normaal.
-5. **Voeg pas nu inloggen en rollen toe.** Maak per rol een testaccount. Probeer als de ene rol te doen wat alleen de andere mag, ook door de URL aan te passen.
-6. **Documentatie bijwerken.** Vraag de tool om één pagina bij te werken: wat doet de app, welke gegevens staan waar, wie mag wat. Lees hem. Dit is je verzekering tegen de technische schuld uit de vorige les.
+De drie inspectievragen stel je letterlijk in het chatvenster van de tool: 'Welke tabellen heb je aangemaakt en welke kolommen hebben ze?', 'Welke externe diensten of API-sleutels gebruikt deze app, en waar staan die?', 'Is Row Level Security ingeschakeld op elke tabel, en welke regels gelden er?' Een vaag antwoord is een open punt, geen detail.
 
 <Callout kind="tip" title="Afkeuren is onderdeel van het werk">
 Een gegenereerde versie afkeuren en opnieuw laten doen is geen mislukking. Het is de stap die in de demo's wordt weggeknipt. Reken op twee of drie afkeuringen per bouwdag: een veld dat vrij tekst werd, een functie die je niet vroeg, een scherm dat iedereen alles laat zien.

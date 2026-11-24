@@ -1,5 +1,7 @@
 ## Wat je leert
 
+*In de animatie hierboven zie je de drie soorten AI-zoeken die je klanten gebruiken en hoe elk antwoord aan zijn bronnen komt; hieronder de definitie, het voorbeeld en wat je meeneemt.*
+
 - De drie soorten AI-zoeken die je klanten gebruiken, en waarin ze fundamenteel verschillen.
 - Hoe elk type aan zijn bronnen komt — en waarom dat bepaalt wat jij moet doen.
 - Waarom "in ChatGPT staan" geen zinnige doelstelling is, en wat je in plaats daarvan meet.
@@ -27,13 +29,7 @@ Bij parametrische kennis is er geen bron om te noemen: het model "weet" iets omd
 
 ## Zo werkt het
 
-De drie types, met hun bronkeuze.
-
-**1. AI Overviews en AI Mode in Google.** Google blijft een zoekmachine, met een antwoordlaag erbovenop. De bronnen komen uit Googles eigen index; het systeem splitst je vraag in meerdere deelvragen, zoekt daar apart op en voegt de resultaten samen. Google beschrijft dit zelf als een fan-out-techniek. Praktisch gevolg: wat niet in de normale Google-index staat, staat ook niet in een AI Overview. En pagina's die goed scoren op de deelvragen maken meer kans dan pagina's die alleen op de hoofdterm scoren.
-
-**2. Answer engines zoals Perplexity.** Hier is retrieval geen optie maar de standaard. Elke vraag leidt tot een zoekactie, en het antwoord verwijst zichtbaar naar de gebruikte bronnen, vaak met nummers in de tekst. Dit is het type waar citatie het meest zichtbaar is en het makkelijkst te meten.
-
-**3. LLM-assistenten met zoekfunctie.** ChatGPT, Copilot, Gemini, Claude. Ze beginnen bij parametrische kennis en schakelen over naar zoeken als het model inschat dat dat nodig is: actuele informatie, lokale bedrijven, specifieke cijfers. Of en wanneer ze zoeken verschilt per systeem, per vraag en per dag. Dit is het type met de meeste variatie, en dus het lastigst om over te generaliseren.
+Stap 4 van de animatie zet de drie types naast elkaar: **AI Overviews en AI Mode in Google** (een antwoordlaag op Googles eigen index; de vraag wordt gesplitst in deelvragen, door Google een fan-out-techniek genoemd, dus wat niet geïndexeerd is, komt er niet in), **answer engines zoals Perplexity** (retrieval is de standaard, bronnen staan zichtbaar met nummers in de tekst) en **LLM-assistenten met zoekfunctie** (ChatGPT, Copilot, Gemini, Claude; beginnen bij parametrische kennis en zoeken alleen als het model dat nodig vindt, wat per systeem, vraag en dag verschilt). De kaarten hieronder geven per type de sterke en zwakke kanten.
 
 <ComparisonCards items={[
   { title: "AI Overviews / AI Mode", sub: "Google", strong: ["Bouwt op de bestaande Google-index", "Beloont pagina's die deelvragen beantwoorden", "Klassieke SEO telt direct mee"], weak: ["Verschijnt niet bij elke zoekopdracht", "Bronvermelding soms ingeklapt", "Google bepaalt wanneer de laag verschijnt"], verdict: "Je SEO-werk is hier het startpunt" },

@@ -14,14 +14,14 @@ Gegenereerd uit `src/content/scenes/rag-ophalen-context-antwoorden.ts` door `scr
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | undefined | Klant | subsidie in januari? | (-7.2, 7.2) | zichtbaar |
+| `klant` | Klant | Klant | subsidie in januari? | (-7.2, 7.2) | zichtbaar |
 | `vraag` | E-mail | Klantvraag |  | (-3.6, 3.6) | zichtbaar |
-| `zoeker` | Workflow | Ophalen | zoekt op betekenis | (0, 0) | — |
-| `venster` | Geheugen | Context | instructie + regels + vraag | (3.6, -3.6) | — |
+| `zoeker` | Ophalen | Ophalen | zoekt op betekenis | (0, 0) | — |
+| `venster` | Contextvenster | Context | instructie + regels + vraag | (3.6, -3.6) | — |
 | `model` | Taalmodel | Taalmodel | formuleert | (7.2, -7.2) | — |
 | `concept` | Document | Conceptantwoord | met bron | (12.6, -1.8) | — |
-| `medewerker` | Goedkeuring | Medewerker | ziet antwoord én bron | (19.2, 4.8) | — |
-| `antwoord` | undefined | Antwoord | naar de klant | (15.6, 8.4) | — |
+| `medewerker` | KCC-medewerker | Medewerker | ziet antwoord én bron | (19.2, 4.8) | — |
+| `antwoord` | Antwoord | Antwoord | naar de klant | (15.6, 8.4) | — |
 | `kennis` | Kennisbank | Kennisbank | eigenaar en datum | (-1.8, 12.6) | — |
 | `garantie` | Document | Garantie | regel 4 | (1.8, 9) | — |
 | `levertijd` | Document | Levertijd | regel 9 | (5.4, 5.4) | — |

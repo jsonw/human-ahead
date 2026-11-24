@@ -4,6 +4,8 @@
 - Waarom ze bij elkaar horen: ze vangen samen de storingen op die altijd komen.
 - Waar in de workflow elk van de vier zit, zodat je ze kunt tekenen vóór je bouwt.
 
+*In de animatie hierboven zie je waar ontdubbeling, retries, timeouts en logging in de workflow zitten en welke storing elk opvangt; hieronder de regels per onderdeel, het voorbeeld en de checklist.*
+
 ## Waarom dit belangrijk is
 
 Een workflow die in de editor werkt, werkt onder ideale omstandigheden: één inzending tegelijk, alle systemen bereikbaar, nette input. Productie is anders. Systemen zijn soms een minuut onbereikbaar. Triggers vuren dubbel. Een API antwoordt na dertig seconden niet. En als het misgaat, wil je kunnen zien wát er misging. De vier onderwerpen van deze les zijn geen extra's voor later. Ze zijn het verschil tussen een demo en iets dat draait als jij op vakantie bent.
@@ -41,13 +43,7 @@ Een redelijke waarde hangt af van het systeem. Een CRM-aanroep: 15 tot 30 second
 
 De meest voorkomende productiefout, en hij zit in module 3 al aangekondigd: webhooks vuren soms dubbel, formulieren worden twee keer verstuurd, een mail komt via twee routes binnen. Zonder ontdubbeling stuur je twee bevestigingen, maak je twee CRM-kaarten of plan je twee afspraken.
 
-De oplossing is in elke tool hetzelfde, en het is een logica-blok direct na de trigger:
-
-1. **Kies een uniek kenmerk.** Het inzending-id van het formulier, het ordernummer, het bericht-id van de mail. Als er geen id is: een combinatie, bijvoorbeeld e-mailadres plus afgerond tijdstip (op het uur) plus de eerste vijftig tekens van het bericht.
-2. **Bewaar wat je hebt gezien.** Een spreadsheet of tabel met één kolom: de gezien-id's, met tijdstip. Je platform heeft hier soms een ingebouwde opslag voor; een simpele tabel werkt ook.
-3. **Controleer vóór je iets doet.** Staat het kenmerk er al in? Stop, en log 'dubbel'. Zo niet: schrijf het weg en ga door.
-
-Het schrijven doe je vóór de acties, niet erna. Anders kan een tweede run binnenkomen terwijl de eerste nog bezig is en zijn beide 'nieuw'.
+De oplossing is in elke tool hetzelfde en staat in stap 2 van de animatie: een logica-blok direct na de trigger dat een uniek kenmerk kiest (inzending-id, ordernummer, bericht-id, of anders e-mailadres plus afgerond tijdstip plus de eerste vijftig tekens), bewaart wat het heeft gezien (een tabel met één kolom gezien-id's en een tijdstip volstaat) en controleert vóór het iets doet. Staat het kenmerk er al in: stop en log 'dubbel'. Het wegschrijven doe je vóór de acties, niet erna; anders zijn twee runs vlak na elkaar allebei 'nieuw'.
 
 <MistakeCard mistake="Ontdubbelen op e-mailadres alleen, waardoor een klant die twee verschillende vragen stelt de tweede nooit beantwoord ziet." fix="Ontdubbel op wat de gebeurtenis uniek maakt: het inzending-id, of e-mailadres plus tijdvenster plus inhoud. En log wat je als dubbel afwijst, zodat je kunt controleren of de regel te streng is." />
 
@@ -63,13 +59,9 @@ Een log met e-mailadressen en berichtinhoud is een verwerking van persoonsgegeve
 
 ## Zo werkt het
 
-Zo voeg je de vier toe aan een bestaande workflow, in deze volgorde:
+Zo voeg je de vier toe aan een bestaande workflow, in de volgorde van de animatie: teken eerst (een O direct na de trigger, een T en een R bij elke node die met een extern systeem praat, een L na de trigger, na elke beslissing en na elke externe actie), bouw dan de ontdubbeling omdat die alles erachter beschermt, zet timeouts en retries op de externe nodes, bouw de log met één rij per run, en bouw als laatste het uitzonderingspad uit stap 5: melding met het unieke kenmerk en de laatste foutmelding, en de inzending in een wachtrij.
 
-1. **Teken eerst.** Pak je workflow-kaart en zet bij elke node die met een extern systeem praat een T (timeout) en een R (retry). Zet direct na de trigger een O (ontdubbeling). Zet een L (log) na de trigger, na elke beslissing en na elke externe actie.
-2. **Bouw de ontdubbeling.** Dit eerst, want hij beschermt alles erachter. Test door hetzelfde formulier twee keer te versturen: de tweede moet stoppen met 'dubbel' in de log.
-3. **Zet timeouts en retries op de externe nodes.** Test door de sleutel van een systeem tijdelijk ongeldig te maken (401: géén retry, direct uitzondering) en door een onbestaand adres te gebruiken (timeout, retry, dan uitzondering).
-4. **Bouw de log.** Eén rij per run. Controleer na tien testruns of je uit de log alleen al kunt zeggen wat er met elke inzending is gebeurd.
-5. **Bouw het uitzonderingspad.** Alles wat na drie retries nog faalt: melding naar jou met het unieke kenmerk en de laatste foutmelding, en de inzending in een wachtrij (een tabblad 'opnieuw') zodat hij niet verloren gaat.
+Test elk onderdeel door de storing te veroorzaken: hetzelfde formulier twee keer versturen, een sleutel tijdelijk ongeldig maken (401: géén retry), een onbestaand adres gebruiken (timeout, retry, dan uitzondering). Na tien testruns moet je uit de log alleen kunnen zeggen wat er met elke inzending is gebeurd.
 
 <ExampleBusiness id="studio-noord">
 De leadflow van Studio Noord kreeg deze vier er pas na een maand bij, na een avond waarin het CRM in onderhoud was. Zeven leads kwamen binnen, zeven CRM-aanroepen faalden, en de workflow ging gewoon door met de volgende stap: een melding in het teamkanaal met een lege CRM-link. Niemand merkte dat de leads nergens stonden tot een klant navroeg. Sinds de ombouw: ontdubbeling op inzending-id, drie retries met oplopende wachttijd op de CRM-node, een log-tabblad met één rij per lead, en een wachtrij voor wat na drie pogingen faalt. De eerste week vingen ze twee dubbele inzendingen en één CRM-storing op zonder dat iemand ernaar hoefde te kijken.
@@ -91,10 +83,9 @@ De leadflow van Studio Noord kreeg deze vier er pas na een maand bij, na een avo
 ## Controleer jezelf
 
 1. Je workflow stuurt per lead een e-mail. Door een storing wordt de trigger drie keer afgevuurd. Wat had dit voorkomen?
-2. Een API geeft 401 terug. Retry?
-3. Waarom schrijf je het unieke kenmerk weg vóór de acties en niet erna?
+2. Waarom schrijf je het unieke kenmerk weg vóór de acties en niet erna?
 
-*Antwoorden: 1 — ontdubbeling op een uniek kenmerk van de lead, direct na de trigger. 2 — nee: 401 betekent dat de sleutel niet klopt; opnieuw proberen verandert niets, dus direct naar het uitzonderingspad. 3 — als twee runs vlak na elkaar binnenkomen, zijn ze anders beide 'nieuw' en doen ze beide de acties.*
+*Antwoorden: 1 — ontdubbeling op een uniek kenmerk van de lead, direct na de trigger. 2 — als twee runs vlak na elkaar binnenkomen, zijn ze anders beide 'nieuw' en doen ze beide de acties.*
 
 ## Samengevat
 

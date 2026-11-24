@@ -90,7 +90,7 @@ export const aiKlantcontact: Course = {
       promise: "Je antwoorden blijven menselijk, ook als AI ze voorbereidt.",
       lessons: [
         { slug: "empathie-helderheid-transparantie-bevestiging", scene: "toon-vier-elementen", version: 2, title: "Empathie, helderheid, transparantie, bevestiging", kind: "explain", minutes: 14, summary: "Vier eigenschappen van een goed antwoord, en hoe je ze in een toonprofiel vastlegt." },
-        { slug: "antwoordsjablonen-die-meebewegen", title: "Antwoordsjablonen die meebewegen", kind: "exercise", minutes: 30, summary: "Sjablonen die zich aanpassen aan toon en situatie, in plaats van tien losse standaardmails." },
+        { slug: "antwoordsjablonen-die-meebewegen", scene: "kcc-agent-assist", version: 2, title: "Antwoordsjablonen die meebewegen", kind: "exercise", minutes: 30, summary: "Sjablonen die zich aanpassen aan toon en situatie, in plaats van tien losse standaardmails." },
       ],
       quiz: [
         { id: "c8m6q1", kind: "single", prompt: "Moet je klanten vertellen dat een antwoord met AI is voorbereid?", options: [{ id: "a", text: "Nooit" }, { id: "b", text: "Transparant zijn waar het ertoe doet, zeker bij een bot zonder mens erachter", correct: true }, { id: "c", text: "Altijd in elke zin" }], explanation: "Een klant die denkt met een mens te praten en een bot blijkt te treffen, verliest vertrouwen. Bij een menselijk gecontroleerd conceptantwoord ligt dat anders. Transparantie waar het de ervaring beïnvloedt." },

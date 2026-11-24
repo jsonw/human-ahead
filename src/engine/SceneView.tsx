@@ -34,6 +34,8 @@ export function SceneView({
   fill = false,
   frameless = false,
   hud,
+  selected = null,
+  onSelect,
   className,
   variant = null,
   variantKey = "",
@@ -55,6 +57,9 @@ export function SceneView({
   frameless?: boolean;
   /** Extra uitleg linksonder naast de toestandspil, bijvoorbeeld de legenda. */
   hud?: ReactNode;
+  /** Geselecteerd object (inktpil achter het label); een klik op een object of op de vloer meldt de wissel. */
+  selected?: string | null;
+  onSelect?: (id: string | null) => void;
   className?: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -71,7 +76,7 @@ export function SceneView({
   const autoplayRef = useRef(autoplay);
   const loopRef = useRef(loop);
   const onStepRef = useRef(onStepChange);
-  const drag = useRef<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; moved: boolean; hit: string | null } | null>(null);
   const variantRef = useRef<TimelineEvent[] | null>(null);
 
   const [playing, setPlaying] = useState(true);
@@ -212,6 +217,10 @@ export function SceneView({
     clock.current.rate = rate;
   }, [rate]);
 
+  useEffect(() => {
+    renderer.current?.setSelected(selected);
+  }, [selected]);
+
   // Keuze gemaakt: speel het gevolg vanuit de eindtoestand van de stap.
   useEffect(() => {
     const cam = camera.current;
@@ -311,16 +320,26 @@ export function SceneView({
   }
 
   function onPointerDown(e: React.PointerEvent) {
-    drag.current = { x: e.clientX, y: e.clientY };
+    // Het object onder de aanwijzer nu onthouden: na setPointerCapture komt pointerup op het SVG-element zelf.
+    const hit = (e.target as Element | null)?.closest?.("[data-object]")?.getAttribute("data-object") ?? null;
+    drag.current = { x: e.clientX, y: e.clientY, moved: false, hit };
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
   }
   function onPointerMove(e: React.PointerEvent) {
     if (!drag.current || !camera.current || !wrapRef.current) return;
-    camera.current.pan(e.clientX - drag.current.x, e.clientY - drag.current.y, wrapRef.current.clientWidth);
-    drag.current = { x: e.clientX, y: e.clientY };
+    const dx = e.clientX - drag.current.x;
+    const dy = e.clientY - drag.current.y;
+    if (Math.hypot(dx, dy) > 3) drag.current.moved = true;
+    if (!drag.current.moved) return;
+    camera.current.pan(dx, dy, wrapRef.current.clientWidth);
+    drag.current = { x: e.clientX, y: e.clientY, moved: true, hit: drag.current.hit };
   }
   function onPointerUp() {
+    const d = drag.current;
     drag.current = null;
+    if (!d || d.moved || !onSelect) return;
+    // Een klik (geen sleep): het object onder de aanwijzer, of niets.
+    onSelect(d.hit === selected ? null : d.hit);
   }
   function onWheel(e: React.WheelEvent) {
     // Alleen met ctrl/cmd (of pinch): een gewone scroll hoort de pagina te scrollen.

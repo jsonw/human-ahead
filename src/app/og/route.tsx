@@ -1,43 +1,84 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { site } from "@/config/site";
+import { miniScene } from "@/engine/mini";
+import { primitiveMarkup } from "@/engine/primitives";
+import { LIGHT_TOKENS, resolveVars } from "@/engine/tokens";
+import { objectDefSchema } from "@/engine/types";
 
 export const runtime = "edge";
 
 /**
- * Branded Open Graph images: /og?title=…&kind=article|course|guide|page&sub=…
- * Legible at small sizes: big title, one accent line, the wordmark, the
- * Ahead Path as a device. No external fonts (system stack) so it is fast
- * and never blocked by a font fetch.
+ * OG-beeld: /og?title=…&kind=article|course|guide|tool|page&sub=…
+ *
+ * Papier, het merk linksboven, de kop in Bricolage Grotesque en rechts
+ * een mini-scène (assistent, model, antwoord) uit dezelfde bibliotheek als
+ * de lessen. Kleuren komen uit `src/engine/tokens.ts`; de renderer kent
+ * geen CSS-variabelen.
  */
-export function GET(request: NextRequest) {
+const T = LIGHT_TOKENS;
+
+const mark = resolveVars(primitiveMarkup(objectDefSchema.parse({ id: "logo", kind: "logo", at: { x: 0, y: 0 } })));
+const markUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -96 104 128">${mark}</svg>`)}`;
+
+const scene = miniScene(
+  [
+    { kind: "assistant", at: [0, 0] },
+    { kind: "ai-model", at: [3.4, 0], active: true },
+    { kind: "output", at: [1.7, 3.4] },
+  ],
+  16,
+);
+const sceneUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${scene.viewBox}">${resolveVars(scene.markup)}</svg>`)}`;
+
+let fontPromise: Promise<ArrayBuffer | null> | null = null;
+/** Bricolage Grotesque 600 via Google Fonts; een oude user-agent levert TTF op, dat de renderer kan lezen. */
+function loadFont() {
+  fontPromise ??= (async () => {
+    try {
+      const css = await fetch("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&display=swap", { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:12.0) Gecko/20100101 Firefox/12.0" } }).then((r) => r.text());
+      const url = /src: url\(([^)]+)\) format\('(?:truetype|opentype)'\)/.exec(css)?.[1];
+      if (!url) return null;
+      return await fetch(url).then((r) => r.arrayBuffer());
+    } catch {
+      return null;
+    }
+  })();
+  return fontPromise;
+}
+
+export async function GET(request: NextRequest) {
   const p = request.nextUrl.searchParams;
   const title = (p.get("title") ?? site.name).slice(0, 110);
   const sub = (p.get("sub") ?? "").slice(0, 120);
   const kind = p.get("kind") ?? "page";
   const label = { article: "Artikel", guide: "Guide", course: "Cursus", tool: "Tool", page: "Human Ahead" }[kind] ?? "Human Ahead";
   const big = title.length < 50;
+  const font = await loadFont();
+  const display = font ? "Bricolage Grotesque" : "ui-sans-serif, system-ui, sans-serif";
+
   return new ImageResponse(
     (
-      <div style={{ width: 1200, height: 630, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#f3eadd", color: "#1e1b17", fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 10, background: "#1e1b17", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 24 }}>A</div>
-          <div style={{ fontSize: 26, fontWeight: 700 }}>Human Ahead</div>
-          <div style={{ marginLeft: 16, fontSize: 18, color: "#5b5249", letterSpacing: 2, textTransform: "uppercase" }}>{label}</div>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: big ? 68 : 54, fontWeight: 800, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 1000 }}>{title}</div>
-          {sub && <div style={{ fontSize: 28, color: "#3e3830", lineHeight: 1.3, maxWidth: 960 }}>{sub}</div>}
-        </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {[0, 1, 2, 3, 4, 5].map((i) => <div key={i} style={{ width: 54, height: 4, borderRadius: 2, background: i < 5 ? "#6b4dbe" : "#6b4dbe", opacity: 0.3 + i * 0.14 }} />)}
-            <div style={{ width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "12px solid #6b4dbe" }} />
+      <div style={{ width: 1200, height: 630, display: "flex", background: T["--bg"], color: T["--fg"], fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 0 64px 72px", width: 760 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={markUri} width={34} height={42} alt="" />
+            <div style={{ fontSize: 26, fontWeight: 600, fontFamily: display, letterSpacing: -0.6 }}>Human Ahead</div>
+            <div style={{ marginLeft: 14, fontSize: 15, color: T["--fg-subtle"], letterSpacing: 1.6, textTransform: "uppercase", fontFamily: "ui-monospace, monospace" }}>{label}</div>
           </div>
-          <div style={{ fontSize: 20, color: "#5b5249" }}>humanahead.nl · Learn · Build · Measure · Improve</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <div style={{ fontSize: big ? 66 : 52, fontWeight: 600, lineHeight: 1.04, letterSpacing: big ? -2 : -1.4, fontFamily: display }}>{title}</div>
+            {sub && <div style={{ fontSize: 26, color: T["--fg-muted"], lineHeight: 1.35 }}>{sub}</div>}
+          </div>
+          <div style={{ fontSize: 18, color: T["--fg-subtle"], fontFamily: "ui-monospace, monospace", letterSpacing: 1 }}>humanahead.nl · leren · bouwen · meten</div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 440, height: 630 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={sceneUri} width={360} height={Math.round((360 * scene.height) / scene.width)} alt="" />
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    { width: 1200, height: 630, fonts: font ? [{ name: "Bricolage Grotesque", data: font, weight: 600, style: "normal" }] : undefined },
   );
 }

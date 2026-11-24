@@ -53,6 +53,8 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, 
 
 export class SceneRenderer {
   private objects = new Map<string, ObjectNode>();
+  /** Geselecteerd object: inktpil achter het label (bord 1h, "Selected object"). */
+  private selected: string | null = null;
   private connections = new Map<string, ConnectionNode>();
   private particles: SVGGElement[] = [];
   private layers: { floor: SVGGElement; rings: SVGGElement; objects: SVGGElement; particles: SVGGElement; over: SVGGElement };
@@ -201,12 +203,12 @@ export class SceneRenderer {
 
   /** Labels onder het object (zie labels.ts); een uitgeweken label krijgt een aanwijslijn. */
   private placeLabels(infos: Array<{ node: ObjectNode; o: ObjectState; floor: Vec2[]; top: Vec2[] }>) {
-    const prio = (o: ObjectState) => (o.status === "error" || o.status === "warn" || o.status === "busy" ? 3 : o.highlight > 0.5 ? 3 : o.status === "ok" ? 2 : o.status === "waiting" ? 0 : 1);
+    const prio = (id: string, o: ObjectState) => (id === this.selected ? 4 : o.status === "error" || o.status === "warn" || o.status === "busy" ? 3 : o.highlight > 0.5 ? 3 : o.status === "ok" ? 2 : o.status === "waiting" ? 0 : 1);
     const inputs: LabelInput[] = infos
       .filter((i) => i.o.opacity > 0.02)
       .map((i) => {
-        const showSub = Boolean(i.node.def.sub) && (this.scene.subs === "all" || i.o.status !== "idle" || i.o.highlight > 0.5);
-        return { id: i.node.def.id, floor: i.floor, top: i.top, text: (i.node.def.label ?? "").toUpperCase(), sub: showSub ? i.node.def.sub! : null, priority: prio(i.o), solid: i.o.opacity > 0.2 };
+        const showSub = Boolean(i.node.def.sub) && (this.scene.subs === "all" || i.o.status !== "idle" || i.o.highlight > 0.5 || i.node.def.id === this.selected);
+        return { id: i.node.def.id, floor: i.floor, top: i.top, text: (i.node.def.label ?? "").toUpperCase(), sub: showSub ? i.node.def.sub! : null, priority: prio(i.node.def.id, i.o), solid: i.o.opacity > 0.2 };
       });
     const placements = new Map(placeLabels(inputs).map((p) => [p.id, p]));
     for (const i of infos) {
@@ -220,6 +222,16 @@ export class SceneRenderer {
       n.labelText.setAttribute("y", (pl.y + 1).toFixed(1));
       const txt = (n.def.label ?? "").toUpperCase();
       if (n.labelText.textContent !== txt) n.labelText.textContent = txt;
+      const on = n.def.id === this.selected;
+      n.labelPill.setAttribute("opacity", on ? "1" : "0");
+      if (on) {
+        n.labelPill.setAttribute("x", (pl.x - pl.width / 2).toFixed(1));
+        n.labelPill.setAttribute("y", (pl.y - 8).toFixed(1));
+        n.labelPill.setAttribute("width", pl.width.toFixed(1));
+        n.labelPill.setAttribute("height", "16");
+      }
+      n.labelText.style.fill = on ? "var(--bg)" : "";
+      n.labelText.style.stroke = on ? "none" : "";
       if (pl.sub) {
         n.labelSub.style.display = "";
         n.labelSub.setAttribute("x", pl.x.toFixed(1));
@@ -298,6 +310,11 @@ export class SceneRenderer {
   /** Aantal deeltjes dat nu zichtbaar is — voor tests en foutopsporing. */
   visibleParticles() {
     return this.particles.filter((c) => c.style.display !== "none").length;
+  }
+
+  /** Markeer één object als geselecteerd (of niets); het volgende frame tekent de inktpil. */
+  setSelected(id: string | null) {
+    this.selected = id;
   }
 
   destroy() {

@@ -18,11 +18,11 @@ Gegenereerd door `scripts/content-inventory.ts` op 2026-11-24.
 | Modules | 63 |
 | Lessen | 172 |
 | Lesminuten (opgegeven) | 3507 (≈ 58 uur) |
-| Woorden lestekst | 181.971 (gemiddeld 1058 per les) |
+| Woorden lestekst | 179.053 (gemiddeld 1041 per les) |
 | Quizvragen | 121 in 63 modules |
 | Gratis lessen | 11 |
 | Lessen met video (placeholder) | 13; videoblauwdrukken: 0 |
-| Lessen met geanimeerde scène | 64 (64 scènes) |
+| Lessen met geanimeerde scène | 65 (65 scènes) |
 | Artikelen | 18 (21.465 woorden) |
 | Leerpaden | 5 |
 | Begrippen (glossary) | 37 |
@@ -71,15 +71,15 @@ Gegenereerd door `scripts/content-inventory.ts` op 2026-11-24.
 
 | Cursus | Slug | Modules | Lessen | Quizvragen | Woorden/les | Scènes |
 |---|---|---:|---:|---:|---:|---:|
-| AI voor ondernemers | `ai-voor-ondernemers` | 5 | 21 | 16 | 1055 | 5 |
-| Werken met ChatGPT, Claude & AI-assistenten | `ai-assistenten` | 6 | 21 | 18 | 1078 | 7 |
-| SEO + GEO: gevonden worden in Google én AI | `seo-geo-ai-search` | 11 | 39 | 32 | 1066 | 11 |
-| AI Marketing | `ai-marketing` | 6 | 18 | 12 | 1026 | 6 |
-| AI Content Engine | `ai-content` | 7 | 14 | 11 | 962 | 7 |
-| Automatiseren met AI, n8n & Make | `ai-automatiseren` | 7 | 18 | 10 | 1088 | 7 |
-| Bouwen met AI: Lovable, API's, MCP & moderne apps | `bouwen-met-ai` | 7 | 14 | 8 | 1083 | 7 |
-| AI voor klantcontact & KCC | `ai-klantcontact` | 7 | 13 | 7 | 1077 | 7 |
-| AI Operating System voor je bedrijf | `ai-operating-system` | 7 | 14 | 7 | 1068 | 7 |
+| AI voor ondernemers | `ai-voor-ondernemers` | 5 | 21 | 16 | 1039 | 5 |
+| Werken met ChatGPT, Claude & AI-assistenten | `ai-assistenten` | 6 | 21 | 18 | 1061 | 7 |
+| SEO + GEO: gevonden worden in Google én AI | `seo-geo-ai-search` | 11 | 39 | 32 | 1055 | 11 |
+| AI Marketing | `ai-marketing` | 6 | 18 | 12 | 1004 | 6 |
+| AI Content Engine | `ai-content` | 7 | 14 | 11 | 948 | 7 |
+| Automatiseren met AI, n8n & Make | `ai-automatiseren` | 7 | 18 | 10 | 1062 | 7 |
+| Bouwen met AI: Lovable, API's, MCP & moderne apps | `bouwen-met-ai` | 7 | 14 | 8 | 1051 | 7 |
+| AI voor klantcontact & KCC | `ai-klantcontact` | 7 | 13 | 7 | 1059 | 8 |
+| AI Operating System voor je bedrijf | `ai-operating-system` | 7 | 14 | 7 | 1062 | 7 |
 
 ## Geanimeerde scènes
 
@@ -93,6 +93,7 @@ Gegenereerd door `scripts/content-inventory.ts` op 2026-11-24.
 | `prompt-naar-app` | 7 | 2 | 8 |
 | `stemprofiel-bouwen` | 6 | 1 | 12 |
 | `rag-ophalen-context-antwoorden` | 10 | 4 | 12 |
+| `kcc-agent-assist` | 7 | 1 | 8 |
 | `acht-criteria-model` | 6 | 1 | 7 |
 | `assistent-of-agent` | 5 | 1 | 6 |
 | `drie-fasen-klantmoment` | 6 | 1 | 5 |

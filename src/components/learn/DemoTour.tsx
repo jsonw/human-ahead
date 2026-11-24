@@ -64,10 +64,10 @@ function TourDialog({ open, close, i, setI }: { open: boolean; close: () => void
 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="Rondleiding">
-      <div className="absolute inset-0 bg-black/40" onClick={close} aria-hidden />
-      <div ref={panel} tabIndex={-1} className="surface-raised relative w-full max-w-md p-6 focus:outline-none">
+      <div className="absolute inset-0 bg-edge/40" onClick={close} aria-hidden />
+      <div ref={panel} tabIndex={-1} className="surface-raised relative w-full max-w-md p-6 shadow-float focus:outline-none">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Rondleiding · {i + 1} van {steps.length}</span>
+          <span className="eyebrow">Rondleiding · {i + 1} van {steps.length}</span>
           <div className="flex gap-1" aria-hidden>
             {steps.map((_, j) => (
               <span key={j} className={j <= i ? "h-1 w-6 rounded-full bg-accent" : "h-1 w-6 rounded-full bg-bg-muted"} />

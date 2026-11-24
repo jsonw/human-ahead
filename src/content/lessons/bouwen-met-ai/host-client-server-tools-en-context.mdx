@@ -4,6 +4,8 @@
 - Hoe één vraag aan een assistent via MCP bij jouw systeem terechtkomt, en waar in die keten de controles zitten.
 - Vijf vragen die je stelt vóór je een MCP-server aansluit op iets met bedrijfsgegevens.
 
+*In de animatie hierboven zie je één vraag via host, client en server bij de planning terechtkomen, en waar de drie controles zitten; hieronder de vijf onderdelen, het voorbeeld en de vijf vragen vóór je aansluit.*
+
 ## Waarom dit belangrijk is
 
 Een AI-assistent zonder toegang tot je systemen is een slimme gesprekspartner die niets van je bedrijf weet. Tot nu toe was elke koppeling maatwerk. MCP maakt het een standaard: één manier waarop een assistent tools en gegevens van andere systemen kan gebruiken. Dat is de reden dat je het de komende jaren in elke tool tegenkomt. En omdat het toegang geeft tot jouw systemen, is het ook de plek waar een verkeerd ontwerp de grootste schade doet. Je hoeft geen server te bouwen. Je moet wel kunnen beoordelen wat je aansluit.
@@ -37,16 +39,7 @@ Een MCP-server is geen AI. Hij denkt niet, hij biedt aan. Het model zit in de ho
 
 ## Zo werkt het
 
-Volg één vraag door de keten. De kantoormedewerker van Van Dijk vraagt: 'Wie kan donderdag in Leusden?'
-
-1. **Host:** de vraag komt binnen bij de assistent. De assistent ziet welke servers er zijn aangesloten en welke tools die aanbieden.
-2. **Keuze:** de assistent besluit dat de tool 'lees planning' van de planningsserver past, en vult de velden in: datum donderdag, regio Leusden.
-3. **Toestemming:** de host toont wat de assistent wil doen. Afhankelijk van de instelling vraagt hij per keer om goedkeuring, of is lezen voor deze server vooraf toegestaan.
-4. **Client → server:** de client stuurt de aanroep naar de planningsserver. De server vraagt met zijn eigen account de planningssoftware om de gegevens. Dat account kan alleen lezen.
-5. **Antwoord:** de server geeft de planning van donderdag terug. De assistent leest het en antwoordt: twee monteurs zijn donderdag in de buurt, één heeft een gat van twee uur.
-6. **Grens:** vraagt de medewerker daarna 'zet die klus bij hem in de agenda', dan gebeurt er niets. De server biedt geen schrijftool aan. De assistent zegt dat, en verzint niet dat het gelukt is.
-
-Stap 3, 4 en 6 zijn de controles. De host vraagt toestemming; het account van de server beperkt wat er kan; de lijst met tools beperkt wat er wordt aangeboden. Drie lagen, en de assistent zit achter alle drie.
+De animatie volgt één vraag door de keten ('Wie kan donderdag in Leusden?'): de host toont wat de assistent wil doen en vraagt toestemming (stap 2), de client stuurt de aanroep naar de server, die met zijn eigen leesaccount de planningssoftware bevraagt (stap 3), en het antwoord komt terug tot aan de grens: een schrijfverzoek doet niets, want de server biedt geen schrijftool aan (stap 4). Die drie momenten zijn de controles. De host vraagt toestemming; het account van de server beperkt wat er kan; de lijst met tools beperkt wat er wordt aangeboden. Drie lagen, en de assistent zit achter alle drie.
 
 <MistakeCard mistake="De server aansluiten met je eigen beheerdersaccount, omdat dat het snelste werkt." fix="Een apart account per server, met alleen de rechten die de aangeboden tools nodig hebben. De assistent erft de rechten van dat account. Geef je hem alles, dan kan een fout of misbruik ook alles." />
 

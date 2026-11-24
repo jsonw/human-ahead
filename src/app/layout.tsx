@@ -5,6 +5,7 @@ import { CookieConsent } from "@/components/consent/CookieConsent";
 import { site } from "@/config/site";
 import { ogImage } from "@/lib/og";
 import "./globals.css";
+import { THEME_COLOR } from "@/engine/tokens";
 
 // Visual Laboratory: Bricolage Grotesque voor koppen, Instrument Sans voor
 // tekst en interface, JetBrains Mono voor labels, cijfers en het podium.
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3eadd" },
-    { media: "(prefers-color-scheme: dark)", color: "#16140f" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
   ],
   width: "device-width",
   initialScale: 1,

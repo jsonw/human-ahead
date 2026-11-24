@@ -137,9 +137,10 @@ export function Compass({
             {badge.label}
           </span>
         </div>
-        <h2 className="mt-3 font-display text-h3 font-bold leading-snug">{title}</h2>
+        <h2 className="mt-3 font-display text-h3 font-semibold leading-snug">{title}</h2>
 
-        {children}
+        {/* De notitie van de stap: in het kompas altijd `--info-soft` met een kop in `--info-text` (bord 2b). */}
+        <div className="[&_[data-callout]]:my-4 [&_[data-callout]]:rounded-[10px] [&_[data-callout]]:border-0 [&_[data-callout]]:bg-info-soft [&_[data-callout]]:p-4 [&_[data-callout]>p:first-child]:text-info-text">{children}</div>
 
         {!last && nextTitle && (
           <p className="mt-4 truncate text-sm text-fg-muted">
@@ -164,9 +165,7 @@ export function Compass({
             </Button>
           )}
         </div>
-        <p className="mt-3 font-mono text-micro text-fg-subtle">
-          <kbd className="rounded border border-line px-1 py-0.5">←</kbd> <kbd className="rounded border border-line px-1 py-0.5">→</kbd> stap · <kbd className="rounded border border-line px-1 py-0.5">R</kbd> opnieuw · <kbd className="rounded border border-line px-1 py-0.5">spatie</kbd> pauze
-        </p>
+        <KeyHints className="mt-3" />
       </div>
 
       {outcomes.length > 0 && (
@@ -191,6 +190,25 @@ export function Compass({
         </div>
       )}
     </aside>
+  );
+}
+
+/** Sneltoetsen als kbd-chips in `surface-outline`, mono 10,5 px (bord 1h). */
+export function KeyHints({ className, scene = false }: { className?: string; scene?: boolean }) {
+  const kbd = "surface-outline inline-grid h-5 min-w-5 place-items-center rounded-[5px] px-1 font-mono text-[10.5px] text-fg-muted";
+  return (
+    <p className={cn("flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-subtle", className)}>
+      <kbd className={kbd}>←</kbd>
+      <kbd className={kbd}>→</kbd> stap
+      {scene && (
+        <>
+          <span aria-hidden>·</span>
+          <kbd className={kbd}>R</kbd> opnieuw
+          <span aria-hidden>·</span>
+          <kbd className={kbd}>spatie</kbd> pauze
+        </>
+      )}
+    </p>
   );
 }
 

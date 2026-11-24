@@ -123,8 +123,8 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
 
   return (
     <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Zoeken">
-      <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden />
-      <div className="surface-raised absolute left-1/2 top-[10vh] flex max-h-[78vh] w-[min(44rem,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden">
+      <div className="absolute inset-0 bg-edge/40" onClick={onClose} aria-hidden />
+      <div className="surface-raised absolute left-1/2 top-[10vh] flex max-h-[78vh] w-[min(44rem,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden shadow-float">
         <div className="flex shrink-0 items-center gap-3 border-b border-line px-4">
           <Search className="size-4 text-fg-subtle" aria-hidden />
           <input
@@ -173,7 +173,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                         onClick={() => go(hit)}
                         className={cn(
                           "flex w-full items-start gap-3 rounded-md border px-3 py-2 text-left transition-colors",
-                          i === active ? "border-transparent bg-accent-soft" : "border-transparent hover:bg-bg-muted/60",
+                          i === active ? "border-transparent bg-accent-soft" : "border-transparent hover:bg-accent-soft/60",
                         )}
                       >
                         <span

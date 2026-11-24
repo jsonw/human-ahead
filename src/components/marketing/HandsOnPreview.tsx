@@ -15,11 +15,11 @@ export function HandsOnPreview() {
             <span className="text-xs text-fg-subtle">SEO + GEO · Module 4 · 24:18</span>
           </div>
           <p className="mt-2 font-display text-xl font-semibold">Optimaliseer je dienstenpagina voor AI Search</p>
-          <div className="relative mt-4 grid aspect-video place-items-center overflow-hidden rounded-lg bg-ink text-paper">
+          <div className="relative mt-4 grid aspect-video place-items-center overflow-hidden rounded-card bg-bg-inverse text-fg-inverse">
             <div className="absolute inset-0 grid-paper opacity-10" aria-hidden />
             <PlayCircle className="relative size-14 opacity-90" aria-hidden />
-            <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15"><div className="h-full w-[46%] bg-accent-bright" /></div>
-            <span className="absolute bottom-3 right-3 rounded bg-black/60 px-1.5 py-0.5 font-mono text-micro">11:02 / 24:18</span>
+            <div className="absolute inset-x-0 bottom-0 h-1 bg-fg-inverse/15"><div className="h-full w-[46%] bg-fg-inverse" /></div>
+            <span className="absolute bottom-3 right-3 rounded-sm bg-bg-inverse/70 px-1.5 py-0.5 font-mono text-micro">11:02 / 24:18</span>
           </div>
           <ol className="mt-4 grid gap-1 sm:grid-cols-2">
             {chapters.map(([t, l], i) => (

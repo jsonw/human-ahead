@@ -4,6 +4,8 @@
 - Wat dat verschil betekent voor voorspelbaarheid, testen en kosten.
 - Hoe een agent zijn werk doet (tools, rechten) en waarom dat het echte risico bepaalt.
 
+*In de animatie hierboven zie je dezelfde lead door een workflow en door een agent gaan, en waarom de toollijst de schade bepaalt; hieronder de definities, het voorbeeld en de vijf vragen voor elke demo.*
+
 ## Waarom dit belangrijk is
 
 'Agent' staat op elke productpagina. Wat je in module 4 bouwde, een workflow met een AI-stap, wordt door leveranciers soms ook zo genoemd. Als je het onderscheid niet scherp hebt, betaal je voor onvoorspelbaarheid die je niet nodig had, of je geeft een systeem rechten in je bedrijf zonder te weten wat het daarmee kan doen. Deze les maakt het verschil concreet genoeg om in een verkoopgesprek de juiste vraag te stellen.
@@ -39,11 +41,9 @@ Het verschil is dus niet of er AI in zit. Beide gebruiken een model. Het verschi
 
 ### Hoe een agent zijn werk doet
 
-Een agent zonder tools is een chatbot. Wat hem tot agent maakt, is dat hij dingen kan doen: zoeken, lezen, aanmaken, versturen. Die mogelijkheden worden hem aangeboden als tools: afgebakende acties met een naam en een omschrijving ('zoek klant op e-mailadres', 'maak taak aan', 'verstuur mail'). Het model leest de lijst, kiest een tool, krijgt het resultaat terug, en kiest opnieuw, tot het vindt dat het doel bereikt is.
+Stap 3 en 4 van de animatie laten het zien: het model leest de toollijst, kiest een tool, krijgt het resultaat terug en kiest opnieuw, en de toollijst bepaalt daarmee de schade. Tools zijn afgebakende acties met een naam en een omschrijving ('zoek klant op e-mailadres', 'maak taak aan', 'verstuur mail').
 
-Steeds vaker worden die tools aangeboden via MCP, het Model Context Protocol: een open standaard waarbij een MCP-server tools van een systeem beschikbaar maakt (je agenda, je CRM, je kennisbank) en de assistent of agent ze gebruikt binnen de rechten die jij hebt gegeven. Het principe is hetzelfde als in de vorige module: de server biedt alleen aan wat hij aanbiedt, en de rechten van de sleutel bepalen wat er kan.
-
-Dat maakt de toollijst het belangrijkste ontwerpdocument van een agent. Een agent met alleen leestools kan hooguit een verkeerde samenvatting maken. Een agent met 'verstuur mail' kan een klant mailen. Een agent met 'verwijder record' kan je CRM opschonen op een manier die je niet bedoelde. Least privilege: lezen eerst, voorstellen daarna, schrijven alleen met bevestiging per actie, verwijderen niet.
+Steeds vaker worden ze aangeboden via MCP, het Model Context Protocol: een open standaard waarbij een MCP-server tools van een systeem beschikbaar maakt (je agenda, je CRM, je kennisbank) en de agent ze gebruikt binnen de rechten die jij hebt gegeven. Het principe is hetzelfde als in de vorige module: de server biedt alleen aan wat hij aanbiedt, en de rechten van de sleutel bepalen wat er kan. Least privilege: lezen eerst, voorstellen daarna, schrijven alleen met bevestiging per actie, verwijderen niet.
 
 <ConceptDiagram title="Een agent-ronde" steps={[
   { label: "Doel", sub: "Zorg dat deze lead is opgevolgd" },
@@ -58,13 +58,7 @@ Een workflow van zes stappen kost elke run ongeveer hetzelfde. Een agent kan in 
 
 ## Zo werkt het
 
-Zo herken je wat je voor je hebt, in een demo of in je eigen bouw:
-
-1. **Staan de stappen vast vóór hij draait?** Ja: workflow, ook als er AI in zit. Nee: agent.
-2. **Kun je twintig testgevallen maken met een verwachte uitkomst per geval?** Ja: workflow, en doe dat ook. Nee of 'dat hangt ervan af': agent.
-3. **Welke tools heeft hij, en welke daarvan zijn onomkeerbaar?** Verstuur, betaal, publiceer, verwijder. Elk daarvan vraagt een mens ervoor, of hoort niet in de lijst.
-4. **Wat kost een slechte run?** Vraag naar het maximum, niet het gemiddelde.
-5. **Wat zie je achteraf?** Elke tool-aanroep en elke keuze gelogd, leesbaar voor een niet-technisch persoon. Zonder dat kun je niet leren van wat misging.
+Zo herken je wat je voor je hebt, in een demo of in je eigen bouw: staan de stappen vast vóór hij draait (dan is het een workflow, ook met AI erin), kun je twintig testgevallen met een verwachte uitkomst maken (dan bouw je een workflow, en test je die ook), welke tools heeft hij en welke daarvan zijn onomkeerbaar (verstuur, betaal, publiceer, verwijder: elk vraagt een mens ervoor of hoort niet in de lijst), wat kost een slechte run (het maximum, niet het gemiddelde), en wat zie je achteraf (stap 5 van de animatie: plafond en log). De checklist onderaan zet de vijf vragen op een rij.
 
 <MistakeCard mistake="Een workflow met één AI-stap een 'agent' noemen, of omgekeerd: een agent inzetten voor een proces dat drie vaste regels heeft." fix="Benoem het naar wie de volgorde bepaalt. Vaste regels: bouw een workflow, eventueel met een AI-stap. Open taak met lage foutkosten: overweeg een agent-stap binnen een workflow, met alleen leesrechten om te beginnen." />
 

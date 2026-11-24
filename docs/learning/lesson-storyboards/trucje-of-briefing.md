@@ -14,10 +14,10 @@ Gegenereerd uit `src/content/scenes/trucje-of-briefing.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | undefined | Jij |  | (-7.2, 7.2) | zichtbaar |
-| `collega` | undefined | Nieuwe collega | slim, snel, weet niets | (-3.6, 3.6) | — |
+| `jij` | Ondernemer | Jij |  | (-7.2, 7.2) | zichtbaar |
+| `collega` | Medewerker | Nieuwe collega | slim, snel, weet niets | (-3.6, 3.6) | — |
 | `model` | Taalmodel | Taalmodel |  | (-3.6, 3.6) | — |
-| `venster` | Geheugen | Contextvenster | wat het model ziet | (0, 0) | — |
+| `venster` | Contextvenster | Contextvenster | wat het model ziet | (0, 0) | — |
 | `trucje` | Document | Trucje | 'wereldklasse copywriter' | (-1.2, 10.8) | — |
 | `doel` | Document | Doel |  | (1.2, 8.4) | — |
 | `context` | Document | Context |  | (3.6, 6) | — |
@@ -25,7 +25,7 @@ Gegenereerd uit `src/content/scenes/trucje-of-briefing.ts` door `scripts/scene-s
 | `materiaal` | Kennisbank | Materiaal | voorbeeld erbij | (8.4, 1.2) | — |
 | `vorm` | Document | Vorm |  | (10.8, -1.2) | — |
 | `criteria` | Document | Criteria |  | (13.2, -3.6) | — |
-| `resultaat` | undefined | Nieuwsbrief |  | (-12, 0) | — |
+| `resultaat` | Antwoord | Nieuwsbrief |  | (-12, 0) | — |
 
 ## Verbindingen
 
@@ -183,7 +183,7 @@ De eigenaar van een fysiotherapiepraktijk probeerde twintig "beste prompts". All
 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
-| 0 | focus | `camera` | 650 | op venster, materiaal, resultaat |
+| 0 | focus | `camera` | 650 | op model, venster, materiaal, resultaat |
 | 300 | highlight | `materiaal` | 350 | aan |
 | 700 | travel | `materiaal-venster` | 600 | 5× request |
 | 1700 | state | `venster` | 0 | ok |

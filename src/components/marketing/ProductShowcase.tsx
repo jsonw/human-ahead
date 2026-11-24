@@ -40,7 +40,7 @@ export function ProductShowcase({ className, initial = "learn" }: { className?: 
               <div className="mt-4 grid gap-3 sm:grid-cols-[1.4fr_1fr]">
                 <div className="relative grid aspect-video place-items-center rounded-lg bg-bg-inverse text-fg-inverse">
                   <PlayCircle className="size-10 opacity-80" aria-hidden />
-                  <span className="absolute bottom-2 left-2 rounded bg-black/60 px-1.5 py-0.5 font-mono text-micro">24:18</span>
+                  <span className="absolute bottom-2 left-2 rounded bg-bg-inverse/70 text-fg-inverse px-1.5 py-0.5 font-mono text-micro">24:18</span>
                   <span className="absolute bottom-0 left-0 h-1 w-[46%] bg-accent" aria-hidden />
                 </div>
                 <ol className="space-y-1.5 text-xs">

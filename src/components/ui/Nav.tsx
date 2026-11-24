@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import { MiniScene } from "@/components/brand/MiniScene";
+import type { MiniItem } from "@/engine/mini";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,18 +11,22 @@ import { cn } from "@/lib/utils";
 export function Breadcrumbs({ items, className }: { items: Array<{ label: string; href?: string }>; className?: string }) {
   return (
     <nav aria-label="Kruimelpad" className={cn("min-w-0", className)}>
-      <ol className="flex flex-wrap items-center gap-1 text-copy text-fg-subtle">
+      <ol className="flex flex-wrap items-center gap-1.5 text-ui text-fg-muted">
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={`${item.label}-${i}`} className="inline-flex min-w-0 items-center gap-1">
-              {i > 0 && <ChevronRight className="size-3.5 shrink-0 opacity-60" aria-hidden />}
+            <li key={`${item.label}-${i}`} className="inline-flex min-w-0 items-center gap-1.5">
+              {i > 0 && (
+                <span className="text-fg-subtle" aria-hidden>
+                  ›
+                </span>
+              )}
               {item.href && !last ? (
                 <Link href={item.href} className="rounded-sm transition-colors hover:text-fg">
                   {item.label}
                 </Link>
               ) : (
-                <span className="truncate text-fg-muted" aria-current={last ? "page" : undefined}>
+                <span className="truncate text-fg" aria-current={last ? "page" : undefined}>
                   {item.label}
                 </span>
               )}
@@ -60,8 +65,8 @@ export function PageHeader({
       {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} className="mb-4" />}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
-          {eyebrow && <p className="mb-2 font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{eyebrow}</p>}
-          <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{title}</h1>
+          {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+          <h1 className="font-display text-h1 font-semibold">{title}</h1>
           {intro && <p className="mt-2 max-w-2xl text-lead text-fg-muted">{intro}</p>}
         </div>
         {action && <div className="shrink-0">{action}</div>}
@@ -96,13 +101,13 @@ export function FilterPills({
             href={item.href}
             aria-current={on ? "page" : undefined}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full px-4 py-2 text-copy transition-colors",
-              on ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg-muted ring-1 ring-inset ring-line hover:text-fg hover:ring-line-strong",
+              "inline-flex h-9 items-center gap-2 rounded-full px-4 text-ui transition-colors",
+              on ? "bg-bg-inverse text-fg-inverse" : "surface rounded-full text-fg-muted hover:border-line-strong hover:text-fg",
             )}
           >
             {item.label}
             {typeof item.count === "number" && (
-              <span className={cn("text-micro font-mono tabular-nums", on ? "text-fg-inverse/60" : "text-fg-subtle")}>{item.count}</span>
+              <span className={cn("font-mono text-[11px] tabular-nums", on ? "text-fg-inverse/60" : "text-fg-subtle")}>{item.count}</span>
             )}
           </Link>
         );
@@ -112,30 +117,38 @@ export function FilterPills({
 }
 
 /**
- * Lege staat. Nooit "geen data": zeg wat er ontbreekt, waarom, en wat de
- * volgende stap is.
+ * Lege staat (bord 2b). Nooit "geen data": een mini-scène uit de
+ * bibliotheek (wat er nog niet is vervaagd, wat je ervoor doet actief),
+ * een kop, één zin en één knop.
  */
 export function EmptyState({
   icon: Icon,
+  scene,
   title,
   body,
   action,
   className,
 }: {
+  /** Oude vorm; liever `scene`. */
   icon?: React.ComponentType<{ className?: string }>;
+  scene?: MiniItem[];
   title: string;
   body: ReactNode;
   action?: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={cn("surface-quiet flex flex-col items-center px-6 py-12 text-center", className)}>
-      {Icon && (
-        <span className="mb-4 grid size-11 place-items-center rounded-full bg-bg-elevated text-fg-subtle">
-          <Icon className="size-5" aria-hidden />
-        </span>
+    <div className={cn("surface-quiet flex flex-col items-center px-6 py-10 text-center", className)}>
+      {scene ? (
+        <MiniScene items={scene} className="mb-4 w-36" />
+      ) : (
+        Icon && (
+          <span className="mb-4 grid size-11 place-items-center rounded-full bg-bg-elevated text-fg-subtle">
+            <Icon className="size-5" aria-hidden />
+          </span>
+        )
       )}
-      <p className="font-display text-h3 font-bold">{title}</p>
+      <p className="font-display text-h3 font-semibold">{title}</p>
       <div className="mt-2 max-w-md text-copy text-fg-muted">{body}</div>
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -145,6 +158,15 @@ export function EmptyState({
 /** Skeleton voor laadtoestanden; respecteert prefers-reduced-motion. */
 export function Skeleton({ className }: { className?: string }) {
   return <div aria-hidden className={cn("animate-pulse rounded-md bg-bg-muted motion-reduce:animate-none", className)} />;
+}
+
+/** Skeleton van een podium: eerst het isometrische raster, daarna komen de objecten (bord 1h, "Loading"). */
+export function StageSkeleton({ className }: { className?: string }) {
+  return (
+    <div aria-hidden className={cn("stage relative overflow-hidden rounded-[10px] border border-line", className)}>
+      <span className="eyebrow absolute bottom-3 left-3 rounded-full bg-bg-elevated px-2.5 py-1 ring-1 ring-inset ring-line">Laden</span>
+    </div>
+  );
 }
 
 export function SkeletonText({ lines = 3, className }: { lines?: number; className?: string }) {
