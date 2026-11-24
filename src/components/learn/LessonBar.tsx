@@ -21,7 +21,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, className 
       <Link href={shell ? "/app" : "/"} aria-label={shell ? "Naar vandaag" : "Naar de startpagina"} className="shrink-0 text-fg">
         <Mark size={28} />
       </Link>
-      <p className="flex min-w-0 items-center gap-3.5 text-[14px]">
+      <p className="flex min-w-0 flex-1 items-center gap-3.5 text-[14px] md:flex-initial">
         <Link href={courseHref} className="hidden truncate text-fg-muted transition-colors hover:text-fg sm:inline">
           {courseTitle}
         </Link>
@@ -32,6 +32,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, className 
       </p>
       {/* Op een telefoon breken de stappen af naar een eigen regel onder de titel (bord 1h, mobiel). */}
       {children && <div className="order-last flex w-full min-w-0 items-center md:order-none md:mx-auto md:w-auto">{children}</div>}
+      <div className="ml-auto flex shrink-0 items-center gap-1">
       {shell ? (
         <>
           {shell.user.isDemo && (
@@ -49,6 +50,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, className 
           Start gratis
         </Link>
       )}
+      </div>
     </header>
   );
 }

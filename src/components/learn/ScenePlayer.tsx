@@ -191,12 +191,12 @@ export function ScenePlayer({
           {pills}
         </LessonBar>
 
-        <div className={cn("grid min-h-0 flex-1", nav ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_360px]" : "xl:grid-cols-[minmax(0,1fr)_360px]")}>
+        <div className={cn("grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]", nav ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_360px]" : "xl:grid-cols-[minmax(0,1fr)_360px]")}>
           {/* Cursusboom */}
           {nav && <div className="hidden min-h-0 border-r border-line lg:block">{nav}</div>}
 
           {/* Podium: op papier, zonder kader. Het doel linksboven, de bediening zweeft onderin. */}
-          <div className="relative flex min-h-0 flex-col bg-stage">
+          <div className="relative flex min-h-0 min-w-0 flex-col bg-stage">
             <SceneView
               scene={scene}
               step={active}
@@ -218,7 +218,7 @@ export function ScenePlayer({
           </div>
 
           {/* Paneel */}
-          <aside aria-label="Stapinformatie" className="flex min-h-0 flex-col border-t border-line xl:border-l xl:border-t-0">
+          <aside aria-label="Stapinformatie" className="flex min-h-0 min-w-0 flex-col border-t border-line xl:border-l xl:border-t-0">
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
               <div className="flex items-center justify-between gap-3">
                 <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-info-text">
