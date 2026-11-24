@@ -7,6 +7,7 @@ Korte referentie voor wie een pagina, component of scène bouwt. De waarheid sta
 | Tokens (kleur, type, radius, schaduw, licht/donker) | `src/app/globals.css` (v2, uit `handoff/globals.v2.css`) — `@theme` en de `:root` / `[data-theme="dark"]`-blokken |
 | Utilities (`surface`, `tile`, `wash`, `field`, …) | `src/app/globals.css` — `@utility`-blokken |
 | UI-componenten | `src/components/ui/` (Button, Card, Badge, Nav, Progress, Section, Logo, ThemeToggle, Reveal, CountUp) |
+| Labs (interactieve begrippen) | `src/lab/` (tokens, primitieven, speelgoedmodel, vier labs) en `src/components/content/labs.tsx`; zie [human-ahead/visualization-system.md](human-ahead/visualization-system.md) |
 | Merk en mini-scènes | `src/components/ui/Logo.tsx` (soort `logo` uit de engine, `--mark-ink-*` voor het donkere thema), `src/components/brand/MiniScene.tsx` + `src/content/mini-scenes.ts` (stilstaande scènes voor kaarten en lege staten), `src/engine/tokens.ts` (de enige plek met letterlijke kleurwaarden, voor losse SVG's en het OG-beeld) |
 | Leeromgeving: schil, lesweergave, cursusboom, zoekpalet | `src/components/learn/` (AppShell, LessonPlayer, ScenePlayer, LessonChrome, LessonSidebar, CommandMenu, Curriculum) |
 | Kleur per cursus | `src/content/hues.ts` (`courseHue`, `courseStyle`) |

@@ -14,9 +14,13 @@ Je hoeft geen techniek te begrijpen om AI te gebruiken. Je moet wél één mecha
 
 **Generatieve AI** is wat er gebeurt als je die methode omdraait. In plaats van te vragen "is dit een kat?", vraag je "maak een kat". Het systeem gebruikt dezelfde patronen om iets nieuws te produceren dat op de voorbeelden lijkt.
 
+<TokenizerLab />
+
 **Een LLM** — Large Language Model — is generatieve AI voor taal. Het heeft een onvoorstelbare hoeveelheid tekst gezien en daaruit geleerd welke woorden meestal op welke woorden volgen. Als je iets vraagt, doet het één ding, steeds opnieuw: *wat is hier het waarschijnlijkste volgende stukje tekst?* Het schrijft woord voor woord, en elk woord wordt gekozen omdat het past bij alles ervoor.
 
 Dat is alles. Er is geen kast met feiten. Er is geen controle op waarheid. Er is een heel goed gevoel voor wat erbij hoort.
+
+<EmbeddingSpace />
 
 <ConceptDiagram title="Wat een LLM doet als je iets vraagt" steps={[
   { label: "Jouw vraag + context", sub: "Zijn hele wereld op dat moment" },
@@ -38,7 +42,11 @@ Stel je voert in: *"Schrijf een vriendelijke herinnering voor een klant die zijn
 3. Het voegt dat woord toe aan de tekst en voorspelt het volgende. En het volgende. Honderden keren.
 4. Elk woord wordt gekozen op basis van patronen uit miljoenen herinneringsmails die het ooit heeft gezien — plus alles wat jij erbij hebt gezet.
 
-Daarom werkt het zo goed voor dit soort taken: herinneringsmails volgen een patroon, en patronen zijn precies waar het model goed in is.
+<NextTokenLab />
+
+Daarom werkt het zo goed voor dit soort taken: herinneringsmails volgen een patroon, en patronen zijn precies waar het model goed in is. In het lab hierboven zie je het verschil: het begin "Herinnering" schrijft keurig door, het begin "Uurtarief" produceert een bedrag dat er goed uitziet en nergens op slaat.
+
+<AttentionLab />
 
 En daarom gaat het mis bij: *"Hoeveel staat er nog open bij klant Jansen?"* Dat is geen patroon. Dat is een feit dat alleen in jouw boekhouding staat. Het model heeft geen toegang en verzint een bedrag dat eruitziet als een openstaand bedrag.
 

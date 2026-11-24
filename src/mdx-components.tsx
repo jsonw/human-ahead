@@ -5,6 +5,7 @@ import { BeforeAfter, BuildStep, ComparisonCards, ConceptDiagram, DecisionMatrix
 import { AutomationMap } from "@/components/content/AutomationMap";
 import { ExampleComparison } from "@/components/content/ExampleComparison";
 import { PromptBlock } from "@/components/content/PromptBlock";
+import { AttentionLab, EmbeddingSpace, NextTokenLab, TokenizerLab } from "@/components/content/labs";
 import { TryIt } from "@/components/content/TryIt";
 import { slugify } from "@/lib/utils";
 
@@ -71,6 +72,10 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Definition,
     PullQuote,
     AutomationMap,
+    TokenizerLab,
+    NextTokenLab,
+    EmbeddingSpace,
+    AttentionLab,
     ...components,
   };
 }

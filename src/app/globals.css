@@ -422,6 +422,44 @@
   border-left: 2px solid var(--rule, var(--edge));
 }
 
+/* Schuifregelaar in de labs: spoor in --line, knop in inkt, focusring in --edge. */
+@utility lab-range {
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  &::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7.5px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-elevated);
+    background: var(--edge);
+  }
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-elevated);
+    background: var(--edge);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--edge);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
 @utility field {
   width: 100%;
   border-radius: var(--radius-field);
