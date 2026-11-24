@@ -30,7 +30,7 @@ export const aiOperatingSystem: Course = {
       title: "Stop met losse tools",
       promise: "Je begint bij het probleem, niet bij de tool.",
       lessons: [
-        { slug: "van-tool-first-naar-probleem-first", title: "Van tool-first naar probleem-first", kind: "read", minutes: 12, free: true, summary: "Waarom 'we hebben nu Copilot' geen strategie is, en wat wel." },
+        { slug: "van-tool-first-naar-probleem-first", scene: "probleem-first", version: 2, title: "Van tool-first naar probleem-first", kind: "read", minutes: 12, free: true, summary: "Waarom 'we hebben nu Copilot' geen strategie is, en wat wel." },
         { slug: "inventariseer-wat-er-al-gebruikt-wordt", title: "Inventariseer wat er al gebruikt wordt", kind: "exercise", minutes: 30, summary: "Inclusief de tools waar niemand toestemming voor heeft gevraagd. Een register in een uur." },
       ],
       quiz: [
@@ -42,7 +42,7 @@ export const aiOperatingSystem: Course = {
       title: "AI-volwassenheid",
       promise: "Je weet waar je staat en wat de volgende stap is.",
       lessons: [
-        { slug: "verkennen-adopteren-integreren-opschalen", title: "Verkennen, adopteren, integreren, opschalen", kind: "explain", minutes: 14, summary: "Vier fasen, met per fase wat typisch is en wat de valkuil is." },
+        { slug: "verkennen-adopteren-integreren-opschalen", scene: "vier-fasen-volwassenheid", version: 2, title: "Verkennen, adopteren, integreren, opschalen", kind: "explain", minutes: 14, summary: "Vier fasen, met per fase wat typisch is en wat de valkuil is." },
         { slug: "doe-de-volwassenheidsmeting", title: "Doe de volwassenheidsmeting", kind: "exercise", minutes: 25, summary: "Twintig vragen, eerlijk beantwoord. Het resultaat bepaalt je roadmap." },
       ],
       quiz: [
@@ -54,7 +54,7 @@ export const aiOperatingSystem: Course = {
       title: "Governance",
       promise: "Je hebt regels die medewerkers begrijpen en gebruiken.",
       lessons: [
-        { slug: "eigenaarschap-goedgekeurde-tools-gegevensomgang-controle-risiconiveaus", title: "Eigenaarschap, goedgekeurde tools, gegevensomgang, controle, risiconiveaus", kind: "explain", minutes: 18, summary: "Vijf onderdelen van een AI-beleid op één A4. Geen juridisch document, een werkafspraak." },
+        { slug: "eigenaarschap-goedgekeurde-tools-gegevensomgang-controle-risiconiveaus", scene: "governance-vijf-onderdelen", version: 2, title: "Eigenaarschap, goedgekeurde tools, gegevensomgang, controle, risiconiveaus", kind: "explain", minutes: 18, summary: "Vijf onderdelen van een AI-beleid op één A4. Geen juridisch document, een werkafspraak." },
         { slug: "schrijf-je-ai-beleid", title: "Schrijf je AI-beleid", kind: "exercise", minutes: 40, summary: "Vul het sjabloon in, laat het door twee collega's lezen en pas aan tot ze het snappen." },
       ],
       quiz: [
@@ -66,7 +66,7 @@ export const aiOperatingSystem: Course = {
       title: "Privacy en beveiliging",
       promise: "Je kent de Europese context goed genoeg om de juiste vragen te stellen.",
       lessons: [
-        { slug: "persoonsgegevens-bedrijfsvertrouwelijke-data-en-verwerkers", sources: [{ title: "Europese Commissie, AI Act: regulatory framework (toepassingskalender)", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", accessed: "2026-11-19", note: "verboden praktijken sinds 2 februari 2025; GPAI sinds 2 augustus 2025; verordening van toepassing sinds 2 augustus 2026 met uitzonderingen" }, { title: "AVG artikel 28 (verwerker) en artikel 33 (melding datalek, 72 uur) — EUR-Lex 32016R0679", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", accessed: "2026-11-19", note: "verwerkersovereenkomst verplicht; melding binnen 72 uur" }, { title: "Autoriteit Persoonsgegevens, AVG-richtlijnen voor generatieve AI", url: "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-helpt-ontwikkelaars-en-organisaties-met-nieuwe-avg-richtlijnen-voor-generatieve-ai", accessed: "2026-11-19", note: "AP waarschuwt voor datalekken via chatbots; verwerkersovereenkomst vereist" }, { title: "OpenAI, How your data is used to improve model performance", url: "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/", accessed: "2026-11-19", note: "consumentenaccounts: training standaard aan, uit te zetten; zakelijk: standaard uit" }, { title: "Anthropic, Is my data used for model training?", url: "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training", accessed: "2026-11-19", note: "consumentenversie: alleen bij opt-in" }], title: "Persoonsgegevens, bedrijfsvertrouwelijke data en verwerkers", kind: "explain", minutes: 18, summary: "AVG-basis en de AI-verordening op educatief niveau. Wat je zelf kunt regelen en wanneer je advies inwint. Geen juridisch advies." },
+        { slug: "persoonsgegevens-bedrijfsvertrouwelijke-data-en-verwerkers", scene: "drie-soorten-gegevens", version: 2, sources: [{ title: "Europese Commissie, AI Act: regulatory framework (toepassingskalender)", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", accessed: "2026-11-19", note: "verboden praktijken sinds 2 februari 2025; GPAI sinds 2 augustus 2025; verordening van toepassing sinds 2 augustus 2026 met uitzonderingen" }, { title: "AVG artikel 28 (verwerker) en artikel 33 (melding datalek, 72 uur) — EUR-Lex 32016R0679", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", accessed: "2026-11-19", note: "verwerkersovereenkomst verplicht; melding binnen 72 uur" }, { title: "Autoriteit Persoonsgegevens, AVG-richtlijnen voor generatieve AI", url: "https://www.autoriteitpersoonsgegevens.nl/actueel/ap-helpt-ontwikkelaars-en-organisaties-met-nieuwe-avg-richtlijnen-voor-generatieve-ai", accessed: "2026-11-19", note: "AP waarschuwt voor datalekken via chatbots; verwerkersovereenkomst vereist" }, { title: "OpenAI, How your data is used to improve model performance", url: "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/", accessed: "2026-11-19", note: "consumentenaccounts: training standaard aan, uit te zetten; zakelijk: standaard uit" }, { title: "Anthropic, Is my data used for model training?", url: "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training", accessed: "2026-11-19", note: "consumentenversie: alleen bij opt-in" }], title: "Persoonsgegevens, bedrijfsvertrouwelijke data en verwerkers", kind: "explain", minutes: 18, summary: "AVG-basis en de AI-verordening op educatief niveau. Wat je zelf kunt regelen en wanneer je advies inwint. Geen juridisch advies." },
         { slug: "bewaartermijnen-en-rechten", title: "Bewaartermijnen en rechten", kind: "read", minutes: 12, summary: "Hoe lang gegevens in AI-tools blijven, wie erbij kan, en de twaalf vragen die je een leverancier stelt." },
       ],
       quiz: [
@@ -78,7 +78,7 @@ export const aiOperatingSystem: Course = {
       title: "Mensen en AI",
       promise: "Je team werkt mét AI, niet ernaast of ertegen.",
       lessons: [
-        { slug: "aanvulling-controle-vaardigheden-verandering", title: "Aanvulling, controle, vaardigheden, verandering", kind: "explain", minutes: 16, summary: "AI als versterking van mensen, controle als vast onderdeel van het werk, en hoe je weerstand serieus neemt." },
+        { slug: "aanvulling-controle-vaardigheden-verandering", scene: "mensen-en-ai-vier-thema", version: 2, title: "Aanvulling, controle, vaardigheden, verandering", kind: "explain", minutes: 16, summary: "AI als versterking van mensen, controle als vast onderdeel van het werk, en hoe je weerstand serieus neemt." },
         { slug: "een-leerplan-voor-je-team", title: "Een leerplan voor je team", kind: "exercise", minutes: 30, summary: "Per rol: wat moet iemand kunnen, welke cursus past, en wanneer." },
       ],
       quiz: [
@@ -90,7 +90,7 @@ export const aiOperatingSystem: Course = {
       title: "ROI",
       promise: "Je kunt onderbouwen wat het oplevert — zonder luchtkastelen.",
       lessons: [
-        { slug: "tijd-omzet-vermeden-kosten-kwaliteit-risico", title: "Tijd, omzet, vermeden kosten, kwaliteit, risico", kind: "explain", minutes: 16, summary: "Vijf soorten opbrengst, hoe je elk meet, en waarom je nooit alleen op tijdwinst rekent." },
+        { slug: "tijd-omzet-vermeden-kosten-kwaliteit-risico", scene: "roi-vijf-bronnen", version: 2, title: "Tijd, omzet, vermeden kosten, kwaliteit, risico", kind: "explain", minutes: 16, summary: "Vijf soorten opbrengst, hoe je elk meet, en waarom je nooit alleen op tijdwinst rekent." },
         { slug: "reken-je-eerste-use-case-door", title: "Reken je eerste use case door", kind: "exercise", minutes: 30, summary: "Nulmeting, kosten, opbrengst per categorie, en de aannames eerlijk erbij." },
       ],
       quiz: [
@@ -102,7 +102,7 @@ export const aiOperatingSystem: Course = {
       title: "AI-roadmap",
       promise: "Je hebt een plan voor 90 dagen dat je maandag kunt starten.",
       lessons: [
-        { slug: "nu-volgende-later", title: "Nu, Volgende, Later", kind: "explain", minutes: 14, summary: "Drie horizonten, met per horizon wat erin hoort en wat je eruit laat." },
+        { slug: "nu-volgende-later", scene: "roadmap-nu-volgende-later", version: 2, title: "Nu, Volgende, Later", kind: "explain", minutes: 14, summary: "Drie horizonten, met per horizon wat erin hoort en wat je eruit laat." },
         { slug: "eindproject-human-ahead-ai-roadmap", title: "Eindproject: Human Ahead AI Roadmap", kind: "project", minutes: 60, summary: "Volwassenheid, beleid, leerplan, ROI-case en roadmap in één document voor je MT of voor jezelf." },
       ],
       quiz: [

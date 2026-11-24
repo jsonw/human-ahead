@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Clock, Lock, Sparkles } from "lucide-react";
 import { CorrectionNote } from "@/components/content/CorrectionNote";
 import { BookmarkButton } from "@/components/learn/BookmarkButton";
 import { LessonCompleteButton } from "@/components/learn/LessonCompleteButton";
+import { LessonBar } from "@/components/learn/LessonBar";
 import { LessonPlayer } from "@/components/learn/LessonPlayer";
 import { ScenePlayer } from "@/components/learn/ScenePlayer";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
@@ -98,14 +99,10 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
 
   const header = (
             <>
-              <Breadcrumbs
-                items={[
-                  { label: "Leren", href: "/app/learn" },
-                  { label: course.title, href: `/app/courses/${course.slug}` },
-                  { label: courseModule.title },
-                ]}
-              />
-              <header className="mt-5">
+              <p className="eyebrow">
+                <span className="rounded-[4px] bg-bg-inverse px-1 py-px text-fg-inverse">{String(course.modules.indexOf(courseModule) + 1).padStart(2, "0")}</span> {courseModule.title}
+              </p>
+              <header className="mt-4">
                 <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{lesson.title}</h1>
                 <ul className="mt-4 flex flex-wrap items-center gap-2">
                   {chips.map((chip) => (
@@ -138,12 +135,6 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
           courseHref={`/app/courses/${course.slug}`}
           prev={prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null}
           next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null}
-          meta={
-            <p className="flex flex-col items-end gap-1">
-              <span className="inline-flex items-center gap-2 text-[15px] font-semibold"><span className="rounded-[6px] bg-bg-inverse px-1.5 py-0.5 font-mono text-[12px] font-medium text-fg-inverse">{String(course.modules.indexOf(courseModule) + 1).padStart(2, "0")}</span>{courseModule.title}</span>
-              <span className="eyebrow">Les {flat.index + 1} van {all.length} · {lesson.minutes} min</span>
-            </p>
-          }
           nav={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />}
           extra={<SceneLessonExtra Body={Body} />}
           finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
@@ -152,22 +143,29 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
     );
   }
 
+  // Tekstles: hetzelfde kader en dezelfde balk als een scèneles, met de boom links en de tekst rechts.
   return (
-    <div data-wide style={courseStyle(course.slug)} className="surface border-line-strong p-5 sm:p-7 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
-      <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} />
-
-      <article className="min-w-0">
-        <LessonPlayer
-          bodyId="lesbody"
-          header={header}
-          body={
-            <div id="lesbody" className="measure text-[17px] leading-[1.65]">
-              {Body ? <Body /> : notFound()}
-            </div>
-          }
-          finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
-        />
-      </article>
+    <div data-wide style={courseStyle(course.slug)} className="surface overflow-hidden rounded-[14px]">
+      <LessonBar courseTitle={course.title} courseHref={`/app/courses/${course.slug}`} title={lesson.title} />
+      <div className="lg:grid lg:grid-cols-[288px_minmax(0,1fr)]">
+        <div className="hidden border-r border-line lg:block">
+          <div className="sticky top-4 h-[calc(100dvh-2rem)]">
+            <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />
+          </div>
+        </div>
+        <article className="min-w-0 px-5 py-7 sm:px-10 sm:py-9">
+          <LessonPlayer
+            bodyId="lesbody"
+            header={header}
+            body={
+              <div id="lesbody" className="measure text-[17px] leading-[1.65]">
+                {Body ? <Body /> : notFound()}
+              </div>
+            }
+            finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
+          />
+        </article>
+      </div>
     </div>
   );
 }

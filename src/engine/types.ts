@@ -140,6 +140,8 @@ export const sceneDefSchema = z
     steps: z.array(stepDefSchema).min(1),
     /** Wat je na afloop kunt. Vinkt af bij de samenvattingsstap. */
     outcomes: z.array(z.string()).default([]),
+    /** Het doel in één zin, linksboven op het podium. Zonder: de eerste uitkomst. */
+    objective: z.string().min(1).optional(),
     /** Ondertitels: alleen bij een actieve toestand (standaard) of altijd. */
     subs: z.enum(["active", "all"]).default("active"),
     /** Lay-outuitzonderingen: paren die bewust dezelfde plek delen omdat ze elkaar afwisselen. */

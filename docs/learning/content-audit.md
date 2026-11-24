@@ -1,6 +1,6 @@
 # Contentaudit
 
-Structureel deel gegenereerd door `scripts/content-audit.ts` op 2026-11-20 over 172 lessen. Het inhoudelijke deel (juistheid, didactiek, relevantie) staat onderaan en is handmatig.
+Structureel deel gegenereerd door `scripts/content-audit.ts` op 2026-11-24 over 172 lessen. Het inhoudelijke deel (juistheid, didactiek, relevantie) staat onderaan en is handmatig.
 
 ## Structuur in cijfers
 
@@ -11,7 +11,7 @@ Structureel deel gegenereerd door `scripts/content-audit.ts` op 2026-11-20 over 
 | Kennischeck (in les of modulequiz) | 172 | 100% |
 | Voorbeeld uit een bedrijf | 157 | 91% |
 | Minstens één visueel component | 135 | 78% |
-| Geanimeerde scène | 8 | 5% |
+| Geanimeerde scène | 64 | 37% |
 | Langer dan 1.500 woorden | 1 | 1% |
 | Met alinea's boven 110 woorden | 13 | 8% |
 | Gemiddelde zinslengte boven 22 woorden | 0 | 0% |

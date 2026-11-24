@@ -14,22 +14,22 @@ Gegenereerd uit `src/content/scenes/rag-ophalen-context-antwoorden.ts` door `scr
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Mens | Klant | subsidie in januari? | (-3, 3) | zichtbaar |
-| `vraag` | E-mail | Klantvraag |  | (-1.5, 1.5) | zichtbaar |
+| `klant` | undefined | Klant | subsidie in januari? | (-7.2, 7.2) | zichtbaar |
+| `vraag` | E-mail | Klantvraag |  | (-3.6, 3.6) | zichtbaar |
 | `zoeker` | Workflow | Ophalen | zoekt op betekenis | (0, 0) | — |
-| `venster` | Geheugen | Context | instructie + regels + vraag | (1.5, -1.5) | — |
-| `model` | AI-model | Taalmodel | formuleert | (3, -3) | — |
-| `concept` | Document | Conceptantwoord | met bron | (5.25, -0.75) | — |
-| `medewerker` | Goedkeuring | Medewerker | ziet antwoord én bron | (8, 2) | — |
-| `antwoord` | Resultaat | Antwoord | naar de klant | (6.5, 3.5) | — |
-| `kennis` | Kennisbank | Kennisbank | eigenaar en datum | (-0.75, 5.25) | — |
-| `garantie` | Document | Garantie | regel 4 | (0.75, 3.75) | — |
-| `levertijd` | Document | Levertijd | regel 9 | (2.25, 2.25) | — |
-| `subsidie` | Document | Subsidie | regel 12 | (3.75, 0.75) | — |
+| `venster` | Geheugen | Context | instructie + regels + vraag | (3.6, -3.6) | — |
+| `model` | Taalmodel | Taalmodel | formuleert | (7.2, -7.2) | — |
+| `concept` | Document | Conceptantwoord | met bron | (12.6, -1.8) | — |
+| `medewerker` | Goedkeuring | Medewerker | ziet antwoord én bron | (19.2, 4.8) | — |
+| `antwoord` | undefined | Antwoord | naar de klant | (15.6, 8.4) | — |
+| `kennis` | Kennisbank | Kennisbank | eigenaar en datum | (-1.8, 12.6) | — |
+| `garantie` | Document | Garantie | regel 4 | (1.8, 9) | — |
+| `levertijd` | Document | Levertijd | regel 9 | (5.4, 5.4) | — |
+| `subsidie` | Document | Subsidie | regel 12 | (9, 1.8) | — |
 
 ## Verbindingen
 
-`klant` → `vraag` · `vraag` → `model` (boog) · `vraag` → `zoeker` · `kennis` → `zoeker` (boog) · `zoeker` → `venster` · `garantie` → `venster` (boog) · `levertijd` → `venster` (boog) · `subsidie` → `venster` (boog) · `venster` → `model` · `model` → `concept` · `concept` → `medewerker` · `medewerker` → `antwoord` · `model` → `antwoord` (boog)
+`klant` → `vraag` · `vraag` → `model` · `vraag` → `zoeker` · `kennis` → `zoeker` · `zoeker` → `venster` · `garantie` → `venster` · `levertijd` → `venster` · `subsidie` → `venster` · `venster` → `model` · `model` → `concept` · `concept` → `medewerker` · `medewerker` → `antwoord` · `model` → `antwoord`
 
 ## Stappen
 

@@ -14,19 +14,19 @@ Gegenereerd uit `src/content/scenes/workflow-zes-blokken.ts` door `scripts/scene
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `formulier` | Website | Contactformulier | 1 · trigger | (-3, 3) | zichtbaar |
-| `tool` | Applicatie | Make / n8n / Zapier | de tool | (-5, 0) | — |
-| `input` | Document | Invoer | 2 · naam, e-mail, bericht | (-1.5, 1.5) | — |
+| `formulier` | undefined | Contactformulier | 1 · trigger | (-7.2, 7.2) | zichtbaar |
+| `tool` | undefined | Make / n8n / Zapier | de tool | (-12, 0) | — |
+| `input` | Document | Invoer | 2 · naam, e-mail, bericht | (-3.6, 3.6) | — |
 | `logica` | Beslissing | Logica | 3 · ja/nee-vragen | (0, 0) | — |
-| `crm` | Database | CRM | 4 · rij + label | (1.5, -1.5) | — |
-| `melding` | Chat | Melding sales | 4 · bericht | (3.2, 1.2) | — |
-| `output` | Resultaat | Lead zichtbaar | 5 · met bron | (3, -3) | — |
-| `uitzondering` | Workflow | Uitzondering | 6 · geen e-mail | (2, 2) | — |
-| `beheerder` | Mens | Beheerder | melding 'onvolledig' | (2, 4) | — |
+| `crm` | Database | CRM | 4 · rij + label | (3.6, -3.6) | — |
+| `melding` | Chat | Melding sales | 4 · bericht | (7.68, 2.88) | — |
+| `output` | undefined | Lead zichtbaar | 5 · met bron | (7.2, -7.2) | — |
+| `uitzondering` | Workflow | Uitzondering | 6 · geen e-mail | (4.8, 4.8) | — |
+| `beheerder` | undefined | Beheerder | melding 'onvolledig' | (4.8, 9.6) | — |
 
 ## Verbindingen
 
-`formulier` → `input` · `input` → `logica` · `logica` → `crm` · `logica` → `melding` · `crm` → `output` · `melding` → `output` · `logica` → `uitzondering` (boog) · `uitzondering` → `beheerder` · `tool` → `formulier` (boog)
+`formulier` → `input` · `input` → `logica` · `logica` → `crm` · `logica` → `melding` · `crm` → `output` · `melding` → `output` · `logica` → `uitzondering` · `uitzondering` → `beheerder` · `tool` → `formulier`
 
 ## Stappen
 

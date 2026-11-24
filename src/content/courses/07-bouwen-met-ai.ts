@@ -42,7 +42,7 @@ export const bouwenMetAi: Course = {
       title: "Apps bouwen in Lovable-stijl",
       promise: "Je kent de werkwijze die bij elk van deze tools werkt.",
       lessons: [
-        { slug: "beschrijf-genereer-inspecteer-itereer-test", title: "Beschrijf, genereer, inspecteer, itereer, test", kind: "explain", minutes: 16, summary: "Vijf stappen die bij elk product hetzelfde zijn. De kunst zit in beschrijven en inspecteren." },
+        { slug: "beschrijf-genereer-inspecteer-itereer-test", scene: "beschrijf-genereer-inspecteer", version: 2, title: "Beschrijf, genereer, inspecteer, itereer, test", kind: "explain", minutes: 16, summary: "Vijf stappen die bij elk product hetzelfde zijn. De kunst zit in beschrijven en inspecteren." },
         { slug: "van-prompt-naar-werkende-app", title: "Van prompt naar werkende app", kind: "watch-me-build", minutes: 30, summary: "Schermopname: een eenvoudige interne tool van beschrijving tot werkend prototype, inclusief wat we afkeuren en opnieuw laten doen.", video: { provider: "placeholder", id: "c7-prompt-to-app", durationSeconds: 1800 } },
       ],
       quiz: [
@@ -65,7 +65,7 @@ export const bouwenMetAi: Course = {
       title: "API's",
       promise: "Je begrijpt een API-aanroep en kunt er zelf één doen.",
       lessons: [
-        { slug: "endpoint-verzoek-antwoord-authenticatie-json", title: "Endpoint, verzoek, antwoord, authenticatie, JSON", kind: "explain", minutes: 16, summary: "De vijf begrippen die elke API-uitleg gebruikt, met een beginnersvoorbeeld dat je zelf uitvoert." },
+        { slug: "endpoint-verzoek-antwoord-authenticatie-json", scene: "api-verzoek-en-antwoord", version: 2, title: "Endpoint, verzoek, antwoord, authenticatie, JSON", kind: "explain", minutes: 16, summary: "De vijf begrippen die elke API-uitleg gebruikt, met een beginnersvoorbeeld dat je zelf uitvoert." },
         { slug: "je-eerste-api-aanroep", title: "Je eerste API-aanroep", kind: "exercise", minutes: 25, summary: "Haal gegevens op uit een openbare API en lees het antwoord. Geen code nodig." },
       ],
       quiz: [
@@ -77,7 +77,7 @@ export const bouwenMetAi: Course = {
       title: "MCP: Model Context Protocol",
       promise: "Je kunt MCP uitleggen zonder jargon — en weet waar de risico's zitten.",
       lessons: [
-        { slug: "host-client-server-tools-en-context", title: "Host, client, server, tools en context", kind: "explain", minutes: 18, summary: "Hoe een AI-assistent via MCP veilig bij jouw systemen en gegevens kan. De onderdelen en wie wat mag." },
+        { slug: "host-client-server-tools-en-context", scene: "mcp-host-client-server", version: 2, title: "Host, client, server, tools en context", kind: "explain", minutes: 18, summary: "Hoe een AI-assistent via MCP veilig bij jouw systemen en gegevens kan. De onderdelen en wie wat mag." },
         { slug: "permissies-en-beveiligingsgrenzen", title: "Permissies en beveiligingsgrenzen", kind: "read", minutes: 14, summary: "Wat een MCP-server mag, wie dat bepaalt, en waarom 'de AI kan overal bij' nooit het ontwerp mag zijn." },
         { slug: "praktische-scenarios-voor-een-klein-bedrijf", title: "Praktische scenario's voor een klein bedrijf", kind: "read", minutes: 12, summary: "Assistent leest je agenda, je CRM, je documentatie. Wat dat oplevert en wat je eerst regelt." },
       ],
@@ -91,7 +91,7 @@ export const bouwenMetAi: Course = {
       title: "Database en Supabase",
       promise: "Je snapt tabellen, relaties, authenticatie en RLS.",
       lessons: [
-        { slug: "tabellen-relaties-en-authenticatie", title: "Tabellen, relaties en authenticatie", kind: "explain", minutes: 16, summary: "Hoe gegevens zijn georganiseerd en hoe een systeem weet wie je bent." },
+        { slug: "tabellen-relaties-en-authenticatie", scene: "tabellen-relaties-authenticatie", version: 2, title: "Tabellen, relaties en authenticatie", kind: "explain", minutes: 16, summary: "Hoe gegevens zijn georganiseerd en hoe een systeem weet wie je bent." },
         { slug: "row-level-security-uitgelegd", title: "Row Level Security uitgelegd", kind: "explain", minutes: 14, summary: "De regel die bepaalt welke rijen een gebruiker mag zien. Waarom dit niet optioneel is bij klantgegevens." },
       ],
       quiz: [
@@ -103,7 +103,7 @@ export const bouwenMetAi: Course = {
       title: "Beveiliging",
       promise: "Je kent de regels die je nooit overslaat.",
       lessons: [
-        { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen invoer, geef minimale rechten." },
+        { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen invoer, geef minimale rechten." },
         { slug: "eindproject-mijn-eerste-ai-enabled-business-app", title: "Eindproject: Mijn eerste AI-enabled business app", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
       ],
       quiz: [

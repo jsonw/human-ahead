@@ -1,6 +1,7 @@
 import { lerp, progressAt } from "./easing";
 import { bounds } from "./iso";
-import { footprintCorners } from "./primitives";
+import { placeLabels, type LabelInput } from "./labels";
+import { footprintCorners, labelOf } from "./primitives";
 import type { CameraState, ObjectState, SceneDef, SceneState, StepDef, TimelineEvent } from "./types";
 
 /**
@@ -36,16 +37,21 @@ function cloneState(s: SceneState): SceneState {
   return { objects, connections, particles: [], camera: s.camera ? { ...s.camera } : null };
 }
 
-/** Camerakader dat de genoemde objecten omvat. */
+/** Camerakader dat de genoemde objecten omvat, inclusief hun labels zoals de renderer ze plaatst. */
 export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padding: number): CameraState {
-  const pts = ids.flatMap((id) => {
+  const items = ids.flatMap((id) => {
     const o = state.objects[id];
     const def = scene.objects.find((d) => d.id === id);
-    if (!o || !def) return [];
-    // Hoekpunten van voet en top, plus 40 px onder de voet voor het label.
-    const c = footprintCorners(def, o);
-    const lowest = c.floor.reduce((a, b) => (b.y > a.y ? b : a));
-    return [...c.floor, ...c.top, { x: lowest.x, y: lowest.y + 40 }];
+    return o && def ? [{ def, o, c: footprintCorners(def, o) }] : [];
+  });
+  const inputs: LabelInput[] = items.map(({ def, c }) => ({ id: def.id, floor: c.floor, top: c.top, text: (def.label ?? labelOf(def.kind)).toUpperCase(), sub: def.sub ?? null, priority: 1, solid: true }));
+  const placed = placeLabels(inputs);
+  const pts = items.flatMap(({ c }, i) => {
+    // Hoekpunten van voet en top, het geplaatste label, en 16 px boven de top voor een badge.
+    const highest = c.top.reduce((a, b) => (b.y < a.y ? b : a));
+    const r = placed[i]?.rect;
+    const label = r ? [{ x: r.x, y: r.y }, { x: r.x + r.w, y: r.y + r.h }] : [];
+    return [...c.floor, ...c.top, ...label, { x: highest.x, y: highest.y - 16 }];
   });
   const b = bounds(pts, 34 * padding);
   // Onderaan extra ruimte voor de zwevende bedieningsbalk van het podium.

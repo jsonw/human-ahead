@@ -14,17 +14,17 @@ Gegenereerd uit `src/content/scenes/ai-assistent.ts` door `scripts/scene-storybo
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | Mens | Jij | ondernemer | (-2.4, 1.6) | zichtbaar |
-| `chat` | Chat | Assistent | chatvenster | (-0.6, 0.6) | zichtbaar |
-| `model` | AI-model | Taalmodel | voorspelt tekst | (1.8, -0.6) | — |
-| `venster` | Geheugen | Contextvenster | wat het model ziet | (2, 1.8) | — |
-| `briefing` | Document | Briefing | doel, toon, grenzen | (0.2, 3.2) | — |
-| `kennis` | Kennisbank | Bedrijfscontext | 3 documenten | (4, 2) | — |
-| `antwoord` | Resultaat | Antwoord |  | (-3.6, -1.6) | — |
+| `jij` | undefined | Jij | ondernemer | (-5.76, 3.84) | zichtbaar |
+| `chat` | Chat | Assistent | chatvenster | (-1.44, 1.44) | zichtbaar |
+| `model` | Taalmodel | Taalmodel | voorspelt tekst | (4.32, -1.44) | — |
+| `venster` | Geheugen | Contextvenster | wat het model ziet | (4.8, 4.32) | — |
+| `briefing` | Document | Briefing | doel, toon, grenzen | (0.48, 7.68) | — |
+| `kennis` | Kennisbank | Bedrijfscontext | 3 documenten | (9.6, 4.8) | — |
+| `antwoord` | undefined | Antwoord |  | (-8.64, -3.84) | — |
 
 ## Verbindingen
 
-`jij` → `chat` · `chat` → `model` · `model` → `venster` · `briefing` → `venster` (boog) · `kennis` → `venster` (boog) · `chat` → `antwoord`
+`jij` → `chat` · `chat` → `model` · `model` → `venster` · `briefing` → `venster` · `kennis` → `venster` · `chat` → `antwoord`
 
 ## Stappen
 

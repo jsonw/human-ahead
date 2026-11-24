@@ -29,7 +29,7 @@ export const aiMarketing: Course = {
       title: "AI-marketingstrategie",
       promise: "Je hebt een strategie op één pagina voordat je iets maakt.",
       lessons: [
-        { slug: "markt-doelgroep-probleem-aanbod", title: "Markt, doelgroep, probleem, aanbod", kind: "explain", minutes: 16, free: true, summary: "De vier vragen die vóór elke campagne beantwoord moeten zijn, en hoe AI je helpt ze scherper te krijgen." },
+        { slug: "markt-doelgroep-probleem-aanbod", scene: "markt-doelgroep-probleem-aanbod", version: 2, title: "Markt, doelgroep, probleem, aanbod", kind: "explain", minutes: 16, free: true, summary: "De vier vragen die vóór elke campagne beantwoord moeten zijn, en hoe AI je helpt ze scherper te krijgen." },
         { slug: "positionering-en-kanaal", title: "Positionering en kanaal", kind: "read", minutes: 12, summary: "Waarom je anders bent, en waar je klant dat moet horen." },
         { slug: "je-strategie-op-een-pagina", title: "Je strategie op één pagina", kind: "exercise", minutes: 25, summary: "Vul het strategiecanvas in met AI als sparringpartner, niet als auteur." },
       ],
@@ -43,7 +43,7 @@ export const aiMarketing: Course = {
       title: "Klantonderzoek",
       promise: "Je weet wat klanten zeggen — en hoe vertekend dat beeld is.",
       lessons: [
-        { slug: "review-mining-en-interviewsynthese", title: "Review mining en interviewsynthese", kind: "explain", minutes: 16, summary: "Honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en letterlijke taal." },
+        { slug: "review-mining-en-interviewsynthese", scene: "review-mining", version: 2, title: "Review mining en interviewsynthese", kind: "explain", minutes: 16, summary: "Honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en letterlijke taal." },
         { slug: "concurrentie-en-zoekvragen", title: "Concurrentie en zoekvragen", kind: "read", minutes: 12, summary: "Wat concurrenten beloven, wat klanten zoeken, en waar het gat zit." },
         { slug: "steekproefbias-en-grenzen", title: "Steekproefbias en grenzen", kind: "read", minutes: 10, summary: "Reviews schrijven de boze en de blije. Waarom AI-synthese dat versterkt en hoe je corrigeert." },
         { slug: "onderzoek-je-eigen-klanten", title: "Onderzoek je eigen klanten", kind: "exercise", minutes: 35, summary: "Verzamel echte klantuitingen en clusters ze tot vijf pijnpunten in de taal van de klant." },
@@ -58,7 +58,7 @@ export const aiMarketing: Course = {
       title: "Positionering en boodschap",
       promise: "Je hebt een boodschap die van jou is, met bewijs erbij.",
       lessons: [
-        { slug: "waardepropositie-en-boodschaphierarchie", title: "Waardepropositie en boodschaphiërarchie", kind: "explain", minutes: 16, summary: "Eén hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing. Hoe AI je helpt varianten te maken en de beste te kiezen." },
+        { slug: "waardepropositie-en-boodschaphierarchie", scene: "boodschaphierarchie", version: 2, title: "Waardepropositie en boodschaphiërarchie", kind: "explain", minutes: 16, summary: "Eén hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing. Hoe AI je helpt varianten te maken en de beste te kiezen." },
         { slug: "bezwaren-en-bewijs", title: "Bezwaren en bewijs", kind: "read", minutes: 12, summary: "Laat AI je klant spelen en alle bezwaren opnoemen. Dan zoek je per bezwaar het bewijs." },
         { slug: "je-stem-vastleggen", title: "Je stem vastleggen", kind: "exercise", minutes: 25, summary: "Een toonprofiel dat AI kan volgen, gebouwd uit je eigen beste teksten." },
       ],
@@ -72,7 +72,7 @@ export const aiMarketing: Course = {
       title: "Campagneontwikkeling",
       promise: "Je hebt een campagne over alle kanalen, vanuit één idee.",
       lessons: [
-        { slug: "het-grote-idee-en-het-kanaalplan", title: "Het grote idee en het kanaalplan", kind: "explain", minutes: 14, summary: "Eén idee dat op elk kanaal werkt, en per kanaal wat het moet doen." },
+        { slug: "het-grote-idee-en-het-kanaalplan", scene: "grote-idee-kanaalplan", version: 2, title: "Het grote idee en het kanaalplan", kind: "explain", minutes: 14, summary: "Eén idee dat op elk kanaal werkt, en per kanaal wat het moet doen." },
         { slug: "we-bouwen-een-campagne-van-idee-tot-landingspagina", title: "We bouwen een campagne: van idee tot landingspagina", kind: "watch-me-build", minutes: 30, summary: "Schermopname: landingspagina-concept, e-mailreeks, socialposts en betaalde varianten, allemaal uit dezelfde briefing.", video: { provider: "placeholder", id: "c4-campaign-build", durationSeconds: 1800 } },
         { slug: "varianten-maken-zonder-te-verwateren", title: "Varianten maken zonder te verwateren", kind: "exercise", minutes: 30, summary: "Maak per kanaal drie varianten en kies met een vast criterium, niet op gevoel." },
       ],
@@ -86,7 +86,7 @@ export const aiMarketing: Course = {
       title: "Personalisatie",
       promise: "Je personaliseert waar het helpt en laat het waar het eng wordt.",
       lessons: [
-        { slug: "gepaste-personalisatie", title: "Gepaste personalisatie", kind: "explain", minutes: 14, summary: "Segmenteren op gedrag en context in plaats van op persoonskenmerken. Waar de grens ligt." },
+        { slug: "gepaste-personalisatie", scene: "gepaste-personalisatie", version: 2, title: "Gepaste personalisatie", kind: "explain", minutes: 14, summary: "Segmenteren op gedrag en context in plaats van op persoonskenmerken. Waar de grens ligt." },
         { slug: "avg-en-personalisatie", title: "AVG en personalisatie", kind: "read", minutes: 14, summary: "Grondslag, doelbinding, dataminimalisatie. Wat je mag met wat je hebt — in gewone taal, geen juridisch advies." },
       ],
       quiz: [
@@ -99,7 +99,7 @@ export const aiMarketing: Course = {
       title: "Meting",
       promise: "Je weet wat werkt, wat je niet kunt weten, en wat je volgende experiment is.",
       lessons: [
-        { slug: "doel-nulmeting-en-conversie", title: "Doel, nulmeting en conversie", kind: "explain", minutes: 14, summary: "Zonder nulmeting is elke stijging een gevoel. Hoe je vóór de campagne meet." },
+        { slug: "doel-nulmeting-en-conversie", scene: "doel-nulmeting-conversie", version: 2, title: "Doel, nulmeting en conversie", kind: "explain", minutes: 14, summary: "Zonder nulmeting is elke stijging een gevoel. Hoe je vóór de campagne meet." },
         { slug: "cac-attributiegrenzen-en-experimenten", title: "CAC, attributiegrenzen en experimenten", kind: "read", minutes: 14, summary: "Wat een klant je kost, waarom je niet alles kunt toewijzen, en hoe je toch leert." },
         { slug: "eindproject-30-day-growth-campaign", title: "Eindproject: 30-Day Growth Campaign", kind: "project", minutes: 60, summary: "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document — klaar om morgen te starten." },
       ],

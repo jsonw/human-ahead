@@ -23,3 +23,42 @@ Gemiddeld 14 woorden per zin en 0 lessen boven 22 woorden per zin: B1/B2 wordt a
 - De bedrijfsvoorbeelden (157 lessen, 91%): ze zijn het sterkste didactische middel in de catalogus en vormen de personages in de scènes.
 - De Human Ahead-templates (PromptBlock): die zijn de "meeneembare" waarde per les.
 - Les-ID's, modulequizzen en voortgang: ongewijzigd; het `scene`-veld is additief.
+
+## Visual learning: één scène per module (24 november 2026)
+
+De belofte van het platform is visueel leren. Tot deze ronde hadden 8 van de 63 modules een geanimeerde scène; nu hebben alle 63 er een (64 scènes). Per module is de leadles gekozen: de eerste `explain`-les, anders de eerste `read`-les, anders de eerste les. Die les opent nu op één scherm als scène (kader van bord 1h); de tekst staat eronder als "Verdieping".
+
+### Werkwijze (herhaalbaar)
+
+1. **Lezen, niet verzinnen.** Elke scène is gebouwd uit "De kern" en "Samengevat" van de les zelf. De scène voegt geen feiten toe; alles in `body` is herleidbaar naar de lestekst.
+2. **Vaste vorm.** Vijf tot zeven stappen: probleem of idee → twee tot vier stappen techniek/voorbeeld → één `check` met twee opties (één juist, met uitleg bij beide) → samenvatting waarin alle stromen nog één keer lopen.
+3. **Objecten uit de bibliotheek.** Vier tot zeven per scène, uitsluitend soorten uit `src/engine/visuals/library.ts`; de kleur komt uit de familie (mens, AI, data, apps, automatisering, infra, governance, ontwerp), nooit uit de les.
+4. **Bouwer in plaats van handwerk.** `buildScene()` plaatst, verbindt en choreografeert; de auteur schrijft inhoud. Zo blijven 64 scènes consistent in maat, tempo en toon.
+
+### Wat er inhoudelijk verandert
+
+| Cursus | Scènes | Opmerking |
+|---|---:|---|
+| 01 AI voor ondernemers | 5 | vier lagen, assistent of agent, acht criteria, drie fasen klantmoment, impact × inspanning |
+| 02 AI-assistenten | 7 | + drie manieren context, drie patronen, vier rondes, drie lagen assistent, controle op drie plekken |
+| 03 SEO + GEO | 11 | weten/ophalen, crawlen-lezen-indexeren, entiteit, antwoordblok, gestructureerde data, vier routes AI-verkeer, vijf begrippen, kanalen, bronwaardig, concurrent X, GEO-audit |
+| 04 AI Marketing | 6 | vier vragen, review mining, boodschaphiërarchie, grote idee, personalisatie, nulmeting |
+| 05 AI Content | 7 | + zes vragen, briefing-outline-concept, artdirectie, script-storyboard-stem, repurposing, workflow |
+| 06 AI-automatiseren | 7 | + trigger-stappen-acties, webhook, vijf AI-stappen, deterministisch/agentisch, betrouwbaarheid, leadflow |
+| 07 Bouwen met AI | 7 | + beschrijf-genereer-inspecteer, API, MCP, database, vier beveiligingsregels |
+| 08 AI-klantcontact | 7 | + kennisbank, vier soorten assistenten, overdracht, toon, vijf metingen |
+| 09 AI Operating System | 7 | probleem-first, vier fasen, governance, drie soorten gegevens, mensen en AI, ROI, roadmap |
+
+### Aanwijzingen voor de tekst van de leadlessen (volgende revisie)
+
+De scène draagt nu het mechanisme; de tekst hoeft het niet meer stap voor stap te vertellen. Per leadles:
+
+- **Inkorten wat de scène al toont.** De "Zo werkt het"-opsomming kan terug naar één alinea die verwijst naar de stappen; de tekst houdt de definitie, het bedrijfsvoorbeeld, de template (PromptBlock) en de oefening.
+- **Eén zin als doel.** Elke scène heeft een `objective` (of de eerste uitkomst). Zet diezelfde zin bovenaan de les, zodat tekst en scène hetzelfde beloven.
+- **De kennischeck één keer.** De scène heeft een check met uitleg; een tweede, identieke vraag in de tekst is dubbel. Houd in de tekst de reflectievraag ("welke taak van deze week…").
+- **Lange alinea's.** De dertien lessen met alinea's boven 110 woorden (zie de audittabel) zijn nu bijna allemaal leadles; knip ze op bij de volgende revisie, het verhaal zit in de scène.
+- **Wat niet mag vervallen:** bedrijfsvoorbeelden, templates, bronnen met datum, les-ID's en quizvragen; het `scene`-veld blijft additief.
+
+### Contentproductie vanaf nu
+
+Een nieuwe les wordt geschreven mét zijn scène: eerst de zes stappen als tekst (probleem, idee, techniek, voorbeeld, check, samenvatting), dan de scène uit diezelfde zes stappen, dan pas de verdiepende tekst. Een les zonder scène is de uitzondering en wordt in de matrix als "prioriteit 1" gemarkeerd.

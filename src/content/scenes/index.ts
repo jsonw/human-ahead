@@ -1,8 +1,17 @@
 import type { SceneDef } from "@/engine/types";
 import { aiAssistentScene } from "./ai-assistent";
+import * as aiAssistenten from "./ai-assistenten";
+import * as aiAutomatiseren from "./ai-automatiseren";
+import * as aiContent from "./ai-content";
+import * as aiKlantcontact from "./ai-klantcontact";
+import * as aiMarketing from "./ai-marketing";
+import * as aiOperatingSystem from "./ai-operating-system";
+import * as aiVoorOndernemers from "./ai-voor-ondernemers";
+import * as bouwenMetAi from "./bouwen-met-ai";
 import { klantcontactZesToepassingenScene } from "./klantcontact-zes-toepassingen";
 import { promptNaarAppScene } from "./prompt-naar-app";
 import { ragScene } from "./rag-ophalen-context-antwoorden";
+import * as seoGeo from "./seo-geo";
 import { stemprofielBouwenScene } from "./stemprofiel-bouwen";
 import { trucjeOfBriefingScene } from "./trucje-of-briefing";
 import { vijfLagenWebappScene } from "./vijf-lagen-webapp";
@@ -13,10 +22,20 @@ import { workflowZesBlokkenScene } from "./workflow-zes-blokken";
  * naar een scène; de lespagina haalt hem hier op. Scènes zijn data en
  * worden bij het laden gevalideerd, dus een fout in een scène breekt de
  * build en niet de les van een lezer.
+ *
+ * Elke module heeft één scène (de leadles); de losse bestanden zijn de
+ * handgeschreven scènes uit de eerste lichting, de per-cursus-bestanden
+ * zijn gebouwd met `buildScene`.
  */
-const scenes: Record<string, SceneDef> = Object.fromEntries(
-  [aiAssistentScene, workflowZesBlokkenScene, vijfLagenWebappScene, trucjeOfBriefingScene, klantcontactZesToepassingenScene, promptNaarAppScene, stemprofielBouwenScene, ragScene].map((sc) => [sc.id, sc]),
-);
+const perCourse = [aiVoorOndernemers, aiAssistenten, seoGeo, aiMarketing, aiContent, aiAutomatiseren, bouwenMetAi, aiKlantcontact, aiOperatingSystem].flatMap((m) => Object.values(m) as SceneDef[]);
+
+const list: SceneDef[] = [aiAssistentScene, workflowZesBlokkenScene, vijfLagenWebappScene, trucjeOfBriefingScene, klantcontactZesToepassingenScene, promptNaarAppScene, stemprofielBouwenScene, ragScene, ...perCourse];
+
+const scenes: Record<string, SceneDef> = {};
+for (const sc of list) {
+  if (scenes[sc.id]) throw new Error(`Dubbele scène-id: ${sc.id}`);
+  scenes[sc.id] = sc;
+}
 
 export function getScene(id: string | undefined): SceneDef | null {
   if (!id) return null;

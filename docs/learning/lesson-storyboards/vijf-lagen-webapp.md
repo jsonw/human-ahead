@@ -14,18 +14,18 @@ Gegenereerd uit `src/content/scenes/vijf-lagen-webapp.ts` door `scripts/scene-st
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `sam` | Mens | Sam | eigenaar Studio Noord | (-3, 3) | zichtbaar |
-| `frontend` | Applicatie | Frontend | draait in de browser | (-1.5, 1.5) | zichtbaar |
-| `auth` | Beveiliging | Authenticatie | wie ben je | (0.5, 3.5) | — |
+| `sam` | undefined | Sam | eigenaar Studio Noord | (-7.2, 7.2) | zichtbaar |
+| `frontend` | undefined | Frontend | draait in de browser | (-3.6, 3.6) | zichtbaar |
+| `auth` | undefined | Authenticatie | wie ben je | (1.2, 8.4) | — |
 | `backend` | API | Backend | logica op de server | (0, 0) | — |
-| `db` | Database | Database | toegangsregels per rij | (1.5, -1.5) | — |
-| `hosting` | Hosting | Hosting | omgevingsvariabelen | (2, 2) | — |
-| `sleutel` | Document | Geheime sleutel | service role | (3.5, 1) | — |
-| `project` | Resultaat | Project | van Sam | (-5, 0) | — |
+| `db` | Database | Database | toegangsregels per rij | (3.6, -3.6) | — |
+| `hosting` | Server | Hosting | omgevingsvariabelen | (4.8, 4.8) | — |
+| `sleutel` | Document | Geheime sleutel | service role | (8.4, 2.4) | — |
+| `project` | undefined | Project | van Sam | (-12, 0) | — |
 
 ## Verbindingen
 
-`sam` → `frontend` · `frontend` → `auth` (boog) · `frontend` → `backend` · `backend` → `db` · `frontend` → `project` · `hosting` → `backend` (boog) · `sleutel` → `hosting` · `sleutel` → `frontend` (boog)
+`sam` → `frontend` · `frontend` → `auth` · `frontend` → `backend` · `backend` → `db` · `frontend` → `project` · `hosting` → `backend` · `sleutel` → `hosting` · `sleutel` → `frontend`
 
 ## Stappen
 

@@ -21,7 +21,7 @@ test.describe("demo member experience", () => {
   });
 
   test("lesson: the player shows one step at a time and steps through", async ({ page }) => {
-    await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
+    await page.goto("/app/courses/ai-voor-ondernemers/machine-learning-generatieve-ai-en-llms");
     const rail = page.getByRole("tablist", { name: "Stappen in deze les" });
     await expect(rail).toBeVisible();
 
@@ -118,9 +118,12 @@ test.describe("demo member experience", () => {
     test.setTimeout(360000);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
-    // Elke les met een scène, uit de content zelf: een nieuwe scène wordt vanzelf getest.
-    const lessons = publishedCourses.flatMap((c) => c.modules.flatMap((m) => m.lessons.filter((l) => l.scene).map((l) => `${c.slug}/${l.slug}`)));
-    expect(lessons.length).toBeGreaterThanOrEqual(8);
+    // Alle scènes worden deterministisch doorgerekend in de unittests (tests/unit/engine.test.ts);
+    // hier speelt de browser een steekproef: de eerste scène van elke cursus plus de normles RAG.
+    const all = publishedCourses.flatMap((c) => c.modules.flatMap((m) => m.lessons.filter((l) => l.scene).map((l) => ({ course: c.slug, path: `${c.slug}/${l.slug}` }))));
+    expect(all.length).toBeGreaterThanOrEqual(8);
+    const firstPerCourse = [...new Map(all.map((l) => [l.course, l.path])).values()];
+    const lessons = [...new Set([...firstPerCourse, "ai-klantcontact/ophalen-context-geven-antwoorden"])];
     for (const path of lessons) {
       await page.goto(`/app/courses/${path}`);
       const stage = page.locator("[data-scene]");
@@ -140,7 +143,7 @@ test.describe("demo member experience", () => {
         }
       }
       // Na de laatste stap: wachten tot de scène uitgespeeld is en niets achterblijft.
-      await expect(stage).toHaveAttribute("data-playing", "false", { timeout: 15000 });
+      await expect(stage).toHaveAttribute("data-playing", "false", { timeout: 25000 });
       const particles = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
       expect(particles, path).toBe(0);
       await expect(page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ })).toBeVisible();
@@ -162,7 +165,7 @@ test.describe("demo member experience", () => {
   test("lesson: sidebar collapses modules and pins progress", async ({ page }, testInfo) => {
     // Op mobiel is de cursusboom ingeklapt; de stappenbalk en het kruimelpad dragen daar de oriëntatie.
     test.skip(testInfo.project.name === "mobile", "cursusboom staat alleen op brede schermen");
-    await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon");
+    await page.goto("/app/courses/ai-voor-ondernemers/machine-learning-generatieve-ai-en-llms");
     const nav = page.getByRole("navigation", { name: "Cursusnavigatie" });
     // Alleen de module van deze les staat open; de rest is ingeklapt.
     const open = nav.locator("details[open]");

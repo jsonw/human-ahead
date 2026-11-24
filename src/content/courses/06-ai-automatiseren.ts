@@ -43,7 +43,7 @@ export const aiAutomatiseren: Course = {
       title: "No-code automatisering",
       promise: "Je kent de platforms en kiest zonder verkooppraatje.",
       lessons: [
-        { slug: "n8n-make-en-zapier-achtige-platforms", title: "n8n, Make en Zapier-achtige platforms", kind: "explain", minutes: 16, summary: "Wat ze gemeen hebben, waar ze verschillen (hosting, prijsmodel, flexibiliteit) en hoe je kiest." },
+        { slug: "n8n-make-en-zapier-achtige-platforms", scene: "trigger-stappen-acties", version: 2, title: "n8n, Make en Zapier-achtige platforms", kind: "explain", minutes: 16, summary: "Wat ze gemeen hebben, waar ze verschillen (hosting, prijsmodel, flexibiliteit) en hoe je kiest." },
         { slug: "je-eerste-workflow-in-tien-minuten", title: "Je eerste workflow in tien minuten", kind: "quick-win", minutes: 6, summary: "Formulierinzending → bericht in je chat. Eén trigger, één actie, en je snapt het principe.", video: { provider: "placeholder", id: "c6-quickwin-first", durationSeconds: 360 } },
       ],
       quiz: [
@@ -55,7 +55,7 @@ export const aiAutomatiseren: Course = {
       title: "Webhooks en API's",
       promise: "Je kunt aan een collega uitleggen hoe systemen met elkaar praten.",
       lessons: [
-        { slug: "webhooks-de-deurbel", title: "Webhooks: de deurbel", kind: "explain", minutes: 12, summary: "Een systeem belt aan bij een ander zodra er iets gebeurt. Visueel uitgelegd, zonder code." },
+        { slug: "webhooks-de-deurbel", scene: "webhook-de-deurbel", version: 2, title: "Webhooks: de deurbel", kind: "explain", minutes: 12, summary: "Een systeem belt aan bij een ander zodra er iets gebeurt. Visueel uitgelegd, zonder code." },
         { slug: "apis-het-loket", title: "API's: het loket", kind: "explain", minutes: 14, summary: "Een vraag stellen aan een systeem en een antwoord krijgen. Endpoint, verzoek, antwoord, sleutel — met een voorbeeld dat je zelf kunt proberen." },
       ],
       quiz: [
@@ -67,7 +67,7 @@ export const aiAutomatiseren: Course = {
       title: "AI toevoegen",
       promise: "Je weet waar AI in een workflow hoort — en waar niet.",
       lessons: [
-        { slug: "classificeren-samenvatten-routeren-extraheren-concepten", title: "Classificeren, samenvatten, routeren, extraheren, concepten", kind: "explain", minutes: 16, summary: "Vijf plekken waar een model een workflow slimmer maakt, met per plek de controle die erbij hoort." },
+        { slug: "classificeren-samenvatten-routeren-extraheren-concepten", scene: "vijf-ai-stappen-in-een-flow", version: 2, title: "Classificeren, samenvatten, routeren, extraheren, concepten", kind: "explain", minutes: 16, summary: "Vijf plekken waar een model een workflow slimmer maakt, met per plek de controle die erbij hoort." },
         { slug: "een-ai-stap-inbouwen", title: "Een AI-stap inbouwen", kind: "exercise", minutes: 35, summary: "Voeg classificatie toe aan je eerste workflow en test op twintig echte berichten." },
       ],
       quiz: [
@@ -79,7 +79,7 @@ export const aiAutomatiseren: Course = {
       title: "Agents versus workflows",
       promise: "Je weet wanneer je géén agent moet gebruiken.",
       lessons: [
-        { slug: "deterministisch-versus-agentisch", title: "Deterministisch versus agentisch", kind: "explain", minutes: 14, summary: "Een workflow doet elke keer hetzelfde. Een agent beslist zelf de stappen. Wat dat betekent voor voorspelbaarheid en kosten." },
+        { slug: "deterministisch-versus-agentisch", scene: "deterministisch-versus-agentisch", version: 2, title: "Deterministisch versus agentisch", kind: "explain", minutes: 14, summary: "Een workflow doet elke keer hetzelfde. Een agent beslist zelf de stappen. Wat dat betekent voor voorspelbaarheid en kosten." },
         { slug: "wanneer-wel-en-wanneer-niet-een-agent", title: "Wanneer wel, en wanneer niet, een agent", kind: "read", minutes: 12, summary: "Agents voor open, variabele taken met lage foutkosten. Workflows voor alles wat voorspelbaar moet zijn." },
         { slug: "wat-er-misgaat-in-deze-automation", title: "Wat er misgaat in deze automation", kind: "teardown", minutes: 14, summary: "We ontleden een agent-opzet die er slim uitziet en in productie misgaat — en bouwen hem om naar een workflow.", video: { provider: "placeholder", id: "c6-teardown-agent", durationSeconds: 840 } },
       ],
@@ -93,7 +93,7 @@ export const aiAutomatiseren: Course = {
       title: "Betrouwbaarheid",
       promise: "Het blijft werken als jij op vakantie bent.",
       lessons: [
-        { slug: "retries-logging-timeouts-en-ontdubbeling", title: "Retries, logging, timeouts en ontdubbeling", kind: "explain", minutes: 16, summary: "De vier dingen die je toevoegt voordat iets in productie gaat." },
+        { slug: "retries-logging-timeouts-en-ontdubbeling", scene: "retries-logging-timeouts-ontdubbeling", version: 2, title: "Retries, logging, timeouts en ontdubbeling", kind: "explain", minutes: 16, summary: "De vier dingen die je toevoegt voordat iets in productie gaat." },
         { slug: "menselijke-goedkeuring-fallback-en-kosten", title: "Menselijke goedkeuring, fallback en kosten", kind: "explain", minutes: 14, summary: "Waar de goedkeuringsstap zit, wat er gebeurt als een dienst uitvalt, en hoe je kosten per verwerking begrenst." },
         { slug: "monitoring-en-noodstop", title: "Monitoring en noodstop", kind: "exercise", minutes: 25, summary: "Hoe je merkt dat het misgaat vóór je klant het merkt, en hoe je het stopt met één knop." },
       ],
@@ -107,7 +107,7 @@ export const aiAutomatiseren: Course = {
       title: "Bouwen",
       promise: "Je hebt aan het eind iets dat echt draait.",
       lessons: [
-        { slug: "van-formulier-naar-automatische-leadflow", title: "Van formulier naar automatische leadflow", kind: "watch-me-build", minutes: 32, summary: "Schermopname: website-lead → kwalificatie → CRM → persoonlijk conceptbericht → interne melding → opvolgtaak. Compleet, met uitzonderingspad.", video: { provider: "placeholder", id: "c6-leadflow", durationSeconds: 1920 } },
+        { slug: "van-formulier-naar-automatische-leadflow", scene: "formulier-naar-leadflow", version: 2, title: "Van formulier naar automatische leadflow", kind: "watch-me-build", minutes: 32, summary: "Schermopname: website-lead → kwalificatie → CRM → persoonlijk conceptbericht → interne melding → opvolgtaak. Compleet, met uitzonderingspad.", video: { provider: "placeholder", id: "c6-leadflow", durationSeconds: 1920 } },
         { slug: "bouw-je-eigen-versie", title: "Bouw je eigen versie", kind: "build-with-me", minutes: 60, summary: "Bouw mee, met je eigen formulier en je eigen CRM. Pauzeer tussen stappen; de checklist loopt mee." },
         { slug: "eindproject-my-first-ai-automation", title: "Eindproject: My First AI Automation", kind: "project", minutes: 45, summary: "Architectuurcanvas, werkende workflow, documentatie en een noodstop die iedereen kan bedienen." },
       ],

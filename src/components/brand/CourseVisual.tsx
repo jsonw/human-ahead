@@ -78,7 +78,7 @@ const visuals: Record<string, { body: React.ReactNode }> = {
         <rect x="18" y="50" width="28" height="28" rx="8" {...line} fill="var(--bg-elevated)" />
         <rect x="50" y="50" width="28" height="28" rx="8" fill="var(--hue-ink)" stroke="var(--hue-ink)" strokeWidth={2.5} />
         <rect x="82" y="50" width="28" height="28" rx="8" {...line} fill="var(--bg-elevated)" />
-        <path d="M58 64 l5 5 l9 -10" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M58 64 l5 5 l9 -10" fill="none" stroke="var(--bg-elevated)" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
         <path d="M64 50 v-14 M64 78 v14" {...soft} />
       </>
     ),

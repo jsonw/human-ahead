@@ -14,22 +14,22 @@ Gegenereerd uit `src/content/scenes/stemprofiel-bouwen.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `sam` | Mens | Sam | Studio Noord | (-3, 3) | zichtbaar |
-| `t1` | Document | Mail | na eerste gesprek | (-1.5, 5.5) | — |
-| `t2` | Document | Offerte | inleiding | (-0.5, 4.5) | — |
-| `t3` | Document | Post | LinkedIn | (0.5, 3.5) | — |
-| `t4` | Document | Website | over ons | (1.5, 2.5) | — |
-| `t5` | Document | Nieuwsbrief | intro | (2.5, 1.5) | — |
-| `model` | AI-model | Model | benoemt patronen | (0, 0) | — |
-| `analyse` | Document | Analyse | observaties + voorbeelden | (1.5, -1.5) | — |
-| `correctie` | Document | Correctiedocument | uit module 2 | (-3.5, -0.5) | — |
-| `profiel` | Document | Stemprofiel v1 | negen delen | (3, -3) | — |
-| `project` | Geheugen | Project | vaste context | (5, -1) | — |
-| `test` | Resultaat | Testpost | 120 woorden | (4, 1) | — |
+| `sam` | undefined | Sam | Studio Noord | (-7.2, 7.2) | zichtbaar |
+| `t1` | Document | Mail | na eerste gesprek | (-3.6, 13.2) | — |
+| `t2` | Document | Offerte | inleiding | (-1.2, 10.8) | — |
+| `t3` | Document | Post | LinkedIn | (1.2, 8.4) | — |
+| `t4` | Document | Website | over ons | (3.6, 6) | — |
+| `t5` | Document | Nieuwsbrief | intro | (6, 3.6) | — |
+| `model` | Taalmodel | Model | benoemt patronen | (0, 0) | — |
+| `analyse` | Document | Analyse | observaties + voorbeelden | (3.6, -3.6) | — |
+| `correctie` | Document | Correctiedocument | uit module 2 | (-8.4, -1.2) | — |
+| `profiel` | Document | Stemprofiel v1 | negen delen | (7.2, -7.2) | — |
+| `project` | Geheugen | Project | vaste context | (12, -2.4) | — |
+| `test` | undefined | Testpost | 120 woorden | (9.6, 2.4) | — |
 
 ## Verbindingen
 
-`t1` → `model` (boog) · `t2` → `model` (boog) · `t3` → `model` (boog) · `t4` → `model` (boog) · `t5` → `model` (boog) · `model` → `analyse` · `sam` → `analyse` (boog) · `correctie` → `analyse` · `analyse` → `profiel` · `profiel` → `project` · `project` → `test`
+`t1` → `model` · `t2` → `model` · `t3` → `model` · `t4` → `model` · `t5` → `model` · `model` → `analyse` · `sam` → `analyse` · `correctie` → `analyse` · `analyse` → `profiel` · `profiel` → `project` · `project` → `test`
 
 ## Stappen
 

@@ -14,22 +14,22 @@ Gegenereerd uit `src/content/scenes/trucje-of-briefing.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | Mens | Jij |  | (-3, 3) | zichtbaar |
-| `collega` | Mens | Nieuwe collega | slim, snel, weet niets | (-1.5, 1.5) | — |
-| `model` | AI-model | Taalmodel |  | (-1.5, 1.5) | — |
+| `jij` | undefined | Jij |  | (-7.2, 7.2) | zichtbaar |
+| `collega` | undefined | Nieuwe collega | slim, snel, weet niets | (-3.6, 3.6) | — |
+| `model` | Taalmodel | Taalmodel |  | (-3.6, 3.6) | — |
 | `venster` | Geheugen | Contextvenster | wat het model ziet | (0, 0) | — |
-| `trucje` | Document | Trucje | 'wereldklasse copywriter' | (-0.5, 4.5) | — |
-| `doel` | Document | Doel |  | (0.5, 3.5) | — |
-| `context` | Document | Context |  | (1.5, 2.5) | — |
-| `grenzen` | Document | Grenzen |  | (2.5, 1.5) | — |
-| `materiaal` | Kennisbank | Materiaal | voorbeeld erbij | (3.5, 0.5) | — |
-| `vorm` | Document | Vorm |  | (4.5, -0.5) | — |
-| `criteria` | Document | Criteria |  | (5.5, -1.5) | — |
-| `resultaat` | Resultaat | Nieuwsbrief |  | (-5, 0) | — |
+| `trucje` | Document | Trucje | 'wereldklasse copywriter' | (-1.2, 10.8) | — |
+| `doel` | Document | Doel |  | (1.2, 8.4) | — |
+| `context` | Document | Context |  | (3.6, 6) | — |
+| `grenzen` | Document | Grenzen |  | (6, 3.6) | — |
+| `materiaal` | Kennisbank | Materiaal | voorbeeld erbij | (8.4, 1.2) | — |
+| `vorm` | Document | Vorm |  | (10.8, -1.2) | — |
+| `criteria` | Document | Criteria |  | (13.2, -3.6) | — |
+| `resultaat` | undefined | Nieuwsbrief |  | (-12, 0) | — |
 
 ## Verbindingen
 
-`jij` → `model` · `model` → `venster` · `trucje` → `venster` (boog) · `doel` → `venster` (boog) · `context` → `venster` (boog) · `grenzen` → `venster` (boog) · `materiaal` → `venster` (boog) · `vorm` → `venster` (boog) · `criteria` → `venster` (boog) · `model` → `resultaat`
+`jij` → `model` · `model` → `venster` · `trucje` → `venster` · `doel` → `venster` · `context` → `venster` · `grenzen` → `venster` · `materiaal` → `venster` · `vorm` → `venster` · `criteria` → `venster` · `model` → `resultaat`
 
 ## Stappen
 

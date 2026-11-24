@@ -14,18 +14,18 @@ Gegenereerd uit `src/content/scenes/prompt-naar-app.ts` door `scripts/scene-stor
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | Mens | Jij | beschrijft in gewone taal | (-3.6, 1) | zichtbaar |
-| `tool` | Applicatie | Prompt-to-app-tool | genereert de app | (-1.6, 0.2) | — |
-| `app` | Website | Urenregistratie-app | werkt in een middag | (0.6, -0.6) | — |
-| `data` | Database | Echte gegevens | uren en klanten | (2.4, -1.6) | — |
-| `tarieven` | Spreadsheet | Klanttarieven |  | (3.8, 0.4) | — |
-| `collega` | Mens | Medewerker | logt in | (1.4, 2.2) | — |
-| `regels` | Beveiliging | Toegangsregels | wie ziet wat | (2.8, 1.6) | — |
-| `dev` | Mens | Developer | twee uur | (5.8, 2.8) | — |
+| `jij` | undefined | Jij | beschrijft in gewone taal | (-8.64, 2.4) | zichtbaar |
+| `tool` | undefined | Prompt-to-app-tool | genereert de app | (-3.84, 0.48) | — |
+| `app` | undefined | Urenregistratie-app | werkt in een middag | (1.44, -1.44) | — |
+| `data` | Database | Echte gegevens | uren en klanten | (5.76, -3.84) | — |
+| `tarieven` | Spreadsheet | Klanttarieven |  | (9.12, 0.96) | — |
+| `collega` | undefined | Medewerker | logt in | (3.36, 5.28) | — |
+| `regels` | undefined | Toegangsregels | wie ziet wat | (6.72, 3.84) | — |
+| `dev` | undefined | Developer | twee uur | (13.92, 6.72) | — |
 
 ## Verbindingen
 
-`jij` → `tool` · `tool` → `app` · `app` → `data` · `data` → `tarieven` · `collega` → `app` · `app` → `tarieven` (boog) · `regels` → `data` · `dev` → `regels`
+`jij` → `tool` · `tool` → `app` · `app` → `data` · `data` → `tarieven` · `collega` → `app` · `app` → `tarieven` · `regels` → `data` · `dev` → `regels`
 
 ## Stappen
 

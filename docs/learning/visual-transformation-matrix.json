@@ -5,7 +5,7 @@
   "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
   "sequence": "objecten: 1. Regels → 2. Machine learning → 3. Generatieve AI → 4. Agents; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
-  "status": "gepland · prioriteit 1",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Wat AI eigenlijk is",
@@ -33,7 +33,7 @@
   ],
   "pattern": "interactive-simulation",
   "rationale": "de lezer probeert invoer en ziet het effect",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 1
  },
  {
@@ -266,7 +266,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: Aanvraag komt binnen → Classificeer (vaste AI-stap) → Agent: onderzoek de klant (variabel) → Conceptvoorstel → Mens leest en verstuurt → Onbekend bedrijf → handmatig; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (5 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -294,7 +294,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -411,7 +411,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Drie taken → Poortwachters → Weging → Proef → Datum; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "De belangrijkste modellen",
@@ -439,7 +439,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -482,7 +482,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Vóór het klantmoment → Het klantmoment → Ná het klantmoment; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Waar AI waarde oplevert",
@@ -510,7 +510,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -632,7 +632,7 @@
   "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "decision, app, database, security · choice met highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Vind jouw eerste use cases",
@@ -660,7 +660,7 @@
   ],
   "pattern": "decision-tree",
   "rationale": "keuze tussen opties met gevolgen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -949,7 +949,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Context is belangrijker dan trucs",
@@ -977,7 +977,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -1017,7 +1017,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Promptpatronen",
@@ -1046,7 +1046,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -1163,7 +1163,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Concept → Kritiek → Verbeteren → Controleren; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "AI als sparringpartner",
@@ -1191,7 +1191,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -1267,7 +1267,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Systeeminstructie → Kennis → Gesprek; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Projecten en herbruikbare assistenten",
@@ -1296,7 +1296,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -1479,7 +1479,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: Vooraf: briefing en input → Concept → Tussen: kritiek en keuze → Verbeterde versie → Achteraf: vóór verzending → Naar buiten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-assistenten",
   "courseTitle": "Werken met ChatGPT, Claude & AI-assistenten",
   "module": "Betrouwbaarheid",
@@ -1509,7 +1509,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -1556,7 +1556,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Vraag → Kiezen → Retrieval → Antwoord; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Search verandert",
@@ -1586,7 +1586,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -1670,7 +1670,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Crawlen → Renderen en lezen → Indexeren → Kiezen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "SEO-fundamenten blijven belangrijk",
@@ -1699,7 +1699,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -1745,7 +1745,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Wie is dit? → Wat beantwoordt deze pagina? → Is het betrouwbaar? → Bron gekozen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO: Generative Engine Optimization",
@@ -1777,7 +1777,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -1899,7 +1899,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Hoofdkop → Antwoordblok → Uitleg → Bewijs → Volgende stap; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Schrijven voor mensen, search en AI",
@@ -1932,7 +1932,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2013,7 +2013,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Zichtbare pagina → JSON-LD-blok → Systeem leest beide → Begrip; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Gestructureerde data",
@@ -2043,7 +2043,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2127,7 +2127,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Klik met referrer → Klik zonder referrer → AI Overview in Google → Geen klik, naam onthouden; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (5 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-verkeer meten",
@@ -2156,7 +2156,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2332,7 +2332,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Vermelding → Citatie → Zichtbaarheid → Verkeer → Conversie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (5 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-zichtbaarheid meten",
@@ -2361,7 +2361,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2466,7 +2466,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Je website → Google Bedrijfsprofiel → LinkedIn en social → Reviews en directories → Bronnen van derden → Eén entiteit; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (5 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Je kanalen AI-ready maken",
@@ -2495,7 +2495,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2570,7 +2570,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Directheid → Bewijs → Expertise → Originele bijdrage; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Content die wordt gebruikt als bron",
@@ -2599,7 +2599,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2678,7 +2678,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Op hun site → Buiten hun site → In de antwoorden; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (5 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Concurrenten analyseren",
@@ -2704,7 +2704,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2777,7 +2777,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Vindbaarheid → Entiteit → Antwoordbaarheid → Bewijs → Structuur → Onderwerpdekking → Conversie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "GEO-audit en groeisysteem",
@@ -2803,7 +2803,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -2908,7 +2908,7 @@
   "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
   "sequence": "objecten: Markt → Doelgroep → Probleem → Aanbod; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
-  "status": "gepland · prioriteit 1",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "AI-marketingstrategie",
@@ -2936,7 +2936,7 @@
   ],
   "pattern": "interactive-simulation",
   "rationale": "de lezer probeert invoer en ziet het effect",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 1
  },
  {
@@ -3014,7 +3014,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Verzamelen → Classificeren → Tellen → Lezen per thema → Vijf pijnpunten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Klantonderzoek",
@@ -3044,7 +3044,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3157,7 +3157,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Hoofdbelofte → Drie onderbouwingen → Bewijs per onderbouwing → Alle uitingen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Positionering en boodschap",
@@ -3185,7 +3185,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3263,7 +3263,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Hoofdbelofte + bezwaren → Het grote idee → Kanaalplan → Eén briefing → Uitingen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Campagneontwikkeling",
@@ -3292,7 +3292,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3368,7 +3368,7 @@
   "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "decision, app, database, security · choice met highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Personalisatie",
@@ -3397,7 +3397,7 @@
   ],
   "pattern": "decision-tree",
   "rationale": "keuze tussen opties met gevolgen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3442,7 +3442,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Doel → Nulmeting → Primaire conversie → Tussenstappen → Meetplan; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (5 stappen, 0 lay-outfouten)",
   "course": "ai-marketing",
   "courseTitle": "AI Marketing",
   "module": "Meting",
@@ -3471,7 +3471,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3552,7 +3552,7 @@
   "interaction": "keuze: de lezer bepaalt de volgende stap en ziet het gevolg",
   "sequence": "objecten: Doel → Doelgroep → Onderwerp → Vorm → Verspreiding → Conversie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "human, email/chat, ai-model, approval · choice met error/ok",
-  "status": "gepland · prioriteit 1",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Strategie vóór generatie",
@@ -3580,7 +3580,7 @@
   ],
   "pattern": "interactive-simulation",
   "rationale": "de lezer probeert invoer en ziet het effect",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 1
  },
  {
@@ -3621,7 +3621,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Briefing → Outline → Concept → Redactie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Schrijven met AI",
@@ -3650,7 +3650,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3795,7 +3795,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Onderwerp → Compositie → Licht en stijl → Referentie; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Beeld",
@@ -3826,7 +3826,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3868,7 +3868,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Kernstuk → Script → Storyboard → Opname → Montage; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Video en audio",
@@ -3896,7 +3896,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3944,7 +3944,7 @@
   "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
   "sequence": "objecten: Opname + transcript → Inzichtenlijst → Kernstuk → Afgeleiden → Fragmenten; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, ai-model, memory, result · enter stagger",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Hergebruik",
@@ -3970,7 +3970,7 @@
   ],
   "pattern": "practical-workflow",
   "rationale": "hands-on: stappen die de lezer zelf uitvoert",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -3979,7 +3979,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: 1. Idee (uit pijler) → 2. Brief (zes vragen + materiaal) → 3. Concept (outline → tekst) → 4. Review (redactie + factcheck) → 5. Publiceren → 6. Hergebruiken (afgeleiden) → 7. Meten (3 signalen); per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-content",
   "courseTitle": "AI Content Engine",
   "module": "Contentworkflow",
@@ -4008,7 +4008,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4153,7 +4153,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "No-code automatisering",
@@ -4181,7 +4181,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4224,7 +4224,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Gebeurtenis → Bericht naar je adres → Workflow start → Bevestiging terug; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Webhooks en API's",
@@ -4254,7 +4254,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4301,7 +4301,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: Formulier verstuurd → Classificeer: offerte / vraag / spam / onzeker → Onzeker? → mens. Spam? → stop → Extraheer: bedrijf, locatie, budgetindicatie → Concept: eerste reactie in eigen toon → Rij in CRM + concept in concepten-map → Collega leest en verstuurt → Model antwoordt niet → melding, geen concept; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "AI toevoegen",
@@ -4329,7 +4329,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4373,7 +4373,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Doel → Kies tool → Resultaat → Kies opnieuw; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Agents versus workflows",
@@ -4403,7 +4403,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4482,7 +4482,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: Webhook: formulier → Ontdubbeling: inzending-id al gezien? → stop → Log: ontvangen, id, tijdstip → CRM-aanroep met timeout 15 s en 3 retries → Log: resultaat, duur, status → Na 3 retries → melding beheerder, in wachtrij; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Betrouwbaarheid",
@@ -4509,7 +4509,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4588,7 +4588,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: Webhook: contactformulier → Noodstop AAN? Inzending-id nieuw? → Classificeer + extraheer → Route per label; onzeker → mens → CRM: zoek of maak contact + label → Concept eerste reactie, toon Sam → Concept in concepten-map + melding + taak → Sam leest, past aan, verstuurt; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-automatiseren",
   "courseTitle": "Automatiseren met AI, n8n & Make",
   "module": "Bouwen",
@@ -4612,7 +4612,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4763,7 +4763,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Beschrijf → Genereer → Inspecteer → Itereer → Test; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Apps bouwen in Lovable-stijl",
@@ -4791,7 +4791,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4875,7 +4875,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Verzoek → Endpoint → Authenticatie → Verwerking → Antwoord; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "API's",
@@ -4904,7 +4904,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -4948,7 +4948,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Host → Client → Server → Jouw systeem; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "MCP: Model Context Protocol",
@@ -4977,7 +4977,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5059,7 +5059,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Werkblad → Rij → Kolom → Verwijzing; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Database en Supabase",
@@ -5088,7 +5088,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5135,7 +5135,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Omgevingsvariabelen → Autorisatie → Validatie → Least privilege; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "bouwen-met-ai",
   "courseTitle": "Bouwen met AI: Lovable, API's, MCP & moderne apps",
   "module": "Beveiliging",
@@ -5164,7 +5164,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5280,7 +5280,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Vraag komt binnen → Concept uit kennisbank → Medewerker past aan → Eigenaar werkt antwoord bij → Controledatum vernieuwd; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Kennis komt eerst",
@@ -5310,7 +5310,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5351,7 +5351,7 @@
   "interaction": "keuze: de lezer kiest een geval; de tak licht op met besluit en risico",
   "sequence": "objecten: FAQ-bot → Retrieval-assistent → Transactionele assistent → Agent; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "decision, app, database, security · choice met highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Chatbots en assistenten",
@@ -5381,7 +5381,7 @@
   ],
   "pattern": "decision-tree",
   "rationale": "keuze tussen opties met gevolgen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5467,7 +5467,7 @@
   "interaction": "keuze bij de uitzondering: wat doet de flow als de input niet klopt",
   "sequence": "objecten: Klacht of herhaling → Hoge emotie → Gevoelige situatie → Geld en toezeggingen → Onduidelijkheid → Trigger herkend → Bot stopt met antwoorden → Klant krijgt eerlijk bericht; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "trigger, workflow, decision, app/database, result · travel, state",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Escalatie",
@@ -5496,7 +5496,7 @@
   ],
   "pattern": "animated-process",
   "rationale": "workflow-/automatiseringskaart: trigger → stappen → actie",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5538,7 +5538,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Empathie → Helderheid → Transparantie → Bevestiging; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Toon en klantervaring",
@@ -5567,7 +5567,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5608,7 +5608,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Oplossingsgraad → Escalatie → Tevredenheid → Reactietijd → Correcties → Onveilige antwoorden; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-klantcontact",
   "courseTitle": "AI voor klantcontact & KCC",
   "module": "Meting",
@@ -5638,7 +5638,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5678,7 +5678,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "gepland · prioriteit 1",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Stop met losse tools",
@@ -5707,7 +5707,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 1
  },
  {
@@ -5748,7 +5748,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Verkennen → Adopteren → Integreren → Opschalen; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "AI-volwassenheid",
@@ -5776,7 +5776,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5816,7 +5816,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Eigenaarschap → Goedgekeurde tools → Gegevensomgang → Controle → Risiconiveaus; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (6 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Governance",
@@ -5845,7 +5845,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5890,7 +5890,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Openbaar → Bedrijfsvertrouwelijk → Persoonsgegevens; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Privacy en beveiliging",
@@ -5919,7 +5919,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -5964,7 +5964,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Aanvulling → Controle → Vaardigheden → Verandering; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "Mensen en AI",
@@ -5993,7 +5993,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -6034,7 +6034,7 @@
   "interaction": "keuze: waar hoort de controle of sleutel; kennischeck op de laag",
   "sequence": "objecten: Tijd → Omzet → Vermeden kosten → Kwaliteit → Risico; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "app, api, database, security, server · draw, travel heen/terug",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "ROI",
@@ -6063,7 +6063,7 @@
   ],
   "pattern": "system-architecture",
   "rationale": "onderdelen en hun verbindingen",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {
@@ -6103,7 +6103,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten: Nu → Volgende → Later; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v1 (7 stappen, 0 lay-outfouten)",
   "course": "ai-operating-system",
   "courseTitle": "AI Operating System voor je bedrijf",
   "module": "AI-roadmap",
@@ -6132,7 +6132,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 2
  },
  {

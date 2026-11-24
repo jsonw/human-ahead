@@ -32,7 +32,7 @@ export const aiVoorOndernemers: Course = {
       title: "Wat AI eigenlijk is",
       promise: "Je praat zonder hype en zonder angst over AI.",
       lessons: [
-        { slug: "ai-zonder-jargon", title: "AI zonder jargon", kind: "read", minutes: 12, free: true, summary: "Wat mensen bedoelen als ze 'AI' zeggen, en waarom dat vier verschillende dingen tegelijk is." },
+        { slug: "ai-zonder-jargon", scene: "ai-vier-lagen", version: 2, title: "AI zonder jargon", kind: "read", minutes: 12, free: true, summary: "Wat mensen bedoelen als ze 'AI' zeggen, en waarom dat vier verschillende dingen tegelijk is." },
         { slug: "machine-learning-generatieve-ai-en-llms", title: "Machine learning, generatieve AI en LLM's", kind: "read", minutes: 14, free: true, summary: "De drie lagen onder elkaar, en welke laag jij als ondernemer eigenlijk gebruikt." },
         { slug: "waarom-ai-geen-database-of-zoekmachine-is", title: "Waarom AI geen database of zoekmachine is", kind: "read", minutes: 12, summary: "Een taalmodel kent geen feiten; het voorspelt tekst. Dat onderscheid verklaart alles wat daarna misgaat." },
         { slug: "hallucinaties-waarschijnlijkheid-en-betrouwbaarheid", title: "Hallucinaties, waarschijnlijkheid en betrouwbaarheid", kind: "exercise", minutes: 20, summary: "Vijf antwoorden met elk één verzonnen detail. Vind ze, en leer de controles die ze tegenhouden." },
@@ -87,7 +87,7 @@ export const aiVoorOndernemers: Course = {
         { slug: "chatbots-en-ai-assistants", title: "Chatbots en AI-assistenten", kind: "read", minutes: 10, summary: "Van de FAQ-bot van tien jaar geleden naar een assistent die jouw documenten meeleest." },
         { slug: "multimodale-ai", title: "Multimodale AI", kind: "read", minutes: 10, summary: "Tekst, beeld, audio en video in één model. Wat dat praktisch mogelijk maakt voor een klein bedrijf." },
         { slug: "reasoning-modellen", title: "Reasoning-modellen", kind: "read", minutes: 12, summary: "Modellen die eerst 'nadenken' voordat ze antwoorden: wanneer dat loont en wanneer het geldverspilling is." },
-        { slug: "ai-agents", title: "AI-agents", kind: "explain", minutes: 14, summary: "Een agent voert stappen uit in plaats van alleen te antwoorden. Wat dat betekent, en waarom je er voorlopig voorzichtig mee bent." },
+        { slug: "ai-agents", scene: "assistent-of-agent", version: 2, title: "AI-agents", kind: "explain", minutes: 14, summary: "Een agent voert stappen uit in plaats van alleen te antwoorden. Wat dat betekent, en waarom je er voorlopig voorzichtig mee bent." },
         { slug: "ai-agi-en-superintelligence", title: "AI, AGI en superintelligentie", kind: "read", minutes: 12, summary: "Wat deze termen betekenen, wat er nu kan en wat speculatie is — neutraal, zonder doemdenken en zonder evangelie." },
       ],
       quiz: [
@@ -132,7 +132,7 @@ export const aiVoorOndernemers: Course = {
       lessons: [
         { slug: "het-speelveld-openai-anthropic-google-en-open-modellen", title: "Het speelveld: OpenAI, Anthropic, Google en open modellen", kind: "read", minutes: 14, summary: "Wie wat maakt, waar ze zich op richten en waarom 'de beste' per taak verschilt." },
         { slug: "search-first-ai-producten", title: "Search-first AI-producten", kind: "read", minutes: 10, summary: "Perplexity, AI Overviews en ChatGPT Search: antwoorden mét bronnen, en wat dat betekent voor vindbaarheid." },
-        { slug: "acht-criteria-om-een-model-te-kiezen", title: "Acht criteria om een model te kiezen", kind: "explain", minutes: 15, summary: "Redeneren, context, schrijven, onderzoek, multimodaal, integraties, privacy en kosten. Een beslisraster dat blijft werken als de namen veranderen." },
+        { slug: "acht-criteria-om-een-model-te-kiezen", scene: "acht-criteria-model", version: 2, title: "Acht criteria om een model te kiezen", kind: "explain", minutes: 15, summary: "Redeneren, context, schrijven, onderzoek, multimodaal, integraties, privacy en kosten. Een beslisraster dat blijft werken als de namen veranderen." },
         { slug: "kies-je-eigen-standaardtool", title: "Kies je eigen standaardtool", kind: "exercise", minutes: 25, summary: "Weeg je drie belangrijkste taken tegen de acht criteria en leg je keuze vast — met de datum erbij." },
       ],
       quiz: [
@@ -171,7 +171,7 @@ export const aiVoorOndernemers: Course = {
       title: "Waar AI waarde oplevert",
       promise: "Je ziet per bedrijfsfunctie waar de winst zit — en waar het verspilling is.",
       lessons: [
-        { slug: "marketing-sales-en-service", title: "Marketing, sales en service", kind: "read", minutes: 14, summary: "Onderzoek, voorbereiding, concepten en antwoorden: de taken waar AI tijd wint zonder de klant te verliezen." },
+        { slug: "marketing-sales-en-service", scene: "drie-fasen-klantmoment", version: 2, title: "Marketing, sales en service", kind: "read", minutes: 14, summary: "Onderzoek, voorbereiding, concepten en antwoorden: de taken waar AI tijd wint zonder de klant te verliezen." },
         { slug: "operations-administratie-en-research", title: "Operations, administratie en research", kind: "read", minutes: 14, summary: "Classificeren, samenvatten, structureren. En waarom rekenen en afletteren er juist niet bij horen." },
         { slug: "content-software-en-kenniswerk", title: "Content, software en kenniswerk", kind: "read", minutes: 14, summary: "Van eerste concept tot werkende prototype: waar een niet-technische ondernemer verrassend ver komt." },
         { slug: "gebruik-hier-geen-ai-voor", title: "Gebruik hier geen AI voor", kind: "read", minutes: 10, summary: "Beslissingen over mensen, cijfers die moeten kloppen, en situaties waar vertrouwen het product is." },
@@ -212,7 +212,7 @@ export const aiVoorOndernemers: Course = {
       title: "Vind jouw eerste use cases",
       promise: "Je gaat naar huis met een gerangschikte kansenkaart voor je eigen bedrijf.",
       lessons: [
-        { slug: "de-impact-inspanning-matrix", title: "De impact × inspanning-matrix", kind: "explain", minutes: 12, summary: "Vier vakken: quick wins, strategisch, experimenteel en vermijden. Hoe je eerlijk inschat." },
+        { slug: "de-impact-inspanning-matrix", scene: "impact-inspanning-matrix", version: 2, title: "De impact × inspanning-matrix", kind: "explain", minutes: 12, summary: "Vier vakken: quick wins, strategisch, experimenteel en vermijden. Hoe je eerlijk inschat." },
         { slug: "tien-kansen-voor-je-bedrijf", title: "Tien kansen voor je bedrijf", kind: "exercise", minutes: 35, summary: "Loop je week door en schrijf tien concrete kansen op. Niet 'marketing', maar 'de wekelijkse nieuwsbrief in 20 minuten in plaats van twee uur'." },
         { slug: "rangschikken-en-kiezen", title: "Rangschikken en kiezen", kind: "exercise", minutes: 25, summary: "Zet de tien kansen in de matrix. Kies er twee om deze maand te doen en één om te laten liggen." },
         { slug: "eindproject-mijn-ai-opportunity-map", title: "Eindproject: Mijn AI Opportunity Map", kind: "project", minutes: 40, summary: "Vul het sjabloon in, deel het met één collega of sparringpartner en plan de eerste quick win in je agenda." },

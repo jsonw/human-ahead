@@ -14,6 +14,31 @@ Een geanimeerde les is een bestand in `src/content/scenes/`, geregistreerd in `i
 | Beslisboom | `prompt-naar-app` | `choice` licht een tak op; meetwaarde "besluit" |
 | Praktische workflow | `stemprofiel-bouwen` | de bouwstappen van de les als scènestappen |
 
+## 1b. Of: beschrijf de scène en laat de bouwer het werk doen
+
+Sinds 24 november 2026 heeft elke module één scène (64 in totaal, 63 modules). De 56 nieuwe zijn geschreven met `buildScene()` uit `src/content/scenes/patterns.ts`, één bestand per cursus (`ai-assistenten.ts`, `seo-geo.ts`, …). Je beschrijft dan alleen de inhoud; plaatsing, verbindingen, tijdlijn, `alt` en `changes` volgen uit vaste regels:
+
+```ts
+export const mijnScene = buildScene({
+  id: "mijn-scene",
+  title: "Titel van de les",
+  objective: "Eén zin: wat de lezer na afloop ziet.",   // de pil linksboven op het podium
+  outcomes: ["…", "…"],
+  objects: [{ id: "klant", kind: "customer", label: "Klant", sub: "belt" }, …],   // 4–7, in leesvolgorde
+  perRow: 3,                                                                        // slangraster; standaard ≤4 → één rij
+  steps: [
+    { id: "probleem", title: "…", badge: "probleem", body: ["…"], show: ["klant"] },
+    { id: "stroom", title: "…", badge: "techniek", body: ["…"], flow: [["klant", "bot", "request"]], state: { bot: "busy" } },
+    { id: "check", title: "Controleer jezelf", badge: "check", body: ["…"], choice: { prompt: "…", options: [{ id: "a", label: "…", correct: true, note: "…" }, { id: "b", label: "…", correct: false, note: "…" }] } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["…"], flow: "all" },
+  ],
+});
+```
+
+Per stap: `show` laat objecten binnenkomen (gestaffeld), `flow` tekent en laat pakketjes lopen (`[van, naar, toon]`; `"all"` laat alle verbindingen tegelijk lopen), `state` zet toestanden, `highlight`/`dim`/`hide` doen wat ze zeggen. De bouwer vergroot het raster tot `layoutIssues()` nul geeft. Vaste vorm: vijf tot zeven stappen, precies één `check` met een keuze waarvan één optie `correct: true` is, en een `samenvatting` met `flow: "all"`. Alles in `body` komt uit de les zelf ("De kern", "Samengevat"); de scène voegt geen feiten toe.
+
+Op een breed podium (≥ 600 px) kadert de camera altijd alles wat zichtbaar is, labels meegerekend; `focus` telt alleen op een smal scherm. Handmatige scènes (de acht uit de eerste lichting) blijven geldig; daarvoor geldt de volgorde hieronder.
+
 ## 2. Bouw de scène in deze volgorde
 
 1. **Objecten.** Hooguit tien. Kies per object een `kind` uit de bibliotheek (74 soorten in zeven families); de kleur komt uit de familie, niet uit de les. Het label is wat de lezer leest (in mono-kapitalen onder het object), `sub` is de toelichting die alleen bij een actieve toestand verschijnt. `at` is het middelpunt van de footprint, in eenheden; zet buren ongeveer 3,5–4,5 eenheden uit elkaar (footprints zijn 2–3 breed). Meer dan ~26 eenheden breed past op een laptop niet in één kader; gebruik dan `focus` per stap. Markeer wat bij het begin zichtbaar is met `visible: true`.

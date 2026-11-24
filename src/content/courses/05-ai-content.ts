@@ -29,7 +29,7 @@ export const aiContent: Course = {
       title: "Strategie vóór generatie",
       promise: "Je weet waarom je iets maakt voordat je het maakt.",
       lessons: [
-        { slug: "doel-doelgroep-onderwerp-vorm-verspreiding-conversie", title: "Doel, doelgroep, onderwerp, vorm, verspreiding, conversie", kind: "explain", minutes: 16, free: true, summary: "Zes vragen die elk contentstuk moet kunnen beantwoorden. Anders is het ruis." },
+        { slug: "doel-doelgroep-onderwerp-vorm-verspreiding-conversie", scene: "zes-vragen-voor-generatie", version: 2, title: "Doel, doelgroep, onderwerp, vorm, verspreiding, conversie", kind: "explain", minutes: 16, free: true, summary: "Zes vragen die elk contentstuk moet kunnen beantwoorden. Anders is het ruis." },
         { slug: "contentpijlers-kiezen", title: "Contentpijlers kiezen", kind: "exercise", minutes: 25, summary: "Drie tot vijf onderwerpen waar je over wílt gaan, afgeleid van wat klanten vragen." },
       ],
       quiz: [
@@ -42,7 +42,7 @@ export const aiContent: Course = {
       title: "Schrijven met AI",
       promise: "Je werkt in een vaste volgorde die kwaliteit afdwingt.",
       lessons: [
-        { slug: "briefing-outline-concept", title: "Briefing, outline, concept", kind: "explain", minutes: 14, summary: "Nooit direct 'schrijf een artikel'. Eerst de briefing, dan de structuur, dan pas tekst." },
+        { slug: "briefing-outline-concept", scene: "briefing-outline-concept", version: 2, title: "Briefing, outline, concept", kind: "explain", minutes: 14, summary: "Nooit direct 'schrijf een artikel'. Eerst de briefing, dan de structuur, dan pas tekst." },
         { slug: "menselijke-redactie-en-factcheck", title: "Menselijke redactie en factcheck", kind: "read", minutes: 14, summary: "Wat jij toevoegt dat het model niet kan: ervaring, voorbeelden, mening, controle." },
         { slug: "schrijf-een-artikel-in-vijf-rondes", title: "Schrijf een artikel in vijf rondes", kind: "exercise", minutes: 40, summary: "Van briefing tot gepubliceerd stuk, met in elke ronde een vaste controle." },
       ],
@@ -69,7 +69,7 @@ export const aiContent: Course = {
       title: "Beeld",
       promise: "Je maakt beeld dat bij je merk past, niet bij het model.",
       lessons: [
-        { slug: "artdirectie-compositie-referentie-en-stijl", title: "Artdirectie, compositie, referentie en stijl", kind: "explain", minutes: 16, summary: "Beeldgeneratie werkt als een briefing aan een fotograaf. Wat je meegeeft en hoe je itereert." },
+        { slug: "artdirectie-compositie-referentie-en-stijl", scene: "artdirectie-vier-elementen", version: 2, title: "Artdirectie, compositie, referentie en stijl", kind: "explain", minutes: 16, summary: "Beeldgeneratie werkt als een briefing aan een fotograaf. Wat je meegeeft en hoe je itereert." },
         { slug: "merkconsistentie-in-beeld", title: "Merkconsistentie in beeld", kind: "exercise", minutes: 30, summary: "Maak een beeldstijlgids van vijf regels en genereer drie beelden die eraan voldoen." },
       ],
       quiz: [
@@ -82,7 +82,7 @@ export const aiContent: Course = {
       title: "Video en audio",
       promise: "Je maakt korte video en audio zonder studio.",
       lessons: [
-        { slug: "scripts-storyboards-en-stem", title: "Scripts, storyboards en stem", kind: "explain", minutes: 14, summary: "Van tekst naar script naar beeldvolgorde. Waar AI helpt en waar je zelf voor de camera moet." },
+        { slug: "scripts-storyboards-en-stem", scene: "script-storyboard-stem", version: 2, title: "Scripts, storyboards en stem", kind: "explain", minutes: 14, summary: "Van tekst naar script naar beeldvolgorde. Waar AI helpt en waar je zelf voor de camera moet." },
         { slug: "short-form-hergebruik-en-ondertitels", title: "Short-form hergebruik en ondertitels", kind: "read", minutes: 12, summary: "Eén lange opname wordt tien korte. Ondertitels als standaard, niet als extra." },
       ],
       quiz: [
@@ -94,7 +94,7 @@ export const aiContent: Course = {
       title: "Hergebruik",
       promise: "Eén interview wordt tien contentstukken.",
       lessons: [
-        { slug: "van-een-expertinterview-naar-tien-stukken", title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, sales-onepager en twee quotes — uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
+        { slug: "van-een-expertinterview-naar-tien-stukken", scene: "interview-naar-tien-stukken", version: 2, title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, sales-onepager en twee quotes — uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
       ],
       quiz: [
         { id: "c5m6q1", kind: "single", prompt: "Wat is de beste bron voor hergebruik?", options: [{ id: "a", text: "Een al gegenereerd artikel" }, { id: "b", text: "Een echt gesprek of interview met eigen kennis en voorbeelden", correct: true }, { id: "c", text: "Een persbericht" }], explanation: "Hergebruik vermenigvuldigt wat erin zit. Steek er iets origineels in, dan komen er tien originele stukken uit. Steek er AI-tekst in, dan krijg je tien keer niets." },
@@ -105,7 +105,7 @@ export const aiContent: Course = {
       title: "Contentworkflow",
       promise: "Je hebt een proces dat volgende maand ook nog draait.",
       lessons: [
-        { slug: "idee-brief-concept-review-publiceren-hergebruiken-meten", title: "Idee → brief → concept → review → publiceren → hergebruiken → meten", kind: "explain", minutes: 16, summary: "Zeven stappen, met per stap wie het doet, hoe lang het duurt en wat de controle is." },
+        { slug: "idee-brief-concept-review-publiceren-hergebruiken-meten", scene: "contentworkflow-zeven-stappen", version: 2, title: "Idee → brief → concept → review → publiceren → hergebruiken → meten", kind: "explain", minutes: 16, summary: "Zeven stappen, met per stap wie het doet, hoe lang het duurt en wat de controle is." },
         { slug: "eindproject-30-day-content-engine", title: "Eindproject: 30-Day Content Engine", kind: "project", minutes: 60, summary: "Pijlers, kalender, workflow, stemprofiel en sjablonen in één systeem dat je deze maand start." },
       ],
       quiz: [

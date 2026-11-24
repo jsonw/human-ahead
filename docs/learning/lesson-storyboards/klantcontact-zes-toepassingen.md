@@ -14,19 +14,19 @@ Gegenereerd uit `src/content/scenes/klantcontact-zes-toepassingen.ts` door `scri
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Mens | Klant |  | (-3, 3) | zichtbaar |
-| `mail` | E-mail | Klantmail | levertijd? retour? | (-1.5, 1.5) | zichtbaar |
-| `ai` | AI-model | AI | classificeert, zoekt, schrijft | (0, 0) | — |
-| `kennis` | Kennisbank | Kennisbank | handleidingen, voorwaarden | (2, 2) | — |
-| `concept` | Document | Conceptantwoord | met bron | (1.5, -1.5) | — |
-| `medewerker` | Goedkeuring | Medewerker | leest, past aan, verstuurt | (3, -3) | — |
-| `antwoord` | Resultaat | Antwoord | naar de klant | (-4.5, -0.5) | — |
-| `samenvatting` | Document | Samenvatting | vijf regels | (-1.5, -3.1) | — |
-| `bot` | Chat | Zelfservice | klant krijgt direct antwoord | (0.2, 4.2) | — |
+| `klant` | undefined | Klant |  | (-7.2, 7.2) | zichtbaar |
+| `mail` | E-mail | Klantmail | levertijd? retour? | (-3.6, 3.6) | zichtbaar |
+| `ai` | Taalmodel | AI | classificeert, zoekt, schrijft | (0, 0) | — |
+| `kennis` | Kennisbank | Kennisbank | handleidingen, voorwaarden | (6.27, 6.27) | — |
+| `concept` | Document | Conceptantwoord | met bron | (3.6, -3.6) | — |
+| `medewerker` | Goedkeuring | Medewerker | leest, past aan, verstuurt | (7.2, -7.2) | — |
+| `antwoord` | undefined | Antwoord | naar de klant | (-10.8, -1.2) | — |
+| `samenvatting` | Document | Samenvatting | vijf regels | (-3.6, -7.44) | — |
+| `bot` | Chat | Zelfservice | klant krijgt direct antwoord | (0.48, 10.08) | — |
 
 ## Verbindingen
 
-`klant` → `mail` · `mail` → `ai` · `ai` → `kennis` (boog) · `ai` → `concept` · `concept` → `medewerker` · `medewerker` → `antwoord` (boog) · `ai` → `medewerker` (boog) · `ai` → `samenvatting` · `samenvatting` → `medewerker` (boog) · `ai` → `antwoord` · `mail` → `bot` · `bot` → `kennis` · `bot` → `antwoord` (boog)
+`klant` → `mail` · `mail` → `ai` · `ai` → `kennis` · `ai` → `concept` · `concept` → `medewerker` · `medewerker` → `antwoord` · `ai` → `medewerker` · `ai` → `samenvatting` · `samenvatting` → `medewerker` · `ai` → `antwoord` · `mail` → `bot` · `bot` → `kennis` · `bot` → `antwoord`
 
 ## Stappen
 

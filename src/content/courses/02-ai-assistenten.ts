@@ -46,7 +46,7 @@ export const aiAssistenten: Course = {
       promise: "Je weet wat een model wel en niet 'weet' op het moment dat je iets vraagt.",
       lessons: [
         { slug: "het-contextvenster-uitgelegd", sources: [{ title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "definitie; chatinterfaces beheren het venster rollend (first in, first out); nauwkeurigheid daalt bij grote context" }], title: "Het contextvenster uitgelegd", kind: "read", minutes: 12, summary: "Alles wat het model ziet, zit in één venster. Wat erbuiten valt bestaat niet. Wat dat betekent voor lange gesprekken." },
-        { slug: "bijlagen-projectkennis-en-gespreksstatus", title: "Bijlagen, projectkennis en gespreksstatus", kind: "explain", minutes: 14, summary: "Drie manieren om context mee te geven, en wanneer je welke gebruikt." },
+        { slug: "bijlagen-projectkennis-en-gespreksstatus", scene: "drie-manieren-context", version: 2, title: "Bijlagen, projectkennis en gespreksstatus", kind: "explain", minutes: 14, summary: "Drie manieren om context mee te geven, en wanneer je welke gebruikt." },
         { slug: "een-gestructureerde-briefing-schrijven", title: "Een gestructureerde briefing schrijven", kind: "exercise", minutes: 25, summary: "Zet je bedrijfscontext één keer goed op papier: wie je bent, voor wie, hoe je klinkt, wat je nooit zegt." },
       ],
       quiz: [
@@ -60,7 +60,7 @@ export const aiAssistenten: Course = {
       title: "Promptpatronen",
       promise: "Tien patronen die vrijwel al je tekstwerk afdekken, met voor-en-na.",
       lessons: [
-        { slug: "herschrijven-samenvatten-en-analyseren", title: "Herschrijven, samenvatten en analyseren", kind: "explain", minutes: 16, summary: "De drie patronen die je dagelijks gebruikt, elk met een zwakke en een sterke versie naast elkaar." },
+        { slug: "herschrijven-samenvatten-en-analyseren", scene: "drie-patronen-dagelijks", version: 2, title: "Herschrijven, samenvatten en analyseren", kind: "explain", minutes: 16, summary: "De drie patronen die je dagelijks gebruikt, elk met een zwakke en een sterke versie naast elkaar." },
         { slug: "vergelijken-genereren-en-bekritiseren", title: "Vergelijken, genereren en bekritiseren", kind: "explain", minutes: 16, summary: "Opties naast elkaar zetten, twintig varianten maken, en het model je eigen werk laten afbreken." },
         { slug: "extraheren-transformeren-classificeren-en-plannen", title: "Extraheren, transformeren, classificeren en plannen", kind: "explain", minutes: 16, summary: "Van rommel naar structuur: gegevens eruit halen, omzetten naar een ander formaat, indelen en stappenplannen maken." },
         { slug: "bouw-je-patroonbibliotheek", title: "Bouw je patroonbibliotheek", kind: "exercise", minutes: 30, summary: "Kies de vijf patronen die je het meest gebruikt en schrijf ze uit in jouw woorden, met een voorbeeld uit je eigen werk." },
@@ -76,7 +76,7 @@ export const aiAssistenten: Course = {
       title: "AI als sparringpartner",
       promise: "Je werkt in rondes, niet in één poging.",
       lessons: [
-        { slug: "concept-kritiek-verbeteren-controleren", title: "Concept → kritiek → verbeteren → controleren", kind: "explain", minutes: 14, summary: "De werkwijze die van een matig eerste antwoord een goed eindproduct maakt. Vier vaste rondes." },
+        { slug: "concept-kritiek-verbeteren-controleren", scene: "vier-rondes", version: 2, title: "Concept → kritiek → verbeteren → controleren", kind: "explain", minutes: 14, summary: "De werkwijze die van een matig eerste antwoord een goed eindproduct maakt. Vier vaste rondes." },
         { slug: "doorvragen-dat-werkt", title: "Doorvragen dat werkt", kind: "read", minutes: 10, summary: "Zes zinnen die vrijwel altijd verbetering opleveren, en twee die het juist slechter maken." },
         { slug: "een-lastig-gesprek-oefenen", title: "Een lastig gesprek oefenen", kind: "exercise", minutes: 25, summary: "Laat de assistent je lastigste klant spelen en oefen het gesprek voordat je het echt voert." },
       ],
@@ -91,7 +91,7 @@ export const aiAssistenten: Course = {
       title: "Projecten en herbruikbare assistenten",
       promise: "Je hoeft je context nooit meer twee keer te typen.",
       lessons: [
-        { slug: "van-chat-naar-systeem", title: "Van chat naar systeem", kind: "explain", minutes: 12, summary: "Projecten, custom GPT's, Claude Projects en Gems: wat ze gemeen hebben en hoe je ze inricht." },
+        { slug: "van-chat-naar-systeem", scene: "drie-lagen-assistent", version: 2, title: "Van chat naar systeem", kind: "explain", minutes: 12, summary: "Projecten, custom GPT's, Claude Projects en Gems: wat ze gemeen hebben en hoe je ze inricht." },
         { slug: "we-bouwen-een-bedrijfsassistent", title: "We bouwen een bedrijfsassistent", kind: "watch-me-build", minutes: 28, summary: "Schermopname: van lege project naar een assistent met systeeminstructie, bedrijfscontext, toonprofiel en kwaliteitslijst.", video: { provider: "placeholder", id: "c2-build-assistant", durationSeconds: 1680 } },
         { slug: "vijf-standaardworkflows", title: "Vijf standaardworkflows", kind: "exercise", minutes: 35, summary: "Marketing, offertes, klantmails, onderzoek en vergaderingen: schrijf per workflow de vaste opdracht uit." },
         { slug: "eindproject-mijn-bedrijfs-ai-assistent", title: "Eindproject: Mijn bedrijfs-AI-assistent", kind: "project", minutes: 45, summary: "Zet alles bij elkaar in een werkende assistent en test hem op drie echte taken van deze week." },
@@ -109,7 +109,7 @@ export const aiAssistenten: Course = {
       lessons: [
         { slug: "bronnen-onzekerheid-en-citaties", title: "Bronnen, onzekerheid en citaties", kind: "read", minutes: 14, summary: "Hoe je bronnen afdwingt, onzekerheid laat benoemen en citaten controleert." },
         { slug: "gevoelige-gegevens", title: "Gevoelige gegevens", kind: "read", minutes: 14, summary: "Persoonsgegevens, bedrijfsgeheimen en klantdata: wat nooit in een gratis account hoort en wat het alternatief is." },
-        { slug: "menselijke-controle-inbouwen", title: "Menselijke controle inbouwen", kind: "explain", minutes: 12, summary: "Waar in je workflow de controlestap zit, en hoe je voorkomt dat die een stempelautomaat wordt." },
+        { slug: "menselijke-controle-inbouwen", scene: "controle-drie-plekken", version: 2, title: "Menselijke controle inbouwen", kind: "explain", minutes: 12, summary: "Waar in je workflow de controlestap zit, en hoe je voorkomt dat die een stempelautomaat wordt." },
       ],
       quiz: [
         { id: "c2m6q1", kind: "scenario", prompt: "Je wilt een klantdossier laten samenvatten in een gratis consumentenaccount. Wat doe je?", options: [{ id: "a", text: "Gewoon doen, het is maar een samenvatting" }, { id: "b", text: "Niet doen: gebruik een zakelijke omgeving met verwerkersovereenkomst of anonimiseer eerst", correct: true }, { id: "c", text: "Alleen de naam weghalen" }], explanation: "Een dossier bevat persoonsgegevens. Gratis accounts bieden doorgaans geen verwerkersovereenkomst en kunnen invoer gebruiken voor training. Dit is een AVG-kwestie, geen handigheidskwestie." },

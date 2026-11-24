@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
-import { Clock, endState, evaluate, evaluateEvents, eventsDuration, initialState, stepDuration } from "./timeline";
+import { Clock, endState, evaluate, evaluateEvents, eventsDuration, frameFor, initialState, stepDuration } from "./timeline";
 import type { SceneDef, SceneState, TimelineEvent } from "./types";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +32,8 @@ export function SceneView({
   controls = true,
   compact = false,
   fill = false,
+  frameless = false,
+  hud,
   className,
   variant = null,
   variantKey = "",
@@ -49,6 +51,10 @@ export function SceneView({
   compact?: boolean;
   /** Vult de hoogte van de ouder in plaats van een vaste verhouding (lespagina op één scherm). */
   fill?: boolean;
+  /** Zonder eigen rand en achtergrond: het podium is dan de kolom zelf (bord 1h). */
+  frameless?: boolean;
+  /** Extra uitleg linksonder naast de toestandspil, bijvoorbeeld de legenda. */
+  hud?: ReactNode;
   className?: string;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -58,6 +64,8 @@ export function SceneView({
   const clock = useRef(new Clock());
   const base = useRef<SceneState>(initialState(scene));
   const reduced = useRef(false);
+  /** Breed podium (≥ 600 px): de camera kadert alles wat zichtbaar is; smal: alleen de focus van de stap (bord 1h, responsive). */
+  const wide = useRef(true);
   const stepRef = useRef(step);
   const holdUntil = useRef<number | null>(null);
   const autoplayRef = useRef(autoplay);
@@ -70,6 +78,8 @@ export function SceneView({
   const [rate] = useState(1);
   const [forceReduced, setForceReduced] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  /** De stap is tot het einde gespeeld (of staat meteen in zijn eindtoestand). */
+  const [finished, setFinished] = useState(false);
 
   const playingRef = useRef(true);
 
@@ -93,13 +103,17 @@ export function SceneView({
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.current = new SceneRenderer(svg, scene);
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
-    const first = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY).camera ?? { cx: 0, cy: 0, w: 640 };
+    const firstState = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY);
+    const firstVisible = Object.keys(firstState.objects).filter((id) => firstState.objects[id].opacity > 0.01);
+    const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
     camera.current.setLegibility(wrap.clientWidth);
+    wide.current = wrap.clientWidth >= 600;
     const ro = new ResizeObserver(() => {
       camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
       camera.current?.setLegibility(wrap.clientWidth);
+      wide.current = wrap.clientWidth >= 600;
     });
     ro.observe(wrap);
 
@@ -130,6 +144,7 @@ export function SceneView({
         const dur = v ? eventsDuration(v) : stepDuration(scene.steps[idx] ?? scene.steps[0]);
         if (clock.current.isRunning && t >= dur) {
           clock.current.pause();
+          setFinished(true);
           if (autoplayRef.current) holdUntil.current = now + 1100;
           else setPlaying(false);
         }
@@ -154,6 +169,16 @@ export function SceneView({
     };
   }, [scene]);
 
+  /** Het kader voor een eindtoestand: op een breed podium alles wat zichtbaar is, anders de focus van de stap. */
+  const targetCamera = useCallback(
+    (state: SceneState) => {
+      if (!wide.current) return state.camera;
+      const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
+      return visible.length ? frameFor(scene, state, visible, 1) : state.camera;
+    },
+    [scene],
+  );
+
   // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
   useEffect(() => {
     const cam = camera.current;
@@ -161,6 +186,7 @@ export function SceneView({
     variantRef.current = null;
     base.current = step === 0 ? initialState(scene) : endState(scene, step - 1);
     const final = evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
+    final.camera = targetCamera(final);
     const focus = scene.steps[step]?.timeline.find((e) => e.action === "focus");
     const now = performance.now();
     holdUntil.current = null;
@@ -170,15 +196,17 @@ export function SceneView({
       clock.current.pause();
       if (final.camera) cam.jump(final.camera);
       setPlaying(false);
+      setFinished(true);
       return;
     }
     if (final.camera) cam.request(final.camera, now + (focus?.start ?? 0), focus?.duration ?? 650);
     clock.current.rate = rate;
     clock.current.start(0);
+    setFinished(false);
     setPlaying(true);
     // `rate` hoort bij de klok, niet bij de stapwissel.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, step]);
+  }, [scene, step, targetCamera]);
 
   useEffect(() => {
     clock.current.rate = rate;
@@ -196,6 +224,7 @@ export function SceneView({
     base.current = stepEnd;
     variantRef.current = variant;
     const final = evaluateEvents(scene, variant, stepEnd, Number.POSITIVE_INFINITY);
+    final.camera = targetCamera(final);
     const focus = variant.find((e) => e.action === "focus");
     holdUntil.current = null;
     if (reduced.current) {
@@ -203,26 +232,30 @@ export function SceneView({
       clock.current.pause();
       if (final.camera) cam.jump(final.camera);
       setPlaying(false);
+      setFinished(true);
       return;
     }
     if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
     clock.current.start(0);
+    setFinished(false);
     setPlaying(true);
-  }, [scene, step, variant, variantKey]);
+  }, [scene, step, variant, variantKey, targetCamera]);
 
   const replay = useCallback(() => {
     const cam = camera.current;
     if (!cam) return;
     const v = variantRef.current;
     const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
+    final.camera = targetCamera(final);
     const focus = (v ?? scene.steps[step]?.timeline ?? []).find((e) => e.action === "focus");
     const start = base.current.camera ?? final.camera;
     if (start) cam.jump(start);
     if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
     holdUntil.current = null;
     clock.current.start(0);
+    setFinished(false);
     setPlaying(true);
-  }, [scene, step]);
+  }, [scene, step, targetCamera]);
 
   // Minder beweging op verzoek van de lezer: elke stap toont meteen zijn eindtoestand.
   useEffect(() => {
@@ -238,6 +271,7 @@ export function SceneView({
     } else {
       if (c.elapsed() >= duration) c.start(0);
       c.resume();
+      setFinished(false);
       setPlaying(true);
     }
   }, [duration]);
@@ -297,7 +331,9 @@ export function SceneView({
 
   const total = scene.steps.length;
   const goStep = (i: number) => onStepChange?.(Math.min(Math.max(i, 0), total - 1));
-  const iconBtn = "grid size-9 place-items-center rounded-[10px] text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg disabled:opacity-35 disabled:hover:bg-transparent";
+  const iconBtn = "grid size-[38px] place-items-center rounded-[8px] text-fg transition-colors hover:bg-bg-muted disabled:opacity-35 disabled:hover:bg-transparent";
+  const zoomBtn = "grid size-[38px] place-items-center rounded-[8px] border border-line-strong bg-bg-elevated text-fg transition-colors hover:bg-bg-muted";
+  const status = forceReduced ? "Minder beweging" : playing ? "Speelt" : finished ? "Stap klaar" : "Pauze";
 
   return (
     <div
@@ -308,7 +344,8 @@ export function SceneView({
       tabIndex={0}
       onKeyDown={onKeyDown}
       className={cn(
-        "scene stage relative isolate select-none overflow-hidden rounded-[10px] border border-line outline-none focus-visible:ring-2 focus-visible:ring-edge",
+        "scene relative isolate select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-edge",
+        frameless ? "bg-stage" : "stage rounded-[10px] border border-line",
         // Het podium heeft altijd een vaste hoogte: anders stuurt de viewBox (die per frame
         // verandert) de hoogte van de SVG en gaat de hele pagina meebewegen.
         fill ? "aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[22rem]" : compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
@@ -333,23 +370,40 @@ export function SceneView({
 
       {controls && (
         <>
-          {/* Zoom, verticaal rechtsboven. */}
-          <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-            <button type="button" onClick={() => camera.current?.zoomBy(1.2)} className="surface grid size-9 place-items-center text-fg-muted transition-colors hover:text-fg" aria-label="Inzoomen (+)">
-              <ZoomIn className="size-4" aria-hidden />
+          {/* Zoom, verticaal rechtsboven: 38 px, hoekradius 8, op de verhoogde laag. */}
+          <div className={cn("absolute flex flex-col gap-1.5", frameless ? "right-[18px] top-[18px]" : "right-3 top-3")}>
+            <button type="button" onClick={() => camera.current?.zoomBy(1.2)} className={zoomBtn} aria-label="Inzoomen (+)">
+              <ZoomIn className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>
-            <button type="button" onClick={() => camera.current?.zoomBy(1 / 1.2)} className="surface grid size-9 place-items-center text-fg-muted transition-colors hover:text-fg" aria-label="Uitzoomen (−)">
-              <ZoomOut className="size-4" aria-hidden />
+            <button type="button" onClick={() => camera.current?.zoomBy(1 / 1.2)} className={zoomBtn} aria-label="Uitzoomen (−)">
+              <ZoomOut className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>
-            <button type="button" onClick={() => void toggleFullscreen()} className="surface grid size-9 place-items-center text-fg-muted transition-colors hover:text-fg" aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
-              {fullscreen ? <Minimize2 className="size-4" aria-hidden /> : <Maximize2 className="size-4" aria-hidden />}
+            <button type="button" onClick={() => void toggleFullscreen()} className={zoomBtn} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
+              {fullscreen ? <Minimize2 className="size-4" strokeWidth={1.8} aria-hidden /> : <Maximize2 className="size-4" strokeWidth={1.8} aria-hidden />}
             </button>
           </div>
 
-          {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, reduced motion. */}
-          <div className="surface absolute inset-x-3 bottom-3 flex items-center gap-2 px-2.5 py-2">
+          {/* Toestand van het podium linksonder, boven de balk (bord 1h, podiumtoestanden). */}
+          <div className={cn("pointer-events-none absolute z-10 flex flex-wrap items-center gap-3", frameless ? "bottom-[90px] left-[18px]" : "bottom-[4.25rem] left-3")}>
+            <span
+              data-status={status}
+              className={cn(
+                "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em]",
+                status === "Stap klaar" ? "bg-ok-soft text-ok-text" : status === "Speelt" ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg-muted ring-1 ring-inset ring-line",
+              )}
+            >
+              {status === "Speelt" && <Play className="size-2.5 fill-current" aria-hidden />}
+              {status === "Pauze" && <Pause className="size-2.5 fill-current" aria-hidden />}
+              {status === "Stap klaar" && "✓ "}
+              {status}
+            </span>
+            {hud}
+          </div>
+
+          {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, minder beweging. */}
+          <div className={cn("surface absolute flex h-[60px] items-center gap-3 rounded-[12px] p-2", frameless ? "inset-x-[18px] bottom-[18px]" : "inset-x-3 bottom-3")}>
             <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
-              <ChevronLeft className="size-4" aria-hidden />
+              <ChevronLeft className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
             <button
               type="button"
@@ -357,27 +411,27 @@ export function SceneView({
               className="grid size-[42px] shrink-0 place-items-center rounded-full bg-bg-inverse text-fg-inverse transition-opacity hover:opacity-85"
               aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}
             >
-              {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4 translate-x-px" aria-hidden />}
+              {playing ? <Pause className="size-[18px]" aria-hidden /> : <Play className="size-[18px] translate-x-px" aria-hidden />}
             </button>
             <button type="button" onClick={() => goStep(step + 1)} disabled={step >= total - 1} className={iconBtn} aria-label="Volgende stap">
-              <ChevronRight className="size-4" aria-hidden />
+              <ChevronRight className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
-            <div className="mx-2 flex min-w-0 flex-1 items-center gap-1.5" aria-hidden>
+            <div className="mx-1 flex min-w-0 flex-1 items-center gap-1.5" aria-hidden>
               {scene.steps.map((s, i) => (
                 <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
               ))}
             </div>
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-fg-muted">
+            <span className="shrink-0 font-mono text-[12px] tabular-nums text-fg-muted">
               {step + 1} / {total}
             </span>
             <button type="button" onClick={replay} className={iconBtn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
-              <RotateCcw className="size-4" aria-hidden />
+              <RotateCcw className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>
             <button
               type="button"
               onClick={() => setForceReduced((v) => !v)}
               aria-pressed={forceReduced}
-              className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors sm:inline-flex", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg-muted hover:text-fg")}
+              className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 font-mono text-[11px] uppercase tracking-[0.04em] transition-colors sm:inline-flex", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg hover:bg-bg-muted")}
               title="Minder beweging: toon elke stap meteen in de eindtoestand"
             >
               Reduced motion

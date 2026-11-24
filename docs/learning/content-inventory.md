@@ -1,6 +1,6 @@
 # Contentinventaris
 
-Gegenereerd door `scripts/content-inventory.ts` op 2026-11-19.
+Gegenereerd door `scripts/content-inventory.ts` op 2026-11-24.
 
 ## Waar de content leeft
 
@@ -22,7 +22,7 @@ Gegenereerd door `scripts/content-inventory.ts` op 2026-11-19.
 | Quizvragen | 121 in 63 modules |
 | Gratis lessen | 11 |
 | Lessen met video (placeholder) | 13; videoblauwdrukken: 0 |
-| Lessen met geanimeerde scène | 8 (8 scènes) |
+| Lessen met geanimeerde scène | 64 (64 scènes) |
 | Artikelen | 18 (21.465 woorden) |
 | Leerpaden | 5 |
 | Begrippen (glossary) | 37 |
@@ -71,15 +71,15 @@ Gegenereerd door `scripts/content-inventory.ts` op 2026-11-19.
 
 | Cursus | Slug | Modules | Lessen | Quizvragen | Woorden/les | Scènes |
 |---|---|---:|---:|---:|---:|---:|
-| AI voor ondernemers | `ai-voor-ondernemers` | 5 | 21 | 16 | 1055 | 0 |
-| Werken met ChatGPT, Claude & AI-assistenten | `ai-assistenten` | 6 | 21 | 18 | 1078 | 2 |
-| SEO + GEO: gevonden worden in Google én AI | `seo-geo-ai-search` | 11 | 39 | 32 | 1066 | 0 |
-| AI Marketing | `ai-marketing` | 6 | 18 | 12 | 1026 | 0 |
-| AI Content Engine | `ai-content` | 7 | 14 | 11 | 962 | 1 |
-| Automatiseren met AI, n8n & Make | `ai-automatiseren` | 7 | 18 | 10 | 1088 | 1 |
-| Bouwen met AI: Lovable, API's, MCP & moderne apps | `bouwen-met-ai` | 7 | 14 | 8 | 1083 | 2 |
-| AI voor klantcontact & KCC | `ai-klantcontact` | 7 | 13 | 7 | 1077 | 2 |
-| AI Operating System voor je bedrijf | `ai-operating-system` | 7 | 14 | 7 | 1068 | 0 |
+| AI voor ondernemers | `ai-voor-ondernemers` | 5 | 21 | 16 | 1055 | 5 |
+| Werken met ChatGPT, Claude & AI-assistenten | `ai-assistenten` | 6 | 21 | 18 | 1078 | 7 |
+| SEO + GEO: gevonden worden in Google én AI | `seo-geo-ai-search` | 11 | 39 | 32 | 1066 | 11 |
+| AI Marketing | `ai-marketing` | 6 | 18 | 12 | 1026 | 6 |
+| AI Content Engine | `ai-content` | 7 | 14 | 11 | 962 | 7 |
+| Automatiseren met AI, n8n & Make | `ai-automatiseren` | 7 | 18 | 10 | 1088 | 7 |
+| Bouwen met AI: Lovable, API's, MCP & moderne apps | `bouwen-met-ai` | 7 | 14 | 8 | 1083 | 7 |
+| AI voor klantcontact & KCC | `ai-klantcontact` | 7 | 13 | 7 | 1077 | 7 |
+| AI Operating System voor je bedrijf | `ai-operating-system` | 7 | 14 | 7 | 1068 | 7 |
 
 ## Geanimeerde scènes
 
@@ -93,3 +93,59 @@ Gegenereerd door `scripts/content-inventory.ts` op 2026-11-19.
 | `prompt-naar-app` | 7 | 2 | 8 |
 | `stemprofiel-bouwen` | 6 | 1 | 12 |
 | `rag-ophalen-context-antwoorden` | 10 | 4 | 12 |
+| `acht-criteria-model` | 6 | 1 | 7 |
+| `assistent-of-agent` | 5 | 1 | 6 |
+| `drie-fasen-klantmoment` | 6 | 1 | 5 |
+| `impact-inspanning-matrix` | 6 | 1 | 6 |
+| `ai-vier-lagen` | 7 | 1 | 5 |
+| `controle-drie-plekken` | 6 | 1 | 6 |
+| `drie-lagen-assistent` | 6 | 1 | 5 |
+| `drie-manieren-context` | 6 | 1 | 5 |
+| `drie-patronen-dagelijks` | 6 | 1 | 5 |
+| `vier-rondes` | 6 | 1 | 6 |
+| `ai-verkeer-vier-routes` | 5 | 1 | 6 |
+| `direct-antwoordblok` | 6 | 1 | 5 |
+| `bronwaardig-vier-eigenschappen` | 6 | 1 | 6 |
+| `waarom-concurrent-wel` | 5 | 1 | 6 |
+| `crawlen-lezen-indexeren` | 6 | 1 | 6 |
+| `drie-soorten-ai-zoeken` | 6 | 1 | 6 |
+| `entiteit-vijf-plekken` | 6 | 1 | 7 |
+| `geo-audit-zeven-dimensies` | 6 | 1 | 5 |
+| `gestructureerde-data` | 6 | 1 | 6 |
+| `kanalen-ai-ready` | 5 | 1 | 7 |
+| `vermelding-citatie-zichtbaarheid` | 5 | 1 | 7 |
+| `boodschaphierarchie` | 6 | 1 | 7 |
+| `grote-idee-kanaalplan` | 6 | 1 | 6 |
+| `doel-nulmeting-conversie` | 5 | 1 | 6 |
+| `gepaste-personalisatie` | 6 | 1 | 6 |
+| `review-mining` | 6 | 1 | 6 |
+| `markt-doelgroep-probleem-aanbod` | 6 | 1 | 6 |
+| `artdirectie-vier-elementen` | 7 | 1 | 7 |
+| `briefing-outline-concept` | 7 | 1 | 7 |
+| `contentworkflow-zeven-stappen` | 7 | 1 | 7 |
+| `interview-naar-tien-stukken` | 7 | 1 | 7 |
+| `script-storyboard-stem` | 7 | 1 | 7 |
+| `zes-vragen-voor-generatie` | 7 | 1 | 7 |
+| `deterministisch-versus-agentisch` | 7 | 1 | 7 |
+| `formulier-naar-leadflow` | 7 | 1 | 7 |
+| `retries-logging-timeouts-ontdubbeling` | 7 | 1 | 6 |
+| `trigger-stappen-acties` | 7 | 1 | 7 |
+| `vijf-ai-stappen-in-een-flow` | 7 | 1 | 7 |
+| `webhook-de-deurbel` | 7 | 1 | 6 |
+| `api-verzoek-en-antwoord` | 7 | 1 | 6 |
+| `beschrijf-genereer-inspecteer` | 7 | 1 | 6 |
+| `mcp-host-client-server` | 7 | 1 | 6 |
+| `tabellen-relaties-authenticatie` | 7 | 1 | 6 |
+| `vier-beveiligingsregels` | 7 | 1 | 7 |
+| `kennisbank-drie-eisen` | 6 | 1 | 6 |
+| `toon-vier-elementen` | 6 | 1 | 7 |
+| `vier-soorten-assistenten` | 6 | 1 | 7 |
+| `vijf-klantcontact-metingen` | 7 | 1 | 7 |
+| `wanneer-ai-overdraagt` | 6 | 1 | 6 |
+| `drie-soorten-gegevens` | 7 | 1 | 7 |
+| `governance-vijf-onderdelen` | 6 | 1 | 7 |
+| `mensen-en-ai-vier-thema` | 7 | 1 | 7 |
+| `probleem-first` | 7 | 1 | 7 |
+| `roadmap-nu-volgende-later` | 7 | 1 | 6 |
+| `roi-vijf-bronnen` | 7 | 1 | 7 |
+| `vier-fasen-volwassenheid` | 7 | 1 | 6 |

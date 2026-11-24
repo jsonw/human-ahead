@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Award,
   BarChart3,
   BookOpen,
   Bookmark,
   ChevronDown,
+  CircleUserRound,
   Compass,
   Hammer,
   LayoutDashboard,
@@ -76,6 +77,131 @@ const groups: Group[] = [
 ];
 
 const planLabel: Record<string, string> = { explore: "Explore", ahead: "Ahead", "ahead-pro": "Ahead Pro", teams: "Teams" };
+
+/** Wat een pagina van de schil mag weten en gebruiken: het zoekvenster en wie er is ingelogd. */
+export type ShellUser = { name: string; plan: string; isAdmin: boolean; isDemo: boolean };
+const ShellContext = createContext<{ openSearch: () => void; user: ShellUser } | null>(null);
+export function useShell() {
+  const ctx = useContext(ShellContext);
+  if (!ctx) throw new Error("useShell buiten AppShell");
+  return ctx;
+}
+/** Zoals `useShell`, maar `null` buiten de schil (bijvoorbeeld een lesvoorproef op de site). */
+export function useShellOptional() {
+  return useContext(ShellContext);
+}
+
+/** Een les op één scherm (bord 1h) heeft zijn eigen balk; de schil houdt zich dan stil. */
+export function isLessonRoute(pathname: string) {
+  return /^\/app\/courses\/[^/]+\/(?!quiz\/)[^/]+\/?$/.test(pathname);
+}
+
+/**
+ * Accountmenu: naam, plan en de persoonlijke pagina's. In de balk van de
+ * schil als pil met naam; in een lesbalk als los icoon, met daarin ook de
+ * vier richtingen zodat je vanuit de les overal komt.
+ */
+export function AccountMenu({ user, compact = false }: { user: ShellUser; compact?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const items = [
+    { label: "Achievements", href: "/app/achievements", icon: Award },
+    ...(user.isAdmin ? [{ label: "Admin", href: "/admin", icon: Shield }] : []),
+    { label: "Profiel", href: "/app/profile", icon: User },
+    { label: "Instellingen", href: "/app/settings", icon: Settings },
+    { label: "Naar de site", href: "/courses", icon: Compass },
+  ];
+  const item = "flex items-center gap-2.5 rounded-sm px-3 py-2 text-copy text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg";
+  const signOut = user.isDemo ? (
+    <a href="/demo?exit=1" className={item}>
+      <LogOut className="size-4" aria-hidden />
+      Demo verlaten
+    </a>
+  ) : (
+    <form action={logout}>
+      <button type="submit" className={cn(item, "w-full text-left")}>
+        <LogOut className="size-4" aria-hidden />
+        Uitloggen
+      </button>
+    </form>
+  );
+
+  return (
+    <div ref={ref} className="relative">
+      {compact ? (
+        <button type="button" onClick={() => setOpen((a) => !a)} aria-expanded={open} aria-haspopup="menu" aria-label="Account en navigatie" className="grid size-10 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg">
+          <CircleUserRound className="size-5" strokeWidth={1.6} aria-hidden />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen((a) => !a)}
+          aria-expanded={open}
+          aria-haspopup="menu"
+          className="flex h-9 items-center gap-2 rounded-full border border-line bg-bg-elevated pl-1 pr-3 text-copy transition-colors hover:border-line-strong"
+        >
+          <span className="grid size-7 place-items-center rounded-full bg-bg-inverse font-display text-micro font-bold text-fg-inverse" aria-hidden>
+            {user.name.trim().charAt(0).toUpperCase() || "?"}
+          </span>
+          <span className="max-w-32 truncate">{user.name.split(" ")[0] || "Account"}</span>
+          <ChevronDown className={cn("size-3.5 text-fg-subtle transition-transform", open && "rotate-180")} aria-hidden />
+        </button>
+      )}
+      {open && (
+        <div role="menu" className="surface-raised absolute right-0 top-full z-50 mt-2 w-60 p-1.5">
+          <div className="px-3 pb-2 pt-1.5">
+            <p className="truncate text-copy font-medium">{user.name}</p>
+            <Badge tone={user.plan === "explore" ? "neutral" : "accent"} className="mt-1">
+              {planLabel[user.plan] ?? user.plan}
+            </Badge>
+          </div>
+          {compact && (
+            <div className="border-t border-line pt-1.5">
+              {groups.map((g) => (
+                <Link key={g.href} role="menuitem" href={g.href} className={item}>
+                  <g.icon className="size-4" aria-hidden />
+                  {g.label}
+                </Link>
+              ))}
+            </div>
+          )}
+          <div className="border-t border-line pt-1.5">
+            {items.map((i) => (
+              <Link key={i.href} role="menuitem" href={i.href} className={item}>
+                <i.icon className="size-4" aria-hidden />
+                {i.label}
+              </Link>
+            ))}
+            {signOut}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /** Een richting in de balk: pil-link, met een uitklapmenu als er meer pagina's onder vallen. */
 function GroupPill({ group, active }: { group: Group; active: boolean }) {
@@ -154,16 +280,16 @@ function GroupPill({ group, active }: { group: Group; active: boolean }) {
 export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: string; plan: string; isAdmin: boolean; isDemo: boolean; children: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [account, setAccount] = useState(false);
   const [search, setSearch] = useState(false);
-  const accountRef = useRef<HTMLDivElement>(null);
+  const user = useMemo<ShellUser>(() => ({ name, plan, isAdmin, isDemo }), [name, plan, isAdmin, isDemo]);
+  const shell = useMemo(() => ({ openSearch: () => setSearch(true), user }), [user]);
+  const lesson = isLessonRoute(pathname);
 
   // Menu's dicht bij navigatie — state aangepast tijdens render, zoals React adviseert.
   const [lastPath, setLastPath] = useState(pathname);
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
-    setAccount(false);
   }
 
   useEffect(() => {
@@ -177,22 +303,6 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    if (!account) return;
-    const onDown = (e: MouseEvent) => {
-      if (!accountRef.current?.contains(e.target as Node)) setAccount(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setAccount(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [account]);
-
   const isActive = (href: string, exact?: boolean) => (exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
   const groupActive = (g: Group) => isActive(g.href, g.exact) || Boolean(g.items?.some((i) => isActive(i.href)));
 
@@ -203,6 +313,20 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
     { label: "Instellingen", href: "/app/settings", icon: Settings },
     { label: "Naar de site", href: "/courses", icon: Compass },
   ];
+
+  // In een les is het leskader het hele scherm: eigen balk, geen schilbalk of demobanner.
+  if (lesson) {
+    return (
+      <ShellContext.Provider value={shell}>
+        <div className="flex min-h-screen flex-col">
+          <main id="main" className="flex-1 p-4" style={{ "--shell-offset": "2rem" } as React.CSSProperties}>
+            {children}
+          </main>
+          <CommandMenu open={search} onClose={() => setSearch(false)} />
+        </div>
+      </ShellContext.Provider>
+    );
+  }
 
   const signOut = isDemo ? (
     <a href="/demo?exit=1" className="flex items-center gap-2.5 rounded-sm px-3 py-2 text-copy text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg">
@@ -219,6 +343,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
   );
 
   return (
+    <ShellContext.Provider value={shell}>
     <div className="flex min-h-screen flex-col">
       {isDemo && (
         <div className="flex items-center justify-center gap-3 bg-bg-muted px-4 py-1.5 text-ui text-fg-muted">
@@ -256,44 +381,8 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
             </button>
             <ThemeToggle />
 
-            <div ref={accountRef} className="relative hidden lg:block">
-              <button
-                type="button"
-                onClick={() => setAccount((a) => !a)}
-                aria-expanded={account}
-                aria-haspopup="menu"
-                className="flex h-9 items-center gap-2 rounded-full border border-line bg-bg-elevated pl-1 pr-3 text-copy transition-colors hover:border-line-strong"
-              >
-                <span className="grid size-7 place-items-center rounded-full bg-bg-inverse font-display text-micro font-bold text-fg-inverse" aria-hidden>
-                  {name.trim().charAt(0).toUpperCase() || "?"}
-                </span>
-                <span className="max-w-32 truncate">{name.split(" ")[0] || "Account"}</span>
-                <ChevronDown className={cn("size-3.5 text-fg-subtle transition-transform", account && "rotate-180")} aria-hidden />
-              </button>
-              {account && (
-                <div role="menu" className="surface-raised absolute right-0 top-full z-50 mt-2 w-60 p-1.5">
-                  <div className="px-3 pb-2 pt-1.5">
-                    <p className="truncate text-copy font-medium">{name}</p>
-                    <Badge tone={plan === "explore" ? "neutral" : "accent"} className="mt-1">
-                      {planLabel[plan] ?? plan}
-                    </Badge>
-                  </div>
-                  <div className="border-t border-line pt-1.5">
-                    {accountItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        role="menuitem"
-                        href={item.href}
-                        className="flex items-center gap-2.5 rounded-sm px-3 py-2 text-copy text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg"
-                      >
-                        <item.icon className="size-4" aria-hidden />
-                        {item.label}
-                      </Link>
-                    ))}
-                    {signOut}
-                  </div>
-                </div>
-              )}
+            <div className="hidden lg:block">
+              <AccountMenu user={user} />
             </div>
 
             <button type="button" onClick={() => setOpen(true)} className="grid size-10 place-items-center rounded-full text-fg hover:bg-bg-muted lg:hidden" aria-label="Menu openen" aria-expanded={open}>
@@ -371,5 +460,6 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
 
       <CommandMenu open={search} onClose={() => setSearch(false)} />
     </div>
+    </ShellContext.Provider>
   );
 }
