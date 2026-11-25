@@ -14,11 +14,11 @@ Gegenereerd uit `src/content/scenes/ai-vier-lagen.ts` door `scripts/scene-storyb
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `regels` | Workflow | Regels | als dit, dan dat | (-3.67, 3.68) | — |
-| `ml` | Triage | Machine learning | patronen uit voorbeelden | (-1.23, 1.23) | — |
-| `genai` | Taalmodel | Generatieve AI | maakt iets nieuws | (1.23, -1.23) | — |
-| `agent` | AI-agent | Agent | handelt in systemen | (3.68, -3.67) | — |
-| `jij` | Ondernemer | Jij | controleert | (4.2, 8.6) | — |
+| `regels` | Workflow | Regels | als dit, dan dat | (-4.12, 4.12) | — |
+| `ml` | Triage | Machine learning | patronen uit voorbeelden | (-1.37, 1.37) | — |
+| `genai` | Taalmodel | Generatieve AI | maakt iets nieuws | (1.37, -1.37) | — |
+| `agent` | AI-agent | Agent | handelt in systemen | (4.12, -4.12) | — |
+| `jij` | Ondernemer | Jij | controleert | (4.7, 9.63) | — |
 
 ## Verbindingen
 
@@ -146,7 +146,7 @@ Een webshop stelt producten voor op basis van wat anderen kochten. Welke laag is
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5657 ms · **wat verandert:** Jij, Agent → Jij
+**Soort:** Samenvatting · **duur tijdlijn:** 2288 ms · **wat verandert:** Jij, Agent → Jij
 
 **Uitleg**
 
@@ -158,8 +158,8 @@ Vier lagen: regels, machine learning, generatieve AI, agents. Jij gebruikt laag 
 |---:|---|---|---:|---|
 | 0 | enter | `jij` | 560 | van below |
 | 0 | focus | `camera` | 900 | op regels, ml, genai, agent, jij |
-| 308 | draw | `agent>jij` | 701 |  |
-| 1009 | travel | `agent>jij` | 4568 | 1× response |
-| 5657 | state | `jij` | 0 | ok |
+| 308 | draw | `agent>jij` | 600 |  |
+| 908 | travel | `agent>jij` | 1300 | 1× response |
+| 2288 | state | `jij` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Verschijnt: Jij. Een antwoord reist van Agent naar Jij. Jij wordt gelukt.

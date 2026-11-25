@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/zes-vragen-voor-generatie.ts` door `scripts/
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `assistent` | AI-assistent | AI-assistent |  | (-7.28, 1.91) | — |
-| `fabriek` | Waarschuwing | Contentfabriek | ruis op schaal | (-4.22, -1.16) | — |
-| `vragen` | Document | Zes vragen | zes regels per stuk | (-1.16, -4.22) | — |
-| `lezer` | Klant | Lezer | een persoon in een situatie | (1.91, -7.28) | — |
-| `stuk` | Artikel | Contentstuk |  | (5.75, -0.37) | — |
-| `kanaal` | E-mail | Verspreiding | LinkedIn, nieuwsbrief, zoekmachine | (2.69, 2.69) | — |
-| `stap` | Goedkeuring | Volgende stap | pagina, gesprek, inschrijving | (-0.37, 5.75) | — |
+| `assistent` | AI-assistent | AI-assistent |  | (-9.32, 2.44) | — |
+| `fabriek` | Waarschuwing | Contentfabriek | ruis op schaal | (-5.4, -1.48) | — |
+| `vragen` | Document | Zes vragen | zes regels per stuk | (-1.48, -5.4) | — |
+| `lezer` | Klant | Lezer | een persoon in een situatie | (2.44, -9.32) | — |
+| `stuk` | Artikel | Contentstuk |  | (7.36, -0.48) | — |
+| `kanaal` | E-mail | Verspreiding | LinkedIn, nieuwsbrief, zoekmachine | (3.44, 3.44) | — |
+| `stap` | Goedkeuring | Volgende stap | pagina, gesprek, inschrijving | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/zes-vragen-voor-generatie.ts` door `scripts/
 
 ### 1. Meer content is precies het probleem
 
-**Soort:** Probleem · **duur tijdlijn:** 11739 ms · **wat verandert:** Contentfabriek, AI-assistent, Contentstuk, Lezer, AI-assistent → Contentstuk, Contentstuk → Lezer
+**Soort:** Probleem · **duur tijdlijn:** 4818 ms · **wat verandert:** Contentfabriek, AI-assistent, Contentstuk, Lezer, AI-assistent → Contentstuk, Contentstuk → Lezer
 
 **Uitleg**
 
@@ -45,12 +45,12 @@ Met AI maak je in een middag een maand aan content. Tien posts per week zonder d
 | 180 | enter | `stuk` | 560 | van below |
 | 270 | enter | `lezer` | 560 | van below |
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer |
-| 578 | draw | `assistent>stuk` | 757 |  |
-| 1335 | travel | `assistent>stuk` | 5468 | 3× response |
-| 7163 | draw | `stuk>lezer` | 657 |  |
-| 7820 | travel | `stuk>lezer` | 3839 | 1× data |
-| 11739 | state | `fabriek` | 0 | error |
-| 11739 | state | `lezer` | 0 | warn |
+| 578 | draw | `assistent>stuk` | 600 |  |
+| 1178 | travel | `assistent>stuk` | 1300 | 3× response |
+| 2838 | draw | `stuk>lezer` | 600 |  |
+| 3438 | travel | `stuk>lezer` | 1300 | 1× data |
+| 4818 | state | `fabriek` | 0 | error |
+| 4818 | state | `lezer` | 0 | warn |
 
 **Tekstalternatief:** Meer content is precies het probleem. Verschijnt: Contentfabriek, AI-assistent, Contentstuk, Lezer. Een antwoord reist van AI-assistent naar Contentstuk. Een pakketje data reist van Contentstuk naar Lezer. Contentfabriek wordt een fout. Lezer wordt een waarschuwing.
 
@@ -87,14 +87,14 @@ Niet "ondernemers" maar de eigenaar van een webshop die twijfelt of hij zijn kla
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer, vragen |
-| 120 | draw | `vragen>lezer` | 555 |  |
-| 795 | state | `lezer` | 0 | ok |
+| 120 | draw | `vragen>lezer` | 528 |  |
+| 768 | state | `lezer` | 0 | ok |
 
 **Tekstalternatief:** Doelgroep en onderwerp: de lezer. Zes vragen hoort bij Lezer. Lezer wordt gelukt.
 
 ### 4. Verspreiding en conversie
 
-**Soort:** Techniek · **duur tijdlijn:** 14100 ms · **wat verandert:** Verspreiding, Volgende stap, Contentstuk → Verspreiding, Verspreiding → Lezer, Lezer → Volgende stap
+**Soort:** Techniek · **duur tijdlijn:** 6266 ms · **wat verandert:** Verspreiding, Volgende stap, Contentstuk → Verspreiding, Verspreiding → Lezer, Lezer → Volgende stap
 
 **Uitleg**
 
@@ -107,19 +107,19 @@ Hoe komt het stuk bij de lezer: zoekmachine, nieuwsbrief, LinkedIn, een link in 
 | 0 | enter | `kanaal` | 560 | van below |
 | 90 | enter | `stap` | 560 | van below |
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer, vragen, kanaal, stap |
-| 398 | draw | `stuk>kanaal` | 555 |  |
-| 953 | travel | `stuk>kanaal` | 2186 | 1× data |
-| 3219 | draw | `kanaal>lezer` | 657 |  |
-| 3876 | travel | `kanaal>lezer` | 3839 | 1× data |
-| 7795 | draw | `lezer>stap` | 757 |  |
-| 8552 | travel | `lezer>stap` | 5468 | 1× ok |
-| 14100 | state | `stap` | 0 | ok |
+| 398 | draw | `stuk>kanaal` | 528 |  |
+| 926 | travel | `stuk>kanaal` | 1300 | 1× data |
+| 2306 | draw | `kanaal>lezer` | 600 |  |
+| 2906 | travel | `kanaal>lezer` | 1300 | 1× data |
+| 4286 | draw | `lezer>stap` | 600 |  |
+| 4886 | travel | `lezer>stap` | 1300 | 1× ok |
+| 6266 | state | `stap` | 0 | ok |
 
 **Tekstalternatief:** Verspreiding en conversie. Verschijnt: Verspreiding, Volgende stap. Een pakketje data reist van Contentstuk naar Verspreiding. Een pakketje data reist van Verspreiding naar Lezer. Een bevestiging reist van Lezer naar Volgende stap. Volgende stap wordt gelukt.
 
 ### 5. De zes regels zijn je briefing
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 10813 ms · **wat verandert:** Zes vragen → AI-assistent, AI-assistent → Contentstuk
+**Soort:** Voorbeeld · **duur tijdlijn:** 3480 ms · **wat verandert:** Zes vragen → AI-assistent, AI-assistent → Contentstuk
 
 **Uitleg**
 
@@ -130,11 +130,11 @@ Pas als alle zes staan, open je de assistent en geef je de zes regels mee. Het a
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer, vragen, kanaal, stap |
-| 120 | draw | `vragen>assistent` | 690 |  |
-| 810 | travel | `vragen>assistent` | 4375 | 1× data |
-| 5265 | travel | `assistent>stuk` | 5468 | 1× response |
-| 10813 | state | `stuk` | 0 | ok |
-| 10813 | state | `assistent` | 0 | ok |
+| 120 | draw | `vragen>assistent` | 600 |  |
+| 720 | travel | `vragen>assistent` | 1300 | 1× data |
+| 2100 | travel | `assistent>stuk` | 1300 | 1× response |
+| 3480 | state | `stuk` | 0 | ok |
+| 3480 | state | `assistent` | 0 | ok |
 
 **Tekstalternatief:** De zes regels zijn je briefing. Een pakketje data reist van Zes vragen naar AI-assistent. Een antwoord reist van AI-assistent naar Contentstuk. Contentstuk wordt gelukt. AI-assistent wordt gelukt.
 
@@ -161,7 +161,7 @@ Vijftien posts, veel likes van collega's, nul aanvragen. Welke twee vragen liete
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6628 ms · **wat verandert:** AI-assistent → Contentstuk, Contentstuk → Lezer, Zes vragen · Lezer, Contentstuk → Verspreiding, Verspreiding → Lezer, Lezer → Volgende stap, Zes vragen → AI-assistent
+**Soort:** Samenvatting · **duur tijdlijn:** 2720 ms · **wat verandert:** AI-assistent → Contentstuk, Contentstuk → Lezer, Zes vragen · Lezer, Contentstuk → Verspreiding, Verspreiding → Lezer, Lezer → Volgende stap, Zes vragen → AI-assistent
 
 **Uitleg**
 
@@ -172,12 +172,12 @@ Zes vragen per stuk: doel, doelgroep, onderwerp, vorm, verspreiding, conversie. 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer, vragen, kanaal, stap |
-| 120 | travel | `assistent>stuk` | 5468 | 1× request |
-| 380 | travel | `stuk>lezer` | 3839 | 1× request |
-| 640 | travel | `stuk>kanaal` | 2186 | 1× request |
-| 900 | travel | `kanaal>lezer` | 3839 | 1× request |
-| 1160 | travel | `lezer>stap` | 5468 | 1× request |
-| 1420 | travel | `vragen>assistent` | 4375 | 1× request |
+| 120 | travel | `assistent>stuk` | 1300 | 1× request |
+| 380 | travel | `stuk>lezer` | 1300 | 1× request |
+| 640 | travel | `stuk>kanaal` | 1300 | 1× request |
+| 900 | travel | `kanaal>lezer` | 1300 | 1× request |
+| 1160 | travel | `lezer>stap` | 1300 | 1× request |
+| 1420 | travel | `vragen>assistent` | 1300 | 1× request |
 | 1680 | state | `stuk` | 0 | ok |
 | 1680 | state | `lezer` | 0 | ok |
 | 1680 | state | `fabriek` | 0 | idle |

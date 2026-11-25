@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/acht-criteria-model.ts` door `scripts/scene-
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `taak` | Prompt | Jouw taak | bijv. offertes schrijven | (-5.82, 1.53) | — |
-| `privacy` | Kluis | Privacy | poortwachter | (-3.37, -0.92) | — |
-| `integratie` | API | Integraties | poortwachter | (-0.92, -3.37) | — |
-| `kosten` | Rapport | Kosten | poortwachter | (1.53, -5.82) | — |
-| `kwaliteit` | Triage | Kwaliteit | redeneren · context · schrijven · onderzoek · multimodaal | (4.6, -0.3) | — |
-| `proef` | Test | Proef | op een echte taak | (2.15, 2.15) | — |
-| `keuze` | Antwoord | Keuze | met datum | (-0.3, 4.6) | — |
+| `taak` | Prompt | Jouw taak | bijv. offertes schrijven | (-10.78, 2.82) | — |
+| `privacy` | Kluis | Privacy | poortwachter | (-6.24, -1.71) | — |
+| `integratie` | API | Integraties | poortwachter | (-1.71, -6.24) | — |
+| `kosten` | Rapport | Kosten | poortwachter | (2.82, -10.78) | — |
+| `kwaliteit` | Triage | Kwaliteit | redeneren · context · schrijven · onderzoek · multimodaal | (8.51, -0.56) | — |
+| `proef` | Test | Proef | op een echte taak | (3.98, 3.98) | — |
+| `keuze` | Antwoord | Keuze | met datum | (-0.56, 8.51) | — |
 
 ## Verbindingen
 
@@ -49,7 +49,7 @@ Welk model is het beste? Verkeerde vraag. Het beste voor offertes schrijven is e
 
 ### 2. Drie poortwachters komen eerst
 
-**Soort:** Techniek · **duur tijdlijn:** 2755 ms · **wat verandert:** Privacy, Integraties, Kosten, Jouw taak → Privacy, Jouw taak → Integraties, Jouw taak → Kosten
+**Soort:** Techniek · **duur tijdlijn:** 2576 ms · **wat verandert:** Privacy, Integraties, Kosten, Jouw taak → Privacy, Jouw taak → Integraties, Jouw taak → Kosten
 
 **Uitleg**
 
@@ -64,17 +64,17 @@ Privacy, integraties en kosten zijn ja-of-nee. Mag je klantgegevens hier kwijt? 
 | 180 | enter | `kosten` | 560 | van below |
 | 0 | focus | `camera` | 900 | op taak, privacy, integratie, kosten |
 | 488 | draw | `taak>privacy` | 528 |  |
-| 1136 | draw | `taak>integratie` | 636 |  |
-| 1892 | draw | `taak>kosten` | 743 |  |
-| 2755 | state | `privacy` | 0 | ok |
-| 2755 | state | `integratie` | 0 | ok |
-| 2755 | state | `kosten` | 0 | warn |
+| 1136 | draw | `taak>integratie` | 600 |  |
+| 1856 | draw | `taak>kosten` | 600 |  |
+| 2576 | state | `privacy` | 0 | ok |
+| 2576 | state | `integratie` | 0 | ok |
+| 2576 | state | `kosten` | 0 | warn |
 
 **Tekstalternatief:** Drie poortwachters komen eerst. Verschijnt: Privacy, Integraties, Kosten. Jouw taak leidt naar Privacy. Jouw taak leidt naar Integraties. Jouw taak leidt naar Kosten. Privacy wordt gelukt. Integraties wordt gelukt. Kosten wordt een waarschuwing.
 
 ### 3. Dan twee kwaliteitscriteria, niet acht
 
-**Soort:** Techniek · **duur tijdlijn:** 1766 ms · **wat verandert:** Kwaliteit, Privacy → Kwaliteit, Integraties → Kwaliteit
+**Soort:** Techniek · **duur tijdlijn:** 1748 ms · **wat verandert:** Kwaliteit, Privacy → Kwaliteit, Integraties → Kwaliteit
 
 **Uitleg**
 
@@ -86,9 +86,9 @@ Redeneren, context, schrijven, onderzoek, multimodaal. Weeg per taak de twee die
 |---:|---|---|---:|---|
 | 0 | enter | `kwaliteit` | 560 | van below |
 | 0 | focus | `camera` | 900 | op taak, privacy, integratie, kosten, kwaliteit |
-| 308 | draw | `privacy>kwaliteit` | 609 |  |
-| 1037 | draw | `integratie>kwaliteit` | 609 |  |
-| 1766 | state | `kwaliteit` | 0 | busy |
+| 308 | draw | `privacy>kwaliteit` | 600 |  |
+| 1028 | draw | `integratie>kwaliteit` | 600 |  |
+| 1748 | state | `kwaliteit` | 0 | busy |
 
 **Tekstalternatief:** Dan twee kwaliteitscriteria, niet acht. Verschijnt: Kwaliteit. Privacy leidt naar Kwaliteit. Integraties leidt naar Kwaliteit. Kwaliteit wordt bezig.
 

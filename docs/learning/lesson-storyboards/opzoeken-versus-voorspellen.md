@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/opzoeken-versus-voorspellen.ts` door `script
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `ondernemer` | Ondernemer | Ondernemer | vraagt het nummer van Jansen | (-5.82, 1.53) | — |
-| `database` | Database | Database | bewaart: exact, of niets | (-3.37, -0.92) | — |
-| `zoekmachine` | Ophalen | Zoekmachine | vindt, wijst naar bronnen | (-0.92, -3.37) | — |
-| `model` | Taalmodel | Taalmodel | voorspelt het vervolg | (1.53, -5.82) | — |
-| `bron` | Document | Bron | de lijst van de toezichthouder | (4.6, -0.3) | — |
-| `antwoord` | Antwoord | Antwoord | klinkt altijd even zeker | (2.15, 2.15) | — |
-| `verzonnen` | Waarschuwing | Verzonnen | past, maar bestaat niet | (-0.3, 4.6) | — |
+| `ondernemer` | Ondernemer | Ondernemer | vraagt het nummer van Jansen | (-12.23, 3.2) | — |
+| `database` | Database | Database | bewaart: exact, of niets | (-7.09, -1.94) | — |
+| `zoekmachine` | Ophalen | Zoekmachine | vindt, wijst naar bronnen | (-1.94, -7.09) | — |
+| `model` | Taalmodel | Taalmodel | voorspelt het vervolg | (3.2, -12.23) | — |
+| `bron` | Document | Bron | de lijst van de toezichthouder | (9.66, -0.63) | — |
+| `antwoord` | Antwoord | Antwoord | klinkt altijd even zeker | (4.51, 4.51) | — |
+| `verzonnen` | Waarschuwing | Verzonnen | past, maar bestaat niet | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Drie dingen die op elkaar lijken en totaal verschillend werken. Een database bew
 
 ### 2. Een database bewaart
 
-**Soort:** Techniek · **duur tijdlijn:** 4836 ms · **wat verandert:** Ondernemer → Database, Database → Ondernemer
+**Soort:** Techniek · **duur tijdlijn:** 3936 ms · **wat verandert:** Ondernemer → Database, Database → Ondernemer
 
 **Uitleg**
 
@@ -62,16 +62,16 @@ Een database bewaart. Je vraagt het telefoonnummer van klant Jansen, en je krijg
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ondernemer, database, zoekmachine, model |
 | 120 | draw | `ondernemer>database` | 528 |  |
-| 648 | travel | `ondernemer>database` | 1750 | 1× request |
-| 2478 | draw | `database>ondernemer` | 528 |  |
-| 3006 | travel | `database>ondernemer` | 1750 | 1× data |
-| 4836 | state | `database` | 0 | ok |
+| 648 | travel | `ondernemer>database` | 1300 | 1× request |
+| 2028 | draw | `database>ondernemer` | 528 |  |
+| 2556 | travel | `database>ondernemer` | 1300 | 1× data |
+| 3936 | state | `database` | 0 | ok |
 
 **Tekstalternatief:** Een database bewaart. Een vraag reist van Ondernemer naar Database. Een pakketje data reist van Database naar Ondernemer. Database wordt gelukt.
 
 ### 3. Een zoekmachine vindt
 
-**Soort:** Techniek · **duur tijdlijn:** 5253 ms · **wat verandert:** Bron, Ondernemer → Zoekmachine, Zoekmachine → Bron
+**Soort:** Techniek · **duur tijdlijn:** 3008 ms · **wat verandert:** Bron, Ondernemer → Zoekmachine, Zoekmachine → Bron
 
 **Uitleg**
 
@@ -83,17 +83,17 @@ Een zoekmachine vindt. Je typt 'loodgieter Amersfoort' en krijgt pagina's die ie
 |---:|---|---|---:|---|
 | 0 | enter | `bron` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ondernemer, database, zoekmachine, model, bron |
-| 308 | draw | `ondernemer>zoekmachine` | 636 |  |
-| 944 | travel | `ondernemer>zoekmachine` | 3500 | 1× request |
-| 4524 | draw | `zoekmachine>bron` | 609 |  |
-| 5253 | state | `zoekmachine` | 0 | ok |
-| 5253 | state | `bron` | 0 | ok |
+| 308 | draw | `ondernemer>zoekmachine` | 600 |  |
+| 908 | travel | `ondernemer>zoekmachine` | 1300 | 1× request |
+| 2288 | draw | `zoekmachine>bron` | 600 |  |
+| 3008 | state | `zoekmachine` | 0 | ok |
+| 3008 | state | `bron` | 0 | ok |
 
 **Tekstalternatief:** Een zoekmachine vindt. Verschijnt: Bron. Een vraag reist van Ondernemer naar Zoekmachine. Zoekmachine leidt naar Bron. Zoekmachine wordt gelukt. Bron wordt gelukt.
 
 ### 4. Een taalmodel voorspelt
 
-**Soort:** Probleem · **duur tijdlijn:** 10876 ms · **wat verandert:** Antwoord, Verzonnen, Ondernemer → Taalmodel, Taalmodel → Antwoord, Antwoord · Verzonnen
+**Soort:** Probleem · **duur tijdlijn:** 5006 ms · **wat verandert:** Antwoord, Verzonnen, Ondernemer → Taalmodel, Taalmodel → Antwoord, Antwoord · Verzonnen
 
 **Uitleg**
 
@@ -109,21 +109,21 @@ Het laatste is geen storing. Het model kan niet anders. Voor elke vraag bestaat 
 | 0 | enter | `antwoord` | 560 | van below |
 | 90 | enter | `verzonnen` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ondernemer, database, zoekmachine, model, bron, antwoord, verzonnen |
-| 398 | draw | `ondernemer>model` | 743 |  |
-| 1141 | travel | `ondernemer>model` | 5250 | 1× request |
-| 6471 | draw | `model>antwoord` | 609 |  |
-| 7080 | travel | `model>antwoord` | 3068 | 1× response |
-| 10228 | draw | `antwoord>verzonnen` | 528 |  |
-| 10876 | state | `antwoord` | 0 | warn |
-| 10876 | state | `verzonnen` | 0 | error |
-| 10876 | state | `database` | 0 | waiting |
-| 10876 | state | `zoekmachine` | 0 | waiting |
+| 398 | draw | `ondernemer>model` | 600 |  |
+| 998 | travel | `ondernemer>model` | 1300 | 1× request |
+| 2378 | draw | `model>antwoord` | 600 |  |
+| 2978 | travel | `model>antwoord` | 1300 | 1× response |
+| 4358 | draw | `antwoord>verzonnen` | 528 |  |
+| 5006 | state | `antwoord` | 0 | warn |
+| 5006 | state | `verzonnen` | 0 | error |
+| 5006 | state | `database` | 0 | waiting |
+| 5006 | state | `zoekmachine` | 0 | waiting |
 
 **Tekstalternatief:** Een taalmodel voorspelt. Verschijnt: Antwoord, Verzonnen. Een vraag reist van Ondernemer naar Taalmodel. Een antwoord reist van Taalmodel naar Antwoord. Antwoord hoort bij Verzonnen. Antwoord wordt een waarschuwing. Verzonnen wordt een fout.
 
 ### 5. Een model dat een zoekmachine gebruikt
 
-**Soort:** Techniek · **duur tijdlijn:** 9383 ms · **wat verandert:** Taalmodel → Zoekmachine, Bron → Taalmodel, Taalmodel → Antwoord
+**Soort:** Techniek · **duur tijdlijn:** 5388 ms · **wat verandert:** Taalmodel → Zoekmachine, Bron → Taalmodel, Taalmodel → Antwoord
 
 **Uitleg**
 
@@ -136,20 +136,20 @@ Moderne assistenten kunnen zoeken. ChatGPT Search, Perplexity en Copilot halen e
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ondernemer, database, zoekmachine, model, bron, antwoord, verzonnen |
 | 120 | draw | `model>zoekmachine` | 528 |  |
-| 648 | travel | `model>zoekmachine` | 1750 | 1× request |
-| 2478 | draw | `bron>model` | 609 |  |
-| 3087 | travel | `bron>model` | 3068 | 1× data |
-| 6235 | travel | `model>antwoord` | 3068 | 1× response |
-| 9383 | state | `zoekmachine` | 0 | ok |
-| 9383 | state | `bron` | 0 | ok |
-| 9383 | state | `antwoord` | 0 | ok |
-| 9383 | state | `verzonnen` | 0 | waiting |
+| 648 | travel | `model>zoekmachine` | 1300 | 1× request |
+| 2028 | draw | `bron>model` | 600 |  |
+| 2628 | travel | `bron>model` | 1300 | 1× data |
+| 4008 | travel | `model>antwoord` | 1300 | 1× response |
+| 5388 | state | `zoekmachine` | 0 | ok |
+| 5388 | state | `bron` | 0 | ok |
+| 5388 | state | `antwoord` | 0 | ok |
+| 5388 | state | `verzonnen` | 0 | waiting |
 
 **Tekstalternatief:** Een model dat een zoekmachine gebruikt. Een vraag reist van Taalmodel naar Zoekmachine. Een pakketje data reist van Bron naar Taalmodel. Een antwoord reist van Taalmodel naar Antwoord. Zoekmachine wordt gelukt. Bron wordt gelukt. Antwoord wordt gelukt.
 
 ### 6. Een feitvraag met een officiële bron
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 20048 ms · **wat verandert:** Ondernemer → Taalmodel, Taalmodel → Antwoord, Ondernemer → Bron, Bron → Ondernemer
+**Soort:** Voorbeeld · **duur tijdlijn:** 8000 ms · **wat verandert:** Ondernemer → Taalmodel, Taalmodel → Antwoord, Ondernemer → Bron, Bron → Ondernemer
 
 **Uitleg**
 
@@ -162,16 +162,16 @@ Ze vraagt het opnieuw aan een assistent met zoekfunctie. Antwoord: samenvatting 
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ondernemer, database, zoekmachine, model, bron, antwoord, verzonnen |
 | 120 | highlight | `bron` | 260 | aan |
-| 120 | travel | `ondernemer>model` | 5250 | 1× request |
-| 5450 | travel | `model>antwoord` | 3068 | 1× response |
-| 8598 | draw | `ondernemer>bron` | 690 |  |
-| 9288 | travel | `ondernemer>bron` | 4375 | 1× request |
-| 13743 | draw | `bron>ondernemer` | 690 |  |
-| 14433 | travel | `bron>ondernemer` | 4375 | 1× data |
-| 18888 | state | `antwoord` | 0 | warn |
-| 18888 | state | `bron` | 0 | ok |
-| 18888 | state | `ondernemer` | 0 | ok |
-| 19788 | highlight | `bron` | 260 | uit |
+| 120 | travel | `ondernemer>model` | 1300 | 1× request |
+| 1500 | travel | `model>antwoord` | 1300 | 1× response |
+| 2880 | draw | `ondernemer>bron` | 600 |  |
+| 3480 | travel | `ondernemer>bron` | 1300 | 1× request |
+| 4860 | draw | `bron>ondernemer` | 600 |  |
+| 5460 | travel | `bron>ondernemer` | 1300 | 1× data |
+| 6840 | state | `antwoord` | 0 | warn |
+| 6840 | state | `bron` | 0 | ok |
+| 6840 | state | `ondernemer` | 0 | ok |
+| 7740 | highlight | `bron` | 260 | uit |
 
 **Tekstalternatief:** Een feitvraag met een officiële bron. Een vraag reist van Ondernemer naar Taalmodel. Een antwoord reist van Taalmodel naar Antwoord. Een vraag reist van Ondernemer naar Bron. Een pakketje data reist van Bron naar Ondernemer. Antwoord wordt een waarschuwing. Bron wordt gelukt. Ondernemer wordt gelukt.
 
@@ -198,7 +198,7 @@ Je vraagt een model naar het btw-tarief op een specifiek product. Welk gereedsch
 
 ### 8. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6575 ms · **wat verandert:** Ondernemer → Database, Database → Ondernemer, Ondernemer → Zoekmachine, Zoekmachine → Bron, Ondernemer → Taalmodel, Taalmodel → Antwoord, Antwoord · Verzonnen, Taalmodel → Zoekmachine, Bron → Taalmodel, Ondernemer → Bron, Bron → Ondernemer
+**Soort:** Samenvatting · **duur tijdlijn:** 3500 ms · **wat verandert:** Ondernemer → Database, Database → Ondernemer, Ondernemer → Zoekmachine, Zoekmachine → Bron, Ondernemer → Taalmodel, Taalmodel → Antwoord, Taalmodel → Zoekmachine, Bron → Taalmodel, Ondernemer → Bron, Bron → Ondernemer
 
 **Uitleg**
 
@@ -209,15 +209,15 @@ Een database bewaart, een zoekmachine vindt, een taalmodel voorspelt. Een model 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ondernemer, database, zoekmachine, model, bron, antwoord, verzonnen |
-| 120 | travel | `ondernemer>database` | 1750 | 1× request |
-| 380 | travel | `database>ondernemer` | 1750 | 1× request |
-| 640 | travel | `ondernemer>zoekmachine` | 3500 | 1× request |
-| 900 | travel | `ondernemer>model` | 5250 | 1× request |
-| 1160 | travel | `model>antwoord` | 3068 | 1× request |
-| 1420 | travel | `model>zoekmachine` | 1750 | 1× request |
-| 1680 | travel | `bron>model` | 3068 | 1× request |
-| 1940 | travel | `ondernemer>bron` | 4375 | 1× request |
-| 2200 | travel | `bron>ondernemer` | 4375 | 1× request |
+| 120 | travel | `ondernemer>database` | 1300 | 1× request |
+| 380 | travel | `database>ondernemer` | 1300 | 1× request |
+| 640 | travel | `ondernemer>zoekmachine` | 1300 | 1× request |
+| 900 | travel | `ondernemer>model` | 1300 | 1× request |
+| 1160 | travel | `model>antwoord` | 1300 | 1× request |
+| 1420 | travel | `model>zoekmachine` | 1300 | 1× request |
+| 1680 | travel | `bron>model` | 1300 | 1× request |
+| 1940 | travel | `ondernemer>bron` | 1300 | 1× request |
+| 2200 | travel | `bron>ondernemer` | 1300 | 1× request |
 | 2460 | state | `database` | 0 | ok |
 | 2460 | state | `zoekmachine` | 0 | ok |
 | 2460 | state | `bron` | 0 | ok |
@@ -225,4 +225,4 @@ Een database bewaart, een zoekmachine vindt, een taalmodel voorspelt. Een model 
 | 2460 | state | `antwoord` | 0 | ok |
 | 2460 | state | `verzonnen` | 0 | waiting |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Ondernemer naar Database. Een vraag reist van Database naar Ondernemer. Een vraag reist van Ondernemer naar Zoekmachine. Zoekmachine leidt naar Bron. Een vraag reist van Ondernemer naar Taalmodel. Een vraag reist van Taalmodel naar Antwoord. Antwoord hoort bij Verzonnen. Een vraag reist van Taalmodel naar Zoekmachine. Een vraag reist van Bron naar Taalmodel. Een vraag reist van Ondernemer naar Bron. Een vraag reist van Bron naar Ondernemer. Database wordt gelukt. Zoekmachine wordt gelukt. Bron wordt gelukt. Taalmodel wordt rustig. Antwoord wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Ondernemer naar Database. Een vraag reist van Database naar Ondernemer. Een vraag reist van Ondernemer naar Zoekmachine. Zoekmachine leidt naar Bron. Een vraag reist van Ondernemer naar Taalmodel. Een vraag reist van Taalmodel naar Antwoord. Een vraag reist van Taalmodel naar Zoekmachine. Een vraag reist van Bron naar Taalmodel. Een vraag reist van Ondernemer naar Bron. Een vraag reist van Bron naar Ondernemer. Database wordt gelukt. Zoekmachine wordt gelukt. Bron wordt gelukt. Taalmodel wordt rustig. Antwoord wordt gelukt.

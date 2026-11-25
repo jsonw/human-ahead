@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/gepaste-personalisatie.ts` door `scripts/sce
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Klant | Klant |  | (-6.44, 0.42) | — |
-| `gedrag` | Rapport | Gedrag en context | wat hij bij jou deed | (-3.01, -3.01) | — |
-| `kenmerk` | Kluis | Persoonskenmerken | wie hij lijkt te zijn | (0.42, -6.44) | — |
-| `regel` | Beslissing | Regel per segment | uitlegbaar in één zin | (6.44, -0.42) | — |
-| `bericht` | E-mail | Bericht |  | (3.01, 3.01) | — |
-| `niet` | Grens | Niet-lijst | wat je bewust niet gebruikt | (-0.42, 6.44) | — |
+| `klant` | Klant | Klant |  | (-8.51, 0.56) | — |
+| `gedrag` | Rapport | Gedrag en context | wat hij bij jou deed | (-3.98, -3.98) | — |
+| `kenmerk` | Kluis | Persoonskenmerken | wie hij lijkt te zijn | (0.56, -8.51) | — |
+| `regel` | Beslissing | Regel per segment | uitlegbaar in één zin | (8.51, -0.56) | — |
+| `bericht` | E-mail | Bericht |  | (3.98, 3.98) | — |
+| `niet` | Grens | Niet-lijst | wat je bewust niet gebruikt | (-0.56, 8.51) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/gepaste-personalisatie.ts` door `scripts/sce
 
 ### 1. Twee soorten, twee gevoelens
 
-**Soort:** Idee · **duur tijdlijn:** 3589 ms · **wat verandert:** Klant, Gedrag en context, Persoonskenmerken, Klant → Gedrag en context
+**Soort:** Idee · **duur tijdlijn:** 2396 ms · **wat verandert:** Klant, Gedrag en context, Persoonskenmerken, Klant → Gedrag en context
 
 **Uitleg**
 
@@ -43,15 +43,15 @@ Op gedrag en context: hij bekeek de pagina over oude huizen, vroeg een berekenin
 | 90 | enter | `gedrag` | 560 | van below |
 | 180 | enter | `kenmerk` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, gedrag, kenmerk |
-| 488 | draw | `klant>gedrag` | 571 |  |
-| 1059 | travel | `klant>gedrag` | 2450 | 1× data |
-| 3589 | state | `gedrag` | 0 | ok |
+| 488 | draw | `klant>gedrag` | 528 |  |
+| 1016 | travel | `klant>gedrag` | 1300 | 1× data |
+| 2396 | state | `gedrag` | 0 | ok |
 
 **Tekstalternatief:** Twee soorten, twee gevoelens. Verschijnt: Klant, Gedrag en context, Persoonskenmerken. Een pakketje data reist van Klant naar Gedrag en context. Gedrag en context wordt gelukt.
 
 ### 2. Persoonskenmerken voelen als observatie
 
-**Soort:** Probleem · **duur tijdlijn:** 5822 ms · **wat verandert:** Klant → Persoonskenmerken
+**Soort:** Probleem · **duur tijdlijn:** 2100 ms · **wat verandert:** Klant → Persoonskenmerken
 
 **Uitleg**
 
@@ -62,15 +62,15 @@ Leeftijd, gezinssituatie, inkomen, wat hij deelt. Informatie die hij niet voor j
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op klant, gedrag, kenmerk |
-| 120 | draw | `klant>kenmerk` | 722 |  |
-| 842 | travel | `klant>kenmerk` | 4900 | 1× error |
-| 5822 | state | `kenmerk` | 0 | error |
+| 120 | draw | `klant>kenmerk` | 600 |  |
+| 720 | travel | `klant>kenmerk` | 1300 | 1× error |
+| 2100 | state | `kenmerk` | 0 | error |
 
 **Tekstalternatief:** Persoonskenmerken voelen als observatie. Een fout reist van Klant naar Persoonskenmerken. Persoonskenmerken wordt een fout.
 
 ### 3. Segmenten en regels
 
-**Soort:** Techniek · **duur tijdlijn:** 8564 ms · **wat verandert:** Regel per segment, Bericht, Gedrag en context → Regel per segment, Regel per segment → Bericht
+**Soort:** Techniek · **duur tijdlijn:** 4286 ms · **wat verandert:** Regel per segment, Bericht, Gedrag en context → Regel per segment, Regel per segment → Bericht
 
 **Uitleg**
 
@@ -83,18 +83,18 @@ Drie tot vijf segmenten op gedrag en fase, één regel per segment: "wie een ber
 | 0 | enter | `regel` | 560 | van below |
 | 90 | enter | `bericht` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, gedrag, kenmerk, regel, bericht |
-| 398 | draw | `gedrag>regel` | 685 |  |
-| 1083 | travel | `gedrag>regel` | 4300 | 1× data |
-| 5463 | draw | `regel>bericht` | 571 |  |
-| 6034 | travel | `regel>bericht` | 2450 | 1× response |
-| 8564 | state | `regel` | 0 | ok |
-| 8564 | state | `bericht` | 0 | ok |
+| 398 | draw | `gedrag>regel` | 600 |  |
+| 998 | travel | `gedrag>regel` | 1300 | 1× data |
+| 2378 | draw | `regel>bericht` | 528 |  |
+| 2906 | travel | `regel>bericht` | 1300 | 1× response |
+| 4286 | state | `regel` | 0 | ok |
+| 4286 | state | `bericht` | 0 | ok |
 
 **Tekstalternatief:** Segmenten en regels. Verschijnt: Regel per segment, Bericht. Een pakketje data reist van Gedrag en context naar Regel per segment. Een antwoord reist van Regel per segment naar Bericht. Regel per segment wordt gelukt. Bericht wordt gelukt.
 
 ### 4. De griezeltoets gaat vóór de juridische check
 
-**Soort:** Techniek · **duur tijdlijn:** 1150 ms · **wat verandert:** Niet-lijst, Persoonskenmerken · Niet-lijst
+**Soort:** Techniek · **duur tijdlijn:** 1028 ms · **wat verandert:** Niet-lijst, Persoonskenmerken · Niet-lijst
 
 **Uitleg**
 
@@ -106,9 +106,9 @@ Zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan n
 |---:|---|---|---:|---|
 | 0 | enter | `niet` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, gedrag, kenmerk, regel, bericht, niet |
-| 308 | draw | `kenmerk>niet` | 722 |  |
-| 1150 | state | `niet` | 0 | ok |
-| 1150 | state | `kenmerk` | 0 | waiting |
+| 308 | draw | `kenmerk>niet` | 600 |  |
+| 1028 | state | `niet` | 0 | ok |
+| 1028 | state | `kenmerk` | 0 | waiting |
 
 **Tekstalternatief:** De griezeltoets gaat vóór de juridische check. Verschijnt: Niet-lijst. Persoonskenmerken hoort bij Niet-lijst. Niet-lijst wordt gelukt. Persoonskenmerken wordt gedimd.
 
@@ -135,7 +135,7 @@ Je kunt uit de woonwijk afleiden wat iemand verdient en je aanbod daarop aanpass
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 9560 ms · **wat verandert:** Klant → Gedrag en context, Gedrag en context → Regel per segment, Regel per segment → Bericht
+**Soort:** Samenvatting · **duur tijdlijn:** 4260 ms · **wat verandert:** Klant → Gedrag en context, Gedrag en context → Regel per segment, Regel per segment → Bericht
 
 **Uitleg**
 
@@ -146,9 +146,9 @@ Personaliseer op wat de klant bij jou deed. Drie tot vijf segmenten, één regel
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op klant, gedrag, kenmerk, regel, bericht, niet |
-| 120 | travel | `klant>gedrag` | 2450 | 1× data |
-| 2650 | travel | `gedrag>regel` | 4300 | 1× data |
-| 7030 | travel | `regel>bericht` | 2450 | 1× ok |
-| 9560 | state | `bericht` | 0 | ok |
+| 120 | travel | `klant>gedrag` | 1300 | 1× data |
+| 1500 | travel | `gedrag>regel` | 1300 | 1× data |
+| 2880 | travel | `regel>bericht` | 1300 | 1× ok |
+| 4260 | state | `bericht` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een pakketje data reist van Klant naar Gedrag en context. Een pakketje data reist van Gedrag en context naar Regel per segment. Een bevestiging reist van Regel per segment naar Bericht. Bericht wordt gelukt.

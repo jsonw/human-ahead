@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/markt-doelgroep-probleem-aanbod.ts` door `sc
 
 ### 1. Vier vragen, in deze volgorde
 
-**Soort:** Idee · **duur tijdlijn:** 2645 ms · **wat verandert:** Markt, Doelgroep, Probleem, Aanbod, Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod
+**Soort:** Idee · **duur tijdlijn:** 2474 ms · **wat verandert:** Markt, Doelgroep, Probleem, Aanbod, Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod
 
 **Uitleg**
 
@@ -44,9 +44,9 @@ Markt, doelgroep, probleem, aanbod. Elk antwoord bepaalt het volgende. Niet "de 
 | 180 | enter | `probleem` | 560 | van below |
 | 270 | enter | `aanbod` | 560 | van below |
 | 0 | focus | `camera` | 900 | op markt, doelgroep, probleem, aanbod |
-| 578 | draw | `markt>doelgroep` | 571 |  |
-| 1269 | draw | `doelgroep>probleem` | 571 |  |
-| 1960 | draw | `probleem>aanbod` | 685 |  |
+| 578 | draw | `markt>doelgroep` | 528 |  |
+| 1226 | draw | `doelgroep>probleem` | 528 |  |
+| 1874 | draw | `probleem>aanbod` | 600 |  |
 
 **Tekstalternatief:** Vier vragen, in deze volgorde. Verschijnt: Markt, Doelgroep, Probleem, Aanbod. Markt leidt naar Doelgroep. Doelgroep leidt naar Probleem. Probleem leidt naar Aanbod.
 
@@ -71,7 +71,7 @@ Niet jouw oplossing, hun pijn: "ik ben elke avond offertes aan het typen en verl
 
 ### 3. AI als sparringpartner, niet als auteur
 
-**Soort:** Techniek · **duur tijdlijn:** 10438 ms · **wat verandert:** AI, Doelgroep → AI, AI → Doelgroep
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** AI, Doelgroep → AI, AI → Doelgroep
 
 **Uitleg**
 
@@ -83,17 +83,17 @@ Laat AI doorvragen op elke vaag antwoord, tien varianten maken van de doelgroepo
 |---:|---|---|---:|---|
 | 0 | enter | `ai` | 560 | van below |
 | 0 | focus | `camera` | 900 | op markt, doelgroep, probleem, aanbod, ai |
-| 308 | draw | `doelgroep>ai` | 685 |  |
-| 993 | travel | `doelgroep>ai` | 4300 | 1× data |
-| 5373 | draw | `ai>doelgroep` | 685 |  |
-| 6058 | travel | `ai>doelgroep` | 4300 | 1× response |
-| 10438 | state | `ai` | 0 | ok |
+| 308 | draw | `doelgroep>ai` | 600 |  |
+| 908 | travel | `doelgroep>ai` | 1300 | 1× data |
+| 2288 | draw | `ai>doelgroep` | 600 |  |
+| 2888 | travel | `ai>doelgroep` | 1300 | 1× response |
+| 4268 | state | `ai` | 0 | ok |
 
 **Tekstalternatief:** AI als sparringpartner, niet als auteur. Verschijnt: AI. Een pakketje data reist van Doelgroep naar AI. Een antwoord reist van AI naar Doelgroep. AI wordt gelukt.
 
 ### 4. Vaag in, vaag uit
 
-**Soort:** Probleem · **duur tijdlijn:** 6010 ms · **wat verandert:** Campagne, Aanbod → Campagne
+**Soort:** Probleem · **duur tijdlijn:** 2288 ms · **wat verandert:** Campagne, Aanbod → Campagne
 
 **Uitleg**
 
@@ -105,9 +105,9 @@ Een campagne zonder scherpe vier klinkt als iedereen. Dat ligt niet aan het mode
 |---:|---|---|---:|---|
 | 0 | enter | `campagne` | 560 | van below |
 | 0 | focus | `camera` | 900 | op markt, doelgroep, probleem, aanbod, ai, campagne |
-| 308 | draw | `aanbod>campagne` | 722 |  |
-| 1030 | travel | `aanbod>campagne` | 4900 | 1× response |
-| 6010 | state | `campagne` | 0 | warn |
+| 308 | draw | `aanbod>campagne` | 600 |  |
+| 908 | travel | `aanbod>campagne` | 1300 | 1× response |
+| 2288 | state | `campagne` | 0 | warn |
 
 **Tekstalternatief:** Vaag in, vaag uit. Verschijnt: Campagne. Een antwoord reist van Aanbod naar Campagne. Campagne wordt een waarschuwing.
 
@@ -134,7 +134,7 @@ Een campagne zonder scherpe vier klinkt als iedereen. Dat ligt niet aan het mode
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5540 ms · **wat verandert:** Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod, Doelgroep → AI, AI → Doelgroep, Aanbod → Campagne
+**Soort:** Samenvatting · **duur tijdlijn:** 1940 ms · **wat verandert:** Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod, Doelgroep → AI, AI → Doelgroep, Aanbod → Campagne
 
 **Uitleg**
 
@@ -145,9 +145,9 @@ Markt, doelgroep, probleem, aanbod, in die volgorde en in klanttaal. AI stelt vr
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op markt, doelgroep, probleem, aanbod, ai, campagne |
-| 120 | travel | `doelgroep>ai` | 4300 | 1× request |
-| 380 | travel | `ai>doelgroep` | 4300 | 1× request |
-| 640 | travel | `aanbod>campagne` | 4900 | 1× request |
+| 120 | travel | `doelgroep>ai` | 1300 | 1× request |
+| 380 | travel | `ai>doelgroep` | 1300 | 1× request |
+| 640 | travel | `aanbod>campagne` | 1300 | 1× request |
 | 900 | state | `campagne` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Markt leidt naar Doelgroep. Doelgroep leidt naar Probleem. Probleem leidt naar Aanbod. Een vraag reist van Doelgroep naar AI. Een vraag reist van AI naar Doelgroep. Een vraag reist van Aanbod naar Campagne. Campagne wordt gelukt.

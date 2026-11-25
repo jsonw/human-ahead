@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/waarom-concurrent-wel.ts` door `scripts/scen
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `machine` | Taalmodel | Antwoordmachine | ziet drie plekken | (-5.15, 0.34) | — |
-| `eigen` | Website | Eigen site | dekking · structuur · bewijs | (-2.41, -2.41) | — |
-| `buiten` | Organisatie | Buiten de site | autoriteit · vermeldingen | (0.34, -5.15) | — |
-| `antwoorden` | Antwoord | In de antwoorden | entiteit · citaties | (5.15, -0.34) | — |
-| `jij` | Ondernemer | Jij | wordt niet genoemd | (2.41, 2.41) | — |
-| `x` | Medewerker | Concurrent X | wordt wel genoemd | (-0.34, 5.15) | — |
+| `machine` | Taalmodel | Antwoordmachine | ziet drie plekken | (-6.44, 0.42) | — |
+| `eigen` | Website | Eigen site | dekking · structuur · bewijs | (-3.01, -3.01) | — |
+| `buiten` | Organisatie | Buiten de site | autoriteit · vermeldingen | (0.42, -6.44) | — |
+| `antwoorden` | Antwoord | In de antwoorden | entiteit · citaties | (6.44, -0.42) | — |
+| `jij` | Ondernemer | Jij | wordt niet genoemd | (3.01, 3.01) | — |
+| `x` | Medewerker | Concurrent X | wordt wel genoemd | (-0.42, 6.44) | — |
 
 ## Verbindingen
 
@@ -49,7 +49,7 @@ Op de eigen site, buiten de eigen site, en in de antwoorden die het systeem al g
 
 ### 2. Wat X anders doet
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 16367 ms · **wat verandert:** Concurrent X, Concurrent X → Eigen site, Concurrent X → Buiten de site, Eigen site → Antwoordmachine, Buiten de site → Antwoordmachine
+**Soort:** Voorbeeld · **duur tijdlijn:** 8156 ms · **wat verandert:** Concurrent X, Concurrent X → Eigen site, Concurrent X → Buiten de site, Eigen site → Antwoordmachine, Buiten de site → Antwoordmachine
 
 **Uitleg**
 
@@ -61,21 +61,21 @@ Meer pagina's over het onderwerp die samenhangen (dekking), branchemedia die naa
 |---:|---|---|---:|---|
 | 0 | enter | `x` | 560 | van below |
 | 0 | focus | `camera` | 900 | op machine, eigen, buiten, antwoorden, x |
-| 308 | draw | `x>eigen` | 632 |  |
-| 940 | travel | `x>eigen` | 3439 | 1× data |
-| 4459 | draw | `x>buiten` | 662 |  |
-| 5121 | travel | `x>buiten` | 3921 | 1× data |
-| 9122 | draw | `eigen>machine` | 541 |  |
-| 9663 | travel | `eigen>machine` | 1961 | 1× data |
-| 11704 | draw | `buiten>machine` | 662 |  |
-| 12366 | travel | `buiten>machine` | 3921 | 1× data |
-| 16367 | state | `x` | 0 | ok |
+| 308 | draw | `x>eigen` | 600 |  |
+| 908 | travel | `x>eigen` | 1300 | 1× data |
+| 2288 | draw | `x>buiten` | 600 |  |
+| 2888 | travel | `x>buiten` | 1300 | 1× data |
+| 4268 | draw | `eigen>machine` | 528 |  |
+| 4796 | travel | `eigen>machine` | 1300 | 1× data |
+| 6176 | draw | `buiten>machine` | 600 |  |
+| 6776 | travel | `buiten>machine` | 1300 | 1× data |
+| 8156 | state | `x` | 0 | ok |
 
 **Tekstalternatief:** Wat X anders doet. Verschijnt: Concurrent X. Een pakketje data reist van Concurrent X naar Eigen site. Een pakketje data reist van Concurrent X naar Buiten de site. Een pakketje data reist van Eigen site naar Antwoordmachine. Een pakketje data reist van Buiten de site naar Antwoordmachine. Concurrent X wordt gelukt.
 
 ### 3. Waarneming in plaats van vermoeden
 
-**Soort:** Techniek · **duur tijdlijn:** 6504 ms · **wat verandert:** Jij, Jij → Eigen site, Eigen site → Antwoordmachine
+**Soort:** Techniek · **duur tijdlijn:** 3668 ms · **wat verandert:** Jij, Jij → Eigen site, Eigen site → Antwoordmachine
 
 **Uitleg**
 
@@ -87,10 +87,10 @@ Meer pagina's over het onderwerp die samenhangen (dekking), branchemedia die naa
 |---:|---|---|---:|---|
 | 0 | enter | `jij` | 560 | van below |
 | 0 | focus | `camera` | 900 | op machine, eigen, buiten, antwoorden, x, jij |
-| 308 | draw | `jij>eigen` | 632 |  |
-| 940 | travel | `jij>eigen` | 3443 | 1× data |
-| 4463 | travel | `eigen>machine` | 1961 | 1× data |
-| 6504 | state | `jij` | 0 | warn |
+| 308 | draw | `jij>eigen` | 600 |  |
+| 908 | travel | `jij>eigen` | 1300 | 1× data |
+| 2288 | travel | `eigen>machine` | 1300 | 1× data |
+| 3668 | state | `jij` | 0 | warn |
 
 **Tekstalternatief:** Waarneming in plaats van vermoeden. Verschijnt: Jij. Een pakketje data reist van Jij naar Eigen site. Een pakketje data reist van Eigen site naar Antwoordmachine. Jij wordt een waarschuwing.
 
@@ -117,7 +117,7 @@ X heeft één naam op alle kanalen; jij hebt drie varianten. Welke factor is dit
 
 ### 5. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4821 ms · **wat verandert:** Concurrent X → Eigen site, Concurrent X → Buiten de site, Eigen site → Antwoordmachine, Buiten de site → Antwoordmachine, Jij → Eigen site
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Concurrent X → Eigen site, Concurrent X → Buiten de site, Eigen site → Antwoordmachine, Buiten de site → Antwoordmachine, Jij → Eigen site
 
 **Uitleg**
 
@@ -128,11 +128,11 @@ Zeven factoren op drie plekken: dekking, autoriteit, vermeldingen elders, struct
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op machine, eigen, buiten, antwoorden, x, jij |
-| 120 | travel | `x>eigen` | 3439 | 1× request |
-| 380 | travel | `x>buiten` | 3921 | 1× request |
-| 640 | travel | `eigen>machine` | 1961 | 1× request |
-| 900 | travel | `buiten>machine` | 3921 | 1× request |
-| 1160 | travel | `jij>eigen` | 3443 | 1× request |
+| 120 | travel | `x>eigen` | 1300 | 1× request |
+| 380 | travel | `x>buiten` | 1300 | 1× request |
+| 640 | travel | `eigen>machine` | 1300 | 1× request |
+| 900 | travel | `buiten>machine` | 1300 | 1× request |
+| 1160 | travel | `jij>eigen` | 1300 | 1× request |
 | 1420 | state | `jij` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Concurrent X naar Eigen site. Een vraag reist van Concurrent X naar Buiten de site. Een vraag reist van Eigen site naar Antwoordmachine. Een vraag reist van Buiten de site naar Antwoordmachine. Een vraag reist van Jij naar Eigen site. Jij wordt gelukt.

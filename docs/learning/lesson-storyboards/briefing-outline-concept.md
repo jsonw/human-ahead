@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/briefing-outline-concept.ts` door `scripts/s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | Ondernemer | Jij | akkoord per stap | (-5.82, 1.53) | — |
-| `model` | Taalmodel | Model |  | (-3.37, -0.92) | — |
-| `vragen` | Document | Zes vragen |  | (-0.92, -3.37) | — |
-| `dictaat` | Transcript | Dictaat | jouw eigen materiaal | (1.53, -5.82) | — |
-| `briefing` | Prompt | Briefing | vragen + pijler + materiaal | (4.6, -0.3) | — |
-| `outline` | Fragmenten | Outline | koppen, één zin per kop | (2.15, 2.15) | — |
-| `concept` | Antwoord | Concept | alleen uit het materiaal | (-0.3, 4.6) | — |
+| `jij` | Ondernemer | Jij | akkoord per stap | (-12.23, 3.2) | — |
+| `model` | Taalmodel | Model |  | (-7.09, -1.94) | — |
+| `vragen` | Document | Zes vragen |  | (-1.94, -7.09) | — |
+| `dictaat` | Transcript | Dictaat | jouw eigen materiaal | (3.2, -12.23) | — |
+| `briefing` | Prompt | Briefing | vragen + pijler + materiaal | (9.66, -0.63) | — |
+| `outline` | Fragmenten | Outline | koppen, één zin per kop | (4.51, 4.51) | — |
+| `concept` | Antwoord | Concept | alleen uit het materiaal | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/briefing-outline-concept.ts` door `scripts/s
 
 ### 1. "Schrijf een artikel over X"
 
-**Soort:** Probleem · **duur tijdlijn:** 6603 ms · **wat verandert:** Jij, Model, Concept, Jij → Model, Model → Concept
+**Soort:** Probleem · **duur tijdlijn:** 4376 ms · **wat verandert:** Jij, Model, Concept, Jij → Model, Model → Concept
 
 **Uitleg**
 
@@ -45,16 +45,16 @@ Je krijgt een artikel. Nette opbouw, drie tussenkoppen, een afsluiting. Het lees
 | 180 | enter | `concept` | 560 | van below |
 | 0 | focus | `camera` | 900 | op jij, model, concept |
 | 488 | draw | `jij>model` | 528 |  |
-| 1016 | travel | `jij>model` | 1750 | 1× request |
-| 2846 | draw | `model>concept` | 609 |  |
-| 3455 | travel | `model>concept` | 3068 | 1× response |
-| 6603 | state | `concept` | 0 | warn |
+| 1016 | travel | `jij>model` | 1300 | 1× request |
+| 2396 | draw | `model>concept` | 600 |  |
+| 2996 | travel | `model>concept` | 1300 | 1× response |
+| 4376 | state | `concept` | 0 | warn |
 
 **Tekstalternatief:** "Schrijf een artikel over X". Verschijnt: Jij, Model, Concept. Een vraag reist van Jij naar Model. Een antwoord reist van Model naar Concept. Concept wordt een waarschuwing.
 
 ### 2. Stap 1: de briefing
 
-**Soort:** Techniek · **duur tijdlijn:** 8002 ms · **wat verandert:** Zes vragen, Briefing, Dictaat, Zes vragen → Briefing, Dictaat → Briefing
+**Soort:** Techniek · **duur tijdlijn:** 4448 ms · **wat verandert:** Zes vragen, Briefing, Dictaat, Zes vragen → Briefing, Dictaat → Briefing
 
 **Uitleg**
 
@@ -68,18 +68,18 @@ Drie dingen die je al hebt: de zes vragen uit module 1, de pijler waar het stuk 
 | 90 | enter | `briefing` | 560 | van below |
 | 180 | enter | `dictaat` | 560 | van below |
 | 0 | focus | `camera` | 900 | op jij, model, concept, vragen, briefing, dictaat |
-| 488 | draw | `vragen>briefing` | 609 |  |
-| 1097 | travel | `vragen>briefing` | 3068 | 1× data |
-| 4245 | draw | `dictaat>briefing` | 609 |  |
-| 4854 | travel | `dictaat>briefing` | 3068 | 1× data |
-| 8002 | state | `briefing` | 0 | ok |
-| 8002 | state | `concept` | 0 | idle |
+| 488 | draw | `vragen>briefing` | 600 |  |
+| 1088 | travel | `vragen>briefing` | 1300 | 1× data |
+| 2468 | draw | `dictaat>briefing` | 600 |  |
+| 3068 | travel | `dictaat>briefing` | 1300 | 1× data |
+| 4448 | state | `briefing` | 0 | ok |
+| 4448 | state | `concept` | 0 | idle |
 
 **Tekstalternatief:** Stap 1: de briefing. Verschijnt: Zes vragen, Briefing, Dictaat. Een pakketje data reist van Zes vragen naar Briefing. Een pakketje data reist van Dictaat naar Briefing. Briefing wordt gelukt. Concept wordt rustig.
 
 ### 3. Stap 2: de outline, geen tekst
 
-**Soort:** Techniek · **duur tijdlijn:** 11579 ms · **wat verandert:** Outline, Briefing → Model, Model → Outline, Outline → Jij
+**Soort:** Techniek · **duur tijdlijn:** 6248 ms · **wat verandert:** Outline, Briefing → Model, Model → Outline, Outline → Jij
 
 **Uitleg**
 
@@ -91,19 +91,19 @@ Vijf tot zeven koppen, onder elke kop één zin en een verwijzing naar het mater
 |---:|---|---|---:|---|
 | 0 | enter | `outline` | 560 | van below |
 | 0 | focus | `camera` | 900 | op jij, model, concept, vragen, briefing, dictaat, outline |
-| 308 | draw | `briefing>model` | 609 |  |
-| 917 | travel | `briefing>model` | 3068 | 1× data |
-| 4065 | draw | `model>outline` | 609 |  |
-| 4674 | travel | `model>outline` | 3068 | 1× response |
-| 7822 | draw | `outline>jij` | 609 |  |
-| 8431 | travel | `outline>jij` | 3068 | 1× response |
-| 11579 | state | `outline` | 0 | ok |
+| 308 | draw | `briefing>model` | 600 |  |
+| 908 | travel | `briefing>model` | 1300 | 1× data |
+| 2288 | draw | `model>outline` | 600 |  |
+| 2888 | travel | `model>outline` | 1300 | 1× response |
+| 4268 | draw | `outline>jij` | 600 |  |
+| 4868 | travel | `outline>jij` | 1300 | 1× response |
+| 6248 | state | `outline` | 0 | ok |
 
 **Tekstalternatief:** Stap 2: de outline, geen tekst. Verschijnt: Outline. Een pakketje data reist van Briefing naar Model. Een antwoord reist van Model naar Outline. Een antwoord reist van Outline naar Jij. Outline wordt gelukt.
 
 ### 4. Stap 3: pas nu het concept
 
-**Soort:** Techniek · **duur tijdlijn:** 5098 ms · **wat verandert:** Jij → Model, Model → Concept
+**Soort:** Techniek · **duur tijdlijn:** 2880 ms · **wat verandert:** Jij → Model, Model → Concept
 
 **Uitleg**
 
@@ -114,15 +114,15 @@ Met je stemprofiel, met de goedgekeurde outline, en met één harde regel: allee
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op jij, model, concept, vragen, briefing, dictaat, outline |
-| 120 | travel | `jij>model` | 1750 | 1× request |
-| 1950 | travel | `model>concept` | 3068 | 1× response |
-| 5098 | state | `concept` | 0 | ok |
+| 120 | travel | `jij>model` | 1300 | 1× request |
+| 1500 | travel | `model>concept` | 1300 | 1× response |
+| 2880 | state | `concept` | 0 | ok |
 
 **Tekstalternatief:** Stap 3: pas nu het concept. Een vraag reist van Jij naar Model. Een antwoord reist van Model naar Concept. Concept wordt gelukt.
 
 ### 5. Laat het model eerst vragen stellen
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 3638 ms · **wat verandert:** Model → Jij
+**Soort:** Voorbeeld · **duur tijdlijn:** 3188 ms · **wat verandert:** Model → Jij
 
 **Uitleg**
 
@@ -135,8 +135,8 @@ Sluit je briefing af met: schrijf nog niets, stel eerst drie vragen over wat je 
 | 0 | focus | `camera` | 900 | op jij, model, concept, vragen, briefing, dictaat, outline |
 | 120 | highlight | `briefing` | 260 | aan |
 | 120 | draw | `model>jij` | 528 |  |
-| 648 | travel | `model>jij` | 1750 | 1× request |
-| 3378 | highlight | `briefing` | 260 | uit |
+| 648 | travel | `model>jij` | 1300 | 1× request |
+| 2928 | highlight | `briefing` | 260 | uit |
 
 **Tekstalternatief:** Laat het model eerst vragen stellen. Een vraag reist van Model naar Jij.
 
@@ -163,7 +163,7 @@ In de outline staat een kop waar je geen eigen materiaal onder hebt. Wat doe je?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4748 ms · **wat verandert:** Jij → Model, Model → Concept, Zes vragen → Briefing, Dictaat → Briefing, Briefing → Model, Model → Outline, Outline → Jij, Model → Jij
+**Soort:** Samenvatting · **duur tijdlijn:** 3240 ms · **wat verandert:** Jij → Model, Model → Concept, Zes vragen → Briefing, Dictaat → Briefing, Briefing → Model, Model → Outline, Outline → Jij, Model → Jij
 
 **Uitleg**
 
@@ -174,14 +174,14 @@ Nooit direct om tekst vragen. Eerst briefing (zes vragen, pijler, dictaat), dan 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op jij, model, concept, vragen, briefing, dictaat, outline |
-| 120 | travel | `jij>model` | 1750 | 1× request |
-| 380 | travel | `model>concept` | 3068 | 1× request |
-| 640 | travel | `vragen>briefing` | 3068 | 1× request |
-| 900 | travel | `dictaat>briefing` | 3068 | 1× request |
-| 1160 | travel | `briefing>model` | 3068 | 1× request |
-| 1420 | travel | `model>outline` | 3068 | 1× request |
-| 1680 | travel | `outline>jij` | 3068 | 1× request |
-| 1940 | travel | `model>jij` | 1750 | 1× request |
+| 120 | travel | `jij>model` | 1300 | 1× request |
+| 380 | travel | `model>concept` | 1300 | 1× request |
+| 640 | travel | `vragen>briefing` | 1300 | 1× request |
+| 900 | travel | `dictaat>briefing` | 1300 | 1× request |
+| 1160 | travel | `briefing>model` | 1300 | 1× request |
+| 1420 | travel | `model>outline` | 1300 | 1× request |
+| 1680 | travel | `outline>jij` | 1300 | 1× request |
+| 1940 | travel | `model>jij` | 1300 | 1× request |
 | 2200 | state | `concept` | 0 | ok |
 | 2200 | state | `outline` | 0 | ok |
 | 2200 | state | `briefing` | 0 | ok |

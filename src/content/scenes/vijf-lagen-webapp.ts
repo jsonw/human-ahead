@@ -114,7 +114,7 @@ export const vijfLagenWebappScene = defineScene({
       title: "Laag 5 · Hosting: waar het draait, en waar de sleutels staan",
       badge: "voorbeeld",
       body: [
-        "De hostingdienst zet de app op internet en bewaart de omgevingsvariabelen: instellingen en sleutels die de backend nodig heeft, buiten de code. Supabase heeft een publieke sleutel die binnen de toegangsregels werkt, en een service-role-sleutel die ze allemaal omzeilt.",
+        "De hostingdienst zet de app op internet en bewaart de omgevingsvariabelen: instellingen en sleutels die de backend nodig heeft, buiten de code. Supabase heeft een publieke sleutel (publishable key) die binnen de toegangsregels werkt, en een geheime sleutel (secret key, voorheen service-role) die ze allemaal omzeilt.",
         "Waar zet je die tweede sleutel?",
       ],
       changes: ["Hosting", "Geheime sleutel"],
@@ -128,7 +128,7 @@ export const vijfLagenWebappScene = defineScene({
         { action: "state", target: "project", start: 0, state: "idle" },
       ],
       choice: {
-        prompt: "Waar hoort de service-role-sleutel?",
+        prompt: "Waar hoort de geheime sleutel?",
         options: [
           {
             id: "frontend",

@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/vijf-ai-stappen-in-een-flow.ts` door `script
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `formulier` | Trigger | Formulier verstuurd |  | (-8.16, 2.14) | — |
-| `classificeer` | Triage | Classificeren | één label, of onzeker | (-4.72, -1.29) | — |
-| `extraheer` | Fragmenten | Extraheren | velden, leeg als niet gevonden | (-1.29, -4.72) | — |
-| `controle` | Grens | Controle | past het antwoord in de vorm? | (2.14, -8.16) | — |
-| `crm` | CRM | CRM |  | (6.44, -0.42) | — |
-| `concept` | Antwoord | Concept | nooit automatisch verzenden | (3.01, 3.01) | — |
-| `mens` | Medewerker | Collega | leest en verstuurt | (-0.42, 6.44) | — |
+| `formulier` | Trigger | Formulier verstuurd |  | (-13.98, 3.66) | — |
+| `classificeer` | Triage | Classificeren | één label, of onzeker | (-8.1, -2.22) | — |
+| `extraheer` | Fragmenten | Extraheren | velden, leeg als niet gevonden | (-2.22, -8.1) | — |
+| `controle` | Grens | Controle | past het antwoord in de vorm? | (3.66, -13.98) | — |
+| `crm` | CRM | CRM |  | (11.04, -0.72) | — |
+| `concept` | Antwoord | Concept | nooit automatisch verzenden | (5.16, 5.16) | — |
+| `mens` | Medewerker | Collega | leest en verstuurt | (-0.72, 11.04) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/vijf-ai-stappen-in-een-flow.ts` door `script
 
 ### 1. Eén node, een vaste antwoordvorm
 
-**Soort:** Idee · **duur tijdlijn:** 9219 ms · **wat verandert:** Formulier verstuurd, Classificeren, Controle, Formulier verstuurd → Classificeren, Classificeren → Controle
+**Soort:** Idee · **duur tijdlijn:** 4296 ms · **wat verandert:** Formulier verstuurd, Classificeren, Controle, Formulier verstuurd → Classificeren, Classificeren → Controle
 
 **Uitleg**
 
@@ -44,16 +44,16 @@ Vaste regels werken zolang de input gestructureerd is. Zodra er mensentaal binne
 | 90 | enter | `classificeer` | 560 | van below |
 | 180 | enter | `controle` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, classificeer, controle |
-| 488 | draw | `formulier>classificeer` | 571 |  |
-| 1059 | travel | `formulier>classificeer` | 2454 | 1× data |
-| 3593 | draw | `classificeer>controle` | 722 |  |
-| 4315 | travel | `classificeer>controle` | 4904 | 1× response |
+| 488 | draw | `formulier>classificeer` | 528 |  |
+| 1016 | travel | `formulier>classificeer` | 1300 | 1× data |
+| 2396 | draw | `classificeer>controle` | 600 |  |
+| 2996 | travel | `classificeer>controle` | 1300 | 1× response |
 
 **Tekstalternatief:** Eén node, een vaste antwoordvorm. Verschijnt: Formulier verstuurd, Classificeren, Controle. Een pakketje data reist van Formulier verstuurd naar Classificeren. Een antwoord reist van Classificeren naar Controle.
 
 ### 2. Classificeren en routeren
 
-**Soort:** Techniek · **duur tijdlijn:** 12470 ms · **wat verandert:** CRM, Collega, Controle → CRM, Controle → Collega
+**Soort:** Techniek · **duur tijdlijn:** 4358 ms · **wat verandert:** CRM, Collega, Controle → CRM, Controle → Collega
 
 **Uitleg**
 
@@ -66,18 +66,18 @@ Begin hier. De vraag is klein: offerteaanvraag, vraag, klacht, factuur of overig
 | 0 | enter | `crm` | 560 | van below |
 | 90 | enter | `mens` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, classificeer, controle, crm, mens |
-| 398 | draw | `controle>crm` | 685 |  |
-| 1083 | travel | `controle>crm` | 4300 | 1× ok |
-| 5463 | draw | `controle>mens` | 798 |  |
-| 6261 | travel | `controle>mens` | 6129 | 1× event |
-| 12470 | state | `controle` | 0 | ok |
-| 12470 | state | `classificeer` | 0 | ok |
+| 398 | draw | `controle>crm` | 600 |  |
+| 998 | travel | `controle>crm` | 1300 | 1× ok |
+| 2378 | draw | `controle>mens` | 600 |  |
+| 2978 | travel | `controle>mens` | 1300 | 1× event |
+| 4358 | state | `controle` | 0 | ok |
+| 4358 | state | `classificeer` | 0 | ok |
 
 **Tekstalternatief:** Classificeren en routeren. Verschijnt: CRM, Collega. Een bevestiging reist van Controle naar CRM. Een gebeurtenis reist van Controle naar Collega. Controle wordt gelukt. Classificeren wordt gelukt.
 
 ### 3. Extraheren: waar het het vaakst misgaat
 
-**Soort:** Probleem · **duur tijdlijn:** 9119 ms · **wat verandert:** Extraheren, Formulier verstuurd → Extraheren, Extraheren → Controle
+**Soort:** Probleem · **duur tijdlijn:** 4196 ms · **wat verandert:** Extraheren, Formulier verstuurd → Extraheren, Extraheren → Controle
 
 **Uitleg**
 
@@ -89,17 +89,17 @@ Een bedrag van 1.250,00 ziet er net zo stellig uit als 12.500,00. Een model lees
 |---:|---|---|---:|---|
 | 0 | enter | `extraheer` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, classificeer, controle, crm, mens, extraheer |
-| 308 | draw | `formulier>extraheer` | 722 |  |
-| 1030 | travel | `formulier>extraheer` | 4904 | 1× data |
-| 6014 | draw | `extraheer>controle` | 571 |  |
-| 6585 | travel | `extraheer>controle` | 2454 | 1× response |
-| 9119 | state | `extraheer` | 0 | warn |
+| 308 | draw | `formulier>extraheer` | 600 |  |
+| 908 | travel | `formulier>extraheer` | 1300 | 1× data |
+| 2288 | draw | `extraheer>controle` | 528 |  |
+| 2816 | travel | `extraheer>controle` | 1300 | 1× response |
+| 4196 | state | `extraheer` | 0 | warn |
 
 **Tekstalternatief:** Extraheren: waar het het vaakst misgaat. Verschijnt: Extraheren. Een pakketje data reist van Formulier verstuurd naar Extraheren. Een antwoord reist van Extraheren naar Controle. Extraheren wordt een waarschuwing.
 
 ### 4. Samenvatten en concepten
 
-**Soort:** Techniek · **duur tijdlijn:** 8470 ms · **wat verandert:** Concept, Extraheren → Concept, Concept → Collega
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Concept, Extraheren → Concept, Concept → Collega
 
 **Uitleg**
 
@@ -111,19 +111,19 @@ Samenvatten loont bij lange input: drie regels, dan besluiten, dan acties, met d
 |---:|---|---|---:|---|
 | 0 | enter | `concept` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, classificeer, controle, crm, mens, extraheer, concept |
-| 308 | draw | `extraheer>concept` | 685 |  |
-| 993 | travel | `extraheer>concept` | 4296 | 1× data |
-| 5369 | draw | `concept>mens` | 571 |  |
-| 5940 | travel | `concept>mens` | 2450 | 1× response |
-| 8470 | state | `concept` | 0 | ok |
-| 8470 | state | `mens` | 0 | ok |
-| 8470 | state | `extraheer` | 0 | ok |
+| 308 | draw | `extraheer>concept` | 600 |  |
+| 908 | travel | `extraheer>concept` | 1300 | 1× data |
+| 2288 | draw | `concept>mens` | 528 |  |
+| 2816 | travel | `concept>mens` | 1300 | 1× response |
+| 4196 | state | `concept` | 0 | ok |
+| 4196 | state | `mens` | 0 | ok |
+| 4196 | state | `extraheer` | 0 | ok |
 
 **Tekstalternatief:** Samenvatten en concepten. Verschijnt: Concept. Een pakketje data reist van Extraheren naar Concept. Een antwoord reist van Concept naar Collega. Concept wordt gelukt. Collega wordt gelukt. Extraheren wordt gelukt.
 
 ### 5. Mira: drie soorten berichten plus onzeker
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 10883 ms · **wat verandert:** Classificeren → CRM, Collega → CRM
+**Soort:** Voorbeeld · **duur tijdlijn:** 4080 ms · **wat verandert:** Classificeren → CRM, Collega → CRM
 
 **Uitleg**
 
@@ -134,11 +134,11 @@ Aanmeldingen krijgen een geëxtraheerde samenvatting in haar CRM en een concepta
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op formulier, classificeer, controle, crm, mens, extraheer, concept |
-| 120 | draw | `classificeer>crm` | 685 |  |
-| 805 | travel | `classificeer>crm` | 4296 | 1× data |
-| 5181 | draw | `mens>crm` | 722 |  |
-| 5903 | travel | `mens>crm` | 4900 | 1× ok |
-| 10883 | state | `crm` | 0 | ok |
+| 120 | draw | `classificeer>crm` | 600 |  |
+| 720 | travel | `classificeer>crm` | 1300 | 1× data |
+| 2100 | draw | `mens>crm` | 600 |  |
+| 2700 | travel | `mens>crm` | 1300 | 1× ok |
+| 4080 | state | `crm` | 0 | ok |
 
 **Tekstalternatief:** Mira: drie soorten berichten plus onzeker. Een pakketje data reist van Classificeren naar CRM. Een bevestiging reist van Collega naar CRM. CRM wordt gelukt.
 
@@ -165,7 +165,7 @@ Je laat AI het factuurbedrag uit e-mails halen en direct in je boekhouding zette
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7360 ms · **wat verandert:** Formulier verstuurd → Classificeren, Classificeren → Controle, Controle → CRM, Controle → Collega, Formulier verstuurd → Extraheren, Extraheren → Controle, Extraheren → Concept, Concept → Collega, Classificeren → CRM, Collega → CRM
+**Soort:** Samenvatting · **duur tijdlijn:** 3760 ms · **wat verandert:** Formulier verstuurd → Classificeren, Classificeren → Controle, Controle → CRM, Controle → Collega, Formulier verstuurd → Extraheren, Extraheren → Controle, Extraheren → Concept, Concept → Collega, Classificeren → CRM, Collega → CRM
 
 **Uitleg**
 
@@ -176,16 +176,16 @@ Vijf plekken: classificeren, samenvatten, routeren, extraheren, concepten. Begin
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op formulier, classificeer, controle, crm, mens, extraheer, concept |
-| 120 | travel | `formulier>classificeer` | 2454 | 1× request |
-| 380 | travel | `classificeer>controle` | 4904 | 1× request |
-| 640 | travel | `controle>crm` | 4300 | 1× request |
-| 900 | travel | `controle>mens` | 6129 | 1× request |
-| 1160 | travel | `formulier>extraheer` | 4904 | 1× request |
-| 1420 | travel | `extraheer>controle` | 2454 | 1× request |
-| 1680 | travel | `extraheer>concept` | 4296 | 1× request |
-| 1940 | travel | `concept>mens` | 2450 | 1× request |
-| 2200 | travel | `classificeer>crm` | 4296 | 1× request |
-| 2460 | travel | `mens>crm` | 4900 | 1× request |
+| 120 | travel | `formulier>classificeer` | 1300 | 1× request |
+| 380 | travel | `classificeer>controle` | 1300 | 1× request |
+| 640 | travel | `controle>crm` | 1300 | 1× request |
+| 900 | travel | `controle>mens` | 1300 | 1× request |
+| 1160 | travel | `formulier>extraheer` | 1300 | 1× request |
+| 1420 | travel | `extraheer>controle` | 1300 | 1× request |
+| 1680 | travel | `extraheer>concept` | 1300 | 1× request |
+| 1940 | travel | `concept>mens` | 1300 | 1× request |
+| 2200 | travel | `classificeer>crm` | 1300 | 1× request |
+| 2460 | travel | `mens>crm` | 1300 | 1× request |
 | 2720 | state | `controle` | 0 | ok |
 | 2720 | state | `mens` | 0 | ok |
 

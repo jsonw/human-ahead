@@ -14,11 +14,11 @@ Gegenereerd uit `src/content/scenes/geo-audit-zeven-dimensies.ts` door `scripts/
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `url` | Website | Pagina | één URL | (-4.9, 4.9) | — |
-| `auto` | Test | Automatische audit | wat een machine ziet | (-2.45, 2.45) | — |
+| `url` | Website | Pagina | één URL | (-9.07, 9.07) | — |
+| `auto` | Test | Automatische audit | wat een machine ziet | (-4.53, 4.53) | — |
 | `zelf` | Ondernemer | Zelfbeoordeling | wat een machine niet ziet | (0, 0) | — |
-| `score` | Rapport | Score 0–100 | interne meetlat | (2.45, -2.45) | — |
-| `plan` | Workflow | Actieplan | per dimensie een les | (4.9, -4.9) | — |
+| `score` | Rapport | Score 0–100 | interne meetlat | (4.53, -4.53) | — |
+| `plan` | Workflow | Actieplan | per dimensie een les | (9.07, -9.07) | — |
 
 ## Verbindingen
 
@@ -46,7 +46,7 @@ Vindbaarheid, entiteitshelderheid, antwoordbaarheid, bewijs, structuur, onderwer
 
 ### 2. Wat automatisch wordt gecontroleerd
 
-**Soort:** Techniek · **duur tijdlijn:** 6882 ms · **wat verandert:** Automatische audit, Pagina → Automatische audit, Automatische audit → Score 0–100
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Automatische audit, Pagina → Automatische audit, Automatische audit → Score 0–100
 
 **Uitleg**
 
@@ -59,16 +59,16 @@ HTTP-status, noindex, sitemap, canonical, tekst zonder JavaScript; schema en con
 | 0 | enter | `auto` | 560 | van below |
 | 0 | focus | `camera` | 900 | op url, score, auto |
 | 308 | draw | `url>auto` | 528 |  |
-| 836 | travel | `url>auto` | 1750 | 1× data |
-| 2666 | draw | `auto>score` | 636 |  |
-| 3302 | travel | `auto>score` | 3500 | 1× data |
-| 6882 | state | `auto` | 0 | ok |
+| 836 | travel | `url>auto` | 1300 | 1× data |
+| 2216 | draw | `auto>score` | 600 |  |
+| 2816 | travel | `auto>score` | 1300 | 1× data |
+| 4196 | state | `auto` | 0 | ok |
 
 **Tekstalternatief:** Wat automatisch wordt gecontroleerd. Verschijnt: Automatische audit. Een pakketje data reist van Pagina naar Automatische audit. Een pakketje data reist van Automatische audit naar Score 0–100. Automatische audit wordt gelukt.
 
 ### 3. Wat jij beoordeelt
 
-**Soort:** Techniek · **duur tijdlijn:** 6882 ms · **wat verandert:** Zelfbeoordeling, Pagina → Zelfbeoordeling, Zelfbeoordeling → Score 0–100
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Zelfbeoordeling, Pagina → Zelfbeoordeling, Zelfbeoordeling → Score 0–100
 
 **Uitleg**
 
@@ -80,12 +80,12 @@ Beantwoordt die eerste alinea de vraag echt, of beschrijft hij jou? Zijn de cijf
 |---:|---|---|---:|---|
 | 0 | enter | `zelf` | 560 | van below |
 | 0 | focus | `camera` | 900 | op url, score, auto, zelf |
-| 308 | draw | `url>zelf` | 636 |  |
-| 944 | travel | `url>zelf` | 3500 | 1× data |
-| 4524 | draw | `zelf>score` | 528 |  |
-| 5052 | travel | `zelf>score` | 1750 | 1× data |
-| 6882 | state | `zelf` | 0 | ok |
-| 6882 | state | `score` | 0 | ok |
+| 308 | draw | `url>zelf` | 600 |  |
+| 908 | travel | `url>zelf` | 1300 | 1× data |
+| 2288 | draw | `zelf>score` | 528 |  |
+| 2816 | travel | `zelf>score` | 1300 | 1× data |
+| 4196 | state | `zelf` | 0 | ok |
+| 4196 | state | `score` | 0 | ok |
 
 **Tekstalternatief:** Wat jij beoordeelt. Verschijnt: Zelfbeoordeling. Een pakketje data reist van Pagina naar Zelfbeoordeling. Een pakketje data reist van Zelfbeoordeling naar Score 0–100. Zelfbeoordeling wordt gelukt. Score 0–100 wordt gelukt.
 
@@ -131,7 +131,7 @@ Je scoort 92 op structuur en 40 op bewijs. Waar begin je?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4140 ms · **wat verandert:** Pagina → Automatische audit, Automatische audit → Score 0–100, Pagina → Zelfbeoordeling, Zelfbeoordeling → Score 0–100, Score 0–100 → Actieplan
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** Pagina → Automatische audit, Automatische audit → Score 0–100, Pagina → Zelfbeoordeling, Zelfbeoordeling → Score 0–100, Score 0–100 → Actieplan
 
 **Uitleg**
 
@@ -142,10 +142,10 @@ Zeven dimensies, automatisch plus eigen beoordeling, één score als meetlat. De
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op url, score, auto, zelf, plan |
-| 120 | travel | `url>auto` | 1750 | 1× request |
-| 380 | travel | `auto>score` | 3500 | 1× request |
-| 640 | travel | `url>zelf` | 3500 | 1× request |
-| 900 | travel | `zelf>score` | 1750 | 1× request |
+| 120 | travel | `url>auto` | 1300 | 1× request |
+| 380 | travel | `auto>score` | 1300 | 1× request |
+| 640 | travel | `url>zelf` | 1300 | 1× request |
+| 900 | travel | `zelf>score` | 1300 | 1× request |
 | 1160 | state | `score` | 0 | ok |
 | 1160 | state | `plan` | 0 | ok |
 

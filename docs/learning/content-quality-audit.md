@@ -239,31 +239,31 @@ Geen dode URL's gevonden. Er is dus niets vervangen.
 Juridisch:
 
 1. **AI-geletterdheid in de woordenlijst.** Opgelost op 25 november 2026: de term `ai-geletterdheid` volgt nu de tekst na de AI-omnibus (maatregelen nemen, geen gegarandeerd niveau). Bevestigd: de AI-omnibus is op 24 juli 2026 gepubliceerd en op 27 juli 2026 in werking getreden.
-2. **Toon rond artikel 4.** De lessen in cursus 9 presenteren het leerplan met registratie als "aantoonbare invulling" van de plicht. Na de omnibus is het een inspanningsverplichting zonder vereist niveau. De registratie blijft verstandig, maar de auteur beslist of de nadruk op "aantonen" (bijvoorbeeld in `een-leerplan-voor-je-team.mdx`, `eindproject-human-ahead-ai-roadmap.mdx`, `tijd-omzet-vermeden-kosten-kwaliteit-risico.mdx`) moet verschuiven.
-3. **Transparantieplicht chatbots (B6).** Artikel 50 lid 1 legt de plicht bij de aanbieder van het systeem. Een MKB-bedrijf dat een chatbot van een leverancier inzet, is niet altijd aanbieder. De lessen formuleren het als plicht voor "wie een AI-systeem met mensen laat communiceren". Juridische keuze: zo laten als praktische norm, of de rolverdeling noemen.
-4. **Hoog-risico-datum (B5, B7).** Overweeg in `persoonsgegevens-…` en in de bronnotitie van courses/09 de nieuwe datum te noemen: bijlage III per 2 december 2027, bijlage I per 2 augustus 2028.
-5. **Bronnotities in `src/content/courses/09-ai-operating-system.ts`.** Opgelost op 25 november 2026: de AP-notitie beschrijft nu wat de pagina zegt, de Anthropic-notitie volgt de les, `accessed` is bijgewerkt. Nog te overwegen: de AI-literacy Q&A van de Commissie als extra bron.
-6. **Claude-bewaartermijn.** Bij toestemming voor training bewaart Anthropic gesprekken vijf jaar, anders dertig dagen. De auteur beslist of dat in `bewaartermijnen-en-rechten.mdx` thuishoort.
+2. **Toon rond artikel 4.** Opgelost op 25 november 2026: "aantoonbaar" bij geletterdheid is vervangen door "vastgelegde maatregelen" in `aanvulling-controle-vaardigheden-verandering`, `tijd-omzet-vermeden-kosten-kwaliteit-risico` en `eindproject-human-ahead-ai-roadmap`; `een-leerplan-voor-je-team` sloot al aan ("laten zien dat je het hebt geregeld"). "Aantoonbaar" bij tijdwinst blijft; dat gaat niet over de plicht.
+3. **Transparantieplicht chatbots (B6).** Opgelost op 25 november 2026: de drie klantcontactlessen noemen nu dat de plicht formeel op de aanbieder rust en dat je dat vaak zelf bent als je een chatbot onder eigen naam inzet (artikel 50 lid 1 en de definitie van aanbieder in artikel 3); de praktische norm (zeg altijd dat het een assistent is) blijft.
+4. **Hoog-risico-datum (B5, B7).** Opgelost op 25 november 2026: `persoonsgegevens-…` noemt 2 december 2027 en 2 augustus 2028 en de ingangsdatum van de transparantieplicht; de bronnotitie in courses/09 ook.
+5. **Bronnotities in `src/content/courses/09-ai-operating-system.ts`.** Opgelost op 25 november 2026: AP-notitie, Anthropic-notitie en `accessed` bijgewerkt; de AI-literacy Q&A van de Commissie is als bron toegevoegd.
+6. **Claude-bewaartermijn.** Opgelost op 25 november 2026: één zin in `persoonsgegevens-…` bij de training-keuze (vijf jaar bij toestemming, anders dertig dagen, volgens de aankondiging van augustus 2025) en in de bronnotitie.
 
 Leveranciers, prijzen en producten:
 
-7. **Gemini Gems en bestanden (C4).** Niet te verifiëren per abonnement. Navragen of in een gratis account testen.
-8. **Open modellen (C6).** Per genoemd model de licentie en downloadbaarheid nalopen, of de formulering algemener maken.
-9. **`we-bouwen-een-bedrijfsassistent.mdx`** zegt dat de opname in "een betaald abonnement" gebeurt. Dat is een keuze voor de opname en mag blijven, maar het hoeft niet meer.
-10. **Prijsmodellen automatisering.** Make rekent in credits, Zapier telt sommige AI-stappen zwaarder, n8n per uitvoering. De les blijft bewust generiek met "controleer de actuele voorwaarden". Bij een nieuwe opname van de video's de actuele namen gebruiken.
+7. **Gemini Gems en bestanden (C4).** Geen wijziging nodig: de les zegt "bestanden, afhankelijk van je abonnement" en blijft daarmee juist ongeacht de precieze limieten.
+8. **Open modellen (C6).** Geen wijziging nodig: de gewichten van Llama, Mistrals open modellen en DeepSeek zijn downloadbaar, en de les waarschuwt al dat je de licentie leest.
+9. **`we-bouwen-een-bedrijfsassistent.mdx`** Laten staan: het is een beschrijving van de opname, geen claim over wat nodig is.
+10. **Prijsmodellen automatisering.** Bewust generiek, laten staan.
 
 Techniek:
 
-11. **Supabase-sleutels.** De oude anon- en service-role-sleutels worden eind 2026 uitgefaseerd. Controleer de video-productiescripts in `src/content/video-production/bouwen-met-ai/` en eventuele scènes op de oude namen. Overweeg de bron-URL in courses/07 te vervangen door de canonieke https://supabase.com/docs/guides/getting-started/api-keys.
-12. **RLS standaard (F6).** In PostgreSQL staat RLS standaard uit; tabellen die via het Supabase-dashboard worden gemaakt, krijgen het wel standaard aan. Overweeg één zin nuance in `row-level-security-uitgelegd.mdx`.
+11. **Supabase-sleutels.** Opgelost op 25 november 2026: de scène `vijf-lagen-webapp` en het quizantwoord in `frontend-backend-…` gebruiken de nieuwe namen (met "voorheen"); de videoscripts noemden geen sleutelnamen; de bron-URL in courses/07 is de canonieke pagina.
+12. **RLS standaard (F6).** Opgelost op 25 november 2026: één zin nuance in `row-level-security-uitgelegd`.
 
 Meten:
 
-13. **Nieuw Search Console-rapport.** De lessen over AI-verkeer (`ai-verkeer-herkennen-in-analytics`, `maak-je-eigen-ai-traffic-dashboard`, `waarom-je-niet-alles-kunt-meten`) kunnen het rapport voor generatieve AI-vertoningen als extra bron gebruiken. Dat is een inhoudelijke keuze, geen correctie.
+13. **Nieuw Search Console-rapport.** Al verwerkt: `waar-komt-ai-verkeer-vandaan` en `waarom-je-niet-alles-kunt-meten` noemen het rapport sinds de correcties van deze audit.
 
 Productie:
 
-14. **Video's.** Dertien lessen hebben een placeholder-video en acht andere lessen verwijzen naar die opnames. Besluiten: opnemen vóór publicatie, of de verwijzingen tijdelijk neutraal maken.
+14. **Video's.** Verwerkt op 25 november 2026: geen les belooft nog een opname die er niet is. Verwijzingen heten nu "bouwles" (blijft kloppen als de opname er is), zes lessamenvattingen beginnen met "Bouwles:" in plaats van "Schermopname:", en de dertien videolessen krijgen een scène die laat zien wat er gebouwd wordt. De opnames zelf moeten nog worden gemaakt; de productiescripts staan in `src/content/video-production/`.
 
 ## Bronnenbeleid
 

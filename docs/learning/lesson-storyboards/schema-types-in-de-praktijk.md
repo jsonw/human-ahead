@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/schema-types-in-de-praktijk.ts` door `script
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `org` | Organisatie | Organization | Van Dijk Installatie, vast @id | (-8.16, 2.14) | — |
-| `article` | Artikel | Article | headline, datum, author, publisher | (-4.72, -1.29) | — |
-| `course` | Document | Course | name, description, provider | (-1.29, -4.72) | — |
-| `pad` | Workflow | BreadcrumbList | Home, Warmtepompen, Oudere woningen | (2.14, -8.16) | — |
-| `auteur` | Medewerker | Auteur | de monteur, met eigen pagina | (6.44, -0.42) | — |
-| `pagina` | Website | Pagina | wat de bezoeker ziet | (3.01, 3.01) | — |
-| `crawler` | Ophalen | Crawler | leest de machinelaag | (-0.42, 6.44) | — |
+| `org` | Organisatie | Organization | Van Dijk Installatie, vast @id | (-13.98, 3.66) | — |
+| `article` | Artikel | Article | headline, datum, author, publisher | (-8.1, -2.22) | — |
+| `course` | Document | Course | name, description, provider | (-2.22, -8.1) | — |
+| `pad` | Workflow | BreadcrumbList | Home, Warmtepompen, Oudere woningen | (3.66, -13.98) | — |
+| `auteur` | Medewerker | Auteur | de monteur, met eigen pagina | (11.04, -0.72) | — |
+| `pagina` | Website | Pagina | wat de bezoeker ziet | (5.16, 5.16) | — |
+| `crawler` | Ophalen | Crawler | leest de machinelaag | (-0.72, 11.04) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Organization: wie is dit? Article: wat is dit stuk, wie schreef het, wanneer? Co
 
 ### 2. Organization: op elke pagina, één @id
 
-**Soort:** Techniek · **duur tijdlijn:** 2273 ms · **wat verandert:** Pagina, Organization · Pagina
+**Soort:** Techniek · **duur tijdlijn:** 2188 ms · **wat verandert:** Pagina, Organization · Pagina
 
 **Uitleg**
 
@@ -65,15 +65,15 @@ Hoort op elke pagina, meestal in de template zodat hij overal gelijk is. Dit is 
 | 0 | enter | `pagina` | 560 | van below |
 | 0 | focus | `camera` | 900 | op org, article, course, pad, pagina |
 | 308 | highlight | `org` | 260 | aan |
-| 308 | draw | `org>pagina` | 685 |  |
-| 1113 | state | `org` | 0 | ok |
-| 2013 | highlight | `org` | 260 | uit |
+| 308 | draw | `org>pagina` | 600 |  |
+| 1028 | state | `org` | 0 | ok |
+| 1928 | highlight | `org` | 260 | uit |
 
 **Tekstalternatief:** Organization: op elke pagina, één @id. Verschijnt: Pagina. Organization hoort bij Pagina. Organization wordt gelukt.
 
 ### 3. Article: een echte auteur, publisher via het @id
 
-**Soort:** Techniek · **duur tijdlijn:** 2609 ms · **wat verandert:** Auteur, Auteur · Article, Article → Organization, Article · Pagina
+**Soort:** Techniek · **duur tijdlijn:** 2396 ms · **wat verandert:** Auteur, Auteur · Article, Article → Organization, Article · Pagina
 
 **Uitleg**
 
@@ -88,17 +88,17 @@ De auteur is de belangrijkste regel voor deze cursus. Een artikel met een herken
 |---:|---|---|---:|---|
 | 0 | enter | `auteur` | 560 | van below |
 | 0 | focus | `camera` | 900 | op org, article, course, pad, pagina, auteur |
-| 308 | draw | `auteur>article` | 685 |  |
-| 1113 | draw | `article>org` | 571 |  |
-| 1804 | draw | `article>pagina` | 685 |  |
-| 2609 | state | `article` | 0 | ok |
-| 2609 | state | `auteur` | 0 | ok |
+| 308 | draw | `auteur>article` | 600 |  |
+| 1028 | draw | `article>org` | 528 |  |
+| 1676 | draw | `article>pagina` | 600 |  |
+| 2396 | state | `article` | 0 | ok |
+| 2396 | state | `auteur` | 0 | ok |
 
 **Tekstalternatief:** Article: een echte auteur, publisher via het @id. Verschijnt: Auteur. Auteur hoort bij Article. Article leidt naar Organization. Article hoort bij Pagina. Article wordt gelukt. Auteur wordt gelukt.
 
 ### 4. Course en BreadcrumbList: alleen wat er echt is
 
-**Soort:** Techniek · **duur tijdlijn:** 1767 ms · **wat verandert:** Course → Organization, BreadcrumbList · Pagina
+**Soort:** Techniek · **duur tijdlijn:** 1560 ms · **wat verandert:** Course → Organization, BreadcrumbList · Pagina
 
 **Uitleg**
 
@@ -112,17 +112,17 @@ BreadcrumbList hoort op elke pagina die een pad heeft in je site: Home, Diensten
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op org, article, course, pad, pagina, auteur |
-| 120 | draw | `course>org` | 722 |  |
-| 962 | draw | `pad>pagina` | 685 |  |
-| 1767 | state | `course` | 0 | ok |
-| 1767 | state | `pad` | 0 | ok |
-| 1767 | state | `pagina` | 0 | ok |
+| 120 | draw | `course>org` | 600 |  |
+| 840 | draw | `pad>pagina` | 600 |  |
+| 1560 | state | `course` | 0 | ok |
+| 1560 | state | `pad` | 0 | ok |
+| 1560 | state | `pagina` | 0 | ok |
 
 **Tekstalternatief:** Course en BreadcrumbList: alleen wat er echt is. Course leidt naar Organization. BreadcrumbList hoort bij Pagina. Course wordt gelukt. BreadcrumbList wordt gelukt. Pagina wordt gelukt.
 
 ### 5. Zo leest een crawler het
 
-**Soort:** Techniek · **duur tijdlijn:** 8475 ms · **wat verandert:** Crawler, Crawler → Pagina, Pagina → Crawler, Crawler → Organization
+**Soort:** Techniek · **duur tijdlijn:** 6004 ms · **wat verandert:** Crawler, Crawler → Pagina, Pagina → Crawler, Crawler → Organization
 
 **Uitleg**
 
@@ -135,14 +135,14 @@ Samen vertellen ze een systeem wat het anders moet raden. De crawler leest de bl
 | 0 | enter | `crawler` | 560 | van below |
 | 0 | focus | `camera` | 900 | op org, article, course, pad, pagina, auteur, crawler |
 | 308 | highlight | `org` | 260 | aan |
-| 308 | draw | `crawler>pagina` | 571 |  |
-| 879 | travel | `crawler>pagina` | 2450 | 1× request |
-| 3409 | draw | `pagina>crawler` | 571 |  |
-| 3980 | travel | `pagina>crawler` | 2450 | 1× data |
-| 6510 | draw | `crawler>org` | 685 |  |
-| 7315 | state | `crawler` | 0 | ok |
-| 7315 | state | `org` | 0 | ok |
-| 8215 | highlight | `org` | 260 | uit |
+| 308 | draw | `crawler>pagina` | 528 |  |
+| 836 | travel | `crawler>pagina` | 1300 | 1× request |
+| 2216 | draw | `pagina>crawler` | 528 |  |
+| 2744 | travel | `pagina>crawler` | 1300 | 1× data |
+| 4124 | draw | `crawler>org` | 600 |  |
+| 4844 | state | `crawler` | 0 | ok |
+| 4844 | state | `org` | 0 | ok |
+| 5744 | highlight | `org` | 260 | uit |
 
 **Tekstalternatief:** Zo leest een crawler het. Verschijnt: Crawler. Een vraag reist van Crawler naar Pagina. Een pakketje data reist van Pagina naar Crawler. Crawler leidt naar Organization. Crawler wordt gelukt. Organization wordt gelukt.
 
@@ -169,7 +169,7 @@ Van Dijk wil de dienstenpagina over warmtepompen als Article markeren, omdat er 
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 2830 ms · **wat verandert:** Organization · Pagina, Auteur · Article, Article → Organization, Article · Pagina, Course → Organization, BreadcrumbList · Pagina, Crawler → Pagina, Pagina → Crawler, Crawler → Organization
+**Soort:** Samenvatting · **duur tijdlijn:** 1680 ms · **wat verandert:** Organization · Pagina, Auteur · Article, Article → Organization, Article · Pagina, Course → Organization, BreadcrumbList · Pagina, Crawler → Pagina, Pagina → Crawler, Crawler → Organization
 
 **Uitleg**
 
@@ -180,8 +180,8 @@ Vier types voor bijna elk bedrijf: Organization op elke pagina, Article op artik
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op org, article, course, pad, pagina, auteur, crawler |
-| 120 | travel | `crawler>pagina` | 2450 | 1× request |
-| 380 | travel | `pagina>crawler` | 2450 | 1× request |
+| 120 | travel | `crawler>pagina` | 1300 | 1× request |
+| 380 | travel | `pagina>crawler` | 1300 | 1× request |
 | 640 | state | `org` | 0 | ok |
 | 640 | state | `article` | 0 | ok |
 | 640 | state | `course` | 0 | ok |

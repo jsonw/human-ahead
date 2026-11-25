@@ -51,7 +51,7 @@ Vooraf controleer je wat erin gaat, tussen controleer je het concept, achteraf c
 
 ### 2. Vooraf: de goedkoopste controle
 
-**Soort:** Techniek · **duur tijdlijn:** 6322 ms · **wat verandert:** Invoer → Vooraf, Vooraf → Model
+**Soort:** Techniek · **duur tijdlijn:** 3936 ms · **wat verandert:** Invoer → Vooraf, Vooraf → Model
 
 **Uitleg**
 
@@ -62,17 +62,17 @@ Is de briefing compleet, is het materiaal juist, zijn gevoelige gegevens weggela
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op invoer, vooraf, model, tussen, achteraf, uit |
-| 120 | draw | `invoer>vooraf` | 571 |  |
-| 691 | travel | `invoer>vooraf` | 2450 | 1× data |
-| 3221 | draw | `vooraf>model` | 571 |  |
-| 3792 | travel | `vooraf>model` | 2450 | 1× data |
-| 6322 | state | `vooraf` | 0 | ok |
+| 120 | draw | `invoer>vooraf` | 528 |  |
+| 648 | travel | `invoer>vooraf` | 1300 | 1× data |
+| 2028 | draw | `vooraf>model` | 528 |  |
+| 2556 | travel | `vooraf>model` | 1300 | 1× data |
+| 3936 | state | `vooraf` | 0 | ok |
 
 **Tekstalternatief:** Vooraf: de goedkoopste controle. Een pakketje data reist van Invoer naar Vooraf. Een pakketje data reist van Vooraf naar Model. Vooraf wordt gelukt.
 
 ### 3. Tussen: de inhoudelijke keuzes
 
-**Soort:** Techniek · **duur tijdlijn:** 5185 ms · **wat verandert:** Model → Tussen
+**Soort:** Techniek · **duur tijdlijn:** 2100 ms · **wat verandert:** Model → Tussen
 
 **Uitleg**
 
@@ -83,15 +83,15 @@ Het concept lezen vóór er verbeterd wordt: jij en het model. Hier maak je de k
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op invoer, vooraf, model, tussen, achteraf, uit |
-| 120 | draw | `model>tussen` | 685 |  |
-| 805 | travel | `model>tussen` | 4300 | 1× response |
-| 5185 | state | `tussen` | 0 | ok |
+| 120 | draw | `model>tussen` | 600 |  |
+| 720 | travel | `model>tussen` | 1300 | 1× response |
+| 2100 | state | `tussen` | 0 | ok |
 
 **Tekstalternatief:** Tussen: de inhoudelijke keuzes. Een antwoord reist van Model naar Tussen. Tussen wordt gelukt.
 
 ### 4. Achteraf: de blik die slijt
 
-**Soort:** Probleem · **duur tijdlijn:** 6322 ms · **wat verandert:** Tussen → Achteraf, Achteraf → Naar buiten
+**Soort:** Probleem · **duur tijdlijn:** 3936 ms · **wat verandert:** Tussen → Achteraf, Achteraf → Naar buiten
 
 **Uitleg**
 
@@ -102,12 +102,12 @@ Cijfers, namen, beloftes, de niet-lijst. De controle die iedereen kent, en die h
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op invoer, vooraf, model, tussen, achteraf, uit |
-| 120 | draw | `tussen>achteraf` | 571 |  |
-| 691 | travel | `tussen>achteraf` | 2450 | 1× response |
-| 3221 | draw | `achteraf>uit` | 571 |  |
-| 3792 | travel | `achteraf>uit` | 2450 | 1× ok |
-| 6322 | state | `achteraf` | 0 | warn |
-| 6322 | state | `uit` | 0 | ok |
+| 120 | draw | `tussen>achteraf` | 528 |  |
+| 648 | travel | `tussen>achteraf` | 1300 | 1× response |
+| 2028 | draw | `achteraf>uit` | 528 |  |
+| 2556 | travel | `achteraf>uit` | 1300 | 1× ok |
+| 3936 | state | `achteraf` | 0 | warn |
+| 3936 | state | `uit` | 0 | ok |
 
 **Tekstalternatief:** Achteraf: de blik die slijt. Een antwoord reist van Tussen naar Achteraf. Een bevestiging reist van Achteraf naar Naar buiten. Achteraf wordt een waarschuwing. Naar buiten wordt gelukt.
 
@@ -134,7 +134,7 @@ Een interne samenvatting voor jezelf, klein gevolg, makkelijk te herstellen. Hoe
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4940 ms · **wat verandert:** Invoer → Vooraf, Vooraf → Model, Model → Tussen, Tussen → Achteraf, Achteraf → Naar buiten
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Invoer → Vooraf, Vooraf → Model, Model → Tussen, Tussen → Achteraf, Achteraf → Naar buiten
 
 **Uitleg**
 
@@ -145,11 +145,11 @@ Vooraf is het goedkoopst, achteraf slijt het snelst. Twee vragen bepalen hoeveel
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op invoer, vooraf, model, tussen, achteraf, uit |
-| 120 | travel | `invoer>vooraf` | 2450 | 1× request |
-| 380 | travel | `vooraf>model` | 2450 | 1× request |
-| 640 | travel | `model>tussen` | 4300 | 1× request |
-| 900 | travel | `tussen>achteraf` | 2450 | 1× request |
-| 1160 | travel | `achteraf>uit` | 2450 | 1× request |
+| 120 | travel | `invoer>vooraf` | 1300 | 1× request |
+| 380 | travel | `vooraf>model` | 1300 | 1× request |
+| 640 | travel | `model>tussen` | 1300 | 1× request |
+| 900 | travel | `tussen>achteraf` | 1300 | 1× request |
+| 1160 | travel | `achteraf>uit` | 1300 | 1× request |
 | 1420 | state | `uit` | 0 | ok |
 | 1420 | state | `achteraf` | 0 | ok |
 

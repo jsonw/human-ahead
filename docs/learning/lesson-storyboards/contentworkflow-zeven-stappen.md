@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/contentworkflow-zeven-stappen.ts` door `scri
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `idee` | Trigger | 1. Idee | uit een pijler | (-8.16, 2.14) | — |
-| `brief` | Prompt | 2. Brief | zes vragen + materiaal | (-4.72, -1.29) | — |
-| `concept` | AI-assistent | 3. Concept | outline, dan tekst | (-1.29, -4.72) | — |
-| `review` | Medewerker | 4. Review | iemand anders, of een dag later | (2.14, -8.16) | — |
-| `publiceren` | Website | 5. Publiceren |  | (6.44, -0.42) | — |
-| `hergebruiken` | Documenten | 6. Hergebruiken |  | (3.01, 3.01) | — |
-| `meten` | Rapport | 7. Meten | drie signalen, geen bereik | (-0.42, 6.44) | — |
+| `idee` | Trigger | 1. Idee | uit een pijler | (-9.32, 2.44) | — |
+| `brief` | Prompt | 2. Brief | zes vragen + materiaal | (-5.4, -1.48) | — |
+| `concept` | AI-assistent | 3. Concept | outline, dan tekst | (-1.48, -5.4) | — |
+| `review` | Medewerker | 4. Review | iemand anders, of een dag later | (2.44, -9.32) | — |
+| `publiceren` | Website | 5. Publiceren |  | (7.36, -0.48) | — |
+| `hergebruiken` | Documenten | 6. Hergebruiken |  | (3.44, 3.44) | — |
+| `meten` | Rapport | 7. Meten | drie signalen, geen bereik | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -53,7 +53,7 @@ Alles uit de vorige modules werkt, één keer. Of het volgende maand ook gebeurt
 
 ### 2. Idee, brief, concept
 
-**Soort:** Techniek · **duur tijdlijn:** 6326 ms · **wat verandert:** 1. Idee → 2. Brief, 2. Brief → 3. Concept
+**Soort:** Techniek · **duur tijdlijn:** 3936 ms · **wat verandert:** 1. Idee → 2. Brief, 2. Brief → 3. Concept
 
 **Uitleg**
 
@@ -64,18 +64,18 @@ Idee: twintig minuten per maand, valt het onder een pijler en is het een letterl
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op idee, brief, concept, review, publiceren, hergebruiken, meten |
-| 120 | draw | `idee>brief` | 571 |  |
-| 691 | travel | `idee>brief` | 2454 | 1× event |
-| 3225 | draw | `brief>concept` | 571 |  |
-| 3796 | travel | `brief>concept` | 2450 | 1× data |
-| 6326 | state | `idee` | 0 | ok |
-| 6326 | state | `brief` | 0 | ok |
+| 120 | draw | `idee>brief` | 528 |  |
+| 648 | travel | `idee>brief` | 1300 | 1× event |
+| 2028 | draw | `brief>concept` | 528 |  |
+| 2556 | travel | `brief>concept` | 1300 | 1× data |
+| 3936 | state | `idee` | 0 | ok |
+| 3936 | state | `brief` | 0 | ok |
 
 **Tekstalternatief:** Idee, brief, concept. Een gebeurtenis reist van 1. Idee naar 2. Brief. Een pakketje data reist van 2. Brief naar 3. Concept. 1. Idee wordt gelukt. 2. Brief wordt gelukt.
 
 ### 3. Review: waar het stuk van jou wordt
 
-**Soort:** Techniek · **duur tijdlijn:** 3225 ms · **wat verandert:** 3. Concept → 4. Review
+**Soort:** Techniek · **duur tijdlijn:** 2028 ms · **wat verandert:** 3. Concept → 4. Review
 
 **Uitleg**
 
@@ -86,15 +86,15 @@ Iemand anders dan de briefschrijver, of jij een dag later. Je leest je eigen con
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op idee, brief, concept, review, publiceren, hergebruiken, meten |
-| 120 | draw | `concept>review` | 571 |  |
-| 691 | travel | `concept>review` | 2454 | 1× response |
-| 3225 | state | `review` | 0 | ok |
+| 120 | draw | `concept>review` | 528 |  |
+| 648 | travel | `concept>review` | 1300 | 1× response |
+| 2028 | state | `review` | 0 | ok |
 
 **Tekstalternatief:** Review: waar het stuk van jou wordt. Een antwoord reist van 3. Concept naar 4. Review. 4. Review wordt gelukt.
 
 ### 4. Publiceren en hergebruiken
 
-**Soort:** Techniek · **duur tijdlijn:** 8286 ms · **wat verandert:** 4. Review → 5. Publiceren, 5. Publiceren → 6. Hergebruiken
+**Soort:** Techniek · **duur tijdlijn:** 4008 ms · **wat verandert:** 4. Review → 5. Publiceren, 5. Publiceren → 6. Hergebruiken
 
 **Uitleg**
 
@@ -105,18 +105,18 @@ Publiceren is logistiek: kop, intro, volgende stap, juiste datum uit de kalender
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op idee, brief, concept, review, publiceren, hergebruiken, meten |
-| 120 | draw | `review>publiceren` | 685 |  |
-| 805 | travel | `review>publiceren` | 4300 | 1× ok |
-| 5185 | draw | `publiceren>hergebruiken` | 571 |  |
-| 5756 | travel | `publiceren>hergebruiken` | 2450 | 1× data |
-| 8286 | state | `publiceren` | 0 | ok |
-| 8286 | state | `hergebruiken` | 0 | ok |
+| 120 | draw | `review>publiceren` | 600 |  |
+| 720 | travel | `review>publiceren` | 1300 | 1× ok |
+| 2100 | draw | `publiceren>hergebruiken` | 528 |  |
+| 2628 | travel | `publiceren>hergebruiken` | 1300 | 1× data |
+| 4008 | state | `publiceren` | 0 | ok |
+| 4008 | state | `hergebruiken` | 0 | ok |
 
 **Tekstalternatief:** Publiceren en hergebruiken. Een bevestiging reist van 4. Review naar 5. Publiceren. Een pakketje data reist van 5. Publiceren naar 6. Hergebruiken. 5. Publiceren wordt gelukt. 6. Hergebruiken wordt gelukt.
 
 ### 5. De twee stappen die iedereen overslaat
 
-**Soort:** Probleem · **duur tijdlijn:** 12047 ms · **wat verandert:** 5. Publiceren → 7. Meten, 7. Meten → 1. Idee
+**Soort:** Probleem · **duur tijdlijn:** 5240 ms · **wat verandert:** 5. Publiceren → 7. Meten, 7. Meten → 1. Idee
 
 **Uitleg**
 
@@ -129,13 +129,13 @@ Vraag tien ondernemers en negen zeggen review of meten. Beide leveren niet direc
 | 0 | focus | `camera` | 900 | op idee, brief, concept, review, publiceren, hergebruiken, meten |
 | 120 | highlight | `review` | 260 | aan |
 | 120 | highlight | `meten` | 260 | aan |
-| 120 | draw | `publiceren>meten` | 722 |  |
-| 842 | travel | `publiceren>meten` | 4900 | 1× data |
-| 5822 | draw | `meten>idee` | 685 |  |
-| 6507 | travel | `meten>idee` | 4300 | 1× event |
-| 10887 | state | `meten` | 0 | ok |
-| 11787 | highlight | `review` | 260 | uit |
-| 11787 | highlight | `meten` | 260 | uit |
+| 120 | draw | `publiceren>meten` | 600 |  |
+| 720 | travel | `publiceren>meten` | 1300 | 1× data |
+| 2100 | draw | `meten>idee` | 600 |  |
+| 2700 | travel | `meten>idee` | 1300 | 1× event |
+| 4080 | state | `meten` | 0 | ok |
+| 4980 | highlight | `review` | 260 | uit |
+| 4980 | highlight | `meten` | 260 | uit |
 
 **Tekstalternatief:** De twee stappen die iedereen overslaat. Een pakketje data reist van 5. Publiceren naar 7. Meten. Een gebeurtenis reist van 7. Meten naar 1. Idee. 7. Meten wordt gelukt.
 
@@ -162,7 +162,7 @@ Je review kost elke keer een uur in plaats van een half uur. Wat zegt dat?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6320 ms · **wat verandert:** 1. Idee → 2. Brief, 2. Brief → 3. Concept, 3. Concept → 4. Review, 4. Review → 5. Publiceren, 5. Publiceren → 6. Hergebruiken, 5. Publiceren → 7. Meten, 7. Meten → 1. Idee
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** 1. Idee → 2. Brief, 2. Brief → 3. Concept, 3. Concept → 4. Review, 4. Review → 5. Publiceren, 5. Publiceren → 6. Hergebruiken, 5. Publiceren → 7. Meten, 7. Meten → 1. Idee
 
 **Uitleg**
 
@@ -173,13 +173,13 @@ Idee, brief, concept, review, publiceren, hergebruiken, meten. Per stap wie, hoe
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op idee, brief, concept, review, publiceren, hergebruiken, meten |
-| 120 | travel | `idee>brief` | 2454 | 1× request |
-| 380 | travel | `brief>concept` | 2450 | 1× request |
-| 640 | travel | `concept>review` | 2454 | 1× request |
-| 900 | travel | `review>publiceren` | 4300 | 1× request |
-| 1160 | travel | `publiceren>hergebruiken` | 2450 | 1× request |
-| 1420 | travel | `publiceren>meten` | 4900 | 1× request |
-| 1680 | travel | `meten>idee` | 4300 | 1× request |
+| 120 | travel | `idee>brief` | 1300 | 1× request |
+| 380 | travel | `brief>concept` | 1300 | 1× request |
+| 640 | travel | `concept>review` | 1300 | 1× request |
+| 900 | travel | `review>publiceren` | 1300 | 1× request |
+| 1160 | travel | `publiceren>hergebruiken` | 1300 | 1× request |
+| 1420 | travel | `publiceren>meten` | 1300 | 1× request |
+| 1680 | travel | `meten>idee` | 1300 | 1× request |
 | 1940 | state | `meten` | 0 | ok |
 | 1940 | state | `review` | 0 | ok |
 

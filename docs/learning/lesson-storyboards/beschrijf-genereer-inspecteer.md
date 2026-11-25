@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/beschrijf-genereer-inspecteer.ts` door `scri
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `opdracht` | Prompt | Beschrijving | gebruikers, taken, data, rechten | (-5.75, 0.38) | — |
-| `tool` | AI-assistent | Bouwtool | genereert in minuten | (-2.69, -2.69) | — |
-| `app` | Website | Eerste versie |  | (0.38, -5.75) | — |
-| `db` | Database | Database | wie ziet welke rijen? | (5.75, -0.37) | — |
-| `inspectie` | Test | Inspectie | tabellen, sleutels, toegangsregels | (2.69, 2.69) | — |
-| `test` | Team | Testaccounts | één per rol | (-0.37, 5.75) | — |
+| `opdracht` | Prompt | Beschrijving | gebruikers, taken, data, rechten | (-9.66, 0.63) | — |
+| `tool` | AI-assistent | Bouwtool | genereert in minuten | (-4.51, -4.51) | — |
+| `app` | Website | Eerste versie |  | (0.63, -9.66) | — |
+| `db` | Database | Database | wie ziet welke rijen? | (9.66, -0.63) | — |
+| `inspectie` | Test | Inspectie | tabellen, sleutels, toegangsregels | (4.51, 4.51) | — |
+| `test` | Team | Testaccounts | één per rol | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -48,7 +48,7 @@ Beschrijf, genereer, inspecteer, itereer, test. De tools veranderen elk kwartaal
 
 ### 2. Beschrijf in drie lagen plus rechten
 
-**Soort:** Techniek · **duur tijdlijn:** 2944 ms · **wat verandert:** Beschrijving → Bouwtool
+**Soort:** Techniek · **duur tijdlijn:** 2028 ms · **wat verandert:** Beschrijving → Bouwtool
 
 **Uitleg**
 
@@ -59,15 +59,15 @@ Wie gebruikt het en in welke rol, wat moeten ze kunnen doen, welke gegevens zitt
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op opdracht, tool, app |
-| 120 | draw | `opdracht>tool` | 555 |  |
-| 675 | travel | `opdracht>tool` | 2189 | 1× data |
-| 2944 | state | `opdracht` | 0 | ok |
+| 120 | draw | `opdracht>tool` | 528 |  |
+| 648 | travel | `opdracht>tool` | 1300 | 1× data |
+| 2028 | state | `opdracht` | 0 | ok |
 
 **Tekstalternatief:** Beschrijf in drie lagen plus rechten. Een pakketje data reist van Beschrijving naar Bouwtool. Beschrijving wordt gelukt.
 
 ### 3. Genereren voelt als het belangrijkste moment
 
-**Soort:** Probleem · **duur tijdlijn:** 7712 ms · **wat verandert:** Database, Bouwtool → Eerste versie, Bouwtool → Database
+**Soort:** Probleem · **duur tijdlijn:** 4196 ms · **wat verandert:** Database, Bouwtool → Eerste versie, Bouwtool → Database
 
 **Uitleg**
 
@@ -79,18 +79,18 @@ De tool bouwt een eerste versie, met tabellen en al. Het duurt minuten en vraagt
 |---:|---|---|---:|---|
 | 0 | enter | `db` | 560 | van below |
 | 0 | focus | `camera` | 900 | op opdracht, tool, app, db |
-| 308 | draw | `tool>app` | 555 |  |
-| 863 | travel | `tool>app` | 2189 | 1× response |
-| 3132 | draw | `tool>db` | 657 |  |
-| 3789 | travel | `tool>db` | 3843 | 1× data |
-| 7712 | state | `app` | 0 | ok |
-| 7712 | state | `db` | 0 | warn |
+| 308 | draw | `tool>app` | 528 |  |
+| 836 | travel | `tool>app` | 1300 | 1× response |
+| 2216 | draw | `tool>db` | 600 |  |
+| 2816 | travel | `tool>db` | 1300 | 1× data |
+| 4196 | state | `app` | 0 | ok |
+| 4196 | state | `db` | 0 | warn |
 
 **Tekstalternatief:** Genereren voelt als het belangrijkste moment. Verschijnt: Database. Een antwoord reist van Bouwtool naar Eerste versie. Een pakketje data reist van Bouwtool naar Database. Eerste versie wordt gelukt. Database wordt een waarschuwing.
 
 ### 4. Inspecteer: wat is er gebouwd
 
-**Soort:** Techniek · **duur tijdlijn:** 10526 ms · **wat verandert:** Inspectie, Eerste versie → Inspectie, Inspectie → Database, Database → Inspectie
+**Soort:** Techniek · **duur tijdlijn:** 6104 ms · **wat verandert:** Inspectie, Eerste versie → Inspectie, Inspectie → Database, Database → Inspectie
 
 **Uitleg**
 
@@ -102,19 +102,19 @@ Niet alleen of de schermen werken, maar: welke tabellen zijn aangemaakt, welke e
 |---:|---|---|---:|---|
 | 0 | enter | `inspectie` | 560 | van below |
 | 0 | focus | `camera` | 900 | op opdracht, tool, app, db, inspectie |
-| 308 | draw | `app>inspectie` | 657 |  |
-| 965 | travel | `app>inspectie` | 3839 | 1× data |
-| 4884 | draw | `inspectie>db` | 555 |  |
-| 5439 | travel | `inspectie>db` | 2186 | 1× request |
-| 7705 | draw | `db>inspectie` | 555 |  |
-| 8260 | travel | `db>inspectie` | 2186 | 1× response |
-| 10526 | state | `inspectie` | 0 | ok |
+| 308 | draw | `app>inspectie` | 600 |  |
+| 908 | travel | `app>inspectie` | 1300 | 1× data |
+| 2288 | draw | `inspectie>db` | 528 |  |
+| 2816 | travel | `inspectie>db` | 1300 | 1× request |
+| 4196 | draw | `db>inspectie` | 528 |  |
+| 4724 | travel | `db>inspectie` | 1300 | 1× response |
+| 6104 | state | `inspectie` | 0 | ok |
 
 **Tekstalternatief:** Inspecteer: wat is er gebouwd. Verschijnt: Inspectie. Een pakketje data reist van Eerste versie naar Inspectie. Een vraag reist van Inspectie naar Database. Een antwoord reist van Database naar Inspectie. Inspectie wordt gelukt.
 
 ### 5. Itereer en test
 
-**Soort:** Techniek · **duur tijdlijn:** 19101 ms · **wat verandert:** Testaccounts, Inspectie → Bouwtool, Bouwtool → Database, Testaccounts → Eerste versie, Eerste versie → Testaccounts
+**Soort:** Techniek · **duur tijdlijn:** 7628 ms · **wat verandert:** Testaccounts, Inspectie → Bouwtool, Bouwtool → Database, Testaccounts → Eerste versie, Eerste versie → Testaccounts
 
 **Uitleg**
 
@@ -126,15 +126,15 @@ Eén aanpassing per ronde, dan opnieuw door de schermen die de wijziging raakt, 
 |---:|---|---|---:|---|
 | 0 | enter | `test` | 560 | van below |
 | 0 | focus | `camera` | 900 | op opdracht, tool, app, db, inspectie, test |
-| 308 | draw | `inspectie>tool` | 657 |  |
-| 965 | travel | `inspectie>tool` | 3843 | 1× request |
-| 4888 | travel | `tool>db` | 3843 | 1× data |
-| 8811 | draw | `test>app` | 690 |  |
-| 9501 | travel | `test>app` | 4375 | 1× request |
-| 13956 | draw | `app>test` | 690 |  |
-| 14646 | travel | `app>test` | 4375 | 1× ok |
-| 19101 | state | `db` | 0 | ok |
-| 19101 | state | `test` | 0 | ok |
+| 308 | draw | `inspectie>tool` | 600 |  |
+| 908 | travel | `inspectie>tool` | 1300 | 1× request |
+| 2288 | travel | `tool>db` | 1300 | 1× data |
+| 3668 | draw | `test>app` | 600 |  |
+| 4268 | travel | `test>app` | 1300 | 1× request |
+| 5648 | draw | `app>test` | 600 |  |
+| 6248 | travel | `app>test` | 1300 | 1× ok |
+| 7628 | state | `db` | 0 | ok |
+| 7628 | state | `test` | 0 | ok |
 
 **Tekstalternatief:** Itereer en test. Verschijnt: Testaccounts. Een vraag reist van Inspectie naar Bouwtool. Een pakketje data reist van Bouwtool naar Database. Een vraag reist van Testaccounts naar Eerste versie. Een bevestiging reist van Eerste versie naar Testaccounts. Database wordt gelukt. Testaccounts wordt gelukt.
 
@@ -161,7 +161,7 @@ De eerste versie werkt. Bij Studio Noord kan elke ontwerper via de URL het proje
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6575 ms · **wat verandert:** Beschrijving → Bouwtool, Bouwtool → Eerste versie, Bouwtool → Database, Eerste versie → Inspectie, Inspectie → Database, Database → Inspectie, Inspectie → Bouwtool, Testaccounts → Eerste versie, Eerste versie → Testaccounts
+**Soort:** Samenvatting · **duur tijdlijn:** 3500 ms · **wat verandert:** Beschrijving → Bouwtool, Bouwtool → Eerste versie, Bouwtool → Database, Eerste versie → Inspectie, Inspectie → Database, Database → Inspectie, Inspectie → Bouwtool, Testaccounts → Eerste versie, Eerste versie → Testaccounts
 
 **Uitleg**
 
@@ -172,15 +172,15 @@ Vijf stappen die bij elke tool gelijk zijn. Beschrijf in drie lagen plus rechten
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op opdracht, tool, app, db, inspectie, test |
-| 120 | travel | `opdracht>tool` | 2189 | 1× request |
-| 380 | travel | `tool>app` | 2189 | 1× request |
-| 640 | travel | `tool>db` | 3843 | 1× request |
-| 900 | travel | `app>inspectie` | 3839 | 1× request |
-| 1160 | travel | `inspectie>db` | 2186 | 1× request |
-| 1420 | travel | `db>inspectie` | 2186 | 1× request |
-| 1680 | travel | `inspectie>tool` | 3843 | 1× request |
-| 1940 | travel | `test>app` | 4375 | 1× request |
-| 2200 | travel | `app>test` | 4375 | 1× request |
+| 120 | travel | `opdracht>tool` | 1300 | 1× request |
+| 380 | travel | `tool>app` | 1300 | 1× request |
+| 640 | travel | `tool>db` | 1300 | 1× request |
+| 900 | travel | `app>inspectie` | 1300 | 1× request |
+| 1160 | travel | `inspectie>db` | 1300 | 1× request |
+| 1420 | travel | `db>inspectie` | 1300 | 1× request |
+| 1680 | travel | `inspectie>tool` | 1300 | 1× request |
+| 1940 | travel | `test>app` | 1300 | 1× request |
+| 2200 | travel | `app>test` | 1300 | 1× request |
 | 2460 | state | `app` | 0 | ok |
 | 2460 | state | `db` | 0 | ok |
 

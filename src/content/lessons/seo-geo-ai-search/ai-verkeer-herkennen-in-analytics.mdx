@@ -4,9 +4,9 @@
 - Hoe je daar een rapport van maakt met bronnen, landingspagina's en conversies.
 - Waar je de meting vastlegt zodat je er volgende maand mee kunt vergelijken.
 
-## Wat je ziet in de video
+## Wat je ziet
 
-We werken in Google Analytics 4, omdat de meeste MKB-sites daarop draaien. De stappen zijn in elke serieuze analytics-tool hetzelfde: filter op verwijzende bron, bewaar het filter, zet er landingspagina en conversies naast. Alleen de menu's heten anders. De opname duurt 22 minuten; de stappen hieronder zijn de geschreven versie, zodat je kunt meelezen of het later zonder video nog eens doet.
+We werken in Google Analytics 4, omdat de meeste MKB-sites daarop draaien. De stappen zijn in elke serieuze analytics-tool hetzelfde: filter op verwijzende bron, bewaar het filter, zet er landingspagina en conversies naast. Alleen de menu's heten anders. De stappen hieronder zijn de volledige geschreven versie, zodat je ze in je eigen analytics kunt nadoen; de schermopname volgt.
 
 Je hebt nodig: toegang tot de analytics van je site (of die van een klant) en je definitie van AI-verkeer uit de vorige les.
 
@@ -23,13 +23,13 @@ De `.*` aan beide kanten zorgt dat ook subdomeinen en varianten meetellen. De pu
 </BuildStep>
 
 <WatchPoint at="02:40">
-In de video staat chatgpt.com twee keer in de bronnenlijst: één keer onder medium referral en één keer onder een ander medium. Dat tweede komt door een parameter die de assistent aan de link toevoegt. Het patroon pakt beide, omdat we op bron filteren en niet op medium. Controleer bij jezelf of je die splitsing ook ziet.
+In het voorbeeld staat chatgpt.com twee keer in de bronnenlijst: één keer onder medium referral en één keer onder een ander medium. Dat tweede komt door een parameter die de assistent aan de link toevoegt. Het patroon pakt beide, omdat we op bron filteren en niet op medium. Controleer bij jezelf of je die splitsing ook ziet.
 </WatchPoint>
 
 <BuildStep n={2} title="Open een nieuwe verkenning in vrije vorm" minutes={4}>
 Ga naar het onderdeel Verkennen en maak een nieuwe verkenning in vrije vorm. Dat is een leeg rapport waarin je zelf dimensies (waarop je indeelt) en statistieken (wat je telt) kiest.
 
-Voeg toe als dimensies: **Sessiebron**, **Sessiebron/medium** en **Landingspagina**. Voeg toe als statistieken: **Sessies**, **Betrokken sessies** en je conversies. In GA4 heten conversies op het moment van opname 'belangrijke gebeurtenissen'; de naam verandert geregeld, de betekenis niet.
+Voeg toe als dimensies: **Sessiebron**, **Sessiebron/medium** en **Landingspagina**. Voeg toe als statistieken: **Sessies**, **Betrokken sessies** en je conversies. In GA4 heten conversies op het moment van schrijven 'belangrijke gebeurtenissen'; de naam verandert geregeld, de betekenis niet.
 
 Zet voorlopig alleen Sessiebron in de rijen en Sessies in de waarden. Je ziet nu je volledige bronnenlijst, gesorteerd op aantal.
 </BuildStep>
@@ -37,7 +37,7 @@ Zet voorlopig alleen Sessiebron in de rijen en Sessies in de waarden. Je ziet nu
 <BuildStep n={3} title="Filter op AI-bronnen" minutes={4}>
 Voeg een filter toe op de dimensie Sessiebron, kies de voorwaarde die een reguliere expressie accepteert en plak het patroon uit stap 1.
 
-Pas toe. De tabel krimpt tot alleen AI-bronnen. Bij Van Dijk, het voorbeeld in de video, blijven er vier regels over: chatgpt.com twee keer, perplexity.ai en copilot.microsoft.com. Bij jou kan het nul zijn. Dat is ook een meting.
+Pas toe. De tabel krimpt tot alleen AI-bronnen. Bij Van Dijk, het voorbeeld in deze les, blijven er vier regels over: chatgpt.com twee keer, perplexity.ai en copilot.microsoft.com. Bij jou kan het nul zijn. Dat is ook een meting.
 </BuildStep>
 
 <WatchPoint at="08:15">

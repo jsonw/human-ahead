@@ -14,14 +14,14 @@ Gegenereerd uit `src/content/scenes/prompt-naar-app.ts` door `scripts/scene-stor
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | Ondernemer | Jij | beschrijft in gewone taal | (-8.64, 2.4) | zichtbaar |
-| `tool` | App | Prompt-to-app-tool | genereert de app | (-3.84, 0.48) | — |
-| `app` | Website | Urenregistratie-app | werkt in een middag | (1.44, -1.44) | — |
-| `data` | Database | Echte gegevens | uren en klanten | (5.76, -3.84) | — |
-| `tarieven` | Spreadsheet | Klanttarieven |  | (9.12, 0.96) | — |
-| `collega` | Medewerker | Medewerker | logt in | (3.36, 5.28) | — |
-| `regels` | Grens | Toegangsregels | wie ziet wat | (6.72, 3.84) | — |
-| `dev` | Expert | Developer | twee uur | (13.92, 6.72) | — |
+| `jij` | Ondernemer | Jij | beschrijft in gewone taal | (-11.23, 3.12) | zichtbaar |
+| `tool` | App | Prompt-to-app-tool | genereert de app | (-4.99, 0.62) | — |
+| `app` | Website | Urenregistratie-app | werkt in een middag | (1.87, -1.87) | — |
+| `data` | Database | Echte gegevens | uren en klanten | (7.49, -4.99) | — |
+| `tarieven` | Spreadsheet | Klanttarieven |  | (11.86, 1.25) | — |
+| `collega` | Medewerker | Medewerker | logt in | (4.37, 6.86) | — |
+| `regels` | Grens | Toegangsregels | wie ziet wat | (8.74, 4.99) | — |
+| `dev` | Expert | Developer | twee uur | (18.1, 8.74) | — |
 
 ## Verbindingen
 

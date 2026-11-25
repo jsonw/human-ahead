@@ -48,7 +48,7 @@ Een mens scant, een zoekmachine indexeert, een antwoordmachine zoekt de zin die 
 
 ### 2. De valkuil: het antwoord uitstellen
 
-**Soort:** Probleem · **duur tijdlijn:** 12767 ms · **wat verandert:** Lezer → Pagina, Zoekmachine → Pagina, Antwoordmachine → Pagina
+**Soort:** Probleem · **duur tijdlijn:** 5988 ms · **wat verandert:** Lezer → Pagina, Zoekmachine → Pagina, Antwoordmachine → Pagina
 
 **Uitleg**
 
@@ -60,19 +60,19 @@ Eerst een inleiding over hoe belangrijk het onderwerp is, dan een alinea over je
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, mens, google, ai |
 | 120 | draw | `mens>pagina` | 528 |  |
-| 648 | travel | `mens>pagina` | 1750 | 1× request |
-| 2478 | draw | `google>pagina` | 636 |  |
-| 3114 | travel | `google>pagina` | 3500 | 1× request |
-| 6694 | draw | `ai>pagina` | 743 |  |
-| 7437 | travel | `ai>pagina` | 5250 | 1× request |
-| 12767 | state | `pagina` | 0 | warn |
-| 12767 | state | `mens` | 0 | error |
+| 648 | travel | `mens>pagina` | 1300 | 1× request |
+| 2028 | draw | `google>pagina` | 600 |  |
+| 2628 | travel | `google>pagina` | 1300 | 1× request |
+| 4008 | draw | `ai>pagina` | 600 |  |
+| 4608 | travel | `ai>pagina` | 1300 | 1× request |
+| 5988 | state | `pagina` | 0 | warn |
+| 5988 | state | `mens` | 0 | error |
 
 **Tekstalternatief:** De valkuil: het antwoord uitstellen. Een vraag reist van Lezer naar Pagina. Een vraag reist van Zoekmachine naar Pagina. Een vraag reist van Antwoordmachine naar Pagina. Pagina wordt een waarschuwing. Lezer wordt een fout.
 
 ### 3. Het antwoordblok: twee tot vier zinnen
 
-**Soort:** Techniek · **duur tijdlijn:** 1279 ms · **wat verandert:** Antwoordblok, Antwoordblok · Pagina
+**Soort:** Techniek · **duur tijdlijn:** 1028 ms · **wat verandert:** Antwoordblok, Antwoordblok · Pagina
 
 **Uitleg**
 
@@ -84,16 +84,16 @@ Direct onder de hoofdkop: het oordeel, de belangrijkste voorwaarde, en wat de le
 |---:|---|---|---:|---|
 | 0 | enter | `blok` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, mens, google, ai, blok |
-| 308 | draw | `blok>pagina` | 851 |  |
-| 1279 | state | `pagina` | 0 | ok |
-| 1279 | state | `mens` | 0 | ok |
-| 1279 | state | `blok` | 0 | ok |
+| 308 | draw | `blok>pagina` | 600 |  |
+| 1028 | state | `pagina` | 0 | ok |
+| 1028 | state | `mens` | 0 | ok |
+| 1028 | state | `blok` | 0 | ok |
 
 **Tekstalternatief:** Het antwoordblok: twee tot vier zinnen. Verschijnt: Antwoordblok. Antwoordblok hoort bij Pagina. Pagina wordt gelukt. Lezer wordt gelukt. Antwoordblok wordt gelukt.
 
 ### 4. Definities: wanneer wel
 
-**Soort:** Techniek · **duur tijdlijn:** 10409 ms · **wat verandert:** Pagina → Antwoordmachine, Pagina → Zoekmachine
+**Soort:** Techniek · **duur tijdlijn:** 4080 ms · **wat verandert:** Pagina → Antwoordmachine, Pagina → Zoekmachine
 
 **Uitleg**
 
@@ -104,12 +104,12 @@ Een definitie is een antwoordblok voor een wat-is-vraag: term, categorie, onders
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, mens, google, ai, blok |
-| 120 | draw | `pagina>ai` | 743 |  |
-| 863 | travel | `pagina>ai` | 5250 | 1× response |
-| 6193 | draw | `pagina>google` | 636 |  |
-| 6829 | travel | `pagina>google` | 3500 | 1× response |
-| 10409 | state | `ai` | 0 | ok |
-| 10409 | state | `google` | 0 | ok |
+| 120 | draw | `pagina>ai` | 600 |  |
+| 720 | travel | `pagina>ai` | 1300 | 1× response |
+| 2100 | draw | `pagina>google` | 600 |  |
+| 2700 | travel | `pagina>google` | 1300 | 1× response |
+| 4080 | state | `ai` | 0 | ok |
+| 4080 | state | `google` | 0 | ok |
 
 **Tekstalternatief:** Definities: wanneer wel. Een antwoord reist van Pagina naar Antwoordmachine. Een antwoord reist van Pagina naar Zoekmachine. Antwoordmachine wordt gelukt. Zoekmachine wordt gelukt.
 
@@ -136,7 +136,7 @@ AI mag het antwoordblok herschrijven uit jouw kernpunten. Wat mag het niet?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6150 ms · **wat verandert:** Lezer → Pagina, Zoekmachine → Pagina, Antwoordmachine → Pagina, Antwoordblok · Pagina, Pagina → Antwoordmachine, Pagina → Zoekmachine
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Lezer → Pagina, Zoekmachine → Pagina, Antwoordmachine → Pagina, Antwoordblok · Pagina, Pagina → Antwoordmachine, Pagina → Zoekmachine
 
 **Uitleg**
 
@@ -147,11 +147,11 @@ Oordeel, voorwaarde, wat volgt: in de eerste twee tot vier zinnen. Daarna mag je
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, mens, google, ai, blok |
-| 120 | travel | `mens>pagina` | 1750 | 1× request |
-| 380 | travel | `google>pagina` | 3500 | 1× request |
-| 640 | travel | `ai>pagina` | 5250 | 1× request |
-| 900 | travel | `pagina>ai` | 5250 | 1× request |
-| 1160 | travel | `pagina>google` | 3500 | 1× request |
+| 120 | travel | `mens>pagina` | 1300 | 1× request |
+| 380 | travel | `google>pagina` | 1300 | 1× request |
+| 640 | travel | `ai>pagina` | 1300 | 1× request |
+| 900 | travel | `pagina>ai` | 1300 | 1× request |
+| 1160 | travel | `pagina>google` | 1300 | 1× request |
 | 1420 | state | `pagina` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Lezer naar Pagina. Een vraag reist van Zoekmachine naar Pagina. Een vraag reist van Antwoordmachine naar Pagina. Antwoordblok hoort bij Pagina. Een vraag reist van Pagina naar Antwoordmachine. Een vraag reist van Pagina naar Zoekmachine. Pagina wordt gelukt.

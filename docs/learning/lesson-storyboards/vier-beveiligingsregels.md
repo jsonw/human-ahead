@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/vier-beveiligingsregels.ts` door `scripts/sc
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `browser` | Website | Browser | alles hier is openbaar | (-7.28, 1.91) | — |
-| `server` | Server | Server | controleert vóór hij iets doet | (-4.22, -1.16) | — |
-| `env` | Kluis | Omgevingsvariabelen | sleutels buiten de code | (-1.16, -4.22) | — |
-| `rls` | Grens | Autorisatie | RLS en servercontrole | (1.91, -7.28) | — |
-| `validatie` | Triage | Validatie | vertrouw geen invoer | (5.75, -0.37) | — |
-| `rechten` | Sleutel | Least privilege | minimale rechten | (2.69, 2.69) | — |
-| `ai` | Taalmodel | AI-dienst | ook invoer | (-0.37, 5.75) | — |
+| `browser` | Website | Browser | alles hier is openbaar | (-12.23, 3.2) | — |
+| `server` | Server | Server | controleert vóór hij iets doet | (-7.09, -1.94) | — |
+| `env` | Kluis | Omgevingsvariabelen | sleutels buiten de code | (-1.94, -7.09) | — |
+| `rls` | Grens | Autorisatie | RLS en servercontrole | (3.2, -12.23) | — |
+| `validatie` | Triage | Validatie | vertrouw geen invoer | (9.66, -0.63) | — |
+| `rechten` | Sleutel | Least privilege | minimale rechten | (4.51, 4.51) | — |
+| `ai` | Taalmodel | AI-dienst | ook invoer | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/vier-beveiligingsregels.ts` door `scripts/sc
 
 ### 1. Vier regels die je nooit overslaat
 
-**Soort:** Idee · **duur tijdlijn:** 3142 ms · **wat verandert:** Browser, Server, Browser → Server
+**Soort:** Idee · **duur tijdlijn:** 2226 ms · **wat verandert:** Browser, Server, Browser → Server
 
 **Uitleg**
 
@@ -43,14 +43,14 @@ Omgevingsvariabelen, autorisatie, validatie, least privilege. Niet nieuw en niet
 | 0 | enter | `browser` | 560 | van below |
 | 90 | enter | `server` | 560 | van below |
 | 0 | focus | `camera` | 900 | op browser, server |
-| 398 | draw | `browser>server` | 555 |  |
-| 953 | travel | `browser>server` | 2189 | 1× request |
+| 398 | draw | `browser>server` | 528 |  |
+| 926 | travel | `browser>server` | 1300 | 1× request |
 
 **Tekstalternatief:** Vier regels die je nooit overslaat. Verschijnt: Browser, Server. Een vraag reist van Browser naar Server.
 
 ### 2. Regel 1: sleutels nooit in code
 
-**Soort:** Techniek · **duur tijdlijn:** 3129 ms · **wat verandert:** Omgevingsvariabelen, Omgevingsvariabelen → Server
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Omgevingsvariabelen, Omgevingsvariabelen → Server
 
 **Uitleg**
 
@@ -62,15 +62,15 @@ Een omgevingsvariabele staat buiten de code en wordt bij het starten ingelezen. 
 |---:|---|---|---:|---|
 | 0 | enter | `env` | 560 | van below |
 | 0 | focus | `camera` | 900 | op browser, server, env |
-| 308 | draw | `env>server` | 555 |  |
-| 863 | travel | `env>server` | 2186 | 1× data |
-| 3129 | state | `env` | 0 | ok |
+| 308 | draw | `env>server` | 528 |  |
+| 836 | travel | `env>server` | 1300 | 1× data |
+| 2216 | state | `env` | 0 | ok |
 
 **Tekstalternatief:** Regel 1: sleutels nooit in code. Verschijnt: Omgevingsvariabelen. Een pakketje data reist van Omgevingsvariabelen naar Server. Omgevingsvariabelen wordt gelukt.
 
 ### 3. Regel 2: rechten aan de serverkant
 
-**Soort:** Techniek · **duur tijdlijn:** 10598 ms · **wat verandert:** Autorisatie, Server → Autorisatie, Autorisatie → Server
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** Autorisatie, Server → Autorisatie, Autorisatie → Server
 
 **Uitleg**
 
@@ -82,17 +82,17 @@ Alles in de browser kan de gebruiker lezen en veranderen. Een controle die allee
 |---:|---|---|---:|---|
 | 0 | enter | `rls` | 560 | van below |
 | 0 | focus | `camera` | 900 | op browser, server, env, rls |
-| 308 | draw | `server>rls` | 690 |  |
-| 998 | travel | `server>rls` | 4375 | 1× request |
-| 5453 | draw | `rls>server` | 690 |  |
-| 6143 | travel | `rls>server` | 4375 | 1× ok |
-| 10598 | state | `rls` | 0 | ok |
+| 308 | draw | `server>rls` | 600 |  |
+| 908 | travel | `server>rls` | 1300 | 1× request |
+| 2288 | draw | `rls>server` | 600 |  |
+| 2888 | travel | `rls>server` | 1300 | 1× ok |
+| 4268 | state | `rls` | 0 | ok |
 
 **Tekstalternatief:** Regel 2: rechten aan de serverkant. Verschijnt: Autorisatie. Een vraag reist van Server naar Autorisatie. Een bevestiging reist van Autorisatie naar Server. Autorisatie wordt gelukt.
 
 ### 4. Regel 3: vertrouw geen invoer
 
-**Soort:** Techniek · **duur tijdlijn:** 16423 ms · **wat verandert:** Validatie, AI-dienst, Browser → Validatie, AI-dienst → Validatie, Validatie → Server
+**Soort:** Techniek · **duur tijdlijn:** 6338 ms · **wat verandert:** Validatie, AI-dienst, Browser → Validatie, AI-dienst → Validatie, Validatie → Server
 
 **Uitleg**
 
@@ -105,20 +105,20 @@ Formuliervelden, URL-parameters, bestanden, webhookberichten, antwoorden van een
 | 0 | enter | `validatie` | 560 | van below |
 | 90 | enter | `ai` | 560 | van below |
 | 0 | focus | `camera` | 900 | op browser, server, env, rls, validatie, ai |
-| 398 | draw | `browser>validatie` | 757 |  |
-| 1155 | travel | `browser>validatie` | 5468 | 1× data |
-| 6703 | draw | `ai>validatie` | 689 |  |
-| 7392 | travel | `ai>validatie` | 4371 | 1× data |
-| 11843 | draw | `validatie>server` | 657 |  |
-| 12500 | travel | `validatie>server` | 3843 | 1× ok |
-| 16423 | state | `validatie` | 0 | ok |
-| 16423 | state | `ai` | 0 | warn |
+| 398 | draw | `browser>validatie` | 600 |  |
+| 998 | travel | `browser>validatie` | 1300 | 1× data |
+| 2378 | draw | `ai>validatie` | 600 |  |
+| 2978 | travel | `ai>validatie` | 1300 | 1× data |
+| 4358 | draw | `validatie>server` | 600 |  |
+| 4958 | travel | `validatie>server` | 1300 | 1× ok |
+| 6338 | state | `validatie` | 0 | ok |
+| 6338 | state | `ai` | 0 | warn |
 
 **Tekstalternatief:** Regel 3: vertrouw geen invoer. Verschijnt: Validatie, AI-dienst. Een pakketje data reist van Browser naar Validatie. Een pakketje data reist van AI-dienst naar Validatie. Een bevestiging reist van Validatie naar Server. Validatie wordt gelukt. AI-dienst wordt een waarschuwing.
 
 ### 5. Regel 4: least privilege
 
-**Soort:** Techniek · **duur tijdlijn:** 1760 ms · **wat verandert:** Least privilege, Least privilege · Server, Least privilege · AI-dienst
+**Soort:** Techniek · **duur tijdlijn:** 1676 ms · **wat verandert:** Least privilege, Least privilege · Server, Least privilege · AI-dienst
 
 **Uitleg**
 
@@ -130,10 +130,10 @@ Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een leessle
 |---:|---|---|---:|---|
 | 0 | enter | `rechten` | 560 | van below |
 | 0 | focus | `camera` | 900 | op browser, server, env, rls, validatie, ai, rechten |
-| 308 | draw | `rechten>server` | 657 |  |
-| 1085 | draw | `rechten>ai` | 555 |  |
-| 1760 | state | `rechten` | 0 | ok |
-| 1760 | state | `ai` | 0 | ok |
+| 308 | draw | `rechten>server` | 600 |  |
+| 1028 | draw | `rechten>ai` | 528 |  |
+| 1676 | state | `rechten` | 0 | ok |
+| 1676 | state | `ai` | 0 | ok |
 
 **Tekstalternatief:** Regel 4: least privilege. Verschijnt: Least privilege. Least privilege hoort bij Server. Least privilege hoort bij AI-dienst. Least privilege wordt gelukt. AI-dienst wordt gelukt.
 
@@ -160,7 +160,7 @@ Je vult letters in een getalveld, een datum in het jaar 1800, en klikt twee keer
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6628 ms · **wat verandert:** Browser → Server, Omgevingsvariabelen → Server, Server → Autorisatie, Autorisatie → Server, Browser → Validatie, AI-dienst → Validatie, Validatie → Server, Least privilege · Server, Least privilege · AI-dienst
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Browser → Server, Omgevingsvariabelen → Server, Server → Autorisatie, Autorisatie → Server, Browser → Validatie, AI-dienst → Validatie, Validatie → Server, Least privilege · Server, Least privilege · AI-dienst
 
 **Uitleg**
 
@@ -171,13 +171,13 @@ Sleutels in omgevingsvariabelen, rechten aan de serverkant, geen invoer vertrouw
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op browser, server, env, rls, validatie, ai, rechten |
-| 120 | travel | `browser>server` | 2189 | 1× request |
-| 380 | travel | `env>server` | 2186 | 1× request |
-| 640 | travel | `server>rls` | 4375 | 1× request |
-| 900 | travel | `rls>server` | 4375 | 1× request |
-| 1160 | travel | `browser>validatie` | 5468 | 1× request |
-| 1420 | travel | `ai>validatie` | 4371 | 1× request |
-| 1680 | travel | `validatie>server` | 3843 | 1× request |
+| 120 | travel | `browser>server` | 1300 | 1× request |
+| 380 | travel | `env>server` | 1300 | 1× request |
+| 640 | travel | `server>rls` | 1300 | 1× request |
+| 900 | travel | `rls>server` | 1300 | 1× request |
+| 1160 | travel | `browser>validatie` | 1300 | 1× request |
+| 1420 | travel | `ai>validatie` | 1300 | 1× request |
+| 1680 | travel | `validatie>server` | 1300 | 1× request |
 | 1940 | state | `server` | 0 | ok |
 | 1940 | state | `env` | 0 | ok |
 | 1940 | state | `rls` | 0 | ok |

@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/assistent-of-agent.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `jij` | Ondernemer | Jij | geeft een doel | (-5.15, 0.34) | — |
-| `assistent` | AI-assistent | Assistent | antwoordt | (-2.41, -2.41) | — |
-| `agent` | AI-agent | Agent | handelt | (0.34, -5.15) | — |
-| `crm` | CRM | CRM | klantgegevens | (5.15, -0.34) | — |
-| `mail` | E-mail | E-mail | gaat de deur uit | (2.41, 2.41) | — |
-| `mens` | Goedkeuring | Mens | vóór elke onomkeerbare actie | (-0.34, 5.15) | — |
+| `jij` | Ondernemer | Jij | geeft een doel | (-7.36, 0.48) | — |
+| `assistent` | AI-assistent | Assistent | antwoordt | (-3.44, -3.44) | — |
+| `agent` | AI-agent | Agent | handelt | (0.48, -7.36) | — |
+| `crm` | CRM | CRM | klantgegevens | (7.36, -0.48) | — |
+| `mail` | E-mail | E-mail | gaat de deur uit | (3.44, 3.44) | — |
+| `mens` | Goedkeuring | Mens | vóór elke onomkeerbare actie | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/assistent-of-agent.ts` door `scripts/scene-s
 
 ### 1. Een assistent antwoordt
 
-**Soort:** Idee · **duur tijdlijn:** 5482 ms · **wat verandert:** Jij, Assistent, Jij → Assistent, Assistent → Jij
+**Soort:** Idee · **duur tijdlijn:** 4134 ms · **wat verandert:** Jij, Assistent, Jij → Assistent, Assistent → Jij
 
 **Uitleg**
 
@@ -42,16 +42,16 @@ Jij vraagt, de assistent geeft tekst terug. Jij beslist wat ermee gebeurt. Een f
 | 0 | enter | `jij` | 560 | van below |
 | 90 | enter | `assistent` | 560 | van below |
 | 0 | focus | `camera` | 900 | op jij, assistent |
-| 398 | draw | `jij>assistent` | 541 |  |
-| 939 | travel | `jij>assistent` | 1961 | 1× request |
-| 2980 | draw | `assistent>jij` | 541 |  |
-| 3521 | travel | `assistent>jij` | 1961 | 1× response |
+| 398 | draw | `jij>assistent` | 528 |  |
+| 926 | travel | `jij>assistent` | 1300 | 1× request |
+| 2306 | draw | `assistent>jij` | 528 |  |
+| 2834 | travel | `assistent>jij` | 1300 | 1× response |
 
 **Tekstalternatief:** Een assistent antwoordt. Verschijnt: Jij, Assistent. Een vraag reist van Jij naar Assistent. Een antwoord reist van Assistent naar Jij.
 
 ### 2. Een agent handelt
 
-**Soort:** Techniek · **duur tijdlijn:** 17598 ms · **wat verandert:** Agent, CRM, E-mail, Jij → Agent, Agent → CRM, CRM → Agent, Agent → E-mail
+**Soort:** Techniek · **duur tijdlijn:** 8408 ms · **wat verandert:** Agent, CRM, E-mail, Jij → Agent, Agent → CRM, CRM → Agent, Agent → E-mail
 
 **Uitleg**
 
@@ -65,21 +65,21 @@ Je geeft een doel: "zorg dat deze lead wordt opgevolgd". De agent bepaalt zelf d
 | 90 | enter | `crm` | 560 | van below |
 | 180 | enter | `mail` | 560 | van below |
 | 0 | focus | `camera` | 900 | op jij, assistent, agent, crm, mail |
-| 488 | draw | `jij>agent` | 662 |  |
-| 1150 | travel | `jij>agent` | 3921 | 1× request |
-| 5151 | draw | `agent>crm` | 632 |  |
-| 5783 | travel | `agent>crm` | 3436 | 1× data |
-| 9299 | draw | `crm>agent` | 632 |  |
-| 9931 | travel | `crm>agent` | 3436 | 1× data |
-| 13447 | draw | `agent>mail` | 632 |  |
-| 14079 | travel | `agent>mail` | 3439 | 1× response |
-| 17598 | state | `mail` | 0 | ok |
+| 488 | draw | `jij>agent` | 600 |  |
+| 1088 | travel | `jij>agent` | 1300 | 1× request |
+| 2468 | draw | `agent>crm` | 600 |  |
+| 3068 | travel | `agent>crm` | 1300 | 1× data |
+| 4448 | draw | `crm>agent` | 600 |  |
+| 5048 | travel | `crm>agent` | 1300 | 1× data |
+| 6428 | draw | `agent>mail` | 600 |  |
+| 7028 | travel | `agent>mail` | 1300 | 1× response |
+| 8408 | state | `mail` | 0 | ok |
 
 **Tekstalternatief:** Een agent handelt. Verschijnt: Agent, CRM, E-mail. Een vraag reist van Jij naar Agent. Een pakketje data reist van Agent naar CRM. Een pakketje data reist van CRM naar Agent. Een antwoord reist van Agent naar E-mail. E-mail wordt gelukt.
 
 ### 3. Een fout heeft al iets gedaan
 
-**Soort:** Probleem · **duur tijdlijn:** 3639 ms · **wat verandert:** Agent → E-mail
+**Soort:** Probleem · **duur tijdlijn:** 1500 ms · **wat verandert:** Agent → E-mail
 
 **Uitleg**
 
@@ -92,9 +92,9 @@ Een agent die een fout maakt, heeft al gemaild, geboekt of gewijzigd. Vaak zie j
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op jij, assistent, agent, crm, mail |
-| 120 | travel | `agent>mail` | 3439 | 1× error |
-| 3639 | state | `mail` | 0 | error |
-| 3639 | state | `agent` | 0 | warn |
+| 120 | travel | `agent>mail` | 1300 | 1× error |
+| 1500 | state | `mail` | 0 | error |
+| 1500 | state | `agent` | 0 | warn |
 
 **Tekstalternatief:** Een fout heeft al iets gedaan. Een fout reist van Agent naar E-mail. E-mail wordt een fout. Agent wordt een waarschuwing.
 
@@ -121,7 +121,7 @@ Elke maandag een rapport uit dezelfde drie bronnen, in hetzelfde formaat. Wat ki
 
 ### 5. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7553 ms · **wat verandert:** Mens, Agent → Mens, Mens → E-mail
+**Soort:** Samenvatting · **duur tijdlijn:** 4196 ms · **wat verandert:** Mens, Agent → Mens, Mens → E-mail
 
 **Uitleg**
 
@@ -133,12 +133,12 @@ Assistent: antwoordt. Agent: handelt. Lezen vóór schrijven, en een mens vóór
 |---:|---|---|---:|---|
 | 0 | enter | `mens` | 560 | van below |
 | 0 | focus | `camera` | 900 | op jij, assistent, agent, crm, mail, mens |
-| 308 | draw | `agent>mens` | 662 |  |
-| 970 | travel | `agent>mens` | 3921 | 1× response |
-| 4971 | draw | `mens>mail` | 541 |  |
-| 5512 | travel | `mens>mail` | 1961 | 1× ok |
-| 7553 | state | `mail` | 0 | ok |
-| 7553 | state | `agent` | 0 | idle |
-| 7553 | state | `mens` | 0 | ok |
+| 308 | draw | `agent>mens` | 600 |  |
+| 908 | travel | `agent>mens` | 1300 | 1× response |
+| 2288 | draw | `mens>mail` | 528 |  |
+| 2816 | travel | `mens>mail` | 1300 | 1× ok |
+| 4196 | state | `mail` | 0 | ok |
+| 4196 | state | `agent` | 0 | idle |
+| 4196 | state | `mens` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Verschijnt: Mens. Een antwoord reist van Agent naar Mens. Een bevestiging reist van Mens naar E-mail. E-mail wordt gelukt. Agent wordt rustig. Mens wordt gelukt.

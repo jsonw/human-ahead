@@ -51,7 +51,7 @@ De meeste mislukte chatbots zijn geen technisch probleem. De bot werkte prima; h
 
 ### 2. Kwaliteit: vijf velden per antwoord
 
-**Soort:** Techniek · **duur tijdlijn:** 3409 ms · **wat verandert:** Kennisbank, Kennisbank → Assistent
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Kennisbank, Kennisbank → Assistent
 
 **Uitleg**
 
@@ -63,17 +63,17 @@ De vraag zoals de klant hem stelt, één volledig antwoord met de voorwaarden er
 |---:|---|---|---:|---|
 | 0 | enter | `kb` | 560 | van below |
 | 0 | focus | `camera` | 900 | op map, bot, kb |
-| 308 | draw | `kb>bot` | 571 |  |
-| 879 | travel | `kb>bot` | 2450 | 1× data |
-| 3409 | state | `kb` | 0 | ok |
-| 3409 | state | `bot` | 0 | ok |
-| 3409 | state | `map` | 0 | waiting |
+| 308 | draw | `kb>bot` | 528 |  |
+| 836 | travel | `kb>bot` | 1300 | 1× data |
+| 2216 | state | `kb` | 0 | ok |
+| 2216 | state | `bot` | 0 | ok |
+| 2216 | state | `map` | 0 | waiting |
 
 **Tekstalternatief:** Kwaliteit: vijf velden per antwoord. Verschijnt: Kennisbank. Een pakketje data reist van Kennisbank naar Assistent. Kennisbank wordt gelukt. Assistent wordt gelukt.
 
 ### 3. Eigenaarschap volgt het werk
 
-**Soort:** Techniek · **duur tijdlijn:** 5373 ms · **wat verandert:** Eigenaar, Eigenaar → Kennisbank
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Eigenaar, Eigenaar → Kennisbank
 
 **Uitleg**
 
@@ -85,15 +85,15 @@ Een naam, geen afdeling. Wie de facturen maakt, is eigenaar van de factuurantwoo
 |---:|---|---|---:|---|
 | 0 | enter | `eigenaar` | 560 | van below |
 | 0 | focus | `camera` | 900 | op map, bot, kb, eigenaar |
-| 308 | draw | `eigenaar>kb` | 685 |  |
-| 993 | travel | `eigenaar>kb` | 4300 | 1× data |
-| 5373 | state | `eigenaar` | 0 | ok |
+| 308 | draw | `eigenaar>kb` | 600 |  |
+| 908 | travel | `eigenaar>kb` | 1300 | 1× data |
+| 2288 | state | `eigenaar` | 0 | ok |
 
 **Tekstalternatief:** Eigenaarschap volgt het werk. Verschijnt: Eigenaar. Een pakketje data reist van Eigenaar naar Kennisbank. Eigenaar wordt gelukt.
 
 ### 4. Versheid: de kringloop
 
-**Soort:** Techniek · **duur tijdlijn:** 20610 ms · **wat verandert:** Klantvraag, Medewerker, Klantvraag → Assistent, Assistent → Medewerker, Medewerker → Eigenaar, Eigenaar → Kennisbank
+**Soort:** Techniek · **duur tijdlijn:** 7718 ms · **wat verandert:** Klantvraag, Medewerker, Klantvraag → Assistent, Assistent → Medewerker, Medewerker → Eigenaar, Eigenaar → Kennisbank
 
 **Uitleg**
 
@@ -106,15 +106,15 @@ Een vraag komt binnen, de assistent maakt een concept uit de kennisbank, de mede
 | 0 | enter | `klant` | 560 | van below |
 | 90 | enter | `medewerker` | 560 | van below |
 | 0 | focus | `camera` | 900 | op map, bot, kb, eigenaar, klant, medewerker |
-| 398 | draw | `klant>bot` | 685 |  |
-| 1083 | travel | `klant>bot` | 4300 | 1× request |
-| 5463 | draw | `bot>medewerker` | 685 |  |
-| 6148 | travel | `bot>medewerker` | 4300 | 1× response |
-| 10528 | draw | `medewerker>eigenaar` | 722 |  |
-| 11250 | travel | `medewerker>eigenaar` | 4900 | 1× event |
-| 16230 | travel | `eigenaar>kb` | 4300 | 1× data |
-| 20610 | state | `medewerker` | 0 | ok |
-| 20610 | state | `kb` | 0 | ok |
+| 398 | draw | `klant>bot` | 600 |  |
+| 998 | travel | `klant>bot` | 1300 | 1× request |
+| 2378 | draw | `bot>medewerker` | 600 |  |
+| 2978 | travel | `bot>medewerker` | 1300 | 1× response |
+| 4358 | draw | `medewerker>eigenaar` | 600 |  |
+| 4958 | travel | `medewerker>eigenaar` | 1300 | 1× event |
+| 6338 | travel | `eigenaar>kb` | 1300 | 1× data |
+| 7718 | state | `medewerker` | 0 | ok |
+| 7718 | state | `kb` | 0 | ok |
 
 **Tekstalternatief:** Versheid: de kringloop. Verschijnt: Klantvraag, Medewerker. Een vraag reist van Klantvraag naar Assistent. Een antwoord reist van Assistent naar Medewerker. Een gebeurtenis reist van Medewerker naar Eigenaar. Een pakketje data reist van Eigenaar naar Kennisbank. Medewerker wordt gelukt. Kennisbank wordt gelukt.
 
@@ -141,7 +141,7 @@ Bij Studio Noord past de projectleider in de eerste maand zes van de twintig ant
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6060 ms · **wat verandert:** Kennisbank → Assistent, Eigenaar → Kennisbank, Klantvraag → Assistent, Assistent → Medewerker, Medewerker → Eigenaar
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Kennisbank → Assistent, Eigenaar → Kennisbank, Klantvraag → Assistent, Assistent → Medewerker, Medewerker → Eigenaar
 
 **Uitleg**
 
@@ -152,11 +152,11 @@ Een assistent is zo goed als de kennis erachter; de kennisbank is de knop waarme
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op map, bot, kb, eigenaar, klant, medewerker |
-| 120 | travel | `kb>bot` | 2450 | 1× request |
-| 380 | travel | `eigenaar>kb` | 4300 | 1× request |
-| 640 | travel | `klant>bot` | 4300 | 1× request |
-| 900 | travel | `bot>medewerker` | 4300 | 1× request |
-| 1160 | travel | `medewerker>eigenaar` | 4900 | 1× request |
+| 120 | travel | `kb>bot` | 1300 | 1× request |
+| 380 | travel | `eigenaar>kb` | 1300 | 1× request |
+| 640 | travel | `klant>bot` | 1300 | 1× request |
+| 900 | travel | `bot>medewerker` | 1300 | 1× request |
+| 1160 | travel | `medewerker>eigenaar` | 1300 | 1× request |
 | 1420 | state | `kb` | 0 | ok |
 | 1420 | state | `bot` | 0 | ok |
 

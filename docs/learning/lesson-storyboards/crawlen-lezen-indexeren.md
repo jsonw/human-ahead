@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/crawlen-lezen-indexeren.ts` door `scripts/sc
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `crawler` | Ophalen | Crawler |  | (-5.75, 0.38) | — |
-| `sitemap` | Document | Sitemap | een lijst | (-2.69, -2.69) | — |
-| `robots` | Grens | robots.txt | mag ophalen? | (0.38, -5.75) | — |
-| `pagina` | Website | Pagina | tekst in HTML | (5.75, -0.37) | — |
-| `index` | Database | Index | canonical, noindex | (2.69, 2.69) | — |
-| `link` | Artikel | Interne link | beschrijvende tekst | (-0.37, 5.75) | — |
+| `crawler` | Ophalen | Crawler |  | (-7.36, 0.48) | — |
+| `sitemap` | Document | Sitemap | een lijst | (-3.44, -3.44) | — |
+| `robots` | Grens | robots.txt | mag ophalen? | (0.48, -7.36) | — |
+| `pagina` | Website | Pagina | tekst in HTML | (7.36, -0.48) | — |
+| `index` | Database | Index | canonical, noindex | (3.44, 3.44) | — |
+| `link` | Artikel | Interne link | beschrijvende tekst | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/crawlen-lezen-indexeren.ts` door `scripts/sc
 
 ### 1. Stap 1: crawlen
 
-**Soort:** Techniek · **duur tijdlijn:** 9328 ms · **wat verandert:** Sitemap, Crawler, robots.txt, Pagina, Sitemap → Crawler, Crawler → robots.txt, robots.txt · Pagina
+**Soort:** Techniek · **duur tijdlijn:** 5186 ms · **wat verandert:** Sitemap, Crawler, robots.txt, Pagina, Sitemap → Crawler, Crawler → robots.txt, robots.txt · Pagina
 
 **Uitleg**
 
@@ -44,18 +44,18 @@ De crawler moet weten dat de URL bestaat (via een link of je sitemap) en hem mog
 | 180 | enter | `robots` | 560 | van below |
 | 270 | enter | `pagina` | 560 | van below |
 | 0 | focus | `camera` | 900 | op sitemap, crawler, robots, pagina |
-| 578 | draw | `sitemap>crawler` | 555 |  |
-| 1133 | travel | `sitemap>crawler` | 2189 | 1× data |
-| 3402 | draw | `crawler>robots` | 690 |  |
-| 4092 | travel | `crawler>robots` | 4379 | 1× request |
-| 8551 | draw | `robots>pagina` | 657 |  |
-| 9328 | state | `robots` | 0 | ok |
+| 578 | draw | `sitemap>crawler` | 528 |  |
+| 1106 | travel | `sitemap>crawler` | 1300 | 1× data |
+| 2486 | draw | `crawler>robots` | 600 |  |
+| 3086 | travel | `crawler>robots` | 1300 | 1× request |
+| 4466 | draw | `robots>pagina` | 600 |  |
+| 5186 | state | `robots` | 0 | ok |
 
 **Tekstalternatief:** Stap 1: crawlen. Verschijnt: Sitemap, Crawler, robots.txt, Pagina. Een pakketje data reist van Sitemap naar Crawler. Een vraag reist van Crawler naar robots.txt. robots.txt hoort bij Pagina. robots.txt wordt gelukt.
 
 ### 2. Stap 2: renderen en lezen
 
-**Soort:** Techniek · **duur tijdlijn:** 5265 ms · **wat verandert:** Pagina → Crawler
+**Soort:** Techniek · **duur tijdlijn:** 2100 ms · **wat verandert:** Pagina → Crawler
 
 **Uitleg**
 
@@ -66,15 +66,15 @@ De crawler haalt HTML op en leest de tekst. Googlebot kan JavaScript uitvoeren, 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op sitemap, crawler, robots, pagina |
-| 120 | draw | `pagina>crawler` | 690 |  |
-| 810 | travel | `pagina>crawler` | 4375 | 1× data |
-| 5265 | state | `pagina` | 0 | ok |
+| 120 | draw | `pagina>crawler` | 600 |  |
+| 720 | travel | `pagina>crawler` | 1300 | 1× data |
+| 2100 | state | `pagina` | 0 | ok |
 
 **Tekstalternatief:** Stap 2: renderen en lezen. Een pakketje data reist van Pagina naar Crawler. Pagina wordt gelukt.
 
 ### 3. Stap 3: indexeren
 
-**Soort:** Techniek · **duur tijdlijn:** 4884 ms · **wat verandert:** Index, Crawler → Index
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Index, Crawler → Index
 
 **Uitleg**
 
@@ -86,15 +86,15 @@ De pagina wordt opgeslagen en gekoppeld aan onderwerpen en aan jouw bedrijf als 
 |---:|---|---|---:|---|
 | 0 | enter | `index` | 560 | van below |
 | 0 | focus | `camera` | 900 | op sitemap, crawler, robots, pagina, index |
-| 308 | draw | `crawler>index` | 657 |  |
-| 965 | travel | `crawler>index` | 3839 | 1× data |
-| 4884 | state | `index` | 0 | ok |
+| 308 | draw | `crawler>index` | 600 |  |
+| 908 | travel | `crawler>index` | 1300 | 1× data |
+| 2288 | state | `index` | 0 | ok |
 
 **Tekstalternatief:** Stap 3: indexeren. Verschijnt: Index. Een pakketje data reist van Crawler naar Index. Index wordt gelukt.
 
 ### 4. Interne links: de goedkoopste verbetering
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 1117 ms · **wat verandert:** Interne link, Interne link → Pagina
+**Soort:** Voorbeeld · **duur tijdlijn:** 1028 ms · **wat verandert:** Interne link, Interne link → Pagina
 
 **Uitleg**
 
@@ -106,8 +106,8 @@ Een link met beschrijvende tekst vanaf een pagina die al gevonden wordt, brengt 
 |---:|---|---|---:|---|
 | 0 | enter | `link` | 560 | van below |
 | 0 | focus | `camera` | 900 | op sitemap, crawler, robots, pagina, index, link |
-| 308 | draw | `link>pagina` | 689 |  |
-| 1117 | state | `link` | 0 | ok |
+| 308 | draw | `link>pagina` | 600 |  |
+| 1028 | state | `link` | 0 | ok |
 
 **Tekstalternatief:** Interne links: de goedkoopste verbetering. Verschijnt: Interne link. Interne link leidt naar Pagina. Interne link wordt gelukt.
 
@@ -134,7 +134,7 @@ Een pagina staat in de sitemap, maar de kerntekst laadt pas na JavaScript. Wat z
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5015 ms · **wat verandert:** Sitemap → Crawler, Crawler → robots.txt, robots.txt · Pagina, Pagina → Crawler, Crawler → Index, Interne link → Pagina
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** Sitemap → Crawler, Crawler → robots.txt, robots.txt · Pagina, Pagina → Crawler, Crawler → Index, Interne link → Pagina
 
 **Uitleg**
 
@@ -145,10 +145,10 @@ Crawlen, lezen, indexeren; pas daarna speelt kwaliteit. Kerntekst in HTML, en in
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op sitemap, crawler, robots, pagina, index, link |
-| 120 | travel | `sitemap>crawler` | 2189 | 1× request |
-| 380 | travel | `crawler>robots` | 4379 | 1× request |
-| 640 | travel | `pagina>crawler` | 4375 | 1× request |
-| 900 | travel | `crawler>index` | 3839 | 1× request |
+| 120 | travel | `sitemap>crawler` | 1300 | 1× request |
+| 380 | travel | `crawler>robots` | 1300 | 1× request |
+| 640 | travel | `pagina>crawler` | 1300 | 1× request |
+| 900 | travel | `crawler>index` | 1300 | 1× request |
 | 1160 | state | `pagina` | 0 | ok |
 | 1160 | state | `index` | 0 | ok |
 

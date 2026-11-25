@@ -5,9 +5,9 @@ import type { Resource } from "@/content/types";
  * invullen → DOCX, printen → PDF, prompts → kopiëren. De bestanden komen
  * uit `scripts/build-resources.ts` (bron: src/content/resources/*.md).
  */
-export type ResourceFormat = "pdf" | "docx" | "copy";
+export type ResourceFormat = "pdf" | "docx" | "copy" | "app";
 
-export const FORMAT_LABEL: Record<ResourceFormat, string> = { pdf: "Download PDF", docx: "Download DOCX", copy: "Kopieer prompts" };
+export const FORMAT_LABEL: Record<ResourceFormat, string> = { pdf: "Download PDF", docx: "Download DOCX", copy: "Kopieer prompts", app: "Afvinken in de app" };
 export const KIND_LABEL: Record<Resource["kind"], string> = { template: "Sjabloon", checklist: "Checklist", workbook: "Werkboek", canvas: "Canvas", "prompt-set": "Promptset" };
 export const KIND_USE: Record<Resource["kind"], string> = {
   template: "Vul in en bewaar bij je project.",
@@ -20,7 +20,7 @@ export const KIND_USE: Record<Resource["kind"], string> = {
 export function resourceFormats(kind: Resource["kind"]): ResourceFormat[] {
   switch (kind) {
     case "checklist":
-      return ["pdf", "docx"];
+      return ["app", "pdf", "docx"];
     case "prompt-set":
       return ["copy", "pdf"];
     default:
@@ -28,8 +28,13 @@ export function resourceFormats(kind: Resource["kind"]): ResourceFormat[] {
   }
 }
 
+/** Pagina in de app waar je het materiaal leest en afvinkt. */
+export function resourceAppHref(file: string) {
+  return `/app/templates/${file.replace(/\.md$/, "")}`;
+}
+
 /** Pad van een gebouwd bestand; `file` in de content is de .md-naam. */
-export function resourceHref(file: string, format: Exclude<ResourceFormat, "copy">) {
+export function resourceHref(file: string, format: "pdf" | "docx") {
   return `/templates/${file.replace(/\.md$/, "")}.${format}`;
 }
 export function resourceMarkdownHref(file: string) {

@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/vermelding-citatie-zichtbaarheid.ts` door `s
 
 ### 1. Het begint in het antwoord
 
-**Soort:** Idee · **duur tijdlijn:** 12490 ms · **wat verandert:** Vraag aan AI, Antwoord, Vermelding, Citatie, Vraag aan AI → Antwoord, Antwoord → Vermelding, Antwoord → Citatie
+**Soort:** Idee · **duur tijdlijn:** 6374 ms · **wat verandert:** Vraag aan AI, Antwoord, Vermelding, Citatie, Vraag aan AI → Antwoord, Antwoord → Vermelding, Antwoord → Citatie
 
 **Uitleg**
 
@@ -45,19 +45,19 @@ Een systeem noemt je (vermelding) of wijst je pagina aan als bron (citatie). Cit
 | 180 | enter | `vermelding` | 560 | van below |
 | 270 | enter | `citatie` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vraag, antwoord, vermelding, citatie |
-| 578 | draw | `vraag>antwoord` | 571 |  |
-| 1149 | travel | `vraag>antwoord` | 2454 | 1× request |
-| 3683 | draw | `antwoord>vermelding` | 571 |  |
-| 4254 | travel | `antwoord>vermelding` | 2450 | 1× response |
-| 6784 | draw | `antwoord>citatie` | 722 |  |
-| 7506 | travel | `antwoord>citatie` | 4904 | 1× response |
-| 12490 | state | `citatie` | 0 | ok |
+| 578 | draw | `vraag>antwoord` | 528 |  |
+| 1106 | travel | `vraag>antwoord` | 1300 | 1× request |
+| 2486 | draw | `antwoord>vermelding` | 528 |  |
+| 3014 | travel | `antwoord>vermelding` | 1300 | 1× response |
+| 4394 | draw | `antwoord>citatie` | 600 |  |
+| 4994 | travel | `antwoord>citatie` | 1300 | 1× response |
+| 6374 | state | `citatie` | 0 | ok |
 
 **Tekstalternatief:** Het begint in het antwoord. Verschijnt: Vraag aan AI, Antwoord, Vermelding, Citatie. Een vraag reist van Vraag aan AI naar Antwoord. Een antwoord reist van Antwoord naar Vermelding. Een antwoord reist van Antwoord naar Citatie. Citatie wordt gelukt.
 
 ### 2. Zichtbaarheid: een aandeel, geen gevoel
 
-**Soort:** Techniek · **duur tijdlijn:** 10434 ms · **wat verandert:** Zichtbaarheid, Vermelding → Zichtbaarheid, Citatie → Zichtbaarheid
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** Zichtbaarheid, Vermelding → Zichtbaarheid, Citatie → Zichtbaarheid
 
 **Uitleg**
 
@@ -69,17 +69,17 @@ Over een vaste set vragen (de monitorset): in hoeveel antwoorden kom je voor? Da
 |---:|---|---|---:|---|
 | 0 | enter | `zichtbaarheid` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vraag, antwoord, vermelding, citatie, zichtbaarheid |
-| 308 | draw | `vermelding>zichtbaarheid` | 685 |  |
-| 993 | travel | `vermelding>zichtbaarheid` | 4296 | 1× data |
-| 5369 | draw | `citatie>zichtbaarheid` | 685 |  |
-| 6054 | travel | `citatie>zichtbaarheid` | 4300 | 1× data |
-| 10434 | state | `zichtbaarheid` | 0 | ok |
+| 308 | draw | `vermelding>zichtbaarheid` | 600 |  |
+| 908 | travel | `vermelding>zichtbaarheid` | 1300 | 1× data |
+| 2288 | draw | `citatie>zichtbaarheid` | 600 |  |
+| 2888 | travel | `citatie>zichtbaarheid` | 1300 | 1× data |
+| 4268 | state | `zichtbaarheid` | 0 | ok |
 
 **Tekstalternatief:** Zichtbaarheid: een aandeel, geen gevoel. Verschijnt: Zichtbaarheid. Een pakketje data reist van Vermelding naar Zichtbaarheid. Een pakketje data reist van Citatie naar Zichtbaarheid. Zichtbaarheid wordt gelukt.
 
 ### 3. Verkeer en conversie: de andere wereld
 
-**Soort:** Techniek · **duur tijdlijn:** 8564 ms · **wat verandert:** Verkeer, Conversie, Citatie → Verkeer, Verkeer → Conversie
+**Soort:** Techniek · **duur tijdlijn:** 4286 ms · **wat verandert:** Verkeer, Conversie, Citatie → Verkeer, Verkeer → Conversie
 
 **Uitleg**
 
@@ -92,12 +92,12 @@ Een deel van de mensen klikt door (verkeer, in analytics) en een deel daarvan do
 | 0 | enter | `verkeer` | 560 | van below |
 | 90 | enter | `conversie` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vraag, antwoord, vermelding, citatie, zichtbaarheid, verkeer, conversie |
-| 398 | draw | `citatie>verkeer` | 685 |  |
-| 1083 | travel | `citatie>verkeer` | 4300 | 1× request |
-| 5463 | draw | `verkeer>conversie` | 571 |  |
-| 6034 | travel | `verkeer>conversie` | 2450 | 1× ok |
-| 8564 | state | `verkeer` | 0 | ok |
-| 8564 | state | `conversie` | 0 | ok |
+| 398 | draw | `citatie>verkeer` | 600 |  |
+| 998 | travel | `citatie>verkeer` | 1300 | 1× request |
+| 2378 | draw | `verkeer>conversie` | 528 |  |
+| 2906 | travel | `verkeer>conversie` | 1300 | 1× ok |
+| 4286 | state | `verkeer` | 0 | ok |
+| 4286 | state | `conversie` | 0 | ok |
 
 **Tekstalternatief:** Verkeer en conversie: de andere wereld. Verschijnt: Verkeer, Conversie. Een vraag reist van Citatie naar Verkeer. Een bevestiging reist van Verkeer naar Conversie. Verkeer wordt gelukt. Conversie wordt gelukt.
 
@@ -124,7 +124,7 @@ Een deel van de mensen klikt door (verkeer, in analytics) en een deel daarvan do
 
 ### 5. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5720 ms · **wat verandert:** Vraag aan AI → Antwoord, Antwoord → Vermelding, Antwoord → Citatie, Vermelding → Zichtbaarheid, Citatie → Zichtbaarheid, Citatie → Verkeer, Verkeer → Conversie
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Vraag aan AI → Antwoord, Antwoord → Vermelding, Antwoord → Citatie, Vermelding → Zichtbaarheid, Citatie → Zichtbaarheid, Citatie → Verkeer, Verkeer → Conversie
 
 **Uitleg**
 
@@ -135,12 +135,12 @@ Vermelding en citatie in het antwoord, zichtbaarheid als aandeel over de monitor
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op vraag, antwoord, vermelding, citatie, zichtbaarheid, verkeer, conversie |
-| 120 | travel | `vraag>antwoord` | 2454 | 1× request |
-| 380 | travel | `antwoord>vermelding` | 2450 | 1× request |
-| 640 | travel | `antwoord>citatie` | 4904 | 1× request |
-| 900 | travel | `vermelding>zichtbaarheid` | 4296 | 1× request |
-| 1160 | travel | `citatie>zichtbaarheid` | 4300 | 1× request |
-| 1420 | travel | `citatie>verkeer` | 4300 | 1× request |
-| 1680 | travel | `verkeer>conversie` | 2450 | 1× request |
+| 120 | travel | `vraag>antwoord` | 1300 | 1× request |
+| 380 | travel | `antwoord>vermelding` | 1300 | 1× request |
+| 640 | travel | `antwoord>citatie` | 1300 | 1× request |
+| 900 | travel | `vermelding>zichtbaarheid` | 1300 | 1× request |
+| 1160 | travel | `citatie>zichtbaarheid` | 1300 | 1× request |
+| 1420 | travel | `citatie>verkeer` | 1300 | 1× request |
+| 1680 | travel | `verkeer>conversie` | 1300 | 1× request |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Vraag aan AI naar Antwoord. Een vraag reist van Antwoord naar Vermelding. Een vraag reist van Antwoord naar Citatie. Een vraag reist van Vermelding naar Zichtbaarheid. Een vraag reist van Citatie naar Zichtbaarheid. Een vraag reist van Citatie naar Verkeer. Een vraag reist van Verkeer naar Conversie.

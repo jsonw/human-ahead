@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/governance-vijf-onderdelen.ts` door `scripts
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `a4` | Document | AI-beleid op één A4 | een werkafspraak | (-7.28, 1.91) | — |
-| `medewerker` | Mens | Medewerker | moet het kunnen navertellen | (-4.22, -1.16) | — |
-| `eigenaar` | Medewerker | Eigenaarschap | één naam, één datum | (-1.16, -4.22) | — |
-| `tools` | Services | Goedgekeurde tools | bij naam, met accounttype | (1.91, -7.28) | — |
-| `gegevens` | Triage | Gegevensomgang | groen, oranje, rood | (5.75, -0.37) | — |
-| `controle` | Goedkeuring | Controle | een mens leest wat naar buiten gaat | (2.69, 2.69) | — |
-| `risico` | Grens | Risiconiveaus | laag, midden, hoog | (-0.37, 5.75) | — |
+| `a4` | Document | AI-beleid op één A4 | een werkafspraak | (-12.23, 3.2) | — |
+| `medewerker` | Mens | Medewerker | moet het kunnen navertellen | (-7.09, -1.94) | — |
+| `eigenaar` | Medewerker | Eigenaarschap | één naam, één datum | (-1.94, -7.09) | — |
+| `tools` | Services | Goedgekeurde tools | bij naam, met accounttype | (3.2, -12.23) | — |
+| `gegevens` | Triage | Gegevensomgang | groen, oranje, rood | (9.66, -0.63) | — |
+| `controle` | Goedkeuring | Controle | een mens leest wat naar buiten gaat | (4.51, 4.51) | — |
+| `risico` | Grens | Risiconiveaus | laag, midden, hoog | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/governance-vijf-onderdelen.ts` door `scripts
 
 ### 1. Geen juridisch document, een werkafspraak
 
-**Soort:** Idee · **duur tijdlijn:** 953 ms · **wat verandert:** AI-beleid op één A4, Medewerker, AI-beleid op één A4 · Medewerker
+**Soort:** Idee · **duur tijdlijn:** 926 ms · **wat verandert:** AI-beleid op één A4, Medewerker, AI-beleid op één A4 · Medewerker
 
 **Uitleg**
 
@@ -43,13 +43,13 @@ Dit mag, zo doen we het, hier kijkt een mens, en bij twijfel vraag je die persoo
 | 0 | enter | `a4` | 560 | van below |
 | 90 | enter | `medewerker` | 560 | van below |
 | 0 | focus | `camera` | 900 | op a4, medewerker |
-| 398 | draw | `a4>medewerker` | 555 |  |
+| 398 | draw | `a4>medewerker` | 528 |  |
 
 **Tekstalternatief:** Geen juridisch document, een werkafspraak. Verschijnt: AI-beleid op één A4, Medewerker. AI-beleid op één A4 hoort bij Medewerker.
 
 ### 2. Eigenaarschap en goedgekeurde tools
 
-**Soort:** Techniek · **duur tijdlijn:** 2152 ms · **wat verandert:** Eigenaarschap, Goedgekeurde tools, Eigenaarschap · AI-beleid op één A4, Goedgekeurde tools · AI-beleid op één A4
+**Soort:** Techniek · **duur tijdlijn:** 1838 ms · **wat verandert:** Eigenaarschap, Goedgekeurde tools, Eigenaarschap · AI-beleid op één A4, Goedgekeurde tools · AI-beleid op één A4
 
 **Uitleg**
 
@@ -62,16 +62,16 @@ Eén naam, niet 'de directie'. Die persoon houdt de toollijst bij, beantwoordt v
 | 0 | enter | `eigenaar` | 560 | van below |
 | 90 | enter | `tools` | 560 | van below |
 | 0 | focus | `camera` | 900 | op a4, medewerker, eigenaar, tools |
-| 398 | draw | `eigenaar>a4` | 690 |  |
-| 1208 | draw | `tools>a4` | 824 |  |
-| 2152 | state | `eigenaar` | 0 | ok |
-| 2152 | state | `tools` | 0 | ok |
+| 398 | draw | `eigenaar>a4` | 600 |  |
+| 1118 | draw | `tools>a4` | 600 |  |
+| 1838 | state | `eigenaar` | 0 | ok |
+| 1838 | state | `tools` | 0 | ok |
 
 **Tekstalternatief:** Eigenaarschap en goedgekeurde tools. Verschijnt: Eigenaarschap, Goedgekeurde tools. Eigenaarschap hoort bij AI-beleid op één A4. Goedgekeurde tools hoort bij AI-beleid op één A4. Eigenaarschap wordt gelukt. Goedgekeurde tools wordt gelukt.
 
 ### 3. Gegevensomgang: groen, oranje, rood
 
-**Soort:** Techniek · **duur tijdlijn:** 1185 ms · **wat verandert:** Gegevensomgang, Gegevensomgang · AI-beleid op één A4
+**Soort:** Techniek · **duur tijdlijn:** 1028 ms · **wat verandert:** Gegevensomgang, Gegevensomgang · AI-beleid op één A4
 
 **Uitleg**
 
@@ -83,14 +83,14 @@ Groen mag in elke goedgekeurde tool: websiteteksten, geanonimiseerde voorbeelden
 |---:|---|---|---:|---|
 | 0 | enter | `gegevens` | 560 | van below |
 | 0 | focus | `camera` | 900 | op a4, medewerker, eigenaar, tools, gegevens |
-| 308 | draw | `gegevens>a4` | 757 |  |
-| 1185 | state | `gegevens` | 0 | ok |
+| 308 | draw | `gegevens>a4` | 600 |  |
+| 1028 | state | `gegevens` | 0 | ok |
 
 **Tekstalternatief:** Gegevensomgang: groen, oranje, rood. Verschijnt: Gegevensomgang. Gegevensomgang hoort bij AI-beleid op één A4. Gegevensomgang wordt gelukt.
 
 ### 4. Controle en risiconiveaus
 
-**Soort:** Techniek · **duur tijdlijn:** 1952 ms · **wat verandert:** Controle, Risiconiveaus, Controle · AI-beleid op één A4, Risiconiveaus · AI-beleid op één A4
+**Soort:** Techniek · **duur tijdlijn:** 1838 ms · **wat verandert:** Controle, Risiconiveaus, Controle · AI-beleid op één A4, Risiconiveaus · AI-beleid op één A4
 
 **Uitleg**
 
@@ -103,11 +103,11 @@ De kernregel: alles wat naar buiten gaat, heeft een mens gelezen en goedgekeurd.
 | 0 | enter | `controle` | 560 | van below |
 | 90 | enter | `risico` | 560 | van below |
 | 0 | focus | `camera` | 900 | op a4, medewerker, eigenaar, tools, gegevens, controle, risico |
-| 398 | draw | `controle>a4` | 657 |  |
-| 1175 | draw | `risico>a4` | 657 |  |
-| 1952 | state | `controle` | 0 | ok |
-| 1952 | state | `risico` | 0 | ok |
-| 1952 | state | `a4` | 0 | ok |
+| 398 | draw | `controle>a4` | 600 |  |
+| 1118 | draw | `risico>a4` | 600 |  |
+| 1838 | state | `controle` | 0 | ok |
+| 1838 | state | `risico` | 0 | ok |
+| 1838 | state | `a4` | 0 | ok |
 
 **Tekstalternatief:** Controle en risiconiveaus. Verschijnt: Controle, Risiconiveaus. Controle hoort bij AI-beleid op één A4. Risiconiveaus hoort bij AI-beleid op één A4. Controle wordt gelukt. Risiconiveaus wordt gelukt. AI-beleid op één A4 wordt gelukt.
 

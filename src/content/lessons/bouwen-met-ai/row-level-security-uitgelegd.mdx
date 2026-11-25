@@ -6,7 +6,7 @@
 
 ## Waarom dit belangrijk is
 
-In de schermopname van module 2 kon een monteur via de URL de aanvraag van een collega openen, terwijl de lijst netjes gefilterd was. Dat was geen bug in de lijst. Het was het ontbreken van één regel in de database. Deze les legt die regel uit. Als je één technisch begrip uit deze cursus onthoudt, laat het dit zijn: het is de regel die bepaalt of een app met klantgegevens een tool is of een datalek in wording.
+In de bouwles van module 2 kon een monteur via de URL de aanvraag van een collega openen, terwijl de lijst netjes gefilterd was. Dat was geen bug in de lijst. Het was het ontbreken van één regel in de database. Deze les legt die regel uit. Als je één technisch begrip uit deze cursus onthoudt, laat het dit zijn: het is de regel die bepaalt of een app met klantgegevens een tool is of een datalek in wording.
 
 ## De kern
 
@@ -27,7 +27,7 @@ Met RLS vertrouwt de database niemand. Elke rij wordt getoetst aan de regel. De 
 
 Drie eigenschappen die je moet kennen:
 
-- **Aan of uit, per tabel.** RLS is standaard uit. Iemand moet het aanzetten, voor elke tabel afzonderlijk. Een gegenereerde app heeft het soms op de ene tabel wel en op de andere niet.
+- **Aan of uit, per tabel.** In PostgreSQL is RLS standaard uit. Maak je een tabel in het Supabase-dashboard, dan staat het vinkje voor RLS wel standaard aan; maakt een bouwtool of een SQL-script de tabel, dan moet iemand het zelf aanzetten, voor elke tabel afzonderlijk. Een gegenereerde app heeft het soms op de ene tabel wel en op de andere niet.
 - **Aan zonder regels betekent: niemand ziet iets.** Zet je RLS aan en maak je geen regel, dan geeft de database geen rijen vrij aan gewone gebruikers. Dat is veilig en onbruikbaar. Het verklaart waarom een tool soms zegt 'er laadde niets, dus ik heb RLS uitgezet'. Dat is de verkeerde oplossing.
 - **De beheersleutel omzeilt alles.** In Supabase heet die de geheime sleutel (*secret key*, voorheen service-role-sleutel). Hij is bedoeld voor de server, voor taken die over alle gebruikers heen gaan. Staat hij in de browser, dan is RLS betekenisloos. Dit is de combinatie die je altijd samen controleert: RLS aan én geen beheersleutel in de frontend.
 

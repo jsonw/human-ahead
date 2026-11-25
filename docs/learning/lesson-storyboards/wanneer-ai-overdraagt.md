@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/wanneer-ai-overdraagt.ts` door `scripts/scen
 
 ### 1. Eén regel boven alles
 
-**Soort:** Idee · **duur tijdlijn:** 5071 ms · **wat verandert:** Klantbericht, Assistent, Medewerker, Klantbericht → Assistent
+**Soort:** Idee · **duur tijdlijn:** 2388 ms · **wat verandert:** Klantbericht, Assistent, Medewerker, Klantbericht → Assistent
 
 **Uitleg**
 
@@ -43,14 +43,14 @@ Vraagt de klant om een mens, dan krijgt hij een mens. Geen 'kan ik eerst probere
 | 90 | enter | `bot` | 560 | van below |
 | 180 | enter | `mens` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, bot, mens |
-| 488 | draw | `klant>bot` | 662 |  |
-| 1150 | travel | `klant>bot` | 3921 | 1× request |
+| 488 | draw | `klant>bot` | 600 |  |
+| 1088 | travel | `klant>bot` | 1300 | 1× request |
 
 **Tekstalternatief:** Eén regel boven alles. Verschijnt: Klantbericht, Assistent, Medewerker. Een vraag reist van Klantbericht naar Assistent.
 
 ### 2. Vijf triggers
 
-**Soort:** Techniek · **duur tijdlijn:** 2890 ms · **wat verandert:** Triggerdetectie, Klantbericht → Triggerdetectie
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Triggerdetectie, Klantbericht → Triggerdetectie
 
 **Uitleg**
 
@@ -62,15 +62,15 @@ Klacht of herhaling: 'nogmaals', 'al eerder gemeld'. Hoge emotie: hoofdletters, 
 |---:|---|---|---:|---|
 | 0 | enter | `detectie` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, bot, mens, detectie |
-| 308 | draw | `klant>detectie` | 541 |  |
-| 849 | travel | `klant>detectie` | 1961 | 1× data |
-| 2890 | state | `detectie` | 0 | busy |
+| 308 | draw | `klant>detectie` | 528 |  |
+| 836 | travel | `klant>detectie` | 1300 | 1× data |
+| 2216 | state | `detectie` | 0 | busy |
 
 **Tekstalternatief:** Vijf triggers. Verschijnt: Triggerdetectie. Een pakketje data reist van Klantbericht naar Triggerdetectie. Triggerdetectie wordt bezig.
 
 ### 3. Trigger herkend: de bot stopt
 
-**Soort:** Techniek · **duur tijdlijn:** 11701 ms · **wat verandert:** Bericht aan klant, Triggerdetectie → Assistent, Assistent → Bericht aan klant, Bericht aan klant → Klantbericht
+**Soort:** Techniek · **duur tijdlijn:** 6176 ms · **wat verandert:** Bericht aan klant, Triggerdetectie → Assistent, Assistent → Bericht aan klant, Bericht aan klant → Klantbericht
 
 **Uitleg**
 
@@ -82,21 +82,21 @@ Zodra de trigger afgaat, stopt de bot met inhoudelijk antwoorden. Eén zin die e
 |---:|---|---|---:|---|
 | 0 | enter | `bericht` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, bot, mens, detectie, bericht |
-| 308 | draw | `detectie>bot` | 541 |  |
-| 849 | travel | `detectie>bot` | 1961 | 1× event |
-| 2890 | draw | `bot>bericht` | 632 |  |
-| 3522 | travel | `bot>bericht` | 3436 | 1× response |
-| 7038 | draw | `bericht>klant` | 662 |  |
-| 7700 | travel | `bericht>klant` | 3921 | 1× response |
-| 11701 | state | `detectie` | 0 | warn |
-| 11701 | state | `bot` | 0 | waiting |
-| 11701 | state | `bericht` | 0 | ok |
+| 308 | draw | `detectie>bot` | 528 |  |
+| 836 | travel | `detectie>bot` | 1300 | 1× event |
+| 2216 | draw | `bot>bericht` | 600 |  |
+| 2816 | travel | `bot>bericht` | 1300 | 1× response |
+| 4196 | draw | `bericht>klant` | 600 |  |
+| 4796 | travel | `bericht>klant` | 1300 | 1× response |
+| 6176 | state | `detectie` | 0 | warn |
+| 6176 | state | `bot` | 0 | waiting |
+| 6176 | state | `bericht` | 0 | ok |
 
 **Tekstalternatief:** Trigger herkend: de bot stopt. Verschijnt: Bericht aan klant. Een gebeurtenis reist van Triggerdetectie naar Assistent. Een antwoord reist van Assistent naar Bericht aan klant. Een antwoord reist van Bericht aan klant naar Klantbericht. Triggerdetectie wordt een waarschuwing. Assistent wordt gedimd. Bericht aan klant wordt gelukt.
 
 ### 4. Met de hele context naar een mens
 
-**Soort:** Techniek · **duur tijdlijn:** 11189 ms · **wat verandert:** Wachtrij, Assistent → Wachtrij, Wachtrij → Medewerker, Medewerker → Klantbericht
+**Soort:** Techniek · **duur tijdlijn:** 6176 ms · **wat verandert:** Wachtrij, Assistent → Wachtrij, Wachtrij → Medewerker, Medewerker → Klantbericht
 
 **Uitleg**
 
@@ -108,14 +108,14 @@ De medewerker krijgt het volledige gesprek plus een samenvatting van drie regels
 |---:|---|---|---:|---|
 | 0 | enter | `wachtrij` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, bot, mens, detectie, bericht, wachtrij |
-| 308 | draw | `bot>wachtrij` | 632 |  |
-| 940 | travel | `bot>wachtrij` | 3439 | 1× data |
-| 4459 | draw | `wachtrij>mens` | 541 |  |
-| 5000 | travel | `wachtrij>mens` | 1961 | 1× data |
-| 7041 | draw | `mens>klant` | 632 |  |
-| 7673 | travel | `mens>klant` | 3436 | 1× response |
-| 11189 | state | `wachtrij` | 0 | ok |
-| 11189 | state | `mens` | 0 | ok |
+| 308 | draw | `bot>wachtrij` | 600 |  |
+| 908 | travel | `bot>wachtrij` | 1300 | 1× data |
+| 2288 | draw | `wachtrij>mens` | 528 |  |
+| 2816 | travel | `wachtrij>mens` | 1300 | 1× data |
+| 4196 | draw | `mens>klant` | 600 |  |
+| 4796 | travel | `mens>klant` | 1300 | 1× response |
+| 6176 | state | `wachtrij` | 0 | ok |
+| 6176 | state | `mens` | 0 | ok |
 
 **Tekstalternatief:** Met de hele context naar een mens. Verschijnt: Wachtrij. Een pakketje data reist van Assistent naar Wachtrij. Een pakketje data reist van Wachtrij naar Medewerker. Een antwoord reist van Medewerker naar Klantbericht. Wachtrij wordt gelukt. Medewerker wordt gelukt.
 
@@ -142,7 +142,7 @@ Een klant schrijft rustig en beleefd: 'Ik had vorige week al gemaild hierover, m
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5376 ms · **wat verandert:** Klantbericht → Assistent, Klantbericht → Triggerdetectie, Triggerdetectie → Assistent, Assistent → Bericht aan klant, Bericht aan klant → Klantbericht, Assistent → Wachtrij, Wachtrij → Medewerker, Medewerker → Klantbericht
+**Soort:** Samenvatting · **duur tijdlijn:** 3240 ms · **wat verandert:** Klantbericht → Assistent, Klantbericht → Triggerdetectie, Triggerdetectie → Assistent, Assistent → Bericht aan klant, Bericht aan klant → Klantbericht, Assistent → Wachtrij, Wachtrij → Medewerker, Medewerker → Klantbericht
 
 **Uitleg**
 
@@ -153,14 +153,14 @@ Vraagt de klant om een mens, dan krijgt hij een mens. Vijf triggers: klacht of h
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op klant, bot, mens, detectie, bericht, wachtrij |
-| 120 | travel | `klant>bot` | 3921 | 1× request |
-| 380 | travel | `klant>detectie` | 1961 | 1× request |
-| 640 | travel | `detectie>bot` | 1961 | 1× request |
-| 900 | travel | `bot>bericht` | 3436 | 1× request |
-| 1160 | travel | `bericht>klant` | 3921 | 1× request |
-| 1420 | travel | `bot>wachtrij` | 3439 | 1× request |
-| 1680 | travel | `wachtrij>mens` | 1961 | 1× request |
-| 1940 | travel | `mens>klant` | 3436 | 1× request |
+| 120 | travel | `klant>bot` | 1300 | 1× request |
+| 380 | travel | `klant>detectie` | 1300 | 1× request |
+| 640 | travel | `detectie>bot` | 1300 | 1× request |
+| 900 | travel | `bot>bericht` | 1300 | 1× request |
+| 1160 | travel | `bericht>klant` | 1300 | 1× request |
+| 1420 | travel | `bot>wachtrij` | 1300 | 1× request |
+| 1680 | travel | `wachtrij>mens` | 1300 | 1× request |
+| 1940 | travel | `mens>klant` | 1300 | 1× request |
 | 2200 | state | `mens` | 0 | ok |
 | 2200 | state | `bot` | 0 | idle |
 

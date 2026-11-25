@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/tabellen-relaties-authenticatie.ts` door `sc
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `sheet` | Spreadsheet | Spreadsheet | herhaalt namen in elke rij | (-5.15, 0.34) | — |
-| `gebruikers` | Database | gebruikers | id, naam, rol | (-2.41, -2.41) | — |
-| `projecten` | Database | projecten | id, klantnaam, eigenaar_id | (0.34, -5.15) | — |
-| `uren` | Database | uren | project_id, gebruiker_id | (5.15, -0.34) | — |
-| `auth` | Goedkeuring | Authenticatie | wie ben je | (2.41, 2.41) | — |
-| `regel` | Grens | Autorisatie | wat mag je | (-0.34, 5.15) | — |
+| `sheet` | Spreadsheet | Spreadsheet | herhaalt namen in elke rij | (-6.44, 0.42) | — |
+| `gebruikers` | Database | gebruikers | id, naam, rol | (-3.01, -3.01) | — |
+| `projecten` | Database | projecten | id, klantnaam, eigenaar_id | (0.42, -6.44) | — |
+| `uren` | Database | uren | project_id, gebruiker_id | (6.44, -0.42) | — |
+| `auth` | Goedkeuring | Authenticatie | wie ben je | (3.01, 3.01) | — |
+| `regel` | Grens | Autorisatie | wat mag je | (-0.42, 6.44) | — |
 
 ## Verbindingen
 
@@ -67,7 +67,7 @@ Gebruikers, projecten, uren. Elke rij heeft een unieke sleutel die de database z
 
 ### 3. Relaties: de _id-kolommen
 
-**Soort:** Techniek · **duur tijdlijn:** 2285 ms · **wat verandert:** uren · projecten, uren · gebruikers, projecten · gebruikers
+**Soort:** Techniek · **duur tijdlijn:** 2208 ms · **wat verandert:** uren · projecten, uren · gebruikers, projecten · gebruikers
 
 **Uitleg**
 
@@ -78,18 +78,18 @@ Een urenregel bevat niet de naam van het project, maar project_id. Wil je de naa
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op sheet, gebruikers, projecten, uren |
-| 120 | draw | `uren>projecten` | 632 |  |
-| 872 | draw | `uren>gebruikers` | 632 |  |
-| 1624 | draw | `projecten>gebruikers` | 541 |  |
-| 2285 | state | `uren` | 0 | ok |
-| 2285 | state | `projecten` | 0 | ok |
-| 2285 | state | `gebruikers` | 0 | ok |
+| 120 | draw | `uren>projecten` | 600 |  |
+| 840 | draw | `uren>gebruikers` | 600 |  |
+| 1560 | draw | `projecten>gebruikers` | 528 |  |
+| 2208 | state | `uren` | 0 | ok |
+| 2208 | state | `projecten` | 0 | ok |
+| 2208 | state | `gebruikers` | 0 | ok |
 
 **Tekstalternatief:** Relaties: de _id-kolommen. uren hoort bij projecten. uren hoort bij gebruikers. projecten hoort bij gebruikers. uren wordt gelukt. projecten wordt gelukt. gebruikers wordt gelukt.
 
 ### 4. Authenticatie: wie ben je
 
-**Soort:** Techniek · **duur tijdlijn:** 8618 ms · **wat verandert:** Authenticatie, Authenticatie → gebruikers, gebruikers → Authenticatie
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** Authenticatie, Authenticatie → gebruikers, gebruikers → Authenticatie
 
 **Uitleg**
 
@@ -101,17 +101,17 @@ Je logt in met e-mail en wachtwoord, een link in je mail, of via een account bij
 |---:|---|---|---:|---|
 | 0 | enter | `auth` | 560 | van below |
 | 0 | focus | `camera` | 900 | op sheet, gebruikers, projecten, uren, auth |
-| 308 | draw | `auth>gebruikers` | 632 |  |
-| 940 | travel | `auth>gebruikers` | 3443 | 1× request |
-| 4463 | draw | `gebruikers>auth` | 632 |  |
-| 5095 | travel | `gebruikers>auth` | 3443 | 1× ok |
-| 8618 | state | `auth` | 0 | ok |
+| 308 | draw | `auth>gebruikers` | 600 |  |
+| 908 | travel | `auth>gebruikers` | 1300 | 1× request |
+| 2288 | draw | `gebruikers>auth` | 600 |  |
+| 2888 | travel | `gebruikers>auth` | 1300 | 1× ok |
+| 4268 | state | `auth` | 0 | ok |
 
 **Tekstalternatief:** Authenticatie: wie ben je. Verschijnt: Authenticatie. Een vraag reist van Authenticatie naar gebruikers. Een bevestiging reist van gebruikers naar Authenticatie. Authenticatie wordt gelukt.
 
 ### 5. Autorisatie: wat mag je
 
-**Soort:** Techniek · **duur tijdlijn:** 3672 ms · **wat verandert:** Autorisatie, Authenticatie → Autorisatie, Autorisatie · uren
+**Soort:** Techniek · **duur tijdlijn:** 2936 ms · **wat verandert:** Autorisatie, Authenticatie → Autorisatie, Autorisatie · uren
 
 **Uitleg**
 
@@ -123,10 +123,10 @@ Met het bewijs weet de database wie vraagt. Nu komt de regel: je mag een urenreg
 |---:|---|---|---:|---|
 | 0 | enter | `regel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op sheet, gebruikers, projecten, uren, auth, regel |
-| 308 | draw | `auth>regel` | 541 |  |
-| 849 | travel | `auth>regel` | 1961 | 1× data |
-| 2890 | draw | `regel>uren` | 662 |  |
-| 3672 | state | `regel` | 0 | ok |
+| 308 | draw | `auth>regel` | 528 |  |
+| 836 | travel | `auth>regel` | 1300 | 1× data |
+| 2216 | draw | `regel>uren` | 600 |  |
+| 2936 | state | `regel` | 0 | ok |
 
 **Tekstalternatief:** Autorisatie: wat mag je. Verschijnt: Autorisatie. Een pakketje data reist van Authenticatie naar Autorisatie. Autorisatie hoort bij uren. Autorisatie wordt gelukt.
 
@@ -153,7 +153,7 @@ Van Dijk wil optellen per klusadres, maar het adres staat als los tekstveld in e
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 3823 ms · **wat verandert:** uren · projecten, uren · gebruikers, projecten · gebruikers, Authenticatie → gebruikers, gebruikers → Authenticatie, Authenticatie → Autorisatie, Autorisatie · uren
+**Soort:** Samenvatting · **duur tijdlijn:** 1940 ms · **wat verandert:** uren · projecten, uren · gebruikers, projecten · gebruikers, Authenticatie → gebruikers, gebruikers → Authenticatie, Authenticatie → Autorisatie, Autorisatie · uren
 
 **Uitleg**
 
@@ -164,9 +164,9 @@ Een tabel per soort ding, een rij per ding, een kolom per eigenschap met een vas
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op sheet, gebruikers, projecten, uren, auth, regel |
-| 120 | travel | `auth>gebruikers` | 3443 | 1× request |
-| 380 | travel | `gebruikers>auth` | 3443 | 1× request |
-| 640 | travel | `auth>regel` | 1961 | 1× request |
+| 120 | travel | `auth>gebruikers` | 1300 | 1× request |
+| 380 | travel | `gebruikers>auth` | 1300 | 1× request |
+| 640 | travel | `auth>regel` | 1300 | 1× request |
 | 900 | state | `uren` | 0 | ok |
 | 900 | state | `regel` | 0 | ok |
 

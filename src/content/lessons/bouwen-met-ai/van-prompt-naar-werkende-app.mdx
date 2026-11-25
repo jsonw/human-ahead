@@ -1,6 +1,6 @@
 ## Wat je leert
 
-- Hoe een interne tool van beschrijving tot werkend prototype gaat, in één schermopname van een halfuur.
+- Hoe een interne tool van beschrijving tot werkend prototype gaat, in één bouwles van een halfuur.
 - Wat we afkeuren en opnieuw laten doen, en waarom precies dat de belangrijkste minuten zijn.
 - De letterlijke opdrachten en inspectievragen, zodat je ze zelf kunt overnemen.
 
@@ -8,7 +8,7 @@
 
 We bouwen een materiaalaanvragen-tool voor Van Dijk Installatie. Monteurs vragen vanuit de bus materiaal aan voor een klus. Kantoor ziet alle aanvragen, keurt goed en bestelt. Nu gaat dat via appjes en een notitieblok; elke week raakt er iets kwijt.
 
-De tool die je ziet is Lovable, maar elke stap werkt hetzelfde in vergelijkbare producten. We laten de video op twee momenten bewust mislopen, omdat dat is wat er in de praktijk gebeurt.
+De tool die je ziet is Lovable, maar elke stap werkt hetzelfde in vergelijkbare producten. We laten de bouw op twee momenten bewust mislopen, omdat dat is wat er in de praktijk gebeurt.
 
 <ExampleBusiness id="van-dijk">
 Twee rollen: monteur en kantoor. Een monteur ziet alleen zijn eigen aanvragen en kan nieuwe aanmaken. Kantoor ziet alles, kan de status wijzigen en een notitie toevoegen. Gegevens: aanvragen (monteur, klusadres, artikel, aantal, urgentie, status, datum, notitie kantoor) en gebruikers met hun rol.
@@ -83,7 +83,7 @@ Ingelogd als monteur A maken we een aanvraag. Ingelogd als monteur B zien we die
 
 De pagina laadt. Met alle gegevens.
 
-Dit is de tweede afkeuring, en de belangrijkste van de video. De lijst filterde netjes, maar het detailscherm haalde de aanvraag rechtstreeks op zonder dat de database het weigerde. De regel voor lezen bleek alleen op de lijst te zijn toegepast via een filter in de app, niet in de database zelf.
+Dit is de tweede afkeuring, en de belangrijkste van deze bouwles. De lijst filterde netjes, maar het detailscherm haalde de aanvraag rechtstreeks op zonder dat de database het weigerde. De regel voor lezen bleek alleen op de lijst te zijn toegepast via een filter in de app, niet in de database zelf.
 
 <PromptBlock title="Opdracht ronde 4" goal="De toegangsregel laten afdwingen door de database, voor elke manier waarop de app gegevens ophaalt.">
 Ingelogd als een monteur kan ik via de URL de aanvraag van een andere monteur openen. Dat mag niet. De beperking moet in de database zitten, zodat elke query automatisch alleen toegestane rijen teruggeeft, ook op het detailscherm. Controleer of Row Level Security daadwerkelijk is ingeschakeld op de tabel en toon me de regels.

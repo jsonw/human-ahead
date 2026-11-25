@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/drie-soorten-ai-zoeken.ts` door `scripts/sce
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `vraag` | Klantvraag | Vraag | "installateur warmtepomp Amersfoort" | (-5.75, 0.38) | — |
-| `model` | Taalmodel | Taalmodel | weet of zoekt | (-2.69, -2.69) | — |
-| `training` | Archief | Trainingsdata | wat het ooit las | (0.38, -5.75) | — |
-| `index` | Database | Webindex | wat het nu ophaalt | (5.75, -0.37) | — |
-| `site` | Website | Jouw pagina | crawlbaar, duidelijk | (2.69, 2.69) | — |
-| `antwoord` | Antwoord | Antwoord | met of zonder bron | (-0.37, 5.75) | — |
+| `vraag` | Klantvraag | Vraag | "installateur warmtepomp Amersfoort" | (-6.44, 0.42) | — |
+| `model` | Taalmodel | Taalmodel | weet of zoekt | (-3.01, -3.01) | — |
+| `training` | Archief | Trainingsdata | wat het ooit las | (0.42, -6.44) | — |
+| `index` | Database | Webindex | wat het nu ophaalt | (6.44, -0.42) | — |
+| `site` | Website | Jouw pagina | crawlbaar, duidelijk | (3.01, 3.01) | — |
+| `antwoord` | Antwoord | Antwoord | met of zonder bron | (-0.42, 6.44) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/drie-soorten-ai-zoeken.ts` door `scripts/sce
 
 ### 1. Elk AI-antwoord komt uit twee plekken
 
-**Soort:** Idee · **duur tijdlijn:** 3322 ms · **wat verandert:** Vraag, Taalmodel, Trainingsdata, Webindex, Vraag → Taalmodel
+**Soort:** Idee · **duur tijdlijn:** 2406 ms · **wat verandert:** Vraag, Taalmodel, Trainingsdata, Webindex, Vraag → Taalmodel
 
 **Uitleg**
 
@@ -44,14 +44,14 @@ Uit wat het model tijdens de training las (parametrische kennis), of uit pagina'
 | 180 | enter | `training` | 560 | van below |
 | 270 | enter | `index` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vraag, model, training, index |
-| 578 | draw | `vraag>model` | 555 |  |
-| 1133 | travel | `vraag>model` | 2189 | 1× request |
+| 578 | draw | `vraag>model` | 528 |  |
+| 1106 | travel | `vraag>model` | 1300 | 1× request |
 
 **Tekstalternatief:** Elk AI-antwoord komt uit twee plekken. Verschijnt: Vraag, Taalmodel, Trainingsdata, Webindex. Een vraag reist van Vraag naar Taalmodel.
 
 ### 2. Weten: geen bron om te noemen
 
-**Soort:** Probleem · **duur tijdlijn:** 10536 ms · **wat verandert:** Antwoord, Taalmodel → Trainingsdata, Trainingsdata → Taalmodel, Taalmodel → Antwoord
+**Soort:** Probleem · **duur tijdlijn:** 6104 ms · **wat verandert:** Antwoord, Taalmodel → Trainingsdata, Trainingsdata → Taalmodel, Taalmodel → Antwoord
 
 **Uitleg**
 
@@ -63,19 +63,19 @@ Een bekend merk komt vaak genoeg voor in de trainingsdata en wordt genoemd zonde
 |---:|---|---|---:|---|
 | 0 | enter | `antwoord` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vraag, model, training, index, antwoord |
-| 308 | draw | `model>training` | 555 |  |
-| 863 | travel | `model>training` | 2189 | 1× data |
-| 3132 | draw | `training>model` | 555 |  |
-| 3687 | travel | `training>model` | 2189 | 1× data |
-| 5956 | draw | `model>antwoord` | 657 |  |
-| 6613 | travel | `model>antwoord` | 3843 | 1× response |
-| 10536 | state | `antwoord` | 0 | warn |
+| 308 | draw | `model>training` | 528 |  |
+| 836 | travel | `model>training` | 1300 | 1× data |
+| 2216 | draw | `training>model` | 528 |  |
+| 2744 | travel | `training>model` | 1300 | 1× data |
+| 4124 | draw | `model>antwoord` | 600 |  |
+| 4724 | travel | `model>antwoord` | 1300 | 1× response |
+| 6104 | state | `antwoord` | 0 | warn |
 
 **Tekstalternatief:** Weten: geen bron om te noemen. Verschijnt: Antwoord. Een pakketje data reist van Taalmodel naar Trainingsdata. Een pakketje data reist van Trainingsdata naar Taalmodel. Een antwoord reist van Taalmodel naar Antwoord. Antwoord wordt een waarschuwing.
 
 ### 3. Ophalen: alleen wat in de index staat
 
-**Soort:** Techniek · **duur tijdlijn:** 16212 ms · **wat verandert:** Jouw pagina, Taalmodel → Webindex, Webindex → Jouw pagina, Jouw pagina → Taalmodel, Taalmodel → Antwoord
+**Soort:** Techniek · **duur tijdlijn:** 7556 ms · **wat verandert:** Jouw pagina, Taalmodel → Webindex, Webindex → Jouw pagina, Jouw pagina → Taalmodel, Taalmodel → Antwoord
 
 **Uitleg**
 
@@ -87,15 +87,15 @@ Het systeem zoekt eerst in een webindex, haalt een handvol pagina's op, leest ze
 |---:|---|---|---:|---|
 | 0 | enter | `site` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vraag, model, training, index, antwoord, site |
-| 308 | draw | `model>index` | 657 |  |
-| 965 | travel | `model>index` | 3843 | 1× data |
-| 4888 | draw | `index>site` | 555 |  |
-| 5443 | travel | `index>site` | 2186 | 1× data |
-| 7709 | draw | `site>model` | 657 |  |
-| 8366 | travel | `site>model` | 3843 | 1× data |
-| 12289 | travel | `model>antwoord` | 3843 | 1× response |
-| 16212 | state | `site` | 0 | ok |
-| 16212 | state | `antwoord` | 0 | ok |
+| 308 | draw | `model>index` | 600 |  |
+| 908 | travel | `model>index` | 1300 | 1× data |
+| 2288 | draw | `index>site` | 528 |  |
+| 2816 | travel | `index>site` | 1300 | 1× data |
+| 4196 | draw | `site>model` | 600 |  |
+| 4796 | travel | `site>model` | 1300 | 1× data |
+| 6176 | travel | `model>antwoord` | 1300 | 1× response |
+| 7556 | state | `site` | 0 | ok |
+| 7556 | state | `antwoord` | 0 | ok |
 
 **Tekstalternatief:** Ophalen: alleen wat in de index staat. Verschijnt: Jouw pagina. Een pakketje data reist van Taalmodel naar Webindex. Een pakketje data reist van Webindex naar Jouw pagina. Een pakketje data reist van Jouw pagina naar Taalmodel. Een antwoord reist van Taalmodel naar Antwoord. Jouw pagina wordt gelukt. Antwoord wordt gelukt.
 
@@ -140,7 +140,7 @@ Je vraagt ChatGPT één keer naar je bedrijf en je wordt niet genoemd. Wat weet 
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5523 ms · **wat verandert:** Vraag → Taalmodel, Taalmodel → Trainingsdata, Trainingsdata → Taalmodel, Taalmodel → Antwoord, Taalmodel → Webindex, Webindex → Jouw pagina, Jouw pagina → Taalmodel
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Vraag → Taalmodel, Taalmodel → Trainingsdata, Trainingsdata → Taalmodel, Taalmodel → Antwoord, Taalmodel → Webindex, Webindex → Jouw pagina, Jouw pagina → Taalmodel
 
 **Uitleg**
 
@@ -151,13 +151,13 @@ Weten of ophalen. Voor het MKB telt de retrieval-stap: alleen pagina's die opgeh
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op vraag, model, training, index, antwoord, site |
-| 120 | travel | `vraag>model` | 2189 | 1× request |
-| 380 | travel | `model>training` | 2189 | 1× request |
-| 640 | travel | `training>model` | 2189 | 1× request |
-| 900 | travel | `model>antwoord` | 3843 | 1× request |
-| 1160 | travel | `model>index` | 3843 | 1× request |
-| 1420 | travel | `index>site` | 2186 | 1× request |
-| 1680 | travel | `site>model` | 3843 | 1× request |
+| 120 | travel | `vraag>model` | 1300 | 1× request |
+| 380 | travel | `model>training` | 1300 | 1× request |
+| 640 | travel | `training>model` | 1300 | 1× request |
+| 900 | travel | `model>antwoord` | 1300 | 1× request |
+| 1160 | travel | `model>index` | 1300 | 1× request |
+| 1420 | travel | `index>site` | 1300 | 1× request |
+| 1680 | travel | `site>model` | 1300 | 1× request |
 | 1940 | state | `site` | 0 | ok |
 | 1940 | state | `antwoord` | 0 | ok |
 

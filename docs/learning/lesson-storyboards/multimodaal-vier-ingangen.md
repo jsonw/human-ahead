@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/multimodaal-vier-ingangen.ts` door `scripts/
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `tekst` | Prompt | Tekst | de prompt die je typt | (-6.52, 1.71) | — |
-| `beeld` | Beeld | Beeld | foto van de installatie | (-3.78, -1.04) | — |
-| `audio` | Transcript | Audio | dertig seconden ingesproken | (-1.04, -3.78) | — |
-| `video` | Video | Video | opname, instructie | (1.71, -6.52) | — |
-| `model` | Taalmodel | Eén model | leest de foto zelf | (5.15, -0.34) | — |
-| `resultaat` | Antwoord | Resultaat | conceptwerkbon in vast format | (2.41, 2.41) | — |
-| `monteur` | Medewerker | Monteur | controleert het typenummer | (-0.34, 5.15) | — |
+| `tekst` | Prompt | Tekst | de prompt die je typt | (-12.23, 3.2) | — |
+| `beeld` | Beeld | Beeld | foto van de installatie | (-7.09, -1.94) | — |
+| `audio` | Transcript | Audio | dertig seconden ingesproken | (-1.94, -7.09) | — |
+| `video` | Video | Video | opname, instructie | (3.2, -12.23) | — |
+| `model` | Taalmodel | Eén model | leest de foto zelf | (9.66, -0.63) | — |
+| `resultaat` | Antwoord | Resultaat | conceptwerkbon in vast format | (4.51, 4.51) | — |
+| `monteur` | Medewerker | Monteur | controleert het typenummer | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -51,7 +51,7 @@ Multimodaal betekent dat één model met meerdere soorten informatie werkt: teks
 
 ### 2. Van wat naar wat?
 
-**Soort:** Idee · **duur tijdlijn:** 21042 ms · **wat verandert:** Resultaat, Tekst → Eén model, Beeld → Eén model, Audio → Eén model, Video → Eén model, Eén model → Resultaat
+**Soort:** Idee · **duur tijdlijn:** 10136 ms · **wat verandert:** Resultaat, Tekst → Eén model, Beeld → Eén model, Audio → Eén model, Video → Eén model, Eén model → Resultaat
 
 **Uitleg**
 
@@ -63,24 +63,24 @@ De meest bruikbare manier om erover na te denken is de vraag: van wat naar wat? 
 |---:|---|---|---:|---|
 | 0 | enter | `resultaat` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tekst, beeld, audio, video, model, resultaat |
-| 308 | draw | `tekst>model` | 722 |  |
-| 1030 | travel | `tekst>model` | 4900 | 1× request |
-| 6010 | draw | `beeld>model` | 632 |  |
-| 6642 | travel | `beeld>model` | 3439 | 1× data |
-| 10161 | draw | `audio>model` | 632 |  |
-| 10793 | travel | `audio>model` | 3439 | 1× data |
-| 14312 | draw | `video>model` | 632 |  |
-| 14944 | travel | `video>model` | 3436 | 1× data |
-| 18460 | draw | `model>resultaat` | 541 |  |
-| 19001 | travel | `model>resultaat` | 1961 | 1× response |
-| 21042 | state | `model` | 0 | busy |
-| 21042 | state | `resultaat` | 0 | ok |
+| 308 | draw | `tekst>model` | 600 |  |
+| 908 | travel | `tekst>model` | 1300 | 1× request |
+| 2288 | draw | `beeld>model` | 600 |  |
+| 2888 | travel | `beeld>model` | 1300 | 1× data |
+| 4268 | draw | `audio>model` | 600 |  |
+| 4868 | travel | `audio>model` | 1300 | 1× data |
+| 6248 | draw | `video>model` | 600 |  |
+| 6848 | travel | `video>model` | 1300 | 1× data |
+| 8228 | draw | `model>resultaat` | 528 |  |
+| 8756 | travel | `model>resultaat` | 1300 | 1× response |
+| 10136 | state | `model` | 0 | busy |
+| 10136 | state | `resultaat` | 0 | ok |
 
 **Tekstalternatief:** Van wat naar wat?. Verschijnt: Resultaat. Een vraag reist van Tekst naar Eén model. Een pakketje data reist van Beeld naar Eén model. Een pakketje data reist van Audio naar Eén model. Een pakketje data reist van Video naar Eén model. Een antwoord reist van Eén model naar Resultaat. Eén model wordt bezig. Resultaat wordt gelukt.
 
 ### 3. Lezen: beeld en audio in
 
-**Soort:** Techniek · **duur tijdlijn:** 9199 ms · **wat verandert:** Beeld → Eén model, Audio → Eén model, Eén model → Resultaat
+**Soort:** Techniek · **duur tijdlijn:** 4260 ms · **wat verandert:** Beeld → Eén model, Audio → Eén model, Eén model → Resultaat
 
 **Uitleg**
 
@@ -94,20 +94,20 @@ Audio naar tekst: inspreken in plaats van typen, gesprekken samenvatten, snel no
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op tekst, beeld, audio, video, model, resultaat |
-| 120 | travel | `beeld>model` | 3439 | 1× data |
-| 3639 | travel | `audio>model` | 3439 | 1× data |
-| 7158 | travel | `model>resultaat` | 1961 | 1× response |
-| 9199 | state | `beeld` | 0 | ok |
-| 9199 | state | `audio` | 0 | ok |
-| 9199 | state | `resultaat` | 0 | warn |
-| 9199 | state | `tekst` | 0 | waiting |
-| 9199 | state | `video` | 0 | waiting |
+| 120 | travel | `beeld>model` | 1300 | 1× data |
+| 1500 | travel | `audio>model` | 1300 | 1× data |
+| 2880 | travel | `model>resultaat` | 1300 | 1× response |
+| 4260 | state | `beeld` | 0 | ok |
+| 4260 | state | `audio` | 0 | ok |
+| 4260 | state | `resultaat` | 0 | warn |
+| 4260 | state | `tekst` | 0 | waiting |
+| 4260 | state | `video` | 0 | waiting |
 
 **Tekstalternatief:** Lezen: beeld en audio in. Een pakketje data reist van Beeld naar Eén model. Een pakketje data reist van Audio naar Eén model. Een antwoord reist van Eén model naar Resultaat. Beeld wordt gelukt. Audio wordt gelukt. Resultaat wordt een waarschuwing.
 
 ### 4. Maken: tekst naar beeld
 
-**Soort:** Probleem · **duur tijdlijn:** 5852 ms · **wat verandert:** Tekst → Eén model, Eén model → Beeld
+**Soort:** Probleem · **duur tijdlijn:** 2220 ms · **wat verandert:** Tekst → Eén model, Eén model → Beeld
 
 **Uitleg**
 
@@ -119,18 +119,18 @@ Tekst naar beeld: snel een visueel idee, varianten om over te praten. Tekst in b
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op tekst, beeld, audio, video, model, resultaat |
-| 120 | travel | `tekst>model` | 4900 | 1× request |
-| 5100 | draw | `model>beeld` | 632 |  |
-| 5852 | state | `tekst` | 0 | ok |
-| 5852 | state | `beeld` | 0 | warn |
-| 5852 | state | `audio` | 0 | idle |
-| 5852 | state | `video` | 0 | idle |
+| 120 | travel | `tekst>model` | 1300 | 1× request |
+| 1500 | draw | `model>beeld` | 600 |  |
+| 2220 | state | `tekst` | 0 | ok |
+| 2220 | state | `beeld` | 0 | warn |
+| 2220 | state | `audio` | 0 | idle |
+| 2220 | state | `video` | 0 | idle |
 
 **Tekstalternatief:** Maken: tekst naar beeld. Een vraag reist van Tekst naar Eén model. Eén model leidt naar Beeld. Tekst wordt gelukt. Beeld wordt een waarschuwing. Audio wordt rustig. Video wordt rustig.
 
 ### 5. Foto plus spraak naar werkbon
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 21431 ms · **wat verandert:** Monteur, Monteur → Beeld, Monteur → Audio, Beeld → Eén model, Audio → Eén model, Eén model → Resultaat, Resultaat → Monteur
+**Soort:** Voorbeeld · **duur tijdlijn:** 11476 ms · **wat verandert:** Monteur, Monteur → Beeld, Monteur → Audio, Beeld → Eén model, Audio → Eén model, Eén model → Resultaat, Resultaat → Monteur
 
 **Uitleg**
 
@@ -144,20 +144,20 @@ Van wat naar wat: foto plus spraak naar gestructureerde werkbon. Richting: lezen
 | 0 | enter | `monteur` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tekst, beeld, audio, video, model, resultaat, monteur |
 | 308 | highlight | `monteur` | 260 | aan |
-| 308 | draw | `monteur>beeld` | 632 |  |
-| 940 | travel | `monteur>beeld` | 3439 | 1× data |
-| 4459 | draw | `monteur>audio` | 632 |  |
-| 5091 | travel | `monteur>audio` | 3439 | 1× data |
-| 8610 | travel | `beeld>model` | 3439 | 1× data |
-| 12129 | travel | `audio>model` | 3439 | 1× data |
-| 15648 | travel | `model>resultaat` | 1961 | 1× response |
-| 17689 | draw | `resultaat>monteur` | 541 |  |
-| 18230 | travel | `resultaat>monteur` | 1961 | 1× response |
-| 20271 | state | `monteur` | 0 | ok |
-| 20271 | state | `beeld` | 0 | ok |
-| 20271 | state | `audio` | 0 | ok |
-| 20271 | state | `resultaat` | 0 | ok |
-| 21171 | highlight | `monteur` | 260 | uit |
+| 308 | draw | `monteur>beeld` | 600 |  |
+| 908 | travel | `monteur>beeld` | 1300 | 1× data |
+| 2288 | draw | `monteur>audio` | 600 |  |
+| 2888 | travel | `monteur>audio` | 1300 | 1× data |
+| 4268 | travel | `beeld>model` | 1300 | 1× data |
+| 5648 | travel | `audio>model` | 1300 | 1× data |
+| 7028 | travel | `model>resultaat` | 1300 | 1× response |
+| 8408 | draw | `resultaat>monteur` | 528 |  |
+| 8936 | travel | `resultaat>monteur` | 1300 | 1× response |
+| 10316 | state | `monteur` | 0 | ok |
+| 10316 | state | `beeld` | 0 | ok |
+| 10316 | state | `audio` | 0 | ok |
+| 10316 | state | `resultaat` | 0 | ok |
+| 11216 | highlight | `monteur` | 260 | uit |
 
 **Tekstalternatief:** Foto plus spraak naar werkbon. Verschijnt: Monteur. Een pakketje data reist van Monteur naar Beeld. Een pakketje data reist van Monteur naar Audio. Een pakketje data reist van Beeld naar Eén model. Een pakketje data reist van Audio naar Eén model. Een antwoord reist van Eén model naar Resultaat. Een antwoord reist van Resultaat naar Monteur. Monteur wordt gelukt. Beeld wordt gelukt. Audio wordt gelukt. Resultaat wordt gelukt.
 
@@ -184,7 +184,7 @@ Een monteur laat een foto van een meterstand uitlezen. Wat is de verplichte cont
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5119 ms · **wat verandert:** Tekst → Eén model, Beeld → Eén model, Audio → Eén model, Video → Eén model, Eén model → Resultaat, Eén model → Beeld, Monteur → Beeld, Monteur → Audio, Resultaat → Monteur
+**Soort:** Samenvatting · **duur tijdlijn:** 3240 ms · **wat verandert:** Tekst → Eén model, Beeld → Eén model, Audio → Eén model, Video → Eén model, Eén model → Resultaat, Eén model → Beeld, Monteur → Beeld, Monteur → Audio, Resultaat → Monteur
 
 **Uitleg**
 
@@ -195,14 +195,14 @@ Multimodaal: één model dat tekst, beeld, audio en documenten leest en soms maa
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op tekst, beeld, audio, video, model, resultaat, monteur |
-| 120 | travel | `tekst>model` | 4900 | 1× request |
-| 380 | travel | `beeld>model` | 3439 | 1× request |
-| 640 | travel | `audio>model` | 3439 | 1× request |
-| 900 | travel | `video>model` | 3436 | 1× request |
-| 1160 | travel | `model>resultaat` | 1961 | 1× request |
-| 1420 | travel | `monteur>beeld` | 3439 | 1× request |
-| 1680 | travel | `monteur>audio` | 3439 | 1× request |
-| 1940 | travel | `resultaat>monteur` | 1961 | 1× request |
+| 120 | travel | `tekst>model` | 1300 | 1× request |
+| 380 | travel | `beeld>model` | 1300 | 1× request |
+| 640 | travel | `audio>model` | 1300 | 1× request |
+| 900 | travel | `video>model` | 1300 | 1× request |
+| 1160 | travel | `model>resultaat` | 1300 | 1× request |
+| 1420 | travel | `monteur>beeld` | 1300 | 1× request |
+| 1680 | travel | `monteur>audio` | 1300 | 1× request |
+| 1940 | travel | `resultaat>monteur` | 1300 | 1× request |
 | 2200 | state | `tekst` | 0 | ok |
 | 2200 | state | `beeld` | 0 | ok |
 | 2200 | state | `audio` | 0 | ok |

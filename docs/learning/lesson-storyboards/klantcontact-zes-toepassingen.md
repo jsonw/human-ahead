@@ -14,15 +14,15 @@ Gegenereerd uit `src/content/scenes/klantcontact-zes-toepassingen.ts` door `scri
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Klant | Klant |  | (-7.2, 7.2) | zichtbaar |
-| `mail` | E-mail | Klantmail | levertijd? retour? | (-3.6, 3.6) | zichtbaar |
+| `klant` | Klant | Klant |  | (-8.64, 8.64) | zichtbaar |
+| `mail` | E-mail | Klantmail | levertijd? retour? | (-4.32, 4.32) | zichtbaar |
 | `ai` | Taalmodel | AI | classificeert, zoekt, schrijft | (0, 0) | — |
-| `kennis` | Kennisbank | Kennisbank | handleidingen, voorwaarden | (6.27, 6.27) | — |
-| `concept` | Document | Conceptantwoord | met bron | (3.6, -3.6) | — |
-| `medewerker` | KCC-medewerker | Medewerker | leest, past aan, verstuurt | (7.2, -7.2) | — |
-| `antwoord` | Antwoord | Antwoord | naar de klant | (-10.8, -1.2) | — |
-| `samenvatting` | Document | Samenvatting | vijf regels | (-3.6, -7.44) | — |
-| `bot` | Chat | Zelfservice | klant krijgt direct antwoord | (0.48, 10.08) | — |
+| `kennis` | Kennisbank | Kennisbank | handleidingen, voorwaarden | (7.52, 7.52) | — |
+| `concept` | Document | Conceptantwoord | met bron | (4.32, -4.32) | — |
+| `medewerker` | KCC-medewerker | Medewerker | leest, past aan, verstuurt | (8.64, -8.64) | — |
+| `antwoord` | Antwoord | Antwoord | naar de klant | (-12.96, -1.44) | — |
+| `samenvatting` | Document | Samenvatting | vijf regels | (-4.32, -8.93) | — |
+| `bot` | Chat | Zelfservice | klant krijgt direct antwoord | (0.58, 12.1) | — |
 
 ## Verbindingen
 

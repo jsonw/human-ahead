@@ -48,7 +48,7 @@ Wat ervóór gebeurt, het moment zelf, en wat erna gebeurt. AI hoort in de eerst
 
 ### 2. Vóór: het meeste werk, het minste risico
 
-**Soort:** Techniek · **duur tijdlijn:** 3638 ms · **wat verandert:** AI vooraf → Jij
+**Soort:** Techniek · **duur tijdlijn:** 3188 ms · **wat verandert:** AI vooraf → Jij
 
 **Uitleg**
 
@@ -61,15 +61,15 @@ Onderzoek naar een prospect, drie varianten van een onderwerpregel, een offertec
 | 0 | focus | `camera` | 900 | op ai-voor, jij, klant, ai-na |
 | 120 | highlight | `jij` | 260 | aan |
 | 120 | draw | `ai-voor>jij` | 528 |  |
-| 648 | travel | `ai-voor>jij` | 1750 | 1× response |
-| 2478 | state | `ai-voor` | 0 | ok |
-| 3378 | highlight | `jij` | 260 | uit |
+| 648 | travel | `ai-voor>jij` | 1300 | 1× response |
+| 2028 | state | `ai-voor` | 0 | ok |
+| 2928 | highlight | `jij` | 260 | uit |
 
 **Tekstalternatief:** Vóór: het meeste werk, het minste risico. Een antwoord reist van AI vooraf naar Jij. AI vooraf wordt gelukt.
 
 ### 3. Het klantmoment: de klant praat met jou
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 4836 ms · **wat verandert:** Jij → Klant, Klant → Jij
+**Soort:** Voorbeeld · **duur tijdlijn:** 3936 ms · **wat verandert:** Jij → Klant, Klant → Jij
 
 **Uitleg**
 
@@ -81,16 +81,16 @@ Het verkoopgesprek, het antwoord op een klacht, het bezoek. Hier ontstaat of ver
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ai-voor, jij, klant, ai-na |
 | 120 | draw | `jij>klant` | 528 |  |
-| 648 | travel | `jij>klant` | 1750 | 1× request |
-| 2478 | draw | `klant>jij` | 528 |  |
-| 3006 | travel | `klant>jij` | 1750 | 1× request |
-| 4836 | state | `klant` | 0 | ok |
+| 648 | travel | `jij>klant` | 1300 | 1× request |
+| 2028 | draw | `klant>jij` | 528 |  |
+| 2556 | travel | `klant>jij` | 1300 | 1× request |
+| 3936 | state | `klant` | 0 | ok |
 
 **Tekstalternatief:** Het klantmoment: de klant praat met jou. Een vraag reist van Jij naar Klant. Een vraag reist van Klant naar Jij. Klant wordt gelukt.
 
 ### 4. Ná: de administratie die blijft liggen
 
-**Soort:** Techniek · **duur tijdlijn:** 6882 ms · **wat verandert:** CRM, Jij → AI achteraf, AI achteraf → CRM
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** CRM, Jij → AI achteraf, AI achteraf → CRM
 
 **Uitleg**
 
@@ -102,11 +102,11 @@ Het gesprek samenvatten, de afspraken vastleggen, het CRM bijwerken. Precies het
 |---:|---|---|---:|---|
 | 0 | enter | `crm` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai-voor, jij, klant, ai-na, crm |
-| 308 | draw | `jij>ai-na` | 636 |  |
-| 944 | travel | `jij>ai-na` | 3500 | 1× request |
-| 4524 | draw | `ai-na>crm` | 528 |  |
-| 5052 | travel | `ai-na>crm` | 1750 | 1× data |
-| 6882 | state | `crm` | 0 | ok |
+| 308 | draw | `jij>ai-na` | 600 |  |
+| 908 | travel | `jij>ai-na` | 1300 | 1× request |
+| 2288 | draw | `ai-na>crm` | 528 |  |
+| 2816 | travel | `ai-na>crm` | 1300 | 1× data |
+| 4196 | state | `crm` | 0 | ok |
 
 **Tekstalternatief:** Ná: de administratie die blijft liggen. Verschijnt: CRM. Een vraag reist van Jij naar AI achteraf. Een pakketje data reist van AI achteraf naar CRM. CRM wordt gelukt.
 
@@ -133,7 +133,7 @@ Een boze klant mailt over een factuur. Wat doet AI hier?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4400 ms · **wat verandert:** AI vooraf → Jij, Jij → Klant, Klant → Jij, Jij → AI achteraf, AI achteraf → CRM
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** AI vooraf → Jij, Jij → Klant, Klant → Jij, Jij → AI achteraf, AI achteraf → CRM
 
 **Uitleg**
 
@@ -144,11 +144,11 @@ AI maakt de fase ervoor en erna korter en beter; in het klantmoment zit een mens
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ai-voor, jij, klant, ai-na, crm |
-| 120 | travel | `ai-voor>jij` | 1750 | 1× request |
-| 380 | travel | `jij>klant` | 1750 | 1× request |
-| 640 | travel | `klant>jij` | 1750 | 1× request |
-| 900 | travel | `jij>ai-na` | 3500 | 1× request |
-| 1160 | travel | `ai-na>crm` | 1750 | 1× request |
+| 120 | travel | `ai-voor>jij` | 1300 | 1× request |
+| 380 | travel | `jij>klant` | 1300 | 1× request |
+| 640 | travel | `klant>jij` | 1300 | 1× request |
+| 900 | travel | `jij>ai-na` | 1300 | 1× request |
+| 1160 | travel | `ai-na>crm` | 1300 | 1× request |
 | 1420 | state | `crm` | 0 | ok |
 | 1420 | state | `klant` | 0 | ok |
 

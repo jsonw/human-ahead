@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/boodschaphierarchie.ts` door `scripts/scene-
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `pijn` | Klantvraag | Grootste pijnpunt | uit je onderzoek | (-8.16, 2.14) | — |
-| `belofte` | Prompt | Hoofdbelofte | één zin, zonder "en" | (-4.72, -1.29) | — |
-| `o1` | Document | Onderbouwing 1 |  | (-1.29, -4.72) | — |
-| `o2` | Document | Onderbouwing 2 |  | (2.14, -8.16) | — |
-| `o3` | Document | Onderbouwing 3 |  | (6.44, -0.42) | — |
-| `bewijs` | Rapport | Bewijs | controleerbaar · eigen cijfer | (3.01, 3.01) | — |
-| `ai` | AI-assistent | AI | twintig varianten | (-0.42, 6.44) | — |
+| `pijn` | Klantvraag | Grootste pijnpunt | uit je onderzoek | (-9.32, 2.44) | — |
+| `belofte` | Prompt | Hoofdbelofte | één zin, zonder "en" | (-5.4, -1.48) | — |
+| `o1` | Document | Onderbouwing 1 |  | (-1.48, -5.4) | — |
+| `o2` | Document | Onderbouwing 2 |  | (2.44, -9.32) | — |
+| `o3` | Document | Onderbouwing 3 |  | (7.36, -0.48) | — |
+| `bewijs` | Rapport | Bewijs | controleerbaar · eigen cijfer | (3.44, 3.44) | — |
+| `ai` | AI-assistent | AI | twintig varianten | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/boodschaphierarchie.ts` door `scripts/scene-
 
 ### 1. De hoofdbelofte komt uit het pijnpunt
 
-**Soort:** Idee · **duur tijdlijn:** 3503 ms · **wat verandert:** Grootste pijnpunt, Hoofdbelofte, Grootste pijnpunt → Hoofdbelofte
+**Soort:** Idee · **duur tijdlijn:** 2306 ms · **wat verandert:** Grootste pijnpunt, Hoofdbelofte, Grootste pijnpunt → Hoofdbelofte
 
 **Uitleg**
 
@@ -43,15 +43,15 @@ Niet wat je doet ("wij ontwerpen kantoren") maar wat de klant daarna heeft ("een
 | 0 | enter | `pijn` | 560 | van below |
 | 90 | enter | `belofte` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pijn, belofte |
-| 398 | draw | `pijn>belofte` | 571 |  |
-| 969 | travel | `pijn>belofte` | 2454 | 1× data |
-| 3503 | state | `belofte` | 0 | ok |
+| 398 | draw | `pijn>belofte` | 528 |  |
+| 926 | travel | `pijn>belofte` | 1300 | 1× data |
+| 2306 | state | `belofte` | 0 | ok |
 
 **Tekstalternatief:** De hoofdbelofte komt uit het pijnpunt. Verschijnt: Grootste pijnpunt, Hoofdbelofte. Een pakketje data reist van Grootste pijnpunt naar Hoofdbelofte. Hoofdbelofte wordt gelukt.
 
 ### 2. Drie onderbouwingen
 
-**Soort:** Techniek · **duur tijdlijn:** 2706 ms · **wat verandert:** Onderbouwing 1, Onderbouwing 2, Onderbouwing 3, Hoofdbelofte · Onderbouwing 1, Hoofdbelofte · Onderbouwing 2, Hoofdbelofte · Onderbouwing 3
+**Soort:** Techniek · **duur tijdlijn:** 2456 ms · **wat verandert:** Onderbouwing 1, Onderbouwing 2, Onderbouwing 3, Hoofdbelofte · Onderbouwing 1, Hoofdbelofte · Onderbouwing 2, Hoofdbelofte · Onderbouwing 3
 
 **Uitleg**
 
@@ -65,15 +65,15 @@ De redenen waarom de klant de belofte kan geloven, elk liefst aan een ander pijn
 | 90 | enter | `o2` | 560 | van below |
 | 180 | enter | `o3` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pijn, belofte, o1, o2, o3 |
-| 488 | draw | `belofte>o1` | 571 |  |
-| 1179 | draw | `belofte>o2` | 722 |  |
-| 2021 | draw | `belofte>o3` | 685 |  |
+| 488 | draw | `belofte>o1` | 528 |  |
+| 1136 | draw | `belofte>o2` | 600 |  |
+| 1856 | draw | `belofte>o3` | 600 |  |
 
 **Tekstalternatief:** Drie onderbouwingen. Verschijnt: Onderbouwing 1, Onderbouwing 2, Onderbouwing 3. Hoofdbelofte hoort bij Onderbouwing 1. Hoofdbelofte hoort bij Onderbouwing 2. Hoofdbelofte hoort bij Onderbouwing 3.
 
 ### 3. Bewijs: het schaarse onderdeel
 
-**Soort:** Probleem · **duur tijdlijn:** 1918 ms · **wat verandert:** Bewijs, Bewijs · Onderbouwing 1, Bewijs · Onderbouwing 2
+**Soort:** Probleem · **duur tijdlijn:** 1748 ms · **wat verandert:** Bewijs, Bewijs · Onderbouwing 1, Bewijs · Onderbouwing 2
 
 **Uitleg**
 
@@ -85,17 +85,17 @@ Een onderbouwing zonder bewijs is een bewering, en die doet je concurrent ook. V
 |---:|---|---|---:|---|
 | 0 | enter | `bewijs` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pijn, belofte, o1, o2, o3, bewijs |
-| 308 | draw | `bewijs>o1` | 685 |  |
-| 1113 | draw | `bewijs>o2` | 685 |  |
-| 1918 | state | `o1` | 0 | ok |
-| 1918 | state | `o2` | 0 | ok |
-| 1918 | state | `o3` | 0 | error |
+| 308 | draw | `bewijs>o1` | 600 |  |
+| 1028 | draw | `bewijs>o2` | 600 |  |
+| 1748 | state | `o1` | 0 | ok |
+| 1748 | state | `o2` | 0 | ok |
+| 1748 | state | `o3` | 0 | error |
 
 **Tekstalternatief:** Bewijs: het schaarse onderdeel. Verschijnt: Bewijs. Bewijs hoort bij Onderbouwing 1. Bewijs hoort bij Onderbouwing 2. Onderbouwing 1 wordt gelukt. Onderbouwing 2 wordt gelukt. Onderbouwing 3 wordt een fout.
 
 ### 4. AI maakt twintig varianten; jij kiest
 
-**Soort:** Techniek · **duur tijdlijn:** 10430 ms · **wat verandert:** AI, Hoofdbelofte → AI, AI → Hoofdbelofte
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** AI, Hoofdbelofte → AI, AI → Hoofdbelofte
 
 **Uitleg**
 
@@ -107,11 +107,11 @@ Laat het model twintig formuleringen van de belofte maken. Kies met de klantcita
 |---:|---|---|---:|---|
 | 0 | enter | `ai` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pijn, belofte, o1, o2, o3, bewijs, ai |
-| 308 | draw | `belofte>ai` | 685 |  |
-| 993 | travel | `belofte>ai` | 4296 | 1× data |
-| 5369 | draw | `ai>belofte` | 685 |  |
-| 6054 | travel | `ai>belofte` | 4296 | 1× response |
-| 10430 | state | `ai` | 0 | ok |
+| 308 | draw | `belofte>ai` | 600 |  |
+| 908 | travel | `belofte>ai` | 1300 | 1× data |
+| 2288 | draw | `ai>belofte` | 600 |  |
+| 2888 | travel | `ai>belofte` | 1300 | 1× response |
+| 4268 | state | `ai` | 0 | ok |
 
 **Tekstalternatief:** AI maakt twintig varianten; jij kiest. Verschijnt: AI. Een pakketje data reist van Hoofdbelofte naar AI. Een antwoord reist van AI naar Hoofdbelofte. AI wordt gelukt.
 
@@ -138,7 +138,7 @@ Onderbouwing drie heeft geen bewijs. Wat doe je?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4936 ms · **wat verandert:** Grootste pijnpunt → Hoofdbelofte, Hoofdbelofte · Onderbouwing 1, Hoofdbelofte · Onderbouwing 2, Hoofdbelofte · Onderbouwing 3, Bewijs · Onderbouwing 1, Bewijs · Onderbouwing 2, Hoofdbelofte → AI, AI → Hoofdbelofte
+**Soort:** Samenvatting · **duur tijdlijn:** 1940 ms · **wat verandert:** Grootste pijnpunt → Hoofdbelofte, Hoofdbelofte · Onderbouwing 1, Hoofdbelofte · Onderbouwing 2, Hoofdbelofte · Onderbouwing 3, Bewijs · Onderbouwing 1, Bewijs · Onderbouwing 2, Hoofdbelofte → AI, AI → Hoofdbelofte
 
 **Uitleg**
 
@@ -149,9 +149,9 @@ Eén hoofdbelofte in klanttaal, drie onderbouwingen, bewijs per onderbouwing. Al
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pijn, belofte, o1, o2, o3, bewijs, ai |
-| 120 | travel | `pijn>belofte` | 2454 | 1× request |
-| 380 | travel | `belofte>ai` | 4296 | 1× request |
-| 640 | travel | `ai>belofte` | 4296 | 1× request |
+| 120 | travel | `pijn>belofte` | 1300 | 1× request |
+| 380 | travel | `belofte>ai` | 1300 | 1× request |
+| 640 | travel | `ai>belofte` | 1300 | 1× request |
 | 900 | state | `o3` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Grootste pijnpunt naar Hoofdbelofte. Hoofdbelofte hoort bij Onderbouwing 1. Hoofdbelofte hoort bij Onderbouwing 2. Hoofdbelofte hoort bij Onderbouwing 3. Bewijs hoort bij Onderbouwing 1. Bewijs hoort bij Onderbouwing 2. Een vraag reist van Hoofdbelofte naar AI. Een vraag reist van AI naar Hoofdbelofte. Onderbouwing 3 wordt gelukt.

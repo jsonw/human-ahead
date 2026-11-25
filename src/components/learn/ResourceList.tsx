@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ClipboardCopy, Download } from "lucide-react";
+import { Check, ClipboardCopy, Download, ListChecks } from "lucide-react";
 import { useState } from "react";
-import { FORMAT_LABEL, KIND_LABEL, KIND_USE, resourceFormats, resourceHref, resourceMarkdownHref } from "@/content/resources";
+import { FORMAT_LABEL, KIND_LABEL, KIND_USE, resourceAppHref, resourceFormats, resourceHref, resourceMarkdownHref } from "@/content/resources";
 import type { Resource } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +28,11 @@ export function ResourceList({ resources, paid, compact = false }: { resources: 
               resourceFormats(r.kind).map((f, i) =>
                 f === "copy" ? (
                   <CopyButton key={f} href={resourceMarkdownHref(r.file!)} primary={i === 0} />
+                ) : f === "app" ? (
+                  <Link key={f} href={resourceAppHref(r.file!)} className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium pointer-coarse:h-11", i === 0 ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted")}>
+                    <ListChecks className="size-3.5" strokeWidth={1.8} aria-hidden />
+                    {FORMAT_LABEL[f]}
+                  </Link>
                 ) : (
                   <a key={f} href={resourceHref(r.file!, f)} download className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium", i === 0 ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted")}>
                     <Download className="size-3.5" strokeWidth={1.8} aria-hidden />

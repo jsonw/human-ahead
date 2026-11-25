@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/api-verzoek-en-antwoord.ts` door `scripts/sc
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `app` | Website | Jouw app | de frontend | (-4.6, 0.3) | — |
-| `server` | Server | Jouw server | houdt de sleutel | (-2.15, -2.15) | — |
-| `endpoint` | API | Endpoint | het adres van het loket | (0.3, -4.6) | — |
-| `sleutel` | Sleutel | API-sleutel | omgevingsvariabele | (4.6, -0.3) | — |
-| `antwoord` | Datapakket | JSON-antwoord | met statuscode | (2.15, 2.15) | — |
-| `webhook` | Trigger | Webhook | de API andersom | (-0.3, 4.6) | — |
+| `app` | Website | Jouw app | de frontend | (-5.75, 0.38) | — |
+| `server` | Server | Jouw server | houdt de sleutel | (-2.69, -2.69) | — |
+| `endpoint` | API | Endpoint | het adres van het loket | (0.38, -5.75) | — |
+| `sleutel` | Sleutel | API-sleutel | omgevingsvariabele | (5.75, -0.37) | — |
+| `antwoord` | Datapakket | JSON-antwoord | met statuscode | (2.69, 2.69) | — |
+| `webhook` | Trigger | Webhook | de API andersom | (-0.37, 5.75) | — |
 
 ## Verbindingen
 
@@ -47,7 +47,7 @@ Het ene systeem stelt een vraag in een vast formaat; het andere antwoordt in een
 
 ### 2. Verzoek naar het endpoint
 
-**Soort:** Techniek · **duur tijdlijn:** 5024 ms · **wat verandert:** Jouw server, Jouw app → Jouw server, Jouw server → Endpoint
+**Soort:** Techniek · **duur tijdlijn:** 4124 ms · **wat verandert:** Jouw server, Jouw app → Jouw server, Jouw server → Endpoint
 
 **Uitleg**
 
@@ -60,16 +60,16 @@ Het endpoint is een URL, maar in plaats van een pagina voor mensen krijg je gege
 | 0 | enter | `server` | 560 | van below |
 | 0 | focus | `camera` | 900 | op app, endpoint, server |
 | 308 | draw | `app>server` | 528 |  |
-| 836 | travel | `app>server` | 1750 | 1× request |
-| 2666 | draw | `server>endpoint` | 528 |  |
-| 3194 | travel | `server>endpoint` | 1750 | 1× request |
-| 5024 | state | `server` | 0 | busy |
+| 836 | travel | `app>server` | 1300 | 1× request |
+| 2216 | draw | `server>endpoint` | 528 |  |
+| 2744 | travel | `server>endpoint` | 1300 | 1× request |
+| 4124 | state | `server` | 0 | busy |
 
 **Tekstalternatief:** Verzoek naar het endpoint. Verschijnt: Jouw server. Een vraag reist van Jouw app naar Jouw server. Een vraag reist van Jouw server naar Endpoint. Jouw server wordt bezig.
 
 ### 3. Authenticatie: de sleutel is het geld
 
-**Soort:** Probleem · **duur tijdlijn:** 4068 ms · **wat verandert:** API-sleutel, API-sleutel → Jouw server
+**Soort:** Probleem · **duur tijdlijn:** 2288 ms · **wat verandert:** API-sleutel, API-sleutel → Jouw server
 
 **Uitleg**
 
@@ -81,16 +81,16 @@ Het andere systeem wil weten wie jij bent, meestal via een API-sleutel die je bi
 |---:|---|---|---:|---|
 | 0 | enter | `sleutel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op app, endpoint, server, sleutel |
-| 308 | draw | `sleutel>server` | 609 |  |
-| 917 | travel | `sleutel>server` | 3071 | 1× data |
-| 4068 | state | `sleutel` | 0 | ok |
-| 4068 | state | `server` | 0 | ok |
+| 308 | draw | `sleutel>server` | 600 |  |
+| 908 | travel | `sleutel>server` | 1300 | 1× data |
+| 2288 | state | `sleutel` | 0 | ok |
+| 2288 | state | `server` | 0 | ok |
 
 **Tekstalternatief:** Authenticatie: de sleutel is het geld. Verschijnt: API-sleutel. Een pakketje data reist van API-sleutel naar Jouw server. API-sleutel wordt gelukt. Jouw server wordt gelukt.
 
 ### 4. Antwoord in JSON, met statuscode
 
-**Soort:** Techniek · **duur tijdlijn:** 10186 ms · **wat verandert:** JSON-antwoord, Endpoint → JSON-antwoord, JSON-antwoord → Jouw server, Jouw server → Jouw app
+**Soort:** Techniek · **duur tijdlijn:** 6176 ms · **wat verandert:** JSON-antwoord, Endpoint → JSON-antwoord, JSON-antwoord → Jouw server, Jouw server → Jouw app
 
 **Uitleg**
 
@@ -102,20 +102,20 @@ Het andere systeem wil weten wie jij bent, meestal via een API-sleutel die je bi
 |---:|---|---|---:|---|
 | 0 | enter | `antwoord` | 560 | van below |
 | 0 | focus | `camera` | 900 | op app, endpoint, server, sleutel, antwoord |
-| 308 | draw | `endpoint>antwoord` | 609 |  |
-| 917 | travel | `endpoint>antwoord` | 3071 | 1× response |
-| 4068 | draw | `antwoord>server` | 609 |  |
-| 4677 | travel | `antwoord>server` | 3071 | 1× data |
-| 7828 | draw | `server>app` | 528 |  |
-| 8356 | travel | `server>app` | 1750 | 1× response |
-| 10186 | state | `antwoord` | 0 | ok |
-| 10186 | state | `app` | 0 | ok |
+| 308 | draw | `endpoint>antwoord` | 600 |  |
+| 908 | travel | `endpoint>antwoord` | 1300 | 1× response |
+| 2288 | draw | `antwoord>server` | 600 |  |
+| 2888 | travel | `antwoord>server` | 1300 | 1× data |
+| 4268 | draw | `server>app` | 528 |  |
+| 4796 | travel | `server>app` | 1300 | 1× response |
+| 6176 | state | `antwoord` | 0 | ok |
+| 6176 | state | `app` | 0 | ok |
 
 **Tekstalternatief:** Antwoord in JSON, met statuscode. Verschijnt: JSON-antwoord. Een antwoord reist van Endpoint naar JSON-antwoord. Een pakketje data reist van JSON-antwoord naar Jouw server. Een antwoord reist van Jouw server naar Jouw app. JSON-antwoord wordt gelukt. Jouw app wordt gelukt.
 
 ### 5. Webhook: de API andersom
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 4068 ms · **wat verandert:** Webhook, Webhook → Jouw server
+**Soort:** Voorbeeld · **duur tijdlijn:** 2288 ms · **wat verandert:** Webhook, Webhook → Jouw server
 
 **Uitleg**
 
@@ -127,9 +127,9 @@ Bij een webhook roept het andere systeem jouw app aan zodra er iets gebeurt: een
 |---:|---|---|---:|---|
 | 0 | enter | `webhook` | 560 | van below |
 | 0 | focus | `camera` | 900 | op app, endpoint, server, sleutel, antwoord, webhook |
-| 308 | draw | `webhook>server` | 609 |  |
-| 917 | travel | `webhook>server` | 3071 | 1× event |
-| 4068 | state | `webhook` | 0 | warn |
+| 308 | draw | `webhook>server` | 600 |  |
+| 908 | travel | `webhook>server` | 1300 | 1× event |
+| 2288 | state | `webhook` | 0 | warn |
 
 **Tekstalternatief:** Webhook: de API andersom. Verschijnt: Webhook. Een gebeurtenis reist van Webhook naar Jouw server. Webhook wordt een waarschuwing.
 
@@ -156,7 +156,7 @@ Je bouwtool roept de API van de meubelleverancier rechtstreeks vanuit het scherm
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4751 ms · **wat verandert:** Jouw app → Jouw server, Jouw server → Endpoint, API-sleutel → Jouw server, Endpoint → JSON-antwoord, JSON-antwoord → Jouw server, Jouw server → Jouw app, Webhook → Jouw server
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Jouw app → Jouw server, Jouw server → Endpoint, API-sleutel → Jouw server, Endpoint → JSON-antwoord, JSON-antwoord → Jouw server, Jouw server → Jouw app, Webhook → Jouw server
 
 **Uitleg**
 
@@ -167,13 +167,13 @@ Endpoint (adres), verzoek (vraag plus methode), antwoord (met statuscode), authe
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op app, endpoint, server, sleutel, antwoord, webhook |
-| 120 | travel | `app>server` | 1750 | 1× request |
-| 380 | travel | `server>endpoint` | 1750 | 1× request |
-| 640 | travel | `sleutel>server` | 3071 | 1× request |
-| 900 | travel | `endpoint>antwoord` | 3071 | 1× request |
-| 1160 | travel | `antwoord>server` | 3071 | 1× request |
-| 1420 | travel | `server>app` | 1750 | 1× request |
-| 1680 | travel | `webhook>server` | 3071 | 1× request |
+| 120 | travel | `app>server` | 1300 | 1× request |
+| 380 | travel | `server>endpoint` | 1300 | 1× request |
+| 640 | travel | `sleutel>server` | 1300 | 1× request |
+| 900 | travel | `endpoint>antwoord` | 1300 | 1× request |
+| 1160 | travel | `antwoord>server` | 1300 | 1× request |
+| 1420 | travel | `server>app` | 1300 | 1× request |
+| 1680 | travel | `webhook>server` | 1300 | 1× request |
 | 1940 | state | `server` | 0 | ok |
 | 1940 | state | `antwoord` | 0 | ok |
 

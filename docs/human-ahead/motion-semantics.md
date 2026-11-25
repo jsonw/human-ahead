@@ -50,12 +50,16 @@ Verwerking is dus altijd een toestand van het object, nooit een bewegend blokje.
 
 - Op een breed podium kadert de camera alles wat zichtbaar is, labels inbegrepen (`frameFor` met de echte labelplaatsing); `focus` geldt alleen onder 600 px.
 - Labels: mono 10,5 px kapitalen onder de voet, ondertitel 11,5 px alleen bij een actieve toestand; botsingscontrole met acht uitwijkposities en een aanwijslijn; geselecteerd = inktpil. Minimaal 13 px effectief op een telefoon (gemeten 13,5–14,8).
-- Afstand tussen buren 2,45 eenheden (kolom) en 4,3 (rij) in het slangraster; de bouwer vergroot de schaal tot `layoutIssues()` nul geeft; `scripts/scene-layout-check.ts` bewaakt dit voor alle scènes.
+- Afstand tussen buren 2,45 eenheden (kolom) en 4,3 (rij) in het slangraster; de bouwer vergroot de schaal (1 tot 2,8) tot niets botst en elk label in elke stap het dichtst bij zijn eigen object staat (`labelDrift`). `scripts/scene-layout-check.ts` en de unit-test bewaken beide voor alle scènes. Zo leest niemand een label als de naam van de buurman.
 - Geen tekst ín objecten; geen verlopen, filters of glans; diepte via sortering per laag.
+
+## Passen op het podium
+
+Een scène past in elke stap op het lespodium van een laptop (598 × 702 px bij 1280 px breed). De camera zoomt niet verder uit dan 0,8, omdat labels meeschalen; wat breder is, wordt anders afgesneden. `buildScene` zoekt daarom eerst de opstelling van de auteur (groter of iets samengedrukt) en daarna het automatische raster, steeds smaller (het podium is hoger dan breed), tot niets botst, elk label bij zijn object staat en alles past. Uitzondering: `stemprofiel-bouwen` en `rag-ophalen-context-antwoorden` (twaalf objecten, handgeschreven) passen vanaf 1440 px; op een laptop valt aan de randen een paar procent weg.
 
 ## Timing (gelijk in CSS, engine en labs)
 
-enter 560 ms (settle) · exit 380 (exit) · move 700 (move) · camera 900 · state 260 · micro 120 · stagger 90 ms. Bij `prefers-reduced-motion` toont elke stap meteen de eindtoestand; de busy-ring staat stil.
+enter 560 ms (settle) · exit 380 (exit) · move 700 (move) · camera 900 · state 260 · micro 120 · stagger 90 ms. In gebouwde scènes tekent een lijn hoogstens 600 ms en reist een pakketje hoogstens 1300 ms, gemeten in rastereenheden vóór het uitrekken; zo blijft een stap in tempo (mediaan 2,2 s, p90 5,0 s). Bij `prefers-reduced-motion` toont elke stap meteen de eindtoestand; de busy-ring staat stil.
 
 ## Controle
 

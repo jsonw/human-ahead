@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/grote-idee-kanaalplan.ts` door `scripts/scen
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `bezwaar` | Klantvraag | Grootste bezwaar | "wordt het wel warm genoeg?" | (-5.15, 0.34) | — |
-| `idee` | Canvas | Het idee | "wat de thermostaat aangaf in februari" | (-2.41, -2.41) | — |
-| `landing` | Website | Landingspagina | rol: overtuigen | (0.34, -5.15) | — |
-| `mail` | E-mail | Nieuwsbrief | rol: herinneren | (5.15, -0.34) | — |
-| `social` | Beeld | Advertentie | rol: aandacht | (2.41, 2.41) | — |
-| `briefing` | Prompt | Eén briefing | de enige input | (-0.34, 5.15) | — |
+| `bezwaar` | Klantvraag | Grootste bezwaar | "wordt het wel warm genoeg?" | (-11.04, 0.72) | — |
+| `idee` | Canvas | Het idee | "wat de thermostaat aangaf in februari" | (-5.16, -5.16) | — |
+| `landing` | Website | Landingspagina | rol: overtuigen | (0.72, -11.04) | — |
+| `mail` | E-mail | Nieuwsbrief | rol: herinneren | (11.04, -0.72) | — |
+| `social` | Beeld | Advertentie | rol: aandacht | (5.16, 5.16) | — |
+| `briefing` | Prompt | Eén briefing | de enige input | (-0.72, 11.04) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/grote-idee-kanaalplan.ts` door `scripts/scen
 
 ### 1. Een idee is een hoek, geen onderwerp
 
-**Soort:** Idee · **duur tijdlijn:** 2980 ms · **wat verandert:** Grootste bezwaar, Het idee, Grootste bezwaar → Het idee
+**Soort:** Idee · **duur tijdlijn:** 2306 ms · **wat verandert:** Grootste bezwaar, Het idee, Grootste bezwaar → Het idee
 
 **Uitleg**
 
@@ -42,9 +42,9 @@ Gegenereerd uit `src/content/scenes/grote-idee-kanaalplan.ts` door `scripts/scen
 | 0 | enter | `bezwaar` | 560 | van below |
 | 90 | enter | `idee` | 560 | van below |
 | 0 | focus | `camera` | 900 | op bezwaar, idee |
-| 398 | draw | `bezwaar>idee` | 541 |  |
-| 939 | travel | `bezwaar>idee` | 1961 | 1× data |
-| 2980 | state | `idee` | 0 | ok |
+| 398 | draw | `bezwaar>idee` | 528 |  |
+| 926 | travel | `bezwaar>idee` | 1300 | 1× data |
+| 2306 | state | `idee` | 0 | ok |
 
 **Tekstalternatief:** Een idee is een hoek, geen onderwerp. Verschijnt: Grootste bezwaar, Het idee. Een pakketje data reist van Grootste bezwaar naar Het idee. Het idee wordt gelukt.
 
@@ -68,7 +68,7 @@ Hangt het aan je onderzoek? Kun je het laten zien? Kun je het dertig dagen herha
 
 ### 3. Het kanaalplan: elk kanaal een rol
 
-**Soort:** Techniek · **duur tijdlijn:** 11296 ms · **wat verandert:** Advertentie, Landingspagina, Nieuwsbrief, Het idee → Advertentie, Het idee → Landingspagina, Het idee → Nieuwsbrief
+**Soort:** Techniek · **duur tijdlijn:** 6276 ms · **wat verandert:** Advertentie, Landingspagina, Nieuwsbrief, Het idee → Advertentie, Het idee → Landingspagina, Het idee → Nieuwsbrief
 
 **Uitleg**
 
@@ -82,18 +82,18 @@ Niet elk kanaal doet alles. De advertentie trekt aandacht, de landingspagina ove
 | 90 | enter | `landing` | 560 | van below |
 | 180 | enter | `mail` | 560 | van below |
 | 0 | focus | `camera` | 900 | op bezwaar, idee, social, landing, mail |
-| 488 | draw | `idee>social` | 632 |  |
-| 1120 | travel | `idee>social` | 3443 | 1× response |
-| 4643 | draw | `idee>landing` | 541 |  |
-| 5184 | travel | `idee>landing` | 1961 | 1× response |
-| 7225 | draw | `idee>mail` | 632 |  |
-| 7857 | travel | `idee>mail` | 3439 | 1× response |
+| 488 | draw | `idee>social` | 600 |  |
+| 1088 | travel | `idee>social` | 1300 | 1× response |
+| 2468 | draw | `idee>landing` | 528 |  |
+| 2996 | travel | `idee>landing` | 1300 | 1× response |
+| 4376 | draw | `idee>mail` | 600 |  |
+| 4976 | travel | `idee>mail` | 1300 | 1× response |
 
 **Tekstalternatief:** Het kanaalplan: elk kanaal een rol. Verschijnt: Advertentie, Landingspagina, Nieuwsbrief. Een antwoord reist van Het idee naar Advertentie. Een antwoord reist van Het idee naar Landingspagina. Een antwoord reist van Het idee naar Nieuwsbrief.
 
 ### 4. Eén briefing voor alle uitingen
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 4459 ms · **wat verandert:** Eén briefing, Eén briefing → Het idee
+**Soort:** Voorbeeld · **duur tijdlijn:** 2288 ms · **wat verandert:** Eén briefing, Eén briefing → Het idee
 
 **Uitleg**
 
@@ -105,12 +105,12 @@ Het idee, de boodschaphiërarchie, het kanaalplan en het stemprofiel in één br
 |---:|---|---|---:|---|
 | 0 | enter | `briefing` | 560 | van below |
 | 0 | focus | `camera` | 900 | op bezwaar, idee, social, landing, mail, briefing |
-| 308 | draw | `briefing>idee` | 632 |  |
-| 940 | travel | `briefing>idee` | 3439 | 1× data |
-| 4459 | state | `briefing` | 0 | ok |
-| 4459 | state | `landing` | 0 | ok |
-| 4459 | state | `mail` | 0 | ok |
-| 4459 | state | `social` | 0 | ok |
+| 308 | draw | `briefing>idee` | 600 |  |
+| 908 | travel | `briefing>idee` | 1300 | 1× data |
+| 2288 | state | `briefing` | 0 | ok |
+| 2288 | state | `landing` | 0 | ok |
+| 2288 | state | `mail` | 0 | ok |
+| 2288 | state | `social` | 0 | ok |
 
 **Tekstalternatief:** Eén briefing voor alle uitingen. Verschijnt: Eén briefing. Een pakketje data reist van Eén briefing naar Het idee. Eén briefing wordt gelukt. Landingspagina wordt gelukt. Nieuwsbrief wordt gelukt. Advertentie wordt gelukt.
 
@@ -137,7 +137,7 @@ Het idee, de boodschaphiërarchie, het kanaalplan en het stemprofiel in één br
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4599 ms · **wat verandert:** Grootste bezwaar → Het idee, Het idee → Advertentie, Het idee → Landingspagina, Het idee → Nieuwsbrief, Eén briefing → Het idee
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Grootste bezwaar → Het idee, Het idee → Advertentie, Het idee → Landingspagina, Het idee → Nieuwsbrief, Eén briefing → Het idee
 
 **Uitleg**
 
@@ -148,11 +148,11 @@ Eén idee uit je grootste pijnpunt of bezwaar, getoetst op onderzoek, zichtbaarh
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op bezwaar, idee, social, landing, mail, briefing |
-| 120 | travel | `bezwaar>idee` | 1961 | 1× request |
-| 380 | travel | `idee>social` | 3443 | 1× request |
-| 640 | travel | `idee>landing` | 1961 | 1× request |
-| 900 | travel | `idee>mail` | 3439 | 1× request |
-| 1160 | travel | `briefing>idee` | 3439 | 1× request |
+| 120 | travel | `bezwaar>idee` | 1300 | 1× request |
+| 380 | travel | `idee>social` | 1300 | 1× request |
+| 640 | travel | `idee>landing` | 1300 | 1× request |
+| 900 | travel | `idee>mail` | 1300 | 1× request |
+| 1160 | travel | `briefing>idee` | 1300 | 1× request |
 | 1420 | state | `idee` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Grootste bezwaar naar Het idee. Een vraag reist van Het idee naar Advertentie. Een vraag reist van Het idee naar Landingspagina. Een vraag reist van Het idee naar Nieuwsbrief. Een vraag reist van Eén briefing naar Het idee. Het idee wordt gelukt.

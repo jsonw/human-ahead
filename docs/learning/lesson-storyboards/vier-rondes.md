@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/vier-rondes.ts` door `scripts/scene-storyboa
 
 ### 1. Ronde 1: het concept
 
-**Soort:** Idee · **duur tijdlijn:** 6690 ms · **wat verandert:** Briefing, Model, Concept, Briefing → Model, Model → Concept
+**Soort:** Idee · **duur tijdlijn:** 4304 ms · **wat verandert:** Briefing, Model, Concept, Briefing → Model, Model → Concept
 
 **Uitleg**
 
@@ -43,17 +43,17 @@ Je briefing, uitgevoerd. Verwacht een zeven. Een zeven is goed: het is grondstof
 | 90 | enter | `model` | 560 | van below |
 | 180 | enter | `concept` | 560 | van below |
 | 0 | focus | `camera` | 900 | op briefing, model, concept |
-| 488 | draw | `briefing>model` | 571 |  |
-| 1059 | travel | `briefing>model` | 2450 | 1× request |
-| 3589 | draw | `model>concept` | 571 |  |
-| 4160 | travel | `model>concept` | 2450 | 1× response |
-| 6690 | state | `concept` | 0 | warn |
+| 488 | draw | `briefing>model` | 528 |  |
+| 1016 | travel | `briefing>model` | 1300 | 1× request |
+| 2396 | draw | `model>concept` | 528 |  |
+| 2924 | travel | `model>concept` | 1300 | 1× response |
+| 4304 | state | `concept` | 0 | warn |
 
 **Tekstalternatief:** Ronde 1: het concept. Verschijnt: Briefing, Model, Concept. Een vraag reist van Briefing naar Model. Een antwoord reist van Model naar Concept. Concept wordt een waarschuwing.
 
 ### 2. Ronde 2: kritiek, van twee lezers
 
-**Soort:** Techniek · **duur tijdlijn:** 10528 ms · **wat verandert:** Jij, Kritiek, Concept → Jij, Concept → Kritiek
+**Soort:** Techniek · **duur tijdlijn:** 4358 ms · **wat verandert:** Jij, Kritiek, Concept → Jij, Concept → Kritiek
 
 **Uitleg**
 
@@ -66,18 +66,18 @@ Eerst jij: wat zou je veranderen voordat je dit verstuurt? Twee of drie punten, 
 | 0 | enter | `jij` | 560 | van below |
 | 90 | enter | `kritiek` | 560 | van below |
 | 0 | focus | `camera` | 900 | op briefing, model, concept, jij, kritiek |
-| 398 | draw | `concept>jij` | 685 |  |
-| 1083 | travel | `concept>jij` | 4300 | 1× response |
-| 5463 | draw | `concept>kritiek` | 685 |  |
-| 6148 | travel | `concept>kritiek` | 4300 | 1× data |
-| 10528 | state | `jij` | 0 | busy |
-| 10528 | state | `kritiek` | 0 | busy |
+| 398 | draw | `concept>jij` | 600 |  |
+| 998 | travel | `concept>jij` | 1300 | 1× response |
+| 2378 | draw | `concept>kritiek` | 600 |  |
+| 2978 | travel | `concept>kritiek` | 1300 | 1× data |
+| 4358 | state | `jij` | 0 | busy |
+| 4358 | state | `kritiek` | 0 | busy |
 
 **Tekstalternatief:** Ronde 2: kritiek, van twee lezers. Verschijnt: Jij, Kritiek. Een antwoord reist van Concept naar Jij. Een pakketje data reist van Concept naar Kritiek. Jij wordt bezig. Kritiek wordt bezig.
 
 ### 3. Ronde 3: gericht verbeteren
 
-**Soort:** Techniek · **duur tijdlijn:** 12780 ms · **wat verandert:** Jij → Model, Kritiek → Model, Model → Concept
+**Soort:** Techniek · **duur tijdlijn:** 5460 ms · **wat verandert:** Jij → Model, Kritiek → Model, Model → Concept
 
 **Uitleg**
 
@@ -88,20 +88,20 @@ Leg beide lijsten naast elkaar. Wat jullie allebei zien, moet anders. Wat alleen
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op briefing, model, concept, jij, kritiek |
-| 120 | draw | `jij>model` | 685 |  |
-| 805 | travel | `jij>model` | 4300 | 1× request |
-| 5185 | draw | `kritiek>model` | 685 |  |
-| 5870 | travel | `kritiek>model` | 4300 | 1× data |
-| 10250 | travel | `model>concept` | 2450 | 1× response |
-| 12780 | state | `concept` | 0 | ok |
-| 12780 | state | `jij` | 0 | idle |
-| 12780 | state | `kritiek` | 0 | idle |
+| 120 | draw | `jij>model` | 600 |  |
+| 720 | travel | `jij>model` | 1300 | 1× request |
+| 2100 | draw | `kritiek>model` | 600 |  |
+| 2700 | travel | `kritiek>model` | 1300 | 1× data |
+| 4080 | travel | `model>concept` | 1300 | 1× response |
+| 5460 | state | `concept` | 0 | ok |
+| 5460 | state | `jij` | 0 | idle |
+| 5460 | state | `kritiek` | 0 | idle |
 
 **Tekstalternatief:** Ronde 3: gericht verbeteren. Een vraag reist van Jij naar Model. Een pakketje data reist van Kritiek naar Model. Een antwoord reist van Model naar Concept. Concept wordt gelukt. Jij wordt rustig. Kritiek wordt rustig.
 
 ### 4. Ronde 4: controleren
 
-**Soort:** Techniek · **duur tijdlijn:** 6010 ms · **wat verandert:** Eindversie, Concept → Eindversie
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Eindversie, Concept → Eindversie
 
 **Uitleg**
 
@@ -113,9 +113,9 @@ De laatste blik op cijfers, namen, beloftes en de niet-lijst. Stopregel: na rond
 |---:|---|---|---:|---|
 | 0 | enter | `eind` | 560 | van below |
 | 0 | focus | `camera` | 900 | op briefing, model, concept, jij, kritiek, eind |
-| 308 | draw | `concept>eind` | 722 |  |
-| 1030 | travel | `concept>eind` | 4900 | 1× ok |
-| 6010 | state | `eind` | 0 | ok |
+| 308 | draw | `concept>eind` | 600 |  |
+| 908 | travel | `concept>eind` | 1300 | 1× ok |
+| 2288 | state | `eind` | 0 | ok |
 
 **Tekstalternatief:** Ronde 4: controleren. Verschijnt: Eindversie. Een bevestiging reist van Concept naar Eindversie. Eindversie wordt gelukt.
 
@@ -142,7 +142,7 @@ Het concept is netjes, maar het beantwoordt een andere vraag dan de klant stelde
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6580 ms · **wat verandert:** Briefing → Model, Model → Concept, Concept → Jij, Concept → Kritiek, Jij → Model, Kritiek → Model, Concept → Eindversie
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Briefing → Model, Model → Concept, Concept → Jij, Concept → Kritiek, Jij → Model, Kritiek → Model, Concept → Eindversie
 
 **Uitleg**
 
@@ -153,13 +153,13 @@ Concept, kritiek (jij én het model), gericht verbeteren, controleren. Een zeven
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op briefing, model, concept, jij, kritiek, eind |
-| 120 | travel | `briefing>model` | 2450 | 1× request |
-| 380 | travel | `model>concept` | 2450 | 1× request |
-| 640 | travel | `concept>jij` | 4300 | 1× request |
-| 900 | travel | `concept>kritiek` | 4300 | 1× request |
-| 1160 | travel | `jij>model` | 4300 | 1× request |
-| 1420 | travel | `kritiek>model` | 4300 | 1× request |
-| 1680 | travel | `concept>eind` | 4900 | 1× request |
+| 120 | travel | `briefing>model` | 1300 | 1× request |
+| 380 | travel | `model>concept` | 1300 | 1× request |
+| 640 | travel | `concept>jij` | 1300 | 1× request |
+| 900 | travel | `concept>kritiek` | 1300 | 1× request |
+| 1160 | travel | `jij>model` | 1300 | 1× request |
+| 1420 | travel | `kritiek>model` | 1300 | 1× request |
+| 1680 | travel | `concept>eind` | 1300 | 1× request |
 | 1940 | state | `eind` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Briefing naar Model. Een vraag reist van Model naar Concept. Een vraag reist van Concept naar Jij. Een vraag reist van Concept naar Kritiek. Een vraag reist van Jij naar Model. Een vraag reist van Kritiek naar Model. Een vraag reist van Concept naar Eindversie. Eindversie wordt gelukt.

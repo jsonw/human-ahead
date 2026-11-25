@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/ai-verkeer-vier-routes.ts` door `scripts/sce
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `ai` | AI-assistent | AI-assistent | chatgpt.com, perplexity.ai | (-5.75, 0.38) | — |
-| `klik` | Website | Klik met referrer | zichtbaar als referral | (-2.69, -2.69) | — |
-| `direct` | Website | Zonder referrer | telt als direct | (0.38, -5.75) | — |
-| `zoek` | Ophalen | Later googelen | telt als organisch | (5.75, -0.37) | — |
-| `typen` | Telefoon | Naam onthouden | later intypen | (2.69, 2.69) | — |
-| `analytics` | Dashboard | Analytics | ziet één route goed | (-0.37, 5.75) | — |
+| `ai` | AI-assistent | AI-assistent | chatgpt.com, perplexity.ai | (-7.36, 0.48) | — |
+| `klik` | Website | Klik met referrer | zichtbaar als referral | (-3.44, -3.44) | — |
+| `direct` | Website | Zonder referrer | telt als direct | (0.48, -7.36) | — |
+| `zoek` | Ophalen | Later googelen | telt als organisch | (7.36, -0.48) | — |
+| `typen` | Telefoon | Naam onthouden | later intypen | (3.44, 3.44) | — |
+| `analytics` | Dashboard | Analytics | ziet één route goed | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/ai-verkeer-vier-routes.ts` door `scripts/sce
 
 ### 1. Een assistent is een verwijzer
 
-**Soort:** Idee · **duur tijdlijn:** 7892 ms · **wat verandert:** AI-assistent, Klik met referrer, Analytics, AI-assistent → Klik met referrer, Klik met referrer → Analytics
+**Soort:** Idee · **duur tijdlijn:** 4376 ms · **wat verandert:** AI-assistent, Klik met referrer, Analytics, AI-assistent → Klik met referrer, Klik met referrer → Analytics
 
 **Uitleg**
 
@@ -43,17 +43,17 @@ Klikt iemand in een antwoord op een link, dan stuurt de browser meestal het verw
 | 90 | enter | `klik` | 560 | van below |
 | 180 | enter | `analytics` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, klik, analytics |
-| 488 | draw | `ai>klik` | 555 |  |
-| 1043 | travel | `ai>klik` | 2189 | 1× request |
-| 3312 | draw | `klik>analytics` | 657 |  |
-| 3969 | travel | `klik>analytics` | 3843 | 1× data |
-| 7892 | state | `klik` | 0 | ok |
+| 488 | draw | `ai>klik` | 528 |  |
+| 1016 | travel | `ai>klik` | 1300 | 1× request |
+| 2396 | draw | `klik>analytics` | 600 |  |
+| 2996 | travel | `klik>analytics` | 1300 | 1× data |
+| 4376 | state | `klik` | 0 | ok |
 
 **Tekstalternatief:** Een assistent is een verwijzer. Verschijnt: AI-assistent, Klik met referrer, Analytics. Een vraag reist van AI-assistent naar Klik met referrer. Een pakketje data reist van Klik met referrer naar Analytics. Klik met referrer wordt gelukt.
 
 ### 2. Drie routes zitten verstopt
 
-**Soort:** Probleem · **duur tijdlijn:** 15358 ms · **wat verandert:** Zonder referrer, Later googelen, Naam onthouden, AI-assistent → Zonder referrer, AI-assistent → Later googelen, AI-assistent → Naam onthouden
+**Soort:** Probleem · **duur tijdlijn:** 6428 ms · **wat verandert:** Zonder referrer, Later googelen, Naam onthouden, AI-assistent → Zonder referrer, AI-assistent → Later googelen, AI-assistent → Naam onthouden
 
 **Uitleg**
 
@@ -67,21 +67,21 @@ Zonder referrer telt het bezoek als direct. Wie de naam onthoudt en later googel
 | 90 | enter | `zoek` | 560 | van below |
 | 180 | enter | `typen` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, klik, analytics, direct, zoek, typen |
-| 488 | draw | `ai>direct` | 690 |  |
-| 1178 | travel | `ai>direct` | 4379 | 1× request |
-| 5637 | draw | `ai>zoek` | 690 |  |
-| 6327 | travel | `ai>zoek` | 4375 | 1× request |
-| 10782 | draw | `ai>typen` | 657 |  |
-| 11439 | travel | `ai>typen` | 3839 | 1× request |
-| 15358 | state | `direct` | 0 | warn |
-| 15358 | state | `zoek` | 0 | warn |
-| 15358 | state | `typen` | 0 | warn |
+| 488 | draw | `ai>direct` | 600 |  |
+| 1088 | travel | `ai>direct` | 1300 | 1× request |
+| 2468 | draw | `ai>zoek` | 600 |  |
+| 3068 | travel | `ai>zoek` | 1300 | 1× request |
+| 4448 | draw | `ai>typen` | 600 |  |
+| 5048 | travel | `ai>typen` | 1300 | 1× request |
+| 6428 | state | `direct` | 0 | warn |
+| 6428 | state | `zoek` | 0 | warn |
+| 6428 | state | `typen` | 0 | warn |
 
 **Tekstalternatief:** Drie routes zitten verstopt. Verschijnt: Zonder referrer, Later googelen, Naam onthouden. Een vraag reist van AI-assistent naar Zonder referrer. Een vraag reist van AI-assistent naar Later googelen. Een vraag reist van AI-assistent naar Naam onthouden. Zonder referrer wordt een waarschuwing. Later googelen wordt een waarschuwing. Naam onthouden wordt een waarschuwing.
 
 ### 3. AI-verkeer is altijd een ondergrens
 
-**Soort:** Techniek · **duur tijdlijn:** 10405 ms · **wat verandert:** Zonder referrer → Analytics, Later googelen → Analytics
+**Soort:** Techniek · **duur tijdlijn:** 4080 ms · **wat verandert:** Zonder referrer → Analytics, Later googelen → Analytics
 
 **Uitleg**
 
@@ -92,11 +92,11 @@ Wat je meet, is het deel met een herkenbare referrer. Rapporteer het ook zo: "mi
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ai, klik, analytics, direct, zoek, typen |
-| 120 | draw | `direct>analytics` | 690 |  |
-| 810 | travel | `direct>analytics` | 4375 | 1× data |
-| 5265 | draw | `zoek>analytics` | 689 |  |
-| 5954 | travel | `zoek>analytics` | 4371 | 1× data |
-| 10405 | state | `analytics` | 0 | warn |
+| 120 | draw | `direct>analytics` | 600 |  |
+| 720 | travel | `direct>analytics` | 1300 | 1× data |
+| 2100 | draw | `zoek>analytics` | 600 |  |
+| 2700 | travel | `zoek>analytics` | 1300 | 1× data |
+| 4080 | state | `analytics` | 0 | warn |
 
 **Tekstalternatief:** AI-verkeer is altijd een ondergrens. Een pakketje data reist van Zonder referrer naar Analytics. Een pakketje data reist van Later googelen naar Analytics. Analytics wordt een waarschuwing.
 
@@ -123,7 +123,7 @@ Je AI-referral-verkeer is 2% van je bezoek. Wat zeg je in de directievergadering
 
 ### 5. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6051 ms · **wat verandert:** AI-assistent → Klik met referrer, Klik met referrer → Analytics, AI-assistent → Zonder referrer, AI-assistent → Later googelen, AI-assistent → Naam onthouden, Zonder referrer → Analytics, Later googelen → Analytics
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** AI-assistent → Klik met referrer, Klik met referrer → Analytics, AI-assistent → Zonder referrer, AI-assistent → Later googelen, AI-assistent → Naam onthouden, Zonder referrer → Analytics, Later googelen → Analytics
 
 **Uitleg**
 
@@ -134,13 +134,13 @@ Vier routes, één goed zichtbaar. AI-referral-verkeer is een ondergrens; rappor
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ai, klik, analytics, direct, zoek, typen |
-| 120 | travel | `ai>klik` | 2189 | 1× request |
-| 380 | travel | `klik>analytics` | 3843 | 1× request |
-| 640 | travel | `ai>direct` | 4379 | 1× request |
-| 900 | travel | `ai>zoek` | 4375 | 1× request |
-| 1160 | travel | `ai>typen` | 3839 | 1× request |
-| 1420 | travel | `direct>analytics` | 4375 | 1× request |
-| 1680 | travel | `zoek>analytics` | 4371 | 1× request |
+| 120 | travel | `ai>klik` | 1300 | 1× request |
+| 380 | travel | `klik>analytics` | 1300 | 1× request |
+| 640 | travel | `ai>direct` | 1300 | 1× request |
+| 900 | travel | `ai>zoek` | 1300 | 1× request |
+| 1160 | travel | `ai>typen` | 1300 | 1× request |
+| 1420 | travel | `direct>analytics` | 1300 | 1× request |
+| 1680 | travel | `zoek>analytics` | 1300 | 1× request |
 | 1940 | state | `analytics` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van AI-assistent naar Klik met referrer. Een vraag reist van Klik met referrer naar Analytics. Een vraag reist van AI-assistent naar Zonder referrer. Een vraag reist van AI-assistent naar Later googelen. Een vraag reist van AI-assistent naar Naam onthouden. Een vraag reist van Zonder referrer naar Analytics. Een vraag reist van Later googelen naar Analytics. Analytics wordt gelukt.

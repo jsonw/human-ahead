@@ -20,7 +20,7 @@ Bron: `src/content/resources/<naam>.md` (huisformaat: titel, cursusregel, doel, 
 | Soort | Primair | Ook | Reden |
 |---|---|---|---|
 | template, canvas, workbook | DOCX (invullen) | PDF | je moet erin schrijven |
-| checklist | PDF (printen, afvinken) | DOCX | afvinken op papier of scherm |
+| checklist | Afvinken in de app | PDF, DOCX | afvinken op het scherm, of op papier |
 | prompt-set | Kopiëren (in-app) | PDF | je plakt het in een AI-tool |
 
 Presentatie (templates-pagina en afrondingsstap): titel, één zin doel, soortlabel, formaatlabel in de knop ("Download PDF", "Download DOCX", "Kopieer prompts"), en bij een gesloten lidmaatschap "Met Ahead". Geen kale "Download" meer en geen Markdown als standaard.
@@ -32,7 +32,10 @@ Inventaris: 37 materialen in negen cursussen (15 sjablonen, 10 checklists, 6 can
 - Notities: één veld per les, autosave na 800 ms, status "Opslaan… / Opgeslagen / Niet opgeslagen", alleen voor de eigenaar. Staan op de afrondingsstap én blijven bereikbaar via de les.
 - Bronnen: `sources` op de les (titel, url, geraadpleegd, notitie) worden nu getoond bij de afronding; 12 lessen hebben bronnen, de contentaudit noemt waar ze nog ontbreken.
 
+## Afvinken in de app
+
+Elk materiaal heeft een eigen pagina, `/app/templates/<naam>`. Die toont dezelfde inhoud als de PDF, met dezelfde lezer (`src/lib/resource-markdown.ts`, ook gebruikt door het buildscript). Afvinkvakjes werken en blijven per kijker in de browser bewaard (`ha-resource-<naam>`), met een teller en "Leegmaken". Dat is een gemak, geen registratie. Bij een checklist is "Afvinken in de app" de eerste knop; PDF en DOCX blijven beschikbaar. Zonder Ahead toont de pagina wat het materiaal is en een verwijzing naar het lidmaatschap. Getest in `tests/e2e/resources.spec.ts` (desktop en mobiel) en `tests/unit/resource-markdown.test.ts` (elke checklist heeft afvinkvakjes).
+
 ## Nog open
 
-- Een in-app weergave van een checklist (afvinken en bewaren) als alternatief voor downloaden.
 - Bronnen per stap in de scène (nu per les).

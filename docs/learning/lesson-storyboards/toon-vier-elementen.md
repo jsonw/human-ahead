@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/toon-vier-elementen.ts` door `scripts/scene-
 
 ### 1. Klopt, en valt toch verkeerd
 
-**Soort:** Probleem · **duur tijdlijn:** 3222 ms · **wat verandert:** Klant, Antwoord, Antwoord → Klant
+**Soort:** Probleem · **duur tijdlijn:** 2306 ms · **wat verandert:** Klant, Antwoord, Antwoord → Klant
 
 **Uitleg**
 
@@ -43,16 +43,16 @@ Te kort, en de klant voelt zich afgeserveerd. Te lang, en hij vindt het antwoord
 | 0 | enter | `klant` | 560 | van below |
 | 90 | enter | `antwoord` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, antwoord |
-| 398 | draw | `antwoord>klant` | 555 |  |
-| 953 | travel | `antwoord>klant` | 2189 | 1× response |
-| 3222 | state | `antwoord` | 0 | warn |
-| 3222 | state | `klant` | 0 | warn |
+| 398 | draw | `antwoord>klant` | 528 |  |
+| 926 | travel | `antwoord>klant` | 1300 | 1× response |
+| 2306 | state | `antwoord` | 0 | warn |
+| 2306 | state | `klant` | 0 | warn |
 
 **Tekstalternatief:** Klopt, en valt toch verkeerd. Verschijnt: Klant, Antwoord. Een antwoord reist van Antwoord naar Klant. Antwoord wordt een waarschuwing. Klant wordt een waarschuwing.
 
 ### 2. Empathie en helderheid
 
-**Soort:** Techniek · **duur tijdlijn:** 1883 ms · **wat verandert:** Empathie, Helderheid, Empathie · Antwoord, Helderheid · Antwoord
+**Soort:** Techniek · **duur tijdlijn:** 1766 ms · **wat verandert:** Empathie, Helderheid, Empathie · Antwoord, Helderheid · Antwoord
 
 **Uitleg**
 
@@ -65,16 +65,16 @@ Empathie is erkennen, niet meeleven: 'Ik begrijp dat je hierop zit te wachten' i
 | 0 | enter | `empathie` | 560 | van below |
 | 90 | enter | `helderheid` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, antwoord, empathie, helderheid |
-| 398 | draw | `empathie>antwoord` | 555 |  |
-| 1073 | draw | `helderheid>antwoord` | 690 |  |
-| 1883 | state | `empathie` | 0 | ok |
-| 1883 | state | `helderheid` | 0 | ok |
+| 398 | draw | `empathie>antwoord` | 528 |  |
+| 1046 | draw | `helderheid>antwoord` | 600 |  |
+| 1766 | state | `empathie` | 0 | ok |
+| 1766 | state | `helderheid` | 0 | ok |
 
 **Tekstalternatief:** Empathie en helderheid. Verschijnt: Empathie, Helderheid. Empathie hoort bij Antwoord. Helderheid hoort bij Antwoord. Empathie wordt gelukt. Helderheid wordt gelukt.
 
 ### 3. Transparantie: wat je weet, en wie er praat
 
-**Soort:** Techniek · **duur tijdlijn:** 1085 ms · **wat verandert:** Transparantie, Transparantie · Antwoord
+**Soort:** Techniek · **duur tijdlijn:** 1028 ms · **wat verandert:** Transparantie, Transparantie · Antwoord
 
 **Uitleg**
 
@@ -86,14 +86,14 @@ Empathie is erkennen, niet meeleven: 'Ik begrijp dat je hierop zit te wachten' i
 |---:|---|---|---:|---|
 | 0 | enter | `transparantie` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, antwoord, empathie, helderheid, transparantie |
-| 308 | draw | `transparantie>antwoord` | 657 |  |
-| 1085 | state | `transparantie` | 0 | ok |
+| 308 | draw | `transparantie>antwoord` | 600 |  |
+| 1028 | state | `transparantie` | 0 | ok |
 
 **Tekstalternatief:** Transparantie: wat je weet, en wie er praat. Verschijnt: Transparantie. Transparantie hoort bij Antwoord. Transparantie wordt gelukt.
 
 ### 4. Bevestiging, en het toonprofiel
 
-**Soort:** Techniek · **duur tijdlijn:** 4221 ms · **wat verandert:** Bevestiging, Toonprofiel, Bevestiging · Antwoord, Toonprofiel · Antwoord, Antwoord → Klant
+**Soort:** Techniek · **duur tijdlijn:** 3218 ms · **wat verandert:** Bevestiging, Toonprofiel, Bevestiging · Antwoord, Toonprofiel · Antwoord, Antwoord → Klant
 
 **Uitleg**
 
@@ -106,13 +106,13 @@ Wat gebeurt er nu, wie doet wat, wanneer hoort de klant iets. Geen 'kan ik nog i
 | 0 | enter | `bevestiging` | 560 | van below |
 | 90 | enter | `profiel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, antwoord, empathie, helderheid, transparantie, bevestiging, profiel |
-| 398 | draw | `bevestiging>antwoord` | 657 |  |
-| 1175 | draw | `profiel>antwoord` | 657 |  |
-| 1952 | travel | `antwoord>klant` | 2189 | 1× response |
-| 4221 | state | `bevestiging` | 0 | ok |
-| 4221 | state | `profiel` | 0 | ok |
-| 4221 | state | `antwoord` | 0 | ok |
-| 4221 | state | `klant` | 0 | ok |
+| 398 | draw | `bevestiging>antwoord` | 600 |  |
+| 1118 | draw | `profiel>antwoord` | 600 |  |
+| 1838 | travel | `antwoord>klant` | 1300 | 1× response |
+| 3218 | state | `bevestiging` | 0 | ok |
+| 3218 | state | `profiel` | 0 | ok |
+| 3218 | state | `antwoord` | 0 | ok |
+| 3218 | state | `klant` | 0 | ok |
 
 **Tekstalternatief:** Bevestiging, en het toonprofiel. Verschijnt: Bevestiging, Toonprofiel. Bevestiging hoort bij Antwoord. Toonprofiel hoort bij Antwoord. Een antwoord reist van Antwoord naar Klant. Bevestiging wordt gelukt. Toonprofiel wordt gelukt. Antwoord wordt gelukt. Klant wordt gelukt.
 
@@ -139,7 +139,7 @@ Een medewerker leest een AI-concept, past twee zinnen aan en verstuurt het. Moet
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 2309 ms · **wat verandert:** Antwoord → Klant, Empathie · Antwoord, Helderheid · Antwoord, Transparantie · Antwoord, Bevestiging · Antwoord, Toonprofiel · Antwoord
+**Soort:** Samenvatting · **duur tijdlijn:** 1420 ms · **wat verandert:** Antwoord → Klant, Empathie · Antwoord, Helderheid · Antwoord, Transparantie · Antwoord, Bevestiging · Antwoord, Toonprofiel · Antwoord
 
 **Uitleg**
 
@@ -150,7 +150,7 @@ Empathie (één zin), helderheid (één antwoord, concrete stap), transparantie,
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op klant, antwoord, empathie, helderheid, transparantie, bevestiging, profiel |
-| 120 | travel | `antwoord>klant` | 2189 | 1× request |
+| 120 | travel | `antwoord>klant` | 1300 | 1× request |
 | 380 | state | `antwoord` | 0 | ok |
 | 380 | state | `klant` | 0 | ok |
 

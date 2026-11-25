@@ -9,7 +9,7 @@ import { lessonCount, publishedCourses } from "@/content/courses";
 import { glossary } from "@/content/glossary";
 import { courseHue, type Hue } from "@/content/hues";
 import { playbooks } from "@/content/playbooks";
-import { getScene } from "@/content/scenes";
+import type { SceneDef } from "@/engine/types";
 import { tools } from "@/content/tools";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +32,10 @@ type Hit = {
  * met hun lessen, gegroepeerd en op kleur, zodat het ook als inhoudsopgave
  * werkt; met zoekterm blijven de groepen staan en vallen de treffers erin.
  */
-function buildIndex(): Hit[] {
+/** Het scèneregister bouwt 170 scènes op; dat laden we pas als het palet opengaat, niet bij elke pagina. */
+type SceneLookup = (id: string | undefined) => SceneDef | null;
+
+function buildIndex(getScene: SceneLookup | null): Hit[] {
   const hits: Hit[] = [];
   // Staptitels van scènes: vindbaar, maar achter de lessen, en ze springen direct naar die stap.
   const steps: Hit[] = [];
@@ -43,7 +46,7 @@ function buildIndex(): Hit[] {
     hits.push({ kind: "Cursus", title: c.title, sub: c.subtitle, href: `/app/courses/${c.slug}`, group, groupSub, hue, meta: `${lessonCount(c)} lessen` });
     for (const m of c.modules) {
       for (const l of m.lessons) {
-        const scene = getScene(l.scene);
+        const scene = getScene?.(l.scene) ?? null;
         hits.push({
           kind: "Les",
           title: l.title,
@@ -74,12 +77,21 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const index = useMemo(() => buildIndex(), []);
+  const [lookup, setLookup] = useState<SceneLookup | null>(null);
+  useEffect(() => {
+    if (!open || lookup) return;
+    let live = true;
+    void import("@/content/scenes").then((m) => live && setLookup(() => m.getScene));
+    return () => {
+      live = false;
+    };
+  }, [open, lookup]);
+  const index = useMemo(() => buildIndex(lookup), [lookup]);
   const totals = useMemo(() => {
     const lessons = index.filter((h) => h.kind === "Les").length;
-    const steps = publishedCourses.flatMap((c) => c.modules.flatMap((m) => m.lessons)).reduce((n, l) => n + (getScene(l.scene)?.steps.length ?? 0), 0);
+    const steps = publishedCourses.flatMap((c) => c.modules.flatMap((m) => m.lessons)).reduce((n, l) => n + (lookup?.(l.scene)?.steps.length ?? 0), 0);
     return { lessons, steps, terms: glossary.length };
-  }, [index]);
+  }, [index, lookup]);
 
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();

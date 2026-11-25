@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/vier-soorten-assistenten.ts` door `scripts/s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Klantvraag | Klantvraag | voorspelbaar of variërend | (-9.32, 2.44) | — |
-| `faq` | Chat | FAQ-bot | toont een vast antwoord | (-5.4, -1.48) | — |
-| `retrieval` | Ophalen | Retrieval-assistent | zoekt en formuleert | (-1.48, -5.4) | — |
-| `transact` | App | Transactionele assistent | begrensde handelingen | (2.44, -9.32) | — |
-| `agent` | AI-agent | Agent | kiest zelf stappen en tools | (7.36, -0.48) | — |
-| `kb` | Kennisbank | Kennisbank | met het veld grens | (3.44, 3.44) | — |
-| `systeem` | CRM | Jouw software | rechten, bevestiging, log | (-0.48, 7.36) | — |
+| `klant` | Klantvraag | Klantvraag | voorspelbaar of variërend | (-10.78, 2.82) | — |
+| `faq` | Chat | FAQ-bot | toont een vast antwoord | (-6.24, -1.71) | — |
+| `retrieval` | Ophalen | Retrieval-assistent | zoekt en formuleert | (-1.71, -6.24) | — |
+| `transact` | App | Transactionele assistent | begrensde handelingen | (2.82, -10.78) | — |
+| `agent` | AI-agent | Agent | kiest zelf stappen en tools | (8.51, -0.56) | — |
+| `kb` | Kennisbank | Kennisbank | met het veld grens | (3.98, 3.98) | — |
+| `systeem` | CRM | Jouw software | rechten, bevestiging, log | (-0.56, 8.51) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Gegenereerd uit `src/content/scenes/vier-soorten-assistenten.ts` door `scripts/s
 
 ### 2. FAQ-bot: saai, voorspelbaar, veilig
 
-**Soort:** Techniek · **duur tijdlijn:** 7252 ms · **wat verandert:** Klantvraag, Klantvraag → FAQ-bot, FAQ-bot → Klantvraag
+**Soort:** Techniek · **duur tijdlijn:** 4124 ms · **wat verandert:** Klantvraag, Klantvraag → FAQ-bot, FAQ-bot → Klantvraag
 
 **Uitleg**
 
@@ -62,17 +62,17 @@ Herkent waar een vraag over gaat en toont het bijbehorende vaste antwoord, via e
 |---:|---|---|---:|---|
 | 0 | enter | `klant` | 560 | van below |
 | 0 | focus | `camera` | 900 | op faq, retrieval, transact, agent, klant |
-| 308 | draw | `klant>faq` | 592 |  |
-| 900 | travel | `klant>faq` | 2800 | 1× request |
-| 3780 | draw | `faq>klant` | 592 |  |
-| 4372 | travel | `faq>klant` | 2800 | 1× response |
-| 7252 | state | `faq` | 0 | ok |
+| 308 | draw | `klant>faq` | 528 |  |
+| 836 | travel | `klant>faq` | 1300 | 1× request |
+| 2216 | draw | `faq>klant` | 528 |  |
+| 2744 | travel | `faq>klant` | 1300 | 1× response |
+| 4124 | state | `faq` | 0 | ok |
 
 **Tekstalternatief:** FAQ-bot: saai, voorspelbaar, veilig. Verschijnt: Klantvraag. Een vraag reist van Klantvraag naar FAQ-bot. Een antwoord reist van FAQ-bot naar Klantvraag. FAQ-bot wordt gelukt.
 
 ### 3. Retrieval-assistent: zoekt in je kennisbank
 
-**Soort:** Techniek · **duur tijdlijn:** 24632 ms · **wat verandert:** Kennisbank, Klantvraag → Retrieval-assistent, Retrieval-assistent → Kennisbank, Kennisbank → Retrieval-assistent, Retrieval-assistent → Klantvraag
+**Soort:** Techniek · **duur tijdlijn:** 8228 ms · **wat verandert:** Kennisbank, Klantvraag → Retrieval-assistent, Retrieval-assistent → Kennisbank, Kennisbank → Retrieval-assistent, Retrieval-assistent → Klantvraag
 
 **Uitleg**
 
@@ -84,22 +84,22 @@ Zoekt bij elke vraag de relevante regels op en formuleert daar een antwoord mee,
 |---:|---|---|---:|---|
 | 0 | enter | `kb` | 560 | van below |
 | 0 | focus | `camera` | 900 | op faq, retrieval, transact, agent, klant, kb |
-| 308 | draw | `klant>retrieval` | 765 |  |
-| 1073 | travel | `klant>retrieval` | 5600 | 1× request |
-| 6753 | draw | `retrieval>kb` | 723 |  |
-| 7476 | travel | `retrieval>kb` | 4914 | 1× request |
-| 12470 | draw | `kb>retrieval` | 723 |  |
-| 13193 | travel | `kb>retrieval` | 4914 | 1× data |
-| 18187 | draw | `retrieval>klant` | 765 |  |
-| 18952 | travel | `retrieval>klant` | 5600 | 1× response |
-| 24632 | state | `retrieval` | 0 | ok |
-| 24632 | state | `kb` | 0 | ok |
+| 308 | draw | `klant>retrieval` | 600 |  |
+| 908 | travel | `klant>retrieval` | 1300 | 1× request |
+| 2288 | draw | `retrieval>kb` | 600 |  |
+| 2888 | travel | `retrieval>kb` | 1300 | 1× request |
+| 4268 | draw | `kb>retrieval` | 600 |  |
+| 4868 | travel | `kb>retrieval` | 1300 | 1× data |
+| 6248 | draw | `retrieval>klant` | 600 |  |
+| 6848 | travel | `retrieval>klant` | 1300 | 1× response |
+| 8228 | state | `retrieval` | 0 | ok |
+| 8228 | state | `kb` | 0 | ok |
 
 **Tekstalternatief:** Retrieval-assistent: zoekt in je kennisbank. Verschijnt: Kennisbank. Een vraag reist van Klantvraag naar Retrieval-assistent. Een vraag reist van Retrieval-assistent naar Kennisbank. Een pakketje data reist van Kennisbank naar Retrieval-assistent. Een antwoord reist van Retrieval-assistent naar Klantvraag. Retrieval-assistent wordt gelukt. Kennisbank wordt gelukt.
 
 ### 4. Transactioneel en agent: een nieuwe soort fout
 
-**Soort:** Probleem · **duur tijdlijn:** 32032 ms · **wat verandert:** Jouw software, Klantvraag → Transactionele assistent, Transactionele assistent → Jouw software, Jouw software → Transactionele assistent, Agent → Jouw software
+**Soort:** Probleem · **duur tijdlijn:** 8228 ms · **wat verandert:** Jouw software, Klantvraag → Transactionele assistent, Transactionele assistent → Jouw software, Jouw software → Transactionele assistent, Agent → Jouw software
 
 **Uitleg**
 
@@ -111,16 +111,16 @@ Een transactionele assistent doet iets: een orderstatus nakijken, een afspraak v
 |---:|---|---|---:|---|
 | 0 | enter | `systeem` | 560 | van below |
 | 0 | focus | `camera` | 900 | op faq, retrieval, transact, agent, klant, kb, systeem |
-| 308 | draw | `klant>transact` | 937 |  |
-| 1245 | travel | `klant>transact` | 8400 | 1× request |
-| 9725 | draw | `transact>systeem` | 851 |  |
-| 10576 | travel | `transact>systeem` | 7000 | 1× request |
-| 17656 | draw | `systeem>transact` | 851 |  |
-| 18507 | travel | `systeem>transact` | 7000 | 1× ok |
-| 25587 | draw | `agent>systeem` | 765 |  |
-| 26352 | travel | `agent>systeem` | 5600 | 1× request |
-| 32032 | state | `transact` | 0 | warn |
-| 32032 | state | `agent` | 0 | error |
+| 308 | draw | `klant>transact` | 600 |  |
+| 908 | travel | `klant>transact` | 1300 | 1× request |
+| 2288 | draw | `transact>systeem` | 600 |  |
+| 2888 | travel | `transact>systeem` | 1300 | 1× request |
+| 4268 | draw | `systeem>transact` | 600 |  |
+| 4868 | travel | `systeem>transact` | 1300 | 1× ok |
+| 6248 | draw | `agent>systeem` | 600 |  |
+| 6848 | travel | `agent>systeem` | 1300 | 1× request |
+| 8228 | state | `transact` | 0 | warn |
+| 8228 | state | `agent` | 0 | error |
 
 **Tekstalternatief:** Transactioneel en agent: een nieuwe soort fout. Verschijnt: Jouw software. Een vraag reist van Klantvraag naar Transactionele assistent. Een vraag reist van Transactionele assistent naar Jouw software. Een bevestiging reist van Jouw software naar Transactionele assistent. Een vraag reist van Agent naar Jouw software. Transactionele assistent wordt een waarschuwing. Agent wordt een fout.
 
@@ -147,7 +147,7 @@ Een klant vraagt in de chat om een retour te regelen en het geld terug te storte
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 10080 ms · **wat verandert:** Klantvraag → FAQ-bot, FAQ-bot → Klantvraag, Klantvraag → Retrieval-assistent, Retrieval-assistent → Kennisbank, Kennisbank → Retrieval-assistent, Retrieval-assistent → Klantvraag, Klantvraag → Transactionele assistent, Transactionele assistent → Jouw software, Jouw software → Transactionele assistent, Agent → Jouw software
+**Soort:** Samenvatting · **duur tijdlijn:** 3760 ms · **wat verandert:** Klantvraag → FAQ-bot, FAQ-bot → Klantvraag, Klantvraag → Retrieval-assistent, Retrieval-assistent → Kennisbank, Kennisbank → Retrieval-assistent, Retrieval-assistent → Klantvraag, Klantvraag → Transactionele assistent, Transactionele assistent → Jouw software, Jouw software → Transactionele assistent, Agent → Jouw software
 
 **Uitleg**
 
@@ -158,16 +158,16 @@ FAQ-bot, retrieval-assistent, transactionele assistent, agent. Twee vragen bepal
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op faq, retrieval, transact, agent, klant, kb, systeem |
-| 120 | travel | `klant>faq` | 2800 | 1× request |
-| 380 | travel | `faq>klant` | 2800 | 1× request |
-| 640 | travel | `klant>retrieval` | 5600 | 1× request |
-| 900 | travel | `retrieval>kb` | 4914 | 1× request |
-| 1160 | travel | `kb>retrieval` | 4914 | 1× request |
-| 1420 | travel | `retrieval>klant` | 5600 | 1× request |
-| 1680 | travel | `klant>transact` | 8400 | 1× request |
-| 1940 | travel | `transact>systeem` | 7000 | 1× request |
-| 2200 | travel | `systeem>transact` | 7000 | 1× request |
-| 2460 | travel | `agent>systeem` | 5600 | 1× request |
+| 120 | travel | `klant>faq` | 1300 | 1× request |
+| 380 | travel | `faq>klant` | 1300 | 1× request |
+| 640 | travel | `klant>retrieval` | 1300 | 1× request |
+| 900 | travel | `retrieval>kb` | 1300 | 1× request |
+| 1160 | travel | `kb>retrieval` | 1300 | 1× request |
+| 1420 | travel | `retrieval>klant` | 1300 | 1× request |
+| 1680 | travel | `klant>transact` | 1300 | 1× request |
+| 1940 | travel | `transact>systeem` | 1300 | 1× request |
+| 2200 | travel | `systeem>transact` | 1300 | 1× request |
+| 2460 | travel | `agent>systeem` | 1300 | 1× request |
 | 2720 | state | `faq` | 0 | ok |
 | 2720 | state | `retrieval` | 0 | ok |
 | 2720 | state | `transact` | 0 | ok |

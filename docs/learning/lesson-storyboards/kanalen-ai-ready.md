@@ -52,7 +52,7 @@ Je website is één bron, vaak de grootste, zelden de enige. Hoe meer bronnen he
 
 ### 2. Ooit geleerd versus live opgezocht
 
-**Soort:** Techniek · **duur tijdlijn:** 21857 ms · **wat verandert:** Training, Training → AI-systeem, Website → AI-systeem, Bedrijfsprofiel → AI-systeem, LinkedIn → AI-systeem, Reviews → AI-systeem
+**Soort:** Techniek · **duur tijdlijn:** 10136 ms · **wat verandert:** Training, Training → AI-systeem, Website → AI-systeem, Bedrijfsprofiel → AI-systeem, LinkedIn → AI-systeem, Reviews → AI-systeem
 
 **Uitleg**
 
@@ -65,22 +65,22 @@ Wat in de training zat, verandert niet door een aanpassing van vandaag; voor het
 | 0 | enter | `training` | 560 | van below |
 | 0 | focus | `camera` | 900 | op systeem, site, profiel, linkedin, reviews, gids, training |
 | 308 | draw | `training>systeem` | 528 |  |
-| 836 | travel | `training>systeem` | 1750 | 1× data |
-| 2666 | draw | `site>systeem` | 636 |  |
-| 3302 | travel | `site>systeem` | 3500 | 1× data |
-| 6882 | draw | `profiel>systeem` | 743 |  |
-| 7625 | travel | `profiel>systeem` | 5250 | 1× data |
-| 12955 | draw | `linkedin>systeem` | 690 |  |
-| 13645 | travel | `linkedin>systeem` | 4375 | 1× data |
-| 18100 | draw | `reviews>systeem` | 609 |  |
-| 18709 | travel | `reviews>systeem` | 3068 | 1× data |
-| 21857 | state | `training` | 0 | waiting |
+| 836 | travel | `training>systeem` | 1300 | 1× data |
+| 2216 | draw | `site>systeem` | 600 |  |
+| 2816 | travel | `site>systeem` | 1300 | 1× data |
+| 4196 | draw | `profiel>systeem` | 600 |  |
+| 4796 | travel | `profiel>systeem` | 1300 | 1× data |
+| 6176 | draw | `linkedin>systeem` | 600 |  |
+| 6776 | travel | `linkedin>systeem` | 1300 | 1× data |
+| 8156 | draw | `reviews>systeem` | 600 |  |
+| 8756 | travel | `reviews>systeem` | 1300 | 1× data |
+| 10136 | state | `training` | 0 | waiting |
 
 **Tekstalternatief:** Ooit geleerd versus live opgezocht. Verschijnt: Training. Een pakketje data reist van Training naar AI-systeem. Een pakketje data reist van Website naar AI-systeem. Een pakketje data reist van Bedrijfsprofiel naar AI-systeem. Een pakketje data reist van LinkedIn naar AI-systeem. Een pakketje data reist van Reviews naar AI-systeem. Training wordt gedimd.
 
 ### 3. Verouderd is erger dan ontbrekend
 
-**Soort:** Probleem · **duur tijdlijn:** 3877 ms · **wat verandert:** Directory → AI-systeem
+**Soort:** Probleem · **duur tijdlijn:** 2100 ms · **wat verandert:** Directory → AI-systeem
 
 **Uitleg**
 
@@ -91,10 +91,10 @@ Een directory met je oude adres en een dienst die je niet meer doet, spreekt je 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op systeem, site, profiel, linkedin, reviews, gids, training |
-| 120 | draw | `gids>systeem` | 609 |  |
-| 729 | travel | `gids>systeem` | 3068 | 1× error |
-| 3877 | state | `gids` | 0 | error |
-| 3877 | state | `systeem` | 0 | warn |
+| 120 | draw | `gids>systeem` | 600 |  |
+| 720 | travel | `gids>systeem` | 1300 | 1× error |
+| 2100 | state | `gids` | 0 | error |
+| 2100 | state | `systeem` | 0 | warn |
 
 **Tekstalternatief:** Verouderd is erger dan ontbrekend. Een fout reist van Directory naar AI-systeem. Directory wordt een fout. AI-systeem wordt een waarschuwing.
 
@@ -121,7 +121,7 @@ Je hebt geen tijd voor alle kanalen. Wat doe je met de directory die je niet bij
 
 ### 5. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 16633 ms · **wat verandert:** Website → AI-systeem, Bedrijfsprofiel → AI-systeem, LinkedIn → AI-systeem, Reviews → AI-systeem
+**Soort:** Samenvatting · **duur tijdlijn:** 5640 ms · **wat verandert:** Website → AI-systeem, Bedrijfsprofiel → AI-systeem, LinkedIn → AI-systeem, Reviews → AI-systeem
 
 **Uitleg**
 
@@ -132,11 +132,11 @@ Vijf kanalen tellen voor het MKB: bedrijfsprofiel, LinkedIn, reviews, directorie
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op systeem, site, profiel, linkedin, reviews, gids, training |
-| 120 | travel | `site>systeem` | 3500 | 1× data |
-| 3700 | travel | `profiel>systeem` | 5250 | 1× data |
-| 9030 | travel | `linkedin>systeem` | 4375 | 1× data |
-| 13485 | travel | `reviews>systeem` | 3068 | 1× data |
-| 16633 | state | `systeem` | 0 | ok |
-| 16633 | state | `gids` | 0 | idle |
+| 120 | travel | `site>systeem` | 1300 | 1× data |
+| 1500 | travel | `profiel>systeem` | 1300 | 1× data |
+| 2880 | travel | `linkedin>systeem` | 1300 | 1× data |
+| 4260 | travel | `reviews>systeem` | 1300 | 1× data |
+| 5640 | state | `systeem` | 0 | ok |
+| 5640 | state | `gids` | 0 | idle |
 
 **Tekstalternatief:** Samengevat. Een pakketje data reist van Website naar AI-systeem. Een pakketje data reist van Bedrijfsprofiel naar AI-systeem. Een pakketje data reist van LinkedIn naar AI-systeem. Een pakketje data reist van Reviews naar AI-systeem. AI-systeem wordt gelukt. Directory wordt rustig.

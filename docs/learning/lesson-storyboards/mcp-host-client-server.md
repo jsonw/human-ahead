@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/mcp-host-client-server.ts` door `scripts/sce
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `medewerker` | Medewerker | Medewerker | wie kan donderdag in Leusden? | (-5.15, 0.34) | — |
-| `host` | AI-assistent | Host | waar je praat; de ja/nee-knop | (-2.41, -2.41) | — |
-| `client` | Gateway | Client | het verkeer, onzichtbaar | (0.34, -5.15) | — |
-| `server` | Integratiehub | MCP-server | de grens: wat hij aanbiedt | (5.15, -0.34) | — |
-| `planning` | Agenda | Planning | jouw systeem | (2.41, 2.41) | — |
-| `account` | Sleutel | Leesaccount | alleen lezen | (-0.34, 5.15) | — |
+| `medewerker` | Medewerker | Medewerker | wie kan donderdag in Leusden? | (-11.04, 0.72) | — |
+| `host` | AI-assistent | Host | waar je praat; de ja/nee-knop | (-5.16, -5.16) | — |
+| `client` | Gateway | Client | het verkeer, onzichtbaar | (0.72, -11.04) | — |
+| `server` | Integratiehub | MCP-server | de grens: wat hij aanbiedt | (11.04, -0.72) | — |
+| `planning` | Agenda | Planning | jouw systeem | (5.16, 5.16) | — |
+| `account` | Sleutel | Leesaccount | alleen lezen | (-0.72, 11.04) | — |
 
 ## Verbindingen
 
@@ -49,7 +49,7 @@ Host: de app waarin je met de assistent praat. Client: het onzichtbare deel dat 
 
 ### 2. De vraag komt binnen bij de host
 
-**Soort:** Techniek · **duur tijdlijn:** 2890 ms · **wat verandert:** Medewerker, Medewerker → Host
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Medewerker, Medewerker → Host
 
 **Uitleg**
 
@@ -61,15 +61,15 @@ De assistent ziet welke servers zijn aangesloten en welke tools die aanbieden. H
 |---:|---|---|---:|---|
 | 0 | enter | `medewerker` | 560 | van below |
 | 0 | focus | `camera` | 900 | op host, client, server, planning, medewerker |
-| 308 | draw | `medewerker>host` | 541 |  |
-| 849 | travel | `medewerker>host` | 1961 | 1× request |
-| 2890 | state | `host` | 0 | busy |
+| 308 | draw | `medewerker>host` | 528 |  |
+| 836 | travel | `medewerker>host` | 1300 | 1× request |
+| 2216 | state | `host` | 0 | busy |
 
 **Tekstalternatief:** De vraag komt binnen bij de host. Verschijnt: Medewerker. Een vraag reist van Medewerker naar Host. Host wordt bezig.
 
 ### 3. Client naar server, met het account van de server
 
-**Soort:** Techniek · **duur tijdlijn:** 12984 ms · **wat verandert:** Leesaccount, Host → Client, Client → MCP-server, Leesaccount · MCP-server, MCP-server → Planning, Planning → MCP-server
+**Soort:** Techniek · **duur tijdlijn:** 8732 ms · **wat verandert:** Leesaccount, Host → Client, Client → MCP-server, Leesaccount · MCP-server, MCP-server → Planning, Planning → MCP-server
 
 **Uitleg**
 
@@ -81,23 +81,23 @@ De client vertaalt de aanroep naar een bericht dat de server begrijpt. De server
 |---:|---|---|---:|---|
 | 0 | enter | `account` | 560 | van below |
 | 0 | focus | `camera` | 900 | op host, client, server, planning, medewerker, account |
-| 308 | draw | `host>client` | 541 |  |
-| 849 | travel | `host>client` | 1961 | 1× request |
-| 2890 | draw | `client>server` | 632 |  |
-| 3522 | travel | `client>server` | 3436 | 1× request |
-| 7038 | draw | `account>server` | 662 |  |
-| 7820 | draw | `server>planning` | 541 |  |
-| 8361 | travel | `server>planning` | 1961 | 1× request |
-| 10402 | draw | `planning>server` | 541 |  |
-| 10943 | travel | `planning>server` | 1961 | 1× data |
-| 12984 | state | `account` | 0 | ok |
-| 12984 | state | `server` | 0 | ok |
+| 308 | draw | `host>client` | 528 |  |
+| 836 | travel | `host>client` | 1300 | 1× request |
+| 2216 | draw | `client>server` | 600 |  |
+| 2816 | travel | `client>server` | 1300 | 1× request |
+| 4196 | draw | `account>server` | 600 |  |
+| 4916 | draw | `server>planning` | 528 |  |
+| 5444 | travel | `server>planning` | 1300 | 1× request |
+| 6824 | draw | `planning>server` | 528 |  |
+| 7352 | travel | `planning>server` | 1300 | 1× data |
+| 8732 | state | `account` | 0 | ok |
+| 8732 | state | `server` | 0 | ok |
 
 **Tekstalternatief:** Client naar server, met het account van de server. Verschijnt: Leesaccount. Een vraag reist van Host naar Client. Een vraag reist van Client naar MCP-server. Leesaccount hoort bij MCP-server. Een vraag reist van MCP-server naar Planning. Een pakketje data reist van Planning naar MCP-server. Leesaccount wordt gelukt. MCP-server wordt gelukt.
 
 ### 4. Antwoord terug, en de grens
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 9432 ms · **wat verandert:** MCP-server → Client, Client → Host, Host → Medewerker
+**Soort:** Voorbeeld · **duur tijdlijn:** 5916 ms · **wat verandert:** MCP-server → Client, Client → Host, Host → Medewerker
 
 **Uitleg**
 
@@ -108,14 +108,14 @@ Twee monteurs zijn donderdag in de buurt, één heeft een gat van twee uur. Vraa
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op host, client, server, planning, medewerker, account |
-| 120 | draw | `server>client` | 632 |  |
-| 752 | travel | `server>client` | 3436 | 1× response |
-| 4268 | draw | `client>host` | 541 |  |
-| 4809 | travel | `client>host` | 1961 | 1× response |
-| 6850 | draw | `host>medewerker` | 541 |  |
-| 7391 | travel | `host>medewerker` | 1961 | 1× response |
-| 9432 | state | `host` | 0 | ok |
-| 9432 | state | `medewerker` | 0 | ok |
+| 120 | draw | `server>client` | 600 |  |
+| 720 | travel | `server>client` | 1300 | 1× response |
+| 2100 | draw | `client>host` | 528 |  |
+| 2628 | travel | `client>host` | 1300 | 1× response |
+| 4008 | draw | `host>medewerker` | 528 |  |
+| 4536 | travel | `host>medewerker` | 1300 | 1× response |
+| 5916 | state | `host` | 0 | ok |
+| 5916 | state | `medewerker` | 0 | ok |
 
 **Tekstalternatief:** Antwoord terug, en de grens. Een antwoord reist van MCP-server naar Client. Een antwoord reist van Client naar Host. Een antwoord reist van Host naar Medewerker. Host wordt gelukt. Medewerker wordt gelukt.
 
@@ -161,7 +161,7 @@ Een MCP-server van een onbekende partij, voor je CRM met klantgegevens. Hij bied
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4856 ms · **wat verandert:** Medewerker → Host, Host → Client, Client → MCP-server, Leesaccount · MCP-server, MCP-server → Planning, Planning → MCP-server, MCP-server → Client, Client → Host, Host → Medewerker
+**Soort:** Samenvatting · **duur tijdlijn:** 3240 ms · **wat verandert:** Medewerker → Host, Host → Client, Client → MCP-server, Leesaccount · MCP-server, MCP-server → Planning, Planning → MCP-server, MCP-server → Client, Client → Host, Host → Medewerker
 
 **Uitleg**
 
@@ -172,14 +172,14 @@ Host (waar je praat), client (het verkeer), server (de grens), tools (doen), con
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op host, client, server, planning, medewerker, account |
-| 120 | travel | `medewerker>host` | 1961 | 1× request |
-| 380 | travel | `host>client` | 1961 | 1× request |
-| 640 | travel | `client>server` | 3436 | 1× request |
-| 900 | travel | `server>planning` | 1961 | 1× request |
-| 1160 | travel | `planning>server` | 1961 | 1× request |
-| 1420 | travel | `server>client` | 3436 | 1× request |
-| 1680 | travel | `client>host` | 1961 | 1× request |
-| 1940 | travel | `host>medewerker` | 1961 | 1× request |
+| 120 | travel | `medewerker>host` | 1300 | 1× request |
+| 380 | travel | `host>client` | 1300 | 1× request |
+| 640 | travel | `client>server` | 1300 | 1× request |
+| 900 | travel | `server>planning` | 1300 | 1× request |
+| 1160 | travel | `planning>server` | 1300 | 1× request |
+| 1420 | travel | `server>client` | 1300 | 1× request |
+| 1680 | travel | `client>host` | 1300 | 1× request |
+| 1940 | travel | `host>medewerker` | 1300 | 1× request |
 | 2200 | state | `account` | 0 | ok |
 | 2200 | state | `server` | 0 | ok |
 | 2200 | state | `host` | 0 | ok |

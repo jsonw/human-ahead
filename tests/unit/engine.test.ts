@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { aiAssistentScene } from "@/content/scenes/ai-assistent";
 import { allScenes, getScene } from "@/content/scenes";
+import { stageOverflow } from "@/content/scenes/patterns";
 import { publishedCourses } from "@/content/courses";
 import { Camera } from "@/engine/camera";
 import { easings } from "@/engine/easing";
 import { depthKey, project } from "@/engine/iso";
 import { Clock, endState, evaluate, initialState, stepDuration } from "@/engine/timeline";
 import { defineScene } from "@/engine/types";
-import { layoutIssues } from "@/engine/layout";
+import { labelDrift, layoutIssues } from "@/engine/layout";
 
 describe("easing", () => {
   it("begint op 0 en eindigt op 1", () => {
@@ -72,6 +73,17 @@ describe("alle scènes", () => {
     const copy = structuredClone(s);
     copy.steps[0].timeline.push({ action: "travel", target: dep.id, start: 0, duration: 1000, easing: "linear", count: 1, stagger: 0, direction: "forward", tone: "data" });
     expect(evaluate(copy, 0, initialState(copy), 500).particles.filter((p) => p.connection === dep.id)).toHaveLength(0);
+  });
+  it("in geen enkele stap staat een label dichter bij een ander object dan bij het eigen object", () => {
+    for (const s of allScenes) {
+      const drift = labelDrift(s);
+      expect(drift, `${s.id}: ${drift.map((d) => `${d.step}/${d.id} bij ${d.nearer}`).join(", ")}`).toEqual([]);
+    }
+  });
+  it("elke scène past in elke stap op het lespodium van een laptop (1280 px), zodat niets aan de rand wordt afgesneden", () => {
+    // Twee handgeschreven scènes met twaalf objecten passen pas vanaf het ontwerpformaat (1440 px); zie motion-semantics.md.
+    const wide = new Set(["stemprofiel-bouwen", "rag-ophalen-context-antwoorden"]);
+    for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 120 : 2);
   });
   it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {
     for (const s of allScenes) {

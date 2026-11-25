@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/roi-vijf-bronnen.ts` door `scripts/scene-sto
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `nulmeting` | Rapport | Nulmeting | een representatieve week | (-7.28, 1.91) | — |
-| `tijd` | Geheugen | Tijd | pas waarde met een bestemming | (-4.22, -1.16) | — |
-| `omzet` | CRM | Omzet | het getal dat je al bijhoudt | (-1.16, -4.22) | — |
-| `vermeden` | Archiefdoos | Vermeden kosten | aanname of feit | (1.91, -7.28) | — |
-| `kwaliteit` | Goedkeuring | Kwaliteit | tel correcties, vóór en ná | (5.75, -0.37) | — |
-| `risico` | Kluis | Risico | in woorden, niet in euro's | (2.69, 2.69) | — |
-| `kosten` | Spreadsheet | Kostenkant | zes posten | (-0.37, 5.75) | — |
+| `nulmeting` | Rapport | Nulmeting | een representatieve week | (-12.23, 3.2) | — |
+| `tijd` | Geheugen | Tijd | pas waarde met een bestemming | (-7.09, -1.94) | — |
+| `omzet` | CRM | Omzet | het getal dat je al bijhoudt | (-1.94, -7.09) | — |
+| `vermeden` | Archiefdoos | Vermeden kosten | aanname of feit | (3.2, -12.23) | — |
+| `kwaliteit` | Goedkeuring | Kwaliteit | tel correcties, vóór en ná | (9.66, -0.63) | — |
+| `risico` | Kluis | Risico | in woorden, niet in euro's | (4.51, 4.51) | — |
+| `kosten` | Spreadsheet | Kostenkant | zes posten | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -48,7 +48,7 @@ Gegenereerd uit `src/content/scenes/roi-vijf-bronnen.ts` door `scripts/scene-sto
 
 ### 2. Tijd: pas waarde met een bestemming
 
-**Soort:** Techniek · **duur tijdlijn:** 3132 ms · **wat verandert:** Nulmeting, Nulmeting → Tijd
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Nulmeting, Nulmeting → Tijd
 
 **Uitleg**
 
@@ -60,16 +60,16 @@ Nulmeting vooraf, meting erna op dezelfde manier, maal frequentie, min de contro
 |---:|---|---|---:|---|
 | 0 | enter | `nulmeting` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tijd, nulmeting |
-| 308 | draw | `nulmeting>tijd` | 555 |  |
-| 863 | travel | `nulmeting>tijd` | 2189 | 1× data |
-| 3132 | state | `nulmeting` | 0 | ok |
-| 3132 | state | `tijd` | 0 | ok |
+| 308 | draw | `nulmeting>tijd` | 528 |  |
+| 836 | travel | `nulmeting>tijd` | 1300 | 1× data |
+| 2216 | state | `nulmeting` | 0 | ok |
+| 2216 | state | `tijd` | 0 | ok |
 
 **Tekstalternatief:** Tijd: pas waarde met een bestemming. Verschijnt: Nulmeting. Een pakketje data reist van Nulmeting naar Tijd. Nulmeting wordt gelukt. Tijd wordt gelukt.
 
 ### 3. Omzet en vermeden kosten
 
-**Soort:** Techniek · **duur tijdlijn:** 8364 ms · **wat verandert:** Omzet, Vermeden kosten, Tijd → Omzet, Tijd → Vermeden kosten
+**Soort:** Techniek · **duur tijdlijn:** 4286 ms · **wat verandert:** Omzet, Vermeden kosten, Tijd → Omzet, Tijd → Vermeden kosten
 
 **Uitleg**
 
@@ -82,12 +82,12 @@ Omzet meet je met het getal dat je toch al bijhoudt: aantal offertes, doorloopti
 | 0 | enter | `omzet` | 560 | van below |
 | 90 | enter | `vermeden` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tijd, nulmeting, omzet, vermeden |
-| 398 | draw | `tijd>omzet` | 555 |  |
-| 953 | travel | `tijd>omzet` | 2186 | 1× data |
-| 3219 | draw | `tijd>vermeden` | 690 |  |
-| 3909 | travel | `tijd>vermeden` | 4375 | 1× data |
-| 8364 | state | `omzet` | 0 | ok |
-| 8364 | state | `vermeden` | 0 | ok |
+| 398 | draw | `tijd>omzet` | 528 |  |
+| 926 | travel | `tijd>omzet` | 1300 | 1× data |
+| 2306 | draw | `tijd>vermeden` | 600 |  |
+| 2906 | travel | `tijd>vermeden` | 1300 | 1× data |
+| 4286 | state | `omzet` | 0 | ok |
+| 4286 | state | `vermeden` | 0 | ok |
 
 **Tekstalternatief:** Omzet en vermeden kosten. Verschijnt: Omzet, Vermeden kosten. Een pakketje data reist van Tijd naar Omzet. Een pakketje data reist van Tijd naar Vermeden kosten. Omzet wordt gelukt. Vermeden kosten wordt gelukt.
 
@@ -154,7 +154,7 @@ Licenties, opzetten, leren, controleren, fouten, beheer. Controletijd is structu
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5015 ms · **wat verandert:** Nulmeting → Tijd, Tijd → Omzet, Tijd → Vermeden kosten
+**Soort:** Samenvatting · **duur tijdlijn:** 1940 ms · **wat verandert:** Nulmeting → Tijd, Tijd → Omzet, Tijd → Vermeden kosten
 
 **Uitleg**
 
@@ -165,9 +165,9 @@ Vijf soorten opbrengst: tijd, omzet, vermeden kosten, kwaliteit, risico. Nooit a
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op tijd, nulmeting, omzet, vermeden, kwaliteit, risico, kosten |
-| 120 | travel | `nulmeting>tijd` | 2189 | 1× request |
-| 380 | travel | `tijd>omzet` | 2186 | 1× request |
-| 640 | travel | `tijd>vermeden` | 4375 | 1× request |
+| 120 | travel | `nulmeting>tijd` | 1300 | 1× request |
+| 380 | travel | `tijd>omzet` | 1300 | 1× request |
+| 640 | travel | `tijd>vermeden` | 1300 | 1× request |
 | 900 | state | `kosten` | 0 | ok |
 | 900 | state | `tijd` | 0 | ok |
 

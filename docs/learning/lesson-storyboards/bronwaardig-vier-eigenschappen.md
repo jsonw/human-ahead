@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/bronwaardig-vier-eigenschappen.ts` door `scr
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `pagina` | Artikel | Jouw pagina |  | (-5.75, 0.38) | — |
-| `direct` | Prompt | Directheid | antwoord in zin één en twee | (-2.69, -2.69) | — |
-| `bewijs` | Rapport | Bewijs | eigen cijfer, project, bron | (0.38, -5.75) | — |
-| `expert` | Expert | Expertise | wie zegt dit, en waarom | (5.75, -0.37) | — |
-| `origineel` | Canvas | Originele bijdrage | de zin die alleen jij kon schrijven | (2.69, 2.69) | — |
-| `ai` | Taalmodel | Antwoordmachine | kiest wat het kan overnemen | (-0.37, 5.75) | — |
+| `pagina` | Artikel | Jouw pagina |  | (-11.04, 0.72) | — |
+| `direct` | Prompt | Directheid | antwoord in zin één en twee | (-5.16, -5.16) | — |
+| `bewijs` | Rapport | Bewijs | eigen cijfer, project, bron | (0.72, -11.04) | — |
+| `expert` | Expert | Expertise | wie zegt dit, en waarom | (11.04, -0.72) | — |
+| `origineel` | Canvas | Originele bijdrage | de zin die alleen jij kon schrijven | (5.16, 5.16) | — |
+| `ai` | Taalmodel | Antwoordmachine | kiest wat het kan overnemen | (-0.72, 11.04) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Een antwoordmachine zoekt de pagina die het makkelijkst te gebruiken is én iets
 
 ### 2. Directheid en bewijs
 
-**Soort:** Techniek · **duur tijdlijn:** 1605 ms · **wat verandert:** Directheid · Jouw pagina, Bewijs · Jouw pagina
+**Soort:** Techniek · **duur tijdlijn:** 1488 ms · **wat verandert:** Directheid · Jouw pagina, Bewijs · Jouw pagina
 
 **Uitleg**
 
@@ -61,16 +61,16 @@ Het antwoord staat in de eerste twee zinnen. En elke bewering hangt ergens aan: 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel |
-| 120 | draw | `direct>pagina` | 555 |  |
-| 795 | draw | `bewijs>pagina` | 690 |  |
-| 1605 | state | `direct` | 0 | ok |
-| 1605 | state | `bewijs` | 0 | ok |
+| 120 | draw | `direct>pagina` | 528 |  |
+| 768 | draw | `bewijs>pagina` | 600 |  |
+| 1488 | state | `direct` | 0 | ok |
+| 1488 | state | `bewijs` | 0 | ok |
 
 **Tekstalternatief:** Directheid en bewijs. Directheid hoort bij Jouw pagina. Bewijs hoort bij Jouw pagina. Directheid wordt gelukt. Bewijs wordt gelukt.
 
 ### 3. Expertise en originele bijdrage
 
-**Soort:** Techniek · **duur tijdlijn:** 1707 ms · **wat verandert:** Expertise · Jouw pagina, Originele bijdrage · Jouw pagina
+**Soort:** Techniek · **duur tijdlijn:** 1560 ms · **wat verandert:** Expertise · Jouw pagina, Originele bijdrage · Jouw pagina
 
 **Uitleg**
 
@@ -81,16 +81,16 @@ Wie zegt dit, en waarom kan die het weten? En: de zin die alleen jij kon schrijv
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel |
-| 120 | draw | `expert>pagina` | 690 |  |
-| 930 | draw | `origineel>pagina` | 657 |  |
-| 1707 | state | `expert` | 0 | ok |
-| 1707 | state | `origineel` | 0 | ok |
+| 120 | draw | `expert>pagina` | 600 |  |
+| 840 | draw | `origineel>pagina` | 600 |  |
+| 1560 | state | `expert` | 0 | ok |
+| 1560 | state | `origineel` | 0 | ok |
 
 **Tekstalternatief:** Expertise en originele bijdrage. Expertise hoort bij Jouw pagina. Originele bijdrage hoort bij Jouw pagina. Expertise wordt gelukt. Originele bijdrage wordt gelukt.
 
 ### 4. Wat geciteerd wordt
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 9460 ms · **wat verandert:** Antwoordmachine, Antwoordmachine → Jouw pagina, Jouw pagina → Antwoordmachine
+**Soort:** Voorbeeld · **duur tijdlijn:** 4268 ms · **wat verandert:** Antwoordmachine, Antwoordmachine → Jouw pagina, Jouw pagina → Antwoordmachine
 
 **Uitleg**
 
@@ -102,12 +102,12 @@ De machine haalt je pagina op en vindt bovenaan een overneembare zin met een cij
 |---:|---|---|---:|---|
 | 0 | enter | `ai` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel, ai |
-| 308 | draw | `ai>pagina` | 657 |  |
-| 965 | travel | `ai>pagina` | 3839 | 1× request |
-| 4884 | draw | `pagina>ai` | 657 |  |
-| 5541 | travel | `pagina>ai` | 3839 | 1× response |
-| 9460 | state | `ai` | 0 | ok |
-| 9460 | state | `pagina` | 0 | ok |
+| 308 | draw | `ai>pagina` | 600 |  |
+| 908 | travel | `ai>pagina` | 1300 | 1× request |
+| 2288 | draw | `pagina>ai` | 600 |  |
+| 2888 | travel | `pagina>ai` | 1300 | 1× response |
+| 4268 | state | `ai` | 0 | ok |
+| 4268 | state | `pagina` | 0 | ok |
 
 **Tekstalternatief:** Wat geciteerd wordt. Verschijnt: Antwoordmachine. Een vraag reist van Antwoordmachine naar Jouw pagina. Een antwoord reist van Jouw pagina naar Antwoordmachine. Antwoordmachine wordt gelukt. Jouw pagina wordt gelukt.
 
@@ -134,7 +134,7 @@ AI schrijft een keurige pagina over warmtepompen uit algemene kennis. Bronwaardi
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4219 ms · **wat verandert:** Directheid · Jouw pagina, Bewijs · Jouw pagina, Expertise · Jouw pagina, Originele bijdrage · Jouw pagina, Antwoordmachine → Jouw pagina, Jouw pagina → Antwoordmachine
+**Soort:** Samenvatting · **duur tijdlijn:** 1680 ms · **wat verandert:** Directheid · Jouw pagina, Bewijs · Jouw pagina, Expertise · Jouw pagina, Originele bijdrage · Jouw pagina, Antwoordmachine → Jouw pagina, Jouw pagina → Antwoordmachine
 
 **Uitleg**
 
@@ -145,8 +145,8 @@ Toets in vier vragen: eerste twee zinnen, onderstreepte beweringen, auteur, de z
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel, ai |
-| 120 | travel | `ai>pagina` | 3839 | 1× request |
-| 380 | travel | `pagina>ai` | 3839 | 1× request |
+| 120 | travel | `ai>pagina` | 1300 | 1× request |
+| 380 | travel | `pagina>ai` | 1300 | 1× request |
 | 640 | state | `pagina` | 0 | ok |
 | 640 | state | `ai` | 0 | ok |
 

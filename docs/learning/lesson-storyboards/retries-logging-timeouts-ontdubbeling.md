@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/retries-logging-timeouts-ontdubbeling.ts` do
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `trigger` | Trigger | Webhook | formulier verstuurd | (-5.75, 0.38) | — |
-| `ontdubbel` | Grens | Ontdubbeling | id al gezien? stop | (-2.69, -2.69) | — |
-| `log` | Spreadsheet | Log | één rij per run | (0.38, -5.75) | — |
-| `crm` | CRM | CRM-aanroep | timeout 15 s, 3 retries | (5.75, -0.37) | — |
-| `wachtrij` | Wachtrij | Wachtrij | niet in het niets | (2.69, 2.69) | — |
-| `beheerder` | Medewerker | Beheerder | krijgt een melding | (-0.37, 5.75) | — |
+| `trigger` | Trigger | Webhook | formulier verstuurd | (-7.36, 0.48) | — |
+| `ontdubbel` | Grens | Ontdubbeling | id al gezien? stop | (-3.44, -3.44) | — |
+| `log` | Spreadsheet | Log | één rij per run | (0.48, -7.36) | — |
+| `crm` | CRM | CRM-aanroep | timeout 15 s, 3 retries | (7.36, -0.48) | — |
+| `wachtrij` | Wachtrij | Wachtrij | niet in het niets | (3.44, 3.44) | — |
+| `beheerder` | Medewerker | Beheerder | krijgt een melding | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/retries-logging-timeouts-ontdubbeling.ts` do
 
 ### 1. Drie soorten storingen
 
-**Soort:** Idee · **duur tijdlijn:** 5463 ms · **wat verandert:** Webhook, CRM-aanroep, Webhook → CRM-aanroep
+**Soort:** Idee · **duur tijdlijn:** 2298 ms · **wat verandert:** Webhook, CRM-aanroep, Webhook → CRM-aanroep
 
 **Uitleg**
 
@@ -42,14 +42,14 @@ In de editor werkt alles: één inzending tegelijk, alle systemen bereikbaar, ne
 | 0 | enter | `trigger` | 560 | van below |
 | 90 | enter | `crm` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, crm |
-| 398 | draw | `trigger>crm` | 690 |  |
-| 1088 | travel | `trigger>crm` | 4375 | 1× data |
+| 398 | draw | `trigger>crm` | 600 |  |
+| 998 | travel | `trigger>crm` | 1300 | 1× data |
 
 **Tekstalternatief:** Drie soorten storingen. Verschijnt: Webhook, CRM-aanroep. Een pakketje data reist van Webhook naar CRM-aanroep.
 
 ### 2. Ontdubbeling: direct na de trigger
 
-**Soort:** Techniek · **duur tijdlijn:** 3272 ms · **wat verandert:** Ontdubbeling, Webhook → Ontdubbeling
+**Soort:** Techniek · **duur tijdlijn:** 2356 ms · **wat verandert:** Ontdubbeling, Webhook → Ontdubbeling
 
 **Uitleg**
 
@@ -61,15 +61,15 @@ De meest voorkomende productiefout. Kies een uniek kenmerk (inzending-id, ordern
 |---:|---|---|---:|---|
 | 0 | enter | `ontdubbel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, crm, ontdubbel |
-| 308 | draw | `trigger>ontdubbel` | 555 |  |
-| 863 | travel | `trigger>ontdubbel` | 2189 | 2× event |
-| 3272 | state | `ontdubbel` | 0 | ok |
+| 308 | draw | `trigger>ontdubbel` | 528 |  |
+| 836 | travel | `trigger>ontdubbel` | 1300 | 2× event |
+| 2356 | state | `ontdubbel` | 0 | ok |
 
 **Tekstalternatief:** Ontdubbeling: direct na de trigger. Verschijnt: Ontdubbeling. Een gebeurtenis reist van Webhook naar Ontdubbeling. Ontdubbeling wordt gelukt.
 
 ### 3. Retries en timeouts: tijdelijk of nooit
 
-**Soort:** Techniek · **duur tijdlijn:** 4980 ms · **wat verandert:** Ontdubbeling → CRM-aanroep
+**Soort:** Techniek · **duur tijdlijn:** 2380 ms · **wat verandert:** Ontdubbeling → CRM-aanroep
 
 **Uitleg**
 
@@ -80,15 +80,15 @@ Een 500 of 429 werkt over tien seconden vaak weer: opnieuw proberen, met oplopen
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op trigger, crm, ontdubbel |
-| 120 | draw | `ontdubbel>crm` | 657 |  |
-| 777 | travel | `ontdubbel>crm` | 3843 | 3× request |
-| 4980 | state | `crm` | 0 | warn |
+| 120 | draw | `ontdubbel>crm` | 600 |  |
+| 720 | travel | `ontdubbel>crm` | 1300 | 3× request |
+| 2380 | state | `crm` | 0 | warn |
 
 **Tekstalternatief:** Retries en timeouts: tijdelijk of nooit. Een vraag reist van Ontdubbeling naar CRM-aanroep. CRM-aanroep wordt een waarschuwing.
 
 ### 4. Logging: weten wat er gebeurde
 
-**Soort:** Techniek · **duur tijdlijn:** 7708 ms · **wat verandert:** Log, Ontdubbeling → Log, CRM-aanroep → Log
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Log, Ontdubbeling → Log, CRM-aanroep → Log
 
 **Uitleg**
 
@@ -100,18 +100,18 @@ Eén regel per run: wanneer, welk uniek kenmerk, wat kwam binnen, wat werd beslo
 |---:|---|---|---:|---|
 | 0 | enter | `log` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, crm, ontdubbel, log |
-| 308 | draw | `ontdubbel>log` | 555 |  |
-| 863 | travel | `ontdubbel>log` | 2189 | 1× data |
-| 3132 | draw | `crm>log` | 657 |  |
-| 3789 | travel | `crm>log` | 3839 | 1× data |
-| 7708 | state | `log` | 0 | ok |
-| 7708 | state | `crm` | 0 | ok |
+| 308 | draw | `ontdubbel>log` | 528 |  |
+| 836 | travel | `ontdubbel>log` | 1300 | 1× data |
+| 2216 | draw | `crm>log` | 600 |  |
+| 2816 | travel | `crm>log` | 1300 | 1× data |
+| 4196 | state | `log` | 0 | ok |
+| 4196 | state | `crm` | 0 | ok |
 
 **Tekstalternatief:** Logging: weten wat er gebeurde. Verschijnt: Log. Een pakketje data reist van Ontdubbeling naar Log. Een pakketje data reist van CRM-aanroep naar Log. Log wordt gelukt. CRM-aanroep wordt gelukt.
 
 ### 5. Wat na drie retries faalt
 
-**Soort:** Probleem · **duur tijdlijn:** 8359 ms · **wat verandert:** Wachtrij, Beheerder, CRM-aanroep → Wachtrij, CRM-aanroep → Beheerder
+**Soort:** Probleem · **duur tijdlijn:** 4286 ms · **wat verandert:** Wachtrij, Beheerder, CRM-aanroep → Wachtrij, CRM-aanroep → Beheerder
 
 **Uitleg**
 
@@ -124,12 +124,12 @@ Bij Studio Noord was het CRM een avond in onderhoud. Zeven leads, zeven mislukte
 | 0 | enter | `wachtrij` | 560 | van below |
 | 90 | enter | `beheerder` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, crm, ontdubbel, log, wachtrij, beheerder |
-| 398 | draw | `crm>wachtrij` | 555 |  |
-| 953 | travel | `crm>wachtrij` | 2186 | 1× error |
-| 3219 | draw | `crm>beheerder` | 689 |  |
-| 3908 | travel | `crm>beheerder` | 4371 | 1× event |
-| 8359 | state | `wachtrij` | 0 | ok |
-| 8359 | state | `beheerder` | 0 | warn |
+| 398 | draw | `crm>wachtrij` | 528 |  |
+| 926 | travel | `crm>wachtrij` | 1300 | 1× error |
+| 2306 | draw | `crm>beheerder` | 600 |  |
+| 2906 | travel | `crm>beheerder` | 1300 | 1× event |
+| 4286 | state | `wachtrij` | 0 | ok |
+| 4286 | state | `beheerder` | 0 | warn |
 
 **Tekstalternatief:** Wat na drie retries faalt. Verschijnt: Wachtrij, Beheerder. Een fout reist van CRM-aanroep naar Wachtrij. Een gebeurtenis reist van CRM-aanroep naar Beheerder. Wachtrij wordt gelukt. Beheerder wordt een waarschuwing.
 
@@ -156,7 +156,7 @@ De CRM-aanroep geeft 401 terug: de sleutel klopt niet. Retry?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6051 ms · **wat verandert:** Webhook → CRM-aanroep, Webhook → Ontdubbeling, Ontdubbeling → CRM-aanroep, Ontdubbeling → Log, CRM-aanroep → Log, CRM-aanroep → Wachtrij, CRM-aanroep → Beheerder
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Webhook → CRM-aanroep, Webhook → Ontdubbeling, Ontdubbeling → CRM-aanroep, Ontdubbeling → Log, CRM-aanroep → Log, CRM-aanroep → Wachtrij, CRM-aanroep → Beheerder
 
 **Uitleg**
 
@@ -167,13 +167,13 @@ Tijdelijk niet bereikbaar: retries. Nooit antwoord: timeouts. Twee keer binnen: 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op trigger, crm, ontdubbel, log, wachtrij, beheerder |
-| 120 | travel | `trigger>crm` | 4375 | 1× request |
-| 380 | travel | `trigger>ontdubbel` | 2189 | 1× request |
-| 640 | travel | `ontdubbel>crm` | 3843 | 1× request |
-| 900 | travel | `ontdubbel>log` | 2189 | 1× request |
-| 1160 | travel | `crm>log` | 3839 | 1× request |
-| 1420 | travel | `crm>wachtrij` | 2186 | 1× request |
-| 1680 | travel | `crm>beheerder` | 4371 | 1× request |
+| 120 | travel | `trigger>crm` | 1300 | 1× request |
+| 380 | travel | `trigger>ontdubbel` | 1300 | 1× request |
+| 640 | travel | `ontdubbel>crm` | 1300 | 1× request |
+| 900 | travel | `ontdubbel>log` | 1300 | 1× request |
+| 1160 | travel | `crm>log` | 1300 | 1× request |
+| 1420 | travel | `crm>wachtrij` | 1300 | 1× request |
+| 1680 | travel | `crm>beheerder` | 1300 | 1× request |
 | 1940 | state | `crm` | 0 | ok |
 | 1940 | state | `log` | 0 | ok |
 | 1940 | state | `beheerder` | 0 | idle |

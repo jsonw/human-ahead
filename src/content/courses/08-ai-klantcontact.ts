@@ -31,7 +31,7 @@ export const aiKlantcontact: Course = {
       promise: "Je ziet de zes plekken waar AI klantcontact beter maakt.",
       lessons: [
         { slug: "triage-zoeken-concepten-samenvatten-classificeren-zelfservice", scene: "klantcontact-zes-toepassingen", title: "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice", kind: "explain", minutes: 16, free: true, summary: "Zes toepassingen, elk met een voorbeeld uit een klein bedrijf en de controle die erbij hoort." },
-        { slug: "analyseer-je-eigen-klantvragen", title: "Analyseer je eigen klantvragen", kind: "exercise", minutes: 30, summary: "Classificeer honderd echte vragen. Welke 20% van de onderwerpen veroorzaakt 80% van de vragen?" },
+        { slug: "analyseer-je-eigen-klantvragen", scene: "analyseer-je-eigen-klantvragen", version: 2, title: "Analyseer je eigen klantvragen", kind: "exercise", minutes: 30, summary: "Classificeer honderd echte vragen. Welke 20% van de onderwerpen veroorzaakt 80% van de vragen?" },
       ],
       quiz: [
         { id: "c8m1q1", kind: "single", prompt: "Wat is meestal de eerste en veiligste AI-toepassing in klantcontact?", options: [{ id: "a", text: "Een chatbot die alles beantwoordt" }, { id: "b", text: "Conceptantwoorden voor medewerkers, die zelf controleren en versturen", correct: true }, { id: "c", text: "Automatisch sluiten van tickets" }], explanation: "De mens blijft verzender. AI maakt sneller, de medewerker bewaakt. Pas als dat goed werkt, kijk je naar zelfservice." },
@@ -43,7 +43,7 @@ export const aiKlantcontact: Course = {
       promise: "Je kennisbank is goed genoeg om op te bouwen.",
       lessons: [
         { slug: "kennisbank-kwaliteit-eigenaarschap-en-versheid", scene: "kennisbank-drie-eisen", version: 2, title: "Kennisbank, kwaliteit, eigenaarschap en versheid", kind: "explain", minutes: 16, summary: "Een bot is zo goed als de kennis erachter. Hoe je die structureert, wie hem bijhoudt en hoe je verouderde antwoorden vindt." },
-        { slug: "bouw-je-kennisstructuur", title: "Bouw je kennisstructuur", kind: "exercise", minutes: 35, summary: "Zet de twintig meest gestelde vragen om in een gestructureerde kennisbank met eigenaar en controledatum." },
+        { slug: "bouw-je-kennisstructuur", scene: "bouw-je-kennisstructuur", version: 2, title: "Bouw je kennisstructuur", kind: "exercise", minutes: 35, summary: "Zet de twintig meest gestelde vragen om in een gestructureerde kennisbank met eigenaar en controledatum." },
       ],
       quiz: [
         { id: "c8m2q1", kind: "scenario", prompt: "Je wilt een chatbot, maar je kennisbank bestaat uit een map met oude PDF's. Wat is de juiste volgorde?", options: [{ id: "a", text: "Eerst de bot, dan de kennis" }, { id: "b", text: "Eerst de kennis opschonen en structureren, dan pas de bot", correct: true }, { id: "c", text: "Beide tegelijk" }], explanation: "Een bot op slechte kennis geeft slechte antwoorden met zelfvertrouwen. Kennis eerst is geen vertraging, het is het werk." },
@@ -55,7 +55,7 @@ export const aiKlantcontact: Course = {
       promise: "Je kiest het juiste type voor je situatie.",
       lessons: [
         { slug: "faq-bot-retrieval-assistent-transactioneel-agent", scene: "vier-soorten-assistenten", version: 2, title: "FAQ-bot, retrieval-assistent, transactionele assistent, agent", kind: "explain", minutes: 16, summary: "Vier types met oplopende kracht en oplopend risico. Welke bij welk bedrijf past." },
-        { slug: "deze-chatbot-klinkt-goed-maar-is-onveilig", title: "Deze chatbot klinkt goed, maar is onveilig — waarom?", kind: "teardown", minutes: 14, summary: "We ontleden een bot die vriendelijk antwoordt en ondertussen beloftes doet die het bedrijf niet kan waarmaken.", video: { provider: "placeholder", id: "c8-teardown-bot", durationSeconds: 840 } },
+        { slug: "deze-chatbot-klinkt-goed-maar-is-onveilig", scene: "deze-chatbot-klinkt-goed-maar-is-onveilig", version: 2, title: "Deze chatbot klinkt goed, maar is onveilig — waarom?", kind: "teardown", minutes: 14, summary: "We ontleden een bot die vriendelijk antwoordt en ondertussen beloftes doet die het bedrijf niet kan waarmaken.", video: { provider: "placeholder", id: "c8-teardown-bot", durationSeconds: 840 } },
       ],
       quiz: [
         { id: "c8m3q1", kind: "scenario", prompt: "Een klant vraagt de bot om een retour te regelen en geld terug te storten. Welk type bot mag dat?", options: [{ id: "a", text: "Elke bot" }, { id: "b", text: "Alleen een transactionele assistent met expliciete, begrensde rechten en bevestiging", correct: true }, { id: "c", text: "Een FAQ-bot" }], explanation: "Geld en wijzigingen zijn transacties. Die vragen om een ontwerp met rechten, bevestiging en logging — geen 'slimme' chat." },
@@ -78,7 +78,7 @@ export const aiKlantcontact: Course = {
       promise: "Je weet precies wanneer de mens overneemt.",
       lessons: [
         { slug: "wanneer-ai-moet-overdragen", scene: "wanneer-ai-overdraagt", version: 2, title: "Wanneer AI moet overdragen", kind: "explain", minutes: 14, summary: "Klachten, gevoelige zaken, betalingen, juridische onduidelijkheid, hoge emotie. Vijf triggers en hoe je ze herkent." },
-        { slug: "ontwerp-je-escalatieregels", title: "Ontwerp je escalatieregels", kind: "exercise", minutes: 30, summary: "Schrijf per trigger de regel, de overdracht en wat de klant te zien krijgt." },
+        { slug: "ontwerp-je-escalatieregels", scene: "ontwerp-je-escalatieregels", version: 2, title: "Ontwerp je escalatieregels", kind: "exercise", minutes: 30, summary: "Schrijf per trigger de regel, de overdracht en wat de klant te zien krijgt." },
       ],
       quiz: [
         { id: "c8m5q1", kind: "scenario", prompt: "Een klant schrijft: 'Dit is de derde keer dat ik dit meld en ik ben er klaar mee.' Wat doet een goed ontwerp?", options: [{ id: "a", text: "De bot antwoordt extra vriendelijk" }, { id: "b", text: "Direct overdragen aan een mens, met de context erbij", correct: true }, { id: "c", text: "Een kortingscode aanbieden" }], explanation: "Hoge emotie en herhaalde klacht zijn escalatietriggers. Een bot die hier doorgaat maakt het erger, hoe vriendelijk ook." },
@@ -102,7 +102,7 @@ export const aiKlantcontact: Course = {
       promise: "Je weet of het beter wordt — en waar het onveilig is.",
       lessons: [
         { slug: "oplossingsgraad-escalatie-tevredenheid-reactietijd-correcties", scene: "vijf-klantcontact-metingen", version: 2, title: "Oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige antwoorden", kind: "explain", minutes: 14, summary: "Zes cijfers die samen het verhaal vertellen. En waarom 'onveilige antwoorden' het belangrijkste is." },
-        { slug: "eindproject-ai-customer-service-blueprint", title: "Eindproject: AI Customer Service Blueprint", kind: "project", minutes: 60, summary: "Kennisstructuur, bottype, escalatieregels, toonprofiel en meetplan in één ontwerp dat je kunt laten bouwen." },
+        { slug: "eindproject-ai-customer-service-blueprint", scene: "eindproject-ai-customer-service-blueprint", version: 2, title: "Eindproject: AI Customer Service Blueprint", kind: "project", minutes: 60, summary: "Kennisstructuur, bottype, escalatieregels, toonprofiel en meetplan in één ontwerp dat je kunt laten bouwen." },
       ],
       quiz: [
         { id: "c8m7q1", kind: "reflection", prompt: "Hoe ga je ontdekken dat je assistent een onveilig of onjuist antwoord heeft gegeven?", explanation: "Steekproeven, klantfeedback en een meldknop voor medewerkers. Zonder antwoord op deze vraag ga je niet live." },

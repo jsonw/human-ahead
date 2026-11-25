@@ -14,18 +14,18 @@ Gegenereerd uit `src/content/scenes/stemprofiel-bouwen.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `sam` | Ondernemer | Sam | Studio Noord | (-7.2, 7.2) | zichtbaar |
-| `t1` | Document | Mail | na eerste gesprek | (-3.6, 13.2) | — |
-| `t2` | Document | Offerte | inleiding | (-1.2, 10.8) | — |
-| `t3` | Document | Post | LinkedIn | (1.2, 8.4) | — |
-| `t4` | Document | Website | over ons | (3.6, 6) | — |
-| `t5` | Document | Nieuwsbrief | intro | (6, 3.6) | — |
+| `sam` | Ondernemer | Sam | Studio Noord | (-7.92, 7.92) | zichtbaar |
+| `t1` | Document | Mail | na eerste gesprek | (-3.96, 14.52) | — |
+| `t2` | Document | Offerte | inleiding | (-1.32, 11.88) | — |
+| `t3` | Document | Post | LinkedIn | (1.32, 9.24) | — |
+| `t4` | Document | Website | over ons | (3.96, 6.6) | — |
+| `t5` | Document | Nieuwsbrief | intro | (6.6, 3.96) | — |
 | `model` | Taalmodel | Model | benoemt patronen | (0, 0) | — |
-| `analyse` | Document | Analyse | observaties + voorbeelden | (3.6, -3.6) | — |
-| `correctie` | Document | Correctiedocument | uit module 2 | (-8.4, -1.2) | — |
-| `profiel` | Document | Stemprofiel v1 | negen delen | (7.2, -7.2) | — |
-| `project` | Geheugen | Project | vaste context | (12, -2.4) | — |
-| `test` | Antwoord | Testpost | 120 woorden | (9.6, 2.4) | — |
+| `analyse` | Document | Analyse | observaties + voorbeelden | (3.96, -3.96) | — |
+| `correctie` | Document | Correctiedocument | uit module 2 | (-9.24, -1.32) | — |
+| `profiel` | Document | Stemprofiel v1 | negen delen | (7.92, -7.92) | — |
+| `project` | Geheugen | Project | vaste context | (13.2, -2.64) | — |
+| `test` | Antwoord | Testpost | 120 woorden | (10.56, 2.64) | — |
 
 ## Verbindingen
 

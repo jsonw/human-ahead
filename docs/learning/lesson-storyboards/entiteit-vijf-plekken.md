@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/entiteit-vijf-plekken.ts` door `scripts/scen
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `systeem` | Taalmodel | Zoeksysteem | zoekt één afgebakend ding | (-7.28, 1.91) | — |
-| `site` | Website | Website |  | (-4.22, -1.16) | — |
-| `gbp` | CRM | Bedrijfsprofiel |  | (-1.16, -4.22) | — |
-| `linkedin` | Artikel | LinkedIn |  | (1.91, -7.28) | — |
-| `reviews` | Beoordeling | Reviews |  | (5.75, -0.37) | — |
-| `gids` | Map | Branchegids |  | (2.69, 2.69) | — |
-| `entiteit` | Organisatie | Jouw bedrijf | naam · zin · diensten · locaties · mensen | (-0.37, 5.75) | — |
+| `systeem` | Taalmodel | Zoeksysteem | zoekt één afgebakend ding | (-8.16, 2.14) | — |
+| `site` | Website | Website |  | (-4.72, -1.29) | — |
+| `gbp` | CRM | Bedrijfsprofiel |  | (-1.29, -4.72) | — |
+| `linkedin` | Artikel | LinkedIn |  | (2.14, -8.16) | — |
+| `reviews` | Beoordeling | Reviews |  | (6.44, -0.42) | — |
+| `gids` | Map | Branchegids |  | (3.01, 3.01) | — |
+| `entiteit` | Organisatie | Jouw bedrijf | naam · zin · diensten · locaties · mensen | (-0.42, 6.44) | — |
 
 ## Verbindingen
 
@@ -48,7 +48,7 @@ Eén ding dat het als afgebakend herkent: een bedrijf met een naam, eigenschappe
 
 ### 2. Vijf plekken, één vaste kern
 
-**Soort:** Techniek · **duur tijdlijn:** 26986 ms · **wat verandert:** Website, Bedrijfsprofiel, LinkedIn, Reviews, Branchegids, Website → Zoeksysteem, Bedrijfsprofiel → Zoeksysteem, LinkedIn → Zoeksysteem, Reviews → Zoeksysteem, Branchegids → Zoeksysteem
+**Soort:** Techniek · **duur tijdlijn:** 10496 ms · **wat verandert:** Website, Bedrijfsprofiel, LinkedIn, Reviews, Branchegids, Website → Zoeksysteem, Bedrijfsprofiel → Zoeksysteem, LinkedIn → Zoeksysteem, Reviews → Zoeksysteem, Branchegids → Zoeksysteem
 
 **Uitleg**
 
@@ -64,23 +64,23 @@ Naam, één zin, diensten, locaties, mensen. Letterlijk gelijk op je website, be
 | 270 | enter | `reviews` | 560 | van below |
 | 360 | enter | `gids` | 560 | van below |
 | 0 | focus | `camera` | 900 | op systeem, entiteit, site, gbp, linkedin, reviews, gids |
-| 668 | draw | `site>systeem` | 555 |  |
-| 1223 | travel | `site>systeem` | 2189 | 1× data |
-| 3492 | draw | `gbp>systeem` | 690 |  |
-| 4182 | travel | `gbp>systeem` | 4375 | 1× data |
-| 8637 | draw | `linkedin>systeem` | 824 |  |
-| 9461 | travel | `linkedin>systeem` | 6564 | 1× data |
-| 16105 | draw | `reviews>systeem` | 757 |  |
-| 16862 | travel | `reviews>systeem` | 5468 | 1× data |
-| 22410 | draw | `gids>systeem` | 657 |  |
-| 23067 | travel | `gids>systeem` | 3839 | 1× data |
-| 26986 | state | `entiteit` | 0 | ok |
+| 668 | draw | `site>systeem` | 528 |  |
+| 1196 | travel | `site>systeem` | 1300 | 1× data |
+| 2576 | draw | `gbp>systeem` | 600 |  |
+| 3176 | travel | `gbp>systeem` | 1300 | 1× data |
+| 4556 | draw | `linkedin>systeem` | 600 |  |
+| 5156 | travel | `linkedin>systeem` | 1300 | 1× data |
+| 6536 | draw | `reviews>systeem` | 600 |  |
+| 7136 | travel | `reviews>systeem` | 1300 | 1× data |
+| 8516 | draw | `gids>systeem` | 600 |  |
+| 9116 | travel | `gids>systeem` | 1300 | 1× data |
+| 10496 | state | `entiteit` | 0 | ok |
 
 **Tekstalternatief:** Vijf plekken, één vaste kern. Verschijnt: Website, Bedrijfsprofiel, LinkedIn, Reviews, Branchegids. Een pakketje data reist van Website naar Zoeksysteem. Een pakketje data reist van Bedrijfsprofiel naar Zoeksysteem. Een pakketje data reist van LinkedIn naar Zoeksysteem. Een pakketje data reist van Reviews naar Zoeksysteem. Een pakketje data reist van Branchegids naar Zoeksysteem. Jouw bedrijf wordt gelukt.
 
 ### 3. Eén afwijking maakt het beeld vaag
 
-**Soort:** Probleem · **duur tijdlijn:** 6764 ms · **wat verandert:** LinkedIn → Zoeksysteem
+**Soort:** Probleem · **duur tijdlijn:** 1500 ms · **wat verandert:** LinkedIn → Zoeksysteem
 
 **Uitleg**
 
@@ -91,15 +91,15 @@ Op LinkedIn heet je nog "Installatietechniek De Vries", op de site "De Vries Duu
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op systeem, entiteit, site, gbp, linkedin, reviews, gids |
-| 120 | travel | `linkedin>systeem` | 6564 | 1× error |
-| 6764 | state | `linkedin` | 0 | error |
-| 6764 | state | `entiteit` | 0 | warn |
+| 120 | travel | `linkedin>systeem` | 1300 | 1× error |
+| 1500 | state | `linkedin` | 0 | error |
+| 1500 | state | `entiteit` | 0 | warn |
 
 **Tekstalternatief:** Eén afwijking maakt het beeld vaag. Een fout reist van LinkedIn naar Zoeksysteem. LinkedIn wordt een fout. Jouw bedrijf wordt een waarschuwing.
 
 ### 4. Antwoordbaarheid per pagina
 
-**Soort:** Techniek · **duur tijdlijn:** 2944 ms · **wat verandert:** Zoeksysteem → Website
+**Soort:** Techniek · **duur tijdlijn:** 2028 ms · **wat verandert:** Zoeksysteem → Website
 
 **Uitleg**
 
@@ -110,11 +110,11 @@ Elke belangrijke pagina beantwoordt één vraag, in de eerste twee zinnen. Test:
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op systeem, entiteit, site, gbp, linkedin, reviews, gids |
-| 120 | draw | `systeem>site` | 555 |  |
-| 675 | travel | `systeem>site` | 2189 | 1× data |
-| 2944 | state | `site` | 0 | ok |
-| 2944 | state | `linkedin` | 0 | idle |
-| 2944 | state | `entiteit` | 0 | ok |
+| 120 | draw | `systeem>site` | 528 |  |
+| 648 | travel | `systeem>site` | 1300 | 1× data |
+| 2028 | state | `site` | 0 | ok |
+| 2028 | state | `linkedin` | 0 | idle |
+| 2028 | state | `entiteit` | 0 | ok |
 
 **Tekstalternatief:** Antwoordbaarheid per pagina. Een pakketje data reist van Zoeksysteem naar Website. Website wordt gelukt. LinkedIn wordt rustig. Jouw bedrijf wordt gelukt.
 
@@ -141,7 +141,7 @@ AI mag je dienstenlijst ordenen en vergelijken. Wat mag AI níet bepalen?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7204 ms · **wat verandert:** Website → Zoeksysteem, Bedrijfsprofiel → Zoeksysteem, LinkedIn → Zoeksysteem, Reviews → Zoeksysteem, Branchegids → Zoeksysteem, Zoeksysteem → Website
+**Soort:** Samenvatting · **duur tijdlijn:** 2720 ms · **wat verandert:** Website → Zoeksysteem, Bedrijfsprofiel → Zoeksysteem, LinkedIn → Zoeksysteem, Reviews → Zoeksysteem, Branchegids → Zoeksysteem, Zoeksysteem → Website
 
 **Uitleg**
 
@@ -152,12 +152,12 @@ Eén entiteit: naam, één zin, diensten, locaties, mensen, letterlijk gelijk op
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op systeem, entiteit, site, gbp, linkedin, reviews, gids |
-| 120 | travel | `site>systeem` | 2189 | 1× request |
-| 380 | travel | `gbp>systeem` | 4375 | 1× request |
-| 640 | travel | `linkedin>systeem` | 6564 | 1× request |
-| 900 | travel | `reviews>systeem` | 5468 | 1× request |
-| 1160 | travel | `gids>systeem` | 3839 | 1× request |
-| 1420 | travel | `systeem>site` | 2189 | 1× request |
+| 120 | travel | `site>systeem` | 1300 | 1× request |
+| 380 | travel | `gbp>systeem` | 1300 | 1× request |
+| 640 | travel | `linkedin>systeem` | 1300 | 1× request |
+| 900 | travel | `reviews>systeem` | 1300 | 1× request |
+| 1160 | travel | `gids>systeem` | 1300 | 1× request |
+| 1420 | travel | `systeem>site` | 1300 | 1× request |
 | 1680 | state | `entiteit` | 0 | ok |
 | 1680 | state | `site` | 0 | ok |
 

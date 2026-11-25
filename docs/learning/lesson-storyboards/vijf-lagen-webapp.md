@@ -135,7 +135,7 @@ De database geeft alleen rijen terug die bij die regel passen. Als frontend en b
 
 **Uitleg**
 
-De hostingdienst zet de app op internet en bewaart de omgevingsvariabelen: instellingen en sleutels die de backend nodig heeft, buiten de code. Supabase heeft een publieke sleutel die binnen de toegangsregels werkt, en een service-role-sleutel die ze allemaal omzeilt.
+De hostingdienst zet de app op internet en bewaart de omgevingsvariabelen: instellingen en sleutels die de backend nodig heeft, buiten de code. Supabase heeft een publieke sleutel (publishable key) die binnen de toegangsregels werkt, en een geheime sleutel (secret key, voorheen service-role) die ze allemaal omzeilt.
 Waar zet je die tweede sleutel?
 
 **Meetwaarden:** Lagen = 5 van 5
@@ -150,7 +150,7 @@ Waar zet je die tweede sleutel?
 | 500 | draw | `hosting-backend` | 420 |  |
 | 0 | state | `project` | 0 | idle |
 
-**Keuze:** Waar hoort de service-role-sleutel?
+**Keuze:** Waar hoort de geheime sleutel?
 
 - **In de frontend, dan kan de app overal bij** ✗ — De frontend is de computer van de gebruiker. Een sleutel daar is van iedereen, en deze sleutel omzeilt alle toegangsregels. In Next.js gebeurt dit precies door één verkeerd voorvoegsel: NEXT_PUBLIC_. *(speelt 5 gebeurtenissen)*
 - **Als omgevingsvariabele bij de hosting, alleen voor de server** ✓ — De backend heeft de sleutel, de frontend vraagt de backend om iets te doen. De sleutel staat buiten de code, per omgeving anders, en nooit in de browser. *(speelt 6 gebeurtenissen)*

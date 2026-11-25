@@ -1,6 +1,6 @@
 # Visual-first transformatie: matrix en volgorde
 
-Stand: 25 november 2026. De gegenereerde matrix per les staat in [visual-transformation-matrix.md](visual-transformation-matrix.md) (`scripts/transformation-matrix.ts`; niet met de hand bewerken). Dit document is de strategische laag erbovenop: de regel per lessoort, de standaard waar elke les aan moet voldoen, de stand per cursus en de volgorde.
+Stand: 25 november 2026, einde van de dag: elke les heeft een visuele kern. De gegenereerde matrix per les staat in [visual-transformation-matrix.md](visual-transformation-matrix.md) (`scripts/transformation-matrix.ts`; niet met de hand bewerken). Dit document is de strategische laag erbovenop: de regel per lessoort, de standaard waar elke les aan moet voldoen, de stand per cursus en de volgorde.
 
 ## De regel: geen les zonder visueel verhaal
 
@@ -34,36 +34,33 @@ Criteria waar elke nieuwe scène aan voldoet: `objective` ingevuld; 6–8 stappe
 
 ## Stand per cursus
 
-| Cursus | Lessen | Met scène | Nog tekst | Prio 1 | Prio 2 |
-|---|---:|---:|---:|---:|---:|
-| AI voor ondernemers | 21 | 7 (+1 lab-les) | 13 | 0 | 2 |
-| Werken met AI-assistenten | 21 | 7 | 14 | 0 | 2 |
-| SEO + GEO | 39 | 13 | 26 | 1 | 1 |
-| AI Marketing | 18 | 6 | 12 | 0 | 0 |
-| AI Content Engine | 14 | 7 | 7 | 0 | 0 |
-| Automatiseren | 18 | 7 | 11 | 0 | 0 |
-| Bouwen met AI | 14 | 7 | 7 | 0 | 0 |
-| AI voor klantcontact & KCC | 13 | 8 | 5 | 0 | 0 |
-| AI Operating System | 14 | 7 | 7 | 0 | 0 |
-| **Totaal** | **172** | **69** | **102** | **1** | **5** |
+Alle 172 lessen hebben een visuele kern: 170 een eigen scène, 2 een set labs ("Machine learning, generatieve AI en LLM's" met vier labs, "Hallucinaties, waarschijnlijkheid en betrouwbaarheid" met PatternOrFact). De 101 scènes van golf 1 tot en met 5 staan per cursus in `src/content/scenes/lessons/`, gekoppeld via `scene` + `version: 2` op de les. Elk heeft 6 tot 8 stappen, precies één check en een samenvatting, en is door de schrijver in de browser nagelopen op 1280 en 390 px.
 
-Lab-lessen: "Machine learning, generatieve AI en LLM's" (vier labs) en "Hallucinaties, waarschijnlijkheid en betrouwbaarheid" (PatternOrFact, in deze ronde). Videolessen (13): schermopname volgt; de placeholder zegt dat.
+| Cursus | Lessen | Scène | Labs |
+|---|---:|---:|---:|
+| AI voor ondernemers | 21 | 19 | 2 |
+| Werken met AI-assistenten | 21 | 21 | 0 |
+| SEO + GEO | 39 | 39 | 0 |
+| AI Marketing | 18 | 18 | 0 |
+| AI Content Engine | 14 | 14 | 0 |
+| Automatiseren | 18 | 18 | 0 |
+| Bouwen met AI | 14 | 14 | 0 |
+| AI voor klantcontact & KCC | 13 | 13 | 0 |
+| AI Operating System | 14 | 14 | 0 |
+| **Totaal** | **172** | **170** | **2** |
 
-Van de 102 lessen zonder scène vallen er 41 in het patroon *praktische workflow* (oefen- en projectlessen), 19 *stapsgewijze uitleg*, 19 *interactieve vergelijking*, 10 *geanimeerd proces*, 6 *systeemarchitectuur*, 5 *beslisboom*, 3 *interactieve simulatie*.
+De lestekst staat bij elke scèneles als "Verdieping" in de afrondingsstap. Waar de tekst een schermopname noemde, heet dat nu "bouwles"; de opnames zelf volgen.
 
-## Volgorde
+## Kwaliteitsregels die de bouwer afdwingt
 
-| Golf | Wat | Omvang | Waarom eerst |
-|---|---|---:|---|
-| 0 (gedaan) | Leadles van elke module (56 gegenereerde scènes), 8 handgeschreven scènes, normscène, 4 referentielessen, 5 labs | 69 + 2 | Elke module heeft een animatie; de standaard staat |
-| 1 | Prio 1 en 2: `wat-is-geo-en-wat-verandert-er-werkelijk`, de gratis lessen van cursus 01 en 02 die nog tekst zijn, de twee prio-2-lessen per cursus 01/02 | 7 | Gratis lessen zijn de funnel; cursus 01/02 zijn de instap |
-| 2 | Rest van cursus 01 en 02 (read/explain → scène; exercise → bouwstappen) | 20 | Meeste lezers beginnen hier |
-| 3 | SEO + GEO (grootste cursus; veel vergelijkingen en teardowns) | 25 | Flagship, meeste betaalde lezers |
-| 4 | Marketing, Content, Automatiseren | 30 | Procesrijk: geanimeerd proces en architectuur |
-| 5 | Bouwen, Klantcontact, Operating System | 19 | Veel projectlessen: scène + werkboek |
+Tijdens het schrijven bleek dat de oude controle (botsingen zonder ondertitels) niet ving wat een lezer ziet. Daarom kiest `buildScene` nu zelf de opstelling, en bewaken `scene-layout-check` en de unit-tests drie regels voor alle 170 scènes:
 
-Per golf: scènes schrijven met `buildScene` (één bestand per cursus), `kind` per verbinding, `scene-layout-check` op 0, storyboards en matrix regenereren, lesbody inkorten tot Verdieping, e2e-steekproef per cursus. Doorlooptijd per scène op basis van golf 0: ongeveer een half uur schrijven plus review; een golf van 25 is een werkweek.
+1. Niets botst (lichamen en labels).
+2. In geen enkele stap staat een label, met de ondertitels die dan zichtbaar zijn, dichter bij een ander object dan bij zijn eigen object (`labelDrift`). Bij de eerste meting waren dat er 633 in 124 scènes; nu 0.
+3. Elke stap past op het lespodium van een laptop (598 × 702 px bij 1280 px breed, zoom ten minste 0,8). Twee handgeschreven scènes met twaalf objecten passen pas vanaf 1440 px.
 
-## Wat de tekstles intussen krijgt
+Animatieduur hangt niet meer af van de afstand die de bouwer kiest: lijnen tekenen hoogstens 0,6 s, pakketjes reizen hoogstens 1,3 s. Mediaan per stap 2,2 s, p90 5,0 s.
 
-Tot een les aan de beurt is, staat hij in hetzelfde kader als een scèneles: lesbalk met stappillen (de koppen van de les), de boom, het paneel met de afronding. De generieke diagrammen blijven staan tot de scène ze vervangt; ze worden niet "even" vervangen door een andere generieke visual.
+## Onderhoud
+
+Een nieuwe les krijgt een scène in het bestand van zijn cursus in `src/content/scenes/lessons/`, volgens `docs/human-ahead/scene-authoring.md`. Losse scènes zijn te bekijken op `/app/scene-preview/<id>` (alleen in ontwikkeling).

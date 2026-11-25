@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/review-mining.ts` door `scripts/scene-storyb
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `reviews` | Documenten | Reviews | honderden, kort en eenzijdig | (-5.75, 0.38) | — |
-| `interviews` | Transcript | Interviews | tien, lang en genuanceerd | (-2.69, -2.69) | — |
-| `classificeer` | Triage | Classificeren | thema + lading per uiting | (0.38, -5.75) | — |
-| `tellen` | Rapport | Tellen | welk thema hoe vaak | (5.75, -0.37) | — |
-| `lezen` | Ondernemer | Lezen per thema | met de letterlijke zinnen | (2.69, 2.69) | — |
-| `citaat` | Prompt | Klantzin | gecontroleerd tegen de bron | (-0.37, 5.75) | — |
+| `reviews` | Documenten | Reviews | honderden, kort en eenzijdig | (-6.44, 0.42) | — |
+| `interviews` | Transcript | Interviews | tien, lang en genuanceerd | (-3.01, -3.01) | — |
+| `classificeer` | Triage | Classificeren | thema + lading per uiting | (0.42, -6.44) | — |
+| `tellen` | Rapport | Tellen | welk thema hoe vaak | (6.44, -0.42) | — |
+| `lezen` | Ondernemer | Lezen per thema | met de letterlijke zinnen | (3.01, 3.01) | — |
+| `citaat` | Prompt | Klantzin | gecontroleerd tegen de bron | (-0.42, 6.44) | — |
 
 ## Verbindingen
 
@@ -47,7 +47,7 @@ Marketing leeft van het specifieke: de ene klacht die twintig mensen in bijna de
 
 ### 2. Eerst classificeren
 
-**Soort:** Techniek · **duur tijdlijn:** 8281 ms · **wat verandert:** Classificeren, Reviews → Classificeren, Interviews → Classificeren
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Classificeren, Reviews → Classificeren, Interviews → Classificeren
 
 **Uitleg**
 
@@ -59,17 +59,17 @@ Elke uiting krijgt een thema en een lading. Bij interviews eerst per gesprek de 
 |---:|---|---|---:|---|
 | 0 | enter | `classificeer` | 560 | van below |
 | 0 | focus | `camera` | 900 | op reviews, interviews, classificeer |
-| 308 | draw | `reviews>classificeer` | 690 |  |
-| 998 | travel | `reviews>classificeer` | 4379 | 1× data |
-| 5457 | draw | `interviews>classificeer` | 555 |  |
-| 6012 | travel | `interviews>classificeer` | 2189 | 1× data |
-| 8281 | state | `classificeer` | 0 | busy |
+| 308 | draw | `reviews>classificeer` | 600 |  |
+| 908 | travel | `reviews>classificeer` | 1300 | 1× data |
+| 2288 | draw | `interviews>classificeer` | 528 |  |
+| 2816 | travel | `interviews>classificeer` | 1300 | 1× data |
+| 4196 | state | `classificeer` | 0 | busy |
 
 **Tekstalternatief:** Eerst classificeren. Verschijnt: Classificeren. Een pakketje data reist van Reviews naar Classificeren. Een pakketje data reist van Interviews naar Classificeren. Classificeren wordt bezig.
 
 ### 3. Dan tellen
 
-**Soort:** Techniek · **duur tijdlijn:** 4884 ms · **wat verandert:** Tellen, Classificeren → Tellen
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Tellen, Classificeren → Tellen
 
 **Uitleg**
 
@@ -81,16 +81,16 @@ Welke thema's komen hoe vaak voor? Kleine, felle thema's zijn vaak de pijnpunten
 |---:|---|---|---:|---|
 | 0 | enter | `tellen` | 560 | van below |
 | 0 | focus | `camera` | 900 | op reviews, interviews, classificeer, tellen |
-| 308 | draw | `classificeer>tellen` | 657 |  |
-| 965 | travel | `classificeer>tellen` | 3839 | 1× data |
-| 4884 | state | `classificeer` | 0 | ok |
-| 4884 | state | `tellen` | 0 | ok |
+| 308 | draw | `classificeer>tellen` | 600 |  |
+| 908 | travel | `classificeer>tellen` | 1300 | 1× data |
+| 2288 | state | `classificeer` | 0 | ok |
+| 2288 | state | `tellen` | 0 | ok |
 
 **Tekstalternatief:** Dan tellen. Verschijnt: Tellen. Een pakketje data reist van Classificeren naar Tellen. Classificeren wordt gelukt. Tellen wordt gelukt.
 
 ### 4. Dan pas lezen, per thema
 
-**Soort:** Techniek · **duur tijdlijn:** 6040 ms · **wat verandert:** Lezen per thema, Klantzin, Tellen → Lezen per thema, Lezen per thema → Klantzin
+**Soort:** Techniek · **duur tijdlijn:** 4214 ms · **wat verandert:** Lezen per thema, Klantzin, Tellen → Lezen per thema, Lezen per thema → Klantzin
 
 **Uitleg**
 
@@ -103,11 +103,11 @@ Met de letterlijke zinnen erbij. De zin die een klant gebruikte waar jij nooit o
 | 0 | enter | `lezen` | 560 | van below |
 | 90 | enter | `citaat` | 560 | van below |
 | 0 | focus | `camera` | 900 | op reviews, interviews, classificeer, tellen, lezen, citaat |
-| 398 | draw | `tellen>lezen` | 555 |  |
-| 953 | travel | `tellen>lezen` | 2186 | 1× response |
-| 3219 | draw | `lezen>citaat` | 555 |  |
-| 3774 | travel | `lezen>citaat` | 2186 | 1× ok |
-| 6040 | state | `citaat` | 0 | ok |
+| 398 | draw | `tellen>lezen` | 528 |  |
+| 926 | travel | `tellen>lezen` | 1300 | 1× response |
+| 2306 | draw | `lezen>citaat` | 528 |  |
+| 2834 | travel | `lezen>citaat` | 1300 | 1× ok |
+| 4214 | state | `citaat` | 0 | ok |
 
 **Tekstalternatief:** Dan pas lezen, per thema. Verschijnt: Lezen per thema, Klantzin. Een antwoord reist van Tellen naar Lezen per thema. Een bevestiging reist van Lezen per thema naar Klantzin. Klantzin wordt gelukt.
 
@@ -134,7 +134,7 @@ Je plakt 300 reviews in de assistent. Wat is de eerste opdracht?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4499 ms · **wat verandert:** Reviews → Classificeren, Interviews → Classificeren, Classificeren → Tellen, Tellen → Lezen per thema, Lezen per thema → Klantzin
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Reviews → Classificeren, Interviews → Classificeren, Classificeren → Tellen, Tellen → Lezen per thema, Lezen per thema → Klantzin
 
 **Uitleg**
 
@@ -145,11 +145,11 @@ Classificeren, tellen, per thema lezen, dan pas samenvatten. Je beste marketingm
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op reviews, interviews, classificeer, tellen, lezen, citaat |
-| 120 | travel | `reviews>classificeer` | 4379 | 1× request |
-| 380 | travel | `interviews>classificeer` | 2189 | 1× request |
-| 640 | travel | `classificeer>tellen` | 3839 | 1× request |
-| 900 | travel | `tellen>lezen` | 2186 | 1× request |
-| 1160 | travel | `lezen>citaat` | 2186 | 1× request |
+| 120 | travel | `reviews>classificeer` | 1300 | 1× request |
+| 380 | travel | `interviews>classificeer` | 1300 | 1× request |
+| 640 | travel | `classificeer>tellen` | 1300 | 1× request |
+| 900 | travel | `tellen>lezen` | 1300 | 1× request |
+| 1160 | travel | `lezen>citaat` | 1300 | 1× request |
 | 1420 | state | `citaat` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Reviews naar Classificeren. Een vraag reist van Interviews naar Classificeren. Een vraag reist van Classificeren naar Tellen. Een vraag reist van Tellen naar Lezen per thema. Een vraag reist van Lezen per thema naar Klantzin. Klantzin wordt gelukt.

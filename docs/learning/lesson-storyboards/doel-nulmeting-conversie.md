@@ -49,7 +49,7 @@ Niet "meer bekendheid" maar "twaalf aanvragen voor een berekening". Een uitkomst
 
 ### 2. Nulmeting: saai, een uur werk, onmisbaar
 
-**Soort:** Techniek · **duur tijdlijn:** 4549 ms · **wat verandert:** Nulmeting, Oordeel, Nulmeting → Oordeel
+**Soort:** Techniek · **duur tijdlijn:** 2378 ms · **wat verandert:** Nulmeting, Oordeel, Nulmeting → Oordeel
 
 **Uitleg**
 
@@ -62,15 +62,15 @@ Hoeveel aanvragen kwamen er de afgelopen drie maanden per maand, uit welke bron?
 | 0 | enter | `nul` | 560 | van below |
 | 90 | enter | `oordeel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op doel, signaal, conversie, nul, oordeel |
-| 398 | draw | `nul>oordeel` | 632 |  |
-| 1030 | travel | `nul>oordeel` | 3439 | 1× data |
-| 4549 | state | `nul` | 0 | ok |
+| 398 | draw | `nul>oordeel` | 600 |  |
+| 998 | travel | `nul>oordeel` | 1300 | 1× data |
+| 2378 | state | `nul` | 0 | ok |
 
 **Tekstalternatief:** Nulmeting: saai, een uur werk, onmisbaar. Verschijnt: Nulmeting, Oordeel. Een pakketje data reist van Nulmeting naar Oordeel. Nulmeting wordt gelukt.
 
 ### 3. Eén primaire conversie
 
-**Soort:** Techniek · **duur tijdlijn:** 11189 ms · **wat verandert:** Campagne, Campagne → Signalen, Campagne → Primaire conversie, Primaire conversie → Oordeel
+**Soort:** Techniek · **duur tijdlijn:** 6176 ms · **wat verandert:** Campagne, Campagne → Signalen, Campagne → Primaire conversie, Primaire conversie → Oordeel
 
 **Uitleg**
 
@@ -82,13 +82,13 @@ De ene handeling die je telt als "het werkte": het formulier, de aanvraag, de af
 |---:|---|---|---:|---|
 | 0 | enter | `campagne` | 560 | van below |
 | 0 | focus | `camera` | 900 | op doel, signaal, conversie, nul, oordeel, campagne |
-| 308 | draw | `campagne>signaal` | 632 |  |
-| 940 | travel | `campagne>signaal` | 3436 | 1× event |
-| 4456 | draw | `campagne>conversie` | 632 |  |
-| 5088 | travel | `campagne>conversie` | 3439 | 1× ok |
-| 8607 | draw | `conversie>oordeel` | 541 |  |
-| 9148 | travel | `conversie>oordeel` | 1961 | 1× data |
-| 11189 | state | `conversie` | 0 | ok |
+| 308 | draw | `campagne>signaal` | 600 |  |
+| 908 | travel | `campagne>signaal` | 1300 | 1× event |
+| 2288 | draw | `campagne>conversie` | 600 |  |
+| 2888 | travel | `campagne>conversie` | 1300 | 1× ok |
+| 4268 | draw | `conversie>oordeel` | 528 |  |
+| 4796 | travel | `conversie>oordeel` | 1300 | 1× data |
+| 6176 | state | `conversie` | 0 | ok |
 
 **Tekstalternatief:** Eén primaire conversie. Verschijnt: Campagne. Een gebeurtenis reist van Campagne naar Signalen. Een bevestiging reist van Campagne naar Primaire conversie. Een pakketje data reist van Primaire conversie naar Oordeel. Primaire conversie wordt gelukt.
 
@@ -115,7 +115,7 @@ Post A: vierhonderd likes, nul aanvragen. Post B: twaalf likes, drie aanvragen. 
 
 ### 5. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4079 ms · **wat verandert:** Nulmeting → Oordeel, Campagne → Signalen, Campagne → Primaire conversie, Primaire conversie → Oordeel
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** Nulmeting → Oordeel, Campagne → Signalen, Campagne → Primaire conversie, Primaire conversie → Oordeel
 
 **Uitleg**
 
@@ -126,10 +126,10 @@ Doel als telbare uitkomst over dertig dagen, nulmeting vóór je iets doet, éé
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op doel, signaal, conversie, nul, oordeel, campagne |
-| 120 | travel | `nul>oordeel` | 3439 | 1× request |
-| 380 | travel | `campagne>signaal` | 3436 | 1× request |
-| 640 | travel | `campagne>conversie` | 3439 | 1× request |
-| 900 | travel | `conversie>oordeel` | 1961 | 1× request |
+| 120 | travel | `nul>oordeel` | 1300 | 1× request |
+| 380 | travel | `campagne>signaal` | 1300 | 1× request |
+| 640 | travel | `campagne>conversie` | 1300 | 1× request |
+| 900 | travel | `conversie>oordeel` | 1300 | 1× request |
 | 1160 | state | `oordeel` | 0 | ok |
 
 **Tekstalternatief:** Samengevat. Een vraag reist van Nulmeting naar Oordeel. Een vraag reist van Campagne naar Signalen. Een vraag reist van Campagne naar Primaire conversie. Een vraag reist van Primaire conversie naar Oordeel. Oordeel wordt gelukt.

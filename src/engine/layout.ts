@@ -1,5 +1,6 @@
 import { placeLabels, overlaps, type LabelInput } from "./labels";
 import { footprintCorners, labelOf } from "./primitives";
+import { endState } from "./timeline";
 import type { SceneDef } from "./types";
 
 /**
@@ -86,4 +87,52 @@ export function layoutIssues(scene: SceneDef): LayoutIssue[] {
 
 function shrink(b: Box, by: number): Box {
   return { x1: b.x1 + by, y1: b.y1 + by, x2: b.x2 - by, y2: b.y2 - by };
+}
+
+
+export type LabelDrift = { step: string; id: string; nearer: string };
+
+/**
+ * Labels die in de eindtoestand van een stap dichter bij een ander object
+ * staan dan bij hun eigen object, zodat de lezer het verkeerde object
+ * benoemt. Per stap met de ondertitels die de renderer dan toont: in volle
+ * stappen (vaak de samenvatting) schuiven labels uit, en uitwijken mag, maar
+ * niet tot onder een buurman. De botsingscontrole hierboven ziet dit niet,
+ * omdat ze zonder ondertitels en zonder toestanden rekent.
+ */
+export function labelDrift(scene: SceneDef): LabelDrift[] {
+  const out: LabelDrift[] = [];
+  scene.steps.forEach((step, i) => {
+    const st = endState(scene, i);
+    const shown = scene.objects.filter((o) => (st.objects[o.id]?.opacity ?? 0) > 0.02);
+    const inputs: LabelInput[] = shown.map((o) => {
+      const so = st.objects[o.id];
+      const c = footprintCorners(o, o.at);
+      const showSub = Boolean(o.sub) && (scene.subs === "all" || so.status !== "idle" || so.highlight > 0.5);
+      const priority = so.status === "error" || so.status === "warn" || so.status === "busy" || so.highlight > 0.5 ? 3 : so.status === "ok" ? 2 : so.status === "waiting" ? 0 : 1;
+      return { id: o.id, floor: c.floor, top: c.top, text: (o.label ?? labelOf(o.kind)).toUpperCase(), sub: showSub ? o.sub! : null, priority, solid: so.opacity > 0.2 };
+    });
+    // Ankerpunt per object: midden onder de footprint, waar het label hoort.
+    const anchors = new Map(
+      inputs.map((inp) => {
+        const lowest = inp.floor.reduce((a, b) => (b.y > a.y ? b : a));
+        const cx = inp.floor.reduce((sum, q) => sum + q.x, 0) / inp.floor.length;
+        return [inp.id, { x: cx, y: lowest.y }];
+      }),
+    );
+    for (const p of placeLabels(inputs)) {
+      const cx = p.rect.x + p.rect.w / 2;
+      const cy = p.rect.y + 6;
+      const own = anchors.get(p.id)!;
+      const dOwn = Math.hypot(cx - own.x, cy - own.y);
+      for (const [id, a] of anchors) {
+        if (id === p.id) continue;
+        if (Math.hypot(cx - a.x, cy - a.y) + 6 < dOwn) {
+          out.push({ step: step.id, id: p.id, nearer: id });
+          break;
+        }
+      }
+    }
+  });
+  return out;
 }

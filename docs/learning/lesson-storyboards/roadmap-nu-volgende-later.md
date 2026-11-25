@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/roadmap-nu-volgende-later.ts` door `scripts/
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `kandidaten` | Documenten | Kandidaten | alles, zonder volgorde | (-7.36, 0.48) | — |
-| `nu` | Workflow | Nu | max drie, naam, datum, resultaat | (-3.44, -3.44) | — |
-| `later` | Archief | Later | geen datums, geen eigenaren | (0.48, -7.36) | — |
-| `volgende` | Wachtrij | Volgende | dag 30 tot 90, met voorwaarde | (7.36, -0.48) | — |
-| `eigenaar` | Ondernemer | Eigenaar | een naam | (3.44, 3.44) | — |
-| `kwartaal` | Agenda | Kwartaalherziening | een half uur, met het team | (-0.48, 7.36) | — |
+| `kandidaten` | Documenten | Kandidaten | alles, zonder volgorde | (-9.66, 0.63) | — |
+| `nu` | Workflow | Nu | max drie, naam, datum, resultaat | (-4.51, -4.51) | — |
+| `later` | Archief | Later | geen datums, geen eigenaren | (0.63, -9.66) | — |
+| `volgende` | Wachtrij | Volgende | dag 30 tot 90, met voorwaarde | (9.66, -0.63) | — |
+| `eigenaar` | Ondernemer | Eigenaar | een naam | (4.51, 4.51) | — |
+| `kwartaal` | Agenda | Kwartaalherziening | een half uur, met het team | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Twaalf projecten, allemaal belangrijk, allemaal dit kwartaal. Eigenaar: het MT. 
 
 ### 2. Zet alles eerst in Later
 
-**Soort:** Techniek · **duur tijdlijn:** 6753 ms · **wat verandert:** Later, Kandidaten → Later
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Later, Kandidaten → Later
 
 **Uitleg**
 
@@ -62,16 +62,16 @@ Alles. Dit voelt vreemd en is de belangrijkste stap: nu moet elk item bewijzen d
 |---:|---|---|---:|---|
 | 0 | enter | `later` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kandidaten, nu, later |
-| 308 | draw | `kandidaten>later` | 765 |  |
-| 1073 | travel | `kandidaten>later` | 5600 | 1× data |
-| 6753 | state | `later` | 0 | ok |
-| 6753 | state | `nu` | 0 | idle |
+| 308 | draw | `kandidaten>later` | 600 |  |
+| 908 | travel | `kandidaten>later` | 1300 | 1× data |
+| 2288 | state | `later` | 0 | ok |
+| 2288 | state | `nu` | 0 | idle |
 
 **Tekstalternatief:** Zet alles eerst in Later. Verschijnt: Later. Een pakketje data reist van Kandidaten naar Later. Later wordt gelukt. Nu wordt rustig.
 
 ### 3. Nu: maximaal drie, met naam en datum
 
-**Soort:** Techniek · **duur tijdlijn:** 4623 ms · **wat verandert:** Eigenaar, Later → Nu, Eigenaar · Nu
+**Soort:** Techniek · **duur tijdlijn:** 2936 ms · **wat verandert:** Eigenaar, Later → Nu, Eigenaar · Nu
 
 **Uitleg**
 
@@ -83,17 +83,17 @@ Vier keer ja, anders niet: kan het maandag starten, is er een naam, is het binne
 |---:|---|---|---:|---|
 | 0 | enter | `eigenaar` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kandidaten, nu, later, eigenaar |
-| 308 | draw | `later>nu` | 592 |  |
-| 900 | travel | `later>nu` | 2800 | 1× data |
-| 3780 | draw | `eigenaar>nu` | 723 |  |
-| 4623 | state | `nu` | 0 | ok |
-| 4623 | state | `eigenaar` | 0 | ok |
+| 308 | draw | `later>nu` | 528 |  |
+| 836 | travel | `later>nu` | 1300 | 1× data |
+| 2216 | draw | `eigenaar>nu` | 600 |  |
+| 2936 | state | `nu` | 0 | ok |
+| 2936 | state | `eigenaar` | 0 | ok |
 
 **Tekstalternatief:** Nu: maximaal drie, met naam en datum. Verschijnt: Eigenaar. Een pakketje data reist van Later naar Nu. Eigenaar hoort bij Nu. Nu wordt gelukt. Eigenaar wordt gelukt.
 
 ### 4. Volgende: een voornemen met voorwaarde
 
-**Soort:** Techniek · **duur tijdlijn:** 6868 ms · **wat verandert:** Volgende, Later → Volgende, Volgende · Nu
+**Soort:** Techniek · **duur tijdlijn:** 3008 ms · **wat verandert:** Volgende, Later → Volgende, Volgende · Nu
 
 **Uitleg**
 
@@ -105,16 +105,16 @@ Vijf tot zeven items, elk met een voorwaarde die aan Nu is gekoppeld: 'zodra de 
 |---:|---|---|---:|---|
 | 0 | enter | `volgende` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kandidaten, nu, later, eigenaar, volgende |
-| 308 | draw | `later>volgende` | 723 |  |
-| 1031 | travel | `later>volgende` | 4914 | 1× data |
-| 6025 | draw | `volgende>nu` | 723 |  |
-| 6868 | state | `volgende` | 0 | ok |
+| 308 | draw | `later>volgende` | 600 |  |
+| 908 | travel | `later>volgende` | 1300 | 1× data |
+| 2288 | draw | `volgende>nu` | 600 |  |
+| 3008 | state | `volgende` | 0 | ok |
 
 **Tekstalternatief:** Volgende: een voornemen met voorwaarde. Verschijnt: Volgende. Een pakketje data reist van Later naar Volgende. Volgende hoort bij Nu. Volgende wordt gelukt.
 
 ### 5. Later bewaak je het strengst
 
-**Soort:** Probleem · **duur tijdlijn:** 18915 ms · **wat verandert:** Kwartaalherziening, Kwartaalherziening → Nu, Kwartaalherziening → Volgende, Kwartaalherziening → Later
+**Soort:** Probleem · **duur tijdlijn:** 6248 ms · **wat verandert:** Kwartaalherziening, Kwartaalherziening → Nu, Kwartaalherziening → Volgende, Kwartaalherziening → Later
 
 **Uitleg**
 
@@ -126,13 +126,13 @@ Een item verhuist van Later naar Volgende alleen bij de kwartaalherziening, en a
 |---:|---|---|---:|---|
 | 0 | enter | `kwartaal` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kandidaten, nu, later, eigenaar, volgende, kwartaal |
-| 308 | draw | `kwartaal>nu` | 723 |  |
-| 1031 | travel | `kwartaal>nu` | 4914 | 1× event |
-| 6025 | draw | `kwartaal>volgende` | 765 |  |
-| 6790 | travel | `kwartaal>volgende` | 5600 | 1× event |
-| 12470 | draw | `kwartaal>later` | 765 |  |
-| 13235 | travel | `kwartaal>later` | 5600 | 1× event |
-| 18915 | state | `kwartaal` | 0 | ok |
+| 308 | draw | `kwartaal>nu` | 600 |  |
+| 908 | travel | `kwartaal>nu` | 1300 | 1× event |
+| 2288 | draw | `kwartaal>volgende` | 600 |  |
+| 2888 | travel | `kwartaal>volgende` | 1300 | 1× event |
+| 4268 | draw | `kwartaal>later` | 600 |  |
+| 4868 | travel | `kwartaal>later` | 1300 | 1× event |
+| 6248 | state | `kwartaal` | 0 | ok |
 
 **Tekstalternatief:** Later bewaak je het strengst. Verschijnt: Kwartaalherziening. Een gebeurtenis reist van Kwartaalherziening naar Nu. Een gebeurtenis reist van Kwartaalherziening naar Volgende. Een gebeurtenis reist van Kwartaalherziening naar Later. Kwartaalherziening wordt gelukt.
 
@@ -159,7 +159,7 @@ Een item in Nu heeft als eigenaar 'het MT' en als resultaat 'AI breder inzetten'
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7020 ms · **wat verandert:** Kandidaten → Later, Later → Nu, Eigenaar · Nu, Later → Volgende, Volgende · Nu, Kwartaalherziening → Nu, Kwartaalherziening → Volgende, Kwartaalherziening → Later
+**Soort:** Samenvatting · **duur tijdlijn:** 2720 ms · **wat verandert:** Kandidaten → Later, Later → Nu, Eigenaar · Nu, Later → Volgende, Volgende · Nu, Kwartaalherziening → Nu, Kwartaalherziening → Volgende, Kwartaalherziening → Later
 
 **Uitleg**
 
@@ -170,12 +170,12 @@ Nu is een verplichting (maximaal drie, naam en datum), Volgende een voornemen me
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op kandidaten, nu, later, eigenaar, volgende, kwartaal |
-| 120 | travel | `kandidaten>later` | 5600 | 1× request |
-| 380 | travel | `later>nu` | 2800 | 1× request |
-| 640 | travel | `later>volgende` | 4914 | 1× request |
-| 900 | travel | `kwartaal>nu` | 4914 | 1× request |
-| 1160 | travel | `kwartaal>volgende` | 5600 | 1× request |
-| 1420 | travel | `kwartaal>later` | 5600 | 1× request |
+| 120 | travel | `kandidaten>later` | 1300 | 1× request |
+| 380 | travel | `later>nu` | 1300 | 1× request |
+| 640 | travel | `later>volgende` | 1300 | 1× request |
+| 900 | travel | `kwartaal>nu` | 1300 | 1× request |
+| 1160 | travel | `kwartaal>volgende` | 1300 | 1× request |
+| 1420 | travel | `kwartaal>later` | 1300 | 1× request |
 | 1680 | state | `nu` | 0 | ok |
 | 1680 | state | `volgende` | 0 | ok |
 | 1680 | state | `later` | 0 | ok |

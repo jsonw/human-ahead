@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/webhook-de-deurbel.ts` door `scripts/scene-s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `webshop` | Website | Webshop | systeem A, belt aan | (-5.15, 0.34) | — |
-| `bel` | Trigger | Webhook-adres | de bel | (-2.41, -2.41) | — |
-| `bericht` | Datapakket | Bericht | ordernummer, klant, bedrag | (0.34, -5.15) | — |
-| `workflow` | Workflow | Jouw workflow | systeem B, zit binnen | (5.15, -0.34) | — |
-| `sleutel` | Sleutel | Adres is een sleutel |  | (2.41, 2.41) | — |
-| `ontdubbel` | Grens | Ontdubbeling | ordernummer al gezien? | (-0.34, 5.15) | — |
+| `webshop` | Website | Webshop | systeem A, belt aan | (-7.36, 0.48) | — |
+| `bel` | Trigger | Webhook-adres | de bel | (-3.44, -3.44) | — |
+| `bericht` | Datapakket | Bericht | ordernummer, klant, bedrag | (0.48, -7.36) | — |
+| `workflow` | Workflow | Jouw workflow | systeem B, zit binnen | (7.36, -0.48) | — |
+| `sleutel` | Sleutel | Adres is een sleutel |  | (3.44, 3.44) | — |
+| `ontdubbel` | Grens | Ontdubbeling | ordernummer al gezien? | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/webhook-de-deurbel.ts` door `scripts/scene-s
 
 ### 1. Jij zit binnen, de bezorger belt aan
 
-**Soort:** Idee · **duur tijdlijn:** 3070 ms · **wat verandert:** Webshop, Webhook-adres, Jouw workflow, Webshop → Webhook-adres
+**Soort:** Idee · **duur tijdlijn:** 2396 ms · **wat verandert:** Webshop, Webhook-adres, Jouw workflow, Webshop → Webhook-adres
 
 **Uitleg**
 
@@ -43,15 +43,15 @@ Een webhook is een afspraak tussen twee systemen: zodra er bij A iets gebeurt, s
 | 90 | enter | `bel` | 560 | van below |
 | 180 | enter | `workflow` | 560 | van below |
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow |
-| 488 | draw | `webshop>bel` | 541 |  |
-| 1029 | travel | `webshop>bel` | 1961 | 1× event |
-| 3070 | state | `bel` | 0 | ok |
+| 488 | draw | `webshop>bel` | 528 |  |
+| 1016 | travel | `webshop>bel` | 1300 | 1× event |
+| 2396 | state | `bel` | 0 | ok |
 
 **Tekstalternatief:** Jij zit binnen, de bezorger belt aan. Verschijnt: Webshop, Webhook-adres, Jouw workflow. Een gebeurtenis reist van Webshop naar Webhook-adres. Webhook-adres wordt gelukt.
 
 ### 2. Het bericht is je input-blok
 
-**Soort:** Techniek · **duur tijdlijn:** 7038 ms · **wat verandert:** Bericht, Webhook-adres → Bericht, Bericht → Jouw workflow
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Bericht, Webhook-adres → Bericht, Bericht → Jouw workflow
 
 **Uitleg**
 
@@ -63,18 +63,18 @@ Bij de gebeurtenis stuurt het systeem een HTTP-verzoek, meestal POST, met de geg
 |---:|---|---|---:|---|
 | 0 | enter | `bericht` | 560 | van below |
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow, bericht |
-| 308 | draw | `bel>bericht` | 541 |  |
-| 849 | travel | `bel>bericht` | 1961 | 1× data |
-| 2890 | draw | `bericht>workflow` | 632 |  |
-| 3522 | travel | `bericht>workflow` | 3436 | 1× data |
-| 7038 | state | `bericht` | 0 | ok |
-| 7038 | state | `workflow` | 0 | busy |
+| 308 | draw | `bel>bericht` | 528 |  |
+| 836 | travel | `bel>bericht` | 1300 | 1× data |
+| 2216 | draw | `bericht>workflow` | 600 |  |
+| 2816 | travel | `bericht>workflow` | 1300 | 1× data |
+| 4196 | state | `bericht` | 0 | ok |
+| 4196 | state | `workflow` | 0 | busy |
 
 **Tekstalternatief:** Het bericht is je input-blok. Verschijnt: Bericht. Een pakketje data reist van Webhook-adres naar Bericht. Een pakketje data reist van Bericht naar Jouw workflow. Bericht wordt gelukt. Jouw workflow wordt bezig.
 
 ### 3. Bevestiging terug, de webshop gaat door
 
-**Soort:** Techniek · **duur tijdlijn:** 4783 ms · **wat verandert:** Jouw workflow → Webshop
+**Soort:** Techniek · **duur tijdlijn:** 2100 ms · **wat verandert:** Jouw workflow → Webshop
 
 **Uitleg**
 
@@ -85,16 +85,16 @@ Je workflow start en stuurt een korte bevestiging terug: ontvangen. Het verzende
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow, bericht |
-| 120 | draw | `workflow>webshop` | 662 |  |
-| 782 | travel | `workflow>webshop` | 3921 | 1× ok |
-| 4783 | state | `workflow` | 0 | ok |
-| 4783 | state | `webshop` | 0 | ok |
+| 120 | draw | `workflow>webshop` | 600 |  |
+| 720 | travel | `workflow>webshop` | 1300 | 1× ok |
+| 2100 | state | `workflow` | 0 | ok |
+| 2100 | state | `webshop` | 0 | ok |
 
 **Tekstalternatief:** Bevestiging terug, de webshop gaat door. Een bevestiging reist van Jouw workflow naar Webshop. Jouw workflow wordt gelukt. Webshop wordt gelukt.
 
 ### 4. Het adres is een sleutel
 
-**Soort:** Probleem · **duur tijdlijn:** 1060 ms · **wat verandert:** Adres is een sleutel, Adres is een sleutel · Webhook-adres
+**Soort:** Probleem · **duur tijdlijn:** 1028 ms · **wat verandert:** Adres is een sleutel, Adres is een sleutel · Webhook-adres
 
 **Uitleg**
 
@@ -106,14 +106,14 @@ Iedereen die het adres kent, kan erop aanbellen en nepgegevens in je workflow du
 |---:|---|---|---:|---|
 | 0 | enter | `sleutel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow, bericht, sleutel |
-| 308 | draw | `sleutel>bel` | 632 |  |
-| 1060 | state | `sleutel` | 0 | warn |
+| 308 | draw | `sleutel>bel` | 600 |  |
+| 1028 | state | `sleutel` | 0 | warn |
 
 **Tekstalternatief:** Het adres is een sleutel. Verschijnt: Adres is een sleutel. Adres is een sleutel hoort bij Webhook-adres. Adres is een sleutel wordt een waarschuwing.
 
 ### 5. De bel gaat soms twee keer
 
-**Soort:** Probleem · **duur tijdlijn:** 6640 ms · **wat verandert:** Ontdubbeling, Webshop → Webhook-adres, Webhook-adres → Ontdubbeling
+**Soort:** Probleem · **duur tijdlijn:** 3808 ms · **wat verandert:** Ontdubbeling, Webshop → Webhook-adres, Webhook-adres → Ontdubbeling
 
 **Uitleg**
 
@@ -125,11 +125,11 @@ Komt jouw bevestiging niet snel genoeg terug, dan stuurt het bronsysteem het ber
 |---:|---|---|---:|---|
 | 0 | enter | `ontdubbel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow, bericht, sleutel, ontdubbel |
-| 308 | travel | `webshop>bel` | 1961 | 2× event |
-| 2489 | draw | `bel>ontdubbel` | 632 |  |
-| 3121 | travel | `bel>ontdubbel` | 3439 | 1× data |
-| 6640 | state | `ontdubbel` | 0 | ok |
-| 6640 | state | `sleutel` | 0 | ok |
+| 308 | travel | `webshop>bel` | 1300 | 2× event |
+| 1828 | draw | `bel>ontdubbel` | 600 |  |
+| 2428 | travel | `bel>ontdubbel` | 1300 | 1× data |
+| 3808 | state | `ontdubbel` | 0 | ok |
+| 3808 | state | `sleutel` | 0 | ok |
 
 **Tekstalternatief:** De bel gaat soms twee keer. Verschijnt: Ontdubbeling. Een gebeurtenis reist van Webshop naar Webhook-adres. Een pakketje data reist van Webhook-adres naar Ontdubbeling. Ontdubbeling wordt gelukt. Adres is een sleutel wordt gelukt.
 
@@ -156,7 +156,7 @@ Bij de eerste test komt het bericht van de afsprakentool twee keer binnen. Is da
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4821 ms · **wat verandert:** Webshop → Webhook-adres, Webhook-adres → Bericht, Bericht → Jouw workflow, Jouw workflow → Webshop, Adres is een sleutel · Webhook-adres, Webhook-adres → Ontdubbeling
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Webshop → Webhook-adres, Webhook-adres → Bericht, Bericht → Jouw workflow, Jouw workflow → Webshop, Adres is een sleutel · Webhook-adres, Webhook-adres → Ontdubbeling
 
 **Uitleg**
 
@@ -167,11 +167,11 @@ Een webhook is een deurbel: systeem A belt aan bij een adres van jou zodra er ie
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow, bericht, sleutel, ontdubbel |
-| 120 | travel | `webshop>bel` | 1961 | 1× request |
-| 380 | travel | `bel>bericht` | 1961 | 1× request |
-| 640 | travel | `bericht>workflow` | 3436 | 1× request |
-| 900 | travel | `workflow>webshop` | 3921 | 1× request |
-| 1160 | travel | `bel>ontdubbel` | 3439 | 1× request |
+| 120 | travel | `webshop>bel` | 1300 | 1× request |
+| 380 | travel | `bel>bericht` | 1300 | 1× request |
+| 640 | travel | `bericht>workflow` | 1300 | 1× request |
+| 900 | travel | `workflow>webshop` | 1300 | 1× request |
+| 1160 | travel | `bel>ontdubbel` | 1300 | 1× request |
 | 1420 | state | `workflow` | 0 | ok |
 | 1420 | state | `ontdubbel` | 0 | ok |
 

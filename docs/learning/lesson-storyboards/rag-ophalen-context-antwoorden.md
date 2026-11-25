@@ -14,18 +14,18 @@ Gegenereerd uit `src/content/scenes/rag-ophalen-context-antwoorden.ts` door `scr
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Klant | Klant | subsidie in januari? | (-7.2, 7.2) | zichtbaar |
-| `vraag` | E-mail | Klantvraag |  | (-3.6, 3.6) | zichtbaar |
+| `klant` | Klant | Klant | subsidie in januari? | (-8.64, 8.64) | zichtbaar |
+| `vraag` | E-mail | Klantvraag |  | (-4.32, 4.32) | zichtbaar |
 | `zoeker` | Ophalen | Ophalen | zoekt op betekenis | (0, 0) | — |
-| `venster` | Contextvenster | Context | instructie + regels + vraag | (3.6, -3.6) | — |
-| `model` | Taalmodel | Taalmodel | formuleert | (7.2, -7.2) | — |
-| `concept` | Document | Conceptantwoord | met bron | (12.6, -1.8) | — |
-| `medewerker` | KCC-medewerker | Medewerker | ziet antwoord én bron | (19.2, 4.8) | — |
-| `antwoord` | Antwoord | Antwoord | naar de klant | (15.6, 8.4) | — |
-| `kennis` | Kennisbank | Kennisbank | eigenaar en datum | (-1.8, 12.6) | — |
-| `garantie` | Document | Garantie | regel 4 | (1.8, 9) | — |
-| `levertijd` | Document | Levertijd | regel 9 | (5.4, 5.4) | — |
-| `subsidie` | Document | Subsidie | regel 12 | (9, 1.8) | — |
+| `venster` | Contextvenster | Context | instructie + regels + vraag | (4.32, -4.32) | — |
+| `model` | Taalmodel | Taalmodel | formuleert | (8.64, -8.64) | — |
+| `concept` | Document | Conceptantwoord | met bron | (15.12, -2.16) | — |
+| `medewerker` | KCC-medewerker | Medewerker | ziet antwoord én bron | (23.04, 5.76) | — |
+| `antwoord` | Antwoord | Antwoord | naar de klant | (18.72, 10.08) | — |
+| `kennis` | Kennisbank | Kennisbank | eigenaar en datum | (-2.16, 15.12) | — |
+| `garantie` | Document | Garantie | regel 4 | (2.16, 10.8) | — |
+| `levertijd` | Document | Levertijd | regel 9 | (6.48, 6.48) | — |
+| `subsidie` | Document | Subsidie | regel 12 | (10.8, 2.16) | — |
 
 ## Verbindingen
 

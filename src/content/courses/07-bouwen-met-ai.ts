@@ -31,7 +31,7 @@ export const bouwenMetAi: Course = {
       promise: "Je snapt wat er kan, wat er niet kan, en wat de rekening is.",
       lessons: [
         { slug: "van-prompt-naar-app", scene: "prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal." },
-        { slug: "grenzen-technische-schuld-en-beveiliging", title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Waar de kosten later terugkomen." },
+        { slug: "grenzen-technische-schuld-en-beveiliging", scene: "grenzen-technische-schuld-en-beveiliging", version: 2, title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Waar de kosten later terugkomen." },
       ],
       quiz: [
         { id: "c7m1q1", kind: "single", prompt: "Een prompt-to-app-tool genereert in een uur een werkende klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht — en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie is geen prototype maar een datalek in wording." },
@@ -43,7 +43,7 @@ export const bouwenMetAi: Course = {
       promise: "Je kent de werkwijze die bij elk van deze tools werkt.",
       lessons: [
         { slug: "beschrijf-genereer-inspecteer-itereer-test", scene: "beschrijf-genereer-inspecteer", version: 2, title: "Beschrijf, genereer, inspecteer, itereer, test", kind: "explain", minutes: 16, summary: "Vijf stappen die bij elk product hetzelfde zijn. De kunst zit in beschrijven en inspecteren." },
-        { slug: "van-prompt-naar-werkende-app", title: "Van prompt naar werkende app", kind: "watch-me-build", minutes: 30, summary: "Schermopname: een eenvoudige interne tool van beschrijving tot werkend prototype, inclusief wat we afkeuren en opnieuw laten doen.", video: { provider: "placeholder", id: "c7-prompt-to-app", durationSeconds: 1800 } },
+        { slug: "van-prompt-naar-werkende-app", scene: "van-prompt-naar-werkende-app", version: 2, title: "Van prompt naar werkende app", kind: "watch-me-build", minutes: 30, summary: "Bouwles: een eenvoudige interne tool van beschrijving tot werkend prototype, inclusief wat we afkeuren en opnieuw laten doen.", video: { provider: "placeholder", id: "c7-prompt-to-app", durationSeconds: 1800 } },
       ],
       quiz: [
         { id: "c7m2q1", kind: "single", prompt: "Welke stap wordt het meest overgeslagen door beginners?", options: [{ id: "a", text: "Beschrijven" }, { id: "b", text: "Inspecteren: kijken wat er is gebouwd in plaats van alleen of het werkt", correct: true }, { id: "c", text: "Testen" }], explanation: "'Het werkt' is niet genoeg. Inspecteren betekent begrijpen wat er is gemaakt, welke data waar staat en wie erbij kan." },
@@ -54,7 +54,7 @@ export const bouwenMetAi: Course = {
       title: "De moderne webstack",
       promise: "Je kunt een gesprek met een developer volgen.",
       lessons: [
-        { slug: "frontend-backend-database-auth-hosting", sources: [{ title: "Supabase, Understanding API keys", url: "https://supabase.com/docs/guides/api/api-keys", accessed: "2026-11-19", note: "publishable vs secret key; secret key omzeilt RLS en hoort nooit in een browser" }, { title: "Next.js, Environment variables", url: "https://nextjs.org/docs/app/guides/environment-variables", accessed: "2026-11-19", note: "alleen NEXT_PUBLIC_-variabelen komen in de browserbundel" }], scene: "vijf-lagen-webapp", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
+        { slug: "frontend-backend-database-auth-hosting", sources: [{ title: "Supabase, Understanding API keys", url: "https://supabase.com/docs/guides/getting-started/api-keys", accessed: "2026-11-25", note: "publishable vs secret key; secret key omzeilt RLS en hoort nooit in een browser" }, { title: "Next.js, Environment variables", url: "https://nextjs.org/docs/app/guides/environment-variables", accessed: "2026-11-19", note: "alleen NEXT_PUBLIC_-variabelen komen in de browserbundel" }], scene: "vijf-lagen-webapp", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
       ],
       quiz: [
         { id: "c7m3q1", kind: "single", prompt: "Waar hoort de controle 'mag deze gebruiker deze gegevens zien' thuis?", options: [{ id: "a", text: "In de frontend" }, { id: "b", text: "In de backend en de database, nooit alleen in de frontend", correct: true }, { id: "c", text: "Bij de hosting" }], explanation: "Alles in de frontend kan door een gebruiker worden omzeild. Autorisatie hoort aan de kant die de gebruiker niet kan aanpassen." },
@@ -66,7 +66,7 @@ export const bouwenMetAi: Course = {
       promise: "Je begrijpt een API-aanroep en kunt er zelf één doen.",
       lessons: [
         { slug: "endpoint-verzoek-antwoord-authenticatie-json", scene: "api-verzoek-en-antwoord", version: 2, title: "Endpoint, verzoek, antwoord, authenticatie, JSON", kind: "explain", minutes: 16, summary: "De vijf begrippen die elke API-uitleg gebruikt, met een beginnersvoorbeeld dat je zelf uitvoert." },
-        { slug: "je-eerste-api-aanroep", title: "Je eerste API-aanroep", kind: "exercise", minutes: 25, summary: "Haal gegevens op uit een openbare API en lees het antwoord. Geen code nodig." },
+        { slug: "je-eerste-api-aanroep", scene: "je-eerste-api-aanroep", version: 2, title: "Je eerste API-aanroep", kind: "exercise", minutes: 25, summary: "Haal gegevens op uit een openbare API en lees het antwoord. Geen code nodig." },
       ],
       quiz: [
         { id: "c7m4q1", kind: "single", prompt: "Wat is JSON?", options: [{ id: "a", text: "Een programmeertaal" }, { id: "b", text: "Een leesbaar formaat waarin systemen gegevens uitwisselen", correct: true }, { id: "c", text: "Een database" }], explanation: "JSON is de lingua franca van API's: sleutel-waardeparen die zowel mensen als machines kunnen lezen." },
@@ -78,8 +78,8 @@ export const bouwenMetAi: Course = {
       promise: "Je kunt MCP uitleggen zonder jargon — en weet waar de risico's zitten.",
       lessons: [
         { slug: "host-client-server-tools-en-context", scene: "mcp-host-client-server", version: 2, title: "Host, client, server, tools en context", kind: "explain", minutes: 18, summary: "Hoe een AI-assistent via MCP veilig bij jouw systemen en gegevens kan. De onderdelen en wie wat mag." },
-        { slug: "permissies-en-beveiligingsgrenzen", title: "Permissies en beveiligingsgrenzen", kind: "read", minutes: 14, summary: "Wat een MCP-server mag, wie dat bepaalt, en waarom 'de AI kan overal bij' nooit het ontwerp mag zijn." },
-        { slug: "praktische-scenarios-voor-een-klein-bedrijf", title: "Praktische scenario's voor een klein bedrijf", kind: "read", minutes: 12, summary: "Assistent leest je agenda, je CRM, je documentatie. Wat dat oplevert en wat je eerst regelt." },
+        { slug: "permissies-en-beveiligingsgrenzen", scene: "permissies-en-beveiligingsgrenzen", version: 2, title: "Permissies en beveiligingsgrenzen", kind: "read", minutes: 14, summary: "Wat een MCP-server mag, wie dat bepaalt, en waarom 'de AI kan overal bij' nooit het ontwerp mag zijn." },
+        { slug: "praktische-scenarios-voor-een-klein-bedrijf", scene: "praktische-scenarios-voor-een-klein-bedrijf", version: 2, title: "Praktische scenario's voor een klein bedrijf", kind: "read", minutes: 12, summary: "Assistent leest je agenda, je CRM, je documentatie. Wat dat oplevert en wat je eerst regelt." },
       ],
       quiz: [
         { id: "c7m5q1", kind: "single", prompt: "Wat doet een MCP-server?", options: [{ id: "a", text: "Het is een AI-model" }, { id: "b", text: "Het stelt tools en context van een systeem beschikbaar aan een AI-assistent, binnen afgesproken grenzen", correct: true }, { id: "c", text: "Het host je website" }], explanation: "De server is de bemiddelaar tussen jouw systeem en de assistent. Welke tools hij aanbiedt en met welke rechten, bepaal jij." },
@@ -92,7 +92,7 @@ export const bouwenMetAi: Course = {
       promise: "Je snapt tabellen, relaties, authenticatie en RLS.",
       lessons: [
         { slug: "tabellen-relaties-en-authenticatie", scene: "tabellen-relaties-authenticatie", version: 2, title: "Tabellen, relaties en authenticatie", kind: "explain", minutes: 16, summary: "Hoe gegevens zijn georganiseerd en hoe een systeem weet wie je bent." },
-        { slug: "row-level-security-uitgelegd", title: "Row Level Security uitgelegd", kind: "explain", minutes: 14, summary: "De regel die bepaalt welke rijen een gebruiker mag zien. Waarom dit niet optioneel is bij klantgegevens." },
+        { slug: "row-level-security-uitgelegd", scene: "row-level-security-uitgelegd", version: 2, title: "Row Level Security uitgelegd", kind: "explain", minutes: 14, summary: "De regel die bepaalt welke rijen een gebruiker mag zien. Waarom dit niet optioneel is bij klantgegevens." },
       ],
       quiz: [
         { id: "c7m6q1", kind: "single", prompt: "Wat doet Row Level Security?", options: [{ id: "a", text: "Het versleutelt de database" }, { id: "b", text: "Het beperkt per gebruiker welke rijen hij mag lezen of wijzigen, afgedwongen in de database zelf", correct: true }, { id: "c", text: "Het maakt back-ups" }], explanation: "RLS is de laatste verdedigingslinie: ook als de app een fout maakt, geeft de database geen rijen vrij die niet van de gebruiker zijn." },
@@ -104,7 +104,7 @@ export const bouwenMetAi: Course = {
       promise: "Je kent de regels die je nooit overslaat.",
       lessons: [
         { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen invoer, geef minimale rechten." },
-        { slug: "eindproject-mijn-eerste-ai-enabled-business-app", title: "Eindproject: Mijn eerste AI-enabled business app", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
+        { slug: "eindproject-mijn-eerste-ai-enabled-business-app", scene: "eindproject-mijn-eerste-ai-enabled-business-app", version: 2, title: "Eindproject: Mijn eerste AI-enabled business app", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
       ],
       quiz: [
         { id: "c7m7q1", kind: "scenario", prompt: "Je AI-codeertool zet je API-sleutel direct in de frontend-code 'zodat het werkt'. Wat doe je?", options: [{ id: "a", text: "Laten staan, het werkt" }, { id: "b", text: "Verwijderen en via een omgevingsvariabele aan de serverkant laten lopen", correct: true }, { id: "c", text: "De sleutel hernoemen" }], explanation: "Alles in de frontend is openbaar. Een sleutel daar is een sleutel voor iedereen. Dit is de meest voorkomende fout in AI-gegenereerde apps." },

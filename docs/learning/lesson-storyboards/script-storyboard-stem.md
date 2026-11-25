@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/script-storyboard-stem.ts` door `scripts/sce
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `kernstuk` | Artikel | Kernstuk | artikel of lange opname | (-8.16, 2.14) | — |
-| `model` | AI-assistent | AI-assistent |  | (-4.72, -1.29) | — |
-| `script` | Document | Script | spreektaal, één inzicht | (-1.29, -4.72) | — |
-| `storyboard` | Canvas | Storyboard | wat je ziet, per zin | (2.14, -8.16) | — |
-| `jij` | Ondernemer | Jij | voor de camera | (6.44, -0.42) | — |
-| `opname` | Video | Opname | telefoon, daglicht, drie takes | (3.01, 3.01) | — |
-| `avatar` | Waarschuwing | Gegenereerde jij |  | (-0.42, 6.44) | — |
+| `kernstuk` | Artikel | Kernstuk | artikel of lange opname | (-10.78, 2.82) | — |
+| `model` | AI-assistent | AI-assistent |  | (-6.24, -1.71) | — |
+| `script` | Document | Script | spreektaal, één inzicht | (-1.71, -6.24) | — |
+| `storyboard` | Canvas | Storyboard | wat je ziet, per zin | (2.82, -10.78) | — |
+| `jij` | Ondernemer | Jij | voor de camera | (8.51, -0.56) | — |
+| `opname` | Video | Opname | telefoon, daglicht, drie takes | (3.98, 3.98) | — |
+| `avatar` | Waarschuwing | Gegenereerde jij |  | (-0.56, 8.51) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/script-storyboard-stem.ts` door `scripts/sce
 
 ### 1. Drie lagen, in deze volgorde
 
-**Soort:** Idee · **duur tijdlijn:** 3603 ms · **wat verandert:** Kernstuk, AI-assistent, Script, Storyboard, Kernstuk → AI-assistent
+**Soort:** Idee · **duur tijdlijn:** 2406 ms · **wat verandert:** Kernstuk, AI-assistent, Script, Storyboard, Kernstuk → AI-assistent
 
 **Uitleg**
 
@@ -45,14 +45,14 @@ Script is wat je zegt, storyboard is wat je ziet, stem is wie het zegt. De reden
 | 180 | enter | `script` | 560 | van below |
 | 270 | enter | `storyboard` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kernstuk, model, script, storyboard |
-| 578 | draw | `kernstuk>model` | 571 |  |
-| 1149 | travel | `kernstuk>model` | 2454 | 1× data |
+| 578 | draw | `kernstuk>model` | 528 |  |
+| 1106 | travel | `kernstuk>model` | 1300 | 1× data |
 
 **Tekstalternatief:** Drie lagen, in deze volgorde. Verschijnt: Kernstuk, AI-assistent, Script, Storyboard. Een pakketje data reist van Kernstuk naar AI-assistent.
 
 ### 2. Script: één inzicht, conclusie vooraan
 
-**Soort:** Techniek · **duur tijdlijn:** 8470 ms · **wat verandert:** Jij, AI-assistent → Script, Script → Jij
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Jij, AI-assistent → Script, Script → Jij
 
 **Uitleg**
 
@@ -64,17 +64,17 @@ Geen artikel dat je voorleest, maar wat je zou zeggen als een klant het aan de k
 |---:|---|---|---:|---|
 | 0 | enter | `jij` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kernstuk, model, script, storyboard, jij |
-| 308 | draw | `model>script` | 571 |  |
-| 879 | travel | `model>script` | 2450 | 1× response |
-| 3409 | draw | `script>jij` | 685 |  |
-| 4094 | travel | `script>jij` | 4296 | 1× response |
-| 8470 | state | `script` | 0 | ok |
+| 308 | draw | `model>script` | 528 |  |
+| 836 | travel | `model>script` | 1300 | 1× response |
+| 2216 | draw | `script>jij` | 600 |  |
+| 2816 | travel | `script>jij` | 1300 | 1× response |
+| 4196 | state | `script` | 0 | ok |
 
 **Tekstalternatief:** Script: één inzicht, conclusie vooraan. Verschijnt: Jij. Een antwoord reist van AI-assistent naar Script. Een antwoord reist van Script naar Jij. Script wordt gelukt.
 
 ### 3. Storyboard: per zin wat de kijker ziet
 
-**Soort:** Techniek · **duur tijdlijn:** 8927 ms · **wat verandert:** Script → AI-assistent, AI-assistent → Storyboard
+**Soort:** Techniek · **duur tijdlijn:** 4008 ms · **wat verandert:** Script → AI-assistent, AI-assistent → Storyboard
 
 **Uitleg**
 
@@ -85,17 +85,17 @@ Jouw gezicht, een foto van het project, een getal op het scherm, je handen bij e
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op kernstuk, model, script, storyboard, jij |
-| 120 | draw | `script>model` | 571 |  |
-| 691 | travel | `script>model` | 2450 | 1× data |
-| 3221 | draw | `model>storyboard` | 722 |  |
-| 3943 | travel | `model>storyboard` | 4904 | 1× response |
-| 8927 | state | `storyboard` | 0 | ok |
+| 120 | draw | `script>model` | 528 |  |
+| 648 | travel | `script>model` | 1300 | 1× data |
+| 2028 | draw | `model>storyboard` | 600 |  |
+| 2628 | travel | `model>storyboard` | 1300 | 1× response |
+| 4008 | state | `storyboard` | 0 | ok |
 
 **Tekstalternatief:** Storyboard: per zin wat de kijker ziet. Een pakketje data reist van Script naar AI-assistent. Een antwoord reist van AI-assistent naar Storyboard. Storyboard wordt gelukt.
 
 ### 4. Stem en opname: van jou
 
-**Soort:** Techniek · **duur tijdlijn:** 8474 ms · **wat verandert:** Opname, Storyboard → Jij, Jij → Opname
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Opname, Storyboard → Jij, Jij → Opname
 
 **Uitleg**
 
@@ -107,18 +107,18 @@ Bij een klein bedrijf is vertrouwen bijna altijd het punt, en vertrouwen komt va
 |---:|---|---|---:|---|
 | 0 | enter | `opname` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kernstuk, model, script, storyboard, jij, opname |
-| 308 | draw | `storyboard>jij` | 685 |  |
-| 993 | travel | `storyboard>jij` | 4300 | 1× data |
-| 5373 | draw | `jij>opname` | 571 |  |
-| 5944 | travel | `jij>opname` | 2450 | 1× data |
-| 8474 | state | `opname` | 0 | ok |
-| 8474 | state | `jij` | 0 | ok |
+| 308 | draw | `storyboard>jij` | 600 |  |
+| 908 | travel | `storyboard>jij` | 1300 | 1× data |
+| 2288 | draw | `jij>opname` | 528 |  |
+| 2816 | travel | `jij>opname` | 1300 | 1× data |
+| 4196 | state | `opname` | 0 | ok |
+| 4196 | state | `jij` | 0 | ok |
 
 **Tekstalternatief:** Stem en opname: van jou. Verschijnt: Opname. Een pakketje data reist van Storyboard naar Jij. Een pakketje data reist van Jij naar Opname. Opname wordt gelukt. Jij wordt gelukt.
 
 ### 5. Geen gegenereerde versie van jou
 
-**Soort:** Probleem · **duur tijdlijn:** 5369 ms · **wat verandert:** Gegenereerde jij, AI-assistent → Gegenereerde jij
+**Soort:** Probleem · **duur tijdlijn:** 2288 ms · **wat verandert:** Gegenereerde jij, AI-assistent → Gegenereerde jij
 
 **Uitleg**
 
@@ -130,9 +130,9 @@ Een avatar of volledig gegenereerde video is technisch mogelijk en haalt precies
 |---:|---|---|---:|---|
 | 0 | enter | `avatar` | 560 | van below |
 | 0 | focus | `camera` | 900 | op kernstuk, model, script, storyboard, jij, opname, avatar |
-| 308 | draw | `model>avatar` | 685 |  |
-| 993 | travel | `model>avatar` | 4296 | 1× error |
-| 5369 | state | `avatar` | 0 | error |
+| 308 | draw | `model>avatar` | 600 |  |
+| 908 | travel | `model>avatar` | 1300 | 1× error |
+| 2288 | state | `avatar` | 0 | error |
 
 **Tekstalternatief:** Geen gegenereerde versie van jou. Verschijnt: Gegenereerde jij. Een fout reist van AI-assistent naar Gegenereerde jij. Gegenereerde jij wordt een fout.
 
@@ -159,7 +159,7 @@ Je hebt een artikel van 1.000 woorden met drie inzichten. Wat wordt het?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6236 ms · **wat verandert:** Kernstuk → AI-assistent, AI-assistent → Script, Script → Jij, Script → AI-assistent, AI-assistent → Storyboard, Storyboard → Jij, Jij → Opname, AI-assistent → Gegenereerde jij
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Kernstuk → AI-assistent, AI-assistent → Script, Script → Jij, Script → AI-assistent, AI-assistent → Storyboard, Storyboard → Jij, Jij → Opname
 
 **Uitleg**
 
@@ -170,15 +170,14 @@ Script, storyboard, stem, in die volgorde. Eén inzicht per video, conclusie voo
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op kernstuk, model, script, storyboard, jij, opname, avatar |
-| 120 | travel | `kernstuk>model` | 2454 | 1× request |
-| 380 | travel | `model>script` | 2450 | 1× request |
-| 640 | travel | `script>jij` | 4296 | 1× request |
-| 900 | travel | `script>model` | 2450 | 1× request |
-| 1160 | travel | `model>storyboard` | 4904 | 1× request |
-| 1420 | travel | `storyboard>jij` | 4300 | 1× request |
-| 1680 | travel | `jij>opname` | 2450 | 1× request |
-| 1940 | travel | `model>avatar` | 4296 | 1× request |
-| 2200 | state | `opname` | 0 | ok |
-| 2200 | state | `avatar` | 0 | waiting |
+| 120 | travel | `kernstuk>model` | 1300 | 1× request |
+| 380 | travel | `model>script` | 1300 | 1× request |
+| 640 | travel | `script>jij` | 1300 | 1× request |
+| 900 | travel | `script>model` | 1300 | 1× request |
+| 1160 | travel | `model>storyboard` | 1300 | 1× request |
+| 1420 | travel | `storyboard>jij` | 1300 | 1× request |
+| 1680 | travel | `jij>opname` | 1300 | 1× request |
+| 1940 | state | `opname` | 0 | ok |
+| 1940 | state | `avatar` | 0 | waiting |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Kernstuk naar AI-assistent. Een vraag reist van AI-assistent naar Script. Een vraag reist van Script naar Jij. Een vraag reist van Script naar AI-assistent. Een vraag reist van AI-assistent naar Storyboard. Een vraag reist van Storyboard naar Jij. Een vraag reist van Jij naar Opname. Een vraag reist van AI-assistent naar Gegenereerde jij. Opname wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Kernstuk naar AI-assistent. Een vraag reist van AI-assistent naar Script. Een vraag reist van Script naar Jij. Een vraag reist van Script naar AI-assistent. Een vraag reist van AI-assistent naar Storyboard. Een vraag reist van Storyboard naar Jij. Een vraag reist van Jij naar Opname. Opname wordt gelukt.

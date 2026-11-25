@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/formulier-naar-leadflow.ts` door `scripts/sc
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `formulier` | Trigger | Contactformulier | webhook | (-8.16, 2.14) | — |
-| `noodstop` | Grens | Noodstop + ontdubbeling | AAN? id nieuw? | (-4.72, -1.29) | — |
-| `kwalificatie` | Triage | Kwalificatie | één AI-stap, vijf regels | (-1.29, -4.72) | — |
-| `crm` | CRM | CRM | zoek of maak contact | (2.14, -8.16) | — |
-| `concept` | Antwoord | Concept | toon van Sam | (6.44, -0.42) | — |
-| `team` | Chat | Melding + taak |  | (3.01, 3.01) | — |
-| `sam` | Ondernemer | Sam | leest, past aan, verstuurt | (-0.42, 6.44) | — |
+| `formulier` | Trigger | Contactformulier | webhook | (-12.23, 3.2) | — |
+| `noodstop` | Grens | Noodstop + ontdubbeling | AAN? id nieuw? | (-7.09, -1.94) | — |
+| `kwalificatie` | Triage | Kwalificatie | één AI-stap, vijf regels | (-1.94, -7.09) | — |
+| `crm` | CRM | CRM | zoek of maak contact | (3.2, -12.23) | — |
+| `concept` | Antwoord | Concept | toon van Sam | (9.66, -0.63) | — |
+| `team` | Chat | Melding + taak |  | (4.51, 4.51) | — |
+| `sam` | Ondernemer | Sam | leest, past aan, verstuurt | (-0.63, 9.66) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Studio Noord krijgt vijftien tot twintig aanvragen per week. Nu beoordeelt Sam e
 
 ### 2. Stap 1: trigger, noodstop, ontdubbeling
 
-**Soort:** Techniek · **duur tijdlijn:** 3413 ms · **wat verandert:** Noodstop + ontdubbeling, Contactformulier → Noodstop + ontdubbeling
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Noodstop + ontdubbeling, Contactformulier → Noodstop + ontdubbeling
 
 **Uitleg**
 
@@ -62,15 +62,15 @@ De webhook-trigger krijgt het productieadres van het formulier. Direct daarna tw
 |---:|---|---|---:|---|
 | 0 | enter | `noodstop` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, sam, noodstop |
-| 308 | draw | `formulier>noodstop` | 571 |  |
-| 879 | travel | `formulier>noodstop` | 2454 | 1× event |
-| 3413 | state | `noodstop` | 0 | ok |
+| 308 | draw | `formulier>noodstop` | 528 |  |
+| 836 | travel | `formulier>noodstop` | 1300 | 1× event |
+| 2216 | state | `noodstop` | 0 | ok |
 
 **Tekstalternatief:** Stap 1: trigger, noodstop, ontdubbeling. Verschijnt: Noodstop + ontdubbeling. Een gebeurtenis reist van Contactformulier naar Noodstop + ontdubbeling. Noodstop + ontdubbeling wordt gelukt.
 
 ### 3. Stap 2 en 3: kwalificeren en routeren
 
-**Soort:** Techniek · **duur tijdlijn:** 6604 ms · **wat verandert:** Kwalificatie, CRM, Noodstop + ontdubbeling → Kwalificatie, Kwalificatie → CRM
+**Soort:** Techniek · **duur tijdlijn:** 4214 ms · **wat verandert:** Kwalificatie, CRM, Noodstop + ontdubbeling → Kwalificatie, Kwalificatie → CRM
 
 **Uitleg**
 
@@ -83,18 +83,18 @@ Eén AI-node classificeert en extraheert tegelijk, in precies vijf regels: categ
 | 0 | enter | `kwalificatie` | 560 | van below |
 | 90 | enter | `crm` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, sam, noodstop, kwalificatie, crm |
-| 398 | draw | `noodstop>kwalificatie` | 571 |  |
-| 969 | travel | `noodstop>kwalificatie` | 2450 | 1× data |
-| 3499 | draw | `kwalificatie>crm` | 571 |  |
-| 4070 | travel | `kwalificatie>crm` | 2454 | 1× response |
-| 6604 | state | `kwalificatie` | 0 | ok |
-| 6604 | state | `crm` | 0 | ok |
+| 398 | draw | `noodstop>kwalificatie` | 528 |  |
+| 926 | travel | `noodstop>kwalificatie` | 1300 | 1× data |
+| 2306 | draw | `kwalificatie>crm` | 528 |  |
+| 2834 | travel | `kwalificatie>crm` | 1300 | 1× response |
+| 4214 | state | `kwalificatie` | 0 | ok |
+| 4214 | state | `crm` | 0 | ok |
 
 **Tekstalternatief:** Stap 2 en 3: kwalificeren en routeren. Verschijnt: Kwalificatie, CRM. Een pakketje data reist van Noodstop + ontdubbeling naar Kwalificatie. Een antwoord reist van Kwalificatie naar CRM. Kwalificatie wordt gelukt. CRM wordt gelukt.
 
 ### 4. Stap 4: het persoonlijke concept
 
-**Soort:** Techniek · **duur tijdlijn:** 11075 ms · **wat verandert:** Concept, CRM → Concept, Concept → Sam
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** Concept, CRM → Concept, Concept → Sam
 
 **Uitleg**
 
@@ -106,17 +106,17 @@ De tweede AI-node schrijft een eerste reactie in de toon van Sam: maximaal 120 w
 |---:|---|---|---:|---|
 | 0 | enter | `concept` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, sam, noodstop, kwalificatie, crm, concept |
-| 308 | draw | `crm>concept` | 685 |  |
-| 993 | travel | `crm>concept` | 4300 | 1× data |
-| 5373 | draw | `concept>sam` | 722 |  |
-| 6095 | travel | `concept>sam` | 4900 | 1× response |
-| 11075 | state | `concept` | 0 | ok |
+| 308 | draw | `crm>concept` | 600 |  |
+| 908 | travel | `crm>concept` | 1300 | 1× data |
+| 2288 | draw | `concept>sam` | 600 |  |
+| 2888 | travel | `concept>sam` | 1300 | 1× response |
+| 4268 | state | `concept` | 0 | ok |
 
 **Tekstalternatief:** Stap 4: het persoonlijke concept. Verschijnt: Concept. Een pakketje data reist van CRM naar Concept. Een antwoord reist van Concept naar Sam. Concept wordt gelukt.
 
 ### 5. Stap 5: melding, taak, en het uitzonderingspad
 
-**Soort:** Techniek · **duur tijdlijn:** 8474 ms · **wat verandert:** Melding + taak, CRM → Melding + taak, Melding + taak → Sam
+**Soort:** Techniek · **duur tijdlijn:** 4196 ms · **wat verandert:** Melding + taak, CRM → Melding + taak, Melding + taak → Sam
 
 **Uitleg**
 
@@ -128,12 +128,12 @@ Een bericht in het teamkanaal met label, naam en twee links, en een opvolgtaak m
 |---:|---|---|---:|---|
 | 0 | enter | `team` | 560 | van below |
 | 0 | focus | `camera` | 900 | op formulier, sam, noodstop, kwalificatie, crm, concept, team |
-| 308 | draw | `crm>team` | 685 |  |
-| 993 | travel | `crm>team` | 4300 | 1× event |
-| 5373 | draw | `team>sam` | 571 |  |
-| 5944 | travel | `team>sam` | 2450 | 1× event |
-| 8474 | state | `team` | 0 | ok |
-| 8474 | state | `sam` | 0 | ok |
+| 308 | draw | `crm>team` | 600 |  |
+| 908 | travel | `crm>team` | 1300 | 1× event |
+| 2288 | draw | `team>sam` | 528 |  |
+| 2816 | travel | `team>sam` | 1300 | 1× event |
+| 4196 | state | `team` | 0 | ok |
+| 4196 | state | `sam` | 0 | ok |
 
 **Tekstalternatief:** Stap 5: melding, taak, en het uitzonderingspad. Verschijnt: Melding + taak. Een gebeurtenis reist van CRM naar Melding + taak. Een gebeurtenis reist van Melding + taak naar Sam. Melding + taak wordt gelukt. Sam wordt gelukt.
 
@@ -160,7 +160,7 @@ Test met twintig echte aanvragen: zeventien goed, twee ONZEKER, één keer VRAAG
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6060 ms · **wat verandert:** Contactformulier → Noodstop + ontdubbeling, Noodstop + ontdubbeling → Kwalificatie, Kwalificatie → CRM, CRM → Concept, Concept → Sam, CRM → Melding + taak, Melding + taak → Sam
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Contactformulier → Noodstop + ontdubbeling, Noodstop + ontdubbeling → Kwalificatie, Kwalificatie → CRM, CRM → Concept, Concept → Sam, CRM → Melding + taak, Melding + taak → Sam
 
 **Uitleg**
 
@@ -171,13 +171,13 @@ Een keten van blokken die je elk al kent; de volgorde en de controles maken hem 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op formulier, sam, noodstop, kwalificatie, crm, concept, team |
-| 120 | travel | `formulier>noodstop` | 2454 | 1× request |
-| 380 | travel | `noodstop>kwalificatie` | 2450 | 1× request |
-| 640 | travel | `kwalificatie>crm` | 2454 | 1× request |
-| 900 | travel | `crm>concept` | 4300 | 1× request |
-| 1160 | travel | `concept>sam` | 4900 | 1× request |
-| 1420 | travel | `crm>team` | 4300 | 1× request |
-| 1680 | travel | `team>sam` | 2450 | 1× request |
+| 120 | travel | `formulier>noodstop` | 1300 | 1× request |
+| 380 | travel | `noodstop>kwalificatie` | 1300 | 1× request |
+| 640 | travel | `kwalificatie>crm` | 1300 | 1× request |
+| 900 | travel | `crm>concept` | 1300 | 1× request |
+| 1160 | travel | `concept>sam` | 1300 | 1× request |
+| 1420 | travel | `crm>team` | 1300 | 1× request |
+| 1680 | travel | `team>sam` | 1300 | 1× request |
 | 1940 | state | `sam` | 0 | ok |
 | 1940 | state | `concept` | 0 | ok |
 | 1940 | state | `crm` | 0 | ok |

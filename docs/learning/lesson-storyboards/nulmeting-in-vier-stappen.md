@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/nulmeting-in-vier-stappen.ts` door `scripts/
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `protocol` | Document | Meetprotocol | niet ingelogd, nieuw gesprek, geen locatie | (-7.28, 1.91) | — |
-| `vragen` | Fragmenten | Vragenset | tien vragen, letterlijk | (-4.22, -1.16) | — |
-| `assistenten` | AI-assistent | Twee assistenten | met zoekfunctie, een jaar dezelfde | (-1.16, -4.22) | — |
-| `antwoord` | Antwoord | Antwoord | genoemd? geciteerd? wie nog meer? | (1.91, -7.28) | — |
-| `tool` | Spreadsheet | AI Visibility | meting toevoegen per vraag | (5.75, -0.37) | — |
-| `bewijs` | Map | Schermafbeeldingen | datum in de bestandsnaam | (2.69, 2.69) | — |
-| `agenda` | Agenda | Agenda | twee blokken van dertig minuten | (-0.37, 5.75) | — |
+| `protocol` | Document | Meetprotocol | niet ingelogd, nieuw gesprek, geen locatie | (-9.32, 2.44) | — |
+| `vragen` | Fragmenten | Vragenset | tien vragen, letterlijk | (-5.4, -1.48) | — |
+| `assistenten` | AI-assistent | Twee assistenten | met zoekfunctie, een jaar dezelfde | (-1.48, -5.4) | — |
+| `antwoord` | Antwoord | Antwoord | genoemd? geciteerd? wie nog meer? | (2.44, -9.32) | — |
+| `tool` | Spreadsheet | AI Visibility | meting toevoegen per vraag | (7.36, -0.48) | — |
+| `bewijs` | Map | Schermafbeeldingen | datum in de bestandsnaam | (3.44, 3.44) | — |
+| `agenda` | Agenda | Agenda | twee blokken van dertig minuten | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -50,7 +50,7 @@ Zestig metingen: tien vragen, elk drie keer gesteld in twee AI-assistenten met z
 
 ### 2. Stap 1: bepaal de meetopstelling
 
-**Soort:** Techniek · **duur tijdlijn:** 2278 ms · **wat verandert:** Meetprotocol, Meetprotocol · Twee assistenten
+**Soort:** Techniek · **duur tijdlijn:** 2188 ms · **wat verandert:** Meetprotocol, Meetprotocol · Twee assistenten
 
 **Uitleg**
 
@@ -63,15 +63,15 @@ Kies twee assistenten met zoekfunctie. Welke twee maakt minder uit dan dat je ze
 | 0 | enter | `protocol` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vragen, assistenten, tool, bewijs, protocol |
 | 308 | highlight | `protocol` | 260 | aan |
-| 308 | draw | `protocol>assistenten` | 690 |  |
-| 1118 | state | `protocol` | 0 | ok |
-| 2018 | highlight | `protocol` | 260 | uit |
+| 308 | draw | `protocol>assistenten` | 600 |  |
+| 1028 | state | `protocol` | 0 | ok |
+| 1928 | highlight | `protocol` | 260 | uit |
 
 **Tekstalternatief:** Stap 1: bepaal de meetopstelling. Verschijnt: Meetprotocol. Meetprotocol hoort bij Twee assistenten. Meetprotocol wordt gelukt.
 
 ### 3. Stap 2: het protocol per vraag
 
-**Soort:** Techniek · **duur tijdlijn:** 6513 ms · **wat verandert:** Antwoord, Vragenset → Twee assistenten, Twee assistenten → Antwoord
+**Soort:** Techniek · **duur tijdlijn:** 4684 ms · **wat verandert:** Antwoord, Vragenset → Twee assistenten, Twee assistenten → Antwoord
 
 **Uitleg**
 
@@ -85,18 +85,18 @@ Per vraag, per assistent, drie keer: open een nieuw gesprek, plak de vraag lette
 |---:|---|---|---:|---|
 | 0 | enter | `antwoord` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vragen, assistenten, tool, bewijs, protocol, antwoord |
-| 308 | draw | `vragen>assistenten` | 555 |  |
-| 863 | travel | `vragen>assistenten` | 2186 | 3× request |
-| 3409 | draw | `assistenten>antwoord` | 555 |  |
-| 3964 | travel | `assistenten>antwoord` | 2189 | 3× response |
-| 6513 | state | `assistenten` | 0 | busy |
-| 6513 | state | `antwoord` | 0 | ok |
+| 308 | draw | `vragen>assistenten` | 528 |  |
+| 836 | travel | `vragen>assistenten` | 1300 | 3× request |
+| 2496 | draw | `assistenten>antwoord` | 528 |  |
+| 3024 | travel | `assistenten>antwoord` | 1300 | 3× response |
+| 4684 | state | `assistenten` | 0 | busy |
+| 4684 | state | `antwoord` | 0 | ok |
 
 **Tekstalternatief:** Stap 2: het protocol per vraag. Verschijnt: Antwoord. Een vraag reist van Vragenset naar Twee assistenten. Een antwoord reist van Twee assistenten naar Antwoord. Twee assistenten wordt bezig. Antwoord wordt gelukt.
 
 ### 4. Stap 3: vastleggen, met bewijs
 
-**Soort:** Techniek · **duur tijdlijn:** 9272 ms · **wat verandert:** Antwoord → AI Visibility, Antwoord → Schermafbeeldingen
+**Soort:** Techniek · **duur tijdlijn:** 4080 ms · **wat verandert:** Antwoord → AI Visibility, Antwoord → Schermafbeeldingen
 
 **Uitleg**
 
@@ -109,19 +109,19 @@ Leg elke meting direct vast in AI Visibility bij de bijbehorende vraag: meting t
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op vragen, assistenten, tool, bewijs, protocol, antwoord |
-| 120 | draw | `antwoord>tool` | 657 |  |
-| 777 | travel | `antwoord>tool` | 3839 | 1× data |
-| 4696 | draw | `antwoord>bewijs` | 657 |  |
-| 5353 | travel | `antwoord>bewijs` | 3839 | 1× data |
-| 9272 | state | `assistenten` | 0 | idle |
-| 9272 | state | `tool` | 0 | ok |
-| 9272 | state | `bewijs` | 0 | ok |
+| 120 | draw | `antwoord>tool` | 600 |  |
+| 720 | travel | `antwoord>tool` | 1300 | 1× data |
+| 2100 | draw | `antwoord>bewijs` | 600 |  |
+| 2700 | travel | `antwoord>bewijs` | 1300 | 1× data |
+| 4080 | state | `assistenten` | 0 | idle |
+| 4080 | state | `tool` | 0 | ok |
+| 4080 | state | `bewijs` | 0 | ok |
 
 **Tekstalternatief:** Stap 3: vastleggen, met bewijs. Een pakketje data reist van Antwoord naar AI Visibility. Een pakketje data reist van Antwoord naar Schermafbeeldingen. Twee assistenten wordt rustig. AI Visibility wordt gelukt. Schermafbeeldingen wordt gelukt.
 
 ### 5. Stap 4: plan de rest, dan een eerste blik
 
-**Soort:** Techniek · **duur tijdlijn:** 3022 ms · **wat verandert:** Agenda, Meetprotocol · Agenda, Agenda → Vragenset
+**Soort:** Techniek · **duur tijdlijn:** 2908 ms · **wat verandert:** Agenda, Meetprotocol · Agenda, Agenda → Vragenset
 
 **Uitleg**
 
@@ -135,16 +135,16 @@ Kijk na de achttien metingen van vandaag naar drie dingen, en schrijf ze op zond
 | 0 | enter | `agenda` | 560 | van below |
 | 0 | focus | `camera` | 900 | op vragen, assistenten, tool, bewijs, protocol, antwoord, agenda |
 | 308 | highlight | `tool` | 260 | aan |
-| 308 | draw | `protocol>agenda` | 657 |  |
-| 1085 | draw | `agenda>vragen` | 657 |  |
-| 1862 | state | `agenda` | 0 | ok |
-| 2762 | highlight | `tool` | 260 | uit |
+| 308 | draw | `protocol>agenda` | 600 |  |
+| 1028 | draw | `agenda>vragen` | 600 |  |
+| 1748 | state | `agenda` | 0 | ok |
+| 2648 | highlight | `tool` | 260 | uit |
 
 **Tekstalternatief:** Stap 4: plan de rest, dan een eerste blik. Verschijnt: Agenda. Meetprotocol hoort bij Agenda. Agenda leidt naar Vragenset. Agenda wordt gelukt.
 
 ### 6. Van Dijk: zes metingen op één vraag
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 8994 ms · **wat verandert:** Vragenset → Twee assistenten, Twee assistenten → Antwoord, Antwoord → AI Visibility
+**Soort:** Voorbeeld · **duur tijdlijn:** 4680 ms · **wat verandert:** Vragenset → Twee assistenten, Twee assistenten → Antwoord, Antwoord → AI Visibility
 
 **Uitleg**
 
@@ -157,11 +157,11 @@ Van Dijk mat de vraag 'welke installateur in Amersfoort plaatst warmtepompen in 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op vragen, assistenten, tool, bewijs, protocol, antwoord, agenda |
-| 120 | travel | `vragen>assistenten` | 2186 | 2× request |
-| 2526 | travel | `assistenten>antwoord` | 2189 | 2× response |
-| 4935 | travel | `antwoord>tool` | 3839 | 2× data |
-| 8994 | state | `antwoord` | 0 | warn |
-| 8994 | state | `tool` | 0 | ok |
+| 120 | travel | `vragen>assistenten` | 1300 | 2× request |
+| 1640 | travel | `assistenten>antwoord` | 1300 | 2× response |
+| 3160 | travel | `antwoord>tool` | 1300 | 2× data |
+| 4680 | state | `antwoord` | 0 | warn |
+| 4680 | state | `tool` | 0 | ok |
 
 **Tekstalternatief:** Van Dijk: zes metingen op één vraag. Een vraag reist van Vragenset naar Twee assistenten. Een antwoord reist van Twee assistenten naar Antwoord. Een pakketje data reist van Antwoord naar AI Visibility. Antwoord wordt een waarschuwing. AI Visibility wordt gelukt.
 
@@ -188,7 +188,7 @@ Bij de eerste herhaling word je genoemd, bij de tweede niet, en er staat een con
 
 ### 8. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4739 ms · **wat verandert:** Meetprotocol · Twee assistenten, Vragenset → Twee assistenten, Twee assistenten → Antwoord, Antwoord → AI Visibility, Antwoord → Schermafbeeldingen, Meetprotocol · Agenda, Agenda → Vragenset
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** Meetprotocol · Twee assistenten, Vragenset → Twee assistenten, Twee assistenten → Antwoord, Antwoord → AI Visibility, Antwoord → Schermafbeeldingen, Meetprotocol · Agenda, Agenda → Vragenset
 
 **Uitleg**
 
@@ -199,10 +199,10 @@ Vaste opstelling: twee assistenten, niet ingelogd, nieuw gesprek, geen locatie, 
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op vragen, assistenten, tool, bewijs, protocol, antwoord, agenda |
-| 120 | travel | `vragen>assistenten` | 2186 | 1× request |
-| 380 | travel | `assistenten>antwoord` | 2189 | 1× request |
-| 640 | travel | `antwoord>tool` | 3839 | 1× request |
-| 900 | travel | `antwoord>bewijs` | 3839 | 1× request |
+| 120 | travel | `vragen>assistenten` | 1300 | 1× request |
+| 380 | travel | `assistenten>antwoord` | 1300 | 1× request |
+| 640 | travel | `antwoord>tool` | 1300 | 1× request |
+| 900 | travel | `antwoord>bewijs` | 1300 | 1× request |
 | 1160 | state | `protocol` | 0 | ok |
 | 1160 | state | `vragen` | 0 | ok |
 | 1160 | state | `assistenten` | 0 | idle |

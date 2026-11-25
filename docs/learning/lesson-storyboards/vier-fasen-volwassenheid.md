@@ -68,7 +68,7 @@ Een paar mensen gebruiken AI uit eigen beweging, vaak met gratis of privé-accou
 
 ### 3. Toegangseis voor adopteren
 
-**Soort:** Techniek · **duur tijdlijn:** 2918 ms · **wat verandert:** Register, Eén getal, Register · Verkennen, Eén getal · Verkennen, Verkennen → Adopteren
+**Soort:** Techniek · **duur tijdlijn:** 2486 ms · **wat verandert:** Register, Eén getal, Register · Verkennen, Eén getal · Verkennen, Verkennen → Adopteren
 
 **Uitleg**
 
@@ -81,19 +81,19 @@ Een eerlijk register, één gekozen zakelijke omgeving, één taak waarvan je we
 | 0 | enter | `register` | 560 | van below |
 | 90 | enter | `meting` | 560 | van below |
 | 0 | focus | `camera` | 900 | op verkennen, adopteren, integreren, opschalen, register, meting |
-| 398 | draw | `register>verkennen` | 770 |  |
-| 1288 | draw | `meting>verkennen` | 770 |  |
-| 2178 | draw | `verkennen>adopteren` | 620 |  |
-| 2918 | state | `register` | 0 | ok |
-| 2918 | state | `meting` | 0 | ok |
-| 2918 | state | `verkennen` | 0 | ok |
-| 2918 | state | `adopteren` | 0 | ok |
+| 398 | draw | `register>verkennen` | 600 |  |
+| 1118 | draw | `meting>verkennen` | 600 |  |
+| 1838 | draw | `verkennen>adopteren` | 528 |  |
+| 2486 | state | `register` | 0 | ok |
+| 2486 | state | `meting` | 0 | ok |
+| 2486 | state | `verkennen` | 0 | ok |
+| 2486 | state | `adopteren` | 0 | ok |
 
 **Tekstalternatief:** Toegangseis voor adopteren. Verschijnt: Register, Eén getal. Register hoort bij Verkennen. Eén getal hoort bij Verkennen. Verkennen leidt naar Adopteren. Register wordt gelukt. Eén getal wordt gelukt. Verkennen wordt gelukt. Adopteren wordt gelukt.
 
 ### 4. Integreren en opschalen
 
-**Soort:** Techniek · **duur tijdlijn:** 1750 ms · **wat verandert:** Adopteren → Integreren, Integreren → Opschalen
+**Soort:** Techniek · **duur tijdlijn:** 1488 ms · **wat verandert:** Adopteren → Integreren, Integreren → Opschalen
 
 **Uitleg**
 
@@ -104,10 +104,10 @@ Integreren: standaardbriefings, een gedeelde bedrijfscontext, controle ingepland
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op verkennen, adopteren, integreren, opschalen, register, meting |
-| 120 | draw | `adopteren>integreren` | 620 |  |
-| 860 | draw | `integreren>opschalen` | 770 |  |
-| 1750 | state | `integreren` | 0 | ok |
-| 1750 | state | `opschalen` | 0 | ok |
+| 120 | draw | `adopteren>integreren` | 528 |  |
+| 768 | draw | `integreren>opschalen` | 600 |  |
+| 1488 | state | `integreren` | 0 | ok |
+| 1488 | state | `opschalen` | 0 | ok |
 
 **Tekstalternatief:** Integreren en opschalen. Adopteren leidt naar Integreren. Integreren leidt naar Opschalen. Integreren wordt gelukt. Opschalen wordt gelukt.
 

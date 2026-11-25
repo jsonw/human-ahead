@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/drie-soorten-gegevens.ts` door `scripts/scen
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `openbaar` | Website | Openbaar | websiteteksten, productinformatie | (-8.16, 2.14) | — |
-| `vertrouwelijk` | Map | Bedrijfsvertrouwelijk | contracten, NDA's, marges | (-4.72, -1.29) | — |
-| `persoons` | Klant | Persoonsgegevens | AVG; bijzondere categorieën rood | (-1.29, -4.72) | — |
-| `gratis` | Chat | Gratis account | training vaak aan | (2.14, -8.16) | — |
-| `jij` | Ondernemer | Verantwoordelijke | jij bepaalt waarom en hoe | (6.44, -0.42) | — |
-| `overeenkomst` | Document | Verwerkersovereenkomst | artikel 28 AVG | (3.01, 3.01) | — |
-| `verwerker` | Cloud | Verwerker | alleen in jouw opdracht | (-0.42, 6.44) | — |
+| `openbaar` | Website | Openbaar | websiteteksten, productinformatie | (-13.98, 3.66) | — |
+| `vertrouwelijk` | Map | Bedrijfsvertrouwelijk | contracten, NDA's, marges | (-8.1, -2.22) | — |
+| `persoons` | Klant | Persoonsgegevens | AVG; bijzondere categorieën rood | (-2.22, -8.1) | — |
+| `gratis` | Chat | Gratis account | training vaak aan | (3.66, -13.98) | — |
+| `jij` | Ondernemer | Verantwoordelijke | jij bepaalt waarom en hoe | (11.04, -0.72) | — |
+| `overeenkomst` | Document | Verwerkersovereenkomst | artikel 28 AVG | (5.16, 5.16) | — |
+| `verwerker` | Cloud | Verwerker | alleen in jouw opdracht | (-0.72, 11.04) | — |
 
 ## Verbindingen
 
@@ -68,7 +68,7 @@ Alle informatie over een geïdentificeerde of identificeerbare persoon. Een gesp
 
 ### 3. Verantwoordelijke en verwerker
 
-**Soort:** Techniek · **duur tijdlijn:** 6881 ms · **wat verandert:** Verantwoordelijke, Verwerker, Verwerkersovereenkomst, Verantwoordelijke → Verwerker, Verwerkersovereenkomst · Verwerker
+**Soort:** Techniek · **duur tijdlijn:** 3116 ms · **wat verandert:** Verantwoordelijke, Verwerker, Verwerkersovereenkomst, Verantwoordelijke → Verwerker, Verwerkersovereenkomst · Verwerker
 
 **Uitleg**
 
@@ -82,12 +82,12 @@ Jij bepaalt waarom en hoe persoonsgegevens worden verwerkt: jij bent de verwerki
 | 90 | enter | `verwerker` | 560 | van below |
 | 180 | enter | `overeenkomst` | 560 | van below |
 | 0 | focus | `camera` | 900 | op openbaar, vertrouwelijk, persoons, jij, verwerker, overeenkomst |
-| 488 | draw | `jij>verwerker` | 722 |  |
-| 1210 | travel | `jij>verwerker` | 4900 | 1× data |
-| 6190 | draw | `overeenkomst>verwerker` | 571 |  |
-| 6881 | state | `jij` | 0 | ok |
-| 6881 | state | `overeenkomst` | 0 | ok |
-| 6881 | state | `verwerker` | 0 | ok |
+| 488 | draw | `jij>verwerker` | 600 |  |
+| 1088 | travel | `jij>verwerker` | 1300 | 1× data |
+| 2468 | draw | `overeenkomst>verwerker` | 528 |  |
+| 3116 | state | `jij` | 0 | ok |
+| 3116 | state | `overeenkomst` | 0 | ok |
+| 3116 | state | `verwerker` | 0 | ok |
 
 **Tekstalternatief:** Verantwoordelijke en verwerker. Verschijnt: Verantwoordelijke, Verwerker, Verwerkersovereenkomst. Een pakketje data reist van Verantwoordelijke naar Verwerker. Verwerkersovereenkomst hoort bij Verwerker. Verantwoordelijke wordt gelukt. Verwerkersovereenkomst wordt gelukt. Verwerker wordt gelukt.
 
@@ -113,7 +113,7 @@ Bij consumentenversies kan de leverancier je invoer voor eigen doelen gebruiken,
 
 ### 5. Zes beginselen en de AI-verordening
 
-**Soort:** Techniek · **duur tijdlijn:** 5181 ms · **wat verandert:** Persoonsgegevens → Verwerker
+**Soort:** Techniek · **duur tijdlijn:** 2100 ms · **wat verandert:** Persoonsgegevens → Verwerker
 
 **Uitleg**
 
@@ -124,9 +124,9 @@ Grondslag, doelbinding, minimalisatie (telefoonnummer en adres eruit als de taak
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op openbaar, vertrouwelijk, persoons, jij, verwerker, overeenkomst, gratis |
-| 120 | draw | `persoons>verwerker` | 685 |  |
-| 805 | travel | `persoons>verwerker` | 4296 | 1× data |
-| 5181 | state | `persoons` | 0 | ok |
+| 120 | draw | `persoons>verwerker` | 600 |  |
+| 720 | travel | `persoons>verwerker` | 1300 | 1× data |
+| 2100 | state | `persoons` | 0 | ok |
 
 **Tekstalternatief:** Zes beginselen en de AI-verordening. Een pakketje data reist van Persoonsgegevens naar Verwerker. Persoonsgegevens wordt gelukt.
 
@@ -153,7 +153,7 @@ Een leverancier zegt 'wij zijn AVG-compliant'. Wat vraag je?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5020 ms · **wat verandert:** Verantwoordelijke → Verwerker, Verwerkersovereenkomst · Verwerker, Persoonsgegevens → Verwerker
+**Soort:** Samenvatting · **duur tijdlijn:** 1680 ms · **wat verandert:** Verantwoordelijke → Verwerker, Verwerkersovereenkomst · Verwerker, Persoonsgegevens → Verwerker
 
 **Uitleg**
 
@@ -164,8 +164,8 @@ Openbaar, bedrijfsvertrouwelijk (contracten), persoonsgegevens (AVG); bijzondere
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op openbaar, vertrouwelijk, persoons, jij, verwerker, overeenkomst, gratis |
-| 120 | travel | `jij>verwerker` | 4900 | 1× request |
-| 380 | travel | `persoons>verwerker` | 4296 | 1× request |
+| 120 | travel | `jij>verwerker` | 1300 | 1× request |
+| 380 | travel | `persoons>verwerker` | 1300 | 1× request |
 | 640 | state | `verwerker` | 0 | ok |
 | 640 | state | `persoons` | 0 | ok |
 | 640 | state | `gratis` | 0 | idle |

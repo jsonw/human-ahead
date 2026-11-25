@@ -14,14 +14,14 @@ Gegenereerd uit `src/content/scenes/kcc-agent-assist.ts` door `scripts/scene-sto
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `klant` | Klantvraag | Klant belt | wanneer komt de monteur? | (-8.16, 2.14) | — |
-| `lijn` | Telefoon | Telefoonlijn | het gesprek loopt | (-4.72, -1.29) | — |
-| `transcript` | Transcript | Live transcript | het gesprek als tekst | (-1.29, -4.72) | — |
-| `triage` | Triage | Triage | neutraal, wachtend, teleurgesteld, of escaleren | (2.14, -8.16) | — |
-| `kennis` | Kennisbank | Kennisbank | vaste kern per vraag | (8.16, -2.14) | — |
-| `assist` | AI-assistent | Agent-assist | stelt een concept voor | (4.72, 1.29) | — |
-| `medewerker` | KCC-medewerker | KCC-medewerker | leest, past aan, beslist | (1.29, 4.72) | — |
-| `crm` | CRM | CRM | gesprek plus samenvatting | (-2.14, 8.16) | — |
+| `klant` | Klantvraag | Klant belt | wanneer komt de monteur? | (-10.78, 2.82) | — |
+| `lijn` | Telefoon | Telefoonlijn | het gesprek loopt | (-6.24, -1.71) | — |
+| `transcript` | Transcript | Live transcript | het gesprek als tekst | (-1.71, -6.24) | — |
+| `triage` | Triage | Triage | neutraal, wachtend, teleurgesteld, of escaleren | (2.82, -10.78) | — |
+| `kennis` | Kennisbank | Kennisbank | vaste kern per vraag | (10.78, -2.82) | — |
+| `assist` | AI-assistent | Agent-assist | stelt een concept voor | (6.24, 1.71) | — |
+| `medewerker` | KCC-medewerker | KCC-medewerker | leest, past aan, beslist | (1.71, 6.24) | — |
+| `crm` | CRM | CRM | gesprek plus samenvatting | (-2.82, 10.78) | — |
 
 ## Verbindingen
 
@@ -31,7 +31,7 @@ Gegenereerd uit `src/content/scenes/kcc-agent-assist.ts` door `scripts/scene-sto
 
 ### 1. Tien standaardmails, en toch typt iedereen het opnieuw
 
-**Soort:** Probleem · **duur tijdlijn:** 3593 ms · **wat verandert:** Klant belt, Telefoonlijn, KCC-medewerker, Klant belt → Telefoonlijn
+**Soort:** Probleem · **duur tijdlijn:** 2396 ms · **wat verandert:** Klant belt, Telefoonlijn, KCC-medewerker, Klant belt → Telefoonlijn
 
 **Uitleg**
 
@@ -46,15 +46,15 @@ In deze scène volgt één gesprek de hele keten: van de klant die belt tot de s
 | 90 | enter | `lijn` | 560 | van below |
 | 180 | enter | `medewerker` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, lijn, medewerker |
-| 488 | draw | `klant>lijn` | 571 |  |
-| 1059 | travel | `klant>lijn` | 2454 | 1× request |
-| 3593 | state | `medewerker` | 0 | warn |
+| 488 | draw | `klant>lijn` | 528 |  |
+| 1016 | travel | `klant>lijn` | 1300 | 1× request |
+| 2396 | state | `medewerker` | 0 | warn |
 
 **Tekstalternatief:** Tien standaardmails, en toch typt iedereen het opnieuw. Verschijnt: Klant belt, Telefoonlijn, KCC-medewerker. Een vraag reist van Klant belt naar Telefoonlijn. KCC-medewerker wordt een waarschuwing.
 
 ### 2. Live transcript: het gesprek wordt tekst
 
-**Soort:** Techniek · **duur tijdlijn:** 3409 ms · **wat verandert:** Live transcript, Telefoonlijn → Live transcript
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Live transcript, Telefoonlijn → Live transcript
 
 **Uitleg**
 
@@ -66,16 +66,16 @@ Wat de klant zegt, wordt meteen tekst. Dat is het klantbericht waar de rest van 
 |---:|---|---|---:|---|
 | 0 | enter | `transcript` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, lijn, medewerker, transcript |
-| 308 | draw | `lijn>transcript` | 571 |  |
-| 879 | travel | `lijn>transcript` | 2450 | 1× data |
-| 3409 | state | `transcript` | 0 | busy |
-| 3409 | state | `medewerker` | 0 | idle |
+| 308 | draw | `lijn>transcript` | 528 |  |
+| 836 | travel | `lijn>transcript` | 1300 | 1× data |
+| 2216 | state | `transcript` | 0 | busy |
+| 2216 | state | `medewerker` | 0 | idle |
 
 **Tekstalternatief:** Live transcript: het gesprek wordt tekst. Verschijnt: Live transcript. Een pakketje data reist van Telefoonlijn naar Live transcript. Live transcript wordt bezig. KCC-medewerker wordt rustig.
 
 ### 3. Triage: toonstand of escalatie
 
-**Soort:** Techniek · **duur tijdlijn:** 4573 ms · **wat verandert:** Triage, Live transcript → Triage
+**Soort:** Techniek · **duur tijdlijn:** 3376 ms · **wat verandert:** Triage, Live transcript → Triage
 
 **Uitleg**
 
@@ -89,17 +89,17 @@ Bevat het bericht boosheid, een herhaalde klacht, een gevoelige situatie, een ve
 | 0 | enter | `triage` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, lijn, medewerker, transcript, triage |
 | 308 | highlight | `triage` | 260 | aan |
-| 308 | draw | `transcript>triage` | 571 |  |
-| 879 | travel | `transcript>triage` | 2454 | 1× data |
-| 3413 | state | `transcript` | 0 | ok |
-| 3413 | state | `triage` | 0 | ok |
-| 4313 | highlight | `triage` | 260 | uit |
+| 308 | draw | `transcript>triage` | 528 |  |
+| 836 | travel | `transcript>triage` | 1300 | 1× data |
+| 2216 | state | `transcript` | 0 | ok |
+| 2216 | state | `triage` | 0 | ok |
+| 3116 | highlight | `triage` | 260 | uit |
 
 **Tekstalternatief:** Triage: toonstand of escalatie. Verschijnt: Triage. Een pakketje data reist van Live transcript naar Triage. Live transcript wordt gelukt. Triage wordt gelukt.
 
 ### 4. Kern uit de kennisbank, concept van de assistent
 
-**Soort:** Techniek · **duur tijdlijn:** 11665 ms · **wat verandert:** Agent-assist, Kennisbank, Triage → Agent-assist, Kennisbank → Agent-assist, Agent-assist → KCC-medewerker
+**Soort:** Techniek · **duur tijdlijn:** 6194 ms · **wat verandert:** Agent-assist, Kennisbank, Triage → Agent-assist, Kennisbank → Agent-assist, Agent-assist → KCC-medewerker
 
 **Uitleg**
 
@@ -113,21 +113,21 @@ De kern wordt alleen in formulering aangepast, zodat hij aansluit op de vraag. G
 | 0 | enter | `assist` | 560 | van below |
 | 90 | enter | `kennis` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, lijn, medewerker, transcript, triage, assist, kennis |
-| 398 | draw | `triage>assist` | 685 |  |
-| 1083 | travel | `triage>assist` | 4296 | 1× event |
-| 5459 | draw | `kennis>assist` | 571 |  |
-| 6030 | travel | `kennis>assist` | 2454 | 1× data |
-| 8564 | draw | `assist>medewerker` | 571 |  |
-| 9135 | travel | `assist>medewerker` | 2450 | 1× response |
-| 11665 | state | `kennis` | 0 | ok |
-| 11665 | state | `assist` | 0 | ok |
-| 11665 | state | `medewerker` | 0 | busy |
+| 398 | draw | `triage>assist` | 600 |  |
+| 998 | travel | `triage>assist` | 1300 | 1× event |
+| 2378 | draw | `kennis>assist` | 528 |  |
+| 2906 | travel | `kennis>assist` | 1300 | 1× data |
+| 4286 | draw | `assist>medewerker` | 528 |  |
+| 4814 | travel | `assist>medewerker` | 1300 | 1× response |
+| 6194 | state | `kennis` | 0 | ok |
+| 6194 | state | `assist` | 0 | ok |
+| 6194 | state | `medewerker` | 0 | busy |
 
 **Tekstalternatief:** Kern uit de kennisbank, concept van de assistent. Verschijnt: Agent-assist, Kennisbank. Een gebeurtenis reist van Triage naar Agent-assist. Een pakketje data reist van Kennisbank naar Agent-assist. Een antwoord reist van Agent-assist naar KCC-medewerker. Kennisbank wordt gelukt. Agent-assist wordt gelukt. KCC-medewerker wordt bezig.
 
 ### 5. De medewerker beslist, en het CRM onthoudt
 
-**Soort:** Techniek · **duur tijdlijn:** 9634 ms · **wat verandert:** CRM, KCC-medewerker → Klant belt, KCC-medewerker → CRM
+**Soort:** Techniek · **duur tijdlijn:** 5356 ms · **wat verandert:** CRM, KCC-medewerker → Klant belt, KCC-medewerker → CRM
 
 **Uitleg**
 
@@ -141,14 +141,14 @@ Na het gesprek gaat het volledige gesprek plus een samenvatting van een paar reg
 | 0 | enter | `crm` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, lijn, medewerker, transcript, triage, assist, kennis, crm |
 | 308 | highlight | `medewerker` | 260 | aan |
-| 308 | draw | `medewerker>klant` | 685 |  |
-| 993 | travel | `medewerker>klant` | 4296 | 1× response |
-| 5369 | draw | `medewerker>crm` | 571 |  |
-| 5940 | travel | `medewerker>crm` | 2454 | 1× data |
-| 8474 | state | `medewerker` | 0 | ok |
-| 8474 | state | `crm` | 0 | ok |
-| 8474 | state | `assist` | 0 | idle |
-| 9374 | highlight | `medewerker` | 260 | uit |
+| 308 | draw | `medewerker>klant` | 600 |  |
+| 908 | travel | `medewerker>klant` | 1300 | 1× response |
+| 2288 | draw | `medewerker>crm` | 528 |  |
+| 2816 | travel | `medewerker>crm` | 1300 | 1× data |
+| 4196 | state | `medewerker` | 0 | ok |
+| 4196 | state | `crm` | 0 | ok |
+| 4196 | state | `assist` | 0 | idle |
+| 5096 | highlight | `medewerker` | 260 | uit |
 
 **Tekstalternatief:** De medewerker beslist, en het CRM onthoudt. Verschijnt: CRM. Een antwoord reist van KCC-medewerker naar Klant belt. Een pakketje data reist van KCC-medewerker naar CRM. KCC-medewerker wordt gelukt. CRM wordt gelukt. Agent-assist wordt rustig.
 
@@ -175,7 +175,7 @@ Het concept bevat ineens een termijn die niet in de kern staat: 'de monteur komt
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5976 ms · **wat verandert:** Klant belt → Telefoonlijn, Telefoonlijn → Live transcript, Live transcript → Triage, Triage → Agent-assist, Kennisbank → Agent-assist, Agent-assist → KCC-medewerker, KCC-medewerker → Klant belt, KCC-medewerker → CRM
+**Soort:** Samenvatting · **duur tijdlijn:** 3360 ms · **wat verandert:** Klant belt → Telefoonlijn, Telefoonlijn → Live transcript, Live transcript → Triage, Triage → Agent-assist, Kennisbank → Agent-assist, Agent-assist → KCC-medewerker, KCC-medewerker → Klant belt, KCC-medewerker → CRM
 
 **Uitleg**
 
@@ -187,14 +187,14 @@ Eén sjabloon per onderwerp: vaste kern uit de kennisbank, schil met drie toonst
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op klant, lijn, medewerker, transcript, triage, assist, kennis, crm |
 | 120 | highlight | `medewerker` | 260 | aan |
-| 120 | travel | `klant>lijn` | 2454 | 1× request |
-| 380 | travel | `lijn>transcript` | 2450 | 1× request |
-| 640 | travel | `transcript>triage` | 2454 | 1× request |
-| 900 | travel | `triage>assist` | 4296 | 1× request |
-| 1160 | travel | `kennis>assist` | 2454 | 1× request |
-| 1420 | travel | `assist>medewerker` | 2450 | 1× request |
-| 1680 | travel | `medewerker>klant` | 4296 | 1× request |
-| 1940 | travel | `medewerker>crm` | 2454 | 1× request |
+| 120 | travel | `klant>lijn` | 1300 | 1× request |
+| 380 | travel | `lijn>transcript` | 1300 | 1× request |
+| 640 | travel | `transcript>triage` | 1300 | 1× request |
+| 900 | travel | `triage>assist` | 1300 | 1× request |
+| 1160 | travel | `kennis>assist` | 1300 | 1× request |
+| 1420 | travel | `assist>medewerker` | 1300 | 1× request |
+| 1680 | travel | `medewerker>klant` | 1300 | 1× request |
+| 1940 | travel | `medewerker>crm` | 1300 | 1× request |
 | 2200 | state | `medewerker` | 0 | ok |
 | 2200 | state | `crm` | 0 | ok |
 | 2200 | state | `assist` | 0 | idle |

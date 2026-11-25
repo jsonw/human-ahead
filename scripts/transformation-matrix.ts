@@ -115,7 +115,9 @@ for (const c of publishedCourses) {
         "progressive-concept": "memory, document, knowledge-base, ai-model · enter, highlight",
       };
       const sceneObj = l.scene ? allScenes.find((sc) => sc.id === l.scene) : undefined;
-      const status = sceneObj ? `scène v${sceneObj.version} (${sceneObj.steps.length} stappen, ${layoutIssues(sceneObj).length} lay-outfouten)` : priority === 1 ? "gepland · prioriteit 1" : "nog tekstles";
+      // Labs (src/lab) zijn de visuele kern van een les waarvan het begrip een instelbare parameter heeft.
+      const labs = [...raw.matchAll(/<([A-Z][A-Za-z]*Lab|EmbeddingSpace)\b/g)].map((m) => m[1]);
+      const status = sceneObj ? `scène v${sceneObj.version} (${sceneObj.steps.length} stappen, ${layoutIssues(sceneObj).length} lay-outfouten)` : labs.length ? `labs (${labs.length}: ${labs.join(", ")})` : priority === 1 ? "gepland · prioriteit 1" : "nog tekstles";
       rows.push({ objective, problems, interaction: INTERACTION[pattern], sequence, engineParts: ENGINE_PARTS[pattern], status, course: c.slug, courseTitle: c.title, module: m.title, lesson: l.slug, title: l.title, kind: l.kind, minutes: l.minutes, free: Boolean(l.free), components, headings, pattern, rationale, scene: hasScene ? "ja" : "nee", priority });
     });
   });

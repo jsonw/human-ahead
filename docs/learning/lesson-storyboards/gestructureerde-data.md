@@ -14,12 +14,12 @@ Gegenereerd uit `src/content/scenes/gestructureerde-data.ts` door `scripts/scene
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `pagina` | Artikel | Pagina | wat bezoekers zien | (-5.15, 0.34) | — |
-| `jsonld` | Fragmenten | JSON-LD | blokje code, onzichtbaar | (-2.41, -2.41) | — |
-| `schema` | Kennisbank | schema.org | de woordenschat | (0.34, -5.15) | — |
-| `google` | Ophalen | Zoekmachine |  | (5.15, -0.34) | — |
-| `rich` | Antwoord | Rijke weergave | sterren, broodkruimels, auteur | (2.41, 2.41) | — |
-| `validator` | Test | Validator | klopt het? | (-0.34, 5.15) | — |
+| `pagina` | Artikel | Pagina | wat bezoekers zien | (-5.75, 0.38) | — |
+| `jsonld` | Fragmenten | JSON-LD | blokje code, onzichtbaar | (-2.69, -2.69) | — |
+| `schema` | Kennisbank | schema.org | de woordenschat | (0.38, -5.75) | — |
+| `google` | Ophalen | Zoekmachine |  | (5.75, -0.37) | — |
+| `rich` | Antwoord | Rijke weergave | sterren, broodkruimels, auteur | (2.69, 2.69) | — |
+| `validator` | Test | Validator | klopt het? | (-0.37, 5.75) | — |
 
 ## Verbindingen
 
@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/gestructureerde-data.ts` door `scripts/scene
 
 ### 1. Een laag over wie je bent en wat een pagina is
 
-**Soort:** Idee · **duur tijdlijn:** 1690 ms · **wat verandert:** Pagina, JSON-LD, schema.org, schema.org · JSON-LD, JSON-LD · Pagina
+**Soort:** Idee · **duur tijdlijn:** 1664 ms · **wat verandert:** Pagina, JSON-LD, schema.org, schema.org · JSON-LD, JSON-LD · Pagina
 
 **Uitleg**
 
@@ -43,14 +43,14 @@ Een gestandaardiseerde beschrijving van de inhoud, in een vorm die machines zond
 | 90 | enter | `jsonld` | 560 | van below |
 | 180 | enter | `schema` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema |
-| 488 | draw | `schema>jsonld` | 541 |  |
-| 1149 | draw | `jsonld>pagina` | 541 |  |
+| 488 | draw | `schema>jsonld` | 528 |  |
+| 1136 | draw | `jsonld>pagina` | 528 |  |
 
 **Tekstalternatief:** Een laag over wie je bent en wat een pagina is. Verschijnt: Pagina, JSON-LD, schema.org. schema.org hoort bij JSON-LD. JSON-LD hoort bij Pagina.
 
 ### 2. De machine leest de laag
 
-**Soort:** Techniek · **duur tijdlijn:** 9634 ms · **wat verandert:** Zoekmachine, Zoekmachine → Pagina, Pagina → Zoekmachine
+**Soort:** Techniek · **duur tijdlijn:** 4268 ms · **wat verandert:** Zoekmachine, Zoekmachine → Pagina, Pagina → Zoekmachine
 
 **Uitleg**
 
@@ -62,17 +62,17 @@ Organization, Article, Person, Product: types met eigenschappen als name, addres
 |---:|---|---|---:|---|
 | 0 | enter | `google` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema, google |
-| 308 | draw | `google>pagina` | 662 |  |
-| 970 | travel | `google>pagina` | 3921 | 1× request |
-| 4971 | draw | `pagina>google` | 662 |  |
-| 5633 | travel | `pagina>google` | 3921 | 1× data |
-| 9634 | state | `google` | 0 | ok |
+| 308 | draw | `google>pagina` | 600 |  |
+| 908 | travel | `google>pagina` | 1300 | 1× request |
+| 2288 | draw | `pagina>google` | 600 |  |
+| 2888 | travel | `pagina>google` | 1300 | 1× data |
+| 4268 | state | `google` | 0 | ok |
 
 **Tekstalternatief:** De machine leest de laag. Verschijnt: Zoekmachine. Een vraag reist van Zoekmachine naar Pagina. Een pakketje data reist van Pagina naar Zoekmachine. Zoekmachine wordt gelukt.
 
 ### 3. Wat het wel doet
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 2890 ms · **wat verandert:** Rijke weergave, Zoekmachine → Rijke weergave
+**Soort:** Voorbeeld · **duur tijdlijn:** 2216 ms · **wat verandert:** Rijke weergave, Zoekmachine → Rijke weergave
 
 **Uitleg**
 
@@ -84,15 +84,15 @@ Begrijpelijkheid, en soms een rijkere weergave: sterren, broodkruimels, een aute
 |---:|---|---|---:|---|
 | 0 | enter | `rich` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema, google, rich |
-| 308 | draw | `google>rich` | 541 |  |
-| 849 | travel | `google>rich` | 1961 | 1× response |
-| 2890 | state | `rich` | 0 | ok |
+| 308 | draw | `google>rich` | 528 |  |
+| 836 | travel | `google>rich` | 1300 | 1× response |
+| 2216 | state | `rich` | 0 | ok |
 
 **Tekstalternatief:** Wat het wel doet. Verschijnt: Rijke weergave. Een antwoord reist van Zoekmachine naar Rijke weergave. Rijke weergave wordt gelukt.
 
 ### 4. De harde regel
 
-**Soort:** Probleem · **duur tijdlijn:** 4459 ms · **wat verandert:** Validator, JSON-LD → Validator
+**Soort:** Probleem · **duur tijdlijn:** 2288 ms · **wat verandert:** Validator, JSON-LD → Validator
 
 **Uitleg**
 
@@ -104,9 +104,9 @@ Alleen markeren wat zichtbaar en waar is. Sterren zonder reviews, een auteur die
 |---:|---|---|---:|---|
 | 0 | enter | `validator` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema, google, rich, validator |
-| 308 | draw | `jsonld>validator` | 632 |  |
-| 940 | travel | `jsonld>validator` | 3439 | 1× data |
-| 4459 | state | `validator` | 0 | ok |
+| 308 | draw | `jsonld>validator` | 600 |  |
+| 908 | travel | `jsonld>validator` | 1300 | 1× data |
+| 2288 | state | `validator` | 0 | ok |
 
 **Tekstalternatief:** De harde regel. Verschijnt: Validator. Een pakketje data reist van JSON-LD naar Validator. Validator wordt gelukt.
 
@@ -133,7 +133,7 @@ Je plugin zet automatisch 4,8 sterren bij elke pagina. Er zijn geen reviews. Wat
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4339 ms · **wat verandert:** schema.org · JSON-LD, JSON-LD · Pagina, Zoekmachine → Pagina, Pagina → Zoekmachine, Zoekmachine → Rijke weergave, JSON-LD → Validator
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** schema.org · JSON-LD, JSON-LD · Pagina, Zoekmachine → Pagina, Pagina → Zoekmachine, Zoekmachine → Rijke weergave, JSON-LD → Validator
 
 **Uitleg**
 
@@ -144,10 +144,10 @@ Schema.org als woordenschat, JSON-LD als formaat. Het verduidelijkt en kan rijke
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema, google, rich, validator |
-| 120 | travel | `google>pagina` | 3921 | 1× request |
-| 380 | travel | `pagina>google` | 3921 | 1× request |
-| 640 | travel | `google>rich` | 1961 | 1× request |
-| 900 | travel | `jsonld>validator` | 3439 | 1× request |
+| 120 | travel | `google>pagina` | 1300 | 1× request |
+| 380 | travel | `pagina>google` | 1300 | 1× request |
+| 640 | travel | `google>rich` | 1300 | 1× request |
+| 900 | travel | `jsonld>validator` | 1300 | 1× request |
 | 1160 | state | `rich` | 0 | ok |
 | 1160 | state | `validator` | 0 | ok |
 

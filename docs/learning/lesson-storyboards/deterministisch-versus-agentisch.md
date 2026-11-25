@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/deterministisch-versus-agentisch.ts` door `s
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `input` | Document | Input | dezelfde lead | (-8.16, 2.14) | — |
-| `workflow` | Workflow | Workflow | jij bepaalt de stappen vooraf | (-4.72, -1.29) | — |
-| `agent` | AI-agent | Agent | het model kiest tijdens het draaien | (-1.29, -4.72) | — |
-| `tools` | Integratiehub | Toollijst | zoek, lees, maak aan, verstuur | (2.14, -8.16) | — |
-| `uitkomst` | Antwoord | Uitkomst |  | (6.44, -0.42) | — |
-| `plafond` | Grens | Plafond | stappen, tokens, euro's | (3.01, 3.01) | — |
-| `log` | Dashboard | Log | elke keuze leesbaar | (-0.42, 6.44) | — |
+| `input` | Document | Input | dezelfde lead | (-16.31, 4.27) | — |
+| `workflow` | Workflow | Workflow | jij bepaalt de stappen vooraf | (-9.45, -2.59) | — |
+| `agent` | AI-agent | Agent | het model kiest tijdens het draaien | (-2.59, -9.45) | — |
+| `tools` | Integratiehub | Toollijst | zoek, lees, maak aan, verstuur | (4.27, -16.31) | — |
+| `uitkomst` | Antwoord | Uitkomst |  | (12.88, -0.84) | — |
+| `plafond` | Grens | Plafond | stappen, tokens, euro's | (6.02, 6.02) | — |
+| `log` | Dashboard | Log | elke keuze leesbaar | (-0.84, 12.88) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/deterministisch-versus-agentisch.ts` door `s
 
 ### 1. Het verschil is wie de volgorde bepaalt
 
-**Soort:** Idee · **duur tijdlijn:** 9219 ms · **wat verandert:** Input, Workflow, Agent, Input → Workflow, Input → Agent
+**Soort:** Idee · **duur tijdlijn:** 4296 ms · **wat verandert:** Input, Workflow, Agent, Input → Workflow, Input → Agent
 
 **Uitleg**
 
@@ -44,16 +44,16 @@ Beide gebruiken een model. In een workflow vult het model één stap in en bepaa
 | 90 | enter | `workflow` | 560 | van below |
 | 180 | enter | `agent` | 560 | van below |
 | 0 | focus | `camera` | 900 | op input, workflow, agent |
-| 488 | draw | `input>workflow` | 571 |  |
-| 1059 | travel | `input>workflow` | 2454 | 1× data |
-| 3593 | draw | `input>agent` | 722 |  |
-| 4315 | travel | `input>agent` | 4904 | 1× data |
+| 488 | draw | `input>workflow` | 528 |  |
+| 1016 | travel | `input>workflow` | 1300 | 1× data |
+| 2396 | draw | `input>agent` | 600 |  |
+| 2996 | travel | `input>agent` | 1300 | 1× data |
 
 **Tekstalternatief:** Het verschil is wie de volgorde bepaalt. Verschijnt: Input, Workflow, Agent. Een pakketje data reist van Input naar Workflow. Een pakketje data reist van Input naar Agent.
 
 ### 2. Workflow: dezelfde input, dezelfde route
 
-**Soort:** Techniek · **duur tijdlijn:** 5369 ms · **wat verandert:** Uitkomst, Workflow → Uitkomst
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Uitkomst, Workflow → Uitkomst
 
 **Uitleg**
 
@@ -65,16 +65,16 @@ Voorspelbaar, testbaar met twintig gevallen en twintig verwachte uitkomsten, kos
 |---:|---|---|---:|---|
 | 0 | enter | `uitkomst` | 560 | van below |
 | 0 | focus | `camera` | 900 | op input, workflow, agent, uitkomst |
-| 308 | draw | `workflow>uitkomst` | 685 |  |
-| 993 | travel | `workflow>uitkomst` | 4296 | 1× response |
-| 5369 | state | `workflow` | 0 | ok |
-| 5369 | state | `uitkomst` | 0 | ok |
+| 308 | draw | `workflow>uitkomst` | 600 |  |
+| 908 | travel | `workflow>uitkomst` | 1300 | 1× response |
+| 2288 | state | `workflow` | 0 | ok |
+| 2288 | state | `uitkomst` | 0 | ok |
 
 **Tekstalternatief:** Workflow: dezelfde input, dezelfde route. Verschijnt: Uitkomst. Een antwoord reist van Workflow naar Uitkomst. Workflow wordt gelukt. Uitkomst wordt gelukt.
 
 ### 3. Agent: elke ronde kiest het model
 
-**Soort:** Techniek · **duur tijdlijn:** 12139 ms · **wat verandert:** Toollijst, Agent → Toollijst, Toollijst → Agent, Agent → Uitkomst
+**Soort:** Techniek · **duur tijdlijn:** 6664 ms · **wat verandert:** Toollijst, Agent → Toollijst, Toollijst → Agent, Agent → Uitkomst
 
 **Uitleg**
 
@@ -86,14 +86,14 @@ Het model leest de toollijst, kiest een tool, krijgt het resultaat terug en kies
 |---:|---|---|---:|---|
 | 0 | enter | `tools` | 560 | van below |
 | 0 | focus | `camera` | 900 | op input, workflow, agent, uitkomst, tools |
-| 308 | draw | `agent>tools` | 571 |  |
-| 879 | travel | `agent>tools` | 2454 | 3× request |
-| 3693 | draw | `tools>agent` | 571 |  |
-| 4264 | travel | `tools>agent` | 2454 | 3× response |
-| 7078 | draw | `agent>uitkomst` | 685 |  |
-| 7763 | travel | `agent>uitkomst` | 4296 | 1× response |
-| 12139 | state | `agent` | 0 | busy |
-| 12139 | state | `uitkomst` | 0 | warn |
+| 308 | draw | `agent>tools` | 528 |  |
+| 836 | travel | `agent>tools` | 1300 | 3× request |
+| 2496 | draw | `tools>agent` | 528 |  |
+| 3024 | travel | `tools>agent` | 1300 | 3× response |
+| 4684 | draw | `agent>uitkomst` | 600 |  |
+| 5284 | travel | `agent>uitkomst` | 1300 | 1× response |
+| 6664 | state | `agent` | 0 | busy |
+| 6664 | state | `uitkomst` | 0 | warn |
 
 **Tekstalternatief:** Agent: elke ronde kiest het model. Verschijnt: Toollijst. Een vraag reist van Agent naar Toollijst. Een antwoord reist van Toollijst naar Agent. Een antwoord reist van Agent naar Uitkomst. Agent wordt bezig. Uitkomst wordt een waarschuwing.
 
@@ -119,7 +119,7 @@ Een agent zonder tools is een chatbot. Met alleen leestools maakt hij hooguit ee
 
 ### 5. Plafond en log
 
-**Soort:** Techniek · **duur tijdlijn:** 6264 ms · **wat verandert:** Plafond, Log, Plafond · Agent, Agent → Log
+**Soort:** Techniek · **duur tijdlijn:** 3098 ms · **wat verandert:** Plafond, Log, Plafond · Agent, Agent → Log
 
 **Uitleg**
 
@@ -132,13 +132,13 @@ Een maximum per run op stappen, tokens en euro's. En elke tool-aanroep en elke k
 | 0 | enter | `plafond` | 560 | van below |
 | 90 | enter | `log` | 560 | van below |
 | 0 | focus | `camera` | 900 | op input, workflow, agent, uitkomst, tools, plafond, log |
-| 398 | draw | `plafond>agent` | 685 |  |
-| 1203 | draw | `agent>log` | 685 |  |
-| 1888 | travel | `agent>log` | 4296 | 1× data |
-| 6264 | state | `plafond` | 0 | ok |
-| 6264 | state | `log` | 0 | ok |
-| 6264 | state | `tools` | 0 | ok |
-| 6264 | state | `uitkomst` | 0 | ok |
+| 398 | draw | `plafond>agent` | 600 |  |
+| 1118 | draw | `agent>log` | 600 |  |
+| 1718 | travel | `agent>log` | 1300 | 1× data |
+| 3098 | state | `plafond` | 0 | ok |
+| 3098 | state | `log` | 0 | ok |
+| 3098 | state | `tools` | 0 | ok |
+| 3098 | state | `uitkomst` | 0 | ok |
 
 **Tekstalternatief:** Plafond en log. Verschijnt: Plafond, Log. Plafond hoort bij Agent. Een pakketje data reist van Agent naar Log. Plafond wordt gelukt. Log wordt gelukt. Toollijst wordt gelukt. Uitkomst wordt gelukt.
 
@@ -165,7 +165,7 @@ Elke binnenkomende lead moet naar de juiste collega, op basis van drie vaste cri
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5976 ms · **wat verandert:** Input → Workflow, Input → Agent, Workflow → Uitkomst, Agent → Toollijst, Toollijst → Agent, Agent → Uitkomst, Plafond · Agent, Agent → Log
+**Soort:** Samenvatting · **duur tijdlijn:** 2980 ms · **wat verandert:** Input → Workflow, Input → Agent, Workflow → Uitkomst, Agent → Toollijst, Toollijst → Agent, Agent → Uitkomst, Plafond · Agent, Agent → Log
 
 **Uitleg**
 
@@ -176,13 +176,13 @@ Workflow: jij bepaalt de stappen vooraf. Agent: het model kiest tijdens het draa
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op input, workflow, agent, uitkomst, tools, plafond, log |
-| 120 | travel | `input>workflow` | 2454 | 1× request |
-| 380 | travel | `input>agent` | 4904 | 1× request |
-| 640 | travel | `workflow>uitkomst` | 4296 | 1× request |
-| 900 | travel | `agent>tools` | 2454 | 1× request |
-| 1160 | travel | `tools>agent` | 2454 | 1× request |
-| 1420 | travel | `agent>uitkomst` | 4296 | 1× request |
-| 1680 | travel | `agent>log` | 4296 | 1× request |
+| 120 | travel | `input>workflow` | 1300 | 1× request |
+| 380 | travel | `input>agent` | 1300 | 1× request |
+| 640 | travel | `workflow>uitkomst` | 1300 | 1× request |
+| 900 | travel | `agent>tools` | 1300 | 1× request |
+| 1160 | travel | `tools>agent` | 1300 | 1× request |
+| 1420 | travel | `agent>uitkomst` | 1300 | 1× request |
+| 1680 | travel | `agent>log` | 1300 | 1× request |
 | 1940 | state | `workflow` | 0 | ok |
 | 1940 | state | `plafond` | 0 | ok |
 | 1940 | state | `log` | 0 | ok |

@@ -1,4 +1,5 @@
-import { layoutIssues } from "@/engine/layout";
+import { labelDrift, layoutIssues } from "@/engine/layout";
+import { endState, frameFor } from "@/engine/timeline";
 import { defineScene, type SceneDef, type SceneInput, type TimelineEvent } from "@/engine/types";
 
 /**
@@ -71,6 +72,9 @@ const STAGGER = 90;
 const DRAW = 420;
 const DRAW_PER_UNIT = 22;
 const MS_PER_UNIT = 1000 / 2.8;
+/** Bovengrenzen per lijn en per pakketje, zodat een stap met lange routes niet blijft hangen. */
+const DRAW_MAX = 600;
+const TRAVEL_MAX = 1300;
 const STATE = 260;
 
 function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind } {
@@ -95,26 +99,69 @@ function place(objects: ObjSpec[], perRow: number, scale: number): Record<string
     const d = (row - (rows - 1) / 2) * rowStep;
     out[o.id] = [round(t + d), round(-t + d)];
   });
-  for (const o of objects) if (o.at) out[o.id] = o.at;
+  // Handmatige posities schalen mee: de verhoudingen die de auteur koos blijven, alleen de ruimte groeit.
+  for (const o of objects) if (o.at) out[o.id] = [round(o.at[0] * scale), round(o.at[1] * scale)];
   return out;
 }
 const round = (n: number) => Math.round(n * 100) / 100;
 const dist = (a: [number, number], b: [number, number]) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
-export function buildScene(spec: SceneSpec): SceneDef {
-  let scale = 1;
-  let scene = assemble(spec, scale);
-  // Vergroot de afstand tot niets overlapt; de auteur hoeft niet te meten.
-  for (const s of [1.12, 1.25, 1.4, 1.6, 1.85, 2.1]) {
-    if (layoutIssues(scene).length === 0) break;
-    scale = s;
-    scene = assemble(spec, scale);
-  }
-  return scene;
+/**
+ * Het podium in het leskader op een laptop (1280 px breed): 598 × 702 px, bij de kleinste
+ * leesbare zoom (0,8) dus hoogstens 748 eenheden breed. Een scène die daarin past, hoeft
+ * nergens te worden afgesneden; op bredere schermen past hij vanzelf.
+ */
+const FIT_W = 598 / 0.8;
+const FIT_ASPECT = 598 / 702;
+
+/** Hoeveel de breedste stap van een scène buiten het laptoppodium valt (0 = past). */
+export function stageOverflow(scene: SceneDef): number {
+  let worst = 0;
+  scene.steps.forEach((_, i) => {
+    const st = endState(scene, i);
+    const ids = Object.keys(st.objects).filter((id) => st.objects[id].opacity > 0.01);
+    if (!ids.length) return;
+    const f = frameFor(scene, st, ids, 1);
+    worst = Math.max(worst, f.w, (f.h ?? 0) * FIT_ASPECT);
+  });
+  return Math.max(0, Math.round(worst - FIT_W));
 }
 
-function assemble(spec: SceneSpec, scale: number): SceneDef {
-  const perRow = spec.perRow ?? (spec.objects.length <= 4 ? spec.objects.length : spec.objects.length <= 8 ? 4 : 5);
+export function buildScene(spec: SceneSpec): SceneDef {
+  // Zoek de eerste opstelling waarin niets botst, elk label in elke stap het dichtst bij zijn eigen object
+  // staat (labelDrift) en de scène op een laptoppodium past (stageOverflow). Volgorde:
+  //  1. de opstelling van de auteur, met oplopende afstand;
+  //  2. de opstelling van de auteur, iets samengedrukt (de compositie blijft);
+  //  3. het automatische raster, eerst met de rijbreedte van de auteur, dan smaller (het podium is hoger dan breed).
+  // Lukt het nergens helemaal, dan de opstelling met de minste verschuivingen en daarna de minste overloop.
+  const first = defaultPerRow(spec);
+  const manual = spec.objects.some((o) => o.at);
+  const grow = [1, 1.12, 1.25, 1.4, 1.6, 1.85, 2.1, 2.4, 2.8];
+  const tries: Array<{ spec: SceneSpec; perRow: number; scales: number[] }> = [{ spec, perRow: first, scales: grow }];
+  if (manual) tries.push({ spec, perRow: first, scales: [0.92, 0.85, 0.78] });
+  const free = manual ? { ...spec, objects: spec.objects.map((o) => ({ ...o, at: undefined })) } : spec;
+  for (const perRow of [first, 3, 2].filter((n, i, a) => a.indexOf(n) === i && n <= first)) {
+    if (manual || perRow !== first) tries.push({ spec: free, perRow, scales: grow });
+  }
+  let best: { scene: SceneDef; drift: number; over: number } | null = null;
+  for (const t of tries) {
+    for (const s of t.scales) {
+      const scene = assemble(t.spec, s, t.perRow);
+      if (layoutIssues(scene).length > 0) continue;
+      const drift = labelDrift(scene).length;
+      // Groter maken helpt de labels; het podium groeit niet mee. Pas meten als de labels kloppen.
+      const over = drift === 0 ? stageOverflow(scene) : Infinity;
+      if (!best || drift < best.drift || (drift === best.drift && over < best.over)) best = { scene, drift, over };
+      if (drift === 0) break;
+    }
+    if (best && best.drift === 0 && best.over === 0) break;
+  }
+  return (best ?? { scene: assemble(spec, 2.8, first) }).scene;
+}
+
+const defaultPerRow = (spec: SceneSpec) => spec.perRow ?? (spec.objects.length <= 4 ? spec.objects.length : spec.objects.length <= 8 ? 4 : 5);
+
+function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)): SceneDef {
   const pos = place(spec.objects, perRow, scale);
   const objects: SceneInput["objects"] = spec.objects.map((o) => ({ id: o.id, kind: o.kind, label: o.label, sub: o.sub, hue: o.hue, size: o.size, visible: o.visible ?? false, at: { x: pos[o.id][0], y: pos[o.id][1], z: 0 } }));
   const label = new Map(spec.objects.map((o) => [o.id, o.label]));
@@ -150,7 +197,10 @@ function assemble(spec: SceneSpec, scale: number): SceneDef {
     const events: TimelineEvent[] = [];
     const changes: string[] = [];
     const altParts: string[] = [];
-    const flows = a.flow === "all" ? connOrder.map((id) => ({ ...norm({ from: conns.get(id)!.from, to: conns.get(id)!.to }), tone: "request" as Tone })) : (a.flow ?? []).map(norm);
+    // In de samenvatting lopen alle stromen, behalve die naar of van iets dat deze stap dimt of verbergt:
+    // een afgewezen route (de oude opzet, de verkeerde keuze) hoort daar niet opnieuw tot leven te komen.
+    const quiet = new Set([...(a.dim ?? []), ...(a.hide ?? [])]);
+    const flows = a.flow === "all" ? connOrder.filter((id) => !quiet.has(conns.get(id)!.from) && !quiet.has(conns.get(id)!.to)).map((id) => ({ ...norm({ from: conns.get(id)!.from, to: conns.get(id)!.to }), tone: "request" as Tone })) : (a.flow ?? []).map(norm);
     const needed = new Set<string>([...(a.show ?? []), ...flows.flatMap((f) => [f.from, f.to]), ...Object.keys(a.state ?? {}), ...(a.highlight ?? [])]);
     const entering = Array.from(needed).filter((id) => !visible.has(id) && !stepVisibleBefore.has(id));
     for (const id of a.hide ?? []) {
@@ -172,12 +222,14 @@ function assemble(spec: SceneSpec, scale: number): SceneDef {
     for (const id of a.highlight ?? []) events.push({ action: "highlight", target: id, start: t, duration: STATE, easing: "easeOutCubic", on: true });
     flows.forEach((f) => {
       const id = cid(f.from, f.to);
-      const d = dist(pos[f.from], pos[f.to]);
+      // Afstand in rastereenheden van vóór het uitrekken: meer ruimte voor labels maakt de animatie niet trager.
+      const d = dist(pos[f.from], pos[f.to]) / scale;
       if (!drawn.has(id)) {
-        const dur = DRAW + Math.round(DRAW_PER_UNIT * d);
+        const dur = Math.min(DRAW_MAX, DRAW + Math.round(DRAW_PER_UNIT * d));
         events.push({ action: "draw", target: id, start: t, duration: dur, easing: "easeInOutCubic" });
         drawn.add(id);
-        t += dur;
+        // In de samenvatting tekenen nieuwe lijnen vrijwel tegelijk; anders na elkaar.
+        t += a.flow === "all" ? 120 : dur;
       }
       // Richting en "hoort bij" dragen niets over: de lijn tekent, er reist geen pakketje (motion-semantics.md).
       const kind = conns.get(id)?.kind ?? f.kind;
@@ -187,7 +239,7 @@ function assemble(spec: SceneSpec, scale: number): SceneDef {
         altParts.push(kind === "arrow" ? `${label.get(f.from)} leidt naar ${label.get(f.to)}.` : `${label.get(f.from)} hoort bij ${label.get(f.to)}.`);
         return;
       }
-      const travel = Math.max(600, Math.round(MS_PER_UNIT * d));
+      const travel = Math.min(TRAVEL_MAX, Math.max(600, Math.round(MS_PER_UNIT * d)));
       events.push({ action: "travel", target: id, start: t, duration: travel, easing: "easeInOutSine", count: f.count, stagger: 140, direction: "forward", tone: f.tone });
       // In de samenvatting ("all") lopen de stromen elkaar op de hielen; anders na elkaar.
       t += a.flow === "all" ? 260 : travel + (f.count - 1) * 140 + 80;

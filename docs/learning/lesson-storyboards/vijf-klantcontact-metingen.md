@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/vijf-klantcontact-metingen.ts` door `scripts
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `oplossing` | Goedkeuring | Oplossingsgraad | geen herhaalcontact in een week | (-8.16, 2.14) | — |
-| `escalatie` | Wachtrij | Escalatie | nooit onder de nooit-lijst | (-4.72, -1.29) | — |
-| `tevredenheid` | Beoordeling | Tevredenheid | mens en systeem apart | (-1.29, -4.72) | — |
-| `reactietijd` | Geheugen | Reactietijd | zegt het minst over kwaliteit | (2.14, -8.16) | — |
-| `correcties` | Test | Correcties | eigenschap van de kennisbank | (6.44, -0.42) | — |
-| `onveilig` | Waarschuwing | Onveilige antwoorden | hoort nul te zijn | (3.01, 3.01) | — |
-| `overzicht` | Dashboard | Maandoverzicht | naast de nulmeting | (-0.42, 6.44) | — |
+| `oplossing` | Goedkeuring | Oplossingsgraad | geen herhaalcontact in een week | (-10.78, 2.82) | — |
+| `escalatie` | Wachtrij | Escalatie | nooit onder de nooit-lijst | (-6.24, -1.71) | — |
+| `tevredenheid` | Beoordeling | Tevredenheid | mens en systeem apart | (-1.71, -6.24) | — |
+| `reactietijd` | Geheugen | Reactietijd | zegt het minst over kwaliteit | (2.82, -10.78) | — |
+| `correcties` | Test | Correcties | eigenschap van de kennisbank | (8.51, -0.56) | — |
+| `onveilig` | Waarschuwing | Onveilige antwoorden | hoort nul te zijn | (3.98, 3.98) | — |
+| `overzicht` | Dashboard | Maandoverzicht | naast de nulmeting | (-0.56, 8.51) | — |
 
 ## Verbindingen
 
@@ -52,7 +52,7 @@ De eerste vijf vertellen of het beter gaat. Het zesde vertelt of je door mag. Ge
 
 ### 2. Oplossingsgraad, escalatie, tevredenheid
 
-**Soort:** Techniek · **duur tijdlijn:** 15495 ms · **wat verandert:** Maandoverzicht, Oplossingsgraad → Maandoverzicht, Escalatie → Maandoverzicht, Tevredenheid → Maandoverzicht
+**Soort:** Techniek · **duur tijdlijn:** 6248 ms · **wat verandert:** Maandoverzicht, Oplossingsgraad → Maandoverzicht, Escalatie → Maandoverzicht, Tevredenheid → Maandoverzicht
 
 **Uitleg**
 
@@ -64,19 +64,19 @@ Oplossingsgraad: afgehandeld zonder herhaalcontact binnen een week; wie het opge
 |---:|---|---|---:|---|
 | 0 | enter | `overzicht` | 560 | van below |
 | 0 | focus | `camera` | 900 | op oplossing, escalatie, tevredenheid, reactietijd, correcties, onveilig, overzicht |
-| 308 | draw | `oplossing>overzicht` | 685 |  |
-| 993 | travel | `oplossing>overzicht` | 4300 | 1× data |
-| 5373 | draw | `escalatie>overzicht` | 685 |  |
-| 6058 | travel | `escalatie>overzicht` | 4296 | 1× data |
-| 10434 | draw | `tevredenheid>overzicht` | 685 |  |
-| 11119 | travel | `tevredenheid>overzicht` | 4296 | 1× data |
-| 15495 | state | `overzicht` | 0 | busy |
+| 308 | draw | `oplossing>overzicht` | 600 |  |
+| 908 | travel | `oplossing>overzicht` | 1300 | 1× data |
+| 2288 | draw | `escalatie>overzicht` | 600 |  |
+| 2888 | travel | `escalatie>overzicht` | 1300 | 1× data |
+| 4268 | draw | `tevredenheid>overzicht` | 600 |  |
+| 4868 | travel | `tevredenheid>overzicht` | 1300 | 1× data |
+| 6248 | state | `overzicht` | 0 | busy |
 
 **Tekstalternatief:** Oplossingsgraad, escalatie, tevredenheid. Verschijnt: Maandoverzicht. Een pakketje data reist van Oplossingsgraad naar Maandoverzicht. Een pakketje data reist van Escalatie naar Maandoverzicht. Een pakketje data reist van Tevredenheid naar Maandoverzicht. Maandoverzicht wordt bezig.
 
 ### 3. Reactietijd en correcties
 
-**Soort:** Techniek · **duur tijdlijn:** 12829 ms · **wat verandert:** Reactietijd → Maandoverzicht, Correcties → Maandoverzicht
+**Soort:** Techniek · **duur tijdlijn:** 4080 ms · **wat verandert:** Reactietijd → Maandoverzicht, Correcties → Maandoverzicht
 
 **Uitleg**
 
@@ -87,17 +87,17 @@ Reactietijd verbetert het snelst, is het makkelijkst te verkopen en zegt het min
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op oplossing, escalatie, tevredenheid, reactietijd, correcties, onveilig, overzicht |
-| 120 | draw | `reactietijd>overzicht` | 798 |  |
-| 918 | travel | `reactietijd>overzicht` | 6129 | 1× data |
-| 7127 | draw | `correcties>overzicht` | 722 |  |
-| 7849 | travel | `correcties>overzicht` | 4900 | 1× data |
-| 12829 | state | `correcties` | 0 | ok |
+| 120 | draw | `reactietijd>overzicht` | 600 |  |
+| 720 | travel | `reactietijd>overzicht` | 1300 | 1× data |
+| 2100 | draw | `correcties>overzicht` | 600 |  |
+| 2700 | travel | `correcties>overzicht` | 1300 | 1× data |
+| 4080 | state | `correcties` | 0 | ok |
 
 **Tekstalternatief:** Reactietijd en correcties. Een pakketje data reist van Reactietijd naar Maandoverzicht. Een pakketje data reist van Correcties naar Maandoverzicht. Correcties wordt gelukt.
 
 ### 4. Onveilige antwoorden melden zich niet
 
-**Soort:** Probleem · **duur tijdlijn:** 3221 ms · **wat verandert:** Onveilige antwoorden → Maandoverzicht
+**Soort:** Probleem · **duur tijdlijn:** 2028 ms · **wat verandert:** Onveilige antwoorden → Maandoverzicht
 
 **Uitleg**
 
@@ -108,9 +108,9 @@ Iets dat niet in de kennisbank stond, een toezegging buiten het beleid, een gemi
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op oplossing, escalatie, tevredenheid, reactietijd, correcties, onveilig, overzicht |
-| 120 | draw | `onveilig>overzicht` | 571 |  |
-| 691 | travel | `onveilig>overzicht` | 2450 | 1× error |
-| 3221 | state | `onveilig` | 0 | error |
+| 120 | draw | `onveilig>overzicht` | 528 |  |
+| 648 | travel | `onveilig>overzicht` | 1300 | 1× error |
+| 2028 | state | `onveilig` | 0 | error |
 
 **Tekstalternatief:** Onveilige antwoorden melden zich niet. Een fout reist van Onveilige antwoorden naar Maandoverzicht. Onveilige antwoorden wordt een fout.
 
@@ -158,7 +158,7 @@ Het escalatiepercentage daalt drie maanden op rij. Wat controleer je eerst?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7029 ms · **wat verandert:** Oplossingsgraad → Maandoverzicht, Escalatie → Maandoverzicht, Tevredenheid → Maandoverzicht, Reactietijd → Maandoverzicht, Correcties → Maandoverzicht, Onveilige antwoorden → Maandoverzicht
+**Soort:** Samenvatting · **duur tijdlijn:** 2720 ms · **wat verandert:** Oplossingsgraad → Maandoverzicht, Escalatie → Maandoverzicht, Tevredenheid → Maandoverzicht, Reactietijd → Maandoverzicht, Correcties → Maandoverzicht, Onveilige antwoorden → Maandoverzicht
 
 **Uitleg**
 
@@ -169,12 +169,12 @@ Oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige ant
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op oplossing, escalatie, tevredenheid, reactietijd, correcties, onveilig, overzicht |
-| 120 | travel | `oplossing>overzicht` | 4300 | 1× request |
-| 380 | travel | `escalatie>overzicht` | 4296 | 1× request |
-| 640 | travel | `tevredenheid>overzicht` | 4296 | 1× request |
-| 900 | travel | `reactietijd>overzicht` | 6129 | 1× request |
-| 1160 | travel | `correcties>overzicht` | 4900 | 1× request |
-| 1420 | travel | `onveilig>overzicht` | 2450 | 1× request |
+| 120 | travel | `oplossing>overzicht` | 1300 | 1× request |
+| 380 | travel | `escalatie>overzicht` | 1300 | 1× request |
+| 640 | travel | `tevredenheid>overzicht` | 1300 | 1× request |
+| 900 | travel | `reactietijd>overzicht` | 1300 | 1× request |
+| 1160 | travel | `correcties>overzicht` | 1300 | 1× request |
+| 1420 | travel | `onveilig>overzicht` | 1300 | 1× request |
 | 1680 | state | `overzicht` | 0 | ok |
 | 1680 | state | `escalatie` | 0 | ok |
 | 1680 | state | `correcties` | 0 | ok |

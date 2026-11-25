@@ -14,13 +14,13 @@ Gegenereerd uit `src/content/scenes/mensen-en-ai-vier-thema.ts` door `scripts/sc
 
 | id | soort | label | toelichting | positie | bij start |
 |---|---|---|---|---|:---:|
-| `ai` | AI-assistent | Assistent | concept, samenvatting, opzoeken | (-8.16, 2.14) | — |
-| `concept` | Antwoord | Concept |  | (-4.72, -1.29) | — |
-| `medewerker` | Medewerker | Medewerker | oordeel en relatie worden zwaarder | (-1.29, -4.72) | — |
-| `leestijd` | Agenda | Leestijd | ingepland, geen extraatje | (2.14, -8.16) | — |
-| `fouten` | Archiefdoos | Plek voor fouten | bij de eigenaar van het beleid | (6.44, -0.42) | — |
-| `leerplan` | Deelnemer | Leerplan per rol | aantoonbaar | (3.01, 3.01) | — |
-| `scepticus` | Mens | Collega die niet wil | baan, fouten of tijd? | (-0.42, 6.44) | — |
+| `ai` | AI-assistent | Assistent | concept, samenvatting, opzoeken | (-9.32, 2.44) | — |
+| `concept` | Antwoord | Concept |  | (-5.4, -1.48) | — |
+| `medewerker` | Medewerker | Medewerker | oordeel en relatie worden zwaarder | (-1.48, -5.4) | — |
+| `leestijd` | Agenda | Leestijd | ingepland, geen extraatje | (2.44, -9.32) | — |
+| `fouten` | Archiefdoos | Plek voor fouten | bij de eigenaar van het beleid | (7.36, -0.48) | — |
+| `leerplan` | Deelnemer | Leerplan per rol | aantoonbaar | (3.44, 3.44) | — |
+| `scepticus` | Mens | Collega die niet wil | baan, fouten of tijd? | (-0.48, 7.36) | — |
 
 ## Verbindingen
 
@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/mensen-en-ai-vier-thema.ts` door `scripts/sc
 
 ### 1. Aanvulling: taken verschuiven, niet banen
 
-**Soort:** Idee · **duur tijdlijn:** 6694 ms · **wat verandert:** Assistent, Concept, Medewerker, Assistent → Concept, Concept → Medewerker
+**Soort:** Idee · **duur tijdlijn:** 4304 ms · **wat verandert:** Assistent, Concept, Medewerker, Assistent → Concept, Concept → Medewerker
 
 **Uitleg**
 
@@ -44,17 +44,17 @@ AI neemt het deel over dat uit taal, structuur en herhaling bestaat: het eerste 
 | 90 | enter | `concept` | 560 | van below |
 | 180 | enter | `medewerker` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker |
-| 488 | draw | `ai>concept` | 571 |  |
-| 1059 | travel | `ai>concept` | 2454 | 1× response |
-| 3593 | draw | `concept>medewerker` | 571 |  |
-| 4164 | travel | `concept>medewerker` | 2450 | 1× data |
-| 6694 | state | `ai` | 0 | ok |
+| 488 | draw | `ai>concept` | 528 |  |
+| 1016 | travel | `ai>concept` | 1300 | 1× response |
+| 2396 | draw | `concept>medewerker` | 528 |  |
+| 2924 | travel | `concept>medewerker` | 1300 | 1× data |
+| 4304 | state | `ai` | 0 | ok |
 
 **Tekstalternatief:** Aanvulling: taken verschuiven, niet banen. Verschijnt: Assistent, Concept, Medewerker. Een antwoord reist van Assistent naar Concept. Een pakketje data reist van Concept naar Medewerker. Assistent wordt gelukt.
 
 ### 2. Controle: lezen is werk
 
-**Soort:** Techniek · **duur tijdlijn:** 999 ms · **wat verandert:** Leestijd, Leestijd · Medewerker
+**Soort:** Techniek · **duur tijdlijn:** 956 ms · **wat verandert:** Leestijd, Leestijd · Medewerker
 
 **Uitleg**
 
@@ -66,15 +66,15 @@ Als een offerte vroeger een uur kostte en nu twintig minuten, is vijf minuten le
 |---:|---|---|---:|---|
 | 0 | enter | `leestijd` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd |
-| 308 | draw | `leestijd>medewerker` | 571 |  |
-| 999 | state | `leestijd` | 0 | ok |
-| 999 | state | `medewerker` | 0 | busy |
+| 308 | draw | `leestijd>medewerker` | 528 |  |
+| 956 | state | `leestijd` | 0 | ok |
+| 956 | state | `medewerker` | 0 | busy |
 
 **Tekstalternatief:** Controle: lezen is werk. Verschijnt: Leestijd. Leestijd hoort bij Medewerker. Leestijd wordt gelukt. Medewerker wordt bezig.
 
 ### 3. Een plek voor gevonden fouten
 
-**Soort:** Techniek · **duur tijdlijn:** 5369 ms · **wat verandert:** Plek voor fouten, Medewerker → Plek voor fouten
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Plek voor fouten, Medewerker → Plek voor fouten
 
 **Uitleg**
 
@@ -86,16 +86,16 @@ Als iemand een fout ontdekt in AI-output die bijna naar buiten ging, moet dat er
 |---:|---|---|---:|---|
 | 0 | enter | `fouten` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd, fouten |
-| 308 | draw | `medewerker>fouten` | 685 |  |
-| 993 | travel | `medewerker>fouten` | 4296 | 1× event |
-| 5369 | state | `fouten` | 0 | ok |
-| 5369 | state | `medewerker` | 0 | ok |
+| 308 | draw | `medewerker>fouten` | 600 |  |
+| 908 | travel | `medewerker>fouten` | 1300 | 1× event |
+| 2288 | state | `fouten` | 0 | ok |
+| 2288 | state | `medewerker` | 0 | ok |
 
 **Tekstalternatief:** Een plek voor gevonden fouten. Verschijnt: Plek voor fouten. Een gebeurtenis reist van Medewerker naar Plek voor fouten. Plek voor fouten wordt gelukt. Medewerker wordt gelukt.
 
 ### 4. Vaardigheden: passend bij de rol
 
-**Soort:** Techniek · **duur tijdlijn:** 1113 ms · **wat verandert:** Leerplan per rol, Leerplan per rol · Medewerker
+**Soort:** Techniek · **duur tijdlijn:** 1028 ms · **wat verandert:** Leerplan per rol, Leerplan per rol · Medewerker
 
 **Uitleg**
 
@@ -107,14 +107,14 @@ AI-geletterdheid geldt sinds februari 2025: geen verplicht certificaat, wel aant
 |---:|---|---|---:|---|
 | 0 | enter | `leerplan` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd, fouten, leerplan |
-| 308 | draw | `leerplan>medewerker` | 685 |  |
-| 1113 | state | `leerplan` | 0 | ok |
+| 308 | draw | `leerplan>medewerker` | 600 |  |
+| 1028 | state | `leerplan` | 0 | ok |
 
 **Tekstalternatief:** Vaardigheden: passend bij de rol. Verschijnt: Leerplan per rol. Leerplan per rol hoort bij Medewerker. Leerplan per rol wordt gelukt.
 
 ### 5. Verandering: weerstand is informatie
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 5369 ms · **wat verandert:** Collega die niet wil, Medewerker → Collega die niet wil
+**Soort:** Voorbeeld · **duur tijdlijn:** 2288 ms · **wat verandert:** Collega die niet wil, Medewerker → Collega die niet wil
 
 **Uitleg**
 
@@ -126,9 +126,9 @@ Angst voor de baan: een eerlijk gesprek, klein beginnen. Angst voor fouten: maak
 |---:|---|---|---:|---|
 | 0 | enter | `scepticus` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd, fouten, leerplan, scepticus |
-| 308 | draw | `medewerker>scepticus` | 685 |  |
-| 993 | travel | `medewerker>scepticus` | 4296 | 1× data |
-| 5369 | state | `scepticus` | 0 | ok |
+| 308 | draw | `medewerker>scepticus` | 600 |  |
+| 908 | travel | `medewerker>scepticus` | 1300 | 1× data |
+| 2288 | state | `scepticus` | 0 | ok |
 
 **Tekstalternatief:** Verandering: weerstand is informatie. Verschijnt: Collega die niet wil. Een pakketje data reist van Medewerker naar Collega die niet wil. Collega die niet wil wordt gelukt.
 
@@ -155,7 +155,7 @@ Een medewerker weigert AI te gebruiken uit angst voor zijn baan. Wat is de beste
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5196 ms · **wat verandert:** Assistent → Concept, Concept → Medewerker, Leestijd · Medewerker, Medewerker → Plek voor fouten, Leerplan per rol · Medewerker, Medewerker → Collega die niet wil
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** Assistent → Concept, Concept → Medewerker, Leestijd · Medewerker, Medewerker → Plek voor fouten, Leerplan per rol · Medewerker, Medewerker → Collega die niet wil
 
 **Uitleg**
 
@@ -166,10 +166,10 @@ AI verandert taken, niet banen: conceptwerk verschuift, oordeel en relatie worde
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd, fouten, leerplan, scepticus |
-| 120 | travel | `ai>concept` | 2454 | 1× request |
-| 380 | travel | `concept>medewerker` | 2450 | 1× request |
-| 640 | travel | `medewerker>fouten` | 4296 | 1× request |
-| 900 | travel | `medewerker>scepticus` | 4296 | 1× request |
+| 120 | travel | `ai>concept` | 1300 | 1× request |
+| 380 | travel | `concept>medewerker` | 1300 | 1× request |
+| 640 | travel | `medewerker>fouten` | 1300 | 1× request |
+| 900 | travel | `medewerker>scepticus` | 1300 | 1× request |
 | 1160 | state | `medewerker` | 0 | ok |
 | 1160 | state | `scepticus` | 0 | ok |
 

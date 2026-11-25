@@ -28,7 +28,7 @@ Gegenereerd uit `src/content/scenes/drie-lagen-assistent.ts` door `scripts/scene
 
 ### 1. Een losse chat heeft één laag
 
-**Soort:** Probleem · **duur tijdlijn:** 5379 ms · **wat verandert:** Gesprek, Bedrijfsassistent, Gesprek → Bedrijfsassistent
+**Soort:** Probleem · **duur tijdlijn:** 2298 ms · **wat verandert:** Gesprek, Bedrijfsassistent, Gesprek → Bedrijfsassistent
 
 **Uitleg**
 
@@ -41,14 +41,14 @@ Alles wat het model moet weten staat in het gesprek, en verdwijnt als het voorbi
 | 0 | enter | `gesprek` | 560 | van below |
 | 90 | enter | `assistent` | 560 | van below |
 | 0 | focus | `camera` | 900 | op gesprek, assistent |
-| 398 | draw | `gesprek>assistent` | 685 |  |
-| 1083 | travel | `gesprek>assistent` | 4296 | 1× request |
+| 398 | draw | `gesprek>assistent` | 600 |  |
+| 998 | travel | `gesprek>assistent` | 1300 | 1× request |
 
 **Tekstalternatief:** Een losse chat heeft één laag. Verschijnt: Gesprek, Bedrijfsassistent. Een vraag reist van Gesprek naar Bedrijfsassistent.
 
 ### 2. Laag 1: de systeeminstructie
 
-**Soort:** Techniek · **duur tijdlijn:** 5369 ms · **wat verandert:** Systeeminstructie, Systeeminstructie → Bedrijfsassistent
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Systeeminstructie, Systeeminstructie → Bedrijfsassistent
 
 **Uitleg**
 
@@ -60,15 +60,15 @@ Tekst die bij elk gesprek onzichtbaar vooraan staat: wie het model is in deze ro
 |---:|---|---|---:|---|
 | 0 | enter | `instructie` | 560 | van below |
 | 0 | focus | `camera` | 900 | op gesprek, assistent, instructie |
-| 308 | draw | `instructie>assistent` | 685 |  |
-| 993 | travel | `instructie>assistent` | 4296 | 1× data |
-| 5369 | state | `instructie` | 0 | ok |
+| 308 | draw | `instructie>assistent` | 600 |  |
+| 908 | travel | `instructie>assistent` | 1300 | 1× data |
+| 2288 | state | `instructie` | 0 | ok |
 
 **Tekstalternatief:** Laag 1: de systeeminstructie. Verschijnt: Systeeminstructie. Een pakketje data reist van Systeeminstructie naar Bedrijfsassistent. Systeeminstructie wordt gelukt.
 
 ### 3. Laag 2: kennis
 
-**Soort:** Techniek · **duur tijdlijn:** 5369 ms · **wat verandert:** Kennis, Kennis → Bedrijfsassistent
+**Soort:** Techniek · **duur tijdlijn:** 2288 ms · **wat verandert:** Kennis, Kennis → Bedrijfsassistent
 
 **Uitleg**
 
@@ -80,15 +80,15 @@ Bestanden die het model kan raadplegen: bedrijfscontext, toonvoorbeelden, sjablo
 |---:|---|---|---:|---|
 | 0 | enter | `kennis` | 560 | van below |
 | 0 | focus | `camera` | 900 | op gesprek, assistent, instructie, kennis |
-| 308 | draw | `kennis>assistent` | 685 |  |
-| 993 | travel | `kennis>assistent` | 4296 | 1× data |
-| 5369 | state | `kennis` | 0 | ok |
+| 308 | draw | `kennis>assistent` | 600 |  |
+| 908 | travel | `kennis>assistent` | 1300 | 1× data |
+| 2288 | state | `kennis` | 0 | ok |
 
 **Tekstalternatief:** Laag 2: kennis. Verschijnt: Kennis. Een pakketje data reist van Kennis naar Bedrijfsassistent. Kennis wordt gelukt.
 
 ### 4. Elke terugkerende fout wordt één regel
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 6060 ms · **wat verandert:** Terugkerende fout, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
+**Soort:** Voorbeeld · **duur tijdlijn:** 2936 ms · **wat verandert:** Terugkerende fout, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
 
 **Uitleg**
 
@@ -100,11 +100,11 @@ Het concept noemt weer een prijs die niet bestaat? Eén regel in de kwaliteitsli
 |---:|---|---|---:|---|
 | 0 | enter | `fout` | 560 | van below |
 | 0 | focus | `camera` | 900 | op gesprek, assistent, instructie, kennis, fout |
-| 308 | draw | `assistent>fout` | 571 |  |
-| 999 | draw | `fout>instructie` | 685 |  |
-| 1684 | travel | `fout>instructie` | 4296 | 1× data |
-| 6060 | state | `fout` | 0 | warn |
-| 6060 | state | `instructie` | 0 | ok |
+| 308 | draw | `assistent>fout` | 528 |  |
+| 956 | draw | `fout>instructie` | 600 |  |
+| 1556 | travel | `fout>instructie` | 1300 | 1× data |
+| 2936 | state | `fout` | 0 | warn |
+| 2936 | state | `instructie` | 0 | ok |
 
 **Tekstalternatief:** Elke terugkerende fout wordt één regel. Verschijnt: Terugkerende fout. Bedrijfsassistent leidt naar Terugkerende fout. Een pakketje data reist van Terugkerende fout naar Systeeminstructie. Terugkerende fout wordt een waarschuwing. Systeeminstructie wordt gelukt.
 
@@ -131,7 +131,7 @@ Waar hoort de offerte van vandaag, die als voorbeeld voor dit ene antwoord dient
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5196 ms · **wat verandert:** Gesprek → Bedrijfsassistent, Systeeminstructie → Bedrijfsassistent, Kennis → Bedrijfsassistent, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
+**Soort:** Samenvatting · **duur tijdlijn:** 2200 ms · **wat verandert:** Gesprek → Bedrijfsassistent, Systeeminstructie → Bedrijfsassistent, Kennis → Bedrijfsassistent, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
 
 **Uitleg**
 
@@ -142,10 +142,10 @@ Systeeminstructie (altijd), kennis (raadplegen), gesprek (per taak). Eén assist
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op gesprek, assistent, instructie, kennis, fout |
-| 120 | travel | `gesprek>assistent` | 4296 | 1× request |
-| 380 | travel | `instructie>assistent` | 4296 | 1× request |
-| 640 | travel | `kennis>assistent` | 4296 | 1× request |
-| 900 | travel | `fout>instructie` | 4296 | 1× request |
+| 120 | travel | `gesprek>assistent` | 1300 | 1× request |
+| 380 | travel | `instructie>assistent` | 1300 | 1× request |
+| 640 | travel | `kennis>assistent` | 1300 | 1× request |
+| 900 | travel | `fout>instructie` | 1300 | 1× request |
 | 1160 | state | `assistent` | 0 | ok |
 | 1160 | state | `fout` | 0 | idle |
 

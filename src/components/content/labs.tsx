@@ -12,7 +12,9 @@ import type { ComponentType } from "react";
 const loading = () => <div aria-hidden className="stage my-8 h-72 animate-pulse rounded-[10px] border border-line motion-reduce:animate-none" />;
 
 function wrap<P extends object>(load: () => Promise<ComponentType<P>>): ComponentType<P> {
-  const Inner = dynamic(load, { loading });
+  // Alleen in de browser: een lab werkt toch pas met JavaScript, en zonder serverrender streamt Next
+  // geen apart Suspense-segment dat in de lestekst als extra (verborgen) kind kan achterblijven.
+  const Inner = dynamic(load, { loading, ssr: false });
   // De omhullende div blijft hetzelfde DOM-element vóór en ná het laden, zodat de
   // lesspeler (die stappen toont door directe kinderen te verbergen) hem kan verbergen.
   return function Lab(props: P) {

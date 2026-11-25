@@ -30,7 +30,7 @@ Gegenereerd uit `src/content/scenes/trigger-stappen-acties.ts` door `scripts/sce
 
 ### 1. Onder elke naam zit hetzelfde model
 
-**Soort:** Idee · **duur tijdlijn:** 3222 ms · **wat verandert:** Trigger, Acties, Trigger → Acties
+**Soort:** Idee · **duur tijdlijn:** 2306 ms · **wat verandert:** Trigger, Acties, Trigger → Acties
 
 **Uitleg**
 
@@ -43,15 +43,15 @@ Een workflow is een keten van blokken: eerst een trigger, dan acties. Gegevens s
 | 0 | enter | `trigger` | 560 | van below |
 | 90 | enter | `acties` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, acties |
-| 398 | draw | `trigger>acties` | 555 |  |
-| 953 | travel | `trigger>acties` | 2189 | 1× event |
-| 3222 | state | `trigger` | 0 | ok |
+| 398 | draw | `trigger>acties` | 528 |  |
+| 926 | travel | `trigger>acties` | 1300 | 1× event |
+| 2306 | state | `trigger` | 0 | ok |
 
 **Tekstalternatief:** Onder elke naam zit hetzelfde model. Verschijnt: Trigger, Acties. Een gebeurtenis reist van Trigger naar Acties. Trigger wordt gelukt.
 
 ### 2. As 1: hosting
 
-**Soort:** Techniek · **duur tijdlijn:** 3129 ms · **wat verandert:** Hosting, Acties → Hosting
+**Soort:** Techniek · **duur tijdlijn:** 2216 ms · **wat verandert:** Hosting, Acties → Hosting
 
 **Uitleg**
 
@@ -63,15 +63,15 @@ Waar draait de workflow en waar staan de gegevens die erdoorheen gaan? Bij een c
 |---:|---|---|---:|---|
 | 0 | enter | `hosting` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, acties, hosting |
-| 308 | draw | `acties>hosting` | 555 |  |
-| 863 | travel | `acties>hosting` | 2186 | 1× data |
-| 3129 | state | `hosting` | 0 | warn |
+| 308 | draw | `acties>hosting` | 528 |  |
+| 836 | travel | `acties>hosting` | 1300 | 1× data |
+| 2216 | state | `hosting` | 0 | warn |
 
 **Tekstalternatief:** As 1: hosting. Verschijnt: Hosting. Een pakketje data reist van Acties naar Hosting. Hosting wordt een waarschuwing.
 
 ### 3. As 2: prijsmodel
 
-**Soort:** Techniek · **duur tijdlijn:** 1118 ms · **wat verandert:** Prijsmodel, Acties · Prijsmodel
+**Soort:** Techniek · **duur tijdlijn:** 1028 ms · **wat verandert:** Prijsmodel, Acties · Prijsmodel
 
 **Uitleg**
 
@@ -83,15 +83,15 @@ Per taak of operatie (elke stap telt), per uitvoering (elke start telt) of vast 
 |---:|---|---|---:|---|
 | 0 | enter | `prijs` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, acties, hosting, prijs |
-| 308 | draw | `acties>prijs` | 690 |  |
-| 1118 | state | `prijs` | 0 | ok |
-| 1118 | state | `hosting` | 0 | ok |
+| 308 | draw | `acties>prijs` | 600 |  |
+| 1028 | state | `prijs` | 0 | ok |
+| 1028 | state | `hosting` | 0 | ok |
 
 **Tekstalternatief:** As 2: prijsmodel. Verschijnt: Prijsmodel. Acties hoort bij Prijsmodel. Prijsmodel wordt gelukt. Hosting wordt gelukt.
 
 ### 4. As 3: flexibiliteit
 
-**Soort:** Techniek · **duur tijdlijn:** 10620 ms · **wat verandert:** Flexibiliteit, Jouw systemen, Acties → Flexibiliteit, Flexibiliteit → Jouw systemen, Jouw systemen → Flexibiliteit
+**Soort:** Techniek · **duur tijdlijn:** 6194 ms · **wat verandert:** Flexibiliteit, Jouw systemen, Acties → Flexibiliteit, Flexibiliteit → Jouw systemen, Jouw systemen → Flexibiliteit
 
 **Uitleg**
 
@@ -104,20 +104,20 @@ Hoe ver kom je zonder developer? Zodra jouw systeem niet in de lijst kant-en-kla
 | 0 | enter | `flex` | 560 | van below |
 | 90 | enter | `systeem` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, acties, hosting, prijs, flex, systeem |
-| 398 | draw | `acties>flex` | 657 |  |
-| 1055 | travel | `acties>flex` | 3843 | 1× request |
-| 4978 | draw | `flex>systeem` | 555 |  |
-| 5533 | travel | `flex>systeem` | 2186 | 1× request |
-| 7799 | draw | `systeem>flex` | 555 |  |
-| 8354 | travel | `systeem>flex` | 2186 | 1× response |
-| 10620 | state | `flex` | 0 | ok |
-| 10620 | state | `systeem` | 0 | ok |
+| 398 | draw | `acties>flex` | 600 |  |
+| 998 | travel | `acties>flex` | 1300 | 1× request |
+| 2378 | draw | `flex>systeem` | 528 |  |
+| 2906 | travel | `flex>systeem` | 1300 | 1× request |
+| 4286 | draw | `systeem>flex` | 528 |  |
+| 4814 | travel | `systeem>flex` | 1300 | 1× response |
+| 6194 | state | `flex` | 0 | ok |
+| 6194 | state | `systeem` | 0 | ok |
 
 **Tekstalternatief:** As 3: flexibiliteit. Verschijnt: Flexibiliteit, Jouw systemen. Een vraag reist van Acties naar Flexibiliteit. Een vraag reist van Flexibiliteit naar Jouw systemen. Een antwoord reist van Jouw systemen naar Flexibiliteit. Flexibiliteit wordt gelukt. Jouw systemen wordt gelukt.
 
 ### 5. Kiezen in deze volgorde
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 2771 ms · **wat verandert:** Keuze, Hosting → Keuze, Flexibiliteit → Keuze, Prijsmodel → Keuze
+**Soort:** Voorbeeld · **duur tijdlijn:** 2468 ms · **wat verandert:** Keuze, Hosting → Keuze, Flexibiliteit → Keuze, Prijsmodel → Keuze
 
 **Uitleg**
 
@@ -129,10 +129,10 @@ Begin bij de eis, tel je verwerkingen, controleer je systemen, bouw hetzelfde pr
 |---:|---|---|---:|---|
 | 0 | enter | `keuze` | 560 | van below |
 | 0 | focus | `camera` | 900 | op trigger, acties, hosting, prijs, flex, systeem, keuze |
-| 308 | draw | `hosting>keuze` | 657 |  |
-| 1085 | draw | `flex>keuze` | 689 |  |
-| 1894 | draw | `prijs>keuze` | 757 |  |
-| 2771 | state | `keuze` | 0 | ok |
+| 308 | draw | `hosting>keuze` | 600 |  |
+| 1028 | draw | `flex>keuze` | 600 |  |
+| 1748 | draw | `prijs>keuze` | 600 |  |
+| 2468 | state | `keuze` | 0 | ok |
 
 **Tekstalternatief:** Kiezen in deze volgorde. Verschijnt: Keuze. Hosting leidt naar Keuze. Flexibiliteit leidt naar Keuze. Prijsmodel leidt naar Keuze. Keuze wordt gelukt.
 
@@ -159,7 +159,7 @@ Je wilt storingsmeldingen met klantadressen en telefoonnummers verwerken. Waar b
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4483 ms · **wat verandert:** Trigger → Acties, Acties → Hosting, Acties · Prijsmodel, Acties → Flexibiliteit, Flexibiliteit → Jouw systemen, Jouw systemen → Flexibiliteit, Hosting → Keuze, Flexibiliteit → Keuze, Prijsmodel → Keuze
+**Soort:** Samenvatting · **duur tijdlijn:** 2460 ms · **wat verandert:** Trigger → Acties, Acties → Hosting, Acties · Prijsmodel, Acties → Flexibiliteit, Flexibiliteit → Jouw systemen, Jouw systemen → Flexibiliteit, Hosting → Keuze, Flexibiliteit → Keuze, Prijsmodel → Keuze
 
 **Uitleg**
 
@@ -170,11 +170,11 @@ Alle platforms bouwen dezelfde keten van trigger en acties. Ze verschillen op dr
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op trigger, acties, hosting, prijs, flex, systeem, keuze |
-| 120 | travel | `trigger>acties` | 2189 | 1× request |
-| 380 | travel | `acties>hosting` | 2186 | 1× request |
-| 640 | travel | `acties>flex` | 3843 | 1× request |
-| 900 | travel | `flex>systeem` | 2186 | 1× request |
-| 1160 | travel | `systeem>flex` | 2186 | 1× request |
+| 120 | travel | `trigger>acties` | 1300 | 1× request |
+| 380 | travel | `acties>hosting` | 1300 | 1× request |
+| 640 | travel | `acties>flex` | 1300 | 1× request |
+| 900 | travel | `flex>systeem` | 1300 | 1× request |
+| 1160 | travel | `systeem>flex` | 1300 | 1× request |
 | 1420 | state | `keuze` | 0 | ok |
 | 1420 | state | `hosting` | 0 | ok |
 
