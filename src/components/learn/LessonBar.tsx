@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { AccountMenu, useShellOptional } from "@/components/learn/AppShell";
+import { TreeDrawer } from "@/components/learn/TreeDrawer";
 import { Mark } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
@@ -14,11 +15,11 @@ import { cn } from "@/lib/utils";
  * Buiten de leeromgeving (een voorproef op de site) staat rechts een knop
  * om gratis te beginnen.
  */
-export function LessonBar({ courseTitle, courseHref, title, children, className }: { courseTitle: string; courseHref: string; title: string; children?: ReactNode; className?: string }) {
+export function LessonBar({ courseTitle, courseHref, title, children, tree, className }: { courseTitle: string; courseHref: string; title: string; children?: ReactNode; /** De cursusboom, op een telefoon als lade achter een knop "Lessen". */ tree?: ReactNode; className?: string }) {
   const shell = useShellOptional();
   return (
     <header className={cn("flex min-h-16 shrink-0 flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-line px-4 py-2 md:h-16 md:flex-nowrap md:px-5 md:py-0", className)}>
-      <Link href={shell ? "/app" : "/"} aria-label={shell ? "Naar vandaag" : "Naar de startpagina"} className="shrink-0 text-fg">
+      <Link href={shell ? "/app" : "/"} aria-label={shell ? "Naar vandaag" : "Naar de startpagina"} className="-ml-2 grid size-11 shrink-0 place-items-center rounded-[10px] text-fg">
         <Mark size={28} />
       </Link>
       <p className="flex min-w-0 flex-1 items-center gap-3.5 text-[14px] md:flex-initial">
@@ -33,14 +34,15 @@ export function LessonBar({ courseTitle, courseHref, title, children, className 
       {/* Op een telefoon breken de stappen af naar een eigen regel onder de titel (bord 1h, mobiel). */}
       {children && <div className="order-last flex w-full min-w-0 items-center md:order-none md:mx-auto md:w-auto">{children}</div>}
       <div className="ml-auto flex shrink-0 items-center gap-1">
+      {tree && <TreeDrawer>{tree}</TreeDrawer>}
       {shell ? (
         <>
           {shell.user.isDemo && (
-            <a href="/demo?exit=1" className="eyebrow hidden shrink-0 rounded-full border border-line px-2.5 py-1 transition-colors hover:border-line-strong hover:text-fg md:inline-block" title="Je kijkt mee als Sam de Vries. Klik om de demo te verlaten.">
-              Demo
-            </a>
+            <Link href="/register?from=demo" className="hidden h-9 shrink-0 items-center rounded-full bg-bg-inverse px-3.5 text-[13px] font-medium text-fg-inverse hover:opacity-[0.88] md:inline-flex" title="Je kijkt mee in de demo. Maak een eigen account om je voortgang te bewaren.">
+              Start gratis
+            </Link>
           )}
-          <button type="button" onClick={shell.openSearch} className="grid size-10 shrink-0 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg" aria-label="Zoeken (⌘K)">
+          <button type="button" onClick={shell.openSearch} className="grid size-10 shrink-0 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg pointer-coarse:size-11" aria-label="Zoeken (⌘K)">
             <Search className="size-[18px]" strokeWidth={1.8} aria-hidden />
           </button>
           <AccountMenu user={shell.user} compact />

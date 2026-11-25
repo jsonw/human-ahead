@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/markt-doelgroep-probleem-aanbod.ts` door `sc
 
 ### 1. Vier vragen, in deze volgorde
 
-**Soort:** Idee · **duur tijdlijn:** 11765 ms · **wat verandert:** Markt, Doelgroep, Probleem, Aanbod, Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod
+**Soort:** Idee · **duur tijdlijn:** 2645 ms · **wat verandert:** Markt, Doelgroep, Probleem, Aanbod, Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod
 
 **Uitleg**
 
@@ -45,13 +45,10 @@ Markt, doelgroep, probleem, aanbod. Elk antwoord bepaalt het volgende. Niet "de 
 | 270 | enter | `aanbod` | 560 | van below |
 | 0 | focus | `camera` | 900 | op markt, doelgroep, probleem, aanbod |
 | 578 | draw | `markt>doelgroep` | 571 |  |
-| 1149 | travel | `markt>doelgroep` | 2450 | 1× data |
-| 3679 | draw | `doelgroep>probleem` | 571 |  |
-| 4250 | travel | `doelgroep>probleem` | 2450 | 1× data |
-| 6780 | draw | `probleem>aanbod` | 685 |  |
-| 7465 | travel | `probleem>aanbod` | 4300 | 1× data |
+| 1269 | draw | `doelgroep>probleem` | 571 |  |
+| 1960 | draw | `probleem>aanbod` | 685 |  |
 
-**Tekstalternatief:** Vier vragen, in deze volgorde. Verschijnt: Markt, Doelgroep, Probleem, Aanbod. Een pakketje data reist van Markt naar Doelgroep. Een pakketje data reist van Doelgroep naar Probleem. Een pakketje data reist van Probleem naar Aanbod.
+**Tekstalternatief:** Vier vragen, in deze volgorde. Verschijnt: Markt, Doelgroep, Probleem, Aanbod. Markt leidt naar Doelgroep. Doelgroep leidt naar Probleem. Probleem leidt naar Aanbod.
 
 ### 2. Het probleem in de woorden van de klant
 
@@ -137,7 +134,7 @@ Een campagne zonder scherpe vier klinkt als iedereen. Dat ligt niet aan het mode
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6320 ms · **wat verandert:** Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod, Doelgroep → AI, AI → Doelgroep, Aanbod → Campagne
+**Soort:** Samenvatting · **duur tijdlijn:** 5540 ms · **wat verandert:** Markt → Doelgroep, Doelgroep → Probleem, Probleem → Aanbod, Doelgroep → AI, AI → Doelgroep, Aanbod → Campagne
 
 **Uitleg**
 
@@ -148,12 +145,9 @@ Markt, doelgroep, probleem, aanbod, in die volgorde en in klanttaal. AI stelt vr
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op markt, doelgroep, probleem, aanbod, ai, campagne |
-| 120 | travel | `markt>doelgroep` | 2450 | 1× request |
-| 380 | travel | `doelgroep>probleem` | 2450 | 1× request |
-| 640 | travel | `probleem>aanbod` | 4300 | 1× request |
-| 900 | travel | `doelgroep>ai` | 4300 | 1× request |
-| 1160 | travel | `ai>doelgroep` | 4300 | 1× request |
-| 1420 | travel | `aanbod>campagne` | 4900 | 1× request |
-| 1680 | state | `campagne` | 0 | ok |
+| 120 | travel | `doelgroep>ai` | 4300 | 1× request |
+| 380 | travel | `ai>doelgroep` | 4300 | 1× request |
+| 640 | travel | `aanbod>campagne` | 4900 | 1× request |
+| 900 | state | `campagne` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Markt naar Doelgroep. Een vraag reist van Doelgroep naar Probleem. Een vraag reist van Probleem naar Aanbod. Een vraag reist van Doelgroep naar AI. Een vraag reist van AI naar Doelgroep. Een vraag reist van Aanbod naar Campagne. Campagne wordt gelukt.
+**Tekstalternatief:** Samengevat. Markt leidt naar Doelgroep. Doelgroep leidt naar Probleem. Probleem leidt naar Aanbod. Een vraag reist van Doelgroep naar AI. Een vraag reist van AI naar Doelgroep. Een vraag reist van Aanbod naar Campagne. Campagne wordt gelukt.

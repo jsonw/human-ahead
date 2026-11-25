@@ -29,7 +29,7 @@ Gegenereerd uit `src/content/scenes/gestructureerde-data.ts` door `scripts/scene
 
 ### 1. Een laag over wie je bent en wat een pagina is
 
-**Soort:** Idee · **duur tijdlijn:** 5572 ms · **wat verandert:** Pagina, JSON-LD, schema.org, schema.org → JSON-LD, JSON-LD → Pagina
+**Soort:** Idee · **duur tijdlijn:** 1690 ms · **wat verandert:** Pagina, JSON-LD, schema.org, schema.org · JSON-LD, JSON-LD · Pagina
 
 **Uitleg**
 
@@ -44,11 +44,9 @@ Een gestandaardiseerde beschrijving van de inhoud, in een vorm die machines zond
 | 180 | enter | `schema` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema |
 | 488 | draw | `schema>jsonld` | 541 |  |
-| 1029 | travel | `schema>jsonld` | 1961 | 1× data |
-| 3070 | draw | `jsonld>pagina` | 541 |  |
-| 3611 | travel | `jsonld>pagina` | 1961 | 1× data |
+| 1149 | draw | `jsonld>pagina` | 541 |  |
 
-**Tekstalternatief:** Een laag over wie je bent en wat een pagina is. Verschijnt: Pagina, JSON-LD, schema.org. Een pakketje data reist van schema.org naar JSON-LD. Een pakketje data reist van JSON-LD naar Pagina.
+**Tekstalternatief:** Een laag over wie je bent en wat een pagina is. Verschijnt: Pagina, JSON-LD, schema.org. schema.org hoort bij JSON-LD. JSON-LD hoort bij Pagina.
 
 ### 2. De machine leest de laag
 
@@ -135,7 +133,7 @@ Je plugin zet automatisch 4,8 sterren bij elke pagina. Er zijn geen reviews. Wat
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4859 ms · **wat verandert:** schema.org → JSON-LD, JSON-LD → Pagina, Zoekmachine → Pagina, Pagina → Zoekmachine, Zoekmachine → Rijke weergave, JSON-LD → Validator
+**Soort:** Samenvatting · **duur tijdlijn:** 4339 ms · **wat verandert:** schema.org · JSON-LD, JSON-LD · Pagina, Zoekmachine → Pagina, Pagina → Zoekmachine, Zoekmachine → Rijke weergave, JSON-LD → Validator
 
 **Uitleg**
 
@@ -146,13 +144,11 @@ Schema.org als woordenschat, JSON-LD als formaat. Het verduidelijkt en kan rijke
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, jsonld, schema, google, rich, validator |
-| 120 | travel | `schema>jsonld` | 1961 | 1× request |
-| 380 | travel | `jsonld>pagina` | 1961 | 1× request |
-| 640 | travel | `google>pagina` | 3921 | 1× request |
-| 900 | travel | `pagina>google` | 3921 | 1× request |
-| 1160 | travel | `google>rich` | 1961 | 1× request |
-| 1420 | travel | `jsonld>validator` | 3439 | 1× request |
-| 1680 | state | `rich` | 0 | ok |
-| 1680 | state | `validator` | 0 | ok |
+| 120 | travel | `google>pagina` | 3921 | 1× request |
+| 380 | travel | `pagina>google` | 3921 | 1× request |
+| 640 | travel | `google>rich` | 1961 | 1× request |
+| 900 | travel | `jsonld>validator` | 3439 | 1× request |
+| 1160 | state | `rich` | 0 | ok |
+| 1160 | state | `validator` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van schema.org naar JSON-LD. Een vraag reist van JSON-LD naar Pagina. Een vraag reist van Zoekmachine naar Pagina. Een vraag reist van Pagina naar Zoekmachine. Een vraag reist van Zoekmachine naar Rijke weergave. Een vraag reist van JSON-LD naar Validator. Rijke weergave wordt gelukt. Validator wordt gelukt.
+**Tekstalternatief:** Samengevat. schema.org hoort bij JSON-LD. JSON-LD hoort bij Pagina. Een vraag reist van Zoekmachine naar Pagina. Een vraag reist van Pagina naar Zoekmachine. Een vraag reist van Zoekmachine naar Rijke weergave. Een vraag reist van JSON-LD naar Validator. Rijke weergave wordt gelukt. Validator wordt gelukt.

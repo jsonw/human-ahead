@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, Bot, Hammer, Headset, Megaphone, PenTool, Search, ShieldCheck, Workflow } from "lucide-react";
 import { AheadPath } from "@/components/brand/AheadPath";
 import { AheadField } from "@/components/marketing/AheadField";
-import { AssetStack } from "@/components/marketing/AssetStack";
 import { ChaosToClarity } from "@/components/marketing/ChaosToClarity";
 import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
@@ -183,14 +182,6 @@ export default function HomePage() {
         </PhotoSplit>
       </Section>
 
-      {/* ------------------------------------------------------- wat je overhoudt */}
-      <Section>
-        <SectionHeading eyebrow="Wat je overhoudt" title="Negen dingen die in je bedrijf blijven staan." align="center" />
-        <div className="mt-12">
-          <AssetStack />
-        </div>
-      </Section>
-
       {/* ---------------------------------------------------------- AI Visibility */}
       <Section tone="surface">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
@@ -223,7 +214,7 @@ export default function HomePage() {
         eyebrow="Blijf mens. Blijf voor."
         title="AI neemt je bedrijf niet over."
         follow="Iemand die AI slimmer gebruikt misschien wel."
-        primary={{ label: "Begin vandaag", href: "/register" }}
+        primary={{ label: "Start gratis", href: "/register" }}
         secondary={{ label: "Bekijk alle cursussen", href: "/courses" }}
       />
     </>

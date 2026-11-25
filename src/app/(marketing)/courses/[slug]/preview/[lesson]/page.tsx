@@ -55,13 +55,12 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
   const next = `/app/courses/${course.slug}/${found.lesson.slug}`;
 
   const cta = (
-    <aside className="mt-14 rounded-xl border border-accent ring-1 ring-accent bg-bg-elevated p-7 sm:p-8">
-      <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Dit was les {found.flat.index + 1} van {course.title}</p>
-      <h2 className="mt-2 text-2xl font-bold">Met een gratis account ga je verder waar je bent.</h2>
-      <p className="mt-2 text-copy text-fg-muted">Je voortgang wordt bewaard, de eerste lessen van elke cursus zijn gratis, en met Ahead krijg je de hele cursus: <span className="font-medium text-fg">{course.builds}</span>.</p>
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Button href={`/register?next=${encodeURIComponent(next)}`}>Maak een gratis account<ArrowRight className="size-4" aria-hidden /></Button>
-        <Button href="/membership" variant="secondary">Bekijk membership</Button>
+    <aside className="rounded-[10px] bg-bg p-4">
+      <p className="eyebrow">Dit was les {found.flat.index + 1} van {course.title}</p>
+      <p className="mt-2 text-[15px] leading-[1.5] text-fg">Met een gratis account ga je verder waar je bent. Je voortgang wordt bewaard; met Ahead krijg je de hele cursus en bouw je <span className="font-medium">{course.builds}</span>.</p>
+      <div className="mt-4 flex flex-col gap-2">
+        <Button href={`/register?next=${encodeURIComponent(next)}`} className="w-full">Maak een gratis account<ArrowRight className="size-4" aria-hidden /></Button>
+        <Button href="/membership" variant="secondary" className="w-full">Bekijk membership</Button>
       </div>
     </aside>
   );
@@ -77,18 +76,20 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
               title={found.lesson.title}
               courseTitle={course.title}
               courseHref={`/courses/${course.slug}`}
-              prev={null}
-              next={null}
-              extra={
-                <details className="surface-outline group p-5">
-                  <summary className="cursor-pointer list-none font-display text-copy font-semibold [&::-webkit-details-marker]:hidden">
-                    Verdieping: de uitleg als tekst
-                    <span className="ml-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle group-open:hidden">openen</span>
-                  </summary>
-                  <div className="measure mt-4">{Body ? <Body /> : null}</div>
-                </details>
-              }
-              finale={cta}
+              finale={{
+                prev: null,
+                next: null,
+                complete: cta,
+                extra: (
+                  <details className="surface-outline group p-5">
+                    <summary className="cursor-pointer list-none font-display text-copy font-semibold [&::-webkit-details-marker]:hidden">
+                      Verdieping: de uitleg als tekst
+                      <span className="ml-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle group-open:hidden">openen</span>
+                    </summary>
+                    <div className="measure mt-4">{Body ? <Body /> : null}</div>
+                  </details>
+                ),
+              }}
             />
           </div>
         </Section>

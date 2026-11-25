@@ -88,7 +88,7 @@ Bestanden die het model kan raadplegen: bedrijfscontext, toonvoorbeelden, sjablo
 
 ### 4. Elke terugkerende fout wordt één regel
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 8470 ms · **wat verandert:** Terugkerende fout, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
+**Soort:** Voorbeeld · **duur tijdlijn:** 6060 ms · **wat verandert:** Terugkerende fout, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
 
 **Uitleg**
 
@@ -101,13 +101,12 @@ Het concept noemt weer een prijs die niet bestaat? Eén regel in de kwaliteitsli
 | 0 | enter | `fout` | 560 | van below |
 | 0 | focus | `camera` | 900 | op gesprek, assistent, instructie, kennis, fout |
 | 308 | draw | `assistent>fout` | 571 |  |
-| 879 | travel | `assistent>fout` | 2450 | 1× error |
-| 3409 | draw | `fout>instructie` | 685 |  |
-| 4094 | travel | `fout>instructie` | 4296 | 1× data |
-| 8470 | state | `fout` | 0 | warn |
-| 8470 | state | `instructie` | 0 | ok |
+| 999 | draw | `fout>instructie` | 685 |  |
+| 1684 | travel | `fout>instructie` | 4296 | 1× data |
+| 6060 | state | `fout` | 0 | warn |
+| 6060 | state | `instructie` | 0 | ok |
 
-**Tekstalternatief:** Elke terugkerende fout wordt één regel. Verschijnt: Terugkerende fout. Een fout reist van Bedrijfsassistent naar Terugkerende fout. Een pakketje data reist van Terugkerende fout naar Systeeminstructie. Terugkerende fout wordt een waarschuwing. Systeeminstructie wordt gelukt.
+**Tekstalternatief:** Elke terugkerende fout wordt één regel. Verschijnt: Terugkerende fout. Bedrijfsassistent leidt naar Terugkerende fout. Een pakketje data reist van Terugkerende fout naar Systeeminstructie. Terugkerende fout wordt een waarschuwing. Systeeminstructie wordt gelukt.
 
 ### 5. Controleer jezelf
 
@@ -132,7 +131,7 @@ Waar hoort de offerte van vandaag, die als voorbeeld voor dit ene antwoord dient
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5456 ms · **wat verandert:** Gesprek → Bedrijfsassistent, Systeeminstructie → Bedrijfsassistent, Kennis → Bedrijfsassistent, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
+**Soort:** Samenvatting · **duur tijdlijn:** 5196 ms · **wat verandert:** Gesprek → Bedrijfsassistent, Systeeminstructie → Bedrijfsassistent, Kennis → Bedrijfsassistent, Bedrijfsassistent → Terugkerende fout, Terugkerende fout → Systeeminstructie
 
 **Uitleg**
 
@@ -146,9 +145,8 @@ Systeeminstructie (altijd), kennis (raadplegen), gesprek (per taak). Eén assist
 | 120 | travel | `gesprek>assistent` | 4296 | 1× request |
 | 380 | travel | `instructie>assistent` | 4296 | 1× request |
 | 640 | travel | `kennis>assistent` | 4296 | 1× request |
-| 900 | travel | `assistent>fout` | 2450 | 1× request |
-| 1160 | travel | `fout>instructie` | 4296 | 1× request |
-| 1420 | state | `assistent` | 0 | ok |
-| 1420 | state | `fout` | 0 | idle |
+| 900 | travel | `fout>instructie` | 4296 | 1× request |
+| 1160 | state | `assistent` | 0 | ok |
+| 1160 | state | `fout` | 0 | idle |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Gesprek naar Bedrijfsassistent. Een vraag reist van Systeeminstructie naar Bedrijfsassistent. Een vraag reist van Kennis naar Bedrijfsassistent. Een vraag reist van Bedrijfsassistent naar Terugkerende fout. Een vraag reist van Terugkerende fout naar Systeeminstructie. Bedrijfsassistent wordt gelukt. Terugkerende fout wordt rustig.
+**Tekstalternatief:** Samengevat. Een vraag reist van Gesprek naar Bedrijfsassistent. Een vraag reist van Systeeminstructie naar Bedrijfsassistent. Een vraag reist van Kennis naar Bedrijfsassistent. Bedrijfsassistent leidt naar Terugkerende fout. Een vraag reist van Terugkerende fout naar Systeeminstructie. Bedrijfsassistent wordt gelukt. Terugkerende fout wordt rustig.

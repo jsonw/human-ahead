@@ -76,7 +76,7 @@ Doel, doelgroep, onderwerp, vorm, verspreiding, conversie. Zes regels, in twee m
 
 ### 3. Doelgroep en onderwerp: de lezer
 
-**Soort:** Techniek · **duur tijdlijn:** 2944 ms · **wat verandert:** Zes vragen → Lezer
+**Soort:** Techniek · **duur tijdlijn:** 900 ms · **wat verandert:** Zes vragen · Lezer
 
 **Uitleg**
 
@@ -88,10 +88,9 @@ Niet "ondernemers" maar de eigenaar van een webshop die twijfelt of hij zijn kla
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer, vragen |
 | 120 | draw | `vragen>lezer` | 555 |  |
-| 675 | travel | `vragen>lezer` | 2189 | 1× data |
-| 2944 | state | `lezer` | 0 | ok |
+| 795 | state | `lezer` | 0 | ok |
 
-**Tekstalternatief:** Doelgroep en onderwerp: de lezer. Een pakketje data reist van Zes vragen naar Lezer. Lezer wordt gelukt.
+**Tekstalternatief:** Doelgroep en onderwerp: de lezer. Zes vragen hoort bij Lezer. Lezer wordt gelukt.
 
 ### 4. Verspreiding en conversie
 
@@ -162,7 +161,7 @@ Vijftien posts, veel likes van collega's, nul aanvragen. Welke twee vragen liete
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6888 ms · **wat verandert:** AI-assistent → Contentstuk, Contentstuk → Lezer, Zes vragen → Lezer, Contentstuk → Verspreiding, Verspreiding → Lezer, Lezer → Volgende stap, Zes vragen → AI-assistent
+**Soort:** Samenvatting · **duur tijdlijn:** 6628 ms · **wat verandert:** AI-assistent → Contentstuk, Contentstuk → Lezer, Zes vragen · Lezer, Contentstuk → Verspreiding, Verspreiding → Lezer, Lezer → Volgende stap, Zes vragen → AI-assistent
 
 **Uitleg**
 
@@ -175,13 +174,12 @@ Zes vragen per stuk: doel, doelgroep, onderwerp, vorm, verspreiding, conversie. 
 | 0 | focus | `camera` | 900 | op fabriek, assistent, stuk, lezer, vragen, kanaal, stap |
 | 120 | travel | `assistent>stuk` | 5468 | 1× request |
 | 380 | travel | `stuk>lezer` | 3839 | 1× request |
-| 640 | travel | `vragen>lezer` | 2189 | 1× request |
-| 900 | travel | `stuk>kanaal` | 2186 | 1× request |
-| 1160 | travel | `kanaal>lezer` | 3839 | 1× request |
-| 1420 | travel | `lezer>stap` | 5468 | 1× request |
-| 1680 | travel | `vragen>assistent` | 4375 | 1× request |
-| 1940 | state | `stuk` | 0 | ok |
-| 1940 | state | `lezer` | 0 | ok |
-| 1940 | state | `fabriek` | 0 | idle |
+| 640 | travel | `stuk>kanaal` | 2186 | 1× request |
+| 900 | travel | `kanaal>lezer` | 3839 | 1× request |
+| 1160 | travel | `lezer>stap` | 5468 | 1× request |
+| 1420 | travel | `vragen>assistent` | 4375 | 1× request |
+| 1680 | state | `stuk` | 0 | ok |
+| 1680 | state | `lezer` | 0 | ok |
+| 1680 | state | `fabriek` | 0 | idle |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van AI-assistent naar Contentstuk. Een vraag reist van Contentstuk naar Lezer. Een vraag reist van Zes vragen naar Lezer. Een vraag reist van Contentstuk naar Verspreiding. Een vraag reist van Verspreiding naar Lezer. Een vraag reist van Lezer naar Volgende stap. Een vraag reist van Zes vragen naar AI-assistent. Contentstuk wordt gelukt. Lezer wordt gelukt. Contentfabriek wordt rustig.
+**Tekstalternatief:** Samengevat. Een vraag reist van AI-assistent naar Contentstuk. Een vraag reist van Contentstuk naar Lezer. Zes vragen hoort bij Lezer. Een vraag reist van Contentstuk naar Verspreiding. Een vraag reist van Verspreiding naar Lezer. Een vraag reist van Lezer naar Volgende stap. Een vraag reist van Zes vragen naar AI-assistent. Contentstuk wordt gelukt. Lezer wordt gelukt. Contentfabriek wordt rustig.

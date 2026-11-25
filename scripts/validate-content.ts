@@ -44,6 +44,18 @@ for (const c of courses) {
   slugsSeen.add(c.slug);
   if (!c.title || !c.description || !c.reviewedAt) err(`course ${c.slug}: missing title/description/reviewedAt`);
   if (!c.finalProject?.deliverables?.length) err(`course ${c.slug}: no final project deliverables`);
+  // Materiaal: elke bron in src/content/resources moet gebouwd zijn (PDF + DOCX + MD in public/templates).
+  for (const r of c.resources) {
+    if (!r.file) {
+      if (c.status === "published") warn(`course ${c.slug}: resource "${r.title}" has no file yet`);
+      continue;
+    }
+    const base = r.file.replace(/\.md$/, "");
+    if (!existsSync(path.join(root, "src/content/resources", r.file))) err(`course ${c.slug}: resource source missing src/content/resources/${r.file}`);
+    for (const ext of ["pdf", "docx", "md"]) {
+      if (!existsSync(path.join(root, "public/templates", `${base}.${ext}`))) err(`course ${c.slug}: resource "${r.title}" not built: public/templates/${base}.${ext} (run npx tsx scripts/build-resources.ts)`);
+    }
+  }
   const lessonSlugs = new Set<string>();
   for (const l of flatLessons(c)) {
     if (lessonSlugs.has(l.slug)) err(`course ${c.slug}: duplicate lesson slug ${l.slug}`);

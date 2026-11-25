@@ -49,6 +49,30 @@ describe("alle scènes", () => {
       expect(issues, `${s.id}: ${issues.map((i) => `${i.a}↔${i.b} (${i.kind})`).join(", ")}`).toEqual([]);
     }
   });
+  it("over een richting of een 'hoort bij' reist geen pakketje", () => {
+    let checked = 0;
+    for (const s of allScenes) {
+      const still = new Set(s.connections.filter((c) => c.kind === "arrow" || c.kind === "dependency").map((c) => c.id));
+      if (!still.size) continue;
+      for (let i = 0; i < s.steps.length; i++) {
+        const step = s.steps[i];
+        for (const e of step.timeline) {
+          if (e.action !== "travel" || !still.has(e.target)) continue;
+          // Ook als de data het vraagt: halverwege de reis staat er geen deeltje op de verbinding.
+          const mid = evaluate(s, i, initialState(s), e.start + e.duration / 2);
+          expect(mid.particles.filter((p) => p.connection === e.target), `${s.id}/${step.id}/${e.target}`).toHaveLength(0);
+        }
+      }
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(10);
+    // De tijdlijn zelf weigert het ook: een geïnjecteerde reis over een "hoort bij" levert geen deeltje op.
+    const s = allScenes.find((x) => x.connections.some((c) => c.kind === "dependency"))!;
+    const dep = s.connections.find((c) => c.kind === "dependency")!;
+    const copy = structuredClone(s);
+    copy.steps[0].timeline.push({ action: "travel", target: dep.id, start: 0, duration: 1000, easing: "linear", count: 1, stagger: 0, direction: "forward", tone: "data" });
+    expect(evaluate(copy, 0, initialState(copy), 500).particles.filter((p) => p.connection === dep.id)).toHaveLength(0);
+  });
   it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {
     for (const s of allScenes) {
       for (let i = 0; i < s.steps.length; i++) {

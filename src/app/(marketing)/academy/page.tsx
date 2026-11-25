@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Award, BookOpen, Download, Flame, ListChecks, Route } from "lucide-react";
-import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { PhotoBand, photos } from "@/components/marketing/PhotoBlock";
 import { ProductShowcase } from "@/components/marketing/ProductShowcase";
@@ -127,16 +126,11 @@ export default function AcademyPage() {
 
       <Section>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="Cursussen" title="Negen cursussen, negen eindprojecten." />
-          <Button href="/courses" variant="secondary">
+          <SectionHeading eyebrow="Cursussen" title="Negen cursussen, negen eindprojecten." intro="Van AI voor ondernemers tot een AI-operating-system voor je bedrijf; elke cursus met een gratis eerste les." />
+          <Button href="/courses" variant="secondary" className="shrink-0">
             <ListChecks className="size-4" aria-hidden />
             Alle cursussen
           </Button>
-        </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {publishedCourses.slice(0, 3).map((c) => (
-            <CourseCard key={c.slug} course={c} />
-          ))}
         </div>
       </Section>
 

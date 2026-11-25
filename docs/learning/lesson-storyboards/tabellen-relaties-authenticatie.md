@@ -67,7 +67,7 @@ Gebruikers, projecten, uren. Elke rij heeft een unieke sleutel die de database z
 
 ### 3. Relaties: de _id-kolommen
 
-**Soort:** Techniek · **duur tijdlijn:** 11001 ms · **wat verandert:** uren → projecten, uren → gebruikers, projecten → gebruikers
+**Soort:** Techniek · **duur tijdlijn:** 2285 ms · **wat verandert:** uren · projecten, uren · gebruikers, projecten · gebruikers
 
 **Uitleg**
 
@@ -79,16 +79,13 @@ Een urenregel bevat niet de naam van het project, maar project_id. Wil je de naa
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op sheet, gebruikers, projecten, uren |
 | 120 | draw | `uren>projecten` | 632 |  |
-| 752 | travel | `uren>projecten` | 3436 | 1× data |
-| 4268 | draw | `uren>gebruikers` | 632 |  |
-| 4900 | travel | `uren>gebruikers` | 3439 | 1× data |
-| 8419 | draw | `projecten>gebruikers` | 541 |  |
-| 8960 | travel | `projecten>gebruikers` | 1961 | 1× data |
-| 11001 | state | `uren` | 0 | ok |
-| 11001 | state | `projecten` | 0 | ok |
-| 11001 | state | `gebruikers` | 0 | ok |
+| 872 | draw | `uren>gebruikers` | 632 |  |
+| 1624 | draw | `projecten>gebruikers` | 541 |  |
+| 2285 | state | `uren` | 0 | ok |
+| 2285 | state | `projecten` | 0 | ok |
+| 2285 | state | `gebruikers` | 0 | ok |
 
-**Tekstalternatief:** Relaties: de _id-kolommen. Een pakketje data reist van uren naar projecten. Een pakketje data reist van uren naar gebruikers. Een pakketje data reist van projecten naar gebruikers. uren wordt gelukt. projecten wordt gelukt. gebruikers wordt gelukt.
+**Tekstalternatief:** Relaties: de _id-kolommen. uren hoort bij projecten. uren hoort bij gebruikers. projecten hoort bij gebruikers. uren wordt gelukt. projecten wordt gelukt. gebruikers wordt gelukt.
 
 ### 4. Authenticatie: wie ben je
 
@@ -114,7 +111,7 @@ Je logt in met e-mail en wachtwoord, een link in je mail, of via een account bij
 
 ### 5. Autorisatie: wat mag je
 
-**Soort:** Techniek · **duur tijdlijn:** 7553 ms · **wat verandert:** Autorisatie, Authenticatie → Autorisatie, Autorisatie → uren
+**Soort:** Techniek · **duur tijdlijn:** 3672 ms · **wat verandert:** Autorisatie, Authenticatie → Autorisatie, Autorisatie · uren
 
 **Uitleg**
 
@@ -129,10 +126,9 @@ Met het bewijs weet de database wie vraagt. Nu komt de regel: je mag een urenreg
 | 308 | draw | `auth>regel` | 541 |  |
 | 849 | travel | `auth>regel` | 1961 | 1× data |
 | 2890 | draw | `regel>uren` | 662 |  |
-| 3552 | travel | `regel>uren` | 3921 | 1× request |
-| 7553 | state | `regel` | 0 | ok |
+| 3672 | state | `regel` | 0 | ok |
 
-**Tekstalternatief:** Autorisatie: wat mag je. Verschijnt: Autorisatie. Een pakketje data reist van Authenticatie naar Autorisatie. Een vraag reist van Autorisatie naar uren. Autorisatie wordt gelukt.
+**Tekstalternatief:** Autorisatie: wat mag je. Verschijnt: Autorisatie. Een pakketje data reist van Authenticatie naar Autorisatie. Autorisatie hoort bij uren. Autorisatie wordt gelukt.
 
 ### 6. Controleer jezelf
 
@@ -157,7 +153,7 @@ Van Dijk wil optellen per klusadres, maar het adres staat als los tekstveld in e
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5601 ms · **wat verandert:** uren → projecten, uren → gebruikers, projecten → gebruikers, Authenticatie → gebruikers, gebruikers → Authenticatie, Authenticatie → Autorisatie, Autorisatie → uren
+**Soort:** Samenvatting · **duur tijdlijn:** 3823 ms · **wat verandert:** uren · projecten, uren · gebruikers, projecten · gebruikers, Authenticatie → gebruikers, gebruikers → Authenticatie, Authenticatie → Autorisatie, Autorisatie · uren
 
 **Uitleg**
 
@@ -168,14 +164,10 @@ Een tabel per soort ding, een rij per ding, een kolom per eigenschap met een vas
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op sheet, gebruikers, projecten, uren, auth, regel |
-| 120 | travel | `uren>projecten` | 3436 | 1× request |
-| 380 | travel | `uren>gebruikers` | 3439 | 1× request |
-| 640 | travel | `projecten>gebruikers` | 1961 | 1× request |
-| 900 | travel | `auth>gebruikers` | 3443 | 1× request |
-| 1160 | travel | `gebruikers>auth` | 3443 | 1× request |
-| 1420 | travel | `auth>regel` | 1961 | 1× request |
-| 1680 | travel | `regel>uren` | 3921 | 1× request |
-| 1940 | state | `uren` | 0 | ok |
-| 1940 | state | `regel` | 0 | ok |
+| 120 | travel | `auth>gebruikers` | 3443 | 1× request |
+| 380 | travel | `gebruikers>auth` | 3443 | 1× request |
+| 640 | travel | `auth>regel` | 1961 | 1× request |
+| 900 | state | `uren` | 0 | ok |
+| 900 | state | `regel` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van uren naar projecten. Een vraag reist van uren naar gebruikers. Een vraag reist van projecten naar gebruikers. Een vraag reist van Authenticatie naar gebruikers. Een vraag reist van gebruikers naar Authenticatie. Een vraag reist van Authenticatie naar Autorisatie. Een vraag reist van Autorisatie naar uren. uren wordt gelukt. Autorisatie wordt gelukt.
+**Tekstalternatief:** Samengevat. uren hoort bij projecten. uren hoort bij gebruikers. projecten hoort bij gebruikers. Een vraag reist van Authenticatie naar gebruikers. Een vraag reist van gebruikers naar Authenticatie. Een vraag reist van Authenticatie naar Autorisatie. Autorisatie hoort bij uren. uren wordt gelukt. Autorisatie wordt gelukt.

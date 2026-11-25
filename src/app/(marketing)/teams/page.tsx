@@ -38,7 +38,7 @@ export default function TeamsPage() {
 
       <Section className="pb-12 pt-14 sm:pt-20">
         <Reveal>
-          <SectionHeading eyebrow="Human Ahead Teams" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, learning paths per rol, voortgang en certificaten. Zonder verkoopgesprek voor een gewoon abonnement." as="h1" size="lg" />
+          <SectionHeading eyebrow="Human Ahead Teams" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, learning paths per rol, voortgang en certificaten. Eén gesprek van een half uur, daarna een voorstel; geen verkooptraject." as="h1" size="lg" />
         </Reveal>
       </Section>
 

@@ -55,7 +55,8 @@ export function EmbeddingSpace() {
           <Space3D selected={selected} onSelect={setSelected} />
         </div>
       ) : (
-        <svg viewBox={`0 0 ${W} ${H}`} className="mt-4 block h-auto w-full rounded-[10px] border border-line bg-bg-elevated" role="group" aria-label="Woorden in een tweedimensionale ruimte">
+        <div className="scroll-thin mt-4 overflow-x-auto rounded-[10px] border border-line bg-bg-elevated">
+        <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full min-w-[560px]" role="group" aria-label="Woorden in een tweedimensionale ruimte">
           <g stroke="var(--line)" strokeWidth="1">
             {[0.25, 0.5, 0.75].map((f) => (
               <g key={f}>
@@ -85,6 +86,7 @@ export function EmbeddingSpace() {
             );
           })}
         </svg>
+        </div>
       )}
     </LabFrame>
   );

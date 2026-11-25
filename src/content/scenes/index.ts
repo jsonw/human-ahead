@@ -16,6 +16,7 @@ import * as seoGeo from "./seo-geo";
 import { stemprofielBouwenScene } from "./stemprofiel-bouwen";
 import { trucjeOfBriefingScene } from "./trucje-of-briefing";
 import { vijfLagenWebappScene } from "./vijf-lagen-webapp";
+import * as visualFirstStandard from "./visual-first-standard";
 import { workflowZesBlokkenScene } from "./workflow-zes-blokken";
 
 /**
@@ -27,8 +28,10 @@ import { workflowZesBlokkenScene } from "./workflow-zes-blokken";
  * Elke module heeft één scène (de leadles); de losse bestanden zijn de
  * handgeschreven scènes uit de eerste lichting plus de normscène
  * `kcc-agent-assist`, de per-cursus-bestanden zijn gebouwd met `buildScene`.
+ * `visual-first-standard` bevat de vier tekstlessen die de visual-first-
+ * standaard zetten (een scène per les, de tekst als verdieping).
  */
-const perCourse = [aiVoorOndernemers, aiAssistenten, seoGeo, aiMarketing, aiContent, aiAutomatiseren, bouwenMetAi, aiKlantcontact, aiOperatingSystem].flatMap((m) => Object.values(m) as SceneDef[]);
+const perCourse = [aiVoorOndernemers, aiAssistenten, seoGeo, aiMarketing, aiContent, aiAutomatiseren, bouwenMetAi, aiKlantcontact, aiOperatingSystem, visualFirstStandard].flatMap((m) => Object.values(m) as SceneDef[]);
 
 const list: SceneDef[] = [aiAssistentScene, workflowZesBlokkenScene, vijfLagenWebappScene, trucjeOfBriefingScene, klantcontactZesToepassingenScene, promptNaarAppScene, stemprofielBouwenScene, ragScene, kccAgentAssistScene, ...perCourse];
 

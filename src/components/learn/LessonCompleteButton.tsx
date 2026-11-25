@@ -29,15 +29,12 @@ export function LessonCompleteButton({ courseSlug, lessonSlug, initial }: { cour
         setError(res.message ?? "Opslaan mislukt.");
         return;
       }
-      if (next) {
-        const parts: string[] = [];
-        if (res.xp) parts.push(`+${res.xp} XP`);
-        for (const b of res.badges ?? []) parts.push(`Badge: ${getBadge(b)?.name ?? b}`);
-        if (parts.length) {
-          setToast(parts.join(" · "));
-          window.setTimeout(() => setToast(null), 3500);
-        }
-      }
+      // Altijd zichtbare bevestiging, ook als er geen nieuwe XP is: anders weet de lezer niet of het is opgeslagen.
+      const parts: string[] = [next ? "Les afgerond en opgeslagen" : "Afronding ongedaan gemaakt"];
+      if (next && res.xp) parts.push(`+${res.xp} XP`);
+      for (const b of next ? (res.badges ?? []) : []) parts.push(`Badge: ${getBadge(b)?.name ?? b}`);
+      setToast(parts.join(" · "));
+      window.setTimeout(() => setToast(null), 4000);
       router.refresh();
     });
   };
@@ -50,16 +47,16 @@ export function LessonCompleteButton({ courseSlug, lessonSlug, initial }: { cour
         disabled={pending}
         aria-pressed={done}
         className={cn(
-          "inline-flex items-center gap-2 rounded-full px-5 py-3 text-copy font-medium transition-all disabled:opacity-60",
-          done ? "bg-accent-soft text-accent-text ring-1 ring-inset ring-accent/50" : "bg-accent text-accent-fg hover:opacity-85",
+          "inline-flex h-11 items-center gap-2 rounded-[10px] px-5 text-copy font-medium transition-colors disabled:opacity-60",
+          done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]",
         )}
       >
         {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : done ? <CheckCircle2 className="size-4" aria-hidden /> : <Circle className="size-4" aria-hidden />}
-        {done ? "Afgerond" : "Les afronden"}
+        {done ? "Afgerond" : "Rond deze les af"}
       </button>
       {toast && (
         <span role="status" className="inline-flex items-center gap-1.5 rounded-full bg-bg-inverse px-3 py-1.5 text-xs text-fg-inverse">
-          <Sparkles className="size-3.5 text-accent-text" aria-hidden />
+          <Sparkles className="size-3.5" aria-hidden />
           {toast}
         </span>
       )}

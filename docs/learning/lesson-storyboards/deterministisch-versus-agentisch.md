@@ -119,7 +119,7 @@ Een agent zonder tools is een chatbot. Met alleen leestools maakt hij hooguit ee
 
 ### 5. Plafond en log
 
-**Soort:** Techniek · **duur tijdlijn:** 10520 ms · **wat verandert:** Plafond, Log, Plafond → Agent, Agent → Log
+**Soort:** Techniek · **duur tijdlijn:** 6264 ms · **wat verandert:** Plafond, Log, Plafond · Agent, Agent → Log
 
 **Uitleg**
 
@@ -133,15 +133,14 @@ Een maximum per run op stappen, tokens en euro's. En elke tool-aanroep en elke k
 | 90 | enter | `log` | 560 | van below |
 | 0 | focus | `camera` | 900 | op input, workflow, agent, uitkomst, tools, plafond, log |
 | 398 | draw | `plafond>agent` | 685 |  |
-| 1083 | travel | `plafond>agent` | 4296 | 1× data |
-| 5459 | draw | `agent>log` | 685 |  |
-| 6144 | travel | `agent>log` | 4296 | 1× data |
-| 10520 | state | `plafond` | 0 | ok |
-| 10520 | state | `log` | 0 | ok |
-| 10520 | state | `tools` | 0 | ok |
-| 10520 | state | `uitkomst` | 0 | ok |
+| 1203 | draw | `agent>log` | 685 |  |
+| 1888 | travel | `agent>log` | 4296 | 1× data |
+| 6264 | state | `plafond` | 0 | ok |
+| 6264 | state | `log` | 0 | ok |
+| 6264 | state | `tools` | 0 | ok |
+| 6264 | state | `uitkomst` | 0 | ok |
 
-**Tekstalternatief:** Plafond en log. Verschijnt: Plafond, Log. Een pakketje data reist van Plafond naar Agent. Een pakketje data reist van Agent naar Log. Plafond wordt gelukt. Log wordt gelukt. Toollijst wordt gelukt. Uitkomst wordt gelukt.
+**Tekstalternatief:** Plafond en log. Verschijnt: Plafond, Log. Plafond hoort bij Agent. Een pakketje data reist van Agent naar Log. Plafond wordt gelukt. Log wordt gelukt. Toollijst wordt gelukt. Uitkomst wordt gelukt.
 
 ### 6. Controleer jezelf
 
@@ -166,7 +165,7 @@ Elke binnenkomende lead moet naar de juiste collega, op basis van drie vaste cri
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6236 ms · **wat verandert:** Input → Workflow, Input → Agent, Workflow → Uitkomst, Agent → Toollijst, Toollijst → Agent, Agent → Uitkomst, Plafond → Agent, Agent → Log
+**Soort:** Samenvatting · **duur tijdlijn:** 5976 ms · **wat verandert:** Input → Workflow, Input → Agent, Workflow → Uitkomst, Agent → Toollijst, Toollijst → Agent, Agent → Uitkomst, Plafond · Agent, Agent → Log
 
 **Uitleg**
 
@@ -183,10 +182,9 @@ Workflow: jij bepaalt de stappen vooraf. Agent: het model kiest tijdens het draa
 | 900 | travel | `agent>tools` | 2454 | 1× request |
 | 1160 | travel | `tools>agent` | 2454 | 1× request |
 | 1420 | travel | `agent>uitkomst` | 4296 | 1× request |
-| 1680 | travel | `plafond>agent` | 4296 | 1× request |
-| 1940 | travel | `agent>log` | 4296 | 1× request |
-| 2200 | state | `workflow` | 0 | ok |
-| 2200 | state | `plafond` | 0 | ok |
-| 2200 | state | `log` | 0 | ok |
+| 1680 | travel | `agent>log` | 4296 | 1× request |
+| 1940 | state | `workflow` | 0 | ok |
+| 1940 | state | `plafond` | 0 | ok |
+| 1940 | state | `log` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Input naar Workflow. Een vraag reist van Input naar Agent. Een vraag reist van Workflow naar Uitkomst. Een vraag reist van Agent naar Toollijst. Een vraag reist van Toollijst naar Agent. Een vraag reist van Agent naar Uitkomst. Een vraag reist van Plafond naar Agent. Een vraag reist van Agent naar Log. Workflow wordt gelukt. Plafond wordt gelukt. Log wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Input naar Workflow. Een vraag reist van Input naar Agent. Een vraag reist van Workflow naar Uitkomst. Een vraag reist van Agent naar Toollijst. Een vraag reist van Toollijst naar Agent. Een vraag reist van Agent naar Uitkomst. Plafond hoort bij Agent. Een vraag reist van Agent naar Log. Workflow wordt gelukt. Plafond wordt gelukt. Log wordt gelukt.

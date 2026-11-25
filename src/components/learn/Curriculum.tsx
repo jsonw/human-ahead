@@ -43,7 +43,9 @@ export function Curriculum({
 }) {
   const completed = done ?? new Set<string>();
   // De eerstvolgende onafgeronde les bepaalt welke module open gaat.
-  const nextModule = mode === "learn" ? course.modules.findIndex((m) => m.lessons.some((l) => !completed.has(l.slug))) : defaultOpen;
+  // Alles af: de eerste module staat open, zodat er altijd een ingang is.
+  const firstOpen = course.modules.findIndex((m) => m.lessons.some((l) => !completed.has(l.slug)));
+  const nextModule = mode === "learn" ? (firstOpen === -1 ? 0 : firstOpen) : defaultOpen;
   const openIndex = currentSlug ? course.modules.findIndex((m) => m.lessons.some((l) => l.slug === currentSlug)) : nextModule;
 
   return (

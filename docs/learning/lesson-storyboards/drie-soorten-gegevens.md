@@ -68,7 +68,7 @@ Alle informatie over een geïdentificeerde of identificeerbare persoon. Een gesp
 
 ### 3. Verantwoordelijke en verwerker
 
-**Soort:** Techniek · **duur tijdlijn:** 9291 ms · **wat verandert:** Verantwoordelijke, Verwerker, Verwerkersovereenkomst, Verantwoordelijke → Verwerker, Verwerkersovereenkomst → Verwerker
+**Soort:** Techniek · **duur tijdlijn:** 6881 ms · **wat verandert:** Verantwoordelijke, Verwerker, Verwerkersovereenkomst, Verantwoordelijke → Verwerker, Verwerkersovereenkomst · Verwerker
 
 **Uitleg**
 
@@ -85,12 +85,11 @@ Jij bepaalt waarom en hoe persoonsgegevens worden verwerkt: jij bent de verwerki
 | 488 | draw | `jij>verwerker` | 722 |  |
 | 1210 | travel | `jij>verwerker` | 4900 | 1× data |
 | 6190 | draw | `overeenkomst>verwerker` | 571 |  |
-| 6761 | travel | `overeenkomst>verwerker` | 2450 | 1× data |
-| 9291 | state | `jij` | 0 | ok |
-| 9291 | state | `overeenkomst` | 0 | ok |
-| 9291 | state | `verwerker` | 0 | ok |
+| 6881 | state | `jij` | 0 | ok |
+| 6881 | state | `overeenkomst` | 0 | ok |
+| 6881 | state | `verwerker` | 0 | ok |
 
-**Tekstalternatief:** Verantwoordelijke en verwerker. Verschijnt: Verantwoordelijke, Verwerker, Verwerkersovereenkomst. Een pakketje data reist van Verantwoordelijke naar Verwerker. Een pakketje data reist van Verwerkersovereenkomst naar Verwerker. Verantwoordelijke wordt gelukt. Verwerkersovereenkomst wordt gelukt. Verwerker wordt gelukt.
+**Tekstalternatief:** Verantwoordelijke en verwerker. Verschijnt: Verantwoordelijke, Verwerker, Verwerkersovereenkomst. Een pakketje data reist van Verantwoordelijke naar Verwerker. Verwerkersovereenkomst hoort bij Verwerker. Verantwoordelijke wordt gelukt. Verwerkersovereenkomst wordt gelukt. Verwerker wordt gelukt.
 
 ### 4. Waarom het gratis account afvalt
 
@@ -154,7 +153,7 @@ Een leverancier zegt 'wij zijn AVG-compliant'. Wat vraag je?
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5020 ms · **wat verandert:** Verantwoordelijke → Verwerker, Verwerkersovereenkomst → Verwerker, Persoonsgegevens → Verwerker
+**Soort:** Samenvatting · **duur tijdlijn:** 5020 ms · **wat verandert:** Verantwoordelijke → Verwerker, Verwerkersovereenkomst · Verwerker, Persoonsgegevens → Verwerker
 
 **Uitleg**
 
@@ -166,10 +165,9 @@ Openbaar, bedrijfsvertrouwelijk (contracten), persoonsgegevens (AVG); bijzondere
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op openbaar, vertrouwelijk, persoons, jij, verwerker, overeenkomst, gratis |
 | 120 | travel | `jij>verwerker` | 4900 | 1× request |
-| 380 | travel | `overeenkomst>verwerker` | 2450 | 1× request |
-| 640 | travel | `persoons>verwerker` | 4296 | 1× request |
-| 900 | state | `verwerker` | 0 | ok |
-| 900 | state | `persoons` | 0 | ok |
-| 900 | state | `gratis` | 0 | idle |
+| 380 | travel | `persoons>verwerker` | 4296 | 1× request |
+| 640 | state | `verwerker` | 0 | ok |
+| 640 | state | `persoons` | 0 | ok |
+| 640 | state | `gratis` | 0 | idle |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Verantwoordelijke naar Verwerker. Een vraag reist van Verwerkersovereenkomst naar Verwerker. Een vraag reist van Persoonsgegevens naar Verwerker. Verwerker wordt gelukt. Persoonsgegevens wordt gelukt. Gratis account wordt rustig.
+**Tekstalternatief:** Samengevat. Een vraag reist van Verantwoordelijke naar Verwerker. Verwerkersovereenkomst hoort bij Verwerker. Een vraag reist van Persoonsgegevens naar Verwerker. Verwerker wordt gelukt. Persoonsgegevens wordt gelukt. Gratis account wordt rustig.

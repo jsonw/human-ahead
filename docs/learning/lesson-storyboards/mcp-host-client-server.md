@@ -69,7 +69,7 @@ De assistent ziet welke servers zijn aangesloten en welke tools die aanbieden. H
 
 ### 3. Client naar server, met het account van de server
 
-**Soort:** Techniek · **duur tijdlijn:** 16865 ms · **wat verandert:** Leesaccount, Host → Client, Client → MCP-server, Leesaccount → MCP-server, MCP-server → Planning, Planning → MCP-server
+**Soort:** Techniek · **duur tijdlijn:** 12984 ms · **wat verandert:** Leesaccount, Host → Client, Client → MCP-server, Leesaccount · MCP-server, MCP-server → Planning, Planning → MCP-server
 
 **Uitleg**
 
@@ -86,15 +86,14 @@ De client vertaalt de aanroep naar een bericht dat de server begrijpt. De server
 | 2890 | draw | `client>server` | 632 |  |
 | 3522 | travel | `client>server` | 3436 | 1× request |
 | 7038 | draw | `account>server` | 662 |  |
-| 7700 | travel | `account>server` | 3921 | 1× data |
-| 11701 | draw | `server>planning` | 541 |  |
-| 12242 | travel | `server>planning` | 1961 | 1× request |
-| 14283 | draw | `planning>server` | 541 |  |
-| 14824 | travel | `planning>server` | 1961 | 1× data |
-| 16865 | state | `account` | 0 | ok |
-| 16865 | state | `server` | 0 | ok |
+| 7820 | draw | `server>planning` | 541 |  |
+| 8361 | travel | `server>planning` | 1961 | 1× request |
+| 10402 | draw | `planning>server` | 541 |  |
+| 10943 | travel | `planning>server` | 1961 | 1× data |
+| 12984 | state | `account` | 0 | ok |
+| 12984 | state | `server` | 0 | ok |
 
-**Tekstalternatief:** Client naar server, met het account van de server. Verschijnt: Leesaccount. Een vraag reist van Host naar Client. Een vraag reist van Client naar MCP-server. Een pakketje data reist van Leesaccount naar MCP-server. Een vraag reist van MCP-server naar Planning. Een pakketje data reist van Planning naar MCP-server. Leesaccount wordt gelukt. MCP-server wordt gelukt.
+**Tekstalternatief:** Client naar server, met het account van de server. Verschijnt: Leesaccount. Een vraag reist van Host naar Client. Een vraag reist van Client naar MCP-server. Leesaccount hoort bij MCP-server. Een vraag reist van MCP-server naar Planning. Een pakketje data reist van Planning naar MCP-server. Leesaccount wordt gelukt. MCP-server wordt gelukt.
 
 ### 4. Antwoord terug, en de grens
 
@@ -162,7 +161,7 @@ Een MCP-server van een onbekende partij, voor je CRM met klantgegevens. Hij bied
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5116 ms · **wat verandert:** Medewerker → Host, Host → Client, Client → MCP-server, Leesaccount → MCP-server, MCP-server → Planning, Planning → MCP-server, MCP-server → Client, Client → Host, Host → Medewerker
+**Soort:** Samenvatting · **duur tijdlijn:** 4856 ms · **wat verandert:** Medewerker → Host, Host → Client, Client → MCP-server, Leesaccount · MCP-server, MCP-server → Planning, Planning → MCP-server, MCP-server → Client, Client → Host, Host → Medewerker
 
 **Uitleg**
 
@@ -176,14 +175,13 @@ Host (waar je praat), client (het verkeer), server (de grens), tools (doen), con
 | 120 | travel | `medewerker>host` | 1961 | 1× request |
 | 380 | travel | `host>client` | 1961 | 1× request |
 | 640 | travel | `client>server` | 3436 | 1× request |
-| 900 | travel | `account>server` | 3921 | 1× request |
-| 1160 | travel | `server>planning` | 1961 | 1× request |
-| 1420 | travel | `planning>server` | 1961 | 1× request |
-| 1680 | travel | `server>client` | 3436 | 1× request |
-| 1940 | travel | `client>host` | 1961 | 1× request |
-| 2200 | travel | `host>medewerker` | 1961 | 1× request |
-| 2460 | state | `account` | 0 | ok |
-| 2460 | state | `server` | 0 | ok |
-| 2460 | state | `host` | 0 | ok |
+| 900 | travel | `server>planning` | 1961 | 1× request |
+| 1160 | travel | `planning>server` | 1961 | 1× request |
+| 1420 | travel | `server>client` | 3436 | 1× request |
+| 1680 | travel | `client>host` | 1961 | 1× request |
+| 1940 | travel | `host>medewerker` | 1961 | 1× request |
+| 2200 | state | `account` | 0 | ok |
+| 2200 | state | `server` | 0 | ok |
+| 2200 | state | `host` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Medewerker naar Host. Een vraag reist van Host naar Client. Een vraag reist van Client naar MCP-server. Een vraag reist van Leesaccount naar MCP-server. Een vraag reist van MCP-server naar Planning. Een vraag reist van Planning naar MCP-server. Een vraag reist van MCP-server naar Client. Een vraag reist van Client naar Host. Een vraag reist van Host naar Medewerker. Leesaccount wordt gelukt. MCP-server wordt gelukt. Host wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Medewerker naar Host. Een vraag reist van Host naar Client. Een vraag reist van Client naar MCP-server. Leesaccount hoort bij MCP-server. Een vraag reist van MCP-server naar Planning. Een vraag reist van Planning naar MCP-server. Een vraag reist van MCP-server naar Client. Een vraag reist van Client naar Host. Een vraag reist van Host naar Medewerker. Leesaccount wordt gelukt. MCP-server wordt gelukt. Host wordt gelukt.

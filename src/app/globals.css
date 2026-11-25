@@ -525,6 +525,20 @@
 }
 /* ---------------------------------------------------------------- lesspeler
    Verbindingslijnen in een diagram tekenen zich uit, knoop voor knoop. */
+/* Objecten op het podium zijn aanklikbaar (bekijken) als de speler een selectie afhandelt; de focus toont zich als de inktpil achter het label. */
+.scene [data-object][role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+/* Een object dat werkt: de gestippelde vloerring loopt (alleen in de toestand busy). */
+@keyframes ring-march {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+[data-part="ring"][data-busy="1"] {
+  animation: ring-march 1.1s linear infinite;
+}
 @keyframes draw {
   from {
     transform: scaleX(0);

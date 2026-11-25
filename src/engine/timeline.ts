@@ -128,6 +128,9 @@ function applyEvent(scene: SceneDef, base: SceneState, out: SceneState, e: Timel
     case "travel": {
       const c = out.connections[e.target];
       if (!c) return;
+      // Over een richting of een "hoort bij" reist niets, ook als oudere scènedata het vraagt.
+      const kind = scene.connections.find((x) => x.id === e.target)?.kind;
+      if (kind === "arrow" || kind === "dependency") return;
       for (let i = 0; i < e.count; i++) {
         const s0 = e.start + i * e.stagger;
         if (t < s0 || t > s0 + e.duration) continue;

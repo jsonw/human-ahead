@@ -71,7 +71,7 @@ Alles. Dit voelt vreemd en is de belangrijkste stap: nu moet elk item bewijzen d
 
 ### 3. Nu: maximaal drie, met naam en datum
 
-**Soort:** Techniek · **duur tijdlijn:** 9497 ms · **wat verandert:** Eigenaar, Later → Nu, Eigenaar → Nu
+**Soort:** Techniek · **duur tijdlijn:** 4623 ms · **wat verandert:** Eigenaar, Later → Nu, Eigenaar · Nu
 
 **Uitleg**
 
@@ -86,15 +86,14 @@ Vier keer ja, anders niet: kan het maandag starten, is er een naam, is het binne
 | 308 | draw | `later>nu` | 592 |  |
 | 900 | travel | `later>nu` | 2800 | 1× data |
 | 3780 | draw | `eigenaar>nu` | 723 |  |
-| 4503 | travel | `eigenaar>nu` | 4914 | 1× data |
-| 9497 | state | `nu` | 0 | ok |
-| 9497 | state | `eigenaar` | 0 | ok |
+| 4623 | state | `nu` | 0 | ok |
+| 4623 | state | `eigenaar` | 0 | ok |
 
-**Tekstalternatief:** Nu: maximaal drie, met naam en datum. Verschijnt: Eigenaar. Een pakketje data reist van Later naar Nu. Een pakketje data reist van Eigenaar naar Nu. Nu wordt gelukt. Eigenaar wordt gelukt.
+**Tekstalternatief:** Nu: maximaal drie, met naam en datum. Verschijnt: Eigenaar. Een pakketje data reist van Later naar Nu. Eigenaar hoort bij Nu. Nu wordt gelukt. Eigenaar wordt gelukt.
 
 ### 4. Volgende: een voornemen met voorwaarde
 
-**Soort:** Techniek · **duur tijdlijn:** 11742 ms · **wat verandert:** Volgende, Later → Volgende, Volgende → Nu
+**Soort:** Techniek · **duur tijdlijn:** 6868 ms · **wat verandert:** Volgende, Later → Volgende, Volgende · Nu
 
 **Uitleg**
 
@@ -109,10 +108,9 @@ Vijf tot zeven items, elk met een voorwaarde die aan Nu is gekoppeld: 'zodra de 
 | 308 | draw | `later>volgende` | 723 |  |
 | 1031 | travel | `later>volgende` | 4914 | 1× data |
 | 6025 | draw | `volgende>nu` | 723 |  |
-| 6748 | travel | `volgende>nu` | 4914 | 1× data |
-| 11742 | state | `volgende` | 0 | ok |
+| 6868 | state | `volgende` | 0 | ok |
 
-**Tekstalternatief:** Volgende: een voornemen met voorwaarde. Verschijnt: Volgende. Een pakketje data reist van Later naar Volgende. Een pakketje data reist van Volgende naar Nu. Volgende wordt gelukt.
+**Tekstalternatief:** Volgende: een voornemen met voorwaarde. Verschijnt: Volgende. Een pakketje data reist van Later naar Volgende. Volgende hoort bij Nu. Volgende wordt gelukt.
 
 ### 5. Later bewaak je het strengst
 
@@ -161,7 +159,7 @@ Een item in Nu heeft als eigenaar 'het MT' en als resultaat 'AI breder inzetten'
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7540 ms · **wat verandert:** Kandidaten → Later, Later → Nu, Eigenaar → Nu, Later → Volgende, Volgende → Nu, Kwartaalherziening → Nu, Kwartaalherziening → Volgende, Kwartaalherziening → Later
+**Soort:** Samenvatting · **duur tijdlijn:** 7020 ms · **wat verandert:** Kandidaten → Later, Later → Nu, Eigenaar · Nu, Later → Volgende, Volgende · Nu, Kwartaalherziening → Nu, Kwartaalherziening → Volgende, Kwartaalherziening → Later
 
 **Uitleg**
 
@@ -174,14 +172,12 @@ Nu is een verplichting (maximaal drie, naam en datum), Volgende een voornemen me
 | 0 | focus | `camera` | 900 | op kandidaten, nu, later, eigenaar, volgende, kwartaal |
 | 120 | travel | `kandidaten>later` | 5600 | 1× request |
 | 380 | travel | `later>nu` | 2800 | 1× request |
-| 640 | travel | `eigenaar>nu` | 4914 | 1× request |
-| 900 | travel | `later>volgende` | 4914 | 1× request |
-| 1160 | travel | `volgende>nu` | 4914 | 1× request |
-| 1420 | travel | `kwartaal>nu` | 4914 | 1× request |
-| 1680 | travel | `kwartaal>volgende` | 5600 | 1× request |
-| 1940 | travel | `kwartaal>later` | 5600 | 1× request |
-| 2200 | state | `nu` | 0 | ok |
-| 2200 | state | `volgende` | 0 | ok |
-| 2200 | state | `later` | 0 | ok |
+| 640 | travel | `later>volgende` | 4914 | 1× request |
+| 900 | travel | `kwartaal>nu` | 4914 | 1× request |
+| 1160 | travel | `kwartaal>volgende` | 5600 | 1× request |
+| 1420 | travel | `kwartaal>later` | 5600 | 1× request |
+| 1680 | state | `nu` | 0 | ok |
+| 1680 | state | `volgende` | 0 | ok |
+| 1680 | state | `later` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Kandidaten naar Later. Een vraag reist van Later naar Nu. Een vraag reist van Eigenaar naar Nu. Een vraag reist van Later naar Volgende. Een vraag reist van Volgende naar Nu. Een vraag reist van Kwartaalherziening naar Nu. Een vraag reist van Kwartaalherziening naar Volgende. Een vraag reist van Kwartaalherziening naar Later. Nu wordt gelukt. Volgende wordt gelukt. Later wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Kandidaten naar Later. Een vraag reist van Later naar Nu. Eigenaar hoort bij Nu. Een vraag reist van Later naar Volgende. Volgende hoort bij Nu. Een vraag reist van Kwartaalherziening naar Nu. Een vraag reist van Kwartaalherziening naar Volgende. Een vraag reist van Kwartaalherziening naar Later. Nu wordt gelukt. Volgende wordt gelukt. Later wordt gelukt.

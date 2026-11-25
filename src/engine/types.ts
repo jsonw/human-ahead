@@ -53,7 +53,15 @@ export const connectionDefSchema = z.object({
   shape: z.enum(["straight", "arc", "route"]).default("straight"),
   /** Gestippeld voor optionele of asynchrone verbindingen. */
   style: z.enum(["solid", "dashed"]).default("solid"),
-  /** Pijlpunt aan het einde. Standaard uit: de richting blijkt uit de deeltjes. */
+  /**
+   * Betekenis van de verbinding (motion-semantics.md):
+   *  flow        er wordt iets overgedragen: pakketjes reizen, pijlpunt aan het einde
+   *  arrow       richting, volgorde of oorzaak zonder overdracht: lijn met pijlpunt
+   *  exchange    twee kanten wisselen uit: pijlpunten aan beide uiteinden
+   *  dependency  hoort bij elkaar, er beweegt niets: gestippeld met stippen aan de uiteinden
+   */
+  kind: z.enum(["flow", "arrow", "exchange", "dependency"]).default("flow"),
+  /** Extra pijlpunt afdwingen (standaard volgt hij uit `kind`). */
   arrow: z.boolean().default(false),
   label: z.string().optional(),
   visible: z.boolean().default(false),

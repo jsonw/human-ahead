@@ -8,8 +8,8 @@ export function CtaBand({
   title,
   follow,
   body,
-  primary = { label: "Start met Human Ahead", href: "/register" },
-  secondary = { label: "Begin gratis", href: "/register" },
+  primary = { label: "Start gratis", href: "/register" },
+  secondary = { label: "Bekijk de cursussen", href: "/courses" },
   note = "Geen betaalgegevens nodig voor Explore.",
 }: {
   eyebrow?: string;

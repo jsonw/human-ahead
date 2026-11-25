@@ -3,22 +3,19 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, BookOpen, Check, Clock, Globe, Hammer, Lightbulb, Minus, PlayCircle, X } from "lucide-react";
 import { HumanIcon } from "@/components/brand/HumanIcon";
 import { AssetStack } from "@/components/marketing/AssetStack";
-import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { FAQ } from "@/components/marketing/FAQ";
 import { HandsOnPreview } from "@/components/marketing/HandsOnPreview";
-import { PricingSection } from "@/components/marketing/PricingSection";
 import { PhotoSplit, photos } from "@/components/marketing/PhotoBlock";
 import { ProductShowcase } from "@/components/marketing/ProductShowcase";
 import { StickyCta } from "@/components/marketing/StickyCta";
 import { VisibilityPreview } from "@/components/marketing/VisibilityPreview";
-import { Badge, Eyebrow } from "@/components/ui/Badge";
+import { Eyebrow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import BlurText from "@/components/vendor/BlurText";
-import { foundingOffer, getPlan, yearlyAsMonthly } from "@/config/pricing";
-import { publishedCourses } from "@/content/courses";
+import { getPlan, yearlyAsMonthly } from "@/config/pricing";
 import { playbooks } from "@/content/playbooks";
 import { demoEnabled } from "@/lib/demo";
 import { JsonLd, breadcrumbLd, faqLd } from "@/lib/seo";
@@ -68,8 +65,6 @@ const faq = [
 ];
 
 export default function MembershipPage() {
-  const flagship = publishedCourses.find((c) => c.flagship)!;
-
   return (
     <>
       <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Membership", path: "/membership" }]), faqLd(faq)]} />
@@ -91,7 +86,7 @@ export default function MembershipPage() {
               <Reveal delay={200}>
                 <p className="mt-7 max-w-lg text-lg leading-relaxed text-fg-muted">Cursussen, hands-on video&apos;s, templates én de tools om te zien wat het oplevert.</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button href="/register?plan=ahead" size="lg">Start met Human Ahead<ArrowRight className="size-4" aria-hidden /></Button>
+                  <Button href="/register?plan=ahead" size="lg">Word Ahead<ArrowRight className="size-4" aria-hidden /></Button>
                   <Button href={demoEnabled ? "/demo" : "#includes"} variant="secondary" size="lg">{demoEnabled ? "Bekijk de demo" : "Bekijk wat je krijgt"}</Button>
                 </div>
                 <p className="mt-4 text-sm text-fg-subtle">Vanaf {formatEuro(perMonth, 2)} per maand bij jaarlijkse betaling.</p>
@@ -130,10 +125,10 @@ export default function MembershipPage() {
         <SectionHeading eyebrow="Waarom een membership" inverse title={<>Een cursus stopt na de laatste les.<br /><span className="text-fg-inverse/70">Human Ahead begint daar pas.</span></>} size="lg" />
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
-            [BookOpen, "Learn", "Begrijp wat er verandert — en wanneer je iets níet gebruikt."],
-            [Hammer, "Build", "Templates, hands-on video's en een eindproject per cursus."],
-            [BarChart3, "Measure", "AI-verkeer, zichtbaarheid, citaties, implementatievoortgang."],
-            [Lightbulb, "Improve", "Elke bevinding wijst naar de les die het oplost."],
+            [BookOpen, "Leren", "Begrijp wat er verandert — en wanneer je iets níet gebruikt."],
+            [Hammer, "Bouwen", "Templates, hands-on video's en een eindproject per cursus."],
+            [BarChart3, "Meten", "AI-verkeer, zichtbaarheid, citaties, implementatievoortgang."],
+            [Lightbulb, "Verbeteren", "Elke bevinding wijst naar de les die het oplost."],
           ].map(([Icon, t, d], i) => (
             <Reveal key={String(t)} delay={i * 70}>
               <div className="h-full rounded-card border border-fg-inverse/15 bg-fg-inverse/10 p-5">
@@ -146,14 +141,11 @@ export default function MembershipPage() {
         </div>
       </Section>
 
-      {/* Courses */}
+      {/* De cursussen staan één keer op de site: op /courses. Hier alleen de ingang. */}
       <Section id="includes">
-        <SectionHeading eyebrow="Negen cursussen" title="Geen cursussen om af te vinken. Negen systemen die je bouwt." />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <Reveal className="sm:col-span-2"><CourseCard course={flagship} size="lg" /></Reveal>
-          {publishedCourses.filter((c) => !c.flagship).map((c, i) => (
-            <Reveal key={c.slug} delay={((i + 1) % 3) * 60}><CourseCard course={c} /></Reveal>
-          ))}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading eyebrow="Negen cursussen" title="Geen cursussen om af te vinken. Negen systemen die je bouwt." intro="Elke cursus eindigt met iets dat in je bedrijf blijft staan: een assistent, een workflow, een pagina, een plan." />
+          <Button href="/courses" variant="secondary" className="shrink-0">Bekijk de cursussen<ArrowRight className="size-4" aria-hidden /></Button>
         </div>
       </Section>
 
@@ -267,19 +259,12 @@ export default function MembershipPage() {
         </div>
       </Section>
 
-      {/* Pricing */}
+      {/* De prijzen staan één keer op de site: op /pricing. */}
       <Section id="pricing" tone="muted">
-        <PricingSection />
-        {foundingOffer.active && (
-          <div id="founding" className="mx-auto mt-10 max-w-3xl rounded-xl border border-accent ring-1 ring-accent bg-bg-elevated p-7 text-center">
-            <Badge tone="accent" mono>Founding Members</Badge>
-            <h2 className="mt-4 text-2xl font-bold sm:text-3xl">Bouw vanaf het begin mee.</h2>
-            <p className="mt-2 font-display text-xl font-bold">{formatEuro(foundingOffer.yearly)} voor je eerste jaar <span className="text-sm font-medium text-fg-subtle">i.p.v. {formatEuro(getPlan(foundingOffer.regularPlan).yearly!)}</span></p>
-            <p className="mt-2 text-sm text-fg-muted">Ahead, Founding-badge, eerste toegang tot nieuwe functies, tarief {foundingOffer.lockedRenewalYears} verlengingsjaren vast.{foundingOffer.maxMembers ? ` Voor de eerste ${foundingOffer.maxMembers} leden.` : ""}</p>
-            <div className="mt-5"><Button href="/register?plan=founding">Word Founding Member<ArrowRight className="size-4" aria-hidden /></Button></div>
-            <p className="mt-3 text-xs text-fg-subtle">Geen aftelklok, geen verzonnen schaarste.</p>
-          </div>
-        )}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading eyebrow="Prijzen" title={<>Explore is gratis. Ahead is {formatEuro(ahead.yearly!)} per jaar.</>} intro={`Dat is ${formatEuro(perMonth, 2)} per maand bij jaarbetaling, of ${formatEuro(ahead.monthly!)} per maand als je liever per maand betaalt. Alles wat erbij zit staat op de prijzenpagina.`} />
+          <Button href="/pricing" className="shrink-0">Vergelijk de abonnementen<ArrowRight className="size-4" aria-hidden /></Button>
+        </div>
       </Section>
 
       {/* Price honesty + teams */}

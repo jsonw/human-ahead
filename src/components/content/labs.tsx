@@ -30,3 +30,4 @@ export const TokenizerLab = wrap(() => import("@/lab/TokenizerLab").then((m) => 
 export const NextTokenLab = wrap(() => import("@/lab/NextTokenLab").then((m) => m.NextTokenLab));
 export const EmbeddingSpace = wrap(() => import("@/lab/EmbeddingSpace").then((m) => m.EmbeddingSpace));
 export const AttentionLab = wrap(() => import("@/lab/AttentionLab").then((m) => m.AttentionLab));
+export const PatternOrFactLab = wrap(() => import("@/lab/PatternOrFactLab").then((m) => m.PatternOrFactLab));

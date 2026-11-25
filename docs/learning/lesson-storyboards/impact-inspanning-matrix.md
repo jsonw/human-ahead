@@ -49,7 +49,7 @@ Impact: wat levert het op als het werkt? Inspanning: wat kost het om het werkend
 
 ### 2. Eerst de niet-lijst
 
-**Soort:** Techniek · **duur tijdlijn:** 2980 ms · **wat verandert:** Een kans, Niet-lijst, Een kans → Niet-lijst
+**Soort:** Techniek · **duur tijdlijn:** 1059 ms · **wat verandert:** Een kans, Niet-lijst, Een kans → Niet-lijst
 
 **Uitleg**
 
@@ -63,14 +63,13 @@ Vóór je iets in de matrix zet: staat het op je niet-lijst? Gevoelige gegevens,
 | 90 | enter | `niet` | 560 | van below |
 | 0 | focus | `camera` | 900 | op quick, strategisch, experiment, vermijd, kans, niet |
 | 398 | draw | `kans>niet` | 541 |  |
-| 939 | travel | `kans>niet` | 1961 | 1× request |
-| 2980 | state | `niet` | 0 | ok |
+| 1059 | state | `niet` | 0 | ok |
 
-**Tekstalternatief:** Eerst de niet-lijst. Verschijnt: Een kans, Niet-lijst. Een vraag reist van Een kans naar Niet-lijst. Niet-lijst wordt gelukt.
+**Tekstalternatief:** Eerst de niet-lijst. Verschijnt: Een kans, Niet-lijst. Een kans leidt naar Niet-lijst. Niet-lijst wordt gelukt.
 
 ### 3. Impact eerlijk rekenen
 
-**Soort:** Techniek · **duur tijdlijn:** 3862 ms · **wat verandert:** Niet-lijst → Quick win
+**Soort:** Techniek · **duur tijdlijn:** 1941 ms · **wat verandert:** Niet-lijst → Quick win
 
 **Uitleg**
 
@@ -83,14 +82,13 @@ Impact = tijd per keer × frequentie × wie het merkt, per jaar. Tien minuten pe
 | 0 | focus | `camera` | 900 | op quick, strategisch, experiment, vermijd, kans, niet |
 | 120 | highlight | `quick` | 260 | aan |
 | 120 | draw | `niet>quick` | 541 |  |
-| 661 | travel | `niet>quick` | 1961 | 1× data |
-| 3602 | highlight | `quick` | 260 | uit |
+| 1681 | highlight | `quick` | 260 | uit |
 
-**Tekstalternatief:** Impact eerlijk rekenen. Een pakketje data reist van Niet-lijst naar Quick win.
+**Tekstalternatief:** Impact eerlijk rekenen. Niet-lijst leidt naar Quick win.
 
 ### 4. Inspanning: het deel dat iedereen vergeet
 
-**Soort:** Probleem · **duur tijdlijn:** 4271 ms · **wat verandert:** Niet-lijst → Strategisch
+**Soort:** Probleem · **duur tijdlijn:** 900 ms · **wat verandert:** Niet-lijst → Strategisch
 
 **Uitleg**
 
@@ -102,10 +100,9 @@ Inspanning = leren + inrichten + controleren + onderhouden. De laatste twee word
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op quick, strategisch, experiment, vermijd, kans, niet |
 | 120 | draw | `niet>strategisch` | 632 |  |
-| 752 | travel | `niet>strategisch` | 3439 | 1× data |
-| 4271 | state | `strategisch` | 0 | warn |
+| 872 | state | `strategisch` | 0 | warn |
 
-**Tekstalternatief:** Inspanning: het deel dat iedereen vergeet. Een pakketje data reist van Niet-lijst naar Strategisch. Strategisch wordt een waarschuwing.
+**Tekstalternatief:** Inspanning: het deel dat iedereen vergeet. Niet-lijst leidt naar Strategisch. Strategisch wordt een waarschuwing.
 
 ### 5. Controleer jezelf
 
@@ -130,7 +127,7 @@ Een terugkerende taak, materiaal dat je al hebt, een controle van één minuut. 
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 13986 ms · **wat verandert:** Niet-lijst → Quick win, Niet-lijst → Strategisch, Niet-lijst → Experimenteel, Niet-lijst → Vermijden
+**Soort:** Samenvatting · **duur tijdlijn:** 1864 ms · **wat verandert:** Niet-lijst → Quick win, Niet-lijst → Strategisch, Niet-lijst → Experimenteel, Niet-lijst → Vermijden
 
 **Uitleg**
 
@@ -141,13 +138,9 @@ Niet-lijst eerst. Dan: quick wins nu, strategisch plannen (één tegelijk), expe
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op quick, strategisch, experiment, vermijd, kans, niet |
-| 120 | travel | `niet>quick` | 1961 | 1× ok |
-| 2161 | travel | `niet>strategisch` | 3439 | 1× data |
-| 5680 | draw | `niet>experiment` | 632 |  |
-| 6312 | travel | `niet>experiment` | 3443 | 1× event |
-| 9835 | draw | `niet>vermijd` | 632 |  |
-| 10467 | travel | `niet>vermijd` | 3439 | 1× error |
-| 13986 | state | `quick` | 0 | ok |
-| 13986 | state | `vermijd` | 0 | error |
+| 360 | draw | `niet>experiment` | 632 |  |
+| 1112 | draw | `niet>vermijd` | 632 |  |
+| 1864 | state | `quick` | 0 | ok |
+| 1864 | state | `vermijd` | 0 | error |
 
-**Tekstalternatief:** Samengevat. Een bevestiging reist van Niet-lijst naar Quick win. Een pakketje data reist van Niet-lijst naar Strategisch. Een gebeurtenis reist van Niet-lijst naar Experimenteel. Een fout reist van Niet-lijst naar Vermijden. Quick win wordt gelukt. Vermijden wordt een fout.
+**Tekstalternatief:** Samengevat. Niet-lijst leidt naar Quick win. Niet-lijst leidt naar Strategisch. Niet-lijst leidt naar Experimenteel. Niet-lijst leidt naar Vermijden. Quick win wordt gelukt. Vermijden wordt een fout.

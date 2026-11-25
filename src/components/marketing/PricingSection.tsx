@@ -91,10 +91,13 @@ export function PricingSection({
                 ) : plan.id === "teams" ? (
                   <>
                     <p className="font-display text-4xl font-bold">
-                      {formatEuro(interval === "yearly" && plan.yearly ? Math.round(plan.yearly / 12) : plan.monthly!)}
-                      <span className="ml-1 text-base font-medium text-fg-subtle">/ maand</span>
+                      {formatEuro(interval === "yearly" ? plan.yearly! : plan.monthly!)}
+                      <span className="ml-1 text-base font-medium text-fg-subtle">/ {interval === "yearly" ? "jaar" : "maand"}</span>
                     </p>
-                    <p className="mt-1 text-sm text-fg-subtle">{plan.perSeatsLabel}</p>
+                    <p className="mt-1 text-sm text-fg-muted">
+                      {plan.perSeatsLabel}
+                      {interval === "yearly" && monthlyEquivalent !== null ? ` · ${formatEuro(monthlyEquivalent, 2)} per maand bij jaarbetaling` : ""}
+                    </p>
                   </>
                 ) : (
                   <>
@@ -102,10 +105,11 @@ export function PricingSection({
                       {formatEuro(price!)}
                       <span className="ml-1 text-base font-medium text-fg-subtle">/ {interval === "yearly" ? "jaar" : "maand"}</span>
                     </p>
+                    {interval === "monthly" && plan.yearly && <p className="mt-1 text-sm text-fg-muted">Of {formatEuro(plan.yearly)} per jaar</p>}
                     {interval === "yearly" && monthlyEquivalent !== null && (
                       <p className="mt-1 text-sm text-fg-muted">
-                        {formatEuro(monthlyEquivalent, 2)} per maand
-                        {savings ? <span className="text-accent-text"> · bespaar {formatEuro(savings)}</span> : null}
+                        {formatEuro(monthlyEquivalent, 2)} per maand bij jaarbetaling
+                        {savings ? <span className="text-fg"> · bespaar {formatEuro(savings)} ten opzichte van maandelijks</span> : null}
                       </p>
                     )}
                   </>
@@ -141,14 +145,14 @@ export function PricingSection({
         })}
       </div>
 
-      {foundingOffer.active && (
+      {foundingOffer.active && compact && (
         <div className="mt-8 rounded-lg border border-line bg-bg-muted/60 p-5 text-center text-sm text-fg-muted">
           <Badge tone="accent" className="mb-2">Founding Members</Badge>
           <p>
             Tijdens de introductieperiode: Ahead voor {formatEuro(foundingOffer.yearly)} in je eerste jaar in plaats van{" "}
             {formatEuro(getPlan(foundingOffer.regularPlan).yearly!)}.
             {foundingOffer.maxMembers ? ` Voor de eerste ${foundingOffer.maxMembers} leden.` : ""}{" "}
-            <a href="/membership#founding" className="text-accent-text underline underline-offset-4">
+            <a href="/pricing#founding" className="text-accent-text underline underline-offset-4">
               Meer over Founding Members
             </a>
           </p>

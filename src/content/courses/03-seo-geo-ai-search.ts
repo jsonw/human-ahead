@@ -94,7 +94,7 @@ export const seoGeoAiSearch: Course = {
       promise: "Je begrijpt wat schema.org doet — en wat het niet doet.",
       lessons: [
         { slug: "wat-gestructureerde-data-is-en-waarom-het-helpt", scene: "gestructureerde-data", version: 2, title: "Wat gestructureerde data is en waarom het helpt", kind: "explain", minutes: 14, summary: "Een leesbare laag voor machines over wie je bent en wat een pagina is. Geen rankingmagie." },
-        { slug: "organization-article-course-en-breadcrumb", title: "Organization, Article, Course en BreadcrumbList", kind: "read", minutes: 16, summary: "De vier types die bijna elk bedrijf nodig heeft, met voorbeelden." },
+        { slug: "organization-article-course-en-breadcrumb", scene: "schema-types-in-de-praktijk", version: 2, title: "Organization, Article, Course en BreadcrumbList", kind: "read", minutes: 16, summary: "De vier types die bijna elk bedrijf nodig heeft, met voorbeelden." },
         { slug: "person-product-en-wanneer-je-het-laat", title: "Person, Product en wanneer je het laat", kind: "read", minutes: 10, summary: "Alleen markeren wat waar is. Misleidende schema's werken tegen je." },
       ],
       quiz: [
@@ -128,7 +128,7 @@ export const seoGeoAiSearch: Course = {
       lessons: [
         { slug: "verkeer-vermelding-citatie-zichtbaarheid-conversie", scene: "vermelding-citatie-zichtbaarheid", version: 2, title: "Verkeer, vermelding, citatie, zichtbaarheid, conversie", kind: "explain", minutes: 14, summary: "Vijf begrippen die door elkaar worden gebruikt, één keer scherp uit elkaar gehaald." },
         { slug: "tien-commerciele-vragen-formuleren", title: "Tien commerciële vragen formuleren", kind: "exercise", minutes: 30, summary: "De vragen die klanten echt stellen, met onderwerp, intentie en locatie. Dit wordt je monitorset." },
-        { slug: "een-nulmeting-doen-en-vastleggen", title: "Een nulmeting doen en vastleggen", kind: "exercise", minutes: 35, summary: "Per vraag: word je genoemd, geciteerd, en wie nog meer? Leg het vast met datum." },
+        { slug: "een-nulmeting-doen-en-vastleggen", scene: "nulmeting-in-vier-stappen", version: 2, title: "Een nulmeting doen en vastleggen", kind: "exercise", minutes: 35, summary: "Per vraag: word je genoemd, geciteerd, en wie nog meer? Leg het vast met datum." },
         { slug: "mijn-ai-visibility-baseline", title: "Mijn AI Visibility Baseline", kind: "project", minutes: 30, summary: "Zet de nulmeting om in een baseline-document dat je elke maand opnieuw kunt doen." },
       ],
       quiz: [

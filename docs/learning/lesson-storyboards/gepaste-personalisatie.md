@@ -94,7 +94,7 @@ Drie tot vijf segmenten op gedrag en fase, één regel per segment: "wie een ber
 
 ### 4. De griezeltoets gaat vóór de juridische check
 
-**Soort:** Techniek · **duur tijdlijn:** 6010 ms · **wat verandert:** Niet-lijst, Persoonskenmerken → Niet-lijst
+**Soort:** Techniek · **duur tijdlijn:** 1150 ms · **wat verandert:** Niet-lijst, Persoonskenmerken · Niet-lijst
 
 **Uitleg**
 
@@ -107,11 +107,10 @@ Zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan n
 | 0 | enter | `niet` | 560 | van below |
 | 0 | focus | `camera` | 900 | op klant, gedrag, kenmerk, regel, bericht, niet |
 | 308 | draw | `kenmerk>niet` | 722 |  |
-| 1030 | travel | `kenmerk>niet` | 4900 | 1× data |
-| 6010 | state | `niet` | 0 | ok |
-| 6010 | state | `kenmerk` | 0 | waiting |
+| 1150 | state | `niet` | 0 | ok |
+| 1150 | state | `kenmerk` | 0 | waiting |
 
-**Tekstalternatief:** De griezeltoets gaat vóór de juridische check. Verschijnt: Niet-lijst. Een pakketje data reist van Persoonskenmerken naar Niet-lijst. Niet-lijst wordt gelukt. Persoonskenmerken wordt gedimd.
+**Tekstalternatief:** De griezeltoets gaat vóór de juridische check. Verschijnt: Niet-lijst. Persoonskenmerken hoort bij Niet-lijst. Niet-lijst wordt gelukt. Persoonskenmerken wordt gedimd.
 
 ### 5. Controleer jezelf
 

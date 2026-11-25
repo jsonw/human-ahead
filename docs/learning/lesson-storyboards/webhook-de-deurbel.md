@@ -94,7 +94,7 @@ Je workflow start en stuurt een korte bevestiging terug: ontvangen. Het verzende
 
 ### 4. Het adres is een sleutel
 
-**Soort:** Probleem · **duur tijdlijn:** 4463 ms · **wat verandert:** Adres is een sleutel, Adres is een sleutel → Webhook-adres
+**Soort:** Probleem · **duur tijdlijn:** 1060 ms · **wat verandert:** Adres is een sleutel, Adres is een sleutel · Webhook-adres
 
 **Uitleg**
 
@@ -107,10 +107,9 @@ Iedereen die het adres kent, kan erop aanbellen en nepgegevens in je workflow du
 | 0 | enter | `sleutel` | 560 | van below |
 | 0 | focus | `camera` | 900 | op webshop, bel, workflow, bericht, sleutel |
 | 308 | draw | `sleutel>bel` | 632 |  |
-| 940 | travel | `sleutel>bel` | 3443 | 1× data |
-| 4463 | state | `sleutel` | 0 | warn |
+| 1060 | state | `sleutel` | 0 | warn |
 
-**Tekstalternatief:** Het adres is een sleutel. Verschijnt: Adres is een sleutel. Een pakketje data reist van Adres is een sleutel naar Webhook-adres. Adres is een sleutel wordt een waarschuwing.
+**Tekstalternatief:** Het adres is een sleutel. Verschijnt: Adres is een sleutel. Adres is een sleutel hoort bij Webhook-adres. Adres is een sleutel wordt een waarschuwing.
 
 ### 5. De bel gaat soms twee keer
 
@@ -157,7 +156,7 @@ Bij de eerste test komt het bericht van de afsprakentool twee keer binnen. Is da
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 4859 ms · **wat verandert:** Webshop → Webhook-adres, Webhook-adres → Bericht, Bericht → Jouw workflow, Jouw workflow → Webshop, Adres is een sleutel → Webhook-adres, Webhook-adres → Ontdubbeling
+**Soort:** Samenvatting · **duur tijdlijn:** 4821 ms · **wat verandert:** Webshop → Webhook-adres, Webhook-adres → Bericht, Bericht → Jouw workflow, Jouw workflow → Webshop, Adres is een sleutel · Webhook-adres, Webhook-adres → Ontdubbeling
 
 **Uitleg**
 
@@ -172,9 +171,8 @@ Een webhook is een deurbel: systeem A belt aan bij een adres van jou zodra er ie
 | 380 | travel | `bel>bericht` | 1961 | 1× request |
 | 640 | travel | `bericht>workflow` | 3436 | 1× request |
 | 900 | travel | `workflow>webshop` | 3921 | 1× request |
-| 1160 | travel | `sleutel>bel` | 3443 | 1× request |
-| 1420 | travel | `bel>ontdubbel` | 3439 | 1× request |
-| 1680 | state | `workflow` | 0 | ok |
-| 1680 | state | `ontdubbel` | 0 | ok |
+| 1160 | travel | `bel>ontdubbel` | 3439 | 1× request |
+| 1420 | state | `workflow` | 0 | ok |
+| 1420 | state | `ontdubbel` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Webshop naar Webhook-adres. Een vraag reist van Webhook-adres naar Bericht. Een vraag reist van Bericht naar Jouw workflow. Een vraag reist van Jouw workflow naar Webshop. Een vraag reist van Adres is een sleutel naar Webhook-adres. Een vraag reist van Webhook-adres naar Ontdubbeling. Jouw workflow wordt gelukt. Ontdubbeling wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Webshop naar Webhook-adres. Een vraag reist van Webhook-adres naar Bericht. Een vraag reist van Bericht naar Jouw workflow. Een vraag reist van Jouw workflow naar Webshop. Adres is een sleutel hoort bij Webhook-adres. Een vraag reist van Webhook-adres naar Ontdubbeling. Jouw workflow wordt gelukt. Ontdubbeling wordt gelukt.

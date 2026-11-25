@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check, ChevronRight, Circle, FileText, Hammer, ListChecks, Lock, PlayCircle, Sparkles, Target } from "lucide-react";
+import { ProgressPanel } from "@/components/learn/ProgressPanel";
 import { courseStyle, type Hue } from "@/content/hues";
 import { lessonCount } from "@/content/courses";
 import type { Course, LessonKind } from "@/content/types";
@@ -42,6 +43,14 @@ export function Folder({ hue, open = false, className }: { hue: Hue; open?: bool
   );
 }
 
+/** De volgende les om te doen: de eerste onafgeronde na de huidige, anders de eerste onafgeronde, anders niets. */
+function nextLessonFor(course: Course, done: Set<string>, currentSlug: string) {
+  const all = course.modules.flatMap((m) => m.lessons);
+  const idx = all.findIndex((l) => l.slug === currentSlug);
+  const after = all.slice(idx + 1).find((l) => !done.has(l.slug)) ?? all.find((l) => !done.has(l.slug) && l.slug !== currentSlug);
+  return after ? { href: `/app/courses/${course.slug}/${after.slug}`, title: after.title } : null;
+}
+
 export function moduleHue(index: number): Hue {
   return MODULE_HUES[index % MODULE_HUES.length];
 }
@@ -61,11 +70,10 @@ export function LessonSidebar({
   embedded?: boolean;
 }) {
   const total = lessonCount(course);
-  const pct = total === 0 ? 0 : Math.round((done.size / total) * 100);
   const currentModule = course.modules.findIndex((m) => m.lessons.some((l) => l.slug === currentSlug));
 
   return (
-    <nav aria-label="Cursusnavigatie" className={cn("hidden lg:block", embedded && "h-full min-h-0")} style={courseStyle(course.slug)}>
+    <nav aria-label="Cursusnavigatie" className={cn(embedded ? "h-full min-h-0" : "hidden lg:block")} style={courseStyle(course.slug)}>
       <div className={cn("flex flex-col", embedded ? "h-full min-h-0 p-5" : "sticky top-24 max-h-[calc(100vh-7rem)]")}>
         <Link href={`/app/courses/${course.slug}`} className="flex items-start gap-2.5 rounded-md px-1 py-1 transition-colors hover:bg-bg-muted">
           <Folder hue={moduleHue(0)} open className="mt-0.5" />
@@ -135,17 +143,17 @@ export function LessonSidebar({
           })}
         </ol>
 
-        {/* Voortgang blijft onderaan staan, ook tijdens het scrollen door de modules. */}
+        {/* Voortgang blijft onderaan staan en opent een paneel met modules, wat overblijft en de volgende handeling. */}
         <div className="mt-4 shrink-0">
-          <Link href={`/app/courses/${course.slug}`} className="surface-outline flex items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 transition-colors hover:border-edge">
-            <span className="eyebrow">Voortgang</span>
-            <span className="font-mono text-[12px] tabular-nums text-fg-muted">
-              {done.size} / {total}
-            </span>
-          </Link>
-          <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Voortgang ${course.title}`}>
-            <div className="h-full rounded-full bg-ink-lavender transition-[width] duration-500" style={{ width: `${pct}%` }} />
-          </div>
+          <ProgressPanel
+            courseSlug={course.slug}
+            courseTitle={course.title}
+            done={done.size}
+            total={total}
+            currentTitle={course.modules.flatMap((m) => m.lessons).find((l) => l.slug === currentSlug)?.title ?? ""}
+            next={nextLessonFor(course, done, currentSlug)}
+            modules={course.modules.map((m, mi) => ({ slug: m.slug, title: m.title, done: m.lessons.filter((l) => done.has(l.slug)).length, total: m.lessons.length, current: mi === currentModule }))}
+          />
         </div>
       </div>
     </nav>

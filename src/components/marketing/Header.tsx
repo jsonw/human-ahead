@@ -61,7 +61,8 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
     closeTimer.current = window.setTimeout(() => setOpen(null), 120);
   };
 
-  const primaryCta = cta ?? { label: "Start gratis", href: "/register" };
+  // Wie al lid is, hoort niet opnieuw in de wervingsfunnel: één knop, terug naar het leren.
+  const primaryCta = cta ?? (signedIn ? { label: "Ga verder met leren", href: "/app" } : { label: "Start gratis", href: "/register" });
 
   return (
     <header className={cn("sticky top-0 z-50 transition-all duration-300", docked ? "pt-3" : "pt-0")}>
@@ -76,14 +77,15 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
         <div className={cn("flex items-center justify-between gap-6 px-5 transition-all duration-300", docked ? "h-14 sm:px-5" : "h-18 sm:px-8")}>
           <Logo compact={docked} />
 
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Hoofdnavigatie">
+          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Hoofdnavigatie">
             {publicNav.map((item) =>
               isGroup(item) ? (
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => openGroup(item.label)}
-                  onMouseLeave={scheduleClose}
+                  // Alleen een muis opent op zweven; een vinger op een breed scherm (tablet in landschap) tikt en toggelt.
+                  onPointerEnter={(e) => e.pointerType === "mouse" && openGroup(item.label)}
+                  onPointerLeave={(e) => e.pointerType === "mouse" && scheduleClose()}
                 >
                   <button
                     type="button"
@@ -103,8 +105,8 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
                   {open === item.label && (
                     <div
                       className="absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-3"
-                      onMouseEnter={() => openGroup(item.label)}
-                      onMouseLeave={scheduleClose}
+                      onPointerEnter={(e) => e.pointerType === "mouse" && openGroup(item.label)}
+                      onPointerLeave={(e) => e.pointerType === "mouse" && scheduleClose()}
                     >
                       <div className="surface-raised p-2">
                         {item.links.map((link) => (
@@ -143,13 +145,9 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
             )}
           </nav>
 
-          <div className="hidden items-center gap-1.5 lg:flex">
+          <div className="hidden items-center gap-1.5 xl:flex">
             <ThemeToggle />
-            {signedIn ? (
-              <Button href="/app" variant="ghost" size="sm" className="px-3.5">
-                Naar de app
-              </Button>
-            ) : demo ? (
+            {signedIn ? null : demo ? (
               <Button href="/demo" variant="ghost" size="sm" className="px-3.5">
                 Bekijk de demo
               </Button>
@@ -163,7 +161,7 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
             </Button>
           </div>
 
-          <div className="flex items-center gap-1.5 lg:hidden">
+          <div className="flex items-center gap-1.5 xl:hidden">
             <ThemeToggle />
             <button
               type="button"
@@ -180,7 +178,7 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
       </div>
 
       {mobile && (
-        <div id="mobile-nav" className="mx-auto mt-2 max-w-7xl px-5 lg:hidden">
+        <div id="mobile-nav" className="mx-auto mt-2 max-w-7xl px-5 xl:hidden">
           <div className="surface-raised p-4">
             <nav className="flex flex-col" aria-label="Mobiele navigatie">
               {publicNav.map((item) =>
@@ -206,9 +204,11 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
               <Button href={primaryCta.href} size="lg">
                 {primaryCta.label}
               </Button>
-              <Button href={signedIn ? "/app" : "/login"} variant="secondary" size="lg">
-                {signedIn ? "Naar de app" : "Inloggen"}
-              </Button>
+              {!signedIn && (
+                <Button href="/login" variant="secondary" size="lg">
+                  Inloggen
+                </Button>
+              )}
             </div>
           </div>
         </div>

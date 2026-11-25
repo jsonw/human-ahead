@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
 import { Clock, endState, evaluate, evaluateEvents, eventsDuration, frameFor, initialState, stepDuration } from "./timeline";
@@ -85,6 +85,16 @@ export function SceneView({
   const [fullscreen, setFullscreen] = useState(false);
   /** De stap is tot het einde gespeeld (of staat meteen in zijn eindtoestand). */
   const [finished, setFinished] = useState(false);
+  // Ingezoomd: dan zegt het podium dat je kunt slepen en biedt het "passend maken" aan.
+  const [zoomed, setZoomed] = useState(false);
+  const zoom = (factor: number) => {
+    camera.current?.zoomBy(factor);
+    setZoomed((camera.current?.userZoom ?? 1) > 1.01);
+  };
+  const fit = () => {
+    camera.current?.resetUser();
+    setZoomed(false);
+  };
 
   const playingRef = useRef(true);
 
@@ -99,6 +109,7 @@ export function SceneView({
 
   const duration = useMemo(() => stepDuration(scene.steps[step] ?? scene.steps[0]), [scene, step]);
   const current = scene.steps[Math.min(step, scene.steps.length - 1)];
+  const selectable = Boolean(onSelect);
 
   // Opbouwen en afbreken.
   useEffect(() => {
@@ -106,7 +117,7 @@ export function SceneView({
     const wrap = wrapRef.current;
     if (!svg || !wrap) return;
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.current = new SceneRenderer(svg, scene);
+    renderer.current = new SceneRenderer(svg, scene, { selectable });
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
     const firstState = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY);
     const firstVisible = Object.keys(firstState.objects).filter((id) => firstState.objects[id].opacity > 0.01);
@@ -172,7 +183,7 @@ export function SceneView({
       renderer.current?.destroy();
       renderer.current = null;
     };
-  }, [scene]);
+  }, [scene, selectable]);
 
   /** Het kader voor een eindtoestand: op een breed podium alles wat zichtbaar is, anders de focus van de stap. */
   const targetCamera = useCallback(
@@ -300,6 +311,14 @@ export function SceneView({
 
   function onKeyDown(e: React.KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Een object heeft de focus (Tab): Enter of spatie bekijkt het, zoals een klik.
+    const obj = (e.target as Element | null)?.closest?.("[data-object]");
+    if (obj && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      const id = obj.getAttribute("data-object");
+      onSelect?.(id === selected ? null : id);
+      return;
+    }
     const k = e.key.toLowerCase();
     if (k === "r") {
       e.preventDefault();
@@ -311,11 +330,11 @@ export function SceneView({
       e.preventDefault();
       void toggleFullscreen();
     } else if (k === "+" || k === "=") {
-      camera.current?.zoomBy(1.2);
+      zoom(1.2);
     } else if (k === "-") {
-      camera.current?.zoomBy(1 / 1.2);
+      zoom(1 / 1.2);
     } else if (k === "0") {
-      camera.current?.resetUser();
+      fit();
     }
   }
 
@@ -345,13 +364,14 @@ export function SceneView({
     // Alleen met ctrl/cmd (of pinch): een gewone scroll hoort de pagina te scrollen.
     if (!(e.ctrlKey || e.metaKey)) return;
     e.preventDefault();
-    camera.current?.zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1);
+    zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1);
   }
 
   const total = scene.steps.length;
   const goStep = (i: number) => onStepChange?.(Math.min(Math.max(i, 0), total - 1));
-  const iconBtn = "grid size-[38px] place-items-center rounded-[8px] text-fg transition-colors hover:bg-bg-muted disabled:opacity-35 disabled:hover:bg-transparent";
-  const zoomBtn = "grid size-[38px] place-items-center rounded-[8px] border border-line-strong bg-bg-elevated text-fg transition-colors hover:bg-bg-muted";
+  // 38 px op het bord; op een aanraakscherm 44 px (WCAG 2.5.5), het icoon blijft even groot.
+  const iconBtn = "grid size-[38px] place-items-center rounded-[8px] text-fg transition-colors hover:bg-bg-muted disabled:opacity-35 disabled:hover:bg-transparent pointer-coarse:size-11";
+  const zoomBtn = "grid size-[38px] place-items-center rounded-[8px] border border-line-strong bg-bg-elevated text-fg transition-colors hover:bg-bg-muted pointer-coarse:size-11";
   const status = forceReduced ? "Minder beweging" : playing ? "Speelt" : finished ? "Stap klaar" : "Pauze";
 
   return (
@@ -374,7 +394,8 @@ export function SceneView({
     >
       <svg
         ref={svgRef}
-        role="img"
+        // Met selecteerbare objecten is het podium een groep knoppen; anders één afbeelding.
+        role={selectable ? "group" : "img"}
         aria-label={current?.alt ?? scene.title}
         className="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
         onPointerDown={onPointerDown}
@@ -391,12 +412,17 @@ export function SceneView({
         <>
           {/* Zoom, verticaal rechtsboven: 38 px, hoekradius 8, op de verhoogde laag. */}
           <div className={cn("absolute flex flex-col gap-1.5", frameless ? "right-[18px] top-[18px]" : "right-3 top-3")}>
-            <button type="button" onClick={() => camera.current?.zoomBy(1.2)} className={zoomBtn} aria-label="Inzoomen (+)">
+            <button type="button" onClick={() => zoom(1.2)} className={zoomBtn} aria-label="Inzoomen (+)">
               <ZoomIn className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>
-            <button type="button" onClick={() => camera.current?.zoomBy(1 / 1.2)} className={zoomBtn} aria-label="Uitzoomen (−)">
+            <button type="button" onClick={() => zoom(1 / 1.2)} className={zoomBtn} aria-label="Uitzoomen (−)">
               <ZoomOut className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>
+            {zoomed && (
+              <button type="button" onClick={fit} className={zoomBtn} aria-label="Passend maken (0)" title="Passend maken (0)">
+                <Scan className="size-4" strokeWidth={1.8} aria-hidden />
+              </button>
+            )}
             <button type="button" onClick={() => void toggleFullscreen()} className={zoomBtn} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
               {fullscreen ? <Minimize2 className="size-4" strokeWidth={1.8} aria-hidden /> : <Maximize2 className="size-4" strokeWidth={1.8} aria-hidden />}
             </button>
@@ -416,6 +442,7 @@ export function SceneView({
               {status === "Stap klaar" && "✓ "}
               {status}
             </span>
+            {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line">Sleep om te verschuiven</span>}
             {hud}
           </div>
 
@@ -427,7 +454,7 @@ export function SceneView({
             <button
               type="button"
               onClick={togglePlay}
-              className="grid size-[42px] shrink-0 place-items-center rounded-full bg-bg-inverse text-fg-inverse transition-opacity hover:opacity-85"
+              className="grid size-[42px] shrink-0 place-items-center rounded-full bg-bg-inverse text-fg-inverse transition-opacity hover:opacity-85 pointer-coarse:size-11"
               aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}
             >
               {playing ? <Pause className="size-[18px]" aria-hidden /> : <Play className="size-[18px] translate-x-px" aria-hidden />}
@@ -435,7 +462,7 @@ export function SceneView({
             <button type="button" onClick={() => goStep(step + 1)} disabled={step >= total - 1} className={iconBtn} aria-label="Volgende stap">
               <ChevronRight className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
-            <div className="mx-1 flex min-w-0 flex-1 items-center gap-1.5" aria-hidden>
+            <div className="mx-1 flex min-w-0 flex-1 items-center gap-1.5 pointer-coarse:pointer-events-none" aria-hidden>
               {scene.steps.map((s, i) => (
                 <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
               ))}
@@ -453,7 +480,7 @@ export function SceneView({
               className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 font-mono text-[11px] uppercase tracking-[0.04em] transition-colors sm:inline-flex", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg hover:bg-bg-muted")}
               title="Minder beweging: toon elke stap meteen in de eindtoestand"
             >
-              Reduced motion
+              Minder beweging {forceReduced ? "aan" : "uit"}
             </button>
           </div>
         </>

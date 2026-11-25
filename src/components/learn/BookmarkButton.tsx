@@ -14,6 +14,8 @@ export function BookmarkButton({ kind, refId, title, href, initial, compact = fa
       type="button"
       disabled={pending}
       aria-pressed={on}
+      aria-label={compact ? "Les opslaan als bladwijzer" : undefined}
+      title={compact ? (on ? "Opgeslagen als bladwijzer" : "Opslaan als bladwijzer") : undefined}
       onClick={() => {
         const next = !on;
         setOn(next);

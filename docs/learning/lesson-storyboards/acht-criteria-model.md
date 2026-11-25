@@ -49,7 +49,7 @@ Welk model is het beste? Verkeerde vraag. Het beste voor offertes schrijven is e
 
 ### 2. Drie poortwachters komen eerst
 
-**Soort:** Techniek · **duur tijdlijn:** 13135 ms · **wat verandert:** Privacy, Integraties, Kosten, Jouw taak → Privacy, Jouw taak → Integraties, Jouw taak → Kosten
+**Soort:** Techniek · **duur tijdlijn:** 2755 ms · **wat verandert:** Privacy, Integraties, Kosten, Jouw taak → Privacy, Jouw taak → Integraties, Jouw taak → Kosten
 
 **Uitleg**
 
@@ -64,20 +64,17 @@ Privacy, integraties en kosten zijn ja-of-nee. Mag je klantgegevens hier kwijt? 
 | 180 | enter | `kosten` | 560 | van below |
 | 0 | focus | `camera` | 900 | op taak, privacy, integratie, kosten |
 | 488 | draw | `taak>privacy` | 528 |  |
-| 1016 | travel | `taak>privacy` | 1750 | 1× request |
-| 2846 | draw | `taak>integratie` | 636 |  |
-| 3482 | travel | `taak>integratie` | 3500 | 1× request |
-| 7062 | draw | `taak>kosten` | 743 |  |
-| 7805 | travel | `taak>kosten` | 5250 | 1× request |
-| 13135 | state | `privacy` | 0 | ok |
-| 13135 | state | `integratie` | 0 | ok |
-| 13135 | state | `kosten` | 0 | warn |
+| 1136 | draw | `taak>integratie` | 636 |  |
+| 1892 | draw | `taak>kosten` | 743 |  |
+| 2755 | state | `privacy` | 0 | ok |
+| 2755 | state | `integratie` | 0 | ok |
+| 2755 | state | `kosten` | 0 | warn |
 
-**Tekstalternatief:** Drie poortwachters komen eerst. Verschijnt: Privacy, Integraties, Kosten. Een vraag reist van Jouw taak naar Privacy. Een vraag reist van Jouw taak naar Integraties. Een vraag reist van Jouw taak naar Kosten. Privacy wordt gelukt. Integraties wordt gelukt. Kosten wordt een waarschuwing.
+**Tekstalternatief:** Drie poortwachters komen eerst. Verschijnt: Privacy, Integraties, Kosten. Jouw taak leidt naar Privacy. Jouw taak leidt naar Integraties. Jouw taak leidt naar Kosten. Privacy wordt gelukt. Integraties wordt gelukt. Kosten wordt een waarschuwing.
 
 ### 3. Dan twee kwaliteitscriteria, niet acht
 
-**Soort:** Techniek · **duur tijdlijn:** 7822 ms · **wat verandert:** Kwaliteit, Privacy → Kwaliteit, Integraties → Kwaliteit
+**Soort:** Techniek · **duur tijdlijn:** 1766 ms · **wat verandert:** Kwaliteit, Privacy → Kwaliteit, Integraties → Kwaliteit
 
 **Uitleg**
 
@@ -90,16 +87,14 @@ Redeneren, context, schrijven, onderzoek, multimodaal. Weeg per taak de twee die
 | 0 | enter | `kwaliteit` | 560 | van below |
 | 0 | focus | `camera` | 900 | op taak, privacy, integratie, kosten, kwaliteit |
 | 308 | draw | `privacy>kwaliteit` | 609 |  |
-| 917 | travel | `privacy>kwaliteit` | 3068 | 1× data |
-| 4065 | draw | `integratie>kwaliteit` | 609 |  |
-| 4674 | travel | `integratie>kwaliteit` | 3068 | 1× data |
-| 7822 | state | `kwaliteit` | 0 | busy |
+| 1037 | draw | `integratie>kwaliteit` | 609 |  |
+| 1766 | state | `kwaliteit` | 0 | busy |
 
-**Tekstalternatief:** Dan twee kwaliteitscriteria, niet acht. Verschijnt: Kwaliteit. Een pakketje data reist van Privacy naar Kwaliteit. Een pakketje data reist van Integraties naar Kwaliteit. Kwaliteit wordt bezig.
+**Tekstalternatief:** Dan twee kwaliteitscriteria, niet acht. Verschijnt: Kwaliteit. Privacy leidt naar Kwaliteit. Integraties leidt naar Kwaliteit. Kwaliteit wordt bezig.
 
 ### 4. Een proef weegt zwaarder dan het raster
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 5114 ms · **wat verandert:** Proef, Keuze, Kwaliteit → Proef, Proef → Keuze
+**Soort:** Voorbeeld · **duur tijdlijn:** 1694 ms · **wat verandert:** Proef, Keuze, Kwaliteit → Proef, Proef → Keuze
 
 **Uitleg**
 
@@ -113,14 +108,12 @@ Laat twee kandidaten dezelfde echte taak doen en vergelijk. Leg de keuze vast me
 | 90 | enter | `keuze` | 560 | van below |
 | 0 | focus | `camera` | 900 | op taak, privacy, integratie, kosten, kwaliteit, proef, keuze |
 | 398 | draw | `kwaliteit>proef` | 528 |  |
-| 926 | travel | `kwaliteit>proef` | 1750 | 1× response |
-| 2756 | draw | `proef>keuze` | 528 |  |
-| 3284 | travel | `proef>keuze` | 1750 | 1× ok |
-| 5114 | state | `kwaliteit` | 0 | ok |
-| 5114 | state | `proef` | 0 | ok |
-| 5114 | state | `keuze` | 0 | ok |
+| 1046 | draw | `proef>keuze` | 528 |  |
+| 1694 | state | `kwaliteit` | 0 | ok |
+| 1694 | state | `proef` | 0 | ok |
+| 1694 | state | `keuze` | 0 | ok |
 
-**Tekstalternatief:** Een proef weegt zwaarder dan het raster. Verschijnt: Proef, Keuze. Een antwoord reist van Kwaliteit naar Proef. Een bevestiging reist van Proef naar Keuze. Kwaliteit wordt gelukt. Proef wordt gelukt. Keuze wordt gelukt.
+**Tekstalternatief:** Een proef weegt zwaarder dan het raster. Verschijnt: Proef, Keuze. Kwaliteit leidt naar Proef. Proef leidt naar Keuze. Kwaliteit wordt gelukt. Proef wordt gelukt. Keuze wordt gelukt.
 
 ### 5. Controleer jezelf
 
@@ -145,7 +138,7 @@ Een tool schrijft prachtig, maar je mag er geen klantgegevens in zetten. Wat nu?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5890 ms · **wat verandert:** Jouw taak → Privacy, Jouw taak → Integraties, Jouw taak → Kosten, Privacy → Kwaliteit, Integraties → Kwaliteit, Kwaliteit → Proef, Proef → Keuze
+**Soort:** Samenvatting · **duur tijdlijn:** 900 ms · **wat verandert:** Jouw taak → Privacy, Jouw taak → Integraties, Jouw taak → Kosten, Privacy → Kwaliteit, Integraties → Kwaliteit, Kwaliteit → Proef, Proef → Keuze
 
 **Uitleg**
 
@@ -156,13 +149,6 @@ Taak → drie poortwachters (ja/nee) → twee kwaliteitscriteria (1–3) → pro
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op taak, privacy, integratie, kosten, kwaliteit, proef, keuze |
-| 120 | travel | `taak>privacy` | 1750 | 1× request |
-| 380 | travel | `taak>integratie` | 3500 | 1× request |
-| 640 | travel | `taak>kosten` | 5250 | 1× request |
-| 900 | travel | `privacy>kwaliteit` | 3068 | 1× request |
-| 1160 | travel | `integratie>kwaliteit` | 3068 | 1× request |
-| 1420 | travel | `kwaliteit>proef` | 1750 | 1× request |
-| 1680 | travel | `proef>keuze` | 1750 | 1× request |
-| 1940 | state | `keuze` | 0 | ok |
+| 120 | state | `keuze` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Jouw taak naar Privacy. Een vraag reist van Jouw taak naar Integraties. Een vraag reist van Jouw taak naar Kosten. Een vraag reist van Privacy naar Kwaliteit. Een vraag reist van Integraties naar Kwaliteit. Een vraag reist van Kwaliteit naar Proef. Een vraag reist van Proef naar Keuze. Keuze wordt gelukt.
+**Tekstalternatief:** Samengevat. Jouw taak leidt naar Privacy. Jouw taak leidt naar Integraties. Jouw taak leidt naar Kosten. Privacy leidt naar Kwaliteit. Integraties leidt naar Kwaliteit. Kwaliteit leidt naar Proef. Proef leidt naar Keuze. Keuze wordt gelukt.

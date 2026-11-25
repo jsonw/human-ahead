@@ -91,7 +91,7 @@ Beantwoordt die eerste alinea de vraag echt, of beschrijft hij jou? Zijn de cijf
 
 ### 4. Van score naar actieplan
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 2666 ms · **wat verandert:** Actieplan, Score 0–100 → Actieplan
+**Soort:** Voorbeeld · **duur tijdlijn:** 956 ms · **wat verandert:** Actieplan, Score 0–100 → Actieplan
 
 **Uitleg**
 
@@ -104,10 +104,9 @@ Beantwoordt die eerste alinea de vraag echt, of beschrijft hij jou? Zijn de cijf
 | 0 | enter | `plan` | 560 | van below |
 | 0 | focus | `camera` | 900 | op url, score, auto, zelf, plan |
 | 308 | draw | `score>plan` | 528 |  |
-| 836 | travel | `score>plan` | 1750 | 1× response |
-| 2666 | state | `plan` | 0 | ok |
+| 956 | state | `plan` | 0 | ok |
 
-**Tekstalternatief:** Van score naar actieplan. Verschijnt: Actieplan. Een antwoord reist van Score 0–100 naar Actieplan. Actieplan wordt gelukt.
+**Tekstalternatief:** Van score naar actieplan. Verschijnt: Actieplan. Score 0–100 leidt naar Actieplan. Actieplan wordt gelukt.
 
 ### 5. Controleer jezelf
 
@@ -147,8 +146,7 @@ Zeven dimensies, automatisch plus eigen beoordeling, één score als meetlat. De
 | 380 | travel | `auto>score` | 3500 | 1× request |
 | 640 | travel | `url>zelf` | 3500 | 1× request |
 | 900 | travel | `zelf>score` | 1750 | 1× request |
-| 1160 | travel | `score>plan` | 1750 | 1× request |
-| 1420 | state | `score` | 0 | ok |
-| 1420 | state | `plan` | 0 | ok |
+| 1160 | state | `score` | 0 | ok |
+| 1160 | state | `plan` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Pagina naar Automatische audit. Een vraag reist van Automatische audit naar Score 0–100. Een vraag reist van Pagina naar Zelfbeoordeling. Een vraag reist van Zelfbeoordeling naar Score 0–100. Een vraag reist van Score 0–100 naar Actieplan. Score 0–100 wordt gelukt. Actieplan wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Pagina naar Automatische audit. Een vraag reist van Automatische audit naar Score 0–100. Een vraag reist van Pagina naar Zelfbeoordeling. Een vraag reist van Zelfbeoordeling naar Score 0–100. Score 0–100 leidt naar Actieplan. Score 0–100 wordt gelukt. Actieplan wordt gelukt.

@@ -71,7 +71,7 @@ Niet in het algemeen, maar concreet: welk proces, welke taak, hoe vaak, hoeveel.
 
 ### 3. Vraag 2: is het herhalend en voorspelbaar?
 
-**Soort:** Techniek · **duur tijdlijn:** 3413 ms · **wat verandert:** Herhalend?, Tijdverlies → Herhalend?
+**Soort:** Techniek · **duur tijdlijn:** 999 ms · **wat verandert:** Herhalend?, Tijdverlies → Herhalend?
 
 **Uitleg**
 
@@ -84,14 +84,13 @@ Alleen dan loont automatiseren of standaardiseren. Eenmalige problemen los je an
 | 0 | enter | `herhalend` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tool, team, verlies, herhalend |
 | 308 | draw | `verlies>herhalend` | 571 |  |
-| 879 | travel | `verlies>herhalend` | 2454 | 1× data |
-| 3413 | state | `herhalend` | 0 | ok |
+| 999 | state | `herhalend` | 0 | ok |
 
-**Tekstalternatief:** Vraag 2: is het herhalend en voorspelbaar?. Verschijnt: Herhalend?. Een pakketje data reist van Tijdverlies naar Herhalend?. Herhalend? wordt gelukt.
+**Tekstalternatief:** Vraag 2: is het herhalend en voorspelbaar?. Verschijnt: Herhalend?. Tijdverlies leidt naar Herhalend?. Herhalend? wordt gelukt.
 
 ### 4. Vraag 3: wat is het kleinste experiment?
 
-**Soort:** Techniek · **duur tijdlijn:** 5373 ms · **wat verandert:** Kleinste experiment, Herhalend? → Kleinste experiment
+**Soort:** Techniek · **duur tijdlijn:** 1113 ms · **wat verandert:** Kleinste experiment, Herhalend? → Kleinste experiment
 
 **Uitleg**
 
@@ -104,14 +103,13 @@ Niet een tool uitrollen, maar één taak, één week, één meting vooraf en ach
 | 0 | enter | `experiment` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tool, team, verlies, herhalend, experiment |
 | 308 | draw | `herhalend>experiment` | 685 |  |
-| 993 | travel | `herhalend>experiment` | 4300 | 1× data |
-| 5373 | state | `experiment` | 0 | ok |
+| 1113 | state | `experiment` | 0 | ok |
 
-**Tekstalternatief:** Vraag 3: wat is het kleinste experiment?. Verschijnt: Kleinste experiment. Een pakketje data reist van Herhalend? naar Kleinste experiment. Kleinste experiment wordt gelukt.
+**Tekstalternatief:** Vraag 3: wat is het kleinste experiment?. Verschijnt: Kleinste experiment. Herhalend? leidt naar Kleinste experiment. Kleinste experiment wordt gelukt.
 
 ### 5. Koppel tools aan problemen, niet andersom
 
-**Soort:** Voorbeeld · **duur tijdlijn:** 9201 ms · **wat verandert:** Wat je al hebt, Betere afspraak, Kleinste experiment → Wat je al hebt, Kleinste experiment → Betere afspraak
+**Soort:** Voorbeeld · **duur tijdlijn:** 1931 ms · **wat verandert:** Wat je al hebt, Betere afspraak, Kleinste experiment → Wat je al hebt, Kleinste experiment → Betere afspraak
 
 **Uitleg**
 
@@ -125,13 +123,11 @@ De groothandel met drie licenties en een onbekend resultaat: offertes overtypen 
 | 90 | enter | `afspraak` | 560 | van below |
 | 0 | focus | `camera` | 900 | op tool, team, verlies, herhalend, experiment, bestaand, afspraak |
 | 398 | draw | `experiment>bestaand` | 571 |  |
-| 969 | travel | `experiment>bestaand` | 2450 | 1× request |
-| 3499 | draw | `experiment>afspraak` | 722 |  |
-| 4221 | travel | `experiment>afspraak` | 4900 | 1× request |
-| 9201 | state | `bestaand` | 0 | ok |
-| 9201 | state | `afspraak` | 0 | ok |
+| 1089 | draw | `experiment>afspraak` | 722 |  |
+| 1931 | state | `bestaand` | 0 | ok |
+| 1931 | state | `afspraak` | 0 | ok |
 
-**Tekstalternatief:** Koppel tools aan problemen, niet andersom. Verschijnt: Wat je al hebt, Betere afspraak. Een vraag reist van Kleinste experiment naar Wat je al hebt. Een vraag reist van Kleinste experiment naar Betere afspraak. Wat je al hebt wordt gelukt. Betere afspraak wordt gelukt.
+**Tekstalternatief:** Koppel tools aan problemen, niet andersom. Verschijnt: Wat je al hebt, Betere afspraak. Kleinste experiment leidt naar Wat je al hebt. Kleinste experiment leidt naar Betere afspraak. Wat je al hebt wordt gelukt. Betere afspraak wordt gelukt.
 
 ### 6. Controleer jezelf
 
@@ -156,7 +152,7 @@ De kennisbank zegt op drie plekken iets anders, en de directeur wil nóg een too
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6060 ms · **wat verandert:** Drie collega's → Tijdverlies, Tijdverlies → Herhalend?, Herhalend? → Kleinste experiment, Kleinste experiment → Wat je al hebt, Kleinste experiment → Betere afspraak
+**Soort:** Samenvatting · **duur tijdlijn:** 2570 ms · **wat verandert:** Drie collega's → Tijdverlies, Tijdverlies → Herhalend?, Herhalend? → Kleinste experiment, Kleinste experiment → Wat je al hebt, Kleinste experiment → Betere afspraak
 
 **Uitleg**
 
@@ -168,11 +164,7 @@ Tool-first is natuurlijk maar schaalt niet; probleem-first begint bij tijdverlie
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op tool, team, verlies, herhalend, experiment, bestaand, afspraak |
 | 120 | travel | `team>verlies` | 2450 | 1× request |
-| 380 | travel | `verlies>herhalend` | 2454 | 1× request |
-| 640 | travel | `herhalend>experiment` | 4300 | 1× request |
-| 900 | travel | `experiment>bestaand` | 2450 | 1× request |
-| 1160 | travel | `experiment>afspraak` | 4900 | 1× request |
-| 1420 | state | `experiment` | 0 | ok |
-| 1420 | state | `tool` | 0 | idle |
+| 380 | state | `experiment` | 0 | ok |
+| 380 | state | `tool` | 0 | idle |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Drie collega's naar Tijdverlies. Een vraag reist van Tijdverlies naar Herhalend?. Een vraag reist van Herhalend? naar Kleinste experiment. Een vraag reist van Kleinste experiment naar Wat je al hebt. Een vraag reist van Kleinste experiment naar Betere afspraak. Kleinste experiment wordt gelukt. Nieuwe tool wordt rustig.
+**Tekstalternatief:** Samengevat. Een vraag reist van Drie collega's naar Tijdverlies. Tijdverlies leidt naar Herhalend?. Herhalend? leidt naar Kleinste experiment. Kleinste experiment leidt naar Wat je al hebt. Kleinste experiment leidt naar Betere afspraak. Kleinste experiment wordt gelukt. Nieuwe tool wordt rustig.

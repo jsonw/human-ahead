@@ -34,7 +34,7 @@ export const aiVoorOndernemers: Course = {
       lessons: [
         { slug: "ai-zonder-jargon", scene: "ai-vier-lagen", version: 2, title: "AI zonder jargon", kind: "read", minutes: 12, free: true, summary: "Wat mensen bedoelen als ze 'AI' zeggen, en waarom dat vier verschillende dingen tegelijk is." },
         { slug: "machine-learning-generatieve-ai-en-llms", title: "Machine learning, generatieve AI en LLM's", kind: "read", minutes: 14, free: true, summary: "De drie lagen onder elkaar, en welke laag jij als ondernemer eigenlijk gebruikt." },
-        { slug: "waarom-ai-geen-database-of-zoekmachine-is", title: "Waarom AI geen database of zoekmachine is", kind: "read", minutes: 12, summary: "Een taalmodel kent geen feiten; het voorspelt tekst. Dat onderscheid verklaart alles wat daarna misgaat." },
+        { slug: "waarom-ai-geen-database-of-zoekmachine-is", scene: "opzoeken-versus-voorspellen", version: 2, title: "Waarom AI geen database of zoekmachine is", kind: "read", minutes: 12, summary: "Een taalmodel kent geen feiten; het voorspelt tekst. Dat onderscheid verklaart alles wat daarna misgaat." },
         { slug: "hallucinaties-waarschijnlijkheid-en-betrouwbaarheid", title: "Hallucinaties, waarschijnlijkheid en betrouwbaarheid", kind: "exercise", minutes: 20, summary: "Vijf antwoorden met elk één verzonnen detail. Vind ze, en leer de controles die ze tegenhouden." },
       ],
       quiz: [
@@ -85,7 +85,7 @@ export const aiVoorOndernemers: Course = {
       promise: "Je herkent wat je ziet, van chatbot tot agent — en weet wat speculatie is.",
       lessons: [
         { slug: "chatbots-en-ai-assistants", title: "Chatbots en AI-assistenten", kind: "read", minutes: 10, summary: "Van de FAQ-bot van tien jaar geleden naar een assistent die jouw documenten meeleest." },
-        { slug: "multimodale-ai", title: "Multimodale AI", kind: "read", minutes: 10, summary: "Tekst, beeld, audio en video in één model. Wat dat praktisch mogelijk maakt voor een klein bedrijf." },
+        { slug: "multimodale-ai", scene: "multimodaal-vier-ingangen", version: 2, title: "Multimodale AI", kind: "read", minutes: 10, summary: "Tekst, beeld, audio en video in één model. Wat dat praktisch mogelijk maakt voor een klein bedrijf." },
         { slug: "reasoning-modellen", title: "Reasoning-modellen", kind: "read", minutes: 12, summary: "Modellen die eerst 'nadenken' voordat ze antwoorden: wanneer dat loont en wanneer het geldverspilling is." },
         { slug: "ai-agents", scene: "assistent-of-agent", version: 2, title: "AI-agents", kind: "explain", minutes: 14, summary: "Een agent voert stappen uit in plaats van alleen te antwoorden. Wat dat betekent, en waarom je er voorlopig voorzichtig mee bent." },
         { slug: "ai-agi-en-superintelligence", title: "AI, AGI en superintelligentie", kind: "read", minutes: 12, summary: "Wat deze termen betekenen, wat er nu kan en wat speculatie is — neutraal, zonder doemdenken en zonder evangelie." },

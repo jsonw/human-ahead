@@ -53,7 +53,7 @@ test.describe("demo member experience", () => {
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
 
     // De afrondknop staat pas op de laatste stap.
-    const complete = page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ });
+    const complete = page.getByRole("button", { name: /^(Rond deze les af|Afgerond)$/ });
     await expect(complete).toBeHidden();
     await tabs.nth(total - 1).click();
     await expect(complete).toBeVisible();
@@ -64,7 +64,10 @@ test.describe("demo member experience", () => {
     const stage = page.locator("[data-scene]");
     await expect(stage).toBeVisible();
     const svg = stage.locator("> svg");
-    await expect(svg).toHaveAttribute("role", "img");
+    // In een les zijn de objecten te selecteren: het podium is een benoemde groep knoppen, geen afbeelding.
+    await expect(svg).toHaveAttribute("role", "group");
+    await expect(svg).toHaveAttribute("aria-label", /.{20,}/);
+    await expect(stage.locator('[data-object][role="button"]').first()).toHaveAttribute("tabindex", "0");
 
     // Stap 1: twee objecten zichtbaar, de rest wacht.
     const visibleObjects = async () => page.evaluate(() => [...document.querySelectorAll("[data-object]")].filter((g) => (g as HTMLElement).style.display !== "none").length);
@@ -106,11 +109,14 @@ test.describe("demo member experience", () => {
     await expect(stage).toHaveAttribute("data-playing", "true");
     expect(page.url()).toMatch(/#stap-\d+$/);
 
-    // Laatste stap: alles in beeld, leerdoelen afgevinkt, afronden beschikbaar.
+    // Laatste scènestap: alles in beeld, leerdoelen afgevinkt; daarna de afronding als eigen stap.
     await page.getByRole("tab", { name: /Samengevat/ }).click();
     await page.waitForTimeout(3500);
     expect(await visibleObjects()).toBe(7);
-    await expect(page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ })).toBeVisible();
+    await page.getByRole("button", { name: "Rond deze les af" }).click();
+    await expect(page.getByRole("tab", { name: "Afronden" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("button", { name: /^(Rond deze les af|Afgerond)$/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: /notities/i }).or(page.getByRole("textbox"))).toBeVisible();
   });
 
   test("every animated lesson plays all steps and choices without errors or leftovers", async ({ page }) => {
@@ -129,7 +135,8 @@ test.describe("demo member experience", () => {
       const stage = page.locator("[data-scene]");
       await expect(stage, path).toBeVisible();
       const tabs = page.getByRole("tab");
-      const total = await tabs.count();
+      // De laatste pil is de afronding (geen scène); die hoort niet bij de afspeelcontrole.
+      const total = (await tabs.count()) - 1;
       expect(total, path).toBeGreaterThanOrEqual(5);
       for (let i = 0; i < total; i++) {
         await tabs.nth(i).click();
@@ -146,7 +153,8 @@ test.describe("demo member experience", () => {
       await expect(stage).toHaveAttribute("data-playing", "false", { timeout: 25000 });
       const particles = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
       expect(particles, path).toBe(0);
-      await expect(page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ })).toBeVisible();
+      await tabs.nth(total).click();
+      await expect(page.getByRole("button", { name: /^(Rond deze les af|Afgerond)$/ })).toBeVisible();
     }
     expect(errors).toEqual([]);
   });
@@ -178,8 +186,8 @@ test.describe("demo member experience", () => {
     await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon#stap-99");
     await expect(page.locator("h1")).toContainText("AI zonder jargon");
     await expect(page.getByText(/wordt nog geschreven/)).toHaveCount(0);
-    // The seeded demo has this course at 100%, so the button toggles from "Afgerond" back to "Les afronden" and vice versa.
-    const complete = page.getByRole("button", { name: /^(Les afronden|Afgerond)$/ });
+    // The seeded demo has this course at 100%, so the button toggles from "Afgerond" back to "Rond deze les af" and vice versa.
+    const complete = page.getByRole("button", { name: /^(Rond deze les af|Afgerond)$/ });
     await complete.scrollIntoViewIfNeeded();
     const before = (await complete.textContent())?.trim();
     await complete.click();

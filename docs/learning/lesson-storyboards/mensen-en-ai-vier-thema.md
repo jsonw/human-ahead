@@ -54,7 +54,7 @@ AI neemt het deel over dat uit taal, structuur en herhaling bestaat: het eerste 
 
 ### 2. Controle: lezen is werk
 
-**Soort:** Techniek · **duur tijdlijn:** 3413 ms · **wat verandert:** Leestijd, Leestijd → Medewerker
+**Soort:** Techniek · **duur tijdlijn:** 999 ms · **wat verandert:** Leestijd, Leestijd · Medewerker
 
 **Uitleg**
 
@@ -67,11 +67,10 @@ Als een offerte vroeger een uur kostte en nu twintig minuten, is vijf minuten le
 | 0 | enter | `leestijd` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd |
 | 308 | draw | `leestijd>medewerker` | 571 |  |
-| 879 | travel | `leestijd>medewerker` | 2454 | 1× data |
-| 3413 | state | `leestijd` | 0 | ok |
-| 3413 | state | `medewerker` | 0 | busy |
+| 999 | state | `leestijd` | 0 | ok |
+| 999 | state | `medewerker` | 0 | busy |
 
-**Tekstalternatief:** Controle: lezen is werk. Verschijnt: Leestijd. Een pakketje data reist van Leestijd naar Medewerker. Leestijd wordt gelukt. Medewerker wordt bezig.
+**Tekstalternatief:** Controle: lezen is werk. Verschijnt: Leestijd. Leestijd hoort bij Medewerker. Leestijd wordt gelukt. Medewerker wordt bezig.
 
 ### 3. Een plek voor gevonden fouten
 
@@ -96,7 +95,7 @@ Als iemand een fout ontdekt in AI-output die bijna naar buiten ging, moet dat er
 
 ### 4. Vaardigheden: passend bij de rol
 
-**Soort:** Techniek · **duur tijdlijn:** 5369 ms · **wat verandert:** Leerplan per rol, Leerplan per rol → Medewerker
+**Soort:** Techniek · **duur tijdlijn:** 1113 ms · **wat verandert:** Leerplan per rol, Leerplan per rol · Medewerker
 
 **Uitleg**
 
@@ -109,10 +108,9 @@ AI-geletterdheid geldt sinds februari 2025: geen verplicht certificaat, wel aant
 | 0 | enter | `leerplan` | 560 | van below |
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd, fouten, leerplan |
 | 308 | draw | `leerplan>medewerker` | 685 |  |
-| 993 | travel | `leerplan>medewerker` | 4296 | 1× data |
-| 5369 | state | `leerplan` | 0 | ok |
+| 1113 | state | `leerplan` | 0 | ok |
 
-**Tekstalternatief:** Vaardigheden: passend bij de rol. Verschijnt: Leerplan per rol. Een pakketje data reist van Leerplan per rol naar Medewerker. Leerplan per rol wordt gelukt.
+**Tekstalternatief:** Vaardigheden: passend bij de rol. Verschijnt: Leerplan per rol. Leerplan per rol hoort bij Medewerker. Leerplan per rol wordt gelukt.
 
 ### 5. Verandering: weerstand is informatie
 
@@ -157,7 +155,7 @@ Een medewerker weigert AI te gebruiken uit angst voor zijn baan. Wat is de beste
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5716 ms · **wat verandert:** Assistent → Concept, Concept → Medewerker, Leestijd → Medewerker, Medewerker → Plek voor fouten, Leerplan per rol → Medewerker, Medewerker → Collega die niet wil
+**Soort:** Samenvatting · **duur tijdlijn:** 5196 ms · **wat verandert:** Assistent → Concept, Concept → Medewerker, Leestijd · Medewerker, Medewerker → Plek voor fouten, Leerplan per rol · Medewerker, Medewerker → Collega die niet wil
 
 **Uitleg**
 
@@ -170,11 +168,9 @@ AI verandert taken, niet banen: conceptwerk verschuift, oordeel en relatie worde
 | 0 | focus | `camera` | 900 | op ai, concept, medewerker, leestijd, fouten, leerplan, scepticus |
 | 120 | travel | `ai>concept` | 2454 | 1× request |
 | 380 | travel | `concept>medewerker` | 2450 | 1× request |
-| 640 | travel | `leestijd>medewerker` | 2454 | 1× request |
-| 900 | travel | `medewerker>fouten` | 4296 | 1× request |
-| 1160 | travel | `leerplan>medewerker` | 4296 | 1× request |
-| 1420 | travel | `medewerker>scepticus` | 4296 | 1× request |
-| 1680 | state | `medewerker` | 0 | ok |
-| 1680 | state | `scepticus` | 0 | ok |
+| 640 | travel | `medewerker>fouten` | 4296 | 1× request |
+| 900 | travel | `medewerker>scepticus` | 4296 | 1× request |
+| 1160 | state | `medewerker` | 0 | ok |
+| 1160 | state | `scepticus` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Assistent naar Concept. Een vraag reist van Concept naar Medewerker. Een vraag reist van Leestijd naar Medewerker. Een vraag reist van Medewerker naar Plek voor fouten. Een vraag reist van Leerplan per rol naar Medewerker. Een vraag reist van Medewerker naar Collega die niet wil. Medewerker wordt gelukt. Collega die niet wil wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Assistent naar Concept. Een vraag reist van Concept naar Medewerker. Leestijd hoort bij Medewerker. Een vraag reist van Medewerker naar Plek voor fouten. Leerplan per rol hoort bij Medewerker. Een vraag reist van Medewerker naar Collega die niet wil. Medewerker wordt gelukt. Collega die niet wil wordt gelukt.

@@ -39,7 +39,8 @@ export function AttentionLab() {
         )
       }
     >
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label={`Aandachtsgewichten vanuit ${ATTENTION_SENTENCE[focus]}`}>
+      <div className="scroll-thin overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full min-w-[620px]" role="img" aria-label={`Aandachtsgewichten vanuit ${ATTENTION_SENTENCE[focus]}`}>
         {rows.map(([j, w]) => {
           const a = x(focus);
           const b = x(j);
@@ -67,6 +68,7 @@ export function AttentionLab() {
           );
         })}
       </svg>
+      </div>
     </LabFrame>
   );
 }

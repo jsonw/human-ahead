@@ -83,6 +83,11 @@ export class Camera {
     this.userOffset = { dx: 0, dy: 0, zoom: 1 };
   }
 
+  /** Zoom die de gebruiker zelf koos (1 = passend). */
+  get userZoom() {
+    return this.userOffset.zoom;
+  }
+
   get isMoving() {
     return this.current.cx !== this.to.cx || this.current.cy !== this.to.cy || this.current.w !== this.to.w;
   }

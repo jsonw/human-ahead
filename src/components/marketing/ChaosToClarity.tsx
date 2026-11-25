@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
 const noise = ["ChatGPT", "Claude", "Gemini", "GEO", "MCP", "Agents", "n8n", "Lovable", "AI Search", "RAG", "Copilot", "Perplexity", "LLM", "Automatisering", "Reasoning", "Prompting"];
 
 const order = [
-  { icon: BookOpen, label: "Learn", sub: "Begrijp wat ertoe doet" },
-  { icon: Hammer, label: "Build", sub: "Pas het toe op je bedrijf" },
-  { icon: BarChart3, label: "Measure", sub: "Zie wat er gebeurt" },
-  { icon: Lightbulb, label: "Improve", sub: "Weet wat je hierna doet" },
+  { icon: BookOpen, label: "Leren", sub: "Begrijp wat ertoe doet" },
+  { icon: Hammer, label: "Bouwen", sub: "Pas het toe op je bedrijf" },
+  { icon: BarChart3, label: "Meten", sub: "Zie wat er gebeurt" },
+  { icon: Lightbulb, label: "Verbeteren", sub: "Weet wat je hierna doet" },
 ];
 
 /**

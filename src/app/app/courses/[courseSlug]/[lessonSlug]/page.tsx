@@ -10,6 +10,7 @@ import { LessonPlayer } from "@/components/learn/LessonPlayer";
 import { ScenePlayer } from "@/components/learn/ScenePlayer";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
 import { NotesPanel } from "@/components/learn/NotesPanel";
+import { ResourceList } from "@/components/learn/ResourceList";
 import { VideoPlayer } from "@/components/learn/VideoPlayer";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -133,11 +134,27 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
           title={lesson.title}
           courseTitle={course.title}
           courseHref={`/app/courses/${course.slug}`}
-          prev={prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null}
-          next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null}
+          position={{ moduleNumber: course.modules.indexOf(courseModule) + 1, moduleTitle: courseModule.title, lessonIndex: courseModule.lessons.findIndex((l) => l.slug === lesson.slug) + 1, lessonTotal: courseModule.lessons.length, minutes: lesson.minutes }}
           nav={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />}
-          extra={<SceneLessonExtra Body={Body} />}
-          finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
+          finale={{
+            prev: prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null,
+            next: next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null,
+            quiz: isLastInModule && quizHref ? { href: quizHref, title: courseModule.title } : null,
+            complete: (
+              <div className="flex flex-wrap items-center gap-3">
+                <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done.has(lesson.slug)} />
+                <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} compact />
+                <div className="[&>p]:mt-0">
+                  <CorrectionNote path={`/app/courses/${course.slug}/${lesson.slug}`} />
+                </div>
+              </div>
+            ),
+            notes: <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />,
+            resources: course.resources,
+            paid,
+            sources: lesson.sources,
+            extra: <SceneLessonExtra Body={Body} />,
+          }}
         />
       </div>
     );
@@ -146,7 +163,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
   // Tekstles: hetzelfde kader en dezelfde balk als een scèneles, met de boom links en de tekst rechts.
   return (
     <div data-wide style={courseStyle(course.slug)} className="surface overflow-hidden rounded-[14px]">
-      <LessonBar courseTitle={course.title} courseHref={`/app/courses/${course.slug}`} title={lesson.title} />
+      <LessonBar courseTitle={course.title} courseHref={`/app/courses/${course.slug}`} title={lesson.title} tree={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />} />
       <div className="lg:grid lg:grid-cols-[288px_minmax(0,1fr)]">
         <div className="hidden border-r border-line lg:block">
           <div className="sticky top-4 h-[calc(100dvh-2rem)]">
@@ -162,7 +179,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
                 {Body ? <Body /> : notFound()}
               </div>
             }
-            finale={<LessonFinale course={course} lesson={lesson} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
+            finale={<LessonFinale course={course} lesson={lesson} paid={paid} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
           />
         </article>
       </div>
@@ -174,9 +191,10 @@ type Chip = { icon?: typeof Clock; label: string };
 
 
 /** Afronden, notities, materiaal en vorige/volgende les. Als servercomponent, zodat de clientspeler één element krijgt. */
-function LessonFinale({ course, lesson, done, bookmarked, note, isLastInModule, quizHref, prev, next }: {
+function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInModule, quizHref, prev, next }: {
   course: NonNullable<ReturnType<typeof getCourse>>;
   lesson: { slug: string; title: string };
+  paid: boolean;
   done: boolean;
   bookmarked: boolean;
   note: Awaited<ReturnType<Awaited<ReturnType<typeof requireSession>>["repo"]["getNote"]>>;
@@ -204,18 +222,12 @@ function LessonFinale({ course, lesson, done, bookmarked, note, isLastInModule, 
               <div className="mt-8 grid gap-5 lg:grid-cols-2">
                 <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />
                 {course.resources.length > 0 && (
-                  <Card variant="quiet" padding="md">
-                    <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal bij deze cursus</p>
-                    <ul className="mt-3 space-y-2 text-copy">
-                      {course.resources.map((r) => (
-                        <li key={r.title}>
-                          <Link href={`/app/templates?course=${course.slug}`} className="text-fg-muted transition-colors hover:text-fg">
-                            {r.title}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
+                  <div>
+                    <p className="eyebrow">Materiaal bij deze cursus</p>
+                    <div className="mt-2">
+                      <ResourceList resources={course.resources} paid={paid} compact />
+                    </div>
+                  </div>
                 )}
               </div>
 

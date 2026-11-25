@@ -80,7 +80,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v2 (8 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Wat AI eigenlijk is",
@@ -108,7 +108,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -191,7 +191,7 @@
   "interaction": "keuze: variant A/B/C met meetwaarden per variant",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, memory, ai-model, result · choice met exit/enter",
-  "status": "nog tekstles",
+  "status": "scène v2 (7 stappen, 0 lay-outfouten)",
   "course": "ai-voor-ondernemers",
   "courseTitle": "AI voor ondernemers",
   "module": "Het nieuwe AI-landschap",
@@ -219,7 +219,7 @@
   ],
   "pattern": "interactive-comparison",
   "rationale": "twee of meer varianten naast elkaar",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -2052,7 +2052,7 @@
   "interaction": "objecten laag voor laag; kennischeck op het kernbegrip",
   "sequence": "objecten: Organization → Article → Course → BreadcrumbList; per stap één object erbij, verbinding tekent, pakketje reist, status wisselt",
   "engineParts": "memory, document, knowledge-base, ai-model · enter, highlight",
-  "status": "nog tekstles",
+  "status": "scène v2 (7 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "Gestructureerde data",
@@ -2082,7 +2082,7 @@
   ],
   "pattern": "progressive-concept",
   "rationale": "begrip dat laag voor laag wordt opgebouwd",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {
@@ -2402,7 +2402,7 @@
   "interaction": "de bouwstappen als scènestappen; keuze op het belangrijkste oordeel",
   "sequence": "objecten uit de kopstructuur van de les afleiden; per stap één begrip in beeld",
   "engineParts": "document ×n, ai-model, memory, result · enter stagger",
-  "status": "nog tekstles",
+  "status": "scène v2 (8 stappen, 0 lay-outfouten)",
   "course": "seo-geo-ai-search",
   "courseTitle": "SEO + GEO: gevonden worden in Google én AI",
   "module": "AI-zichtbaarheid meten",
@@ -2425,7 +2425,7 @@
   ],
   "pattern": "practical-workflow",
   "rationale": "hands-on: stappen die de lezer zelf uitvoert",
-  "scene": "nee",
+  "scene": "ja",
   "priority": 3
  },
  {

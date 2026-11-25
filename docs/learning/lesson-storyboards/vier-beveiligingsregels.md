@@ -118,7 +118,7 @@ Formuliervelden, URL-parameters, bestanden, webhookberichten, antwoorden van een
 
 ### 5. Regel 4: least privilege
 
-**Soort:** Techniek · **duur tijdlijn:** 7709 ms · **wat verandert:** Least privilege, Least privilege → Server, Least privilege → AI-dienst
+**Soort:** Techniek · **duur tijdlijn:** 1760 ms · **wat verandert:** Least privilege, Least privilege · Server, Least privilege · AI-dienst
 
 **Uitleg**
 
@@ -131,13 +131,11 @@ Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een leessle
 | 0 | enter | `rechten` | 560 | van below |
 | 0 | focus | `camera` | 900 | op browser, server, env, rls, validatie, ai, rechten |
 | 308 | draw | `rechten>server` | 657 |  |
-| 965 | travel | `rechten>server` | 3843 | 1× data |
-| 4888 | draw | `rechten>ai` | 555 |  |
-| 5443 | travel | `rechten>ai` | 2186 | 1× data |
-| 7709 | state | `rechten` | 0 | ok |
-| 7709 | state | `ai` | 0 | ok |
+| 1085 | draw | `rechten>ai` | 555 |  |
+| 1760 | state | `rechten` | 0 | ok |
+| 1760 | state | `ai` | 0 | ok |
 
-**Tekstalternatief:** Regel 4: least privilege. Verschijnt: Least privilege. Een pakketje data reist van Least privilege naar Server. Een pakketje data reist van Least privilege naar AI-dienst. Least privilege wordt gelukt. AI-dienst wordt gelukt.
+**Tekstalternatief:** Regel 4: least privilege. Verschijnt: Least privilege. Least privilege hoort bij Server. Least privilege hoort bij AI-dienst. Least privilege wordt gelukt. AI-dienst wordt gelukt.
 
 ### 6. Controleer jezelf
 
@@ -162,7 +160,7 @@ Je vult letters in een getalveld, een datum in het jaar 1800, en klikt twee keer
 
 ### 7. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 6628 ms · **wat verandert:** Browser → Server, Omgevingsvariabelen → Server, Server → Autorisatie, Autorisatie → Server, Browser → Validatie, AI-dienst → Validatie, Validatie → Server, Least privilege → Server, Least privilege → AI-dienst
+**Soort:** Samenvatting · **duur tijdlijn:** 6628 ms · **wat verandert:** Browser → Server, Omgevingsvariabelen → Server, Server → Autorisatie, Autorisatie → Server, Browser → Validatie, AI-dienst → Validatie, Validatie → Server, Least privilege · Server, Least privilege · AI-dienst
 
 **Uitleg**
 
@@ -180,12 +178,10 @@ Sleutels in omgevingsvariabelen, rechten aan de serverkant, geen invoer vertrouw
 | 1160 | travel | `browser>validatie` | 5468 | 1× request |
 | 1420 | travel | `ai>validatie` | 4371 | 1× request |
 | 1680 | travel | `validatie>server` | 3843 | 1× request |
-| 1940 | travel | `rechten>server` | 3843 | 1× request |
-| 2200 | travel | `rechten>ai` | 2186 | 1× request |
-| 2460 | state | `server` | 0 | ok |
-| 2460 | state | `env` | 0 | ok |
-| 2460 | state | `rls` | 0 | ok |
-| 2460 | state | `validatie` | 0 | ok |
-| 2460 | state | `rechten` | 0 | ok |
+| 1940 | state | `server` | 0 | ok |
+| 1940 | state | `env` | 0 | ok |
+| 1940 | state | `rls` | 0 | ok |
+| 1940 | state | `validatie` | 0 | ok |
+| 1940 | state | `rechten` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Browser naar Server. Een vraag reist van Omgevingsvariabelen naar Server. Een vraag reist van Server naar Autorisatie. Een vraag reist van Autorisatie naar Server. Een vraag reist van Browser naar Validatie. Een vraag reist van AI-dienst naar Validatie. Een vraag reist van Validatie naar Server. Een vraag reist van Least privilege naar Server. Een vraag reist van Least privilege naar AI-dienst. Server wordt gelukt. Omgevingsvariabelen wordt gelukt. Autorisatie wordt gelukt. Validatie wordt gelukt. Least privilege wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Browser naar Server. Een vraag reist van Omgevingsvariabelen naar Server. Een vraag reist van Server naar Autorisatie. Een vraag reist van Autorisatie naar Server. Een vraag reist van Browser naar Validatie. Een vraag reist van AI-dienst naar Validatie. Een vraag reist van Validatie naar Server. Least privilege hoort bij Server. Least privilege hoort bij AI-dienst. Server wordt gelukt. Omgevingsvariabelen wordt gelukt. Autorisatie wordt gelukt. Validatie wordt gelukt. Least privilege wordt gelukt.

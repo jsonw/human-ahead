@@ -65,7 +65,7 @@ Iemand schrijft op: als dit, dan dat. De routeplanner, de thermostaat, het spamf
 
 ### 3. Laag 2: machine learning
 
-**Soort:** Techniek · **duur tijdlijn:** 2662 ms · **wat verandert:** Machine learning, Regels → Machine learning
+**Soort:** Techniek · **duur tijdlijn:** 956 ms · **wat verandert:** Machine learning, Regels → Machine learning
 
 **Uitleg**
 
@@ -78,14 +78,13 @@ In plaats van regels te schrijven geef je het systeem duizenden voorbeelden; het
 | 0 | enter | `ml` | 560 | van below |
 | 0 | focus | `camera` | 900 | op regels, ml |
 | 308 | draw | `regels>ml` | 528 |  |
-| 836 | travel | `regels>ml` | 1746 | 1× data |
-| 2662 | state | `ml` | 0 | ok |
+| 956 | state | `ml` | 0 | ok |
 
-**Tekstalternatief:** Laag 2: machine learning. Verschijnt: Machine learning. Een pakketje data reist van Regels naar Machine learning. Machine learning wordt gelukt.
+**Tekstalternatief:** Laag 2: machine learning. Verschijnt: Machine learning. Regels leidt naar Machine learning. Machine learning wordt gelukt.
 
 ### 4. Laag 3: generatieve AI
 
-**Soort:** Techniek · **duur tijdlijn:** 2673 ms · **wat verandert:** Generatieve AI, Machine learning → Generatieve AI
+**Soort:** Techniek · **duur tijdlijn:** 956 ms · **wat verandert:** Generatieve AI, Machine learning → Generatieve AI
 
 **Uitleg**
 
@@ -98,14 +97,13 @@ De sprong van de laatste jaren: het systeem herkent niet alleen patronen, het ma
 | 0 | enter | `genai` | 560 | van below |
 | 0 | focus | `camera` | 900 | op regels, ml, genai |
 | 308 | draw | `ml>genai` | 528 |  |
-| 836 | travel | `ml>genai` | 1757 | 1× data |
-| 2673 | state | `genai` | 0 | ok |
+| 956 | state | `genai` | 0 | ok |
 
-**Tekstalternatief:** Laag 3: generatieve AI. Verschijnt: Generatieve AI. Een pakketje data reist van Machine learning naar Generatieve AI. Generatieve AI wordt gelukt.
+**Tekstalternatief:** Laag 3: generatieve AI. Verschijnt: Generatieve AI. Machine learning leidt naar Generatieve AI. Generatieve AI wordt gelukt.
 
 ### 5. Laag 4: agents
 
-**Soort:** Techniek · **duur tijdlijn:** 2662 ms · **wat verandert:** Agent, Generatieve AI → Agent
+**Soort:** Techniek · **duur tijdlijn:** 956 ms · **wat verandert:** Agent, Generatieve AI → Agent
 
 **Uitleg**
 
@@ -120,10 +118,9 @@ Generatieve AI die zelf stappen zet in andere systemen: mail versturen, een reco
 | 0 | enter | `agent` | 560 | van below |
 | 0 | focus | `camera` | 900 | op regels, ml, genai, agent |
 | 308 | draw | `genai>agent` | 528 |  |
-| 836 | travel | `genai>agent` | 1746 | 1× response |
-| 2662 | state | `agent` | 0 | warn |
+| 956 | state | `agent` | 0 | warn |
 
-**Tekstalternatief:** Laag 4: agents. Verschijnt: Agent. Een antwoord reist van Generatieve AI naar Agent. Agent wordt een waarschuwing.
+**Tekstalternatief:** Laag 4: agents. Verschijnt: Agent. Generatieve AI leidt naar Agent. Agent wordt een waarschuwing.
 
 ### 6. Controleer jezelf
 

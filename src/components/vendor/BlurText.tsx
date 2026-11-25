@@ -115,6 +115,7 @@ const BlurText: React.FC<BlurTextProps> = ({
 
   return (
     <p ref={ref} data-settled={settled ? 'true' : 'false'} className={`blur-text ${className} flex flex-wrap`}>
+      <span className="sr-only">{text}</span>
       {elements.map((segment, index) => {
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
 
@@ -126,7 +127,7 @@ const BlurText: React.FC<BlurTextProps> = ({
         };
 
         return (
-          <motion.span
+          <motion.span aria-hidden
             key={index}
             initial={fromSnapshot}
             animate={inView ? animateKeyframes : fromSnapshot}

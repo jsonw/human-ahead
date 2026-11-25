@@ -15,8 +15,11 @@ test.describe("labs", () => {
     const tokenizer = page.locator("[data-lab]").filter({ hasText: "Tekst wordt stukjes" });
     const tokens = tokenizer.getByRole("list", { name: "Tokens" }).getByRole("listitem");
     await expect(tokens).toHaveCount(18);
-    await tokenizer.getByRole("textbox").fill("Klant belt.");
-    await expect(tokens).toHaveCount(3);
+    // De server levert de lijst al; tot de lab-chunk gehydrateerd is, reageert het veld nog niet. Herhaal tot het lab antwoordt.
+    await expect(async () => {
+      await tokenizer.getByRole("textbox").fill("Klant belt.");
+      await expect(tokens).toHaveCount(3, { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
 
     // Stap 4 bevat het volgend-woordlab; stap 3 verbergt het.
     const next = page.locator("[data-lab]").filter({ hasText: "Voorspel, voeg toe" });
@@ -53,5 +56,21 @@ test.describe("labs", () => {
     const tokenizer = page.locator("[data-lab]").filter({ hasText: "Tekst wordt stukjes" });
     const chip = tokenizer.getByRole("list", { name: "Tokens" }).getByRole("listitem").first().locator("span").first();
     await expect(chip).toHaveCSS("opacity", "1");
+  });
+
+  test("pattern or fact: the most probable continuation wins, the check shows which one has a source", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/app/courses/ai-voor-ondernemers/hallucinaties-waarschijnlijkheid-en-betrouwbaarheid#stap-3");
+    const lab = page.locator("[data-lab]").filter({ hasText: "Het waarschijnlijkste" });
+    await expect(lab).toBeVisible();
+    await expect(async () => {
+      await lab.getByRole("button", { name: "Laat het model kiezen" }).click();
+      await expect(lab).toContainText("Het model koos", { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    // Temperatuur 0: het plausibele 9 procent (46%) wint van het juiste 0 procent (34%).
+    await expect(lab).toContainText("“9 procent”: het vervolg met de hoogste kans (46%)");
+    await lab.getByRole("button", { name: "Controleer" }).click();
+    await expect(lab).toContainText("1 van 3");
+    await expect(lab).toContainText("nultarief");
   });
 });

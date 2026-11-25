@@ -70,7 +70,8 @@ test.describe("public site", () => {
     await expect(page).toHaveURL(/\/courses\/ai-assistenten\/preview\/hoe-werkt-een-ai-assistent/);
     const stage = page.locator("[data-scene]");
     await expect(stage).toBeVisible();
-    await page.getByRole("tab", { name: /Samengevat/ }).click();
+    // De afronding is de laatste stap van de les; daar staat de vervolgstap.
+    await page.getByRole("tab", { name: /Afronden/ }).click();
     const cta = page.getByRole("link", { name: /Maak een gratis account/ });
     await expect(cta).toBeVisible();
     expect(await cta.getAttribute("href")).toContain(encodeURIComponent("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent"));

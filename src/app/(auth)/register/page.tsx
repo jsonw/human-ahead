@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { findLesson, getCourse } from "@/content/courses";
 import { Check } from "lucide-react";
 import { GoogleButton, RegisterForm } from "@/components/auth/AuthForms";
 import { foundingOffer, getPlan, type PlanId } from "@/config/pricing";
@@ -13,6 +14,19 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
   const raw = typeof params.plan === "string" ? params.plan : "explore";
   const planParam = ["explore", "ahead", "ahead-pro", "founding"].includes(raw) ? raw : "explore";
   const plan = getPlan((planParam === "founding" ? "ahead" : planParam) as PlanId);
+  // Waar de bezoeker vandaan komt, blijft zichtbaar: een les, een cursus of de demo.
+  const nextPath = typeof params.next === "string" ? params.next : "";
+  const courseParam = typeof params.course === "string" ? getCourse(params.course) : undefined;
+  const lessonMatch = /^\/app\/courses\/([^/]+)\/([^/#?]+)/.exec(nextPath);
+  const lessonCourse = lessonMatch ? getCourse(lessonMatch[1]) : undefined;
+  const lessonTitle = lessonCourse ? findLesson(lessonCourse, lessonMatch![2])?.lesson.title : undefined;
+  const context = lessonTitle
+    ? `Na registratie ga je verder met: ${lessonTitle} (${lessonCourse!.title}).`
+    : courseParam
+      ? `Je koos: ${courseParam.title}. Na registratie staat de cursus voor je klaar.`
+      : params.from === "demo"
+        ? "Je komt uit de demo. Met een eigen account bewaar je je voortgang, notities en materiaal."
+        : null;
   const isFounding = planParam === "founding" && foundingOffer.active;
 
   return (
@@ -24,6 +38,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
             ? "Een account is genoeg om te beginnen. Geen betaalgegevens nodig."
             : "Maak eerst je account aan. Na het bevestigen van je e-mailadres rond je het lidmaatschap af."}
         </p>
+        {context && <p className="mt-3 rounded-[10px] bg-bg-muted px-4 py-3 text-sm text-fg">{context}</p>}
         {!supabaseConfigured && (
           <p className="mt-6 rounded-md border border-line bg-bg-muted/60 px-4 py-3 text-sm text-fg-muted">
             Registreren werkt zodra de database is gekoppeld. Zie <code className="font-mono text-xs">.env.example</code>.

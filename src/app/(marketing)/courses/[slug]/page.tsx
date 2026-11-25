@@ -95,7 +95,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             {/* Mobiele actie: op smalle schermen staat de rail onderaan, dus hier de CTA. */}
             <div className="mt-8 flex flex-wrap gap-3 lg:hidden">
               <Button href={`/register?plan=ahead&course=${course.slug}`}>
-                Krijg toegang
+                Word Ahead voor deze cursus
                 <ArrowRight className="size-4" aria-hidden />
               </Button>
               {firstFree && (
@@ -231,12 +231,12 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                   <span className="font-display text-h2 font-bold">{formatEuro(ahead.yearly!)}</span>
                   <span className="text-copy text-fg-subtle">per jaar</span>
                 </p>
-                {perMonth !== null && <p className="text-copy text-fg-subtle">≈ {formatEuro(perMonth, 2)} per maand · alle negen cursussen</p>}
+                {perMonth !== null && <p className="text-copy text-fg-subtle">{formatEuro(perMonth, 2)} per maand · alle negen cursussen</p>}
               </div>
 
               <div className="mt-5 flex flex-col gap-2.5">
                 <Button href={`/register?plan=ahead&course=${course.slug}`} size="lg">
-                  Krijg toegang
+                  Word Ahead voor deze cursus
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
                 {firstFree && (
@@ -262,7 +262,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 <ul className="mt-2 space-y-1">
                   {inPaths.map((p) => (
                     <li key={p.slug}>
-                      <Link href={`/paths/${p.slug}`} className="text-copy text-fg-muted underline-offset-4 hover:text-fg hover:underline">
+                      <Link href="/academy#paths" className="text-copy text-fg-muted underline-offset-4 hover:text-fg hover:underline">
                         {p.title}
                       </Link>
                     </li>
@@ -300,7 +300,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
       <CtaBand
         title={`Bouw je eigen ${course.builds}.`}
         body="Inbegrepen bij Ahead, samen met de andere acht cursussen, alle templates en de tools om te meten wat het oplevert."
-        primary={{ label: "Krijg toegang", href: `/register?plan=ahead&course=${course.slug}` }}
+        primary={{ label: "Word Ahead voor deze cursus", href: `/register?plan=ahead&course=${course.slug}` }}
         secondary={{ label: "Bekijk membership", href: "/membership" }}
       />
     </>

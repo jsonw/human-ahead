@@ -50,7 +50,7 @@ Een antwoordmachine zoekt de pagina die het makkelijkst te gebruiken is én iets
 
 ### 2. Directheid en bewijs
 
-**Soort:** Techniek · **duur tijdlijn:** 8093 ms · **wat verandert:** Directheid → Jouw pagina, Bewijs → Jouw pagina
+**Soort:** Techniek · **duur tijdlijn:** 1605 ms · **wat verandert:** Directheid · Jouw pagina, Bewijs · Jouw pagina
 
 **Uitleg**
 
@@ -62,17 +62,15 @@ Het antwoord staat in de eerste twee zinnen. En elke bewering hangt ergens aan: 
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel |
 | 120 | draw | `direct>pagina` | 555 |  |
-| 675 | travel | `direct>pagina` | 2189 | 1× data |
-| 2944 | draw | `bewijs>pagina` | 690 |  |
-| 3634 | travel | `bewijs>pagina` | 4379 | 1× data |
-| 8093 | state | `direct` | 0 | ok |
-| 8093 | state | `bewijs` | 0 | ok |
+| 795 | draw | `bewijs>pagina` | 690 |  |
+| 1605 | state | `direct` | 0 | ok |
+| 1605 | state | `bewijs` | 0 | ok |
 
-**Tekstalternatief:** Directheid en bewijs. Een pakketje data reist van Directheid naar Jouw pagina. Een pakketje data reist van Bewijs naar Jouw pagina. Directheid wordt gelukt. Bewijs wordt gelukt.
+**Tekstalternatief:** Directheid en bewijs. Directheid hoort bij Jouw pagina. Bewijs hoort bij Jouw pagina. Directheid wordt gelukt. Bewijs wordt gelukt.
 
 ### 3. Expertise en originele bijdrage
 
-**Soort:** Techniek · **duur tijdlijn:** 9841 ms · **wat verandert:** Expertise → Jouw pagina, Originele bijdrage → Jouw pagina
+**Soort:** Techniek · **duur tijdlijn:** 1707 ms · **wat verandert:** Expertise · Jouw pagina, Originele bijdrage · Jouw pagina
 
 **Uitleg**
 
@@ -84,13 +82,11 @@ Wie zegt dit, en waarom kan die het weten? En: de zin die alleen jij kon schrijv
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel |
 | 120 | draw | `expert>pagina` | 690 |  |
-| 810 | travel | `expert>pagina` | 4375 | 1× data |
-| 5265 | draw | `origineel>pagina` | 657 |  |
-| 5922 | travel | `origineel>pagina` | 3839 | 1× data |
-| 9841 | state | `expert` | 0 | ok |
-| 9841 | state | `origineel` | 0 | ok |
+| 930 | draw | `origineel>pagina` | 657 |  |
+| 1707 | state | `expert` | 0 | ok |
+| 1707 | state | `origineel` | 0 | ok |
 
-**Tekstalternatief:** Expertise en originele bijdrage. Een pakketje data reist van Expertise naar Jouw pagina. Een pakketje data reist van Originele bijdrage naar Jouw pagina. Expertise wordt gelukt. Originele bijdrage wordt gelukt.
+**Tekstalternatief:** Expertise en originele bijdrage. Expertise hoort bij Jouw pagina. Originele bijdrage hoort bij Jouw pagina. Expertise wordt gelukt. Originele bijdrage wordt gelukt.
 
 ### 4. Wat geciteerd wordt
 
@@ -138,7 +134,7 @@ AI schrijft een keurige pagina over warmtepompen uit algemene kennis. Bronwaardi
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 5259 ms · **wat verandert:** Directheid → Jouw pagina, Bewijs → Jouw pagina, Expertise → Jouw pagina, Originele bijdrage → Jouw pagina, Antwoordmachine → Jouw pagina, Jouw pagina → Antwoordmachine
+**Soort:** Samenvatting · **duur tijdlijn:** 4219 ms · **wat verandert:** Directheid · Jouw pagina, Bewijs · Jouw pagina, Expertise · Jouw pagina, Originele bijdrage · Jouw pagina, Antwoordmachine → Jouw pagina, Jouw pagina → Antwoordmachine
 
 **Uitleg**
 
@@ -149,13 +145,9 @@ Toets in vier vragen: eerste twee zinnen, onderstreepte beweringen, auteur, de z
 | start | actie | doel | duur | details |
 |---:|---|---|---:|---|
 | 0 | focus | `camera` | 900 | op pagina, direct, bewijs, expert, origineel, ai |
-| 120 | travel | `direct>pagina` | 2189 | 1× request |
-| 380 | travel | `bewijs>pagina` | 4379 | 1× request |
-| 640 | travel | `expert>pagina` | 4375 | 1× request |
-| 900 | travel | `origineel>pagina` | 3839 | 1× request |
-| 1160 | travel | `ai>pagina` | 3839 | 1× request |
-| 1420 | travel | `pagina>ai` | 3839 | 1× request |
-| 1680 | state | `pagina` | 0 | ok |
-| 1680 | state | `ai` | 0 | ok |
+| 120 | travel | `ai>pagina` | 3839 | 1× request |
+| 380 | travel | `pagina>ai` | 3839 | 1× request |
+| 640 | state | `pagina` | 0 | ok |
+| 640 | state | `ai` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Directheid naar Jouw pagina. Een vraag reist van Bewijs naar Jouw pagina. Een vraag reist van Expertise naar Jouw pagina. Een vraag reist van Originele bijdrage naar Jouw pagina. Een vraag reist van Antwoordmachine naar Jouw pagina. Een vraag reist van Jouw pagina naar Antwoordmachine. Jouw pagina wordt gelukt. Antwoordmachine wordt gelukt.
+**Tekstalternatief:** Samengevat. Directheid hoort bij Jouw pagina. Bewijs hoort bij Jouw pagina. Expertise hoort bij Jouw pagina. Originele bijdrage hoort bij Jouw pagina. Een vraag reist van Antwoordmachine naar Jouw pagina. Een vraag reist van Jouw pagina naar Antwoordmachine. Jouw pagina wordt gelukt. Antwoordmachine wordt gelukt.

@@ -29,7 +29,7 @@ Drie eigenschappen die je moet kennen:
 
 - **Aan of uit, per tabel.** RLS is standaard uit. Iemand moet het aanzetten, voor elke tabel afzonderlijk. Een gegenereerde app heeft het soms op de ene tabel wel en op de andere niet.
 - **Aan zonder regels betekent: niemand ziet iets.** Zet je RLS aan en maak je geen regel, dan geeft de database geen rijen vrij aan gewone gebruikers. Dat is veilig en onbruikbaar. Het verklaart waarom een tool soms zegt 'er laadde niets, dus ik heb RLS uitgezet'. Dat is de verkeerde oplossing.
-- **De beheersleutel omzeilt alles.** In Supabase heet die de service-role-sleutel. Hij is bedoeld voor de server, voor taken die over alle gebruikers heen gaan. Staat hij in de browser, dan is RLS betekenisloos. Dit is de combinatie die je altijd samen controleert: RLS aan én geen beheersleutel in de frontend.
+- **De beheersleutel omzeilt alles.** In Supabase heet die de geheime sleutel (*secret key*, voorheen service-role-sleutel). Hij is bedoeld voor de server, voor taken die over alle gebruikers heen gaan. Staat hij in de browser, dan is RLS betekenisloos. Dit is de combinatie die je altijd samen controleert: RLS aan én geen beheersleutel in de frontend.
 
 <MistakeCard mistake="De tool zette RLS uit omdat 'de pagina anders leeg bleef'." fix="Een lege pagina na het aanzetten van RLS betekent dat de regels nog ontbreken, niet dat RLS fout is. Vraag om de juiste regels per tabel. Uitzetten is kiezen voor 'het werkt' boven 'het klopt'." />
 
@@ -76,7 +76,7 @@ Ze laat de tool bouwen en vraagt: 'Is RLS ingeschakeld op de tabel antwoorden, e
   "Op elk van die tabellen is RLS ingeschakeld; de tool heeft dat bevestigd",
   "Per tabel zijn er regels voor lezen, toevoegen, wijzigen en verwijderen, en elke regel verwijst naar de ingelogde gebruiker of zijn rol",
   "Er is geen regel die altijd waar is",
-  "De beheersleutel (service role) staat alleen aan de serverkant, nooit in de browser",
+  "De beheersleutel (secret key, voorheen service role) staat alleen aan de serverkant, nooit in de browser",
   "Ik heb met twee testaccounts geprobeerd via de URL andermans rij te openen en kreeg niets terug",
 ]} />
 

@@ -4,7 +4,9 @@ import { FAQ } from "@/components/marketing/FAQ";
 import { PricingSection } from "@/components/marketing/PricingSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { getPlan } from "@/config/pricing";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { foundingOffer, getPlan } from "@/config/pricing";
 import { JsonLd, breadcrumbLd, faqLd } from "@/lib/seo";
 import { demoEnabled } from "@/lib/demo";
 import { formatEuro } from "@/lib/utils";
@@ -33,7 +35,7 @@ export default function PricingPage() {
     <>
       <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Prijzen", path: "/pricing" }]), faqLd(faq)]} />
 
-      <Section className="pb-8 pt-14 sm:pt-20">
+      <Section className="pb-2 pt-14 sm:pt-20" spacing="flush">
         <Reveal>
           <SectionHeading
             eyebrow="Prijzen"
@@ -45,8 +47,22 @@ export default function PricingPage() {
         </Reveal>
       </Section>
 
-      <Section className="pt-4">
+      <Section className="pt-2" spacing="tight">
         <PricingSection showTeams showHeading={false} />
+        {foundingOffer.active && (
+          <div id="founding" className="mx-auto mt-10 max-w-3xl scroll-mt-24 rounded-[14px] border border-edge bg-bg-elevated p-7 text-center">
+            <Badge tone="neutral">Founding Members</Badge>
+            <h2 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">Bouw vanaf het begin mee.</h2>
+            <p className="mt-2 font-display text-xl font-semibold">
+              {formatEuro(foundingOffer.yearly)} voor je eerste jaar <span className="text-fg-subtle">in plaats van {formatEuro(getPlan(foundingOffer.regularPlan).yearly!)}</span>
+            </p>
+            <p className="mt-2 text-sm text-fg-muted">Ahead, Founding-badge, eerste toegang tot nieuwe functies.{foundingOffer.maxMembers ? ` Voor de eerste ${foundingOffer.maxMembers} leden.` : ""}</p>
+            <div className="mt-5">
+              <Button href="/register?plan=founding">Word Founding Member</Button>
+            </div>
+            <p className="mt-3 text-xs text-fg-subtle">Geen aftelklok, geen verzonnen schaarste.</p>
+          </div>
+        )}
         {demoEnabled && (
           <p className="mt-8 text-center text-sm text-fg-muted">
             Eerst zien hoe het van binnen werkt? <a href="/demo" className="text-accent-text underline underline-offset-4">Bekijk Human Ahead van binnen</a> — als lid, met echte voortgang.

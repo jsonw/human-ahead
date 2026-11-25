@@ -7,30 +7,24 @@ export const publicNav: Array<NavGroup | NavLink> = [
   {
     label: "Leren",
     links: [
-      { label: "Academy", href: "/academy", description: "Hoe leren bij Human Ahead werkt" },
       { label: "Cursussen", href: "/courses", description: "Negen cursussen, elk met een eindproject" },
+      { label: "Zo werkt leren", href: "/academy", description: "Elke les in beeld, stap voor stap" },
       { label: "Learning paths", href: "/academy#paths", description: "Gecureerde routes per doel" },
+      { label: "Probeer een gratis les", href: "/courses/ai-assistenten/preview/hoe-werkt-een-ai-assistent", description: "Zonder account, direct in beeld" },
     ],
   },
-  {
-    label: "Groeien",
-    links: [
-      { label: "AI Visibility", href: "/membership#visibility", description: "Zie of AI jouw bedrijf ziet" },
-      { label: "SEO + GEO", href: "/courses/seo-geo-ai-search", description: "Gevonden worden in Google én AI" },
-      { label: "Automatiseren", href: "/courses/ai-automatiseren", description: "Werk dat vanzelf loopt" },
-      { label: "Playbooks", href: "/playbooks", description: "Stap-voor-stap uitvoeren" },
-    ],
-  },
+  { label: "Membership", href: "/membership" },
   {
     label: "Kennis",
     links: [
       { label: "Guides", href: "/guides", description: "Uitleg die je kunt gebruiken" },
       { label: "Blog", href: "/blog", description: "Wat verandert en wat je ermee doet" },
+      { label: "Playbooks", href: "/playbooks", description: "Stap-voor-stap uitvoeren" },
       { label: "Tools", href: "/tools", description: "Welke tool voor welk werk" },
       { label: "Begrippen", href: "/glossary", description: "AI zonder jargon" },
     ],
   },
-  { label: "Voor bedrijven", href: "/for-business" },
+  { label: "Voor bedrijven", href: "/teams" },
   { label: "Prijzen", href: "/pricing" },
 ];
 
@@ -71,8 +65,7 @@ export const footerColumns: NavGroup[] = [
     links: [
       { label: "Over ons", href: "/about" },
       { label: "Redactie", href: "/redactie" },
-      { label: "Voor bedrijven", href: "/for-business" },
-      { label: "Teams", href: "/teams" },
+      { label: "Voor bedrijven (Teams)", href: "/teams" },
       { label: "Prijzen", href: "/pricing" },
     ],
   },

@@ -20,7 +20,8 @@ export type Tone = "request" | "response" | "data" | "event" | "ok" | "error";
 type Status = "idle" | "busy" | "ok" | "warn" | "error" | "waiting";
 
 export type ObjSpec = { id: string; kind: string; label: string; sub?: string; hue?: "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose" | "clay" | "ink" | "paper"; at?: [number, number]; size?: number; visible?: boolean };
-export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number };
+export type ConnKind = "flow" | "arrow" | "exchange" | "dependency";
+export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number; /** Betekenis van de verbinding (standaard: stroom met pakketjes). */ kind?: ConnKind };
 
 export type ActionSpec = {
   /** Objecten die in deze stap verschijnen. Wat een stroom of toestand noemt, verschijnt vanzelf. */
@@ -72,9 +73,9 @@ const DRAW_PER_UNIT = 22;
 const MS_PER_UNIT = 1000 / 2.8;
 const STATE = 260;
 
-function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number } {
-  if (Array.isArray(f)) return { from: f[0], to: f[1], tone: (f[2] as Tone) ?? "request", dashed: false, count: 1 };
-  return { from: f.from, to: f.to, tone: f.tone ?? "request", dashed: Boolean(f.dashed), count: f.count ?? 1 };
+function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind } {
+  if (Array.isArray(f)) return { from: f[0], to: f[1], tone: (f[2] as Tone) ?? "request", dashed: false, count: 1, kind: "flow" };
+  return { from: f.from, to: f.to, tone: f.tone ?? "request", dashed: Boolean(f.dashed), count: f.count ?? 1, kind: f.kind ?? "flow" };
 }
 const cid = (a: string, b: string) => `${a}>${b}`;
 
@@ -119,11 +120,14 @@ function assemble(spec: SceneSpec, scale: number): SceneDef {
   const label = new Map(spec.objects.map((o) => [o.id, o.label]));
 
   // Verbindingen: uit expliciete lijst en uit alle stromen (ook in keuzes).
-  const conns = new Map<string, { from: string; to: string; dashed: boolean }>();
+  const conns = new Map<string, { from: string; to: string; dashed: boolean; kind: ConnKind }>();
   const addConn = (f: FlowSpec) => {
     const n = norm(f);
     const id = cid(n.from, n.to);
-    if (!conns.has(id)) conns.set(id, { from: n.from, to: n.to, dashed: n.dashed });
+    const prev = conns.get(id);
+    // Een expliciete betekenis wint van de standaard "stroom"; een stroom in een stap maakt een afhankelijkheid niet ongedaan.
+    if (!prev) conns.set(id, { from: n.from, to: n.to, dashed: n.dashed, kind: n.kind });
+    else if (n.kind !== "flow" && prev.kind === "flow") prev.kind = n.kind;
     return id;
   };
   for (const f of spec.connections ?? []) addConn(f);
@@ -135,7 +139,7 @@ function assemble(spec: SceneSpec, scale: number): SceneDef {
   const connDefs: SceneInput["connections"] = connOrder.map((id) => {
     const c = conns.get(id)!;
     const axisAligned = pos[c.from][0] === pos[c.to][0] || pos[c.from][1] === pos[c.to][1];
-    return { id, from: c.from, to: c.to, shape: axisAligned ? "straight" : "route", style: c.dashed ? "dashed" : "solid" };
+    return { id, from: c.from, to: c.to, shape: axisAligned ? "straight" : "route", style: c.dashed ? "dashed" : "solid", kind: c.kind };
   });
 
   const visible = new Set(spec.objects.filter((o) => o.visible).map((o) => o.id));
@@ -174,6 +178,14 @@ function assemble(spec: SceneSpec, scale: number): SceneDef {
         events.push({ action: "draw", target: id, start: t, duration: dur, easing: "easeInOutCubic" });
         drawn.add(id);
         t += dur;
+      }
+      // Richting en "hoort bij" dragen niets over: de lijn tekent, er reist geen pakketje (motion-semantics.md).
+      const kind = conns.get(id)?.kind ?? f.kind;
+      if (kind === "arrow" || kind === "dependency") {
+        if (a.flow !== "all") t += 120;
+        changes.push(`${label.get(f.from)} ${kind === "arrow" ? "→" : "·"} ${label.get(f.to)}`);
+        altParts.push(kind === "arrow" ? `${label.get(f.from)} leidt naar ${label.get(f.to)}.` : `${label.get(f.from)} hoort bij ${label.get(f.to)}.`);
+        return;
       }
       const travel = Math.max(600, Math.round(MS_PER_UNIT * d));
       events.push({ action: "travel", target: id, start: t, duration: travel, easing: "easeInOutSine", count: f.count, stagger: 140, direction: "forward", tone: f.tone });

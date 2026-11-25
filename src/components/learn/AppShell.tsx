@@ -152,7 +152,7 @@ export function AccountMenu({ user, compact = false }: { user: ShellUser; compac
   return (
     <div ref={ref} className="relative">
       {compact ? (
-        <button type="button" onClick={() => setOpen((a) => !a)} aria-expanded={open} aria-haspopup="menu" aria-label="Account en navigatie" className="grid size-10 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg">
+        <button type="button" onClick={() => setOpen((a) => !a)} aria-expanded={open} aria-haspopup="menu" aria-label="Account en navigatie" className="grid size-10 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg pointer-coarse:size-11">
           <CircleUserRound className="size-5" strokeWidth={1.6} aria-hidden />
         </button>
       ) : (
@@ -349,8 +349,11 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
         <div className="flex items-center justify-center gap-3 bg-bg-muted px-4 py-1.5 text-ui text-fg-muted">
           <span className="eyebrow">Demo</span>
           <span>Je kijkt mee als Sam de Vries (Studio Noord). Alles wat je doet werkt, maar wordt na de sessie gewist.</span>
+          <Link href="/register?from=demo" className="rounded-[8px] bg-bg-inverse px-2.5 py-1 font-medium text-fg-inverse hover:opacity-[0.88]">
+            Zelf beginnen: start gratis
+          </Link>
           <a href="/demo?exit=1" className="rounded-[8px] px-2 py-1 font-medium text-fg hover:bg-bg-elevated">
-            Verlaten
+            Demo verlaten
           </a>
         </div>
       )}

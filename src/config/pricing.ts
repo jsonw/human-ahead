@@ -93,7 +93,7 @@ export const plans: Plan[] = [
     monthly: 79,
     yearly: 749,
     highlighted: false,
-    cta: "Kies Pro",
+    cta: "Word Ahead Pro",
     ctaHref: "/register?plan=ahead-pro",
     addsTo: "ahead",
     includes: [
@@ -118,7 +118,7 @@ export const plans: Plan[] = [
     yearly: 2990,
     perSeatsLabel: "tot 5 gebruikers",
     highlighted: false,
-    cta: "Plan een gesprek",
+    cta: "Bekijk Teams",
     ctaHref: "/teams",
     includes: [
       "Alle Ahead-content voor ieder teamlid",

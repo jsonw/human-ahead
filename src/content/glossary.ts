@@ -321,8 +321,8 @@ export const glossary: GlossaryTerm[] = [
   {
     slug: "ai-geletterdheid",
     term: "AI-geletterdheid",
-    short: "Voldoende kennis om AI-systemen bewust, veilig en effectief te gebruiken — en de risico's te herkennen.",
-    long: "De Europese AI-verordening vraagt van organisaties dat medewerkers die met AI werken voldoende AI-geletterdheid hebben. Er hoort geen keurmerk bij; je moet het zelf kunnen aantonen. Een leerplan met toetsing en registratie is daar de praktische invulling van.",
+    short: "Kennis en begrip om AI-systemen bewust, veilig en effectief te gebruiken, en de risico's te herkennen.",
+    long: "De Europese AI-verordening vraagt van organisaties die AI inzetten dat ze maatregelen nemen om de AI-geletterdheid van hun medewerkers te ondersteunen, passend bij rol, ervaring en de systemen die ze gebruiken. Sinds een wijziging van juli 2026 (de AI-omnibus) hoef je geen bepaald niveau te garanderen. Er hoort geen keurmerk bij; leg vast welke maatregelen je neemt. Een leerplan met oefening en registratie is daar de praktische invulling van.",
     example: "Een medewerker die weet welke gegevens niet in een gratis AI-account horen, en waarom.",
     related: ["ai", "hallucinatie"],
     courses: ["ai-operating-system", "ai-voor-ondernemers"],

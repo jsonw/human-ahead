@@ -17,7 +17,16 @@ export function VideoPlayer({ video, title }: { video: VideoRef; title: string }
 
   // No recorded media yet: render nothing. The written lesson is the product;
   // the metadata stays for production (see src/content/video-production).
-  if (video.provider === "placeholder") return null;
+  // Nog niet opgenomen: zeg dat eerlijk in plaats van stilzwijgend niets te tonen (de stappen staan uitgeschreven onder de video).
+  if (video.provider === "placeholder")
+    return (
+      <div className="stage flex aspect-video items-center justify-center rounded-[10px] border border-line p-6 text-center" role="note">
+        <p className="max-w-sm text-[14px] leading-[1.5] text-fg-muted">
+          <span className="eyebrow block">Schermopname volgt</span>
+          <span className="mt-2 block">De opname voor deze les wordt nog gemaakt. Alle stappen staan hieronder uitgeschreven, zodat je nu al mee kunt bouwen.</span>
+        </p>
+      </div>
+    );
 
   const src =
     video.provider === "youtube"

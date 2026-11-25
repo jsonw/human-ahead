@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
  * stage. Scroll-triggered, CSS-driven, reduced-motion safe (static).
  */
 const stages = [
-  { key: "learn", label: "Learn", title: "Begrijp wat ertoe doet", body: "Een les van twaalf minuten, met één beslisregel die je morgen gebruikt.", href: "/courses", artifact: "Beslisregel" },
-  { key: "build", label: "Build", title: "Maak het voor je bedrijf", body: "Elke module eindigt met iets dat in je bedrijf blijft staan: een briefing, een workflow, een pagina.", href: "/academy", artifact: "Workflow" },
-  { key: "measure", label: "Measure", title: "Zie wat het oplevert", body: "AI-verkeer, vermeldingen en citaties apart gemeten; een audit die zegt wat als eerste moet.", href: "/membership#visibility", artifact: "Meting" },
-  { key: "improve", label: "Improve", title: "Verbeter gericht", body: "Elke bevinding wijst naar de les die hem oplost. Zo blijft het een cirkel, geen cursus.", href: "/membership", artifact: "Actieplan" },
+  { key: "learn", label: "Leren", title: "Begrijp wat ertoe doet", body: "Een les van twaalf minuten, met één beslisregel die je morgen gebruikt.", href: "/courses", link: "Bekijk de cursussen", artifact: "Beslisregel" },
+  { key: "build", label: "Bouwen", title: "Maak het voor je bedrijf", body: "Elke module eindigt met iets dat in je bedrijf blijft staan: een briefing, een workflow, een pagina.", href: "/academy", link: "Zo werkt leren", artifact: "Workflow" },
+  { key: "measure", label: "Meten", title: "Zie wat het oplevert", body: "AI-verkeer, vermeldingen en citaties apart gemeten; een audit die zegt wat als eerste moet.", href: "/membership#visibility", link: "Bekijk AI Visibility", artifact: "Meting" },
+  { key: "improve", label: "Verbeteren", title: "Verbeter gericht", body: "Elke bevinding wijst naar de les die hem oplost. Zo blijft het een cirkel, geen cursus.", href: "/membership", link: "Bekijk membership", artifact: "Actieplan" },
 ];
 
 export function JourneyPath({ className }: { className?: string }) {
@@ -69,7 +69,7 @@ export function JourneyPath({ className }: { className?: string }) {
             </div>
             <h3 className="mt-3 font-display text-lg font-bold">{s.title}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{s.body}</p>
-            <Link href={s.href} className="mt-3 inline-block text-sm text-accent-text underline underline-offset-4">Bekijk</Link>
+            <Link href={s.href} className="mt-3 inline-block text-sm text-accent-text underline underline-offset-4">{s.link}</Link>
           </li>
         ))}
       </ol>

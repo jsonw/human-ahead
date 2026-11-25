@@ -118,7 +118,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
       <section>
         <h2 className="font-display text-h2 font-bold tracking-[-0.01em]">Het programma</h2>
         <p className="mt-2 text-copy text-fg-muted">
-          {course.modules.length} modules, {total} lessen. De eerstvolgende module staat open.
+          {course.modules.length} modules, {total} lessen. {next ? "De module met je volgende les staat open." : "Alles afgerond; bekijk een les opnieuw wanneer je wilt."}
         </p>
         <Curriculum course={course} mode="learn" done={done} paid={paid} className="mt-6" />
       </section>

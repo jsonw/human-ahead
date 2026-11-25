@@ -72,7 +72,7 @@ Eerst een inleiding over hoe belangrijk het onderwerp is, dan een alinea over je
 
 ### 3. Het antwoordblok: twee tot vier zinnen
 
-**Soort:** Techniek · **duur tijdlijn:** 8239 ms · **wat verandert:** Antwoordblok, Antwoordblok → Pagina
+**Soort:** Techniek · **duur tijdlijn:** 1279 ms · **wat verandert:** Antwoordblok, Antwoordblok · Pagina
 
 **Uitleg**
 
@@ -85,12 +85,11 @@ Direct onder de hoofdkop: het oordeel, de belangrijkste voorwaarde, en wat de le
 | 0 | enter | `blok` | 560 | van below |
 | 0 | focus | `camera` | 900 | op pagina, mens, google, ai, blok |
 | 308 | draw | `blok>pagina` | 851 |  |
-| 1159 | travel | `blok>pagina` | 7000 | 1× data |
-| 8239 | state | `pagina` | 0 | ok |
-| 8239 | state | `mens` | 0 | ok |
-| 8239 | state | `blok` | 0 | ok |
+| 1279 | state | `pagina` | 0 | ok |
+| 1279 | state | `mens` | 0 | ok |
+| 1279 | state | `blok` | 0 | ok |
 
-**Tekstalternatief:** Het antwoordblok: twee tot vier zinnen. Verschijnt: Antwoordblok. Een pakketje data reist van Antwoordblok naar Pagina. Pagina wordt gelukt. Lezer wordt gelukt. Antwoordblok wordt gelukt.
+**Tekstalternatief:** Het antwoordblok: twee tot vier zinnen. Verschijnt: Antwoordblok. Antwoordblok hoort bij Pagina. Pagina wordt gelukt. Lezer wordt gelukt. Antwoordblok wordt gelukt.
 
 ### 4. Definities: wanneer wel
 
@@ -137,7 +136,7 @@ AI mag het antwoordblok herschrijven uit jouw kernpunten. Wat mag het niet?
 
 ### 6. Samengevat
 
-**Soort:** Samenvatting · **duur tijdlijn:** 7900 ms · **wat verandert:** Lezer → Pagina, Zoekmachine → Pagina, Antwoordmachine → Pagina, Antwoordblok → Pagina, Pagina → Antwoordmachine, Pagina → Zoekmachine
+**Soort:** Samenvatting · **duur tijdlijn:** 6150 ms · **wat verandert:** Lezer → Pagina, Zoekmachine → Pagina, Antwoordmachine → Pagina, Antwoordblok · Pagina, Pagina → Antwoordmachine, Pagina → Zoekmachine
 
 **Uitleg**
 
@@ -151,9 +150,8 @@ Oordeel, voorwaarde, wat volgt: in de eerste twee tot vier zinnen. Daarna mag je
 | 120 | travel | `mens>pagina` | 1750 | 1× request |
 | 380 | travel | `google>pagina` | 3500 | 1× request |
 | 640 | travel | `ai>pagina` | 5250 | 1× request |
-| 900 | travel | `blok>pagina` | 7000 | 1× request |
-| 1160 | travel | `pagina>ai` | 5250 | 1× request |
-| 1420 | travel | `pagina>google` | 3500 | 1× request |
-| 1680 | state | `pagina` | 0 | ok |
+| 900 | travel | `pagina>ai` | 5250 | 1× request |
+| 1160 | travel | `pagina>google` | 3500 | 1× request |
+| 1420 | state | `pagina` | 0 | ok |
 
-**Tekstalternatief:** Samengevat. Een vraag reist van Lezer naar Pagina. Een vraag reist van Zoekmachine naar Pagina. Een vraag reist van Antwoordmachine naar Pagina. Een vraag reist van Antwoordblok naar Pagina. Een vraag reist van Pagina naar Antwoordmachine. Een vraag reist van Pagina naar Zoekmachine. Pagina wordt gelukt.
+**Tekstalternatief:** Samengevat. Een vraag reist van Lezer naar Pagina. Een vraag reist van Zoekmachine naar Pagina. Een vraag reist van Antwoordmachine naar Pagina. Antwoordblok hoort bij Pagina. Een vraag reist van Pagina naar Antwoordmachine. Een vraag reist van Pagina naar Zoekmachine. Pagina wordt gelukt.

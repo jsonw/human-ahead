@@ -1,5 +1,5 @@
 import { UNIT, depthKey, hull, polygon, project, type Vec2 } from "./iso";
-import { footprint, footprintCorners, hueOf, primitiveMarkup, topOf } from "./primitives";
+import { footprint, footprintCorners, hueOf, labelOf, primitiveMarkup, topOf } from "./primitives";
 import type { ConnectionDef, ObjectDef, ObjectState, SceneDef, SceneState } from "./types";
 import { placeLabels, type LabelInput } from "./labels";
 import { EDGE, escape } from "./visuals/shapes";
@@ -18,7 +18,16 @@ import { EDGE, escape } from "./visuals/shapes";
 const SVG = "http://www.w3.org/2000/svg";
 
 type ObjectNode = { def: ObjectDef; g: SVGGElement; base: Vec2; ring: SVGPolygonElement; badge: SVGGElement; label: SVGGElement; labelText: SVGTextElement; labelSub: SVGTextElement; labelPill: SVGRectElement; leader: SVGPolylineElement };
-type ConnectionNode = { def: ConnectionDef; groove: SVGPolylineElement; line: SVGPolylineElement; path: Vec2[]; floor: [number, number][]; length: number; lastKey: string };
+type ConnectionNode = { def: ConnectionDef; groove: SVGPolylineElement; line: SVGPolylineElement; head: SVGPolygonElement; tail: SVGPolygonElement; dots: SVGGElement; path: Vec2[]; floor: [number, number][]; length: number; lastKey: string };
+
+/** Vorm per betekenis van een verbinding: pijlpunten, stippen, stippellijn. */
+const CONNECTOR: Record<ConnectionDef["kind"], { head: boolean; tail: boolean; dots: boolean; dashed: boolean; width: number }> = {
+  flow: { head: true, tail: false, dots: false, dashed: false, width: 1.1 },
+  arrow: { head: true, tail: false, dots: false, dashed: false, width: 1.4 },
+  exchange: { head: true, tail: true, dots: false, dashed: false, width: 1.1 },
+  dependency: { head: false, tail: false, dots: true, dashed: true, width: 1.1 },
+};
+export const CONNECTOR_LABEL: Record<ConnectionDef["kind"], string> = { flow: "stroom", arrow: "richting", exchange: "uitwisseling", dependency: "hoort bij" };
 
 /** Toestand → kleur van ring en badge. */
 const STATE_COLOR: Record<ObjectState["status"], string> = {
@@ -63,6 +72,8 @@ export class SceneRenderer {
   constructor(
     private svg: SVGSVGElement,
     private scene: SceneDef,
+    /** Objecten aanklikbaar en met Tab bereikbaar (alleen als de speler een selectie afhandelt). */
+    private options: { selectable?: boolean } = {},
   ) {
     svg.textContent = "";
     const mk = (cls: string) => {
@@ -78,7 +89,7 @@ export class SceneRenderer {
   }
 
   private buildObject(def: ObjectDef) {
-    const g = el("g", { "data-object": def.id });
+    const g = el("g", this.options.selectable ? { "data-object": def.id, tabindex: 0, role: "button", "aria-label": `${def.label ?? labelOf(def.kind)}: bekijken` } : { "data-object": def.id });
     g.innerHTML = primitiveMarkup(def);
     this.layers.objects.appendChild(g);
     const ring = el("polygon", { "data-part": "ring", fill: "none", "stroke-width": 1.4, "stroke-linejoin": "round", opacity: 0 });
@@ -97,18 +108,30 @@ export class SceneRenderer {
   }
 
   private buildConnection(def: ConnectionDef) {
-    const groove = el("polyline", { "data-connection": def.id, fill: "none", stroke: "var(--groove)", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    const line = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": 1.1, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    this.layers.floor.append(groove, line);
-    this.connections.set(def.id, { def, groove, line, path: [], floor: [], length: 0, lastKey: "" });
+    const groove = el("polyline", { "data-connection": def.id, "data-kind": def.kind, fill: "none", stroke: "var(--groove)", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const line = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": CONNECTOR[def.kind].width, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const head = el("polygon", { "data-arrow": "head", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
+    const tail = el("polygon", { "data-arrow": "tail", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
+    const dots = el("g", { "data-arrow": "dots", fill: "var(--fg-subtle)", opacity: 0 });
+    dots.append(el("circle", { r: 2.2 }), el("circle", { r: 2.2 }));
+    this.layers.floor.append(groove, line, head, tail, dots);
+    this.connections.set(def.id, { def, groove, line, head, tail, dots, path: [], floor: [], length: 0, lastKey: "" });
   }
 
-  /** Pad op de vloer tussen twee objecten: orthogonaal langs het raster, eerst x dan y. */
+  /**
+   * Pad op de vloer tussen twee objecten: orthogonaal langs het raster (eerst x,
+   * dan y) of recht. De uiteinden stoppen aan de rand van de footprint, zodat
+   * een pijlpunt of stip zichtbaar is en niet onder het object verdwijnt.
+   */
   private floorPath(c: ConnectionDef, state: SceneState): [number, number][] {
     const a = state.objects[c.from];
     const b = state.objects[c.to];
-    if (c.shape === "straight" || c.shape === "arc") return [[a.x, a.y], [b.x, b.y]];
-    return [[a.x, a.y], [b.x, a.y], [b.x, b.y]];
+    const pts: [number, number][] = c.shape === "straight" || c.shape === "arc" ? [[a.x, a.y], [b.x, b.y]] : [[a.x, a.y], [b.x, a.y], [b.x, b.y]];
+    const fromDef = this.objects.get(c.from)?.def;
+    const toDef = this.objects.get(c.to)?.def;
+    if (fromDef && pts.length >= 2) pts[0] = exitPoint(pts[0], pts[1], footprint(fromDef));
+    if (toDef && pts.length >= 2) pts[pts.length - 1] = exitPoint(pts[pts.length - 1], pts[pts.length - 2], footprint(toDef));
+    return pts;
   }
 
   render(state: SceneState) {
@@ -125,18 +148,38 @@ export class SceneRenderer {
         const pts = polygon(node.path);
         node.groove.setAttribute("points", pts);
         node.line.setAttribute("points", pts);
+        // Pijlpunten en stippen aan de uiteinden, op de vloer, in de richting van het laatste stuk.
+        const n = fp.length;
+        node.head.setAttribute("points", arrowHead(fp[n - 2], fp[n - 1]));
+        node.tail.setAttribute("points", arrowHead(fp[1], fp[0]));
+        const [c0, c1] = Array.from(node.dots.children) as SVGCircleElement[];
+        const p0 = project({ x: fp[0][0], y: fp[0][1], z: 0 });
+        const p1 = project({ x: fp[n - 1][0], y: fp[n - 1][1], z: 0 });
+        c0.setAttribute("cx", p0.x.toFixed(1));
+        c0.setAttribute("cy", p0.y.toFixed(1));
+        c1.setAttribute("cx", p1.x.toFixed(1));
+        c1.setAttribute("cy", p1.y.toFixed(1));
         node.lastKey = key;
       }
       const visible = s.drawn > 0.001;
       node.groove.style.display = visible ? "" : "none";
       node.line.style.display = visible ? "" : "none";
+      const shape = CONNECTOR[node.def.kind];
+      const full = s.drawn > 0.995;
+      const endColor = s.active ? EDGE : "var(--fg-subtle)";
+      node.head.setAttribute("opacity", visible && full && (shape.head || node.def.arrow) ? "1" : "0");
+      node.tail.setAttribute("opacity", visible && full && shape.tail ? "1" : "0");
+      node.dots.setAttribute("opacity", visible && full && shape.dots ? "1" : "0");
+      node.head.setAttribute("fill", endColor);
+      node.tail.setAttribute("fill", endColor);
+      node.dots.setAttribute("fill", endColor);
       if (visible) {
-        const full = s.drawn > 0.995;
         const dash = `${node.length * s.drawn} ${node.length}`;
+        const dashed = node.def.style === "dashed" || shape.dashed;
         node.groove.setAttribute("stroke-dasharray", full ? "" : dash);
-        node.line.setAttribute("stroke-dasharray", node.def.style === "dashed" && full ? "4 4" : full ? "" : dash);
-        node.line.setAttribute("stroke", s.active ? EDGE : "var(--fg-subtle)");
-        node.line.setAttribute("stroke-width", s.active ? "1.4" : "1.1");
+        node.line.setAttribute("stroke-dasharray", dashed && full ? "4 4" : full ? "" : dash);
+        node.line.setAttribute("stroke", endColor);
+        node.line.setAttribute("stroke-width", s.active ? String(shape.width + 0.3) : String(shape.width));
       }
     }
 
@@ -171,6 +214,7 @@ export class SceneRenderer {
         node.ring.setAttribute("fill", col);
         node.ring.setAttribute("fill-opacity", "0.1");
         node.ring.setAttribute("stroke-dasharray", ringState === "busy" ? "3 4" : "");
+        node.ring.setAttribute("data-busy", ringState === "busy" ? "1" : "0");
         node.ring.setAttribute("opacity", (o.opacity * (ringState === "active" ? o.highlight : 1)).toFixed(2));
       } else {
         node.ring.setAttribute("opacity", "0");
@@ -263,10 +307,10 @@ export class SceneRenderer {
         continue;
       }
       const along = pt.direction === "forward" ? pt.progress : 1 - pt.progress;
-      // Vervagen binnen 0,8 eenheid van elk uiteinde.
+      // Vervagen binnen 0,5 eenheid van elk uiteinde (de lijn stopt al aan de rand van de footprint).
       const total = this.floorLength(node.floor);
       const d = along * total;
-      const fade = Math.min(1, d / 0.8) * Math.min(1, (total - d) / 0.8);
+      const fade = Math.min(1, d / 0.5) * Math.min(1, (total - d) / 0.5);
       if (fade <= 0.02) {
         g.style.display = "none";
         continue;
@@ -326,3 +370,31 @@ export class SceneRenderer {
 }
 
 export { UNIT, escape };
+
+/** Het punt waar een lijn vanuit het middelpunt van een object de rand van zijn footprint verlaat (met 0,2 eenheid marge). */
+function exitPoint(center: [number, number], towards: [number, number], fp: [number, number]): [number, number] {
+  const dx = towards[0] - center[0];
+  const dy = towards[1] - center[1];
+  const len = Math.hypot(dx, dy);
+  if (len < 1e-6) return center;
+  const hw = fp[0] / 2 + 0.2;
+  const hd = fp[1] / 2 + 0.2;
+  const tx = Math.abs(dx) > 1e-6 ? hw / Math.abs(dx) : Infinity;
+  const ty = Math.abs(dy) > 1e-6 ? hd / Math.abs(dy) : Infinity;
+  const t = Math.min(tx, ty, 0.48);
+  return [center[0] + dx * t, center[1] + dy * t];
+}
+
+/** Pijlpunt op de vloer: driehoek met de punt op `tip`, wijzend van `from` af. */
+function arrowHead(from: [number, number], tip: [number, number]): string {
+  const dx = tip[0] - from[0];
+  const dy = tip[1] - from[1];
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const L = 0.42;
+  const W = 0.2;
+  const base: [number, number] = [tip[0] - ux * L, tip[1] - uy * L];
+  const pts = [tip, [base[0] - uy * W, base[1] + ux * W], [base[0] + uy * W, base[1] - ux * W]].map(([x, y]) => project({ x, y, z: 0.003 }));
+  return polygon(pts);
+}

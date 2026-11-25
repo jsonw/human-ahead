@@ -18,7 +18,6 @@ const publicRoutes = [
   "/tools",
   "/blog",
   "/stories",
-  "/for-business",
 ];
 
 const memberRoutes = [

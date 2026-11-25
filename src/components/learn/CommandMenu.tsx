@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FileText, ListChecks, Search, Type, Wrench } from "lucide-react";
+import { FileText, ListChecks, ListOrdered, Search, Type, Wrench } from "lucide-react";
 import { Folder, LESSON_ICON } from "@/components/learn/LessonSidebar";
 import { publishedArticles } from "@/content/articles";
 import { lessonCount, publishedCourses } from "@/content/courses";
@@ -14,7 +14,7 @@ import { tools } from "@/content/tools";
 import { cn } from "@/lib/utils";
 
 type Hit = {
-  kind: "Cursus" | "Les" | "Artikel" | "Playbook" | "Tool" | "Begrip";
+  kind: "Cursus" | "Les" | "Stap" | "Artikel" | "Playbook" | "Tool" | "Begrip";
   title: string;
   sub: string;
   href: string;
@@ -34,6 +34,8 @@ type Hit = {
  */
 function buildIndex(): Hit[] {
   const hits: Hit[] = [];
+  // Staptitels van scènes: vindbaar, maar achter de lessen, en ze springen direct naar die stap.
+  const steps: Hit[] = [];
   publishedCourses.forEach((c, ci) => {
     const hue = courseHue(c.slug);
     const group = `${String(ci + 1).padStart(2, "0")} · ${c.title}`;
@@ -53,6 +55,9 @@ function buildIndex(): Hit[] {
           icon: LESSON_ICON[l.kind],
           meta: scene ? `${scene.steps.length} stappen` : `${l.minutes} min`,
         });
+        scene?.steps.forEach((st, si) => {
+          steps.push({ kind: "Stap", title: st.title, sub: `${l.title} · stap ${si + 1} van ${scene.steps.length}`, href: `/app/courses/${c.slug}/${l.slug}#stap-${si + 1}`, group, groupSub, hue, icon: ListOrdered, meta: `stap ${si + 1}` });
+        });
       }
     }
   });
@@ -60,7 +65,7 @@ function buildIndex(): Hit[] {
   for (const p of playbooks) hits.push({ kind: "Playbook", title: p.title, sub: p.subtitle, href: `/app/playbooks/${p.slug}`, group: "Playbooks", icon: ListChecks });
   for (const t of tools) hits.push({ kind: "Tool", title: t.name, sub: t.what, href: `/tools/${t.slug}`, group: "Tools", icon: Wrench });
   for (const g of glossary) hits.push({ kind: "Begrip", title: g.term, sub: g.short, href: `/glossary/${g.slug}`, group: "Begrippen", icon: Type });
-  return hits;
+  return [...hits, ...steps];
 }
 
 export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -79,7 +84,8 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
   const results = useMemo(() => {
     const term = q.trim().toLowerCase();
     if (!term) return index.filter((h) => h.kind === "Les").slice(0, 60);
-    return index.filter((h) => `${h.title} ${h.sub} ${h.kind} ${h.group}`.toLowerCase().includes(term)).slice(0, 40);
+    // Een stap telt alleen mee op zijn eigen titel; anders vult de cursusnaam de lijst met stappen.
+    return index.filter((h) => (h.kind === "Stap" ? h.title : `${h.title} ${h.sub} ${h.kind} ${h.group}`).toLowerCase().includes(term)).slice(0, 40);
   }, [q, index]);
 
   // Groepen in volgorde van eerste treffer.
@@ -118,7 +124,10 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
 
   const go = (hit: Hit) => {
     onClose();
-    router.push(hit.href);
+    // Een stap in de les die al open staat: alleen de hash zetten, dan springt de speler via "hashchange".
+    const [path, hash] = hit.href.split("#");
+    if (hash && path === window.location.pathname) window.location.hash = hash;
+    else router.push(hit.href);
   };
 
   return (
