@@ -5,7 +5,9 @@ import { stageOverflow } from "@/content/scenes/patterns";
 import { publishedCourses } from "@/content/courses";
 import { Camera } from "@/engine/camera";
 import { easings } from "@/engine/easing";
-import { depthKey, project } from "@/engine/iso";
+import { ISO_CAM, depthKey, project } from "@/engine/iso";
+import { toDiagram, toDiagramPoint } from "@/engine/diagram";
+import { stepGuide } from "@/engine/guide";
 import { Clock, endState, evaluate, initialState, stepDuration } from "@/engine/timeline";
 import { defineScene } from "@/engine/types";
 import { labelDrift, layoutIssues } from "@/engine/layout";
@@ -19,16 +21,40 @@ describe("easing", () => {
   });
 });
 
-describe("isometrie", () => {
-  it("projecteert symmetrisch rond de oorsprong", () => {
-    const a = project({ x: 1, y: 0, z: 0 });
-    const b = project({ x: 0, y: 1, z: 0 });
+describe("projectie", () => {
+  it("isometrisch (illustraties): projecteert symmetrisch rond de oorsprong", () => {
+    const a = project({ x: 1, y: 0, z: 0 }, ISO_CAM);
+    const b = project({ x: 0, y: 1, z: 0 }, ISO_CAM);
     expect(a.x).toBeCloseTo(-b.x);
     expect(a.y).toBeCloseTo(b.y);
-    expect(project({ x: 0, y: 0, z: 1 }).y).toBeLessThan(0);
+    expect(project({ x: 0, y: 0, z: 1 }, ISO_CAM).y).toBeLessThan(0);
+    expect(depthKey({ x: 0, y: 0, z: 0 }, ISO_CAM)).toBeLessThan(depthKey({ x: 1, y: 1, z: 0 }, ISO_CAM));
   });
-  it("sorteert wat verder naar achteren staat eerder", () => {
-    expect(depthKey({ x: 0, y: 0, z: 0 })).toBeLessThan(depthKey({ x: 1, y: 1, z: 0 }));
+  it("diagram (podium): recht van boven, x naar rechts, y naar beneden, hoogte valt weg", () => {
+    expect(project({ x: 1, y: 0, z: 0 }).x).toBeGreaterThan(0);
+    expect(project({ x: 1, y: 0, z: 0 }).y).toBeCloseTo(0);
+    expect(project({ x: 0, y: 1, z: 0 }).x).toBeCloseTo(0);
+    expect(project({ x: 0, y: 1, z: 0 }).y).toBeGreaterThan(0);
+    expect(project({ x: 0, y: 0, z: 3 }).y).toBeCloseTo(0);
+  });
+  it("zet de schuine compositie recht: wat op het schuine podium naast elkaar stond, staat in het diagram op één rij", () => {
+    const a = toDiagramPoint(-2, 2);
+    const b = toDiagramPoint(2, -2);
+    expect(a.y).toBeCloseTo(b.y);
+    expect(a.x).toBeLessThan(b.x);
+    for (const s of allScenes) expect(toDiagram(s)).toBe(s);
+  });
+});
+
+describe("kijkwijzer", () => {
+  it("geeft elke stap van elke scène één tot drie korte zinnen", () => {
+    for (const s of allScenes)
+      s.steps.forEach((_, i) => {
+        const g = stepGuide(s, i);
+        expect(g.length, `${s.id} stap ${i + 1}`).toBeGreaterThan(0);
+        expect(g.length).toBeLessThanOrEqual(3);
+        for (const line of g) expect(line.length, `${s.id} stap ${i + 1}: ${line}`).toBeLessThan(180);
+      });
   });
 });
 
@@ -81,9 +107,9 @@ describe("alle scènes", () => {
     }
   });
   it("elke scène past in elke stap op het lespodium van een laptop (1280 px), zodat niets aan de rand wordt afgesneden", () => {
-    // Twee handgeschreven scènes met twaalf objecten passen pas vanaf het ontwerpformaat (1440 px); zie motion-semantics.md.
+    // Twee handgeschreven scènes met twaalf objecten passen pas vanaf het ontwerpformaat (1440 px) of met ingeklapte navigatie; zie motion-semantics.md.
     const wide = new Set(["stemprofiel-bouwen", "rag-ophalen-context-antwoorden"]);
-    for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 120 : 2);
+    for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 90 : 2);
   });
   it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {
     for (const s of allScenes) {

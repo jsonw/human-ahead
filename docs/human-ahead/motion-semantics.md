@@ -65,3 +65,20 @@ enter 560 ms (settle) · exit 380 (exit) · move 700 (move) · camera 900 · sta
 
 - `tests/unit/engine.test.ts` rekent elke stap deterministisch door; `scene-layout-check` meldt overlap; de e2e-steekproef speelt per cursus één scène af en controleert dat geen deeltje achterblijft.
 - Elke nieuwe scène kiest per verbinding bewust een `kind`; een stroom zonder overdracht is een fout in de review.
+
+## Diagramaanzicht (november 2026)
+
+Het lespodium tekent recht van boven, als een stroomschema op papier, niet meer schuin. Zelfde vormen, kleuren, lijnen en deeltjes; alleen het perspectief is weg.
+
+- **Projectie.** `FLAT_CAM` in `src/engine/iso.ts` is de standaard voor het podium: x naar rechts, y naar beneden, hoogte valt weg. `ISO_CAM` blijft voor illustraties: mini-scènes op kaarten, het merk, het OG-beeld en de catalogus.
+- **Compositie.** Alle scènes zijn gecomponeerd voor het schuine podium (naast elkaar = diagonaal x − y). `toDiagram` (`src/engine/diagram.ts`) zet die compositie één keer recht, idempotent, in het register, in `SceneView` en in elke lay-outcontrole. Links blijft links en boven blijft boven; verticaal krijgt het diagram iets meer lucht.
+- **Objecten.** Een kaart ter grootte van de footprint in het materiaal van de familie, met een sokkel van 3 px in de donkere tint, een inktrand en het icoon van de soort. Een vloerzone blijft gestippeld. "Gelukt" toont alleen het vinkje op de hoek; bezig, let op, fout en de markering tonen een lichte ring.
+- **Zoom.** Hoogstens 1,35× (was 1,8×), zodat een diagram een diagram blijft en geen close-up wordt.
+- **Kijkwijzer.** `stepGuide` (`src/engine/guide.ts`) leidt per stap één tot drie korte zinnen af uit de tijdlijn: wat er nieuw in beeld komt, welke lijn je volgt ("van A via B naar C") en wat klaar is of misgaat. De zinnen staan linksboven op het podium (onder lg: onder het podium). Het paneel rechts zegt wat het betekent.
+- **Controle.** Lay-out 0 botsingen in 170 scènes. Op het laptoppodium passen alle scènes behalve `stemprofiel-bouwen` (77 eenheden te breed) en `rag-ophalen-context-antwoorden` (36); met ingeklapte navigatie of vanaf 1440 px passen ze wel.
+
+## Leskader
+
+- Cursusnavigatie op het warme canvas, de les zelf (podium en paneel) op wit papier met een stippenraster. De navigatie staat standaard open (NN/g: navigatie zichtbaar houden) en klapt in tot een balk van 56 px met benoemde knoppen. De browser onthoudt die keuze.
+- **Focusmodus** (knop "Focus" in de lesbalk; Esc sluit): de les vult het scherm, boven de app-balk. Stappen, voortgang en navigatie blijven bereikbaar.
+- **Afronden** is een modale dialoog (`<dialog>`, focus blijft erin). Erin staan wat je meeneemt en de afrondknop, uitklapblokken voor notities, materiaal, bronnen en verdieping, en als hoofdactie "Volgende les". Sluiten brengt je terug naar de laatste stap; `#stap-N` op de afronding opent de dialoog direct.

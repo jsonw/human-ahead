@@ -1,7 +1,7 @@
-import { depthKey, project, type Vec2 } from "./iso";
+import { DEFAULT_CAM, UNIT, depthKey, isFlat, project, type Cam, type Vec2 } from "./iso";
 import type { ObjectDef, PrimitiveKind } from "./types";
 import { FAMILY_HUE, KIND_ALIASES, LIBRARY, type Family, type LibEntry, type Part } from "./visuals/library";
-import { drawPart, partCenter, partTop } from "./visuals/shapes";
+import { drawFlatNode, drawPart, partCenter, partTop } from "./visuals/shapes";
 
 /**
  * Bouwstenen op het podium.
@@ -86,18 +86,25 @@ export const KIND_HUE: Record<string, string> = Object.fromEntries(Object.entrie
  * daarna alleen). Onderdelen worden op diepte gesorteerd; platte delen op
  * de vloer tekenen eerst.
  */
-export function primitiveMarkup(def: ObjectDef): string {
+export function primitiveMarkup(def: ObjectDef, c: Cam = DEFAULT_CAM): string {
   const fam = hueOf(def);
   const base = { x: def.at.x, y: def.at.y, z: def.at.z };
   const parts = partsFor(def).map((p) => ({ ...p, x: p.x + base.x, y: p.y + base.y, z: p.z + base.z }) as Part);
+  if (isFlat(c)) {
+    // Diagram: één kaart ter grootte van de footprint, met het icoon van de soort.
+    const [w, d] = footprint(def);
+    const p = project(base, c);
+    const zone = parts.every((q) => q.k === "ground");
+    return `<g data-part="body">${drawFlatNode({ cx: p.x, cy: p.y, w: w * UNIT, h: d * UNIT, fam, glyph: entryFor(def.kind).glyph, zone })}</g>`;
+  }
   const ordered = parts
-    .map((p, i) => ({ p, i, lay: p.k === "ground" ? -2.5 : p.z < 0.01 && ("h" in p ? p.h : 0) <= 0.25 ? -1 : 0, dep: depthKey(partCenter(p)) }))
+    .map((p, i) => ({ p, i, lay: p.k === "ground" ? -2.5 : p.z < 0.01 && ("h" in p ? p.h : 0) <= 0.25 ? -1 : 0, dep: depthKey(partCenter(p), c) }))
     .sort((a, b) => a.lay - b.lay || a.dep - b.dep || a.i - b.i);
-  return `<g data-part="body">${ordered.map(({ p }) => drawPart(p, fam)).join("")}</g>`;
+  return `<g data-part="body">${ordered.map(({ p }) => drawPart(p, fam, c)).join("")}</g>`;
 }
 
 /** Schermhoeken van de footprint op de vloer en op de top, voor camera, labels en ringen. */
-export function footprintCorners(def: ObjectDef, pos: { x: number; y: number; z: number }, lift = 0): { floor: Vec2[]; top: Vec2[] } {
+export function footprintCorners(def: ObjectDef, pos: { x: number; y: number; z: number }, lift = 0, c: Cam = DEFAULT_CAM): { floor: Vec2[]; top: Vec2[] } {
   const [w, d] = footprint(def);
   const t = topOf(def);
   const corners = [
@@ -107,8 +114,8 @@ export function footprintCorners(def: ObjectDef, pos: { x: number; y: number; z:
     [-w / 2, d / 2],
   ];
   return {
-    floor: corners.map(([dx, dy]) => project({ x: pos.x + dx, y: pos.y + dy, z: pos.z + lift })),
-    top: corners.map(([dx, dy]) => project({ x: pos.x + dx, y: pos.y + dy, z: pos.z + lift + t })),
+    floor: corners.map(([dx, dy]) => project({ x: pos.x + dx, y: pos.y + dy, z: pos.z + lift }, c)),
+    top: corners.map(([dx, dy]) => project({ x: pos.x + dx, y: pos.y + dy, z: pos.z + lift + t }, c)),
   };
 }
 

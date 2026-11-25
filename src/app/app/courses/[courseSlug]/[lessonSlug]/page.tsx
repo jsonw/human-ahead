@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Clock, Lock, Sparkles } from "lucide-react";
 import { CorrectionNote } from "@/components/content/CorrectionNote";
 import { BookmarkButton } from "@/components/learn/BookmarkButton";
 import { LessonCompleteButton } from "@/components/learn/LessonCompleteButton";
-import { LessonBar } from "@/components/learn/LessonBar";
+import { TextLessonFrame } from "@/components/learn/LessonLayout";
 import { LessonPlayer } from "@/components/learn/LessonPlayer";
 import { ScenePlayer } from "@/components/learn/ScenePlayer";
 import { LessonSidebar } from "@/components/learn/LessonSidebar";
@@ -162,14 +162,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
 
   // Tekstles: hetzelfde kader en dezelfde balk als een scèneles, met de boom links en de tekst rechts.
   return (
-    <div data-wide style={courseStyle(course.slug)} className="surface overflow-hidden rounded-[14px]">
-      <LessonBar courseTitle={course.title} courseHref={`/app/courses/${course.slug}`} title={lesson.title} tree={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />} />
-      <div className="lg:grid lg:grid-cols-[288px_minmax(0,1fr)]">
-        <div className="hidden border-r border-line lg:block">
-          <div className="sticky top-4 h-[calc(100dvh-2rem)]">
-            <LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />
-          </div>
-        </div>
+    <TextLessonFrame style={courseStyle(course.slug)} title={lesson.title} courseTitle={course.title} courseHref={`/app/courses/${course.slug}`} nav={<LessonSidebar course={course} currentSlug={lesson.slug} done={done} paid={paid} embedded />}>
         <article className="min-w-0 px-5 py-7 sm:px-10 sm:py-9">
           <LessonPlayer
             bodyId="lesbody"
@@ -182,8 +175,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
             finale={<LessonFinale course={course} lesson={lesson} paid={paid} done={done.has(lesson.slug)} bookmarked={bookmarked} note={note} isLastInModule={isLastInModule} quizHref={quizHref} prev={prev} next={next} />}
           />
         </article>
-      </div>
-    </div>
+    </TextLessonFrame>
   );
 }
 
@@ -266,12 +258,12 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
 /** Verdieping onder het scherm: de uitleg als tekst, ingeklapt. */
 function SceneLessonExtra({ Body }: { Body: React.ComponentType | null }) {
   return (
-    <details className="surface-outline group p-5">
-      <summary className="cursor-pointer list-none font-display text-copy font-semibold [&::-webkit-details-marker]:hidden">
+    <details className="group rounded-[12px] border border-line bg-bg-elevated">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
         Verdieping: de uitleg als tekst
-        <span className="ml-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle group-open:hidden">openen</span>
+        <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
       </summary>
-      <div id="lesbody" className="measure mt-4">
+      <div id="lesbody" className="measure px-4 pb-4">
         {Body ? <Body /> : null}
       </div>
     </details>

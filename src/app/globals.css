@@ -137,14 +137,16 @@
   --bg-muted: #ebe1d2;
   --bg-inverse: #1e1b17;
   --fg: #1e1b17;
-  --fg-muted: #3e3830;
-  --fg-subtle: #5b5249;
+  /* Secundaire tekst donker genoeg om zonder moeite te lezen, ook in kleine mono-kapitalen. */
+  --fg-muted: #352f28;
+  --fg-subtle: #4f473e;
   --fg-inverse: #f3eadd;
   --line: #ddd2bf;
   --line-strong: #bfae95;
   --edge: #1e1b17;
-  --groove: #e6dac8;
-  --stage: #f3eadd;
+  --groove: #ece3d5;
+  /* Podium en lesinhoud: wit papier op het warme canvas. */
+  --stage: #fffdf9;
 
   /* Eén actiekleur: inkt. Primaire knop, actieve stap, focus. */
   --accent: #1e1b17;
@@ -260,14 +262,14 @@
   --bg-muted: #29251f;
   --bg-inverse: #f3eadd;
   --fg: #f3eadd;
-  --fg-muted: #d7c8b3;
-  --fg-subtle: #a39886;
+  --fg-muted: #e2d6c4;
+  --fg-subtle: #b9ae9c;
   --fg-inverse: #1e1b17;
   --line: #34302a;
   --line-strong: #4a443b;
   --edge: #0b0a08;
   --groove: #2e2a24;
-  --stage: #1b1914;
+  --stage: #1e1b17;
   --accent: #f3eadd;
   --accent-fg: #1e1b17;
   --accent-text: #f3eadd;
@@ -394,13 +396,12 @@
   background-color: var(--wash, var(--bg));
 }
 
-/* Podium: papier met een fijn isometrisch raster (2:1). */
+/* Podium: wit tekenpapier met een stippenraster op de maat van het diagram (24 px). */
 @utility stage {
   background-color: var(--stage);
-  background-image:
-    linear-gradient(26.565deg, transparent calc(50% - 0.5px), color-mix(in oklab, var(--edge) 7%, transparent) 50%, transparent calc(50% + 0.5px)),
-    linear-gradient(-26.565deg, transparent calc(50% - 0.5px), color-mix(in oklab, var(--edge) 7%, transparent) 50%, transparent calc(50% + 0.5px));
-  background-size: 48px 24px;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--edge) 16%, transparent) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
 }
 
 @utility measure {
@@ -413,7 +414,7 @@
   font-size: var(--text-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--fg-subtle);
+  color: var(--fg-muted);
 }
 
 @utility rule-accent {
@@ -585,4 +586,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Focusmodus van een les: het leskader ligt over de app; de pagina eronder scrolt niet mee. */
+html[data-lesson-focus="on"] body {
+  overflow: hidden;
 }

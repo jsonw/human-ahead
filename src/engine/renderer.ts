@@ -1,4 +1,4 @@
-import { UNIT, depthKey, hull, polygon, project, type Vec2 } from "./iso";
+import { UNIT, depthKey, hull, isFlat, polygon, project, type Vec2 } from "./iso";
 import { footprint, footprintCorners, hueOf, labelOf, primitiveMarkup, topOf } from "./primitives";
 import type { ConnectionDef, ObjectDef, ObjectState, SceneDef, SceneState } from "./types";
 import { placeLabels, type LabelInput } from "./labels";
@@ -108,7 +108,7 @@ export class SceneRenderer {
   }
 
   private buildConnection(def: ConnectionDef) {
-    const groove = el("polyline", { "data-connection": def.id, "data-kind": def.kind, fill: "none", stroke: "var(--groove)", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const groove = el("polyline", { "data-connection": def.id, "data-kind": def.kind, fill: "none", stroke: "var(--groove)", "stroke-width": isFlat() ? 5 : 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
     const line = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": CONNECTOR[def.kind].width, "stroke-linecap": "round", "stroke-linejoin": "round" });
     const head = el("polygon", { "data-arrow": "head", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
     const tail = el("polygon", { "data-arrow": "tail", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
@@ -202,17 +202,18 @@ export class SceneRenderer {
 
       const corners = footprintCorners(node.def, o, lift);
       // Vloerring bij een actieve of veranderde toestand.
-      const ringState = o.status !== "idle" && o.status !== "waiting" ? o.status : o.highlight > 0.01 ? "active" : null;
+      // Diagram: "gelukt" toont alleen het vinkje op de hoek, zodat een afgerond schema rustig blijft.
+      const ringState = o.status !== "idle" && o.status !== "waiting" && !(isFlat() && o.status === "ok") ? o.status : o.highlight > 0.01 ? "active" : null;
       if (ringState && o.opacity > 0.02) {
         const [w, d] = footprint(node.def);
-        const m = 0.35;
+        const m = isFlat() ? 0.28 : 0.35;
         const pts = [[-w / 2 - m, -d / 2 - m], [w / 2 + m, -d / 2 - m], [w / 2 + m, d / 2 + m], [-w / 2 - m, d / 2 + m]].map(([x, y]) => project({ x: o.x + x, y: o.y + y, z: o.z + 0.005 }));
         const hue = hueOf(node.def);
         const col = ringState === "active" ? `var(--ink-${hue === "paper" || hue === "ink" ? "clay" : hue})` : STATE_COLOR[o.status];
         node.ring.setAttribute("points", polygon(pts));
         node.ring.setAttribute("stroke", col);
         node.ring.setAttribute("fill", col);
-        node.ring.setAttribute("fill-opacity", "0.1");
+        node.ring.setAttribute("fill-opacity", isFlat() ? "0.06" : "0.1");
         node.ring.setAttribute("stroke-dasharray", ringState === "busy" ? "3 4" : "");
         node.ring.setAttribute("data-busy", ringState === "busy" ? "1" : "0");
         node.ring.setAttribute("opacity", (o.opacity * (ringState === "active" ? o.highlight : 1)).toFixed(2));
@@ -221,8 +222,10 @@ export class SceneRenderer {
       }
       // Badge boven het object bij gelukt, fout of waarschuwing.
       if ((o.status === "ok" || o.status === "error" || o.status === "warn") && o.opacity > 0.02) {
-        const t = project({ x: o.x, y: o.y, z: o.z + lift + topOf(node.def) });
-        node.badge.setAttribute("transform", `translate(${t.x.toFixed(1)} ${(t.y - 16).toFixed(1)})`);
+        // Diagram: op de rechterbovenhoek van de kaart. Isometrisch: zwevend boven de top.
+        const [bw, bd] = footprint(node.def);
+        const t = isFlat() ? project({ x: o.x + bw / 2, y: o.y - bd / 2, z: 0 }) : project({ x: o.x, y: o.y, z: o.z + lift + topOf(node.def) });
+        node.badge.setAttribute("transform", `translate(${t.x.toFixed(1)} ${(t.y - (isFlat() ? 0 : 16)).toFixed(1)})`);
         node.badge.setAttribute("opacity", o.opacity.toFixed(2));
         node.badge.querySelector("circle")!.setAttribute("fill", STATE_COLOR[o.status]);
         (node.badge.querySelector("[data-ok]") as SVGElement).style.display = o.status === "ok" ? "" : "none";

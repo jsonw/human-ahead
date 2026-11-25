@@ -63,14 +63,17 @@ export default async function LearnPage() {
                   <h3 className="mt-2 font-display text-h3 font-semibold">{c.title}</h3>
                   <p className="mt-2 text-copy text-fg-muted">Je bouwt: <span className="font-medium text-fg">{c.builds}</span></p>
                   <div className="mt-auto pt-4">
-                    {enrolled.has(c.slug) ? (
-                      <div className="flex items-center gap-3">
+                    {enrolled.has(c.slug) && (
+                      <div className="mb-3 flex items-center gap-3">
                         <div className="flex-1"><ProgressBar value={pct} label={`Voortgang ${c.title}`} /></div>
                         <span className="font-mono text-label tabular-nums">{pct}%</span>
                       </div>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-copy text-accent-text">Bekijken<ArrowRight className="size-3.5" aria-hidden /></span>
                     )}
+                    {/* Eén duidelijke actie per kaart: de cursus in. */}
+                    <span className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse transition-opacity group-hover:opacity-[0.88]">
+                      {!enrolled.has(c.slug) || pct === 0 ? "Start de cursus" : pct >= 100 ? "Bekijk je cursus" : "Ga verder"}
+                      <ArrowRight className="size-4" aria-hidden />
+                    </span>
                   </div>
                 </div>
               </Link>

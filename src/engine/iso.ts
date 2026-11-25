@@ -1,5 +1,5 @@
 /**
- * Dimetrische projectie (2:1).
+ * Projectie: diagram (podium) of dimetrisch 2:1 (illustraties).
  *
  * De scène leeft op een vlak raster in eenheden (x naar rechtsvoor, y naar
  * rechtsachter, z omhoog). De camera kijkt onder azimut `az` en elevatie
@@ -23,7 +23,21 @@ export function makeCam(az = 45, el = 30, s = UNIT): Cam {
   return { ca: Math.cos(a), sa: Math.sin(a), se: Math.sin(e), ce: Math.cos(e), s };
 }
 
-export const DEFAULT_CAM = makeCam();
+/** Isometrisch (dimetrisch) aanzicht: voor illustraties op kaarten, het merk en het OG-beeld. */
+export const ISO_CAM = makeCam();
+/**
+ * Diagramaanzicht: recht van boven op het vlak, zonder perspectief. Het podium in de les
+ * tekent zo: x naar rechts, y naar beneden, hoogte valt weg. Een scène leest dan als een
+ * stroomschema op papier, met dezelfde vormen, kleuren en lijnen.
+ */
+export const FLAT_CAM = makeCam(0, 90);
+/** Standaard voor het podium. */
+export const DEFAULT_CAM = FLAT_CAM;
+
+/** Is dit het platte diagramaanzicht? */
+export function isFlat(c: Cam = DEFAULT_CAM) {
+  return c.ce < 1e-6;
+}
 
 export function project(p: Vec3, c: Cam = DEFAULT_CAM): Vec2 {
   const rx = p.x * c.ca - p.y * c.sa;

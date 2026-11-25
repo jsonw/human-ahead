@@ -113,10 +113,18 @@ test.describe("demo member experience", () => {
     await page.getByRole("tab", { name: /Samengevat/ }).click();
     await page.waitForTimeout(3500);
     expect(await visibleObjects()).toBe(7);
-    await page.getByRole("button", { name: "Rond deze les af" }).click();
+    await page.getByRole("button", { name: "Naar afronden" }).click();
     await expect(page.getByRole("tab", { name: "Afronden" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByRole("button", { name: /^(Rond deze les af|Afgerond)$/ })).toBeVisible();
-    await expect(page.getByRole("region", { name: /notities/i }).or(page.getByRole("textbox"))).toBeVisible();
+    // Afronden is een modale dialoog over de les, met de afrondknop en de notities.
+    const dialog = page.getByRole("dialog", { name: /Dit neem je mee/ });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: /^(Rond deze les af|Afgerond)$/ })).toBeVisible();
+    await dialog.getByText("Jouw notities").click();
+    await expect(dialog.getByRole("textbox")).toBeVisible();
+    // Sluiten brengt je terug naar de laatste stap.
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole("tab", { name: /Samengevat/ })).toHaveAttribute("aria-selected", "true");
   });
 
   test("every animated lesson plays all steps and choices without errors or leftovers", async ({ page }) => {
@@ -192,7 +200,8 @@ test.describe("demo member experience", () => {
     const before = (await complete.textContent())?.trim();
     await complete.click();
     await expect.poll(async () => (await complete.textContent())?.trim()).not.toBe(before);
-    await page.getByRole("button", { name: /Opslaan|Bookmark|Bewaar/i }).first().click();
+    await page.getByRole("button", { name: /Opslaan|Bookmark|Bewaar|bladwijzer/i }).first().click();
+    await page.getByRole("dialog").getByText("Jouw notities").click();
     const note = page.getByRole("textbox").last();
     // Wacht op de daadwerkelijke serveractie in plaats van een vaste pauze: onder
     // belasting (meerdere workers) duurt opslaan langer dan anderhalve seconde.
@@ -202,6 +211,7 @@ test.describe("demo member experience", () => {
     await note.blur();
     await saved;
     await page.reload();
+    await page.getByRole("dialog").getByText("Jouw notities").click();
     await expect(page.getByRole("textbox").last()).toHaveValue(/Testnotitie/);
   });
 

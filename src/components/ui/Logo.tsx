@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ISO_CAM } from "@/engine/iso";
 import { primitiveMarkup } from "@/engine/primitives";
 import { objectDefSchema } from "@/engine/types";
 import { cn } from "@/lib/utils";
@@ -14,7 +15,7 @@ import { cn } from "@/lib/utils";
  * merk naar public/icon.svg en public/logo.svg.
  */
 const MARK_VIEWBOX = "-52 -96 104 128";
-const MARK = primitiveMarkup(objectDefSchema.parse({ id: "logo", kind: "logo", at: { x: 0, y: 0 } })).replace(/var\(--mat-ink-/g, "var(--mark-ink-");
+const MARK = primitiveMarkup(objectDefSchema.parse({ id: "logo", kind: "logo", at: { x: 0, y: 0 } }), ISO_CAM).replace(/var\(--mat-ink-/g, "var(--mark-ink-");
 
 export function Mark({ className, size = 28 }: { className?: string; size?: number }) {
   // Het merk staat in een vierkant met één pilaarbreedte ruimte rondom (viewBox 104 × 128 → hoogte iets groter dan breedte).

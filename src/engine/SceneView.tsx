@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
+import { toDiagram } from "./diagram";
 import { Clock, endState, evaluate, evaluateEvents, eventsDuration, frameFor, initialState, stepDuration } from "./timeline";
 import type { SceneDef, SceneState, TimelineEvent } from "./types";
 import { cn } from "@/lib/utils";
@@ -24,7 +25,7 @@ import { cn } from "@/lib/utils";
  *  - Tab op de achtergrond: de klok pauzeert en loopt door waar hij was.
  */
 export function SceneView({
-  scene,
+  scene: source,
   step,
   onStepChange,
   autoplay = false,
@@ -62,6 +63,8 @@ export function SceneView({
   onSelect?: (id: string | null) => void;
   className?: string;
 }) {
+  // Het podium tekent als diagram; een scène buiten het register wordt hier rechtgezet (idempotent).
+  const scene = useMemo(() => toDiagram(source), [source]);
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const renderer = useRef<SceneRenderer | null>(null);
@@ -384,7 +387,7 @@ export function SceneView({
       onKeyDown={onKeyDown}
       className={cn(
         "scene relative isolate select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-edge",
-        frameless ? "bg-stage" : "stage rounded-[10px] border border-line",
+        frameless ? "stage" : "stage rounded-[10px] border border-line",
         // Het podium heeft altijd een vaste hoogte: anders stuurt de viewBox (die per frame
         // verandert) de hoogte van de SVG en gaat de hele pagina meebewegen.
         fill ? "aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[22rem]" : compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
@@ -447,7 +450,7 @@ export function SceneView({
           </div>
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, minder beweging. */}
-          <div className={cn("surface absolute flex h-[60px] items-center gap-3 rounded-[12px] p-2", frameless ? "inset-x-[18px] bottom-[18px]" : "inset-x-3 bottom-3")}>
+          <div className={cn("surface-raised absolute flex h-[60px] items-center gap-3 rounded-[12px] p-2", frameless ? "inset-x-[18px] bottom-[18px]" : "inset-x-3 bottom-3")}>
             <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
               <ChevronLeft className="size-5" strokeWidth={1.8} aria-hidden />
             </button>

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { site } from "@/config/site";
 import { miniScene } from "@/engine/mini";
+import { ISO_CAM } from "@/engine/iso";
 import { primitiveMarkup } from "@/engine/primitives";
 import { LIGHT_TOKENS, resolveVars } from "@/engine/tokens";
 import { objectDefSchema } from "@/engine/types";
@@ -18,7 +19,7 @@ export const runtime = "edge";
  */
 const T = LIGHT_TOKENS;
 
-const mark = resolveVars(primitiveMarkup(objectDefSchema.parse({ id: "logo", kind: "logo", at: { x: 0, y: 0 } })));
+const mark = resolveVars(primitiveMarkup(objectDefSchema.parse({ id: "logo", kind: "logo", at: { x: 0, y: 0 } }), ISO_CAM));
 const markUri = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -96 104 128">${mark}</svg>`)}`;
 
 const scene = miniScene(

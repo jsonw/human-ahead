@@ -8,6 +8,7 @@
 import { writeFileSync } from "node:fs";
 import path from "node:path";
 import { objectDefSchema } from "../src/engine/types";
+import { ISO_CAM } from "../src/engine/iso";
 import { footprintCorners, labelOf, primitiveMarkup } from "../src/engine/primitives";
 import { FAMILY_LABEL, LIBRARY, type Family } from "../src/engine/visuals/library";
 import { TONE, TONE_LABEL } from "../src/engine/renderer";
@@ -32,9 +33,9 @@ for (const fam of families) {
     const cx = (i % cols) * cellW + cellW / 2 + 24;
     const cy = y + Math.floor(i / cols) * cellH + 70;
     const def = objectDefSchema.parse({ id: kind, kind, at: { x: 0, y: 0 } });
-    const { floor } = footprintCorners(def, def.at);
+    const { floor } = footprintCorners(def, def.at, 0, ISO_CAM);
     const lowest = Math.max(...floor.map((p) => p.y));
-    parts.push(`<g transform="translate(${cx} ${cy})">${primitiveMarkup(def)}<text y="${(lowest + 18).toFixed(0)}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="500" letter-spacing="0.8" fill="var(--fg)">${labelOf(kind).toUpperCase()}</text><text y="${(lowest + 34).toFixed(0)}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--fg-subtle)">${kind}</text></g>`);
+    parts.push(`<g transform="translate(${cx} ${cy})">${primitiveMarkup(def, ISO_CAM)}<text y="${(lowest + 18).toFixed(0)}" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="500" letter-spacing="0.8" fill="var(--fg)">${labelOf(kind).toUpperCase()}</text><text y="${(lowest + 34).toFixed(0)}" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--fg-subtle)">${kind}</text></g>`);
   });
   y += Math.ceil(kinds.length / cols) * cellH + 30;
 }
@@ -64,7 +65,7 @@ writeFileSync(path.join(root, "docs/learning/visual-library.svg"), svg);
 
 // Merk: icoon en logo met woordmerk.
 const logo = objectDefSchema.parse({ id: "logo", kind: "logo", at: { x: 0, y: 0 } });
-const mark = primitiveMarkup(logo).replace(/var\(--mat-ink-/g, "var(--mark-ink-");
+const mark = primitiveMarkup(logo, ISO_CAM).replace(/var\(--mat-ink-/g, "var(--mark-ink-");
 const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -96 104 128" width="32" height="32"><style>${TOKENS}</style>${mark}</svg>`;
 writeFileSync(path.join(root, "public/icon.svg"), iconSvg);
 const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -96 420 128" width="420" height="128"><style>${TOKENS}</style>${mark}<text x="80" y="-10" font-family="var(--font-display)" font-size="44" font-weight="600" letter-spacing="-1.1" fill="var(--fg)">Human Ahead</text></svg>`;

@@ -1,4 +1,4 @@
-import { bounds, depthKey, project } from "./iso";
+import { ISO_CAM as C, bounds, depthKey, project } from "./iso";
 import { footprint, footprintCorners, hueOf, primitiveMarkup } from "./primitives";
 import { objectDefSchema, type ObjectDef } from "./types";
 
@@ -26,26 +26,26 @@ export function miniScene(items: MiniItem[], padding = 10): { markup: string; vi
     def: objectDefSchema.parse({ id: `m${i}`, kind: it.kind, at: { x: it.at[0], y: it.at[1] }, hue: it.hue, size: it.size }),
   }));
   const pts = defs.flatMap(({ def }) => {
-    const c = footprintCorners(def, def.at);
+    const c = footprintCorners(def, def.at, 0, C);
     return [...c.floor, ...c.top];
   });
   const b = bounds(pts, padding);
   const ordered = defs
-    .map((d) => ({ ...d, key: depthKey({ x: d.def.at.x, y: d.def.at.y, z: 0 }) }))
+    .map((d) => ({ ...d, key: depthKey({ x: d.def.at.x, y: d.def.at.y, z: 0 }, C) }))
     .sort((a, b2) => a.key - b2.key);
   const markup = ordered
     .map(({ it, def }) => {
-      const p = project(def.at);
+      const p = project(def.at, C);
       const ring = it.active
         ? (() => {
             const [w, d] = footprint(def);
             const hw = w / 2 + 0.3;
             const hd = d / 2 + 0.3;
-            const corners = [project({ x: -hw, y: -hd, z: 0 }), project({ x: hw, y: -hd, z: 0 }), project({ x: hw, y: hd, z: 0 }), project({ x: -hw, y: hd, z: 0 })];
+            const corners = [project({ x: -hw, y: -hd, z: 0 }, C), project({ x: hw, y: -hd, z: 0 }, C), project({ x: hw, y: hd, z: 0 }, C), project({ x: -hw, y: hd, z: 0 }, C)];
             return `<polygon points="${corners.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ")}" fill="var(--ink-${hueOf(def)})" fill-opacity="0.12" stroke="var(--ink-${hueOf(def)})" stroke-width="1.4" stroke-linejoin="round"/>`;
           })()
         : "";
-      return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"${it.dim ? ' opacity="0.35"' : ""}>${ring}${primitiveMarkup({ ...def, at: { x: 0, y: 0, z: 0 } })}</g>`;
+      return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"${it.dim ? ' opacity="0.35"' : ""}>${ring}${primitiveMarkup({ ...def, at: { x: 0, y: 0, z: 0 } }, C)}</g>`;
     })
     .join("");
   const width = b.maxX - b.minX;

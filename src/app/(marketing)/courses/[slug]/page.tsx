@@ -93,16 +93,17 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             </MetaRow>
 
             {/* Mobiele actie: op smalle schermen staat de rail onderaan, dus hier de CTA. */}
+            {/* Eerst leren, dan kopen: de gratis eerste les is de hoofdactie, het lidmaatschap de tweede. */}
             <div className="mt-8 flex flex-wrap gap-3 lg:hidden">
-              <Button href={`/register?plan=ahead&course=${course.slug}`}>
-                Word Ahead voor deze cursus
-                <ArrowRight className="size-4" aria-hidden />
-              </Button>
               {firstFree && (
-                <Button href={`/courses/${course.slug}/preview/${firstFree.slug}`} variant="secondary">
-                  Lees een gratis les
+                <Button href={`/courses/${course.slug}/preview/${firstFree.slug}`} size="lg">
+                  Start de eerste les gratis
+                  <ArrowRight className="size-4" aria-hidden />
                 </Button>
               )}
+              <Button href={`/register?plan=ahead&course=${course.slug}`} variant={firstFree ? "secondary" : "primary"} size="lg">
+                Word Ahead voor deze cursus
+              </Button>
             </div>
 
             {/* --------------------------------------------- wat je leert */}
@@ -235,15 +236,15 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               </div>
 
               <div className="mt-5 flex flex-col gap-2.5">
-                <Button href={`/register?plan=ahead&course=${course.slug}`} size="lg">
-                  Word Ahead voor deze cursus
-                  <ArrowRight className="size-4" aria-hidden />
-                </Button>
                 {firstFree && (
-                  <Button href={`/courses/${course.slug}/preview/${firstFree.slug}`} variant="ghost" size="sm">
-                    Lees eerst een gratis les
+                  <Button href={`/courses/${course.slug}/preview/${firstFree.slug}`} size="lg">
+                    Start de eerste les gratis
+                    <ArrowRight className="size-4" aria-hidden />
                   </Button>
                 )}
+                <Button href={`/register?plan=ahead&course=${course.slug}`} variant={firstFree ? "secondary" : "primary"} size="lg">
+                  Word Ahead voor deze cursus
+                </Button>
               </div>
 
               <ul className="mt-6 space-y-2 border-t border-line pt-5 text-copy text-fg-muted">

@@ -79,19 +79,24 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
               ) : (
-                <p className="inline-flex items-center gap-2 text-copy font-medium text-accent-text">
-                  <Award className="size-4" aria-hidden />
-                  Cursus afgerond.
-                </p>
+                <div className="space-y-2.5">
+                  <p className="inline-flex items-center gap-2 text-copy font-medium text-ok-text">
+                    <Award className="size-4" aria-hidden />
+                    Cursus afgerond.
+                  </p>
+                  {cert ? (
+                    <Button href={`/certificate/${cert.verificationCode}`} className="w-full">
+                      Bekijk je certificaat
+                      <ArrowRight className="size-4" aria-hidden />
+                    </Button>
+                  ) : null}
+                  <Button href="/app/learn" variant={cert ? "secondary" : "primary"} className="w-full">
+                    Kies je volgende cursus
+                  </Button>
+                </div>
               )}
             </div>
-            {next && <p className="mt-3 line-clamp-2 text-copy text-fg-subtle">Volgende: {next.title}</p>}
-            {cert && (
-              <Link href={`/certificate/${cert.verificationCode}`} className="mt-4 inline-flex items-center gap-1.5 text-copy text-accent-text underline underline-offset-4">
-                <Award className="size-3.5" aria-hidden />
-                Bekijk certificaat
-              </Link>
-            )}
+            {next && <p className="mt-3 line-clamp-2 text-copy text-fg-muted">Volgende: {next.title}</p>}
           </Card>
         ) : (
           <Card variant="card" padding="md" className="lg:w-72">

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * Buiten de leeromgeving (een voorproef op de site) staat rechts een knop
  * om gratis te beginnen.
  */
-export function LessonBar({ courseTitle, courseHref, title, children, tree, className }: { courseTitle: string; courseHref: string; title: string; children?: ReactNode; /** De cursusboom, op een telefoon als lade achter een knop "Lessen". */ tree?: ReactNode; className?: string }) {
+export function LessonBar({ courseTitle, courseHref, title, children, tree, actions, className }: { courseTitle: string; courseHref: string; title: string; children?: ReactNode; /** De cursusboom, op een telefoon als lade achter een knop "Lessen". */ tree?: ReactNode; /** Extra knoppen rechts, vóór zoeken (focusmodus). */ actions?: ReactNode; className?: string }) {
   const shell = useShellOptional();
   return (
     <header className={cn("flex min-h-16 shrink-0 flex-wrap items-center gap-x-3.5 gap-y-2 border-b border-line px-4 py-2 md:h-16 md:flex-nowrap md:px-5 md:py-0", className)}>
@@ -35,6 +35,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, tree, clas
       {children && <div className="order-last flex w-full min-w-0 items-center md:order-none md:mx-auto md:w-auto">{children}</div>}
       <div className="ml-auto flex shrink-0 items-center gap-1">
       {tree && <TreeDrawer>{tree}</TreeDrawer>}
+      {actions}
       {shell ? (
         <>
           {shell.user.isDemo && (

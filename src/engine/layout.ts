@@ -1,5 +1,6 @@
 import { placeLabels, overlaps, type LabelInput } from "./labels";
 import { footprintCorners, labelOf } from "./primitives";
+import { toDiagram } from "./diagram";
 import { endState } from "./timeline";
 import type { SceneDef } from "./types";
 
@@ -23,6 +24,7 @@ function intersects(a: Box, b: Box) {
 
 /** Schermkaders van lichaam en label van een object, op zijn startpositie. */
 export function objectBoxes(scene: SceneDef, id: string): { body: Box; label: Box } | null {
+  scene = toDiagram(scene);
   const def = scene.objects.find((o) => o.id === id);
   if (!def) return null;
   const { floor, top } = footprintCorners(def, def.at);
@@ -44,6 +46,7 @@ export type LayoutIssue = { a: string; b: string; kind: "body-body" | "label-bod
  * label of lichaam raken. Labels die netjes uitwijken tellen niet.
  */
 export function layoutIssues(scene: SceneDef): LayoutIssue[] {
+  scene = toDiagram(scene);
   const issues: LayoutIssue[] = [];
   const allowed = new Set(scene.layout.allowOverlap.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
   const ids = scene.objects.map((o) => o.id);
@@ -101,6 +104,7 @@ export type LabelDrift = { step: string; id: string; nearer: string };
  * omdat ze zonder ondertitels en zonder toestanden rekent.
  */
 export function labelDrift(scene: SceneDef): LabelDrift[] {
+  scene = toDiagram(scene);
   const out: LabelDrift[] = [];
   scene.steps.forEach((step, i) => {
     const st = endState(scene, i);

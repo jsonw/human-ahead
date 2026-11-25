@@ -22,8 +22,11 @@ export function CourseCard({
   href,
   className,
   size = "md",
+  cta,
 }: {
   course: Course;
+  /** Tekst van de actieknop; standaard volgt hij uit de voortgang. */
+  cta?: string;
   progress?: number;
   href?: string;
   className?: string;
@@ -90,8 +93,12 @@ export function CourseCard({
                 {course.hours}
               </span>
             </span>
-            <ArrowRight className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-[var(--hue-ink)]" aria-hidden />
           </div>
+          {/* Eén duidelijke actie per kaart: de cursus in (de hele kaart is de link). */}
+          <span className="mt-3 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse transition-opacity group-hover:opacity-[0.88]">
+            {cta ?? (typeof progress === "number" ? (progress === 0 ? "Start de cursus" : progress >= 100 ? "Bekijk je cursus" : "Ga verder") : "Bekijk lessen en begin gratis")}
+            <ArrowRight className="size-4" aria-hidden />
+          </span>
         </div>
       </div>
     </Link>

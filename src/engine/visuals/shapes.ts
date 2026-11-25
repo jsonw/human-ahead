@@ -153,6 +153,29 @@ export function partTop(p: Part): number {
   return p.k === "sph" ? p.z + p.r : p.k === "ground" ? p.z : p.z + p.h;
 }
 
+/**
+ * Object in het diagramaanzicht: een kaart recht van voren in het materiaal van de familie,
+ * met een smalle sokkel in de donkerdere tint eronder (diepte zonder perspectief), een rand
+ * in inkt en het icoon van de soort in het midden. Een vloerzone blijft een gestippeld vlak.
+ */
+export function drawFlatNode(o: { cx: number; cy: number; w: number; h: number; fam: string; glyph: string | null; zone: boolean }): string {
+  const x = o.cx - o.w / 2;
+  const y = o.cy - o.h / 2;
+  const box = (dy: number, fill: string, r: number) => `<rect x="${f(x)}" y="${f(y + dy)}" width="${f(o.w)}" height="${f(o.h)}" rx="${f(r)}" fill="${fill}" stroke="${EDGE}" stroke-width="${SW}"/>`;
+  if (o.zone) {
+    const ink = `var(--ink-${o.fam})`;
+    return `<rect x="${f(x)}" y="${f(y)}" width="${f(o.w)}" height="${f(o.h)}" rx="8" fill="${ink}" fill-opacity="0.06" stroke="${ink}" stroke-width="1.3" stroke-dasharray="6 4"/>`;
+  }
+  const r = Math.min(8, Math.min(o.w, o.h) * 0.2);
+  let out = box(3, matColor("fam", o.fam, "left"), r) + box(0, matColor("fam", o.fam, "top"), r);
+  const side = Math.min(o.w, o.h);
+  if (o.glyph && side >= 24) {
+    const g = Math.min(side * 0.62, 40);
+    out += glyphPaths(o.glyph, (u, v) => ({ x: o.cx - g / 2 + u * g, y: o.cy - g / 2 + v * g }), glyphInk("fam", o.fam), 1.35);
+  }
+  return out;
+}
+
 /** Icoon los, op een raster van 24 (voor pillen, legenda en de cursusboom). */
 export function glyphSvg(name: string, size = 24, color = "currentColor"): string {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${glyphPaths(name, (u, v) => ({ x: 2 + u * 20, y: 2 + v * 20 }), color, 1.5)}</svg>`;

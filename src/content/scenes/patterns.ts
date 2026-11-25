@@ -1,4 +1,5 @@
 import { labelDrift, layoutIssues } from "@/engine/layout";
+import { toDiagram } from "@/engine/diagram";
 import { endState, frameFor } from "@/engine/timeline";
 import { defineScene, type SceneDef, type SceneInput, type TimelineEvent } from "@/engine/types";
 
@@ -116,6 +117,7 @@ const FIT_ASPECT = 598 / 702;
 
 /** Hoeveel de breedste stap van een scène buiten het laptoppodium valt (0 = past). */
 export function stageOverflow(scene: SceneDef): number {
+  scene = toDiagram(scene);
   let worst = 0;
   scene.steps.forEach((_, i) => {
     const st = endState(scene, i);

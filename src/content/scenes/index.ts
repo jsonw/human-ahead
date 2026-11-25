@@ -1,3 +1,4 @@
+import { toDiagram } from "@/engine/diagram";
 import type { SceneDef } from "@/engine/types";
 import { aiAssistentScene } from "./ai-assistent";
 import * as aiAssistenten from "./ai-assistenten";
@@ -47,7 +48,8 @@ const perCourse = [aiVoorOndernemers, aiAssistenten, seoGeo, aiMarketing, aiCont
 const list: SceneDef[] = [aiAssistentScene, workflowZesBlokkenScene, vijfLagenWebappScene, trucjeOfBriefingScene, klantcontactZesToepassingenScene, promptNaarAppScene, stemprofielBouwenScene, ragScene, kccAgentAssistScene, ...perCourse];
 
 const scenes: Record<string, SceneDef> = {};
-for (const sc of list) {
+// Het podium tekent als diagram: de schuine compositie van elke scène wordt één keer rechtgezet (engine/diagram.ts).
+for (const sc of list.map(toDiagram)) {
   if (scenes[sc.id]) throw new Error(`Dubbele scène-id: ${sc.id}`);
   scenes[sc.id] = sc;
 }

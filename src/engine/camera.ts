@@ -44,7 +44,7 @@ export class Camera {
    * `widthPx / minScale` eenheden breed zijn. Op een telefoon kadert de
    * camera dan strakker en kan de lezer slepen.
    */
-  setLegibility(widthPx: number, minScale = 0.8, maxScale = 1.8) {
+  setLegibility(widthPx: number, minScale = 0.8, maxScale = 1.35) {
     this.legibleMaxW = widthPx > 0 ? widthPx / minScale : Infinity;
     this.legibleMinW = widthPx > 0 ? widthPx / maxScale : 0;
   }

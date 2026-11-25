@@ -457,8 +457,11 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       )}
 
       {/* Breed genoeg voor drie zones in een les; gewone pagina's begrenzen zichzelf. */}
-      <main id="main" className="flex-1 px-4 py-6 sm:px-6 sm:py-8" style={{ "--shell-offset": isDemo ? "9.5rem" : "7.5rem" } as React.CSSProperties}>
-        <div className="mx-auto max-w-5xl has-[[data-wide]]:max-w-[96rem]">{children}</div>
+      <main id="main" className="flex-1 px-2 py-4 sm:px-6 sm:py-8" style={{ "--shell-offset": isDemo ? "9.5rem" : "7.5rem" } as React.CSSProperties}>
+        {/* Gewone pagina's staan op een wit vel op het warme canvas, zodat inhoud en achtergrond duidelijk verschillen; een les brengt zijn eigen kader mee. */}
+        <div className="mx-auto max-w-6xl rounded-[16px] border border-line bg-bg-elevated px-4 py-6 sm:px-8 sm:py-9 lg:px-12 has-[[data-wide]]:max-w-[96rem] has-[[data-wide]]:rounded-none has-[[data-wide]]:border-0 has-[[data-wide]]:bg-transparent has-[[data-wide]]:p-0" data-sheet>
+          {children}
+        </div>
       </main>
 
       <CommandMenu open={search} onClose={() => setSearch(false)} />
