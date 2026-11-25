@@ -50,8 +50,12 @@ export type ResourceItem = Resource;
 export type SourceItem = { title: string; url?: string; note?: string; accessed?: string };
 
 export type Finale = {
-  /** De afrondknop (of op de publieke voorproef: de knop om een account te maken). */
+  /** De hoofdactie onderaan de afronding: afronden en door (of op de publieke voorproef: een account maken). */
   complete?: ReactNode;
+  /** Kleine hulpmiddelen bij de afronding: bladwijzer, iets melden. */
+  tools?: ReactNode;
+  /** Eigen zin onder de kop (voorproef). */
+  intro?: string;
   /** Vorige en volgende les. */
   prev: LessonNeighbour;
   next: LessonNeighbour;
@@ -429,8 +433,8 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
     >
       <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">
         <div>
-          <p className="eyebrow text-ok-text">Les klaar · {courseTitle}</p>
-          <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Goed gedaan. Dit neem je mee</h2>
+          <p className="eyebrow text-ok-text">Afronden · {courseTitle}</p>
+          <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Dit neem je mee uit deze les</h2>
         </div>
         <button type="button" onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Terug naar de les">
           <X className="size-4" aria-hidden />
@@ -451,12 +455,9 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
           </ul>
         )}
 
-        {finale.complete && (
-          <div className="rounded-[12px] border border-line bg-bg-elevated p-4">
-            <p className="text-[15px] leading-[1.5] text-fg">Rond de les af om je voortgang te bewaren. Je notities en het materiaal blijven bij de les staan.</p>
-            <div className="mt-3">{finale.complete}</div>
-          </div>
-        )}
+        {finale.intro && <p className="text-[16px] leading-[1.55] text-fg">{finale.intro}</p>}
+        {finale.complete && <div className="rounded-[12px] border border-line bg-bg-elevated p-4">{finale.complete}</div>}
+        {finale.tools && <div className="flex flex-wrap items-center gap-3 [&_p]:mt-0">{finale.tools}</div>}
 
         {finale.quiz && (
           <p className="rounded-[12px] bg-info-soft px-4 py-3 text-[15px] leading-[1.5] text-fg">
@@ -516,19 +517,16 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
         <button type="button" onClick={onClose} className="ml-auto inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
           Terug naar de les
         </button>
-        <Link
-          href={finale.next ? finale.next.href : courseHref}
-          className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]"
-        >
-          {finale.next ? (
-            <>
-              Volgende les
-              <ArrowRight className="size-4" aria-hidden />
-            </>
-          ) : (
-            "Naar het cursusoverzicht"
-          )}
-        </Link>
+        {/* Zonder eigen hoofdactie (die staat dan in het blok erboven): door naar de volgende les. */}
+        {!finale.complete && (
+          <Link
+            href={finale.next ? finale.next.href : courseHref}
+            className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]"
+          >
+            {finale.next ? "Volgende les" : "Naar het cursusoverzicht"}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        )}
       </div>
       {finale.next && <p className="sr-only">Volgende les: {finale.next.title}</p>}
     </dialog>

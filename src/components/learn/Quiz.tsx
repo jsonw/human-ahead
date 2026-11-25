@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import type { QuizQuestion } from "@/content/types";
 import { cn } from "@/lib/utils";
 
-export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string; moduleSlug: string; questions: QuizQuestion[] }) {
+export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: string; moduleSlug: string; questions: QuizQuestion[]; /** Eerste les van de volgende module, als die er is. */ next?: { href: string; title: string } | null }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [result, setResult] = useState<{ score: number; total: number; passed: boolean; xp?: number } | null>(null);
@@ -98,7 +98,14 @@ export function Quiz({ courseSlug, moduleSlug, questions }: { courseSlug: string
               {result.passed ? "Mooi werk. Je hebt nu alles om dit in je bedrijf toe te passen." : "Lees de toelichtingen nog eens en probeer het opnieuw wanneer je wilt. Niets staat vast."}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button href={`/app/courses/${courseSlug}`}>Terug naar de cursus</Button>
+              {result.passed && next ? (
+                <>
+                  <Button href={next.href}>Door naar de volgende module</Button>
+                  <Button href={`/app/courses/${courseSlug}`} variant="secondary">Terug naar de cursus</Button>
+                </>
+              ) : (
+                <Button href={`/app/courses/${courseSlug}`}>Terug naar de cursus</Button>
+              )}
               {!result.passed && (
                 <Button variant="secondary" onClick={() => { setAnswers({}); setRevealed({}); setResult(null); }}>Opnieuw</Button>
               )}

@@ -94,7 +94,7 @@ export function Curriculum({
                     mode === "learn"
                       ? unlocked
                         ? `/app/courses/${course.slug}/${l.slug}`
-                        : "/membership"
+                        : "/app/billing?plan=ahead&interval=yearly"
                       : `/courses/${course.slug}/preview/${l.slug}`;
                   const Icon = LESSON_ICON[l.kind];
                   const row = (
@@ -150,7 +150,7 @@ export function Curriculum({
                       );
                       if (mode !== "learn") return row;
                       return (
-                        <Link href={paid ? `/app/courses/${course.slug}/quiz/${m.slug}` : "/membership"} className="block rounded-sm transition-colors hover:text-fg">
+                        <Link href={paid ? `/app/courses/${course.slug}/quiz/${m.slug}` : "/app/billing?plan=ahead&interval=yearly"} className="block rounded-sm transition-colors hover:text-fg">
                           {row}
                         </Link>
                       );

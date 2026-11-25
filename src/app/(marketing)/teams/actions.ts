@@ -49,5 +49,5 @@ export async function submitTeamsRequest(_prev: TeamsRequestResult | null, form:
     return { ok: false, message: "Versturen lukte niet. Probeer het opnieuw of mail hallo@humanahead.nl." };
   }
 
-  return { ok: true, message: "Dank je wel. We reageren binnen twee werkdagen." };
+  return { ok: true, message: "Dank je wel. We reageren doorgaans binnen één werkdag." };
 }

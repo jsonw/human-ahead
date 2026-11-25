@@ -348,7 +348,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       {isDemo && (
         <div className="flex items-center justify-center gap-3 bg-bg-muted px-4 py-1.5 text-ui text-fg-muted">
           <span className="eyebrow">Demo</span>
-          <span>Je kijkt mee als Sam de Vries (Studio Noord). Alles wat je doet werkt, maar wordt na de sessie gewist.</span>
+          <span>Je kijkt mee als Sam de Vries (Studio Noord). In de demo staat alles open en wordt alles na de sessie gewist; met een gratis account begin je met de gratis lessen.</span>
           <Link href="/register?from=demo" className="rounded-[8px] bg-bg-inverse px-2.5 py-1 font-medium text-fg-inverse hover:opacity-[0.88]">
             Zelf beginnen: start gratis
           </Link>

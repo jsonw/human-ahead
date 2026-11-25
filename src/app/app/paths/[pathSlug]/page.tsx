@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
 import { Breadcrumbs } from "@/components/ui/Nav";
 import { ProgressBar } from "@/components/ui/Progress";
-import { getCourse } from "@/content/courses";
+import { getCourse, hoursLabel } from "@/content/courses";
 import { getPath, learningPaths } from "@/content/paths";
 import { percentDone } from "@/lib/learning";
 import { requireSession } from "@/lib/session";
@@ -44,7 +44,7 @@ export default async function PathPage({ params }: PageProps<"/app/paths/[pathSl
                 <CourseVisual slug={c.slug} className="size-12 shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-base font-semibold">{c.title}</p>
-                  <p className="text-xs text-fg-subtle">{c.hours} · Je bouwt: {c.builds}</p>
+                  <p className="text-xs text-fg-subtle">{hoursLabel(c)} · Je bouwt: {c.builds}</p>
                   <div className="mt-2 flex items-center gap-3"><div className="flex-1"><ProgressBar value={pct} label={`Voortgang ${c.title}`} /></div><span className="font-mono text-xs">{pct}%</span></div>
                 </div>
                 <ArrowRight className="size-4 shrink-0 text-fg-subtle" aria-hidden />

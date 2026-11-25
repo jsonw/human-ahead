@@ -2,14 +2,15 @@
 
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { Badge, Eyebrow } from "@/components/ui/Badge";
+import { Eyebrow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { INDIVIDUAL_PLAN_IDS, foundingOffer, getPlan, plans, yearlyAsMonthly, yearlySavings, type BillingInterval } from "@/config/pricing";
 import { cn, formatEuro } from "@/lib/utils";
 
 /**
- * The single pricing presentation, reused on /, /pricing and /membership.
- * Every number comes from config/pricing.ts.
+ * De volledige prijsweergave voor /pricing. Elk bedrag komt uit
+ * config/pricing.ts. Het Founding Member-aanbod zit ín de Ahead-kaart, zodat
+ * er maar één primaire knop op de rij staat.
  */
 export function PricingSection({
   compact = false,
@@ -29,9 +30,7 @@ export function PricingSection({
       {showHeading && (
         <div className="flex flex-col items-center gap-4 text-center">
           <Eyebrow>Kies wat bij je past</Eyebrow>
-          <h2 className="max-w-2xl text-3xl font-bold leading-[1.05] sm:text-4xl md:text-[2.75rem]">
-            Investeren in slimmer werken hoeft niet ingewikkeld te zijn.
-          </h2>
+          <h2 className="max-w-2xl font-display text-h2 font-semibold sm:text-h1">Begin gratis. Word Ahead als het werkt.</h2>
         </div>
       )}
 
@@ -55,7 +54,7 @@ export function PricingSection({
           ))}
         </div>
         {interval === "yearly" && yearlySavings(ahead) !== null && (
-          <span className="ml-3 hidden text-sm text-accent-text sm:inline">
+          <span className="ml-3 hidden text-sm text-fg-muted sm:inline">
             Bespaar {formatEuro(yearlySavings(ahead)!)} op Ahead
           </span>
         )}
@@ -67,18 +66,23 @@ export function PricingSection({
           const monthlyEquivalent = yearlyAsMonthly(plan);
           const price = interval === "yearly" ? plan.yearly : plan.monthly;
           const savings = yearlySavings(plan);
+          // Founding Member: alleen bij jaarbetaling, alleen op Ahead, alleen zolang het aanbod loopt.
+          const founding = plan.id === foundingOffer.regularPlan && foundingOffer.active && interval === "yearly";
+          const badge = founding ? "Founding Member-prijs" : plan.badge;
 
           return (
             <article
               key={plan.id}
+              id={plan.id === foundingOffer.regularPlan ? "founding" : undefined}
               className={cn(
+                "scroll-mt-24",
                 "relative flex h-full flex-col rounded-lg border bg-bg-elevated p-6 shadow-card",
-                plan.highlighted ? "border-accent ring-1 ring-accent" : "border-line",
+                plan.highlighted ? "border-edge ring-1 ring-edge" : "border-line",
               )}
             >
-              {plan.badge && (
-                <span className="absolute -top-3 left-6 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-fg">
-                  {plan.badge}
+              {badge && (
+                <span className="absolute -top-3 left-6 rounded-full bg-bg-inverse px-3 py-1 text-xs font-semibold text-fg-inverse">
+                  {badge}
                 </span>
               )}
 
@@ -101,12 +105,24 @@ export function PricingSection({
                   </>
                 ) : (
                   <>
+                    {founding ? (
+                      <>
+                        <p className="font-display text-4xl font-bold">
+                          {formatEuro(foundingOffer.yearly)}
+                          <span className="ml-1 text-base font-medium text-fg-muted">/ eerste jaar</span>
+                        </p>
+                        <p className="mt-1 text-sm text-fg-muted">
+                          In plaats van <span className="line-through">{formatEuro(price!)}</span> per jaar.
+                        </p>
+                      </>
+                    ) : (
                     <p className="font-display text-4xl font-bold">
                       {formatEuro(price!)}
-                      <span className="ml-1 text-base font-medium text-fg-subtle">/ {interval === "yearly" ? "jaar" : "maand"}</span>
+                      <span className="ml-1 text-base font-medium text-fg-muted">/ {interval === "yearly" ? "jaar" : "maand"}</span>
                     </p>
+                    )}
                     {interval === "monthly" && plan.yearly && <p className="mt-1 text-sm text-fg-muted">Of {formatEuro(plan.yearly)} per jaar</p>}
-                    {interval === "yearly" && monthlyEquivalent !== null && (
+                    {interval === "yearly" && !founding && monthlyEquivalent !== null && (
                       <p className="mt-1 text-sm text-fg-muted">
                         {formatEuro(monthlyEquivalent, 2)} per maand bij jaarbetaling
                         {savings ? <span className="text-fg"> · bespaar {formatEuro(savings)} ten opzichte van maandelijks</span> : null}
@@ -114,30 +130,38 @@ export function PricingSection({
                     )}
                   </>
                 )}
-                {plan.vat === "excl" && <p className="mt-1 text-xs text-fg-subtle">Exclusief btw</p>}
+                {plan.vat === "excl" && <p className="mt-1 text-xs text-fg-muted">Exclusief btw</p>}
               </div>
 
               <div className="mt-6">
-                <Button href={plan.ctaHref} variant={plan.highlighted ? "primary" : "secondary"} className="w-full">
+                <Button href={founding ? "/register?plan=founding" : plan.ctaHref} variant={plan.highlighted ? "primary" : "secondary"} className="w-full">
                   {plan.cta}
                 </Button>
-                {plan.note && <p className="mt-2 text-center text-xs text-fg-subtle">{plan.note}</p>}
+                {founding ? (
+                  <p className="mt-2 text-center text-xs text-fg-muted">
+                    Founding Member: {formatEuro(foundingOffer.yearly)} voor je eerste jaar
+                    {foundingOffer.lockedRenewalYears ? `, dat tarief ook bij de volgende ${foundingOffer.lockedRenewalYears} verlengingen` : ""}.
+                    {foundingOffer.maxMembers ? ` Voor de eerste ${foundingOffer.maxMembers} leden.` : ""}
+                  </p>
+                ) : (
+                  plan.note && <p className="mt-2 text-center text-xs text-fg-muted">{plan.note}</p>
+                )}
               </div>
 
               <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
                 {plan.addsTo && (
-                  <li className="text-xs font-medium uppercase tracking-[0.12em] text-fg-subtle">
+                  <li className="text-xs font-medium uppercase tracking-[0.12em] text-fg-muted">
                     Alles in {getPlan(plan.addsTo).name}, plus
                   </li>
                 )}
                 {(compact ? plan.includes.slice(0, 6) : plan.includes).map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-fg-muted">
-                    <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden />
+                    <Check className="mt-0.5 size-4 shrink-0 text-ok-text" aria-hidden />
                     {item}
                   </li>
                 ))}
                 {compact && plan.includes.length > 6 && (
-                  <li className="text-sm text-fg-subtle">+ {plan.includes.length - 6} meer</li>
+                  <li className="text-sm text-fg-muted">+ {plan.includes.length - 6} meer</li>
                 )}
               </ul>
             </article>
@@ -145,24 +169,10 @@ export function PricingSection({
         })}
       </div>
 
-      {foundingOffer.active && compact && (
-        <div className="mt-8 rounded-lg border border-line bg-bg-muted/60 p-5 text-center text-sm text-fg-muted">
-          <Badge tone="accent" className="mb-2">Founding Members</Badge>
-          <p>
-            Tijdens de introductieperiode: Ahead voor {formatEuro(foundingOffer.yearly)} in je eerste jaar in plaats van{" "}
-            {formatEuro(getPlan(foundingOffer.regularPlan).yearly!)}.
-            {foundingOffer.maxMembers ? ` Voor de eerste ${foundingOffer.maxMembers} leden.` : ""}{" "}
-            <a href="/pricing#founding" className="text-accent-text underline underline-offset-4">
-              Meer over Founding Members
-            </a>
-          </p>
-        </div>
-      )}
-
       {compact && (
-        <p className="mt-6 text-center text-sm text-fg-subtle">
-          <a href="/pricing" className="text-accent-text underline underline-offset-4">
-            Vergelijk alle mogelijkheden
+        <p className="mt-6 text-center text-sm text-fg-muted">
+          <a href="/pricing" className="font-medium text-fg underline underline-offset-4">
+            Vergelijk alle abonnementen
           </a>
         </p>
       )}

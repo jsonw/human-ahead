@@ -16,11 +16,11 @@ export function PhotoSplit({ photo, eyebrow, title, children, reverse = false, p
     <div className={cn("grid items-center gap-8 lg:grid-cols-2 lg:gap-16", className)}>
       <figure className={cn("relative overflow-hidden rounded-2xl", reverse && "lg:order-2")}>
         <Image src={photo.src} alt={photo.alt} width={photo.width ?? 1800} height={photo.height ?? 1200} sizes="(min-width: 1024px) 50vw, 100vw" priority={priority} className="aspect-[4/3] h-auto w-full object-cover" />
-        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-line" />
       </figure>
       <div>
-        {eyebrow && <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">{eyebrow}</p>}
-        <h2 className="mt-3 text-3xl font-bold leading-[1.1] sm:text-[2.25rem]">{title}</h2>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h2 className="mt-3 font-display text-h2 font-semibold sm:text-h1">{title}</h2>
         {children && <div className="mt-5 space-y-4 text-lead leading-relaxed text-fg-muted">{children}</div>}
       </div>
     </div>
@@ -34,9 +34,10 @@ export function PhotoBand({ photo, caption, height = "md", className }: { photo:
       <div className={cn("relative w-full", h)}>
         <Image src={photo.src} alt={photo.alt} fill sizes="100vw" className="object-cover" />
       </div>
+      {/* Onderschrift onder het beeld op een wit vlak: geen verloop over de foto, altijd leesbaar. */}
       {caption && (
-        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-6 pt-16 text-white sm:px-8">
-          <div className="mx-auto max-w-6xl text-sm sm:text-base">{caption}</div>
+        <figcaption className="border-b border-line bg-bg-elevated px-5 py-4 sm:px-8">
+          <div className="mx-auto max-w-6xl text-copy text-fg-muted">{caption}</div>
         </figcaption>
       )}
     </figure>

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, Check, Clock, Download, Layers, Sparkles, Unlock, Video } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock, Download, Layers, Sparkles, Unlock } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
 import { Curriculum } from "@/components/learn/Curriculum";
 import { CtaBand } from "@/components/marketing/CtaBand";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
+import { HeroScene } from "@/components/marketing/HeroScene";
 import { Badge, Eyebrow, MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -12,7 +14,8 @@ import { Breadcrumbs } from "@/components/ui/Nav";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { getPlan, yearlyAsMonthly } from "@/config/pricing";
 import { site } from "@/config/site";
-import { CATEGORY_LABEL, LEVEL_LABEL, getCourse, handsOnShare, lessonCount, publishedCourses, quizCount, totalMinutes, videoCount } from "@/content/courses";
+import { CATEGORY_LABEL, LEVEL_LABEL, getCourse, handsOnShare, lessonCount, publishedCourses, quizCount, totalMinutes } from "@/content/courses";
+import { getScene } from "@/content/scenes";
 import { learningPaths } from "@/content/paths";
 import { ogImage } from "@/lib/og";
 import { JsonLd, breadcrumbLd, courseLd } from "@/lib/seo";
@@ -53,6 +56,12 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
   const related = publishedCourses.filter((c) => c.slug !== course.slug && (c.category === course.category || inPaths.some((p) => p.courses.includes(c.slug)))).slice(0, 3);
   const freeCount = course.modules.reduce((n, m) => n + m.lessons.filter((l) => l.free).length, 0);
   const firstFree = course.modules.flatMap((m) => m.lessons).find((l) => l.free);
+  const freeHref = firstFree ? `/courses/${course.slug}/preview/${firstFree.slug}` : null;
+  const freeScene = getScene(firstFree?.scene);
+  // Eén urenaantal op de hele pagina, berekend uit de lessen zelf.
+  const hours = Math.max(1, Math.round(totalMinutes(course) / 60));
+  const hoursLabel = `Ongeveer ${hours} uur`;
+  const aheadCta = { label: `Word Ahead: alle ${publishedCourses.length} cursussen`, href: `/register?plan=ahead&course=${course.slug}` };
 
   return (
     <>
@@ -65,7 +74,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           {/* ------------------------------------------------- verhaal */}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-copy text-fg-subtle">Cursus {String(course.number).padStart(2, "0")}</span>
+              <span className="font-mono text-copy text-fg-muted">Cursus {String(course.number).padStart(2, "0")}</span>
               <Badge tone="neutral">{CATEGORY_LABEL[course.category]}</Badge>
               <Badge tone="outline">{LEVEL_LABEL[course.level]}</Badge>
               {course.flagship && (
@@ -81,13 +90,12 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             <p className="mt-6 max-w-2xl text-xl leading-relaxed">{course.outcome}</p>
 
             <MetaRow className="mt-7">
-              <MetaItem icon={Clock}>{course.hours}</MetaItem>
+              <MetaItem icon={Clock}>{hoursLabel}</MetaItem>
               <MetaItem icon={Layers}>{course.modules.length} modules</MetaItem>
               <MetaItem icon={BookOpen}>{lessonCount(course)} lessen</MetaItem>
-              {videoCount(course) > 0 && <MetaItem icon={Video}>{videoCount(course)} video&apos;s</MetaItem>}
               {freeCount > 0 && (
                 <MetaItem icon={Unlock}>
-                  <span className="text-accent-text">{freeCount === 1 ? "1 gratis les" : `${freeCount} gratis lessen`}</span>
+                  <span className="font-medium text-fg">{freeCount === 1 ? "1 gratis les" : `${freeCount} gratis lessen`}</span>
                 </MetaItem>
               )}
             </MetaRow>
@@ -95,16 +103,34 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
             {/* Mobiele actie: op smalle schermen staat de rail onderaan, dus hier de CTA. */}
             {/* Eerst leren, dan kopen: de gratis eerste les is de hoofdactie, het lidmaatschap de tweede. */}
             <div className="mt-8 flex flex-wrap gap-3 lg:hidden">
-              {firstFree && (
-                <Button href={`/courses/${course.slug}/preview/${firstFree.slug}`} size="lg">
-                  Start de eerste les gratis
+              {freeHref && (
+                <Button href={freeHref} size="lg">
+                  {FIRST_LESSON.label}
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
               )}
-              <Button href={`/register?plan=ahead&course=${course.slug}`} variant={firstFree ? "secondary" : "primary"} size="lg">
-                Word Ahead voor deze cursus
+              <Button href={aheadCta.href} variant={freeHref ? "secondary" : "primary"} size="lg">
+                {aheadCta.label}
               </Button>
             </div>
+
+            {/* De eerste les in het klein: dezelfde scène die je in de les krijgt. */}
+            {freeScene && firstFree && freeHref && (
+              <section className="mt-12" aria-labelledby="eerste-les">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <h2 id="eerste-les" className="text-h3 font-semibold">
+                    Zo ziet de eerste les eruit
+                  </h2>
+                  <Link href={freeHref} className="inline-flex min-h-11 items-center gap-1.5 text-copy font-medium text-fg underline underline-offset-4 hover:no-underline">
+                    Open de les
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                </div>
+                <div className="mt-4">
+                  <HeroScene scene={freeScene} caption={`Gratis les · ${firstFree.title}`} />
+                </div>
+              </section>
+            )}
 
             {/* --------------------------------------------- wat je leert */}
             <section className="mt-14" aria-labelledby="wat-je-leert">
@@ -131,8 +157,8 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 <h2 id="programma" className="text-h2 font-bold">
                   Het programma
                 </h2>
-                <p className="text-copy text-fg-subtle">
-                  {course.modules.length} modules · {lessonCount(course)} lessen · {Math.round(totalMinutes(course) / 60)} uur
+                <p className="text-copy text-fg-muted">
+                  {course.modules.length} modules · {lessonCount(course)} lessen · ongeveer {hours} uur
                 </p>
               </div>
               <Curriculum course={course} mode="preview" className="mt-6" />
@@ -169,7 +195,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                       <Download className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />
                       <div>
                         <p className="text-copy font-medium">{r.title}</p>
-                        <p className="text-copy text-fg-subtle">{r.description}</p>
+                        <p className="text-copy text-fg-muted">{r.description}</p>
                       </div>
                     </li>
                   ))}
@@ -211,8 +237,8 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 {site.editorialAuthor.name}
               </h2>
               <p className="mt-2 max-w-2xl text-copy text-fg-muted">{site.editorialAuthor.bio}</p>
-              <p className="mt-3 text-copy text-fg-subtle">
-                Ongeveer {Math.round(totalMinutes(course) / 60)} uur, waarvan {handsOnShare(course)}% zelf doen · gepubliceerd {formatDate(course.publishedAt)} · gecontroleerd {formatDate(course.reviewedAt)} · versie {course.contentVersion}
+              <p className="mt-3 text-copy text-fg-muted">
+                {hoursLabel}, waarvan {handsOnShare(course)}% zelf doen · gepubliceerd {formatDate(course.publishedAt)} · gecontroleerd {formatDate(course.reviewedAt)} · versie {course.contentVersion}
               </p>
             </section>
           </div>
@@ -230,21 +256,22 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 </p>
                 <p className="mt-1 flex items-baseline gap-2">
                   <span className="font-display text-h2 font-bold">{formatEuro(ahead.yearly!)}</span>
-                  <span className="text-copy text-fg-subtle">per jaar</span>
+                  <span className="text-copy text-fg-muted">per jaar</span>
                 </p>
-                {perMonth !== null && <p className="text-copy text-fg-subtle">{formatEuro(perMonth, 2)} per maand · alle negen cursussen</p>}
+                {perMonth !== null && <p className="text-copy text-fg-muted">{formatEuro(perMonth, 2)} per maand · alle {publishedCourses.length} cursussen</p>}
               </div>
 
               <div className="mt-5 flex flex-col gap-2.5">
-                {firstFree && (
-                  <Button href={`/courses/${course.slug}/preview/${firstFree.slug}`} size="lg">
-                    Start de eerste les gratis
+                {freeHref && (
+                  <Button href={freeHref} size="lg">
+                    {FIRST_LESSON.label}
                     <ArrowRight className="size-4" aria-hidden />
                   </Button>
                 )}
-                <Button href={`/register?plan=ahead&course=${course.slug}`} variant={firstFree ? "secondary" : "primary"} size="lg">
-                  Word Ahead voor deze cursus
+                <Button href={aheadCta.href} variant={freeHref ? "secondary" : "primary"} size="lg">
+                  {aheadCta.label}
                 </Button>
+                {freeHref && <p className="text-center text-ui text-fg-muted">{FIRST_LESSON.note}</p>}
               </div>
 
               <ul className="mt-6 space-y-2 border-t border-line pt-5 text-copy text-fg-muted">
@@ -298,12 +325,23 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
         </Section>
       )}
 
-      <CtaBand
-        title={`Bouw je eigen ${course.builds}.`}
-        body="Inbegrepen bij Ahead, samen met de andere acht cursussen, alle templates en de tools om te meten wat het oplevert."
-        primary={{ label: "Word Ahead voor deze cursus", href: `/register?plan=ahead&course=${course.slug}` }}
-        secondary={{ label: "Bekijk membership", href: "/membership" }}
-      />
+      {freeHref ? (
+        <CtaBand
+          title={`Bouw je eigen ${course.builds}.`}
+          follow="Begin met de eerste les."
+          body={`De eerste les is gratis en werkt zonder account. Wil je verder, dan zit deze cursus in Ahead, samen met de andere ${publishedCourses.length - 1} cursussen en alle templates.`}
+          primary={{ label: FIRST_LESSON.label, href: freeHref }}
+          secondary={aheadCta}
+        />
+      ) : (
+        <CtaBand
+          title={`Bouw je eigen ${course.builds}.`}
+          body={`Inbegrepen bij Ahead, samen met de andere ${publishedCourses.length - 1} cursussen en alle templates.`}
+          primary={aheadCta}
+          secondary={{ label: "Bekijk de prijzen", href: "/pricing" }}
+          note={null}
+        />
+      )}
     </>
   );
 }

@@ -6,7 +6,7 @@ import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Redactie en werkwijze",
-  description: "Hoe Human Ahead onderwerpen onderzoekt, artikelen bijwerkt, bronnen gebruikt en AI inzet in het redactieproces — met menselijke eindcontrole.",
+  description: "Hoe Human Ahead onderwerpen onderzoekt, artikelen bijwerkt, bronnen gebruikt en AI inzet in het redactieproces, met menselijke eindcontrole.",
   alternates: { canonical: "/redactie" },
 };
 
@@ -14,7 +14,7 @@ const principles = [
   ["Primaire bronnen eerst", "Bij feitelijke claims gaan we naar de bron: documentatie van de leverancier, wetteksten, officiële richtlijnen, eigen metingen. Secundaire bronnen gebruiken we voor context, niet als bewijs."],
   ["Gedateerd en gecontroleerd", "Elk artikel, elke les en elke toolbeschrijving toont wanneer hij is gepubliceerd, bijgewerkt en voor het laatst gecontroleerd. Vergelijkingen van tools en modellen zijn altijd gedateerd; na zes maanden markeren we ze als 'controle nodig'."],
   ["Eigen bijdrage of niets", "We publiceren geen samenvattingen van wat elders al staat. Een stuk bestaat alleen als het een raamwerk, voorbeeld, meting of inzicht toevoegt dat je nergens anders vindt."],
-  ["AI in het proces, mens aan het eind", "We gebruiken AI-assistenten bij onderzoek, structuur en eerste concepten — zoals we onze leden leren. Elk stuk wordt door een mens herschreven, gecontroleerd op de vijf plekken waar modellen verzinnen (bronnen, cijfers, regels, citaten, lokale details) en pas dan gepubliceerd."],
+  ["AI in het proces, mens aan het eind", "We gebruiken AI-assistenten bij onderzoek, structuur en eerste concepten, zoals we onze leden leren. Elk stuk wordt door een mens herschreven, gecontroleerd op de vijf plekken waar modellen verzinnen (bronnen, cijfers, regels, citaten, lokale details) en pas dan gepubliceerd."],
   ["Geen verzonnen mensen", "Tot individuele auteurs zijn ingericht, publiceren we onder 'Human Ahead Redactie'. We voeren geen namen, functies of ervaringen op die niet echt zijn."],
   ["Fouten herstellen we zichtbaar", "Een inhoudelijke correctie krijgt een nieuwe 'bijgewerkt'-datum en, bij een wezenlijke wijziging, een korte vermelding onderaan het stuk."],
 ];
@@ -24,7 +24,7 @@ export default function EditorialPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Redactie", path: "/redactie" }])} />
       <Section width="narrow" className="pt-14 sm:pt-20">
-        <SectionHeading eyebrow="Redactie" title="Hoe we werken." intro="Zodat je weet wat je leest — en waarom je het kunt vertrouwen." as="h1" size="lg" />
+        <SectionHeading eyebrow="Redactie" title="Hoe we werken." intro="Zodat je weet wat je leest, en waarom je het kunt vertrouwen." as="h1" size="lg" />
       </Section>
       <Section width="narrow" className="pt-0">
         <div className="surface p-6">
@@ -40,7 +40,7 @@ export default function EditorialPage() {
             </li>
           ))}
         </ol>
-        <p className="mt-12 text-sm text-fg-subtle">Zie je iets dat niet klopt of verouderd is? Mail <a href={`mailto:${site.email}`} className="text-accent-text underline underline-offset-4">{site.email}</a>. We reageren binnen twee werkdagen.</p>
+        <p className="mt-12 text-sm text-fg-subtle">Zie je iets dat niet klopt of verouderd is? Mail <a href={`mailto:${site.email}`} className="text-accent-text underline underline-offset-4">{site.email}</a>. We reageren doorgaans binnen één werkdag.</p>
       </Section>
     </>
   );

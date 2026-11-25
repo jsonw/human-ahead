@@ -1,15 +1,28 @@
 "use server";
 
+import { safeInternalPath } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { flatLessons, getCourse } from "@/content/courses";
 import { XP, badges } from "@/content/gamification";
-import { xpForLesson } from "@/lib/learning";
+import { streakFrom, weekLessons, weekStart, xpForLesson } from "@/lib/learning";
+import { getEntitlements } from "@/lib/entitlements";
 import { track } from "@/lib/analytics";
 import { getSession } from "@/lib/session";
 
-type Result = { ok: boolean; message?: string; xp?: number; badges?: string[] };
+type Result = {
+  ok: boolean;
+  message?: string;
+  xp?: number;
+  badges?: string[];
+  /** Beloningsmomenten bij afronden: module en cursus af, en de code van het nieuwe certificaat. */
+  moduleDone?: string;
+  courseDone?: boolean;
+  certificate?: string;
+  /** Weekdoel deze week net gehaald (bonus-XP). */
+  weekGoal?: boolean;
+};
 
 /** Enrol the current member in a course. */
 export async function enroll(courseSlug: string): Promise<Result> {
@@ -35,6 +48,8 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
   if (!course) return { ok: false, message: "Onbekende cursus." };
   const lesson = flatLessons(course).find((l) => l.slug === lessonSlug);
   if (!lesson) return { ok: false, message: "Onbekende les." };
+  // Alleen lessen die je mag openen, kun je afronden (en daarmee XP verdienen).
+  if (!getEntitlements(session.profile).canAccessCourse(lesson)) return { ok: false, message: "Deze les hoort bij Ahead." };
 
   if (!complete) {
     const ok = await repo.setLessonDone(courseSlug, lesson.moduleSlug, lessonSlug, false);
@@ -52,14 +67,35 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
 
   const done = (await repo.getProgressMap()).get(courseSlug) ?? new Set<string>();
   const courseModule = course.modules.find((m) => m.slug === lesson.moduleSlug)!;
+  let total = earned;
+  let moduleDone: string | undefined;
+  let courseDone = false;
+  let certificate: string | undefined;
   if (courseModule.lessons.every((l) => done.has(l.slug))) {
     await repo.markModuleDone(courseSlug, courseModule.slug);
-    await repo.addXp(`module:${courseSlug}/${courseModule.slug}`, XP.module);
+    if (await repo.addXp(`module:${courseSlug}/${courseModule.slug}`, XP.module)) {
+      total += XP.module;
+      moduleDone = courseModule.title;
+    }
   }
   if (flatLessons(course).every((l) => done.has(l.slug))) {
     await repo.markCourseCompleted(courseSlug);
-    await repo.addXp(`course:${courseSlug}`, XP.course);
+    if (await repo.addXp(`course:${courseSlug}`, XP.course)) {
+      total += XP.course;
+      courseDone = true;
+      await track("course_completed", { course: courseSlug }, session.isDemo ? null : session.user.id);
+    }
     await repo.issueCertificate(courseSlug);
+    certificate = (await repo.getCertificates()).find((c) => c.courseSlug === courseSlug)?.verificationCode;
+  }
+  await track("lesson_completed", { course: courseSlug, lesson: lessonSlug }, session.isDemo ? null : session.user.id);
+  const activity = await repo.getActivity(60);
+  const streak = streakFrom(activity);
+  // Weekdoel gehaald: één keer per week een bonus.
+  let weekGoal = false;
+  if (weekLessons(activity) >= (session.profile?.weeklyGoal ?? 3) && (await repo.addXp(`week:${weekStart()}`, XP.weekGoal))) {
+    weekGoal = true;
+    total += XP.weekGoal;
   }
 
   // Badges
@@ -82,6 +118,12 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
       case "lessons-count":
         earn = totalLessons >= badge.rule.count;
         break;
+      case "streak-days":
+        earn = streak >= badge.rule.days;
+        break;
+      case "founding-member":
+        earn = Boolean(session.profile?.foundingMember);
+        break;
       default:
         earn = false;
     }
@@ -89,7 +131,7 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
   }
 
   revalidatePath("/app", "layout");
-  return { ok: true, xp: earned, badges: newBadges };
+  return { ok: true, xp: total, badges: newBadges, moduleDone, courseDone, certificate, weekGoal };
 }
 
 const noteSchema = z.string().max(20000);
@@ -129,6 +171,7 @@ export async function submitQuiz(courseSlug: string, moduleSlug: string, answers
   await session.repo.recordQuizAttempt({ courseSlug, moduleSlug, score, total, passed, answers });
   let xp = 0;
   if (passed && (await session.repo.addXp(`quiz:${courseSlug}/${moduleSlug}`, XP.quizPass))) xp = XP.quizPass;
+  if (passed) await track("quiz_passed", { course: courseSlug, module: moduleSlug, score, total }, session.isDemo ? null : session.user.id);
   revalidatePath("/app", "layout");
   return { ok: true, score, total, passed, xp };
 }
@@ -167,5 +210,11 @@ export async function completeOnboarding(_prev: Result | null, form: FormData): 
   await track("onboarding_completed", { persona: parsed.data.persona }, session.isDemo ? null : session.user.id);
   revalidatePath("/app", "layout");
   const plan = String(form.get("plan") ?? "");
-  redirect(plan && plan !== "explore" ? `/app/onboarding/klaar?plan=${encodeURIComponent(plan)}` : "/app/onboarding/klaar");
+  const then = safeInternalPath(form.get("then"), "");
+  // Kwam je van een les zonder betaald plan: meteen terug naar die les. Anders het startpunt (met de keuze voor Ahead).
+  if (then.startsWith("/app/") && (!plan || plan === "explore")) redirect(then);
+  const q = new URLSearchParams();
+  if (plan && plan !== "explore") q.set("plan", plan);
+  if (then.startsWith("/app/")) q.set("then", then);
+  redirect(`/app/onboarding/klaar${q.size ? `?${q}` : ""}`);
 }

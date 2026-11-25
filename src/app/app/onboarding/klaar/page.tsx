@@ -31,6 +31,9 @@ export default async function OnboardingDonePage({ searchParams }: PageProps<"/a
   const path = learningPaths.find((p) => p.courses.includes(first.slug)) ?? learningPaths[0];
   const firstLesson = first.modules[0].lessons[0];
   const intendedPlan = typeof params.plan === "string" && params.plan !== "explore" ? params.plan : null;
+  const then = typeof params.then === "string" && params.then.startsWith("/app/") && !params.then.startsWith("//") ? params.then : null;
+  const startHref = then ?? `/app/courses/${first.slug}/${firstLesson.slug}`;
+  const planName = intendedPlan === "founding" ? "Founding Member" : intendedPlan === "ahead-pro" ? "Ahead Pro" : "Ahead";
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -48,14 +51,21 @@ export default async function OnboardingDonePage({ searchParams }: PageProps<"/a
           <p className="mt-1 text-sm text-fg-muted">{first.outcome}</p>
           <p className="mt-3 text-sm"><span className="font-medium">Quick win:</span> de eerste les, &ldquo;{firstLesson.title}&rdquo;, duurt {firstLesson.minutes} minuten en is gratis.</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button href={`/app/courses/${first.slug}/${firstLesson.slug}`}>Start je eerste stap<ArrowRight className="size-4" aria-hidden /></Button>
-            <Button href="/app/scan" variant="secondary"><Search className="size-4" aria-hidden />Doe eerst de AI Opportunity Scan</Button>
+            {intendedPlan ? (
+              <>
+                <Button href={`/app/billing?plan=${intendedPlan === "founding" ? "ahead" : intendedPlan}&interval=yearly`}>Rond {planName} af<ArrowRight className="size-4" aria-hidden /></Button>
+                <Button href={startHref} variant="secondary">Eerst de gratis les</Button>
+              </>
+            ) : (
+              <>
+                <Button href={startHref}>{then ? "Ga verder waar je was" : "Start je eerste les"}<ArrowRight className="size-4" aria-hidden /></Button>
+                <Button href="/app/scan" variant="secondary"><Search className="size-4" aria-hidden />Doe eerst de AI Opportunity Scan</Button>
+              </>
+            )}
           </div>
         </div>
       </div>
-      {intendedPlan && (
-        <p className="mt-5 rounded-lg border border-line bg-bg-muted/60 px-4 py-3 text-sm">Je koos voor <strong>{intendedPlan === "founding" ? "Founding Member" : intendedPlan === "ahead-pro" ? "Ahead Pro" : "Ahead"}</strong>. Je kunt eerst rondkijken; afrekenen doe je wanneer je wilt via <Link href={`/app/billing?plan=${intendedPlan}`} className="text-accent-text underline underline-offset-4">Lidmaatschap</Link>.</p>
-      )}
+      {intendedPlan && <p className="mt-5 text-sm text-fg-muted">Je koos voor <strong className="text-fg">{planName}</strong>. Afronden kan nu of later via Lidmaatschap; de gratis lessen staan meteen voor je klaar.</p>}
       <p className="mt-6 text-xs text-fg-subtle">Alles is later aan te passen in je profiel. <Link href="/app" className="underline underline-offset-4">Naar het dashboard</Link></p>
     </div>
   );

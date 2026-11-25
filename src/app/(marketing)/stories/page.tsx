@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { CourseVisual } from "@/components/brand/CourseVisual";
 import { CtaBand } from "@/components/marketing/CtaBand";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { examplePhotos } from "@/components/marketing/PhotoBlock";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { getCourse } from "@/content/courses";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Voorbeeldtrajecten",
-  description: "Drie fictieve, consistente voorbeeldbedrijven — Studio Noord, Van Dijk Installatie en Mira Coaching — laten zien hoe een traject bij Human Ahead eruitziet: probleem, route, wat ze bouwen, wat ze meten.",
+  description: "Drie fictieve voorbeeldbedrijven (Studio Noord, Van Dijk Installatie en Mira Coaching) laten zien hoe een traject bij Human Ahead eruit kan zien: probleem, route, wat ze bouwen, wat ze meten.",
   alternates: { canonical: "/stories" },
 };
 
@@ -40,7 +42,7 @@ const stories = [
     problem: "Elke ochtend een volle inbox met dezelfde twintig vragen over warmtepompen, subsidies en onderhoud. De eigenaar wilde ‘de administratie automatiseren’.",
     path: ["ai-voor-ondernemers", "ai-automatiseren", "ai-klantcontact"],
     built: ["Mailtriage: binnenkomende vragen gesorteerd en doorgestuurd, urgent gemarkeerd", "Conceptantwoorden uit een kennisbank van dertig vragen; de medewerker leest en verstuurt", "Een niet-lijst: offertebedragen en klachten blijven bij mensen"],
-    measured: "Van anderhalf uur mailen naar twintig minuten per dag. Na zes weken past de medewerker nog één op de tien concepten aan — het signaal om de drie simpelste vragen naar zelfservice te brengen.",
+    measured: "Van anderhalf uur mailen naar twintig minuten per dag. Na zes weken past de medewerker nog één op de tien concepten aan. Dat is het signaal om de drie simpelste vragen naar zelfservice te brengen.",
     quote: "Twee dingen geautomatiseerd, twee dingen bewust niet. Dat is een plan.",
   },
   {
@@ -61,7 +63,11 @@ export default function StoriesPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Voorbeeldtrajecten", path: "/stories" }])} />
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
-          <SectionHeading eyebrow="Voorbeeldtrajecten" title="Zo ziet een traject eruit." intro="Drie bedrijven die door de hele site terugkomen: wat het probleem was, welke route ze volgden, wat ze bouwden en wat ze meten. Fictief maar consistent — echte ledenverhalen publiceren we alleen met toestemming en met de cijfers erbij." as="h1" size="lg" />
+          <SectionHeading eyebrow="Voorbeeldtrajecten" title="Zo ziet een traject eruit." intro="Drie voorbeeldbedrijven die door de hele site terugkomen: wat het probleem was, welke route ze volgden, wat ze bouwden en wat ze meten. De bedrijven, citaten en cijfers zijn verzonnen om te laten zien hoe het werkt. Echte ledenverhalen publiceren we alleen met toestemming en met de cijfers erbij." as="h1" size="lg" />
+          <div className="mt-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <Button href={FIRST_LESSON.href} size="lg">{FIRST_LESSON.label}</Button>
+            <span className="text-ui text-fg-muted">Alle drie begonnen hier. {FIRST_LESSON.note}.</span>
+          </div>
         </Reveal>
       </Section>
       <Section className="pt-0">
@@ -71,29 +77,41 @@ export default function StoriesPage() {
               <article className={`grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14 ${i % 2 ? "lg:[&>figure]:order-2" : ""}`}>
                 <figure className="relative overflow-hidden rounded-2xl">
                   <Image src={examplePhotos[s.id].src} alt={examplePhotos[s.id].alt} width={1800} height={1200} sizes="(min-width: 1024px) 45vw, 100vw" className="aspect-[4/3] h-auto w-full object-cover" />
-                  <figcaption className="absolute left-4 top-4"><Badge tone="outline" mono className="bg-bg-elevated/90 text-fg">Voorbeeldbedrijf</Badge></figcaption>
+                  <figcaption className="absolute left-4 top-4"><Badge tone="outline" mono className="bg-bg-elevated text-fg">Voorbeeld</Badge></figcaption>
                 </figure>
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-text">{s.who}</p>
+                  <p className="eyebrow">Voorbeeldbedrijf · {s.who}</p>
                   <h2 className="mt-2 text-3xl font-bold">{s.name}</h2>
                   <p className="mt-4 text-lead leading-relaxed text-fg-muted"><strong className="text-fg">Het probleem.</strong> {s.problem}</p>
                   <div className="mt-5 flex items-center gap-2">
-                    {s.path.map((slug) => <Link key={slug} href={`/courses/${slug}`} title={slug}><CourseVisual slug={slug} className="size-11" /></Link>)}
-                    <span className="ml-1 text-xs text-fg-subtle">De route</span>
+                    <span className="mr-1 text-ui text-fg-muted">De route</span>
+                    {s.path.map((slug) => {
+                      const title = getCourse(slug)?.title ?? slug;
+                      return (
+                        <Link key={slug} href={`/courses/${slug}`} aria-label={title} title={title} className="rounded-md">
+                          <CourseVisual slug={slug} className="size-11" />
+                        </Link>
+                      );
+                    })}
                   </div>
                   <ul className="mt-5 space-y-2">
-                    {s.built.map((b) => <li key={b} className="flex gap-3 text-sm text-fg-muted"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />{b}</li>)}
+                    {s.built.map((b) => <li key={b} className="flex gap-3 text-sm text-fg-muted"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-edge" />{b}</li>)}
                   </ul>
-                  <p className="surface mt-5 p-4 text-sm"><strong>Gemeten.</strong> {s.measured}</p>
-                  <p className="mt-4 font-display text-lg font-semibold">&ldquo;{s.quote}&rdquo;</p>
+                  <div className="surface mt-5 p-4 text-copy">
+                    <Badge tone="outline" mono>Voorbeeldcijfers</Badge>
+                    <p className="mt-2"><strong>Gemeten.</strong> {s.measured}</p>
+                  </div>
+                  <figure className="mt-4">
+                    <blockquote className="font-display text-lg font-semibold">&ldquo;{s.quote}&rdquo;</blockquote>
+                    <figcaption className="mt-1 text-ui text-fg-muted">Voorbeeldcitaat, {s.name}</figcaption>
+                  </figure>
                 </div>
               </article>
             </Reveal>
           ))}
         </div>
       </Section>
-      <CtaBand eyebrow="Jouw traject" title="Welke van de drie lijkt op jou?" body="Begin met de AI Opportunity Scan: in vijf minuten zie je waar AI in jouw bedrijf het meeste verschil maakt." primary={{ label: "Start gratis", href: "/register" }} secondary={{ label: "Bekijk de cursussen", href: "/courses" }} note={null} />
-      <p className="sr-only">Volgende stap <ArrowRight className="inline size-3" /></p>
+      <CtaBand eyebrow="Jouw traject" title="Welke van de drie lijkt op jou?" body="Alle drie begonnen bij AI voor ondernemers. De eerste les is gratis en werkt zonder account." secondary={{ label: "Bekijk de cursussen", href: "/courses" }} />
     </>
   );
 }

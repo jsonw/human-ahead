@@ -15,6 +15,7 @@ import { courseStyle } from "@/content/hues";
 import { getBadge } from "@/content/gamification";
 import { courseMini } from "@/content/mini-scenes";
 import { levelInfo, nextLesson, percentDone, recommendNext, streakFrom, weekLessons } from "@/lib/learning";
+import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
 import { formatNumber } from "@/lib/utils";
 
@@ -88,6 +89,9 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
   const current = active[0];
   const currentDone = current ? progress.get(current.course.slug) ?? new Set<string>() : new Set<string>();
   const currentNext = current ? nextLesson(current.course, currentDone) : null;
+  // Staat de volgende les achter Ahead, dan zegt het blok dat eerlijk en gaat de knop naar afrekenen.
+  const ent = getEntitlements(profile);
+  const nextLocked = Boolean(currentNext && !ent.canAccessCourse(currentNext));
 
   const streak = streakFrom(activity);
   const thisWeek = weekLessons(activity);
@@ -190,12 +194,18 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
               <Label>Verdergaan</Label>
               <h2 className="mt-2 font-display text-h1 font-semibold">{current.course.title}</h2>
               <p className="mt-3 text-lead text-fg-muted">
-                {currentNext.moduleTitle} · <span className="text-fg">{currentNext.title}</span>
+                {nextLocked ? (
+                  <>Je gratis lessen zitten erop. Met Ahead ga je verder met <span className="text-fg">{currentNext.title}</span>.</>
+                ) : (
+                  <>
+                    {currentNext.moduleTitle} · <span className="text-fg">{currentNext.title}</span>
+                  </>
+                )}
               </p>
-              <p className="mt-1 text-copy text-fg-subtle sm:hidden">{percentDone(current.course, currentDone)}% afgerond</p>
+              <p className="mt-1 text-copy text-fg-muted sm:hidden">{percentDone(current.course, currentDone)}% afgerond</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Button href={`/app/courses/${current.course.slug}/${currentNext.slug}`} size="lg">
-                  Ga verder
+                <Button href={nextLocked ? `/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${current.course.slug}/${currentNext.slug}`)}` : `/app/courses/${current.course.slug}/${currentNext.slug}`} size="lg">
+                  {nextLocked ? "Word Ahead en ga verder" : "Ga verder"}
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
                 <Button href={`/app/courses/${current.course.slug}`} variant="ghost">
@@ -289,7 +299,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
                 <p className="font-display text-h3 font-semibold">
                   {thisWeek} van {goal} lessen
                 </p>
-                <p className="text-copy text-fg-subtle">{thisWeek >= goal ? "Gehaald." : "Verder wanneer het jou uitkomt."}</p>
+                <p className="text-copy text-fg-muted">{thisWeek >= goal ? "Weekdoel gehaald. Mooi bezig." : `Nog ${goal - thisWeek} ${goal - thisWeek === 1 ? "les" : "lessen"} voor je weekdoel (+50 XP).`}</p>
               </div>
             </div>
 
@@ -298,9 +308,19 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
                 <Flame className="size-4 text-error" aria-hidden />
                 {streak} {streak === 1 ? "dag" : "dagen"} op rij
               </span>
-              <span className="inline-flex items-center gap-2 text-fg-muted">
-                <Sparkles className="size-4 text-fg-subtle" aria-hidden />
-                <span className="font-mono tabular-nums">{formatNumber(level.xp)} XP</span> · {level.current.name}
+              <span className="inline-flex min-w-[14rem] flex-col gap-1.5 text-fg-muted">
+                <span className="inline-flex items-center gap-2">
+                  <Sparkles className="size-4 text-fg-muted" aria-hidden />
+                  <span className="font-mono tabular-nums text-fg">{formatNumber(level.xp)} XP</span> · {level.current.name}
+                </span>
+                {level.next && (
+                  <>
+                    <span className="h-1.5 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={level.progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Op weg naar ${level.next.name}`}>
+                      <span className="block h-full rounded-full bg-[var(--hue-ink)]" style={{ width: `${level.progress}%` }} />
+                    </span>
+                    <span className="text-[13px]">Nog {formatNumber(level.next.minXp - level.xp)} XP tot {level.next.name}</span>
+                  </>
+                )}
               </span>
             </div>
 

@@ -12,6 +12,7 @@ export const XP = {
   course: 400,
   project: 150,
   quizPass: 30,
+  weekGoal: 50,
 } as const;
 
 export const levels = [
@@ -37,12 +38,15 @@ export function levelFor(xp: number) {
 
 export const badges: Badge[] = [
   { slug: "first-step", name: "First Step", description: "Je eerste les afgerond.", rule: { kind: "first-lesson" } },
+  { slug: "grounded", name: "Grounded", description: "AI voor ondernemers afgerond.", rule: { kind: "course-complete", course: "ai-voor-ondernemers" } },
   { slug: "prompted", name: "Prompted", description: "Werken met ChatGPT, Claude & AI-assistenten afgerond.", rule: { kind: "course-complete", course: "ai-assistenten" } },
   { slug: "visible", name: "Visible", description: "SEO + GEO afgerond.", rule: { kind: "course-complete", course: "seo-geo-ai-search" } },
+  { slug: "growth-engine", name: "Growth Engine", description: "AI Marketing afgerond.", rule: { kind: "course-complete", course: "ai-marketing" } },
   { slug: "creator", name: "Creator", description: "AI Content Engine afgerond.", rule: { kind: "course-complete", course: "ai-content" } },
   { slug: "automator", name: "Automator", description: "Automatiseren met AI afgerond.", rule: { kind: "course-complete", course: "ai-automatiseren" } },
   { slug: "builder", name: "Builder", description: "Bouwen met AI afgerond.", rule: { kind: "course-complete", course: "bouwen-met-ai" } },
   { slug: "customer-first", name: "Customer First", description: "AI voor klantcontact afgerond.", rule: { kind: "course-complete", course: "ai-klantcontact" } },
+  { slug: "operator", name: "Operator", description: "AI Operating System afgerond.", rule: { kind: "course-complete", course: "ai-operating-system" } },
   { slug: "human-ahead", name: "Human Ahead", description: "Alle negen cursussen afgerond.", rule: { kind: "all-courses" } },
   { slug: "seven-day-learner", name: "7 Day Learner", description: "Zeven dagen op rij geleerd.", rule: { kind: "streak-days", days: 7 } },
   { slug: "hundred-lessons", name: "100 Lessons", description: "Honderd lessen afgerond.", rule: { kind: "lessons-count", count: 100 } },

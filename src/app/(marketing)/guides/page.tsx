@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { LessonNudge } from "@/components/marketing/funnel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { ARTICLE_CATEGORY_LABEL, publishedArticles } from "@/content/articles";
@@ -25,6 +26,7 @@ export default function GuidesPage() {
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
           <SectionHeading eyebrow="Guides" title="Uitleg die je kunt gebruiken." intro="Wat is het? Waarom doet het ertoe? Wanneer gebruik je het? Hoe? Wat kan er misgaan? Elke guide beantwoordt die vragen in die volgorde." as="h1" size="lg" />
+          <LessonNudge className="mt-5" />
         </Reveal>
       </Section>
       <Section className="pt-0">

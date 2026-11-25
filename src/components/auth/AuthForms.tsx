@@ -76,13 +76,14 @@ export function LoginForm({ next }: { next: string }) {
   );
 }
 
-export function RegisterForm({ plan }: { plan?: string }) {
+export function RegisterForm({ plan, next }: { plan?: string; /** Waar de nieuwe deelnemer na onboarding landt (een les of cursus). */ next?: string }) {
   const [state, action] = useActionState<AuthResult, FormData>(register, null);
   if (state?.kind === "success") return <Notice state={state} />;
   return (
     <form action={action} className="space-y-5">
       <Notice state={state} />
       {plan && <input type="hidden" name="plan" value={plan} />}
+      {next && <input type="hidden" name="next" value={next} />}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-fg-muted">Je naam</label>

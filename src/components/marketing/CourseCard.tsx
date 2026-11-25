@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Clock, Sparkles } from "lucide-react";
 import { MiniScene } from "@/components/brand/MiniScene";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/Progress";
-import { CATEGORY_LABEL, LEVEL_LABEL, lessonCount } from "@/content/courses";
+import { CATEGORY_LABEL, LEVEL_LABEL, lessonCount, hoursLabel } from "@/content/courses";
 import { courseStyle } from "@/content/hues";
 import { courseMini } from "@/content/mini-scenes";
 import type { Course } from "@/content/types";
@@ -90,7 +90,7 @@ export function CourseCard({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="size-3.5" aria-hidden />
-                {course.hours}
+                {hoursLabel(course)}
               </span>
             </span>
           </div>

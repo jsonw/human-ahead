@@ -19,6 +19,7 @@ import { LESSON_KIND_LABEL, findLesson, flatLessons, getCourse, lessonXp } from 
 import { courseStyle } from "@/content/hues";
 import { getScene } from "@/content/scenes";
 import { stageOverflow } from "@/content/scenes/patterns";
+import { track } from "@/lib/analytics";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
@@ -52,18 +53,26 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
   const paid = ent.paid;
 
   if (!ent.canAccessCourse(lesson)) {
+    // Slot met context: welke les, hoe ver je bent, en één actie die direct naar afrekenen gaat.
+    const progressMap = await repo.getProgressMap();
+    await track("paywall_viewed", { course: course.slug, lesson: lesson.slug }, profile?.id ?? null);
+    const doneHere = progressMap.get(course.slug)?.size ?? 0;
+    const totalHere = flatLessons(course).length;
     return (
       <div className="mx-auto max-w-xl">
         <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: course.title, href: `/app/courses/${course.slug}` }, { label: lesson.title }]} />
         <Card variant="card" padding="lg" className="mt-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-bg-muted text-fg-subtle">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-bg-muted text-fg-muted">
             <Lock className="size-5" aria-hidden />
           </span>
-          <h1 className="mt-4 font-display text-h2 font-bold">Deze les hoort bij Ahead</h1>
-          <p className="mt-2 text-copy text-fg-muted">Met Ahead krijg je toegang tot alle negen cursussen, de hands-on video&apos;s, templates en eindprojecten.</p>
+          <p className="eyebrow mt-4">Les {flat.index + 1} van {totalHere} · {course.title}</p>
+          <h1 className="mt-2 font-display text-h2 font-bold">{doneHere > 0 ? "Je gratis lessen zitten erop" : "Deze les hoort bij Ahead"}</h1>
+          <p className="mt-2 text-copy text-fg-muted">
+            {doneHere > 0 ? `Je hebt ${doneHere} van ${totalHere} lessen gedaan. ` : ""}Met Ahead ga je verder met “{lesson.title}” en open je alle negen cursussen, de eindprojecten en het materiaal.
+          </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="/membership">
-              Bekijk membership
+            <Button href={`/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${course.slug}/${lesson.slug}`)}`}>
+              Word Ahead en ga verder
               <ArrowRight className="size-4" aria-hidden />
             </Button>
             <Button href={`/app/courses/${courseSlug}`} variant="secondary">
@@ -143,13 +152,19 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
             next: next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null,
             quiz: isLastInModule && quizHref ? { href: quizHref, title: courseModule.title } : null,
             complete: (
-              <div className="flex flex-wrap items-center gap-3">
-                <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done.has(lesson.slug)} />
+              <LessonCompleteButton
+                courseSlug={course.slug}
+                lessonSlug={lesson.slug}
+                initial={done.has(lesson.slug)}
+                next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null}
+                courseHref={`/app/courses/${course.slug}`}
+              />
+            ),
+            tools: (
+              <>
                 <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} compact />
-                <div className="[&>p]:mt-0">
-                  <CorrectionNote path={`/app/courses/${course.slug}/${lesson.slug}`} />
-                </div>
-              </div>
+                <CorrectionNote path={`/app/courses/${course.slug}/${lesson.slug}`} />
+              </>
             ),
             notes: <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />,
             resources: course.resources,
@@ -200,7 +215,7 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
   return (
             <>
               <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-line bg-bg-elevated p-4">
-                <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done} />
+                <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done} next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null} courseHref={`/app/courses/${course.slug}`} />
                 <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} />
                 {isLastInModule && quizHref && (
                   <Button href={quizHref} variant="secondary">

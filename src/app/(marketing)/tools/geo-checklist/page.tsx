@@ -6,7 +6,7 @@ import { ogMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "GEO Readiness Checklist",
-  description: "Publieke, interactieve GEO Readiness Checklist: 21 waarneembare punten in zeven dimensies — vindbaarheid, entiteit, antwoordbaarheid, bewijs, structuur, dekking, conversie. Deelbaar resultaat.",
+  description: "Publieke, interactieve GEO Readiness Checklist: 21 waarneembare punten in zeven dimensies: vindbaarheid, entiteit, antwoordbaarheid, bewijs, structuur, dekking, conversie. Deelbaar resultaat.",
   alternates: { canonical: "/tools/geo-checklist" },
   ...ogMeta({ title: "GEO Readiness Checklist", sub: "21 waarneembare punten in zeven dimensies, deelbaar resultaat", kind: "tool" }),
 };

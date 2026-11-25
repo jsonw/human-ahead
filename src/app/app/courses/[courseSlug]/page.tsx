@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/Card";
 import { MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Nav";
 import { ProgressRing } from "@/components/ui/Progress";
-import { getCourse, lessonCount } from "@/content/courses";
+import { getCourse, lessonCount, hoursLabel } from "@/content/courses";
 import { courseStyle } from "@/content/hues";
 import { nextLesson, percentDone } from "@/lib/learning";
 import { getEntitlements } from "@/lib/entitlements";
@@ -54,7 +54,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
             </p>
             <MetaRow className="mt-5">
               <MetaItem icon={BookOpen}>{total} lessen</MetaItem>
-              <MetaItem icon={Clock}>{course.hours}</MetaItem>
+              <MetaItem icon={Clock}>{hoursLabel(course)}</MetaItem>
               <MetaItem icon={Hammer}>{course.finalProject.deliverables.length} opleveringen</MetaItem>
             </MetaRow>
           </div>
@@ -74,8 +74,8 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
             </div>
             <div className="mt-5">
               {next ? (
-                <Button href={`/app/courses/${course.slug}/${next.slug}`} className="w-full">
-                  {done.size === 0 ? "Begin de eerste les" : "Ga verder"}
+                <Button href={paid || next.free ? `/app/courses/${course.slug}/${next.slug}` : `/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${course.slug}/${next.slug}`)}`} className="w-full">
+                  {!(paid || next.free) ? "Word Ahead en ga verder" : done.size === 0 ? "Begin de eerste les" : "Ga verder"}
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
               ) : (
@@ -108,7 +108,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
             {!paid && (
               <p className="mt-3 text-copy text-fg-subtle">
                 Met Explore volg je de gratis lessen.{" "}
-                <Link href="/membership" className="text-accent-text underline underline-offset-4">
+                <Link href="/app/billing?plan=ahead&interval=yearly" className="text-accent-text underline underline-offset-4">
                   Ahead
                 </Link>{" "}
                 opent de hele cursus.

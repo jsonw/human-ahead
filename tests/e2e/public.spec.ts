@@ -4,12 +4,12 @@ test.describe("public site", () => {
   test("homepage loads with hero, product showcase and primary CTAs", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("h1")).toContainText(/AI/);
-    await expect(page.getByRole("link", { name: /Start gratis/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Start (de eerste les )?gratis/ }).first()).toBeVisible();
     await expect(page.locator("header")).toContainText("Human Ahead");
   });
 
   test("navigation reaches courses, pricing, membership, blog, contact", async ({ page }) => {
-    for (const [path, heading] of [["/courses", /Negen/], ["/pricing", /les/i], ["/membership", /./], ["/blog", /./], ["/contact", /mens/i]] as const) {
+    for (const [path, heading] of [["/courses", /Negen/], ["/pricing", /gratis/i], ["/membership", /./], ["/blog", /./], ["/contact", /mens/i]] as const) {
       await page.goto(path);
       await expect(page.locator("h1").first()).toContainText(heading);
     }
@@ -19,7 +19,7 @@ test.describe("public site", () => {
     await page.goto("/courses/ai-voor-ondernemers");
     await expect(page.locator("h1")).toContainText("AI voor ondernemers");
     await expect(page.locator("svg").first()).toBeVisible();
-    await expect(page.getByText(/AI zonder jargon/)).toBeVisible();
+    await expect(page.getByText(/AI zonder jargon/).first()).toBeVisible();
   });
 
   test("article renders body, TOC and correction link", async ({ page }) => {
@@ -66,15 +66,15 @@ test.describe("public site", () => {
 
   test("interactive lesson is playable without an account and leads to registration", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /Probeer een interactieve les/ }).first().click();
-    await expect(page).toHaveURL(/\/courses\/ai-assistenten\/preview\/hoe-werkt-een-ai-assistent/);
+    await page.getByRole("link", { name: /Start de eerste les gratis/ }).first().click();
+    await expect(page).toHaveURL(/\/courses\/ai-voor-ondernemers\/preview\/ai-zonder-jargon/);
     const stage = page.locator("[data-scene]");
     await expect(stage).toBeVisible();
-    // De afronding is de laatste stap van de les; daar staat de vervolgstap.
+    // De afronding is de laatste stap van de les; daar staat de vervolgstap: een account maken en verder met les 2.
     await page.getByRole("tab", { name: /Afronden/ }).click();
-    const cta = page.getByRole("link", { name: /Maak een gratis account/ });
+    const cta = page.getByRole("dialog").getByRole("link", { name: /Maak een gratis account/ });
     await expect(cta).toBeVisible();
-    expect(await cta.getAttribute("href")).toContain(encodeURIComponent("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent"));
+    expect(await cta.getAttribute("href")).toContain(encodeURIComponent("/app/courses/ai-voor-ondernemers/"));
   });
 
   test("legal pages exist", async ({ page }) => {

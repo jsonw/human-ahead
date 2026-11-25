@@ -9,7 +9,7 @@ export const site = {
   locale: "nl-NL",
   language: "nl",
   tagline: "Blijf voor. Werk slimmer met AI.",
-  taglineInternational: "Stay human. Stay ahead.",
+  taglineInternational: "Blijf mens. Blijf voor.",
   proposition: "Van AI begrijpen naar AI gebruiken.",
   campaignLine: "Leer wat verandert. Pas toe wat werkt.",
   commercialLine: "Leer wat werkt. Bouw het voor je bedrijf. Meet wat het oplevert.",

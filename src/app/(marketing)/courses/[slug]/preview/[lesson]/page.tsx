@@ -8,7 +8,7 @@ import { Section } from "@/components/ui/Section";
 import { ScenePlayer } from "@/components/learn/ScenePlayer";
 import { getScene } from "@/content/scenes";
 import { courseStyle } from "@/content/hues";
-import { LESSON_KIND_LABEL, findLesson, getCourse, publishedCourses } from "@/content/courses";
+import { LESSON_KIND_LABEL, findLesson, flatLessons, getCourse, publishedCourses } from "@/content/courses";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
@@ -52,17 +52,26 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
 
   const Body = await loadLesson(course.slug, found.lesson.slug);
   const scene = getScene(found.lesson.scene);
-  const next = `/app/courses/${course.slug}/${found.lesson.slug}`;
+  // Na deze les: de volgende les in de cursus. Is die ook gratis, dan kan dat nog zonder account.
+  const all = flatLessons(course);
+  const after = all[found.flat.index + 1] ?? null;
+  const nextFree = all.slice(found.flat.index + 1).find((l) => l.free) ?? null;
+  const next = after ? `/app/courses/${course.slug}/${after.slug}` : `/app/courses/${course.slug}`;
 
   const cta = (
-    <aside className="rounded-[10px] bg-bg p-4">
-      <p className="eyebrow">Dit was les {found.flat.index + 1} van {course.title}</p>
-      <p className="mt-2 text-[15px] leading-[1.5] text-fg">Met een gratis account ga je verder waar je bent. Je voortgang wordt bewaard; met Ahead krijg je de hele cursus en bouw je <span className="font-medium">{course.builds}</span>.</p>
-      <div className="mt-4 flex flex-col gap-2">
-        <Button href={`/register?next=${encodeURIComponent(next)}`} className="w-full">Maak een gratis account<ArrowRight className="size-4" aria-hidden /></Button>
-        <Button href="/membership" variant="secondary" className="w-full">Bekijk membership</Button>
+    <div>
+      <p className="text-[15px] leading-[1.5] text-fg">
+        Met een gratis account houden we bij waar je bent{after ? <> en ga je verder met <span className="font-medium">les {found.flat.index + 2}: {after.title}</span></> : null}. Met Ahead krijg je de hele cursus en bouw je <span className="font-medium">{course.builds}</span>.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <Button href={`/register?next=${encodeURIComponent(next)}`}>Maak een gratis account en ga verder<ArrowRight className="size-4" aria-hidden /></Button>
+        {nextFree && (
+          <Link href={`/courses/${course.slug}/preview/${nextFree.slug}`} className="text-[14px] font-medium text-fg underline underline-offset-4">
+            Eerst nog een gratis les: {nextFree.title}
+          </Link>
+        )}
       </div>
-    </aside>
+    </div>
   );
 
   if (scene) {
@@ -80,13 +89,11 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
                 prev: null,
                 next: null,
                 complete: cta,
+                intro: `Je hebt les ${found.flat.index + 1} van ${course.title} gedaan. Zo ga je verder:`,
                 extra: (
-                  <details className="surface-outline group p-5">
-                    <summary className="cursor-pointer list-none font-display text-copy font-semibold [&::-webkit-details-marker]:hidden">
-                      Verdieping: de uitleg als tekst
-                      <span className="ml-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle group-open:hidden">openen</span>
-                    </summary>
-                    <div className="measure mt-4">{Body ? <Body /> : null}</div>
+                  <details className="group rounded-[12px] border border-line bg-bg-elevated">
+                    <summary className="cursor-pointer list-none px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden">Verdieping: de uitleg als tekst</summary>
+                    <div className="measure px-4 pb-4">{Body ? <Body /> : null}</div>
                   </details>
                 ),
               }}

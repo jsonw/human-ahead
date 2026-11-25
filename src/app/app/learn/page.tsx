@@ -4,7 +4,7 @@ import { ArrowRight, Lock } from "lucide-react";
 import { MiniScene } from "@/components/brand/MiniScene";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/Progress";
-import { LEVEL_LABEL, lessonCount, publishedCourses } from "@/content/courses";
+import { LEVEL_LABEL, lessonCount, publishedCourses, hoursLabel } from "@/content/courses";
 import { courseStyle } from "@/content/hues";
 import { courseMini } from "@/content/mini-scenes";
 import { learningPaths } from "@/content/paths";
@@ -59,7 +59,7 @@ export default async function LearnPage() {
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">{LEVEL_LABEL[c.level]} · {c.hours} · {lessonCount(c)} lessen</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">{LEVEL_LABEL[c.level]} · {hoursLabel(c)} · {lessonCount(c)} lessen</p>
                   <h3 className="mt-2 font-display text-h3 font-semibold">{c.title}</h3>
                   <p className="mt-2 text-copy text-fg-muted">Je bouwt: <span className="font-medium text-fg">{c.builds}</span></p>
                   <div className="mt-auto pt-4">

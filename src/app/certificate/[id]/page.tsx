@@ -58,7 +58,21 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
           </div>
         </article>
       </main>
-      <footer className="px-5 pb-8 text-center text-xs text-fg-subtle">Geverifieerd via <Link href="/" className="underline underline-offset-4">{site.url.replace(/^https?:\/\//, "")}</Link></footer>
+      {/* Delen en zelf beginnen: het certificaat is ook de eerste kennismaking voor wie het bekijkt. */}
+      <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-center gap-3 px-5 pb-8">
+        <a
+          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${site.url}/certificate/${cert.verificationCode}`)}`}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-11 items-center rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]"
+        >
+          Deel op LinkedIn
+        </a>
+        <Link href="/courses/ai-voor-ondernemers/preview/ai-zonder-jargon" className="inline-flex h-11 items-center rounded-[10px] px-5 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+          Zelf beginnen? De eerste les is gratis
+        </Link>
+      </div>
+      <footer className="px-5 pb-8 text-center text-xs text-fg-muted">Geverifieerd via <Link href="/" className="underline underline-offset-4">{site.url.replace(/^https?:\/\//, "")}</Link></footer>
     </div>
   );
 }

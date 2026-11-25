@@ -29,7 +29,7 @@ export function StickyCta({ label, href }: { label: string; href: string }) {
     <div className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-full border border-line bg-bg-elevated/95 py-2 pl-5 pr-2 shadow-float backdrop-blur-xl">
         <p className="truncate text-sm">
-          <span className="hidden font-medium sm:inline">Human Ahead Ahead · </span>
+          <span className="hidden font-medium sm:inline">Human Ahead · </span>
           <span className="text-fg-muted">{label}</span>
         </p>
         <div className="flex items-center gap-1">

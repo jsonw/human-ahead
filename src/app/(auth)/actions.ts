@@ -67,7 +67,12 @@ export async function register(_prev: AuthResult, form: FormData): Promise<AuthR
   if (!supabase) return { kind: "error", message: NOT_CONFIGURED_MESSAGE };
 
   const intendedPlan = parsed.data.plan ?? "explore";
-  const next = intendedPlan === "explore" ? "/app/onboarding" : `/app/onboarding?plan=${intendedPlan}`;
+  // Waar de bezoeker vandaan kwam (een les of cursus) gaat mee door de bevestigingsmail en de onboarding.
+  const then = safeInternalPath(form.get("next"), "");
+  const query = new URLSearchParams();
+  if (intendedPlan !== "explore") query.set("plan", intendedPlan);
+  if (then.startsWith("/app/")) query.set("then", then);
+  const next = `/app/onboarding${query.size ? `?${query}` : ""}`;
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
@@ -90,7 +95,7 @@ export async function register(_prev: AuthResult, form: FormData): Promise<AuthR
 
   return {
     kind: "success",
-    message: "Bijna klaar. Als dit adres nog niet bij ons bekend is, ontvang je nu een bevestigingsmail — klik op de link daarin om je account te activeren.",
+    message: "Bijna klaar. Open je mail en klik op de bevestigingslink; daarna ga je meteen verder. Geen mail binnen een paar minuten? Kijk in je spam, of registreer opnieuw met hetzelfde adres.",
   };
 }
 

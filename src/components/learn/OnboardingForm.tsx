@@ -38,11 +38,12 @@ function Submit() {
 
 const chip = "cursor-pointer rounded-full border border-line px-4 py-2 text-sm transition-colors has-[:checked]:border-bg-inverse has-[:checked]:bg-bg-inverse has-[:checked]:text-fg-inverse hover:border-line-strong";
 
-export function OnboardingForm({ plan = "" }: { plan?: string }) {
+export function OnboardingForm({ plan = "", then = "" }: { plan?: string; /** Een les of cursus waar de deelnemer vandaan kwam: daar gaat hij na de vragen direct heen. */ then?: string }) {
   const [state, action] = useActionState(completeOnboarding, null);
   return (
     <form action={action} className="space-y-10">
       {plan && <input type="hidden" name="plan" value={plan} />}
+      {then && <input type="hidden" name="then" value={then} />}
       {state && !state.ok && <p role="alert" className="rounded-md border border-error/40 bg-error-soft px-4 py-3 text-sm">{state.message}</p>}
 
       <fieldset>

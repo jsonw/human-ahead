@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Eye, Hammer, Scale, Target } from "lucide-react";
 import { HumanIcon } from "@/components/brand/HumanIcon";
 import { CtaBand } from "@/components/marketing/CtaBand";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
+import { Button } from "@/components/ui/Button";
 import { PhotoBand, photos } from "@/components/marketing/PhotoBlock";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -27,14 +29,20 @@ export default function AboutPage() {
       <JsonLd data={[organizationLd(), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Over ons", path: "/about" }])]} />
 
       <Section className="pb-12 pt-14 sm:pt-20">
-        <Reveal><SectionHeading eyebrow="Over Human Ahead" title="Technologie hoort mensen vooruit te helpen." as="h1" size="lg" /></Reveal>
+        <Reveal>
+          <SectionHeading eyebrow="Over Human Ahead" title="Technologie hoort mensen vooruit te helpen." intro="Daarom leggen we AI uit door te laten zien wat er gebeurt, stap voor stap, en helpen we je het daarna toe te passen in je eigen bedrijf." as="h1" size="lg" />
+          <div className="mt-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <Button href={FIRST_LESSON.href} size="lg">{FIRST_LESSON.label}</Button>
+            <span className="text-ui text-fg-muted">{FIRST_LESSON.note}</span>
+          </div>
+        </Reveal>
       </Section>
 
       <PhotoBand photo={photos.shop} caption={<span>Onze lezer: iemand met een bedrijf, een inbox en te weinig tijd om alles over AI te lezen.</span>} />
 
-      <Section tone="muted">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <h2 className="text-3xl font-bold leading-[1.1] sm:text-[2.25rem]">Het probleem is niet een tekort aan informatie.</h2>
+      <Section>
+        <div className="surface grid gap-10 p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <h2 className="font-display text-h2 font-semibold sm:text-h1">Het probleem is niet een tekort aan informatie.</h2>
           <div className="space-y-4 text-lead leading-relaxed text-fg-muted">
             <p>AI ontwikkelt zich sneller dan de meeste ondernemers kunnen bijhouden. Het probleem is weten wat relevant is.</p>
             <p className="text-fg">Human Ahead vertaalt nieuwe technologie naar praktische kennis voor bedrijven.</p>
@@ -43,7 +51,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section>
+      <Section className="pt-0 sm:pt-0">
         <div className="grid gap-4 md:grid-cols-2">
           {principles.map(([Icon, t, d], i) => (
             <Reveal key={t} delay={i * 60}>
@@ -56,18 +64,18 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="muted">
+      <Section className="pt-0 sm:pt-0">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
           <SectionHeading eyebrow="Redactie" title="Wie dit schrijft en controleert" />
           <article className="surface p-7">
             <p className="font-display text-lg font-bold">{site.editorialAuthor.name}</p>
             <p className="mt-2 text-copy leading-relaxed text-fg-muted">{site.editorialAuthor.bio}</p>
-            <p className="mt-4 text-sm text-fg-subtle">Hoe we onderzoeken, bijwerken en AI inzetten: <a href="/redactie" className="text-accent-text underline underline-offset-4">onze werkwijze</a>. Fout gezien? <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>.</p>
+            <p className="mt-4 text-copy text-fg-muted">Hoe we onderzoeken, bijwerken en AI inzetten: <a href="/redactie" className="font-medium text-fg underline underline-offset-4">onze werkwijze</a>. Fout gezien? <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>.</p>
           </article>
         </div>
       </Section>
 
-      <CtaBand eyebrow="Stay human. Stay ahead." title="Benieuwd of het bij je past?" body="Begin met een gratis account en de eerste les van elke cursus." primary={{ label: "Start gratis", href: "/register" }} secondary={{ label: "Bekijk de cursussen", href: "/courses" }} note={null} />
+      <CtaBand title="Benieuwd of het bij je past?" body="Kijk mee met de eerste les. Gratis, zonder account." />
     </>
   );
 }

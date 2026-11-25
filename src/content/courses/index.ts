@@ -74,6 +74,11 @@ export function totalMinutes(course: Course) {
   return course.modules.reduce((n, m) => n + m.lessons.reduce((s, l) => s + l.minutes, 0), 0);
 }
 
+/** Studieduur zoals overal getoond: berekend uit de lessen, afgerond op hele uren. */
+export function hoursLabel(course: Course) {
+  return `ongeveer ${Math.max(1, Math.round(totalMinutes(course) / 60))} uur`;
+}
+
 export function videoCount(course: Course) {
   return course.modules.reduce((n, m) => n + m.lessons.filter((l) => l.video).length, 0);
 }

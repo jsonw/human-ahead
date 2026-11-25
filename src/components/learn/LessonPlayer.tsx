@@ -227,8 +227,8 @@ export function LessonPlayer({
           >
             <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">
               <div>
-                <p className="eyebrow text-ok-text">Les klaar</p>
-                <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Goed gedaan. Dit neem je mee</h2>
+                <p className="eyebrow text-ok-text">Afronden</p>
+                <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Dit neem je mee uit deze les</h2>
               </div>
               <button type="button" onClick={() => dialogRef.current?.close()} className="grid size-10 shrink-0 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Terug naar de les">
                 <X className="size-4" aria-hidden />

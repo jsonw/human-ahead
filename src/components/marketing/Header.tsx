@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { publicNav, type NavGroup, type NavLink } from "@/config/navigation";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { cn } from "@/lib/utils";
 
 function isGroup(item: NavGroup | NavLink): item is NavGroup {
@@ -62,7 +63,9 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
   };
 
   // Wie al lid is, hoort niet opnieuw in de wervingsfunnel: één knop, terug naar het leren.
-  const primaryCta = cta ?? (signedIn ? { label: "Ga verder met leren", href: "/app" } : { label: "Start gratis", href: "/register" });
+  // Wie nog geen lid is, gaat meteen de eerste les in: zonder account.
+  const funnelCta = !cta && !signedIn;
+  const primaryCta = cta ?? (signedIn ? { label: "Ga verder met leren", href: "/app" } : { label: FIRST_LESSON.label, href: FIRST_LESSON.href });
 
   return (
     <header className={cn("sticky top-0 z-50 transition-all duration-300", docked ? "pt-3" : "pt-0")}>
@@ -157,7 +160,14 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
               </Button>
             )}
             <Button href={primaryCta.href} size={docked ? "sm" : "md"}>
-              {primaryCta.label}
+              {funnelCta ? (
+                // Gedockt is de balk smaller: zichtbaar "Start gratis", voorgelezen blijft de volledige naam.
+                <span>
+                  Start <span className={cn(docked && "sr-only")}>de eerste les </span>gratis
+                </span>
+              ) : (
+                primaryCta.label
+              )}
             </Button>
           </div>
 

@@ -6,7 +6,7 @@ import { ogMeta } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "AI Use Case Library",
-  description: "Doorzoekbare bibliotheek van AI-toepassingen voor het MKB, gefilterd op sector, team, functie, complexiteit en risico — met de menselijke controle die erbij hoort.",
+  description: "Doorzoekbare bibliotheek van AI-toepassingen voor het MKB, gefilterd op sector, team, functie, complexiteit en risico, met de menselijke controle die erbij hoort.",
   alternates: { canonical: "/tools/use-cases" },
   ...ogMeta({ title: "AI Use Case Library", sub: "Filter op sector, team, functie, complexiteit en risico", kind: "tool" }),
 };

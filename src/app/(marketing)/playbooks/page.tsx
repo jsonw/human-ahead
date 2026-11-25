@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, ListChecks } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { LessonNudge } from "@/components/marketing/funnel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CATEGORY_LABEL } from "@/content/courses";
@@ -21,6 +22,7 @@ export default function PlaybooksPage() {
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
           <SectionHeading eyebrow="Playbooks" title="Geen idee waar je moet beginnen? Pak een playbook." intro="Elk playbook is een reeks stappen die je in één sessie kunt uitvoeren, met een concreet resultaat aan het eind." as="h1" size="lg" />
+          <LessonNudge className="mt-5" />
         </Reveal>
       </Section>
       <Section className="pt-0">

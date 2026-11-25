@@ -10,7 +10,7 @@ export const publicNav: Array<NavGroup | NavLink> = [
       { label: "Cursussen", href: "/courses", description: "Negen cursussen, elk met een eindproject" },
       { label: "Zo werkt leren", href: "/academy", description: "Elke les in beeld, stap voor stap" },
       { label: "Learning paths", href: "/academy#paths", description: "Gecureerde routes per doel" },
-      { label: "Probeer een gratis les", href: "/courses/ai-assistenten/preview/hoe-werkt-een-ai-assistent", description: "Zonder account, direct in beeld" },
+      { label: "Probeer een gratis les", href: "/courses/ai-voor-ondernemers/preview/ai-zonder-jargon", description: "Zonder account, direct in beeld" },
     ],
   },
   { label: "Membership", href: "/membership" },

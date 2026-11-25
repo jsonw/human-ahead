@@ -43,7 +43,7 @@ export function ResourceList({ resources, paid, compact = false }: { resources: 
             ) : paid ? (
               <span className="text-[12px] text-fg-subtle">Volgt</span>
             ) : (
-              <Link href="/membership" className="text-[13px] text-fg-subtle underline underline-offset-4">
+              <Link href="/app/billing?plan=ahead&interval=yearly" className="text-[13px] text-fg-subtle underline underline-offset-4">
                 Met Ahead
               </Link>
             )}

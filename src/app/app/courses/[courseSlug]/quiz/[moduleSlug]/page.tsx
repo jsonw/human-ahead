@@ -15,7 +15,9 @@ export default async function QuizPage({ params }: PageProps<"/app/courses/[cour
   if (!course || !courseModule || !courseModule.quiz) notFound();
 
   const { profile } = await requireSession(`/app/courses/${courseSlug}/quiz/${moduleSlug}`);
-  if (!getEntitlements(profile).canTakeQuizzes) redirect("/membership");
+  if (!getEntitlements(profile).canTakeQuizzes) redirect("/app/billing?plan=ahead&interval=yearly");
+  const nextModule = course.modules[course.modules.indexOf(courseModule) + 1];
+  const nextModuleStart = nextModule ? { href: `/app/courses/${course.slug}/${nextModule.lessons[0].slug}`, title: nextModule.title } : null;
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -25,7 +27,7 @@ export default async function QuizPage({ params }: PageProps<"/app/courses/[cour
         <h1 className="mt-2 text-3xl font-bold">Modulequiz</h1>
         <p className="mt-2 text-sm text-fg-muted">{courseModule.quiz.length} vragen. Na elk antwoord lees je waarom. Vanaf 70% is de quiz gehaald; je kunt hem altijd opnieuw doen.</p>
       </header>
-      <div className="mt-8"><Quiz courseSlug={course.slug} moduleSlug={courseModule.slug} questions={courseModule.quiz} /></div>
+      <div className="mt-8"><Quiz courseSlug={course.slug} moduleSlug={courseModule.slug} questions={courseModule.quiz} next={nextModuleStart} /></div>
     </div>
   );
 }

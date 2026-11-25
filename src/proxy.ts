@@ -51,9 +51,20 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isAuthPage && user) {
+    // Ingelogd en toch naar registreren of inloggen: een gekozen plan gaat naar afrekenen, een vervolg naar die plek.
     const url = request.nextUrl.clone();
-    url.pathname = "/app";
+    const plan = request.nextUrl.searchParams.get("plan");
+    const next = request.nextUrl.searchParams.get("next");
     url.search = "";
+    if (plan === "ahead" || plan === "ahead-pro") {
+      url.pathname = "/app/billing";
+      url.searchParams.set("plan", plan);
+      url.searchParams.set("interval", "yearly");
+    } else if (next && next.startsWith("/app") && !next.startsWith("//")) {
+      url.pathname = next.split("?")[0];
+    } else {
+      url.pathname = "/app";
+    }
     return NextResponse.redirect(url);
   }
 

@@ -115,7 +115,7 @@ export function LessonSidebar({
                       return (
                         <li key={l.slug} className="relative before:absolute before:-left-2.5 before:top-1/2 before:h-px before:w-2 before:bg-line">
                           <Link
-                            href={locked ? "/membership" : `/app/courses/${course.slug}/${l.slug}`}
+                            href={locked ? "/app/billing?plan=ahead&interval=yearly" : `/app/courses/${course.slug}/${l.slug}`}
                             aria-current={active ? "page" : undefined}
                             className={cn(
                               "flex items-start gap-2 rounded-[8px] border px-2 py-[7px] text-[13.5px] leading-[1.35] transition-colors",

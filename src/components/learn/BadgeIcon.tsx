@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils";
  */
 const marks: Record<string, React.ReactNode> = {
   "first-step": <path d="M10 22 L16 10 L22 22" strokeLinecap="round" strokeLinejoin="round" />,
+  grounded: <path d="M7 24 h18 M10 24 v-5 h12 v5 M13 19 v-5 h6 v5" strokeLinejoin="round" />,
+  "growth-engine": <path d="M8 23 L14 17 L18 20 L24 11 M19 11 h5 v5" strokeLinecap="round" strokeLinejoin="round" />,
+  operator: <><circle cx="16" cy="16" r="7" /><path d="M16 9 v-2 M16 25 v-2 M9 16 h-2 M25 16 h-2 M16 16 l4 -3" strokeLinecap="round" /></>,
   prompted: <path d="M9 12 h14 M9 16 h10 M9 20 h6" strokeLinecap="round" />,
   visible: <><circle cx="16" cy="16" r="5" /><path d="M4 16 Q16 4 28 16 Q16 28 4 16 Z" /></>,
   creator: <path d="M9 23 L20 12 L23 15 L12 26 L8 27 Z M18 14 L21 17" strokeLinejoin="round" />,

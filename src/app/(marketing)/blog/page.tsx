@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { LessonNudge } from "@/components/marketing/funnel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { ARTICLE_CATEGORY_LABEL, publishedArticles } from "@/content/articles";
@@ -23,6 +24,7 @@ export default function BlogPage() {
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
           <SectionHeading eyebrow="Blog" title="Wat verandert, en wat je ermee doet." intro="Geschreven voor ondernemers. Elk artikel begint met het antwoord, en eindigt met een stap die je kunt zetten." as="h1" size="lg" />
+          <LessonNudge className="mt-5" />
         </Reveal>
       </Section>
 

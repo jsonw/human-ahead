@@ -1,18 +1,24 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
+import { FIRST_LESSON, TAGLINE } from "@/components/marketing/funnel";
 
-/** De ene `surface-inverse`-CTA per pagina. Geen gloed, geen verloop. */
+/**
+ * De ene `surface-inverse`-CTA per pagina. Geen gloed, geen verloop.
+ * Standaard leidt de primaire knop naar de gratis eerste les; de noot hoort
+ * bij die knop. Geef je een andere primaire actie mee, geef dan ook een
+ * passende `note` mee (of `null`).
+ */
 export function CtaBand({
-  eyebrow,
+  eyebrow = TAGLINE,
   title,
   follow,
   body,
-  primary = { label: "Start gratis", href: "/register" },
+  primary = { label: FIRST_LESSON.label, href: FIRST_LESSON.href },
   secondary = { label: "Bekijk de cursussen", href: "/courses" },
-  note = "Geen betaalgegevens nodig voor Explore.",
+  note,
 }: {
-  eyebrow?: string;
+  eyebrow?: string | null;
   title: string;
   follow?: string;
   body?: string;
@@ -20,6 +26,8 @@ export function CtaBand({
   secondary?: { label: string; href: string } | null;
   note?: string | null;
 }) {
+  // Zonder eigen noot alleen de standaardnoot als de knop naar een gratis voorbeeldles gaat.
+  const resolvedNote = note === undefined ? (primary.href.includes("/preview/") ? `${FIRST_LESSON.note}.` : null) : note;
   return (
     <Section tone="inverse" className="relative overflow-hidden">
       <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -45,7 +53,7 @@ export function CtaBand({
             </Button>
           )}
         </div>
-        {note && <p className="mt-4 font-mono text-label text-fg-inverse/60">{note}</p>}
+        {resolvedNote && <p className="mt-4 font-mono text-label text-fg-inverse/60">{resolvedNote}</p>}
       </div>
     </Section>
   );

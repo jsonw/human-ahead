@@ -1,20 +1,22 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createDemoToken, DEMO_COOKIE, demoEnabled, verifyDemoToken } from "@/lib/demo";
 import { resetDemoSession } from "@/lib/repo/demo";
+import { track } from "@/lib/analytics";
 
 /**
  * /demo — enters the populated demo as member "Sam de Vries".
  * /demo?exit=1 — leaves the demo and clears its state.
  * Only responds when NEXT_PUBLIC_DEMO_ENABLED=true; otherwise 404.
  */
-export function GET(request: NextRequest) {
+export async function GET(request: NextRequest) {
   if (!demoEnabled) return new NextResponse("Not found", { status: 404 });
 
   const url = request.nextUrl;
   if (url.searchParams.get("exit") === "1") {
     const existing = verifyDemoToken(request.cookies.get(DEMO_COOKIE)?.value);
     if (existing) resetDemoSession(existing);
-    const res = NextResponse.redirect(new URL("/membership", url));
+    // Uit de demo: meteen de stap naar een eigen account, met de demo als context op de registratiepagina.
+    const res = NextResponse.redirect(new URL("/register?from=demo", url));
     // Zelfde attributen als bij het zetten: een Secure-cookie laat zich anders niet wissen.
     res.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
     return res;
@@ -25,6 +27,7 @@ export function GET(request: NextRequest) {
   const target = new URL(existing ? "/app" : "/app?tour=1", url);
   const res = NextResponse.redirect(target);
   if (!existing) {
+    await track("demo_started", {});
     res.cookies.set(DEMO_COOKIE, createDemoToken(), {
       path: "/",
       httpOnly: true,

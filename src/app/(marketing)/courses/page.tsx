@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, SearchX } from "lucide-react";
+import { ArrowRight, Search, SearchX } from "lucide-react";
 import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { Button } from "@/components/ui/Button";
 import { EmptyState, FilterPills } from "@/components/ui/Nav";
 import { Reveal } from "@/components/ui/Reveal";
@@ -69,10 +70,17 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
         <Reveal>
           <SectionHeading
             eyebrow="Cursussen"
-            title="Negen systemen die je voor je bedrijf bouwt."
-            intro="Elke cursus eindigt met iets dat in je bedrijf blijft staan."
+            title="Negen cursussen. Elk eindigt in iets dat je voor je bedrijf bouwt."
+            intro="Korte lessen waarin je ziet hoe het werkt, daarna een eindproject voor je eigen bedrijf. Nieuw met AI? Begin bij AI voor ondernemers."
             as="h1" size="lg"
           />
+          <div className="mt-7 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <Button href={FIRST_LESSON.href} size="lg">
+              {FIRST_LESSON.label}
+              <ArrowRight className="size-4" aria-hidden />
+            </Button>
+            <span className="text-ui text-fg-muted">{FIRST_LESSON.note}</span>
+          </div>
         </Reveal>
       </Section>
 
@@ -170,7 +178,7 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
                   return (
                     <li key={slug} className="inline-flex items-center gap-1.5">
                       <span className="surface rounded-full px-2.5 py-1 tabular-nums">{c ? String(c.number).padStart(2, "0") : slug}</span>
-                      {i < path.courses.length - 1 && <span className="text-fg-subtle">→</span>}
+                      {i < path.courses.length - 1 && <span aria-hidden className="text-fg-muted">→</span>}
                     </li>
                   );
                 })}
@@ -181,10 +189,10 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       </Section>
 
       <CtaBand
-        title="Alle negen cursussen in één membership."
-        body="Ahead geeft toegang tot elke cursus, elk eindproject, alle templates en de tools om te meten wat het oplevert."
-        primary={{ label: "Bekijk membership", href: "/membership" }}
-        secondary={{ label: "Start gratis", href: "/register" }}
+        title="Twijfel je waar je begint?"
+        follow="Begin bij de eerste les."
+        body={`AI voor ondernemers legt de basis voor alle andere cursussen. Alle ${publishedCourses.length} cursussen zitten in Ahead.`}
+        secondary={{ label: "Word Ahead", href: "/membership" }}
       />
     </>
   );

@@ -46,7 +46,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
         )}
         <div className="mt-8 space-y-5">
           <GoogleButton next={planParam === "explore" ? "/app/onboarding" : `/app/onboarding?plan=${planParam}`} label="Doorgaan met Google" />
-          <RegisterForm plan={planParam} />
+          <RegisterForm plan={planParam} next={lessonTitle ? nextPath : courseParam ? `/app/courses/${courseParam.slug}` : undefined} />
         </div>
         <p className="mt-8 text-center text-sm text-fg-subtle">
           Heb je al een account?{" "}
