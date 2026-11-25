@@ -71,11 +71,16 @@ enter 560 ms (settle) · exit 380 (exit) · move 700 (move) · camera 900 · sta
 Het lespodium tekent recht van boven, als een stroomschema op papier, niet meer schuin. Zelfde vormen, kleuren, lijnen en deeltjes; alleen het perspectief is weg.
 
 - **Projectie.** `FLAT_CAM` in `src/engine/iso.ts` is de standaard voor het podium: x naar rechts, y naar beneden, hoogte valt weg. `ISO_CAM` blijft voor illustraties: mini-scènes op kaarten, het merk, het OG-beeld en de catalogus.
-- **Compositie.** Alle scènes zijn gecomponeerd voor het schuine podium (naast elkaar = diagonaal x − y). `toDiagram` (`src/engine/diagram.ts`) zet die compositie één keer recht, idempotent, in het register, in `SceneView` en in elke lay-outcontrole. Links blijft links en boven blijft boven; verticaal krijgt het diagram iets meer lucht.
+- **Compositie.** Alle scènes zijn gecomponeerd voor het schuine podium. `toDiagram` (`src/engine/diagram.ts`) maakt er met vaste regels een net diagram van. Dat gebeurt één keer en idempotent: de markering `layout.diagram` overleeft het doorgeven van server naar browser.
+  1. Rechtzetten: de compositie draait een kwartslag, zodat wat schuin naast elkaar stond nu op één rij staat.
+  2. Leesrichting: het begin van het verhaal staat links of boven. Lijnen uit de eerste stappen wegen zwaarder (1 / (1 + stap)); loopt het netto de andere kant op, dan wordt de scène gespiegeld.
+  3. Raster: bijna gelijke posities vallen in dezelfde kolom of rij. Ketens die schuin doorlopen, worden rechtgezet: het volgende blok komt op de rij van zijn voorganger, anders in diens kolom. Lege kolommen en rijen vallen weg.
+  4. Maten: alle kaarten zijn 2,4 eenheden hoog; de breedte volgt de soort (2,4 tot 4,8). De rijstap is kaart + labelband + lucht. Kolommen staan zo dicht als blokken en labels op dezelfde rij toelaten.
+  5. Lijnen: altijd haaks. De renderer kiest per lijn de route met de minste botsingen: recht, eerst horizontaal, eerst verticaal, een Z via het midden, een omweg boven of onder de rij, of een zijbaan langs het label. Blokken wegen zwaar, labels middel, andere lijnen licht. Meer lijnen aan dezelfde kant van een blok krijgen elk een eigen aansluitpunt.
 - **Objecten.** Een kaart ter grootte van de footprint in het materiaal van de familie, met een sokkel van 3 px in de donkere tint, een inktrand en het icoon van de soort. Een vloerzone blijft gestippeld. "Gelukt" toont alleen het vinkje op de hoek; bezig, let op, fout en de markering tonen een lichte ring.
 - **Zoom.** Hoogstens 1,35× (was 1,8×), zodat een diagram een diagram blijft en geen close-up wordt.
 - **Kijkwijzer.** `stepGuide` (`src/engine/guide.ts`) leidt per stap één tot drie korte zinnen af uit de tijdlijn: wat er nieuw in beeld komt, welke lijn je volgt ("van A via B naar C") en wat klaar is of misgaat. De zinnen staan linksboven op het podium (onder lg: onder het podium). Het paneel rechts zegt wat het betekent.
-- **Controle.** Lay-out 0 botsingen in 170 scènes. Op het laptoppodium passen alle scènes behalve `stemprofiel-bouwen` (77 eenheden te breed) en `rag-ophalen-context-antwoorden` (36); met ingeklapte navigatie of vanaf 1440 px passen ze wel.
+- **Controle.** Lay-out 0 botsingen in 170 scènes, geen twee blokken in één cel, alle kaarten even hoog. Op het laptoppodium passen alle scènes behalve vier brede handgeschreven scènes (`klantcontact-zes-toepassingen`, `stemprofiel-bouwen`, `trucje-of-briefing`, `workflow-zes-blokken`). Die passen met ingeklapte navigatie of vanaf 1440 px, en de lespagina start daar onder 1440 px met ingeklapte navigatie (tenzij de lezer zelf iets koos).
 
 ## Leskader
 

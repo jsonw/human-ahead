@@ -43,6 +43,16 @@ describe("projectie", () => {
     expect(a.y).toBeCloseTo(b.y);
     expect(a.x).toBeLessThan(b.x);
     for (const s of allScenes) expect(toDiagram(s)).toBe(s);
+    // Na serialisatie (server → browser) mag de omzetting niet nog een keer gebeuren.
+    for (const s of allScenes) expect(toDiagram(JSON.parse(JSON.stringify(s))).objects.map((o: { at: unknown }) => o.at)).toEqual(s.objects.map((o) => o.at));
+  });
+  it("diagram: geen twee blokken in dezelfde cel, alle blokken even hoog", () => {
+    for (const s of allScenes) {
+      const cells = s.objects.map((o) => `${o.at.x},${o.at.y}`);
+      const allowed = new Set(s.layout.allowOverlap.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]));
+      s.objects.forEach((o, i) => s.objects.forEach((q, j) => j > i && cells[i] === cells[j] && expect(allowed.has(`${o.id}|${q.id}`), `${s.id}: ${o.id} en ${q.id}`).toBe(true)));
+      for (const o of s.objects) expect(o.footprint?.[1]).toBe(2.4);
+    }
   });
 });
 
@@ -107,9 +117,10 @@ describe("alle scènes", () => {
     }
   });
   it("elke scène past in elke stap op het lespodium van een laptop (1280 px), zodat niets aan de rand wordt afgesneden", () => {
-    // Twee handgeschreven scènes met twaalf objecten passen pas vanaf het ontwerpformaat (1440 px) of met ingeklapte navigatie; zie motion-semantics.md.
-    const wide = new Set(["stemprofiel-bouwen", "rag-ophalen-context-antwoorden"]);
-    for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 90 : 2);
+    // Vier brede handgeschreven scènes passen op een laptop met ingeklapte navigatie (podium 830 px → 1037 eenheden);
+    // de lespagina start daar met ingeklapte navigatie. Vanaf 1440 px passen ze ook met open navigatie. Zie motion-semantics.md.
+    const wide = new Set(["klantcontact-zes-toepassingen", "stemprofiel-bouwen", "trucje-of-briefing", "workflow-zes-blokken"]);
+    for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 1037 - 748 : 2);
   });
   it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {
     for (const s of allScenes) {

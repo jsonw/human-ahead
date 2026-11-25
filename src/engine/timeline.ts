@@ -1,5 +1,5 @@
 import { lerp, progressAt } from "./easing";
-import { bounds } from "./iso";
+import { bounds, isFlat } from "./iso";
 import { placeLabels, type LabelInput } from "./labels";
 import { footprintCorners, labelOf } from "./primitives";
 import type { CameraState, ObjectState, SceneDef, SceneState, StepDef, TimelineEvent } from "./types";
@@ -56,8 +56,10 @@ export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padd
   const b = bounds(pts, 34 * padding);
   // Onderaan extra ruimte voor de zwevende bedieningsbalk van het podium.
   const maxY = b.maxY + 56;
+  // Diagram: bovenin ruimte voor de kijkwijzer, die linksboven over het podium ligt.
+  const minY = isFlat() ? b.minY - 64 : b.minY;
   const w = Math.max(b.maxX - b.minX, 240);
-  return { cx: (b.minX + b.maxX) / 2, cy: (b.minY + maxY) / 2, w, h: maxY - b.minY };
+  return { cx: (b.minX + b.maxX) / 2, cy: (minY + maxY) / 2, w, h: maxY - minY };
 }
 
 function applyEvent(scene: SceneDef, base: SceneState, out: SceneState, e: TimelineEvent, t: number, lastCamera: CameraState | null) {

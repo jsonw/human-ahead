@@ -18,6 +18,7 @@ import { Breadcrumbs } from "@/components/ui/Nav";
 import { LESSON_KIND_LABEL, findLesson, flatLessons, getCourse, lessonXp } from "@/content/courses";
 import { courseStyle } from "@/content/hues";
 import { getScene } from "@/content/scenes";
+import { stageOverflow } from "@/content/scenes/patterns";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";
 import { formatDate } from "@/lib/utils";
@@ -131,6 +132,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
       <div data-wide style={courseStyle(course.slug)}>
         <ScenePlayer
           scene={scene}
+          wide={stageOverflow(scene) > 2}
           title={lesson.title}
           courseTitle={course.title}
           courseHref={`/app/courses/${course.slug}`}

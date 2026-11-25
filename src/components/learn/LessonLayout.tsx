@@ -32,17 +32,18 @@ function write(key: string, value: string) {
   }
 }
 
-export function useLessonChrome() {
+export function useLessonChrome({ wide = false }: { /** Breed diagram: past op een laptop alleen met ingeklapte navigatie. */ wide?: boolean } = {}) {
   const [navOpen, setNavOpen] = useState(true);
   const [focus, setFocus] = useState(false);
 
   useEffect(() => {
     const t = window.setTimeout(() => {
-      if (read(NAV_KEY) === "closed") setNavOpen(false);
+      const pref = read(NAV_KEY);
+      if (pref === "closed" || (pref === null && wide && window.innerWidth < 1440)) setNavOpen(false);
       if (read(FOCUS_KEY) === "on") setFocus(true);
     }, 0);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [wide]);
 
   const toggleNav = useCallback(() => {
     setNavOpen((v) => {

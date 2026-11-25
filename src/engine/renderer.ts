@@ -1,7 +1,7 @@
 import { UNIT, depthKey, hull, isFlat, polygon, project, type Vec2 } from "./iso";
 import { footprint, footprintCorners, hueOf, labelOf, primitiveMarkup, topOf } from "./primitives";
 import type { ConnectionDef, ObjectDef, ObjectState, SceneDef, SceneState } from "./types";
-import { placeLabels, type LabelInput } from "./labels";
+import { labelWidth, placeLabels, subWidth, type LabelInput } from "./labels";
 import { EDGE, escape } from "./visuals/shapes";
 
 /**
@@ -126,6 +126,7 @@ export class SceneRenderer {
   private floorPath(c: ConnectionDef, state: SceneState): [number, number][] {
     const a = state.objects[c.from];
     const b = state.objects[c.to];
+    if (isFlat()) return this.diagramPath(c, state);
     const pts: [number, number][] = c.shape === "straight" || c.shape === "arc" ? [[a.x, a.y], [b.x, b.y]] : [[a.x, a.y], [b.x, a.y], [b.x, b.y]];
     const fromDef = this.objects.get(c.from)?.def;
     const toDef = this.objects.get(c.to)?.def;
@@ -134,11 +135,143 @@ export class SceneRenderer {
     return pts;
   }
 
+  /**
+   * Diagram: een haakse route die geen andere blokken kruist. Kandidaten: recht (als de twee
+   * op één lijn staan), eerst horizontaal, eerst verticaal, een Z via het midden, en een omweg
+   * onder of boven de rij langs. De route met de minste botsingen wint, daarna de kortste met
+   * de minste knikken. De uiteinden stoppen aan de rand van het blok.
+   */
+  private diagramPath(c: ConnectionDef, state: SceneState): [number, number][] {
+    const a = state.objects[c.from];
+    const b = state.objects[c.to];
+    const fa = this.objects.get(c.from)?.def;
+    const fb = this.objects.get(c.to)?.def;
+    if (!fa || !fb) return [[a.x, a.y], [b.x, b.y]];
+    const [aw, ad] = footprint(fa);
+    const [bw, bd] = footprint(fb);
+    // Obstakels: andere blokken (zwaar) en alle labels onder de blokken, ook het eigen label (licht).
+    const obstacles: Array<[number, number, number, number, number]> = [];
+    for (const [id, node] of this.objects) {
+      const o = state.objects[id];
+      if (!o || o.opacity < 0.05) continue;
+      const [w, d] = footprint(node.def);
+      if (id !== c.from && id !== c.to) obstacles.push([o.x - w / 2 - 0.25, o.y - d / 2 - 0.25, o.x + w / 2 + 0.25, o.y + d / 2 + 0.25, 1000]);
+      const lw = Math.max(w, labelWidth((node.def.label ?? "").toUpperCase()) / UNIT, node.def.sub ? subWidth(node.def.sub) / UNIT : 0) / 2;
+      obstacles.push([o.x - lw, o.y + d / 2 + 0.35, o.x + lw, o.y + d / 2 + 2.0, 300]);
+    }
+    // Andere lijnen: een kruising kost iets, over dezelfde lijn lopen meer.
+    for (const [id, other] of this.connections) {
+      if (id === c.id || other.floor.length < 2 || (state.connections[id]?.drawn ?? 0) < 0.01) continue;
+      for (let i = 1; i < other.floor.length; i++) {
+        const [p, q] = [other.floor[i - 1], other.floor[i]];
+        obstacles.push([Math.min(p[0], q[0]) - 0.05, Math.min(p[1], q[1]) - 0.05, Math.max(p[0], q[0]) + 0.05, Math.max(p[1], q[1]) + 0.05, 150]);
+      }
+    }
+    const P = (x: number, y: number): [number, number] => [x, y];
+    const cands: Array<[number, number][]> = [];
+    const aligned = Math.abs(a.y - b.y) < 0.05 || Math.abs(a.x - b.x) < 0.05;
+    if (aligned) cands.push([P(a.x, a.y), P(b.x, b.y)]);
+    cands.push([P(a.x, a.y), P(b.x, a.y), P(b.x, b.y)]);
+    cands.push([P(a.x, a.y), P(a.x, b.y), P(b.x, b.y)]);
+    const my = (a.y + b.y) / 2;
+    const mx = (a.x + b.x) / 2;
+    if (Math.abs(a.y - b.y) > 0.05) cands.push([P(a.x, a.y), P(a.x, my), P(b.x, my), P(b.x, b.y)]);
+    if (Math.abs(a.x - b.x) > 0.05) cands.push([P(a.x, a.y), P(mx, a.y), P(mx, b.y), P(b.x, b.y)]);
+    const below = Math.max(a.y + ad / 2, b.y + bd / 2) + 1.6;
+    const above = Math.min(a.y - ad / 2, b.y - bd / 2) - 1.0;
+    for (const yy of [below, above]) cands.push([P(a.x, a.y), P(a.x, yy), P(b.x, yy), P(b.x, b.y)]);
+    // Zijbanen: via de zijkant van het blok naar buiten, dan op en neer langs het label heen.
+    const half = (def: ObjectDef, w: number) => Math.max(w, labelWidth((def.label ?? "").toUpperCase()) / UNIT, def.sub ? subWidth(def.sub) / UNIT : 0) / 2 + 0.6;
+    const ha = half(fa, aw);
+    const hb = half(fb, bw);
+    for (const xx of [a.x + ha, a.x - ha, b.x + hb, b.x - hb]) {
+      cands.push([P(a.x, a.y), P(xx, a.y), P(xx, b.y), P(b.x, b.y)]);
+      cands.push([P(a.x, a.y), P(xx, a.y), P(xx, my), P(b.x, my), P(b.x, b.y)]);
+    }
+
+    const hits = (pts: [number, number][]) => {
+      let n = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const x1 = Math.min(pts[i - 1][0], pts[i][0]);
+        const x2 = Math.max(pts[i - 1][0], pts[i][0]);
+        const y1 = Math.min(pts[i - 1][1], pts[i][1]);
+        const y2 = Math.max(pts[i - 1][1], pts[i][1]);
+        for (const r of obstacles) if (x1 < r[2] && x2 > r[0] && y1 < r[3] && y2 > r[1]) n += r[4];
+      }
+      return n;
+    };
+    const cost = (pts: [number, number][]) => {
+      let len = 0;
+      for (let i = 1; i < pts.length; i++) len += Math.abs(pts[i][0] - pts[i - 1][0]) + Math.abs(pts[i][1] - pts[i - 1][1]);
+      return hits(pts) + len + (pts.length - 2) * 1.5;
+    };
+    const clean = (pts: [number, number][]) => pts.filter((p, i) => i === 0 || Math.abs(p[0] - pts[i - 1][0]) + Math.abs(p[1] - pts[i - 1][1]) > 1e-3);
+    let best = clean(cands[0]);
+    let bestCost = cost(best);
+    for (const cand of cands.slice(1)) {
+      const q = clean(cand);
+      const k = cost(q);
+      if (k < bestCost - 1e-6) {
+        best = q;
+        bestCost = k;
+      }
+    }
+    if (best.length < 2) return [[a.x, a.y], [b.x, b.y]];
+    const pts = best.map((p) => [p[0], p[1]] as [number, number]);
+    pts[0] = edgePoint(pts[0], pts[1], [aw, ad]);
+    pts[pts.length - 1] = edgePoint(pts[pts.length - 1], pts[pts.length - 2], [bw, bd]);
+    return pts;
+  }
+
+  /**
+   * Diagram: komen meer lijnen aan dezelfde kant van een blok aan, dan krijgen ze elk een eigen
+   * aansluitpunt, verdeeld over die zijde en gesorteerd zodat ze elkaar niet kruisen. Het stuk
+   * ervoor schuift mee, zodat de lijn haaks blijft.
+   */
+  private spreadPorts(paths: Map<string, [number, number][]>, state: SceneState) {
+    type End = { id: string; at: number; prev: number; side: "l" | "r" | "t" | "b"; node: string; key: number };
+    const groups = new Map<string, End[]>();
+    for (const [id, pts] of paths) {
+      if (pts.length < 3 || (state.connections[id]?.drawn ?? 0) < 0.01) continue;
+      const def = this.connections.get(id)!.def;
+      for (const [at, prev, node] of [[0, 1, def.from], [pts.length - 1, pts.length - 2, def.to]] as const) {
+        const o = state.objects[node];
+        if (!o) continue;
+        const [ex, ey] = pts[at];
+        const side = Math.abs(ex - o.x) > Math.abs(ey - o.y) ? (ex > o.x ? "r" : "l") : ey > o.y ? "b" : "t";
+        const key = side === "l" || side === "r" ? pts[prev][1] : pts[prev][0];
+        const list = groups.get(`${node}|${side}`) ?? [];
+        list.push({ id, at, prev, side, node, key });
+        groups.set(`${node}|${side}`, list);
+      }
+    }
+    for (const list of groups.values()) {
+      if (list.length < 2) continue;
+      const def = this.objects.get(list[0].node)?.def;
+      if (!def) continue;
+      const [w, d] = footprint(def);
+      const vertical = list[0].side === "l" || list[0].side === "r";
+      const room = (vertical ? d : w) / 2 - 0.35;
+      const step = Math.min(0.7, (room * 2) / (list.length - 1));
+      list.sort((a, b) => a.key - b.key);
+      list.forEach((e, i) => {
+        const off = (i - (list.length - 1) / 2) * step;
+        const pts = paths.get(e.id)!;
+        const axis = vertical ? 1 : 0;
+        pts[e.at] = axis ? [pts[e.at][0], pts[e.at][1] + off] : [pts[e.at][0] + off, pts[e.at][1]];
+        pts[e.prev] = axis ? [pts[e.prev][0], pts[e.prev][1] + off] : [pts[e.prev][0] + off, pts[e.prev][1]];
+      });
+    }
+  }
+
   render(state: SceneState) {
     // Verbindingen op de vloer. Deeltjes meten hun positie langs het pad van dit frame.
+    const paths = new Map<string, [number, number][]>();
+    for (const [id, node] of this.connections) paths.set(id, this.floorPath(node.def, state));
+    if (isFlat()) this.spreadPorts(paths, state);
     for (const [id, node] of this.connections) {
       const s = state.connections[id];
-      const fp = this.floorPath(node.def, state);
+      const fp = paths.get(id)!;
       const key = fp.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join("|");
       if (key !== node.lastKey) {
         node.floor = fp;
@@ -400,4 +533,12 @@ function arrowHead(from: [number, number], tip: [number, number]): string {
   const base: [number, number] = [tip[0] - ux * L, tip[1] - uy * L];
   const pts = [tip, [base[0] - uy * W, base[1] + ux * W], [base[0] + uy * W, base[1] - ux * W]].map(([x, y]) => project({ x, y, z: 0.003 }));
   return polygon(pts);
+}
+
+/** Diagram: het punt waar een haakse lijn de rand van een blok verlaat (met 0,25 eenheid lucht). */
+function edgePoint(center: [number, number], towards: [number, number], fp: [number, number]): [number, number] {
+  const dx = towards[0] - center[0];
+  const dy = towards[1] - center[1];
+  if (Math.abs(dx) >= Math.abs(dy)) return [center[0] + Math.sign(dx) * (fp[0] / 2 + 0.25), center[1]];
+  return [center[0], center[1] + Math.sign(dy) * (fp[1] / 2 + 0.25)];
 }

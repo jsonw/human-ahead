@@ -75,8 +75,11 @@ export function ScenePlayer({
   position,
   nav,
   finale,
+  wide = false,
 }: {
   scene: SceneDef;
+  /** Breed diagram: start met ingeklapte navigatie op een laptop (zie stageOverflow). */
+  wide?: boolean;
   title: string;
   courseTitle: string;
   courseHref: string;
@@ -95,7 +98,7 @@ export function ScenePlayer({
   const isFinale = active === last;
   const sceneStep = Math.min(active, scene.steps.length - 1);
   const step = scene.steps[sceneStep];
-  const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome();
+  const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome({ wide });
 
   // Startpositie uit de URL (deep link), en daarna volgt de URL de stap.
   useEffect(() => {
