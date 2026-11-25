@@ -199,7 +199,7 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
 }) {
   return (
             <>
-              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-8">
+              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-line bg-bg-elevated p-4">
                 <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done} />
                 <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} />
                 {isLastInModule && quizHref && (
@@ -213,7 +213,7 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
                 </div>
               </div>
 
-              <div className="mt-8 grid gap-5 lg:grid-cols-2">
+              <div className="mt-5 grid gap-5">
                 <NotesPanel courseSlug={course.slug} lessonSlug={lesson.slug} initial={note} />
                 {course.resources.length > 0 && (
                   <div>
@@ -225,7 +225,7 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
                 )}
               </div>
 
-              <nav aria-label="Lesnavigatie" className="mt-8 grid gap-3 sm:grid-cols-2">
+              <nav aria-label="Lesnavigatie" className="mt-5 grid gap-3 sm:grid-cols-2">
                 {prev ? (
                   <Card as={Link} href={`/app/courses/${course.slug}/${prev.slug}`} variant="outline" padding="sm" className="group transition-colors hover:border-line-strong">
                     <span className="inline-flex items-center gap-1.5 text-copy text-fg-subtle">

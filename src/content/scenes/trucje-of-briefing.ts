@@ -9,7 +9,8 @@ import { defineScene } from "@/engine/types";
 export const trucjeOfBriefingScene = defineScene({
   id: "trucje-of-briefing",
   title: "Waarom context belangrijker is dan de perfecte prompt",
-  layout: { allowOverlap: [["collega", "model"]] },
+  // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
+  layout: { allowOverlap: [["collega", "model"]], grid: { jij: [0, 0], model: [1, 0], collega: [1, 0], venster: [2, 0], resultaat: [3, 0], trucje: [0, 1], doel: [1, 1], context: [2, 1], grenzen: [3, 1], materiaal: [1, 2], vorm: [2, 2], criteria: [3, 2] } },
   outcomes: ["Waarom \"de perfecte prompt\" niet bestaat, en wat er wél bestaat.", "Het verschil tussen een trucje en een briefing.", "Hoe je in één zin kunt zien of een opdracht gaat werken."],
   objects: [
     { id: "jij", kind: "owner", label: "Jij", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },

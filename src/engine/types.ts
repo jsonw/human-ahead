@@ -153,7 +153,7 @@ export const sceneDefSchema = z
     /** Ondertitels: alleen bij een actieve toestand (standaard) of altijd. */
     subs: z.enum(["active", "all"]).default("active"),
     /** Lay-outuitzonderingen: paren die bewust dezelfde plek delen omdat ze elkaar afwisselen. */
-    layout: z.object({ allowOverlap: z.array(z.tuple([z.string(), z.string()])).default([]), /** Gezet door toDiagram: de scène staat al als diagram (overleeft serialisatie naar de browser). */ diagram: z.boolean().optional() }).default({ allowOverlap: [] }),
+    layout: z.object({ allowOverlap: z.array(z.tuple([z.string(), z.string()])).default([]), /** Gezet door toDiagram: de scène staat al als diagram (overleeft serialisatie naar de browser). */ diagram: z.boolean().optional(), /** Vaste diagramindeling per object: [kolom, rij]. Zonder: toDiagram leidt hem af. */ grid: z.record(z.string(), z.tuple([z.number().int().min(0), z.number().int().min(0)])).optional() }).default({ allowOverlap: [] }),
     /** Bronnen waarop de uitleg in de scène leunt, met controledatum. */
     sources: z.array(z.object({ title: z.string(), url: z.string().url(), accessed: z.string(), note: z.string().optional() })).default([]),
     version: z.number().int().positive().default(1),

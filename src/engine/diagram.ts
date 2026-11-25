@@ -165,6 +165,17 @@ export function toDiagram(scene: SceneDef): SceneDef {
     if (!changed) break;
   }
 
+  // Een vaste indeling van de auteur gaat voor alles wat hierboven is afgeleid.
+  const grid = scene.layout.grid;
+  if (grid) {
+    for (const o of scene.objects) {
+      const g = grid[o.id];
+      if (!g) throw new Error(`${scene.id}: layout.grid mist ${o.id}`);
+      cell.set(o.id, { c: g[0], r: g[1] });
+    }
+    moveCells.length = 0;
+  }
+
   // Lege kolommen en rijen vallen weg.
   const usedC = Array.from(new Set([...[...cell.values()].map((q) => q.c), ...moveCells.map((q) => q.c)])).sort((x, y) => x - y);
   const usedR = Array.from(new Set([...[...cell.values()].map((q) => q.r), ...moveCells.map((q) => q.r)])).sort((x, y) => x - y);

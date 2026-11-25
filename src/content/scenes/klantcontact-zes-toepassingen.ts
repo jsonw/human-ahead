@@ -9,6 +9,8 @@ import { defineScene } from "@/engine/types";
 export const klantcontactZesToepassingenScene = defineScene({
   id: "klantcontact-zes-toepassingen",
   title: "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice",
+  // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
+  layout: { allowOverlap: [], grid: { klant: [0, 0], mail: [1, 0], ai: [2, 0], concept: [3, 0], medewerker: [4, 0], bot: [1, 1], kennis: [2, 1], samenvatting: [3, 1], antwoord: [4, 1] } },
   outcomes: ["De zes plekken waar AI klantcontact sneller én beter maakt.", "Per plek: het voorbeeld uit een klein bedrijf en de controle die erbij hoort.", "Waarom je begint bij concepten voor medewerkers, niet bij een chatbot."],
   objects: [
     { id: "klant", kind: "customer", label: "Klant", at: { x: -8.21, y: 8.21, z: 0 }, visible: true },

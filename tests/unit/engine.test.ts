@@ -117,9 +117,9 @@ describe("alle scènes", () => {
     }
   });
   it("elke scène past in elke stap op het lespodium van een laptop (1280 px), zodat niets aan de rand wordt afgesneden", () => {
-    // Vier brede handgeschreven scènes passen op een laptop met ingeklapte navigatie (podium 830 px → 1037 eenheden);
+    // Eén brede handgeschreven scène past op een laptop alleen met ingeklapte navigatie (podium 830 px → 1037 eenheden);
     // de lespagina start daar met ingeklapte navigatie. Vanaf 1440 px passen ze ook met open navigatie. Zie motion-semantics.md.
-    const wide = new Set(["klantcontact-zes-toepassingen", "stemprofiel-bouwen", "trucje-of-briefing", "workflow-zes-blokken"]);
+    const wide = new Set(["klantcontact-zes-toepassingen"]);
     for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 1037 - 748 : 2);
   });
   it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {

@@ -9,6 +9,8 @@ import { defineScene } from "@/engine/types";
 export const workflowZesBlokkenScene = defineScene({
   id: "workflow-zes-blokken",
   title: "Denk in workflows, niet in tools",
+  // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
+  layout: { allowOverlap: [], grid: { formulier: [0, 0], input: [1, 0], logica: [2, 0], crm: [3, 0], output: [4, 0], tool: [0, 1], uitzondering: [2, 1], melding: [3, 1], beheerder: [2, 2] } },
   outcomes: ["De zes blokken waar elke automatisering uit bestaat.", "Waarom \"welke tool?\" de verkeerde eerste vraag is.", "Hoe je een proces zó beschrijft dat je het daarna in elk platform kunt bouwen."],
   objects: [
     { id: "formulier", kind: "browser", label: "Contactformulier", sub: "1 · trigger", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },

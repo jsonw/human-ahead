@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Check, X } from "lucide-react";
 import { Compass, StepRail, type StepBadge } from "@/components/learn/LessonChrome";
 import { cn } from "@/lib/utils";
 
@@ -88,6 +89,7 @@ export function LessonPlayer({
   const [active, setActive] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
   const finaleRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const mounted = useRef(false);
 
   // 1. Indelen. Na de eerste schildering, zodat de server-HTML er staat.
@@ -184,7 +186,7 @@ export function LessonPlayer({
   // 3. Toetsenbord: pijlen bladeren, zolang je niet in een veld typt.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || isEditable(e.target)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || isEditable(e.target) || document.querySelector("dialog[open]")) return;
       if (e.key === "ArrowRight") {
         e.preventDefault();
         go(active + 1);
@@ -214,9 +216,45 @@ export function LessonPlayer({
           {body}
         </div>
         {ready && <StepRail steps={steps} active={active} onSelect={go} className="sticky bottom-2 z-20 mt-10" />}
-        <div ref={finaleRef} hidden={ready && active !== last} className="scroll-mt-20">
-          {finale}
-        </div>
+        {/* Afronden: dezelfde modale dialoog als bij een scèneles. Zonder stappen staat de afronding gewoon onder de tekst. */}
+        {ready ? (
+          <dialog
+            ref={dialogRef}
+            aria-labelledby="finale-title"
+            onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
+            className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] border border-line bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+            data-finale
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">
+              <div>
+                <p className="eyebrow text-ok-text">Les klaar</p>
+                <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Goed gedaan. Dit neem je mee</h2>
+              </div>
+              <button type="button" onClick={() => dialogRef.current?.close()} className="grid size-10 shrink-0 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Terug naar de les">
+                <X className="size-4" aria-hidden />
+              </button>
+            </div>
+            <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-6 pb-6 [&>*:first-child]:mt-5 [&>*:first-child]:border-t-0 [&>*:first-child]:pt-0">
+              {outcomes.length > 0 && (
+                <ul className="mt-5 space-y-2.5 rounded-[12px] border border-line bg-bg-elevated p-4">
+                  {outcomes.map((o) => (
+                    <li key={o} className="flex items-start gap-2.5 text-[16px] leading-[1.5]">
+                      <span className="mt-1 grid size-4 shrink-0 place-items-center rounded-[4px] bg-ok text-fg-inverse" aria-hidden>
+                        <Check className="size-3" strokeWidth={3} />
+                      </span>
+                      {o}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {finale}
+            </div>
+          </dialog>
+        ) : (
+          <div ref={finaleRef} className="scroll-mt-20">
+            {finale}
+          </div>
+        )}
       </div>
 
       {ready && step && (
@@ -228,7 +266,7 @@ export function LessonPlayer({
           nextTitle={steps[active + 1]?.title}
           onPrev={() => go(active - 1)}
           onNext={() => go(active + 1)}
-          onFinish={() => finaleRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          onFinish={() => dialogRef.current?.showModal()}
           outcomes={outcomes}
           learned={learned}
         >

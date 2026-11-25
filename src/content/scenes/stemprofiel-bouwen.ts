@@ -10,6 +10,8 @@ import { defineScene } from "@/engine/types";
 export const stemprofielBouwenScene = defineScene({
   id: "stemprofiel-bouwen",
   title: "Een stemprofiel bouwen uit je eigen teksten",
+  // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
+  layout: { allowOverlap: [], grid: { t1: [0, 0], t2: [0, 1], t3: [0, 2], t4: [0, 3], t5: [0, 4], model: [1, 2], sam: [2, 1], analyse: [2, 2], correctie: [2, 3], profiel: [3, 2], project: [4, 2], test: [4, 3] } },
   outcomes: ["Hoe je uit vijf eigen teksten een stemprofiel haalt dat een model kan volgen.", "Welke onderdelen erin moeten en welke je kunt weglaten.", "Waarom de voorbeeldteksten het meeste werk doen en de regels de rest."],
   objects: [
     { id: "sam", kind: "owner", label: "Sam", sub: "Studio Noord", at: { x: -7.92, y: 7.92, z: 0 }, visible: true },
