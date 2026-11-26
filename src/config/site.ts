@@ -8,13 +8,17 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3210",
   locale: "nl-NL",
   language: "nl",
-  tagline: "Blijf voor. Werk slimmer met AI.",
-  taglineInternational: "Blijf mens. Blijf voor.",
-  proposition: "Van AI begrijpen naar AI gebruiken.",
-  campaignLine: "Leer wat verandert. Pas toe wat werkt.",
-  commercialLine: "Leer wat werkt. Bouw het voor je bedrijf. Meet wat het oplevert.",
+  /**
+   * De boodschap in drie lagen. Gebruik deze, verzin per pagina geen nieuwe slogan.
+   * - brandLine: de merkregel. Footer, slotbanden, certificaat.
+   * - proposition: wat we doen, in één zin. Titels en metabeschrijvingen.
+   * - campaignLine: de campagnekop van de homepage (het wisselende woord staat in de hero).
+   */
+  brandLine: "Blijf mens. Blijf voor.",
+  proposition: "Leer AI door te zien hoe het werkt.",
+  campaignLine: "Minder handwerk. Meer ondernemen.",
   description:
-    "Leer hoe je AI inzet voor marketing, SEO, GEO, content, automatisering, software en klantcontact. Praktische cursussen, guides en tools voor ondernemers en MKB.",
+    "Korte, visuele AI-lessen voor ondernemers en MKB. Je ziet stap voor stap hoe AI werkt en past het daarna toe in je eigen bedrijf: van mail en offertes tot vindbaarheid en automatisering. De eerste les is gratis.",
   /** Short, consistent entity description for structured data and llms.txt. */
   entityDescription:
     "Human Ahead is een Nederlands leer- en groeiplatform dat ondernemers, zzp'ers, startups en MKB helpt AI te begrijpen en praktisch toe te passen: vindbaarheid (SEO en GEO), marketing, content, automatisering, software bouwen, klantcontact en AI-strategie.",

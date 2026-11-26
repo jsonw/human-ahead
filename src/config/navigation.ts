@@ -1,3 +1,6 @@
+import { publishedCourses } from "@/content/courses";
+import { countWord } from "@/lib/utils";
+
 /** Public and app navigation. Labels are Dutch; routes follow the spec. */
 
 export type NavLink = { label: string; href: string; description?: string };
@@ -7,13 +10,13 @@ export const publicNav: Array<NavGroup | NavLink> = [
   {
     label: "Leren",
     links: [
-      { label: "Cursussen", href: "/courses", description: "Negen cursussen, elk met een eindproject" },
+      { label: "Cursussen", href: "/courses", description: `${countWord(publishedCourses.length, true)} cursussen, elk met een eindproject` },
       { label: "Zo werkt leren", href: "/academy", description: "Elke les in beeld, stap voor stap" },
-      { label: "Learning paths", href: "/academy#paths", description: "Gecureerde routes per doel" },
+      { label: "Leerroutes", href: "/academy#paths", description: "Een vaste volgorde per doel" },
       { label: "Probeer een gratis les", href: "/courses/ai-voor-ondernemers/preview/ai-zonder-jargon", description: "Zonder account, direct in beeld" },
     ],
   },
-  { label: "Membership", href: "/membership" },
+  { label: "Lidmaatschap", href: "/membership" },
   {
     label: "Kennis",
     links: [
@@ -46,8 +49,8 @@ export const footerColumns: NavGroup[] = [
     links: [
       { label: "Cursussen", href: "/courses" },
       { label: "Academy", href: "/academy" },
-      { label: "Learning paths", href: "/academy#paths" },
-      { label: "Membership", href: "/membership" },
+      { label: "Leerroutes", href: "/academy#paths" },
+      { label: "Lidmaatschap", href: "/membership" },
     ],
   },
   {

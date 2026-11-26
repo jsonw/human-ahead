@@ -54,7 +54,7 @@ export default async function CertificatePage({ params }: PageProps<"/certificat
               <p>Uitgereikt {formatDate(cert.issuedAt)}</p>
               <p className="mt-1 font-mono">Verificatie: {cert.verificationCode}</p>
             </div>
-            <p>{site.taglineInternational}</p>
+            <p>{site.brandLine}</p>
           </div>
         </article>
       </main>

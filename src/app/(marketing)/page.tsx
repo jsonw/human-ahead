@@ -13,11 +13,13 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { lessonCount, publishedCourses } from "@/content/courses";
 import { publishedArticles } from "@/content/articles";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
+import { site } from "@/config/site";
+import { countWord } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Human Ahead · AI leren door te zien hoe het werkt",
-  description:
-    "Korte lessen waarin je stap voor stap ziet wat AI doet, daarna pas je het toe in je eigen bedrijf. Negen cursussen voor ondernemers en MKB, elk met een eindproject. Start de eerste les gratis.",
+  // Absoluut: anders zet het sjabloon van de root er nog een keer "· Human Ahead" achter.
+  title: { absolute: `Human Ahead · ${site.proposition.replace(/\.$/, "")}` },
+  description: `${site.proposition} Korte lessen waarin je stap voor stap ziet wat AI doet, daarna pas je het toe in je eigen bedrijf. ${countWord(publishedCourses.length, true)} cursussen voor ondernemers en MKB, elk met een eindproject. De eerste les is gratis.`,
   alternates: { canonical: "/" },
 };
 
@@ -119,7 +121,7 @@ export default function HomePage() {
       <Section className="pt-0 sm:pt-0">
         <SectionHeading
           eyebrow="Cursussen"
-          title="Negen cursussen. Begin bij wat jou nu het meest oplevert."
+          title={`${countWord(publishedCourses.length, true)} cursussen. Begin bij wat jou nu het meest oplevert.`}
           action={
             <Button href="/courses" variant="secondary">
               Bekijk de cursussen

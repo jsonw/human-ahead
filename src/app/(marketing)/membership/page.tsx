@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sharedFaq } from "@/content/faq";
 import Link from "next/link";
 import { ArrowRight, BarChart3, BookOpen, Check, Clock, Globe, Hammer, Lightbulb, Minus, X } from "lucide-react";
 import { AssetStack } from "@/components/marketing/AssetStack";
@@ -12,20 +13,19 @@ import { Eyebrow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { getPlan, yearlyAsMonthly } from "@/config/pricing";
+import { getPlan, aheadOffer } from "@/config/pricing";
 import { lessonCount, publishedCourses } from "@/content/courses";
 import { playbooks } from "@/content/playbooks";
 import { JsonLd, breadcrumbLd, faqLd } from "@/lib/seo";
-import { formatEuro } from "@/lib/utils";
+import { formatEuro, countWord } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Membership: AI leren én toepassen in je bedrijf",
+  title: "Lidmaatschap: AI leren én toepassen in je bedrijf",
   description: "Praktische AI-cursussen voor ondernemers: korte lessen waarin je ziet hoe het werkt, eindprojecten voor je eigen bedrijf, templates, SEO en GEO, AI Visibility en tools om te meten wat werkt.",
   alternates: { canonical: "/membership" },
 };
 
-const ahead = getPlan("ahead");
-const perMonth = yearlyAsMonthly(ahead)!;
+const offer = aheadOffer();
 const teams = getPlan("teams");
 const lessons = publishedCourses.reduce((n, c) => n + lessonCount(c), 0);
 
@@ -55,27 +55,27 @@ const faq = [
   { q: "Is het ook nuttig als ik ChatGPT al dagelijks gebruik?", a: "Ja. De meeste dagelijkse gebruikers werken nog met losse prompts. Human Ahead gaat over het deel ná de prompt: implementatie, workflows, meting en strategie." },
   { q: "Welke AI-tools behandelen jullie?", a: "Eerst principes, dan tools. ChatGPT, Claude, Gemini, Copilot, Perplexity, n8n, Make, Lovable en Supabase zijn de voorbeelden; je leert kiezen op criteria die blijven gelden als de namen veranderen." },
   { q: "Hoe ziet een les eruit?", a: "Elke les begint met een diagram dat zich stap voor stap opbouwt, met een korte uitleg bij elke stap. Daaronder staat de verdieping om te lezen. Daarna volgen opdrachten voor je eigen bedrijf, templates, quizzen en per cursus een eindproject." },
-  { q: "Kan ik maandelijks opzeggen?", a: "Maandabonnementen zijn maandelijks opzegbaar. Jaarabonnementen lopen een jaar. De voorwaarden staan in de algemene voorwaarden." },
-  { q: "Blijf ik toegang houden?", a: "Zolang je lidmaatschap actief is. Certificaten en gedownloade projecten blijven van jou." },
-  { q: "Kan Human Ahead garanderen dat ik in ChatGPT genoemd word?", a: "Nee. Niemand kan dat. We helpen je vindbaarheid verbeteren en meten waarneembare zichtbaarheid; opname in AI-antwoorden is niet te garanderen." },
+  sharedFaq.cancel,
+  sharedFaq.access,
+  sharedFaq.guarantee,
   { q: "Kunnen jullie al mijn verkeer vanuit AI meten?", a: "Nee. Alleen verkeer dat technisch als verwijzing herkenbaar is. Daarom meten we AI-verkeer en AI-zichtbaarheid apart." },
-  { q: "Is dit ook geschikt voor teams?", a: "Ja. Human Ahead Teams geeft alle content aan ieder teamlid, met routes per rol, voortgang en certificaten." },
-  { q: "Kan ik eerst een les proberen?", a: "Ja. De eerste les van elke cursus is gratis en werkt zonder account." },
+  { q: "Is dit ook geschikt voor teams?", a: "Ja. Human Ahead Teams geeft alle content aan ieder teamlid, met leerroutes per rol, voortgang en certificaten." },
+  sharedFaq.tryFirst,
   { q: "Krijg ik een certificaat?", a: "Ja, voor elke afgeronde cursus, met een verificatielink die je zelf aan of uit zet." },
 ];
 
 export default function MembershipPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Membership", path: "/membership" }]), faqLd(faq)]} />
-      <StickyCta label={`Word Ahead · ${formatEuro(ahead.yearly!)}/jaar`} href="/register?plan=ahead" />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Lidmaatschap", path: "/membership" }]), faqLd(faq)]} />
+      <StickyCta label={`Word Ahead · ${formatEuro(offer.yearly)}/jaar`} href={offer.href} />
 
       {/* Hero */}
       <section className="px-5 pb-16 pt-14 sm:px-8 sm:pt-20 lg:pb-24">
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr]">
             <Reveal>
-              <Eyebrow>Human Ahead Membership</Eyebrow>
+              <Eyebrow>Het Ahead-lidmaatschap</Eyebrow>
               <h1 className="mt-5 font-display text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
                 Laat AI voor je bedrijf werken.{" "}
                 <span className="mt-1 block text-ink-peach">Niet andersom.</span>
@@ -91,11 +91,11 @@ export default function MembershipPage() {
                   </Button>
                   <span className="mt-2 text-ui text-fg-muted">{FIRST_LESSON.note}</span>
                 </div>
-                <Button href="/register?plan=ahead" variant="secondary" size="lg">
+                <Button href={offer.href} variant="secondary" size="lg">
                   Word Ahead
                 </Button>
               </div>
-              <p className="mt-6 text-copy text-fg-muted">Ahead: {formatEuro(perMonth, 2)} per maand bij jaarlijkse betaling.</p>
+              <p className="mt-6 text-copy text-fg-muted">Ahead: {offer.label}.</p>
               <p className="mt-2 font-mono text-label uppercase text-fg-muted">
                 {publishedCourses.length} cursussen · {lessons} lessen · Eindproject per cursus · Templates · AI Visibility
               </p>
@@ -155,7 +155,7 @@ export default function MembershipPage() {
       <Section id="includes" className="pt-0 sm:pt-0">
         <SectionHeading
           eyebrow="Wat je overhoudt"
-          title="Negen dingen die in je bedrijf blijven staan."
+          title={`${countWord(publishedCourses.length, true)} dingen die in je bedrijf blijven staan.`}
           intro="Elke cursus eindigt met een eindproject: een assistent die klinkt als jij, een dienstenpagina die een echte vraag beantwoordt, een workflow die je inbox sorteert, een A4 met afspraken."
           action={
             <Button href="/courses" variant="secondary">
@@ -172,7 +172,7 @@ export default function MembershipPage() {
         <div className="surface p-5 sm:p-8 lg:p-10">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
             <div>
-              <SectionHeading eyebrow="AI Visibility" title="Zie of AI jouw bedrijf ziet." intro="Steeds meer klanten vragen het eerst aan een assistent. Verkeer en zichtbaarheid, apart gemeten." />
+              <SectionHeading eyebrow="AI Visibility" title="Zie of AI jouw bedrijf ziet." intro="Een deel van je klanten vraagt het eerst aan een AI-assistent. Wij meten verkeer en zichtbaarheid apart." />
               <ul className="mt-6 grid gap-3">
                 {[["Traffic", "Bezoek vanuit herkenbare AI-bronnen."], ["Mentions", "Hoe vaak je merk voorkomt in gemonitorde antwoorden."], ["Citations", "Welke pagina's als bron worden gebruikt."]].map(([t, d]) => (
                   <li key={t} className="flex gap-3 border-l-2 border-line pl-4"><span className="w-20 shrink-0 font-display text-copy font-semibold">{t}</span><span className="text-copy text-fg-muted">{d}</span></li>
@@ -195,7 +195,7 @@ export default function MembershipPage() {
       <Section className="pt-0 sm:pt-0">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="Playbooks" title="Geen idee waar te beginnen? Pak een playbook." />
+            <SectionHeading eyebrow="Playbooks" title="Liever meteen aan de slag? Pak een playbook." />
             <ul className="mt-6 space-y-2">
               {playbooks.slice(0, 4).map((p) => (
                 <li key={p.slug}>
@@ -210,7 +210,7 @@ export default function MembershipPage() {
           <div>
             <SectionHeading eyebrow="Toolkit" title="Alles binnen handbereik." />
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-              {[["Templates", "Kant-en-klare canvassen"], ["Prompt library", "Herbruikbare instructies"], ["Checklists", "Vóór publiceren of automatiseren"], ["Frameworks", "Betere beslissingen"], ["Tool directory", "Welke tool voor welk werk"], ["Begrippen", "AI zonder jargon"]].map(([t, d]) => (
+              {[["Templates", "Kant-en-klare canvassen"], ["Promptbibliotheek", "Herbruikbare instructies"], ["Checklists", "Vóór publiceren of automatiseren"], ["Denkkaders", "Kiezen op criteria die blijven gelden"], ["Toolgids", "Welke tool voor welk werk"], ["Begrippen", "AI zonder jargon"]].map(([t, d]) => (
                 <li key={t} className="surface p-3.5"><p className="font-display text-copy font-semibold">{t}</p><p className="text-ui text-fg-muted">{d}</p></li>
               ))}
             </ul>
@@ -246,7 +246,7 @@ export default function MembershipPage() {
 
       {/* Comparison */}
       <Section className="pt-0 sm:pt-0">
-        <SectionHeading eyebrow="Waarom Human Ahead" title="Eerlijk vergeleken." intro="Human Ahead wint niet elke rij. Dat hoeft ook niet." />
+        <SectionHeading eyebrow="Waarom Human Ahead" title="Eerlijk vergeleken." intro="Niet elke rij gaat naar ons. Live sessies hebben we nog niet, en gratis is bij ons alleen Explore." />
         <div className="mt-10 overflow-x-auto rounded-card border border-line bg-bg-elevated">
           <table className="w-full min-w-[36rem] border-collapse text-left text-ui">
             <thead><tr className="border-b border-line"><th className="px-4 py-3 font-medium text-fg-muted"><span className="sr-only">Onderdeel</span></th><th className="px-4 py-3 font-medium">YouTube</th><th className="px-4 py-3 font-medium">Cursus</th><th className="px-4 py-3 font-medium">AI-tool</th><th className="px-4 py-3 font-semibold">Human Ahead</th></tr></thead>
@@ -264,9 +264,9 @@ export default function MembershipPage() {
         <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
           <div className="surface p-6 sm:p-8">
             <Eyebrow>Prijzen</Eyebrow>
-            <h2 className="mt-3 font-display text-h2 font-semibold">Explore is gratis. Ahead is {formatEuro(ahead.yearly!)} per jaar.</h2>
+            <h2 className="mt-3 font-display text-h2 font-semibold">Explore is gratis. Ahead kost {offer.label}.</h2>
             <p className="mt-3 text-copy text-fg-muted">
-              Dat is {formatEuro(perMonth, 2)} per maand bij jaarbetaling, of {formatEuro(ahead.monthly!)} per maand als je liever per maand betaalt. We garanderen geen besparingen, rankings of leads: wat het oplevert, hangt af van hoe je het toepast.
+              {offer.terms} We garanderen geen besparingen, rankings of leads. Wat het oplevert, hangt af van hoe je het toepast.
             </p>
             <div className="mt-6">
               <Button href="/pricing" variant="secondary">
@@ -278,7 +278,7 @@ export default function MembershipPage() {
           <div className="surface p-6 sm:p-8">
             <Eyebrow>Niet alleen jij</Eyebrow>
             <h2 className="mt-3 font-display text-h3 font-semibold">Maak AI-vaardigheid onderdeel van je team.</h2>
-            <p className="mt-3 text-copy text-fg-muted">Gedeelde academy, routes per rol, voortgang en certificaten. Vanaf {formatEuro(teams.monthly!)} per maand voor vijf gebruikers, excl. btw.</p>
+            <p className="mt-3 text-copy text-fg-muted">Alle cursussen voor je team, leerroutes per rol, voortgang en certificaten. {formatEuro(teams.monthly!)} per maand voor maximaal vijf gebruikers, excl. btw.</p>
             <div className="mt-6"><Button href="/teams" variant="secondary">Bekijk Teams</Button></div>
           </div>
         </div>
@@ -294,7 +294,7 @@ export default function MembershipPage() {
         follow="De vraag is wat jij ermee doet."
         body="Kijk eerst hoe een les werkt. Word Ahead als je verder wilt."
         primary={{ label: FIRST_LESSON.label, href: FIRST_LESSON.href }}
-        secondary={{ label: "Word Ahead", href: "/register?plan=ahead" }}
+        secondary={{ label: "Word Ahead", href: offer.href }}
       />
     </>
   );

@@ -9,6 +9,8 @@
  * decides the final VAT treatment based on customer type and country.
  */
 
+import { LIMITS } from "@/lib/entitlements";
+
 export type PlanId = "explore" | "ahead" | "ahead-pro" | "teams";
 export type BillingInterval = "monthly" | "yearly";
 
@@ -38,21 +40,19 @@ export const plans: Plan[] = [
   {
     id: "explore",
     name: "Explore",
-    headline: "Eerst ontdekken.",
+    headline: "Eerst zien of het bij je past.",
     monthly: 0,
     yearly: 0,
     highlighted: false,
     cta: "Maak een gratis account",
     ctaHref: "/register",
     includes: [
-      "Human Ahead account",
-      "De eerste les van elke cursus, zonder account te proberen",
-      "Publieke guides en blog",
-      "Tool directory",
+      "De eerste les van elke cursus, ook zonder account",
+      "Guides, blog, playbooks en de toolgids",
       "Begrippenlijst",
-      "Basisvoortgang en profiel",
-      "Basis AI Visibility preview",
-      "Eén introductie-assessment voor je bedrijf",
+      "Voortgang en profiel",
+      `${LIMITS.auditsPerDay.free} automatische GEO-audit per dag`,
+      "Eén korte AI-scan van je bedrijf",
     ],
     note: "Geen betaalgegevens nodig.",
     vat: "incl",
@@ -60,34 +60,33 @@ export const plans: Plan[] = [
   {
     id: "ahead",
     name: "Ahead",
-    headline: "Van leren naar uitvoeren.",
+    headline: "Alles om het in je bedrijf toe te passen.",
     monthly: 39,
     yearly: 349,
     highlighted: true,
     cta: "Word Ahead",
     ctaHref: "/register?plan=ahead",
     includes: [
-      "Alle 9 cursussen en modules",
-      "Alle diagramlessen en bouwlessen",
+      "Alle cursussen, met alle lessen en bouwlessen",
       "Alle quizzen, oefeningen en eindprojecten",
-      "Cursuscertificaten",
-      "Complete template- en promptbibliotheek",
+      "Een certificaat per afgeronde cursus",
+      "De complete template- en promptbibliotheek",
       "Alle playbooks en werkboeken",
-      "Learning paths",
-      "XP, achievements, bookmarks en notities",
+      "Leerroutes per doel",
+      "XP, badges, bladwijzers en notities",
       "Persoonlijke aanbevelingen",
-      "AI Referral Tracking",
-      "Basis AI Visibility Monitor",
-      "Basis GEO-audits",
+      "AI-verkeer meten: bezoek vanuit AI-assistenten",
+      `AI Visibility: tot ${LIMITS.visibilityQueries.ahead} gemonitorde vragen`,
+      `${LIMITS.auditsPerDay.ahead} automatische GEO-audits per dag`,
       "Nieuwe cursussen en doorlopende updates",
     ],
-    note: "Direct toegang na registratie.",
+    note: "Direct toegang zodra je betaling rond is.",
     vat: "incl",
   },
   {
     id: "ahead-pro",
     name: "Ahead Pro",
-    headline: "Meten. Verbeteren. Voorblijven.",
+    headline: "Voor wie wil blijven meten en verbeteren.",
     monthly: 79,
     yearly: 749,
     highlighted: false,
@@ -95,39 +94,38 @@ export const plans: Plan[] = [
     ctaHref: "/register?plan=ahead-pro",
     addsTo: "ahead",
     includes: [
-      "Geavanceerde AI Visibility Monitor",
-      "Grotere set gemonitorde vragen",
-      "Concurrentievergelijking op AI-zichtbaarheid",
-      "Citatiemonitoring en historische trends",
-      "Diepere GEO-audits en kanaaladvies",
-      "Maandelijkse Implementation Labs (binnenkort)",
-      "Maandelijkse masterclass en live Q&A (binnenkort)",
-      "Pro-playbooks en Pro-templates",
-      "Geavanceerde rapportages, maandelijks te downloaden",
-      "Eerste toegang tot nieuwe platformfuncties",
+      `AI Visibility: tot ${LIMITS.visibilityQueries.pro} gemonitorde vragen`,
+      "Vergelijking met concurrenten op AI-zichtbaarheid",
+      "Citaties volgen, met historische trends",
+      `${LIMITS.auditsPerDay.pro} automatische GEO-audits per dag, met kanaaladvies`,
+      "Uitgebreide rapportages, maandelijks te downloaden",
+      "Als eerste nieuwe functies",
+      "Maandelijkse implementatielabs (binnenkort)",
+      "Maandelijkse masterclass en live vragenuur (binnenkort)",
+      "Pro-playbooks en Pro-templates (binnenkort)",
     ],
     vat: "incl",
   },
   {
     id: "teams",
     name: "Teams",
-    headline: "Maak AI-vaardigheid onderdeel van je team.",
+    headline: "AI-vaardigheid voor je hele team, met overzicht.",
     monthly: 299,
     yearly: 2990,
-    perSeatsLabel: "tot 5 gebruikers",
+    perSeatsLabel: "tot vijf gebruikers",
     highlighted: false,
     cta: "Bekijk Teams",
     ctaHref: "/teams",
     includes: [
       "Alle Ahead-content voor ieder teamlid",
-      "Organisatie-werkruimte en uitnodigingen",
-      "Seat management",
-      "Team learning paths",
-      "Voortgang en afrondingsrapportage",
+      "Eén werkruimte, met uitnodigingen",
+      "Plekken toewijzen en overdragen",
+      "Leerroutes per rol",
+      "Voortgang en afronding per cursus",
       "Certificaten per teamlid",
-      "Gedeelde bedrijfscontext en resources",
-      "AI maturity-assessment voor de organisatie",
-      "Beheerdersdashboard",
+      "Gedeelde bedrijfscontext en materialen",
+      "AI-volwassenheidsscan voor de organisatie",
+      "Beheeromgeving",
     ],
     note: "Jaarlijks betalen scheelt twee maanden.",
     vat: "excl",
@@ -149,6 +147,36 @@ export const foundingOffer = {
   lockedRenewalYears: 2,
   badgeName: "Founding Member",
 };
+
+/**
+ * Het Ahead-aanbod zoals het overal op de site staat: met Founding Member
+ * zolang dat loopt, anders de gewone jaarprijs. Eén plek, zodat de homepage,
+ * de membership-pagina en de prijspagina hetzelfde zeggen.
+ */
+export function aheadOffer() {
+  const ahead = getPlan("ahead");
+  if (foundingOffer.active) {
+    const years = foundingOffer.lockedRenewalYears;
+    return {
+      founding: true,
+      yearly: foundingOffer.yearly,
+      href: "/register?plan=founding",
+      label: `${formatEuroPlain(foundingOffer.yearly)} per jaar als Founding Member`,
+      terms: `Dat tarief houd je ook bij de volgende ${years === 1 ? "verlenging" : `${years} verlengingen`}. Daarna ${formatEuroPlain(ahead.yearly!)} per jaar. Of ${formatEuroPlain(ahead.monthly!)} per maand, maandelijks opzegbaar.`,
+    };
+  }
+  return {
+    founding: false,
+    yearly: ahead.yearly!,
+    href: "/register?plan=ahead",
+    label: `${formatEuroPlain(ahead.yearly!)} per jaar`,
+    terms: `Of ${formatEuroPlain(ahead.monthly!)} per maand, maandelijks opzegbaar.`,
+  };
+}
+
+function formatEuroPlain(n: number) {
+  return "€ " + n.toLocaleString("nl-NL");
+}
 
 export function getPlan(id: PlanId): Plan {
   const plan = plans.find((p) => p.id === id);

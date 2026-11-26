@@ -109,7 +109,7 @@ export function PricingSection({
                       <>
                         <p className="font-display text-4xl font-bold">
                           {formatEuro(foundingOffer.yearly)}
-                          <span className="ml-1 text-base font-medium text-fg-muted">/ eerste jaar</span>
+                          <span className="ml-1 text-base font-medium text-fg-muted">/ jaar</span>
                         </p>
                         <p className="mt-1 text-sm text-fg-muted">
                           In plaats van <span className="line-through">{formatEuro(price!)}</span> per jaar.

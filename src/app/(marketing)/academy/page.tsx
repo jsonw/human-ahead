@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { LEVEL_LABEL, publishedCourses } from "@/content/courses";
+import { countWord } from "@/lib/utils";
 import { learningPaths } from "@/content/paths";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
@@ -68,7 +69,7 @@ export default function AcademyPage() {
       <PhotoBand photo={photos.workshop} height="sm" caption={<span>Eerst zien, dan zelf doen. Elke cursus eindigt met iets dat je zelf hebt gemaakt.</span>} />
 
       <Section tone="muted" id="paths">
-        <SectionHeading eyebrow="Learning paths" title="Vijf routes, elk met een ander doel." intro="Kies de route die bij je vraag past. Elke route begint bij het fundament." />
+        <SectionHeading eyebrow="Leerroutes" title="Vijf routes, elk met een ander doel." intro="Kies de route die bij je vraag past. Elke route begint bij het fundament." />
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {learningPaths.map((path, i) => (
             <Reveal key={path.slug} delay={i * 60}>
@@ -130,7 +131,7 @@ export default function AcademyPage() {
 
       <Section>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="Cursussen" title="Negen cursussen, negen eindprojecten." intro="Van AI voor ondernemers tot een AI-operating-system voor je bedrijf; elke cursus met een gratis eerste les." />
+          <SectionHeading eyebrow="Cursussen" title={`${countWord(publishedCourses.length, true)} cursussen, ${countWord(publishedCourses.length)} eindprojecten.`} intro="Van AI voor ondernemers tot een AI-operating-system voor je bedrijf; elke cursus met een gratis eerste les." />
           <Button href="/courses" variant="secondary" className="shrink-0">
             Bekijk de cursussen
             <ArrowRight className="size-4" aria-hidden />

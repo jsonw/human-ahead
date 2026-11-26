@@ -9,13 +9,14 @@ import { EmptyState, FilterPills } from "@/components/ui/Nav";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { CATEGORY_LABEL, publishedCourses } from "@/content/courses";
+import { countWord } from "@/lib/utils";
 import { learningPaths } from "@/content/paths";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Cursussen",
   description:
-    "Negen AI-cursussen voor ondernemers: van AI begrijpen tot SEO + GEO, marketing, content, automatisering, bouwen, klantcontact en strategie. Elk met een eindproject voor je eigen bedrijf.",
+    `${countWord(publishedCourses.length, true)} AI-cursussen voor ondernemers: van AI begrijpen tot SEO + GEO, marketing, content, automatisering, bouwen, klantcontact en strategie. Elk met een eindproject voor je eigen bedrijf.`,
   alternates: { canonical: "/courses" },
 };
 
@@ -70,7 +71,7 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
         <Reveal>
           <SectionHeading
             eyebrow="Cursussen"
-            title="Negen cursussen. Elk eindigt in iets dat je voor je bedrijf bouwt."
+            title={`${countWord(publishedCourses.length, true)} cursussen. Elk eindigt in iets dat je voor je bedrijf bouwt.`}
             intro="Korte lessen waarin je ziet hoe het werkt, daarna een eindproject voor je eigen bedrijf. Nieuw met AI? Begin bij AI voor ondernemers."
             as="h1" size="lg"
           />
@@ -165,7 +166,7 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       </Section>
 
       <Section id="paths" tone="muted">
-        <SectionHeading eyebrow="Learning paths" title="Weet je niet waar te beginnen? Volg een route." intro="Vijf gecureerde volgordes, elk voor een ander doel." />
+        <SectionHeading eyebrow="Leerroutes" title="Kies een route op je doel." intro="Vijf vaste volgordes van cursussen, elk voor een ander doel." />
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {learningPaths.map((path) => (
             <article key={path.slug} className="surface p-6">

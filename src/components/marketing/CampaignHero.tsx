@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, FileText, Keyboard, Mail, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -162,7 +163,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
           </p>
 
           <h1 className="mt-6 font-display font-semibold leading-[0.95] tracking-[-0.04em] text-[clamp(2.75rem,6vw,5rem)]">
-            <span className="sr-only">Minder handwerk, meer ondernemen. Leer AI in korte lessen waarin je ziet hoe het werkt.</span>
+            <span className="sr-only">{`${site.campaignLine} ${site.proposition}`}</span>
             <span aria-hidden className="block">
               <span className="block">Minder</span>
               <span className="relative block h-[1.12em]">

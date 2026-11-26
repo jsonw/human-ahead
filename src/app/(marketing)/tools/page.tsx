@@ -23,7 +23,7 @@ export default function ToolsPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }])} />
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
-          <SectionHeading eyebrow="Tool directory" title="Welke tool voor welk werk." intro="Redactioneel, niet gesponsord. Per tool: wat het is, voor wie, waar het goed in is, waar het tegenvalt en welke cursus erbij hoort. Elke beoordeling heeft een datum." as="h1" size="lg" />
+          <SectionHeading eyebrow="Toolgids" title="Welke tool voor welk werk." intro="Redactioneel, niet gesponsord. Per tool: wat het is, voor wie, waar het goed in is, waar het tegenvalt en welke cursus erbij hoort. Elke beoordeling heeft een datum." as="h1" size="lg" />
           <LessonNudge className="mt-5" />
         </Reveal>
       </Section>

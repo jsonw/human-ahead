@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,8 +15,8 @@ export const FIRST_LESSON = {
   note: "Geen account nodig",
 } as const;
 
-/** De Nederlandse merkregel. Overal dezelfde, ook in de footer. */
-export const TAGLINE = "Blijf mens. Blijf voor.";
+/** De merkregel. Komt uit config/site.ts, zodat er maar één versie bestaat. */
+export const TAGLINE = site.brandLine;
 
 /** Rustige verwijzing naar de eerste les, voor kennis- en contentpagina's. */
 export function LessonNudge({ className }: { className?: string }) {

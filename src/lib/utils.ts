@@ -26,6 +26,17 @@ export function formatNumber(value: number) {
 }
 
 /** Format euros: € 349 or € 29,08 */
+/**
+ * Een aantal als woord, zoals in lopende tekst ("Negen cursussen"). Tot en met
+ * twintig in letters, daarboven in cijfers. Zo blijft een kop kloppen als er
+ * een cursus bijkomt.
+ */
+export function countWord(n: number, capital = false) {
+  const words = ["nul", "één", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien", "elf", "twaalf", "dertien", "veertien", "vijftien", "zestien", "zeventien", "achttien", "negentien", "twintig"];
+  const w = words[n] ?? String(n);
+  return capital ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+}
+
 export function formatEuro(value: number, decimals: 0 | 2 = 0) {
   return (
     "€ " +

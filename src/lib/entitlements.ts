@@ -32,6 +32,12 @@ export type Entitlements = {
 
 const PAID: Plan[] = ["ahead", "ahead-pro", "teams"];
 
+/** Limieten per niveau. De prijspagina leest ze hier, zodat wat we beloven en wat de app toestaat gelijk blijven. */
+export const LIMITS = {
+  visibilityQueries: { free: 3, ahead: 20, pro: 50 },
+  auditsPerDay: { free: 1, ahead: 5, pro: 20 },
+} as const;
+
 export function getEntitlements(profile: Profile | null): Entitlements {
   const plan: Plan = profile?.plan ?? "explore";
   const active = profile?.status !== "suspended";
@@ -48,8 +54,8 @@ export function getEntitlements(profile: Profile | null): Entitlements {
     canUseAdvancedVisibility: pro,
     canUseProLabs: pro,
     canManageTeam: active && plan === "teams",
-    visibilityQueryLimit: pro ? 50 : paid ? 20 : 3,
-    automatedAuditsPerDay: pro ? 20 : paid ? 5 : 1,
+    visibilityQueryLimit: pro ? LIMITS.visibilityQueries.pro : paid ? LIMITS.visibilityQueries.ahead : LIMITS.visibilityQueries.free,
+    automatedAuditsPerDay: pro ? LIMITS.auditsPerDay.pro : paid ? LIMITS.auditsPerDay.ahead : LIMITS.auditsPerDay.free,
     isAdmin: profile?.role === "admin",
   };
 }

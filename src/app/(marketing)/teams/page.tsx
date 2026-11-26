@@ -13,7 +13,7 @@ import { formatEuro } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Teams",
-  description: "Human Ahead Teams: alle cursussen voor je team, learning paths per rol, voortgang, certificaten en een organisatie-assessment. Vanaf vijf gebruikers.",
+  description: "Human Ahead Teams: alle cursussen voor je team, leerroutes per rol, voortgang, certificaten en een AI-volwassenheidsscan. Eén prijs voor maximaal vijf gebruikers.",
   alternates: { canonical: "/teams" },
 };
 
@@ -21,14 +21,14 @@ const teams = getPlan("teams");
 
 // Alleen wat je nu kunt afnemen; geen lege "binnenkort"-rijen.
 const tiers = [
-  { seats: "5 gebruikers", label: `${formatEuro(teams.monthly!)} / maand, excl. btw` },
-  { seats: "Meer dan 5 gebruikers", label: "Op aanvraag" },
+  { seats: "Tot vijf gebruikers", label: `${formatEuro(teams.monthly!)} / maand, excl. btw` },
+  { seats: "Meer dan vijf gebruikers", label: "Op aanvraag" },
 ];
 
 const faq = [
   { q: "Kunnen teamleden hun eigen voortgang zien?", a: "Ja. Elk teamlid heeft een eigen Human Ahead-account met dashboard, voortgang, certificaten en notities. Notities zijn privé en nooit zichtbaar voor beheerders." },
-  { q: "Wat ziet de beheerder?", a: "Afronding per cursus en per learning path, certificaten en het organisatie-assessment. Geen individuele quizantwoorden, geen notities, geen minuten per les." },
-  { q: "Kunnen we seats verplaatsen als iemand vertrekt?", a: "Ja. Een seat is aan de organisatie gebonden, niet aan een persoon. Je wijst hem opnieuw toe." },
+  { q: "Wat ziet de beheerder?", a: "Afronding per cursus en per leerroute, certificaten en de AI-volwassenheidsscan. Geen individuele quizantwoorden, geen notities, geen minuten per les." },
+  { q: "Kunnen we een plek overdragen als iemand vertrekt?", a: "Ja. Een plek hoort bij de organisatie, niet bij een persoon. Je wijst hem opnieuw toe." },
   { q: "Is incompany-training mogelijk?", a: "Ja, op aanvraag. Een live dag of dagdeel op locatie, gebouwd op jullie eigen situatie, als aanvulling op het platform." },
 ];
 
@@ -39,7 +39,7 @@ export default function TeamsPage() {
 
       <Section className="pb-12 pt-14 sm:pt-20">
         <Reveal>
-          <SectionHeading eyebrow="Human Ahead Teams" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, learning paths per rol, voortgang en certificaten. Eén gesprek van een half uur, daarna een voorstel; geen verkooptraject." as="h1" size="lg" />
+          <SectionHeading eyebrow="Human Ahead Teams" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, leerroutes per rol, voortgang en certificaten. Eén gesprek van een half uur, daarna een voorstel; geen verkooptraject." as="h1" size="lg" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="#contact" size="lg">
               Plan een gesprek

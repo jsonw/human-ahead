@@ -3,7 +3,7 @@ import Link from "next/link";
 import { findLesson, getCourse } from "@/content/courses";
 import { Check } from "lucide-react";
 import { GoogleButton, RegisterForm } from "@/components/auth/AuthForms";
-import { foundingOffer, getPlan, type PlanId } from "@/config/pricing";
+import { aheadOffer, foundingOffer, getPlan, type PlanId } from "@/config/pricing";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { formatEuro } from "@/lib/utils";
 
@@ -57,9 +57,10 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
       <aside className="surface p-7">
         <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">{isFounding ? "Founding Member" : plan.name}</p>
         <p className="mt-2 font-display text-2xl font-bold">
-          {plan.id === "explore" ? "€ 0" : isFounding ? `${formatEuro(foundingOffer.yearly)} / eerste jaar` : `${formatEuro(plan.yearly!)} / jaar`}
+          {plan.id === "explore" ? "€ 0" : isFounding ? `${formatEuro(foundingOffer.yearly)} / jaar` : `${formatEuro(plan.yearly!)} / jaar`}
         </p>
         {plan.id !== "explore" && !isFounding && plan.monthly && <p className="text-sm text-fg-subtle">of {formatEuro(plan.monthly)} per maand</p>}
+        {isFounding && <p className="text-sm text-fg-subtle">{aheadOffer().terms}</p>}
         <p className="mt-3 text-sm text-fg-muted">{plan.headline}</p>
         <ul className="mt-5 space-y-2">
           {plan.includes.slice(0, 7).map((item) => (
