@@ -554,6 +554,16 @@
   animation-delay: calc(var(--base, 0ms) + var(--j, 0) * 90ms + 140ms);
 }
 
+/* Schuivende band op de homepage: twee gelijke rijen, de tweede schuift in de plaats van de eerste. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
 /* Vangnet voor woord-voor-woord koptekstanimatie: na de looptijd staat alles scherp. */
 .blur-text[data-settled="true"] span {
   opacity: 1 !important;

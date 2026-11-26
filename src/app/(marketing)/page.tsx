@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Eye, Package, PenLine } from "lucide-react";
-import { AheadPath } from "@/components/brand/AheadPath";
 import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
-import { HeroScene } from "@/components/marketing/HeroScene";
+import { CampaignHero, SectorTicker } from "@/components/marketing/CampaignHero";
 import { PhotoSplit, photos } from "@/components/marketing/PhotoBlock";
 import { PricingTeaser } from "@/components/marketing/PricingTeaser";
-import { Eyebrow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { lessonCount, publishedCourses } from "@/content/courses";
-import { getScene } from "@/content/scenes";
 import { publishedArticles } from "@/content/articles";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
@@ -64,9 +61,6 @@ const lessonSteps = [
   },
 ];
 
-// De hero speelt de eerste gratis les, dezelfde waar de hoofdknop naartoe gaat.
-const heroScene = getScene("ai-vier-lagen")!;
-
 export default function HomePage() {
   // Startcursussen eerst: wie nog niets weet, ziet als eerste waar hij kan beginnen.
   const ordered = [...publishedCourses].sort((a, b) => Number(b.level === "beginner") - Number(a.level === "beginner"));
@@ -76,58 +70,14 @@ export default function HomePage() {
     <>
       <JsonLd data={[organizationLd(), websiteLd()]} />
 
-      {/* ------------------------------------------------------------- hero */}
-      <section className="px-5 pb-14 pt-12 sm:px-8 sm:pt-16">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <Eyebrow>AI voor ondernemers</Eyebrow>
-            <h1 className="mt-5 max-w-4xl font-display text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[3rem] lg:text-[3.5rem]">
-              Leer AI door te zien hoe het werkt.{" "}
-              <span className="mt-1 block text-ink-peach">Daarna pas je het toe in je eigen bedrijf.</span>
-            </h1>
-          </Reveal>
-
-          <div className="mt-10 grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <Reveal delay={150}>
-              <p className="max-w-lg text-lead text-fg-muted">
-                Elke les laat stap voor stap zien wat er gebeurt. Daarna doe je het zelf, met je eigen bedrijf als voorbeeld.
-              </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-start">
-                <div className="flex flex-col">
-                  <Button href={FIRST_LESSON.href} size="lg">
-                    {FIRST_LESSON.label}
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Button>
-                  <span className="mt-2 text-ui text-fg-muted">{FIRST_LESSON.note}</span>
-                </div>
-                <Button href="/courses" variant="secondary" size="lg">
-                  Bekijk de cursussen
-                </Button>
-              </div>
-              {/* Alleen natrekbare feiten; geen verzonnen gebruikersaantallen. */}
-              <dl className="mt-9 grid grid-cols-3 gap-x-5 border-t border-line pt-6 text-copy">
-                {[
-                  [`${publishedCourses.length} cursussen`, "elk met een eindproject"],
-                  [`${lessons} lessen`, "kort en in beeld"],
-                  [`${publishedArticles.length} artikelen`, "vrij te lezen"],
-                ].map(([value, label]) => (
-                  <div key={value}>
-                    <dt className="font-display font-semibold">{value}</dt>
-                    <dd className="text-ui text-fg-muted">{label}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-            <Reveal delay={250} distance={32}>
-              <HeroScene scene={heroScene} caption="Uit les 1 · AI zonder jargon" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <AheadPath className="h-10 opacity-70" />
-      </div>
+      <CampaignHero
+        facts={[
+          [`${publishedCourses.length} cursussen`, "elk met een eindproject"],
+          [`${lessons} lessen`, "kort en in beeld"],
+          [`${publishedArticles.length} artikelen`, "vrij te lezen"],
+        ]}
+      />
+      <SectorTicker />
 
       {/* --------------------------------------------------- zo werkt een les */}
       <Section>
