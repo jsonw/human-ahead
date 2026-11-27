@@ -596,6 +596,19 @@
   }
 }
 
+/* Telefoon: het voorbeeldblad ligt over de pagina; het paneel krijgt evenveel ruimte onderin, zodat niets erachter vastzit. */
+@media (width < 64rem) {
+  html:has([data-sheet="peek"]) [data-step-panel] {
+    padding-bottom: 76px;
+  }
+  html:has([data-sheet="half"]) [data-step-panel] {
+    padding-bottom: 42dvh;
+  }
+  html:has([data-sheet="full"]) [data-step-panel] {
+    padding-bottom: 88dvh;
+  }
+}
+
 /* Voorbeeldkaart: de regels verschijnen kort na elkaar, zodat het oog meeleest. */
 .example-in {
   animation: example-in 360ms var(--ease-settle) both;

@@ -156,16 +156,17 @@ test.describe("GEO-referentieles", () => {
 
   test("telefoon: voorbeeld als onderblad met drie standen", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
+    // Stap 6 heeft een keuze: het blad begint ingeklapt, zodat de knoppen in het paneel bereikbaar zijn.
     await open(page, 6);
     const sheet = page.locator("[data-exhibit]");
-    await expect(sheet).toHaveAttribute("data-sheet", "half");
-    await sheet.getByRole("button", { name: "Inklappen" }).click();
     await expect(sheet).toHaveAttribute("data-sheet", "peek");
     await sheet.getByRole("button", { name: "Voorbeeld groter" }).click();
     await expect(sheet).toHaveAttribute("data-sheet", "half");
     await sheet.getByRole("button", { name: "Voorbeeld groter" }).click();
     await expect(sheet).toHaveAttribute("data-sheet", "full");
-    // Een nieuwe stap begint weer half open.
+    await sheet.getByRole("button", { name: "Inklappen" }).click();
+    await expect(sheet).toHaveAttribute("data-sheet", "peek");
+    // Een nieuwe stap zonder keuze begint half open.
     await page.locator("body").press("ArrowRight");
     await expect(page.locator("[data-exhibit]")).toHaveAttribute("data-sheet", "half");
   });

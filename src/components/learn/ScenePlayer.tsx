@@ -408,7 +408,7 @@ export function ScenePlayer({
         )}
 
         {/* Paneel: wat de stap betekent. */}
-        <aside aria-label="Stapinformatie" className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !panelOpen && "xl:hidden")}>
+        <aside aria-label="Stapinformatie" data-step-panel className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !panelOpen && "xl:hidden")}>
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
             {orientation}
             <div className={cn("flex items-center justify-between gap-3", orientation && "mt-2")}>

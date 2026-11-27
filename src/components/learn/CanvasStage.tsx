@@ -121,8 +121,10 @@ export function CanvasStage({
   const [overviewAt, setOverviewAt] = useState<number | null>(null);
   const overview = overviewAt === sceneStep;
   // Telefoon: het voorbeeld als onderblad. Elke nieuwe stap begint half open.
+  // Een stap met een keuze begint ingeklapt: de knoppen in het paneel moeten bereikbaar zijn.
+  const sheetStart = step.choice ? "peek" : "half";
   const [sheetFor, setSheetFor] = useState<{ step: number; mode: "peek" | "half" | "full" }>({ step: -1, mode: "half" });
-  const sheet = sheetFor.step === sceneStep ? sheetFor.mode : "half";
+  const sheet = sheetFor.step === sceneStep ? sheetFor.mode : sheetStart;
   const setSheet = (mode: "peek" | "half" | "full") => setSheetFor({ step: sceneStep, mode });
   const cycleSheet = () => setSheet(sheet === "peek" ? "half" : sheet === "half" ? "full" : "peek");
   const drag = useRef<number | null>(null);
@@ -362,7 +364,9 @@ export function CanvasStage({
           el.style.transform = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
           el.style.visibility = "visible";
         };
-        place(caption.current, (!allLines && !reduced && marks[beat]) || null, `${beatKey}:${beat}`, capPos);
+        // Een zin zonder eigen nummer (zelfde object als eerder, of geen object) blijft bij het laatste object.
+        const capId = !allLines && !reduced ? (marks.slice(0, beat + 1).reverse().find(Boolean) ?? null) : null;
+        place(caption.current, capId, `${beatKey}:${beat}`, capPos);
         if (selected) place(inspector.current, selected, `${sceneStep}:${selected}`, inspPos);
       }
       raf = requestAnimationFrame(tick);

@@ -53,4 +53,12 @@ example: {
 
 ## Controle
 
-`tests/unit/scene-examples.test.ts` controleert per bronbestand dat elke stap (behalve samenvatting en stappen met een `exhibit`) een `example` heeft, elk object een `about`, en dat de teksten binnen de lengtes blijven. Draai één bestand met `npx vitest run tests/unit/scene-examples.test.ts -t "lessons/ai-marketing"`.
+`tests/unit/scene-examples.test.ts` controleert per bronbestand dat elke stap (behalve samenvatting en stappen met een `exhibit`) een `example` heeft, elk object een `about`, en dat de teksten binnen de lengtes blijven. Draai één bestand met `npx vitest run tests/unit/scene-examples.test.ts -t "lessons/ai-marketing"` (let op: "ai-marketing" zonder `lessons/` matcht ook het lesbestand).
+
+## Telefoon
+
+Op een telefoon is de kaart een onderblad (ingeklapt, half, vol). Omdat nu elke stap een kaart heeft, begint een stap met een keuze ingeklapt (de knoppen in het paneel blijven bereikbaar), en krijgt het paneel onderin evenveel ruimte als het blad hoog is, zodat er niets achter vastzit.
+
+## Stand na de uitrol (27 november 2026)
+
+1261 scènestappen: 1068 met een voorbeeld als data, de rest met een eigen kaart (`exhibit`) of de afgeleide route op de samenvattingsstap. Vormen: document 307, tabel 282, vergelijking 194, lijst 154, gesprek 131. Elk object heeft een `about`. Geschreven door parallelle helpers per bronbestand, met alleen toevoegingen (gecontroleerd: geen bestaande tekst verdwenen).
