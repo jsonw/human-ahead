@@ -150,6 +150,16 @@ export const stepDefSchema = z.object({
   anchor: z.string().optional(),
   /** Canvasweergave: per zin van de kijkwijzer het object dat dat nummer krijgt ("" = geen). */
   marks: z.array(z.string()).optional(),
+  /** Canvasweergave: eerst voorspellen, dan het voorbeeld zien (predict, then reveal). */
+  predict: z
+    .object({
+      prompt: z.string().min(1),
+      options: z.array(z.object({ id: z.string().min(1), label: z.string().min(1) })).min(2).max(4),
+      answer: z.string().min(1),
+      /** Wat het voorbeeld laat zien, in één of twee zinnen; staat er na de keuze. */
+      explain: z.string().min(1),
+    })
+    .optional(),
   /** Verdieping: ingeklapt onder de uitleg (techniek, uitzonderingen, bronnen). */
   more: z.object({ title: z.string(), body: z.array(z.string()).min(1) }).optional(),
 });

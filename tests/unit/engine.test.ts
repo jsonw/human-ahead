@@ -264,6 +264,7 @@ describe("GEO-referentieles (audit 27-11-2026)", () => {
       expect(s.marks?.length, `${s.id}: markeringen`).toBe(s.guide?.length);
       for (const m of s.marks ?? []) if (m) expect(ids.has(m), `${s.id}: ${m}`).toBe(true);
       expect(s.guide?.join(" ") ?? "", s.id).not.toMatch(/\bRechts\b/);
+      if (s.predict) expect(s.predict.options.some((o) => o.id === s.predict!.answer), `${s.id}: voorspelling heeft een uitkomst`).toBe(true);
     }
   });
 
@@ -275,6 +276,10 @@ describe("GEO-referentieles (audit 27-11-2026)", () => {
     const possible = new Set(geo.connections.filter((c) => c.kind === "possible").map((c) => c.id));
     const travels = geo.steps.flatMap((s) => [...s.timeline, ...(s.choice?.options.flatMap((o) => o.timeline) ?? [])]).filter((e) => e.action === "travel");
     expect(travels.some((e) => possible.has(e.target))).toBe(false);
+  });
+
+  it("heeft voorspellingen bij minstens drie stappen", () => {
+    expect(geo.steps.filter((s) => s.predict).length).toBeGreaterThanOrEqual(3);
   });
 
   it("belooft nergens een plek, ranking of citatie", () => {

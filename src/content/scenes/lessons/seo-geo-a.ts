@@ -91,6 +91,7 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
       guide: ["De klant stelt een vraag.", "De AI-zoekfunctie krijgt de vraag binnen.", "In de kaart het antwoord. Staat Van Dijk Installatie erin, en hoe?"],
       marks: ["klant", "ai", ""],
       anchor: "ai",
+      predict: { prompt: "Een klant vraagt een AI-zoekfunctie om een installateur. Wat krijgt hij te zien?", options: [{ id: "lijst", label: "Een lijst met tien links, zoals vroeger" }, { id: "antwoord", label: "Een kort antwoord met een paar bedrijfsnamen, soms met bron" }, { id: "een", label: "Precies één bedrijf: het beste" }], answer: "antwoord", explain: "Meestal een samengevat antwoord dat een paar bedrijven noemt, niet altijd met een link naar de bron." },
       body: [
         "Steeds meer mensen stellen hun vraag aan een AI-zoekfunctie, zoals AI Overviews in Google, ChatGPT-zoeken of Copilot. Het antwoord noemt een paar bedrijven, soms met een link.",
         "Voor jou als ondernemer is de vraag: kom ik daarin voor, en zo ja, als naam, als bron of met een link?",
@@ -169,7 +170,8 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
       goal: "Onderscheiden: informatie die bestaat, die bereikbaar is, die geïndexeerd is en die echt wordt opgehaald.",
       guide: ["Website A en B zijn gecrawld en geïndexeerd. Een voorwaarde: er reist niets.", "Alleen wat in de index staat, kan worden opgehaald.", "In de kaart: per fase vallen pagina's af. Klik door de fases."],
       marks: ["site-a", "index", ""],
-      anchor: "index",
+      anchor: "site-a",
+      predict: { prompt: "Een site heeft twaalf pagina's. Hoeveel daarvan komen in een antwoord op één vraag terecht?", options: [{ id: "alle", label: "Alle twaalf: de AI kent de hele site" }, { id: "helft", label: "Ongeveer de helft" }, { id: "paar", label: "Een of twee, als het al gebeurt" }], answer: "paar", explain: "Een pagina moet bereikbaar en geïndexeerd zijn, en relevant voor deze vraag. Meestal blijven er maar een of twee passages over." },
       body: [
         "Een AI-zoekfunctie kent niet vanzelf je hele website. Een pagina moet bereikbaar zijn, gecrawld en geïndexeerd. Pas dan kan een systeem er bij een vraag iets uit ophalen.",
         "Wat het ophaalt, hangt af van de vraag. Meestal zijn dat een paar passages, niet je hele site.",
@@ -198,6 +200,7 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
       guide: ["Uit de index komen een paar passages.", "Die gaan als context naar het antwoord.", "In de kaart: welke zin van website B in het antwoord terugkomt."],
       marks: ["passages", "antwoord", ""],
       anchor: "passages",
+      predict: { prompt: "Welk deel van website B komt in het antwoord terecht?", options: [{ id: "intro", label: "\"Wij zijn een installatiebedrijf met acht monteurs.\"" }, { id: "antwoord", label: "De zin die de vraag over een woning uit de jaren 80 beantwoordt" }, { id: "alles", label: "De hele pagina" }], answer: "antwoord", explain: "Een systeem haalt de passage op die bij de vraag past. Een zin die los gelezen een antwoord geeft, is het bruikbaarst." },
       body: [
         "In dit vereenvoudigde model zoekt de AI-zoekfunctie bij de vraag in de index, haalt een paar relevante passages op en schrijft daarmee een antwoord. Soms staat de bron erbij, met een link.",
         "Het antwoord is een samenvatting door een taalmodel. Het kan fouten bevatten, dus controleer wat over jou wordt gezegd.",
@@ -274,6 +277,7 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
       guide: ["Het antwoord krijgt een waarschuwing: controle nodig.", "Dezelfde vraag kan een ander antwoord geven.", "In de kaart: stel de vraag op drie manieren."],
       marks: ["antwoord", "ai", ""],
       anchor: "antwoord",
+      predict: { prompt: "Je stelt dezelfde vraag morgen opnieuw, of aan een ander systeem. Wat gebeurt er?", options: [{ id: "zelfde", label: "Je krijgt precies hetzelfde antwoord" }, { id: "anders", label: "Het antwoord kan andere bedrijven en bronnen noemen" }, { id: "niets", label: "Er komt geen antwoord meer" }], answer: "anders", explain: "Antwoorden verschillen per formulering, per systeem en per moment. Daarom meet je, in plaats van één keer te kijken." },
       body: [
         "Er is geen openbaar, universeel GEO-algoritme. Elk systeem kiest bronnen op zijn eigen manier, en het antwoord kan per formulering en per moment verschillen.",
         "Wie je een plek in ChatGPT of AI Overviews belooft, belooft iets wat niemand in de hand heeft.",

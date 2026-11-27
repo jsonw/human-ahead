@@ -55,6 +55,7 @@ export type StepSpec = ActionSpec & {
   exhibit?: string;
   anchor?: string;
   marks?: string[];
+  predict?: { prompt: string; options: Array<{ id: string; label: string }>; answer: string; explain: string };
   more?: { title: string; body: string[] };
 };
 
@@ -311,6 +312,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       exhibit: st.exhibit,
       anchor: st.anchor,
       marks: st.marks,
+      predict: st.predict,
       more: st.more,
     };
   });

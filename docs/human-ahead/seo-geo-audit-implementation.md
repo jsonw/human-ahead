@@ -209,4 +209,11 @@ Ook rechtgezet: website A is in alle kaarten Klimaatwerk Eemland en website B Va
 
 Tests: unit 73 van 73 (nieuw: anker en markeringen per stap); e2e 80 geslaagd, 8 overgeslagen, 0 fout (nieuw: canvasindeling, blokmaat > 80 px, verbergen per stap, paneel inklappen); visueel 30 van 30 ongewijzigd.
 
-Nog niet gebouwd uit het voorstel: het overzichtskaartje linksonder, "voorspel eerst" in de kaarten, en een echt onderblad op de telefoon (nu staat de kaart onder het model; vastzetten van het model lukt niet zolang de pagina eromheen een overflow-instelling heeft).
+Toegevoegd in dezelfde ronde:
+
+- **Overzichtskaartje** linksonder in het canvas: alle zichtbare objecten in het klein, de focus van de stap donkerder, en een kader om wat de camera toont. Klikken wisselt tussen het hele model en de stap (alleen voor die stap). Gemeten uit het echte diagram, dus het klopt ook tijdens zoomen en slepen.
+- **Voorspel eerst** (stap 1, 4, 5 en 8): eerst kiezen wat je verwacht, dan pas het voorbeeld. Na de keuze: "goed voorspeld" of "anders dan je dacht", met de uitleg; overslaan kan altijd. Veld `predict` op de stap.
+
+Tests na deze aanvulling: unit 74 van 74; e2e 81 geslaagd, 8 overgeslagen, 0 fout; visueel 30 van 30 ongewijzigd.
+
+Nog niet gebouwd: een echt onderblad op de telefoon (nu staat de kaart onder het model; vastzetten van het model lukt niet zolang de pagina eromheen een overflow-instelling heeft).

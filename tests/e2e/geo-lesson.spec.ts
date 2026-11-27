@@ -29,6 +29,8 @@ test.describe("GEO-referentieles", () => {
     await expect(page.getByRole("tab")).toHaveCount(11);
     await expect(page.getByRole("tab", { name: /Afronden/ })).toHaveCount(0);
     await expect(page.locator("[data-guide] [data-model]")).toHaveText(/Vereenvoudigd model/i);
+    // Eerst voorspellen (of overslaan), dan het voorbeeld.
+    await page.locator('[data-exhibit="geo-vraag"] [data-predict]').getByRole("button", { name: /Overslaan/ }).click();
     await expect(page.locator('[data-exhibit="geo-vraag"]')).toContainText("warmtepomp");
     await expect(page.locator('[data-connection-label]').first()).toBeAttached();
     // Pijltjestoetsen bladeren door de stappen.
@@ -127,5 +129,28 @@ test.describe("GEO-referentieles", () => {
     await expect(page.locator('[data-panel="closed"]')).toBeVisible();
     await page.getByRole("button", { name: "Uitleg tonen" }).click();
     await expect(page.getByRole("heading", { level: 2, name: /Twee installateurs/ })).toBeVisible();
+  });
+
+  test("voorspel eerst: kaart pas na een keuze, uitleg met uitkomst; overzicht wisselt naar het hele model", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, 4);
+    const canvas = page.locator("[data-canvas]");
+    const predict = canvas.locator("[data-predict]");
+    await expect(predict).toContainText("Voorspel eerst");
+    // Het voorbeeld (de trechter) staat er nog niet.
+    await expect(canvas.getByText("Nog in beeld:")).toHaveCount(0);
+    await predict.getByRole("button", { name: "Alle twaalf: de AI kent de hele site" }).click();
+    await expect(predict).toContainText("Anders dan je dacht");
+    await expect(canvas.getByText("Nog in beeld:")).toBeVisible();
+    // Overzicht: het hele model, en weer terug.
+    const mini = canvas.locator("[data-minimap]");
+    await expect(mini).toHaveAttribute("aria-pressed", "false");
+    await mini.click();
+    await expect(mini).toHaveAttribute("aria-pressed", "true");
+    await expect(mini).toHaveAccessibleName("Terug naar de stap");
+    // Overslaan kan altijd: dan staat het voorbeeld er meteen.
+    await open(page, 5);
+    await canvas.locator("[data-predict]").getByRole("button", { name: /Overslaan/ }).click();
+    await expect(canvas.locator('[data-exhibit="geo-passage"]')).toContainText("Website B");
   });
 });

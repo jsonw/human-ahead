@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { PanelRightClose, PanelRightOpen } from "lucide-react";
+import { Check, Maximize, PanelRightClose, PanelRightOpen, Target } from "lucide-react";
 import { SceneView } from "@/engine/SceneView";
 import { labelOf } from "@/engine/primitives";
 import type { SceneDef, StepDef, TimelineEvent } from "@/engine/types";
@@ -59,6 +59,14 @@ export function CanvasStage({
   const [hiddenAt, setHiddenAt] = useState<number | null>(null);
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
   const toggleCard = () => setHiddenAt((h) => (h === sceneStep ? null : sceneStep));
+  // Hele model in beeld, alleen voor deze stap (overzichtskaartje).
+  const [overviewAt, setOverviewAt] = useState<number | null>(null);
+  const overview = overviewAt === sceneStep;
+  // Voorspellingen per stap; blijven staan als je terugbladert.
+  const [predicted, setPredicted] = useState<Record<number, string>>({});
+  const mini = useRef<SVGSVGElement>(null);
+  const miniRects = useRef(new Map<string, SVGRectElement>());
+  const miniView = useRef<SVGRectElement>(null);
 
   const focusIds = useMemo(() => {
     const own = variant ? focusOf(variant) : [];
@@ -107,6 +115,56 @@ export function CanvasStage({
             path.style.opacity = "1";
           } else path.style.opacity = "0";
         }
+        // Overzichtskaartje: alle zichtbare objecten in het klein, met het beeld van de camera als kader.
+        const svg = mini.current;
+        if (svg) {
+          const items: Array<{ id: string; r: DOMRect }> = [];
+          root.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((g) => {
+            if (Number(g.getAttribute("opacity") ?? "1") < 0.05) return;
+            const r = g.getBoundingClientRect();
+            if (r.width > 1) items.push({ id: g.dataset.object ?? "", r });
+          });
+          const view = root.querySelector("[data-scene]")?.getBoundingClientRect();
+          if (items.length && view) {
+            const x0 = Math.min(...items.map((i) => i.r.left));
+            const y0 = Math.min(...items.map((i) => i.r.top));
+            const x1 = Math.max(...items.map((i) => i.r.right));
+            const y1 = Math.max(...items.map((i) => i.r.bottom));
+            const W = 156;
+            const H = 70;
+            const k = Math.min(W / Math.max(x1 - x0, 1), H / Math.max(y1 - y0, 1));
+            const ox = 6 + (W - (x1 - x0) * k) / 2;
+            const oy = 6 + (H - (y1 - y0) * k) / 2;
+            const map = (x: number, y: number) => [ox + (x - x0) * k, oy + (y - y0) * k];
+            const seen = new Set<string>();
+            for (const it of items) {
+              seen.add(it.id);
+              let el = miniRects.current.get(it.id);
+              if (!el) {
+                el = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                el.setAttribute("rx", "1.5");
+                svg.insertBefore(el, miniView.current);
+                miniRects.current.set(it.id, el);
+              }
+              const [x, y] = map(it.r.left, it.r.top);
+              el.setAttribute("x", x.toFixed(1));
+              el.setAttribute("y", y.toFixed(1));
+              el.setAttribute("width", Math.max(it.r.width * k, 2).toFixed(1));
+              el.setAttribute("height", Math.max(it.r.height * k, 2).toFixed(1));
+              el.setAttribute("fill", focusIds.includes(it.id) ? "var(--fg-subtle)" : "var(--line)");
+            }
+            for (const [id, el] of miniRects.current) el.style.display = seen.has(id) ? "" : "none";
+            const v = miniView.current;
+            if (v) {
+              const [vx, vy] = map(Math.max(view.left, x0 - 40), Math.max(view.top, y0 - 40));
+              const [vx2, vy2] = map(Math.min(view.right, x1 + 40), Math.min(view.bottom, y1 + 40));
+              v.setAttribute("x", Math.max(vx, 1).toFixed(1));
+              v.setAttribute("y", Math.max(vy, 1).toFixed(1));
+              v.setAttribute("width", Math.max(Math.min(vx2, 167) - Math.max(vx, 1), 4).toFixed(1));
+              v.setAttribute("height", Math.max(Math.min(vy2, 81) - Math.max(vy, 1), 4).toFixed(1));
+            }
+          }
+        }
         // Nummers: linksboven op het object.
         marks.forEach((id, i) => {
           const pin = pins.current[i];
@@ -124,7 +182,7 @@ export function CanvasStage({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [anchor, marks, showCard, sceneStep]);
+  }, [anchor, marks, showCard, sceneStep, focusIds]);
 
   const anchorDef = anchor ? scene.objects.find((o) => o.id === anchor) : null;
 
@@ -162,7 +220,7 @@ export function CanvasStage({
           fill
           frameless
           rail
-          frameIds={focusIds}
+          frameIds={overview ? undefined : focusIds}
           maxZoom={2.2}
           hud={legend}
           selected={selected}
@@ -176,6 +234,27 @@ export function CanvasStage({
           </div>
           {inspect}
         </div>
+        {/* Overzicht: het hele model in het klein. Klikken wisselt tussen het hele model en de stap. */}
+        <button
+          type="button"
+          onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
+          aria-pressed={overview}
+          aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
+          className="absolute bottom-[118px] left-[14px] z-10 hidden rounded-[10px] bg-bg-elevated/95 p-1.5 text-left shadow-raised ring-1 ring-inset ring-line-strong transition-colors hover:ring-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge lg:block"
+          data-minimap
+        >
+          <span className="flex items-center justify-between gap-2 px-1 pb-1 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-muted">
+            Overzicht
+            <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+              {overview ? <Target className="size-3" aria-hidden /> : <Maximize className="size-3" aria-hidden />}
+              {overview ? "stap" : "alles"}
+            </span>
+          </span>
+          <svg ref={mini} width="168" height="82" viewBox="0 0 168 82" className="block rounded-[6px] bg-stage" aria-hidden>
+            <rect ref={miniView} fill="none" stroke="var(--edge)" strokeWidth="1.5" rx="3" />
+          </svg>
+        </button>
+
         {/* Nummers bij de objecten; verschijnen na elkaar, in de volgorde van de kijkwijzer. */}
         <div key={`${sceneStep}:${variantKey}`} className="pointer-events-none absolute inset-0 z-[5]" aria-hidden>
           {marks.map((id, i) => (
@@ -213,8 +292,16 @@ export function CanvasStage({
               Verberg
             </button>
           </div>
-          <div className="@container p-4">
-            <ExhibitSlot key={exhibit} id={exhibit} />
+          <div className="@container space-y-4 p-4">
+            {step.predict && (
+              <Predict
+                key={sceneStep}
+                predict={step.predict}
+                picked={predicted[sceneStep] ?? null}
+                onPick={(id) => setPredicted((p) => ({ ...p, [sceneStep]: id }))}
+              />
+            )}
+            {(!step.predict || predicted[sceneStep] !== undefined) && <ExhibitSlot key={exhibit} id={exhibit} />}
           </div>
         </aside>
       )}
@@ -225,5 +312,53 @@ export function CanvasStage({
         </button>
       )}
     </div>
+  );
+}
+
+/**
+ * Voorspel eerst (Nicky Case, "place your bets"): kies wat je verwacht, dan pas het voorbeeld.
+ * Overslaan mag; dan zie je het voorbeeld meteen. De uitleg verschijnt pas na een keuze.
+ */
+function Predict({ predict, picked, onPick }: { predict: NonNullable<StepDef["predict"]>; picked: string | null; onPick: (id: string) => void }) {
+  const done = picked !== null;
+  const right = picked === predict.answer;
+  return (
+    <section className={cn("rounded-[12px] border p-4", done ? (picked === "skip" ? "border-line bg-bg-elevated" : right ? "border-ok bg-ok-soft" : "border-warn bg-warn-soft") : "border-edge bg-bg-elevated")} data-predict>
+      <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">Voorspel eerst</p>
+      <h3 className="mt-1 font-display text-[17px] font-semibold leading-snug text-fg">{predict.prompt}</h3>
+      <div className="mt-3 grid gap-1.5" role="group" aria-label={predict.prompt}>
+        {predict.options.map((o) => {
+          const on = picked === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => onPick(o.id)}
+              aria-pressed={on}
+              disabled={done}
+              className={cn(
+                "flex min-h-11 items-center gap-2.5 rounded-[10px] px-3 text-left text-[14.5px] leading-snug ring-1 ring-inset transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge disabled:cursor-default",
+                on ? "bg-bg-inverse text-fg-inverse ring-edge" : done && o.id === predict.answer ? "bg-bg-elevated text-fg ring-ok" : "bg-bg-elevated text-fg ring-line-strong enabled:hover:bg-bg-muted",
+              )}
+            >
+              {done && o.id === predict.answer && <Check className="size-4 shrink-0 text-ok-text" aria-label="uitkomst" />}
+              {o.label}
+            </button>
+          );
+        })}
+      </div>
+      <div aria-live="polite">
+        {done ? (
+          <p className="mt-3 text-[14px] leading-snug text-fg">
+            {picked !== "skip" && <strong>{right ? "Goed voorspeld. " : "Anders dan je dacht. "}</strong>}
+            {predict.explain} Bekijk het voorbeeld hieronder.
+          </p>
+        ) : (
+          <button type="button" onClick={() => onPick("skip")} className="mt-2 min-h-11 text-[13.5px] font-medium text-fg-muted underline underline-offset-4 hover:text-fg">
+            Overslaan en meteen kijken
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
