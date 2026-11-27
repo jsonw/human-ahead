@@ -1,0 +1,9 @@
+# Nooit lokale geheimen of bouwresten meesturen bij een deploy vanaf deze machine.
+.env*
+!.env.example
+.next
+node_modules
+test-results
+playwright-report
+coverage
+*.pem
