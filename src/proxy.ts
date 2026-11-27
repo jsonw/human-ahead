@@ -13,6 +13,18 @@ export async function proxy(request: NextRequest) {
   const isAuthPage = path === "/login" || path === "/register" || path === "/forgot-password";
   const hasDemoCookie = process.env.NEXT_PUBLIC_DEMO_ENABLED === "true" && Boolean(request.cookies.get("ha-demo")?.value);
 
+  // Testomgeving zonder accounts (DEMO_ONLY=1): wie inloggen, registreren of de app zoekt, komt
+  // zonder tussenstap in de demo. Zo kan iedereen met de link testen, zonder account.
+  const demoOnly = process.env.DEMO_ONLY === "1" && process.env.NEXT_PUBLIC_DEMO_ENABLED === "true";
+  if (demoOnly && (isAuthPage || (path.startsWith("/app") && !hasDemoCookie))) {
+    const url = request.nextUrl.clone();
+    const wanted = isAuthPage ? request.nextUrl.searchParams.get("next") : `${path}${request.nextUrl.search}`;
+    url.pathname = "/demo";
+    url.search = "";
+    if (wanted && wanted.startsWith("/app") && !wanted.startsWith("//")) url.searchParams.set("next", wanted);
+    return NextResponse.redirect(url);
+  }
+
   if (!supabaseConfigured) {
     if (isPrivate && !hasDemoCookie && !path.startsWith("/admin")) {
       const url = request.nextUrl.clone();

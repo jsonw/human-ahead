@@ -16,7 +16,8 @@ export async function GET(request: NextRequest) {
     const existing = verifyDemoToken(request.cookies.get(DEMO_COOKIE)?.value);
     if (existing) resetDemoSession(existing);
     // Uit de demo: meteen de stap naar een eigen account, met de demo als context op de registratiepagina.
-    const res = NextResponse.redirect(new URL("/register?from=demo", url));
+    // In een testomgeving zonder accounts (DEMO_ONLY=1) terug naar de voorpagina.
+    const res = NextResponse.redirect(new URL(process.env.DEMO_ONLY === "1" ? "/" : "/register?from=demo", url));
     // Zelfde attributen als bij het zetten: een Secure-cookie laat zich anders niet wissen.
     res.cookies.set(DEMO_COOKIE, "", { path: "/", maxAge: 0, httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
     return res;
@@ -24,7 +25,10 @@ export async function GET(request: NextRequest) {
 
   // Reuse a valid existing session so a refresh doesn't reset progress.
   const existing = verifyDemoToken(request.cookies.get(DEMO_COOKIE)?.value);
-  const target = new URL(existing ? "/app" : "/app?tour=1", url);
+  // Een gevraagde plek in de app (bijvoorbeeld een gedeelde leslink) gaat voor; alleen paden binnen /app.
+  const next = url.searchParams.get("next");
+  const safeNext = next && next.startsWith("/app") && !next.startsWith("//") && !next.includes("\\") ? next : null;
+  const target = new URL(safeNext ?? (existing ? "/app" : "/app?tour=1"), url);
   const res = NextResponse.redirect(target);
   if (!existing) {
     await track("demo_started", {});
