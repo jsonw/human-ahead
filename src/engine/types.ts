@@ -126,6 +126,48 @@ export const choiceSchema = z.object({
 export type ChoiceOption = z.infer<typeof choiceOptionSchema>;
 export type Choice = z.infer<typeof choiceSchema>;
 
+/**
+ * Voorbeeldkaart naast het model (canvasweergave): een concreet voorbeeld bij de stap, als data.
+ * Vijf vormen die een klein bedrijf herkent: een gesprek, een vergelijking, een document, een
+ * lijst en een tabel. Plus een notitie (gebruikt voor een callout zonder eigen voorbeeld).
+ * Namen en bedragen in voorbeelden zijn verzonnen; de kaart zegt dat zelf.
+ */
+const exampleBase = {
+  /** Kop van de kaart, concreet: "Mail van Sanne over de cv-ketel". */
+  title: z.string().min(1),
+  /** Object op het canvas waar de kaart met een lijntje aan vastzit. Zonder: de focus van de stap. */
+  at: z.string().optional(),
+  /** Wat je aan het voorbeeld ziet, in één zin (onderaan de kaart). */
+  takeaway: z.string().optional(),
+};
+const exampleTone = z.enum(["ok", "warn", "error", "info", "todo"]);
+const exampleSide = z.object({ label: z.string().min(1), lines: z.array(z.string().min(1)).min(1).max(8), tone: z.enum(["weak", "strong", "neutral"]).default("neutral") });
+export const stepExampleSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("chat"),
+    ...exampleBase,
+    messages: z
+      .array(z.object({ who: z.string().min(1), role: z.enum(["user", "ai", "customer", "team", "system"]).default("user"), text: z.string().min(1), mark: exampleTone.optional(), note: z.string().optional() }))
+      .min(1)
+      .max(6),
+  }),
+  z.object({ kind: z.literal("compare"), ...exampleBase, a: exampleSide, b: exampleSide }),
+  z.object({
+    kind: z.literal("doc"),
+    ...exampleBase,
+    /** Soort of bestandsnaam: "Prompt", "offerte-2026-118.pdf", "Instructie". */
+    name: z.string().optional(),
+    lines: z.array(z.string().min(1)).min(1).max(12),
+    /** Regels (index) die het voorbeeld aanwijst. */
+    highlight: z.array(z.number().int().min(0)).default([]),
+    note: z.string().optional(),
+  }),
+  z.object({ kind: z.literal("list"), ...exampleBase, numbered: z.boolean().default(false), items: z.array(z.object({ text: z.string().min(1), state: exampleTone.optional(), note: z.string().optional() })).min(2).max(8) }),
+  z.object({ kind: z.literal("table"), ...exampleBase, head: z.array(z.string()).min(2).max(4).optional(), rows: z.array(z.array(z.string()).min(2).max(4)).min(1).max(8) }),
+  z.object({ kind: z.literal("note"), ...exampleBase, text: z.string().min(1) }),
+]);
+export type StepExample = z.infer<typeof stepExampleSchema>;
+
 export const stepDefSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -150,6 +192,8 @@ export const stepDefSchema = z.object({
   guide: z.array(z.string()).optional(),
   /** Een interactieve podiumkaart naast het diagram (id uit het register in components/learn/exhibits). */
   exhibit: z.string().optional(),
+  /** Een voorbeeldkaart als data (zie stepExampleSchema). Een `exhibit` gaat voor. */
+  example: stepExampleSchema.optional(),
   /** Canvasweergave: het object waar de podiumkaart met een lijntje aan vastzit. */
   anchor: z.string().optional(),
   /** Canvasweergave: per zin van de kijkwijzer het object dat dat nummer krijgt ("" = geen). */
@@ -221,6 +265,10 @@ export const sceneDefSchema = z
           ctx.addIssue({ code: "custom", message: `stap ${i + 1}: ${e.action} op onbekend object ${e.target}` });
         }
       }
+      const ex = s.example;
+      if (ex?.at && !ids.has(ex.at)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: voorbeeld hangt aan onbekend object ${ex.at}` });
+      if (ex?.kind === "doc") for (const h of ex.highlight) if (h >= ex.lines.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: voorbeeld markeert regel ${h}, die bestaat niet` });
+      if (ex?.kind === "table" && ex.head && ex.rows.some((r) => r.length !== ex.head!.length)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: tabelrij met een ander aantal kolommen dan de kop` });
     });
   });
 export type SceneDef = z.infer<typeof sceneDefSchema>;

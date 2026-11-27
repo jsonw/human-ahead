@@ -1,15 +1,17 @@
 import { labelDrift, layoutIssues } from "@/engine/layout";
 import { toDiagram } from "@/engine/diagram";
 import { endState, frameFor } from "@/engine/timeline";
-import { defineScene, type SceneDef, type SceneInput, type TimelineEvent } from "@/engine/types";
+import type { input } from "zod";
+import { defineScene, type SceneDef, type SceneInput, type stepExampleSchema, type TimelineEvent } from "@/engine/types";
 
 /**
  * Scènepatronen: een compacte, declaratieve beschrijving → een volledige
  * scène. De auteur beschrijft wát er per stap gebeurt (welke objecten
  * verschijnen, welke stromen lopen, welke toestand iets krijgt); dit
  * bestand rekent de choreografie uit met de motion-tokens van het bord
- * (binnenkomen 560 ms met tussenruimte 90, tekenen 420 + 22 per eenheid,
- * reizen 2,8 eenheden per seconde, toestand 260) en zet de objecten op
+ * (binnenkomen 620 ms met tussenruimte 90, tekenen 420 + 22 per eenheid,
+ * reizen 2,3 eenheden per seconde, toestand 260; sinds 27-11-2026 iets rustiger dan het bord,
+ * omdat leerlingen de beweging te snel vonden) en zet de objecten op
  * het raster. Zo spreekt elke les dezelfde bewegingstaal en kost een
  * nieuwe scène tekst, geen tijdlijnwerk.
  *
@@ -53,12 +55,17 @@ export type StepSpec = ActionSpec & {
   goal?: string;
   guide?: string[];
   exhibit?: string;
+  /** Voorbeeldkaart als data (zie StepExample in engine/types). */
+  example?: StepExampleInput;
   anchor?: string;
   marks?: string[];
   roles?: Record<string, string>;
   predict?: { prompt: string; options: Array<{ id: string; label: string }>; answer: string; explain: string };
   more?: { title: string; body: string[] };
 };
+
+/** Invoervorm van een voorbeeldkaart: standaardwaarden (tone, highlight, numbered, role) mogen weg. */
+export type StepExampleInput = input<typeof stepExampleSchema>;
 
 export type SceneSpec = {
   id: string;
@@ -83,14 +90,14 @@ export type SceneSpec = {
   presentation?: "stack" | "canvas";
 };
 
-const ENTER = 560;
+const ENTER = 620;
 const STAGGER = 90;
 const DRAW = 420;
 const DRAW_PER_UNIT = 22;
-const MS_PER_UNIT = 1000 / 2.8;
+const MS_PER_UNIT = 1000 / 2.3;
 /** Bovengrenzen per lijn en per pakketje, zodat een stap met lange routes niet blijft hangen. */
 const DRAW_MAX = 600;
-const TRAVEL_MAX = 1300;
+const TRAVEL_MAX = 1600;
 const STATE = 260;
 
 function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind; label?: string } {
@@ -311,6 +318,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       goal: st.goal,
       guide: st.guide,
       exhibit: st.exhibit,
+      example: st.example,
       anchor: st.anchor,
       marks: st.marks,
       predict: st.predict,

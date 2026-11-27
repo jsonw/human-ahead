@@ -28,6 +28,9 @@ import { cn } from "@/lib/utils";
 const DOCK_INSET = { top: 30, bottom: 8 };
 /** Canvas: bovenin de kijkwijzer, onderin de smalle balk. */
 const RAIL_INSET = { top: 58, bottom: 46 };
+/** Tempi van de afspeelbalk, in de volgorde van de knop. */
+const TEMPI = [1, 0.75, 0.5, 1.25];
+const TEMPO_KEY = "ha-tempo";
 
 export function SceneView({
   scene: source,
@@ -49,10 +52,20 @@ export function SceneView({
   className,
   variant = null,
   variantKey = "",
+  beats = null,
+  onBeat,
 }: {
   scene: SceneDef;
   step: number;
   onStepChange?: (next: number) => void;
+  /**
+   * Regie van de kijkwijzer (canvasweergave): per zin het moment op de tijdlijn waarop hij begint
+   * (null = zodra de vorige gelezen is) en hoe lang hij minstens leesbaar blijft (ms bij tempo 1).
+   * De klok wacht op een zin die nog niet gelezen kan zijn: beweging en tekst lopen samen.
+   */
+  beats?: { at: Array<number | null>; hold: number[] } | null;
+  /** Meldt de zin die nu aan de beurt is (0 bij elke nieuwe start). */
+  onBeat?: (i: number) => void;
   /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
   variant?: TimelineEvent[] | null;
   variantKey?: string;
@@ -105,10 +118,37 @@ export function SceneView({
   // Tempo: lezen en kijken gaan samen; wie langzamer leest, zet de beweging lager.
   const [rate, setRate] = useState(1);
   const cycleRate = () => {
-    const next = rate === 1 ? 0.75 : rate === 0.75 ? 1.25 : 1;
+    const next = TEMPI[(TEMPI.indexOf(rate) + 1) % TEMPI.length] ?? 1;
     clock.current.setRate(next);
     setRate(next);
+    try {
+      localStorage.setItem(TEMPO_KEY, String(next));
+    } catch {}
   };
+  // Het gekozen tempo geldt voor elke les (voorkeur van de lezer, alleen in deze browser).
+  useEffect(() => {
+    let saved = 1;
+    try {
+      saved = Number(localStorage.getItem(TEMPO_KEY) ?? 1);
+    } catch {}
+    if (!TEMPI.includes(saved) || saved === 1) return;
+    const t = window.setTimeout(() => {
+      clock.current.setRate(saved);
+      setRate(saved);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
+  // Regie: welke zin nu staat, hoe lang hij al leesbaar is, en of de lezer zelf pauzeerde.
+  const beatsRef = useRef(beats);
+  const onBeatRef = useRef(onBeat);
+  const beat = useRef({ i: 0, shown: 0, last: 0 });
+  const userPaused = useRef(false);
+  const beatsPending = () => !reduced.current && !userPaused.current && beat.current.i + 1 < (beatsRef.current?.hold.length ?? 0);
+  const restartBeats = useCallback(() => {
+    beat.current = { i: 0, shown: 0, last: performance.now() };
+    userPaused.current = false;
+    onBeatRef.current?.(0);
+  }, []);
   const [forceReduced, setForceReduced] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   /** De stap is tot het einde gespeeld (of staat meteen in zijn eindtoestand). */
@@ -131,6 +171,8 @@ export function SceneView({
     autoplayRef.current = autoplay;
     loopRef.current = loop;
     onStepRef.current = onStepChange;
+    beatsRef.current = beats;
+    onBeatRef.current = onBeat;
     stepRef.current = step;
     playingRef.current = playing;
   });
@@ -193,15 +235,41 @@ export function SceneView({
             r.labelLinks = new Set(events.filter((e) => e.action === "draw" || e.action === "travel").map((e) => e.target));
           }
         }
+        // Regie: de volgende zin begint pas als de huidige gelezen kan zijn. Valt hij op een moment in
+        // de tijdlijn, dan wacht de klok daar (seek houdt de tijd vast zonder te pauzeren).
+        const dur = v ? eventsDuration(v) : stepDuration(scene.steps[idx] ?? scene.steps[0]);
+        const B = beatsRef.current;
+        if (B && B.hold.length > 1 && !reduced.current) {
+          const bt = beat.current;
+          const dt = Math.min(Math.max(now - bt.last, 0), 100);
+          bt.last = now;
+          // Leestijd telt pas als de zin zelf aan de beurt is (zijn moment op de tijdlijn is bereikt).
+          const from = B.at[bt.i];
+          if (!userPaused.current && !document.hidden && (from === null || from === undefined || t >= from)) bt.shown += dt * clock.current.rate;
+          const next = bt.i + 1;
+          if (next < B.hold.length) {
+            const at = B.at[next];
+            const due = at === null || at === undefined || t >= at;
+            if (due && bt.shown >= (B.hold[bt.i] ?? 0)) {
+              bt.i = next;
+              bt.shown = 0;
+              onBeatRef.current?.(next);
+              // Laatste zin na het einde van de beweging: nu is de stap echt uitgespeeld.
+              if (next === B.hold.length - 1 && !clock.current.isRunning && t >= dur && !autoplayRef.current) setPlaying(false);
+            } else if (due && at !== null && at !== undefined && clock.current.isRunning && t > at) {
+              clock.current.seek(at);
+            }
+          }
+        }
+
         r.render(state);
         svg.setAttribute("viewBox", cam.update(now));
 
-        const dur = v ? eventsDuration(v) : stepDuration(scene.steps[idx] ?? scene.steps[0]);
         if (clock.current.isRunning && t >= dur) {
           clock.current.pause();
           setFinished(true);
           if (autoplayRef.current) holdUntil.current = now + 1100;
-          else setPlaying(false);
+          else if (!beatsPending()) setPlaying(false);
         }
         if (holdUntil.current !== null && now >= holdUntil.current) {
           holdUntil.current = null;
@@ -264,6 +332,7 @@ export function SceneView({
     if (final.camera) cam.request(final.camera, now + (focus?.start ?? 0), focus?.duration ?? 650);
     clock.current.rate = rate;
     clock.current.start(0);
+    restartBeats();
     setFinished(false);
     setPlaying(true);
     // `rate` hoort bij de klok, niet bij de stapwissel.
@@ -303,9 +372,10 @@ export function SceneView({
     }
     if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
     clock.current.start(0);
+    restartBeats();
     setFinished(false);
     setPlaying(true);
-  }, [scene, step, variant, variantKey, targetCamera]);
+  }, [scene, step, variant, variantKey, targetCamera, restartBeats]);
 
   const replay = useCallback(() => {
     const cam = camera.current;
@@ -319,9 +389,10 @@ export function SceneView({
     if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
     holdUntil.current = null;
     clock.current.start(0);
+    restartBeats();
     setFinished(false);
     setPlaying(true);
-  }, [scene, step, targetCamera]);
+  }, [scene, step, targetCamera, restartBeats]);
 
   // Minder beweging op verzoek van de lezer: elke stap toont meteen zijn eindtoestand.
   useEffect(() => {
@@ -331,16 +402,23 @@ export function SceneView({
 
   const togglePlay = useCallback(() => {
     const c = clock.current;
-    if (c.isRunning) {
+    const zinnenOver = !reduced.current && beat.current.i + 1 < (beatsRef.current?.hold.length ?? 0);
+    if (c.isRunning || (playingRef.current && zinnenOver)) {
+      // Pauze: ook de kijkwijzer staat stil (ook na het einde van de beweging, zolang er zinnen volgen).
       c.pause();
+      userPaused.current = true;
       setPlaying(false);
     } else {
-      if (c.elapsed() >= duration) c.start(0);
+      if (c.elapsed() >= duration && !zinnenOver) {
+        c.start(0);
+        restartBeats();
+      }
       c.resume();
+      userPaused.current = false;
       setFinished(false);
       setPlaying(true);
     }
-  }, [duration]);
+  }, [duration, restartBeats]);
 
   const toggleFullscreen = useCallback(async () => {
     const el = wrapRef.current;

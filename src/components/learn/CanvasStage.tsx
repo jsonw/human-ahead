@@ -7,6 +7,7 @@ import { familyOf, labelOf } from "@/engine/primitives";
 import { FAMILY_LABEL } from "@/engine/visuals/library";
 import type { SceneDef, StepDef, TimelineEvent } from "@/engine/types";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
+import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
 import { cn } from "@/lib/utils";
 
 /**
@@ -21,8 +22,57 @@ import { cn } from "@/lib/utils";
  * uitlegt, op het moment dat het gebeurt, en het belangrijke deel aangelicht.
  */
 
-/** Tijd per zin van de kijkwijzer: lang genoeg om te lezen, kort genoeg om de beweging te volgen. */
-const BEAT = 1900;
+/**
+ * Leestijd per zin van de kijkwijzer (ms bij tempo 1): rustig lezen, ongeveer 200 woorden per
+ * minuut, met een vaste aanloop om het object te vinden. De speler wacht hierop (SceneView `beats`).
+ */
+export function readTime(text: string) {
+  const words = text.trim().split(/\s+/).length;
+  return Math.round(Math.min(6000, Math.max(2200, 900 + words * 300)));
+}
+
+/**
+ * Regie per zin: wanneer hij op de tijdlijn begint en hoe lang hij blijft staan. Een zin met een
+ * object begint bij de eerste gebeurtenis van dat object ná de vorige zin; zonder object (of zonder
+ * gebeurtenis) zodra de vorige gelezen is.
+ */
+export function beatSchedule(scene: SceneDef, events: TimelineEvent[], guide: string[], marks: string[]) {
+  const conn = new Map(scene.connections.map((c) => [c.id, c]));
+  const touches = (e: TimelineEvent, id: string) => {
+    if (e.action === "focus") return false;
+    if (e.action === "draw" || e.action === "undraw" || e.action === "travel") {
+      const c = conn.get(e.target);
+      return Boolean(c && (c.from === id || c.to === id));
+    }
+    return e.target === id;
+  };
+  // Wachten mag alleen op een rustpunt: als er op dat moment iets halverwege is, schuift het moment
+  // op naar het einde van die beweging (anders bevriest een lijn halverwege terwijl je leest).
+  const end = (e: TimelineEvent) => e.start + e.duration + (e.action === "travel" ? (e.count - 1) * e.stagger : 0);
+  const settle = (t: number) => {
+    for (let k = 0; k < 8; k++) {
+      const busy = events.filter((e) => e.action !== "focus" && e.action !== "pulse" && e.start < t && end(e) > t);
+      if (!busy.length) break;
+      t = Math.max(...busy.map(end));
+    }
+    return t;
+  };
+  let prev = 0;
+  const at = guide.map((_, i) => {
+    const id = marks[i];
+    if (i === 0) {
+      // De eerste zin telt pas vanaf het moment dat zijn object in beeld komt.
+      const first = id ? events.filter((e) => touches(e, id)).map((e) => e.start) : [];
+      return first.length ? Math.min(...first) : 0;
+    }
+    if (!id) return null;
+    const starts = events.filter((e) => e.start >= prev && touches(e, id)).map((e) => e.start);
+    if (!starts.length) return null;
+    prev = settle(Math.min(...starts));
+    return prev;
+  });
+  return { at, hold: guide.map(readTime) };
+}
 
 function focusOf(timeline: TimelineEvent[]): string[] {
   const f = [...timeline].reverse().find((e) => e.action === "focus");
@@ -64,6 +114,8 @@ export function CanvasStage({
   // Verbergen geldt voor deze stap: bij de volgende stap staat de kaart weer open, zodat je een oefening niet mist.
   const [hiddenAt, setHiddenAt] = useState<number | null>(null);
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
+  const example = exhibit ? null : (exampleFor(scene, step)?.example ?? null);
+  const hasCard = Boolean(exhibit || example);
   const toggleCard = () => setHiddenAt((h) => (h === sceneStep ? null : sceneStep));
   // Hele model in beeld, alleen voor deze stap (overzichtskaartje).
   const [overviewAt, setOverviewAt] = useState<number | null>(null);
@@ -103,12 +155,13 @@ export function CanvasStage({
     const t = window.setTimeout(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), 0);
     return () => window.clearTimeout(t);
   }, []);
-  useEffect(() => {
-    if (manual || reduced || guide.length < 2) return;
-    const timers = guide.slice(1).map((_, i) => window.setTimeout(() => setBeatFor({ key: beatKey, i: i + 1, manual: false }), BEAT * (i + 1)));
-    return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [beatKey, manual, reduced, guide]);
+  // De speler meldt welke zin aan de beurt is; wie zelf een zin kiest, neemt de regie over.
+  const onBeat = (i: number) => setBeatFor((b) => (b.key === beatKey && b.manual ? b : { key: beatKey, i, manual: false }));
   const goBeat = (i: number) => setBeatFor({ key: beatKey, i, manual: true });
+  const schedule = useMemo(() => beatSchedule(scene, variant ?? step.timeline, guide, marks), [scene, step, variant, guide, marks]);
+  // Plek van de ondertitel en de inspector: per zin één kant kiezen en daarna rustig meebewegen.
+  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f" } | null>(null);
+  const inspPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f" } | null>(null);
 
   // Objectinspector: Esc sluit, en de focus gaat naar de kaart zodra hij opent.
   const selectedDef = selected ? scene.objects.find((o) => o.id === selected) ?? null : null;
@@ -126,8 +179,9 @@ export function CanvasStage({
     const own = variant ? focusOf(variant) : [];
     return own.length ? own : focusOf(step.timeline);
   }, [step, variant]);
-  const anchor = step.anchor ?? focusIds[0] ?? null;
-  const showCard = Boolean(exhibit && hiddenAt !== sceneStep);
+  // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
+  const anchor = step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null));
+  const showCard = Boolean(hasCard && hiddenAt !== sceneStep);
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
   const dimCss = useMemo(() => {
@@ -232,33 +286,90 @@ export function CanvasStage({
           pin.style.visibility = "visible";
           pin.style.transform = `translate(${(r.left - c.left - 11).toFixed(1)}px, ${(r.top - c.top - 11).toFixed(1)}px)`;
         });
-        // Ondertitel naast het object van de huidige zin; zonder object linksboven onder de kijkwijzer.
+        // Ondertitel naast het object van de huidige zin. De kant (rechts, links, eronder) wordt per zin
+        // één keer gekozen; daarna volgt de kaart het object rustig (camera, zoom) zonder te springen.
+        // Een object dat nog binnenkomt, wacht: de zin verschijnt als het object er is.
+        // Zonder object staat de zin als ondertitel onderin het model.
         const d = diagram.current?.getBoundingClientRect();
-        const place = (el: HTMLElement | null, id: string | null, fallback: [number, number]) => {
+        const place = (el: HTMLElement | null, id: string | null, key: string, mem: { current: { key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f" } | null }) => {
           if (!el || !d) return;
-          const r = id ? rectOf(id) : null;
           const w = el.offsetWidth;
           const h = el.offsetHeight;
-          let x = fallback[0];
-          let y = fallback[1];
-          if (r) {
-            const right = r.right - c.left + 14;
-            const left = r.left - c.left - 14 - w;
-            x = right + w < d.right - c.left - 12 ? right : left > d.left - c.left + 12 ? left : Math.max(12, Math.min(r.left - c.left, d.right - c.left - w - 12));
-            y = right + w < d.right - c.left - 12 || left > d.left - c.left + 12 ? r.top - c.top + r.height / 2 - h / 2 : r.bottom - c.top + 10;
-            y = Math.max(d.top - c.top + 64, Math.min(y, d.bottom - c.top - h - 92));
+          const L = d.left - c.left;
+          const R = d.right - c.left;
+          const T = d.top - c.top;
+          const B = d.bottom - c.top;
+          let m = mem.current && mem.current.key === key ? mem.current : null;
+          const g = id ? root.querySelector<SVGGElement>(`[data-scene] [data-object="${CSS.escape(id)}"]`) : null;
+          const r = id ? rectOf(id) : null;
+          const ready = r && Number(g?.getAttribute("opacity") ?? "1") > 0.35;
+          if (id && !ready && !m) {
+            el.style.visibility = "hidden";
+            return;
           }
-          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          let tx: number;
+          let ty: number;
+          // Kant kiezen: rechts, links, eronder of erboven, de eerste die binnen het model valt en geen
+          // ander object bedekt. Lukt dat nergens, dan de plek die het minst bedekt.
+          const spot = (sd: "r" | "l" | "b" | "a", q: DOMRect) => {
+            const x = sd === "r" ? q.right - c.left + 14 : sd === "l" ? q.left - c.left - 14 - w : q.left - c.left + q.width / 2 - w / 2;
+            const y = sd === "b" ? q.bottom - c.top + 10 : sd === "a" ? q.top - c.top - 10 - h : q.top - c.top + q.height / 2 - h / 2;
+            return [x, y] as const;
+          };
+          const pick = (q: DOMRect): "r" | "l" | "b" | "a" => {
+            const others: DOMRect[] = [];
+            root.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((o) => {
+              if (o.dataset.object === id || Number(o.getAttribute("opacity") ?? "1") < 0.05) return;
+              const b = o.getBoundingClientRect();
+              if (b.width > 1) others.push(b);
+            });
+            let best: "r" | "l" | "b" | "a" = "b";
+            let bestCost = Infinity;
+            (["r", "l", "b", "a"] as const).forEach((sd, k) => {
+              const [x, y] = spot(sd, q);
+              const out = x < L + 8 || x + w > R - 8 || y < T + 60 || y + h > B - 88;
+              const ax = x + c.left;
+              const ay = y + c.top;
+              const cover = others.reduce((sum, o) => sum + Math.max(0, Math.min(ax + w, o.right) - Math.max(ax, o.left)) * Math.max(0, Math.min(ay + h, o.bottom) - Math.max(ay, o.top)), 0);
+              const cost = (out ? 1e7 : 0) + cover + k;
+              if (cost < bestCost) {
+                bestCost = cost;
+                best = sd;
+              }
+            });
+            return best;
+          };
+          const side = m?.side ?? (!id ? "f" : pick(r!));
+          if (side === "f" || !r || !ready) {
+            if (side === "f") {
+              tx = L + (R - L - w) / 2;
+              ty = B - h - 78;
+            } else {
+              tx = m!.x;
+              ty = m!.y;
+            }
+          } else {
+            [tx, ty] = spot(side as "r" | "l" | "b" | "a", r);
+            ty = Math.max(T + 60, Math.min(ty, B - h - 88));
+            tx = Math.max(L + 8, Math.min(tx, R - w - 8));
+          }
+          if (!m) m = { key, x: tx, y: ty, side };
+          else {
+            m.x += (tx - m.x) * 0.3;
+            m.y += (ty - m.y) * 0.3;
+          }
+          mem.current = m;
+          el.style.transform = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
           el.style.visibility = "visible";
         };
-        place(caption.current, (!allLines && !reduced && marks[beat]) || null, [14, 92]);
-        if (selected) place(inspector.current, selected, [14, 92]);
+        place(caption.current, (!allLines && !reduced && marks[beat]) || null, `${beatKey}:${beat}`, capPos);
+        if (selected) place(inspector.current, selected, `${sceneStep}:${selected}`, inspPos);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [anchor, marks, showCard, sceneStep, focusIds, overview, beat, allLines, reduced, selected]);
+  }, [anchor, marks, showCard, sceneStep, focusIds, overview, beat, beatKey, allLines, reduced, selected]);
 
   const anchorDef = anchor ? scene.objects.find((o) => o.id === anchor) : null;
 
@@ -302,6 +413,8 @@ export function CanvasStage({
           hud={legend}
           selected={selected}
           onSelect={onSelect}
+          beats={!manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
+          onBeat={onBeat}
           className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
         />
         {/* Kijkwijzer: linksboven alleen de stand (puntjes); de zin zelf staat als ondertitel bij het object. */}
@@ -418,8 +531,9 @@ export function CanvasStage({
               ref={(el) => {
                 pins.current[i] = el;
               }}
-              className={cn("canvas-pin absolute left-0 top-0 grid size-[22px] place-items-center rounded-full bg-bg-inverse font-mono text-[11px] text-fg-inverse shadow-raised transition-opacity", beats && i !== beat && "opacity-45")}
-              style={{ visibility: "hidden", ["--pin-delay" as string]: `${beats ? i * BEAT + 300 : 300 + i * 500}ms` }}
+              className="canvas-pin absolute left-0 top-0 grid size-[22px] place-items-center rounded-full bg-bg-inverse font-mono text-[11px] text-fg-inverse shadow-raised"
+              data-on={!beats ? "now" : i === beat ? "now" : i < beat ? "past" : "off"}
+              style={{ visibility: "hidden" }}
             >
               {i + 1}
             </span>
@@ -438,7 +552,7 @@ export function CanvasStage({
       </svg>
 
       {/* De kaart: het voorbeeld van deze stap, naast het model. */}
-      {exhibit && showCard && (
+      {hasCard && showCard && (
         <aside
           ref={card}
           className={cn(
@@ -448,7 +562,8 @@ export function CanvasStage({
             sheet === "peek" ? "max-lg:h-[68px] max-lg:overflow-hidden" : sheet === "half" ? "max-lg:h-[40dvh] max-lg:overflow-y-auto" : "max-lg:h-[86dvh] max-lg:overflow-y-auto",
             !inView && "max-lg:hidden",
           )}
-          data-exhibit={exhibit}
+          data-exhibit={exhibit ?? undefined}
+          data-example-card={example ? example.kind : undefined}
           data-sheet={sheet}
           aria-label="Voorbeeld bij deze stap"
         >
@@ -495,11 +610,11 @@ export function CanvasStage({
                 onPick={(id) => setPredicted((p) => ({ ...p, [sceneStep]: id }))}
               />
             )}
-            {(!step.predict || predicted[sceneStep] !== undefined) && <ExhibitSlot key={exhibit} id={exhibit} />}
+            {(!step.predict || predicted[sceneStep] !== undefined) && (exhibit ? <ExhibitSlot key={exhibit} id={exhibit} /> : example ? <ExampleCard key={`${sceneStep}:${example.title}`} example={example} /> : null)}
           </div>
         </aside>
       )}
-      {exhibit && !showCard && (
+      {hasCard && !showCard && (
         <button type="button" onClick={toggleCard} className="absolute right-[64px] top-[14px] z-10 hidden h-9 items-center gap-1.5 rounded-[10px] bg-bg-elevated px-3 text-[13px] font-medium text-fg shadow-raised ring-1 ring-inset ring-line-strong hover:bg-bg-muted lg:inline-flex">
           <PanelRightOpen className="size-4" aria-hidden />
           Toon voorbeeld

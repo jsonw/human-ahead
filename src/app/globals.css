@@ -564,15 +564,31 @@
   animation: marquee 60s linear infinite;
 }
 
-/* Canvasweergave: genummerde markeringen verschijnen na elkaar bij hun object. De positie zet de speler zelf (transform). */
+/* Canvasweergave: genummerde markeringen verschijnen bij hun zin. De positie zet de speler zelf (transform). */
 .canvas-pin {
-  animation: pin-in 320ms var(--ease-settle) both;
-  animation-delay: var(--pin-delay, 0ms);
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 260ms var(--ease-settle),
+    scale 320ms var(--ease-settle);
 }
-@keyframes pin-in {
+.canvas-pin[data-on="now"] {
+  opacity: 1;
+  scale: 1;
+}
+.canvas-pin[data-on="past"] {
+  opacity: 0.45;
+  scale: 0.86;
+}
+
+/* Ondertitel bij het object: zachte verschijning per zin (positie zet de speler zelf, met een rustige volgbeweging). */
+.canvas-caption {
+  animation: caption-in 300ms var(--ease-settle) both;
+}
+@keyframes caption-in {
   from {
     opacity: 0;
-    scale: 0.6;
+    scale: 0.97;
   }
   to {
     opacity: 1;
@@ -580,16 +596,24 @@
   }
 }
 
-/* Ondertitel bij het object: zachte verschijning per zin (positie zet de speler zelf). */
-.canvas-caption {
-  animation: caption-in 280ms var(--ease-settle) both;
+/* Voorbeeldkaart: de regels verschijnen kort na elkaar, zodat het oog meeleest. */
+.example-in {
+  animation: example-in 360ms var(--ease-settle) both;
+  animation-delay: var(--in, 0ms);
 }
-@keyframes caption-in {
+@keyframes example-in {
   from {
     opacity: 0;
+    translate: 0 4px;
   }
   to {
     opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .example-in {
+    animation-delay: 0ms !important;
   }
 }
 

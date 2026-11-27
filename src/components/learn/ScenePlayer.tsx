@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ArrowLeft, ArrowRight, Check, ExternalLink, PanelRightClose, PanelRightOpen, X } from "lucide-react";
 import { FocusToggle, NavColumn, frameClass, useLessonChrome } from "@/components/learn/LessonLayout";
 import { stepGuideItems } from "@/engine/guide";
+import { exampleFor } from "@/components/learn/ExampleCard";
 import { cn } from "@/lib/utils";
 import { KeyHints, SCENE_BADGES } from "@/components/learn/LessonChrome";
 import { LessonBar } from "@/components/learn/LessonBar";
@@ -221,6 +222,8 @@ export function ScenePlayer({
     [scene, sceneStep, option, step.guide, step.marks],
   );
   const guide = useMemo(() => guideItems.map((g) => g.text), [guideItems]);
+  // Canvas: staat de callout al als voorbeeldkaart naast het model, dan herhaalt het paneel hem niet.
+  const calloutInCard = !hasExhibit(step.exhibit) && Boolean(exampleFor(scene, step)?.fromCallout);
   const guideMarks = useMemo(() => guideItems.map((g) => g.id ?? ""), [guideItems]);
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
   const guideBody = (
@@ -482,7 +485,7 @@ export function ScenePlayer({
               </details>
             )}
 
-            {step.callout && (
+            {step.callout && !(canvas && calloutInCard) && (
               <div className="mt-[18px] rounded-[10px] bg-info-soft p-4">
                 <p className="eyebrow text-[11px] text-info-text">{step.callout.title}</p>
                 <p className="mt-2 text-[15px] leading-[1.5] text-fg">{step.callout.body}</p>
