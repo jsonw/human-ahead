@@ -70,9 +70,11 @@ test.describe("public site", () => {
     await expect(page).toHaveURL(/\/courses\/ai-voor-ondernemers\/preview\/ai-zonder-jargon/);
     const stage = page.locator("[data-scene]");
     await expect(stage).toBeVisible();
-    // De afronding is de laatste stap van de les; daar staat de vervolgstap: een account maken en verder met les 2.
-    await page.getByRole("tab", { name: /Afronden/ }).click();
-    const cta = page.getByRole("dialog").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
+    // De laatste stap ís de afronding (geen venster); daar staat de vervolgstap: een account maken en verder met les 2.
+    await page.getByRole("tab").last().click();
+    // Geen afrondvenster (de cookiebanner is wel een dialoog, maar geen <dialog>).
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    const cta = page.locator("[data-finale-body]").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
     await expect(cta).toBeVisible();
     expect(await cta.getAttribute("href")).toContain(encodeURIComponent("/app/courses/ai-voor-ondernemers/"));
   });

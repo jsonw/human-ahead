@@ -187,15 +187,16 @@ export const sceneDefSchema = z
     /** Een label op het podium dat zegt wat voor model dit is ("Vereenvoudigd model"). */
     model: z.string().optional(),
     /**
-     * Hoe de les eindigt. "dialog": de laatste stap opent een afrondvenster (standaard).
-     * "inline": de laatste scènestap ís de afronding, met recap en vervolg in het paneel.
+     * Hoe de les eindigt. "inline" (standaard sinds 27-11-2026): de laatste scènestap ís de
+     * afronding, met recap en vervolg in het paneel. "dialog": een extra stap met afrondvenster.
      */
-    ending: z.enum(["dialog", "inline"]).default("dialog"),
+    ending: z.enum(["dialog", "inline"]).default("inline"),
     /**
      * Indeling van het podium. "stack": model met de kaart eronder. "canvas": het model over de volle
      * hoogte, de kaart ernaast met een lijntje aan haar object, genummerde markeringen en focus per stap.
+     * Standaard "canvas" sinds 27-11-2026 (doorgevoerd na de GEO-referentieles).
      */
-    presentation: z.enum(["stack", "canvas"]).default("stack"),
+    presentation: z.enum(["stack", "canvas"]).default("canvas"),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));

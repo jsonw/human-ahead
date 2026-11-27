@@ -36,6 +36,7 @@ export function CanvasStage({
   onSelect,
   legend,
   guide,
+  marks,
   inspect,
 }: {
   scene: SceneDef;
@@ -48,6 +49,8 @@ export function CanvasStage({
   onSelect: (id: string | null) => void;
   legend?: ReactNode;
   guide: string[];
+  /** Per zin van de kijkwijzer het object met dat nummer ("" = geen). */
+  marks: string[];
   /** Tooltipkaart van een aangeklikt object. */
   inspect?: ReactNode;
 }) {
@@ -62,18 +65,32 @@ export function CanvasStage({
   // Hele model in beeld, alleen voor deze stap (overzichtskaartje).
   const [overviewAt, setOverviewAt] = useState<number | null>(null);
   const overview = overviewAt === sceneStep;
+  // Telefoon: het voorbeeld als onderblad. Elke nieuwe stap begint half open.
+  const [sheetFor, setSheetFor] = useState<{ step: number; mode: "peek" | "half" | "full" }>({ step: -1, mode: "half" });
+  const sheet = sheetFor.step === sceneStep ? sheetFor.mode : "half";
+  const setSheet = (mode: "peek" | "half" | "full") => setSheetFor({ step: sceneStep, mode });
+  const cycleSheet = () => setSheet(sheet === "peek" ? "half" : sheet === "half" ? "full" : "peek");
+  const drag = useRef<number | null>(null);
+  const [inView, setInView] = useState(true);
+  useEffect(() => {
+    const frame = wrap.current?.closest("section");
+    if (!frame || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.02 });
+    io.observe(frame);
+    return () => io.disconnect();
+  }, []);
   // Voorspellingen per stap; blijven staan als je terugbladert.
   const [predicted, setPredicted] = useState<Record<number, string>>({});
   const mini = useRef<SVGSVGElement>(null);
   const miniRects = useRef(new Map<string, SVGRectElement>());
   const miniView = useRef<SVGRectElement>(null);
+  const miniBtn = useRef<HTMLButtonElement>(null);
 
   const focusIds = useMemo(() => {
     const own = variant ? focusOf(variant) : [];
     return own.length ? own : focusOf(step.timeline);
   }, [step, variant]);
   const anchor = step.anchor ?? focusIds[0] ?? null;
-  const marks = useMemo(() => step.marks ?? [], [step.marks]);
   const showCard = Boolean(exhibit && hiddenAt !== sceneStep);
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
@@ -125,6 +142,8 @@ export function CanvasStage({
             if (r.width > 1) items.push({ id: g.dataset.object ?? "", r });
           });
           const view = root.querySelector("[data-scene]")?.getBoundingClientRect();
+          // Alleen nodig als er iets buiten de focus valt (of als het hele model al aan staat).
+          if (miniBtn.current) miniBtn.current.style.display = overview || items.some((i) => !focusIds.includes(i.id)) ? "" : "none";
           if (items.length && view) {
             const x0 = Math.min(...items.map((i) => i.r.left));
             const y0 = Math.min(...items.map((i) => i.r.top));
@@ -182,7 +201,7 @@ export function CanvasStage({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [anchor, marks, showCard, sceneStep, focusIds]);
+  }, [anchor, marks, showCard, sceneStep, focusIds, overview]);
 
   const anchorDef = anchor ? scene.objects.find((o) => o.id === anchor) : null;
 
@@ -236,6 +255,7 @@ export function CanvasStage({
         </div>
         {/* Overzicht: het hele model in het klein. Klikken wisselt tussen het hele model en de stap. */}
         <button
+          ref={miniBtn}
           type="button"
           onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
           aria-pressed={overview}
@@ -284,9 +304,48 @@ export function CanvasStage({
 
       {/* De kaart: het voorbeeld van deze stap, naast het model. */}
       {exhibit && showCard && (
-        <aside ref={card} className="stage relative min-w-0 max-lg:shrink-0 lg:min-h-0 lg:overflow-y-auto lg:w-[42%] lg:min-w-[360px] lg:max-w-[540px] lg:border-l lg:border-line" data-exhibit={exhibit} aria-label="Voorbeeld bij deze stap">
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated/95 px-4 py-2.5">
+        <aside
+          ref={card}
+          className={cn(
+            "stage relative min-w-0 lg:min-h-0 lg:w-[42%] lg:min-w-[360px] lg:max-w-[540px] lg:overflow-y-auto lg:border-l lg:border-line",
+            // Telefoon: onderblad over de pagina, met drie standen.
+            "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:border-t max-lg:border-line-strong max-lg:shadow-float max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",
+            sheet === "peek" ? "max-lg:h-[68px] max-lg:overflow-hidden" : sheet === "half" ? "max-lg:h-[40dvh] max-lg:overflow-y-auto" : "max-lg:h-[86dvh] max-lg:overflow-y-auto",
+            !inView && "max-lg:hidden",
+          )}
+          data-exhibit={exhibit}
+          data-sheet={sheet}
+          aria-label="Voorbeeld bij deze stap"
+        >
+          {/* Greep: tikken wisselt de stand, vegen omhoog of omlaag ook. */}
+          <button
+            type="button"
+            onClick={cycleSheet}
+            onPointerDown={(e) => {
+              drag.current = e.clientY;
+            }}
+            onPointerUp={(e) => {
+              const start = drag.current;
+              drag.current = null;
+              if (start === null) return;
+              const dy = e.clientY - start;
+              if (Math.abs(dy) < 30) return;
+              e.preventDefault();
+              setSheet(dy < 0 ? (sheet === "peek" ? "half" : "full") : sheet === "full" ? "half" : "peek");
+            }}
+            aria-expanded={sheet !== "peek"}
+            aria-label={sheet === "full" ? "Voorbeeld kleiner" : "Voorbeeld groter"}
+            className="sticky top-0 z-20 flex w-full touch-none justify-center bg-bg-elevated pb-1 pt-2.5 lg:hidden"
+          >
+            <span className="h-1.5 w-12 rounded-full bg-line-strong" aria-hidden />
+          </button>
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated/95 px-4 py-2.5 max-lg:top-[22px]">
             <p className="min-w-0 truncate font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">Voorbeeld{anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}</p>
+            {sheet !== "peek" && (
+              <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] px-2.5 text-[13px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg lg:hidden">
+                Inklappen
+              </button>
+            )}
             <button type="button" onClick={toggleCard} className="hidden h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg lg:inline-flex" aria-label="Voorbeeld verbergen, model groter">
               <PanelRightClose className="size-4" aria-hidden />
               Verberg

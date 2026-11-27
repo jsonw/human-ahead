@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, ExternalLink, PanelRightClose, PanelRightOpen, X } from "lucide-react";
 import { FocusToggle, NavColumn, frameClass, useLessonChrome } from "@/components/learn/LessonLayout";
-import { stepGuide } from "@/engine/guide";
+import { stepGuideItems } from "@/engine/guide";
 import { cn } from "@/lib/utils";
 import { KeyHints, SCENE_BADGES } from "@/components/learn/LessonChrome";
 import { LessonBar } from "@/components/learn/LessonBar";
@@ -215,7 +215,13 @@ export function ScenePlayer({
   const objective = scene.objective ?? scene.outcomes[0];
   // Kijkwijzer op het podium: wat je in deze stap (of na je keuze) op het diagram ziet gebeuren.
   // Een eigen kijkwijzer van de auteur gaat voor; na een keuze volgt hij wat de keuze laat gebeuren.
-  const guide = useMemo(() => (step.guide && !option ? step.guide : stepGuide(scene, sceneStep, option?.timeline ?? [])), [scene, sceneStep, option, step.guide]);
+  // Met de zinnen komen de objecten mee die het canvas nummert: van de auteur (marks) of afgeleid uit de tijdlijn.
+  const guideItems = useMemo(
+    () => (step.guide && !option ? step.guide.map((text, i) => ({ text, id: step.marks?.[i] || null })) : stepGuideItems(scene, sceneStep, option?.timeline ?? [])),
+    [scene, sceneStep, option, step.guide, step.marks],
+  );
+  const guide = useMemo(() => guideItems.map((g) => g.text), [guideItems]);
+  const guideMarks = useMemo(() => guideItems.map((g) => g.id ?? ""), [guideItems]);
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
   const guideBody = (
     <>
@@ -294,7 +300,7 @@ export function ScenePlayer({
   );
 
   return (
-    <section ref={frameRef} className={cn("surface flex scroll-mt-4 flex-col rounded-[14px]", canvas ? "overflow-hidden max-lg:overflow-y-auto" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
+    <section ref={frameRef} className={cn("surface flex scroll-mt-4 flex-col rounded-[14px]", canvas ? "overflow-hidden max-lg:overflow-y-auto max-lg:pb-[76px]" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
       <h1 className="sr-only">{title}</h1>
       <LessonBar courseTitle={courseTitle} courseHref={courseHref} title={title} tree={nav} actions={<FocusToggle focus={focus} onToggle={toggleFocus} />}>
         {pills}
@@ -329,6 +335,7 @@ export function ScenePlayer({
             onSelect={setSelected}
             legend={legend || undefined}
             guide={guide}
+            marks={guideMarks}
             inspect={selectedDef && (
               <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-70">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>

@@ -53,7 +53,7 @@ test.describe("demo member experience", () => {
     await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
 
     // De afrondknop staat pas op de laatste stap.
-    // Afronden is een dialoog die je vanaf de laatste stap opent.
+    // Afronden is een dialoog die je vanaf de laatste stap opent (tekstlessen houden het venster).
     const complete = page.getByRole("button", { name: /^(Rond deze les af|Ongedaan maken)$/ });
     await expect(complete).toBeHidden();
     await tabs.nth(total - 1).click();
@@ -111,23 +111,17 @@ test.describe("demo member experience", () => {
     await expect(stage).toHaveAttribute("data-playing", "true");
     expect(page.url()).toMatch(/#stap-\d+$/);
 
-    // Laatste scènestap: alles in beeld, leerdoelen afgevinkt; daarna de afronding als eigen stap.
+    // Laatste scènestap ís de afronding: alles in beeld, en in het paneel de afrondknop en de notities. Geen venster.
     await page.getByRole("tab", { name: /Samengevat/ }).click();
     await page.waitForTimeout(3500);
     expect(await visibleObjects()).toBe(7);
-    await page.getByRole("button", { name: "Naar afronden" }).click();
-    await expect(page.getByRole("tab", { name: "Afronden" })).toHaveAttribute("aria-selected", "true");
-    // Afronden is een modale dialoog over de les, met de afrondknop en de notities.
-    const dialog = page.getByRole("dialog", { name: /Dit neem je mee/ });
-    await expect(dialog).toBeVisible();
-    // Eén hoofdactie: afronden, of (al afgerond) door naar de volgende les met ongedaan maken als tekstlink.
-    await expect(dialog.getByRole("button", { name: "Rond deze les af" }).or(dialog.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
-    await dialog.getByText("Jouw notities").click();
-    await expect(dialog.getByRole("textbox")).toBeVisible();
-    // Sluiten brengt je terug naar de laatste stap.
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(page.getByRole("tab", { name: /Samengevat/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: "Afronden" })).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    const finale = page.locator("[data-finale-body]");
+    // Eén hoofdactie: afronden, of (al afgerond) door naar de volgende les met ongedaan maken.
+    await expect(finale.getByRole("button", { name: "Rond deze les af" }).or(finale.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
+    await finale.getByText("Jouw notities").click();
+    await expect(finale.getByRole("textbox")).toBeVisible();
   });
 
   test("every animated lesson plays all steps and choices without errors or leftovers", async ({ page }) => {
@@ -146,8 +140,8 @@ test.describe("demo member experience", () => {
       const stage = page.locator("[data-scene]");
       await expect(stage, path).toBeVisible();
       const tabs = page.getByRole("tab");
-      // De laatste pil is de afronding (geen scène); die hoort niet bij de afspeelcontrole.
-      const total = (await tabs.count()) - 1;
+      // Elke pil is een scènestap; de laatste is tegelijk de afronding.
+      const total = await tabs.count();
       expect(total, path).toBeGreaterThanOrEqual(5);
       for (let i = 0; i < total; i++) {
         await tabs.nth(i).click();
@@ -164,8 +158,7 @@ test.describe("demo member experience", () => {
       await expect(stage).toHaveAttribute("data-playing", "false", { timeout: 25000 });
       const particles = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
       expect(particles, path).toBe(0);
-      await tabs.nth(total).click();
-      const finale = page.getByRole("dialog");
+      const finale = page.locator("[data-finale-body]");
       await expect(finale.getByRole("button", { name: "Rond deze les af" }).or(finale.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
     }
     expect(errors).toEqual([]);
@@ -199,13 +192,13 @@ test.describe("demo member experience", () => {
     await expect(page.locator("h1")).toContainText("AI zonder jargon");
     await expect(page.getByText(/wordt nog geschreven/)).toHaveCount(0);
     // The seeded demo has this course at 100%, so the button toggles from "Afgerond" back to "Rond deze les af" and vice versa.
-    const complete = page.getByRole("dialog").getByRole("button", { name: /^(Rond deze les af|Ongedaan maken)$/ });
+    const complete = page.locator("[data-finale-body]").getByRole("button", { name: /^(Rond deze les af|Ongedaan maken)$/ });
     await complete.scrollIntoViewIfNeeded();
     const before = (await complete.textContent())?.trim();
     await complete.click();
     await expect.poll(async () => (await complete.textContent())?.trim()).not.toBe(before);
     await page.getByRole("button", { name: /Opslaan|Bookmark|Bewaar|bladwijzer/i }).first().click();
-    await page.getByRole("dialog").getByText("Jouw notities").click();
+    await page.locator("[data-finale-body]").getByText("Jouw notities").click();
     const note = page.getByRole("textbox").last();
     // Wacht op de daadwerkelijke serveractie in plaats van een vaste pauze: onder
     // belasting (meerdere workers) duurt opslaan langer dan anderhalve seconde.
@@ -215,7 +208,7 @@ test.describe("demo member experience", () => {
     await note.blur();
     await saved;
     await page.reload();
-    await page.getByRole("dialog").getByText("Jouw notities").click();
+    await page.locator("[data-finale-body]").getByText("Jouw notities").click();
     await expect(page.getByRole("textbox").last()).toHaveValue(/Testnotitie/);
   });
 

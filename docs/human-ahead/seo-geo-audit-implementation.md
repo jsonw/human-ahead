@@ -217,3 +217,13 @@ Toegevoegd in dezelfde ronde:
 Tests na deze aanvulling: unit 74 van 74; e2e 81 geslaagd, 8 overgeslagen, 0 fout; visueel 30 van 30 ongewijzigd.
 
 Nog niet gebouwd: een echt onderblad op de telefoon (nu staat de kaart onder het model; vastzetten van het model lukt niet zolang de pagina eromheen een overflow-instelling heeft).
+
+## Ronde 3 · Afgemaakt en doorgevoerd voor alle scènelessen (27-11-2026)
+
+- **Telefoon:** het voorbeeld is een onderblad met drie standen (ingeklapt, half open, bijna vol). Wisselen gaat met de greep (tikken of vegen) of met "Inklappen". Een nieuwe stap begint half open, en het blad is alleen zichtbaar zolang de les in beeld is.
+- **Standaard voor alle scènelessen:** `presentation: "canvas"` en `ending: "inline"` zijn de standaard in `src/engine/types.ts`. Een scène kan nog steeds `stack` of `dialog` kiezen; terugdraaien voor alles = die twee standaarden terugzetten. Tekstlessen (LessonPlayer) houden hun afrondvenster.
+- **Nummers voor elke les:** de afgeleide kijkwijzer (`stepGuideItems` in `src/engine/guide.ts`) geeft per zin het object terug, zodat ook lessen zonder eigen kijkwijzer genummerde markeringen krijgen. Eén nummer per object.
+- **Overzichtskaartje** verschijnt alleen als een deel van het model buiten de focus valt.
+- **Wat andere lessen (nog) niet hebben:** podiumkaarten, voorspellingen en een eigen kijkwijzer. Die zijn per les inhoudelijk werk; het canvas, de focus, de nummers, de smalle balk, het inklapbare paneel en de afronding in de flow krijgen ze wel meteen.
+
+Tests: unit 74 van 74; e2e 82 geslaagd, 8 overgeslagen, 0 fout (demo- en publieke tests bijgewerkt naar de afronding in de flow; nieuw: onderblad op de telefoon); visueel 30 van 30 ongewijzigd.

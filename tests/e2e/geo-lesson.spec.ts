@@ -153,4 +153,20 @@ test.describe("GEO-referentieles", () => {
     await canvas.locator("[data-predict]").getByRole("button", { name: /Overslaan/ }).click();
     await expect(canvas.locator('[data-exhibit="geo-passage"]')).toContainText("Website B");
   });
+
+  test("telefoon: voorbeeld als onderblad met drie standen", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, 6);
+    const sheet = page.locator("[data-exhibit]");
+    await expect(sheet).toHaveAttribute("data-sheet", "half");
+    await sheet.getByRole("button", { name: "Inklappen" }).click();
+    await expect(sheet).toHaveAttribute("data-sheet", "peek");
+    await sheet.getByRole("button", { name: "Voorbeeld groter" }).click();
+    await expect(sheet).toHaveAttribute("data-sheet", "half");
+    await sheet.getByRole("button", { name: "Voorbeeld groter" }).click();
+    await expect(sheet).toHaveAttribute("data-sheet", "full");
+    // Een nieuwe stap begint weer half open.
+    await page.locator("body").press("ArrowRight");
+    await expect(page.locator("[data-exhibit]")).toHaveAttribute("data-sheet", "half");
+  });
 });
