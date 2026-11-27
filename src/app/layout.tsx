@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  // Testomgeving (SITE_NOINDEX=1): niet in zoekmachines, zodat de echte site later geen dubbele inhoud heeft.
+  ...(process.env.SITE_NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
   openGraph: {
     type: "website",
     locale: "nl_NL",
