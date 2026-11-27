@@ -115,3 +115,7 @@ Ze delen hetzelfde podium, dezelfde regie (één vraag, het object dat aan de be
 - Het label van de lijn Werkwijze → Positionering is "voorwaarden": daar gaat hij over in stap 6.
 - Het overzichtskaartje lag op een smal podium over objecten; het is nu een knop "Hele model" naast "Legenda", in dezelfde rij.
 - Meer ruimte bovenin het model voor de kijkwijzer van twee regels.
+
+## Knipperende lijnen opgelost (27 november 2026, "glitched nog steeds heel snel")
+
+Oorzaak in de engine, niet in de les: in de diagramweergave ontweek elke lijn de lijnen van het **vorige** frame. Twee lijnen die elkaar ontweken, wisselden zo elk frame van route (bij 60 beelden per seconde: knipperen), en hun labels sprongen mee. Nu worden de lijnen binnen hetzelfde frame in een vaste volgorde gelegd; elke lijn ontwijkt de lijnen die al liggen. Daarnaast respecteert de diagramweergave nu `shape: "straight"` (de ster rond Positionering werd eerst alsnog als route getekend). Gemeten: 0 wijzigingen op een stilstaande stap; `tests/e2e/example-cards.spec.ts` bewaakt dit.

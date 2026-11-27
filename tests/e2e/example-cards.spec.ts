@@ -124,3 +124,23 @@ test.describe("regie van de kijkwijzer", () => {
     await expect(page.locator("[data-canvas]").getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();
   });
 });
+
+test.describe("rust op het podium", () => {
+  test("een stilstaande stap knippert niet: lijnen en labels veranderen niet meer", async ({ page }) => {
+    await open(page, 9);
+    await page.waitForTimeout(1500);
+    const changes = await page.evaluate(async () => {
+      let n = 0;
+      // De speler zet elk frame attributen (vaak met dezelfde waarde); tel alleen echte wijzigingen.
+      const mo = new MutationObserver((ms) => {
+        for (const m of ms) if (m.oldValue !== (m.target as Element).getAttribute(m.attributeName!)) n++;
+      });
+      mo.observe(document.querySelector("[data-scene]")!, { attributes: true, attributeOldValue: true, subtree: true, attributeFilter: ["points", "x", "y", "opacity"] });
+      await new Promise((r) => setTimeout(r, 1500));
+      mo.disconnect();
+      return n;
+    });
+    expect(changes).toBe(0);
+  });
+});
+

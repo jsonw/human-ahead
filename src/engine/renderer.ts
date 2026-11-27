@@ -140,10 +140,10 @@ export class SceneRenderer {
    * dan y) of recht. De uiteinden stoppen aan de rand van de footprint, zodat
    * een pijlpunt of stip zichtbaar is en niet onder het object verdwijnt.
    */
-  private floorPath(c: ConnectionDef, state: SceneState): [number, number][] {
+  private floorPath(c: ConnectionDef, state: SceneState, routed: Map<string, [number, number][]> = new Map()): [number, number][] {
     const a = state.objects[c.from];
     const b = state.objects[c.to];
-    if (isFlat()) return this.diagramPath(c, state);
+    if (isFlat()) return this.diagramPath(c, state, routed);
     const pts: [number, number][] = c.shape === "straight" || c.shape === "arc" ? [[a.x, a.y], [b.x, b.y]] : [[a.x, a.y], [b.x, a.y], [b.x, b.y]];
     const fromDef = this.objects.get(c.from)?.def;
     const toDef = this.objects.get(c.to)?.def;
@@ -158,12 +158,18 @@ export class SceneRenderer {
    * onder of boven de rij langs. De route met de minste botsingen wint, daarna de kortste met
    * de minste knikken. De uiteinden stoppen aan de rand van het blok.
    */
-  private diagramPath(c: ConnectionDef, state: SceneState): [number, number][] {
+  private diagramPath(c: ConnectionDef, state: SceneState, routed: Map<string, [number, number][]>): [number, number][] {
     const a = state.objects[c.from];
     const b = state.objects[c.to];
     const fa = this.objects.get(c.from)?.def;
     const fb = this.objects.get(c.to)?.def;
     if (!fa || !fb) return [[a.x, a.y], [b.x, b.y]];
+    // De auteur koos een rechte lijn (bijvoorbeeld een ster rond één object): geen route zoeken.
+    if (c.shape === "straight") {
+      const p0: [number, number] = [a.x, a.y];
+      const p1: [number, number] = [b.x, b.y];
+      return [exitPoint(p0, p1, footprint(fa)), exitPoint(p1, p0, footprint(fb))];
+    }
     const [aw, ad] = footprint(fa);
     const [bw, bd] = footprint(fb);
     // Obstakels: andere blokken (zwaar) en alle labels onder de blokken, ook het eigen label (licht).
@@ -177,10 +183,10 @@ export class SceneRenderer {
       obstacles.push([o.x - lw, o.y + d / 2 + 0.35, o.x + lw, o.y + d / 2 + 2.0, 300]);
     }
     // Andere lijnen: een kruising kost iets, over dezelfde lijn lopen meer.
-    for (const [id, other] of this.connections) {
-      if (id === c.id || other.floor.length < 2 || (state.connections[id]?.drawn ?? 0) < 0.01) continue;
-      for (let i = 1; i < other.floor.length; i++) {
-        const [p, q] = [other.floor[i - 1], other.floor[i]];
+    for (const [id, floor] of routed) {
+      if (id === c.id || floor.length < 2 || (state.connections[id]?.drawn ?? 0) < 0.01) continue;
+      for (let i = 1; i < floor.length; i++) {
+        const [p, q] = [floor[i - 1], floor[i]];
         obstacles.push([Math.min(p[0], q[0]) - 0.05, Math.min(p[1], q[1]) - 0.05, Math.max(p[0], q[0]) + 0.05, Math.max(p[1], q[1]) + 0.05, 150]);
       }
     }
@@ -283,8 +289,10 @@ export class SceneRenderer {
 
   render(state: SceneState) {
     // Verbindingen op de vloer. Deeltjes meten hun positie langs het pad van dit frame.
+    // Vaste volgorde, binnen dit frame: elke lijn ontwijkt de lijnen die al gelegd zijn. (Eerst ontweken
+    // lijnen elkaars pad van het vórige frame; dan sprongen twee lijnen elk frame heen en weer.)
     const paths = new Map<string, [number, number][]>();
-    for (const [id, node] of this.connections) paths.set(id, this.floorPath(node.def, state));
+    for (const [id, node] of this.connections) paths.set(id, this.floorPath(node.def, state, paths));
     if (isFlat()) this.spreadPorts(paths, state);
     for (const [id, node] of this.connections) {
       const s = state.connections[id];
