@@ -25,7 +25,7 @@ type Status = "idle" | "busy" | "ok" | "warn" | "error" | "waiting";
 
 export type ObjSpec = { id: string; kind: string; label: string; sub?: string; about?: string; example?: string; hue?: "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose" | "clay" | "ink" | "paper"; at?: [number, number]; size?: number; visible?: boolean };
 export type ConnKind = "flow" | "arrow" | "exchange" | "dependency" | "possible";
-export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number; /** Betekenis van de verbinding (standaard: stroom met pakketjes). */ kind?: ConnKind; /** Korte betekenis op de lijn. */ label?: string };
+export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number; /** Betekenis van de verbinding (standaard: stroom met pakketjes). */ kind?: ConnKind; /** Korte betekenis op de lijn. */ label?: string; /** Vorm van de lijn; standaard recht als de objecten op één as liggen, anders een route langs het raster. */ shape?: "straight" | "arc" | "route" };
 
 export type ActionSpec = {
   /** Objecten die in deze stap verschijnen. Wat een stroom of toestand noemt, verschijnt vanzelf. */
@@ -102,9 +102,9 @@ const DRAW_MAX = 600;
 const TRAVEL_MAX = 1600;
 const STATE = 260;
 
-function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind; label?: string } {
+function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind; label?: string; shape?: "straight" | "arc" | "route" } {
   if (Array.isArray(f)) return { from: f[0], to: f[1], tone: (f[2] as Tone) ?? "request", dashed: false, count: 1, kind: "flow" };
-  return { from: f.from, to: f.to, tone: f.tone ?? "request", dashed: Boolean(f.dashed), count: f.count ?? 1, kind: f.kind ?? "flow", label: f.label };
+  return { from: f.from, to: f.to, tone: f.tone ?? "request", dashed: Boolean(f.dashed), count: f.count ?? 1, kind: f.kind ?? "flow", label: f.label, shape: f.shape };
 }
 const cid = (a: string, b: string) => `${a}>${b}`;
 
@@ -193,16 +193,17 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
   const label = new Map(spec.objects.map((o) => [o.id, o.label]));
 
   // Verbindingen: uit expliciete lijst en uit alle stromen (ook in keuzes).
-  const conns = new Map<string, { from: string; to: string; dashed: boolean; kind: ConnKind; label?: string }>();
+  const conns = new Map<string, { from: string; to: string; dashed: boolean; kind: ConnKind; label?: string; shape?: "straight" | "arc" | "route" }>();
   const addConn = (f: FlowSpec) => {
     const n = norm(f);
     const id = cid(n.from, n.to);
     const prev = conns.get(id);
     // Een expliciete betekenis wint van de standaard "stroom"; een stroom in een stap maakt een afhankelijkheid niet ongedaan.
-    if (!prev) conns.set(id, { from: n.from, to: n.to, dashed: n.dashed, kind: n.kind, label: n.label });
+    if (!prev) conns.set(id, { from: n.from, to: n.to, dashed: n.dashed, kind: n.kind, label: n.label, shape: n.shape });
     else {
       if (n.kind !== "flow" && prev.kind === "flow") prev.kind = n.kind;
       if (n.label && !prev.label) prev.label = n.label;
+      if (n.shape && !prev.shape) prev.shape = n.shape;
     }
     return id;
   };
@@ -215,7 +216,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
   const connDefs: SceneInput["connections"] = connOrder.map((id) => {
     const c = conns.get(id)!;
     const axisAligned = pos[c.from][0] === pos[c.to][0] || pos[c.from][1] === pos[c.to][1];
-    return { id, from: c.from, to: c.to, shape: axisAligned ? "straight" : "route", style: c.dashed ? "dashed" : "solid", kind: c.kind, label: c.label };
+    return { id, from: c.from, to: c.to, shape: c.shape ?? (axisAligned ? "straight" : "route"), style: c.dashed ? "dashed" : "solid", kind: c.kind, label: c.label };
   });
 
   const visible = new Set(spec.objects.filter((o) => o.visible).map((o) => o.id));

@@ -107,3 +107,11 @@ Ze delen hetzelfde podium, dezelfde regie (één vraag, het object dat aan de be
 | Zin uit eigen keuzes | Ja; elk deel aanklikbaar om te herzien |
 | Rustig, leesbaar, toegankelijk | Toetsenbord en focus per overgang; minder beweging respecteert de voorkeur |
 | Herbruikbaar | `practice` in het scèneschema, geen code per les |
+
+## Tekst over tekst opgelost (27 november 2026, na screenshot stap 6)
+
+- Een lijnlabel ("wat anders") stond over de ondertitel van Positionering. Lijnlabels houden nu rekening met objecten en objectlabels: ze schuiven naar een ander stuk van de lijn, en verdwijnen als er nergens ruimte is.
+- In deze les lopen de schuine verbindingen naar Positionering recht (een ster), zodat geen twee gestippelde lijnen over hetzelfde stuk lopen. Een verbinding kan daarvoor `shape: "straight"` krijgen in de scène.
+- Het label van de lijn Werkwijze → Positionering is "voorwaarden": daar gaat hij over in stap 6.
+- Het overzichtskaartje lag op een smal podium over objecten; het is nu een knop "Hele model" naast "Legenda", in dezelfde rij.
+- Meer ruimte bovenin het model voor de kijkwijzer van twee regels.

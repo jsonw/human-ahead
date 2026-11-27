@@ -37,10 +37,13 @@ export const positioneringEnKanaalScene = buildScene({
     { id: "ai", kind: "assistant", label: "AI", sub: "geeft opties, beslist niet", about: "Bedenkt alternatieven, speelt concurrent en klant. Een voorstel van AI is een idee om te toetsen, geen bewijs." },
   ],
   // De drie delen van de zin hangen vast aan de positionering; de oefening in stap 3 tekent ze.
+  // Een ster rond de positionering: schuine lijnen recht, zodat geen twee lijnen over hetzelfde stuk lopen.
   connections: [
     { from: "klant", to: "positionering", kind: "dependency", tone: "data", label: "voor wie" },
-    { from: "werkwijze", to: "positionering", kind: "dependency", tone: "data", label: "wat anders" },
-    { from: "bewijs", to: "positionering", kind: "dependency", tone: "data", label: "waarom" },
+    { from: "werkwijze", to: "positionering", kind: "dependency", tone: "data", label: "voorwaarden" },
+    { from: "bewijs", to: "positionering", kind: "dependency", tone: "data", label: "waarom", shape: "straight" },
+    { from: "antwoorden", to: "positionering", kind: "arrow", tone: "data", label: "basis", shape: "straight" },
+    { from: "ondernemer", to: "positionering", kind: "arrow", tone: "request", label: "besluit", shape: "straight" },
   ],
   // Links de drie delen van de zin, in het midden de positionering met de toets erboven, rechts het kanaal.
   grid: {

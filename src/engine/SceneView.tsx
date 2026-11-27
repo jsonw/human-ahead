@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 /** Met een gedokte balk en de kijkwijzer buiten het podium: alleen ruimte voor het modellabel bovenin. */
 const DOCK_INSET = { top: 30, bottom: 8 };
 /** Canvas: bovenin de kijkwijzer, onderin de smalle balk. */
-const RAIL_INSET = { top: 58, bottom: 84 };
+const RAIL_INSET = { top: 84, bottom: 84 };
 /** Tempi van de afspeelbalk, in de volgorde van de knop. */
 const TEMPI = [1, 0.75, 0.5, 1.25];
 const TEMPO_KEY = "ha-tempo";
@@ -58,6 +58,7 @@ export function SceneView({
   reserveBottom = 0,
   subOverride = null,
   quiet = false,
+  railExtra,
 }: {
   scene: SceneDef;
   step: number;
@@ -80,6 +81,8 @@ export function SceneView({
   subOverride?: Record<string, string> | null;
   /** Oefening: geen verbindingslabels (rust op het podium). */
   quiet?: boolean;
+  /** Canvas: extra knop in dezelfde rij als de legenda (bijvoorbeeld "Hele model"), zodat ze nooit overlappen. */
+  railExtra?: ReactNode;
   /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
   variant?: TimelineEvent[] | null;
   variantKey?: string;
@@ -636,8 +639,9 @@ export function SceneView({
             {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line">Sleep om te verschuiven</span>}
             {rail ? (
               <>
+                {railExtra}
                 {hud && (
-                  <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-6 items-center gap-1 rounded-full bg-bg-elevated px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line hover:text-fg">
+                  <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-full bg-bg-elevated px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line hover:text-fg">
                     ? Legenda
                   </button>
                 )}

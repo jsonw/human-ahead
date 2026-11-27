@@ -398,6 +398,24 @@ export function CanvasStage({
           reserveBottom={practice ? DOCK_RESERVE : 0}
           subOverride={ps?.subs ?? null}
           quiet={Boolean(practice)}
+          railExtra={
+            // Overzicht: één kleine knop naast de legenda, die wisselt tussen de stap en het hele model.
+            // Alleen als er iets buiten de focus valt (de frame-lus zet hem aan of uit); niet tijdens het oefenen.
+            !practice && (
+              <button
+                ref={miniBtn}
+                type="button"
+                onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
+                aria-pressed={overview}
+                aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
+                className="pointer-events-auto hidden h-8 items-center gap-1.5 rounded-full bg-bg-elevated px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge lg:inline-flex"
+                data-minimap
+              >
+                {overview ? <Target className="size-3.5" aria-hidden /> : <Maximize className="size-3.5" aria-hidden />}
+                {overview ? "Terug naar de stap" : "Hele model"}
+              </button>
+            )
+          }
           onBeat={onBeat}
           className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
         />
@@ -483,29 +501,6 @@ export function CanvasStage({
               );
             })()}
           </div>
-        )}
-        {/* Overzicht: het hele model in het klein. Klikken wisselt tussen het hele model en de stap. Niet tijdens het oefenen. */}
-        {!practice && (
-        <button
-          ref={miniBtn}
-          type="button"
-          onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
-          aria-pressed={overview}
-          aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
-          className="absolute bottom-[118px] left-[14px] z-10 hidden rounded-[10px] bg-bg-elevated/95 p-1.5 text-left shadow-raised ring-1 ring-inset ring-line-strong transition-colors hover:ring-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge lg:block"
-          data-minimap
-        >
-          <span className="flex items-center justify-between gap-2 px-1 pb-1 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-muted">
-            Overzicht
-            <span className="inline-flex items-center gap-1 normal-case tracking-normal">
-              {overview ? <Target className="size-3" aria-hidden /> : <Maximize className="size-3" aria-hidden />}
-              {overview ? "stap" : "alles"}
-            </span>
-          </span>
-          <svg ref={mini} width="168" height="82" viewBox="0 0 168 82" className="block rounded-[6px] bg-stage" aria-hidden>
-            <rect ref={miniView} fill="none" stroke="var(--edge)" strokeWidth="1.5" rx="3" />
-          </svg>
-        </button>
         )}
 
         {/* Nummers bij de objecten; verschijnen na elkaar, in de volgorde van de kijkwijzer. */}

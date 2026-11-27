@@ -414,7 +414,47 @@ export class SceneRenderer {
     }
 
     this.placeLabels(infos);
+    this.avoidLinkLabels(infos);
     this.renderParticles(state);
+  }
+
+  /** Plekken van de objectlabels van dit frame (voor de lijnlabels). */
+  private labelBoxes: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+
+  /**
+   * Een lijnlabel mag geen object of objectlabel raken. Probeer het midden van elk stuk van de lijn,
+   * het langste eerst; past het nergens, dan geen label (beter geen tekst dan tekst over tekst).
+   */
+  private avoidLinkLabels(infos: Array<{ node: ObjectNode; o: ObjectState; floor: Vec2[]; top: Vec2[] }>) {
+    const boxes = [...this.labelBoxes];
+    for (const i of infos) {
+      if (i.o.opacity <= 0.02) continue;
+      const pts = [...i.floor, ...i.top];
+      boxes.push({ x0: Math.min(...pts.map((p) => p.x)), y0: Math.min(...pts.map((p) => p.y)), x1: Math.max(...pts.map((p) => p.x)), y1: Math.max(...pts.map((p) => p.y)) });
+    }
+    const hit = (b: { x0: number; y0: number; x1: number; y1: number }) => boxes.some((o) => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
+    for (const node of this.connections.values()) {
+      const t = node.text;
+      if (!t || t.getAttribute("opacity") === "0" || node.path.length < 2) continue;
+      const w = (node.def.label ?? "").length * 6.4 + 6;
+      const h = 15;
+      const segs = node.path.slice(1).map((b, k) => ({ a: node.path[k], b, len: Math.hypot(b.x - node.path[k].x, b.y - node.path[k].y) })).sort((x, y) => y.len - x.len);
+      let placed = false;
+      for (const { a, b } of segs) {
+        const horizontal = Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
+        const x = (a.x + b.x) / 2 + (horizontal ? 0 : 6);
+        const y = (a.y + b.y) / 2 - (horizontal ? 9 : 0);
+        const box = horizontal ? { x0: x - w / 2, y0: y - h / 2, x1: x + w / 2, y1: y + h / 2 } : { x0: x, y0: y - h / 2, x1: x + w, y1: y + h / 2 };
+        if (hit(box)) continue;
+        t.setAttribute("x", x.toFixed(1));
+        t.setAttribute("y", y.toFixed(1));
+        t.setAttribute("text-anchor", horizontal ? "middle" : "start");
+        boxes.push(box);
+        placed = true;
+        break;
+      }
+      if (!placed) t.setAttribute("opacity", "0");
+    }
   }
 
   /** Labels onder het object (zie labels.ts); een uitgeweken label krijgt een aanwijslijn. */
@@ -428,6 +468,7 @@ export class SceneRenderer {
         return { id: i.node.def.id, floor: i.floor, top: i.top, text: (i.node.def.label ?? "").toUpperCase(), sub: own ?? (showSub ? i.node.def.sub! : null), priority: own ? 4 : prio(i.node.def.id, i.o), solid: i.o.opacity > 0.2 };
       });
     const placements = new Map(placeLabels(inputs).map((p) => [p.id, p]));
+    this.labelBoxes = Array.from(placements.values()).map((p) => ({ x0: p.x - p.width / 2, y0: p.y - 9, x1: p.x + p.width / 2, y1: p.y + (p.sub ? 22 : 6) }));
     for (const i of infos) {
       const n = i.node;
       const pl = placements.get(n.def.id);
