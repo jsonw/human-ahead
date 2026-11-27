@@ -609,6 +609,24 @@
   }
 }
 
+/* Oefening op het podium: bouwstenen met een donkere plint, zoals de objecten; ze komen kort na elkaar binnen. */
+.practice-slip {
+  box-shadow: 0 3px 0 var(--edge);
+  animation: example-in 360ms var(--ease-settle) both;
+  animation-delay: var(--in, 0ms);
+  transition:
+    translate 160ms var(--ease-settle),
+    box-shadow 160ms var(--ease-settle);
+}
+.practice-slip:hover {
+  translate: 0 -2px;
+  box-shadow: 0 5px 0 var(--edge);
+}
+.practice-slip:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 var(--edge);
+}
+
 /* Voorbeeldkaart: de regels verschijnen kort na elkaar, zodat het oog meeleest. */
 .example-in {
   animation: example-in 360ms var(--ease-settle) both;

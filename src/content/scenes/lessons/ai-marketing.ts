@@ -36,6 +36,12 @@ export const positioneringEnKanaalScene = buildScene({
     { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "kiest en tekent", about: "De eigenaar van Van Dijk. Kiest de positionering en het kanaal, en staat voor de belofte." },
     { id: "ai", kind: "assistant", label: "AI", sub: "geeft opties, beslist niet", about: "Bedenkt alternatieven, speelt concurrent en klant. Een voorstel van AI is een idee om te toetsen, geen bewijs." },
   ],
+  // De drie delen van de zin hangen vast aan de positionering; de oefening in stap 3 tekent ze.
+  connections: [
+    { from: "klant", to: "positionering", kind: "dependency", tone: "data", label: "voor wie" },
+    { from: "werkwijze", to: "positionering", kind: "dependency", tone: "data", label: "wat anders" },
+    { from: "bewijs", to: "positionering", kind: "dependency", tone: "data", label: "waarom" },
+  ],
   // Links de drie delen van de zin, in het midden de positionering met de toets erboven, rechts het kanaal.
   grid: {
     antwoorden: [0, 0], concurrent: [1, 0], ondernemer: [2, 0], ai: [3, 0],
@@ -100,18 +106,53 @@ export const positioneringEnKanaalScene = buildScene({
       short: "Bouw de zin",
       title: "Bouw de positionering uit drie keuzes",
       badge: "techniek",
-      goal: "Zelf een positioneringszin samenstellen en zien welke keuzes zwak zijn.",
-      guide: ["Voor wie: de doelgroep.", "Wat je anders doet: de werkwijze.", "Waarom dat waardevol is: wat klanten zelf schrijven.", "Samen worden ze één zin. Bouw hem in de kaart."],
-      marks: ["klant", "werkwijze", "bewijs", "positionering"],
-      anchor: "positionering",
-      exhibit: "pos-bouwer",
+      goal: "Zelf een positioneringszin samenstellen, één keuze tegelijk, en zien welke keuzes zwak zijn.",
+      practice: {
+        kind: "compose",
+        task: "Bouw de positionering van Van Dijk",
+        store: "ha-pos-kaart-v1",
+        parts: [
+          {
+            id: "wie",
+            object: "klant",
+            question: "Voor wie is Van Dijk er?",
+            options: [
+              { id: "overwegen", text: "Huiseigenaren die een warmtepomp overwegen", short: "warmtepomp-overwegers", tone: "ok", why: "Een groep met een concreet moment: ze twijfelen en zoeken zekerheid." },
+              { id: "iedereen", text: "Iedereen die verwarming nodig heeft", short: "iedereen", tone: "weak", why: "Iedereen is niemand: je kunt dan geen keuze maken in toon, aanbod of kanaal." },
+              { id: "jaren70", text: "Eigenaren van een woning uit de jaren 70 of 80 rond Amersfoort", short: "woning jaren 70-80", tone: "ok", why: "Nog scherper. Het sluit nieuwbouw uit, en dat mag: daar heb je weinig te winnen." },
+            ],
+          },
+          {
+            id: "wat",
+            object: "werkwijze",
+            question: "Wat doet Van Dijk anders dan de concurrent?",
+            options: [
+              { id: "vast", text: "Een vaste prijs en een vaste einddatum op papier", short: "vaste prijs en datum", tone: "ok", why: "Toetsbaar, en geen van de drie concurrenten belooft het. Het is wel een belofte: in stap 6 kijk je of Van Dijk hem kan waarmaken." },
+              { id: "vakmanschap", text: "Vakmanschap en persoonlijke aandacht", short: "vakmanschap", tone: "weak", why: "Dit zegt elke concurrent. Het haalt de concurrententest niet." },
+              { id: "goedkoop", text: "De laagste prijs van de regio", short: "laagste prijs", tone: "warn", why: "Onderscheidend tot een concurrent een actie draait, en het kost marge. Alleen als je kosten echt lager zijn." },
+            ],
+          },
+          {
+            id: "waarom",
+            object: "bewijs",
+            question: "Waarom is dat waardevol voor de klant?",
+            options: [
+              { id: "zeker", text: "Je weet vooraf wat het kost en wanneer het klaar is", short: "zekerheid vooraf", tone: "ok", why: "In de woorden van klanten: dit kwam steeds terug in mails en reviews." },
+              { id: "ervaring", text: "Wij hebben al 25 jaar ervaring", short: "25 jaar ervaring", tone: "weak", why: "Dit gaat over jou, niet over wat de klant ermee wint." },
+              { id: "duurzaam", text: "Je verwarmt duurzaam en toekomstbestendig", short: "duurzaam", tone: "weak", why: "Dat doet elke warmtepomp. Het verklaart niet waarom jij." },
+            ],
+          },
+        ],
+        result: {
+          object: "positionering",
+          template: "Voor {wie} zijn wij het installatiebedrijf met {wat}. Waarom dat telt: {waarom}.",
+          strong: "Drie keuzes die elk iets uitsluiten: dat is een positionering. De volgende vraag is of een concurrent dit ook kan zeggen.",
+          weak: "Er zit een zwakke keuze in (oranje). Klik op dat deel van de zin en kies iets wat een concurrent niet zonder liegen kan overnemen.",
+        },
+      },
       roles: { klant: "Levert het eerste deel: voor wie.", werkwijze: "Levert het tweede deel: wat je anders doet.", bewijs: "Levert het derde deel: waarom het telt, in de woorden van klanten.", positionering: "Hier komen de drie keuzes samen in één zin." },
-      body: ["Elk deel is een keuze, en een goede keuze sluit iets uit. 'Iedereen met een cv-ketel' sluit niemand uit; 'huiseigenaren die een warmtepomp overwegen' wel. Kies in de kaart per deel en lees waarom een keuze sterk of zwak is."],
-      flow: [
-        { from: "klant", to: "positionering", kind: "dependency", tone: "data", label: "voor wie" },
-        { from: "werkwijze", to: "positionering", kind: "dependency", tone: "data", label: "wat anders" },
-        { from: "bewijs", to: "positionering", kind: "dependency", tone: "data", label: "waarom" },
-      ],
+      body: ["Elk deel is een keuze, en een goede keuze sluit iets uit. 'Iedereen met een cv-ketel' sluit niemand uit; 'huiseigenaren die een warmtepomp overwegen' wel. Je kiest één deel tegelijk en leest waarom een keuze sterk of zwak is. Aan het eind komen de drie samen in één zin."],
+      show: ["klant", "werkwijze", "bewijs", "positionering"],
       focus: ["klant", "werkwijze", "bewijs", "positionering"],
     },
     {

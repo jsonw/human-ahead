@@ -173,7 +173,7 @@ test.describe("GEO-referentieles", () => {
 });
 
 test.describe("aandacht en inspectie op het canvas", () => {
-  test("één ondertitel bij het object, objectinspector naast het object, Esc sluit", async ({ page }) => {
+  test("één zin tegelijk in de kijkwijzer (geen zwevende ondertitel), objectinspector naast het object, Esc sluit", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.addInitScript(() => {
       document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";

@@ -45,7 +45,7 @@ describe.each(files.map((f) => [f.replace(/^.*content\/scenes\//, "").replace(/\
           if (st.example) problems.push(`${where}: samenvatting heeft geen voorbeeld nodig (de speler toont de route)`);
           return;
         }
-        if (st.exhibit) return;
+        if (st.exhibit || st.practice) return;
         const ex = st.example;
         if (!ex) {
           problems.push(`${where}: geen voorbeeld`);

@@ -86,11 +86,6 @@ function usePicks() {
 
 const option = (part: PartId, id: string | undefined) => PARTS.find((p) => p.id === part)!.options.find((o) => o.id === id) ?? null;
 
-const TONE = {
-  ok: { ring: "ring-ok bg-ok-soft", text: "text-ok-text", icon: Check, label: "sterk" },
-  warn: { ring: "ring-warn bg-warn-soft", text: "text-warn-text", icon: AlertTriangle, label: "riskant" },
-  weak: { ring: "ring-warn bg-warn-soft", text: "text-warn-text", icon: X, label: "zwak" },
-} as const;
 
 function Sentence({ picks, placeholder = "…" }: { picks: Picks; placeholder?: string }) {
   const part = (id: PartId) => {
@@ -101,65 +96,6 @@ function Sentence({ picks, placeholder = "…" }: { picks: Picks; placeholder?: 
     <p className="text-[15px] leading-[1.7] text-fg">
       Voor {part("wie")} zijn wij het installatiebedrijf met {part("wat")}, zodat {part("waarom")}.
     </p>
-  );
-}
-
-/* ------------------------------------------------------------------ 1. de zin bouwen */
-export function PosBouwer() {
-  const { picks, pick } = usePicks();
-  const chosen = PARTS.map((p) => option(p.id, picks[p.id]));
-  const done = chosen.every(Boolean);
-  const strong = chosen.every((o) => o?.tone === "ok");
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-display text-[15px] font-semibold text-fg">Bouw de positionering van Van Dijk</p>
-        <SimLabel>Oefening</SimLabel>
-      </div>
-      <div className="rounded-[12px] bg-bg-elevated p-3.5 ring-1 ring-inset ring-line" aria-live="polite">
-        <p className="mb-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">Jouw zin</p>
-        <Sentence picks={picks} />
-      </div>
-      {PARTS.map((p) => {
-        const sel = option(p.id, picks[p.id]);
-        return (
-          <fieldset key={p.id} className="space-y-1.5">
-            <legend className="mb-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{p.label}</legend>
-            {p.options.map((o) => {
-              const on = picks[p.id] === o.id;
-              return (
-                <button
-                  key={o.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => pick(p.id, o.id)}
-                  className={cn(
-                    "flex min-h-11 w-full items-center gap-2 rounded-[10px] px-3 text-left text-[14px] leading-snug ring-1 ring-inset transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge",
-                    on ? "bg-bg-inverse text-fg-inverse ring-edge" : "bg-bg-elevated text-fg ring-line-strong hover:bg-bg-muted",
-                  )}
-                >
-                  {o.text}
-                </button>
-              );
-            })}
-            {sel && (
-              <p className={cn("flex items-start gap-1.5 rounded-[8px] px-2.5 py-2 text-[13px] leading-snug text-fg ring-1 ring-inset", TONE[sel.tone].ring)}>
-                {(() => {
-                  const Icon = TONE[sel.tone].icon;
-                  return <Icon className={cn("mt-0.5 size-3.5 shrink-0", TONE[sel.tone].text)} aria-label={TONE[sel.tone].label} />;
-                })()}
-                {sel.why}
-              </p>
-            )}
-          </fieldset>
-        );
-      })}
-      {done && (
-        <p className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5 text-[14px] leading-snug text-fg ring-1 ring-inset ring-line" role="status">
-          {strong ? "Drie keuzes die elk iets uitsluiten. Dat is een positionering. De volgende vraag: kan een concurrent dit ook zeggen?" : "Er zit nog een zwakke keuze in. Kies per deel iets dat een concurrent niet zonder liegen kan overnemen."}
-        </p>
-      )}
-    </div>
   );
 }
 

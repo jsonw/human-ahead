@@ -432,8 +432,20 @@ export function ScenePlayer({
                 {step.goal ?? objective}
               </p>
             )}
-            {/* Canvas: één kernalinea zichtbaar; meer uitleg ingeklapt, zodat lezen en kijken niet concurreren. */}
-            {(() => {
+            {/* Oefenstap: het podium is de opdracht; de uitleg staat ingeklapt klaar voor wie hem wil. */}
+            {canvas && step.practice ? (
+              <details className="group mt-[18px] rounded-[10px] border border-line" data-more-body data-practice-panel>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+                  Uitleg bij deze opdracht
+                  <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
+                </summary>
+                <div className="space-y-2.5 px-4 pb-4 text-[16px] leading-[1.6] text-fg">
+                  {step.body.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </details>
+            ) : (() => {
               const split = canvas && step.body.length > 1 && step.body.join(" ").length > 380;
               const shown = split ? step.body.slice(0, 1) : step.body;
               return (

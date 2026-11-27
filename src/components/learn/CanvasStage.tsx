@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Maximize, PanelRightClose, PanelRightOpen, Target, X } from "lucide-react";
 import { SceneView } from "@/engine/SceneView";
 import { familyOf, labelOf } from "@/engine/primitives";
@@ -9,6 +9,7 @@ import type { SceneDef, StepDef, TimelineEvent } from "@/engine/types";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
 import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
 import { beatSchedule } from "@/engine/beats";
+import { PracticeCompose, type PracticeState } from "@/components/learn/PracticeCompose";
 import { cn } from "@/lib/utils";
 
 /**
@@ -64,8 +65,15 @@ export function CanvasStage({
   // Verbergen geldt voor deze stap: bij de volgende stap staat de kaart weer open, zodat je een oefening niet mist.
   const [hiddenAt, setHiddenAt] = useState<number | null>(null);
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
-  const example = exhibit ? null : (exampleFor(scene, step)?.example ?? null);
-  const hasCard = Boolean(exhibit || example);
+  // Oefenstap: de oefening ís het podium. Geen kaart, geen ondertitel, geen nummers.
+  const practice = step.practice ?? null;
+  const [pState, setPState] = useState<{ key: string; s: PracticeState } | null>(null);
+  const onPractice = useCallback((s: PracticeState) => setPState({ key: `${sceneStep}`, s }), [sceneStep]);
+  const ps = practice && pState?.key === `${sceneStep}` ? pState.s : null;
+  // Tijdens het oefenen opent een klik op een object geen inspector (de renderer blijft dezelfde).
+  const ignoreSelect = useCallback(() => {}, []);
+  const example = exhibit || practice ? null : (exampleFor(scene, step)?.example ?? null);
+  const hasCard = !practice && Boolean(exhibit || example);
   const toggleCard = () => setHiddenAt((h) => (h === sceneStep ? null : sceneStep));
   // Hele model in beeld, alleen voor deze stap (overzichtskaartje).
   const [overviewAt, setOverviewAt] = useState<number | null>(null);
@@ -92,7 +100,6 @@ export function CanvasStage({
   const miniRects = useRef(new Map<string, SVGRectElement>());
   const miniView = useRef<SVGRectElement>(null);
   const miniBtn = useRef<HTMLButtonElement>(null);
-  const caption = useRef<HTMLDivElement>(null);
   const inspector = useRef<HTMLDivElement>(null);
   const diagram = useRef<HTMLDivElement>(null);
 
@@ -111,8 +118,7 @@ export function CanvasStage({
   const onBeat = (i: number) => setBeatFor((b) => (b.key === beatKey && b.manual ? b : { key: beatKey, i, manual: false }));
   const goBeat = (i: number) => setBeatFor({ key: beatKey, i, manual: true });
   const schedule = useMemo(() => beatSchedule(scene, variant ?? step.timeline, guide, marks), [scene, step, variant, guide, marks]);
-  // Plek van de ondertitel en de inspector: per zin één kant kiezen en daarna rustig meebewegen.
-  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f" } | null>(null);
+  // Plek van de inspector: één kant kiezen en daarna rustig meebewegen.
   const inspPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f" } | null>(null);
 
   // Objectinspector: Esc sluit, en de focus gaat naar de kaart zodra hij opent.
@@ -132,7 +138,7 @@ export function CanvasStage({
     return own.length ? own : focusOf(step.timeline);
   }, [step, variant]);
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
-  const anchor = step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null));
+  const anchor = practice ? null : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
   const showCard = Boolean(hasCard && hiddenAt !== sceneStep);
   // Laptop en groter: de kaart ligt óp het podium (rechts); de camera houdt die ruimte vrij.
   const [cardSpace, setCardSpace] = useState(0);
@@ -157,7 +163,11 @@ export function CanvasStage({
   }, [showCard, sceneStep]);
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
+  // In de oefening: alleen de objecten van de oefening scherp.
+  const stageFocus = practice ? [...practice.parts.map((p) => p.object), practice.result.object] : focusIds;
+  const stageFocusKey = stageFocus.join("|");
   const dimCss = useMemo(() => {
+    const focusIds = stageFocusKey ? stageFocusKey.split("|") : [];
     if (!focusIds.length || focusIds.length >= scene.objects.length) return "";
     const f = new Set(focusIds);
     const keepObj = focusIds.map((id) => `[data-object="${id}"]`).join(",");
@@ -165,7 +175,42 @@ export function CanvasStage({
     const links = scene.connections.filter((c) => f.has(c.from) && f.has(c.to)).map((c) => `[data-link="${c.id}"]`);
     const sel = [`[data-canvas] [data-object]:not(${keepObj})`, `[data-canvas] [data-label-for]:not(${keepLabel})`, `[data-canvas] [data-link]${links.length ? `:not(${links.join(",")})` : ""}`];
     return `${sel.join(",")}{filter:opacity(.28) saturate(.5);transition:filter .45s ease}`;
-  }, [focusIds, scene]);
+  }, [stageFocusKey, scene]);
+
+  // Oefening klaar: de onderdelen verbinden zich met het resultaat (een eigen tijdlijn, zoals bij een keuze).
+  const practiceVariant = useMemo<TimelineEvent[] | null>(() => {
+    if (!practice || !ps?.done) return null;
+    const ev: TimelineEvent[] = [];
+    practice.parts.forEach((p, i) => {
+      const c = scene.connections.find((x) => x.from === p.object && x.to === practice.result.object);
+      if (c) ev.push({ action: "draw", target: c.id, start: i * 320, duration: 460, easing: "easeInOutCubic" });
+    });
+    const t = practice.parts.length * 320 + 200;
+    ev.push({ action: "state", target: practice.result.object, start: t, duration: 0, easing: "linear", state: "ok" });
+    ev.push({ action: "highlight", target: practice.result.object, start: t, duration: 320, easing: "easeOutCubic", on: true });
+    return ev;
+  }, [practice, ps?.done, scene]);
+
+  // Ruimte voor de oefening onderin het podium (laptop); de camera zet het model erboven.
+  const [dockSpace, setDockSpace] = useState(0);
+  useEffect(() => {
+    const root = wrap.current;
+    const dock = root?.querySelector<HTMLElement>("[data-practice]");
+    if (!practice || !root || !dock || typeof ResizeObserver === "undefined") {
+      const t = window.setTimeout(() => setDockSpace(0), 0);
+      return () => window.clearTimeout(t);
+    }
+    const measure = () => {
+      const lg = window.matchMedia("(min-width: 64rem)").matches;
+      const r = root.getBoundingClientRect();
+      const k = dock.getBoundingClientRect();
+      setDockSpace(lg ? Math.max(0, Math.round(r.bottom - k.top + 12)) : 0);
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(dock);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [practice, sceneStep]);
 
   // Lijntje en nummers volgen de objecten op het scherm (camera, zoom, slepen): elk frame meten, direct in de DOM zetten.
   useEffect(() => {
@@ -337,9 +382,6 @@ export function CanvasStage({
           el.style.transform = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
           el.style.visibility = "visible";
         };
-        // Een zin zonder eigen nummer (zelfde object als eerder, of geen object) blijft bij het laatste object.
-        const capId = !allLines && !reduced ? (marks.slice(0, beat + 1).reverse().find(Boolean) ?? null) : null;
-        place(caption.current, capId, `${beatKey}:${beat}`, capPos);
         if (selected) place(inspector.current, selected, `${sceneStep}:${selected}`, inspPos);
       }
       raf = requestAnimationFrame(tick);
@@ -380,23 +422,27 @@ export function CanvasStage({
           scene={scene}
           step={sceneStep}
           onStepChange={onStepChange}
-          variant={variant}
-          variantKey={variantKey}
+          variant={practice ? practiceVariant : variant}
+          variantKey={practice ? `practice:${ps?.done ? 1 : 0}` : variantKey}
           fill
           frameless
           rail
-          frameIds={overview ? undefined : focusIds}
+          frameIds={practice ? stageFocus : overview ? undefined : focusIds}
           maxZoom={2.2}
-          hud={legend}
-          selected={selected}
-          onSelect={onSelect}
-          beats={!manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
+          hud={practice ? undefined : legend}
+          selected={practice ? (ps?.target ?? null) : selected}
+          onSelect={practice ? ignoreSelect : onSelect}
+          beats={!practice && !manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
           reserveRight={showCard ? cardSpace : 0}
+          reserveBottom={practice ? dockSpace : 0}
+          subOverride={ps?.subs ?? null}
+          quiet={Boolean(practice)}
           onBeat={onBeat}
           className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
         />
-        {/* Kijkwijzer: linksboven alleen de stand (puntjes); de zin zelf staat als ondertitel bij het object. */}
-        <div className="pointer-events-none absolute left-[14px] right-20 top-[14px] z-10 hidden flex-col items-start gap-2 lg:flex">
+        {/* Kijkwijzer linksboven: de stand (puntjes) en de zin van nu. Het nummer staat bij het object;
+            geen zwevende ondertitel over het model (walkthrough-audit 27-11-2026). */}
+        <div className={cn("pointer-events-none absolute left-[14px] right-20 top-[14px] z-10 hidden flex-col items-start gap-2", !practice && "lg:flex")}>
           <div className="surface-raised pointer-events-auto max-w-[30rem] px-3 py-2" data-guide>
             {beats ? (
               <div className="flex items-center gap-2">
@@ -413,6 +459,11 @@ export function CanvasStage({
                   <ChevronDown className="size-3.5" aria-hidden />
                 </button>
               </div>
+            ) : null}
+            {beats && guide[beat] ? (
+              <p key={`${beatKey}:${beat}`} className="canvas-caption mt-1.5 text-[14.5px] leading-snug text-fg" aria-live="polite" data-caption>
+                {guide[beat]}
+              </p>
             ) : (
               <div>
                 {guideList}
@@ -425,13 +476,6 @@ export function CanvasStage({
             )}
           </div>
         </div>
-        {/* De zin van nu, naast het object waar hij over gaat (ruimtelijke en temporele nabijheid). */}
-        {beats && guide[beat] && (
-          <div ref={caption} key={`${beatKey}:${beat}`} className="canvas-caption pointer-events-none absolute left-0 top-0 z-[12] hidden max-w-[17rem] rounded-[10px] bg-bg-inverse px-3 py-2 text-[14px] leading-snug text-fg-inverse shadow-float lg:block" style={{ visibility: "hidden" }} aria-live="polite" data-caption>
-            <span className="mr-1.5 font-mono text-[11px] opacity-70">{beat + 1}</span>
-            {guide[beat]}
-          </div>
-        )}
         {/* Objectinspector naast het aangeklikte object. */}
         {selectedDef && (
           <div
@@ -479,7 +523,8 @@ export function CanvasStage({
             })()}
           </div>
         )}
-        {/* Overzicht: het hele model in het klein. Klikken wisselt tussen het hele model en de stap. */}
+        {/* Overzicht: het hele model in het klein. Klikken wisselt tussen het hele model en de stap. Niet tijdens het oefenen. */}
+        {!practice && (
         <button
           ref={miniBtn}
           type="button"
@@ -500,9 +545,10 @@ export function CanvasStage({
             <rect ref={miniView} fill="none" stroke="var(--edge)" strokeWidth="1.5" rx="3" />
           </svg>
         </button>
+        )}
 
         {/* Nummers bij de objecten; verschijnen na elkaar, in de volgorde van de kijkwijzer. */}
-        <div key={`${sceneStep}:${variantKey}`} className="pointer-events-none absolute inset-0 z-[5]" aria-hidden>
+        <div key={`${sceneStep}:${variantKey}`} className={cn("pointer-events-none absolute inset-0 z-[5]", practice && "hidden")} aria-hidden>
           {marks.map((id, i) => (
             <span
               key={`${i}:${id}`}
@@ -519,10 +565,15 @@ export function CanvasStage({
         </div>
       </div>
 
+      {/* Oefenstap: opdracht en bouwstenen op het podium (laptop) of eronder (telefoon). */}
+      {practice && <PracticeCompose key={sceneStep} practice={practice} stage={wrap} onState={onPractice} />}
+
       {/* Op een telefoon staat de kijkwijzer onder het model, zodat hij het niet bedekt. */}
-      <div className="border-b border-line bg-bg-elevated px-4 py-3 lg:hidden" data-guide-mobile>
-        {guideList}
-      </div>
+      {!practice && (
+        <div className="border-b border-line bg-bg-elevated px-4 py-3 lg:hidden" data-guide-mobile>
+          {guideList}
+        </div>
+      )}
 
       {/* Aanwijslijn tussen object en kaart. */}
       <svg className="pointer-events-none absolute inset-0 z-[6] hidden h-full w-full lg:block" aria-hidden>

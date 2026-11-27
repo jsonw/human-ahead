@@ -2,7 +2,7 @@ import { labelDrift, layoutIssues } from "@/engine/layout";
 import { toDiagram } from "@/engine/diagram";
 import { endState, frameFor } from "@/engine/timeline";
 import type { input } from "zod";
-import { defineScene, type SceneDef, type SceneInput, type stepExampleSchema, type TimelineEvent } from "@/engine/types";
+import { defineScene, type Practice, type SceneDef, type SceneInput, type stepExampleSchema, type TimelineEvent } from "@/engine/types";
 
 /**
  * Scènepatronen: een compacte, declaratieve beschrijving → een volledige
@@ -57,6 +57,8 @@ export type StepSpec = ActionSpec & {
   exhibit?: string;
   /** Voorbeeldkaart als data (zie StepExample in engine/types). */
   example?: StepExampleInput;
+  /** Oefening op het podium (zie Practice in engine/types). */
+  practice?: Practice;
   anchor?: string;
   marks?: string[];
   roles?: Record<string, string>;
@@ -319,6 +321,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       guide: st.guide,
       exhibit: st.exhibit,
       example: st.example,
+      practice: st.practice,
       anchor: st.anchor,
       marks: st.marks,
       predict: st.predict,

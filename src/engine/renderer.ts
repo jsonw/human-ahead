@@ -71,6 +71,10 @@ export class SceneRenderer {
   labelLinks: Set<string> | null = null;
   /** Canvas: een groen vinkje alleen bij objecten die in deze stap klaar komen (fout en waarschuwing blijven altijd). */
   badgeObjects: Set<string> | null = null;
+  /** Oefening op het podium: de keuze van de leerling als ondertitel van een object (altijd zichtbaar). */
+  subOverride: Map<string, string> | null = null;
+  /** Oefening: verbindingslabels helemaal uit (rust op het podium). */
+  hideLinkLabels = false;
   private layers: { floor: SVGGElement; rings: SVGGElement; objects: SVGGElement; particles: SVGGElement; over: SVGGElement };
   private lastOrder = "";
 
@@ -337,7 +341,7 @@ export class SceneRenderer {
       node.head.setAttribute("fill", endColor);
       node.tail.setAttribute("fill", endColor);
       node.dots.setAttribute("fill", endColor);
-      if (node.text) node.text.setAttribute("opacity", visible && full && (!this.labelLinks || this.labelLinks.has(node.def.id)) ? (s.active ? "1" : "0.92") : "0");
+      if (node.text) node.text.setAttribute("opacity", visible && full && !this.hideLinkLabels && (!this.labelLinks || this.labelLinks.has(node.def.id)) ? (s.active ? "1" : "0.92") : "0");
       if (visible) {
         const dash = `${node.length * s.drawn} ${node.length}`;
         const dashed = node.def.style === "dashed" || shape.dashed;
@@ -419,8 +423,9 @@ export class SceneRenderer {
     const inputs: LabelInput[] = infos
       .filter((i) => i.o.opacity > 0.02)
       .map((i) => {
+        const own = this.subOverride?.get(i.node.def.id);
         const showSub = Boolean(i.node.def.sub) && (this.scene.subs === "all" || i.o.status !== "idle" || i.o.highlight > 0.5 || i.node.def.id === this.selected);
-        return { id: i.node.def.id, floor: i.floor, top: i.top, text: (i.node.def.label ?? "").toUpperCase(), sub: showSub ? i.node.def.sub! : null, priority: prio(i.node.def.id, i.o), solid: i.o.opacity > 0.2 };
+        return { id: i.node.def.id, floor: i.floor, top: i.top, text: (i.node.def.label ?? "").toUpperCase(), sub: own ?? (showSub ? i.node.def.sub! : null), priority: own ? 4 : prio(i.node.def.id, i.o), solid: i.o.opacity > 0.2 };
       });
     const placements = new Map(placeLabels(inputs).map((p) => [p.id, p]));
     for (const i of infos) {

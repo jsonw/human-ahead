@@ -35,7 +35,8 @@ test.describe("voorbeeldkaarten", () => {
     await open(page, 1);
     const canvas = page.locator("[data-canvas]");
     for (let i = 1; i <= 10; i++) {
-      await expect(canvas.locator("[data-example-card], [data-exhibit]").first(), `stap ${i}`).toBeVisible();
+      // Stap 3 is een oefening op het podium: daar is de oefening de kaart.
+      await expect(canvas.locator("[data-example-card], [data-exhibit], [data-practice]").first(), `stap ${i}`).toBeVisible();
       if (i < 10) await page.locator("body").press("ArrowRight");
     }
     // De kaart ligt op het podium; het model staat links ervan, niet eronder.
@@ -56,15 +57,29 @@ test.describe("voorbeeldkaarten", () => {
 });
 
 test.describe("werkplaats positionering", () => {
-  test("zin bouwen, toetsen, waarmaken, en de kaart bewaart je keuzes", async ({ page }) => {
+  test("oefening op het podium: één vraag tegelijk, uitleg per keuze, de zin uit eigen keuzes", async ({ page }) => {
     await open(page, 3);
-    const card = page.locator('[data-exhibit="pos-bouwer"]');
-    await card.getByRole("button", { name: "iedereen die verwarming nodig heeft" }).click();
-    await expect(card).toContainText("Iedereen is niemand");
-    await card.getByRole("button", { name: "huiseigenaren die een warmtepomp overwegen" }).click();
-    await card.getByRole("button", { name: "een vaste prijs en een vaste einddatum op papier" }).click();
-    await card.getByRole("button", { name: "je vooraf weet wat het kost en wanneer het klaar is" }).click();
-    await expect(card.getByRole("status")).toContainText("Dat is een positionering");
+    const canvas = page.locator("[data-canvas]");
+    // Eén opdracht: geen kaart naast het model, geen ondertitel, geen kijkwijzer.
+    await expect(canvas.locator("[data-practice-head]")).toContainText("Bouw de positionering van Van Dijk");
+    await expect(canvas.locator("[data-exhibit], [data-example-card], [data-caption]")).toHaveCount(0);
+    const dock = canvas.locator("[data-practice]");
+    await expect(dock.getByRole("heading")).toHaveText("Voor wie is Van Dijk er?");
+    // Een zwakke keuze krijgt uitleg; je kunt terug.
+    await dock.getByRole("button", { name: /Iedereen die verwarming nodig heeft/ }).click();
+    await expect(dock).toContainText("Iedereen is niemand");
+    await dock.getByRole("button", { name: "Andere keuze" }).click();
+    await dock.getByRole("button", { name: /Huiseigenaren die een warmtepomp overwegen/ }).click();
+    await dock.getByRole("button", { name: /Volgend onderdeel/ }).click();
+    await expect(dock.getByRole("heading")).toHaveText("Wat doet Van Dijk anders dan de concurrent?");
+    await dock.getByRole("button", { name: /Een vaste prijs en een vaste einddatum/ }).click();
+    await dock.getByRole("button", { name: /Volgend onderdeel/ }).click();
+    await dock.getByRole("button", { name: /Je weet vooraf/ }).click();
+    await dock.getByRole("button", { name: /Bekijk je zin/ }).click();
+    // Het resultaat komt uit de eigen keuzes; de keuzes staan ook op het podium.
+    await expect(dock.locator("[data-practice-result]")).toContainText("Voor huiseigenaren die een warmtepomp overwegen zijn wij het installatiebedrijf met een vaste prijs");
+    await expect(dock.getByRole("status")).toContainText("dat is een positionering");
+    await expect(canvas.locator("[data-scene]")).toContainText("warmtepomp-overwegers");
     // Concurrententest: geen van de drie kan de vaste prijs beloven.
     await page.locator("body").press("ArrowRight");
     const toets = page.locator('[data-exhibit="pos-test"]');
@@ -88,10 +103,10 @@ test.describe("werkplaats positionering", () => {
 test.describe("regie van de kijkwijzer", () => {
   test("pauze zet de zinnen stil; tempo blijft bewaard", async ({ page }) => {
     test.slow();
-    await open(page, 3, false);
+    await open(page, 7, false);
     const canvas = page.locator("[data-canvas]");
     const dots = canvas.getByRole("group", { name: "Zinnen van de kijkwijzer" }).getByRole("button");
-    await expect(dots).toHaveCount(4);
+    await expect(dots).toHaveCount(3);
     await expect(dots.nth(0)).toHaveAttribute("aria-current", "step");
     // Meteen pauzeren: na ruim de leestijd van de eerste zin staat die er nog.
     await canvas.getByRole("button", { name: /^Pauzeren/ }).click();

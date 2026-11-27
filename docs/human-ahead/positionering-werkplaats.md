@@ -39,3 +39,7 @@ Reactie op de aanvullende UX- en contentaudit van de les *Positionering en kanaa
 
 - Testen met echte ondernemers: begrijpen ze het verschil tussen positionering en boodschap; gebruiken ze de kopieerknop?
 - De volgende les (*Je strategie op één pagina*) leest de kaart nog niet automatisch in.
+
+## Tweede ronde: walkthrough (27 november 2026)
+
+De werkplaats-ronde voegde te veel lagen toe (diagram, zwarte ondertitel, grote oefenkaart, paneel, overzicht, labels). Stap 3 is daarom de referentie voor een nieuw patroon: de oefening ís het podium, één vraag tegelijk, de keuze schuift het object in, en de zin komt uit de eigen keuzes. De zwarte zwevende ondertitel is in alle lessen vervangen door één zin in de kijkwijzer. Zie `walkthrough-pattern.md`. De kaart "Bouw de positionering" (`pos-bouwer`) is daarmee vervallen; de slotkaart leest dezelfde bewaarde keuzes.

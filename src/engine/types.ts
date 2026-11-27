@@ -168,6 +168,52 @@ export const stepExampleSchema = z.discriminatedUnion("kind", [
 ]);
 export type StepExample = z.infer<typeof stepExampleSchema>;
 
+/**
+ * Oefening op het podium (walkthrough, 27-11-2026): de leerling stelt iets samen, één onderdeel
+ * tegelijk. Elk onderdeel hoort bij een object op het podium; de gekozen bouwsteen schuift dat object
+ * in. Aan het eind komen de onderdelen samen in het resultaatobject, met feedback. Herbruikbaar per les.
+ */
+export const practiceSchema = z.object({
+  kind: z.literal("compose"),
+  /** De opdracht in één zin ("Bouw de positionering van Van Dijk"). */
+  task: z.string().min(1),
+  parts: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        /** Object op het podium waar de keuze in schuift. */
+        object: z.string().min(1),
+        question: z.string().min(1),
+        options: z
+          .array(
+            z.object({
+              id: z.string().min(1),
+              text: z.string().min(1),
+              /** Korte vorm voor op het podium (onder het object). */
+              short: z.string().min(1),
+              tone: z.enum(["ok", "warn", "weak"]),
+              why: z.string().min(1),
+            }),
+          )
+          .min(2)
+          .max(4),
+      }),
+    )
+    .min(1)
+    .max(5),
+  result: z.object({
+    object: z.string().min(1),
+    /** Zin met {onderdeel-id} als plekken voor de keuzes. */
+    template: z.string().min(1),
+    /** Feedback als alle keuzes sterk zijn, en als er een zwakke tussen zit. */
+    strong: z.string().min(1),
+    weak: z.string().min(1),
+  }),
+  /** Bewaar de keuzes in deze browser onder deze sleutel (voor een latere kaart in de les). */
+  store: z.string().optional(),
+});
+export type Practice = z.infer<typeof practiceSchema>;
+
 export const stepDefSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -194,6 +240,8 @@ export const stepDefSchema = z.object({
   exhibit: z.string().optional(),
   /** Een voorbeeldkaart als data (zie stepExampleSchema). Een `exhibit` gaat voor. */
   example: stepExampleSchema.optional(),
+  /** Oefening op het podium; de stap wordt dan één opdracht (geen kaart, geen kijkwijzer-ondertitel). */
+  practice: practiceSchema.optional(),
   /** Canvasweergave: het object waar de podiumkaart met een lijntje aan vastzit. */
   anchor: z.string().optional(),
   /** Canvasweergave: per zin van de kijkwijzer het object dat dat nummer krijgt ("" = geen). */
@@ -264,6 +312,12 @@ export const sceneDefSchema = z
         } else if (!ids.has(e.target)) {
           ctx.addIssue({ code: "custom", message: `stap ${i + 1}: ${e.action} op onbekend object ${e.target}` });
         }
+      }
+      const pr = s.practice;
+      if (pr) {
+        for (const p of pr.parts) if (!ids.has(p.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening wijst naar onbekend object ${p.object}` });
+        if (!ids.has(pr.result.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening heeft onbekend resultaatobject ${pr.result.object}` });
+        for (const p of pr.parts) if (!pr.result.template.includes(`{${p.id}}`)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: de zin mist de plek {${p.id}}` });
       }
       const ex = s.example;
       if (ex?.at && !ids.has(ex.at)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: voorbeeld hangt aan onbekend object ${ex.at}` });

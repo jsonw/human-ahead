@@ -55,6 +55,9 @@ export function SceneView({
   beats = null,
   onBeat,
   reserveRight = 0,
+  reserveBottom = 0,
+  subOverride = null,
+  quiet = false,
 }: {
   scene: SceneDef;
   step: number;
@@ -69,6 +72,12 @@ export function SceneView({
   onBeat?: (i: number) => void;
   /** Canvas: zoveel px rechts ligt een kaart over het podium; de camera kadert het model links daarvan. */
   reserveRight?: number;
+  /** Canvas: zoveel px onderin ligt een oefening over het podium; het model staat erboven. */
+  reserveBottom?: number;
+  /** Oefening: de keuze van de leerling als ondertitel onder een object. */
+  subOverride?: Record<string, string> | null;
+  /** Oefening: geen verbindingslabels (rust op het podium). */
+  quiet?: boolean;
   /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
   variant?: TimelineEvent[] | null;
   variantKey?: string;
@@ -144,6 +153,7 @@ export function SceneView({
   // Regie: welke zin nu staat, hoe lang hij al leesbaar is, en of de lezer zelf pauzeerde.
   const beatsRef = useRef(beats);
   const reserveRef = useRef(reserveRight);
+  const reserveBRef = useRef(reserveBottom);
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
@@ -177,6 +187,7 @@ export function SceneView({
     onStepRef.current = onStepChange;
     beatsRef.current = beats;
     reserveRef.current = reserveRight;
+    reserveBRef.current = reserveBottom;
     onBeatRef.current = onBeat;
     stepRef.current = step;
     playingRef.current = playing;
@@ -311,11 +322,16 @@ export function SceneView({
       const keepLeft = (f: CameraState | null) => {
         const el = wrapRef.current;
         const px = reserveRef.current;
-        if (!f || !el || !px || !f.h) return f;
+        const pb = reserveBRef.current;
+        if (!f || !el || (!px && !pb) || !f.h) return f;
         const frac = Math.min(px / Math.max(el.clientWidth, 1), 0.6);
+        const fracB = Math.min(pb / Math.max(el.clientHeight, 1), 0.6);
         const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
-        const W = Math.max(f.w / (1 - frac), f.h * aspect);
-        return { ...f, cx: f.cx + (frac * W) / 2, w: W, left: true };
+        // Onderin ruimte: de hoogte groeit en het model schuift omhoog; rechts ruimte: idem in de breedte.
+        const H = f.h / (1 - fracB);
+        const W = Math.max(f.w / (1 - frac), H * aspect);
+        const Hfit = Math.max(H, W / aspect);
+        return { cx: f.cx + (frac * W) / 2, cy: f.cy + (fracB * Hfit) / 2, w: W, h: Hfit, left: px > 0 };
       };
       if (frameKey) {
         const ids = frameKey.split("|").filter((id) => (state.objects[id]?.opacity ?? 0) > 0.01);
@@ -338,7 +354,16 @@ export function SceneView({
     if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
     // Alleen bij een andere ruimte voor de kaart; stap en keuze hebben hun eigen kader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reserveRight]);
+  }, [reserveRight, reserveBottom]);
+
+  // Oefening: keuzes als ondertitel, verbindingslabels uit.
+  const subKey = subOverride ? JSON.stringify(subOverride) : "";
+  useEffect(() => {
+    const r = renderer.current;
+    if (!r) return;
+    r.subOverride = subKey ? new Map(Object.entries(JSON.parse(subKey) as Record<string, string>)) : null;
+    r.hideLinkLabels = quiet;
+  }, [subKey, quiet]);
 
   // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
   useEffect(() => {
