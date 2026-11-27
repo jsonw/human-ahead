@@ -67,6 +67,7 @@ test.describe("werkplaats positionering", () => {
     await expect(dock.getByRole("heading")).toHaveText("Voor wie is Van Dijk er?");
     // Een zwakke keuze krijgt uitleg; je kunt terug.
     await dock.getByRole("button", { name: /Iedereen die verwarming nodig heeft/ }).click();
+    await expect(dock).toContainText("Nog te algemeen");
     await expect(dock).toContainText("Iedereen is niemand");
     await dock.getByRole("button", { name: "Andere keuze" }).click();
     await dock.getByRole("button", { name: /Huiseigenaren die een warmtepomp overwegen/ }).click();
@@ -78,7 +79,8 @@ test.describe("werkplaats positionering", () => {
     await dock.getByRole("button", { name: /Bekijk je zin/ }).click();
     // Het resultaat komt uit de eigen keuzes; de keuzes staan ook op het podium.
     await expect(dock.locator("[data-practice-result]")).toContainText("Voor huiseigenaren die een warmtepomp overwegen zijn wij het installatiebedrijf met een vaste prijs");
-    await expect(dock.getByRole("status")).toContainText("dat is een positionering");
+    await expect(dock.getByRole("status")).toContainText("Wat maakt dit sterk?");
+    await expect(dock).toContainText("Wat moet je nog controleren?");
     await expect(canvas.locator("[data-scene]")).toContainText("warmtepomp-overwegers");
     // Concurrententest: geen van de drie kan de vaste prijs beloven.
     await page.locator("body").press("ArrowRight");

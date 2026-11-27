@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import type { Practice } from "@/engine/types";
 import { cn } from "@/lib/utils";
+import { trackClient } from "@/components/consent/Analytics";
 
 /**
  * Oefening op het podium (walkthrough-patroon, docs/human-ahead/walkthrough-pattern.md).
@@ -21,11 +22,21 @@ export type PracticeState = { target: string | null; subs: Record<string, string
 type Picks = Record<string, string>;
 type Phase = "choose" | "feedback" | "result";
 
+/**
+ * Wat de leerling ziet bij een keuze. Geen absoluut oordeel over een strategie: het oordeel geldt
+ * voor deze oefencasus, en de uitleg zegt altijd wat de keuze doet (walkthrough-review 27-11-2026).
+ */
 const TONE = {
-  ok: { box: "bg-ok-soft ring-ok", icon: Check, text: "text-ok-text", label: "sterk" },
-  warn: { box: "bg-warn-soft ring-warn", icon: AlertTriangle, text: "text-warn-text", label: "riskant" },
-  weak: { box: "bg-warn-soft ring-warn", icon: X, text: "text-warn-text", label: "zwak" },
+  ok: { box: "bg-ok-soft ring-ok", icon: Check, text: "text-ok-text", label: "Goed onderbouwd" },
+  warn: { box: "bg-warn-soft ring-warn", icon: AlertTriangle, text: "text-warn-text", label: "Let op" },
+  weak: { box: "bg-warn-soft ring-warn", icon: X, text: "text-warn-text", label: "Nog te algemeen" },
 } as const;
+
+/** Milliseconden sinds een moment (buiten de render, voor de meting). */
+function since(t: number) {
+  return Math.round(performance.now() - t);
+}
+const clock = () => performance.now();
 
 function load(key: string | undefined): Picks {
   if (!key) return {};
@@ -44,8 +55,12 @@ function save(key: string | undefined, picks: Picks) {
   } catch {}
 }
 
-export function PracticeCompose({ practice, stage, onState }: { practice: Practice; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void }) {
+export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: { practice: Practice; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string }) {
   const parts = practice.parts;
+  // Meten voor de gebruikerstest (alleen met toestemming, zonder identiteit): tijd tot een keuze, herzieningen, uitkomst.
+  const shownAt = useRef(0);
+  const startedAt = useRef(0);
+  const revisions = useRef(0);
   const [picks, setPicks] = useState<Picks>({});
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("choose");
@@ -67,6 +82,11 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
   }, [practice.store, parts]);
 
   const part = parts[Math.min(index, parts.length - 1)];
+  useEffect(() => {
+    if (phase !== "choose") return;
+    shownAt.current = clock();
+    if (!startedAt.current) startedAt.current = shownAt.current;
+  }, [phase, index]);
   const chosen = (pid: string) => parts.find((p) => p.id === pid)?.options.find((o) => o.id === picks[pid]) ?? null;
 
   // De speler hoort wat er op het podium moet gebeuren: welk object is aan de beurt, welke keuzes dragen de objecten.
@@ -99,7 +119,9 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
     const ghost = from.cloneNode(true) as HTMLElement;
     ghost.removeAttribute("id");
     ghost.setAttribute("aria-hidden", "true");
-    Object.assign(ghost.style, { position: "fixed", left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px`, margin: "0", zIndex: "80", pointerEvents: "none" });
+    // Geen eigen in-animatie of overgang op de kopie: alleen de vlucht naar het object.
+    ghost.classList.remove("practice-slip");
+    Object.assign(ghost.style, { animation: "none", transition: "none", boxShadow: "0 3px 0 var(--edge)", position: "fixed", left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px`, margin: "0", zIndex: "80", pointerEvents: "none" });
     document.body.appendChild(ghost);
     const dx = b.left + b.width / 2 - (a.left + a.width / 2);
     const dy = b.top + b.height / 2 - (a.top + a.height / 2);
@@ -115,6 +137,8 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
 
   const pick = (optId: string, el: HTMLElement) => {
     fly(el, part.object);
+    const o = part.options.find((x) => x.id === optId);
+    trackClient("practice_choice", { lesson: lessonId, step: stepId, part: part.id, option: optId, tone: o?.tone ?? "", ms: since(shownAt.current) });
     const next = { ...picks, [part.id]: optId };
     setPicks(next);
     save(practice.store, next);
@@ -124,9 +148,14 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
     if (index + 1 < parts.length) {
       setIndex(index + 1);
       setPhase(picks[parts[index + 1].id] ? "feedback" : "choose");
-    } else setPhase("result");
+    } else {
+      setPhase("result");
+      const all = parts.every((p) => p.options.find((o) => o.id === picks[p.id])?.tone === "ok");
+      trackClient("practice_completed", { lesson: lessonId, step: stepId, all_strong: all, revisions: revisions.current, ms: since(startedAt.current) });
+    }
   };
   const revise = (i: number) => {
+    revisions.current += 1;
     setIndex(i);
     setPhase("choose");
   };
@@ -175,7 +204,11 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
       {/* Kop: de opdracht en waar je bent. Vervangt de kijkwijzer tijdens het oefenen. */}
       <div className="pointer-events-none z-10 px-4 pt-3 lg:absolute lg:left-[14px] lg:top-[14px] lg:p-0" data-practice-head>
         <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg/90 px-3 py-2 ring-1 ring-inset ring-line lg:max-w-[30rem]">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">Jouw opdracht</p>
+          {/* Een andere modus dan "Kijk mee": hier doe je het zelf. */}
+          <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+            <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Oefening</span>
+            Nu doe jij het
+          </p>
           <p className="text-[14.5px] font-semibold leading-snug text-fg">{practice.task}</p>
           <ol className="mt-0.5 flex items-center gap-1.5" aria-label="Onderdelen">
             {parts.map((p, i) => {
@@ -204,9 +237,13 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
         <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
           {phase !== "result" ? (
             <>
-              <h3 ref={heading} tabIndex={-1} className="font-display text-[18px] font-semibold leading-snug text-fg outline-none">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+                Oefening · {index + 1} van {parts.length}
+              </p>
+              <h3 ref={heading} tabIndex={-1} className="mt-0.5 font-display text-[18px] font-semibold leading-snug text-fg outline-none">
                 {part.question}
               </h3>
+              {part.hint && phase === "choose" && <p className="mt-1 text-[14px] leading-snug text-fg-muted">{part.hint}</p>}
               {phase === "choose" ? (
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-3" role="group" aria-label={part.question}>
                   {part.options.map((o, k) => {
@@ -228,6 +265,7 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
                       </button>
                     );
                   })}
+                  <p className="text-[12.5px] text-fg-muted sm:col-span-3">Na je keuze zie je wat die keuze doet.</p>
                 </div>
               ) : (
                 cur && (
@@ -235,10 +273,11 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
                     <div className={cn("flex items-start gap-2.5 rounded-[10px] px-3.5 py-3 ring-1 ring-inset", TONE[cur.tone].box)}>
                       {(() => {
                         const Icon = TONE[cur.tone].icon;
-                        return <Icon className={cn("mt-0.5 size-4 shrink-0", TONE[cur.tone].text)} aria-label={TONE[cur.tone].label} />;
+                        return <Icon className={cn("mt-0.5 size-4 shrink-0", TONE[cur.tone].text)} aria-hidden />;
                       })()}
                       <div className="min-w-0">
-                        <p className="text-[14.5px] font-semibold leading-snug text-fg">{cur.text}</p>
+                        <p className={cn("font-mono text-[10.5px] uppercase tracking-[0.08em]", TONE[cur.tone].text)}>{TONE[cur.tone].label}</p>
+                        <p className="mt-0.5 text-[14.5px] font-semibold leading-snug text-fg">{cur.text}</p>
                         <p className="mt-0.5 text-[14px] leading-snug text-fg">{cur.why}</p>
                       </div>
                     </div>
@@ -258,14 +297,37 @@ export function PracticeCompose({ practice, stage, onState }: { practice: Practi
           ) : (
             <div className="space-y-3" aria-live="polite">
               <h3 ref={heading} tabIndex={-1} className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted outline-none">
-                Jouw zin
+                Jouw positionering
               </h3>
               <p className="font-display text-[19px] font-semibold leading-[1.55] text-fg" data-practice-result>
                 {sentence}
               </p>
-              <p className={cn("rounded-[10px] px-3.5 py-2.5 text-[14px] leading-snug text-fg ring-1 ring-inset", allStrong ? "bg-ok-soft ring-ok" : "bg-warn-soft ring-warn")} role="status">
-                {allStrong ? practice.result.strong : practice.result.weak}
-              </p>
+              {/* Reflectie: hoe de keuzes samen een positionering vormen, en wat een goede zin nog niet bewijst. */}
+              <div className="grid gap-2 sm:grid-cols-2">
+                <div className={cn("rounded-[10px] px-3.5 py-2.5 ring-1 ring-inset", allStrong ? "bg-ok-soft ring-ok" : "bg-warn-soft ring-warn")} role="status">
+                  <p className="text-[13px] font-semibold text-fg">{allStrong ? "Wat maakt dit sterk?" : "Wat is nog te algemeen?"}</p>
+                  <p className="mt-0.5 text-[14px] leading-snug text-fg">{allStrong ? practice.result.strong : practice.result.weak}</p>
+                  {!allStrong && (
+                    <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-fg">
+                      {parts
+                        .map((p) => ({ p, o: chosen(p.id) }))
+                        .filter(({ o }) => o && o.tone !== "ok")
+                        .map(({ p, o }) => (
+                          <li key={p.id}>
+                            <span className="font-semibold">{o!.text}: </span>
+                            {o!.why}
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                </div>
+                {practice.result.verify && (
+                  <div className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5 ring-1 ring-inset ring-line">
+                    <p className="text-[13px] font-semibold text-fg">Wat moet je nog controleren?</p>
+                    <p className="mt-0.5 text-[14px] leading-snug text-fg">{practice.result.verify}</p>
+                  </div>
+                )}
+              </div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] text-fg-muted">Klik op een deel van de zin om het aan te passen.</span>
                 <button type="button" onClick={restart} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">

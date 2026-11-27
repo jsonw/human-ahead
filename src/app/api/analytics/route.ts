@@ -5,7 +5,7 @@ import { parseConsent, CONSENT_COOKIE } from "@/lib/consent";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 
 const schema = z.object({
-  name: z.enum(["page_view", "cta_click", "demo_started"]),
+  name: z.enum(["page_view", "cta_click", "demo_started", "practice_choice", "practice_completed"]),
   props: z.record(z.string().max(40), z.union([z.string().max(200), z.number(), z.boolean()])).default({}),
 });
 

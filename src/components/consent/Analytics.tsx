@@ -27,8 +27,8 @@ export function Analytics() {
   return null;
 }
 
-/** Call from client components for CTA clicks; respects consent. */
-export function trackClient(name: "cta_click" | "demo_started", props: Record<string, string | number | boolean> = {}) {
+/** Call from client components for CTA clicks and practice events (walkthrough-usability-test.md); respects consent. */
+export function trackClient(name: "cta_click" | "demo_started" | "practice_choice" | "practice_completed", props: Record<string, string | number | boolean> = {}) {
   if (!readConsent()?.analytics) return;
   try {
     navigator.sendBeacon?.("/api/analytics", new Blob([JSON.stringify({ name, props })], { type: "application/json" }));

@@ -42,9 +42,47 @@ practice: {
 
 - `object`: het object op het podium waar de keuze in schuift; `result.object`: waar alles samenkomt. Het schema controleert dat ze bestaan en dat de zin elke plek bevat.
 - Verbindingen tussen onderdelen en resultaat horen in `connections` van de scène; de oefening tekent ze aan het eind.
-- `tone`: `ok` (sterk), `warn` (riskant), `weak` (zwak). Uitleg (`why`) zegt waarom, in één of twee zinnen.
+- `tone` is een oordeel binnen de oefencasus, geen objectief oordeel over een strategie. De leerling ziet:
+
+  | `tone` | Label | Betekenis |
+  |---|---|---|
+  | `ok` | Goed onderbouwd | Past bij de gegevens van deze oefencasus |
+  | `warn` | Let op | Kan werken, maar vraagt extra onderbouwing |
+  | `weak` | Nog te algemeen | Geeft te weinig richting voor deze opdracht |
+
+- `why` zegt altijd wat de keuze **doet** (het effect), niet alleen dat hij goed of zwak is.
+- `hint` (optioneel, per onderdeel): wat je bij deze vraag afweegt. `result.verify` (optioneel): wat een goede uitkomst nog niet bewijst ("Wat moet je nog controleren?").
 
 Code: `components/learn/PracticeCompose.tsx` (opdracht, dock, resultaat), `CanvasStage.tsx` (modus: focus, dimmen, geen kaart of nummers, eigen tijdlijn bij het resultaat, ruimte onderin voor de camera), `engine/SceneView.tsx` (`reserveBottom`, `subOverride`, `quiet`), `engine/renderer.ts` (keuze als ondertitel, lijnlabels uit).
+
+## Overgang tussen de modi
+
+De leerling mag niet ongemerkt van kijken naar doen gaan. De uitleg zegt "Kijk mee"; de oefening zegt "Oefening · Nu doe jij het" (met een eigen kleur), en de vraag staat er met "Oefening · 1 van 3" boven. Onder de bouwstenen: "Na je keuze zie je wat die keuze doet."
+
+## Reflectie
+
+Het resultaat is meer dan de keuzes op een rij: "Jouw positionering" (de zin uit de eigen keuzes), "Wat maakt dit sterk?" (of, met een zwakke keuze, "Wat is nog te algemeen?" met de uitleg per zwak deel), en "Wat moet je nog controleren?". Zo verbindt de oefening de keuzes met het leerdoel, en zegt ze dat een goede zin nog geen gevalideerde strategie is.
+
+## Leerhandelingen, niet componenten
+
+`compose` is de eerste leerhandeling. Niet elk leerdoel is "een zin samenstellen". Volgende kandidaten, pas na de gebruikerstest (`walkthrough-usability-test.md`):
+
+| Leerhandeling | Vorm | Voorbeeld |
+|---|---|---|
+| Samenstellen | `compose` | positionering uit drie keuzes (gebouwd) |
+| Vergelijken | `compare` | concurrententest: welke zin kan een ander ook zeggen |
+| Fout ontdekken | `diagnose` | waar in deze workflow gaat het mis |
+| Kiezen en onderbouwen | `decide` | welk kanaal, en waarom |
+| Ordenen | `sequence` | de stappen van een proces |
+| Een systeem veranderen | `configure` | wat gebeurt er als de assistent geen kennisbank heeft |
+| Beoordelen | `evaluate` | voldoet dit antwoord aan de kwaliteitslijst |
+
+Ze delen hetzelfde podium, dezelfde regie (één vraag, het object dat aan de beurt is, de rest gedimd), dezelfde bouwstenen en dezelfde feedbackregels (label + effect). Eerst de leerhandeling standaardiseren, dan pas de component.
+
+## Haperen opgelost (27 november 2026)
+
+- De camera bewoog bij het openen van een stap met een kaart of oefening twee keer: eerst zonder ruimte voor de kaart, en na een meting nog eens. Nu volgt de ruimte uit dezelfde maat als de kaart (min(26rem, 40%)) en de oefening (vast), dus kadert de camera in één beweging. Gemeten in een browser zonder vertraging: één bewegingssegment per stap.
+- De vliegende bouwsteen speelde zijn eigen in-animatie opnieuw af tijdens de vlucht en flitste; de kopie heeft nu geen eigen animatie meer.
 
 ## Ook veranderd, voor alle lessen
 

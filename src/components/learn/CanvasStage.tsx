@@ -140,27 +140,6 @@ export function CanvasStage({
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
   const anchor = practice ? null : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
   const showCard = Boolean(hasCard && hiddenAt !== sceneStep);
-  // Laptop en groter: de kaart ligt óp het podium (rechts); de camera houdt die ruimte vrij.
-  const [cardSpace, setCardSpace] = useState(0);
-  useEffect(() => {
-    const el = card.current;
-    const root = wrap.current;
-    if (!el || !root || typeof ResizeObserver === "undefined") {
-      const t = window.setTimeout(() => setCardSpace(0), 0);
-      return () => window.clearTimeout(t);
-    }
-    const measure = () => {
-      const lg = window.matchMedia("(min-width: 64rem)").matches;
-      const r = root.getBoundingClientRect();
-      const k = el.getBoundingClientRect();
-      // Van de linkerrand van de kaart tot de rechterrand van het podium, plus wat lucht.
-      setCardSpace(lg ? Math.max(0, Math.round(r.right - k.left + 16)) : 0);
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    ro.observe(root);
-    return () => ro.disconnect();
-  }, [showCard, sceneStep]);
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
   // In de oefening: alleen de objecten van de oefening scherp.
@@ -191,26 +170,8 @@ export function CanvasStage({
     return ev;
   }, [practice, ps?.done, scene]);
 
-  // Ruimte voor de oefening onderin het podium (laptop); de camera zet het model erboven.
-  const [dockSpace, setDockSpace] = useState(0);
-  useEffect(() => {
-    const root = wrap.current;
-    const dock = root?.querySelector<HTMLElement>("[data-practice]");
-    if (!practice || !root || !dock || typeof ResizeObserver === "undefined") {
-      const t = window.setTimeout(() => setDockSpace(0), 0);
-      return () => window.clearTimeout(t);
-    }
-    const measure = () => {
-      const lg = window.matchMedia("(min-width: 64rem)").matches;
-      const r = root.getBoundingClientRect();
-      const k = dock.getBoundingClientRect();
-      setDockSpace(lg ? Math.max(0, Math.round(r.bottom - k.top + 12)) : 0);
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(dock);
-    ro.observe(root);
-    return () => ro.disconnect();
-  }, [practice, sceneStep]);
+  // Ruimte voor de oefening onderin het podium (laptop): een vaste maat, zodat de camera in één beweging kadert.
+  const DOCK_RESERVE = 310;
 
   // Lijntje en nummers volgen de objecten op het scherm (camera, zoom, slepen): elk frame meten, direct in de DOM zetten.
   useEffect(() => {
@@ -433,8 +394,8 @@ export function CanvasStage({
           selected={practice ? (ps?.target ?? null) : selected}
           onSelect={practice ? ignoreSelect : onSelect}
           beats={!practice && !manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
-          reserveRight={showCard ? cardSpace : 0}
-          reserveBottom={practice ? dockSpace : 0}
+          cardRight={showCard}
+          reserveBottom={practice ? DOCK_RESERVE : 0}
           subOverride={ps?.subs ?? null}
           quiet={Boolean(practice)}
           onBeat={onBeat}
@@ -566,7 +527,7 @@ export function CanvasStage({
       </div>
 
       {/* Oefenstap: opdracht en bouwstenen op het podium (laptop) of eronder (telefoon). */}
-      {practice && <PracticeCompose key={sceneStep} practice={practice} stage={wrap} onState={onPractice} />}
+      {practice && <PracticeCompose key={sceneStep} practice={practice} stage={wrap} onState={onPractice} lessonId={scene.id} stepId={step.id} />}
 
       {/* Op een telefoon staat de kijkwijzer onder het model, zodat hij het niet bedekt. */}
       {!practice && (

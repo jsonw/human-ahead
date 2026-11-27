@@ -184,6 +184,8 @@ export const practiceSchema = z.object({
         /** Object op het podium waar de keuze in schuift. */
         object: z.string().min(1),
         question: z.string().min(1),
+        /** Wat de leerling bij deze keuze moet afwegen, in één zin (onder de vraag). */
+        hint: z.string().optional(),
         options: z
           .array(
             z.object({
@@ -191,7 +193,9 @@ export const practiceSchema = z.object({
               text: z.string().min(1),
               /** Korte vorm voor op het podium (onder het object). */
               short: z.string().min(1),
+              /** ok: goed onderbouwd in deze casus; warn: kan werken, vraagt extra onderbouwing; weak: nog te algemeen. */
               tone: z.enum(["ok", "warn", "weak"]),
+              /** Het effect van deze keuze (niet alleen het oordeel). */
               why: z.string().min(1),
             }),
           )
@@ -208,6 +212,8 @@ export const practiceSchema = z.object({
     /** Feedback als alle keuzes sterk zijn, en als er een zwakke tussen zit. */
     strong: z.string().min(1),
     weak: z.string().min(1),
+    /** Wat de leerling na deze oefening nog moet controleren (een goede zin is nog geen gevalideerde strategie). */
+    verify: z.string().optional(),
   }),
   /** Bewaar de keuzes in deze browser onder deze sleutel (voor een latere kaart in de les). */
   store: z.string().optional(),

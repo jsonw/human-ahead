@@ -54,7 +54,7 @@ export function SceneView({
   variantKey = "",
   beats = null,
   onBeat,
-  reserveRight = 0,
+  cardRight = false,
   reserveBottom = 0,
   subOverride = null,
   quiet = false,
@@ -70,8 +70,10 @@ export function SceneView({
   beats?: { at: Array<number | null>; hold: number[] } | null;
   /** Meldt de zin die nu aan de beurt is (0 bij elke nieuwe start). */
   onBeat?: (i: number) => void;
-  /** Canvas: zoveel px rechts ligt een kaart over het podium; de camera kadert het model links daarvan. */
-  reserveRight?: number;
+  /** Canvas: rechts ligt een kaart over het podium (laptop); de camera kadert het model links daarvan.
+   *  De breedte volgt uit dezelfde maat als de kaart (min(26rem, 40%) plus marge), zodat de camera
+   *  meteen goed kadert en niet na een meting nog eens verschuift. */
+  cardRight?: boolean;
   /** Canvas: zoveel px onderin ligt een oefening over het podium; het model staat erboven. */
   reserveBottom?: number;
   /** Oefening: de keuze van de leerling als ondertitel onder een object. */
@@ -152,7 +154,7 @@ export function SceneView({
   }, []);
   // Regie: welke zin nu staat, hoe lang hij al leesbaar is, en of de lezer zelf pauzeerde.
   const beatsRef = useRef(beats);
-  const reserveRef = useRef(reserveRight);
+  const reserveRef = useRef(cardRight);
   const reserveBRef = useRef(reserveBottom);
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
@@ -186,7 +188,7 @@ export function SceneView({
     loopRef.current = loop;
     onStepRef.current = onStepChange;
     beatsRef.current = beats;
-    reserveRef.current = reserveRight;
+    reserveRef.current = cardRight;
     reserveBRef.current = reserveBottom;
     onBeatRef.current = onBeat;
     stepRef.current = step;
@@ -321,9 +323,12 @@ export function SceneView({
       // Een kaart rechts over het podium: verbreed het kader en schuif het model naar het vrije deel.
       const keepLeft = (f: CameraState | null) => {
         const el = wrapRef.current;
-        const px = reserveRef.current;
-        const pb = reserveBRef.current;
-        if (!f || !el || (!px && !pb) || !f.h) return f;
+        if (!f || !el || !f.h) return f;
+        // Alleen op een laptop liggen kaart en oefening over het podium; op een telefoon staan ze eronder.
+        const lg = typeof window !== "undefined" && window.matchMedia("(min-width: 64rem)").matches;
+        const px = lg && reserveRef.current ? Math.min(416, el.clientWidth * 0.4) + 64 + 16 : 0;
+        const pb = lg ? reserveBRef.current : 0;
+        if (!px && !pb) return f;
         const frac = Math.min(px / Math.max(el.clientWidth, 1), 0.6);
         const fracB = Math.min(pb / Math.max(el.clientHeight, 1), 0.6);
         const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
@@ -354,7 +359,7 @@ export function SceneView({
     if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
     // Alleen bij een andere ruimte voor de kaart; stap en keuze hebben hun eigen kader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reserveRight, reserveBottom]);
+  }, [cardRight, reserveBottom]);
 
   // Oefening: keuzes als ondertitel, verbindingslabels uit.
   const subKey = subOverride ? JSON.stringify(subOverride) : "";
