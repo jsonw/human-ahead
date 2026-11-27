@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, ExternalLink, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, PanelRightClose, PanelRightOpen, X } from "lucide-react";
 import { FocusToggle, NavColumn, frameClass, useLessonChrome } from "@/components/learn/LessonLayout";
 import { stepGuide } from "@/engine/guide";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ import type { SceneDef } from "@/engine/types";
 import type { Resource } from "@/content/types";
 import { ResourceList } from "@/components/learn/ResourceList";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
+import { CanvasStage } from "@/components/learn/CanvasStage";
 
 /**
  * Lesspeler voor een geanimeerde les, naar bord 1h: de scène leidt, de
@@ -96,6 +97,24 @@ export function ScenePlayer({
 }) {
   // Standaard is de afronding een extra stap met een venster. Met ending "inline" is de laatste scènestap de afronding zelf.
   const inline = scene.ending === "inline";
+  const canvas = scene.presentation === "canvas";
+  const [panelOpen, setPanelOpen] = useState(true);
+  useEffect(() => {
+    if (!canvas) return;
+    const t = window.setTimeout(() => {
+      try {
+        if (window.localStorage.getItem("ha-lesson-panel") === "closed") setPanelOpen(false);
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [canvas]);
+  const togglePanel = () =>
+    setPanelOpen((v) => {
+      try {
+        window.localStorage.setItem("ha-lesson-panel", v ? "closed" : "open");
+      } catch {}
+      return !v;
+    });
   const total = inline ? scene.steps.length : scene.steps.length + 1;
   const last = total - 1;
   const [active, setActive] = useState(0);
@@ -275,67 +294,125 @@ export function ScenePlayer({
   );
 
   return (
-    <section ref={frameRef} className={cn("surface flex scroll-mt-4 flex-col overflow-hidden rounded-[14px]", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
+    <section ref={frameRef} className={cn("surface flex scroll-mt-4 flex-col rounded-[14px]", canvas ? "overflow-hidden max-lg:overflow-y-auto" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
       <h1 className="sr-only">{title}</h1>
       <LessonBar courseTitle={courseTitle} courseHref={courseHref} title={title} tree={nav} actions={<FocusToggle focus={focus} onToggle={toggleFocus} />}>
         {pills}
       </LessonBar>
 
-      <div className={cn("grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]", nav ? (navOpen ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_380px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_400px]") : "xl:grid-cols-[minmax(0,1fr)_380px]")}>
+      <div
+        className={cn(
+          "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]",
+          canvas
+            ? nav
+              ? navOpen
+                ? panelOpen ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_330px]" : "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_56px]"
+                : panelOpen ? "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_330px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_56px]"
+              : panelOpen ? "xl:grid-cols-[minmax(0,1fr)_330px]" : "xl:grid-cols-[minmax(0,1fr)_56px]"
+            : nav
+              ? navOpen ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_380px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_400px]"
+              : "xl:grid-cols-[minmax(0,1fr)_380px]",
+        )}
+      >
         {/* Cursusboom op het warme canvas; de les zelf (podium en paneel) staat op wit papier. */}
         {nav && <NavColumn nav={nav} open={navOpen} onToggle={toggleNav} courseHref={courseHref} courseTitle={courseTitle} />}
 
-        {/* Podium: het diagram, met de kijkwijzer van de stap linksboven. */}
-        <div className="relative flex min-h-0 min-w-0 flex-col">
-          <div className={cn("relative flex min-h-0 flex-col", exhibit ? "min-h-[22rem] flex-[1_1_56%]" : "flex-1")}>
-            {scene.model && (
-              <p className="pointer-events-none absolute left-[18px] top-[14px] z-10 rounded-full border border-line-strong bg-bg-elevated px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted" data-model>
-                {scene.model}
-              </p>
-            )}
-            <SceneView scene={scene} step={sceneStep} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} fill frameless dock={Boolean(exhibit)} hud={legend || undefined} selected={selected} onSelect={setSelected} />
-          </div>
-          {/* Podiumkaart: het voorbeeld zelf (vraag, bronnen, antwoord, vergelijking, oefening), onder het model. */}
-          {exhibit && (
-            <div className="stage relative min-h-0 flex-[1_1_44%] overflow-y-auto border-t border-line" data-exhibit={exhibit}>
-              <div className="border-b border-line bg-bg-elevated/90 px-5 py-3" data-guide aria-live="polite">
-                {guideBody}
-              </div>
-              <div className="p-4 sm:p-5">
-                <ExhibitSlot key={exhibit} id={exhibit} />
-              </div>
-            </div>
-          )}
-          <div className="pointer-events-none absolute left-[18px] right-20 top-[18px] z-10 flex flex-col items-start gap-2">
-            {!exhibit && (
-              <div className="surface-raised pointer-events-auto hidden max-w-[24rem] px-3.5 py-3 lg:block" data-guide aria-live="polite">
-                {guideBody}
-              </div>
-            )}
-            {/* Geselecteerd object: inkt-tooltipkaart met familie, naam en één zin (bord 1h). */}
-            {selectedDef && (
+        {canvas ? (
+          <CanvasStage
+            scene={scene}
+            step={step}
+            sceneStep={sceneStep}
+            variant={option?.timeline ?? null}
+            variantKey={picked ?? ""}
+            onStepChange={go}
+            selected={selected}
+            onSelect={setSelected}
+            legend={legend || undefined}
+            guide={guide}
+            inspect={selectedDef && (
               <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-70">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
                 <p className="mt-1 font-display text-[16px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
                 <p className="mt-1 text-[13.5px] leading-snug opacity-85">{selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
               </div>
             )}
+          />
+        ) : (
+          <>
+        {/* Podium: het diagram, met de kijkwijzer van de stap linksboven. */}
+          <div className="relative flex min-h-0 min-w-0 flex-col">
+            <div className={cn("relative flex min-h-0 flex-col", exhibit ? "min-h-[22rem] flex-[1_1_56%]" : "flex-1")}>
+              {scene.model && (
+                <p className="pointer-events-none absolute left-[18px] top-[14px] z-10 rounded-full border border-line-strong bg-bg-elevated px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted" data-model>
+                  {scene.model}
+                </p>
+              )}
+              <SceneView scene={scene} step={sceneStep} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} fill frameless dock={Boolean(exhibit)} hud={legend || undefined} selected={selected} onSelect={setSelected} />
+            </div>
+            {/* Podiumkaart: het voorbeeld zelf (vraag, bronnen, antwoord, vergelijking, oefening), onder het model. */}
+            {exhibit && (
+              <div className="stage relative min-h-0 flex-[1_1_44%] overflow-y-auto border-t border-line" data-exhibit={exhibit}>
+                <div className="border-b border-line bg-bg-elevated/90 px-5 py-3" data-guide aria-live="polite">
+                  {guideBody}
+                </div>
+                <div className="p-4 sm:p-5">
+                  <ExhibitSlot key={exhibit} id={exhibit} />
+                </div>
+              </div>
+            )}
+            <div className="pointer-events-none absolute left-[18px] right-20 top-[18px] z-10 flex flex-col items-start gap-2">
+              {!exhibit && (
+                <div className="surface-raised pointer-events-auto hidden max-w-[24rem] px-3.5 py-3 lg:block" data-guide aria-live="polite">
+                  {guideBody}
+                </div>
+              )}
+              {/* Geselecteerd object: inkt-tooltipkaart met familie, naam en één zin (bord 1h). */}
+              {selectedDef && (
+                <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-70">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
+                  <p className="mt-1 font-display text-[16px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
+                  <p className="mt-1 text-[13.5px] leading-snug opacity-85">{selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
+                </div>
+              )}
+            </div>
+            {/* Op kleinere schermen staat de kijkwijzer onder het podium, zodat hij het diagram niet bedekt. */}
+            <div className={cn("border-t border-line bg-bg-elevated px-5 py-3.5 lg:hidden", exhibit && "hidden")} data-guide-mobile>
+              {guideBody}
+            </div>
           </div>
-          {/* Op kleinere schermen staat de kijkwijzer onder het podium, zodat hij het diagram niet bedekt. */}
-          <div className={cn("border-t border-line bg-bg-elevated px-5 py-3.5 lg:hidden", exhibit && "hidden")} data-guide-mobile>
-            {guideBody}
+  
+            </>
+        )}
+
+        {/* Canvas: het paneel ingeklapt tot een smalle balk (alleen op brede schermen). */}
+        {canvas && !panelOpen && (
+          <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel="closed">
+            <button type="button" onClick={togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Uitleg tonen" title="Uitleg tonen" aria-expanded={false}>
+              <PanelRightOpen className="size-[18px]" aria-hidden />
+            </button>
+            <span className="font-mono text-[11px] tabular-nums text-fg-muted [writing-mode:vertical-rl]">Stap {sceneStep + 1} / {scene.steps.length}</span>
+            <button type="button" onClick={() => go(active + 1)} disabled={active >= last} className="mt-auto grid size-10 place-items-center rounded-[10px] bg-bg-inverse text-fg-inverse disabled:opacity-40" aria-label="Volgende stap">
+              <ArrowRight className="size-4" aria-hidden />
+            </button>
           </div>
-        </div>
+        )}
 
         {/* Paneel: wat de stap betekent. */}
-        <aside aria-label="Stapinformatie" className="flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0">
+        <aside aria-label="Stapinformatie" className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !panelOpen && "xl:hidden")}>
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
             {orientation}
             <div className={cn("flex items-center justify-between gap-3", orientation && "mt-2")}>
               <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-info-text">
                 Stap {sceneStep + 1} van {scene.steps.length}
               </p>
-              <Badge hue={badge.hue}>{badge.label}</Badge>
+              <span className="flex items-center gap-2">
+                <Badge hue={badge.hue}>{badge.label}</Badge>
+                {canvas && (
+                  <button type="button" onClick={togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label="Uitleg inklappen, canvas groter" title="Uitleg inklappen" aria-expanded>
+                    <PanelRightClose className="size-4" aria-hidden />
+                  </button>
+                )}
+              </span>
             </div>
 
             <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>

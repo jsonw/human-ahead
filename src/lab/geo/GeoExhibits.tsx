@@ -49,7 +49,7 @@ export function GeoVraag() {
         </Card>
       </Appear>
       <Appear on={phase >= 3}>
-        <div className="grid gap-2 sm:grid-cols-3" role="list" aria-label="Drie manieren waarop een bedrijf in dit antwoord voorkomt">
+        <div className="grid gap-2 @md:grid-cols-3" role="list" aria-label="Drie manieren waarop een bedrijf in dit antwoord voorkomt">
           {[
             ["Klimaatwerk Eemland", "genoemd, met bron"],
             ["Van Dijk Installatie", "genoemd, met bron"],
@@ -73,7 +73,7 @@ export function GeoDefinitie() {
       <div className="flex justify-end">
         <SimLabel />
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-3 @xl:grid-cols-2">
         <Card eyebrow={<span className="inline-flex items-center gap-1.5"><Search className="size-3.5" aria-hidden />Zoekresultaten</span>} title="Een lijst met pagina's">
           <ul className="space-y-2.5">
             {[
@@ -100,7 +100,7 @@ export function GeoDefinitie() {
       </div>
       <Card title="GEO in één zin" eyebrow="Definitie">
         <p className="text-[15.5px] leading-[1.55] text-fg">Zorgen dat je informatie gevonden, begrepen en gebruikt kan worden door AI-zoekfuncties, zodat je bedrijf in een antwoord kan voorkomen.</p>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <div className="mt-3 grid gap-2 @md:grid-cols-2">
           <p className="flex items-start gap-2 rounded-[10px] bg-ok-soft px-3 py-2 text-[13.5px] leading-snug text-fg">
             <Check className="mt-0.5 size-4 shrink-0 text-ok-text" aria-hidden />
             <span><strong>Wel:</strong> de kans vergroten dat jouw informatie bruikbaar is.</span>
@@ -153,7 +153,7 @@ export function GeoOverlap() {
   );
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="grid gap-3 @xl:grid-cols-3">
         {col("seo", "SEO", "border-line-sky bg-tint-sky/40")}
         {col("both", "Allebei", "border-edge bg-bg")}
         {col("geo", "Vooral bij AI-zoeken", "border-line-lavender bg-tint-lavender/40")}
@@ -218,7 +218,7 @@ export function GeoTrechter() {
       <p className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5 text-[14px] leading-snug text-fg ring-1 ring-inset ring-line">
         <strong>{STAGES[stage - 1].t}.</strong> {STAGES[stage - 1].d}
       </p>
-      <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-4" aria-label="Pagina's van de website">
+      <ul className="grid grid-cols-2 gap-1.5 @md:grid-cols-3 @xl:grid-cols-4" aria-label="Pagina's van de website">
         {PAGES.map((p) => {
           const on = stage >= 5 ? used(p) : inStage(p);
           return (
@@ -266,7 +266,7 @@ export function GeoPassage() {
           <Replay onClick={replay} />
         </div>
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-3 @xl:grid-cols-2">
         <Card tone="source" eyebrow={<span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" aria-hidden />Website B · vandijkinstallatie.nl</span>} title="Warmtepomp in een woning uit de jaren 80">
           <div className="space-y-2 text-[13.5px] leading-[1.55] text-fg-muted">
             <p>Wij zijn een installatiebedrijf met acht monteurs in Amersfoort.</p>
@@ -366,7 +366,7 @@ export function GeoVergelijk() {
         </div>
         <SimLabel>Gesimuleerd · twee verzonnen pagina&apos;s</SimLabel>
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-3 @xl:grid-cols-2">
         <Card tone="source" eyebrow="Website A" title="Warmtepompen">
           <MarkedPage marks={PAGE_A} claims={claims} facts={facts} onPick={setPicked} picked={picked?.text ?? null} />
           <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-fg-muted">
@@ -399,7 +399,7 @@ const IMPROVEMENTS = [
   { id: "gebied", t: "Noem je werkgebied", add: "Werkgebied: Amersfoort, Leusden, Soest en Baarn.", why: "Bij een vraag met een plaatsnaam is dit relevant." },
   { id: "bewijs", t: "Onderbouw wat je belooft", add: "Erkend installateur, certificaat op deze pagina. 40 warmtepompen geplaatst in 2025.", why: "Controleerbaar in plaats van een eigen oordeel. (Verzonnen cijfer.)" },
   { id: "antwoord", t: "Beantwoord een echte klantvraag", add: "Woning uit 1975–1990? Een hybride warmtepomp is vaak een goede eerste stap.", why: "Een passage die los gelezen een vraag beantwoordt." },
-  { id: "gegevens", t: "Houd bedrijfsgegevens gelijk", add: "Van Dijk Installatie · Amersfoort · zelfde naam en adres als in je Google-bedrijfsprofiel.", why: "Tegenstrijdige gegevens maken onduidelijk wie je bent." },
+  { id: "gegevens", t: "Houd bedrijfsgegevens gelijk", add: "Klimaatwerk Eemland · Amersfoort · zelfde naam en adres als in het Google-bedrijfsprofiel.", why: "Tegenstrijdige gegevens maken onduidelijk wie je bent." },
   { id: "actueel", t: "Houd de pagina actueel en bereikbaar", add: "Bijgewerkt: november 2026. De pagina staat als tekst online, niet alleen in een pdf.", why: "Oude of onbereikbare informatie kan niet meedoen." },
 ] as const;
 
@@ -408,7 +408,7 @@ export function GeoVerbeter() {
   const toggle = (id: string) => setOn((v) => (v.includes(id) ? v.filter((x) => x !== id) : [...v, id]));
   const last = IMPROVEMENTS.find((i) => i.id === on[on.length - 1]);
   return (
-    <div className="grid gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+    <div className="grid gap-3 @xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <fieldset className="space-y-1.5">
         <legend className="mb-1.5 font-display text-[15px] font-semibold text-fg">Zet een verbetering aan</legend>
         {IMPROVEMENTS.map((i) => (
@@ -422,7 +422,7 @@ export function GeoVerbeter() {
         </button>
       </fieldset>
       <div className="space-y-3">
-        <Card tone="source" eyebrow={<span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" aria-hidden />Website A, na verbetering</span>} title="Warmtepompen" aside={<SimLabel>Voorbeeld</SimLabel>}>
+        <Card tone="source" eyebrow={<span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" aria-hidden />Website A · klimaatwerk-eemland.nl, na verbetering</span>} title="Warmtepompen" aside={<SimLabel>Voorbeeld</SimLabel>}>
           <p className={cn("text-[14px] leading-[1.6]", on.length ? "text-fg-muted line-through decoration-line-strong" : "text-fg")}>Wij zijn al jaren de specialist in duurzame installaties en leveren uitstekende service.</p>
           <ul className="mt-2 space-y-1.5" aria-live="polite">
             {IMPROVEMENTS.filter((i) => on.includes(i.id)).map((i) => (
@@ -515,7 +515,7 @@ export function GeoMeten() {
               {m.t}
             </button>
             {open === i && (
-              <div className="mt-1.5 grid gap-2 rounded-[10px] bg-bg-elevated p-3 text-[13.5px] leading-snug text-fg ring-1 ring-inset ring-line sm:grid-cols-3" style={{ marginLeft: `${i * 0.6}rem` }}>
+              <div className="mt-1.5 grid gap-2 rounded-[10px] bg-bg-elevated p-3 text-[13.5px] leading-snug text-fg ring-1 ring-inset ring-line @md:grid-cols-3" style={{ marginLeft: `${i * 0.6}rem` }}>
                 <p><span className="eyebrow block text-[10px]">Zo meet je</span>{m.how}</p>
                 <p><span className="eyebrow block text-[10px] text-ok-text">Zegt wel</span>{m.yes}</p>
                 <p><span className="eyebrow block text-[10px] text-error-text">Zegt niet</span>{m.no}</p>
@@ -543,7 +543,7 @@ export function GeoRecap() {
   const [done, setDone] = useState<number[]>([]);
   return (
     <div className="space-y-3">
-      <div className="grid gap-2.5 md:grid-cols-3">
+      <div className="grid gap-2.5 @xl:grid-cols-3">
         {[
           ["1", "Vindbaar en bereikbaar", "Wat niet gecrawld en geïndexeerd is, kan niet meedoen. SEO blijft de basis."],
           ["2", "Concreet en controleerbaar", "Feiten die een vraag beantwoorden helpen mensen, en mogelijk ook AI-zoekfuncties."],

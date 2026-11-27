@@ -186,3 +186,27 @@ Tijdens het testen gevonden en opgelost, los van de les: de begroeting op het da
 - **Downloadbaar materiaal**: de checklist staat in de les en in de verdieping, niet als losse download.
 - **Breed diagram**: het model is vijf kolommen breed en valt op een laptop met open cursusnavigatie net buiten het podium. In de app start de les daarom met ingeklapte navigatie, net als bij de andere brede scène.
 - **Niet uitgerold**: het patroon (podiumkaarten, inline afsluiting, labels op verbindingen) staat alleen in deze les, zoals de opdracht vraagt. Andere scènes kunnen de velden gebruiken zodra deze les gevalideerd is.
+
+## Ronde 2 · Canvas eerst (variant A uit `canvas-eerst-voorstel.html`, 27-11-2026)
+
+Aanleiding: het model was te klein (30% van het scherm, objecten 8%, blokken 64 px, zoom maximaal 1,35×). Gebouwd als opt-in voor scènes (`presentation: "canvas"`); alleen deze les gebruikt het.
+
+| Onderdeel | Wat | Bestanden |
+|---|---|---|
+| Canvas over de volle hoogte | model links, kaart rechts (42%, 360–540 px), kijkwijzer en bediening zweven in het canvas | `CanvasStage.tsx`, `SceneView.tsx` (`rail`) |
+| Camera op de stap | kader op de focus van de stap, zoom tot 2,2×; de rest dimt (objecten, labels en lijnen buiten de focus) | `SceneView.tsx` (`frameIds`, `maxZoom`), `renderer.ts` (`data-label-for`, `data-link`) |
+| Ankerkaart | gestippelde lijn van het object (`anchor`) naar de kaart, volgt camera en zoom | `CanvasStage.tsx` |
+| Genummerde markeringen | elke zin van de kijkwijzer heeft een nummer; hetzelfde nummer staat bij het object (`marks`), na elkaar zichtbaar | `CanvasStage.tsx`, `globals.css` (`.canvas-pin`) |
+| Kaart verbergen | per stap: het model krijgt dan de hele breedte; de volgende stap toont de kaart weer | `CanvasStage.tsx` |
+| Paneel | 330 px, in te klappen tot een balk met stapnummer en "volgende" | `ScenePlayer.tsx` |
+| Legenda | achter een knop in het canvas | `SceneView.tsx` |
+| Kaarten | containerbreekpunten: één kolom in de smalle kaart, twee waar ruimte is | `src/lab/geo/*` |
+| Telefoon | model bovenaan (58vh), kijkwijzer eronder, dan de kaart en het paneel; het kader scrolt | `CanvasStage.tsx`, `ScenePlayer.tsx` |
+
+Meting op 1440 × 900 (normale weergave, met websitekop): grootste blok per stap 99–120 px (was 64); de afsluiting, met vijf blokken in beeld, 77 px. Met verborgen kaart of ingeklapt paneel groeit het model verder; in focusmodus rond 110–130 px.
+
+Ook rechtgezet: website A is in alle kaarten Klimaatwerk Eemland en website B Van Dijk Installatie (eerder liep dat door elkaar).
+
+Tests: unit 73 van 73 (nieuw: anker en markeringen per stap); e2e 80 geslaagd, 8 overgeslagen, 0 fout (nieuw: canvasindeling, blokmaat > 80 px, verbergen per stap, paneel inklappen); visueel 30 van 30 ongewijzigd.
+
+Nog niet gebouwd uit het voorstel: het overzichtskaartje linksonder, "voorspel eerst" in de kaarten, en een echt onderblad op de telefoon (nu staat de kaart onder het model; vastzetten van het model lukt niet zolang de pagina eromheen een overflow-instelling heeft).

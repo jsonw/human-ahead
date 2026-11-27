@@ -564,6 +564,22 @@
   animation: marquee 60s linear infinite;
 }
 
+/* Canvasweergave: genummerde markeringen verschijnen na elkaar bij hun object. De positie zet de speler zelf (transform). */
+.canvas-pin {
+  animation: pin-in 320ms var(--ease-settle) both;
+  animation-delay: var(--pin-delay, 0ms);
+}
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 /* Vangnet voor woord-voor-woord koptekstanimatie: na de looptijd staat alles scherp. */
 .blur-text[data-settled="true"] span {
   opacity: 1 !important;

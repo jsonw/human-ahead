@@ -146,6 +146,10 @@ export const stepDefSchema = z.object({
   guide: z.array(z.string()).optional(),
   /** Een interactieve podiumkaart naast het diagram (id uit het register in components/learn/exhibits). */
   exhibit: z.string().optional(),
+  /** Canvasweergave: het object waar de podiumkaart met een lijntje aan vastzit. */
+  anchor: z.string().optional(),
+  /** Canvasweergave: per zin van de kijkwijzer het object dat dat nummer krijgt ("" = geen). */
+  marks: z.array(z.string()).optional(),
   /** Verdieping: ingeklapt onder de uitleg (techniek, uitzonderingen, bronnen). */
   more: z.object({ title: z.string(), body: z.array(z.string()).min(1) }).optional(),
 });
@@ -177,6 +181,11 @@ export const sceneDefSchema = z
      * "inline": de laatste scènestap ís de afronding, met recap en vervolg in het paneel.
      */
     ending: z.enum(["dialog", "inline"]).default("dialog"),
+    /**
+     * Indeling van het podium. "stack": model met de kaart eronder. "canvas": het model over de volle
+     * hoogte, de kaart ernaast met een lijntje aan haar object, genummerde markeringen en focus per stap.
+     */
+    presentation: z.enum(["stack", "canvas"]).default("stack"),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));

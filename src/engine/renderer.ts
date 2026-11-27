@@ -95,7 +95,7 @@ export class SceneRenderer {
     this.layers.objects.appendChild(g);
     const ring = el("polygon", { "data-part": "ring", fill: "none", "stroke-width": 1.4, "stroke-linejoin": "round", opacity: 0 });
     this.layers.rings.appendChild(ring);
-    const label = el("g", { "data-part": "label" });
+    const label = el("g", { "data-part": "label", "data-label-for": def.id });
     const pill = el("rect", { rx: 3, fill: EDGE, opacity: 0 });
     const text = el("text", { "text-anchor": "middle", "font-family": LABEL_FONT, "font-size": 10.5, "font-weight": 500, "letter-spacing": 0.8, fill: "var(--fg)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
     const sub = el("text", { "text-anchor": "middle", "font-family": SUB_FONT, "font-size": 11.5, fill: "var(--fg-subtle)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
@@ -109,17 +109,18 @@ export class SceneRenderer {
   }
 
   private buildConnection(def: ConnectionDef) {
-    const groove = el("polyline", { "data-connection": def.id, "data-kind": def.kind, fill: "none", stroke: "var(--groove)", "stroke-width": isFlat() ? 5 : 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    const line = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": CONNECTOR[def.kind].width, "stroke-linecap": "round", "stroke-linejoin": "round" });
-    const head = el("polygon", { "data-arrow": "head", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
-    const tail = el("polygon", { "data-arrow": "tail", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
-    const dots = el("g", { "data-arrow": "dots", fill: "var(--fg-subtle)", opacity: 0 });
+    const groove = el("polyline", { "data-connection": def.id, "data-link": def.id, "data-kind": def.kind, fill: "none", stroke: "var(--groove)", "stroke-width": isFlat() ? 5 : 7, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    // Elk deel van de lijn draagt het id (data-link), zodat een speler lijnen buiten de focus kan dimmen.
+    const line = el("polyline", { "data-link": def.id, fill: "none", stroke: "var(--fg-subtle)", "stroke-width": CONNECTOR[def.kind].width, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    const head = el("polygon", { "data-link": def.id, "data-arrow": "head", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
+    const tail = el("polygon", { "data-link": def.id, "data-arrow": "tail", fill: "var(--fg-subtle)", stroke: "none", opacity: 0 });
+    const dots = el("g", { "data-link": def.id, "data-arrow": "dots", fill: "var(--fg-subtle)", opacity: 0 });
     dots.append(el("circle", { r: 2.2 }), el("circle", { r: 2.2 }));
     this.layers.floor.append(groove, line, head, tail, dots);
     // De betekenis van de lijn in een paar woorden, met een halo zodat hij over lijnen heen leesbaar blijft.
     let text: SVGTextElement | null = null;
     if (def.label) {
-      text = el("text", { "data-connection-label": def.id, "text-anchor": "middle", "dominant-baseline": "middle", "font-family": SUB_FONT, "font-size": 11.5, "font-weight": 500, fill: "var(--fg-muted)", stroke: "var(--stage)", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round", opacity: 0 });
+      text = el("text", { "data-connection-label": def.id, "data-link": def.id, "text-anchor": "middle", "dominant-baseline": "middle", "font-family": SUB_FONT, "font-size": 11.5, "font-weight": 500, fill: "var(--fg-muted)", stroke: "var(--stage)", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round", opacity: 0 });
       text.textContent = def.label;
       this.layers.over.appendChild(text);
     }

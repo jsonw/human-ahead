@@ -256,6 +256,17 @@ describe("GEO-referentieles (audit 27-11-2026)", () => {
     }
   });
 
+  it("canvasweergave: elke stap heeft een anker en per kijkwijzerzin een (lege of bekende) markering", () => {
+    expect(geo.presentation).toBe("canvas");
+    const ids = new Set(geo.objects.map((o) => o.id));
+    for (const s of geo.steps) {
+      expect(ids.has(s.anchor ?? ""), `${s.id}: anker`).toBe(true);
+      expect(s.marks?.length, `${s.id}: markeringen`).toBe(s.guide?.length);
+      for (const m of s.marks ?? []) if (m) expect(ids.has(m), `${s.id}: ${m}`).toBe(true);
+      expect(s.guide?.join(" ") ?? "", s.id).not.toMatch(/\bRechts\b/);
+    }
+  });
+
   it("gebruikt getypeerde verbindingen: overdracht, voorwaarde en mogelijkheid, met labels", () => {
     const kinds = new Set(geo.connections.map((c) => c.kind));
     expect(kinds).toEqual(new Set(["flow", "dependency", "possible"]));

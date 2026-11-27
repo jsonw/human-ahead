@@ -26,6 +26,8 @@ import { cn } from "@/lib/utils";
  */
 /** Met een gedokte balk en de kijkwijzer buiten het podium: alleen ruimte voor het modellabel bovenin. */
 const DOCK_INSET = { top: 30, bottom: 8 };
+/** Canvas: bovenin de kijkwijzer, onderin de smalle balk. */
+const RAIL_INSET = { top: 58, bottom: 46 };
 
 export function SceneView({
   scene: source,
@@ -39,6 +41,9 @@ export function SceneView({
   frameless = false,
   hud,
   dock = false,
+  rail = false,
+  frameIds,
+  maxZoom = 1.35,
   selected = null,
   onSelect,
   className,
@@ -64,6 +69,12 @@ export function SceneView({
   hud?: ReactNode;
   /** Bediening en toestand ónder het podium in plaats van eroverheen (podium met een kaart eronder). */
   dock?: boolean;
+  /** Canvasweergave: smalle zwevende balk onderin, legenda achter een knop, kader vrij van kijkwijzer. */
+  rail?: boolean;
+  /** Kader op deze objecten in plaats van op alles wat zichtbaar is (canvasweergave: de focus van de stap). */
+  frameIds?: string[];
+  /** Grootste zoom; standaard 1,35. Een canvas dat op een paar blokken inzoomt, mag verder. */
+  maxZoom?: number;
   /** Geselecteerd object (inktpil achter het label); een klik op een object of op de vloer meldt de wissel. */
   selected?: string | null;
   onSelect?: (id: string | null) => void;
@@ -90,6 +101,7 @@ export function SceneView({
 
   const [playing, setPlaying] = useState(true);
   const [rate] = useState(1);
+  const [legendOpen, setLegendOpen] = useState(false);
   const [forceReduced, setForceReduced] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   /** De stap is tot het einde gespeeld (of staat meteen in zijn eindtoestand). */
@@ -131,14 +143,14 @@ export function SceneView({
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
     const firstState = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY);
     const firstVisible = Object.keys(firstState.objects).filter((id) => firstState.objects[id].opacity > 0.01);
-    const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1, dock ? DOCK_INSET : undefined) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
+    const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1, rail ? RAIL_INSET : dock ? DOCK_INSET : undefined) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
-    camera.current.setLegibility(wrap.clientWidth);
+    camera.current.setLegibility(wrap.clientWidth, 0.8, maxZoom);
     wide.current = wrap.clientWidth >= 600;
     const ro = new ResizeObserver(() => {
       camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
-      camera.current?.setLegibility(wrap.clientWidth);
+      camera.current?.setLegibility(wrap.clientWidth, 0.8, maxZoom);
       wide.current = wrap.clientWidth >= 600;
     });
     ro.observe(wrap);
@@ -193,16 +205,23 @@ export function SceneView({
       renderer.current?.destroy();
       renderer.current = null;
     };
-  }, [scene, selectable, dock]);
+  }, [scene, selectable, dock, rail, maxZoom]);
 
+  // frameIds als tekst: een nieuwe array met dezelfde ids is geen nieuw kader.
+  const frameKey = (frameIds ?? []).join("|");
   /** Het kader voor een eindtoestand: op een breed podium alles wat zichtbaar is, anders de focus van de stap. */
   const targetCamera = useCallback(
     (state: SceneState) => {
+      const inset = rail ? RAIL_INSET : dock ? DOCK_INSET : undefined;
+      if (frameKey) {
+        const ids = frameKey.split("|").filter((id) => (state.objects[id]?.opacity ?? 0) > 0.01);
+        if (ids.length) return frameFor(scene, state, ids, 1, inset);
+      }
       if (!wide.current) return state.camera;
       const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
-      return visible.length ? frameFor(scene, state, visible, 1, dock ? DOCK_INSET : undefined) : state.camera;
+      return visible.length ? frameFor(scene, state, visible, 1, inset) : state.camera;
     },
-    [scene, dock],
+    [scene, dock, rail, frameKey],
   );
 
   // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
@@ -443,7 +462,7 @@ export function SceneView({
           </div>
 
           {/* Toestand van het podium linksonder, boven de balk (bord 1h, podiumtoestanden). */}
-          <div className={cn("pointer-events-none z-10 flex flex-wrap items-center gap-3", dock ? "relative shrink-0 px-[18px] pb-2" : frameless ? "absolute bottom-[90px] left-[18px]" : "absolute bottom-[4.25rem] left-3")}>
+          <div className={cn("pointer-events-none z-10 flex flex-wrap items-center gap-3", rail ? "absolute bottom-[84px] left-[18px]" : dock ? "relative shrink-0 px-[18px] pb-2" : frameless ? "absolute bottom-[90px] left-[18px]" : "absolute bottom-[4.25rem] left-3")}>
             <span
               data-status={status}
               className={cn(
@@ -457,11 +476,22 @@ export function SceneView({
               {status}
             </span>
             {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line">Sleep om te verschuiven</span>}
-            {hud}
+            {rail ? (
+              <>
+                {hud && (
+                  <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-6 items-center gap-1 rounded-full bg-bg-elevated px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line hover:text-fg">
+                    ? Legenda
+                  </button>
+                )}
+                {legendOpen && <div className="pointer-events-auto rounded-[10px] bg-bg-elevated px-3 py-2 ring-1 ring-inset ring-line">{hud}</div>}
+              </>
+            ) : (
+              hud
+            )}
           </div>
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, minder beweging. */}
-          <div className={cn("surface-raised flex h-[60px] items-center gap-3 rounded-[12px] p-2", dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3")}>
+          <div className={cn("surface-raised flex items-center gap-3 rounded-[12px] p-2", rail ? "absolute bottom-[16px] left-1/2 h-[56px] w-[min(640px,calc(100%-36px))] -translate-x-1/2" : "h-[60px]", !rail && (dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3"))}>
             <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
               <ChevronLeft className="size-5" strokeWidth={1.8} aria-hidden />
             </button>

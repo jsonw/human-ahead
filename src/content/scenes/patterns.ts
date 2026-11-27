@@ -53,6 +53,8 @@ export type StepSpec = ActionSpec & {
   goal?: string;
   guide?: string[];
   exhibit?: string;
+  anchor?: string;
+  marks?: string[];
   more?: { title: string; body: string[] };
 };
 
@@ -76,6 +78,7 @@ export type SceneSpec = {
   grid?: Record<string, [number, number]>;
   model?: string;
   ending?: "dialog" | "inline";
+  presentation?: "stack" | "canvas";
 };
 
 const ENTER = 560;
@@ -306,11 +309,13 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       goal: st.goal,
       guide: st.guide,
       exhibit: st.exhibit,
+      anchor: st.anchor,
+      marks: st.marks,
       more: st.more,
     };
   });
 
-  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
+  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
 }
 
 function toneWord(t: Tone) {

@@ -25,7 +25,7 @@ const OPTIONS: Option[] = [
   { id: "diensten", t: "Noem je diensten concreet", good: true, add: "Wij installeren hybride en volledig elektrische warmtepompen en zonneboilers.", feedback: "Nu staat er wat je doet. Dat helpt een klant beslissen, en maakt de pagina relevant voor vragen over die diensten.", limit: "Of een systeem je daarom noemt, hangt ook af van de vraag en van andere bronnen." },
   { id: "gebied", t: "Noem je werkgebied", good: true, add: "Werkgebied: Amersfoort, Leusden, Soest en Baarn.", feedback: "Bij vragen met een plaatsnaam is dit precies de informatie die ontbrak.", limit: "Houd het gelijk aan je bedrijfsprofiel; tegenstrijdige gegevens maken het onduidelijk." },
   { id: "bewijs", t: "Onderbouw met controleerbare feiten", good: true, add: "Erkend installateur, certificaat op deze pagina. In 2025 plaatsten we 40 warmtepompen.", feedback: "Een feit in plaats van een oordeel. Een klant kan het nagaan.", limit: "Alleen wat klopt. Een verzonnen of opgeblazen cijfer is erger dan geen cijfer." },
-  { id: "contact", t: "Maak bedrijfsgegevens duidelijk", good: true, add: "Van Dijk Installatie · Amersfoort · 033 000 00 00 · ma–vr 8–17 uur.", feedback: "Naam, plaats en bereikbaarheid in tekst op de pagina: vindbaar en eenduidig.", limit: "Zorg dat dit overal hetzelfde is, ook buiten je site." },
+  { id: "contact", t: "Maak bedrijfsgegevens duidelijk", good: true, add: "Klimaatwerk Eemland · Amersfoort · 033 000 00 00 · ma–vr 8–17 uur.", feedback: "Naam, plaats en bereikbaarheid in tekst op de pagina: vindbaar en eenduidig.", limit: "Zorg dat dit overal hetzelfde is, ook buiten je site." },
   { id: "schrappen", t: "Schrap wat je niet kunt onderbouwen", good: true, feedback: "\"Uitstekende service\" en \"veel ervaring\" verdwijnen. De tekst wordt korter en sterker.", limit: "Wil je toch iets over service zeggen, laat dan reviews of voorwaarden spreken." },
   { id: "keywords", t: "Herhaal \"warmtepomp Amersfoort\" zo vaak mogelijk", good: false, feedback: "Dit helpt niet. Zoekmachines zien het als spam, en in onderzoek naar GEO deed zoekwoorden herhalen het slechter dan niets doen.", limit: "Eén keer duidelijk zeggen wat en waar is genoeg." },
   { id: "beste", t: "Schrijf \"de beste installateur van Nederland\"", good: false, feedback: "Weer een claim die niemand kan controleren, en die waarschijnlijk niet waar is.", limit: "Laat feiten en klanten het oordeel geven." },
@@ -90,7 +90,7 @@ export function GeoContentLab() {
   return (
     <div className="space-y-4" data-geo-lab>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-muted">GEO Content Lab · Van Dijk Installatie</p>
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-muted">GEO Content Lab · Klimaatwerk Eemland (website A)</p>
         <div className="flex items-center gap-2">
           {doneBefore && (
             <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ok-text">
@@ -137,7 +137,7 @@ export function GeoContentLab() {
       {/* Stap 2: kiezen */}
       <fieldset className="space-y-1.5">
         <legend className="mb-1.5 font-display text-[15px] font-semibold text-fg">Stap 2 · Kies de verbeteringen die helpen</legend>
-        <div className="grid gap-1.5 sm:grid-cols-2">
+        <div className="grid gap-1.5 @md:grid-cols-2">
           {OPTIONS.map((o) => {
             const on = picked.includes(o.id);
             const verdict = checked && on ? (o.good ? "good" : "bad") : null;
@@ -154,7 +154,7 @@ export function GeoContentLab() {
       </fieldset>
 
       {/* De pagina zelf, met wat je toevoegde */}
-      <Card tone="source" eyebrow={<span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" aria-hidden />vandijkinstallatie.nl · voorbeeld</span>} title="Warmtepompen">
+      <Card tone="source" eyebrow={<span className="inline-flex items-center gap-1.5"><Globe className="size-3.5" aria-hidden />klimaatwerk-eemland.nl · voorbeeld</span>} title="Warmtepompen">
         <p className="text-[14.5px] leading-[1.6] text-fg">{removed ? "Wij zijn specialist in warmtepompen." : BASE}</p>
         <ul className="mt-2 space-y-1.5">
           {OPTIONS.filter((o) => picked.includes(o.id) && o.add).map((o) => (

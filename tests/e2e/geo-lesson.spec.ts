@@ -14,6 +14,8 @@ async function open(page: Page, step = 1) {
     document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
     try {
       localStorage.removeItem("ha-geo-lab-v1");
+      localStorage.removeItem("ha-lesson-panel");
+      localStorage.removeItem("ha-lesson-focus");
     } catch {}
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -26,7 +28,7 @@ test.describe("GEO-referentieles", () => {
     await open(page);
     await expect(page.getByRole("tab")).toHaveCount(11);
     await expect(page.getByRole("tab", { name: /Afronden/ })).toHaveCount(0);
-    await expect(page.locator("[data-model]")).toHaveText(/Vereenvoudigd model/i);
+    await expect(page.locator("[data-guide] [data-model]")).toHaveText(/Vereenvoudigd model/i);
     await expect(page.locator('[data-exhibit="geo-vraag"]')).toContainText("warmtepomp");
     await expect(page.locator('[data-connection-label]').first()).toBeAttached();
     // Pijltjestoetsen bladeren door de stappen.
@@ -99,5 +101,31 @@ test.describe("GEO-referentieles", () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `stap ${step}`).toBeLessThanOrEqual(1);
     }
+  });
+
+  test("canvas: model naast de kaart, nummers bij objecten, verbergen per stap, paneel in te klappen", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, 5);
+    const canvas = page.locator("[data-canvas]");
+    await expect(canvas).toBeVisible();
+    // Het model krijgt het grootste deel van het canvas: breder dan de kaart en vrijwel de volle hoogte.
+    const scene = await canvas.locator("[data-scene]").boundingBox();
+    const card = await canvas.locator('[data-exhibit="geo-passage"]').boundingBox();
+    expect(scene && card && scene.width > card.width).toBe(true);
+    expect(scene!.height).toBeGreaterThan(600);
+    // Blokken in de focus zijn groter dan in de oude indeling (64 px).
+    // De camera zoomt in na het laden; wacht op het eindkader.
+    await expect.poll(async () => (await canvas.locator('[data-object="passages"]').boundingBox())?.width ?? 0, { timeout: 6000 }).toBeGreaterThan(80);
+    await expect(canvas.locator(".canvas-pin").first()).toBeVisible();
+    // Kaart verbergen geldt voor deze stap.
+    await canvas.getByRole("button", { name: /Voorbeeld verbergen/ }).click();
+    await expect(canvas.locator("[data-exhibit]")).toHaveCount(0);
+    await page.locator("body").press("ArrowRight");
+    await expect(canvas.locator('[data-exhibit="geo-vergelijk"]')).toBeVisible();
+    // Paneel inklappen en weer openen.
+    await page.getByRole("button", { name: /Uitleg inklappen/ }).click();
+    await expect(page.locator('[data-panel="closed"]')).toBeVisible();
+    await page.getByRole("button", { name: "Uitleg tonen" }).click();
+    await expect(page.getByRole("heading", { level: 2, name: /Twee installateurs/ })).toBeVisible();
   });
 });

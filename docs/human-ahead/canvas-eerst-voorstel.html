@@ -1,0 +1,400 @@
+<title>Canvas eerst</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: één lange kolom; per variant een wireframe op schaal (1440 × 900 → 16:10), met maten en annotaties ernaast. */
+:root {
+  --paper: #f3eadd; --sheet: #fbf7f0; --ink: #1e1b17; --muted: #4f473e; --line: #d9cdbb; --line-strong: #b8a993;
+  --stage: #fffdf9; --dot: #e6dccd;
+  --peach: #f7e3c1; --lavender: #e7e0f5; --sky: #dfeaf5; --mint: #e1efd9; --lemon: #f8edc6; --rose: #f5dfe3;
+  --ok: #3d7d32; --warn: #b7791f; --accent: #1e1b17; --mark: #c2410c;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #16140f; --sheet: #1f1c17; --ink: #f1e8da; --muted: #c9bda9; --line: #3a342b; --line-strong: #5a5143;
+  --stage: #1b1914; --dot: #2c2720; --peach: #4a3a22; --lavender: #3a3350; --sky: #263646; --mint: #2c3e27; --lemon: #463d1c; --rose: #47303a;
+  --ok: #8fc47c; --warn: #e0ad5a; --accent: #f1e8da; --mark: #fb923c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #16140f; --sheet: #1f1c17; --ink: #f1e8da; --muted: #c9bda9; --line: #3a342b; --line-strong: #5a5143;
+  --stage: #1b1914; --dot: #2c2720; --peach: #4a3a22; --lavender: #3a3350; --sky: #263646; --mint: #2c3e27; --lemon: #463d1c; --rose: #47303a;
+  --ok: #8fc47c; --warn: #e0ad5a; --accent: #f1e8da; --mark: #fb923c; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 48px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em }
+h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 600; letter-spacing: -0.02em }
+h3 { font-size: 1.15rem; font-weight: 600 }
+p { margin: 0 }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin-top: 16px }
+.eyebrow { font: 500 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+section { margin-top: 72px; display: grid; gap: 20px }
+.measure { max-width: 66ch }
+.grid2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) } }
+.notes { display: grid; gap: 12px; align-content: start }
+.note { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.5 }
+.pin { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 99px; background: var(--ink); color: var(--paper); font: 500 11px var(--mono) }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line-strong); font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.chip.rec { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px }
+.stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--sheet) }
+.stat b { display: block; font: 600 1.6rem/1.1 var(--display); font-variant-numeric: tabular-nums }
+.stat span { font-size: 13.5px; color: var(--muted) }
+.cmp { width: 100%; border-collapse: collapse; font-size: 14.5px }
+.cmpwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet) }
+.cmp th, .cmp td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top }
+.cmp thead th { border-top: 0; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.cmp td:first-child { font-weight: 600; white-space: nowrap }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px }
+.tabs button { font: 500 14px var(--body); padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--sheet); color: var(--ink); cursor: pointer; min-height: 44px }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.tabs button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.src { font-size: 14px; color: var(--muted) }
+.src a { color: var(--ink) }
+ol.plan { margin: 0; padding-left: 1.2em; display: grid; gap: 10px }
+.callout { border-left: 3px solid var(--ink); padding: 4px 0 4px 16px; font-size: 1.05rem }
+
+/* ---- wireframe frame ---- */
+.wf { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 1.5px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--sheet); font-family: var(--body) }
+.wf.phone { aspect-ratio: 390 / 844; max-width: 300px; justify-self: center; border-radius: 26px }
+.wf svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.wf-label { font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; fill: var(--muted) }
+.wf-text { font-family: var(--body); font-size: 10px; fill: var(--ink) }
+.wf-small { font-family: var(--body); font-size: 8px; fill: var(--muted) }
+.box { fill: var(--stage); stroke: var(--line-strong) }
+.band { fill: var(--sheet); stroke: var(--line) }
+.inkfill { fill: var(--ink) }
+.dim { opacity: .35 }
+.measure-line { stroke: var(--mark); stroke-width: 1; stroke-dasharray: 3 2 }
+.measure-txt { font-family: var(--mono); font-size: 9px; fill: var(--mark) }
+.leader { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; fill: none }
+.flow { stroke: var(--muted); stroke-width: 1.2; fill: none }
+@media (prefers-reduced-motion: no-preference) { .travel { animation: travel 2.4s ease-in-out infinite } }
+@keyframes travel { 0% { transform: translateX(0) } 60%, 100% { transform: translateX(58px) } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Human Ahead · lesspeler · wireframe-voorstel</p>
+    <h1 style="margin-top:12px">Canvas eerst</h1>
+    <p class="lead">Het diagram is de leraar, maar krijgt nu minder dan een derde van het scherm. Dit voorstel geeft het canvas de ruimte terug en zet de uitleg op de plek waar je kijkt. Uitgewerkt op de GEO-les, op 1440 × 900 en op een telefoon.</p>
+  </header>
+
+  <!-- ===================================================== nu -->
+  <section aria-labelledby="nu">
+    <p class="eyebrow">Diagnose · gemeten in de les, 1440 × 900</p>
+    <h2 id="nu">Vier banden delen de hoogte; het model krijgt de rest</h2>
+    <div class="stats">
+      <div class="stat"><b>30%</b><span>van het scherm is diagramvlak (1060 × 362 px)</span></div>
+      <div class="stat"><b>8%</b><span>van het scherm bevat werkelijk objecten (500 × 202 px)</span></div>
+      <div class="stat"><b>64 px</b><span>is één blok; labels rond 10 px</span></div>
+      <div class="stat"><b>1,35×</b><span>is de maximale zoom; meer ruimte maakt het model nu niet groter</span></div>
+    </div>
+    <div class="grid2">
+      <div class="wf" role="img" aria-label="Huidige indeling: lesbalk, klein diagram, bedieningsbalk, kijkwijzer, podiumkaart, en rechts het tekstpaneel">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="1440" height="64" class="band"/>
+          <text x="24" y="38" class="wf-text" style="font-size:20px">Lesbalk · stappen 1–11 · focus · start gratis</text>
+          <rect x="0" y="64" width="1060" height="362" class="box"/>
+          <!-- het model, klein -->
+          <g transform="translate(282 146)">
+            <rect x="0" y="80" width="62" height="60" rx="8" fill="var(--mint)" stroke="var(--ink)"/>
+            <rect x="110" y="80" width="62" height="60" rx="8" fill="var(--peach)" stroke="var(--ink)"/>
+            <rect x="220" y="0" width="62" height="60" rx="8" fill="var(--lavender)" stroke="var(--ink)"/>
+            <rect x="220" y="80" width="62" height="60" rx="8" fill="var(--lavender)" stroke="var(--ink)"/>
+            <rect x="330" y="0" width="62" height="60" rx="8" fill="var(--sky)" stroke="var(--ink)"/>
+            <rect x="330" y="80" width="62" height="60" rx="8" fill="var(--sky)" stroke="var(--ink)"/>
+            <rect x="440" y="0" width="62" height="60" rx="8" fill="var(--mint)" stroke="var(--ink)"/>
+            <rect x="440" y="80" width="62" height="60" rx="8" fill="var(--mint)" stroke="var(--ink)"/>
+          </g>
+          <rect x="282" y="146" width="500" height="202" fill="none" class="measure-line"/>
+          <text x="282" y="138" class="measure-txt" style="font-size:16px">objecten 500 × 202</text>
+          <rect x="18" y="372" width="1024" height="44" rx="10" class="band"/>
+          <text x="36" y="400" class="wf-text" style="font-size:16px">◀  ▶  ▶   ────────────   5 / 11   ↺   minder beweging</text>
+          <rect x="0" y="426" width="1060" height="122" fill="var(--paper)" stroke="var(--line)"/>
+          <text x="24" y="470" class="wf-text" style="font-size:18px">Kijk mee · drie zinnen, los van het diagram</text>
+          <rect x="0" y="548" width="1060" height="352" fill="var(--paper)" stroke="var(--line)"/>
+          <rect x="24" y="572" width="500" height="200" rx="10" class="band"/>
+          <rect x="540" y="572" width="496" height="200" rx="10" class="band"/>
+          <text x="40" y="606" class="wf-text" style="font-size:18px">Podiumkaart · voorbeeld</text>
+          <text x="40" y="800" class="wf-small" style="font-size:15px">… scrollt verder onder de vouw</text>
+          <rect x="1060" y="64" width="380" height="836" class="band"/>
+          <text x="1084" y="120" class="wf-text" style="font-size:20px">Paneel 380 px</text>
+          <text x="1084" y="152" class="wf-small" style="font-size:15px">leerdoel · uitleg · keuze</text>
+          <rect x="1084" y="820" width="332" height="52" rx="10" class="inkfill"/>
+          <line x1="1052" y1="64" x2="1052" y2="426" class="measure-line"/>
+          <text x="960" y="250" class="measure-txt" style="font-size:16px">362</text>
+        </svg>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span><p><b>De hoogte is versnipperd.</b> Lesbalk, diagram, bediening, kijkwijzer en podiumkaart staan onder elkaar. Een breed, laag model als dit wordt dan door de hoogte begrensd, niet door de breedte.</p></div>
+        <div class="note"><span class="pin">2</span><p><b>Uitleg staat ver van het beeld.</b> De kijkwijzer zegt "volg de passage", maar de passage staat drie banden lager en het paneel rechts. Het oog moet heen en weer.</p></div>
+        <div class="note"><span class="pin">3</span><p><b>De camera mag niet dichterbij.</b> Ook als een stap over drie blokken gaat, toont hij het hele model, en nooit groter dan 1,35×.</p></div>
+        <div class="note"><span class="pin">4</span><p><b>Bediening neemt een vaste band.</b> 60 px balk plus legenda, ook als je niets bedient.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== onderzoek -->
+  <section aria-labelledby="onderzoek">
+    <p class="eyebrow">Onderzoek</p>
+    <h2 id="onderzoek">Wat weten we over leren van een beeld</h2>
+    <div id="research" class="measure" style="display:grid;gap:14px">
+      <p>Het advies hieronder volgt uit vijf principes uit onderzoek naar leren met beeld en tekst, en uit hoe beeld-eerst-producten hun lessen inrichten.</p>
+      <div class="cmpwrap"><table class="cmp">
+        <thead><tr><th>Principe</th><th>Wat het zegt</th><th>Wat het hier betekent</th></tr></thead>
+        <tbody>
+          <tr><td>Ruimtelijke nabijheid</td><td>Tekst naast het deel van het beeld waar hij over gaat leert beter dan tekst in een apart vak. Het oog hoeft niet te zoeken (split-attention).</td><td>Voorbeeld en uitleg als kaart aan het blok, niet drie banden lager.</td></tr>
+          <tr><td>Gelijktijdigheid</td><td>Een zin hoort te verschijnen op het moment dat de animatie laat zien wat hij beschrijft.</td><td>Genummerde markeringen die oplichten in de volgorde van de animatie.</td></tr>
+          <tr><td>Signaleren</td><td>Accentueren wat ertoe doet helpt kiezen waar je kijkt. Bij animaties werken spotlicht en de rest dimmen beter dan een tekst "kijk naar X".</td><td>De camera zoomt op de stap; de rest van het model wordt vager.</td></tr>
+          <tr><td>Opdelen in eigen tempo</td><td>Korte delen waar de leerling zelf doorheen klikt.</td><td>Een smalle stappenbalk in het canvas in plaats van een vaste afspeelband.</td></tr>
+          <tr><td>Samenhang, geen herhaling</td><td>Wat niet nodig is, weglaten; dezelfde woorden niet op twee plekken tegelijk.</td><td>Elke zin staat op één plek: in de kaart, de kijkwijzer of het paneel.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="src">Bronnen: <a href="https://my.chartered.college/?p=6958" target="_blank" rel="noreferrer">Mayer (2019), samenvatting van de multimediaprincipes</a>; <a href="https://en.wikipedia.org/wiki/Split_attention_effect" target="_blank" rel="noreferrer">split-attention-effect (Chandler en Sweller)</a>; <a href="https://learntechlib.org/p/72972" target="_blank" rel="noreferrer">De Koning e.a. (2009) over cues in animaties</a>. Een nuance uit later onderzoek: een deel van de winst komt van korte tekststukken en labels in het beeld, niet alleen van de afstand. Daarom korte kaarten met nummers.</p>
+      <p><b>Wat beeld-eerst-producten doen.</b> Brilliant begint lessen met diagrammen en dingen die je kunt bewegen, en de hulp wijst in het beeld aan. Explorable explanations (Bret Victor, Nicky Case) weven de interactie in de uitleg, met "voorspel eerst, dan zien". The Pudding en Distill houden de grafiek vast in beeld en zo groot mogelijk, met korte tekststappen ernaast. Excalidraw en Miro maken van frames op één canvas een presentatie: elke stap is een camerastand op hetzelfde canvas.</p>
+      <p class="src"><a href="https://brilliant.org/resources/choosing-brilliant/how-brilliant-teaches-math/" target="_blank" rel="noreferrer">Brilliant</a> · <a href="https://worrydream.com/ExplorableExplanations/" target="_blank" rel="noreferrer">Bret Victor</a> · <a href="https://blog.ncase.me/explorable-explanations-4-more-design-patterns/" target="_blank" rel="noreferrer">Nicky Case</a> · <a href="https://pudding.cool/process/scrollytelling-sticky/" target="_blank" rel="noreferrer">The Pudding</a> · <a href="https://distill.pub/guide" target="_blank" rel="noreferrer">Distill</a> · <a href="https://plus.excalidraw.com/use-cases/presentations" target="_blank" rel="noreferrer">Excalidraw+</a></p>
+      <p><b>Op een canvas en op een telefoon.</b> Focus en context: de detailweergave in haar omgeving houden, met een overzicht ernaast (Cockburn e.a.). Wat je nodig hebt om de taak te doen hoort zichtbaar te zijn, niet in een tooltip; hooguit twee niveaus verdieping (NN/g). Op een telefoon een onderblad dat het canvas zichtbaar laat, half open als standaard, met een greep en een zichtbare sluitknop (NN/g, Apple HIG).</p>
+      <p class="src"><a href="https://www.microsoft.com/en-us/research/?p=155152" target="_blank" rel="noreferrer">Cockburn e.a., overview+detail, zooming en focus+context</a> · <a href="https://www.nngroup.com/articles/tooltip-guidelines/" target="_blank" rel="noreferrer">NN/g tooltips</a> · <a href="https://www.nngroup.com/articles/progressive-disclosure/" target="_blank" rel="noreferrer">NN/g progressive disclosure</a> · <a href="https://www.nngroup.com/articles/bottom-sheet/" target="_blank" rel="noreferrer">NN/g bottom sheets</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/sheets" target="_blank" rel="noreferrer">Apple HIG sheets</a></p>
+    </div>
+  </section>
+
+  <!-- ===================================================== varianten -->
+  <section aria-labelledby="varianten">
+    <p class="eyebrow">Drie varianten · zelfde stap 5, "Van bron naar antwoord"</p>
+    <h2 id="varianten">Zo kan het canvas de hoofdrol krijgen</h2>
+    <div class="tabs" role="group" aria-label="Kies een variant">
+      <button type="button" data-v="a" aria-pressed="true">A · Ankerkaarten <span class="chip rec" style="margin-left:6px;padding:1px 7px">advies</span></button>
+      <button type="button" data-v="b" aria-pressed="false">B · Wissel model en voorbeeld</button>
+      <button type="button" data-v="c" aria-pressed="false">C · Theater</button>
+    </div>
+
+    <!-- A -->
+    <div class="grid2" data-panel="a">
+      <div class="wf" role="img" aria-label="Variant A: canvas over de volle hoogte, ingezoomd op drie blokken, met voorbeeldkaarten die met een lijntje aan hun blok vastzitten, een overzichtskaartje linksonder en een smal paneel rechts">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="1440" height="56" class="band"/>
+          <text x="24" y="35" class="wf-text" style="font-size:18px">Les · stap 5 van 11 · Van bron naar antwoord</text>
+          <rect x="0" y="56" width="1110" height="844" class="box"/>
+          <!-- caption -->
+          <rect x="24" y="76" width="560" height="44" rx="10" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <circle cx="46" cy="98" r="11" class="inkfill"/><text x="42" y="102" style="font:500 12px var(--mono);fill:var(--paper)">5</text>
+          <text x="66" y="103" class="wf-text" style="font-size:16px">Volg hoe een passage uit de index in het antwoord belandt.</text>
+          <!-- focus: index → passages → antwoord, groot -->
+          <g>
+            <rect x="700" y="200" width="128" height="122" rx="14" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="712" y="350" class="wf-label" style="font-size:16px">ZOEKINDEX</text>
+            <rect x="700" y="470" width="128" height="122" rx="14" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="712" y="620" class="wf-label" style="font-size:16px">PASSAGES</text>
+            <rect x="360" y="470" width="128" height="122" rx="14" fill="var(--lavender)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="366" y="620" class="wf-label" style="font-size:16px">AI-ANTWOORD</text>
+            <path d="M764 322 V470" class="flow"/><text x="774" y="400" class="wf-small" style="font-size:14px">haalt op</text>
+            <path d="M700 531 H488" class="flow"/><text x="560" y="520" class="wf-small" style="font-size:14px">context</text>
+            <g class="travel"><rect x="610" y="524" width="14" height="14" rx="2" fill="var(--sky)" stroke="var(--ink)" transform="translate(-58 0)"/></g>
+            <!-- markers -->
+            <circle cx="846" cy="396" r="13" fill="var(--mark)"/><text x="841" y="401" style="font:500 13px var(--mono);fill:var(--paper)">1</text>
+            <circle cx="594" cy="560" r="13" fill="var(--mark)"/><text x="589" y="565" style="font:500 13px var(--mono);fill:var(--paper)">2</text>
+            <circle cx="424" cy="452" r="13" fill="var(--mark)"/><text x="419" y="457" style="font:500 13px var(--mono);fill:var(--paper)">3</text>
+          </g>
+          <!-- ankerkaart passage -->
+          <path d="M828 531 C 870 531, 870 560, 896 560" class="leader"/>
+          <rect x="896" y="470" width="190" height="190" rx="12" fill="var(--sheet)" stroke="var(--ink)"/>
+          <text x="910" y="496" class="wf-label" style="font-size:12px">WEBSITE B · PASSAGE</text>
+          <rect x="910" y="510" width="162" height="58" rx="6" fill="var(--mint)"/>
+          <text x="918" y="532" class="wf-small" style="font-size:12px">"In woningen van 1975–</text>
+          <text x="918" y="550" class="wf-small" style="font-size:12px">1990 is hybride vaak …"</text>
+          <!-- ankerkaart antwoord -->
+          <path d="M424 470 C 424 430, 360 420, 330 400" class="leader"/>
+          <rect x="60" y="300" width="270" height="150" rx="12" fill="var(--sheet)" stroke="var(--ink)"/>
+          <text x="74" y="326" class="wf-label" style="font-size:12px">AI-ANTWOORD · GESIMULEERD</text>
+          <text x="74" y="352" class="wf-small" style="font-size:13px">Voor een woning uit 1985 is een</text>
+          <text x="74" y="370" class="wf-small" style="font-size:13px">hybride warmtepomp vaak … [1]</text>
+          <rect x="74" y="392" width="200" height="34" rx="6" fill="var(--lemon)"/>
+          <text x="84" y="414" class="wf-small" style="font-size:12px">⚠ controle nodig</text>
+          <!-- minimap -->
+          <rect x="24" y="760" width="220" height="92" rx="10" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <text x="36" y="780" class="wf-label" style="font-size:11px">OVERZICHT</text>
+          <g transform="translate(40 792)" fill="var(--line-strong)">
+            <rect x="0" y="22" width="22" height="20" rx="3"/><rect x="36" y="22" width="22" height="20" rx="3"/><rect x="72" y="0" width="22" height="20" rx="3"/><rect x="72" y="22" width="22" height="20" rx="3"/><rect x="108" y="0" width="22" height="20" rx="3"/><rect x="108" y="22" width="22" height="20" rx="3"/><rect x="144" y="0" width="22" height="20" rx="3"/><rect x="144" y="22" width="22" height="20" rx="3"/>
+          </g>
+          <rect x="106" y="786" width="100" height="56" rx="4" fill="none" stroke="var(--mark)" stroke-width="2"/>
+          <!-- rail -->
+          <rect x="300" y="836" width="700" height="44" rx="22" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <text x="330" y="864" class="wf-text" style="font-size:15px">◀   ▶   ▶    ● ● ● ● ○ ○ ○ ○ ○ ○ ○    ↺    ?</text>
+          <!-- zoom -->
+          <rect x="1056" y="76" width="36" height="110" rx="8" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <!-- paneel -->
+          <rect x="1110" y="56" width="330" height="844" class="band"/>
+          <text x="1130" y="96" class="wf-label" style="font-size:12px">LEERDOEL</text>
+          <text x="1130" y="124" class="wf-text" style="font-size:17px">Passage als context</text>
+          <text x="1130" y="160" class="wf-small" style="font-size:14px">Kern in twee zinnen.</text>
+          <text x="1130" y="182" class="wf-small" style="font-size:14px">Nuance in "verdieping".</text>
+          <rect x="1130" y="820" width="290" height="52" rx="10" class="inkfill"/>
+          <text x="1236" y="852" style="font:500 15px var(--body);fill:var(--paper)">Volgende stap</text>
+          <text x="1416" y="76" class="wf-small" style="font-size:20px">⟩</text>
+          <line x1="1100" y1="56" x2="1100" y2="900" class="measure-line"/>
+          <text x="980" y="220" class="measure-txt" style="font-size:15px">canvas 1110 × 844</text>
+        </svg>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span><p><b>Canvas over de volle hoogte.</b> Kijkwijzer, bediening en legenda zweven in het canvas en maken geen eigen band meer. Diagramvlak van 30% naar ruim 70% van het scherm.</p></div>
+        <div class="note"><span class="pin">2</span><p><b>De camera zoomt op de stap.</b> Stap 5 gaat over drie blokken; die komen groot in beeld, rond 2× de huidige maat, en de rest van het model wordt vager. Zoomgrens per stap in plaats van vast 1,35×.</p></div>
+        <div class="note"><span class="pin">3</span><p><b>Voorbeelden hangen aan hun blok.</b> De passage zit met een lijntje vast aan "Passages", het antwoord aan "AI-antwoord". Lezen en kijken gebeurt op dezelfde plek.</p></div>
+        <div class="note"><span class="pin">4</span><p><b>Genummerde markeringen.</b> De kijkwijzer heeft één zin per nummer; hetzelfde nummer licht op in het model, in volgorde van de animatie.</p></div>
+        <div class="note"><span class="pin">5</span><p><b>Overzicht linksonder.</b> Het hele model in het klein, met een kader om waar je nu kijkt. Klikken springt terug naar het hele model.</p></div>
+        <div class="note"><span class="pin">+</span><p><b>Voorspel eerst.</b> Waar het past, vraagt de kaart eerst "welke pagina wordt opgehaald?" en laat dan de animatie zien. Zo kijk je gericht.</p></div>
+        <div class="note"><span class="pin">6</span><p><b>Smal paneel, in te klappen.</b> 330 px met leerdoel, kern, nuance en de keuze. Inklappen geeft het canvas de hele breedte.</p></div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="grid2" data-panel="b" hidden>
+      <div class="wf" role="img" aria-label="Variant B: een schakelaar bovenin het canvas wisselt tussen het model op volle grootte en het voorbeeld op volle grootte">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="1440" height="56" class="band"/>
+          <text x="24" y="35" class="wf-text" style="font-size:18px">Les · stap 5 van 11</text>
+          <rect x="0" y="56" width="1060" height="844" class="box"/>
+          <rect x="380" y="76" width="300" height="44" rx="22" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <rect x="384" y="80" width="96" height="36" rx="18" class="inkfill"/>
+          <text x="404" y="104" style="font:500 15px var(--body);fill:var(--paper)">Model</text>
+          <text x="498" y="104" class="wf-text" style="font-size:15px">Voorbeeld</text>
+          <text x="600" y="104" class="wf-text" style="font-size:15px">Samen</text>
+          <g transform="translate(130 300)">
+            <rect x="0" y="130" width="104" height="100" rx="12" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="160" y="130" width="104" height="100" rx="12" fill="var(--peach)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="320" y="0" width="104" height="100" rx="12" fill="var(--lavender)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="320" y="130" width="104" height="100" rx="12" fill="var(--lavender)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="480" y="0" width="104" height="100" rx="12" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="480" y="130" width="104" height="100" rx="12" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="640" y="0" width="104" height="100" rx="12" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="640" y="130" width="104" height="100" rx="12" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+          <rect x="230" y="836" width="600" height="44" rx="22" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <rect x="1060" y="56" width="380" height="844" class="band"/>
+          <text x="1084" y="110" class="wf-text" style="font-size:18px">Paneel 380 px</text>
+          <rect x="1084" y="820" width="332" height="52" rx="10" class="inkfill"/>
+        </svg>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span><p><b>Eén ding tegelijk, groot.</b> Model of voorbeeld vult het canvas; "Samen" toont ze boven elkaar zoals nu.</p></div>
+        <div class="note"><span class="pin">2</span><p><b>Klein om te bouwen.</b> Geen ankerberekening nodig; de bestaande kaarten passen meteen.</p></div>
+        <div class="note"><span class="pin">3</span><p><b>Nadeel:</b> je ziet de passage en het model niet tegelijk. Precies het verband dat de les wil laten zien, moet je dan onthouden.</p></div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="grid2" data-panel="c" hidden>
+      <div class="wf" role="img" aria-label="Variant C: geen vast paneel; het canvas vult het scherm, de uitleg staat als ondertitel onderin en de verdieping schuift er als laag overheen">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="1440" height="56" class="band"/>
+          <text x="24" y="35" class="wf-text" style="font-size:18px">Les · stap 5 van 11</text>
+          <rect x="0" y="56" width="1440" height="844" class="box"/>
+          <g>
+            <rect x="860" y="190" width="150" height="142" rx="16" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="860" y="440" width="150" height="142" rx="16" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="470" y="440" width="150" height="142" rx="16" fill="var(--lavender)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M935 332 V440" class="flow"/><path d="M860 511 H620" class="flow"/>
+            <rect x="1060" y="440" width="230" height="160" rx="12" fill="var(--sheet)" stroke="var(--ink)"/>
+            <path d="M1010 511 H1060" class="leader"/>
+            <rect x="160" y="300" width="260" height="130" rx="12" fill="var(--sheet)" stroke="var(--ink)"/>
+            <path d="M470 470 C 440 440 430 420 420 400" class="leader"/>
+          </g>
+          <rect x="120" y="700" width="1200" height="110" rx="16" fill="var(--sheet)" stroke="var(--ink)"/>
+          <text x="150" y="742" class="wf-text" style="font-size:19px">Een passage uit de index gaat als context naar het antwoord. De bron staat er soms bij.</text>
+          <text x="150" y="780" class="wf-small" style="font-size:15px">Lees de verdieping  ·  Controleer jezelf</text>
+          <rect x="1120" y="740" width="180" height="48" rx="10" class="inkfill"/>
+          <text x="1150" y="770" style="font:500 15px var(--body);fill:var(--paper)">Volgende stap</text>
+          <rect x="520" y="836" width="400" height="44" rx="22" fill="var(--sheet)" stroke="var(--line-strong)"/>
+        </svg>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span><p><b>Maximaal beeld.</b> Het hele scherm is canvas; uitleg als ondertitel onderin, in één of twee zinnen.</p></div>
+        <div class="note"><span class="pin">2</span><p><b>Verdieping als laag.</b> Langere tekst, bronnen en de kennischeck schuiven over het canvas als je erom vraagt.</p></div>
+        <div class="note"><span class="pin">3</span><p><b>Nadeel:</b> leerdoel en nuance verdwijnen uit beeld, en de cursusnavigatie is verder weg. Beter als aparte "presentatiemodus" dan als standaard.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== mobiel -->
+  <section aria-labelledby="mobiel">
+    <p class="eyebrow">Variant A op een telefoon · 390 px</p>
+    <h2 id="mobiel">Canvas boven, de kaart als onderblad</h2>
+    <div class="grid2">
+      <div class="wf phone" role="img" aria-label="Telefoon: canvas met ingezoomde blokken boven, ondertitel met nummer, en onderin een uitschuifbaar blad met de voorbeeldkaart">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="390" height="56" class="band"/>
+          <text x="16" y="34" class="wf-text" style="font-size:13px">‹  Stap 5 van 11</text>
+          <rect x="0" y="56" width="390" height="470" class="box"/>
+          <rect x="14" y="70" width="300" height="40" rx="10" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <circle cx="32" cy="90" r="9" class="inkfill"/>
+          <text x="48" y="94" class="wf-text" style="font-size:11px">Volg de passage naar het antwoord</text>
+          <rect x="230" y="160" width="100" height="94" rx="12" fill="var(--sky)" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="230" y="330" width="100" height="94" rx="12" fill="var(--sky)" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="50" y="330" width="100" height="94" rx="12" fill="var(--lavender)" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M280 254 V330" class="flow"/><path d="M230 377 H150" class="flow"/>
+          <circle cx="342" cy="292" r="10" fill="var(--mark)"/><circle cx="190" cy="365" r="10" fill="var(--mark)"/>
+          <rect x="60" y="474" width="270" height="38" rx="19" fill="var(--sheet)" stroke="var(--line-strong)"/>
+          <rect x="0" y="540" width="390" height="304" rx="20" fill="var(--sheet)" stroke="var(--ink)"/>
+          <rect x="170" y="552" width="50" height="5" rx="3" fill="var(--line-strong)"/>
+          <text x="20" y="586" class="wf-label" style="font-size:10px">VOORBEELD · UITLEG · CHECK</text>
+          <rect x="20" y="600" width="350" height="120" rx="10" fill="var(--stage)" stroke="var(--line-strong)"/>
+          <rect x="34" y="616" width="300" height="40" rx="6" fill="var(--mint)"/>
+          <rect x="20" y="780" width="350" height="46" rx="10" class="inkfill"/>
+          <text x="140" y="808" style="font:500 13px var(--body);fill:var(--paper)">Volgende stap</text>
+        </svg>
+      </div>
+      <div class="notes">
+        <div class="note"><span class="pin">1</span><p><b>Canvas eerst, op ruim de helft van het scherm.</b> Ingezoomd op de blokken van de stap, zodat ze ook op 390 px groot genoeg zijn.</p></div>
+        <div class="note"><span class="pin">2</span><p><b>Onderblad met drie tabs.</b> Voorbeeld, uitleg en check. Half open als standaard, omhoog te vegen voor meer, en altijd met een zichtbare knop om te sluiten.</p></div>
+        <div class="note"><span class="pin">3</span><p><b>Volgende stap blijft vast onderin</b>, buiten het blad, op duimhoogte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== vergelijking -->
+  <section aria-labelledby="vergelijk">
+    <p class="eyebrow">Vergelijking</p>
+    <h2 id="vergelijk">Wat elke variant oplevert</h2>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead><tr><th>Variant</th><th>Diagramvlak</th><th>Blokgrootte</th><th>Beeld en uitleg samen</th><th>Bouwwerk</th></tr></thead>
+        <tbody>
+          <tr><td>Nu</td><td>30% van het scherm</td><td>64 px</td><td>Nee: drie plekken</td><td>—</td></tr>
+          <tr><td>A · Ankerkaarten</td><td>ruim 70%</td><td>110–130 px in de stap</td><td>Ja: kaart aan het blok, genummerde markeringen</td><td>Middel: ankers, zoomgrens, overzicht, onderblad</td></tr>
+          <tr><td>B · Wissel</td><td>ruim 70% per weergave</td><td>ca. 100 px</td><td>Afwisselend</td><td>Klein</td></tr>
+          <tr><td>C · Theater</td><td>ca. 90%</td><td>140–150 px</td><td>Ja, maar paneel verdwijnt</td><td>Middel, en een tweede modus naast de gewone</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Schattingen voor 1440 × 900 op basis van de gemeten maten van de huidige les; blokgrootte bij een stap die over drie blokken gaat.</p>
+  </section>
+
+  <!-- ===================================================== advies -->
+  <section aria-labelledby="advies">
+    <p class="eyebrow">Advies</p>
+    <h2 id="advies">Bouw A, met C later als presentatiemodus</h2>
+    <p class="callout measure">A geeft het model de ruimte en zet het voorbeeld op de plek waar je kijkt, zonder leerdoel en nuance weg te halen. Dat is het verschil tussen een diagram met uitleg ernaast en een les die je in het beeld leest.</p>
+    <ol class="plan measure">
+      <li><b>Ruimte terug (klein).</b> Canvas over de volle hoogte, kijkwijzer en bediening zwevend in het canvas, legenda achter een vraagteken, paneel in te klappen. Zoomgrens per stap.</li>
+      <li><b>Camera op de stap (klein).</b> Op een breed scherm volgt de camera de focus van de stap in plaats van altijd het hele model. Overzichtskaartje linksonder.</li>
+      <li><b>Ankerkaarten (middel).</b> De renderer geeft per blok de positie op het scherm door; een kaart kiest de vrije kant naast zijn blok en tekent een lijntje. Genummerde markeringen koppelen kijkwijzer en model.</li>
+      <li><b>Telefoon (middel).</b> Canvas boven, onderblad met voorbeeld, uitleg en check.</li>
+      <li><b>Toetsen.</b> Een paar beginners laten kijken naar stap 4, 5 en 6, in A en in de huidige versie, en vragen wat ze zagen.</li>
+    </ol>
+    <p class="src measure">Eerst alleen in de GEO-referentieles, net als de vorige ronde. De engine blijft dezelfde; dit zijn opties in de speler en het podium.</p>
+  </section>
+</div>
+
+<script>
+  // Wissel tussen de drie varianten.
+  const buttons = document.querySelectorAll(".tabs button[data-v]");
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.v; });
+  }));
+</script>
