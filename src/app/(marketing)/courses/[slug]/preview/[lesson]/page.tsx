@@ -64,13 +64,15 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
         Met een gratis account houden we bij waar je bent{after ? <> en ga je verder met <span className="font-medium">les {found.flat.index + 2}: {after.title}</span></> : null}. Met Ahead krijg je de hele cursus en bouw je <span className="font-medium">{course.builds}</span>.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button href={`/register?next=${encodeURIComponent(next)}`}>Maak een gratis account en ga verder<ArrowRight className="size-4" aria-hidden /></Button>
+        <Button href={`/register?next=${encodeURIComponent(next)}`}>Bewaar je voortgang en ga verder<ArrowRight className="size-4" aria-hidden /></Button>
         {nextFree && (
           <Link href={`/courses/${course.slug}/preview/${nextFree.slug}`} className="text-[14px] font-medium text-fg underline underline-offset-4">
             Eerst nog een gratis les: {nextFree.title}
           </Link>
         )}
       </div>
+      {/* Wie al is ingelogd, stuurt de proxy van /register direct door naar de volgende les. */}
+      <p className="mt-3 text-[13.5px] text-fg-muted">Een gratis account is genoeg. Heb je er al een? Dan ga je meteen verder.</p>
     </div>
   );
 

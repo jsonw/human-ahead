@@ -22,8 +22,8 @@ export type Tone = "request" | "response" | "data" | "event" | "ok" | "error";
 type Status = "idle" | "busy" | "ok" | "warn" | "error" | "waiting";
 
 export type ObjSpec = { id: string; kind: string; label: string; sub?: string; hue?: "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose" | "clay" | "ink" | "paper"; at?: [number, number]; size?: number; visible?: boolean };
-export type ConnKind = "flow" | "arrow" | "exchange" | "dependency";
-export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number; /** Betekenis van de verbinding (standaard: stroom met pakketjes). */ kind?: ConnKind };
+export type ConnKind = "flow" | "arrow" | "exchange" | "dependency" | "possible";
+export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number; /** Betekenis van de verbinding (standaard: stroom met pakketjes). */ kind?: ConnKind; /** Korte betekenis op de lijn. */ label?: string };
 
 export type ActionSpec = {
   /** Objecten die in deze stap verschijnen. Wat een stroom of toestand noemt, verschijnt vanzelf. */
@@ -48,6 +48,12 @@ export type StepSpec = ActionSpec & {
   callout?: { title: string; body: string };
   changes?: string[];
   choice?: { prompt: string; options: Array<ActionSpec & { id: string; label: string; note: string; correct?: boolean }> };
+  /** Zie StepDef: korte naam, leerdoel, eigen kijkwijzer, podiumkaart, verdieping. */
+  short?: string;
+  goal?: string;
+  guide?: string[];
+  exhibit?: string;
+  more?: { title: string; body: string[] };
 };
 
 export type SceneSpec = {
@@ -66,6 +72,10 @@ export type SceneSpec = {
   reviewedAt?: string;
   /** Objecten per rij op het slang-raster. */
   perRow?: number;
+  /** Vaste diagramindeling: [kolom, rij] per object (zie SceneDef.layout.grid). */
+  grid?: Record<string, [number, number]>;
+  model?: string;
+  ending?: "dialog" | "inline";
 };
 
 const ENTER = 560;
@@ -78,9 +88,9 @@ const DRAW_MAX = 600;
 const TRAVEL_MAX = 1300;
 const STATE = 260;
 
-function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind } {
+function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind; label?: string } {
   if (Array.isArray(f)) return { from: f[0], to: f[1], tone: (f[2] as Tone) ?? "request", dashed: false, count: 1, kind: "flow" };
-  return { from: f.from, to: f.to, tone: f.tone ?? "request", dashed: Boolean(f.dashed), count: f.count ?? 1, kind: f.kind ?? "flow" };
+  return { from: f.from, to: f.to, tone: f.tone ?? "request", dashed: Boolean(f.dashed), count: f.count ?? 1, kind: f.kind ?? "flow", label: f.label };
 }
 const cid = (a: string, b: string) => `${a}>${b}`;
 
@@ -169,14 +179,17 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
   const label = new Map(spec.objects.map((o) => [o.id, o.label]));
 
   // Verbindingen: uit expliciete lijst en uit alle stromen (ook in keuzes).
-  const conns = new Map<string, { from: string; to: string; dashed: boolean; kind: ConnKind }>();
+  const conns = new Map<string, { from: string; to: string; dashed: boolean; kind: ConnKind; label?: string }>();
   const addConn = (f: FlowSpec) => {
     const n = norm(f);
     const id = cid(n.from, n.to);
     const prev = conns.get(id);
     // Een expliciete betekenis wint van de standaard "stroom"; een stroom in een stap maakt een afhankelijkheid niet ongedaan.
-    if (!prev) conns.set(id, { from: n.from, to: n.to, dashed: n.dashed, kind: n.kind });
-    else if (n.kind !== "flow" && prev.kind === "flow") prev.kind = n.kind;
+    if (!prev) conns.set(id, { from: n.from, to: n.to, dashed: n.dashed, kind: n.kind, label: n.label });
+    else {
+      if (n.kind !== "flow" && prev.kind === "flow") prev.kind = n.kind;
+      if (n.label && !prev.label) prev.label = n.label;
+    }
     return id;
   };
   for (const f of spec.connections ?? []) addConn(f);
@@ -188,7 +201,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
   const connDefs: SceneInput["connections"] = connOrder.map((id) => {
     const c = conns.get(id)!;
     const axisAligned = pos[c.from][0] === pos[c.to][0] || pos[c.from][1] === pos[c.to][1];
-    return { id, from: c.from, to: c.to, shape: axisAligned ? "straight" : "route", style: c.dashed ? "dashed" : "solid", kind: c.kind };
+    return { id, from: c.from, to: c.to, shape: axisAligned ? "straight" : "route", style: c.dashed ? "dashed" : "solid", kind: c.kind, label: c.label };
   });
 
   const visible = new Set(spec.objects.filter((o) => o.visible).map((o) => o.id));
@@ -235,10 +248,10 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       }
       // Richting en "hoort bij" dragen niets over: de lijn tekent, er reist geen pakketje (motion-semantics.md).
       const kind = conns.get(id)?.kind ?? f.kind;
-      if (kind === "arrow" || kind === "dependency") {
+      if (kind === "arrow" || kind === "dependency" || kind === "possible") {
         if (a.flow !== "all") t += 120;
-        changes.push(`${label.get(f.from)} ${kind === "arrow" ? "→" : "·"} ${label.get(f.to)}`);
-        altParts.push(kind === "arrow" ? `${label.get(f.from)} leidt naar ${label.get(f.to)}.` : `${label.get(f.from)} hoort bij ${label.get(f.to)}.`);
+        changes.push(`${label.get(f.from)} ${kind === "arrow" ? "→" : kind === "possible" ? "⇢" : "·"} ${label.get(f.to)}`);
+        altParts.push(kind === "arrow" ? `${label.get(f.from)} leidt naar ${label.get(f.to)}.` : kind === "possible" ? `${label.get(f.from)} kan leiden tot ${label.get(f.to)}, maar dat hoeft niet.` : `${label.get(f.from)} hoort bij ${label.get(f.to)}.`);
         return;
       }
       const travel = Math.min(TRAVEL_MAX, Math.max(600, Math.round(MS_PER_UNIT * d)));
@@ -289,10 +302,15 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       timeline: main.events,
       choice,
       alt,
+      short: st.short,
+      goal: st.goal,
+      guide: st.guide,
+      exhibit: st.exhibit,
+      more: st.more,
     };
   });
 
-  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt });
+  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
 }
 
 function toneWord(t: Tone) {

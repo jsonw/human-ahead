@@ -119,7 +119,8 @@ describe("alle scènes", () => {
   it("elke scène past in elke stap op het lespodium van een laptop (1280 px), zodat niets aan de rand wordt afgesneden", () => {
     // Eén brede handgeschreven scène past op een laptop alleen met ingeklapte navigatie (podium 830 px → 1037 eenheden);
     // de lespagina start daar met ingeklapte navigatie. Vanaf 1440 px passen ze ook met open navigatie. Zie motion-semantics.md.
-    const wide = new Set(["klantcontact-zes-toepassingen"]);
+    // De GEO-referentieles (vijf kolommen, model in drie lagen) hoort daar ook bij: 22 eenheden breder.
+    const wide = new Set(["klantcontact-zes-toepassingen", "wat-is-geo-en-wat-verandert-er-werkelijk"]);
     for (const s of allScenes) expect(stageOverflow(s), s.id).toBeLessThanOrEqual(wide.has(s.id) ? 1037 - 748 : 2);
   });
   it("elke stap en elke keuze eindigt in een eindige, deterministische toestand", () => {
@@ -239,5 +240,34 @@ describe("camera", () => {
     cam.resetUser();
     cam.pan(60, 0, 600);
     expect(cam.update(0).split(" ")[0]).toBe("-360.00");
+  });
+});
+
+describe("GEO-referentieles (audit 27-11-2026)", () => {
+  const geo = getScene("wat-is-geo-en-wat-verandert-er-werkelijk")!;
+
+  it("eindigt in de flow en elke stap heeft een leerdoel of samenvatting, een eigen kijkwijzer en een podiumkaart", () => {
+    expect(geo.ending).toBe("inline");
+    expect(geo.model).toMatch(/vereenvoudigd/i);
+    for (const s of geo.steps) {
+      expect(s.guide?.length ?? 0, s.id).toBeGreaterThan(0);
+      expect(s.exhibit, s.id).toBeTruthy();
+      if (s.badge !== "samenvatting") expect(s.goal, s.id).toBeTruthy();
+    }
+  });
+
+  it("gebruikt getypeerde verbindingen: overdracht, voorwaarde en mogelijkheid, met labels", () => {
+    const kinds = new Set(geo.connections.map((c) => c.kind));
+    expect(kinds).toEqual(new Set(["flow", "dependency", "possible"]));
+    expect(geo.connections.filter((c) => c.label).length).toBeGreaterThanOrEqual(7);
+    // Een mogelijkheid draagt niets over: er reist geen pakketje over een 'possible'-lijn.
+    const possible = new Set(geo.connections.filter((c) => c.kind === "possible").map((c) => c.id));
+    const travels = geo.steps.flatMap((s) => [...s.timeline, ...(s.choice?.options.flatMap((o) => o.timeline) ?? [])]).filter((e) => e.action === "travel");
+    expect(travels.some((e) => possible.has(e.target))).toBe(false);
+  });
+
+  it("belooft nergens een plek, ranking of citatie", () => {
+    const text = JSON.stringify(geo).toLowerCase();
+    for (const banned of ["gegarandeerd genoemd", "wordt gekozen", "wordt genoemd, ook bij", "meer waard dan bezocht"]) expect(text).not.toContain(banned);
   });
 });

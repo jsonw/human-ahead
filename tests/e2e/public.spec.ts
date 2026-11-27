@@ -72,7 +72,7 @@ test.describe("public site", () => {
     await expect(stage).toBeVisible();
     // De afronding is de laatste stap van de les; daar staat de vervolgstap: een account maken en verder met les 2.
     await page.getByRole("tab", { name: /Afronden/ }).click();
-    const cta = page.getByRole("dialog").getByRole("link", { name: /Maak een gratis account/ });
+    const cta = page.getByRole("dialog").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
     await expect(cta).toBeVisible();
     expect(await cta.getAttribute("href")).toContain(encodeURIComponent("/app/courses/ai-voor-ondernemers/"));
   });

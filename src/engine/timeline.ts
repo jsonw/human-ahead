@@ -38,7 +38,11 @@ function cloneState(s: SceneState): SceneState {
 }
 
 /** Camerakader dat de genoemde objecten omvat, inclusief hun labels zoals de renderer ze plaatst. */
-export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padding: number): CameraState {
+/**
+ * Kader rond de objecten. `inset` is de extra ruimte boven (kijkwijzer) en onder (bedieningsbalk)
+ * als die óver het podium liggen; met een gedokte balk en de kijkwijzer elders kan die weg.
+ */
+export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padding: number, inset: { top: number; bottom: number } = { top: isFlat() ? 64 : 0, bottom: 56 }): CameraState {
   const items = ids.flatMap((id) => {
     const o = state.objects[id];
     const def = scene.objects.find((d) => d.id === id);
@@ -55,9 +59,9 @@ export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padd
   });
   const b = bounds(pts, 34 * padding);
   // Onderaan extra ruimte voor de zwevende bedieningsbalk van het podium.
-  const maxY = b.maxY + 56;
+  const maxY = b.maxY + inset.bottom;
   // Diagram: bovenin ruimte voor de kijkwijzer, die linksboven over het podium ligt.
-  const minY = isFlat() ? b.minY - 64 : b.minY;
+  const minY = b.minY - inset.top;
   const w = Math.max(b.maxX - b.minX, 240);
   return { cx: (b.minX + b.maxX) / 2, cy: (minY + maxY) / 2, w, h: maxY - minY };
 }

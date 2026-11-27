@@ -16,6 +16,7 @@ import { FAMILY_LABEL } from "@/engine/visuals/library";
 import type { SceneDef } from "@/engine/types";
 import type { Resource } from "@/content/types";
 import { ResourceList } from "@/components/learn/ResourceList";
+import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
 
 /**
  * Lesspeler voor een geanimeerde les, naar bord 1h: de scène leidt, de
@@ -93,13 +94,16 @@ export function ScenePlayer({
   nav?: ReactNode;
   finale: Finale;
 }) {
-  const total = scene.steps.length + 1; // de afronding is de laatste stap
+  // Standaard is de afronding een extra stap met een venster. Met ending "inline" is de laatste scènestap de afronding zelf.
+  const inline = scene.ending === "inline";
+  const total = inline ? scene.steps.length : scene.steps.length + 1;
   const last = total - 1;
   const [active, setActive] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const previous = useRef<number | null>(null);
-  const isFinale = active === last;
+  const isFinale = !inline && active === last;
+  const atEnd = inline && active === last;
   const sceneStep = Math.min(active, scene.steps.length - 1);
   const step = scene.steps[sceneStep];
   const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome({ wide });
@@ -191,7 +195,9 @@ export function ScenePlayer({
   const badge = SCENE_BADGES[step.badge] ?? SCENE_BADGES.idee;
   const objective = scene.objective ?? scene.outcomes[0];
   // Kijkwijzer op het podium: wat je in deze stap (of na je keuze) op het diagram ziet gebeuren.
-  const guide = useMemo(() => stepGuide(scene, sceneStep, option?.timeline ?? []), [scene, sceneStep, option]);
+  // Een eigen kijkwijzer van de auteur gaat voor; na een keuze volgt hij wat de keuze laat gebeuren.
+  const guide = useMemo(() => (step.guide && !option ? step.guide : stepGuide(scene, sceneStep, option?.timeline ?? [])), [scene, sceneStep, option, step.guide]);
+  const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
   const guideBody = (
     <>
       <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
@@ -208,7 +214,7 @@ export function ScenePlayer({
 
   const pills = (
     <div role="tablist" aria-label="Stappen in deze les" className="scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto">
-      {[...scene.steps.map((s) => s.title), "Afronden"].map((titleOf, i) => {
+      {[...scene.steps.map((s) => s.short ?? s.title), ...(inline ? [] : ["Afronden"])].map((titleOf, i) => {
         const on = i === active;
         const done = i < active;
         return (
@@ -220,19 +226,19 @@ export function ScenePlayer({
             tabIndex={on ? 0 : -1}
             onClick={() => go(i)}
             title={titleOf}
-            aria-label={i === last ? "Afronden" : `${i + 1} · ${titleOf}`}
+            aria-label={i === last && !inline ? "Afronden" : `${i + 1} · ${titleOf}`}
             className={cn(
               "flex h-7 shrink-0 items-center gap-1.5 rounded-full font-mono text-[11px] transition-colors pointer-coarse:h-10",
-              on ? "bg-bg-inverse px-2.5 text-fg-inverse" : i === last ? "border border-line-strong px-2.5 text-fg hover:border-edge" : "w-[29px] justify-center border border-line-strong text-fg hover:border-edge pointer-coarse:w-10",
+              on ? "bg-bg-inverse px-2.5 text-fg-inverse" : i === last && !inline ? "border border-line-strong px-2.5 text-fg hover:border-edge" : "w-[29px] justify-center border border-line-strong text-fg hover:border-edge pointer-coarse:w-10",
             )}
           >
             {on ? (
               <>
-                {i === last ? "✓" : i + 1} · <span className="max-w-[16rem] truncate">{titleOf}</span>
+                {i === last && !inline ? "✓" : i + 1} · <span className="max-w-[16rem] truncate">{titleOf}</span>
               </>
             ) : done ? (
               <Check className="size-3" strokeWidth={2.4} aria-hidden />
-            ) : i === last ? (
+            ) : i === last && !inline ? (
               "Afronden"
             ) : (
               i + 1
@@ -254,7 +260,7 @@ export function ScenePlayer({
       {kinds.map((k) => (
         <li key={k} className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
           <span className="font-sans text-[12px] leading-none text-fg" aria-hidden>
-            {k === "arrow" ? "→" : k === "exchange" ? "⇄" : "┈"}
+            {k === "arrow" ? "→" : k === "exchange" ? "⇄" : k === "possible" ? "⇢" : "┈"}
           </span>
           {CONNECTOR_LABEL[k]}
         </li>
@@ -281,11 +287,31 @@ export function ScenePlayer({
 
         {/* Podium: het diagram, met de kijkwijzer van de stap linksboven. */}
         <div className="relative flex min-h-0 min-w-0 flex-col">
-          <SceneView scene={scene} step={sceneStep} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} fill frameless hud={legend || undefined} selected={selected} onSelect={setSelected} />
-          <div className="pointer-events-none absolute left-[18px] right-20 top-[18px] z-10 flex flex-col items-start gap-2">
-            <div className="surface-raised pointer-events-auto hidden max-w-[24rem] px-3.5 py-3 lg:block" data-guide aria-live="polite">
-              {guideBody}
+          <div className={cn("relative flex min-h-0 flex-col", exhibit ? "min-h-[22rem] flex-[1_1_56%]" : "flex-1")}>
+            {scene.model && (
+              <p className="pointer-events-none absolute left-[18px] top-[14px] z-10 rounded-full border border-line-strong bg-bg-elevated px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted" data-model>
+                {scene.model}
+              </p>
+            )}
+            <SceneView scene={scene} step={sceneStep} onStepChange={go} variant={option?.timeline ?? null} variantKey={picked ?? ""} fill frameless dock={Boolean(exhibit)} hud={legend || undefined} selected={selected} onSelect={setSelected} />
+          </div>
+          {/* Podiumkaart: het voorbeeld zelf (vraag, bronnen, antwoord, vergelijking, oefening), onder het model. */}
+          {exhibit && (
+            <div className="stage relative min-h-0 flex-[1_1_44%] overflow-y-auto border-t border-line" data-exhibit={exhibit}>
+              <div className="border-b border-line bg-bg-elevated/90 px-5 py-3" data-guide aria-live="polite">
+                {guideBody}
+              </div>
+              <div className="p-4 sm:p-5">
+                <ExhibitSlot key={exhibit} id={exhibit} />
+              </div>
             </div>
+          )}
+          <div className="pointer-events-none absolute left-[18px] right-20 top-[18px] z-10 flex flex-col items-start gap-2">
+            {!exhibit && (
+              <div className="surface-raised pointer-events-auto hidden max-w-[24rem] px-3.5 py-3 lg:block" data-guide aria-live="polite">
+                {guideBody}
+              </div>
+            )}
             {/* Geselecteerd object: inkt-tooltipkaart met familie, naam en één zin (bord 1h). */}
             {selectedDef && (
               <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
@@ -296,7 +322,7 @@ export function ScenePlayer({
             )}
           </div>
           {/* Op kleinere schermen staat de kijkwijzer onder het podium, zodat hij het diagram niet bedekt. */}
-          <div className="border-t border-line bg-bg-elevated px-5 py-3.5 lg:hidden" data-guide-mobile>
+          <div className={cn("border-t border-line bg-bg-elevated px-5 py-3.5 lg:hidden", exhibit && "hidden")} data-guide-mobile>
             {guideBody}
           </div>
         </div>
@@ -313,10 +339,10 @@ export function ScenePlayer({
             </div>
 
             <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
-            {sceneStep === 0 && objective && (
-              <p className="mt-3 rounded-[10px] bg-bg px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg">
-                <span className="eyebrow mr-1.5 text-[10.5px]">Doel</span>
-                {objective}
+            {(step.goal ?? (sceneStep === 0 ? objective : null)) && (
+              <p className="mt-3 rounded-[10px] bg-bg px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
+                <span className="eyebrow mr-1.5 text-[10.5px]">{step.goal ? "Leerdoel" : "Doel"}</span>
+                {step.goal ?? objective}
               </p>
             )}
             <div className="mt-[18px] space-y-3 text-[17.5px] leading-[1.6] text-fg">
@@ -334,6 +360,20 @@ export function ScenePlayer({
                   </div>
                 ))}
               </dl>
+            )}
+
+            {step.more && (
+              <details className="group mt-[18px] rounded-[10px] border border-line" data-more>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+                  {step.more.title}
+                  <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
+                </summary>
+                <div className="space-y-2.5 px-4 pb-4 text-[15px] leading-[1.55] text-fg">
+                  {step.more.body.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </details>
             )}
 
             {step.callout && (
@@ -373,7 +413,9 @@ export function ScenePlayer({
 
             {sceneStep < 2 && <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Tip: klik op een blok in het diagram om te zien wat het is.</p>}
 
-            {scene.outcomes.length > 0 && (sceneStep === 0 || learned) && (
+            {atEnd && <FinaleBody finale={finale} outcomes={scene.outcomes} actionFirst />}
+
+            {scene.outcomes.length > 0 && !atEnd && (sceneStep === 0 || learned) && (
               <div className="mt-6">
                 <p className="eyebrow text-[11px]">Je leert</p>
                 <ul className="mt-2 space-y-1.5">
@@ -391,16 +433,31 @@ export function ScenePlayer({
           </div>
 
           <div className="shrink-0 border-t border-line px-[26px] pb-6 pt-4">
-            <button type="button" onClick={() => go(active + 1)} className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-bg-inverse text-[16px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]">
-              {sceneStep === scene.steps.length - 1 ? "Naar afronden" : "Volgende stap"}
-              <ArrowRight className="size-4" aria-hidden />
-            </button>
+            {atEnd ? (
+              // Eén vervolg: de afrondactie (of op de voorproef het account) staat in het paneel; hier de weg terug of door.
+              <div className="flex items-center justify-between gap-3">
+                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+                  Bekijk de les opnieuw
+                </button>
+                {!finale.complete && (
+                  <Link href={finale.next ? finale.next.href : courseHref} className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]">
+                    {finale.next ? "Volgende les" : "Naar het cursusoverzicht"}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </Link>
+                )}
+              </div>
+            ) : (
+              <button type="button" onClick={() => go(active + 1)} className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-bg-inverse text-[16px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]">
+                {!inline && sceneStep === scene.steps.length - 1 ? "Naar afronden" : inline && active === last - 1 ? "Naar de afsluiting" : "Volgende stap"}
+                <ArrowRight className="size-4" aria-hidden />
+              </button>
+            )}
             <KeyHints scene className="mt-3 hidden xl:flex" />
           </div>
         </aside>
       </div>
 
-      <FinaleDialog open={isFinale} onClose={() => go(last - 1)} outcomes={scene.outcomes} courseHref={courseHref} courseTitle={courseTitle} finale={finale} />
+      {!inline && <FinaleDialog open={isFinale} onClose={() => go(last - 1)} outcomes={scene.outcomes} courseHref={courseHref} courseTitle={courseTitle} finale={finale} />}
     </section>
   );
 }
@@ -419,9 +476,6 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
-  const section = "group rounded-[12px] border border-line bg-bg-elevated";
-  const summary = "flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden";
-  const chevron = <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />;
   return (
     <dialog
       ref={ref}
@@ -441,7 +495,53 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
         </button>
       </div>
 
-      <div className="scroll-thin min-h-0 flex-1 space-y-4 overflow-y-auto px-6 py-5">
+      <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-6 py-5">
+        <FinaleBody finale={finale} outcomes={outcomes} />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 border-t border-line bg-bg-elevated px-6 py-4">
+        {finale.prev ? (
+          <Link href={finale.prev.href} className="inline-flex min-w-0 items-center gap-1 text-[14px] text-fg-muted transition-colors hover:text-fg">
+            <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
+            <span className="max-w-[14rem] truncate">Vorige les</span>
+          </Link>
+        ) : null}
+        <button type="button" onClick={onClose} className="ml-auto inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+          Terug naar de les
+        </button>
+        {/* Zonder eigen hoofdactie (die staat dan in het blok erboven): door naar de volgende les. */}
+        {!finale.complete && (
+          <Link
+            href={finale.next ? finale.next.href : courseHref}
+            className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]"
+          >
+            {finale.next ? "Volgende les" : "Naar het cursusoverzicht"}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        )}
+      </div>
+      {finale.next && <p className="sr-only">Volgende les: {finale.next.title}</p>}
+    </dialog>
+  );
+}
+
+/**
+ * Wat je meeneemt en hoe je verdergaat: de uitkomsten, de afrondactie, en in uitklapblokken je
+ * notities, het materiaal, de bronnen en de verdieping. Staat in het afrondvenster, of bij een
+ * scène met ending "inline" in het paneel van de laatste stap.
+ */
+function FinaleBody({ finale, outcomes, actionFirst = false }: { finale: Finale; outcomes: string[]; /** In het smalle paneel: eerst de vervolgactie, dan wat je leerde. */ actionFirst?: boolean }) {
+  const section = "group rounded-[12px] border border-line bg-bg-elevated";
+  const summary = "flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden";
+  const chevron = <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />;
+  return (
+    <div className="mt-[18px] space-y-4" data-finale-body>
+        {actionFirst && (
+          <>
+            {finale.intro && <p className="text-[16px] leading-[1.55] text-fg">{finale.intro}</p>}
+            {finale.complete && <div className="rounded-[12px] border border-line bg-bg-elevated p-4">{finale.complete}</div>}
+          </>
+        )}
         {outcomes.length > 0 && (
           <ul className="space-y-2.5 rounded-[12px] border border-line bg-bg-elevated p-4">
             {outcomes.map((o) => (
@@ -455,8 +555,12 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
           </ul>
         )}
 
-        {finale.intro && <p className="text-[16px] leading-[1.55] text-fg">{finale.intro}</p>}
-        {finale.complete && <div className="rounded-[12px] border border-line bg-bg-elevated p-4">{finale.complete}</div>}
+        {!actionFirst && (
+          <>
+            {finale.intro && <p className="text-[16px] leading-[1.55] text-fg">{finale.intro}</p>}
+            {finale.complete && <div className="rounded-[12px] border border-line bg-bg-elevated p-4">{finale.complete}</div>}
+          </>
+        )}
         {finale.tools && <div className="flex flex-wrap items-center gap-3 [&_p]:mt-0">{finale.tools}</div>}
 
         {finale.quiz && (
@@ -505,30 +609,6 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
           </details>
         )}
         {finale.extra}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 border-t border-line bg-bg-elevated px-6 py-4">
-        {finale.prev ? (
-          <Link href={finale.prev.href} className="inline-flex min-w-0 items-center gap-1 text-[14px] text-fg-muted transition-colors hover:text-fg">
-            <ArrowLeft className="size-3.5 shrink-0" aria-hidden />
-            <span className="max-w-[14rem] truncate">Vorige les</span>
-          </Link>
-        ) : null}
-        <button type="button" onClick={onClose} className="ml-auto inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
-          Terug naar de les
-        </button>
-        {/* Zonder eigen hoofdactie (die staat dan in het blok erboven): door naar de volgende les. */}
-        {!finale.complete && (
-          <Link
-            href={finale.next ? finale.next.href : courseHref}
-            className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]"
-          >
-            {finale.next ? "Volgende les" : "Naar het cursusoverzicht"}
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        )}
-      </div>
-      {finale.next && <p className="sr-only">Volgende les: {finale.next.title}</p>}
-    </dialog>
+          </div>
   );
 }

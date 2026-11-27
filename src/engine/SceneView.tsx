@@ -24,6 +24,9 @@ import { cn } from "@/lib/utils";
  *    springt in plaats van te glijden.
  *  - Tab op de achtergrond: de klok pauzeert en loopt door waar hij was.
  */
+/** Met een gedokte balk en de kijkwijzer buiten het podium: alleen ruimte voor het modellabel bovenin. */
+const DOCK_INSET = { top: 30, bottom: 8 };
+
 export function SceneView({
   scene: source,
   step,
@@ -35,6 +38,7 @@ export function SceneView({
   fill = false,
   frameless = false,
   hud,
+  dock = false,
   selected = null,
   onSelect,
   className,
@@ -58,6 +62,8 @@ export function SceneView({
   frameless?: boolean;
   /** Extra uitleg linksonder naast de toestandspil, bijvoorbeeld de legenda. */
   hud?: ReactNode;
+  /** Bediening en toestand ónder het podium in plaats van eroverheen (podium met een kaart eronder). */
+  dock?: boolean;
   /** Geselecteerd object (inktpil achter het label); een klik op een object of op de vloer meldt de wissel. */
   selected?: string | null;
   onSelect?: (id: string | null) => void;
@@ -117,14 +123,15 @@ export function SceneView({
   // Opbouwen en afbreken.
   useEffect(() => {
     const svg = svgRef.current;
-    const wrap = wrapRef.current;
+    // Met een gedokte balk meet de camera alleen het vlak van het diagram, niet de balk eronder.
+    const wrap = (dock ? svg?.parentElement : wrapRef.current) as HTMLElement | null;
     if (!svg || !wrap) return;
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.current = new SceneRenderer(svg, scene, { selectable });
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
     const firstState = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY);
     const firstVisible = Object.keys(firstState.objects).filter((id) => firstState.objects[id].opacity > 0.01);
-    const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
+    const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1, dock ? DOCK_INSET : undefined) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
     camera.current.setLegibility(wrap.clientWidth);
@@ -186,16 +193,16 @@ export function SceneView({
       renderer.current?.destroy();
       renderer.current = null;
     };
-  }, [scene, selectable]);
+  }, [scene, selectable, dock]);
 
   /** Het kader voor een eindtoestand: op een breed podium alles wat zichtbaar is, anders de focus van de stap. */
   const targetCamera = useCallback(
     (state: SceneState) => {
       if (!wide.current) return state.camera;
       const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
-      return visible.length ? frameFor(scene, state, visible, 1) : state.camera;
+      return visible.length ? frameFor(scene, state, visible, 1, dock ? DOCK_INSET : undefined) : state.camera;
     },
-    [scene],
+    [scene, dock],
   );
 
   // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
@@ -377,6 +384,21 @@ export function SceneView({
   const zoomBtn = "grid size-[38px] place-items-center rounded-[8px] border border-line-strong bg-bg-elevated text-fg transition-colors hover:bg-bg-muted pointer-coarse:size-11";
   const status = forceReduced ? "Minder beweging" : playing ? "Speelt" : finished ? "Stap klaar" : "Pauze";
 
+  const svgEl = (
+      <svg
+      ref={svgRef}
+      // Met selecteerbare objecten is het podium een groep knoppen; anders één afbeelding.
+      role={selectable ? "group" : "img"}
+      aria-label={current?.alt ?? scene.title}
+      className="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onWheel={onWheel}
+    />
+  );
+
   return (
     <div
       ref={wrapRef}
@@ -390,23 +412,12 @@ export function SceneView({
         frameless ? "stage" : "stage rounded-[10px] border border-line",
         // Het podium heeft altijd een vaste hoogte: anders stuurt de viewBox (die per frame
         // verandert) de hoogte van de SVG en gaat de hele pagina meebewegen.
-        fill ? "aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[22rem]" : compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
+        dock ? "flex min-h-0 w-full flex-1 flex-col" : fill ? "aspect-[4/5] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[22rem]" : compact ? "aspect-[16/10]" : "aspect-[4/5] sm:aspect-[16/10] lg:aspect-[3/2]",
         fullscreen && "aspect-auto h-full w-full",
         className,
       )}
     >
-      <svg
-        ref={svgRef}
-        // Met selecteerbare objecten is het podium een groep knoppen; anders één afbeelding.
-        role={selectable ? "group" : "img"}
-        aria-label={current?.alt ?? scene.title}
-        className="block h-full w-full cursor-grab touch-none active:cursor-grabbing"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onWheel={onWheel}
-      />
+      {dock ? <div className="relative min-h-0 flex-1">{svgEl}</div> : svgEl}
       <p className="sr-only" aria-live="polite">
         {current?.title}. {current?.alt}
       </p>
@@ -432,7 +443,7 @@ export function SceneView({
           </div>
 
           {/* Toestand van het podium linksonder, boven de balk (bord 1h, podiumtoestanden). */}
-          <div className={cn("pointer-events-none absolute z-10 flex flex-wrap items-center gap-3", frameless ? "bottom-[90px] left-[18px]" : "bottom-[4.25rem] left-3")}>
+          <div className={cn("pointer-events-none z-10 flex flex-wrap items-center gap-3", dock ? "relative shrink-0 px-[18px] pb-2" : frameless ? "absolute bottom-[90px] left-[18px]" : "absolute bottom-[4.25rem] left-3")}>
             <span
               data-status={status}
               className={cn(
@@ -450,7 +461,7 @@ export function SceneView({
           </div>
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, minder beweging. */}
-          <div className={cn("surface-raised absolute flex h-[60px] items-center gap-3 rounded-[12px] p-2", frameless ? "inset-x-[18px] bottom-[18px]" : "inset-x-3 bottom-3")}>
+          <div className={cn("surface-raised flex h-[60px] items-center gap-3 rounded-[12px] p-2", dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3")}>
             <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
               <ChevronLeft className="size-5" strokeWidth={1.8} aria-hidden />
             </button>

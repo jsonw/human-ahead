@@ -18,7 +18,7 @@ import { EDGE, escape } from "./visuals/shapes";
 const SVG = "http://www.w3.org/2000/svg";
 
 type ObjectNode = { def: ObjectDef; g: SVGGElement; base: Vec2; ring: SVGPolygonElement; badge: SVGGElement; label: SVGGElement; labelText: SVGTextElement; labelSub: SVGTextElement; labelPill: SVGRectElement; leader: SVGPolylineElement };
-type ConnectionNode = { def: ConnectionDef; groove: SVGPolylineElement; line: SVGPolylineElement; head: SVGPolygonElement; tail: SVGPolygonElement; dots: SVGGElement; path: Vec2[]; floor: [number, number][]; length: number; lastKey: string };
+type ConnectionNode = { def: ConnectionDef; groove: SVGPolylineElement; line: SVGPolylineElement; head: SVGPolygonElement; tail: SVGPolygonElement; dots: SVGGElement; text: SVGTextElement | null; path: Vec2[]; floor: [number, number][]; length: number; lastKey: string };
 
 /** Vorm per betekenis van een verbinding: pijlpunten, stippen, stippellijn. */
 const CONNECTOR: Record<ConnectionDef["kind"], { head: boolean; tail: boolean; dots: boolean; dashed: boolean; width: number }> = {
@@ -26,8 +26,9 @@ const CONNECTOR: Record<ConnectionDef["kind"], { head: boolean; tail: boolean; d
   arrow: { head: true, tail: false, dots: false, dashed: false, width: 1.4 },
   exchange: { head: true, tail: true, dots: false, dashed: false, width: 1.1 },
   dependency: { head: false, tail: false, dots: true, dashed: true, width: 1.1 },
+  possible: { head: true, tail: false, dots: false, dashed: true, width: 1.2 },
 };
-export const CONNECTOR_LABEL: Record<ConnectionDef["kind"], string> = { flow: "stroom", arrow: "richting", exchange: "uitwisseling", dependency: "hoort bij" };
+export const CONNECTOR_LABEL: Record<ConnectionDef["kind"], string> = { flow: "stroom", arrow: "richting", exchange: "uitwisseling", dependency: "hoort bij", possible: "mogelijk" };
 
 /** Toestand → kleur van ring en badge. */
 const STATE_COLOR: Record<ObjectState["status"], string> = {
@@ -115,7 +116,14 @@ export class SceneRenderer {
     const dots = el("g", { "data-arrow": "dots", fill: "var(--fg-subtle)", opacity: 0 });
     dots.append(el("circle", { r: 2.2 }), el("circle", { r: 2.2 }));
     this.layers.floor.append(groove, line, head, tail, dots);
-    this.connections.set(def.id, { def, groove, line, head, tail, dots, path: [], floor: [], length: 0, lastKey: "" });
+    // De betekenis van de lijn in een paar woorden, met een halo zodat hij over lijnen heen leesbaar blijft.
+    let text: SVGTextElement | null = null;
+    if (def.label) {
+      text = el("text", { "data-connection-label": def.id, "text-anchor": "middle", "dominant-baseline": "middle", "font-family": SUB_FONT, "font-size": 11.5, "font-weight": 500, fill: "var(--fg-muted)", stroke: "var(--stage)", "stroke-width": 4, "paint-order": "stroke", "stroke-linejoin": "round", opacity: 0 });
+      text.textContent = def.label;
+      this.layers.over.appendChild(text);
+    }
+    this.connections.set(def.id, { def, groove, line, head, tail, dots, text, path: [], floor: [], length: 0, lastKey: "" });
   }
 
   /**
@@ -281,6 +289,24 @@ export class SceneRenderer {
         const pts = polygon(node.path);
         node.groove.setAttribute("points", pts);
         node.line.setAttribute("points", pts);
+        if (node.text) {
+          // Midden van het langste stuk: daar is de meeste ruimte en hoort het label bij één richting.
+          let best = 1;
+          let bestLen = -1;
+          for (let i = 1; i < node.path.length; i++) {
+            const l = Math.hypot(node.path[i].x - node.path[i - 1].x, node.path[i].y - node.path[i - 1].y);
+            if (l > bestLen) {
+              bestLen = l;
+              best = i;
+            }
+          }
+          const a = node.path[best - 1];
+          const b = node.path[best];
+          const horizontal = Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
+          node.text.setAttribute("x", ((a.x + b.x) / 2 + (horizontal ? 0 : 6)).toFixed(1));
+          node.text.setAttribute("y", ((a.y + b.y) / 2 - (horizontal ? 9 : 0)).toFixed(1));
+          node.text.setAttribute("text-anchor", horizontal ? "middle" : "start");
+        }
         // Pijlpunten en stippen aan de uiteinden, op de vloer, in de richting van het laatste stuk.
         const n = fp.length;
         node.head.setAttribute("points", arrowHead(fp[n - 2], fp[n - 1]));
@@ -306,6 +332,7 @@ export class SceneRenderer {
       node.head.setAttribute("fill", endColor);
       node.tail.setAttribute("fill", endColor);
       node.dots.setAttribute("fill", endColor);
+      if (node.text) node.text.setAttribute("opacity", visible && full ? (s.active ? "1" : "0.92") : "0");
       if (visible) {
         const dash = `${node.length * s.drawn} ${node.length}`;
         const dashed = node.def.style === "dashed" || shape.dashed;

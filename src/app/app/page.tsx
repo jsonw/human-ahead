@@ -121,7 +121,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
       <div className="mx-auto max-w-2xl">
         <header className="min-w-0">
           <p className="eyebrow mb-3">Welkom bij Human Ahead</p>
-          <h1 className="font-display text-display font-semibold">
+          <h1 className="font-display text-[2.375rem] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-display">
             {greeting()}, {firstName}. Hier begin je.
           </h1>
           <p className="mt-4 max-w-2xl text-lead text-fg-muted">
@@ -179,7 +179,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
           navigatie en maakten het scherm druk. Kleur scheidt de blokken,
           niet een rand om elk blok heen. */}
       <header className="min-w-0">
-        <h1 className="font-display text-display font-semibold">
+        <h1 className="font-display text-[2.375rem] font-semibold leading-[1.05] tracking-[-0.03em] [overflow-wrap:anywhere] sm:text-display">
           {greeting()}, {firstName}.
         </h1>
         <p className="mt-3 max-w-2xl text-lead text-fg-muted">Waar wil je vandaag mee verder?</p>

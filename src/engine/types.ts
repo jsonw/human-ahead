@@ -58,11 +58,13 @@ export const connectionDefSchema = z.object({
    *  flow        er wordt iets overgedragen: pakketjes reizen, pijlpunt aan het einde
    *  arrow       richting, volgorde of oorzaak zonder overdracht: lijn met pijlpunt
    *  exchange    twee kanten wisselen uit: pijlpunten aan beide uiteinden
-   *  dependency  hoort bij elkaar, er beweegt niets: gestippeld met stippen aan de uiteinden
+   *  dependency  hoort bij elkaar of is een voorwaarde, er beweegt niets: gestippeld met stippen aan de uiteinden
+   *  possible    kan gebeuren, hoeft niet: gestippeld met pijlpunt, er reist niets
    */
-  kind: z.enum(["flow", "arrow", "exchange", "dependency"]).default("flow"),
+  kind: z.enum(["flow", "arrow", "exchange", "dependency", "possible"]).default("flow"),
   /** Extra pijlpunt afdwingen (standaard volgt hij uit `kind`). */
   arrow: z.boolean().default(false),
+  /** Korte betekenis op de lijn ("vraag", "context"). Verschijnt als de lijn volledig getekend is. */
   label: z.string().optional(),
   visible: z.boolean().default(false),
 });
@@ -136,6 +138,16 @@ export const stepDefSchema = z.object({
   choice: choiceSchema.optional(),
   /** Tekstalternatief voor wie de animatie niet ziet. */
   alt: z.string().min(1),
+  /** Korte naam voor de stappenbalk. Zonder: de titel. */
+  short: z.string().optional(),
+  /** Het leerdoel waar deze stap aan werkt (één zin, bovenaan het paneel). */
+  goal: z.string().optional(),
+  /** Eigen kijkwijzer: wat je op het podium moet zien. Zonder: afgeleid uit de tijdlijn. */
+  guide: z.array(z.string()).optional(),
+  /** Een interactieve podiumkaart naast het diagram (id uit het register in components/learn/exhibits). */
+  exhibit: z.string().optional(),
+  /** Verdieping: ingeklapt onder de uitleg (techniek, uitzonderingen, bronnen). */
+  more: z.object({ title: z.string(), body: z.array(z.string()).min(1) }).optional(),
 });
 export type StepDef = z.infer<typeof stepDefSchema>;
 
@@ -158,6 +170,13 @@ export const sceneDefSchema = z
     sources: z.array(z.object({ title: z.string(), url: z.string().url(), accessed: z.string(), note: z.string().optional() })).default([]),
     version: z.number().int().positive().default(1),
     reviewedAt: z.string().optional(),
+    /** Een label op het podium dat zegt wat voor model dit is ("Vereenvoudigd model"). */
+    model: z.string().optional(),
+    /**
+     * Hoe de les eindigt. "dialog": de laatste stap opent een afrondvenster (standaard).
+     * "inline": de laatste scènestap ís de afronding, met recap en vervolg in het paneel.
+     */
+    ending: z.enum(["dialog", "inline"]).default("dialog"),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));

@@ -1,0 +1,103 @@
+import { expect, test, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+/**
+ * Referentieles "Wat is GEO en wat verandert er werkelijk?" (audit 27-11-2026). Controleert wat de
+ * audit vroeg: elf stappen met de afronding in de flow (geen venster), een model met getypeerde
+ * verbindingen, keuzes zonder voorselectie met uitleg ná de keuze, een echte oefening met feedback,
+ * één vervolgactie, en geen horizontale overflow op een telefoon.
+ */
+const URL = "/courses/seo-geo-ai-search/preview/wat-is-geo-en-wat-verandert-er-werkelijk";
+
+async function open(page: Page, step = 1) {
+  await page.addInitScript(() => {
+    document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+    try {
+      localStorage.removeItem("ha-geo-lab-v1");
+    } catch {}
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${URL}#stap-${step}`);
+  await expect(page.locator("[data-scene]")).toBeVisible();
+}
+
+test.describe("GEO-referentieles", () => {
+  test("elf stappen, model en podiumkaart, afronding in de flow", async ({ page }) => {
+    await open(page);
+    await expect(page.getByRole("tab")).toHaveCount(11);
+    await expect(page.getByRole("tab", { name: /Afronden/ })).toHaveCount(0);
+    await expect(page.locator("[data-model]")).toHaveText(/Vereenvoudigd model/i);
+    await expect(page.locator('[data-exhibit="geo-vraag"]')).toContainText("warmtepomp");
+    await expect(page.locator('[data-connection-label]').first()).toBeAttached();
+    // Pijltjestoetsen bladeren door de stappen.
+    await page.locator("body").press("ArrowRight");
+    await expect(page).toHaveURL(/#stap-2$/);
+    await expect(page.locator('[data-exhibit="geo-definitie"]')).toBeVisible();
+  });
+
+  test("kennischeck: geen voorselectie, uitleg pas na een keuze", async ({ page }) => {
+    await open(page, 3);
+    const group = page.getByRole("group", { name: /Wat klopt er over SEO en GEO/ });
+    await expect(group.locator('[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator("[data-choice] [role=status]")).toHaveCount(0);
+    await group.getByRole("button", { name: /GEO vervangt SEO/ }).click();
+    await expect(page.locator("[data-choice] [role=status]")).toContainText("Niet helemaal");
+    await group.getByRole("button", { name: /Ze overlappen/ }).click();
+    await expect(page.locator("[data-choice] [role=status]")).toContainText("Klopt");
+  });
+
+  test("bedrijven vergelijken: markeringen met uitleg", async ({ page }) => {
+    await open(page, 6);
+    const ex = page.locator('[data-exhibit="geo-vergelijk"]');
+    await ex.getByRole("button", { name: /uitstekende service/ }).click();
+    await expect(ex).toContainText("Een oordeel over jezelf");
+    await ex.getByRole("button", { name: /Claims markeren/ }).click();
+    await expect(ex.getByRole("button", { name: /uitstekende service/ })).toHaveCount(0);
+  });
+
+  test("GEO Content Lab: kiezen, feedback per keuze, opnieuw", async ({ page }) => {
+    await open(page, 10);
+    const lab = page.locator("[data-geo-lab]");
+    await lab.getByRole("button", { name: "veel ervaring" }).click();
+    await expect(lab).toContainText("Hoeveel, waarin, waar?");
+    await lab.getByLabel("Noem je werkgebied").check();
+    await lab.getByLabel(/beste installateur van Nederland/).check();
+    await expect(lab).toContainText("Werkgebied: Amersfoort");
+    await lab.getByRole("button", { name: "Controleer mijn keuze" }).click();
+    await expect(lab).toContainText("Helpt: noem je werkgebied");
+    await expect(lab).toContainText("Helpt niet: schrijf");
+    await expect(lab).toContainText("Nog niet gekozen");
+    await expect(lab).toContainText("Oefening gedaan");
+    await lab.getByRole("button", { name: "Opnieuw" }).click();
+    await expect(lab.getByLabel("Noem je werkgebied")).not.toBeChecked();
+    await expect(lab).not.toContainText("Nog niet gekozen");
+  });
+
+  test("afsluiting: één vervolgactie, geen venster", async ({ page }) => {
+    await open(page, 11);
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    const cta = page.locator("[data-finale-body]").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
+    await expect(cta).toBeVisible();
+    expect(await cta.getAttribute("href")).toContain("/register?next=");
+    await expect(page.locator('[data-exhibit="geo-recap"]')).toContainText("Checklist voor je eigen site");
+  });
+
+  test("geen ernstige axe-meldingen op de vergelijking en de oefening", async ({ page }) => {
+    for (const step of [6, 10]) {
+      await open(page, step);
+      await page.waitForTimeout(1200);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+      const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(serious.map((v) => `stap ${step} · ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
+    }
+  });
+
+  test("geen horizontale overflow op een telefoon", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const step of [1, 6, 10]) {
+      await open(page, step);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `stap ${step}`).toBeLessThanOrEqual(1);
+    }
+  });
+});
