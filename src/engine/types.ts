@@ -300,7 +300,7 @@ export type ConnectionState = { drawn: number; active: number };
 
 export type Particle = { id: string; connection: string; progress: number; tone: "request" | "response" | "data" | "ok" | "error" | "event"; direction: "forward" | "back" };
 
-export type CameraState = { cx: number; cy: number; w: number; /** Hoogte van het kader; de camera verbreedt zodat ook die past. */ h?: number };
+export type CameraState = { cx: number; cy: number; w: number; /** Hoogte van het kader; de camera verbreedt zodat ook die past. */ h?: number; /** Past het kader niet (leesbaarheid), houd dan de linkerrand vast in plaats van het midden (canvas met een kaart rechts). */ left?: boolean };
 
 export type SceneState = {
   objects: Record<string, ObjectState>;

@@ -6,7 +6,7 @@ import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
 import { toDiagram } from "./diagram";
 import { Clock, endState, evaluate, evaluateEvents, eventsDuration, frameFor, initialState, stepDuration } from "./timeline";
-import type { SceneDef, SceneState, TimelineEvent } from "./types";
+import type { CameraState, SceneDef, SceneState, TimelineEvent } from "./types";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 /** Met een gedokte balk en de kijkwijzer buiten het podium: alleen ruimte voor het modellabel bovenin. */
 const DOCK_INSET = { top: 30, bottom: 8 };
 /** Canvas: bovenin de kijkwijzer, onderin de smalle balk. */
-const RAIL_INSET = { top: 58, bottom: 46 };
+const RAIL_INSET = { top: 58, bottom: 84 };
 /** Tempi van de afspeelbalk, in de volgorde van de knop. */
 const TEMPI = [1, 0.75, 0.5, 1.25];
 const TEMPO_KEY = "ha-tempo";
@@ -54,6 +54,7 @@ export function SceneView({
   variantKey = "",
   beats = null,
   onBeat,
+  reserveRight = 0,
 }: {
   scene: SceneDef;
   step: number;
@@ -66,6 +67,8 @@ export function SceneView({
   beats?: { at: Array<number | null>; hold: number[] } | null;
   /** Meldt de zin die nu aan de beurt is (0 bij elke nieuwe start). */
   onBeat?: (i: number) => void;
+  /** Canvas: zoveel px rechts ligt een kaart over het podium; de camera kadert het model links daarvan. */
+  reserveRight?: number;
   /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
   variant?: TimelineEvent[] | null;
   variantKey?: string;
@@ -140,6 +143,7 @@ export function SceneView({
   }, []);
   // Regie: welke zin nu staat, hoe lang hij al leesbaar is, en of de lezer zelf pauzeerde.
   const beatsRef = useRef(beats);
+  const reserveRef = useRef(reserveRight);
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
@@ -172,6 +176,7 @@ export function SceneView({
     loopRef.current = loop;
     onStepRef.current = onStepChange;
     beatsRef.current = beats;
+    reserveRef.current = reserveRight;
     onBeatRef.current = onBeat;
     stepRef.current = step;
     playingRef.current = playing;
@@ -233,6 +238,7 @@ export function SceneView({
             linkKey.current = key;
             const events = [...(scene.steps[idx]?.timeline ?? []), ...(v ?? [])];
             r.labelLinks = new Set(events.filter((e) => e.action === "draw" || e.action === "travel").map((e) => e.target));
+            r.badgeObjects = new Set(events.filter((e) => e.action === "state").map((e) => e.target));
           }
         }
         // Regie: de volgende zin begint pas als de huidige gelezen kan zijn. Valt hij op een moment in
@@ -245,7 +251,10 @@ export function SceneView({
           bt.last = now;
           // Leestijd telt pas als de zin zelf aan de beurt is (zijn moment op de tijdlijn is bereikt).
           const from = B.at[bt.i];
-          if (!userPaused.current && !document.hidden && (from === null || from === undefined || t >= from)) bt.shown += dt * clock.current.rate;
+          // Vangnet: staat de klok stil op het moment van de volgende zin, dan telt de leestijd ook.
+          const pinnedAt = B.at[bt.i + 1];
+          const reached = from === null || from === undefined || t >= from || (pinnedAt !== null && pinnedAt !== undefined && t >= pinnedAt);
+          if (!userPaused.current && !document.hidden && reached) bt.shown += dt * clock.current.rate;
           const next = bt.i + 1;
           if (next < B.hold.length) {
             const at = B.at[next];
@@ -298,16 +307,38 @@ export function SceneView({
   const targetCamera = useCallback(
     (state: SceneState) => {
       const inset = rail ? RAIL_INSET : dock ? DOCK_INSET : undefined;
+      // Een kaart rechts over het podium: verbreed het kader en schuif het model naar het vrije deel.
+      const keepLeft = (f: CameraState | null) => {
+        const el = wrapRef.current;
+        const px = reserveRef.current;
+        if (!f || !el || !px || !f.h) return f;
+        const frac = Math.min(px / Math.max(el.clientWidth, 1), 0.6);
+        const aspect = Math.max(el.clientWidth, 1) / Math.max(el.clientHeight, 1);
+        const W = Math.max(f.w / (1 - frac), f.h * aspect);
+        return { ...f, cx: f.cx + (frac * W) / 2, w: W, left: true };
+      };
       if (frameKey) {
         const ids = frameKey.split("|").filter((id) => (state.objects[id]?.opacity ?? 0) > 0.01);
-        if (ids.length) return frameFor(scene, state, ids, 1, inset);
+        if (ids.length) return keepLeft(frameFor(scene, state, ids, 1, inset));
       }
       if (!wide.current) return state.camera;
       const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
-      return visible.length ? frameFor(scene, state, visible, 1, inset) : state.camera;
+      return visible.length ? keepLeft(frameFor(scene, state, visible, 1, inset)) : state.camera;
     },
     [scene, dock, rail, frameKey],
   );
+
+  // De kaart gaat open of dicht (of verandert van breedte): kader opnieuw, zonder de stap te herstarten.
+  useEffect(() => {
+    const cam = camera.current;
+    if (!cam || !rail) return;
+    const v = variantRef.current;
+    const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
+    const target = targetCamera(final);
+    if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
+    // Alleen bij een andere ruimte voor de kaart; stap en keuze hebben hun eigen kader.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reserveRight]);
 
   // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
   useEffect(() => {

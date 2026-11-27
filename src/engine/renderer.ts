@@ -69,6 +69,8 @@ export class SceneRenderer {
   private particles: SVGGElement[] = [];
   /** Als gezet: alleen lijnen in deze set tonen hun label (de lijnen van de huidige stap). */
   labelLinks: Set<string> | null = null;
+  /** Canvas: een groen vinkje alleen bij objecten die in deze stap klaar komen (fout en waarschuwing blijven altijd). */
+  badgeObjects: Set<string> | null = null;
   private layers: { floor: SVGGElement; rings: SVGGElement; objects: SVGGElement; particles: SVGGElement; over: SVGGElement };
   private lastOrder = "";
 
@@ -100,7 +102,7 @@ export class SceneRenderer {
     const label = el("g", { "data-part": "label", "data-label-for": def.id });
     const pill = el("rect", { rx: 3, fill: EDGE, opacity: 0 });
     const text = el("text", { "text-anchor": "middle", "font-family": LABEL_FONT, "font-size": 10.5, "font-weight": 500, "letter-spacing": 0.8, fill: "var(--fg)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
-    const sub = el("text", { "text-anchor": "middle", "font-family": SUB_FONT, "font-size": 11.5, fill: "var(--fg-subtle)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
+    const sub = el("text", { "text-anchor": "middle", "font-family": SUB_FONT, "font-size": 11.5, fill: "var(--fg-muted)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
     const leader = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": 0.8, "stroke-dasharray": "2 2", opacity: 0 });
     label.append(leader, pill, text, sub);
     this.layers.over.appendChild(label);
@@ -384,7 +386,7 @@ export class SceneRenderer {
         node.ring.setAttribute("opacity", "0");
       }
       // Badge boven het object bij gelukt, fout of waarschuwing.
-      if ((o.status === "ok" || o.status === "error" || o.status === "warn") && o.opacity > 0.02) {
+      if ((o.status === "error" || o.status === "warn" || (o.status === "ok" && (!this.badgeObjects || this.badgeObjects.has(id)))) && o.opacity > 0.02) {
         // Diagram: op de rechterbovenhoek van de kaart. Isometrisch: zwevend boven de top.
         const [bw, bd] = footprint(node.def);
         const t = isFlat() ? project({ x: o.x + bw / 2, y: o.y - bd / 2, z: 0 }) : project({ x: o.x, y: o.y, z: o.z + lift + topOf(node.def) });

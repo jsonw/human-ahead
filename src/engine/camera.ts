@@ -100,7 +100,8 @@ export class Camera {
     const fitW = Math.max(this.current.w, (this.current.h ?? 0) * this.aspect);
     const w = Math.min(Math.max(fitW / this.userOffset.zoom, this.minW, this.legibleMinW / this.userOffset.zoom), this.maxW, this.legibleMaxW / this.userOffset.zoom);
     const h = w / this.aspect;
-    const cx = this.current.cx + this.userOffset.dx;
+    // Een kaart rechts over het podium: past het kader niet, dan valt het rechterdeel weg, niet het linker.
+    const cx = (this.to.left && w < fitW ? this.current.cx - fitW / 2 + w / 2 : this.current.cx) + this.userOffset.dx;
     const cy = this.current.cy + this.userOffset.dy;
     return `${(cx - w / 2).toFixed(2)} ${(cy - h / 2).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`;
   }

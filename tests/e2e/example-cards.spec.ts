@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Voorbeeldkaarten en regie (27-11-2026): elke stap heeft een voorbeeld naast het model, de
- * samenvatting toont de route van de les, en de kijkwijzer loopt mee met de klok: pauze zet ook
- * de zinnen stil, en het tempo blijft bewaard.
+ * Voorbeeldkaarten en regie (27-11-2026): elke stap heeft een kaart op het podium, de kijkwijzer
+ * loopt mee met de klok (pauze zet ook de zinnen stil, het tempo blijft bewaard), en de les
+ * "Positionering en kanaal" is een werkplaats: zin bouwen, toetsen, waarmaken, bewaren.
  */
 const URL = "/app/courses/ai-marketing/positionering-en-kanaal";
 
@@ -16,6 +16,7 @@ async function open(page: Page, step: number, reduced = true) {
         localStorage.removeItem("ha-lesson-panel");
         localStorage.removeItem("ha-lesson-focus");
         localStorage.removeItem("ha-tempo");
+        localStorage.removeItem("ha-pos-kaart-v1");
         sessionStorage.setItem("e2e-clean", "1");
       }
     } catch {}
@@ -30,37 +31,67 @@ async function open(page: Page, step: number, reduced = true) {
 }
 
 test.describe("voorbeeldkaarten", () => {
-  test("elke stap een voorbeeld naast het model; samenvatting toont de route", async ({ page }) => {
+  test("elke stap een kaart op het podium; het model blijft ernaast in beeld", async ({ page }) => {
     await open(page, 1);
     const canvas = page.locator("[data-canvas]");
-    const kinds: string[] = [];
-    for (let i = 1; i <= 7; i++) {
-      const card = canvas.locator("[data-example-card]");
-      await expect(card).toBeVisible();
-      kinds.push((await card.getAttribute("data-example-card")) ?? "");
-      await page.locator("body").press("ArrowRight");
+    for (let i = 1; i <= 10; i++) {
+      await expect(canvas.locator("[data-example-card], [data-exhibit]").first(), `stap ${i}`).toBeVisible();
+      if (i < 10) await page.locator("body").press("ArrowRight");
     }
-    // Afwisselende vormen, niet zeven keer hetzelfde.
-    expect(new Set(kinds).size).toBeGreaterThanOrEqual(4);
-    await expect(canvas.locator("[data-example-card]")).toContainText("De les in één oogopslag");
+    // De kaart ligt op het podium; het model staat links ervan, niet eronder.
+    await expect.poll(async () => {
+      const card = await canvas.locator("[data-exhibit]").boundingBox();
+      const model = await canvas.locator('[data-object="positionering"]').boundingBox();
+      return Boolean(card && model && model.x + model.width < card.x);
+    }).toBe(true);
   });
 
-  test("vergelijking toont zwak en sterk; inspector heeft een uitleg", async ({ page }) => {
-    await open(page, 3);
+  test("tabel als voorbeeld; inspector met uitleg", async ({ page }) => {
+    await open(page, 1);
     const canvas = page.locator("[data-canvas]");
-    await expect(canvas.locator('[data-example="compare"]')).toContainText("Kan iedereen zeggen");
-    await canvas.getByRole("button", { name: "Concurrenten: bekijken" }).click();
-    await expect(canvas.locator("[data-inspect]")).toContainText("toets voor de jouwe");
+    await expect(canvas.locator('[data-example="table"]')).toContainText("Waarom wij?");
+    await canvas.getByRole("button", { name: "Vier antwoorden: bekijken" }).click();
+    await expect(canvas.locator("[data-inspect]")).toContainText("De basis, nog geen keuze");
+  });
+});
+
+test.describe("werkplaats positionering", () => {
+  test("zin bouwen, toetsen, waarmaken, en de kaart bewaart je keuzes", async ({ page }) => {
+    await open(page, 3);
+    const card = page.locator('[data-exhibit="pos-bouwer"]');
+    await card.getByRole("button", { name: "iedereen die verwarming nodig heeft" }).click();
+    await expect(card).toContainText("Iedereen is niemand");
+    await card.getByRole("button", { name: "huiseigenaren die een warmtepomp overwegen" }).click();
+    await card.getByRole("button", { name: "een vaste prijs en een vaste einddatum op papier" }).click();
+    await card.getByRole("button", { name: "je vooraf weet wat het kost en wanneer het klaar is" }).click();
+    await expect(card.getByRole("status")).toContainText("Dat is een positionering");
+    // Concurrententest: geen van de drie kan de vaste prijs beloven.
+    await page.locator("body").press("ArrowRight");
+    const toets = page.locator('[data-exhibit="pos-test"]');
+    await toets.getByRole("button", { name: "Vaste prijs en vaste einddatum op papier" }).click();
+    await expect(toets.getByText("kan dit niet zeggen")).toHaveCount(3);
+    // Waarmaken: pas als alles geregeld is.
+    await page.locator("body").press("ArrowRight");
+    await page.locator("body").press("ArrowRight");
+    const check = page.locator('[data-exhibit="pos-waarmaken"]');
+    await expect(check.getByRole("status")).toContainText("Nog niet op de site");
+    for (const box of await check.getByRole("checkbox").all()) await box.click();
+    await expect(check.getByRole("status")).toContainText("Alles geregeld");
+    // De slotkaart toont de eigen keuzes.
+    for (let i = 0; i < 4; i++) await page.locator("body").press("ArrowRight");
+    const kaart = page.locator('[data-exhibit="pos-kaart"]');
+    await expect(kaart).toContainText("Jouw keuzes");
+    await expect(kaart).toContainText("huiseigenaren die een warmtepomp overwegen");
   });
 });
 
 test.describe("regie van de kijkwijzer", () => {
   test("pauze zet de zinnen stil; tempo blijft bewaard", async ({ page }) => {
     test.slow();
-    await open(page, 2, false);
+    await open(page, 3, false);
     const canvas = page.locator("[data-canvas]");
     const dots = canvas.getByRole("group", { name: "Zinnen van de kijkwijzer" }).getByRole("button");
-    await expect(dots).toHaveCount(3);
+    await expect(dots).toHaveCount(4);
     await expect(dots.nth(0)).toHaveAttribute("aria-current", "step");
     // Meteen pauzeren: na ruim de leestijd van de eerste zin staat die er nog.
     await canvas.getByRole("button", { name: /^Pauzeren/ }).click();

@@ -22,7 +22,16 @@ const jargon = (name: string) => dynamic(() => import("@/lab/jargon/JargonExhibi
 
 const bouw = (name: string) => dynamic(() => import("@/lab/assistant/AssistantExhibits").then((m) => (m as unknown as Record<string, ComponentType>)[name]), { loading });
 
+const pos = (name: string) => dynamic(() => import("@/lab/positionering/PositioneringExhibits").then((m) => (m as unknown as Record<string, ComponentType>)[name]), { loading });
+
 const REGISTRY: Record<ExhibitId, ComponentType> = {
+  // Positionering en kanaal (werkplaats)
+  "pos-bouwer": pos("PosBouwer"),
+  "pos-test": pos("PosTest"),
+  "pos-bewijs": pos("PosBewijs"),
+  "pos-waarmaken": pos("PosWaarmaken"),
+  "pos-kanaal": pos("PosKanaal"),
+  "pos-kaart": pos("PosKaart"),
   // We bouwen een bedrijfsassistent (referentieles voor de leerlus)
   "bouw-doel": bouw("BouwDoel"),
   "bouw-nulmeting": bouw("BouwNulmeting"),

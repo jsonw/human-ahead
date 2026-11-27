@@ -8,6 +8,7 @@ import { FAMILY_LABEL } from "@/engine/visuals/library";
 import type { SceneDef, StepDef, TimelineEvent } from "@/engine/types";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
 import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
+import { beatSchedule } from "@/engine/beats";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,57 +23,6 @@ import { cn } from "@/lib/utils";
  * uitlegt, op het moment dat het gebeurt, en het belangrijke deel aangelicht.
  */
 
-/**
- * Leestijd per zin van de kijkwijzer (ms bij tempo 1): rustig lezen, ongeveer 200 woorden per
- * minuut, met een vaste aanloop om het object te vinden. De speler wacht hierop (SceneView `beats`).
- */
-export function readTime(text: string) {
-  const words = text.trim().split(/\s+/).length;
-  return Math.round(Math.min(6000, Math.max(2200, 900 + words * 300)));
-}
-
-/**
- * Regie per zin: wanneer hij op de tijdlijn begint en hoe lang hij blijft staan. Een zin met een
- * object begint bij de eerste gebeurtenis van dat object ná de vorige zin; zonder object (of zonder
- * gebeurtenis) zodra de vorige gelezen is.
- */
-export function beatSchedule(scene: SceneDef, events: TimelineEvent[], guide: string[], marks: string[]) {
-  const conn = new Map(scene.connections.map((c) => [c.id, c]));
-  const touches = (e: TimelineEvent, id: string) => {
-    if (e.action === "focus") return false;
-    if (e.action === "draw" || e.action === "undraw" || e.action === "travel") {
-      const c = conn.get(e.target);
-      return Boolean(c && (c.from === id || c.to === id));
-    }
-    return e.target === id;
-  };
-  // Wachten mag alleen op een rustpunt: als er op dat moment iets halverwege is, schuift het moment
-  // op naar het einde van die beweging (anders bevriest een lijn halverwege terwijl je leest).
-  const end = (e: TimelineEvent) => e.start + e.duration + (e.action === "travel" ? (e.count - 1) * e.stagger : 0);
-  const settle = (t: number) => {
-    for (let k = 0; k < 8; k++) {
-      const busy = events.filter((e) => e.action !== "focus" && e.action !== "pulse" && e.start < t && end(e) > t);
-      if (!busy.length) break;
-      t = Math.max(...busy.map(end));
-    }
-    return t;
-  };
-  let prev = 0;
-  const at = guide.map((_, i) => {
-    const id = marks[i];
-    if (i === 0) {
-      // De eerste zin telt pas vanaf het moment dat zijn object in beeld komt.
-      const first = id ? events.filter((e) => touches(e, id)).map((e) => e.start) : [];
-      return first.length ? Math.min(...first) : 0;
-    }
-    if (!id) return null;
-    const starts = events.filter((e) => e.start >= prev && touches(e, id)).map((e) => e.start);
-    if (!starts.length) return null;
-    prev = settle(Math.min(...starts));
-    return prev;
-  });
-  return { at, hold: guide.map(readTime) };
-}
 
 function focusOf(timeline: TimelineEvent[]): string[] {
   const f = [...timeline].reverse().find((e) => e.action === "focus");
@@ -184,6 +134,27 @@ export function CanvasStage({
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
   const anchor = step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null));
   const showCard = Boolean(hasCard && hiddenAt !== sceneStep);
+  // Laptop en groter: de kaart ligt óp het podium (rechts); de camera houdt die ruimte vrij.
+  const [cardSpace, setCardSpace] = useState(0);
+  useEffect(() => {
+    const el = card.current;
+    const root = wrap.current;
+    if (!el || !root || typeof ResizeObserver === "undefined") {
+      const t = window.setTimeout(() => setCardSpace(0), 0);
+      return () => window.clearTimeout(t);
+    }
+    const measure = () => {
+      const lg = window.matchMedia("(min-width: 64rem)").matches;
+      const r = root.getBoundingClientRect();
+      const k = el.getBoundingClientRect();
+      // Van de linkerrand van de kaart tot de rechterrand van het podium, plus wat lucht.
+      setCardSpace(lg ? Math.max(0, Math.round(r.right - k.left + 16)) : 0);
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [showCard, sceneStep]);
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
   const dimCss = useMemo(() => {
@@ -298,13 +269,15 @@ export function CanvasStage({
           const w = el.offsetWidth;
           const h = el.offsetHeight;
           const L = d.left - c.left;
-          const R = d.right - c.left;
+          const kc = card.current?.getBoundingClientRect();
+          const R = kc && kc.width > 1 && kc.left > d.left + 200 && window.matchMedia("(min-width: 64rem)").matches ? kc.left - c.left - 8 : d.right - c.left;
           const T = d.top - c.top;
           const B = d.bottom - c.top;
           let m = mem.current && mem.current.key === key ? mem.current : null;
           const g = id ? root.querySelector<SVGGElement>(`[data-scene] [data-object="${CSS.escape(id)}"]`) : null;
           const r = id ? rectOf(id) : null;
-          const ready = r && Number(g?.getAttribute("opacity") ?? "1") > 0.35;
+          // Klaar = binnengekomen; een gedimd object (wachtend, dekking 0,3) telt ook.
+          const ready = r && Number(g?.getAttribute("opacity") ?? "1") > 0.2;
           if (id && !ready && !m) {
             el.style.visibility = "hidden";
             return;
@@ -418,6 +391,7 @@ export function CanvasStage({
           selected={selected}
           onSelect={onSelect}
           beats={!manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
+          reserveRight={showCard ? cardSpace : 0}
           onBeat={onBeat}
           className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
         />
@@ -560,7 +534,8 @@ export function CanvasStage({
         <aside
           ref={card}
           className={cn(
-            "stage relative min-w-0 lg:min-h-0 lg:w-[42%] lg:min-w-[360px] lg:max-w-[540px] lg:overflow-y-auto lg:border-l lg:border-line",
+            // Laptop: een kaart op het podium, rechts naast de zoomknoppen; het model blijft de achtergrond.
+            "stage relative min-w-0 lg:absolute lg:right-[64px] lg:top-[14px] lg:z-[11] lg:max-h-[calc(100%-112px)] lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[14px] lg:border lg:border-line-strong lg:bg-bg lg:shadow-float",
             // Telefoon: onderblad over de pagina, met drie standen.
             "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:border-t max-lg:border-line-strong max-lg:shadow-float max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",
             sheet === "peek" ? "max-lg:h-[68px] max-lg:overflow-hidden" : sheet === "half" ? "max-lg:h-[40dvh] max-lg:overflow-y-auto" : "max-lg:h-[86dvh] max-lg:overflow-y-auto",
