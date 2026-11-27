@@ -3,12 +3,12 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { MotionConfig } from "motion/react";
+import type { ExhibitId } from "@/components/learn/exhibit-ids";
 
 /**
  * Register van podiumkaarten: een scènestap noemt een id (`exhibit`), de speler toont de kaart
  * onder het model. Scènes blijven zo data (ze gaan als JSON naar de browser); de kaarten zelf
- * laden pas als een les ze gebruikt. Nieuw patroon, eerst gevalideerd in één referentieles
- * (wat-is-geo-en-wat-verandert-er-werkelijk); nog niet uitrollen over het curriculum.
+ * laden pas als een les ze gebruikt. Begonnen in de GEO-referentieles; daarna per les toegevoegd.
  */
 const loading = () => <div aria-hidden className="h-48 animate-pulse rounded-[12px] border border-line bg-bg-elevated motion-reduce:animate-none" />;
 
@@ -18,7 +18,18 @@ const geo = (name: string) =>
     { loading },
   );
 
-const REGISTRY: Record<string, ComponentType> = {
+const jargon = (name: string) => dynamic(() => import("@/lab/jargon/JargonExhibits").then((m) => (m as unknown as Record<string, ComponentType>)[name]), { loading });
+
+const REGISTRY: Record<ExhibitId, ComponentType> = {
+  // AI zonder jargon (ai-vier-lagen)
+  "jargon-claims": jargon("JargonClaims"),
+  "jargon-regels": jargon("JargonRegels"),
+  "jargon-ml": jargon("JargonMl"),
+  "jargon-genai": jargon("JargonGenai"),
+  "jargon-agent": jargon("JargonAgent"),
+  "jargon-sort": jargon("JargonSort"),
+  "jargon-recap": jargon("JargonRecap"),
+  // Wat is GEO en wat verandert er werkelijk?
   "geo-vraag": geo("GeoVraag"),
   "geo-definitie": geo("GeoDefinitie"),
   "geo-overlap": geo("GeoOverlap"),
@@ -32,14 +43,13 @@ const REGISTRY: Record<string, ComponentType> = {
   "geo-recap": geo("GeoRecap"),
 };
 
-export const EXHIBIT_IDS = Object.keys(REGISTRY);
 
-export function hasExhibit(id: string | undefined): id is string {
-  return Boolean(id && REGISTRY[id]);
+export function hasExhibit(id: string | undefined): id is ExhibitId {
+  return Boolean(id && id in REGISTRY);
 }
 
 /** De kaart bij een id, met beweging volgens de voorkeur van de lezer. Onbekend id: niets. */
-export function ExhibitSlot({ id }: { id: string }) {
+export function ExhibitSlot({ id }: { id: ExhibitId }) {
   const Inner = REGISTRY[id];
   if (!Inner) return null;
   return (

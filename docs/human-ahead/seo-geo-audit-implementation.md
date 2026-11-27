@@ -227,3 +227,21 @@ Nog niet gebouwd: een echt onderblad op de telefoon (nu staat de kaart onder het
 - **Wat andere lessen (nog) niet hebben:** podiumkaarten, voorspellingen en een eigen kijkwijzer. Die zijn per les inhoudelijk werk; het canvas, de focus, de nummers, de smalle balk, het inklapbare paneel en de afronding in de flow krijgen ze wel meteen.
 
 Tests: unit 74 van 74; e2e 82 geslaagd, 8 overgeslagen, 0 fout (demo- en publieke tests bijgewerkt naar de afronding in de flow; nieuw: onderblad op de telefoon); visueel 30 van 30 ongewijzigd.
+
+## Ronde 4 · AI zonder jargon (27-11-2026)
+
+Eerste les na de GEO-les die kaarten en voorspellingen krijgt (`ai-vier-lagen`, versie 3). Per stap een kaart (`src/lab/jargon/JargonExhibits.tsx`), een leerdoel, een eigen kijkwijzer met nummers en een anker:
+
+| Stap | Kaart | Voorspel eerst |
+|---|---|---|
+| "AI" is geen ding | vier producten die "AI" zeggen, met de laag erachter | doen spamfilter en ChatGPT hetzelfde? |
+| Regels | een mailregel op drie mails: één gemist, één onterecht | komt "Rekening maart" in Administratie? |
+| Machine learning | leren van voorbeelden, patroon, drie tests met één vals alarm | wat doet het met een betaling uit Spanje? |
+| Generatieve AI | dezelfde vraag, steeds een andere tekst; één keer vult het model zelf een tijd in | krijg je twee keer dezelfde tekst? |
+| Agents | een agent plant een afspraak verkeerd: met en zonder jouw goedkeuring | — |
+| Controleer jezelf | zes tools in een laag plaatsen, met uitleg per keuze | — (plus de bestaande kennisvraag) |
+| Samengevat | de vier lagen met de controle die erbij hoort, en de weegzin | — |
+
+Nieuw: `src/components/learn/exhibit-ids.ts` (lijst van kaarten); een unittest controleert voor alle scènes dat kaarten, ankers, markeringen en voorspellingen kloppen. E2E: `tests/e2e/jargon-lesson.spec.ts`.
+
+Tests: unit 76 van 76; e2e 83 geslaagd, 8 overgeslagen, 0 fout; visueel 30 van 30 ongewijzigd.

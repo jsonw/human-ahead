@@ -8,6 +8,7 @@ import { easings } from "@/engine/easing";
 import { ISO_CAM, depthKey, project } from "@/engine/iso";
 import { toDiagram, toDiagramPoint } from "@/engine/diagram";
 import { stepGuide } from "@/engine/guide";
+import { EXHIBIT_IDS } from "@/components/learn/exhibit-ids";
 import { Clock, endState, evaluate, initialState, stepDuration } from "@/engine/timeline";
 import { defineScene } from "@/engine/types";
 import { labelDrift, layoutIssues } from "@/engine/layout";
@@ -287,3 +288,29 @@ describe("GEO-referentieles (audit 27-11-2026)", () => {
     for (const banned of ["gegarandeerd genoemd", "wordt gekozen", "wordt genoemd, ook bij", "meer waard dan bezocht"]) expect(text).not.toContain(banned);
   });
 });
+
+describe("podiumkaarten, ankers en voorspellingen in alle scènes", () => {
+  it("noemen alleen bestaande kaarten en objecten, en elke voorspelling heeft een uitkomst", () => {
+    const known = new Set<string>(EXHIBIT_IDS);
+    for (const scene of allScenes) {
+      const ids = new Set(scene.objects.map((o) => o.id));
+      for (const s of scene.steps) {
+        const where = `${scene.id}/${s.id}`;
+        if (s.exhibit) expect(known.has(s.exhibit), `${where}: kaart ${s.exhibit}`).toBe(true);
+        if (s.anchor) expect(ids.has(s.anchor), `${where}: anker ${s.anchor}`).toBe(true);
+        for (const m of s.marks ?? []) if (m) expect(ids.has(m), `${where}: markering ${m}`).toBe(true);
+        if (s.guide && s.marks) expect(s.marks.length, `${where}: markeringen per zin`).toBe(s.guide.length);
+        if (s.predict) expect(s.predict.options.some((o) => o.id === s.predict!.answer), `${where}: voorspelling`).toBe(true);
+      }
+    }
+  });
+  it("AI zonder jargon heeft per stap een kaart en een leerdoel of samenvatting", () => {
+    const s = getScene("ai-vier-lagen")!;
+    for (const st of s.steps) {
+      expect(st.exhibit, st.id).toBeTruthy();
+      if (st.badge !== "samenvatting") expect(st.goal, st.id).toBeTruthy();
+    }
+    expect(s.steps.filter((st) => st.predict).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
