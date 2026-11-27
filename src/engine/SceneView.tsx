@@ -87,6 +87,7 @@ export function SceneView({
   const renderer = useRef<SceneRenderer | null>(null);
   const camera = useRef<Camera | null>(null);
   const clock = useRef(new Clock());
+  const linkKey = useRef("");
   const base = useRef<SceneState>(initialState(scene));
   const reduced = useRef(false);
   /** Breed podium (≥ 600 px): de camera kadert alles wat zichtbaar is; smal: alleen de focus van de stap (bord 1h, responsive). */
@@ -100,8 +101,14 @@ export function SceneView({
   const variantRef = useRef<TimelineEvent[] | null>(null);
 
   const [playing, setPlaying] = useState(true);
-  const [rate] = useState(1);
   const [legendOpen, setLegendOpen] = useState(false);
+  // Tempo: lezen en kijken gaan samen; wie langzamer leest, zet de beweging lager.
+  const [rate, setRate] = useState(1);
+  const cycleRate = () => {
+    const next = rate === 1 ? 0.75 : rate === 0.75 ? 1.25 : 1;
+    clock.current.setRate(next);
+    setRate(next);
+  };
   const [forceReduced, setForceReduced] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   /** De stap is tot het einde gespeeld (of staat meteen in zijn eindtoestand). */
@@ -140,6 +147,7 @@ export function SceneView({
     if (!svg || !wrap) return;
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.current = new SceneRenderer(svg, scene, { selectable });
+    linkKey.current = "";
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
     const firstState = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY);
     const firstVisible = Object.keys(firstState.objects).filter((id) => firstState.objects[id].opacity > 0.01);
@@ -176,6 +184,15 @@ export function SceneView({
         const idx = stepRef.current;
         const v = variantRef.current;
         const state = v ? evaluateEvents(scene, v, base.current, t) : evaluate(scene, idx, base.current, t);
+        // Canvas: alleen de labels van lijnen die in deze stap (of keuze) iets doen.
+        if (rail) {
+          const key = `${idx}:${v ? "v" : ""}`;
+          if (linkKey.current !== key) {
+            linkKey.current = key;
+            const events = [...(scene.steps[idx]?.timeline ?? []), ...(v ?? [])];
+            r.labelLinks = new Set(events.filter((e) => e.action === "draw" || e.action === "travel").map((e) => e.target));
+          }
+        }
         r.render(state);
         svg.setAttribute("viewBox", cam.update(now));
 
@@ -467,6 +484,8 @@ export function SceneView({
               data-status={status}
               className={cn(
                 "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em]",
+                // Canvas: de afspeelknop zegt al of het speelt; de status blijft voor schermlezers.
+                rail && "sr-only",
                 status === "Stap klaar" ? "bg-ok-soft text-ok-text" : status === "Speelt" ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg-muted ring-1 ring-inset ring-line",
               )}
             >
@@ -514,6 +533,11 @@ export function SceneView({
             <span className="shrink-0 font-mono text-[12px] tabular-nums text-fg-muted">
               {step + 1} / {total}
             </span>
+            {rail && (
+              <button type="button" onClick={cycleRate} className="hidden h-8 shrink-0 items-center rounded-[8px] border border-line-strong px-2.5 font-mono text-[11px] tabular-nums text-fg hover:bg-bg-muted sm:inline-flex" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
+                {String(rate).replace(".", ",")}×
+              </button>
+            )}
             <button type="button" onClick={replay} className={iconBtn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
               <RotateCcw className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>

@@ -40,6 +40,10 @@ export const objectDefSchema = z.object({
   footprint: z.tuple([z.number().positive(), z.number().positive()]).optional(),
   /** Pigment uit het ontwerpsysteem; standaard de kleur van de familie van de soort. */
   hue: z.enum(["sky", "peach", "mint", "lavender", "lemon", "rose", "clay", "ink", "paper"]).optional(),
+  /** Objectinspector: wat het is en wat erin zit (een of twee zinnen). */
+  about: z.string().optional(),
+  /** Objectinspector: een concreet voorbeeld uit de les. */
+  example: z.string().optional(),
   /** Objecten die bij de start van de scène al zichtbaar zijn. */
   visible: z.boolean().default(false),
 });
@@ -150,6 +154,8 @@ export const stepDefSchema = z.object({
   anchor: z.string().optional(),
   /** Canvasweergave: per zin van de kijkwijzer het object dat dat nummer krijgt ("" = geen). */
   marks: z.array(z.string()).optional(),
+  /** Objectinspector: wat een object in déze stap doet, per object-id. */
+  roles: z.record(z.string(), z.string()).optional(),
   /** Canvasweergave: eerst voorspellen, dan het voorbeeld zien (predict, then reveal). */
   predict: z
     .object({

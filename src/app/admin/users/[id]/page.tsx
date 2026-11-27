@@ -82,7 +82,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
             {(badges ?? []).length > 0 && <p className="mt-3 text-xs text-fg-muted">Badges: {(badges ?? []).map((b) => getBadge(b.badge_slug as string)?.name ?? (b.badge_slug as string)).join(", ")}</p>}
             {(certs ?? []).length > 0 && (
               <ul className="mt-3 space-y-1 text-xs">
-                {(certs ?? []).map((c) => <li key={c.verification_code as string}>Certificaat {getCourse(c.course_slug as string)?.title ?? (c.course_slug as string)} · {formatDate(c.issued_at as string)} · <Link href={`/certificate/${c.verification_code}`} className="underline underline-offset-4">{c.verification_code as string}</Link>{c.public ? "" : " (niet openbaar)"}</li>)}
+                {(certs ?? []).map((c) => <li key={c.verification_code as string}>Certificaat {getCourse(c.course_slug as string)?.title ?? (c.course_slug as string)} · {formatDate(c.issued_at as string)} · <Link href={`/verify/${c.verification_code}`} className="underline underline-offset-4">{c.verification_code as string}</Link>{c.public ? "" : " (niet openbaar)"}</li>)}
               </ul>
             )}
           </section>

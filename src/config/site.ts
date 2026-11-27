@@ -25,6 +25,12 @@ export const site = {
   audience: ["Startende ondernemers", "Zzp'ers", "Kleine bedrijven (2–50)", "MKB"],
   region: "Nederland",
   email: "hallo@humanahead.nl",
+  /**
+   * Numeriek id van de LinkedIn-pagina van Human Ahead, voor "Toevoegen aan profiel" (logo en
+   * link bij het certificaat). Zonder id gebruikt LinkedIn alleen de naam. In te vullen zodra de
+   * pagina er is: NEXT_PUBLIC_LINKEDIN_ORG_ID.
+   */
+  linkedinOrganizationId: process.env.NEXT_PUBLIC_LINKEDIN_ORG_ID || undefined,
   social: {
     linkedin: "https://www.linkedin.com/company/humanahead",
     youtube: "https://www.youtube.com/@humanahead",

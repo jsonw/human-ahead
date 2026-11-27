@@ -93,11 +93,13 @@ export function NavColumn({ nav, open, onToggle, courseHref, courseTitle }: { na
         </>
       ) : (
         <div className="flex h-full flex-col items-center gap-1.5 py-3">
-          <button type="button" onClick={onToggle} className={btn} aria-label="Cursusnavigatie tonen" title="Navigatie tonen" aria-expanded={false}>
+          <button type="button" onClick={onToggle} className={btn} aria-label="Cursusinhoud tonen" title="Cursusinhoud tonen" aria-expanded={false}>
             <PanelLeftOpen className="size-[18px]" strokeWidth={1.8} aria-hidden />
           </button>
-          <button type="button" onClick={onToggle} className={btn} aria-label="Lessen in deze cursus" title="Lessen in deze cursus">
+          {/* Wat deze balk is, in woorden: de inhoud van déze cursus (niet de hoofdnavigatie van de app). */}
+          <button type="button" onClick={onToggle} className="flex flex-col items-center gap-2 rounded-[10px] px-2 py-3 text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg" aria-hidden tabIndex={-1}>
             <ListTree className="size-[18px]" strokeWidth={1.8} aria-hidden />
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] [writing-mode:vertical-rl]">Cursusinhoud</span>
           </button>
           <Link href={courseHref} className={btn} aria-label={`Cursusoverzicht: ${courseTitle}`} title="Cursusoverzicht">
             <BookOpen className="size-[18px]" strokeWidth={1.8} aria-hidden />

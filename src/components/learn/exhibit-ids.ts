@@ -3,6 +3,14 @@
  * inhoudscontroles ze kunnen lezen zonder de kaarten zelf te laden.
  */
 export const EXHIBIT_IDS = [
+  "bouw-doel",
+  "bouw-nulmeting",
+  "bouw-kennis",
+  "bouw-instructie",
+  "bouw-test",
+  "bouw-regel",
+  "bouw-retest",
+  "bouw-recap",
   "jargon-claims",
   "jargon-regels",
   "jargon-ml",

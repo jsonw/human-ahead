@@ -1,60 +1,205 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Lock } from "lucide-react";
 import { BadgeIcon } from "@/components/learn/BadgeIcon";
+import { CredentialBadge, type BadgeState } from "@/components/credentials/CredentialBadge";
 import { ProgressBar } from "@/components/ui/Progress";
-import { badges, levels } from "@/content/gamification";
+import { Button } from "@/components/ui/Button";
+import { badges } from "@/content/gamification";
+import { credentials, KIND_LABEL, KIND_MEANING, progressToward, type CredentialDef, type CredentialKind } from "@/content/credentials";
+import { publishedCourses } from "@/content/courses";
+import { learningPaths } from "@/content/paths";
 import { levelInfo } from "@/lib/learning";
 import { requireSession } from "@/lib/session";
+import type { Certificate } from "@/lib/repo/types";
 import { cn, formatDate, formatNumber } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Achievements", robots: { index: false } };
+export const metadata: Metadata = { title: "Prestaties", robots: { index: false } };
+
+/**
+ * Prestaties (docs/human-ahead/achievement-design-system.md). Bewijzen eerst: wat je hebt
+ * afgerond of laten zien, controleerbaar en deelbaar. Mijlpalen daarna, klein en uitdrukkelijk
+ * geen kwalificatie. Voortgang alleen waar die je helpt een volgende stap te zetten.
+ */
+const RANK: Record<CredentialKind, number> = { project: 4, path: 3, assessed: 2, completion: 1 };
 
 export default async function AchievementsPage() {
   const { repo } = await requireSession("/app/achievements");
-  const [earned, xp] = await Promise.all([repo.getBadges(), repo.getTotalXp()]);
+  const [earnedBadges, xp, certs, done, passedQuizzes] = await Promise.all([repo.getBadges(), repo.getTotalXp(), repo.getCertificates(), repo.getProgressMap(), repo.getPassedQuizzes()]);
   const level = levelInfo(xp);
-  const earnedMap = new Map(earned.map((b) => [b.slug, b.earnedAt]));
+  const progress = { done, passedQuizzes };
+  const held = new Map<string, Certificate>(certs.map((c) => [`${c.courseSlug}:${c.kind}`, c]));
+  const badgeMap = new Map(earnedBadges.map((b) => [b.slug, b.earnedAt]));
+
+  const stateOf = (d: CredentialDef): { state: BadgeState; ratio: number } => {
+    const c = held.get(d.id);
+    if (c) return { state: c.revokedAt ? "revoked" : "earned", ratio: 1 };
+    if (!d.available) return { state: "locked", ratio: 0 };
+    const p = progressToward(d, progress);
+    const sum = p.steps.reduce((n, s) => n + s.total, 0);
+    const got = p.steps.reduce((n, s) => n + s.done, 0);
+    return { state: got > 0 ? "progress" : "available", ratio: sum ? got / sum : 0 };
+  };
+
+  const valid = certs.filter((c) => !c.revokedAt);
+  const featured = [...valid].sort((a, b) => RANK[b.kind] - RANK[a.kind] || b.issuedAt.localeCompare(a.issuedAt))[0] ?? null;
+  const featuredDef = featured ? credentials.find((d) => d.id === `${featured.courseSlug}:${featured.kind}`) ?? null : null;
+  // Volgende stap: het beschikbare bewijs waar je het dichtst bij bent.
+  const next = credentials
+    .filter((d) => d.available && !held.has(d.id))
+    .map((d) => ({ d, ...stateOf(d) }))
+    .filter((x) => x.ratio > 0)
+    .sort((a, b) => b.ratio - a.ratio)[0];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <header>
-        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Achievements</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Wat je hebt bereikt. Geen kinderspel, wel een eerlijke stand van zaken.</p>
+        <p className="eyebrow">Prestaties</p>
+        <h1 className="mt-2 font-display text-h1 font-semibold leading-[1.1] tracking-[-0.02em]">Wat je hebt laten zien</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Bewijzen zijn controleerbaar en deelbaar: iedereen met de link kan zien wat je hebt afgerond of getoetst. Mijlpalen houden je op gang, maar zijn geen kwalificatie.</p>
+        <p className="mt-4 flex flex-wrap gap-2 text-[13.5px]">
+          <span className="rounded-full bg-bg-inverse px-3 py-1 text-fg-inverse">{valid.length} {valid.length === 1 ? "bewijs" : "bewijzen"}</span>
+          <span className="rounded-full px-3 py-1 ring-1 ring-inset ring-line-strong">{earnedBadges.length} mijlpalen</span>
+          <span className="rounded-full px-3 py-1 ring-1 ring-inset ring-line-strong">Niveau {level.current.name}</span>
+        </p>
       </header>
 
-      <section className="surface p-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-label font-medium uppercase text-fg-subtle">Niveau</p>
-            <p className="mt-1 font-display text-3xl font-bold">{level.current.name}</p>
-            <p className="text-sm text-fg-muted">{formatNumber(level.xp)} XP</p>
+      {/* Uitgelicht: je belangrijkste bewijs, of het bewijs waar je het dichtst bij bent. */}
+      {featured && featuredDef ? (
+        <section className="surface-raised grid gap-8 p-6 sm:p-9 md:grid-cols-[auto_minmax(0,1fr)] md:items-center" aria-labelledby="featured">
+          <CredentialBadge kind={featured.kind} subject={featured.kind === "path" ? undefined : featured.courseSlug} size={168} className="justify-self-center" title={`Badge: ${KIND_LABEL[featured.kind]}`} />
+          <div className="min-w-0">
+            <p className="eyebrow">Uitgelicht · {KIND_LABEL[featured.kind]}</p>
+            <h2 id="featured" className="mt-2 font-display text-[1.9rem] font-semibold leading-tight">{featuredDef.title}</h2>
+            <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-fg-muted">{KIND_MEANING[featured.kind]}</p>
+            <p className="mt-3 text-[14px] text-fg-muted">Uitgereikt {formatDate(featured.issuedAt)} · ID <span className="font-mono">{featured.verificationCode}</span></p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button href={`/verify/${featured.verificationCode}`}>
+                <BadgeCheck className="size-4" aria-hidden /> Bekijken en delen
+              </Button>
+              {/* Gewone link: een pdf-route hoort niet vooraf geladen te worden. */}
+              <a href={`/verify/${featured.verificationCode}/certificaat`} className="inline-flex h-11 items-center rounded-[10px] bg-bg-elevated px-5 text-copy font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+                Certificaat (pdf)
+              </a>
+            </div>
+            {!featured.public && <p className="mt-3 text-[13px] text-fg-muted">Dit bewijs staat op privé; de link werkt pas als je het openbaar maakt in je instellingen.</p>}
           </div>
-          {level.next && <p className="text-sm text-fg-muted">Nog {formatNumber(level.next.minXp - level.xp)} XP tot {level.next.name}</p>}
-        </div>
-        <div className="mt-4"><ProgressBar value={level.progress} label="Voortgang naar volgend niveau" /></div>
-        <ol className="mt-5 flex flex-wrap gap-2">
-          {levels.map((l) => (
-            <li key={l.slug} className={cn("rounded-full px-3 py-1.5 text-xs", level.xp >= l.minXp ? "bg-bg-inverse text-fg-inverse" : "bg-bg-muted text-fg-subtle")}>{l.name} · {formatNumber(l.minXp)}</li>
-          ))}
-        </ol>
+        </section>
+      ) : (
+        <section className="surface p-6 sm:p-8">
+          <p className="eyebrow">Je eerste bewijs</p>
+          <h2 className="mt-2 font-display text-h2 font-semibold">Rond een cursus af voor je eerste controleerbare bewijs</h2>
+          <p className="mt-2 max-w-xl text-copy text-fg-muted">Elke afgeronde cursus levert een bewijs op dat je kunt delen. Haal je ook alle modulequizzen, dan krijg je het bewijs &ldquo;Kennis getoetst&rdquo;.</p>
+        </section>
+      )}
+
+      {next && (
+        <section className="flex flex-col gap-4 rounded-[14px] border border-line bg-bg-elevated p-5 sm:flex-row sm:items-center" aria-labelledby="next">
+          <CredentialBadge kind={next.d.kind} subject={next.d.kind === "path" ? undefined : next.d.subject} state="progress" progress={next.ratio} size={72} />
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow">Volgende stap</p>
+            <h2 id="next" className="font-display text-[18px] font-semibold">{KIND_LABEL[next.d.kind]}: {next.d.title}</h2>
+            <p className="text-[14px] text-fg-muted">{progressToward(next.d, progress).steps.map((s) => `${s.label}: ${s.done} van ${s.total}`).join(" · ")}</p>
+          </div>
+          <Button href={next.d.kind === "path" ? `/app/paths/${next.d.subject}` : `/app/courses/${next.d.subject}`}>
+            Ga verder <ArrowRight className="size-4" aria-hidden />
+          </Button>
+        </section>
+      )}
+
+      {/* Bewijzen per cursus: drie soorten naast elkaar, zodat het verschil zichtbaar is. */}
+      <section aria-labelledby="per-cursus">
+        <h2 id="per-cursus" className="font-display text-h2 font-semibold">Bewijzen per cursus</h2>
+        <p className="mt-1 max-w-2xl text-[14.5px] text-fg-muted">
+          <strong className="text-fg">Cursus afgerond</strong> zegt dat je alle lessen deed. <strong className="text-fg">Kennis getoetst</strong> vraagt ook alle modulequizzen. <strong className="text-fg">Toegepast project</strong> vraagt een beoordeling door een mens en komt binnenkort.
+        </p>
+        <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+          {publishedCourses.map((course) => {
+            const defs = credentials.filter((d) => d.subject === course.slug);
+            return (
+              <li key={course.slug} className="surface p-5" data-course-credentials={course.slug}>
+                <h3 className="font-display text-[17px] font-semibold leading-snug">{course.title}</h3>
+                <ul className="mt-4 grid grid-cols-3 gap-3">
+                  {defs.map((d) => {
+                    const { state, ratio } = stateOf(d);
+                    const c = held.get(d.id);
+                    const p = progressToward(d, progress);
+                    return (
+                      <li key={d.id} className="flex flex-col items-center text-center" data-credential={d.id} data-state={state}>
+                        <CredentialBadge kind={d.kind} subject={course.slug} state={state} progress={ratio} size={84} />
+                        <p className="mt-2 text-[12.5px] font-semibold leading-tight">{KIND_LABEL[d.kind]}</p>
+                        <p className="mt-0.5 text-[12px] leading-snug text-fg-muted">
+                          {state === "earned" && c ? (
+                            <Link href={`/verify/${c.verificationCode}`} className="font-medium text-fg underline underline-offset-4">Bekijken</Link>
+                          ) : state === "revoked" ? (
+                            "Ingetrokken"
+                          ) : state === "locked" ? (
+                            <span className="inline-flex items-center gap-1"><Lock className="size-3" aria-hidden />Binnenkort</span>
+                          ) : (
+                            p.steps.map((s) => `${s.done}/${s.total}`).join(" · ")
+                          )}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <section>
-        <h2 className="font-display text-lg font-bold">Badges</h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {badges.map((b) => {
-            const at = earnedMap.get(b.slug);
+      <section aria-labelledby="routes">
+        <h2 id="routes" className="font-display text-h2 font-semibold">Leerroutes</h2>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {learningPaths.map((path) => {
+            const d = credentials.find((x) => x.id === `${path.slug}:path`)!;
+            const { state, ratio } = stateOf(d);
+            const c = held.get(d.id);
+            const p = progressToward(d, progress);
             return (
-              <li key={b.slug} className={cn("flex gap-4 rounded-xl border p-5", at ? "border-accent/50 bg-bg-elevated" : "border-line bg-bg-elevated opacity-60")}>
-                <BadgeIcon slug={b.slug} earned={Boolean(at)} />
-                <div>
-                  <p className="font-display text-base font-semibold">{b.name}</p>
-                  <p className="mt-0.5 text-sm text-fg-muted">{b.description}</p>
-                  <p className="mt-1.5 text-xs text-fg-subtle">{at ? `Behaald ${formatDate(at)}` : "Nog niet behaald"}</p>
+              <li key={path.slug} className="surface flex items-center gap-4 p-4" data-credential={d.id} data-state={state}>
+                <CredentialBadge kind="path" hue="lavender" state={state} progress={ratio} size={72} />
+                <div className="min-w-0">
+                  <p className="font-display text-[16px] font-semibold leading-tight">{path.title}</p>
+                  <p className="text-[13px] text-fg-muted">{p.steps[0] ? `${p.steps[0].done} van ${p.steps[0].total} cursussen` : ""}</p>
+                  {c && !c.revokedAt && <Link href={`/verify/${c.verificationCode}`} className="text-[13px] font-medium underline underline-offset-4">Bekijken</Link>}
                 </div>
               </li>
             );
           })}
         </ul>
+      </section>
+
+      {/* Mijlpalen: klein, voor je eigen motivatie. */}
+      <section aria-labelledby="mijlpalen">
+        <h2 id="mijlpalen" className="font-display text-h3 font-semibold">Mijlpalen</h2>
+        <p className="mt-1 text-[14px] text-fg-muted">Voor je eigen motivatie. Deze zijn niet openbaar en geen kwalificatie.</p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {badges
+            .filter((b) => b.rule.kind !== "course-complete" && b.rule.kind !== "all-courses")
+            .map((b) => {
+              const at = badgeMap.get(b.slug);
+              return (
+                <li key={b.slug} className={cn("flex items-center gap-3 rounded-[12px] border border-line bg-bg-elevated p-3", !at && "opacity-70")}>
+                  <BadgeIcon slug={b.slug} earned={Boolean(at)} />
+                  <div className="min-w-0">
+                    <p className="text-[14px] font-semibold">{b.name}</p>
+                    <p className="text-[12.5px] text-fg-muted">{at ? `Behaald ${formatDate(at)}` : b.description}</p>
+                  </div>
+                </li>
+              );
+            })}
+        </ul>
+        <div className="mt-6 max-w-xl">
+          <div className="flex items-end justify-between gap-3 text-[14px]">
+            <p>
+              <span className="font-semibold">Niveau {level.current.name}</span> <span className="text-fg-muted">· {formatNumber(level.xp)} XP</span>
+            </p>
+            {level.next && <p className="text-fg-muted">Nog {formatNumber(level.next.minXp - level.xp)} XP tot {level.next.name}</p>}
+          </div>
+          <div className="mt-2"><ProgressBar value={level.progress} label="Voortgang naar volgend niveau" /></div>
+        </div>
       </section>
     </div>
   );

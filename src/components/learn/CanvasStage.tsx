@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Check, Maximize, PanelRightClose, PanelRightOpen, Target } from "lucide-react";
+import { Check, ChevronDown, Maximize, PanelRightClose, PanelRightOpen, Target, X } from "lucide-react";
 import { SceneView } from "@/engine/SceneView";
-import { labelOf } from "@/engine/primitives";
+import { familyOf, labelOf } from "@/engine/primitives";
+import { FAMILY_LABEL } from "@/engine/visuals/library";
 import type { SceneDef, StepDef, TimelineEvent } from "@/engine/types";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,9 @@ import { cn } from "@/lib/utils";
  * Gebaseerd op ruimtelijke nabijheid, gelijktijdigheid en signaleren (Mayer): uitleg naast wat ze
  * uitlegt, op het moment dat het gebeurt, en het belangrijke deel aangelicht.
  */
+
+/** Tijd per zin van de kijkwijzer: lang genoeg om te lezen, kort genoeg om de beweging te volgen. */
+const BEAT = 1900;
 
 function focusOf(timeline: TimelineEvent[]): string[] {
   const f = [...timeline].reverse().find((e) => e.action === "focus");
@@ -37,7 +41,6 @@ export function CanvasStage({
   legend,
   guide,
   marks,
-  inspect,
 }: {
   scene: SceneDef;
   step: StepDef;
@@ -51,7 +54,7 @@ export function CanvasStage({
   guide: string[];
   /** Per zin van de kijkwijzer het object met dat nummer ("" = geen). */
   marks: string[];
-  /** Tooltipkaart van een aangeklikt object. */
+  /** Niet meer gebruikt: de canvasweergave toont haar eigen objectinspector naast het object. */
   inspect?: ReactNode;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -85,6 +88,39 @@ export function CanvasStage({
   const miniRects = useRef(new Map<string, SVGRectElement>());
   const miniView = useRef<SVGRectElement>(null);
   const miniBtn = useRef<HTMLButtonElement>(null);
+  const caption = useRef<HTMLDivElement>(null);
+  const inspector = useRef<HTMLDivElement>(null);
+  const diagram = useRef<HTMLDivElement>(null);
+
+  // Kijkwijzer in beats: één zin tegelijk, op het moment dat het gebeurt. Met minder beweging: alle zinnen meteen.
+  const beatKey = `${sceneStep}:${variantKey}`;
+  const [beatFor, setBeatFor] = useState<{ key: string; i: number; manual: boolean }>({ key: "", i: 0, manual: false });
+  const beat = beatFor.key === beatKey ? beatFor.i : 0;
+  const manual = beatFor.key === beatKey && beatFor.manual;
+  const [reduced, setReduced] = useState(false);
+  const [allLines, setAllLines] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), 0);
+    return () => window.clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (manual || reduced || guide.length < 2) return;
+    const timers = guide.slice(1).map((_, i) => window.setTimeout(() => setBeatFor({ key: beatKey, i: i + 1, manual: false }), BEAT * (i + 1)));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [beatKey, manual, reduced, guide]);
+  const goBeat = (i: number) => setBeatFor({ key: beatKey, i, manual: true });
+
+  // Objectinspector: Esc sluit, en de focus gaat naar de kaart zodra hij opent.
+  const selectedDef = selected ? scene.objects.find((o) => o.id === selected) ?? null : null;
+  useEffect(() => {
+    if (!selectedDef) return;
+    inspector.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onSelect(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedDef, onSelect]);
 
   const focusIds = useMemo(() => {
     const own = variant ? focusOf(variant) : [];
@@ -184,7 +220,7 @@ export function CanvasStage({
             }
           }
         }
-        // Nummers: linksboven op het object.
+        // Nummers: linksboven op het object; het nummer van de huidige zin is groot, de rest klein.
         marks.forEach((id, i) => {
           const pin = pins.current[i];
           if (!pin) return;
@@ -196,40 +232,62 @@ export function CanvasStage({
           pin.style.visibility = "visible";
           pin.style.transform = `translate(${(r.left - c.left - 11).toFixed(1)}px, ${(r.top - c.top - 11).toFixed(1)}px)`;
         });
+        // Ondertitel naast het object van de huidige zin; zonder object linksboven onder de kijkwijzer.
+        const d = diagram.current?.getBoundingClientRect();
+        const place = (el: HTMLElement | null, id: string | null, fallback: [number, number]) => {
+          if (!el || !d) return;
+          const r = id ? rectOf(id) : null;
+          const w = el.offsetWidth;
+          const h = el.offsetHeight;
+          let x = fallback[0];
+          let y = fallback[1];
+          if (r) {
+            const right = r.right - c.left + 14;
+            const left = r.left - c.left - 14 - w;
+            x = right + w < d.right - c.left - 12 ? right : left > d.left - c.left + 12 ? left : Math.max(12, Math.min(r.left - c.left, d.right - c.left - w - 12));
+            y = right + w < d.right - c.left - 12 || left > d.left - c.left + 12 ? r.top - c.top + r.height / 2 - h / 2 : r.bottom - c.top + 10;
+            y = Math.max(d.top - c.top + 64, Math.min(y, d.bottom - c.top - h - 92));
+          }
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+          el.style.visibility = "visible";
+        };
+        place(caption.current, (!allLines && !reduced && marks[beat]) || null, [14, 92]);
+        if (selected) place(inspector.current, selected, [14, 92]);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [anchor, marks, showCard, sceneStep, focusIds, overview]);
+  }, [anchor, marks, showCard, sceneStep, focusIds, overview, beat, allLines, reduced, selected]);
 
   const anchorDef = anchor ? scene.objects.find((o) => o.id === anchor) : null;
 
   const guideList = (
     <>
-            <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
-              Kijk mee
-              {scene.model && <span data-model className="rounded-full border border-line-strong px-2 py-0.5 text-[10px]">{scene.model}</span>}
-            </p>
-            <ol className="mt-1.5 space-y-1">
-              {guide.map((g, i) => (
-                <li key={g} className="flex items-start gap-2 text-[14px] leading-[1.4] text-fg">
-                  <span className={cn("mt-px grid size-[18px] shrink-0 place-items-center rounded-full font-mono text-[10.5px]", marks[i] ? "bg-bg-inverse text-fg-inverse" : "border border-line-strong text-fg-muted")} aria-hidden>
-                    {i + 1}
-                  </span>
-                  {g}
-                </li>
-              ))}
-            </ol>
+      <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+        Kijk mee
+        {scene.model && <span data-model className="rounded-full border border-line-strong px-2 py-0.5 text-[10px]">{scene.model}</span>}
+      </p>
+      <ol className="mt-1.5 space-y-1">
+        {guide.map((g, i) => (
+          <li key={g} className="flex items-start gap-2 text-[14px] leading-[1.4] text-fg">
+            <span className={cn("mt-px grid size-[18px] shrink-0 place-items-center rounded-full font-mono text-[10.5px]", marks[i] ? "bg-bg-inverse text-fg-inverse" : "border border-line-strong text-fg-muted")} aria-hidden>
+              {i + 1}
+            </span>
+            {g}
+          </li>
+        ))}
+      </ol>
     </>
   );
+  const beats = !reduced && !allLines && guide.length > 0;
 
   return (
     <div ref={wrap} className="relative flex min-w-0 flex-col max-lg:flex-none lg:min-h-0 lg:flex-1 lg:flex-row" data-canvas>
       {dimCss && <style>{dimCss}</style>}
 
       {/* Het model, over de volle hoogte. Op een telefoon blijft het bovenin staan terwijl de kaart eronder scrolt. */}
-      <div className="relative min-h-0 min-w-0 max-lg:h-[min(58vh,32rem)] max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1">
+      <div ref={diagram} className="relative min-h-0 min-w-0 max-lg:h-[min(58vh,32rem)] max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1">
         <SceneView
           scene={scene}
           step={sceneStep}
@@ -246,13 +304,90 @@ export function CanvasStage({
           onSelect={onSelect}
           className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
         />
-        {/* Kijkwijzer: één zin per nummer, linksboven in het model. */}
-        <div className="pointer-events-none absolute left-[14px] right-20 top-[14px] z-10 flex flex-col items-start gap-2">
-          <div className="surface-raised pointer-events-auto hidden max-w-[30rem] px-3.5 py-2.5 lg:block" data-guide aria-live="polite">
-            {guideList}
+        {/* Kijkwijzer: linksboven alleen de stand (puntjes); de zin zelf staat als ondertitel bij het object. */}
+        <div className="pointer-events-none absolute left-[14px] right-20 top-[14px] z-10 hidden flex-col items-start gap-2 lg:flex">
+          <div className="surface-raised pointer-events-auto max-w-[30rem] px-3 py-2" data-guide>
+            {beats ? (
+              <div className="flex items-center gap-2">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">Kijk mee</p>
+                {scene.model && <span data-model className="rounded-full border border-line-strong px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-fg-muted">{scene.model}</span>}
+                <span className="flex items-center gap-1" role="group" aria-label="Zinnen van de kijkwijzer">
+                  {guide.map((g, i) => (
+                    <button key={g} type="button" onClick={() => goBeat(i)} aria-label={`Zin ${i + 1}: ${g}`} aria-current={i === beat ? "step" : undefined} className={cn("grid size-6 place-items-center rounded-full font-mono text-[10.5px] transition-colors", i === beat ? "bg-bg-inverse text-fg-inverse" : i < beat ? "bg-bg-muted text-fg" : "text-fg-muted ring-1 ring-inset ring-line-strong hover:text-fg")}>
+                      {i + 1}
+                    </button>
+                  ))}
+                </span>
+                <button type="button" onClick={() => setAllLines(true)} className="inline-flex h-6 items-center gap-0.5 rounded-full px-1.5 text-[12px] text-fg-muted hover:text-fg" aria-label="Alle zinnen tonen">
+                  <ChevronDown className="size-3.5" aria-hidden />
+                </button>
+              </div>
+            ) : (
+              <div>
+                {guideList}
+                {!reduced && (
+                  <button type="button" onClick={() => setAllLines(false)} className="mt-1.5 text-[12.5px] font-medium text-fg-muted underline underline-offset-4 hover:text-fg">
+                    Eén zin tegelijk
+                  </button>
+                )}
+              </div>
+            )}
           </div>
-          {inspect}
         </div>
+        {/* De zin van nu, naast het object waar hij over gaat (ruimtelijke en temporele nabijheid). */}
+        {beats && guide[beat] && (
+          <div ref={caption} key={`${beatKey}:${beat}`} className="canvas-caption pointer-events-none absolute left-0 top-0 z-[12] hidden max-w-[17rem] rounded-[10px] bg-bg-inverse px-3 py-2 text-[14px] leading-snug text-fg-inverse shadow-float lg:block" style={{ visibility: "hidden" }} aria-live="polite" data-caption>
+            <span className="mr-1.5 font-mono text-[11px] opacity-70">{beat + 1}</span>
+            {guide[beat]}
+          </div>
+        )}
+        {/* Objectinspector naast het aangeklikte object. */}
+        {selectedDef && (
+          <div
+            ref={inspector}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="false"
+            aria-label={`Over ${selectedDef.label ?? labelOf(selectedDef.kind)}`}
+            className="absolute left-0 top-0 z-[14] w-[min(19rem,calc(100%-24px))] rounded-[12px] border border-line-strong bg-bg-elevated p-3.5 text-fg shadow-float outline-none focus-visible:ring-2 focus-visible:ring-edge"
+            style={{ visibility: "hidden" }}
+            data-inspect={selectedDef.id}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
+                <p className="mt-0.5 font-display text-[17px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
+              </div>
+              <button type="button" onClick={() => onSelect(null)} className="grid size-8 shrink-0 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Sluiten (Esc)">
+                <X className="size-4" aria-hidden />
+              </button>
+            </div>
+            <p className="mt-2 text-[14px] leading-snug text-fg">{selectedDef.about ?? selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
+            {step.roles?.[selectedDef.id] && (
+              <p className="mt-2 rounded-[8px] bg-bg px-2.5 py-2 text-[13.5px] leading-snug text-fg">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-muted">In deze stap · </span>
+                {step.roles[selectedDef.id]}
+              </p>
+            )}
+            {selectedDef.example && (
+              <p className="mt-2 text-[13px] leading-snug text-fg-muted">
+                <span className="font-semibold text-fg">Voorbeeld: </span>
+                {selectedDef.example}
+              </p>
+            )}
+            {(() => {
+              const rel = scene.connections.filter((c) => c.from === selectedDef.id || c.to === selectedDef.id).slice(0, 3);
+              if (!rel.length) return null;
+              const nm = (id: string) => scene.objects.find((o) => o.id === id)?.label ?? id;
+              return (
+                <p className="mt-2 text-[12.5px] leading-snug text-fg-muted">
+                  <span className="font-semibold text-fg">Hangt samen met: </span>
+                  {rel.map((c) => (c.from === selectedDef.id ? nm(c.to) : nm(c.from))).join(", ")}
+                </p>
+              );
+            })()}
+          </div>
+        )}
         {/* Overzicht: het hele model in het klein. Klikken wisselt tussen het hele model en de stap. */}
         <button
           ref={miniBtn}
@@ -283,8 +418,8 @@ export function CanvasStage({
               ref={(el) => {
                 pins.current[i] = el;
               }}
-              className="canvas-pin absolute left-0 top-0 grid size-[22px] place-items-center rounded-full bg-bg-inverse font-mono text-[11px] text-fg-inverse shadow-raised"
-              style={{ visibility: "hidden", ["--pin-delay" as string]: `${400 + i * 700}ms` }}
+              className={cn("canvas-pin absolute left-0 top-0 grid size-[22px] place-items-center rounded-full bg-bg-inverse font-mono text-[11px] text-fg-inverse shadow-raised transition-opacity", beats && i !== beat && "opacity-45")}
+              style={{ visibility: "hidden", ["--pin-delay" as string]: `${beats ? i * BEAT + 300 : 300 + i * 500}ms` }}
             >
               {i + 1}
             </span>

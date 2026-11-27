@@ -8,8 +8,10 @@ import { setLessonComplete } from "@/app/app/actions";
 import { useShellOptional } from "@/components/learn/AppShell";
 import { getBadge } from "@/content/gamification";
 import { cn } from "@/lib/utils";
+import { CredentialReveal } from "@/components/credentials/CredentialReveal";
+import type { CredentialKind } from "@/content/credentials";
 
-type Reward = { xp: number; badges: string[]; moduleDone?: string; courseDone?: boolean; certificate?: string; weekGoal?: boolean };
+type Reward = { xp: number; badges: string[]; moduleDone?: string; courseDone?: boolean; certificate?: string; weekGoal?: boolean; credentials?: Array<{ kind: CredentialKind; subject: string; title: string; code?: string }> };
 
 /**
  * Afronden: één primaire knop per moment. Eerst "Rond af"; daarna staat er wat je verdiende
@@ -52,7 +54,7 @@ export function LessonCompleteButton({
         setError(res.message ?? "Opslaan mislukt.");
         return;
       }
-      setReward(value ? { xp: res.xp ?? 0, badges: res.badges ?? [], moduleDone: res.moduleDone, courseDone: res.courseDone, certificate: res.certificate, weekGoal: res.weekGoal } : null);
+      setReward(value ? { xp: res.xp ?? 0, badges: res.badges ?? [], moduleDone: res.moduleDone, courseDone: res.courseDone, certificate: res.certificate, weekGoal: res.weekGoal, credentials: res.credentials } : null);
       router.refresh();
     });
   };
@@ -71,10 +73,11 @@ export function LessonCompleteButton({
           </p>
           {reward?.weekGoal && <p className="mt-1">Weekdoel gehaald. Mooi bezig.</p>}
           {reward && reward.badges.length > 0 && <p className="mt-1">Nieuwe badge: <strong>{reward.badges.map((b) => getBadge(b)?.name ?? b).join(", ")}</strong></p>}
-          {reward?.certificate && (
+          {reward?.credentials && reward.credentials.length > 0 && <CredentialReveal items={reward.credentials} />}
+          {reward?.certificate && !reward.credentials?.length && (
             <p className="mt-1">
               Je certificaat staat klaar.{" "}
-              <Link href={`/certificate/${reward.certificate}`} className="inline-flex items-center gap-1 font-medium underline underline-offset-4">
+              <Link href={`/verify/${reward.certificate}`} className="inline-flex items-center gap-1 font-medium underline underline-offset-4">
                 <Award className="size-3.5" aria-hidden />
                 Bekijk je certificaat
               </Link>

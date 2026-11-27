@@ -170,3 +170,28 @@ test.describe("GEO-referentieles", () => {
     await expect(page.locator("[data-exhibit]")).toHaveAttribute("data-sheet", "half");
   });
 });
+
+test.describe("aandacht en inspectie op het canvas", () => {
+  test("één ondertitel bij het object, objectinspector naast het object, Esc sluit", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.addInitScript(() => {
+      document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+    });
+    await page.goto("/courses/seo-geo-ai-search/preview/wat-is-geo-en-wat-verandert-er-werkelijk#stap-5");
+    const canvas = page.locator("[data-canvas]");
+    await expect(canvas.locator("[data-caption]")).toHaveCount(1);
+    await canvas.getByRole("group", { name: "Zinnen van de kijkwijzer" }).getByRole("button").nth(1).click();
+    await expect(canvas.locator("[data-caption]")).toContainText("context");
+    // Alleen labels van lijnen in deze stap zijn zichtbaar.
+    const labels = () => page.evaluate(() => [...document.querySelectorAll("[data-connection-label]")].filter((t) => Number(t.getAttribute("opacity")) > 0.5).map((t) => t.textContent ?? ""));
+    await expect.poll(labels, { timeout: 8000 }).toEqual(expect.arrayContaining(["haalt op", "context"]));
+    expect(await labels()).not.toContain("geïndexeerd");
+    // Inspector.
+    await canvas.getByRole("button", { name: "Passages: bekijken" }).click();
+    const insp = canvas.locator("[data-inspect]");
+    await expect(insp).toBeVisible();
+    await expect(insp).toContainText("Passages");
+    await page.keyboard.press("Escape");
+    await expect(insp).toHaveCount(0);
+  });
+});

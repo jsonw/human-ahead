@@ -86,6 +86,9 @@ export const KIND_HUE: Record<string, string> = Object.fromEntries(Object.entrie
  * daarna alleen). Onderdelen worden op diepte gesorteerd; platte delen op
  * de vloer tekenen eerst.
  */
+/** Soorten die als opslag (cilinder) getekend worden in de vlakke weergave. */
+const STORE_KINDS = new Set(["database", "knowledge-base", "kb", "embedding", "archive"]);
+
 export function primitiveMarkup(def: ObjectDef, c: Cam = DEFAULT_CAM): string {
   const fam = hueOf(def);
   const base = { x: def.at.x, y: def.at.y, z: def.at.z };
@@ -95,7 +98,7 @@ export function primitiveMarkup(def: ObjectDef, c: Cam = DEFAULT_CAM): string {
     const [w, d] = footprint(def);
     const p = project(base, c);
     const zone = parts.every((q) => q.k === "ground");
-    return `<g data-part="body">${drawFlatNode({ cx: p.x, cy: p.y, w: w * UNIT, h: d * UNIT, fam, glyph: entryFor(def.kind).glyph, zone })}</g>`;
+    return `<g data-part="body">${drawFlatNode({ cx: p.x, cy: p.y, w: w * UNIT, h: d * UNIT, fam, glyph: entryFor(def.kind).glyph, zone, family: STORE_KINDS.has(def.kind) ? "store" : entryFor(def.kind).fam })}</g>`;
   }
   const ordered = parts
     .map((p, i) => ({ p, i, lay: p.k === "ground" ? -2.5 : p.z < 0.01 && ("h" in p ? p.h : 0) <= 0.25 ? -1 : 0, dep: depthKey(partCenter(p), c) }))

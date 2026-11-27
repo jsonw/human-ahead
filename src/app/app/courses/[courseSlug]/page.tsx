@@ -85,7 +85,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
                     Cursus afgerond.
                   </p>
                   {cert ? (
-                    <Button href={`/certificate/${cert.verificationCode}`} className="w-full">
+                    <Button href={`/verify/${cert.verificationCode}`} className="w-full">
                       Bekijk je certificaat
                       <ArrowRight className="size-4" aria-hidden />
                     </Button>

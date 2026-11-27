@@ -1,5 +1,5 @@
 import { createDemoState, DEMO_EMAIL, DEMO_USER_ID, type DemoState } from "./demo-seed";
-import type { Business, GeoAudit, LearningRepo, Measurement, Preferences, Profile, VisibilityQuery } from "./types";
+import type { Business, Certificate, GeoAudit, LearningRepo, Measurement, Preferences, Profile, VisibilityQuery } from "./types";
 
 /**
  * In-memory demo repository.
@@ -32,6 +32,10 @@ function stateFor(sessionId: string): DemoState {
 
 export function resetDemoSession(sessionId: string) {
   store.delete(sessionId);
+}
+
+function toPublic(c: Certificate) {
+  return { learnerName: c.learnerName, courseSlug: c.courseSlug, issuedAt: c.issuedAt, verificationCode: c.verificationCode, kind: c.kind ?? ("completion" as const), subjectVersion: null, revokedAt: c.revokedAt ?? null, revokedReason: null };
 }
 
 export class DemoRepo implements LearningRepo {
@@ -98,8 +102,11 @@ export class DemoRepo implements LearningRepo {
   async markModuleDone() {
     /* derived from lesson progress in the demo */
   }
-  async recordQuizAttempt() {
-    /* attempts are not listed anywhere yet; XP is awarded via addXp */
+  async recordQuizAttempt(a: { courseSlug: string; moduleSlug: string; passed: boolean }) {
+    if (a.passed) this.s.passedQuizzes.add(`${a.courseSlug}/${a.moduleSlug}`);
+  }
+  async getPassedQuizzes() {
+    return new Set(this.s.passedQuizzes);
   }
 
   async addXp(reason: string, amount: number) {
@@ -151,9 +158,10 @@ export class DemoRepo implements LearningRepo {
   async getCertificates() {
     return [...this.s.certificates];
   }
-  async issueCertificate(courseSlug: string) {
-    if (this.s.certificates.some((c) => c.courseSlug === courseSlug)) return;
-    this.s.certificates.push({ id: this.id("cert"), courseSlug, learnerName: this.s.profile.fullName, verificationCode: `demo-${Math.random().toString(16).slice(2, 14)}`, public: this.s.profile.certificatePublic, issuedAt: new Date().toISOString() });
+  async issueCertificate(subject: string, kind: Certificate["kind"] = "completion") {
+    if (this.s.certificates.some((c) => c.courseSlug === subject && c.kind === kind)) return;
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    this.s.certificates.push({ id: this.id("cert"), courseSlug: subject, kind, learnerName: this.s.profile.fullName?.trim() || "Lid van Human Ahead", verificationCode: `demo-${code}`, public: this.s.profile.certificatePublic, issuedAt: new Date().toISOString() });
   }
   async setCertificatesPublic(isPublic: boolean) {
     for (const c of this.s.certificates) c.public = isPublic;
@@ -213,17 +221,16 @@ export class DemoRepo implements LearningRepo {
     return "hak_demo000000000000000000";
   }
 
-  /** Public certificate lookup for the demo (used by /certificate/[id]). */
+  /** Public certificate lookup for the demo (used by /verify/[code]). */
   static findCertificate(code: string) {
     for (const { state } of store.values()) {
       const c = state.certificates.find((x) => x.verificationCode === code && x.public);
-      if (c) return { learnerName: c.learnerName, courseSlug: c.courseSlug, issuedAt: c.issuedAt, verificationCode: c.verificationCode };
+      if (c) return toPublic(c);
     }
-    // The seeded certificate is stable; resolve it even without a live session.
-    if (code === "demo-7f3a9c21e4b8") {
-      const c = createDemoState().certificates[0];
-      return { learnerName: c.learnerName, courseSlug: c.courseSlug, issuedAt: c.issuedAt, verificationCode: c.verificationCode };
-    }
+    // De geseede bewijzen zijn vast; die zijn ook zonder sessie te controleren. Plus één ingetrokken voorbeeld.
+    const seeded = createDemoState().certificates.find((c) => c.verificationCode === code);
+    if (seeded) return toPublic(seeded);
+    if (code === "demo-revoked-5e2f8a1c") return { learnerName: "Sam de Vries", courseSlug: "start-hier", issuedAt: "2026-10-02T09:00:00.000Z", verificationCode: code, kind: "path" as const, subjectVersion: 1, revokedAt: "2026-11-01T09:00:00.000Z", revokedReason: "Uitgereikt door een fout in de voortgang; de leerroute was nog niet afgerond." };
     return null;
   }
 }

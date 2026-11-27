@@ -23,6 +23,8 @@ export type DemoState = {
   bookmarks: Bookmark[];
   notes: Map<string, string>; // course/lesson → body
   certificates: Certificate[];
+  /** Gehaalde modulequizzen als "cursus/module". */
+  passedQuizzes: Set<string>;
   tasks: ImplementationTask[];
   business: Business;
   queries: VisibilityQuery[];
@@ -132,8 +134,11 @@ export function createDemoState(): DemoState {
     ],
   ]);
   const certificates: Certificate[] = [
-    { id: id("cert"), courseSlug: "ai-voor-ondernemers", learnerName: "Sam de Vries", verificationCode: "demo-7f3a9c21e4b8", public: true, issuedAt: iso(12) },
+    { id: id("cert"), courseSlug: "ai-voor-ondernemers", learnerName: "Sam de Vries", verificationCode: "demo-7f3a9c21e4b8", public: true, issuedAt: iso(12), kind: "completion" },
+    { id: id("cert"), courseSlug: "ai-voor-ondernemers", learnerName: "Sam de Vries", verificationCode: "demo-a41c09e7d2b65f18", public: true, issuedAt: iso(11), kind: "assessed" },
   ];
+  // Demo: de modulequizzen van AI voor ondernemers zijn gehaald (hoort bij het bewijs "Kennis getoetst").
+  const passedQuizzes = new Set<string>((getCourse("ai-voor-ondernemers")?.modules ?? []).filter((m) => m.quiz).map((m) => `ai-voor-ondernemers/${m.slug}`));
 
   // --- Implementation tasks --------------------------------------------------
   const tasks: ImplementationTask[] = [];
@@ -289,6 +294,7 @@ export function createDemoState(): DemoState {
     bookmarks,
     notes,
     certificates,
+    passedQuizzes,
     tasks,
     business,
     queries,

@@ -67,6 +67,8 @@ export class SceneRenderer {
   private selected: string | null = null;
   private connections = new Map<string, ConnectionNode>();
   private particles: SVGGElement[] = [];
+  /** Als gezet: alleen lijnen in deze set tonen hun label (de lijnen van de huidige stap). */
+  labelLinks: Set<string> | null = null;
   private layers: { floor: SVGGElement; rings: SVGGElement; objects: SVGGElement; particles: SVGGElement; over: SVGGElement };
   private lastOrder = "";
 
@@ -333,7 +335,7 @@ export class SceneRenderer {
       node.head.setAttribute("fill", endColor);
       node.tail.setAttribute("fill", endColor);
       node.dots.setAttribute("fill", endColor);
-      if (node.text) node.text.setAttribute("opacity", visible && full ? (s.active ? "1" : "0.92") : "0");
+      if (node.text) node.text.setAttribute("opacity", visible && full && (!this.labelLinks || this.labelLinks.has(node.def.id)) ? (s.active ? "1" : "0.92") : "0");
       if (visible) {
         const dash = `${node.length * s.drawn} ${node.length}`;
         const dashed = node.def.style === "dashed" || shape.dashed;

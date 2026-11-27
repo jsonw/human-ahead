@@ -28,7 +28,8 @@ export type EventName =
   | "page_view"
   | "cta_click"
   | "demo_started"
-  | "paywall_viewed";
+  | "paywall_viewed"
+  | "credential_issued";
 
 export async function track(name: EventName, props: Record<string, string | number | boolean | null> = {}, userId: string | null = null) {
   const admin = createAdminClient();

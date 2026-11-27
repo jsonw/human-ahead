@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { flatLessons, getCourse } from "@/content/courses";
 import { XP, badges } from "@/content/gamification";
+import { earnedCredentials, type CredentialKind } from "@/content/credentials";
+import type { LearningRepo } from "@/lib/repo/types";
 import { streakFrom, weekLessons, weekStart, xpForLesson } from "@/lib/learning";
 import { getEntitlements } from "@/lib/entitlements";
 import { track } from "@/lib/analytics";
@@ -22,7 +24,33 @@ type Result = {
   certificate?: string;
   /** Weekdoel deze week net gehaald (bonus-XP). */
   weekGoal?: boolean;
+  /** Bewijzen die de server zojuist heeft uitgereikt (na controle van de voorwaarden). */
+  credentials?: AwardedCredential[];
 };
+
+export type AwardedCredential = { kind: CredentialKind; subject: string; title: string; code?: string };
+
+/**
+ * Reikt de bewijzen uit waaraan de leerling nu voldoet en die hij nog niet heeft. De voorwaarden
+ * komen uit content/credentials.ts en worden hier, op de server, getoetst aan de opgeslagen
+ * voortgang en quizpogingen. Een bewijs claimen we pas als het in de administratie staat.
+ */
+async function awardCredentials(repo: LearningRepo, userId: string | null): Promise<AwardedCredential[]> {
+  const [done, passedQuizzes, owned] = await Promise.all([repo.getProgressMap(), repo.getPassedQuizzes(), repo.getCertificates()]);
+  const has = new Set(owned.map((c) => `${c.courseSlug}:${c.kind}`));
+  const fresh = earnedCredentials({ done, passedQuizzes }).filter((d) => !has.has(d.id));
+  if (!fresh.length) return [];
+  for (const d of fresh) await repo.issueCertificate(d.subject, d.kind, d.version);
+  const after = await repo.getCertificates();
+  const out: AwardedCredential[] = [];
+  for (const d of fresh) {
+    const row = after.find((c) => c.courseSlug === d.subject && c.kind === d.kind);
+    if (!row) continue; // niet in de administratie beland: niet claimen
+    out.push({ kind: d.kind, subject: d.subject, title: d.title, code: row.verificationCode });
+    await track("credential_issued", { credential: d.id }, userId);
+  }
+  return out;
+}
 
 /** Enrol the current member in a course. */
 export async function enroll(courseSlug: string): Promise<Result> {
@@ -70,7 +98,6 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
   let total = earned;
   let moduleDone: string | undefined;
   let courseDone = false;
-  let certificate: string | undefined;
   if (courseModule.lessons.every((l) => done.has(l.slug))) {
     await repo.markModuleDone(courseSlug, courseModule.slug);
     if (await repo.addXp(`module:${courseSlug}/${courseModule.slug}`, XP.module)) {
@@ -85,9 +112,10 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
       courseDone = true;
       await track("course_completed", { course: courseSlug }, session.isDemo ? null : session.user.id);
     }
-    await repo.issueCertificate(courseSlug);
-    certificate = (await repo.getCertificates()).find((c) => c.courseSlug === courseSlug)?.verificationCode;
   }
+  // Bewijzen: afgeronde cursus, getoetste kennis, afgeronde leerroute. Server-side gecontroleerd.
+  const awarded = await awardCredentials(repo, session.isDemo ? null : session.user.id);
+  const certificate = awarded.find((a) => a.subject === courseSlug && a.kind === "completion")?.code ?? (courseDone ? (await repo.getCertificates()).find((c) => c.courseSlug === courseSlug && c.kind === "completion")?.verificationCode : undefined);
   await track("lesson_completed", { course: courseSlug, lesson: lessonSlug }, session.isDemo ? null : session.user.id);
   const activity = await repo.getActivity(60);
   const streak = streakFrom(activity);
@@ -131,7 +159,7 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
   }
 
   revalidatePath("/app", "layout");
-  return { ok: true, xp: total, badges: newBadges, moduleDone, courseDone, certificate, weekGoal };
+  return { ok: true, xp: total, badges: newBadges, moduleDone, courseDone, certificate, weekGoal, credentials: awarded };
 }
 
 const noteSchema = z.string().max(20000);
@@ -172,8 +200,10 @@ export async function submitQuiz(courseSlug: string, moduleSlug: string, answers
   let xp = 0;
   if (passed && (await session.repo.addXp(`quiz:${courseSlug}/${moduleSlug}`, XP.quizPass))) xp = XP.quizPass;
   if (passed) await track("quiz_passed", { course: courseSlug, module: moduleSlug, score, total }, session.isDemo ? null : session.user.id);
+  // Een gehaalde quiz kan de laatste voorwaarde zijn voor "Kennis getoetst".
+  const credentials = passed ? await awardCredentials(session.repo, session.isDemo ? null : session.user.id) : [];
   revalidatePath("/app", "layout");
-  return { ok: true, score, total, passed, xp };
+  return { ok: true, score, total, passed, xp, credentials };
 }
 
 export async function setWeeklyGoal(goal: number): Promise<Result> {

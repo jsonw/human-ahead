@@ -40,7 +40,7 @@ export const appNav: NavLink[] = [
   { label: "Playbooks", href: "/app/playbooks" },
   { label: "Tools", href: "/app/tools" },
   { label: "Opgeslagen", href: "/app/bookmarks" },
-  { label: "Achievements", href: "/app/achievements" },
+  { label: "Prestaties", href: "/app/achievements" },
 ];
 
 export const footerColumns: NavGroup[] = [

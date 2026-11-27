@@ -117,6 +117,7 @@ export function LessonSidebar({
                           <Link
                             href={locked ? "/app/billing?plan=ahead&interval=yearly" : `/app/courses/${course.slug}/${l.slug}`}
                             aria-current={active ? "page" : undefined}
+                            title={locked ? "Hoort bij Ahead: word lid om deze les te openen" : undefined}
                             className={cn(
                               "flex items-start gap-2 rounded-[8px] border px-2 py-[7px] text-[13.5px] leading-[1.35] transition-colors",
                               active ? "border-line-lavender bg-tint-lavender font-semibold text-fg" : "border-transparent text-fg-muted hover:bg-bg-muted hover:text-fg",
@@ -131,7 +132,9 @@ export function LessonSidebar({
                             ) : (
                               <Circle className="mt-0.5 size-3.5 shrink-0 text-fg-subtle opacity-60" strokeWidth={1.6} aria-hidden />
                             )}
-                            <span>{l.title}</span>
+                            <span className="min-w-0 flex-1">{l.title}</span>
+                            {locked && <span className="mt-px shrink-0 rounded-full border border-line px-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-fg-muted">Ahead</span>}
+                            <span className="sr-only">{isDone ? " (afgerond)" : locked ? " (hoort bij Ahead)" : active ? " (huidige les)" : ""}</span>
                           </Link>
                         </li>
                       );

@@ -429,11 +429,33 @@ export function ScenePlayer({
                 {step.goal ?? objective}
               </p>
             )}
-            <div className="mt-[18px] space-y-3 text-[17.5px] leading-[1.6] text-fg">
-              {step.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
+            {/* Canvas: één kernalinea zichtbaar; meer uitleg ingeklapt, zodat lezen en kijken niet concurreren. */}
+            {(() => {
+              const split = canvas && step.body.length > 1 && step.body.join(" ").length > 380;
+              const shown = split ? step.body.slice(0, 1) : step.body;
+              return (
+                <>
+                  <div className="mt-[18px] space-y-3 text-[17.5px] leading-[1.6] text-fg" data-body>
+                    {shown.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                  {split && (
+                    <details className="group mt-3 rounded-[10px] border border-line" data-more-body>
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+                        Meer uitleg
+                        <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
+                      </summary>
+                      <div className="space-y-2.5 px-4 pb-4 text-[16px] leading-[1.6] text-fg">
+                        {step.body.slice(1).map((p) => (
+                          <p key={p}>{p}</p>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </>
+              );
+            })()}
 
             {metrics.length > 0 && (
               <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[10px] border border-line px-4 py-3" aria-label="Meetwaarden">
@@ -495,11 +517,11 @@ export function ScenePlayer({
               </div>
             )}
 
-            {sceneStep < 2 && <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Tip: klik op een blok in het diagram om te zien wat het is.</p>}
+            {(canvas ? sceneStep === 0 : sceneStep < 2) && <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Tip: klik op een blok in het diagram om te zien wat het is en wat het hier doet.</p>}
 
             {atEnd && <FinaleBody finale={finale} outcomes={scene.outcomes} actionFirst />}
 
-            {scene.outcomes.length > 0 && !atEnd && (sceneStep === 0 || learned) && (
+            {scene.outcomes.length > 0 && !atEnd && (canvas ? learned && !inline : sceneStep === 0 || learned) && (
               <div className="mt-6">
                 <p className="eyebrow text-[11px]">Je leert</p>
                 <ul className="mt-2 space-y-1.5">
@@ -536,7 +558,7 @@ export function ScenePlayer({
                 <ArrowRight className="size-4" aria-hidden />
               </button>
             )}
-            <KeyHints scene className="mt-3 hidden xl:flex" />
+            {!canvas && <KeyHints scene className="mt-3 hidden xl:flex" />}
           </div>
         </aside>
       </div>

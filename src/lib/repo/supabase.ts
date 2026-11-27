@@ -1,3 +1,4 @@
+import { createAdminClient } from "@/lib/supabase/admin";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type {
   AppUser,
@@ -202,16 +203,28 @@ export class SupabaseRepo implements LearningRepo {
   }
 
   async getCertificates(): Promise<Certificate[]> {
-    const { data } = await this.db.from("certificates").select("id, course_slug, learner_name, verification_code, public, issued_at").eq("user_id", this.uid).order("issued_at", { ascending: false });
-    return (data ?? []).map((r) => ({ id: r.id as string, courseSlug: r.course_slug as string, learnerName: r.learner_name as string, verificationCode: r.verification_code as string, public: Boolean(r.public), issuedAt: r.issued_at as string }));
+    const { data } = await this.db.from("certificates").select("id, course_slug, learner_name, verification_code, public, issued_at, kind, revoked_at").eq("user_id", this.uid).order("issued_at", { ascending: false });
+    return (data ?? []).map((r) => ({ id: r.id as string, courseSlug: r.course_slug as string, learnerName: r.learner_name as string, verificationCode: r.verification_code as string, public: Boolean(r.public), issuedAt: r.issued_at as string, kind: ((r.kind as string) ?? "completion") as Certificate["kind"], revokedAt: (r.revoked_at as string | null) ?? null }));
   }
 
-  async issueCertificate(courseSlug: string) {
+  /**
+   * Uitreiken gebeurt met de service-role (zie migratie 0003): de leerling zelf mag geen certificaten
+   * schrijven. De aanroeper heeft de voorwaarden al gecontroleerd. Zonder service-role-sleutel: niets.
+   * Nooit het e-mailadres als naam: zonder naam staat er "Lid van Human Ahead".
+   */
+  async issueCertificate(subject: string, kind: Certificate["kind"] = "completion", version?: number) {
+    const admin = createAdminClient();
+    if (!admin) return;
     const profile = await this.getProfile();
-    await this.db.from("certificates").upsert(
-      { user_id: this.uid, course_slug: courseSlug, learner_name: profile?.fullName || this.user.email || "Lid", public: profile?.certificatePublic ?? true },
-      { onConflict: "user_id,course_slug", ignoreDuplicates: true },
+    await admin.from("certificates").upsert(
+      { user_id: this.uid, course_slug: subject, kind, subject_version: version ?? null, learner_name: profile?.fullName?.trim() || "Lid van Human Ahead", public: profile?.certificatePublic ?? true },
+      { onConflict: "user_id,course_slug,kind", ignoreDuplicates: true },
     );
+  }
+
+  async getPassedQuizzes() {
+    const { data } = await this.db.from("quiz_attempts").select("course_slug, module_slug").eq("user_id", this.uid).eq("passed", true);
+    return new Set((data ?? []).map((r) => `${r.course_slug as string}/${r.module_slug as string}`));
   }
 
   async setCertificatesPublic(isPublic: boolean) {

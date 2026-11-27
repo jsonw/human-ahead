@@ -20,7 +20,18 @@ const geo = (name: string) =>
 
 const jargon = (name: string) => dynamic(() => import("@/lab/jargon/JargonExhibits").then((m) => (m as unknown as Record<string, ComponentType>)[name]), { loading });
 
+const bouw = (name: string) => dynamic(() => import("@/lab/assistant/AssistantExhibits").then((m) => (m as unknown as Record<string, ComponentType>)[name]), { loading });
+
 const REGISTRY: Record<ExhibitId, ComponentType> = {
+  // We bouwen een bedrijfsassistent (referentieles voor de leerlus)
+  "bouw-doel": bouw("BouwDoel"),
+  "bouw-nulmeting": bouw("BouwNulmeting"),
+  "bouw-kennis": bouw("BouwKennis"),
+  "bouw-instructie": bouw("BouwInstructie"),
+  "bouw-test": bouw("BouwTest"),
+  "bouw-regel": bouw("BouwRegel"),
+  "bouw-retest": bouw("BouwRetest"),
+  "bouw-recap": bouw("BouwRecap"),
   // AI zonder jargon (ai-vier-lagen)
   "jargon-claims": jargon("JargonClaims"),
   "jargon-regels": jargon("JargonRegels"),

@@ -6,11 +6,13 @@ import { submitQuiz } from "@/app/app/actions";
 import { Button } from "@/components/ui/Button";
 import type { QuizQuestion } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { CredentialReveal } from "@/components/credentials/CredentialReveal";
+import type { AwardedCredential } from "@/app/app/actions";
 
 export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: string; moduleSlug: string; questions: QuizQuestion[]; /** Eerste les van de volgende module, als die er is. */ next?: { href: string; title: string } | null }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
-  const [result, setResult] = useState<{ score: number; total: number; passed: boolean; xp?: number } | null>(null);
+  const [result, setResult] = useState<{ score: number; total: number; passed: boolean; xp?: number; credentials?: AwardedCredential[] } | null>(null);
   const [pending, start] = useTransition();
 
   const gradable = questions.filter((q) => q.kind !== "reflection");
@@ -19,7 +21,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
   const submit = () =>
     start(async () => {
       const res = await submitQuiz(courseSlug, moduleSlug, answers);
-      if (res.ok && typeof res.score === "number") setResult({ score: res.score, total: res.total ?? gradable.length, passed: Boolean(res.passed), xp: res.xp });
+      if (res.ok && typeof res.score === "number") setResult({ score: res.score, total: res.total ?? gradable.length, passed: Boolean(res.passed), xp: res.xp, credentials: res.credentials });
     });
 
   return (
@@ -94,6 +96,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
               {result.score} van {result.total} goed{result.passed ? ". Gehaald." : "."}
             </p>
             {result.passed && result.xp ? <p className="mt-1 text-sm text-accent-text">+{result.xp} XP</p> : null}
+            {result.credentials && result.credentials.length > 0 && <CredentialReveal items={result.credentials} />}
             <p className="mt-2 text-sm text-fg-muted">
               {result.passed ? "Mooi werk. Je hebt nu alles om dit in je bedrijf toe te passen." : "Lees de toelichtingen nog eens en probeer het opnieuw wanneer je wilt. Niets staat vast."}
             </p>

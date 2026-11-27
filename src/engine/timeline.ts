@@ -223,6 +223,13 @@ export class Clock {
     this.running = true;
   }
 
+  /** Tempo wijzigen zonder te springen: de verstreken tijd tot nu blijft staan. */
+  setRate(r: number) {
+    this.elapsedAtPause = this.elapsed();
+    this.startedAt = this.now();
+    this.rate = r;
+  }
+
   seek(ms: number) {
     this.elapsedAtPause = ms;
     this.startedAt = this.now();

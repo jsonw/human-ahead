@@ -41,11 +41,15 @@ export type Badge = { slug: string; earnedAt: string };
 
 export type Certificate = {
   id: string;
+  /** Cursus- of leerroute-slug (kolom course_slug). */
   courseSlug: string;
   learnerName: string;
   verificationCode: string;
   public: boolean;
   issuedAt: string;
+  /** Soort bewijs; oude rijen zijn "completion". */
+  kind: "completion" | "assessed" | "path" | "project";
+  revokedAt?: string | null;
 };
 
 export type ImplementationTask = { id: string; courseSlug: string; title: string; position: number; doneAt: string | null };
@@ -152,7 +156,10 @@ export interface LearningRepo {
 
   // Certificates
   getCertificates(): Promise<Certificate[]>;
-  issueCertificate(courseSlug: string): Promise<void>;
+  /** Alleen aanroepen nadat de server de voorwaarden heeft gecontroleerd (content/credentials.ts). */
+  issueCertificate(subject: string, kind?: Certificate["kind"], version?: number): Promise<void>;
+  /** Gehaalde modulequizzen als "cursus/module". */
+  getPassedQuizzes(): Promise<Set<string>>;
   setCertificatesPublic(isPublic: boolean): Promise<void>;
 
   // Implementation
@@ -178,4 +185,4 @@ export interface LearningRepo {
 }
 
 /** Public certificate lookup is repo-independent: it must work without a session. */
-export type PublicCertificate = { learnerName: string; courseSlug: string; issuedAt: string; verificationCode: string };
+export type PublicCertificate = { learnerName: string; courseSlug: string; issuedAt: string; verificationCode: string; kind: Certificate["kind"]; subjectVersion: number | null; revokedAt: string | null; revokedReason: string | null };

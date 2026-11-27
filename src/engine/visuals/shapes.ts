@@ -158,20 +158,89 @@ export function partTop(p: Part): number {
  * met een smalle sokkel in de donkerdere tint eronder (diepte zonder perspectief), een rand
  * in inkt en het icoon van de soort in het midden. Een vloerzone blijft een gestippeld vlak.
  */
-export function drawFlatNode(o: { cx: number; cy: number; w: number; h: number; fam: string; glyph: string | null; zone: boolean }): string {
+/**
+ * Silhouet per objectfamilie in de vlakke weergave (visual-object-language.md). Zelfde lijn,
+ * materiaal en kleur; de vorm zegt wat voor ding het is, ook zonder label:
+ *   people  rond (persoon, klant)            data    papier met omgeslagen hoek, gestapeld
+ *   ai      module met poorten links/rechts   apps    venster met titelbalk
+ *   auto    pijlvorm (een stap in een proces) gov     schild
+ *   infra   blok op een voet                  design  kaart met een schuine hoek
+ *   store   cilinder (database, kennisbank)
+ */
+function familyPath(family: string, x: number, y: number, w: number, h: number, r: number): string {
+  const R = (n: number) => f(n);
+  switch (family) {
+    case "people": {
+      const rr = Math.min(w, h) / 2;
+      return `M${R(x + rr)} ${R(y)} H${R(x + w - rr)} A${R(rr)} ${R(rr)} 0 0 1 ${R(x + w - rr)} ${R(y + h)} H${R(x + rr)} A${R(rr)} ${R(rr)} 0 0 1 ${R(x + rr)} ${R(y)} Z`;
+    }
+    case "data": {
+      const k = Math.min(w, h) * 0.26;
+      return `M${R(x + r)} ${R(y)} H${R(x + w - k)} L${R(x + w)} ${R(y + k)} V${R(y + h - r)} Q${R(x + w)} ${R(y + h)} ${R(x + w - r)} ${R(y + h)} H${R(x + r)} Q${R(x)} ${R(y + h)} ${R(x)} ${R(y + h - r)} V${R(y + r)} Q${R(x)} ${R(y)} ${R(x + r)} ${R(y)} Z`;
+    }
+    case "auto": {
+      const t = Math.min(h * 0.36, w * 0.22);
+      return `M${R(x + r)} ${R(y)} H${R(x + w - t)} L${R(x + w)} ${R(y + h / 2)} L${R(x + w - t)} ${R(y + h)} H${R(x + r)} Q${R(x)} ${R(y + h)} ${R(x)} ${R(y + h - r)} V${R(y + r)} Q${R(x)} ${R(y)} ${R(x + r)} ${R(y)} Z`;
+    }
+    case "gov": {
+      const cx = x + w / 2;
+      return `M${R(x + r)} ${R(y)} H${R(x + w - r)} Q${R(x + w)} ${R(y)} ${R(x + w)} ${R(y + r)} V${R(y + h * 0.52)} Q${R(x + w)} ${R(y + h * 0.8)} ${R(cx)} ${R(y + h)} Q${R(x)} ${R(y + h * 0.8)} ${R(x)} ${R(y + h * 0.52)} V${R(y + r)} Q${R(x)} ${R(y)} ${R(x + r)} ${R(y)} Z`;
+    }
+    case "design": {
+      const k = Math.min(w, h) * 0.22;
+      return `M${R(x + k)} ${R(y)} H${R(x + w - r)} Q${R(x + w)} ${R(y)} ${R(x + w)} ${R(y + r)} V${R(y + h - r)} Q${R(x + w)} ${R(y + h)} ${R(x + w - r)} ${R(y + h)} H${R(x + r)} Q${R(x)} ${R(y + h)} ${R(x)} ${R(y + h - r)} V${R(y + k)} Z`;
+    }
+    case "store": {
+      // Opslag (database, kennisbank): cilinder, met een ronde boven- en onderkant.
+      const e = Math.min(h * 0.16, 9);
+      return `M${R(x)} ${R(y + e)} A${R(w / 2)} ${R(e)} 0 0 1 ${R(x + w)} ${R(y + e)} V${R(y + h - e)} A${R(w / 2)} ${R(e)} 0 0 1 ${R(x)} ${R(y + h - e)} Z`;
+    }
+    default:
+      return `M${R(x + r)} ${R(y)} H${R(x + w - r)} Q${R(x + w)} ${R(y)} ${R(x + w)} ${R(y + r)} V${R(y + h - r)} Q${R(x + w)} ${R(y + h)} ${R(x + w - r)} ${R(y + h)} H${R(x + r)} Q${R(x)} ${R(y + h)} ${R(x)} ${R(y + h - r)} V${R(y + r)} Q${R(x)} ${R(y)} ${R(x + r)} ${R(y)} Z`;
+  }
+}
+
+export function drawFlatNode(o: { cx: number; cy: number; w: number; h: number; fam: string; glyph: string | null; zone: boolean; family?: string }): string {
   const x = o.cx - o.w / 2;
   const y = o.cy - o.h / 2;
-  const box = (dy: number, fill: string, r: number) => `<rect x="${f(x)}" y="${f(y + dy)}" width="${f(o.w)}" height="${f(o.h)}" rx="${f(r)}" fill="${fill}" stroke="${EDGE}" stroke-width="${SW}"/>`;
   if (o.zone) {
     const ink = `var(--ink-${o.fam})`;
     return `<rect x="${f(x)}" y="${f(y)}" width="${f(o.w)}" height="${f(o.h)}" rx="8" fill="${ink}" fill-opacity="0.06" stroke="${ink}" stroke-width="1.3" stroke-dasharray="6 4"/>`;
   }
+  const family = o.family ?? "";
   const r = Math.min(8, Math.min(o.w, o.h) * 0.2);
-  let out = box(3, matColor("fam", o.fam, "left"), r) + box(0, matColor("fam", o.fam, "top"), r);
+  const shape = (dy: number, fill: string) => `<path d="${familyPath(family, x, y + dy, o.w, o.h, r)}" fill="${fill}" stroke="${EDGE}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  const ink = glyphInk("fam", o.fam);
+  let out = "";
+  // Documenten: een tweede vel erachter, zodat het een stapel papier is.
+  if (family === "data") out += `<path d="${familyPath(family, x + 4, y - 4, o.w, o.h, r)}" fill="${matColor("fam", o.fam, "left")}" stroke="${EDGE}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  // Infrastructuur: een voet onder het blok.
+  if (family === "infra") out += `<rect x="${f(x + o.w * 0.18)}" y="${f(y + o.h - 2)}" width="${f(o.w * 0.64)}" height="7" rx="2" fill="${matColor("fam", o.fam, "left")}" stroke="${EDGE}" stroke-width="${SW}"/>`;
+  out += shape(3, matColor("fam", o.fam, "left")) + shape(0, matColor("fam", o.fam, "top"));
+  let gy = 0;
+  if (family === "apps") {
+    // Venster: titelbalk met drie stipjes.
+    const bar = Math.min(10, o.h * 0.18);
+    out += `<line x1="${f(x)}" y1="${f(y + bar)}" x2="${f(x + o.w)}" y2="${f(y + bar)}" stroke="${EDGE}" stroke-width="${SW}"/>`;
+    for (let i = 0; i < 3; i++) out += `<circle cx="${f(x + 7 + i * 6)}" cy="${f(y + bar / 2)}" r="1.6" fill="${EDGE}"/>`;
+    gy = bar / 2;
+  }
+  if (family === "ai") {
+    // Module: poorten links en rechts (in- en uitvoer).
+    for (const side of [x - 3, x + o.w - 3]) for (const k of [0.35, 0.65]) out += `<rect x="${f(side)}" y="${f(y + o.h * k - 2.5)}" width="6" height="5" rx="1" fill="${EDGE}"/>`;
+  }
+  if (family === "store") {
+    const e = Math.min(o.h * 0.16, 9);
+    out += `<path d="M${f(x)} ${f(y + e)} A${f(o.w / 2)} ${f(e)} 0 0 0 ${f(x + o.w)} ${f(y + e)}" fill="none" stroke="${EDGE}" stroke-width="${SW}"/>`;
+  }
+  if (family === "data") {
+    const k = Math.min(o.w, o.h) * 0.26;
+    out += `<path d="M${f(x + o.w - k)} ${f(y)} V${f(y + k)} H${f(x + o.w)}" fill="none" stroke="${EDGE}" stroke-width="${SW}" stroke-linejoin="round"/>`;
+  }
   const side = Math.min(o.w, o.h);
   if (o.glyph && side >= 24) {
-    const g = Math.min(side * 0.62, 40);
-    out += glyphPaths(o.glyph, (u, v) => ({ x: o.cx - g / 2 + u * g, y: o.cy - g / 2 + v * g }), glyphInk("fam", o.fam), 1.35);
+    const g = Math.min(side * (family === "people" ? 0.56 : 0.6), 40);
+    out += glyphPaths(o.glyph, (u, v) => ({ x: o.cx - g / 2 + u * g, y: o.cy + gy - g / 2 + v * g }), ink, 1.35);
   }
   return out;
 }
