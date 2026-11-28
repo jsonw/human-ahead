@@ -46,7 +46,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
         <div className="flex gap-5">
           <CourseVisual slug={course.slug} className="hidden size-20 shrink-0 sm:block" />
           <div className="min-w-0">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Cursus {String(course.number).padStart(2, "0")}</p>
+            <p className="text-label text-fg-subtle font-medium">Cursus {String(course.number).padStart(2, "0")}</p>
             <h1 className="mt-2 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{course.title}</h1>
             <p className="mt-2 max-w-2xl text-lead text-fg-muted">{course.subtitle}</p>
             <p className="mt-4 text-copy">
@@ -140,7 +140,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card variant="quiet" padding="md">
-          <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Eindproject</p>
+          <p className="text-label text-fg-subtle font-medium">Eindproject</p>
           <p className="mt-2 font-display text-h3 font-semibold">{course.finalProject.title}</p>
           <ul className="mt-3 space-y-1.5 text-copy text-fg-muted">
             {course.finalProject.deliverables.map((d) => (
@@ -157,7 +157,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
 
         {course.resources.length > 0 && (
           <Card variant="quiet" padding="md">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Materiaal</p>
+            <p className="text-label text-fg-subtle font-medium">Materiaal</p>
             <ul className="mt-3 space-y-1.5 text-copy">
               {course.resources.map((r) => (
                 <li key={r.title}>

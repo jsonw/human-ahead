@@ -20,7 +20,7 @@ import { trackClient } from "@/components/consent/Analytics";
  * Geen kaart naast het model, geen zwevende ondertitel: de oefening ís het podium.
  */
 
-export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: { practice: ComposeDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string }) {
+export function PracticeCompose({ practice, stage, onState, lessonId, stepId, next }: { practice: ComposeDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string; /** Volgende handeling na het resultaat (walkthrough: "Volgende stap"). */ next?: React.ReactNode }) {
   const parts = practice.parts;
   // Meten voor de gebruikerstest (alleen met toestemming, zonder identiteit): tijd tot een keuze, herzieningen, uitkomst.
   const shownAt = useRef(0);
@@ -156,7 +156,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
       <div className="pointer-events-none z-10 px-4 pt-3 lg:absolute lg:left-[14px] lg:top-[14px] lg:p-0" data-practice-head>
         <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg/90 px-3 py-2 ring-1 ring-inset ring-line lg:max-w-[30rem]">
           {/* Een andere modus dan "Kijk mee": hier doe je het zelf. */}
-          <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+          <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
             <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Oefening</span>
             Nu doe jij het
           </p>
@@ -167,14 +167,14 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
               const now = phase !== "result" && i === index;
               return (
                 <li key={p.id} className="flex items-center gap-1.5">
-                  <span className={cn("grid size-5 place-items-center rounded-full font-mono text-[10.5px]", now ? "bg-bg-inverse text-fg-inverse" : done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted ring-1 ring-inset ring-line-strong")} aria-current={now ? "step" : undefined}>
+                  <span className={cn("grid size-5 place-items-center rounded-full text-[12.5px] font-medium", now ? "bg-bg-inverse text-fg-inverse" : done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted ring-1 ring-inset ring-line-strong")} aria-current={now ? "step" : undefined}>
                     {done && !now ? <Check className="size-3" aria-label="gekozen" /> : i + 1}
                   </span>
                   {i < parts.length - 1 && <span className="h-px w-3 bg-line-strong" aria-hidden />}
                 </li>
               );
             })}
-            <li className="ml-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{phase === "result" ? "Resultaat" : `${index + 1} van ${parts.length}`}</li>
+            <li className="ml-1 text-[12.5px] text-fg-muted font-medium">{phase === "result" ? "Resultaat" : `${index + 1} van ${parts.length}`}</li>
           </ol>
         </div>
       </div>
@@ -188,7 +188,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
         <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
           {phase !== "result" ? (
             <>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+              <p className="text-[12.5px] text-fg-muted font-medium">
                 Oefening · {index + 1} van {parts.length}
               </p>
               <h3 ref={heading} tabIndex={-1} className="mt-0.5 font-display text-[18px] font-semibold leading-snug text-fg outline-none">
@@ -211,7 +211,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
                         )}
                         style={{ ["--in" as string]: `${k * 80}ms` }}
                       >
-                        <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-fg-muted">Bouwsteen {String.fromCharCode(65 + k)}</span>
+                        <span className="text-[12.5px] text-fg-muted font-medium">Bouwsteen {String.fromCharCode(65 + k)}</span>
                         <span className="text-[14.5px] leading-snug text-fg">{o.text}</span>
                       </button>
                     );
@@ -227,7 +227,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
                         return <Icon className={cn("mt-0.5 size-4 shrink-0", TONE[cur.tone].text)} aria-hidden />;
                       })()}
                       <div className="min-w-0">
-                        <p className={cn("font-mono text-[10.5px] uppercase tracking-[0.08em]", TONE[cur.tone].text)}>{TONE[cur.tone].label}</p>
+                        <p className={cn("text-[12.5px] font-medium", TONE[cur.tone].text)}>{TONE[cur.tone].label}</p>
                         <p className="mt-0.5 text-[14.5px] font-semibold leading-snug text-fg">{cur.text}</p>
                         <p className="mt-0.5 text-[14px] leading-snug text-fg">{cur.why}</p>
                       </div>
@@ -247,7 +247,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
             </>
           ) : (
             <div className="space-y-3" aria-live="polite">
-              <h3 ref={heading} tabIndex={-1} className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted outline-none">
+              <h3 ref={heading} tabIndex={-1} className="text-[12.5px] text-fg-muted outline-none font-medium">
                 Jouw positionering
               </h3>
               <p className="font-display text-[19px] font-semibold leading-[1.55] text-fg" data-practice-result>
@@ -286,6 +286,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
                   Opnieuw bouwen
                 </button>
               </div>
+              {next && <div className="flex justify-end">{next}</div>}
             </div>
           )}
         </div>

@@ -19,7 +19,7 @@ export function ResourceList({ resources, paid, compact = false }: { resources: 
           <div className="min-w-0 flex-1">
             <p className={cn("font-medium leading-snug", compact ? "text-[15px]" : "text-copy")}>{r.title}</p>
             <p className="mt-0.5 text-[13px] text-fg-muted">{r.description}</p>
-            <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-subtle">
+            <p className="mt-1 text-[12.5px] text-fg-subtle font-medium">
               {KIND_LABEL[r.kind]} · {KIND_USE[r.kind]}
             </p>
           </div>

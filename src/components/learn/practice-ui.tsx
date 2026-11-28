@@ -89,7 +89,7 @@ export function PracticeHead({ task, steps, label }: { task: string; steps: Arra
   return (
     <div className="pointer-events-none z-10 px-4 pt-3 lg:absolute lg:left-[14px] lg:top-[14px] lg:p-0" data-practice-head>
       <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg/90 px-3 py-2 ring-1 ring-inset ring-line lg:max-w-[30rem] [@media(min-width:64rem)_and_(max-height:820px)]:max-w-[18rem]">
-        <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+        <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
           <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Oefening</span>
           Nu doe jij het
         </p>
@@ -97,14 +97,14 @@ export function PracticeHead({ task, steps, label }: { task: string; steps: Arra
         <ol className="mt-0.5 flex flex-wrap items-center gap-1.5" aria-label="Onderdelen">
           {steps.map((st, i) => (
             <li key={i} className="flex items-center gap-1.5">
-              <span className={cn("grid size-5 place-items-center rounded-full font-mono text-[10.5px]", st.now ? "bg-bg-inverse text-fg-inverse" : st.done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted ring-1 ring-inset ring-line-strong")} aria-current={st.now ? "step" : undefined}>
+              <span className={cn("grid size-5 place-items-center rounded-full text-[12.5px] font-medium", st.now ? "bg-bg-inverse text-fg-inverse" : st.done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted ring-1 ring-inset ring-line-strong")} aria-current={st.now ? "step" : undefined}>
                 {st.done && !st.now ? <Check className="size-3" aria-label="gedaan" /> : i + 1}
               </span>
-              {st.name && <span className={cn("font-mono text-[10.5px] uppercase tracking-[0.06em]", st.now ? "text-fg" : "text-fg-muted")}>{st.name}</span>}
+              {st.name && <span className={cn("text-[12.5px] font-medium", st.now ? "text-fg" : "text-fg-muted")}>{st.name}</span>}
               {i < steps.length - 1 && <span className="h-px w-3 bg-line-strong" aria-hidden />}
             </li>
           ))}
-          {label && <li className="ml-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{label}</li>}
+          {label && <li className="ml-1 text-[12.5px] text-fg-muted font-medium">{label}</li>}
         </ol>
       </div>
     </div>
@@ -122,7 +122,7 @@ export function ToneBox({ tone, title, text, label }: { tone: keyof typeof TONE;
     <div className={cn("flex items-start gap-2.5 rounded-[10px] px-3.5 py-3 ring-1 ring-inset", t.box)}>
       <Icon className={cn("mt-0.5 size-4 shrink-0", t.text)} aria-hidden />
       <div className="min-w-0">
-        <p className={cn("font-mono text-[10.5px] uppercase tracking-[0.08em]", t.text)}>{label ?? t.label}</p>
+        <p className={cn("text-[12.5px] font-medium", t.text)}>{label ?? t.label}</p>
         {title && <p className="mt-0.5 text-[14.5px] font-semibold leading-snug text-fg">{title}</p>}
         <p className="mt-0.5 text-[14px] leading-snug text-fg">{text}</p>
       </div>
@@ -131,7 +131,7 @@ export function ToneBox({ tone, title, text, label }: { tone: keyof typeof TONE;
 }
 
 export const PRIMARY = "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge";
-export const SECONDARY = "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted";
+export const SECONDARY = "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line hover:ring-line-strong";
 
 /**
  * Plek van de oefening op het podium. Laptop: onderin. Een lage laptop (tot 820 px hoog, zoals

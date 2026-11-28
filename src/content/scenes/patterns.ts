@@ -65,9 +65,14 @@ export type StepSpec = ActionSpec & {
   anchor?: string;
   marks?: string[];
   roles?: Record<string, string>;
+  /** De stap als leermomenten (zie StepDef.story); elk moment met zijn eigen beweging, na elkaar. */
+  story?: StoryBeatSpec[];
   predict?: { prompt: string; options: Array<{ id: string; label: string }>; answer: string; explain: string };
   more?: { title: string; body: string[] };
 };
+
+/** Eén leermoment: wat er gezegd wordt, bij welk object, met wat er op dat moment op het podium gebeurt. */
+export type StoryBeatSpec = ActionSpec & { say: string; at?: string; lines?: string[]; tag?: "voorbeeld" | "definitie" | "let-op" | "vraag" | "meting" };
 
 /** Invoervorm van een voorbeeldkaart: standaardwaarden (tone, highlight, numbered, role) mogen weg. */
 export type StepExampleInput = input<typeof stepExampleSchema>;
@@ -94,6 +99,8 @@ export type SceneSpec = {
   ending?: "dialog" | "inline";
   presentation?: "stack" | "canvas";
   walkthrough?: boolean;
+  /** Tempo van de leermomenten (zie SceneDef.pace). */
+  pace?: "auto" | "user";
 };
 
 const ENTER = 620;
@@ -214,6 +221,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
   for (const f of spec.connections ?? []) addConn(f);
   for (const st of spec.steps) {
     if (Array.isArray(st.flow)) for (const f of st.flow) addConn(f);
+    for (const b of st.story ?? []) if (Array.isArray(b.flow)) for (const f of b.flow) addConn(f);
     for (const o of st.choice?.options ?? []) if (Array.isArray(o.flow)) for (const f of o.flow) addConn(f);
   }
   const connOrder = Array.from(conns.keys());
@@ -240,6 +248,14 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
     for (const id of a.hide ?? []) {
       events.push({ action: "exit", target: id, start: 0, duration: 380, easing: "easeInOutCubic" });
       visible.delete(id);
+      // Een lijn naar iets dat verdwijnt, verdwijnt mee (anders wijst hij naar het niets).
+      for (const cidv of Array.from(drawn)) {
+        const cn = conns.get(cidv);
+        if (cn && (cn.from === id || cn.to === id)) {
+          events.push({ action: "undraw", target: cidv, start: 0, duration: 300, easing: "easeInOutCubic" });
+          drawn.delete(cidv);
+        }
+      }
     }
     let t = 0;
     entering.forEach((id, i) => {
@@ -289,9 +305,47 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
     return { events, changes, alt: altParts.join(" ") };
   };
 
+  /** Eindtijd van een gebeurtenis (een reis met meerdere pakketjes duurt langer). */
+  const endOf = (e: TimelineEvent) => e.start + e.duration + (e.action === "travel" ? (e.count - 1) * e.stagger : 0);
+  /**
+   * Een stap als leermomenten: eerst wat de stap dimt of verbergt, dan elk moment met zijn eigen
+   * beweging, na elkaar (zodat de speler op elk rustpunt kan wachten), dan wat de stap verder nog
+   * zet. Eén camerabeweging aan het begin, op wat er aan het eind staat: de camera reist niet mee
+   * met elk moment. Een moment zonder eigen beweging laat zijn object even oplichten (signaleren).
+   */
+  const choreographStory = (st: StepSpec): { events: TimelineEvent[]; changes: string[]; alt: string; beatAt: number[] } => {
+    const segs: ActionSpec[] = [];
+    const setup = Boolean(st.dim?.length || st.hide?.length);
+    if (setup) segs.push({ dim: st.dim, hide: st.hide });
+    for (const b of st.story ?? []) {
+      const touches = b.at && [...(b.show ?? []), ...Object.keys(b.state ?? {}), ...(b.highlight ?? []), ...(Array.isArray(b.flow) ? b.flow.flatMap((f) => { const n = norm(f); return [n.from, n.to]; }) : [])].includes(b.at);
+      segs.push({ show: b.show, flow: b.flow, state: b.state, highlight: touches || !b.at ? b.highlight : [...(b.highlight ?? []), b.at], dim: b.dim, hide: b.hide });
+    }
+    if (st.show?.length || st.flow || st.state || st.highlight?.length) segs.push({ show: st.show, flow: st.flow, state: st.state, highlight: st.highlight });
+    const events: TimelineEvent[] = [];
+    const changes: string[] = [];
+    const alts: string[] = [];
+    let T = 0;
+    const starts: number[] = [];
+    for (const seg of segs) {
+      starts.push(T);
+      const r = choreograph(seg, new Set());
+      const own = r.events.filter((e) => e.action !== "focus");
+      for (const e of own) events.push({ ...e, start: e.start + T });
+      changes.push(...r.changes);
+      if (r.alt) alts.push(r.alt);
+      if (own.length) T += Math.max(...own.map(endOf)) + 240;
+    }
+    const on = st.focus ?? Array.from(visible);
+    if (on.length) events.unshift({ action: "focus", target: "camera", start: 0, duration: 900, easing: "easeInOutCubic", on, padding: 1 });
+    // Het begin van elk leermoment op de tijdlijn: daar wacht de speler (SceneView, pace "user").
+    const beatAt = (st.story ?? []).map((_, i) => starts[i + (setup ? 1 : 0)] ?? T);
+    return { events, changes, alt: alts.join(" "), beatAt };
+  };
+
   const steps: SceneInput["steps"] = spec.steps.map((st) => {
     const before = new Set(visible);
-    const main = choreograph(st, new Set());
+    const main: { events: TimelineEvent[]; changes: string[]; alt: string; beatAt?: number[] } = st.story?.length ? choreographStory(st) : choreograph(st, new Set());
     const choice = st.choice
       ? {
           prompt: st.choice.prompt,
@@ -323,7 +377,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       alt,
       short: st.short,
       goal: st.goal,
-      guide: st.guide,
+      guide: st.guide ?? st.story?.map((b) => b.say),
       exhibit: st.exhibit,
       example: st.example,
       practice: st.practice,
@@ -331,14 +385,15 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       lead: st.lead,
       takeaway: st.takeaway,
       anchor: st.anchor,
-      marks: st.marks,
+      marks: st.marks ?? st.story?.map((b) => b.at ?? ""),
+      story: st.story?.map((b, i) => ({ say: b.say, at: b.at, lines: b.lines, tag: b.tag, t: main.beatAt?.[i] })),
       predict: st.predict,
       roles: st.roles,
       more: st.more,
     };
   });
 
-  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
+  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, pace: spec.pace, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
 }
 
 function toneWord(t: Tone) {

@@ -28,7 +28,7 @@ export function TrendLine({ series, className, label = "Trend" }: { series: Arra
         <path d={path} fill="none" stroke="var(--edge)" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" className="chart-line" />
         <circle cx={x(series.length - 1)} cy={y(last.visits)} r="3.5" fill="var(--ink-lavender)" stroke="var(--bg-elevated)" strokeWidth="2" />
       </svg>
-      <figcaption className="mt-1 flex justify-between font-mono text-micro uppercase text-fg-subtle">
+      <figcaption className="mt-1 flex justify-between text-[12.5px] text-fg-subtle font-medium">
         <span>{series[0].label}</span>
         <span>{last.label}</span>
       </figcaption>
@@ -44,7 +44,7 @@ export function HBars({ rows, max, className, youName }: { rows: Array<{ name: s
         const isYou = r.you || (youName && r.name === youName);
         return (
           <li key={r.name}>
-            <div className="mb-1 flex items-center justify-between font-mono text-label uppercase tracking-[0.08em]">
+            <div className="mb-1 flex items-center justify-between text-label font-medium">
               <span className={isYou ? "text-fg" : "text-fg-subtle"}>{r.name}</span>
               <span className={cn("tabular-nums", isYou ? "text-fg" : "text-fg-subtle")}>{r.value}{max === 100 ? "%" : ""}</span>
             </div>
@@ -67,7 +67,7 @@ export function ShareBar({ parts, className }: { parts: Array<{ name: string; sh
           <div key={p.name} className={cn("h-full", swatch(p, i))} style={{ width: `${p.share}%` }} />
         ))}
       </div>
-      <figcaption className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-label uppercase tracking-[0.08em]">
+      <figcaption className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-label font-medium">
         {parts.map((p, i) => (
           <span key={p.name} className="inline-flex items-center gap-1.5">
             <span className={cn("size-2 rounded-[2px]", swatch(p, i))} aria-hidden />
@@ -85,7 +85,7 @@ export function Stat({ label, value, sub, tone = "default" }: { label: string; v
     <div className="surface p-4">
       <p className="eyebrow">{label}</p>
       <p className={cn("mt-1 font-display text-h2 font-semibold tabular-nums", tone === "accent" && "text-ink-lavender")}>{value}</p>
-      {sub && <p className="mt-1 font-mono text-label text-fg-subtle">{sub}</p>}
+      {sub && <p className="mt-1 text-label text-fg-subtle font-medium">{sub}</p>}
     </div>
   );
 }

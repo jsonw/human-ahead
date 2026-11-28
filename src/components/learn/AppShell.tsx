@@ -408,7 +408,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
             <div className="space-y-5">
               {groups.map((g) => (
                 <div key={g.href}>
-                  <p className="px-3 pb-1.5 font-mono text-label uppercase text-fg-subtle">{g.label}</p>
+                  <p className="px-3 pb-1.5 text-label text-fg-subtle font-medium">{g.label}</p>
                   <ul className="space-y-0.5">
                     {(g.items ?? [{ label: g.label, href: g.href, icon: g.icon, exact: g.exact }]).map((item) => {
                       const on = isActive(item.href, item.exact);
@@ -432,7 +432,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
                 </div>
               ))}
               <div>
-                <p className="px-3 pb-1.5 font-mono text-label uppercase text-fg-subtle">Account</p>
+                <p className="px-3 pb-1.5 text-label text-fg-subtle font-medium">Account</p>
                 <ul className="space-y-0.5">
                   {accountItems.map((item) => (
                     <li key={item.href}>

@@ -51,7 +51,9 @@ export const TONE: Record<string, { top: string; side: string }> = {
 };
 export const TONE_LABEL: Record<string, string> = { request: "mens", response: "AI", data: "data", event: "gebeurtenis", ok: "gelukt", error: "fout" };
 
-const LABEL_FONT = "var(--font-mono)";
+/** Objectnamen in Instrument Sans (masterrework 28-11-2026): leesbaar boven technisch. De breedte
+ *  wordt nog in kapitalen gemeten (labels.ts); dat is ruim genoeg voor gewone letters. */
+const LABEL_FONT = "var(--font-sans)";
 const SUB_FONT = "var(--font-sans)";
 
 
@@ -105,7 +107,7 @@ export class SceneRenderer {
     this.layers.rings.appendChild(ring);
     const label = el("g", { "data-part": "label", "data-label-for": def.id });
     const pill = el("rect", { rx: 3, fill: EDGE, opacity: 0 });
-    const text = el("text", { "text-anchor": "middle", "font-family": LABEL_FONT, "font-size": 10.5, "font-weight": 500, "letter-spacing": 0.8, fill: "var(--fg)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
+    const text = el("text", { "text-anchor": "middle", "font-family": LABEL_FONT, "font-size": 12.5, "font-weight": 600, "letter-spacing": 0, fill: "var(--fg)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
     const sub = el("text", { "text-anchor": "middle", "font-family": SUB_FONT, "font-size": 11.5, fill: "var(--fg-muted)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
     const leader = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": 0.8, "stroke-dasharray": "2 2", opacity: 0 });
     label.append(leader, pill, text, sub);
@@ -486,15 +488,15 @@ export class SceneRenderer {
       }
       n.labelText.setAttribute("x", pl.x.toFixed(1));
       n.labelText.setAttribute("y", (pl.y + 1).toFixed(1));
-      const txt = (n.def.label ?? "").toUpperCase();
+      const txt = n.def.label ?? "";
       if (n.labelText.textContent !== txt) n.labelText.textContent = txt;
       const on = n.def.id === this.selected;
       n.labelPill.setAttribute("opacity", on ? "1" : "0");
       if (on) {
         n.labelPill.setAttribute("x", (pl.x - pl.width / 2).toFixed(1));
-        n.labelPill.setAttribute("y", (pl.y - 8).toFixed(1));
+        n.labelPill.setAttribute("y", (pl.y - 9).toFixed(1));
         n.labelPill.setAttribute("width", pl.width.toFixed(1));
-        n.labelPill.setAttribute("height", "16");
+        n.labelPill.setAttribute("height", "18");
       }
       n.labelText.style.fill = on ? "var(--bg)" : "";
       n.labelText.style.stroke = on ? "none" : "";

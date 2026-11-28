@@ -67,7 +67,7 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
   return (
     <section className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-5xl flex-col px-4 py-6 lg:px-8" aria-label={`Introductie: ${data.title}`} data-course-intro={i}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">Human Ahead · Introductie · {data.title}</p>
+        <p className="text-[12.5px] text-fg-muted font-medium">Human Ahead · Introductie · {data.title}</p>
         <Link href={startHref} onClick={markSeen} className="text-[14px] font-medium text-fg-muted underline underline-offset-4 hover:text-fg" data-intro-skip>
           Overslaan, naar les 1
         </Link>
@@ -79,7 +79,7 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
           <li key={n}>
             <button type="button" onClick={() => setI(k)} aria-current={k === i ? "step" : undefined} className="group w-full text-left">
               <span className={cn("block h-1.5 rounded-full transition-colors", k < i ? "bg-fg-subtle" : k === i ? "bg-bg-inverse" : "bg-bg-muted")} />
-              <span className={cn("mt-1.5 hidden font-mono text-[10.5px] uppercase tracking-[0.08em] sm:block", k === i ? "text-fg" : "text-fg-muted group-hover:text-fg")}>
+              <span className={cn("mt-1.5 hidden text-[12.5px] sm:block font-medium", k === i ? "text-fg" : "text-fg-muted group-hover:text-fg")}>
                 {k + 1}. {n}
               </span>
             </button>
@@ -88,7 +88,7 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
       </ol>
 
       <div className="stage mt-6 flex flex-1 flex-col rounded-[18px] p-6 ring-1 ring-inset ring-line lg:p-10" aria-live="polite">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">
+        <p className="text-[12.5px] text-fg-muted font-medium">
           {i + 1} van 4 · {NAMES[i]}
         </p>
 
@@ -103,12 +103,12 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
             {/* Van nu naar straks: twee bouwstenen met een pijl. */}
             <div className="grid gap-3" aria-label="Van nu naar na de cursus">
               <div className="example-in rounded-[12px] border-[1.5px] border-edge bg-bg-elevated px-4 py-3 shadow-[0_3px_0_var(--edge)]" style={{ ["--in" as string]: "150ms" }}>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">Nu</p>
+                <p className="text-[12.5px] text-fg-muted font-medium">Nu</p>
                 <p className="mt-1 text-[16px] leading-snug text-fg">{data.why.from}</p>
               </div>
               <ArrowRight className="example-in mx-auto size-6 rotate-90 text-fg-muted" style={{ ["--in" as string]: "500ms" }} aria-hidden />
               <div className="example-in rounded-[12px] border-[1.5px] border-edge bg-ok-soft px-4 py-3 shadow-[0_3px_0_var(--edge)]" style={{ ["--in" as string]: "850ms" }}>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ok-text">Na deze cursus</p>
+                <p className="text-[12.5px] text-ok-text font-medium">Na deze cursus</p>
                 <p className="mt-1 text-[16px] font-semibold leading-snug text-fg">{data.why.to}</p>
               </div>
             </div>
@@ -173,7 +173,7 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
               </p>
             </div>
             <div className="rounded-[14px] bg-bg-elevated p-5 ring-1 ring-inset ring-line">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">Wat je oplevert</p>
+              <p className="text-[12.5px] text-fg-muted font-medium">Wat je oplevert</p>
               <ul className="mt-2 space-y-2">
                 {data.deliverables.map((d, k) => (
                   <li key={d} className="example-in flex items-start gap-2.5 text-[15px] leading-snug text-fg" style={{ ["--in" as string]: `${k * 200}ms` }}>

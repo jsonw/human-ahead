@@ -68,7 +68,7 @@ export function ResourceViewer({ name, src }: { name: string; src: string }) {
   };
 
   if (failed) return <p className="surface-outline p-5 text-copy text-fg-muted">Dit materiaal kon niet worden geladen. Probeer de PDF of het Word-bestand.</p>;
-  if (!md) return <p className="surface-outline p-5 font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">Materiaal laden…</p>;
+  if (!md) return <p className="surface-outline p-5 text-[12.5px] text-fg-subtle font-medium">Materiaal laden…</p>;
 
   const done = ticks.filter(Boolean).length;
   let n = 0;
@@ -81,7 +81,7 @@ export function ResourceViewer({ name, src }: { name: string; src: string }) {
           <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} aria-label="Afgevinkt in dit materiaal">
             <div className="h-full rounded-full bg-ok transition-[width] duration-300" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
           </div>
-          <span className="font-mono text-[12px] tabular-nums text-fg-muted">
+          <span className="text-[13px] tabular-nums text-fg-muted font-medium">
             {done} / {total}
           </span>
           <button type="button" onClick={clear} disabled={done === 0} className="inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[12px] text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-bg-muted disabled:opacity-40 pointer-coarse:h-11">
@@ -141,7 +141,7 @@ function block(b: ResourceBlock): ReactNode {
         </ol>
       );
     case "code":
-      return <pre className="scroll-thin overflow-x-auto whitespace-pre-wrap rounded-[10px] border border-line bg-bg-elevated p-4 font-mono text-[13px] leading-relaxed text-fg">{b.text}</pre>;
+      return <pre className="scroll-thin overflow-x-auto whitespace-pre-wrap rounded-[10px] border border-line bg-bg-elevated p-4 text-[13px] leading-relaxed text-fg font-medium">{b.text}</pre>;
     case "table":
       return (
         <div className="scroll-thin overflow-x-auto rounded-[10px] border border-line">

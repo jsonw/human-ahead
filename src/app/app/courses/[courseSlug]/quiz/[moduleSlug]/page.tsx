@@ -23,7 +23,7 @@ export default async function QuizPage({ params }: PageProps<"/app/courses/[cour
     <div className="mx-auto max-w-2xl">
       <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: course.title, href: `/app/courses/${course.slug}` }, { label: "Quiz" }]} />
       <header className="mt-6">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Controleer jezelf · {courseModule.title}</p>
+        <p className="text-xs text-fg-subtle font-medium">Controleer jezelf · {courseModule.title}</p>
         <h1 className="mt-2 text-3xl font-bold">Modulequiz</h1>
         <p className="mt-2 text-sm text-fg-muted">{courseModule.quiz.length} vragen. Na elk antwoord lees je waarom. Vanaf 70% is de quiz gehaald; je kunt hem altijd opnieuw doen.</p>
       </header>

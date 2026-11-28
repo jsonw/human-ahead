@@ -20,7 +20,7 @@ export function ProgressPanel({ courseSlug, courseTitle, modules, done, total, n
     <details className="group">
       <summary className="surface-outline flex cursor-pointer list-none items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 transition-colors hover:border-edge [&::-webkit-details-marker]:hidden" aria-label={`Bekijk je voortgang: ${done} van ${total} lessen afgerond`}>
         <span className="eyebrow">Je voortgang</span>
-        <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-[12px] tabular-nums text-fg-muted">
+        <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] tabular-nums text-fg-muted font-medium">
           {done} / {total}
           <ChevronUp className="size-3.5 text-fg-subtle transition-transform group-open:rotate-180" aria-hidden />
         </span>
@@ -37,11 +37,11 @@ export function ProgressPanel({ courseSlug, courseTitle, modules, done, total, n
             const complete = m.done === m.total;
             return (
               <li key={m.slug} className={cn("flex items-center gap-2 text-[13px]", m.current ? "text-fg" : "text-fg-muted")}>
-                <span className={cn("grid size-4 shrink-0 place-items-center rounded-full border font-mono text-[9px]", complete ? "border-ok bg-ok text-fg-inverse" : m.current ? "border-edge" : "border-line-strong")} aria-hidden>
+                <span className={cn("grid size-4 shrink-0 place-items-center rounded-full border text-[12.5px] font-medium", complete ? "border-ok bg-ok text-fg-inverse" : m.current ? "border-edge" : "border-line-strong")} aria-hidden>
                   {complete ? <Check className="size-2.5" strokeWidth={3} /> : i + 1}
                 </span>
                 <span className={cn("min-w-0 flex-1 truncate", m.current && "font-medium")}>{m.title}</span>
-                <span className="font-mono text-[11px] tabular-nums text-fg-subtle">
+                <span className="text-[12.5px] tabular-nums text-fg-subtle font-medium">
                   {m.done}/{m.total}
                 </span>
               </li>

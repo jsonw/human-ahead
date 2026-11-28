@@ -19,7 +19,7 @@ type Phase = "item" | "itemFeedback" | "pattern" | "decide" | "decideFeedback" |
 const DEFAULT_STAGES = ["Deel in", "Patroon", "Kies", "Conclusie"];
 const stageOf = (p: Phase) => (p === "item" || p === "itemFeedback" ? 0 : p === "pattern" ? 1 : p === "decide" || p === "decideFeedback" ? 2 : 3);
 
-export function PracticeClassify({ practice, stage, onState, lessonId, stepId }: { practice: ClassifyDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string }) {
+export function PracticeClassify({ practice, stage, onState, lessonId, stepId, next }: { practice: ClassifyDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string; /** Volgende handeling na het resultaat (walkthrough: "Volgende stap"). */ next?: React.ReactNode }) {
   const [phase, setPhase] = useState<Phase>("item");
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<Record<string, string>>({});
@@ -127,7 +127,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
         <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
           {(phase === "item" || phase === "itemFeedback") && (
             <div className="space-y-3" aria-live={phase === "itemFeedback" ? "polite" : undefined}>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+              <p className="text-[12.5px] text-fg-muted font-medium">
                 1 · {stages[0]} · {index + 1} van {items.length}
               </p>
               <h3 ref={heading} tabIndex={-1} className="font-display text-[18px] font-semibold leading-snug text-fg outline-none">
@@ -137,7 +137,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
               {/* De uitspraak of situatie zelf: één tegelijk. */}
               <figure className="rounded-[12px] bg-bg-elevated px-3.5 py-3 ring-1 ring-inset ring-line-sky" data-practice-item>
                 {item.source && (
-                  <figcaption className="mb-1 flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-muted">
+                  <figcaption className="mb-1 flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
                     <Quote className="size-3.5" aria-hidden />
                     {item.source}
                   </figcaption>
@@ -180,7 +180,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
 
           {phase === "pattern" && (
             <div className="space-y-3" aria-live="polite">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">2 · {stages[1]}</p>
+              <p className="text-[12.5px] text-fg-muted font-medium">2 · {stages[1]}</p>
               <h3 ref={heading} tabIndex={-1} className="font-display text-[18px] font-semibold leading-snug text-fg outline-none">
                 {practice.pattern.question}
               </h3>
@@ -188,7 +188,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
                 {tally.map(({ c, n }, i) => (
                   <li key={c.id} className="example-in grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1" style={{ ["--in" as string]: `${i * 120}ms` }}>
                     <span className="text-[14px] leading-snug text-fg">{c.label}</span>
-                    <span className="font-mono text-[12px] tabular-nums text-fg-muted">
+                    <span className="text-[13px] tabular-nums text-fg-muted font-medium">
                       {n} van {items.length}
                     </span>
                     <span className="col-span-2 h-2 overflow-hidden rounded-full bg-bg-muted" aria-hidden>
@@ -210,7 +210,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
 
           {phase === "decide" && (
             <>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">3 · {stages[2]}</p>
+              <p className="text-[12.5px] text-fg-muted font-medium">3 · {stages[2]}</p>
               <h3 ref={heading} tabIndex={-1} className="mt-0.5 font-display text-[18px] font-semibold leading-snug text-fg outline-none">
                 {practice.decide.question}
               </h3>
@@ -218,7 +218,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
               <div className="mt-3 grid gap-2.5 @xl:grid-cols-3" role="group" aria-label={practice.decide.question}>
                 {practice.decide.options.map((o, k) => (
                   <button key={o.id} type="button" onClick={() => decide(o.id)} className={cn(SLIP, "min-h-[64px]")} style={{ ["--in" as string]: `${k * 80}ms` }}>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-fg-muted">Keuze {String.fromCharCode(65 + k)}</span>
+                    <span className="text-[12.5px] text-fg-muted font-medium">Keuze {String.fromCharCode(65 + k)}</span>
                     <span className="text-[14.5px] leading-snug text-fg">{o.text}</span>
                   </button>
                 ))}
@@ -253,7 +253,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
 
           {phase === "result" && opt && (
             <div className="space-y-3" aria-live="polite">
-              <h3 ref={heading} tabIndex={-1} className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted outline-none">
+              <h3 ref={heading} tabIndex={-1} className="text-[12.5px] text-fg-muted outline-none font-medium">
                 4 · {stages[3]}
               </h3>
               <p className="flex items-start gap-2 font-display text-[18px] font-semibold leading-[1.45] text-fg" data-practice-result>
@@ -288,6 +288,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId }:
                   Opnieuw beginnen
                 </button>
               </div>
+              {next && <div className="flex justify-end">{next}</div>}
             </div>
           )}
         </div>

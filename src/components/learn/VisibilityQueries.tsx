@@ -57,8 +57,8 @@ export function VisibilityQueries({ paid, limit, queries, measurements }: { paid
                 <div className="flex items-center gap-4">
                   <Spark ms={ms} />
                   <div className="text-right text-xs">
-                    <p><span className="font-mono font-semibold">{ms.length ? Math.round((mentioned / ms.length) * 100) : 0}%</span> <span className="text-fg-subtle">genoemd</span></p>
-                    <p><span className="font-mono font-semibold">{ms.length ? Math.round((cited / ms.length) * 100) : 0}%</span> <span className="text-fg-subtle">geciteerd</span></p>
+                    <p><span className="font-semibold">{ms.length ? Math.round((mentioned / ms.length) * 100) : 0}%</span> <span className="text-fg-subtle">genoemd</span></p>
+                    <p><span className="font-semibold">{ms.length ? Math.round((cited / ms.length) * 100) : 0}%</span> <span className="text-fg-subtle">geciteerd</span></p>
                   </div>
                 </div>
               </div>

@@ -57,7 +57,7 @@ export function VideoPlayer({ video, title }: { video: VideoRef; title: string }
             {video.chapters.map((c, i) => (
               <li key={c.at}>
                 <button type="button" onClick={() => setChapter(i)} className={chapter === i ? "w-full rounded-md bg-bg-muted px-2.5 py-1.5 text-left text-sm" : "w-full rounded-md px-2.5 py-1.5 text-left text-sm text-fg-muted hover:bg-bg-muted"}>
-                  <span className="mr-2 font-mono text-xs text-fg-subtle">{Math.floor(c.at / 60)}:{String(c.at % 60).padStart(2, "0")}</span>
+                  <span className="mr-2 text-xs text-fg-subtle font-medium">{Math.floor(c.at / 60)}:{String(c.at % 60).padStart(2, "0")}</span>
                   {c.title}
                 </button>
               </li>

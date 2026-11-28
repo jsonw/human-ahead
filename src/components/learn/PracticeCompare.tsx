@@ -39,7 +39,7 @@ function summary(seen: Seen[]) {
 const STAGES = ["Kies", "Vergelijk", "Controleer", "Conclusie"] as const;
 const stageOf = (p: Phase) => (p === "choose" ? 0 : p === "compare" || p === "meaning" ? 1 : p === "followup" || p === "feedback" ? 2 : 3);
 
-export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: { practice: CompareDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string }) {
+export function PracticeCompare({ practice, stage, onState, lessonId, stepId, next }: { practice: CompareDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string; /** Volgende handeling na het resultaat (walkthrough: "Volgende stap"). */ next?: React.ReactNode }) {
   const [phase, setPhase] = useState<Phase>("choose");
   const [claim, setClaim] = useState<string | null>(null);
   const [check, setCheck] = useState<string | null>(null);
@@ -114,7 +114,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
   // Eén regel die zegt waar je vandaan komt, zodat je niet terug hoeft te kijken.
   const recap = cand && phase !== "choose" && phase !== "compare" && (
     <p className="mb-2 flex flex-wrap items-baseline gap-x-1.5 text-[12.5px] leading-snug text-fg-muted" data-practice-recap>
-      <span className="font-mono text-[10.5px] uppercase tracking-[0.08em]">Jouw uitspraak</span>
+      <span className="text-[12.5px] font-medium">Jouw uitspraak</span>
       <span className="text-fg">&ldquo;{cand.text}&rdquo;</span>
       {sum && <span>· {sum.head}</span>}
     </p>
@@ -128,7 +128,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
         <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
           {phase === "choose" && (
             <>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">1 · Kies een uitspraak</p>
+              <p className="text-[12.5px] text-fg-muted font-medium">1 · Kies een uitspraak</p>
               <h3 ref={heading} tabIndex={-1} className="mt-0.5 font-display text-[18px] font-semibold leading-snug text-fg outline-none">
                 {practice.question}
               </h3>
@@ -136,7 +136,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
               <div className="mt-3 grid gap-2.5 @xl:grid-cols-3" role="group" aria-label={practice.question}>
                 {practice.candidates.map((c, k) => (
                   <button key={c.id} type="button" onClick={(e) => pickClaim(c.id, e.currentTarget)} aria-pressed={claim === c.id} className={cn(SLIP, "min-h-[64px]", claim === c.id && "bg-bg-muted")} style={{ ["--in" as string]: `${k * 80}ms` }}>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-fg-muted">Uitspraak {String.fromCharCode(65 + k)}</span>
+                    <span className="text-[12.5px] text-fg-muted font-medium">Uitspraak {String.fromCharCode(65 + k)}</span>
                     <span className="text-[14.5px] leading-snug text-fg">{c.text}</span>
                   </button>
                 ))}
@@ -147,7 +147,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
 
           {phase === "compare" && cand && sum && (
             <div className="space-y-2.5" aria-live="polite">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">2 · Vergelijk met drie homepages</p>
+              <p className="text-[12.5px] text-fg-muted font-medium">2 · Vergelijk met drie homepages</p>
               <h3 ref={heading} tabIndex={-1} className="font-display text-[16.5px] font-semibold leading-snug text-fg outline-none">
                 &ldquo;{cand.text}&rdquo;
               </h3>
@@ -159,7 +159,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
                     <li key={r.name} className={cn("example-in rounded-[10px] px-3 py-2 ring-1 ring-inset", s.box)} style={{ ["--in" as string]: `${i * 140}ms` }}>
                       <p className="text-[13px] font-semibold leading-snug text-fg">{r.name}</p>
                       <p className="mt-0.5 text-[12.5px] leading-snug text-fg-muted">Homepage: &ldquo;{r.says}&rdquo;</p>
-                      <p className={cn("mt-1 flex items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.06em]", s.text)}>
+                      <p className={cn("mt-1 flex items-center gap-1 text-[12.5px] font-medium", s.text)}>
                         <Icon className="size-3.5 shrink-0" aria-hidden />
                         {s.label}
                       </p>
@@ -204,7 +204,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
           {phase === "followup" && (
             <>
               {recap}
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">3 · Controleer</p>
+              <p className="text-[12.5px] text-fg-muted font-medium">3 · Controleer</p>
               <h3 ref={heading} tabIndex={-1} className="mt-0.5 font-display text-[18px] font-semibold leading-snug text-fg outline-none">
                 {practice.followup.question}
               </h3>
@@ -212,7 +212,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
               <div className="mt-3 grid gap-2.5 @xl:grid-cols-3" role="group" aria-label={practice.followup.question}>
                 {practice.followup.options.map((o, k) => (
                   <button key={o.id} type="button" onClick={() => pickCheck(o.id)} aria-pressed={check === o.id} className={cn(SLIP, "min-h-[64px]", check === o.id && "bg-bg-muted")} style={{ ["--in" as string]: `${k * 80}ms` }}>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-fg-muted">Controle {String.fromCharCode(65 + k)}</span>
+                    <span className="text-[12.5px] text-fg-muted font-medium">Controle {String.fromCharCode(65 + k)}</span>
                     <span className="text-[14.5px] leading-snug text-fg">{o.text}</span>
                   </button>
                 ))}
@@ -241,7 +241,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
 
           {phase === "result" && cand && opt && sum && (
             <div className="space-y-3" aria-live="polite">
-              <h3 ref={heading} tabIndex={-1} className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted outline-none">
+              <h3 ref={heading} tabIndex={-1} className="text-[12.5px] text-fg-muted outline-none font-medium">
                 4 · Jouw conclusie
               </h3>
               <p className="font-display text-[17px] font-semibold leading-[1.5] text-fg" data-practice-result>
@@ -268,6 +268,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId }: 
                   Opnieuw beginnen
                 </button>
               </div>
+              {next && <div className="flex justify-end">{next}</div>}
             </div>
           )}
         </div>

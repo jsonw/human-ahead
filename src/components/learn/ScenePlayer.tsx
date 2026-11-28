@@ -134,8 +134,12 @@ export function ScenePlayer({
   const atEnd = inline && active === last;
   const sceneStep = Math.min(active, scene.steps.length - 1);
   const step = scene.steps[sceneStep];
-  // Bij de afronding staat het paneel open: daar staan "Rond deze les af" en de volgende les.
-  const showPanel = panelOpen || (walk && (atEnd || Boolean(step?.choice)));
+  // Het podium vertelt de les (pace "user"): de controlevraag staat op het podium en de afronding
+  // opent pas via "Rond de les af" op het laatste inzicht. Anders opent het paneel vanzelf bij de
+  // keuze en bij de afronding (daar staan "Rond deze les af" en de volgende les).
+  const stageLed = walk && scene.pace === "user";
+  const [finishOpen, setFinishOpen] = useState(false);
+  const showPanel = panelOpen || (walk && !stageLed && (atEnd || Boolean(step?.choice))) || (stageLed && atEnd && finishOpen);
   const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome({ wide });
 
   // Startpositie uit de URL (deep link), en daarna volgt de URL de stap.
@@ -238,7 +242,7 @@ export function ScenePlayer({
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
   const guideBody = (
     <>
-      <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+      <p className="flex items-center gap-2 text-[12.5px] text-fg-muted font-medium">
         <span className="grid h-5 min-w-5 place-items-center rounded-full bg-bg-inverse px-1.5 text-fg-inverse">{sceneStep + 1}</span>
         Kijk mee
       </p>
@@ -266,7 +270,7 @@ export function ScenePlayer({
             title={titleOf}
             aria-label={i === last && !inline ? "Afronden" : `${i + 1} · ${titleOf}`}
             className={cn(
-              "flex h-7 shrink-0 items-center gap-1.5 rounded-full font-mono text-[11px] transition-colors pointer-coarse:h-10",
+              "flex h-7 shrink-0 items-center gap-1.5 rounded-full text-[12.5px] transition-colors pointer-coarse:h-10 font-medium",
               on ? "bg-bg-inverse px-2.5 text-fg-inverse" : i === last && !inline ? "border border-line-strong px-2.5 text-fg hover:border-edge" : "w-[29px] justify-center border border-line-strong text-fg hover:border-edge pointer-coarse:w-10",
             )}
           >
@@ -290,13 +294,13 @@ export function ScenePlayer({
   const legend = (tones.length > 0 || kinds.length > 0) && (
     <ul className="flex flex-wrap items-center gap-3" aria-label="Legenda">
       {tones.map((t) => (
-        <li key={t} className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
+        <li key={t} className="inline-flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
           <span className="size-2.5 rounded-[2px] border border-edge" style={{ backgroundColor: TONE[t].side }} aria-hidden />
           {TONE_LABEL[t]}
         </li>
       ))}
       {kinds.map((k) => (
-        <li key={k} className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.06em] text-fg-muted">
+        <li key={k} className="inline-flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
           <span className="font-sans text-[12px] leading-none text-fg" aria-hidden>
             {k === "arrow" ? "→" : k === "exchange" ? "⇄" : k === "possible" ? "⇢" : "┈"}
           </span>
@@ -307,7 +311,7 @@ export function ScenePlayer({
   );
 
   const orientation = position && (
-    <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">
+    <p className="text-[12.5px] text-fg-subtle font-medium">
       Module {String(position.moduleNumber).padStart(2, "0")} · {position.moduleTitle} · les {position.lessonIndex} van {position.lessonTotal}
     </p>
   );
@@ -349,9 +353,12 @@ export function ScenePlayer({
             legend={legend || undefined}
             guide={guide}
             marks={guideMarks}
+            picked={stageLed ? picked : null}
+            onPick={stageLed ? setPicked : undefined}
+            onFinish={stageLed && !finishOpen ? () => setFinishOpen(true) : undefined}
             inspect={selectedDef && (
               <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-70">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
+                <p className="text-[12.5px] opacity-70 font-medium">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
                 <p className="mt-1 font-display text-[16px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
                 <p className="mt-1 text-[13.5px] leading-snug opacity-85">{selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
               </div>
@@ -363,7 +370,7 @@ export function ScenePlayer({
           <div className="relative flex min-h-0 min-w-0 flex-col">
             <div className={cn("relative flex min-h-0 flex-col", exhibit ? "min-h-[22rem] flex-[1_1_56%]" : "flex-1")}>
               {scene.model && (
-                <p className="pointer-events-none absolute left-[18px] top-[14px] z-10 rounded-full border border-line-strong bg-bg-elevated px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted" data-model>
+                <p className="pointer-events-none absolute left-[18px] top-[14px] z-10 rounded-full border border-line-strong bg-bg-elevated px-2.5 py-1 text-[12.5px] text-fg-muted font-medium" data-model>
                   {scene.model}
                 </p>
               )}
@@ -389,7 +396,7 @@ export function ScenePlayer({
               {/* Geselecteerd object: inkt-tooltipkaart met familie, naam en één zin (bord 1h). */}
               {selectedDef && (
                 <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] opacity-70">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
+                  <p className="text-[12.5px] opacity-70 font-medium">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
                   <p className="mt-1 font-display text-[16px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
                   <p className="mt-1 text-[13.5px] leading-snug opacity-85">{selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
                 </div>
@@ -407,11 +414,11 @@ export function ScenePlayer({
         {/* Canvas: het paneel ingeklapt tot een smalle balk (alleen op brede schermen). */}
         {canvas && !showPanel && (
           <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel="closed">
-            <button type="button" onClick={togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label={walk ? "Verdieping tonen" : "Uitleg tonen"} title={walk ? "Verdieping: uitleg, achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={false}>
+            <button type="button" onClick={togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label={walk ? "Lees de volledige uitleg" : "Uitleg tonen"} title={walk ? "De volledige uitleg om na te lezen, met achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={false}>
               <PanelRightOpen className="size-[18px]" aria-hidden />
             </button>
-            <span className="font-mono text-[11px] tabular-nums text-fg-muted [writing-mode:vertical-rl]">{walk ? "Verdieping" : `Stap ${sceneStep + 1} / ${scene.steps.length}`}</span>
-            <button type="button" onClick={() => go(active + 1)} disabled={active >= last} className="mt-auto grid size-10 place-items-center rounded-[10px] bg-bg-inverse text-fg-inverse disabled:opacity-40" aria-label="Volgende stap">
+            <span className="text-[12.5px] font-medium tabular-nums text-fg-muted [writing-mode:vertical-rl]">{walk ? "Volledige uitleg" : `Stap ${sceneStep + 1} / ${scene.steps.length}`}</span>
+            <button type="button" onClick={() => go(active + 1)} disabled={active >= last} className={cn("mt-auto grid size-10 place-items-center rounded-[10px] disabled:opacity-40", walk ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "bg-bg-inverse text-fg-inverse")} aria-label="Volgende stap">
               <ArrowRight className="size-4" aria-hidden />
             </button>
           </div>
@@ -422,13 +429,13 @@ export function ScenePlayer({
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
             {orientation}
             <div className={cn("flex items-center justify-between gap-3", orientation && "mt-2")}>
-              <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-info-text">
+              <p className="text-[13px] font-semibold text-info-text">
                 Stap {sceneStep + 1} van {scene.steps.length}
               </p>
               <span className="flex items-center gap-2">
                 <Badge hue={badge.hue}>{badge.label}</Badge>
                 {canvas && (
-                  <button type="button" onClick={togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label={walk ? "Verdieping sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Verdieping sluiten" : "Uitleg inklappen"} aria-expanded>
+                  <button type="button" onClick={togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
                     <PanelRightClose className="size-4" aria-hidden />
                   </button>
                 )}
@@ -436,7 +443,10 @@ export function ScenePlayer({
             </div>
 
             {walk ? (
-              <p className="mt-[18px] font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">Verdieping bij deze stap</p>
+              <>
+                <p className="mt-[18px] text-[13px] font-medium text-fg-muted">{stageLed ? "Volledige uitleg om na te lezen" : "Verdieping bij deze stap"}</p>
+                {stageLed && <h2 className="mt-1 font-display text-[22px] font-semibold leading-tight">{step.title}</h2>}
+              </>
             ) : (
               <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
             )}
@@ -531,7 +541,7 @@ export function ScenePlayer({
               </div>
             )}
 
-            {step.choice && (
+            {step.choice && !stageLed && (
               <div className="mt-[18px]" data-choice>
                 <p className="text-[17px] font-semibold">{step.choice.prompt}</p>
                 <div className="mt-2.5 grid gap-2" role="group" aria-label={step.choice.prompt}>
@@ -595,7 +605,7 @@ export function ScenePlayer({
                 )}
               </div>
             ) : (
-              <button type="button" onClick={() => go(active + 1)} className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-bg-inverse text-[16px] font-medium text-fg-inverse transition-opacity hover:opacity-[0.88]">
+              <button type="button" onClick={() => go(active + 1)} className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-[10px] text-[16px] font-medium transition-opacity", walk ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]")}>
                 {!inline && sceneStep === scene.steps.length - 1 ? "Naar afronden" : inline && active === last - 1 ? "Naar de afsluiting" : "Volgende stap"}
                 <ArrowRight className="size-4" aria-hidden />
               </button>
@@ -750,7 +760,7 @@ function FinaleBody({ finale, outcomes, actionFirst = false }: { finale: Finale;
                     <span className="text-fg">{s.title}</span>
                   )}
                   {s.note && <span> · {s.note}</span>}
-                  {s.accessed && <span className="font-mono text-[11px] text-fg-muted"> · geraadpleegd {s.accessed}</span>}
+                  {s.accessed && <span className="text-[12.5px] text-fg-muted font-medium"> · geraadpleegd {s.accessed}</span>}
                 </li>
               ))}
             </ul>

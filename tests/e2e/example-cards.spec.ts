@@ -49,7 +49,7 @@ test.describe("walkthrough: de les op het podium", () => {
     await expect(head.getByRole("heading", { level: 2 })).toHaveText("Van vier antwoorden naar twee keuzes");
     await expect(head).toContainText("Bekijk wat de vier antwoorden");
     // Het paneel is een verdieping die je zelf opent.
-    await expect(page.getByRole("button", { name: "Verdieping tonen" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Lees de volledige uitleg" })).toBeVisible();
     await expect(page.locator("[data-step-panel]")).toBeHidden();
     // Met minder beweging staat de stap meteen in de eindtoestand: het inzicht staat er.
     const insight = canvas.locator("[data-walk-insight]");
@@ -70,7 +70,7 @@ test.describe("walkthrough: de les op het podium", () => {
     await insight.getByRole("button", { name: "Volgende stap" }).click();
     await expect(head.getByRole("heading", { level: 2 })).toHaveText("Positionering, waardepropositie en boodschap");
     // Verdieping openen kan altijd.
-    await page.getByRole("button", { name: "Verdieping tonen" }).click();
+    await page.getByRole("button", { name: "Lees de volledige uitleg" }).click();
     await expect(page.locator("[data-step-panel]")).toContainText("Verdieping bij deze stap");
   });
 

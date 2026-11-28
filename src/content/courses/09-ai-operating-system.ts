@@ -30,7 +30,7 @@ export const aiOperatingSystem: Course = {
       title: "Stop met losse tools",
       promise: "Je begint bij het probleem, niet bij de tool.",
       lessons: [
-        { slug: "van-tool-first-naar-probleem-first", scene: "probleem-first", version: 2, title: "Van tool-first naar probleem-first", kind: "read", minutes: 12, free: true, summary: "Waarom 'we hebben nu Copilot' geen strategie is, en wat wel." },
+        { slug: "van-tool-first-naar-probleem-first", scene: "probleem-first", version: 3, title: "Van tool-first naar probleem-first", kind: "read", minutes: 12, free: true, summary: "Waarom 'we hebben nu Copilot' geen strategie is, en wat wel." },
         { slug: "inventariseer-wat-er-al-gebruikt-wordt", scene: "inventariseer-wat-er-al-gebruikt-wordt", version: 2, title: "Inventariseer wat er al gebruikt wordt", kind: "exercise", minutes: 30, summary: "Inclusief de tools waar niemand toestemming voor heeft gevraagd. Een register in een uur." },
       ],
       quiz: [

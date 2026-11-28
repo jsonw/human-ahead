@@ -1,0 +1,133 @@
+# De visualisatie is de les (28 november 2026)
+
+Aanleiding: masterrework "The visual is the lesson". De les was verdeeld over vijf plekken (diagram, zwevende voorbeeldkaart, rechterpaneel, kijkwijzer linksboven, tooltips). De leerling moest zelf verbinden wat bij elkaar hoort. Beslissing: **het podium vertelt de hele les**. Het rechterpaneel is alleen nog de volledige uitleg om na te lezen, en staat standaard dicht.
+
+Eerst in één referentieles: *Van tool-first naar probleem-first* (AI Operating System, les 1). Geen uitrol naar andere lessen vóór die les met echte deelnemers is getest (zie [Nog niet](#nog-niet)).
+
+![Voor: stap 2 met diagram, voorbeeldkaart en rechterpaneel](img/visual-lesson/voor-stap-2.jpg)
+![Na: stap 2, het citaat van verkoop naast de levertijdvragen, de les wacht op "Verder"](img/visual-lesson/na-stap-2.jpg)
+
+*Voor (live, donker thema) en na (lokaal, licht thema), 1440 × 900.*
+
+## 1. Het leermoment (beat)
+
+Een stap is een reeks **leermomenten** (`step.story`). Elk moment:
+
+| Veld | Betekenis |
+|---|---|
+| `say` | De uitleg, één of twee korte zinnen (B1). Ten hoogste 160 tekens (unit-test). |
+| `at` | Het object waar het moment bij hoort. De vertelkaart staat ernaast en het object krijgt het nummer. |
+| `lines` | Het concrete materiaal: een citaat, een meting, de onderdelen van een definitie. Ten hoogste 4 regels van 120 tekens. |
+| `tag` | Soort materiaal, in woorden: Voorbeeld, Begrip, Let op, Vraag, Meting. Een meting zegt er altijd bij dat het voorbeeldcijfers zijn. |
+| `show` / `flow` / `state` / `highlight` | Wat er op dat moment op het podium gebeurt. Een moment zonder eigen beweging laat zijn object oplichten (signaleren). |
+| `t` | Gezet door `buildScene`: het begin van het moment op de tijdlijn. Daar wacht de speler. |
+
+`buildScene` speelt de momenten na elkaar af (eerst wat de stap dimt of verbergt, dan elk moment, dan wat de stap verder zet), met één camerabeweging aan het begin op wat er aan het eind staat. De camera reist dus niet mee met elk moment. Lijnen naar een object dat verdwijnt, verdwijnen mee.
+
+## 2. Tempo van de leerling
+
+Scèneveld `pace: "user"` (standaard `"auto"`).
+
+- De klok wacht aan het begin van elk volgend moment tot de leerling op **Verder** klikt. Verder kan pas als de beweging van het huidige moment klaar is: geen belangrijke beweging terwijl je leest, en geen leesrace.
+- **Nog eens** speelt alleen dit moment opnieuw; de nummers bovenaan springen terug naar een eerder moment. Vooruit gaat alleen met Verder.
+- Na het laatste moment en de laatste beweging: **Verder** opent het inzicht ("Dit neem je mee") met *Bekijk opnieuw* (secundair) en *Volgende stap* (primair).
+- Minder beweging: dezelfde momenten, één tegelijk, zonder animatie (de stap staat in zijn eindtoestand).
+- Het tempo-instelling (1×, 0,75×, …) blijft voor de beweging zelf; hij is geen vervanging voor opdelen.
+- De leestijdschatting (`readTime`) bepaalt in deze vorm niets meer: er is geen vaste wachttijd en geen automatisch doorgaan.
+
+Technisch: `SceneView` kreeg `pace`, `advanceKey`, `beatJump` en `onBeatWait`. Op het rustpunt tekent de speler het rustpunt zelf (niet het frame erna), zodat het volgende object niet al doorschemert.
+
+## 3. Wat waar staat
+
+| Wat | Waar | Wanneer |
+|---|---|---|
+| Stap, soort, vraag van de stap, wat je gaat zien (`lead`) | kop van het podium | altijd |
+| Het leermoment, met citaat of meting | vertelkaart naast het object (laptop), onder het model (telefoon) | één tegelijk, tot Verder |
+| Uitleg bij een object | inspector naast het object | als je erop klikt |
+| Oefening (indelen, probleemkaart) | onderin het podium; op een lage laptop rechts | in de oefenstap |
+| Controlevraag en het gevolg van je keuze | onderin het podium, het gevolg in het model | als de situatie verteld is |
+| Wat je meeneemt, Volgende stap | onderin het podium | na het laatste moment |
+| Afronding (Rond deze les af, volgende les) | paneel | na "Rond de les af" op het laatste inzicht |
+| Volledige uitleg, leerdoel, bronnen | paneel "Lees de volledige uitleg" | als je het opent (standaard dicht) |
+| Tekstalternatief | `alt` per stap (schermlezer), de vertelkaart is een live-regio, de volledige uitleg in het paneel, het artikel onder de les | altijd |
+
+De vertelkaart kiest per moment één kant (rechts, links, onder, boven) waar ze het object, zijn label en de objecten die in de stap nog komen het minst bedekt. Wordt die kant tijdens de camerabeweging duidelijk slechter, dan wisselt ze één keer. Test: op 1280 × 720 overlapt de kaart haar object niet.
+
+## 4. Knoppen: één primaire actie per plek
+
+| Niveau | Stijl | Voorbeelden |
+|---|---|---|
+| Primair | inkt (`bg-bg-inverse`), één per plek | Verder, Volgende stap, Klaar, Rond de les af |
+| Secundair | rustig grijs vlak (`bg-bg-muted`, ring `line`) | Bekijk opnieuw, Aanpassen, Download, Kopieer, Andere keuze |
+| Tertiair | tekst of icoon | Nog eens, Vorige vraag, Opnieuw beginnen, Lees de volledige uitleg, Legenda |
+
+- De afspeelknop is in de nieuwe lesvorm grijs: de leerhandeling (Verder) is primair.
+- "Start gratis" in de lesbalk is een omlijnde knop, geen inktvlak meer. De registratie blijft bereikbaar, maar concurreert niet met de les.
+- De knop "Volgende stap" onderin het paneel en in de ingeklapte paneelbalk is in walkthrough-lessen secundair.
+
+## 5. Typografie
+
+- **Instrument Sans**: lestekst, labels, knoppen, ondertitels, stapnummers, objectnamen op het podium (12,5 px, halfvet, gewone hoofdletters).
+- **Bricolage Grotesque**: titels en grote uitspraken.
+- **JetBrains Mono**: alleen code, sneltoetsen (kbd) en technische gegevens.
+
+Doorgevoerd in de lesspeler, de oefeningen, de cursusintroductie, de producttour, de bediening van het podium, de cursuspagina's in de app, de `eyebrow`-stijl en `Badge`. De objectnamen worden nog in kapitalen gemeten voor de labelindeling: ruim genoeg voor gewone letters, dus de indeling van alle scènes blijft gelijk. Niet gewijzigd: de mono-accenten op de marketingpagina's (een kort decoratief label hier en daar); die vallen onder "beperkte decoratieve metadata".
+
+## 6. Nieuwe leerhandeling: zelf formuleren (`practice.kind = "define"`)
+
+De leerling schrijft een eigen probleem op, één veld tegelijk (taak, wat er misgaat, hoe vaak, impact, wat nog onbekend is). Feedback per veld kijkt alleen of het antwoord concreet en meetbaar is (eenvoudige taalregels; dat staat er ook bij), niet of het klopt. De kaart:
+
+- staat alleen in deze browser (`ha-probleemkaart-v1`); er gaat niets naar een server en de analytics krijgen alleen of een veld bruikbaar was, nooit de tekst;
+- is te downloaden als `probleemkaart.md` en te kopiëren;
+- kan naast het uitgewerkte voorbeeld van de groothandel gelegd worden.
+
+Er is geen opslag in het account, omdat het LMS daar nu geen werkproduct voor heeft. Dat staat er eerlijk bij ("Bewaard in deze browser").
+
+Elke oefening heeft na het resultaat nu een primaire **Volgende stap** (ook in de andere walkthrough-lessen).
+
+## 7. De referentieles: van 7 naar 9 stappen
+
+| Nieuw | Vorm | Was | Wat er bijkomt |
+|---|---|---|---|
+| 1 Drie licenties, en welk probleem lossen ze op? | 3 momenten | 1 Tool-first | de mail van de directie als moment; definitie tool-first |
+| 2 Waar verliest het bedrijf tijd? | 5 momenten | 2 Vraag 1 | de drie citaten staan bij hun eigen taak (offerteaanvragen, facturen, levertijdvragen) in plaats van in een losse kaart |
+| 3 Hoe vaak, hoe lang, en wat gaat er mis? | 3 momenten | nieuw | meten, **nulmeting** (definitie), schatting is geen meting, niet meteen naar euro's |
+| 4 Is het herhalend en voorspelbaar? | oefening indelen | 3 Vraag 2 | de tabel wordt een oefening; kiezen waar je begint |
+| 5 Welke oplossing past bij welk probleem? | oefening indelen | 5 Koppel | drie routes (afspraak, gewone software, AI met controle); grenzen van AI, gegevens, controle |
+| 6 Wat is het kleinste experiment? | 3 momenten | 4 Vraag 3 | succescriterium vooraf, wat je doet als het niet werkt |
+| 7 Jouw probleemkaart | oefening zelf formuleren | TryIt in het artikel | de oefening staat op het podium en levert een kaart op |
+| 8 Controleer jezelf | 2 momenten + vraag op het podium | 6 Check | dezelfde vraag, nu op het podium |
+| 9 Tool-first of probleem-first | 4 momenten | 7 Samengevat | uitproberen mag, opschalen zonder doel is een risico |
+
+Behoud: elke alinea uit de oude stappen staat in een moment of in de volledige uitleg (`body`) van de nieuwe stap. Het artikel onder de les blijft, met dezelfde rollen als op het podium en de nulmeting erbij. Twee onbewezen algemene uitspraken zijn genuanceerd ("vrijwel iedereen", "het enige deel dat werkt"). Bronnen en claims: [tool-first-bronnen.md](tool-first-bronnen.md). Inventaris van alle lessen: [content-inventory.md](content-inventory.md).
+
+## 8. Onderzoek, keuzes en aannames
+
+| Uit onderzoek (Mayer, *Multimedia Learning*) | Hoe hier toegepast |
+|---|---|
+| Segmenting: opdelen in stukken die de leerling zelf doorloopt | leermomenten met Verder |
+| Signaling: aanwijzen waar je moet kijken | nummer bij het object, object licht op, rest gedimd |
+| Spatial contiguity: uitleg naast het beeld | vertelkaart naast haar object |
+| Temporal contiguity: woord en beeld tegelijk | het moment verschijnt met zijn beweging |
+| Coherence: weglaten wat niet helpt | geen paneel, geen losse voorbeeldkaart, één primaire knop |
+| Pretraining: begrippen vóór het proces | definitie van tool-first en nulmeting vóór de oefeningen |
+| Generative learning | indelen, kiezen, zelf formuleren |
+
+**Ontwerpkeuzes, geen onderzoeksresultaat:** de maximale lengte van een moment (160 tekens), vier regels materiaal, de plaatsingsregels van de kaart, het aantal momenten per stap (3 tot 5). **Niet aangenomen:** een vaste animatieduur of leestijd; de leerling bepaalt het tempo.
+
+## 9. Kwaliteitscontrole (28 november 2026)
+
+- TypeScript en ESLint schoon.
+- Unit: 115 tests, waaronder: elk leermoment heeft een begintijd, begint niet vóór het vorige, en zijn object staat in beeld als het moment wacht; elke stap past op een laptoppodium van 1280 px.
+- E2E (productiebuild): 99 bestaande tests slagen (8 overgeslagen zonder auth-omgeving), plus 7 nieuwe voor deze les, elk op desktop, tablet en telefoon (21): wachten zonder auto-doorgaan, Nog eens, inzicht na het laatste moment, primair tegenover secundair, kaart naast het object op 1280 × 720, de probleemkaart (feedback, download, bewaren na herladen), controlevraag op het podium, afronding, minder beweging, telefoon.
+- Visueel: 30 referentiebeelden; 8 bijgewerkt door het nieuwe lettertype (cursuspagina en GEO-artikel).
+- Handmatig in de browser: alle negen stappen op 1440 × 900, stap 2 en 3 op 1280 × 720, stap 2 op een telefoon.
+
+Een geslaagde test is nodig, maar geen bewijs dat de les begrijpelijk is. Er is **niet** met deelnemers getest.
+
+## Nog niet
+
+- Gebruikerstest met 5 tot 6 ondernemers (protocol: `walkthrough-usability-test.md`, aangevuld met: begrijpt de deelnemer *nulmeting* in eigen woorden, en maakt hij een probleemkaart die een collega herkent?).
+- Uitrol naar de andere lessen van AI Operating System, daarna andere cursussen. Per les: momenten schrijven, inhoud en bronnen controleren. De inventaris laat zien hoeveel er nog ligt.
+- De probleemkaart in het account bewaren zodra het LMS werkproducten kan opslaan.
+- De mono-accenten op de marketingpagina's nalopen.

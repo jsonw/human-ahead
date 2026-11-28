@@ -64,7 +64,7 @@ function Body({ example: ex }: { example: StepExample }) {
             const role = ROLE[m.role] ?? ROLE.user;
             return (
               <li key={i} className="example-in" style={d(i)}>
-                <p className="mb-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{m.who}</p>
+                <p className="mb-1 text-[12.5px] text-fg-muted font-medium">{m.who}</p>
                 <div className={cn("flex items-start gap-2 rounded-[10px] px-3 py-2 text-[14px] leading-snug text-fg ring-1 ring-inset", role.cls, m.role === "system" && "border border-dashed border-line-strong ring-0")}>
                   <p className="min-w-0 flex-1 whitespace-pre-line">{m.text}</p>
                   {m.mark && <Mark tone={m.mark} className="mt-0.5" />}
@@ -82,7 +82,7 @@ function Body({ example: ex }: { example: StepExample }) {
           className={cn("example-in rounded-[10px] p-3 ring-1 ring-inset", s.tone === "weak" ? "bg-warn-soft ring-warn" : s.tone === "strong" ? "bg-ok-soft ring-ok" : "bg-bg ring-line")}
           style={d(i * 2)}
         >
-          <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">
+          <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
             {s.tone === "weak" && <Mark tone="warn" className="size-3.5" />}
             {s.tone === "strong" && <Mark tone="ok" className="size-3.5" />}
             {s.label}
@@ -99,7 +99,7 @@ function Body({ example: ex }: { example: StepExample }) {
     case "doc":
       return (
         <div className="overflow-hidden rounded-[10px] bg-bg ring-1 ring-inset ring-line">
-          {ex.name && <p className="border-b border-line px-3 py-1.5 font-mono text-[11px] text-fg-muted">{ex.name}</p>}
+          {ex.name && <p className="border-b border-line px-3 py-1.5 text-[12.5px] text-fg-muted font-medium">{ex.name}</p>}
           <ol className="space-y-0.5 px-3 py-2.5 text-[14px] leading-snug text-fg">
             {ex.lines.map((l, i) => {
               const on = ex.highlight.includes(i);
@@ -120,7 +120,7 @@ function Body({ example: ex }: { example: StepExample }) {
           {ex.items.map((it, i) => (
             <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-bg px-3 py-2 ring-1 ring-inset ring-line" style={d(i)}>
               {ex.numbered ? (
-                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-muted font-mono text-[11px] text-fg" aria-hidden>
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-muted text-[12.5px] text-fg font-medium" aria-hidden>
                   {i + 1}
                 </span>
               ) : it.state ? (
@@ -146,7 +146,7 @@ function Body({ example: ex }: { example: StepExample }) {
               <thead>
                 <tr className="bg-bg-muted">
                   {ex.head.map((h) => (
-                    <th key={h} scope="col" className="px-3 py-2 font-mono text-[10.5px] font-normal uppercase tracking-[0.06em] text-fg-muted">
+                    <th key={h} scope="col" className="px-3 py-2 text-[12.5px] font-normal text-fg-muted">
                       {h}
                     </th>
                   ))}

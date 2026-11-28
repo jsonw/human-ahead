@@ -32,7 +32,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
         const correctId = q.options?.find((o) => o.correct)?.id;
         return (
           <section key={q.id} className="surface p-6">
-            <p className="font-mono text-xs text-fg-subtle">Vraag {i + 1}{q.kind === "reflection" && " · reflectie"}</p>
+            <p className="text-xs text-fg-subtle font-medium">Vraag {i + 1}{q.kind === "reflection" && " · reflectie"}</p>
             <h2 className="mt-2 font-display text-lg font-semibold leading-snug">{q.prompt}</h2>
 
             {q.kind === "reflection" ? (
@@ -68,7 +68,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
                           show && !isChosen && !isCorrect && "border-line opacity-60",
                         )}
                       >
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong font-mono text-micro">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong text-[12.5px] font-medium">
                           {show && isCorrect ? <Check className="size-3 text-accent-text" aria-hidden /> : show && isChosen ? <X className="size-3 text-error-text" aria-hidden /> : o.id.toUpperCase()}
                         </span>
                         {o.text}

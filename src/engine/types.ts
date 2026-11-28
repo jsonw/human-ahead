@@ -298,7 +298,45 @@ export const practiceComposeSchema = z.object({
   /** Bewaar de keuzes in deze browser onder deze sleutel (voor een latere kaart in de les). */
   store: z.string().optional(),
 });
-export const practiceSchema = z.discriminatedUnion("kind", [practiceComposeSchema, practiceCompareSchema, practiceClassifySchema]);
+/**
+ * Zelf formuleren (masterrework 28-11-2026): de leerling beschrijft een eigen situatie in een paar
+ * velden (bijvoorbeeld een probleemkaart). Geen goed of fout antwoord; wel feedback per veld op wat
+ * meetbaar of concreet genoeg is. Het resultaat is een kaart die je bewaart (in deze browser) en
+ * downloadt. Niets wordt naar een server gestuurd.
+ */
+export const practiceDefineSchema = z.object({
+  kind: z.literal("define"),
+  task: z.string().min(1),
+  /** Kop van de kaart die de leerling maakt ("Mijn probleemkaart"). */
+  title: z.string().min(1),
+  /** Object op het podium dat de kaart wordt. */
+  object: z.string().min(1),
+  fields: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        /** Korte naam op de kaart ("Taak"). */
+        label: z.string().min(1),
+        question: z.string().min(1),
+        hint: z.string().optional(),
+        placeholder: z.string().optional(),
+        /** Object dat oplicht als dit veld ingevuld is. */
+        object: z.string().optional(),
+        /** Waar de feedback op let: concreet (tekst), hoe vaak (frequentie), meetbaar (getal), of open (wat je nog niet weet). */
+        check: z.enum(["concrete", "frequency", "measure", "open"]).default("concrete"),
+      }),
+    )
+    .min(2)
+    .max(6),
+  /** Een uitgewerkt voorbeeld uit de les, per veld; de leerling kan het naast de eigen kaart leggen. */
+  sample: z.object({ name: z.string().min(1), values: z.record(z.string(), z.string()) }).optional(),
+  /** Wat de leerling hierna nog moet doen (een kaart is nog geen meting). */
+  verify: z.string().optional(),
+  /** Bewaar de kaart in deze browser onder deze sleutel. */
+  store: z.string().min(1),
+});
+export const practiceSchema = z.discriminatedUnion("kind", [practiceComposeSchema, practiceCompareSchema, practiceClassifySchema, practiceDefineSchema]);
+export type PracticeDefine = z.infer<typeof practiceDefineSchema>;
 export type Practice = z.infer<typeof practiceSchema>;
 export type PracticeCompose = z.infer<typeof practiceComposeSchema>;
 export type PracticeCompare = z.infer<typeof practiceCompareSchema>;
@@ -356,8 +394,29 @@ export const stepDefSchema = z.object({
     .optional(),
   /** Verdieping: ingeklapt onder de uitleg (techniek, uitzonderingen, bronnen). */
   more: z.object({ title: z.string(), body: z.array(z.string()).min(1) }).optional(),
+  /**
+   * De les op het podium (masterrework 28-11-2026): de stap als een reeks leermomenten. Elk moment
+   * hoort bij één object, verschijnt naast dat object, en blijft staan tot de leerling verder gaat.
+   * `say` is de uitleg (één of twee korte zinnen), `lines` het concrete materiaal (citaat, meting,
+   * definitie). De kijkwijzer en de nummers volgen hieruit.
+   */
+  story: z
+    .array(
+      z.object({
+        say: z.string().min(1),
+        at: z.string().optional(),
+        lines: z.array(z.string().min(1)).max(4).optional(),
+        /** Soort materiaal, in woorden bij de tekst (niet alleen kleur). */
+        tag: z.enum(["voorbeeld", "definitie", "let-op", "vraag", "meting"]).optional(),
+        /** Gezet door buildScene: het begin van dit moment op de tijdlijn (ms); daar wacht de speler. */
+        t: z.number().min(0).optional(),
+      }),
+    )
+    .max(6)
+    .optional(),
 });
 export type StepDef = z.infer<typeof stepDefSchema>;
+export type StoryBeat = NonNullable<StepDef["story"]>[number];
 
 export const sceneDefSchema = z
   .object({
@@ -397,6 +456,11 @@ export const sceneDefSchema = z
      * paneel rechts is een verdieping die je zelf opent. Eerst in twee referentielessen.
      */
     walkthrough: z.boolean().default(false),
+    /**
+     * Tempo (masterrework 28-11-2026): "user" laat elk leermoment staan tot de leerling verder gaat;
+     * "auto" gaat door na een leestijd. Eerst in de referentieles.
+     */
+    pace: z.enum(["auto", "user"]).default("auto"),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));
@@ -423,11 +487,14 @@ export const sceneDefSchema = z
       } else if (pr?.kind === "compare") {
         if (!ids.has(pr.subject) || !ids.has(pr.against)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: vergelijking wijst naar een onbekend object` });
         for (const c of pr.candidates) if (c.seen.length !== pr.rivals.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: uitspraak ${c.id} heeft niet voor elke tegenpartij een oordeel` });
+      } else if (pr?.kind === "define") {
+        for (const o of [pr.object, ...pr.fields.map((f) => f.object)]) if (o && !ids.has(o)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: kaart wijst naar onbekend object ${o}` });
       } else if (pr) {
         for (const p of pr.parts) if (!ids.has(p.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening wijst naar onbekend object ${p.object}` });
         if (!ids.has(pr.result.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening heeft onbekend resultaatobject ${pr.result.object}` });
         for (const p of pr.parts) if (!pr.result.template.includes(`{${p.id}}`)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: de zin mist de plek {${p.id}}` });
       }
+      for (const b of s.story ?? []) if (b.at && !ids.has(b.at)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: leermoment hoort bij onbekend object ${b.at}` });
       const ex = s.example;
       if (ex?.at && !ids.has(ex.at)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: voorbeeld hangt aan onbekend object ${ex.at}` });
       if (ex?.kind === "doc") for (const h of ex.highlight) if (h >= ex.lines.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: voorbeeld markeert regel ${h}, die bestaat niet` });

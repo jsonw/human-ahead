@@ -33,7 +33,7 @@ export function AuditForm({ dimensions }: { dimensions: Dim[] }) {
               <input type="range" name={d.key} min={0} max={100} value={scores[d.key]} onChange={(e) => setScores((s) => ({ ...s, [d.key]: Number(e.target.value) }))} className="w-full accent-[var(--accent)]" aria-label={d.label} />
               <p className="mt-0.5 text-xs text-fg-subtle">{d.hint}</p>
             </div>
-            <span className="font-mono text-sm sm:text-right">{scores[d.key]}</span>
+            <span className="text-sm sm:text-right font-medium">{scores[d.key]}</span>
           </li>
         ))}
       </ul>

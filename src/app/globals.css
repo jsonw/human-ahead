@@ -410,9 +410,11 @@
 
 /* Kopje-patroon: IN DEZE LES, WAT JE LEERT, VOORTGANG */
 @utility eyebrow {
-  font-family: var(--font-mono);
+  /* Masterrework 28-11-2026: Instrument Sans in plaats van mono; mono alleen nog voor code en techniek. */
+  font-family: var(--font-sans);
   font-size: var(--text-label);
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--fg-muted);
 }

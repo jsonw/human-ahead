@@ -98,10 +98,10 @@ export function LessonSidebar({
                       <Folder hue={hue} open className="hidden group-open:inline-block" />
                     </span>
                     <span className="min-w-0 flex-1 text-[14px] leading-[1.3]">
-                      <span className="font-mono text-[11px] font-semibold text-fg-muted">{String(mi + 1).padStart(2, "0")}. </span>
+                      <span className="text-[12.5px] font-semibold text-fg-muted">{String(mi + 1).padStart(2, "0")}. </span>
                       <span className="font-semibold">{m.title}</span>
                     </span>
-                    <span className="shrink-0 pt-0.5 font-mono text-[11px] tabular-nums text-fg-muted">
+                    <span className="shrink-0 pt-0.5 text-[12.5px] tabular-nums text-fg-muted font-medium">
                       {moduleDone}/{m.lessons.length}
                     </span>
                   </summary>
@@ -133,7 +133,7 @@ export function LessonSidebar({
                               <Circle className="mt-0.5 size-3.5 shrink-0 text-fg-subtle opacity-60" strokeWidth={1.6} aria-hidden />
                             )}
                             <span className="min-w-0 flex-1">{l.title}</span>
-                            {locked && <span className="mt-px shrink-0 rounded-full border border-line px-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-fg-muted">Ahead</span>}
+                            {locked && <span className="mt-px shrink-0 rounded-full border border-line px-1.5 text-[12.5px] text-fg-muted font-medium">Ahead</span>}
                             <span className="sr-only">{isDone ? " (afgerond)" : locked ? " (hoort bij Ahead)" : active ? " (huidige les)" : ""}</span>
                           </Link>
                         </li>

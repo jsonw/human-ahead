@@ -57,3 +57,5 @@ Overslaan kan bij elke stap. Opnieuw bekijken via "Zo werkt Human Ahead" in de k
 - Uitrol van de walkthrough naar alle lessen: eerst de twee referentielessen testen met gebruikers (zie `walkthrough-usability-test.md`).
 - `lead` en `takeaway` per stap voor de andere lessen schrijven (het mechanisme valt nu terug op leerdoel en voorbeeld).
 - Een tour buiten de walkthrough-lessen, en een vaste plek voor "Zo werkt Human Ahead" in het accountmenu.
+
+> **Vervolg (28-11-2026):** in de referentieles *Van tool-first naar probleem-first* vertelt het podium de hele les in leermomenten, in het tempo van de leerling; het paneel heet nu "Lees de volledige uitleg". Zie `visual-is-the-lesson.md`.

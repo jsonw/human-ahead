@@ -122,7 +122,7 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
                   {chips.map((chip) => (
                     <li
                       key={chip.label}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-2.5 py-1 font-mono text-micro uppercase tracking-[0.1em] text-fg-muted"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-2.5 py-1 text-[12.5px] text-fg-muted font-medium"
                     >
                       {chip.icon && <chip.icon className="size-3 text-fg-subtle" aria-hidden />}
                       {chip.label}

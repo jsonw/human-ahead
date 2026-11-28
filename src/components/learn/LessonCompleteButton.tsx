@@ -69,7 +69,7 @@ export function LessonCompleteButton({
           <p className="flex items-center gap-2 font-semibold text-ok-text">
             <CheckCircle2 className="size-4" aria-hidden />
             {reward?.courseDone ? "Cursus afgerond. Knap gedaan." : reward?.moduleDone ? `Module afgerond: ${reward.moduleDone}` : "Les afgerond"}
-            {reward && reward.xp > 0 && <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-bg-inverse px-2.5 py-0.5 font-mono text-[12px] text-fg-inverse"><Sparkles className="size-3" aria-hidden />+{reward.xp} XP</span>}
+            {reward && reward.xp > 0 && <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-bg-inverse px-2.5 py-0.5 text-[13px] text-fg-inverse font-medium"><Sparkles className="size-3" aria-hidden />+{reward.xp} XP</span>}
           </p>
           {reward?.weekGoal && <p className="mt-1">Weekdoel gehaald. Mooi bezig.</p>}
           {reward && reward.badges.length > 0 && <p className="mt-1">Nieuwe badge: <strong>{reward.badges.map((b) => getBadge(b)?.name ?? b).join(", ")}</strong></p>}

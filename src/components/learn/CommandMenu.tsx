@@ -181,7 +181,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                   {g.hue && <span className="size-2 rounded-[2px]" style={{ backgroundColor: `var(--line-${g.hue})` }} aria-hidden />}
                   {name}
                 </p>
-                {g.sub && <p className="font-mono text-micro tabular-nums text-fg-subtle">{g.sub}</p>}
+                {g.sub && <p className="text-[12.5px] tabular-nums text-fg-subtle font-medium">{g.sub}</p>}
               </div>
               <ul role="presentation">
                 {g.items.map(({ hit, i }) => {
@@ -208,7 +208,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                           <span className="block truncate text-sm font-medium">{hit.title}</span>
                           <span className="line-clamp-1 text-xs text-fg-subtle">{hit.sub}</span>
                         </span>
-                        <span className="shrink-0 pt-0.5 font-mono text-micro tabular-nums text-fg-subtle">{hit.meta ?? hit.kind}</span>
+                        <span className="shrink-0 pt-0.5 text-[12.5px] tabular-nums text-fg-subtle font-medium">{hit.meta ?? hit.kind}</span>
                         {i === active && <kbd className="shrink-0 rounded border border-line px-1 py-0.5 font-mono text-micro text-fg-subtle">↵</kbd>}
                       </button>
                     </li>
@@ -218,7 +218,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
             </li>
           ))}
         </ul>
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line px-4 py-2 font-mono text-micro text-fg-subtle">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line px-4 py-2 text-[12.5px] text-fg-subtle font-medium">
           <p>
             <kbd className="rounded border border-line px-1 py-0.5">↑</kbd> <kbd className="rounded border border-line px-1 py-0.5">↓</kbd> bewegen · <kbd className="rounded border border-line px-1 py-0.5">↵</kbd> openen · <kbd className="rounded border border-line px-1 py-0.5">esc</kbd> sluiten
           </p>

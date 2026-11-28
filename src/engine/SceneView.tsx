@@ -61,6 +61,10 @@ export function SceneView({
   railExtra,
   onSettled,
   replayKey = 0,
+  pace = "auto",
+  advanceKey = 0,
+  beatJump = null,
+  onBeatWait,
 }: {
   scene: SceneDef;
   step: number;
@@ -89,6 +93,18 @@ export function SceneView({
   onSettled?: (settled: boolean, step: number) => void;
   /** Verandert deze waarde, dan speelt de stap opnieuw (knop "Bekijk opnieuw" buiten het podium). */
   replayKey?: number;
+  /**
+   * Tempo van de zinnen (masterrework 28-11-2026). "auto": de volgende zin komt na de leestijd.
+   * "user": de klok wacht op elk rustpunt tot de leerling verder wil (`advanceKey`); niemand hoeft
+   * de animatie bij te houden.
+   */
+  pace?: "auto" | "user";
+  /** Bij `pace="user"`: verandert deze waarde, dan gaat de stap naar de volgende zin. */
+  advanceKey?: number;
+  /** Speel één zin opnieuw (of spring terug naar een eerdere zin); `n` maakt elk verzoek uniek. */
+  beatJump?: { i: number; n: number } | null;
+  /** Bij `pace="user"`: meldt of de huidige zin uitgespeeld is en op de leerling wacht. */
+  onBeatWait?: (waiting: boolean) => void;
   /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
   variant?: TimelineEvent[] | null;
   variantKey?: string;
@@ -168,12 +184,27 @@ export function SceneView({
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
+  // Tempo van de leerling: de volgende zin is aangevraagd; en of de zin nu wacht (alleen bij een wissel melden).
+  const paceRef = useRef(pace);
+  const advance = useRef(false);
+  const waiting = useRef(false);
+  const onBeatWaitRef = useRef(onBeatWait);
+  const setWait = (w: boolean) => {
+    if (waiting.current === w) return;
+    waiting.current = w;
+    onBeatWaitRef.current?.(w);
+  };
   /** De stap die het laatst uitgespeeld is (voor onSettled). */
   const settledStep = useRef(-1);
   const beatsPending = () => !reduced.current && !userPaused.current && beat.current.i + 1 < (beatsRef.current?.hold.length ?? 0);
   const restartBeats = useCallback(() => {
     beat.current = { i: 0, shown: 0, last: performance.now() };
     userPaused.current = false;
+    advance.current = false;
+    if (waiting.current) {
+      waiting.current = false;
+      onBeatWaitRef.current?.(false);
+    }
     onBeatRef.current?.(0);
   }, []);
   const [forceReduced, setForceReduced] = useState(false);
@@ -202,6 +233,8 @@ export function SceneView({
     reserveRef.current = cardRight;
     reserveBRef.current = reserveBottom;
     onBeatRef.current = onBeat;
+    paceRef.current = pace;
+    onBeatWaitRef.current = onBeatWait;
     stepRef.current = step;
     playingRef.current = playing;
   });
@@ -218,6 +251,7 @@ export function SceneView({
     if (!svg || !wrap) return;
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.current = new SceneRenderer(svg, scene, { selectable });
+    mountedAt.current = performance.now();
     linkKey.current = "";
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
     const firstState = evaluate(scene, 0, initialState(scene), Number.POSITIVE_INFINITY);
@@ -254,7 +288,7 @@ export function SceneView({
         const t = clock.current.elapsed();
         const idx = stepRef.current;
         const v = variantRef.current;
-        const state = v ? evaluateEvents(scene, v, base.current, t) : evaluate(scene, idx, base.current, t);
+        let state = v ? evaluateEvents(scene, v, base.current, t) : evaluate(scene, idx, base.current, t);
         // Canvas: alleen de labels van lijnen die in deze stap (of keuze) iets doen.
         if (rail) {
           const key = `${idx}:${v ? "v" : ""}`;
@@ -280,17 +314,25 @@ export function SceneView({
           const reached = from === null || from === undefined || t >= from || (pinnedAt !== null && pinnedAt !== undefined && t >= pinnedAt);
           if (!userPaused.current && !document.hidden && reached) bt.shown += dt * clock.current.rate;
           const next = bt.i + 1;
+          const byUser = paceRef.current === "user";
           if (next < B.hold.length) {
             const at = B.at[next];
             const due = at === null || at === undefined || t >= at;
-            if (due && bt.shown >= (B.hold[bt.i] ?? 0)) {
+            // Tempo van de leerling: de leestijd is geen deadline; de zin blijft staan tot "Verder".
+            const ready = byUser ? advance.current : bt.shown >= (B.hold[bt.i] ?? 0);
+            if (byUser) setWait(due && !ready);
+            if (due && ready) {
               bt.i = next;
               bt.shown = 0;
+              advance.current = false;
+              if (byUser) setWait(false);
               onBeatRef.current?.(next);
               // Laatste zin na het einde van de beweging: nu is de stap echt uitgespeeld.
               if (next === B.hold.length - 1 && !clock.current.isRunning && t >= dur && !autoplayRef.current) setPlaying(false);
             } else if (due && at !== null && at !== undefined && clock.current.isRunning && t > at) {
               clock.current.seek(at);
+              // Teken het rustpunt zelf, niet het frame erna: anders schemert het volgende object al door.
+              state = v ? evaluateEvents(scene, v, base.current, at) : evaluate(scene, idx, base.current, at);
             }
           }
         }
@@ -400,6 +442,8 @@ export function SceneView({
     r.hideLinkLabels = quiet;
   }, [subKey, quiet]);
 
+  /** Moment van opbouwen: een stapwissel vlak daarna (deep link, hash) kadert meteen. */
+  const mountedAt = useRef(0);
   // Nieuwe stap: basis herberekenen, camera aansturen, klok opnieuw starten.
   useEffect(() => {
     const cam = camera.current;
@@ -421,7 +465,12 @@ export function SceneView({
       setFinished(true);
       return;
     }
-    if (final.camera) cam.request(final.camera, now + (focus?.start ?? 0), focus?.duration ?? 650);
+    // De eerste keer (een les die midden in een stap opent): meteen goed kaderen, niet vanaf het
+    // kader van stap 1 inzoomen. Daarna beweegt de camera mee met elke stapwissel.
+    if (final.camera) {
+      if (now - mountedAt.current < 600) cam.jump(final.camera);
+      else cam.request(final.camera, now + (focus?.start ?? 0), focus?.duration ?? 650);
+    }
     clock.current.rate = rate;
     clock.current.start(0);
     restartBeats();
@@ -494,6 +543,39 @@ export function SceneView({
   useEffect(() => {
     onSettledRef.current?.(finished && !playing && settledStep.current === step, step);
   }, [finished, playing, step]);
+  // Tempo van de leerling: "Verder" vraagt de volgende zin aan; de frame-lus voert hem uit zodra
+  // de huidige beweging klaar is.
+  const firstAdvance = useRef(advanceKey);
+  useEffect(() => {
+    if (advanceKey === firstAdvance.current) return;
+    firstAdvance.current = advanceKey;
+    advance.current = true;
+    if (!clock.current.isRunning && !reduced.current && clock.current.elapsed() < duration) {
+      clock.current.resume();
+      userPaused.current = false;
+      setPlaying(true);
+    }
+  }, [advanceKey, duration]);
+  // Eén zin opnieuw: terug naar het moment waarop hij begon, de eerdere zinnen blijven staan.
+  const jumpN = useRef(beatJump?.n ?? 0);
+  useEffect(() => {
+    if (!beatJump || beatJump.n === jumpN.current) return;
+    jumpN.current = beatJump.n;
+    const B = beatsRef.current;
+    if (!B || reduced.current) return;
+    const i = Math.max(0, Math.min(beatJump.i, B.hold.length - 1));
+    const from = i === 0 ? 0 : (B.at[i] ?? 0);
+    beat.current = { i, shown: 0, last: performance.now() };
+    advance.current = false;
+    userPaused.current = false;
+    setWait(false);
+    onBeatRef.current?.(i);
+    holdUntil.current = null;
+    clock.current.start(from);
+    setFinished(false);
+    setPlaying(true);
+    // setWait leest alleen refs.
+  }, [beatJump]);
   const firstReplay = useRef(replayKey);
   useEffect(() => {
     if (replayKey === firstReplay.current) return;
@@ -668,7 +750,7 @@ export function SceneView({
             <span
               data-status={status}
               className={cn(
-                "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em]",
+                "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-medium",
                 // Canvas: de afspeelknop zegt al of het speelt; de status blijft voor schermlezers.
                 rail && "sr-only",
                 status === "Stap klaar" ? "bg-ok-soft text-ok-text" : status === "Speelt" ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg-muted ring-1 ring-inset ring-line",
@@ -679,12 +761,12 @@ export function SceneView({
               {status === "Stap klaar" && "✓ "}
               {status}
             </span>
-            {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line">Sleep om te verschuiven</span>}
+            {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line font-medium">Sleep om te verschuiven</span>}
             {rail ? (
               <>
                 {railExtra}
                 {hud && (
-                  <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-full bg-bg-elevated px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line hover:text-fg">
+                  <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-full bg-bg-elevated px-3 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line hover:text-fg font-medium">
                     ? Legenda
                   </button>
                 )}
@@ -703,7 +785,7 @@ export function SceneView({
             <button
               type="button"
               onClick={togglePlay}
-              className="grid size-[42px] shrink-0 place-items-center rounded-full bg-bg-inverse text-fg-inverse transition-opacity hover:opacity-85 pointer-coarse:size-11"
+              className={cn("grid size-[42px] shrink-0 place-items-center rounded-full transition-colors pointer-coarse:size-11", pace === "user" ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "bg-bg-inverse text-fg-inverse hover:opacity-85")}
               aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}
             >
               {playing ? <Pause className="size-[18px]" aria-hidden /> : <Play className="size-[18px] translate-x-px" aria-hidden />}
@@ -716,11 +798,11 @@ export function SceneView({
                 <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
               ))}
             </div>
-            <span className="shrink-0 font-mono text-[12px] tabular-nums text-fg-muted">
+            <span className="shrink-0 text-[13px] tabular-nums text-fg-muted font-medium">
               {step + 1} / {total}
             </span>
             {rail && (
-              <button type="button" onClick={cycleRate} className="hidden h-8 shrink-0 items-center rounded-[8px] border border-line-strong px-2.5 font-mono text-[11px] tabular-nums text-fg hover:bg-bg-muted sm:inline-flex" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
+              <button type="button" onClick={cycleRate} className="hidden h-8 shrink-0 items-center rounded-[8px] border border-line-strong px-2.5 text-[12.5px] tabular-nums text-fg hover:bg-bg-muted sm:inline-flex font-medium" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
                 {String(rate).replace(".", ",")}×
               </button>
             )}
@@ -731,7 +813,7 @@ export function SceneView({
               type="button"
               onClick={() => setForceReduced((v) => !v)}
               aria-pressed={forceReduced}
-              className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 font-mono text-[11px] uppercase tracking-[0.04em] transition-colors sm:inline-flex", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg hover:bg-bg-muted")}
+              className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 text-[12.5px] transition-colors sm:inline-flex font-medium", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg hover:bg-bg-muted")}
               title="Minder beweging: toon elke stap meteen in de eindtoestand"
             >
               Minder beweging {forceReduced ? "aan" : "uit"}

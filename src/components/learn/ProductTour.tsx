@@ -91,7 +91,7 @@ export function ProductTour({ stage, target, selected, onDone }: { stage: React.
       style={phase === 0 ? { visibility: "hidden" } : { transform: "none", visibility: "visible" }}
       data-tour={phase}
     >
-      <p className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">
+      <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
         <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Zo werkt het</span>
         {phase + 1} van 3
       </p>

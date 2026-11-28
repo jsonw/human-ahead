@@ -49,7 +49,7 @@ export function StepRail({
     <div className={cn("surface px-4 pb-3 pt-3", className)}>
       <div className="flex items-center justify-between gap-4">
         <p className="eyebrow">In deze les</p>
-        <p className="font-mono text-micro tabular-nums text-fg-subtle">
+        <p className="text-[12.5px] tabular-nums text-fg-subtle font-medium">
           Stap {active + 1} van {steps.length}
         </p>
       </div>
@@ -76,7 +76,7 @@ export function StepRail({
               {i < last && <span className={cn("absolute right-0 top-[1.1rem] h-px w-1/2", i < active ? "bg-edge" : "bg-line-strong")} aria-hidden />}
               <span
                 className={cn(
-                  "relative z-10 grid size-6 shrink-0 place-items-center rounded-full border font-mono text-micro tabular-nums transition-colors",
+                  "relative z-10 grid size-6 shrink-0 place-items-center rounded-full border text-[12.5px] tabular-nums transition-colors font-medium",
                   on ? "border-edge bg-bg-inverse text-fg-inverse" : done ? "border-edge bg-bg-elevated text-fg" : "border-line-strong bg-bg-elevated text-fg-subtle group-hover:border-edge",
                   "group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2",
                 )}
@@ -127,11 +127,11 @@ export function Compass({
     <aside aria-label="Stapinformatie" className={cn("min-w-0", scroll ? "scroll-thin flex min-h-0 flex-col xl:overflow-y-auto" : "xl:sticky xl:top-20 xl:self-start")}>
       <div className="surface-outline p-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">
+          <p className="text-[12.5px] text-fg-subtle font-medium">
             Stap {index + 1} / {total}
           </p>
           <span
-            className="rounded-full border px-2 py-0.5 font-mono text-micro uppercase tracking-[0.12em]"
+            className="rounded-full border px-2 py-0.5 text-[12.5px] font-medium"
             style={{ backgroundColor: `var(--tint-${badge.hue})`, borderColor: `var(--line-${badge.hue})`, color: `var(--ink-${badge.hue})` }}
           >
             {badge.label}
@@ -170,7 +170,7 @@ export function Compass({
 
       {outcomes.length > 0 && (
         <div className="mt-4 px-1">
-          <p className="font-mono text-micro uppercase tracking-[0.14em] text-fg-subtle">Wat je leert</p>
+          <p className="text-[12.5px] text-fg-subtle font-medium">Wat je leert</p>
           <ul className="mt-2.5 space-y-2">
             {outcomes.map((o) => (
               <li key={o} className="flex items-start gap-2.5 text-copy leading-snug">
@@ -197,7 +197,7 @@ export function Compass({
 export function KeyHints({ className, scene = false }: { className?: string; scene?: boolean }) {
   const kbd = "surface-outline inline-grid h-5 min-w-5 place-items-center rounded-[5px] px-1 font-mono text-[10.5px] text-fg-muted";
   return (
-    <p className={cn("flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-subtle", className)}>
+    <p className={cn("flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] text-fg-subtle font-medium", className)}>
       <kbd className={kbd}>←</kbd>
       <kbd className={kbd}>→</kbd> stap
       {scene && (
