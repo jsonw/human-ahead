@@ -98,7 +98,7 @@ export function primitiveMarkup(def: ObjectDef, c: Cam = DEFAULT_CAM): string {
     const [w, d] = footprint(def);
     const p = project(base, c);
     const zone = parts.every((q) => q.k === "ground");
-    return `<g data-part="body">${drawFlatNode({ cx: p.x, cy: p.y, w: w * UNIT, h: d * UNIT, fam, glyph: entryFor(def.kind).glyph, zone, family: STORE_KINDS.has(def.kind) ? "store" : entryFor(def.kind).fam })}</g>`;
+    return `<g data-part="body">${drawFlatNode({ cx: p.x, cy: p.y, w: w * UNIT, h: d * UNIT, fam, glyph: entryFor(def.kind).glyph, face: def.face, zone, family: STORE_KINDS.has(def.kind) ? "store" : entryFor(def.kind).fam })}</g>`;
   }
   const ordered = parts
     .map((p, i) => ({ p, i, lay: p.k === "ground" ? -2.5 : p.z < 0.01 && ("h" in p ? p.h : 0) <= 0.25 ? -1 : 0, dep: depthKey(partCenter(p), c) }))

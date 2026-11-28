@@ -27,9 +27,11 @@ async function open(page: Page, step: number, { reduced = false, size = { width:
   await expect(page.locator("[data-scene]")).toBeVisible();
 }
 
-/** Wacht tot "Verder" kan (de beweging van het moment is klaar) en klik. */
+/** Wacht tot "Verder" kan (de beweging van het moment is klaar) en klik. De muis staat dan op de
+ *  kaart, zodat het automatisch doorgaan niet tussendoor een moment overslaat. */
 async function onward(page: Page) {
   const next = page.locator("[data-story-next]");
+  await next.hover();
   await expect(next).toBeEnabled({ timeout: 15_000 });
   await next.click();
 }
@@ -45,12 +47,17 @@ test.describe("de visualisatie is de les", () => {
     // Het paneel is dicht en heet "volledige uitleg"; er is geen tweede verhaal naast het model.
     await expect(page.locator("[data-step-panel]")).toBeHidden();
     await expect(page.getByRole("button", { name: "Lees de volledige uitleg" })).toBeVisible();
-    // Geen leesrace: wie niets doet, blijft bij hetzelfde moment.
+    // Wie de kaart aanwijst (leest), blijft bij hetzelfde moment; daarna gaat de les vanzelf verder.
     await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
+    await note.hover();
+    await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "stop");
     await page.waitForTimeout(7000);
     await expect(note).toContainText("1 van 5");
-    // Verder: het volgende moment, met het citaat van de binnendienst naast de offerteaanvragen.
-    await onward(page);
+    await page.mouse.move(5, 5);
+    await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "run");
+    await expect(note).toContainText("2 van 5", { timeout: 15_000 });
+    await note.hover();
+    // Het volgende moment: het citaat van de binnendienst naast de offerteaanvragen.
     await expect(note).toContainText("2 van 5");
     await expect(note).toContainText("offerteaanvragen");
     await expect(note).toContainText("Voorbeeld");
@@ -59,6 +66,7 @@ test.describe("de visualisatie is de les", () => {
     await expect(note).toContainText("2 van 5");
     for (let i = 0; i < 4; i++) await onward(page);
     const insight = canvas.locator("[data-walk-insight]");
+    await insight.hover();
     await expect(insight).toContainText("Dit neem je mee");
     await expect(note).toHaveCount(0);
     // Eén primaire actie: "Volgende stap" is inkt, "Bekijk opnieuw" een grijs vlak.

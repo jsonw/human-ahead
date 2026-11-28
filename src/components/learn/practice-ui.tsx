@@ -88,7 +88,7 @@ export function flyToObject(from: HTMLElement, root: HTMLElement | null, objectI
 export function PracticeHead({ task, steps, label }: { task: string; steps: Array<{ done: boolean; now: boolean; name?: string }>; label?: string }) {
   return (
     <div className="pointer-events-none z-10 px-4 pt-3 lg:absolute lg:left-[14px] lg:top-[14px] lg:p-0" data-practice-head>
-      <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg/90 px-3 py-2 ring-1 ring-inset ring-line lg:max-w-[30rem] [@media(min-width:64rem)_and_(max-height:820px)]:max-w-[18rem]">
+      <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg-elevated/95 px-3 py-2 shadow-raised lg:max-w-[30rem] [@media(min-width:64rem)_and_(max-height:820px)]:max-w-[18rem]">
         <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
           <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Oefening</span>
           Nu doe jij het
@@ -119,7 +119,7 @@ export function ToneBox({ tone, title, text, label }: { tone: keyof typeof TONE;
   const t = TONE[tone];
   const Icon = t.icon;
   return (
-    <div className={cn("flex items-start gap-2.5 rounded-[10px] px-3.5 py-3 ring-1 ring-inset", t.box)}>
+    <div className={cn("flex items-start gap-2.5 rounded-[12px] px-3.5 py-3", t.box)}>
       <Icon className={cn("mt-0.5 size-4 shrink-0", t.text)} aria-hidden />
       <div className="min-w-0">
         <p className={cn("text-[12.5px] font-medium", t.text)}>{label ?? t.label}</p>
@@ -130,8 +130,8 @@ export function ToneBox({ tone, title, text, label }: { tone: keyof typeof TONE;
   );
 }
 
-export const PRIMARY = "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge";
-export const SECONDARY = "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line hover:ring-line-strong";
+export const PRIMARY = "inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-inverse px-3.5 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11";
+export const SECONDARY = "inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-muted px-3 text-[14px] font-medium text-fg hover:bg-line pointer-coarse:h-11";
 
 /**
  * Plek van de oefening op het podium. Laptop: onderin. Een lage laptop (tot 820 px hoog, zoals

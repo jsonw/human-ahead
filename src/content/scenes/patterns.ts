@@ -23,7 +23,7 @@ import { defineScene, type Practice, type SceneDef, type SceneInput, type stepEx
 export type Tone = "request" | "response" | "data" | "event" | "ok" | "error";
 type Status = "idle" | "busy" | "ok" | "warn" | "error" | "waiting";
 
-export type ObjSpec = { id: string; kind: string; label: string; sub?: string; about?: string; example?: string; hue?: "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose" | "clay" | "ink" | "paper"; at?: [number, number]; size?: number; visible?: boolean };
+export type ObjSpec = { id: string; kind: string; label: string; sub?: string; face?: string; about?: string; example?: string; hue?: "sky" | "peach" | "mint" | "lavender" | "lemon" | "rose" | "clay" | "ink" | "paper"; at?: [number, number]; size?: number; visible?: boolean };
 export type ConnKind = "flow" | "arrow" | "exchange" | "dependency" | "possible";
 export type FlowSpec = [string, string] | [string, string, Tone] | { from: string; to: string; tone?: Tone; dashed?: boolean; count?: number; /** Betekenis van de verbinding (standaard: stroom met pakketjes). */ kind?: ConnKind; /** Korte betekenis op de lijn. */ label?: string; /** Vorm van de lijn; standaard recht als de objecten op één as liggen, anders een route langs het raster. */ shape?: "straight" | "arc" | "route" };
 
@@ -202,7 +202,7 @@ const defaultPerRow = (spec: SceneSpec) => spec.perRow ?? (spec.objects.length <
 
 function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)): SceneDef {
   const pos = place(spec.objects, perRow, scale);
-  const objects: SceneInput["objects"] = spec.objects.map((o) => ({ id: o.id, kind: o.kind, label: o.label, sub: o.sub, about: o.about, example: o.example, hue: o.hue, size: o.size, visible: o.visible ?? false, at: { x: pos[o.id][0], y: pos[o.id][1], z: 0 } }));
+  const objects: SceneInput["objects"] = spec.objects.map((o) => ({ id: o.id, kind: o.kind, label: o.label, sub: o.sub, face: o.face, about: o.about, example: o.example, hue: o.hue, size: o.size, visible: o.visible ?? false, at: { x: pos[o.id][0], y: pos[o.id][1], z: 0 } }));
   const label = new Map(spec.objects.map((o) => [o.id, o.label]));
 
   // Verbindingen: uit expliciete lijst en uit alle stromen (ook in keuzes).

@@ -67,7 +67,10 @@ export function SceneView({
   onBeatWait,
   hold = false,
   railInset,
+  onUserPause,
 }: {
+  /** Meldt of de leerling zelf op pauze drukte (dan gaat ook een automatisch "Verder" niet door). */
+  onUserPause?: (paused: boolean) => void;
   /** Canvas: eigen marges boven en onder het model (de les op het podium heeft haar kop buiten het podium). */
   railInset?: { top: number; bottom: number };
   /** Even stilzetten van buitenaf (verdiepingsblad open): de klok pauzeert en loopt daarna verder. */
@@ -188,6 +191,7 @@ export function SceneView({
   const reserveRef = useRef(cardRight);
   const reserveBRef = useRef(reserveBottom);
   const railInsetRef = useRef(railInset);
+  const onUserPauseRef = useRef(onUserPause);
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
@@ -240,6 +244,7 @@ export function SceneView({
     reserveRef.current = cardRight;
     reserveBRef.current = reserveBottom;
     railInsetRef.current = railInset;
+    onUserPauseRef.current = onUserPause;
     onBeatRef.current = onBeat;
     paceRef.current = pace;
     onBeatWaitRef.current = onBeatWait;
@@ -621,6 +626,7 @@ export function SceneView({
       c.pause();
       userPaused.current = true;
       setPlaying(false);
+      onUserPauseRef.current?.(true);
     } else {
       if (c.elapsed() >= duration && !zinnenOver) {
         c.start(0);
@@ -630,6 +636,7 @@ export function SceneView({
       userPaused.current = false;
       setFinished(false);
       setPlaying(true);
+      onUserPauseRef.current?.(false);
     }
   }, [duration, restartBeats]);
 

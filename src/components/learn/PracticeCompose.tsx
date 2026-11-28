@@ -185,7 +185,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId, ne
         className={DOCK}
         data-practice={phase}
       >
-        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
+        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float">
           {phase !== "result" ? (
             <>
               <p className="text-[12.5px] text-fg-muted font-medium">

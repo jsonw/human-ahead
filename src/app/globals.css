@@ -708,3 +708,28 @@
 html[data-lesson-focus="on"] body {
   overflow: hidden;
 }
+
+/* Automatisch verder (28-11-2026): de knop vult zich in de leestijd; daarna gaat de les verder.
+   Pauzeert als je de kaart aanwijst of op pauze drukt (animation-play-state). Ook met minder
+   beweging: het is een voortgangsbalk, geen beweging van de inhoud. */
+@keyframes auto-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.auto-fill {
+  transform-origin: left center;
+  animation-name: auto-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto-fill {
+    animation-name: auto-fill !important;
+    animation-duration: var(--auto-ms) !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -159,7 +159,7 @@ export function PracticeDefine({ practice, stage, onState, lessonId, stepId, nex
     <>
       <PracticeHead task={practice.task} steps={steps} />
       <div className={DOCK} data-practice="define" data-phase={phase}>
-        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
+        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float">
           {!done && (
             <form onSubmit={submit}>
               <p className="text-[13px] font-medium text-fg-muted">
@@ -183,7 +183,7 @@ export function PracticeDefine({ practice, stage, onState, lessonId, stepId, nex
                 rows={2}
                 maxLength={280}
                 placeholder={field.placeholder}
-                className="mt-2.5 block w-full resize-none rounded-[10px] bg-bg-elevated px-3.5 py-2.5 text-[16px] leading-snug text-fg ring-1 ring-inset ring-line-strong placeholder:text-fg-subtle focus:outline-none focus:ring-2 focus:ring-edge"
+                className="mt-2.5 block w-full resize-none rounded-[12px] bg-bg-muted px-3.5 py-2.5 text-[16px] leading-snug text-fg placeholder:text-fg-subtle focus:bg-bg-elevated focus:outline-none focus:ring-2 focus:ring-edge"
                 data-define-input
               />
               {phase === "feedback" ? (
@@ -231,7 +231,7 @@ export function PracticeDefine({ practice, stage, onState, lessonId, stepId, nex
                 {fields.map((f, i) => {
                   const vv = judge(f, values[f.id] ?? "");
                   return (
-                    <div key={f.id} className={cn("grid gap-x-3 rounded-[10px] bg-bg-elevated px-3 py-2 ring-1 ring-inset ring-line", sample ? "@lg:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]" : "@lg:grid-cols-[7rem_minmax(0,1fr)_auto]")}>
+                    <div key={f.id} className={cn("grid gap-x-3 rounded-[12px] bg-bg-muted/70 px-3.5 py-2.5", sample ? "@lg:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1fr)]" : "@lg:grid-cols-[7rem_minmax(0,1fr)_auto]")}>
                       <dt className="text-[13px] font-semibold text-fg-muted">{f.label}</dt>
                       <dd className="text-[15px] leading-snug text-fg">
                         {values[f.id]}

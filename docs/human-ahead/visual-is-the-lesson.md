@@ -183,3 +183,14 @@ Engine, tijdlijn, leermomenten, `pace: "user"`, oefeningen, LMS-voortgang en afr
 - **Inzicht aan het eind:** het podium maakt onderin ruimte zodra "Dit neem je mee" verschijnt; de onderste objecten blijven leesbaar.
 - **Materiaal in het smalle paneel:** de lijst schakelt op de breedte van het paneel (container query) in plaats van op die van het scherm, en de downloadknoppen zijn secundair (grijs) in plaats van een rij zwarte knoppen.
 - **Paneel als vaste kolom:** dat was de vorige versie, die een opgeslagen voorkeur "open" volgde. In de nieuwe lesvorm wordt die voorkeur genegeerd; het paneel is alleen nog een blad dat je zelf opent.
+
+### Feedback 28-11 (23:24): minder klikken, één leesplek, grotere beelden, minder lijnen
+
+Besluit van de eigenaar, vervangt "geen automatisch doorgaan" uit rework 4.0:
+
+- **Automatisch verder.** De knop Verder vult zich in de leestijd van het moment (1,4 s + 0,28 s per woord, tussen 3,5 en 10 s, gedeeld door het tempo) en gaat dan vanzelf door. Ook "Volgende stap" na het inzicht gaat vanzelf (minimaal 4,5 s). Het doorgaan stopt zolang je de kaart of het inzicht aanwijst of erin werkt, op pauze drukt, de volledige uitleg opent of een object bekijkt. Klikken kan altijd eerder. Oefeningen wachten altijd op je eigen handeling.
+- **Eén leesplek.** De kop staat niet meer linksboven maar gecentreerd boven het model, compacter. De stand van de momenten (balkjes) staat in de vertelkaart zelf; daar spring je ook terug naar een eerder moment. Oordeel: de kaart blijft naast haar object (eerdere feedback "te ver uit elkaar"), de kop staat in dezelfde verticale as, zodat het oog niet meer van linksboven naar het model hoeft.
+- **Meer nadruk op tekst.** Uitleg 18 px, materiaal 16 px, inzicht 18 px in een eigen kleurvlak.
+- **Kleinere knoppen.** Primair en secundair 36 px hoog (44 px op een touchscherm).
+- **Grotere beelden.** Objecten in de referentieles 1,3 keer zo groot; ze dragen hun inhoud zelf (`face`: "15/dag", "≠", "3×", "7 min", "1 week") in plaats van een lijn-icoon, naar het voorbeeld van Algo Lab.
+- **Minder lijnen.** Vertelkaart, inzicht, opening, controlevraag, oefening en objectuitleg zonder rand; scheiding door kleurvlakken en schaduw. Het materiaal in de kaart staat in een tint die past bij de soort (voorbeeld, begrip, let op). Secundaire knoppen zijn een grijs vlak zonder rand.

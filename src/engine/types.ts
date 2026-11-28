@@ -34,6 +34,8 @@ export const objectDefSchema = z.object({
   kind: z.enum(PRIMITIVE_KINDS),
   label: z.string().optional(),
   sub: z.string().optional(),
+  /** Inhoud óp het object (diagram): een waarde of kort woord ("15/dag", "7 min") in plaats van een icoon. */
+  face: z.string().max(10).optional(),
   at: vec3,
   size: z.number().positive().default(1),
   /** Afwijkende footprint in eenheden, voor rekbare soorten (contextvenster, plateau, grens). */

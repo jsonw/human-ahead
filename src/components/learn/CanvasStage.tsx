@@ -33,18 +33,18 @@ import { cn } from "@/lib/utils";
 
 /** Soort materiaal bij een leermoment: in woorden, met een rustige tint. */
 const STORY_TAG = {
-  voorbeeld: { label: "Voorbeeld", cls: "bg-tint-sky text-fg ring-line" },
-  definitie: { label: "Begrip", cls: "bg-tint-lavender text-fg ring-line" },
-  "let-op": { label: "Let op", cls: "bg-warn-soft text-warn-text ring-warn" },
-  vraag: { label: "Vraag", cls: "bg-tint-mint text-ink-mint ring-line-mint" },
-  meting: { label: "Meting", cls: "bg-tint-lemon text-fg ring-line" },
+  voorbeeld: { label: "Voorbeeld", cls: "bg-tint-sky text-fg", soft: "bg-tint-sky/60" },
+  definitie: { label: "Begrip", cls: "bg-tint-lavender text-fg", soft: "bg-tint-lavender/60" },
+  "let-op": { label: "Let op", cls: "bg-warn-soft text-warn-text", soft: "bg-warn-soft/70" },
+  vraag: { label: "Vraag", cls: "bg-tint-mint text-ink-mint", soft: "bg-tint-mint/60" },
+  meting: { label: "Meting", cls: "bg-tint-lemon text-fg", soft: "bg-tint-lemon/70" },
 } as const;
 
 /** De les op het podium: de kop staat boven het podium, dus bovenin is minder marge nodig. */
 const PACED_INSET = { top: 28, bottom: 84 };
 
 /** Secundaire actie: een rustig grijs vlak (de primaire actie is inkt, één per plek). */
-const SECONDARY_BTN = "inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line hover:ring-line-strong";
+const SECONDARY_BTN = "inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-muted px-3 text-[14px] font-medium text-fg hover:bg-line pointer-coarse:h-11";
 
 function focusOf(timeline: TimelineEvent[]): string[] {
   const f = [...timeline].reverse().find((e) => e.action === "focus");
@@ -265,6 +265,24 @@ export function CanvasStage({
     } else setRevealedAt(sceneStep);
   };
   const canOnward = paced && !revealed && (curBeat < lastBeat ? beatWaiting : done);
+  // Automatisch verder (feedback 28-11-2026: te veel klikken): de knop vult zich in de leestijd en gaat
+  // dan zelf verder. Stopt zolang je de kaart aanwijst of erin werkt, op pauze drukt, of de uitleg opent.
+  const [noteHover, setNoteHover] = useState(false);
+  const [userPausedNow, setUserPausedNow] = useState(false);
+  const [tempo, setTempo] = useState(1);
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try {
+        const v = Number(window.localStorage.getItem("ha-tempo") ?? "1");
+        if (v > 0) setTempo(v);
+      } catch {}
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, []);
+  const words = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+  const noteMs = storyBeat ? Math.round(Math.min(10000, Math.max(3500, 1400 + 280 * words([storyBeat.say, ...(storyBeat.lines ?? [])].join(" ")))) / tempo) : 0;
+  const insightMs = Math.round(Math.max(4500, 1800 + 300 * words(takeaway ?? "")) / tempo);
+  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected;
   const sayNow = storyBeat?.say ?? "";
   useEffect(() => {
     if (onMoment && story) onMoment({ step: sceneStep, i: curBeat, n: story.length, say: sayNow });
@@ -357,7 +375,7 @@ export function CanvasStage({
   // Na het resultaat van een oefening: één duidelijke volgende handeling (walkthrough).
   const practiceNext =
     scene.walkthrough && sceneStep + 1 < scene.steps.length ? (
-      <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-walk-next>
+      <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-inverse px-3.5 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11" data-walk-next>
         Volgende stap
         <ArrowRight className="size-4" aria-hidden />
       </button>
@@ -662,31 +680,31 @@ export function CanvasStage({
       <div ref={diagram} className={cn("relative min-h-0 min-w-0 max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1", walk ? (paced ? "flex flex-col max-lg:h-auto" : "flex flex-col max-lg:h-[min(76vh,40rem)]") : "max-lg:h-[min(58vh,32rem)]")}>
         {walk && !openingOn && (
           /* Bovenaan het podium: waar je bent, wat je gaat zien, en (rustig) de zin van nu. */
-          <header className="relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6" data-walk-head>
-            <div className="flex items-center justify-between gap-3 pr-12">
+          <header className={cn("relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6", paced && "lg:text-center")} data-walk-head>
+            <div className={cn("flex items-center gap-3 pr-12", paced ? "justify-between lg:justify-center lg:pr-0" : "justify-between")}>
               <p className="text-[12.5px] text-fg-muted font-medium">
                 Stap {sceneStep + 1} van {scene.steps.length}
                 {badgeLabel ? ` · ${badgeLabel}` : ""}
               </p>
-              <span className="flex items-center gap-2">
+              <span className={cn("flex items-center gap-2", paced && "lg:absolute lg:right-6 lg:top-4")}>
               {opening && (
-                <button type="button" onClick={() => setOpeningOn(true)} className="hidden h-8 items-center rounded-full px-3 text-[12.5px] font-medium text-fg-muted ring-1 ring-inset ring-line hover:text-fg lg:inline-flex" data-opening-again>
+                <button type="button" onClick={() => setOpeningOn(true)} className="hidden h-8 items-center rounded-full bg-bg-muted px-3 text-[12.5px] font-medium text-fg-muted hover:text-fg lg:inline-flex" data-opening-again>
                   Over deze les
                 </button>
               )}
               {onReadMore && (
-                <button type="button" onClick={onReadMore} className="hidden h-8 items-center rounded-full px-3 text-[12.5px] font-medium text-fg-muted ring-1 ring-inset ring-line hover:text-fg lg:inline-flex xl:hidden" data-read-more>
+                <button type="button" onClick={onReadMore} className="hidden h-8 items-center rounded-full bg-bg-muted px-3 text-[12.5px] font-medium text-fg-muted hover:text-fg lg:inline-flex xl:hidden" data-read-more>
                   Volledige uitleg
                 </button>
               )}
-              <button type="button" onClick={replayTour} className="hidden h-8 items-center rounded-full px-3 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line hover:text-fg lg:inline-flex font-medium" data-tour-replay>
+              <button type="button" onClick={replayTour} className="hidden h-8 items-center rounded-full bg-bg-muted px-3 text-[12.5px] text-fg-muted hover:text-fg lg:inline-flex font-medium" data-tour-replay>
                 Zo werkt Human Ahead
               </button>
               </span>
             </div>
-            <h2 className="mt-1 max-w-[40rem] font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.01em] text-fg lg:text-[26px]">{step.title}</h2>
-            {(step.lead ?? step.goal) && <p className="mt-1.5 max-w-[40rem] text-[15.5px] leading-[1.5] text-fg">{step.lead ?? step.goal}</p>}
-            {(beats || paced) && guide.length > 1 && !(scene.pace === "user" && variant) && (
+            <h2 className={cn("mt-1 max-w-[40rem] font-display font-semibold leading-[1.15] tracking-[-0.01em] text-fg", paced ? "text-[22px] lg:mx-auto lg:text-[24px]" : "text-[24px] lg:text-[26px]")}>{step.title}</h2>
+            {(step.lead ?? step.goal) && <p className={cn("mt-1 max-w-[40rem] leading-[1.5]", paced ? "text-[15px] text-fg-muted lg:mx-auto" : "text-[15.5px] text-fg")}>{step.lead ?? step.goal}</p>}
+            {beats && !paced && guide.length > 1 && !(scene.pace === "user" && variant) && (
               <div className="mt-2 flex max-w-[40rem] items-start gap-2">
                 <span className="mt-px flex shrink-0 items-center gap-1" role="group" aria-label="Zinnen van de kijkwijzer">
                   {guide.map((g, i) => (
@@ -726,6 +744,7 @@ export function CanvasStage({
           beatJump={beatJump}
           onBeatWait={paced ? onBeatWait : undefined}
           hold={hold || openingOn}
+          onUserPause={setUserPausedNow}
           controls={!openingOn}
           // De les op het podium: een vaste tekstruimte rechts, zodat de vertelkaart naast het model staat en het niet bedekt.
           cardRight={showCard || (paced && !openingOn)}
@@ -803,7 +822,7 @@ export function CanvasStage({
             role="dialog"
             aria-modal="false"
             aria-label={`Over ${selectedDef.label ?? labelOf(selectedDef.kind)}`}
-            className="absolute left-0 top-0 z-[14] w-[min(19rem,calc(100%-24px))] rounded-[12px] border border-line-strong bg-bg-elevated p-3.5 text-fg shadow-float outline-none focus-visible:ring-2 focus-visible:ring-edge"
+            className="absolute left-0 top-0 z-[14] w-[min(19rem,calc(100%-24px))] rounded-[14px] bg-bg-elevated p-4 text-fg shadow-float outline-none focus-visible:ring-2 focus-visible:ring-edge"
             style={{ visibility: "hidden" }}
             data-inspect={selectedDef.id}
           >
@@ -846,7 +865,7 @@ export function CanvasStage({
         {/* Opening van de les: rustig, zonder beweging; de cursist start de les zelf. */}
         {openingOn && opening && (
           <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:p-8" data-lesson-opening>
-            <div className="example-in w-full max-w-[44rem] rounded-[18px] bg-bg-elevated p-6 shadow-float ring-1 ring-inset ring-line-strong lg:p-8">
+            <div className="example-in w-full max-w-[44rem] rounded-[20px] bg-bg-elevated p-6 shadow-float lg:p-8">
               {lessonMeta && (
                 <p className="text-[13px] font-medium text-fg-muted">
                   {lessonMeta.where} · ongeveer {lessonMeta.minutes} minuten · {scene.steps.length} stappen
@@ -884,7 +903,7 @@ export function CanvasStage({
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {resumeAt > 1 ? (
                   <>
-                    <button type="button" onClick={() => startLesson(resumeAt - 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-opening-resume>
+                    <button type="button" onClick={() => startLesson(resumeAt - 1)} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14.5px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11" data-opening-resume>
                       Ga verder bij stap {resumeAt}
                       <ArrowRight className="size-4" aria-hidden />
                     </button>
@@ -893,7 +912,7 @@ export function CanvasStage({
                     </button>
                   </>
                 ) : (
-                  <button type="button" onClick={() => startLesson(0)} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-opening-start>
+                  <button type="button" onClick={() => startLesson(0)} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14.5px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11" data-opening-start>
                     Start de les
                     <ArrowRight className="size-4" aria-hidden />
                   </button>
@@ -925,25 +944,37 @@ export function CanvasStage({
           <div
             ref={note}
             key={`${beatKey}:${curBeat}`}
-            className="z-[13] mx-4 mb-3 shrink-0 rounded-[14px] bg-bg-elevated p-4 text-fg shadow-float ring-1 ring-inset ring-line-strong lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(23rem,calc(100%-32px))]"
+            className="z-[13] mx-4 mb-3 shrink-0 rounded-[16px] bg-bg-elevated p-5 text-fg shadow-float lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]"
+            onPointerEnter={() => setNoteHover(true)}
+            onPointerLeave={() => setNoteHover(false)}
+            onFocus={() => setNoteHover(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setNoteHover(false);
+            }}
             style={{ visibility: "hidden" }}
             role="group"
             aria-label={`Moment ${curBeat + 1} van ${story!.length}`}
             data-story-note={curBeat}
           >
-            <p className="flex items-center gap-2 text-[13px] font-medium text-fg-muted">
-              <span className="tabular-nums">
+            <div className="flex items-center gap-2">
+              {/* De stand van de momenten, in de kaart zelf: één plek om te lezen. Een eerder moment opnieuw kan. */}
+              <span className="flex items-center gap-1" role="group" aria-label="Momenten in deze stap">
+                {story!.map((b, i) => (
+                  <button key={i} type="button" onClick={() => goBeat(i)} disabled={i > curBeat} aria-label={`Moment ${i + 1} opnieuw: ${b.say}`} aria-current={i === curBeat ? "step" : undefined} className={cn("h-1.5 rounded-full transition-all disabled:cursor-default", i === curBeat ? "w-6 bg-fg" : i < curBeat ? "w-3 bg-fg-subtle hover:bg-fg-muted" : "w-3 bg-bg-muted")} />
+                ))}
+              </span>
+              <span className="text-[13px] font-medium tabular-nums text-fg-muted">
                 {curBeat + 1} van {story!.length}
               </span>
-              {storyBeat.tag && <span className={cn("rounded-full px-2 py-0.5 text-[12px] font-semibold ring-1 ring-inset", STORY_TAG[storyBeat.tag].cls)}>{STORY_TAG[storyBeat.tag].label}</span>}
-            </p>
-            <p className="canvas-caption mt-1.5 text-[16.5px] font-medium leading-[1.45] text-fg" aria-live="polite" data-caption>
+              {storyBeat.tag && <span className={cn("ml-auto rounded-full px-2.5 py-0.5 text-[12.5px] font-semibold", STORY_TAG[storyBeat.tag].cls)}>{STORY_TAG[storyBeat.tag].label}</span>}
+            </div>
+            <p className="canvas-caption mt-2.5 text-[18px] font-medium leading-[1.45] text-fg" aria-live="polite" data-caption>
               {storyBeat.say}
             </p>
             {storyBeat.lines && (
-              <ul className={cn("mt-2.5 space-y-1.5", storyBeat.tag === "voorbeeld" && storyBeat.lines.length === 1 && "border-l-[3px] border-line-strong pl-3")}>
+              <ul className={cn("mt-3 space-y-1.5 rounded-[12px] px-3.5 py-2.5", storyBeat.tag ? STORY_TAG[storyBeat.tag].soft : "bg-bg-muted")}>
                 {storyBeat.lines.map((l) => (
-                  <li key={l} className={cn("text-[15px] leading-snug text-fg", storyBeat.lines!.length > 1 && "flex gap-2 before:mt-[0.55em] before:size-1.5 before:shrink-0 before:rounded-full before:bg-fg-subtle")}>
+                  <li key={l} className={cn("text-[16px] leading-snug text-fg", storyBeat.lines!.length > 1 && "flex gap-2 before:mt-[0.55em] before:size-1.5 before:shrink-0 before:rounded-full before:bg-fg-subtle")}>
                     {l}
                   </li>
                 ))}
@@ -952,14 +983,32 @@ export function CanvasStage({
             {storyBeat.tag === "meting" && <p className="mt-2 text-[13px] text-fg-muted">Voorbeeldcijfers, verzonnen voor deze les.</p>}
             <div className="mt-3 flex items-center gap-2">
               {!reduced && (
-                <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-2.5 text-[14px] font-medium text-fg-muted hover:bg-bg-muted hover:text-fg" data-story-replay>
+                <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-bg-muted hover:text-fg pointer-coarse:h-11" data-story-replay>
                   <RotateCcw className="size-3.5" aria-hidden />
                   Nog eens
                 </button>
               )}
-              <button type="button" onClick={onward} disabled={!canOnward} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[15px] font-medium text-fg-inverse transition-opacity hover:opacity-90 disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-story-next>
-                Verder
-                <ArrowRight className="size-4" aria-hidden />
+              <button
+                type="button"
+                onClick={onward}
+                disabled={!canOnward}
+                className="relative ml-auto inline-flex h-9 items-center gap-1.5 overflow-hidden rounded-[9px] bg-bg-inverse px-3.5 text-[14px] font-medium text-fg-inverse transition-opacity hover:opacity-90 disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11"
+                aria-label={canOnward ? (autoRun ? "Verder (gaat zo vanzelf verder)" : "Verder") : "Verder (de beweging is nog bezig)"}
+                data-story-next
+                data-auto={autoRun ? "run" : "stop"}
+              >
+                {/* De vulling: hoe lang het nog duurt tot de les vanzelf verder gaat. */}
+                {canOnward && (
+                  <span
+                    key={`${beatKey}:${curBeat}`}
+                    className="auto-fill pointer-events-none absolute inset-0 bg-fg-inverse/20"
+                    style={{ animationDuration: `${noteMs}ms`, ["--auto-ms" as string]: `${noteMs}ms`, animationPlayState: autoRun ? "running" : "paused" }}
+                    onAnimationEnd={onward}
+                    aria-hidden
+                  />
+                )}
+                <span className="relative">Verder</span>
+                <ArrowRight className="relative size-4" aria-hidden />
               </button>
             </div>
           </div>
@@ -986,12 +1035,12 @@ export function CanvasStage({
       {/* Walkthrough: het inzicht pas als de stap uitgespeeld is, met de volgende handeling erbij. */}
       {walk && done && revealed && !step.choice && (
         <div className="z-[12] px-4 pb-4 lg:absolute lg:bottom-[78px] lg:left-1/2 lg:w-[min(40rem,calc(100%-140px))] lg:-translate-x-1/2 lg:p-0" data-walk-insight>
-          <div className="example-in rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
+          <div className="example-in rounded-[18px] bg-bg-elevated p-5 shadow-float" onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
             {takeaway && (
-              <>
-                <p className="text-[13px] font-medium text-fg-muted">Dit neem je mee</p>
-                <p className="mt-1 text-[16px] font-semibold leading-snug text-fg">{takeaway}</p>
-              </>
+              <div className="rounded-[12px] bg-ok-soft/70 px-4 py-3">
+                <p className="text-[13px] font-semibold text-ok-text">Dit neem je mee</p>
+                <p className="mt-1 text-[18px] font-semibold leading-snug text-fg">{takeaway}</p>
+              </div>
             )}
             <div className={cn("flex flex-wrap items-center gap-2", takeaway && "mt-3")}>
               <button
@@ -1011,13 +1060,23 @@ export function CanvasStage({
                 </button>
               )}
               {sceneStep + 1 < scene.steps.length && (
-                <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-walk-next>
-                  Volgende stap
-                  <ArrowRight className="size-4" aria-hidden />
+                <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="relative ml-auto overflow-hidden inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-inverse px-3.5 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11" data-walk-next data-auto={paced && !noteHover && !userPausedNow && !hold && !selected ? "run" : "stop"}>
+                  {/* Ook hier vanzelf verder, na de leestijd van het inzicht; aanwijzen of pauze houdt het tegen. */}
+                  {paced && (
+                    <span
+                      key={`next:${sceneStep}`}
+                      className="auto-fill pointer-events-none absolute inset-0 bg-fg-inverse/20"
+                      style={{ animationDuration: `${insightMs}ms`, ["--auto-ms" as string]: `${insightMs}ms`, animationPlayState: !noteHover && !userPausedNow && !hold && !selected ? "running" : "paused" }}
+                      onAnimationEnd={() => onStepChange(sceneStep + 1)}
+                      aria-hidden
+                    />
+                  )}
+                  <span className="relative">Volgende stap</span>
+                  <ArrowRight className="relative size-4" aria-hidden />
                 </button>
               )}
               {sceneStep + 1 >= scene.steps.length && onFinish && (
-                <button type="button" onClick={onFinish} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-walk-finish>
+                <button type="button" onClick={onFinish} className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-inverse px-3.5 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11" data-walk-finish>
                   Rond de les af
                   <ArrowRight className="size-4" aria-hidden />
                 </button>
@@ -1030,16 +1089,16 @@ export function CanvasStage({
       {/* Walkthrough: de controlevraag op het podium, met het gevolg van je keuze in het model. */}
       {walk && step.choice && everDone === sceneStep && revealed && onPick && (
         <div className="z-[12] px-4 pb-4 lg:absolute lg:bottom-[78px] lg:left-1/2 lg:w-[min(42rem,calc(100%-140px))] lg:-translate-x-1/2 lg:p-0" data-stage-choice>
-          <div className="example-in rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
+          <div className="example-in rounded-[18px] bg-bg-elevated p-5 shadow-float">
             <p className="text-[13px] font-medium text-fg-muted">Controleer jezelf</p>
             {!story && step.body[0] && <p className="mt-1 text-[15px] leading-snug text-fg">{step.body[0]}</p>}
             <p className="mt-2 text-[17px] font-semibold leading-snug text-fg">{step.choice.prompt}</p>
             <div className="mt-2 grid gap-2" role="group" aria-label={step.choice.prompt}>
               {step.choice.options.map((o) => {
                 const on = o.id === picked;
-                const tone = on ? (o.correct === false ? "ring-error bg-error-soft" : o.correct ? "ring-ok bg-ok-soft" : "ring-edge bg-bg-elevated") : "ring-line-strong bg-bg-elevated hover:ring-edge";
+                const tone = on ? (o.correct === false ? "bg-error-soft" : o.correct ? "bg-ok-soft" : "bg-tint-sky") : "bg-bg-muted hover:bg-line";
                 return (
-                  <button key={o.id} type="button" onClick={() => onPick(o.id)} aria-pressed={on} className={cn("flex min-h-11 items-start gap-3 rounded-[10px] px-3.5 py-2.5 text-left text-[15.5px] leading-snug text-fg ring-1 ring-inset transition-colors", tone)}>
+                  <button key={o.id} type="button" onClick={() => onPick(o.id)} aria-pressed={on} className={cn("flex min-h-11 items-start gap-3 rounded-[12px] px-3.5 py-2.5 text-left text-[16px] leading-snug text-fg transition-colors", tone)}>
                     <span className={cn("mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border", on ? "border-edge" : "border-line-strong")} aria-hidden>
                       {on && (o.correct === false ? <X className="size-3" strokeWidth={3} /> : <Check className="size-3" strokeWidth={3} />)}
                     </span>
@@ -1060,7 +1119,7 @@ export function CanvasStage({
                   </p>
                   {sceneStep + 1 < scene.steps.length && (
                     <div className="mt-3 flex">
-                      <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-walk-next>
+                      <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-inverse px-3.5 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11" data-walk-next>
                         Volgende stap
                         <ArrowRight className="size-4" aria-hidden />
                       </button>

@@ -124,7 +124,7 @@ export function PracticeClassify({ practice, stage, onState, lessonId, stepId, n
       <PracticeHead task={practice.task} steps={stages.map((name, i) => ({ name, done: i < at, now: i === at }))} />
 
       <div className={DOCK} data-practice={phase}>
-        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
+        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float">
           {(phase === "item" || phase === "itemFeedback") && (
             <div className="space-y-3" aria-live={phase === "itemFeedback" ? "polite" : undefined}>
               <p className="text-[12.5px] text-fg-muted font-medium">

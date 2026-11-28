@@ -200,7 +200,7 @@ function familyPath(family: string, x: number, y: number, w: number, h: number, 
   }
 }
 
-export function drawFlatNode(o: { cx: number; cy: number; w: number; h: number; fam: string; glyph: string | null; zone: boolean; family?: string }): string {
+export function drawFlatNode(o: { cx: number; cy: number; w: number; h: number; fam: string; glyph: string | null; face?: string; zone: boolean; family?: string }): string {
   const x = o.cx - o.w / 2;
   const y = o.cy - o.h / 2;
   if (o.zone) {
@@ -238,6 +238,12 @@ export function drawFlatNode(o: { cx: number; cy: number; w: number; h: number; 
     out += `<path d="M${f(x + o.w - k)} ${f(y)} V${f(y + k)} H${f(x + o.w)}" fill="none" stroke="${EDGE}" stroke-width="${SW}" stroke-linejoin="round"/>`;
   }
   const side = Math.min(o.w, o.h);
+  if (o.face && side >= 24) {
+    // De inhoud zelf op het object (een waarde, een kort woord): zegt meer dan een icoon.
+    const size = Math.min(side * 0.34, (o.w * 1.6) / Math.max(o.face.length, 2), 24);
+    out += `<text x="${f(o.cx)}" y="${f(o.cy + gy)}" text-anchor="middle" dominant-baseline="central" font-family="var(--font-sans)" font-weight="700" font-size="${f(size)}" fill="${ink}">${o.face.replace(/[<&>]/g, "")}</text>`;
+    return out;
+  }
   if (o.glyph && side >= 24) {
     const g = Math.min(side * (family === "people" ? 0.56 : 0.6), 40);
     out += glyphPaths(o.glyph, (u, v) => ({ x: o.cx - g / 2 + u * g, y: o.cy + gy - g / 2 + v * g }), ink, 1.35);
