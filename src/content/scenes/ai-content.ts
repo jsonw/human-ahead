@@ -16,8 +16,9 @@ export const zesVragenVoorGeneratieScene = buildScene({
     { id: "stap", kind: "approval", label: "Volgende stap", sub: "pagina, gesprek, inschrijving", about: "Wat je de lezer daarna aanbiedt, zoals een gesprek of een inschrijving." },
   ],
   perRow: 4,
+  walkthrough: true,
   steps: [
-    { id: "fabriek", title: "Meer content is precies het probleem", badge: "probleem",
+    { id: "fabriek", title: "Meer content is precies het probleem", badge: "probleem", lead: "Bekijk wat er gebeurt als een bedrijf met AI veel berichten maakt, zonder eerst te bepalen voor wie en waarvoor.", takeaway: "Begin bij je lezer en je doel. Pas daarna weet je welke content je nodig hebt.",
       example: {
         kind: "list",
         title: "Een week posts van het accountantskantoor",
@@ -31,8 +32,8 @@ export const zesVragenVoorGeneratieScene = buildScene({
         ],
         takeaway: "Elk stuk is prima geschreven. Geen enkel stuk heeft een lezer of een volgende stap.",
       },
-      body: ["Met AI maak je in een middag een maand aan content. Tien posts per week zonder doel kosten je lezer aandacht en leveren niets op. Het model schrijft prima; wat ontbreekt is een reden om te bestaan."], show: ["fabriek"], flow: [{ from: "assistent", to: "stuk", tone: "response", count: 3 }, ["stuk", "lezer", "data"]], state: { fabriek: "error", lezer: "warn" } },
-    { id: "vragen", title: "Zes vragen, per stuk", badge: "idee",
+      body: ["Stel: met AI maak je in een middag een maand aan content. Tien posts per week zonder doel kosten je lezer aandacht en leveren niets op. Het model schrijft prima; wat ontbreekt is een reden om te bestaan."], show: ["fabriek"], flow: [{ from: "assistent", to: "stuk", tone: "response", count: 3 }, ["stuk", "lezer", "data"]], state: { fabriek: "error", lezer: "warn" } },
+    { id: "vragen", title: "Zes vragen, per stuk", badge: "idee", lead: "Zie hoe zes korte vragen bepalen of een stuk een reden heeft om te bestaan.", takeaway: "Zes regels in twee minuten. Kun je er één niet beantwoorden, dan maak je het stuk niet.",
       example: {
         kind: "doc",
         title: "Zes regels voor één post van het accountantskantoor",
@@ -49,7 +50,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         takeaway: "Zes regels, twee minuten werk, en elke regel heeft een antwoord.",
       },
       body: ["Doel, doelgroep, onderwerp, vorm, verspreiding, conversie. Zes regels, in twee minuten. Kun je er één niet beantwoorden, dan maak je het stuk niet."], highlight: ["vragen"], state: { fabriek: "idle" } },
-    { id: "lezer", title: "Doelgroep en onderwerp: de lezer", badge: "techniek",
+    { id: "lezer", title: "Doelgroep en onderwerp: de lezer", badge: "techniek", lead: "Kijk hoe \"ondernemers\" verandert in één lezer met één vraag.", takeaway: "Hoe scherper de lezer en zijn vraag, hoe beter het stuk en hoe beter de assistent je helpt.",
       example: {
         kind: "compare",
         title: "Doelgroep en onderwerp, breed of scherp",
@@ -59,7 +60,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         takeaway: "Rechts hoor je de lezer de vraag letterlijk stellen. Links niet.",
       },
       body: ["Niet \"ondernemers\" maar de eigenaar van een webshop die twijfelt of hij zijn klantenservice moet uitbesteden. En het onderwerp is de vraag die hij letterlijk zou stellen. Lukt vraag drie niet, dan is het onderwerp nog niet scherp."], flow: [{ from: "vragen", to: "lezer", tone: "data", kind: "dependency" }], state: { lezer: "ok" } },
-    { id: "verspreiding", title: "Verspreiding en conversie", badge: "techniek",
+    { id: "verspreiding", title: "Verspreiding en conversie", badge: "techniek", lead: "Volg de weg van een stuk: hoe komt het bij de lezer, en wat doet die daarna?", takeaway: "Zonder weg naar de lezer en zonder volgende stap is een stuk een doodlopende straat.",
       example: {
         kind: "table",
         title: "Drie stukken, hun weg naar de lezer en de volgende stap",
@@ -73,7 +74,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         takeaway: "Het laatste stuk is een doodlopende straat.",
       },
       body: ["Hoe komt het stuk bij de lezer: zoekmachine, nieuwsbrief, LinkedIn, een link in een offerte? En wat is de volgende stap die je aanbiedt? Zonder volgende stap is het stuk een doodlopende straat. Lukt vraag zes niet, dan is er geen reden om het te maken."], flow: [["stuk", "kanaal", "data"], ["kanaal", "lezer", "data"], ["lezer", "stap", "ok"]], state: { stap: "ok" } },
-    { id: "briefing", title: "De zes regels zijn je briefing", badge: "voorbeeld",
+    { id: "briefing", title: "De zes regels zijn je briefing", badge: "voorbeeld", lead: "Zie hoe de zes antwoorden de briefing worden die je de assistent meegeeft.", takeaway: "Het model schrijft niet beter door een slimmere prompt, maar doordat er eindelijk iets te schrijven valt.",
       example: {
         kind: "chat",
         title: "De zes regels als briefing aan de assistent",
@@ -84,11 +85,11 @@ export const zesVragenVoorGeneratieScene = buildScene({
         ],
         takeaway: "Het model schrijft niet beter. Het heeft nu iets om over te schrijven.",
       },
-      body: ["Pas als alle zes staan, open je de assistent en geef je de zes regels mee. Het accountantskantoor met vijftien belastingposts en nul aanvragen schreef één post met zes antwoorden: drie aanvragen in een week. Niet omdat het model beter schreef, maar omdat er eindelijk iets te schrijven was."], flow: [["vragen", "assistent", "data"], ["assistent", "stuk", "response"]], state: { stuk: "ok", assistent: "ok" } },
+      body: ["Pas als alle zes staan, open je de assistent en geef je de zes regels mee. Het accountantskantoor met vijftien belastingposts en nul aanvragen schreef in dit voorbeeld één post met zes antwoorden, en kreeg daar wel aanvragen op. Niet omdat het model beter schreef, maar omdat er eindelijk iets te schrijven was."], flow: [["vragen", "assistent", "data"], ["assistent", "stuk", "response"]], state: { stuk: "ok", assistent: "ok" } },
     {
       id: "check",
       title: "Controleer jezelf",
-      badge: "check",
+      badge: "check", lead: "Beoordeel een overzicht van een paar maanden content.",
       example: {
         kind: "doc",
         title: "Het overzicht van de afgelopen maanden",
@@ -110,7 +111,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Zes vragen per stuk: doel, doelgroep, onderwerp, vorm, verspreiding, conversie. Kun je er één niet beantwoorden, maak het stuk niet. De zes antwoorden zijn tegelijk je briefing aan de assistent."], flow: "all", state: { stuk: "ok", lezer: "ok", fabriek: "idle" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", lead: "De zes vragen nog één keer op een rij.", takeaway: "Zes vragen per stuk: ze zijn je filter én je briefing.", body: ["Zes vragen per stuk: doel, doelgroep, onderwerp, vorm, verspreiding, conversie. Kun je er één niet beantwoorden, maak het stuk niet. De zes antwoorden zijn tegelijk je briefing aan de assistent."], flow: "all", state: { stuk: "ok", lezer: "ok", fabriek: "idle" } },
   ],
 });
 

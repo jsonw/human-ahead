@@ -332,6 +332,10 @@ export const stepDefSchema = z.object({
   example: stepExampleSchema.optional(),
   /** Oefening op het podium; de stap wordt dan één opdracht (geen kaart, geen kijkwijzer-ondertitel). */
   practice: practiceSchema.optional(),
+  /** Walkthrough: wat je in deze stap gaat zien, in één zin (bovenaan het podium, onder de titel). */
+  lead: z.string().optional(),
+  /** Walkthrough: wat je meeneemt, in één zin; verschijnt pas als de stap uitgespeeld is. */
+  takeaway: z.string().optional(),
   /** Paneel tijdens een oefening: korte inzichten ("Het inzicht", "Let op") in plaats van de hele uitleg. */
   insights: z.array(z.object({ label: z.string().min(1), text: z.string().min(1) })).max(3).optional(),
   /** Canvasweergave: het object waar de podiumkaart met een lijntje aan vastzit. */
@@ -387,6 +391,12 @@ export const sceneDefSchema = z
      * Standaard "canvas" sinds 27-11-2026 (doorgevoerd na de GEO-referentieles).
      */
     presentation: z.enum(["stack", "canvas"]).default("canvas"),
+    /**
+     * Walkthrough (28-11-2026): de les wordt op het podium verteld. Bovenaan de stap: titel en wat je
+     * gaat zien; daarna de beweging; daarna het inzicht met "Bekijk opnieuw" en "Volgende stap". Het
+     * paneel rechts is een verdieping die je zelf opent. Eerst in twee referentielessen.
+     */
+    walkthrough: z.boolean().default(false),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));

@@ -102,20 +102,25 @@ export function ScenePlayer({
   // Standaard is de afronding een extra stap met een venster. Met ending "inline" is de laatste scènestap de afronding zelf.
   const inline = scene.ending === "inline";
   const canvas = scene.presentation === "canvas";
-  const [panelOpen, setPanelOpen] = useState(true);
+  // Walkthrough: de les staat op het podium; het paneel is een verdieping die je zelf opent (standaard dicht).
+  const walk = canvas && scene.walkthrough;
+  const panelKey = walk ? "ha-walk-panel" : "ha-lesson-panel";
+  const [panelOpen, setPanelOpen] = useState(!walk);
   useEffect(() => {
     if (!canvas) return;
     const t = window.setTimeout(() => {
       try {
-        if (window.localStorage.getItem("ha-lesson-panel") === "closed") setPanelOpen(false);
+        const v = window.localStorage.getItem(panelKey);
+        if (v === "closed") setPanelOpen(false);
+        if (v === "open") setPanelOpen(true);
       } catch {}
     }, 0);
     return () => window.clearTimeout(t);
-  }, [canvas]);
+  }, [canvas, panelKey]);
   const togglePanel = () =>
     setPanelOpen((v) => {
       try {
-        window.localStorage.setItem("ha-lesson-panel", v ? "closed" : "open");
+        window.localStorage.setItem(panelKey, v ? "closed" : "open");
       } catch {}
       return !v;
     });
@@ -129,6 +134,8 @@ export function ScenePlayer({
   const atEnd = inline && active === last;
   const sceneStep = Math.min(active, scene.steps.length - 1);
   const step = scene.steps[sceneStep];
+  // Bij de afronding staat het paneel open: daar staan "Rond deze les af" en de volgende les.
+  const showPanel = panelOpen || (walk && (atEnd || Boolean(step?.choice)));
   const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome({ wide });
 
   // Startpositie uit de URL (deep link), en daarna volgt de URL de stap.
@@ -318,9 +325,9 @@ export function ScenePlayer({
           canvas
             ? nav
               ? navOpen
-                ? panelOpen ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_330px]" : "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_56px]"
-                : panelOpen ? "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_330px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_56px]"
-              : panelOpen ? "xl:grid-cols-[minmax(0,1fr)_330px]" : "xl:grid-cols-[minmax(0,1fr)_56px]"
+                ? showPanel ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_330px]" : "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_56px]"
+                : showPanel ? "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_330px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_56px]"
+              : showPanel ? "xl:grid-cols-[minmax(0,1fr)_330px]" : "xl:grid-cols-[minmax(0,1fr)_56px]"
             : nav
               ? navOpen ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_380px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_400px]"
               : "xl:grid-cols-[minmax(0,1fr)_380px]",
@@ -398,12 +405,12 @@ export function ScenePlayer({
         )}
 
         {/* Canvas: het paneel ingeklapt tot een smalle balk (alleen op brede schermen). */}
-        {canvas && !panelOpen && (
+        {canvas && !showPanel && (
           <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel="closed">
-            <button type="button" onClick={togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Uitleg tonen" title="Uitleg tonen" aria-expanded={false}>
+            <button type="button" onClick={togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label={walk ? "Verdieping tonen" : "Uitleg tonen"} title={walk ? "Verdieping: uitleg, achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={false}>
               <PanelRightOpen className="size-[18px]" aria-hidden />
             </button>
-            <span className="font-mono text-[11px] tabular-nums text-fg-muted [writing-mode:vertical-rl]">Stap {sceneStep + 1} / {scene.steps.length}</span>
+            <span className="font-mono text-[11px] tabular-nums text-fg-muted [writing-mode:vertical-rl]">{walk ? "Verdieping" : `Stap ${sceneStep + 1} / ${scene.steps.length}`}</span>
             <button type="button" onClick={() => go(active + 1)} disabled={active >= last} className="mt-auto grid size-10 place-items-center rounded-[10px] bg-bg-inverse text-fg-inverse disabled:opacity-40" aria-label="Volgende stap">
               <ArrowRight className="size-4" aria-hidden />
             </button>
@@ -411,7 +418,7 @@ export function ScenePlayer({
         )}
 
         {/* Paneel: wat de stap betekent. */}
-        <aside aria-label="Stapinformatie" data-step-panel className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !panelOpen && "xl:hidden")}>
+        <aside aria-label="Stapinformatie" data-step-panel className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !showPanel && "xl:hidden")}>
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
             {orientation}
             <div className={cn("flex items-center justify-between gap-3", orientation && "mt-2")}>
@@ -421,14 +428,18 @@ export function ScenePlayer({
               <span className="flex items-center gap-2">
                 <Badge hue={badge.hue}>{badge.label}</Badge>
                 {canvas && (
-                  <button type="button" onClick={togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label="Uitleg inklappen, canvas groter" title="Uitleg inklappen" aria-expanded>
+                  <button type="button" onClick={togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label={walk ? "Verdieping sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Verdieping sluiten" : "Uitleg inklappen"} aria-expanded>
                     <PanelRightClose className="size-4" aria-hidden />
                   </button>
                 )}
               </span>
             </div>
 
-            <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
+            {walk ? (
+              <p className="mt-[18px] font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">Verdieping bij deze stap</p>
+            ) : (
+              <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
+            )}
             {(step.goal ?? (sceneStep === 0 ? objective : null)) && (
               <p className="mt-3 rounded-[10px] bg-bg px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
                 <span className="eyebrow mr-1.5 text-[10.5px]">{step.goal ? "Leerdoel" : "Doel"}</span>
@@ -548,7 +559,7 @@ export function ScenePlayer({
               </div>
             )}
 
-            {(canvas ? sceneStep === 0 : sceneStep < 2) && <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Tip: klik op een blok in het diagram om te zien wat het is en wat het hier doet.</p>}
+            {!walk && (canvas ? sceneStep === 0 : sceneStep < 2) && <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Tip: klik op een blok in het diagram om te zien wat het is en wat het hier doet.</p>}
 
             {atEnd && <FinaleBody finale={finale} outcomes={scene.outcomes} actionFirst />}
 

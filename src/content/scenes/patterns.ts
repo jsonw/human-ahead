@@ -60,6 +60,8 @@ export type StepSpec = ActionSpec & {
   /** Oefening op het podium (zie Practice in engine/types). */
   practice?: Practice;
   insights?: Array<{ label: string; text: string }>;
+  lead?: string;
+  takeaway?: string;
   anchor?: string;
   marks?: string[];
   roles?: Record<string, string>;
@@ -91,6 +93,7 @@ export type SceneSpec = {
   model?: string;
   ending?: "dialog" | "inline";
   presentation?: "stack" | "canvas";
+  walkthrough?: boolean;
 };
 
 const ENTER = 620;
@@ -325,6 +328,8 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       example: st.example,
       practice: st.practice,
       insights: st.insights,
+      lead: st.lead,
+      takeaway: st.takeaway,
       anchor: st.anchor,
       marks: st.marks,
       predict: st.predict,
@@ -333,7 +338,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
     };
   });
 
-  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
+  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
 }
 
 function toneWord(t: Tone) {

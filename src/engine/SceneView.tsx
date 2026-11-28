@@ -59,6 +59,8 @@ export function SceneView({
   subOverride = null,
   quiet = false,
   railExtra,
+  onSettled,
+  replayKey = 0,
 }: {
   scene: SceneDef;
   step: number;
@@ -83,6 +85,10 @@ export function SceneView({
   quiet?: boolean;
   /** Canvas: extra knop in dezelfde rij als de legenda (bijvoorbeeld "Hele model"), zodat ze nooit overlappen. */
   railExtra?: ReactNode;
+  /** Meldt of de stap uitgespeeld is (beweging en kijkwijzer klaar); voor een inzicht dat pas daarna verschijnt. */
+  onSettled?: (settled: boolean, step: number) => void;
+  /** Verandert deze waarde, dan speelt de stap opnieuw (knop "Bekijk opnieuw" buiten het podium). */
+  replayKey?: number;
   /** Keuze-tijdlijn: speelt vanuit de eindtoestand van de stap. `variantKey` wisselt af. */
   variant?: TimelineEvent[] | null;
   variantKey?: string;
@@ -162,6 +168,8 @@ export function SceneView({
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
+  /** De stap die het laatst uitgespeeld is (voor onSettled). */
+  const settledStep = useRef(-1);
   const beatsPending = () => !reduced.current && !userPaused.current && beat.current.i + 1 < (beatsRef.current?.hold.length ?? 0);
   const restartBeats = useCallback(() => {
     beat.current = { i: 0, shown: 0, last: performance.now() };
@@ -292,6 +300,7 @@ export function SceneView({
 
         if (clock.current.isRunning && t >= dur) {
           clock.current.pause();
+          settledStep.current = idx;
           setFinished(true);
           if (autoplayRef.current) holdUntil.current = now + 1100;
           else if (!beatsPending()) setPlaying(false);
@@ -407,6 +416,7 @@ export function SceneView({
       clock.current.start(Number.MAX_SAFE_INTEGER);
       clock.current.pause();
       if (final.camera) cam.jump(final.camera);
+      settledStep.current = step;
       setPlaying(false);
       setFinished(true);
       return;
@@ -475,6 +485,21 @@ export function SceneView({
     setFinished(false);
     setPlaying(true);
   }, [scene, step, targetCamera, restartBeats]);
+
+  const onSettledRef = useRef(onSettled);
+  useEffect(() => {
+    onSettledRef.current = onSettled;
+  }, [onSettled]);
+  // Uitgespeeld geldt voor de stap waarin het gebeurde (settledStep), zodat een nieuwe stap niet even "klaar" meldt.
+  useEffect(() => {
+    onSettledRef.current?.(finished && !playing && settledStep.current === step, step);
+  }, [finished, playing, step]);
+  const firstReplay = useRef(replayKey);
+  useEffect(() => {
+    if (replayKey === firstReplay.current) return;
+    firstReplay.current = replayKey;
+    replay();
+  }, [replayKey, replay]);
 
   // Minder beweging op verzoek van de lezer: elke stap toont meteen zijn eindtoestand.
   useEffect(() => {

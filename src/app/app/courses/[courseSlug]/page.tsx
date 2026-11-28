@@ -6,6 +6,7 @@ import { CourseVisual } from "@/components/brand/CourseVisual";
 import { Curriculum } from "@/components/learn/Curriculum";
 import { EnrollButton } from "@/components/learn/EnrollButton";
 import { Button } from "@/components/ui/Button";
+import { StartCourseLink } from "@/components/learn/StartCourseLink";
 import { Card } from "@/components/ui/Card";
 import { MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Nav";
@@ -73,7 +74,13 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
               </div>
             </div>
             <div className="mt-5">
-              {next ? (
+              {next && done.size === 0 && (paid || next.free) ? (
+                // Eerste keer: via de cursusintroductie (eenmalig, over te slaan).
+                <StartCourseLink slug={course.slug} lessonHref={`/app/courses/${course.slug}/${next.slug}`} className="w-full">
+                  Begin de eerste les
+                  <ArrowRight className="size-4" aria-hidden />
+                </StartCourseLink>
+              ) : next ? (
                 <Button href={paid || next.free ? `/app/courses/${course.slug}/${next.slug}` : `/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${course.slug}/${next.slug}`)}`} className="w-full">
                   {!(paid || next.free) ? "Word Ahead en ga verder" : done.size === 0 ? "Begin de eerste les" : "Ga verder"}
                   <ArrowRight className="size-4" aria-hidden />
@@ -97,6 +104,9 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
               )}
             </div>
             {next && <p className="mt-3 line-clamp-2 text-copy text-fg-muted">Volgende: {next.title}</p>}
+            <Link href={`/app/courses/${course.slug}/intro`} className="mt-3 inline-block text-copy font-medium text-fg-muted underline underline-offset-4 hover:text-fg" data-course-intro-link>
+              Bekijk de introductie (1 minuut)
+            </Link>
           </Card>
         ) : (
           <Card variant="card" padding="md" className="lg:w-72">

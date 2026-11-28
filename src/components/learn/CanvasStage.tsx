@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Check, ChevronDown, Maximize, PanelRightClose, PanelRightOpen, Target, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Maximize, PanelRightClose, PanelRightOpen, RotateCcw, Target, X } from "lucide-react";
 import { SceneView } from "@/engine/SceneView";
 import { familyOf, labelOf } from "@/engine/primitives";
 import { FAMILY_LABEL } from "@/engine/visuals/library";
@@ -12,6 +12,8 @@ import { beatSchedule } from "@/engine/beats";
 import { PracticeCompose } from "@/components/learn/PracticeCompose";
 import { PracticeCompare } from "@/components/learn/PracticeCompare";
 import { PracticeClassify } from "@/components/learn/PracticeClassify";
+import { SCENE_BADGES } from "@/components/learn/LessonChrome";
+import { ProductTour, replayTour, tourSeen } from "@/components/learn/ProductTour";
 import type { PracticeState } from "@/components/learn/practice-ui";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +79,28 @@ export function CanvasStage({
   const ignoreSelect = useCallback(() => {}, []);
   const example = exhibit || practice ? null : (exampleFor(scene, step)?.example ?? null);
   const hasCard = !practice && Boolean(exhibit || example);
+  // Walkthrough (uitlegstap): titel en "wat je gaat zien" bovenaan het podium, dan de beweging, dan het inzicht.
+  // Een voorbeeldkaart komt pas als de stap uitgespeeld is, op verzoek ("Bekijk het voorbeeld").
+  const walk = scene.walkthrough && !practice;
+  const [settled, setSettled] = useState<{ step: number; on: boolean }>({ step: -1, on: false });
+  const done = walk && settled.step === sceneStep && settled.on;
+  const onSettled = useCallback((on: boolean, at: number) => setSettled({ step: at, on }), []);
+  const [cardAt, setCardAt] = useState<number | null>(null);
+  const [replayKey, setReplayKey] = useState(0);
+  const takeaway = step.takeaway ?? (example && "takeaway" in example ? example.takeaway : undefined) ?? null;
+  const badgeLabel = SCENE_BADGES[step.badge]?.label ?? "";
+  // Producttour: één keer, in de eerste uitlegstap die iemand ziet (of opnieuw via "Zo werkt Human Ahead").
+  const [tourOn, setTourOn] = useState(false);
+  useEffect(() => {
+    if (!walk) return;
+    const t = window.setTimeout(() => setTourOn(!tourSeen()), 0);
+    const again = () => setTourOn(true);
+    window.addEventListener("ha:tour", again);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("ha:tour", again);
+    };
+  }, [walk]);
   const toggleCard = () => setHiddenAt((h) => (h === sceneStep ? null : sceneStep));
   // Hele model in beeld, alleen voor deze stap (overzichtskaartje).
   const [overviewAt, setOverviewAt] = useState<number | null>(null);
@@ -142,7 +166,7 @@ export function CanvasStage({
   }, [step, variant]);
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
   const anchor = practice ? null : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
-  const showCard = Boolean(hasCard && hiddenAt !== sceneStep);
+  const showCard = walk ? Boolean(hasCard && cardAt === sceneStep) : Boolean(hasCard && hiddenAt !== sceneStep);
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
   // In de oefening: alleen de objecten van de oefening scherp.
@@ -399,7 +423,40 @@ export function CanvasStage({
       {dimCss && <style>{dimCss}</style>}
 
       {/* Het model, over de volle hoogte. Op een telefoon blijft het bovenin staan terwijl de kaart eronder scrolt. */}
-      <div ref={diagram} className="relative min-h-0 min-w-0 max-lg:h-[min(58vh,32rem)] max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1">
+      <div ref={diagram} className={cn("relative min-h-0 min-w-0 max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1", walk ? "flex flex-col max-lg:h-[min(76vh,40rem)]" : "max-lg:h-[min(58vh,32rem)]")}>
+        {walk && (
+          /* Bovenaan het podium: waar je bent, wat je gaat zien, en (rustig) de zin van nu. */
+          <header className="relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6" data-walk-head>
+            <div className="flex items-center justify-between gap-3 pr-12">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">
+                Stap {sceneStep + 1} van {scene.steps.length}
+                {badgeLabel ? ` · ${badgeLabel}` : ""}
+              </p>
+              <button type="button" onClick={replayTour} className="hidden h-8 items-center rounded-full px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted ring-1 ring-inset ring-line hover:text-fg lg:inline-flex" data-tour-replay>
+                Zo werkt Human Ahead
+              </button>
+            </div>
+            <h2 className="mt-1 max-w-[40rem] font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.01em] text-fg lg:text-[26px]">{step.title}</h2>
+            {(step.lead ?? step.goal) && <p className="mt-1.5 max-w-[40rem] text-[15.5px] leading-[1.5] text-fg">{step.lead ?? step.goal}</p>}
+            {beats && guide.length > 1 && (
+              <div className="mt-2 flex max-w-[40rem] items-start gap-2">
+                <span className="mt-px flex shrink-0 items-center gap-1" role="group" aria-label="Zinnen van de kijkwijzer">
+                  {guide.map((g, i) => (
+                    <button key={g} type="button" onClick={() => goBeat(i)} aria-label={`Zin ${i + 1}: ${g}`} aria-current={i === beat ? "step" : undefined} className={cn("grid size-6 place-items-center rounded-full font-mono text-[10.5px] transition-colors", i === beat ? "bg-bg-inverse text-fg-inverse" : i < beat ? "bg-bg-muted text-fg" : "text-fg-muted ring-1 ring-inset ring-line-strong hover:text-fg")}>
+                      {i + 1}
+                    </button>
+                  ))}
+                </span>
+                {guide[beat] && (
+                  <p key={`${beatKey}:${beat}`} className="canvas-caption text-[14px] leading-snug text-fg-muted" aria-live="polite" data-caption>
+                    {guide[beat]}
+                  </p>
+                )}
+              </div>
+            )}
+          </header>
+        )}
+        <div className={walk ? "relative min-h-0 flex-1" : "h-full"}>
         <SceneView
           scene={scene}
           step={sceneStep}
@@ -416,7 +473,9 @@ export function CanvasStage({
           onSelect={practice ? ignoreSelect : onSelect}
           beats={!practice && !manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
           cardRight={showCard}
-          reserveBottom={practice ? DOCK_RESERVE : 0}
+          reserveBottom={practice ? DOCK_RESERVE : walk ? 150 : 0}
+          onSettled={walk ? onSettled : undefined}
+          replayKey={replayKey}
           subOverride={ps?.subs ?? null}
           quiet={Boolean(practice)}
           railExtra={
@@ -440,9 +499,10 @@ export function CanvasStage({
           onBeat={onBeat}
           className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
         />
+        </div>
         {/* Kijkwijzer linksboven: de stand (puntjes) en de zin van nu. Het nummer staat bij het object;
             geen zwevende ondertitel over het model (walkthrough-audit 27-11-2026). */}
-        <div className={cn("pointer-events-none absolute left-[14px] right-20 top-[14px] z-10 hidden flex-col items-start gap-2", !practice && "lg:flex")}>
+        <div className={cn("pointer-events-none absolute left-[14px] right-20 top-[14px] z-10 hidden flex-col items-start gap-2", !practice && !walk && "lg:flex")}>
           <div className="surface-raised pointer-events-auto max-w-[30rem] px-3 py-2" data-guide>
             {beats ? (
               <div className="flex items-center gap-2">
@@ -542,6 +602,38 @@ export function CanvasStage({
         </div>
       </div>
 
+      {/* Walkthrough: het inzicht pas als de stap uitgespeeld is, met de volgende handeling erbij. */}
+      {walk && done && (
+        <div className="z-[12] px-4 pb-4 lg:absolute lg:bottom-[78px] lg:left-1/2 lg:w-[min(40rem,calc(100%-140px))] lg:-translate-x-1/2 lg:p-0" data-walk-insight>
+          <div className="example-in rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
+            {takeaway && (
+              <>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-muted">Dit neem je mee</p>
+                <p className="mt-1 text-[16px] font-semibold leading-snug text-fg">{takeaway}</p>
+              </>
+            )}
+            <div className={cn("flex flex-wrap items-center gap-2", takeaway && "mt-3")}>
+              <button type="button" onClick={() => setReplayKey((k) => k + 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+                <RotateCcw className="size-3.5" aria-hidden />
+                Bekijk opnieuw
+              </button>
+              {hasCard && (
+                <button type="button" onClick={() => setCardAt((c) => (c === sceneStep ? null : sceneStep))} aria-pressed={showCard} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted" data-walk-example>
+                  {showCard ? "Verberg het voorbeeld" : "Bekijk het voorbeeld"}
+                </button>
+              )}
+              {sceneStep + 1 < scene.steps.length && (
+                <button type="button" onClick={() => onStepChange(sceneStep + 1)} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-walk-next>
+                  Volgende stap
+                  <ArrowRight className="size-4" aria-hidden />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      {walk && tourOn && <ProductTour stage={wrap} target={anchor ?? stageFocus[0] ?? scene.objects[0]?.id ?? null} selected={selected} onDone={() => setTourOn(false)} />}
+
       {/* Oefenstap: opdracht en bouwstenen op het podium (laptop) of eronder (telefoon). */}
       {practice?.kind === "compose" && <PracticeCompose key={sceneStep} practice={practice} stage={wrap} onState={onPractice} lessonId={scene.id} stepId={step.id} />}
       {practice?.kind === "compare" && <PracticeCompare key={sceneStep} practice={practice} stage={wrap} onState={onPractice} lessonId={scene.id} stepId={step.id} />}
@@ -623,7 +715,7 @@ export function CanvasStage({
           </div>
         </aside>
       )}
-      {hasCard && !showCard && (
+      {hasCard && !showCard && !walk && (
         <button type="button" onClick={toggleCard} className="absolute right-[64px] top-[14px] z-10 hidden h-9 items-center gap-1.5 rounded-[10px] bg-bg-elevated px-3 text-[13px] font-medium text-fg shadow-raised ring-1 ring-inset ring-line-strong hover:bg-bg-muted lg:inline-flex">
           <PanelRightOpen className="size-4" aria-hidden />
           Toon voorbeeld
