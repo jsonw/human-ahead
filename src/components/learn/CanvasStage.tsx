@@ -141,7 +141,7 @@ export function CanvasStage({
   const [localBeat, setLocalBeat] = useState<{ key: string; i: number }>({ key: "", i: 0 });
   const [revealedAt, setRevealedAt] = useState<number | null>(null);
   const note = useRef<HTMLDivElement>(null);
-  const notePos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: boolean } | null>(null);
+  const notePos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null>(null);
   const stageArea = useRef<HTMLDivElement>(null);
   // Opening van de les (rework 4.0): een rustige staat vóór de eerste beweging; de cursist start zelf.
   // Niet bij een deep link naar een latere stap. Hervatten: de laatst bekeken stap in deze browser.
@@ -182,7 +182,7 @@ export function CanvasStage({
     else setReplayKey((k) => k + 1);
   };
   const capNote = useRef<HTMLDivElement>(null);
-  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: boolean } | null>(null);
+  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null>(null);
   const [cardAt, setCardAt] = useState<number | null>(null);
   const [replayKey, setReplayKey] = useState(0);
   const takeaway = step.takeaway ?? (example && "takeaway" in example ? example.takeaway : undefined) ?? null;
@@ -276,7 +276,7 @@ export function CanvasStage({
     return beatSchedule(scene, variant ?? step.timeline, guide, marks);
   }, [scene, step, variant, guide, marks]);
   // Plek van de inspector: één kant kiezen en daarna rustig meebewegen.
-  const inspPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f" } | null>(null);
+  const inspPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null>(null);
 
   // Objectinspector: Esc sluit, en de focus gaat naar de kaart zodra hij opent.
   const selectedDef = selected ? scene.objects.find((o) => o.id === selected) ?? null : null;
@@ -466,7 +466,7 @@ export function CanvasStage({
         // Een object dat nog binnenkomt, wacht: de zin verschijnt als het object er is.
         // Zonder object staat de zin als ondertitel onderin het model.
         const d = (stageArea.current ?? diagram.current)?.getBoundingClientRect();
-        const place = (el: HTMLElement | null, id: string | null, key: string, mem: { current: { key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: boolean } | null }, avoid: string[] = [], relocate = false) => {
+        const place = (el: HTMLElement | null, id: string | null, key: string, mem: { current: { key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null }, avoid: string[] = [], relocate = false) => {
           if (!el || !d) return;
           const w = el.offsetWidth;
           const h = el.offsetHeight;
@@ -500,12 +500,22 @@ export function CanvasStage({
           // (het eigen object telt drie keer), en bij gelijke kosten de vaste volgorde r, l, b, a.
           const top = T + (walk ? 12 : 60);
           const costOf = (sd: "r" | "l" | "b" | "a", q: DOMRect, k: number) => {
-            const [x, y] = spot(sd, q);
+            // Eerst langs de vrije as binnen het podium schuiven (zoals de echte plaatsing doet), dan pas oordelen.
+            let [x, y] = spot(sd, q);
+            if (sd === "b" || sd === "a") x = Math.max(L + 8, Math.min(x, R - w - 8));
+            else y = Math.max(top, Math.min(y, B - h - 88));
             const out = x < L + 8 || x + w > R - 8 || y < top || y + h > B - 88;
             const ax = x + c.left;
             const ay = y + c.top;
             const area = (o: DOMRect) => Math.max(0, Math.min(ax + w, o.right) - Math.max(ax, o.left)) * Math.max(0, Math.min(ay + h, o.bottom) - Math.max(ay, o.top));
             let cover = 3 * area(q);
+            // Ook de andere kaarten op het podium (vertelkaart, inzicht, voorbeeld, oefening, controlevraag):
+            // twee kaarten over elkaar is dezelfde verdeelde aandacht als een kaart over het model.
+            root.querySelectorAll<HTMLElement>("[data-story-note], [data-walk-insight], [data-example-card], [data-exhibit], [data-stage-choice], [data-practice], [data-anchored-caption], [data-inspect]").forEach((o) => {
+              if (o === el || o.style.visibility === "hidden") return;
+              const b = o.getBoundingClientRect();
+              if (b.width > 1) cover += 4 * area(b);
+            });
             root.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((o) => {
               // Ook objecten die in deze stap nog binnenkomen: de kaart mag niet op hun plek staan.
               if (o.dataset.object === id || (Number(o.getAttribute("opacity") ?? "1") < 0.05 && !avoid.includes(o.dataset.object ?? ""))) return;
@@ -528,12 +538,12 @@ export function CanvasStage({
           };
           // De camera kan nog bewegen als de kant gekozen wordt: wordt de gekozen kant duidelijk slechter
           // dan een andere (bijvoorbeeld omdat de kaart over het object valt), dan wisselt hij één keer.
-          if (m && relocate && id && r && ready && m.side !== "f" && !m.moved) {
+          if (m && relocate && id && r && ready && m.side !== "f" && (m.moved ?? 0) < 4) {
             const nowSide = m.side as "r" | "l" | "b" | "a";
             const better = pick(r);
             if (better !== nowSide && costOf(nowSide, r, 0) > 2 * costOf(better, r, 0) + 4000) {
               m.side = better;
-              m.moved = true;
+              m.moved = (m.moved ?? 0) + 1;
             }
           }
           const side = m?.side ?? (!id ? "f" : pick(r!));
@@ -559,7 +569,7 @@ export function CanvasStage({
           el.style.transform = `translate(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px)`;
           el.style.visibility = "visible";
         };
-        if (selected) place(inspector.current, selected, `${sceneStep}:${selected}`, inspPos);
+        if (selected) place(inspector.current, selected, `${sceneStep}:${selected}`, inspPos, [], true);
         // Kijkwijzer (canvas zonder walkthrough): de zin van nu naast zijn object, niet linksboven.
         if (capNote.current && window.matchMedia("(min-width: 64rem)").matches) place(capNote.current, capTarget, `cap:${beatKey}:${beat}`, capPos, focusIds, true);
         // Vertelkaart van het leermoment: naast zijn object (laptop); op een telefoon onder het model.
@@ -719,7 +729,7 @@ export function CanvasStage({
           controls={!openingOn}
           // De les op het podium: een vaste tekstruimte rechts, zodat de vertelkaart naast het model staat en het niet bedekt.
           cardRight={showCard || (paced && !openingOn)}
-          reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? 380 : paced ? 60 : walk ? 150 : 0}
+          reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? 380 : paced ? (revealed ? 190 : 60) : walk ? 150 : 0}
           railInset={scene.pace === "user" ? PACED_INSET : undefined}
           onSettled={walk ? onSettled : undefined}
           replayKey={replayKey}

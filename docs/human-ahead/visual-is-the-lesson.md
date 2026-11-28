@@ -176,3 +176,10 @@ Engine, tijdlijn, leermomenten, `pace: "user"`, oefeningen, LMS-voortgang en afr
 - Elke les in deze vorm vraagt een storyboard, een opening en inhoudscontrole: reken op ongeveer een dag per les. Kies na de test of dit de standaard wordt voor alle 172 lessen, of alleen voor de eerste les van elke cursus.
 - De welkomstscène staat alleen bij AI Operating System; de andere acht introducties hebben nog de oude eerste scène.
 - Accountopslag van de probleemkaart: besluit over een werkproduct-tabel.
+
+### Na de screenshots van 28-11 (22:49–22:53)
+
+- **Kaarten over elkaar:** de uitleg bij een aangeklikt object en de vertelkaart (en in andere lessen het voorbeeld en het inzicht) ontwijken elkaar nu. De plaatsing telt andere kaarten zwaarder mee dan objecten en kiest opnieuw als de gekozen kant tijdens de camerabeweging slechter wordt (met een drempel, zodat niets heen en weer springt). Een kant die eerst buiten het podium leek te vallen, wordt nu eerst langs de vrije as geschoven en pas dan beoordeeld. Daardoor staat de kaart vaker onder haar object in plaats van over een buurobject.
+- **Inzicht aan het eind:** het podium maakt onderin ruimte zodra "Dit neem je mee" verschijnt; de onderste objecten blijven leesbaar.
+- **Materiaal in het smalle paneel:** de lijst schakelt op de breedte van het paneel (container query) in plaats van op die van het scherm, en de downloadknoppen zijn secundair (grijs) in plaats van een rij zwarte knoppen.
+- **Paneel als vaste kolom:** dat was de vorige versie, die een opgeslagen voorkeur "open" volgde. In de nieuwe lesvorm wordt die voorkeur genegeerd; het paneel is alleen nog een blad dat je zelf opent.
