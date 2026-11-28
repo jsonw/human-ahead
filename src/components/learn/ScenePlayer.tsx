@@ -356,6 +356,7 @@ export function ScenePlayer({
             picked={stageLed ? picked : null}
             onPick={stageLed ? setPicked : undefined}
             onFinish={stageLed && !finishOpen ? () => setFinishOpen(true) : undefined}
+            onReadMore={stageLed ? togglePanel : undefined}
             inspect={selectedDef && (
               <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
                 <p className="text-[12.5px] opacity-70 font-medium">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
@@ -425,7 +426,7 @@ export function ScenePlayer({
         )}
 
         {/* Paneel: wat de stap betekent. */}
-        <aside aria-label="Stapinformatie" data-step-panel className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !showPanel && "xl:hidden")}>
+        <aside aria-label="Stapinformatie" data-step-panel className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !showPanel && (stageLed ? "lg:hidden" : "xl:hidden"))}>
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
             {orientation}
             <div className={cn("flex items-center justify-between gap-3", orientation && "mt-2")}>

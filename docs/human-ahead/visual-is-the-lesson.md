@@ -53,6 +53,12 @@ Technisch: `SceneView` kreeg `pace`, `advanceKey`, `beatJump` en `onBeatWait`. O
 
 De vertelkaart kiest per moment één kant (rechts, links, onder, boven) waar ze het object, zijn label en de objecten die in de stap nog komen het minst bedekt. Wordt die kant tijdens de camerabeweging duidelijk slechter, dan wisselt ze één keer. Test: op 1280 × 720 overlapt de kaart haar object niet.
 
+### Ook in de andere lessen (feedback 28-11-2026)
+
+"Te ver uit elkaar": in de lessen in de oude vorm stond de zin van de kijkwijzer linksboven, ver van het object waar hij over gaat. Nu staat de zin van nu **naast zijn object**, met hetzelfde nummer, en blijft linksboven alleen de stand (1 2 3) staan. Heeft een zin geen eigen object, dan hoort hij bij het object dat hij noemt, anders bij de focus van de stap. De nummers bij de objecten stonden soms naast hun object: hun eigen verkleining werkte ook op hun positie. Dat is hersteld (positie via `translate`).
+
+![Kijkwijzer bij het object: "Kijk naar Contextvenster" staat naast het contextvenster](img/visual-lesson/kijkwijzer-bij-object.jpg)
+
 ## 4. Knoppen: één primaire actie per plek
 
 | Niveau | Stijl | Voorbeelden |
@@ -119,9 +125,9 @@ Behoud: elke alinea uit de oude stappen staat in een moment of in de volledige u
 
 - TypeScript en ESLint schoon.
 - Unit: 115 tests, waaronder: elk leermoment heeft een begintijd, begint niet vóór het vorige, en zijn object staat in beeld als het moment wacht; elke stap past op een laptoppodium van 1280 px.
-- E2E (productiebuild): 99 bestaande tests slagen (8 overgeslagen zonder auth-omgeving), plus 7 nieuwe voor deze les, elk op desktop, tablet en telefoon (21): wachten zonder auto-doorgaan, Nog eens, inzicht na het laatste moment, primair tegenover secundair, kaart naast het object op 1280 × 720, de probleemkaart (feedback, download, bewaren na herladen), controlevraag op het podium, afronding, minder beweging, telefoon.
+- E2E (productiebuild): 99 bestaande tests slagen (8 overgeslagen zonder auth-omgeving), plus 8 nieuwe, elk op desktop, tablet en telefoon (24), waaronder de kijkwijzer bij het object in een andere les en: wachten zonder auto-doorgaan, Nog eens, inzicht na het laatste moment, primair tegenover secundair, kaart naast het object op 1280 × 720, de probleemkaart (feedback, download, bewaren na herladen), controlevraag op het podium, afronding, minder beweging, telefoon.
 - Visueel: 30 referentiebeelden; 8 bijgewerkt door het nieuwe lettertype (cursuspagina en GEO-artikel).
-- Handmatig in de browser: alle negen stappen op 1440 × 900, stap 2 en 3 op 1280 × 720, stap 2 op een telefoon.
+- Handmatig in de browser: alle negen stappen op 1440 × 900, stap 2 en 3 op 1280 × 720, stap 3 op 1024 × 768 (paneel dicht, "Volledige uitleg" in de kop), stap 2 op een telefoon, en *Hoe werkt een AI-assistent?* stap 3.
 
 Een geslaagde test is nodig, maar geen bewijs dat de les begrijpelijk is. Er is **niet** met deelnemers getest.
 

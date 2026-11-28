@@ -63,7 +63,10 @@ export function CanvasStage({
   picked = null,
   onPick,
   onFinish,
+  onReadMore,
 }: {
+  /** Podium vertelt de les: de volledige uitleg openen op schermen zonder paneelbalk (lg tot xl). */
+  onReadMore?: () => void;
   /** Walkthrough: de gekozen optie van een controlevraag (de vraag staat op het podium). */
   picked?: string | null;
   onPick?: (id: string) => void;
@@ -123,6 +126,8 @@ export function CanvasStage({
   const note = useRef<HTMLDivElement>(null);
   const notePos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: boolean } | null>(null);
   const stageArea = useRef<HTMLDivElement>(null);
+  const capNote = useRef<HTMLDivElement>(null);
+  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: boolean } | null>(null);
   const [cardAt, setCardAt] = useState<number | null>(null);
   const [replayKey, setReplayKey] = useState(0);
   const takeaway = step.takeaway ?? (example && "takeaway" in example ? example.takeaway : undefined) ?? null;
@@ -230,6 +235,14 @@ export function CanvasStage({
     const own = variant ? focusOf(variant) : [];
     return own.length ? own : focusOf(step.timeline);
   }, [step, variant]);
+  // Het object van de zin van nu: het nummer van de auteur, anders het object dat de zin noemt, anders de focus.
+  const capTarget = useMemo(() => {
+    const own = marks[beat];
+    if (own) return own;
+    const text = guide[beat] ?? "";
+    const named = scene.objects.filter((o) => o.label && text.includes(o.label)).sort((a, b) => (b.label?.length ?? 0) - (a.label?.length ?? 0))[0];
+    return named?.id ?? focusIds[focusIds.length - 1] ?? null;
+  }, [marks, beat, guide, scene, focusIds]);
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
   const anchor = practice ? null : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
   const showCard = walk ? Boolean(hasCard && cardAt === sceneStep) : Boolean(hasCard && hiddenAt !== sceneStep);
@@ -385,7 +398,9 @@ export function CanvasStage({
             return;
           }
           pin.style.visibility = "visible";
-          pin.style.transform = `translate(${(r.left - c.left - 11).toFixed(1)}px, ${(r.top - c.top - 11).toFixed(1)}px)`;
+          // Positie via `translate`, niet via `transform`: de eigen schaal van het nummer (verleden: 0,86)
+          // zou anders ook de positie verkleinen, en dan zweeft het nummer naast zijn object.
+          pin.style.translate = `${(r.left - c.left - 11).toFixed(1)}px ${(r.top - c.top - 11).toFixed(1)}px`;
         });
         // Ondertitel naast het object van de huidige zin. De kant (rechts, links, eronder) wordt per zin
         // één keer gekozen; daarna volgt de kaart het object rustig (camera, zoom) zonder te springen.
@@ -486,6 +501,8 @@ export function CanvasStage({
           el.style.visibility = "visible";
         };
         if (selected) place(inspector.current, selected, `${sceneStep}:${selected}`, inspPos);
+        // Kijkwijzer (canvas zonder walkthrough): de zin van nu naast zijn object, niet linksboven.
+        if (capNote.current && window.matchMedia("(min-width: 64rem)").matches) place(capNote.current, capTarget, `cap:${beatKey}:${beat}`, capPos, focusIds, true);
         // Vertelkaart van het leermoment: naast zijn object (laptop); op een telefoon onder het model.
         if (note.current) {
           if (window.matchMedia("(min-width: 64rem)").matches) place(note.current, marks[curBeat] || null, `${beatKey}:${curBeat}`, notePos, focusIds, true);
@@ -499,7 +516,7 @@ export function CanvasStage({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [anchor, marks, showCard, sceneStep, focusIds, overview, beat, beatKey, allLines, reduced, selected, curBeat, paced, revealed, walk]);
+  }, [anchor, marks, showCard, sceneStep, focusIds, overview, beat, beatKey, allLines, reduced, selected, curBeat, paced, revealed, walk, capTarget]);
 
   const anchorDef = anchor ? scene.objects.find((o) => o.id === anchor) : null;
 
@@ -522,6 +539,8 @@ export function CanvasStage({
     </>
   );
   const beats = !reduced && !allLines && guide.length > 0;
+  // Canvas zonder walkthrough: de zin van nu staat bij zijn object (als hij er een heeft).
+  const anchoredCaption = beats && !practice && !walk && Boolean(capTarget) && Boolean(guide[beat]);
 
   return (
     <div ref={wrap} className="relative flex min-w-0 flex-col max-lg:flex-none lg:min-h-0 lg:flex-1 lg:flex-row" data-canvas>
@@ -537,9 +556,16 @@ export function CanvasStage({
                 Stap {sceneStep + 1} van {scene.steps.length}
                 {badgeLabel ? ` · ${badgeLabel}` : ""}
               </p>
+              <span className="flex items-center gap-2">
+              {onReadMore && (
+                <button type="button" onClick={onReadMore} className="hidden h-8 items-center rounded-full px-3 text-[12.5px] font-medium text-fg-muted ring-1 ring-inset ring-line hover:text-fg lg:inline-flex xl:hidden" data-read-more>
+                  Volledige uitleg
+                </button>
+              )}
               <button type="button" onClick={replayTour} className="hidden h-8 items-center rounded-full px-3 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line hover:text-fg lg:inline-flex font-medium" data-tour-replay>
                 Zo werkt Human Ahead
               </button>
+              </span>
             </div>
             <h2 className="mt-1 max-w-[40rem] font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.01em] text-fg lg:text-[26px]">{step.title}</h2>
             {(step.lead ?? step.goal) && <p className="mt-1.5 max-w-[40rem] text-[15.5px] leading-[1.5] text-fg">{step.lead ?? step.goal}</p>}
@@ -631,9 +657,11 @@ export function CanvasStage({
               </div>
             ) : null}
             {beats && guide[beat] ? (
-              <p key={`${beatKey}:${beat}`} className="canvas-caption mt-1.5 text-[14.5px] leading-snug text-fg" aria-live="polite" data-caption>
-                {guide[beat]}
-              </p>
+              anchoredCaption ? null : (
+                <p key={`${beatKey}:${beat}`} className="canvas-caption mt-1.5 text-[14.5px] leading-snug text-fg" aria-live="polite" data-caption>
+                  {guide[beat]}
+                </p>
+              )
             ) : (
               <div>
                 {guideList}
@@ -691,6 +719,18 @@ export function CanvasStage({
                 </p>
               );
             })()}
+          </div>
+        )}
+
+        {/* De zin van de kijkwijzer naast zijn object (laptop), met het nummer dat ook bij het object staat. */}
+        {anchoredCaption && (
+          <div ref={capNote} key={`cap:${beatKey}:${beat}`} className="pointer-events-none absolute left-0 top-0 z-[12] hidden max-w-[19rem] items-start gap-2 rounded-[12px] bg-bg-elevated px-3 py-2.5 shadow-raised ring-1 ring-inset ring-line-strong lg:flex" style={{ visibility: "hidden" }} data-anchored-caption>
+            <span className="mt-px grid size-[20px] shrink-0 place-items-center rounded-full bg-bg-inverse text-[11.5px] font-semibold tabular-nums text-fg-inverse" aria-hidden>
+              {beat + 1}
+            </span>
+            <p className="canvas-caption text-[15px] leading-snug text-fg" aria-live="polite" data-caption>
+              {guide[beat]}
+            </p>
           </div>
         )}
 

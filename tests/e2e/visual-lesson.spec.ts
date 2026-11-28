@@ -153,4 +153,24 @@ test.describe("de visualisatie is de les", () => {
     const size = await note.locator("[data-caption]").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(size).toBeGreaterThanOrEqual(16);
   });
+
+  test("andere lessen: de zin van de kijkwijzer staat bij zijn object, de nummers op hun object", async ({ page }) => {
+    await page.addInitScript(() => {
+      document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+    });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/demo");
+    await page.goto("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent#stap-3");
+    const cap = page.locator("[data-anchored-caption]");
+    await expect(cap).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator("[data-guide] [data-caption]")).toHaveCount(0);
+    await expect.poll(async () => {
+      const a = await cap.boundingBox();
+      const o = await page.locator('[data-scene] [data-object="venster"]').boundingBox().catch(() => null);
+      if (!a || !o) return 9999;
+      const dx = Math.max(0, Math.max(a.x, o.x) - Math.min(a.x + a.width, o.x + o.width));
+      const dy = Math.max(0, Math.max(a.y, o.y) - Math.min(a.y + a.height, o.y + o.height));
+      return Math.hypot(dx, dy);
+    }, { timeout: 15_000 }).toBeLessThan(80);
+  });
 });
