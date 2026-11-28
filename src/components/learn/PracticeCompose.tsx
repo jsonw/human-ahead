@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import type { PracticeCompose as ComposeDef } from "@/engine/types";
-import { TONE, clock, flyToObject, load, save, since, type PracticeState, type Picks } from "@/components/learn/practice-ui";
+import { DOCK, TONE, clock, flyToObject, load, save, since, type PracticeState, type Picks } from "@/components/learn/practice-ui";
 
 type Phase = "choose" | "feedback" | "result";
 import { cn } from "@/lib/utils";
@@ -182,7 +182,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
       {/* De dock: één vraag, bouwstenen, uitleg bij je keuze. */}
       <div
         ref={dock}
-        className="z-[12] px-4 py-4 lg:absolute lg:bottom-[78px] lg:left-1/2 lg:w-[min(48rem,calc(100%-140px))] lg:-translate-x-1/2 lg:p-0"
+        className={DOCK}
         data-practice={phase}
       >
         <div className="rounded-[16px] bg-bg/95 p-4 shadow-float ring-1 ring-inset ring-line-strong">
@@ -196,7 +196,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
               </h3>
               {part.hint && phase === "choose" && <p className="mt-1 text-[14px] leading-snug text-fg-muted">{part.hint}</p>}
               {phase === "choose" ? (
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-3" role="group" aria-label={part.question}>
+                <div className="mt-3 grid gap-2.5 @xl:grid-cols-3" role="group" aria-label={part.question}>
                   {part.options.map((o, k) => {
                     const was = picks[part.id] === o.id;
                     return (
@@ -216,7 +216,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
                       </button>
                     );
                   })}
-                  <p className="text-[12.5px] text-fg-muted sm:col-span-3">Na je keuze zie je wat die keuze doet.</p>
+                  <p className="text-[12.5px] text-fg-muted @xl:col-span-3">Na je keuze zie je wat die keuze doet.</p>
                 </div>
               ) : (
                 cur && (
@@ -254,7 +254,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
                 {sentence}
               </p>
               {/* Reflectie: hoe de keuzes samen een positionering vormen, en wat een goede zin nog niet bewijst. */}
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2 @xl:grid-cols-2">
                 <div className={cn("rounded-[10px] px-3.5 py-2.5 ring-1 ring-inset", allStrong ? "bg-ok-soft ring-ok" : "bg-warn-soft ring-warn")} role="status">
                   <p className="text-[13px] font-semibold text-fg">{allStrong ? "Wat maakt dit sterk?" : "Wat is nog te algemeen?"}</p>
                   <p className="mt-0.5 text-[14px] leading-snug text-fg">{allStrong ? practice.result.strong : practice.result.weak}</p>

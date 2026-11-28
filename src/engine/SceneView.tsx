@@ -329,8 +329,10 @@ export function SceneView({
         if (!f || !el || !f.h) return f;
         // Alleen op een laptop liggen kaart en oefening over het podium; op een telefoon staan ze eronder.
         const lg = typeof window !== "undefined" && window.matchMedia("(min-width: 64rem)").matches;
-        const px = lg && reserveRef.current ? Math.min(416, el.clientWidth * 0.4) + 64 + 16 : 0;
-        const pb = lg ? reserveBRef.current : 0;
+        // Lage laptop (tot 820 px hoog): de oefening ligt dan rechts (practice-ui DOCK), dus ruimte rechts in plaats van onder.
+        const short = lg && window.matchMedia("(max-height: 820px)").matches && reserveBRef.current > 0;
+        const px = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? Math.min(416, el.clientWidth * 0.4) + 64 + 16 : 0;
+        const pb = lg && !short ? reserveBRef.current : 0;
         if (!px && !pb) return f;
         const frac = Math.min(px / Math.max(el.clientWidth, 1), 0.6);
         const fracB = Math.min(pb / Math.max(el.clientHeight, 1), 0.6);
@@ -363,6 +365,22 @@ export function SceneView({
     // Alleen bij een andere ruimte voor de kaart; stap en keuze hebben hun eigen kader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardRight, reserveBottom]);
+
+  // Het venster passeert de grens van een lage laptop (oefening rechts of onder): opnieuw kaderen.
+  useEffect(() => {
+    if (!rail || typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-height: 820px)");
+    const onChange = () => {
+      const cam = camera.current;
+      if (!cam) return;
+      const v = variantRef.current;
+      const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, stepRef.current, base.current, Number.POSITIVE_INFINITY);
+      const target = targetCamera(final);
+      if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [rail, scene, targetCamera]);
 
   // Oefening: keuzes als ondertitel, verbindingslabels uit.
   const subKey = subOverride ? JSON.stringify(subOverride) : "";

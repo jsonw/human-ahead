@@ -7,7 +7,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const URL = "/app/courses/ai-marketing/positionering-en-kanaal";
 
-async function open(page: Page, step: number, reduced = true) {
+async function open(page: Page, step: number, reduced = true, size = { width: 1440, height: 900 }) {
   await page.addInitScript(() => {
     document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
     try {
@@ -22,7 +22,7 @@ async function open(page: Page, step: number, reduced = true) {
     } catch {}
   });
   if (reduced) await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.setViewportSize(size);
   // De les zit achter de app: eerst de demo in (zoals demo.spec).
   await page.goto("/demo");
   await expect(page).toHaveURL(/\/app/);
@@ -82,24 +82,29 @@ test.describe("werkplaats positionering", () => {
     await expect(dock.getByRole("status")).toContainText("Wat maakt dit sterk?");
     await expect(dock).toContainText("Wat moet je nog controleren?");
     await expect(canvas.locator("[data-scene]")).toContainText("warmtepomp-overwegers");
-    // Concurrententest als vergelijking: eerst de vraag, dan een uitspraak, dan per concurrent het resultaat, dan de betekenis.
+    // Concurrententest als vergelijking: vier toestanden die elkaar vervangen (Kies, Vergelijk, Controleer, Conclusie).
     await page.locator("body").press("ArrowRight");
     await expect(page.locator("[data-insights]")).toContainText("Het inzicht");
     const cmp = canvas.locator("[data-practice]");
     await expect(cmp.getByRole("heading")).toHaveText("Kan een concurrent dezelfde belofte doen?");
     await expect(canvas.locator("[data-exhibit], [data-example-card], [data-caption]")).toHaveCount(0);
     await cmp.getByRole("button", { name: /Vaste prijs en vaste einddatum op papier/ }).click();
-    await expect(cmp.getByRole("heading")).toContainText("geen van de concurrenten zegt dit");
-    await expect(cmp.getByText(": kan dit niet zeggen")).toHaveCount(3);
-    await expect(cmp).toContainText("Wat leer je hieruit?");
-    // Vervolgvraag: wat controleer je nu?
-    await cmp.getByRole("button", { name: /Volgende vraag/ }).click();
+    // Alleen wat de homepages laten zien, geen oordeel over hun aanbod.
+    await expect(cmp.getByRole("status")).toContainText("Bij deze 3 homepages komt deze belofte niet terug.");
+    await expect(cmp.getByRole("status")).toContainText("nog niet dat Van Dijk uniek is");
+    await expect(cmp.getByText("niet op de homepage")).toHaveCount(3);
+    // De betekenis vervangt de vergelijking (niet erbij gestapeld).
+    await cmp.getByRole("button", { name: /Wat leer je hieruit/ }).click();
+    await expect(cmp.getByText("niet op de homepage")).toHaveCount(0);
+    await expect(cmp).toContainText("Concreet en toetsbaar");
+    await cmp.getByRole("button", { name: /Wat controleer je nu/ }).click();
     await expect(cmp.getByRole("heading")).toHaveText("Een homepage is een eerste indruk. Wat controleer je nu?");
     await cmp.getByRole("button", { name: /Hun reviews over planning en prijs/ }).click();
-    await expect(cmp).toContainText("Goed onderbouwd");
+    await expect(cmp).toContainText("Levert bewijs op");
     await cmp.getByRole("button", { name: /Bekijk je conclusie/ }).click();
-    await expect(cmp.locator("[data-practice-result]")).toContainText("zegt geen van de drie concurrenten");
-    await expect(cmp.getByRole("status")).toContainText("Wat maakt dit sterk?");
+    await expect(cmp.locator("[data-practice-result]")).toContainText("bij deze 3 homepages komt deze belofte niet terug");
+    await expect(cmp.getByRole("status")).toContainText("Wat weet je nu?");
+    await expect(cmp).toContainText("Wat weet je nog niet?");
     // Waarmaken: pas als alles geregeld is.
     await page.locator("body").press("ArrowRight");
     await page.locator("body").press("ArrowRight");
@@ -154,6 +159,23 @@ test.describe("rust op het podium", () => {
       return n;
     });
     expect(changes).toBe(0);
+  });
+});
+
+test.describe("kwaliteitsgrens 1280 × 720", () => {
+  test("de oefening ligt naast het model, het model blijft leesbaar en vrij", async ({ page }) => {
+    await open(page, 4, true, { width: 1280, height: 720 });
+    const canvas = page.locator("[data-canvas]");
+    const dock = canvas.locator("[data-practice]");
+    await expect(dock).toBeVisible();
+    await expect.poll(async () => {
+      const d = await dock.boundingBox();
+      const o = await canvas.locator('[data-scene] [data-object="positionering"]').boundingBox();
+      const c = await canvas.locator('[data-scene] [data-object="concurrent"]').boundingBox();
+      if (!d || !o || !c) return "geen maat";
+      const free = (b: { x: number; width: number }) => b.x + b.width <= d.x;
+      return free(o) && free(c) && o.width >= 56 ? "goed" : `model ${Math.round(o.width)} px, dock op ${Math.round(d.x)}`;
+    }, { timeout: 6000 }).toBe("goed");
   });
 });
 

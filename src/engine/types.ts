@@ -203,8 +203,11 @@ export const practiceCompareSchema = z.object({
         text: z.string().min(1),
         short: z.string().min(1),
         tone: practiceTone,
-        /** Per tegenpartij: kan die dit ook zeggen zonder te liegen? */
-        matches: z.array(z.boolean()),
+        /**
+         * Per tegenpartij: wat hun homepage zegt. Alleen wat de getoonde bron laat zien, geen oordeel
+         * over hun aanbod: "same" (zelfde bewoording), "similar" (vergelijkbare claim), "absent" (niet op de homepage).
+         */
+        seen: z.array(z.enum(["same", "similar", "absent"])),
         /** "Wat leer je hieruit?" bij deze uitspraak. */
         meaning: z.string().min(1),
       }),
@@ -374,7 +377,7 @@ export const sceneDefSchema = z
       const pr = s.practice;
       if (pr?.kind === "compare") {
         if (!ids.has(pr.subject) || !ids.has(pr.against)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: vergelijking wijst naar een onbekend object` });
-        for (const c of pr.candidates) if (c.matches.length !== pr.rivals.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: uitspraak ${c.id} heeft niet voor elke tegenpartij een oordeel` });
+        for (const c of pr.candidates) if (c.seen.length !== pr.rivals.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: uitspraak ${c.id} heeft niet voor elke tegenpartij een oordeel` });
       } else if (pr) {
         for (const p of pr.parts) if (!ids.has(p.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening wijst naar onbekend object ${p.object}` });
         if (!ids.has(pr.result.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening heeft onbekend resultaatobject ${pr.result.object}` });
