@@ -15,6 +15,13 @@ export type CourseIntro = {
   /** Van (de situatie nu) naar (na de cursus), elk een korte zin. */
   from: string;
   to: string;
+  /**
+   * Welkomstscène (rework 4.0): een rustige opening met één uitspraak, drie herkenbare onderdelen
+   * die na elkaar verschijnen, en wat je leert. Eerst in AI Operating System.
+   */
+  welcome?: { quote: string; parts: Array<{ id: string; kind: string; label: string; sub?: string; about: string }>; promise: string };
+  /** Eigen leerdoelen voor de introductie (gecontroleerd tegen de modules); anders de eerste vier van youLearn. */
+  learn?: string[];
 };
 
 export const courseIntros: Record<string, CourseIntro> = {
@@ -67,6 +74,24 @@ export const courseIntros: Record<string, CourseIntro> = {
     to: "Een plan voor AI in je klantcontact, met duidelijke grenzen",
   },
   "ai-operating-system": {
+    welcome: {
+      quote: "AI gebruiken is één ding. Zorgen dat het iets oplevert voor je bedrijf is iets anders.",
+      parts: [
+        { id: "processen", kind: "workflow", label: "Processen", sub: "het werk dat terugkomt", about: "Het werk in je bedrijf dat elke week terugkomt: offertes, facturen, klantvragen." },
+        { id: "mensen", kind: "team", label: "Medewerkers", sub: "die het werk doen", about: "De mensen die het werk doen en weten waar het vastloopt." },
+        { id: "tools", kind: "assistant", label: "AI-tools", sub: "die je al hebt of overweegt", about: "De AI-tools die er al zijn of die je overweegt." },
+      ],
+      promise: "In deze cursus leer je waar AI kan helpen, hoe je verantwoord kiest en hoe je meet wat het oplevert.",
+    },
+    // Per module gecontroleerd (09-ai-operating-system.ts): les 1 en 2, module 2, modules 3 en 4, module 6, module 7.
+    learn: [
+      "Een bedrijfsprobleem concreet en meetbaar maken, vóór je een tool kiest",
+      "Inventariseren welke AI-tools er al gebruikt worden, ook onofficieel",
+      "Bepalen hoe ver je bedrijf is met AI, met een volwassenheidsmeting",
+      "Afspraken maken over tools, gegevens en controle, ook voor privacy",
+      "De waarde van een toepassing doorrekenen, met nulmeting en aannames",
+      "Een roadmap voor 90 dagen maken: Nu, Volgende, Later",
+    ],
     title: "Losse AI-tools zijn nog geen aanpak",
     text: "Iedereen in je bedrijf gebruikt wel iets met AI. Zonder afspraken over wat, wie en hoe, weet niemand wat het oplevert of wat er misgaat.",
     from: "Losse experimenten, geen overzicht",
@@ -74,6 +99,20 @@ export const courseIntros: Record<string, CourseIntro> = {
   },
 };
 
+
+/** Welkomstscène: de drie onderdelen komen rustig na elkaar in beeld, zonder verbindingen of beweging daarna. */
+export function courseWelcomeScene(slug: string, w: NonNullable<CourseIntro["welcome"]>) {
+  return buildScene({
+    id: `intro-welkom-${slug}`,
+    title: "Welkom",
+    outcomes: [w.promise],
+    objects: w.parts.map((p) => ({ id: p.id, kind: p.kind, label: p.label, sub: p.sub, about: p.about })),
+    perRow: w.parts.length,
+    subs: "all",
+    ending: "inline",
+    steps: [{ id: "welkom", title: "Welkom", badge: "idee", body: [w.promise], show: w.parts.map((p) => p.id) }],
+  });
+}
 
 /** Kort label voor een module op het podium. */
 function shortTitle(t: string, max = 30) {

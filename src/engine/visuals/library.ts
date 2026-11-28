@@ -77,6 +77,11 @@ export const LIBRARY: Record<string, LibEntry> = {
   summary: { fam: "ai", name: "Samenvatting", glyph: "summary", fp: [2.6, 3], build: () => [B(0, 0, 0, 2, 2.6, 0.16, P, { top: "lines" }), B(1.1, 1.7, 0.16, 1.5, 1.2, 0.16, P, { top: "twoLines" }), B(1.1, 1.7, 0.32, 0.25, 1.2, 0.05, "fam")] },
   token: { fam: "ai", name: "Token", glyph: "hash", fp: [0.8, 0.8], build: () => [B(0, 0, 0, 0.8, 0.8, 0.5, "fam")] },
   // Kennis, documenten & archief
+  // Rework 4.0: objecten waarvan de vorm zegt wat ze zijn (niet alleen het label).
+  "quote-form": { fam: "data", name: "Offerte", glyph: "form", fp: [2.4, 2.6], build: () => [B(0.4, 0, 0, 2, 2.6, 0.12, "paper"), B(0, 0, 0.12, 2, 2.6, 0.16, "paper", { top: "form" }), B(0, 0, 0.28, 0.32, 2.6, 0.05, "fam")] },
+  "invoice-match": { fam: "data", name: "Factuurcontrole", glyph: "mismatch", fp: [3, 2.4], build: () => [B(0, 0, 0, 1.4, 2.4, 0.16, "paper", { top: "lines" }), B(1.6, 0, 0, 1.4, 2.4, 0.16, "paper", { top: "lines" }), B(0.9, 0.5, 0.16, 1.2, 1.4, 0.1, "fam", { top: "mismatch" })] },
+  "repeat-question": { fam: "apps", name: "Herhaalde vraag", glyph: "again", fp: [2.6, 2], build: () => [B(0.8, 0, 0, 1.8, 1.2, 0.12, P), B(0.4, 0.4, 0.12, 1.8, 1.2, 0.12, P), B(0, 0.8, 0.24, 1.8, 1.2, 0.14, "fam", { top: "again" })] },
+  "time-meter": { fam: "data", name: "Tijdmeting", glyph: "stopwatch", fp: [2.2, 2.2], build: () => [Cy(1.1, 1.1, 0, 1.1, 0.18, P), Cy(1.1, 1.1, 0.18, 0.95, 0.1, "fam", { top: "stopwatch" })] },
   document: { fam: "data", name: "Document", glyph: "lines", fp: [2, 2.6], build: () => card("sky", "lines") },
   "doc-stack": { fam: "data", name: "Documenten", glyph: "lines", fp: [2.4, 3], build: () => [B(0.3, 0, 0, 2, 2.6, 0.1, P), B(0.15, 0.2, 0.16, 2, 2.6, 0.1, P), B(0, 0.4, 0.32, 2, 2.6, 0.12, P, { top: "lines" }), B(0, 0.4, 0.44, 0.32, 2.6, 0.05, "fam")] },
   chunks: { fam: "data", name: "Fragmenten", glyph: "chunks", fp: [2, 2.6], build: () => [...[0, 0.95, 1.9].map((y) => B(0, y, 0, 2, 0.7, 0.14, P, { top: "mid" })), ...[0, 0.95, 1.9].map((y) => B(0, y, 0.14, 0.3, 0.7, 0.05, "fam"))] },

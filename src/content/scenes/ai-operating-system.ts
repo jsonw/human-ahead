@@ -13,6 +13,13 @@ export const probleemFirstScene = buildScene({
   title: "Van tool-first naar probleem-first",
   walkthrough: true,
   pace: "user",
+  opening: {
+    about: "Waarom drie AI-licenties nog niets opleveren, en hoe je begint bij het werk in plaats van bij de tool.",
+    why: "Zonder een concreet probleem en een meting vooraf kun je later niet laten zien wat AI je bedrijf oplevert. De rest van de cursus bouwt hierop voort.",
+    learn: ["Het verschil tussen tool-first en probleem-first", "Drie vragen, een nulmeting en een succescriterium", "Kiezen tussen een betere afspraak, gewone software en AI"],
+    doing: "Twee keer problemen indelen, één keer kiezen, en je eigen probleemkaart invullen.",
+    takeaway: "Een probleemkaart voor je eigen bedrijf. In de volgende les zet je hem naast de AI-tools die er al zijn.",
+  },
   version: 2,
   reviewedAt: "2026-11-28",
   outcomes: [
@@ -24,10 +31,10 @@ export const probleemFirstScene = buildScene({
   objects: [
     { id: "licenties", kind: "tool", label: "Drie AI-licenties", sub: "gebruik wisselend", about: "De AI-tools waar de groothandel voor betaalt: Copilot, ChatGPT Business en een AI-functie in het CRM. Gekocht zonder probleem erbij." },
     { id: "team", kind: "team", label: "Drie collega's", sub: "doen het werk", about: "Drie medewerkers uit verschillende rollen: binnendienst, boekhouding en verkoop. Zij weten waar het werk vastloopt." },
-    { id: "offerte", kind: "email", label: "Offerteaanvragen", sub: "binnendienst", about: "Offerteaanvragen die per mail binnenkomen en met de hand in het systeem worden overgetypt." },
-    { id: "facturen", kind: "doc-stack", label: "Facturen", sub: "boekhouding", about: "Inkoopfacturen die elke week naast de bestellingen worden gelegd om te zien of ze kloppen." },
-    { id: "levertijd", kind: "chat", label: "Levertijdvragen", sub: "verkoop", about: "Klanten die steeds dezelfde vraag stellen: wanneer wordt mijn bestelling geleverd?" },
-    { id: "nulmeting", kind: "report", label: "Nulmeting", sub: "vóór je iets verandert", about: "Een meting van de huidige situatie, vóór je iets verandert. Daarmee kun je later zien of een oplossing helpt." },
+    { id: "offerte", kind: "quote-form", label: "Offerteaanvragen", sub: "binnendienst", about: "Offerteaanvragen die per mail binnenkomen en met de hand in het systeem worden overgetypt." },
+    { id: "facturen", kind: "invoice-match", label: "Facturen", sub: "boekhouding", about: "Inkoopfacturen die elke week naast de bestellingen worden gelegd om te zien of ze kloppen." },
+    { id: "levertijd", kind: "repeat-question", label: "Levertijdvragen", sub: "verkoop", about: "Klanten die steeds dezelfde vraag stellen: wanneer wordt mijn bestelling geleverd?" },
+    { id: "nulmeting", kind: "time-meter", label: "Nulmeting", sub: "vóór je iets verandert", about: "Een meting van de huidige situatie, vóór je iets verandert. Daarmee kun je later zien of een oplossing helpt." },
     { id: "herhalend", kind: "workflow", label: "Herhalend?", sub: "elke week hetzelfde", about: "De toets of een probleem steeds op dezelfde manier terugkomt. Alleen dan loont een vaste oplossing." },
     { id: "afspraak", kind: "meeting", label: "Betere afspraak", sub: "proces verbeteren", about: "Een oplossing zonder nieuwe software: een werkafspraak, één bron, een eigenaar." },
     { id: "koppeling", kind: "api", label: "Gewone software", sub: "vaste regels, koppeling", about: "Automatisering met vaste regels: een koppeling tussen systemen of een functie in software die je al hebt. Voorspelbaar en goed te controleren." },
@@ -44,7 +51,7 @@ export const probleemFirstScene = buildScene({
   ],
   sources: [
     { title: "OECD (2025), Generative AI and the SME Workforce", url: "https://www.oecd.org/en/publications/generative-ai-and-the-sme-workforce_2d08b99d-en.html", accessed: "2026-11-28", note: "Belangrijkste reden om geen generatieve AI te gebruiken: het past niet bij het werk (57% van de niet-gebruikers)." },
-    { title: "Autoriteit Persoonsgegevens: gebruik AI-chatbot kan leiden tot datalekken (augustus 2024)", url: "https://nos.nl/l/2532234", accessed: "2026-11-28", note: "Persoonsgegevens in een publieke AI-chatbot kunnen een datalek zijn; maak afspraken over wat medewerkers mogen invoeren." },
+    { title: "Autoriteit Persoonsgegevens, Let op: gebruik AI-chatbot kan leiden tot datalekken (6 augustus 2024)", url: "https://autoriteitpersoonsgegevens.nl/actueel/let-op-gebruik-ai-chatbot-kan-leiden-tot-datalekken", accessed: "2026-11-28", note: "Persoonsgegevens tegen de afspraken in een chatbot invoeren is een datalek; is het gebruik wel beleid, dan is het geen datalek maar vaak niet wettelijk toegestaan. Maak afspraken met medewerkers en met de aanbieder." },
     { title: "NIST AI 600-1, Generative AI Profile (2024)", url: "https://doi.org/10.6028/NIST.AI.600-1", accessed: "2026-11-28", note: "Confabulatie: overtuigend gebrachte maar onjuiste uitkomsten; controleer uitkomsten." },
   ],
   steps: [
@@ -58,12 +65,12 @@ export const probleemFirstScene = buildScene({
       goal: "Herkennen waarom een AI-abonnement niet vanzelf iets oplevert.",
       body: [
         "Een groothandel met dertig medewerkers betaalt voor Copilot, ChatGPT Business en een AI-functie in het CRM. Ze kwamen binnen omdat iemand enthousiast was. Het gebruik wisselt en niemand weet wat het oplevert.",
-        "Dit heet tool-first: eerst een tool kiezen en daarna zoeken waarvoor je hem gebruikt. Dat is niet dom; zo beginnen veel bedrijven, uit nieuwsgierigheid. Maar zonder een vraag erbij kun je niet meten of een tool helpt. Na een jaar heb je dan overlappende licenties en geen antwoord als de directie vraagt wat het heeft opgeleverd.",
+        "Dit heet tool-first: eerst een tool kiezen en daarna zoeken waarvoor je hem gebruikt. Dat is niet dom; zo beginnen veel bedrijven, uit nieuwsgierigheid. Maar zonder vooraf bepaald doel is het moeilijk vast te stellen of een tool de gewenste verbetering oplevert. Er gebeurt vast wel iets dat je kunt meten, maar je weet niet of het is wat je nodig had. Daarom spreek je vooraf af wat er beter moet (het doel), meet je hoe het nu gaat (de nulmeting) en bepaal je wanneer het gelukt is (het succescriterium).",
       ],
       story: [
         { at: "licenties", show: ["licenties"], tag: "voorbeeld", say: "Een groothandel met dertig medewerkers betaalt voor drie AI-tools.", lines: ["Copilot", "ChatGPT Business", "Een AI-functie in het CRM"] },
         { at: "licenties", state: { licenties: "warn" }, tag: "voorbeeld", say: "Na een jaar vraagt de directie wat ze hebben opgeleverd. Niemand kan het zeggen.", lines: ["'We betalen voor drie AI-tools en twee doen ongeveer hetzelfde. Wat leveren ze ons op?'"] },
-        { at: "licenties", tag: "definitie", say: "Dit heet tool-first: eerst een tool kiezen, daarna zoeken waarvoor je hem gebruikt.", lines: ["Zo beginnen veel bedrijven, uit nieuwsgierigheid.", "Maar zonder vraag erbij kun je niet meten of een tool helpt."] },
+        { at: "licenties", tag: "definitie", say: "Dit heet tool-first: eerst een tool kiezen, daarna zoeken waarvoor je hem gebruikt.", lines: ["Zo beginnen veel bedrijven, uit nieuwsgierigheid.", "Maar zonder vooraf bepaald doel is moeilijk vast te stellen of een tool de gewenste verbetering oplevert."] },
       ],
     },
     {
@@ -82,10 +89,10 @@ export const probleemFirstScene = buildScene({
       hide: ["licenties"],
       story: [
         { at: "team", show: ["team"], tag: "vraag", say: "Vraag drie collega's uit verschillende rollen: waar verlies je elke week tijd aan iets dat steeds hetzelfde is?" },
-        { at: "offerte", flow: [["team", "offerte", "data"]], tag: "voorbeeld", say: "De binnendienst typt offerteaanvragen over.", lines: ["'Ik typ elke dag aanvragen uit de mail over in ons systeem.'"] },
-        { at: "facturen", flow: [["team", "facturen", "data"]], tag: "voorbeeld", say: "De boekhouding legt facturen naast bestellingen.", lines: ["'Facturen controleren tegen de bestellingen kost me elke vrijdagmiddag.'"] },
-        { at: "levertijd", flow: [["team", "levertijd", "data"]], tag: "voorbeeld", say: "Verkoop beantwoordt steeds dezelfde vraag.", lines: ["'Ik beantwoord elke week dezelfde vraag over levertijden.'"] },
-        { at: "team", tag: "let-op", say: "Ze noemen een taak, een moment en een document. Niemand noemt een tool. Daar begin je." },
+        { at: "offerte", flow: [{ from: "team", to: "offerte", kind: "arrow" }], tag: "voorbeeld", say: "De binnendienst typt offerteaanvragen over.", lines: ["'Ik typ elke dag aanvragen uit de mail over in ons systeem.'"] },
+        { at: "facturen", flow: [{ from: "team", to: "facturen", kind: "arrow" }], state: { facturen: "warn" }, tag: "voorbeeld", say: "De boekhouding legt facturen naast bestellingen, en zoekt de afwijkingen.", lines: ["'Facturen controleren tegen de bestellingen kost me elke vrijdagmiddag.'"] },
+        { at: "levertijd", flow: [{ from: "team", to: "levertijd", kind: "arrow" }], state: { levertijd: "busy" }, tag: "voorbeeld", say: "Verkoop beantwoordt steeds dezelfde vraag.", lines: ["'Ik beantwoord elke week dezelfde vraag over levertijden.'"] },
+        { at: "team", tag: "let-op", say: "Drie soorten werk, en niemand noemt een tool. Ze noemen een taak, een moment en een document. Daar begin je.", lines: ["Overtypen: de binnendienst", "Vergelijken: de boekhouding", "Dezelfde vraag beantwoorden: verkoop"] },
       ],
     },
     {
@@ -105,8 +112,8 @@ export const probleemFirstScene = buildScene({
       hide: ["team", "facturen", "levertijd"],
       story: [
         { at: "offerte", state: { offerte: "busy" }, tag: "meting", say: "Neem één taak en maak hem meetbaar: hoe vaak, hoe lang, en wat gaat er mis?", lines: ["Hoe vaak: ongeveer 15 aanvragen per dag", "Hoe lang: 6 à 8 minuten per aanvraag", "Wat misgaat: soms een verkeerd artikelnummer"] },
-        { at: "nulmeting", flow: [["offerte", "nulmeting", "data"]], tag: "definitie", say: "Dit is een nulmeting: een meting vóórdat je iets verandert. Zo zie je later of een oplossing echt helpt.", lines: ["Vóór: 6 à 8 minuten per aanvraag, 15 per dag", "Na een experiment meet je hetzelfde, op dezelfde manier"] },
-        { at: "nulmeting", state: { nulmeting: "ok" }, tag: "let-op", say: "Een schatting is een begin, geen meting. Tel een week lang echt mee.", lines: ["Schrijf op hoe je hebt gemeten.", "Reken niet meteen door naar euro's: daar horen aannames bij."] },
+        { at: "nulmeting", flow: [["offerte", "nulmeting", "data"]], tag: "definitie", say: "Dit meet je voordat je iets verandert. Zo kun je later vergelijken of de nieuwe werkwijze helpt. Dat heet een nulmeting.", lines: ["Nu: 6 à 8 minuten per aanvraag, 15 per dag", "Na een experiment meet je hetzelfde, op dezelfde manier"] },
+        { at: "nulmeting", state: { nulmeting: "ok" }, tag: "let-op", say: "Vier dingen die op elkaar lijken, maar niet hetzelfde zijn.", lines: ["Schatting: 'ongeveer 7 minuten', uit je hoofd", "Nulmeting: een week geteld, met een vaste methode", "Gemeten verbetering: na het experiment, op dezelfde manier geteld", "Opbrengst in geld: pas met aannames erbij, zoals wat een uur kost"] },
       ],
     },
     {
@@ -115,9 +122,9 @@ export const probleemFirstScene = buildScene({
       title: "Vraag 2: is het herhalend en voorspelbaar?",
       badge: "techniek",
       goal: "Onderscheiden welk probleem een vaste oplossing waard is.",
-      body: ["Alleen een probleem dat steeds op dezelfde manier terugkomt, is een vaste oplossing waard: een werkafspraak, automatisering of AI. Een eenmalig probleem los je anders op, met een gesprek of een beslissing."],
+      body: ["Herhalend en voorspelbaar werk is vaak geschikt voor een vaste werkwijze of automatisering: het komt steeds op dezelfde manier terug, dus een oplossing helpt elke keer opnieuw. Ander werk kun je ook verbeteren, maar meestal niet met een vaste oplossing: een eenmalig probleem los je op met een gesprek of een beslissing. En niet elk probleem vraagt om AI."],
       insights: [
-        { label: "Het inzicht", text: "Herhalend en voorspelbaar: alleen daar loont een vaste oplossing." },
+        { label: "Het inzicht", text: "Herhalend en voorspelbaar werk is vaak geschikt voor een vaste werkwijze of automatisering." },
         { label: "Let op", text: "Een probleem dat veel stress geeft, is niet altijd een probleem dat vaak voorkomt." },
       ],
       practice: {
@@ -136,15 +143,15 @@ export const probleemFirstScene = buildScene({
           { id: "offertes", text: "Offerteaanvragen uit de mail overtypen in het systeem.", source: "Binnendienst", answer: "herhalend", why: "Elke dag, met steeds dezelfde velden: klant, artikel, aantal. Dat is voorspelbaar werk." },
           { id: "klacht", text: "Een grote klant klaagt over één verkeerde levering.", source: "Verkoop", answer: "eenmalig", why: "Vervelend en belangrijk, maar het gebeurt één keer. Los het op met een gesprek, niet met een systeem." },
           { id: "facturen", text: "Inkoopfacturen controleren tegen de bestellingen.", source: "Boekhouding", answer: "herhalend", why: "Elke week, volgens vaste regels: nummer, bedrag, datum. Een kandidaat voor een vaste oplossing." },
-          { id: "beurs", text: "Een speciale levering regelen voor een beurs in maart.", source: "Verkoop", answer: "eenmalig", why: "Eén keer, met eigen afspraken. Een vaste oplossing levert hier niets op." },
+          { id: "beurs", text: "Een speciale levering regelen voor een beurs in maart.", source: "Verkoop", answer: "eenmalig", why: "Eén keer, met eigen afspraken. Een vaste werkwijze of automatisering helpt hier weinig; goed plannen wel." },
         ],
-        pattern: { question: "Wat valt op?", text: "Twee van de vier komen elke week terug, op dezelfde manier. Alleen daar loont een vaste oplossing. De andere twee los je op met een gesprek of een beslissing." },
+        pattern: { question: "Wat valt op?", text: "Twee van de vier komen elke week terug, op dezelfde manier. Daar past vaak een vaste werkwijze of automatisering. De andere twee verbeter je anders: met een gesprek, een beslissing of een goede planning." },
         decide: {
           question: "Welk probleem pak je als eerste aan?",
           options: [
             { id: "offertes", text: "Offerteaanvragen overtypen", tone: "ok", why: "Komt elke dag terug, kost veel tijd, en je hebt al een nulmeting. Daar zie je het snelst of iets helpt." },
             { id: "alles", text: "Alle problemen tegelijk", tone: "warn", why: "Kan, maar dan weet je achteraf niet welke aanpak wat deed. Begin met één, meet, en ga dan verder." },
-            { id: "klacht", text: "De klacht van de grote klant", tone: "weak", why: "Belangrijk, maar eenmalig. Een vaste oplossing levert hier niets op; los het nu op met een gesprek." },
+            { id: "klacht", text: "De klacht van de grote klant", tone: "weak", why: "Belangrijk, maar eenmalig. Een vaste oplossing helpt hier weinig; los het nu op met een gesprek." },
           ],
         },
         result: {
@@ -166,8 +173,9 @@ export const probleemFirstScene = buildScene({
       goal: "Kiezen tussen een betere afspraak, gewone software en AI, en de grenzen van AI benoemen.",
       body: [
         "Niet elk probleem is een AI-probleem. Er zijn grofweg drie routes: het proces of de afspraak verbeteren, gewone software met vaste regels (vaak een koppeling of een functie die je al hebt), of AI voor werk dat steeds anders is geformuleerd.",
-        "AI heeft grenzen. Een taalmodel kan een fout maken die overtuigend klinkt, bijvoorbeeld een verkeerd artikelnummer. Een mens controleert daarom de uitkomst. Met slechte of tegenstrijdige gegevens geeft ook de beste tool slechte antwoorden.",
-        "Persoonsgegevens van klanten horen alleen in een tool waarvoor afspraken zijn gemaakt over wat er met die gegevens gebeurt. De Autoriteit Persoonsgegevens waarschuwt dat het invoeren van persoonsgegevens in een AI-chatbot een datalek kan zijn.",
+        "AI heeft grenzen. Een taalmodel kan een fout maken die overtuigend klinkt, bijvoorbeeld een verkeerd artikelnummer. Een mens controleert daarom de uitkomst. Onjuiste of onvolledige informatie vergroot het risico op verkeerde uitkomsten, en ook met goede informatie kan AI nog fouten maken.",
+        "Mogen klantgegevens in een AI-tool? Dat hangt af van de toepassing, de afspraken met de aanbieder (slaat die de gegevens op, en wat doet hij ermee), de wettelijke grondslag, de beveiliging, welke gegevens het zijn, en wie erbij kan.",
+        "Volgens de Autoriteit Persoonsgegevens (6 augustus 2024) is het een datalek als een medewerker tegen de afspraken in persoonsgegevens in een chatbot invoert. Hoort het gebruik wel bij het beleid, dan is het geen datalek, maar vaak ook niet wettelijk toegestaan. Maak daarom afspraken: mag het, met welke tool, en welke gegevens wel en niet. Gaat het mis, dan is melden bij de AP en bij de betrokkenen in veel gevallen verplicht.",
       ],
       insights: [
         { label: "Het inzicht", text: "De goedkoopste oplossing is vaak geen nieuwe tool, maar een afspraak of een functie die je al hebt." },
@@ -187,7 +195,7 @@ export const probleemFirstScene = buildScene({
         ],
         items: [
           { id: "facturen", text: "Facturen controleren tegen bestellingen: nummer, bedrag en datum moeten kloppen.", answer: "software", why: "Vaste regels, steeds dezelfde velden. Gewone software doet dit voorspelbaar; vaak kan het boekhoudpakket het al, of met een koppeling." },
-          { id: "levertijd", text: "Verkoop geeft verschillende levertijden, want de kennisbank zegt op drie plekken iets anders.", answer: "afspraak", why: "De informatie klopt niet. Een tool op foute informatie geeft foute antwoorden. Eerst één bron en een eigenaar." },
+          { id: "levertijd", text: "Verkoop geeft verschillende levertijden, want de kennisbank zegt op drie plekken iets anders.", answer: "afspraak", why: "De informatie spreekt zichzelf tegen. Een tool op die informatie heeft een grotere kans op een verkeerd antwoord. Eerst één bron en een eigenaar." },
           { id: "offertes", text: "Offerteaanvragen komen per mail binnen, steeds anders geschreven, en moeten in het systeem.", answer: "ai", why: "Elke klant schrijft het anders; vaste regels werken hier slecht. Een taalmodel kan de gegevens eruit halen, maar een medewerker controleert vóór verzending." },
           { id: "voorraad", text: "Elke maandag de voorraadlijst uit twee systemen samenvoegen in Excel.", answer: "software", why: "Twee systemen met vaste velden: een koppeling doet dit elke week hetzelfde, zonder overtypen." },
         ],
@@ -240,7 +248,7 @@ export const probleemFirstScene = buildScene({
       badge: "voorbeeld",
       goal: "Een eigen probleem concreet en meetbaar opschrijven.",
       body: [
-        "Nu jij. Kies een taak in je eigen bedrijf (of, als je alleen werkt, een deel van je eigen week) die elke week tijd, geld of kwaliteit kost. Schrijf op wat er misgaat, hoe vaak het gebeurt, hoeveel het kost, en wat je nog niet weet.",
+        "Nu jij. Kies een taak in je eigen bedrijf (of, als je alleen werkt, een deel van je eigen week) die elke week tijd, geld of kwaliteit kost. Schrijf op wat er misgaat, hoe vaak het gebeurt, wat de gevolgen zijn, wat je nog niet weet, en hoe je het een week lang gaat meten.",
         "Je kaart wordt alleen in deze browser bewaard. Je kunt hem downloaden of kopiëren. In de volgende les zet je hem naast de tools die er al zijn.",
       ],
       insights: [
@@ -258,9 +266,10 @@ export const probleemFirstScene = buildScene({
           { id: "probleem", label: "Wat er misgaat", question: "Wat gaat er nu mis, of wat kost te veel?", placeholder: "Bijvoorbeeld: het kost veel tijd en er sluipen fouten in de artikelnummers", check: "concrete" },
           { id: "vaak", label: "Hoe vaak", question: "Hoe vaak gebeurt het?", hint: "Per dag, per week of per maand. Een schatting mag, als je dat erbij zet.", placeholder: "Bijvoorbeeld: ongeveer 15 keer per dag", check: "frequency", object: "herhalend" },
           { id: "impact", label: "Impact", question: "Hoeveel tijd, fouten of klachten kost het? Gemeten of geschat?", placeholder: "Bijvoorbeeld: geschat 7 minuten per keer, 2 fouten per week", check: "measure", object: "nulmeting" },
-          { id: "onbekend", label: "Nog meten", question: "Wat weet je nog niet, en moet je eerst meten?", placeholder: "Bijvoorbeeld: hoe lang het echt duurt; ik heb alleen geschat", check: "open", object: "experiment" },
+          { id: "onbekend", label: "Nog onbekend", question: "Wat weet je nog niet?", placeholder: "Bijvoorbeeld: hoe lang het echt duurt; ik heb alleen geschat", check: "open" },
+          { id: "meten", label: "Eerste meting", question: "Hoe meet je het een week lang?", hint: "Wie telt, wat tel je, en hoe? Dezelfde methode gebruik je straks na het experiment.", placeholder: "Bijvoorbeeld: de binnendienst noteert per aanvraag begin- en eindtijd op een lijst", check: "concrete", object: "experiment" },
         ],
-        sample: { name: "De groothandel", values: { taak: "Offerteaanvragen uit de mail overtypen in het systeem (binnendienst)", probleem: "Kost veel tijd; soms een verkeerd artikelnummer", vaak: "Ongeveer 15 aanvragen per dag", impact: "6 à 8 minuten per aanvraag (een week geteld; voorbeeldcijfers)", onbekend: "Hoeveel fouten er pas bij de klant opvallen" } },
+        sample: { name: "De groothandel", values: { taak: "Offerteaanvragen uit de mail overtypen in het systeem (binnendienst)", probleem: "Kost veel tijd; soms een verkeerd artikelnummer", vaak: "Ongeveer 15 aanvragen per dag", impact: "6 à 8 minuten per aanvraag (een week geteld; voorbeeldcijfers)", onbekend: "Hoeveel fouten er pas bij de klant opvallen", meten: "Een week lang per aanvraag begin- en eindtijd noteren, en fouten turven" } },
         verify: "Een kaart is nog geen meting. Tel een week lang mee voordat je een oplossing kiest. In de volgende les zet je je kaart naast de tools die er al gebruikt worden.",
       },
       roles: { kaart: "Jouw probleem, concreet en meetbaar.", nulmeting: "Hier hoort je impact bij.", experiment: "Wat je nog niet weet, meet je eerst." },
@@ -283,8 +292,8 @@ export const probleemFirstScene = buildScene({
       choice: {
         prompt: "Wat doe je eerst?",
         options: [
-          { id: "probleem", label: "Het probleem: de kennis klopt niet. Eén document met de juiste levertijden, en een eigenaar", correct: true, note: "Dat los je op met een afspraak, niet met een abonnement. Daarna kan elke tool er goed mee werken.", highlight: ["afspraak"], state: { afspraak: "ok" } },
-          { id: "tool", label: "De tool: dan hebben we tenminste iets", correct: false, note: "Dat is tool-first. Een chatbot op informatie die niet klopt, geeft foute antwoorden die overtuigend klinken. En over een jaar vraagt de directie wat het heeft opgeleverd.", state: { licenties: "error" } },
+          { id: "probleem", label: "Het probleem: de kennis klopt niet. Eén document met de juiste levertijden, en een eigenaar", correct: true, note: "Dat los je op met een afspraak, niet met een abonnement. Daarna heeft een tool één juiste bron. Ook dan kan hij zich vergissen, dus iemand blijft steekproefsgewijs controleren.", highlight: ["afspraak"], state: { afspraak: "ok" } },
+          { id: "tool", label: "De tool: dan hebben we tenminste iets", correct: false, note: "Dat is tool-first. Een chatbot op informatie die niet klopt, kan elk van de drie levertijden geven, en klinkt daarbij even zeker. En over een jaar vraagt de directie wat het heeft opgeleverd.", state: { licenties: "error" } },
         ],
       },
       focus: ["licenties", "levertijd", "afspraak", "ai"],

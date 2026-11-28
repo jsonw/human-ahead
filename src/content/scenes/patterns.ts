@@ -101,6 +101,8 @@ export type SceneSpec = {
   walkthrough?: boolean;
   /** Tempo van de leermomenten (zie SceneDef.pace). */
   pace?: "auto" | "user";
+  /** Opening van de les (zie SceneDef.opening). */
+  opening?: { about: string; why: string; learn: string[]; doing: string; takeaway: string };
 };
 
 const ENTER = 620;
@@ -393,7 +395,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
     };
   });
 
-  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, pace: spec.pace, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
+  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, pace: spec.pace, opening: spec.opening, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
 }
 
 function toneWord(t: Tone) {

@@ -65,7 +65,13 @@ export function SceneView({
   advanceKey = 0,
   beatJump = null,
   onBeatWait,
+  hold = false,
+  railInset,
 }: {
+  /** Canvas: eigen marges boven en onder het model (de les op het podium heeft haar kop buiten het podium). */
+  railInset?: { top: number; bottom: number };
+  /** Even stilzetten van buitenaf (verdiepingsblad open): de klok pauzeert en loopt daarna verder. */
+  hold?: boolean;
   scene: SceneDef;
   step: number;
   onStepChange?: (next: number) => void;
@@ -181,6 +187,7 @@ export function SceneView({
   const beatsRef = useRef(beats);
   const reserveRef = useRef(cardRight);
   const reserveBRef = useRef(reserveBottom);
+  const railInsetRef = useRef(railInset);
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
@@ -232,6 +239,7 @@ export function SceneView({
     beatsRef.current = beats;
     reserveRef.current = cardRight;
     reserveBRef.current = reserveBottom;
+    railInsetRef.current = railInset;
     onBeatRef.current = onBeat;
     paceRef.current = pace;
     onBeatWaitRef.current = onBeatWait;
@@ -373,7 +381,7 @@ export function SceneView({
   /** Het kader voor een eindtoestand: op een breed podium alles wat zichtbaar is, anders de focus van de stap. */
   const targetCamera = useCallback(
     (state: SceneState) => {
-      const inset = rail ? RAIL_INSET : dock ? DOCK_INSET : undefined;
+      const inset = rail ? (railInsetRef.current ?? RAIL_INSET) : dock ? DOCK_INSET : undefined;
       // Een kaart rechts over het podium: verbreed het kader en schuif het model naar het vrije deel.
       const keepLeft = (f: CameraState | null) => {
         const el = wrapRef.current;
@@ -576,6 +584,22 @@ export function SceneView({
     setPlaying(true);
     // setWait leest alleen refs.
   }, [beatJump]);
+  // Van buitenaf stilzetten: alleen wat er liep, loopt daarna weer; de toestand blijft precies staan.
+  const heldRunning = useRef(false);
+  useEffect(() => {
+    const c = clock.current;
+    if (hold) {
+      if (c.isRunning) {
+        // Net begonnen (opening van de les): terug naar het allereerste beeld, niets schemert al door.
+        if (c.elapsed() < 400) c.seek(0);
+        c.pause();
+        heldRunning.current = true;
+      }
+    } else if (heldRunning.current) {
+      heldRunning.current = false;
+      c.resume();
+    }
+  }, [hold]);
   const firstReplay = useRef(replayKey);
   useEffect(() => {
     if (replayKey === firstReplay.current) return;

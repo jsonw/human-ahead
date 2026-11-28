@@ -104,10 +104,13 @@ export function ScenePlayer({
   const canvas = scene.presentation === "canvas";
   // Walkthrough: de les staat op het podium; het paneel is een verdieping die je zelf opent (standaard dicht).
   const walk = canvas && scene.walkthrough;
+  // Het podium vertelt de les (pace "user"): het paneel is een verdiepingsblad over het podium.
+  const stageLed = walk && scene.pace === "user";
   const panelKey = walk ? "ha-walk-panel" : "ha-lesson-panel";
   const [panelOpen, setPanelOpen] = useState(!walk);
   useEffect(() => {
-    if (!canvas) return;
+    // Het verdiepingsblad opent alleen op verzoek, niet vanzelf bij een volgend bezoek.
+    if (!canvas || stageLed) return;
     const t = window.setTimeout(() => {
       try {
         const v = window.localStorage.getItem(panelKey);
@@ -116,12 +119,16 @@ export function ScenePlayer({
       } catch {}
     }, 0);
     return () => window.clearTimeout(t);
-  }, [canvas, panelKey]);
+  }, [canvas, panelKey, stageLed]);
+  const opener = useRef<HTMLElement | null>(null);
   const togglePanel = () =>
     setPanelOpen((v) => {
-      try {
-        window.localStorage.setItem(panelKey, v ? "closed" : "open");
-      } catch {}
+      if (!v && typeof document !== "undefined") opener.current = document.activeElement as HTMLElement | null;
+      if (!stageLed) {
+        try {
+          window.localStorage.setItem(panelKey, v ? "closed" : "open");
+        } catch {}
+      }
       return !v;
     });
   const total = inline ? scene.steps.length : scene.steps.length + 1;
@@ -137,10 +144,29 @@ export function ScenePlayer({
   // Het podium vertelt de les (pace "user"): de controlevraag staat op het podium en de afronding
   // opent pas via "Rond de les af" op het laatste inzicht. Anders opent het paneel vanzelf bij de
   // keuze en bij de afronding (daar staan "Rond deze les af" en de volgende les).
-  const stageLed = walk && scene.pace === "user";
   const [finishOpen, setFinishOpen] = useState(false);
   const showPanel = panelOpen || (walk && !stageLed && (atEnd || Boolean(step?.choice))) || (stageLed && atEnd && finishOpen);
   const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome({ wide });
+  // Een kolom voor het paneel alleen in de oude vorm; het verdiepingsblad ligt óver het podium,
+  // zodat het podium niet van maat verandert (geen camerasprong) en de les blijft waar hij was.
+  const panelCol = showPanel && !stageLed;
+  const sheet = stageLed && showPanel;
+  const [moment, setMoment] = useState<{ step: number; i: number; n: number; say: string } | null>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const closeSheet = useCallback(() => {
+    setPanelOpen(false);
+    setFinishOpen(false);
+    window.setTimeout(() => opener.current?.focus({ preventScroll: true }), 0);
+  }, []);
+  useEffect(() => {
+    if (!sheet) return;
+    sheetRef.current?.querySelector<HTMLElement>("[data-sheet-head]")?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeSheet();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sheet, closeSheet]);
 
   // Startpositie uit de URL (deep link), en daarna volgt de URL de stap.
   useEffect(() => {
@@ -325,13 +351,13 @@ export function ScenePlayer({
 
       <div
         className={cn(
-          "grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]",
+          "relative grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)]",
           canvas
             ? nav
               ? navOpen
-                ? showPanel ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_330px]" : "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_56px]"
-                : showPanel ? "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_330px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_56px]"
-              : showPanel ? "xl:grid-cols-[minmax(0,1fr)_330px]" : "xl:grid-cols-[minmax(0,1fr)_56px]"
+                ? panelCol ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_330px]" : "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_56px]"
+                : panelCol ? "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_330px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_56px]"
+              : panelCol ? "xl:grid-cols-[minmax(0,1fr)_330px]" : "xl:grid-cols-[minmax(0,1fr)_56px]"
             : nav
               ? navOpen ? "lg:grid-cols-[288px_minmax(0,1fr)] xl:grid-cols-[288px_minmax(0,1fr)_380px]" : "lg:grid-cols-[56px_minmax(0,1fr)] xl:grid-cols-[56px_minmax(0,1fr)_400px]"
               : "xl:grid-cols-[minmax(0,1fr)_380px]",
@@ -357,6 +383,10 @@ export function ScenePlayer({
             onPick={stageLed ? setPicked : undefined}
             onFinish={stageLed && !finishOpen ? () => setFinishOpen(true) : undefined}
             onReadMore={stageLed ? togglePanel : undefined}
+            hold={sheet}
+            onMoment={stageLed ? setMoment : undefined}
+            lessonMeta={position ? { where: `Module ${position.moduleNumber} · les ${position.lessonIndex} van ${position.lessonTotal}`, minutes: position.minutes } : null}
+            introHref={position && position.moduleNumber === 1 && position.lessonIndex === 1 ? `${courseHref}/intro` : null}
             inspect={selectedDef && (
               <div className="pointer-events-auto max-w-[280px] rounded-[10px] bg-bg-inverse px-3.5 py-3 text-fg-inverse" role="status" data-inspect={selectedDef.id}>
                 <p className="text-[12.5px] opacity-70 font-medium">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
@@ -413,9 +443,9 @@ export function ScenePlayer({
         )}
 
         {/* Canvas: het paneel ingeklapt tot een smalle balk (alleen op brede schermen). */}
-        {canvas && !showPanel && (
-          <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel="closed">
-            <button type="button" onClick={togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label={walk ? "Lees de volledige uitleg" : "Uitleg tonen"} title={walk ? "De volledige uitleg om na te lezen, met achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={false}>
+        {canvas && (!showPanel || stageLed) && (
+          <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel={showPanel ? "open" : "closed"}>
+            <button type="button" onClick={sheet ? closeSheet : togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label={sheet ? "Volledige uitleg sluiten" : walk ? "Lees de volledige uitleg" : "Uitleg tonen"} title={walk ? "De volledige uitleg om na te lezen, met achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={showPanel}>
               <PanelRightOpen className="size-[18px]" aria-hidden />
             </button>
             <span className="text-[12.5px] font-medium tabular-nums text-fg-muted [writing-mode:vertical-rl]">{walk ? "Volledige uitleg" : `Stap ${sceneStep + 1} / ${scene.steps.length}`}</span>
@@ -426,7 +456,29 @@ export function ScenePlayer({
         )}
 
         {/* Paneel: wat de stap betekent. */}
-        <aside aria-label="Stapinformatie" data-step-panel className={cn("flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0", canvas && !showPanel && (stageLed ? "lg:hidden" : "xl:hidden"))}>
+        <aside
+          ref={sheetRef}
+          aria-label={stageLed ? "Volledige uitleg" : "Stapinformatie"}
+          data-step-panel
+          data-sheet={stageLed ? (sheet ? "open" : "closed") : undefined}
+          className={cn(
+            "flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0",
+            canvas && !showPanel && (stageLed ? "lg:hidden" : "xl:hidden"),
+            // Verdiepingsblad: over het podium, rechts, zonder het podium te verkleinen.
+            stageLed && "lg:absolute lg:inset-y-0 lg:right-0 lg:z-[40] lg:w-[min(25rem,42vw)] lg:border-l lg:border-t-0 lg:shadow-float xl:right-[56px]",
+          )}
+        >
+          {sheet && (
+            <div className="hidden shrink-0 items-start justify-between gap-3 border-b border-line bg-bg px-[26px] py-3 lg:flex" data-sheet-context>
+              <p className="min-w-0 text-[13.5px] leading-snug text-fg-muted">
+                <span className="font-semibold text-fg">Hoort bij stap {sceneStep + 1}{moment && moment.step === sceneStep ? `, moment ${moment.i + 1} van ${moment.n}` : ""}.</span>{" "}
+                {moment && moment.step === sceneStep ? moment.say : step.title} De les staat stil tot je terug bent.
+              </p>
+              <button type="button" onClick={closeSheet} className="inline-flex min-h-10 shrink-0 items-center rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line hover:ring-line-strong" data-sheet-close>
+                Terug naar de les
+              </button>
+            </div>
+          )}
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
             {orientation}
             <div className={cn("flex items-center justify-between gap-3", orientation && "mt-2")}>
@@ -436,7 +488,7 @@ export function ScenePlayer({
               <span className="flex items-center gap-2">
                 <Badge hue={badge.hue}>{badge.label}</Badge>
                 {canvas && (
-                  <button type="button" onClick={togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
+                  <button type="button" onClick={sheet ? closeSheet : togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg xl:grid" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
                     <PanelRightClose className="size-4" aria-hidden />
                   </button>
                 )}
@@ -446,7 +498,7 @@ export function ScenePlayer({
             {walk ? (
               <>
                 <p className="mt-[18px] text-[13px] font-medium text-fg-muted">{stageLed ? "Volledige uitleg om na te lezen" : "Verdieping bij deze stap"}</p>
-                {stageLed && <h2 className="mt-1 font-display text-[22px] font-semibold leading-tight">{step.title}</h2>}
+                {stageLed && <h2 tabIndex={-1} className="mt-1 font-display text-[22px] font-semibold leading-tight outline-none" data-sheet-head>{step.title}</h2>}
               </>
             ) : (
               <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
@@ -591,7 +643,7 @@ export function ScenePlayer({
             )}
           </div>
 
-          <div className="shrink-0 border-t border-line px-[26px] pb-6 pt-4">
+          <div className={cn("shrink-0 border-t border-line px-[26px] pb-6 pt-4", stageLed && !atEnd && "hidden")}>
             {atEnd ? (
               // Eén vervolg: de afrondactie (of op de voorproef het account) staat in het paneel; hier de weg terug of door.
               <div className="flex items-center justify-between gap-3">

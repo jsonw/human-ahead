@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CourseIntroduction, type CourseIntroData } from "@/components/learn/CourseIntroduction";
-import { courseIntros, courseRouteScene } from "@/content/course-intros";
+import { courseIntros, courseRouteScene, courseWelcomeScene } from "@/content/course-intros";
 import { flatLessons, getCourse } from "@/content/courses";
 import { toDiagram } from "@/engine/diagram";
 import { requireSession } from "@/lib/session";
@@ -27,7 +27,9 @@ export default async function CourseIntroPage({ params }: PageProps<"/app/course
     slug: course.slug,
     title: course.title,
     why,
-    learn: course.youLearn.slice(0, 4),
+    learn: courseIntros[course.slug]?.learn ?? course.youLearn.slice(0, 4),
+    exercises: lessons.filter((l) => l.kind === "exercise").length,
+    welcome: why.welcome ? { quote: why.welcome.quote, promise: why.welcome.promise } : null,
     forWho: course.forWho[0] ?? null,
     modules: course.modules.length,
     lessons: lessons.length,
@@ -36,5 +38,6 @@ export default async function CourseIntroPage({ params }: PageProps<"/app/course
     builds: course.builds,
     deliverables: course.finalProject.deliverables.slice(0, 3),
   };
-  return <CourseIntroduction data={data} route={toDiagram(courseRouteScene(course))} startHref={`/app/courses/${course.slug}/${lessons[0]?.slug ?? ""}`} overviewHref={`/app/courses/${course.slug}`} />;
+  const welcome = why.welcome ? toDiagram(courseWelcomeScene(course.slug, why.welcome)) : null;
+  return <CourseIntroduction data={data} welcomeScene={welcome} route={toDiagram(courseRouteScene(course))} startHref={`/app/courses/${course.slug}/${lessons[0]?.slug ?? ""}`} overviewHref={`/app/courses/${course.slug}`} />;
 }

@@ -28,6 +28,10 @@ export type CourseIntroData = {
   outcome: string;
   builds: string;
   deliverables: string[];
+  /** Aantal opdrachten in de cursus (lessen van het soort "exercise"). */
+  exercises: number;
+  /** Welkomstscène: één uitspraak en wat je leert (de onderdelen staan in `welcomeScene`). */
+  welcome: { quote: string; promise: string } | null;
 };
 
 const NAMES = ["Waarom", "Wat leer je?", "Hoe werkt het?", "Wat levert het op?"] as const;
@@ -36,7 +40,7 @@ export function introSeenKey(slug: string) {
   return `ha-intro-${slug}`;
 }
 
-export function CourseIntroduction({ data, route, startHref, overviewHref }: { data: CourseIntroData; route: SceneDef; startHref: string; overviewHref: string }) {
+export function CourseIntroduction({ data, route, welcomeScene = null, startHref, overviewHref }: { data: CourseIntroData; route: SceneDef; welcomeScene?: SceneDef | null; startHref: string; overviewHref: string }) {
   const [i, setI] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
@@ -92,7 +96,26 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
           {i + 1} van 4 · {NAMES[i]}
         </p>
 
-        {i === 0 && (
+        {i === 0 && data.welcome && welcomeScene && (
+          /* Welkom: één uitspraak, drie herkenbare onderdelen die rustig binnenkomen, dan wat je leert. */
+          <div className="mt-3 flex flex-1 flex-col" data-intro-welcome>
+            <h1 ref={heading} tabIndex={-1} className="font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-fg outline-none lg:text-[40px]">
+              Welkom bij {data.title.replace(/ voor je bedrijf$/, "")}
+            </h1>
+            <p className="mt-3 max-w-2xl text-[19px] leading-[1.5] text-fg">{data.welcome.quote}</p>
+            <div className="mt-4 min-h-[200px] flex-1 overflow-hidden rounded-[14px]" aria-hidden>
+              <SceneView scene={welcomeScene} step={0} fill frameless controls={false} className="aspect-auto h-full min-h-[200px] sm:aspect-auto" />
+            </div>
+            <p className="example-in mt-4 max-w-2xl text-[17px] font-semibold leading-[1.5] text-fg" style={{ ["--in" as string]: "1600ms" }}>
+              {data.welcome.promise}
+            </p>
+            <p className="example-in mt-2 max-w-2xl text-[15px] leading-[1.5] text-fg-muted" style={{ ["--in" as string]: "2000ms" }}>
+              Van: {data.why.from.charAt(0).toLowerCase() + data.why.from.slice(1)}. Naar: {data.why.to.charAt(0).toLowerCase() + data.why.to.slice(1)}.
+            </p>
+          </div>
+        )}
+
+        {i === 0 && !(data.welcome && welcomeScene) && (
           <div className="mt-3 grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div>
               <h1 ref={heading} tabIndex={-1} className="font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] text-fg outline-none lg:text-[40px]">
@@ -147,9 +170,9 @@ export function CourseIntroduction({ data, route, startHref, overviewHref }: { d
             </div>
             <ul className="mt-4 grid gap-2 sm:grid-cols-3" aria-label="Zo werkt een les">
               {[
-                ["Kijken", "Elke les laat met een model zien hoe iets werkt."],
-                ["Begrijpen", "Na elke beweging lees je wat je meeneemt."],
-                ["Zelf doen", "Je maakt keuzes en krijgt uitleg bij elke keuze."],
+                ["Kijken", "Elke les laat met een model zien hoe iets werkt, in je eigen tempo."],
+                ["Begrijpen", "Na elk moment lees je wat je meeneemt."],
+                ["Zelf doen", data.exercises > 0 ? `${data.exercises} opdrachten voor je eigen bedrijf, en een eindproject.` : "Je maakt keuzes en krijgt uitleg bij elke keuze."],
               ].map(([t, d], k) => (
                 <li key={t} className="example-in rounded-[12px] bg-bg-elevated px-4 py-3 ring-1 ring-inset ring-line" style={{ ["--in" as string]: `${300 + k * 200}ms` }}>
                   <p className="text-[15px] font-semibold text-fg">{t}</p>

@@ -461,6 +461,23 @@ export const sceneDefSchema = z
      * "auto" gaat door na een leestijd. Eerst in de referentieles.
      */
     pace: z.enum(["auto", "user"]).default("auto"),
+    /**
+     * Opening van de les (rework 4.0): een rustige staat op het podium vóór de eerste beweging.
+     * Geeft de directe context (niet het kader van de cursus, niet de vraag van stap 1).
+     */
+    opening: z
+      .object({
+        /** Waar de les over gaat, in één zin. */
+        about: z.string().min(1),
+        /** Waarom dit belangrijk is, en waarom deze les nu komt. */
+        why: z.string().min(1),
+        learn: z.array(z.string().min(1)).min(1).max(4),
+        /** Wat de cursist zelf doet. */
+        doing: z.string().min(1),
+        /** Wat de cursist meeneemt naar de volgende les. */
+        takeaway: z.string().min(1),
+      })
+      .optional(),
   })
   .superRefine((scene, ctx) => {
     const ids = new Set(scene.objects.map((o) => o.id));

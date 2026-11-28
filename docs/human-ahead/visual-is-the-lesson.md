@@ -137,3 +137,42 @@ Een geslaagde test is nodig, maar geen bewijs dat de les begrijpelijk is. Er is 
 - Uitrol naar de andere lessen van AI Operating System, daarna andere cursussen. Per les: momenten schrijven, inhoud en bronnen controleren. De inventaris laat zien hoeveel er nog ligt.
 - De probleemkaart in het account bewaren zodra het LMS werkproducten kan opslaan.
 - De mono-accenten op de marketingpagina's nalopen.
+
+---
+
+# Rework 4.0: regie, rust en een rustige start (28 november 2026)
+
+Aanleiding: brief "Learning Experience Rework 4.0". De aandachtsturing voelde nog niet consequent: een vertelkaart die over het model viel, een producttour die tegelijk met de kaart verscheen, een rechterpaneel dat het podium verkleinde (de camera sprong) en de les liet doorlopen, en een les die bij een directe link meteen begon te bewegen.
+
+## Wat er veranderd is
+
+| Probleem | Oplossing |
+|---|---|
+| Les begint meteen te bewegen | **Opening van de les** op het podium (`scene.opening`): waar het over gaat, waarom nu, wat je leert, wat je doet, wat je meeneemt. Geen beweging, geen bediening; de cursist klikt zelf op *Start de les*. Wie eerder in de les was: *Ga verder bij stap N* (in deze browser bewaard). Bij de eerste les van de cursus: link naar de cursusintroductie zolang die niet gezien is. Opnieuw bekijken: *Over deze les* in de kop. |
+| Cursus begint zonder kader | **Welkomstscène** in de cursusintroductie (AI Operating System): één uitspraak, drie onderdelen (processen, medewerkers, AI-tools) die rustig binnenkomen, wat je leert, van-naar. Leerdoelen per module gecontroleerd. "Zelf doen" telt de opdrachten in de cursus. |
+| Rechterpaneel verkleint het podium en laat de les doorlopen | **Verdiepingsblad** over het podium: het podium houdt zijn maat (camera staat stil, getest), de les pauzeert, bovenaan staat "Hoort bij stap 2, moment 2 van 5" met *Terug naar de les*, Esc sluit, de focus gaat terug naar de knop. Geen stapnavigatie in het blad. Opent niet vanzelf bij een volgend bezoek. |
+| Kaart valt over het model | **Vaste tekstruimte rechts** in de nieuwe lesvorm: de camera houdt rechts ruimte vrij, het model staat links, de kaart ernaast. Plus een dun lijntje van de kaart naar haar object. Kleinere marges boven en onder (de kop staat buiten het podium), zodat de objecten groter in beeld komen. |
+| Twee kaarten tegelijk | Geen losse producttour in de nieuwe lesvorm: de opening legt de bediening in één zin uit en de vertelkaart leert *Verder* en *Nog eens* door ze te gebruiken. |
+| Objecten met alleen een icoon | **Vier nieuwe objectsoorten**: *Offerte* (formulier met velden), *Factuurcontrole* (twee documenten, één afwijking), *Herhaalde vraag* (vraag met terugkeerpijl), *Tijdmeting* (stopwatch). In stap 2 pijlen ("doet dit werk") in plaats van rondreizende pakketjes. |
+| Telefoon: opening onder een leeg podium | Opening bovenaan; het model verschijnt pas na *Start de les*. |
+| Inhoud | Vier correcties (zie `tool-first-bronnen.md`): doel vooraf, herhalend werk "vaak geschikt", datakwaliteit "vergroot het risico", persoonsgegevens met de AP-pagina als primaire bron. Nieuw: schatting / nulmeting / gemeten verbetering / geld naast elkaar; probleemkaart met een zesde veld *Eerste meting*. |
+
+Storyboard per moment: [tool-first-storyboard.md](tool-first-storyboard.md). Testplan: [walkthrough-usability-test.md](walkthrough-usability-test.md), deel 2.
+
+Schermopname (1280 × 800, introductie en de eerste drie momenten): [rondgang-introductie-en-les.webm](img/visual-lesson/rondgang-introductie-en-les.webm).
+
+## Wat behouden is
+
+Engine, tijdlijn, leermomenten, `pace: "user"`, oefeningen, LMS-voortgang en afronding. Geen database- of accountwijziging. De probleemkaart staat nog steeds alleen in de browser: opslag in het account vraagt een werkproduct-tabel in het LMS (nu niet aanwezig) en een migratie; dat is een aparte beslissing.
+
+## Getest
+
+- Unit 115, e2e 135 (8 overgeslagen zonder auth-omgeving), visueel 30. Nieuw in e2e: opening en hervatten, verdiepingsblad (camera blijft staan, zelfde moment, geen voortgang, focus terug), welkomstscène en de overgang naar les 1.
+- In de browser: 1440 × 900, 1280 × 720 (met open cursusboom), 1024 × 768, telefoon 375 × 812.
+
+## Risico's en beslissingen vóór opschalen
+
+- **Niet met deelnemers getest.** Begrip, tempo en het aantal klikken (20 keer *Verder*) zijn aannames tot de test.
+- Elke les in deze vorm vraagt een storyboard, een opening en inhoudscontrole: reken op ongeveer een dag per les. Kies na de test of dit de standaard wordt voor alle 172 lessen, of alleen voor de eerste les van elke cursus.
+- De welkomstscène staat alleen bij AI Operating System; de andere acht introducties hebben nog de oude eerste scène.
+- Accountopslag van de probleemkaart: besluit over een werkproduct-tabel.

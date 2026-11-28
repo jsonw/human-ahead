@@ -50,3 +50,51 @@ Door de begeleider:
 ## Verslag
 
 Per deelnemer: taken (geslaagd, met hulp, niet), citaten, opvallend gedrag. Daarna één pagina met patronen en een besluit volgens de regels hierboven.
+
+---
+
+# Gebruikerstest 2: cursusintroductie en referentieles *Van tool-first naar probleem-first* (rework 4.0, 28-11-2026)
+
+**Nog niet uitgevoerd.** Dit is het plan; resultaten komen hier alleen na sessies met echte deelnemers.
+
+## Opzet
+
+- 5 tot 6 ondernemers of managers uit het mkb, zonder specialistische AI-kennis. Mix van wie alleen werkt en wie een team heeft.
+- Moderated, 45 minuten, hardop denken. Eigen laptop (minimaal één op 1280 × 720) en één deelnemer op een telefoon.
+- Start op het cursusoverzicht van AI Operating System, ingelogd in de demo. Geen uitleg vooraf over de bediening.
+- Opname van scherm en stem (met toestemming), plus de consent-gebonden events `practice_choice` en `practice_completed`.
+
+## Taken
+
+1. "Begin aan deze cursus." Let op: klikt de deelnemer de introductie door of slaat hij over? Kan hij daarna zeggen waar de cursus over gaat en wat hij aan het eind heeft?
+2. "Start de eerste les." Weet de deelnemer zonder hulp dat hij op *Start de les* moet klikken, en wat de les hem gaat opleveren?
+3. Stap 1 tot 3 zelfstandig. Let op: waar kijkt hij als een moment begint? Leest hij de vertelkaart? Klikt hij op Verder voordat de beweging klaar is (de knop is dan nog niet actief: valt dat op)? Gebruikt hij *Nog eens*?
+4. Stap 4 en 5 (indelen). Begrijpt hij waarom een eenmalig probleem geen vaste oplossing vraagt, en wanneer AI wel past?
+5. Midden in stap 2: "Waar vind je meer achtergrond?" Opent hij *Lees de volledige uitleg*, en weet hij na het sluiten waar hij was?
+6. Stap 7: de probleemkaart voor zijn eigen bedrijf. Lukt het, hoe lang duurt het, en is de kaart concreet genoeg voor een collega?
+7. Stap 8 en 9, en *Rond de les af*.
+
+## Vragen na afloop (begrip, niet alleen klikken)
+
+- Leg in je eigen woorden uit wat het verschil is tussen tool-first en probleem-first.
+- Wat is een nulmeting, en waarom doe je die vóór je iets verandert? Wat is het verschil met een schatting?
+- Noem een taak in je eigen bedrijf waar een betere afspraak meer helpt dan AI.
+- Waarom opende je het rechterpaneel (als je dat deed): uit nieuwsgierigheid, of omdat iets op het podium onduidelijk was?
+- Was er een moment waarop je niet wist waar je moest kijken, of te snel verder moest?
+
+## Wat we meten
+
+| Vraag | Meting | Drempel om te herzien |
+|---|---|---|
+| Kan hij zelfstandig beginnen? | Taak 1 en 2 zonder hulp | 2 of meer deelnemers hebben hulp nodig |
+| Weet hij waar hij moet kijken? | Hardop denken bij stap 1 tot 3, oogbewegingen op de opname | 2 of meer zoeken de uitleg op de verkeerde plek |
+| Is het tempo goed? | Klikt hij Verder zonder te lezen? Te veel klikken? | Meer dan de helft noemt het "te veel klikken" of mist inhoud |
+| Begrijpt hij de kern? | Uitleg tool-first/probleem-first en nulmeting in eigen woorden | Minder dan 4 van 6 leggen nulmeting correct uit |
+| Is het paneel nodig? | Reden voor openen, terugvinden na sluiten | Iemand opent het omdat het podium onduidelijk was |
+| Kan hij het toepassen? | Probleemkaart: concreet, meetbaar, met meetmethode | Minder dan 4 van 6 kaarten zijn concreet en meetbaar |
+
+## Beslisregels
+
+- Te veel klikken: momenten samenvoegen (eerst stap 1 en 9) voordat we de vorm uitrollen.
+- Iemand verliest de draad na het paneel: het blad smaller maken of als tekstmodus over het hele podium.
+- Nulmeting niet begrepen: in stap 3 eerst de meting laten zien en pas daarna het woord (nu staan ze in twee opeenvolgende momenten).
