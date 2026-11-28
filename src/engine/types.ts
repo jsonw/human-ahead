@@ -173,7 +173,54 @@ export type StepExample = z.infer<typeof stepExampleSchema>;
  * tegelijk. Elk onderdeel hoort bij een object op het podium; de gekozen bouwsteen schuift dat object
  * in. Aan het eind komen de onderdelen samen in het resultaatobject, met feedback. Herbruikbaar per les.
  */
-export const practiceSchema = z.object({
+const practiceTone = z.enum(["ok", "warn", "weak"]);
+const practiceResult = z.object({
+  /** Feedback als alle keuzes sterk zijn, en als er een zwakke tussen zit. */
+  strong: z.string().min(1),
+  weak: z.string().min(1),
+  /** Wat de leerling na deze oefening nog moet controleren. */
+  verify: z.string().optional(),
+});
+
+/**
+ * Vergelijken (walkthrough, tweede leerhandeling): kies een uitspraak, zie per tegenpartij of die
+ * hetzelfde kan zeggen, lees wat je daaruit leert, en beslis wat je daarna controleert.
+ */
+export const practiceCompareSchema = z.object({
+  kind: z.literal("compare"),
+  task: z.string().min(1),
+  /** Object waar de gekozen uitspraak in schuift (bijvoorbeeld de positionering). */
+  subject: z.string().min(1),
+  /** Object van de tegenpartijen (bijvoorbeeld de concurrenten). */
+  against: z.string().min(1),
+  question: z.string().min(1),
+  hint: z.string().optional(),
+  rivals: z.array(z.object({ name: z.string().min(1), says: z.string().min(1) })).min(2).max(4),
+  candidates: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        text: z.string().min(1),
+        short: z.string().min(1),
+        tone: practiceTone,
+        /** Per tegenpartij: kan die dit ook zeggen zonder te liegen? */
+        matches: z.array(z.boolean()),
+        /** "Wat leer je hieruit?" bij deze uitspraak. */
+        meaning: z.string().min(1),
+      }),
+    )
+    .min(2)
+    .max(4),
+  /** De vervolgvraag: van een eerste indruk naar een onderbouwde conclusie. */
+  followup: z.object({
+    question: z.string().min(1),
+    hint: z.string().optional(),
+    options: z.array(z.object({ id: z.string().min(1), text: z.string().min(1), tone: practiceTone, why: z.string().min(1) })).min(2).max(4),
+  }),
+  result: practiceResult,
+});
+
+export const practiceComposeSchema = z.object({
   kind: z.literal("compose"),
   /** De opdracht in één zin ("Bouw de positionering van Van Dijk"). */
   task: z.string().min(1),
@@ -218,7 +265,10 @@ export const practiceSchema = z.object({
   /** Bewaar de keuzes in deze browser onder deze sleutel (voor een latere kaart in de les). */
   store: z.string().optional(),
 });
+export const practiceSchema = z.discriminatedUnion("kind", [practiceComposeSchema, practiceCompareSchema]);
 export type Practice = z.infer<typeof practiceSchema>;
+export type PracticeCompose = z.infer<typeof practiceComposeSchema>;
+export type PracticeCompare = z.infer<typeof practiceCompareSchema>;
 
 export const stepDefSchema = z.object({
   id: z.string().min(1),
@@ -248,6 +298,8 @@ export const stepDefSchema = z.object({
   example: stepExampleSchema.optional(),
   /** Oefening op het podium; de stap wordt dan één opdracht (geen kaart, geen kijkwijzer-ondertitel). */
   practice: practiceSchema.optional(),
+  /** Paneel tijdens een oefening: korte inzichten ("Het inzicht", "Let op") in plaats van de hele uitleg. */
+  insights: z.array(z.object({ label: z.string().min(1), text: z.string().min(1) })).max(3).optional(),
   /** Canvasweergave: het object waar de podiumkaart met een lijntje aan vastzit. */
   anchor: z.string().optional(),
   /** Canvasweergave: per zin van de kijkwijzer het object dat dat nummer krijgt ("" = geen). */
@@ -320,7 +372,10 @@ export const sceneDefSchema = z
         }
       }
       const pr = s.practice;
-      if (pr) {
+      if (pr?.kind === "compare") {
+        if (!ids.has(pr.subject) || !ids.has(pr.against)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: vergelijking wijst naar een onbekend object` });
+        for (const c of pr.candidates) if (c.matches.length !== pr.rivals.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: uitspraak ${c.id} heeft niet voor elke tegenpartij een oordeel` });
+      } else if (pr) {
         for (const p of pr.parts) if (!ids.has(p.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening wijst naar onbekend object ${p.object}` });
         if (!ids.has(pr.result.object)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: oefening heeft onbekend resultaatobject ${pr.result.object}` });
         for (const p of pr.parts) if (!pr.result.template.includes(`{${p.id}}`)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: de zin mist de plek {${p.id}}` });

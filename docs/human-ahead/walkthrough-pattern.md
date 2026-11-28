@@ -119,3 +119,22 @@ Ze delen hetzelfde podium, dezelfde regie (één vraag, het object dat aan de be
 ## Knipperende lijnen opgelost (27 november 2026, "glitched nog steeds heel snel")
 
 Oorzaak in de engine, niet in de les: in de diagramweergave ontweek elke lijn de lijnen van het **vorige** frame. Twee lijnen die elkaar ontweken, wisselden zo elk frame van route (bij 60 beelden per seconde: knipperen), en hun labels sprongen mee. Nu worden de lijnen binnen hetzelfde frame in een vaste volgorde gelegd; elke lijn ontwijkt de lijnen die al liggen. Daarnaast respecteert de diagramweergave nu `shape: "straight"` (de ster rond Positionering werd eerst alsnog als route getekend). Gemeten: 0 wijzigingen op een stilstaande stap; `tests/e2e/example-cards.spec.ts` bewaakt dit.
+
+## Leesvolgorde en de tweede leerhandeling: vergelijken (28 november 2026)
+
+Audit op stap 4 (5,5/10): de oefening, de uitleg en het model stonden los van elkaar; de gebruiker moest zelf de volgorde bepalen (kaart in het midden, uitleg rechts, model links). Principe dat nu voor elke oefenstap geldt:
+
+**Eerst begrijpen wat ik ga doen → dan een keuze maken → dan het resultaat zien → dan de betekenis begrijpen.**
+
+Stap 4 is daarom een oefening `compare` geworden (geen kaart meer naast het model):
+
+1. **Opdracht en instructie op het podium**: "Kan een concurrent dezelfde belofte doen?" met "Kies een uitspraak en vergelijk die met wat drie andere installateurs op hun eigen site beloven."
+2. **Keuze**: drie uitspraken als bouwstenen. De gekozen uitspraak schuift in Positionering.
+3. **Resultaat**: per concurrent (met hun sitebelofte) of die hetzelfde kan zeggen; op het podium verbindt Concurrenten met Positionering en lichten ze op (waarschuwing als iemand het ook kan zeggen).
+4. **Betekenis**: "Wat leer je hieruit?", met label en effect.
+5. **Vervolgvraag** (van indruk naar onderbouwing): "Een homepage is een eerste indruk. Wat controleer je nu?" (dienstenpagina en voorwaarden, reviews, of uitstraling). Vervangt het vaste rijtje "Zo onderzoek je het".
+6. **Conclusie**: wat je toetste, wat je nu controleert, "Wat maakt dit sterk?" en "Wat moet je nog controleren?".
+
+Het paneel rechts toont tijdens een oefening alleen **insights** ("Het inzicht", "Let op"; `StepDef.insights`) en "Meer uitleg" ingeklapt. De opdracht wordt daar niet herhaald.
+
+Code: `PracticeCompare.tsx`; gedeelde stukken (kop, bouwsteen, feedback met label, vlucht naar het object, metingen) in `practice-ui.tsx`. Het podium krijgt per oefening dezelfde vorm van opdracht: welk object aan de beurt is, welke keuzes als ondertitel, welke lijnen tekenen en wat oplicht (`PracticeState`).

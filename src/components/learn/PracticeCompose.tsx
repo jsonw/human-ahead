@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, ArrowRight, Check, RotateCcw, X } from "lucide-react";
-import type { Practice } from "@/engine/types";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
+import type { PracticeCompose as ComposeDef } from "@/engine/types";
+import { TONE, clock, flyToObject, load, save, since, type PracticeState, type Picks } from "@/components/learn/practice-ui";
+
+type Phase = "choose" | "feedback" | "result";
 import { cn } from "@/lib/utils";
 import { trackClient } from "@/components/consent/Analytics";
 
@@ -17,45 +20,7 @@ import { trackClient } from "@/components/consent/Analytics";
  * Geen kaart naast het model, geen zwevende ondertitel: de oefening ís het podium.
  */
 
-export type PracticeState = { target: string | null; subs: Record<string, string>; done: boolean; objects: string[] };
-
-type Picks = Record<string, string>;
-type Phase = "choose" | "feedback" | "result";
-
-/**
- * Wat de leerling ziet bij een keuze. Geen absoluut oordeel over een strategie: het oordeel geldt
- * voor deze oefencasus, en de uitleg zegt altijd wat de keuze doet (walkthrough-review 27-11-2026).
- */
-const TONE = {
-  ok: { box: "bg-ok-soft ring-ok", icon: Check, text: "text-ok-text", label: "Goed onderbouwd" },
-  warn: { box: "bg-warn-soft ring-warn", icon: AlertTriangle, text: "text-warn-text", label: "Let op" },
-  weak: { box: "bg-warn-soft ring-warn", icon: X, text: "text-warn-text", label: "Nog te algemeen" },
-} as const;
-
-/** Milliseconden sinds een moment (buiten de render, voor de meting). */
-function since(t: number) {
-  return Math.round(performance.now() - t);
-}
-const clock = () => performance.now();
-
-function load(key: string | undefined): Picks {
-  if (!key) return {};
-  try {
-    const raw = window.localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as Picks) : {};
-  } catch {
-    return {};
-  }
-}
-
-function save(key: string | undefined, picks: Picks) {
-  if (!key) return;
-  try {
-    window.localStorage.setItem(key, JSON.stringify(picks));
-  } catch {}
-}
-
-export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: { practice: Practice; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string }) {
+export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: { practice: ComposeDef; stage: React.RefObject<HTMLElement | null>; onState: (s: PracticeState) => void; lessonId: string; stepId: string }) {
   const parts = practice.parts;
   // Meten voor de gebruikerstest (alleen met toestemming, zonder identiteit): tijd tot een keuze, herzieningen, uitkomst.
   const shownAt = useRef(0);
@@ -97,7 +62,16 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
       if (o) subs[p.object] = o.short;
       else if (phase !== "result" && p.id === part.id) subs[p.object] = "?";
     }
-    onState({ target: phase === "result" ? practice.result.object : part.object, subs, done: phase === "result", objects: [...parts.map((p) => p.object), practice.result.object] });
+    const done = phase === "result";
+    onState({
+      target: done ? practice.result.object : part.object,
+      subs,
+      objects: [...parts.map((p) => p.object), practice.result.object],
+      // Klaar: de onderdelen verbinden zich met het resultaat.
+      links: done ? parts.map((p) => [p.object, practice.result.object] as [string, string]) : [],
+      states: done ? { [practice.result.object]: "ok" } : {},
+      key: done ? "done" : "",
+    });
   }, [picks, phase, part, parts, practice.result.object, onState]);
 
   // Na elke overgang (niet bij het openen) de focus op de kop van de dock, zodat toetsenbord en schermlezer meegaan.
@@ -110,30 +84,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId }: 
     heading.current?.focus({ preventScroll: true });
   }, [index, phase]);
 
-  const fly = (from: HTMLElement, objectId: string) => {
-    const root = stage.current;
-    const target = root?.querySelector<SVGGraphicsElement>(`[data-scene] [data-object="${CSS.escape(objectId)}"]`);
-    if (!root || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const a = from.getBoundingClientRect();
-    const b = target.getBoundingClientRect();
-    const ghost = from.cloneNode(true) as HTMLElement;
-    ghost.removeAttribute("id");
-    ghost.setAttribute("aria-hidden", "true");
-    // Geen eigen in-animatie of overgang op de kopie: alleen de vlucht naar het object.
-    ghost.classList.remove("practice-slip");
-    Object.assign(ghost.style, { animation: "none", transition: "none", boxShadow: "0 3px 0 var(--edge)", position: "fixed", left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px`, margin: "0", zIndex: "80", pointerEvents: "none" });
-    document.body.appendChild(ghost);
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2);
-    const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const anim = ghost.animate(
-      [
-        { transform: "translate(0,0) scale(1)", opacity: 1 },
-        { transform: `translate(${dx}px, ${dy}px) scale(0.35)`, opacity: 0.15 },
-      ],
-      { duration: 560, easing: "cubic-bezier(.2,.7,.2,1)" },
-    );
-    anim.onfinish = () => ghost.remove();
-  };
+  const fly = (from: HTMLElement, objectId: string) => flyToObject(from, stage.current, objectId);
 
   const pick = (optId: string, el: HTMLElement) => {
     fly(el, part.object);

@@ -434,9 +434,21 @@ export function ScenePlayer({
             )}
             {/* Oefenstap: het podium is de opdracht; de uitleg staat ingeklapt klaar voor wie hem wil. */}
             {canvas && step.practice ? (
+              <>
+              {/* Naast een oefening alleen verdieping: kort inzicht en waar je op let. De opdracht staat op het podium. */}
+              {step.insights && step.insights.length > 0 && (
+                <dl className="mt-[18px] space-y-3" data-insights>
+                  {step.insights.map((ins) => (
+                    <div key={ins.label}>
+                      <dt className="eyebrow text-[10.5px]">{ins.label}</dt>
+                      <dd className="mt-1 text-[16px] leading-[1.55] text-fg">{ins.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <details className="group mt-[18px] rounded-[10px] border border-line" data-more-body data-practice-panel>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
-                  Uitleg bij deze opdracht
+                  Meer uitleg
                   <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
                 </summary>
                 <div className="space-y-2.5 px-4 pb-4 text-[16px] leading-[1.6] text-fg">
@@ -445,6 +457,7 @@ export function ScenePlayer({
                   ))}
                 </div>
               </details>
+              </>
             ) : (() => {
               const split = canvas && step.body.length > 1 && step.body.join(" ").length > 380;
               const shown = split ? step.body.slice(0, 1) : step.body;

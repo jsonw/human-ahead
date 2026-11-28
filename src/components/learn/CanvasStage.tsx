@@ -9,7 +9,9 @@ import type { SceneDef, StepDef, TimelineEvent } from "@/engine/types";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
 import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
 import { beatSchedule } from "@/engine/beats";
-import { PracticeCompose, type PracticeState } from "@/components/learn/PracticeCompose";
+import { PracticeCompose } from "@/components/learn/PracticeCompose";
+import { PracticeCompare } from "@/components/learn/PracticeCompare";
+import type { PracticeState } from "@/components/learn/practice-ui";
 import { cn } from "@/lib/utils";
 
 /**
@@ -143,7 +145,7 @@ export function CanvasStage({
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
   // In de oefening: alleen de objecten van de oefening scherp.
-  const stageFocus = practice ? [...practice.parts.map((p) => p.object), practice.result.object] : focusIds;
+  const stageFocus = practice ? (practice.kind === "compose" ? [...practice.parts.map((p) => p.object), practice.result.object] : [practice.subject, practice.against]) : focusIds;
   const stageFocusKey = stageFocus.join("|");
   const dimCss = useMemo(() => {
     const focusIds = stageFocusKey ? stageFocusKey.split("|") : [];
@@ -156,22 +158,29 @@ export function CanvasStage({
     return `${sel.join(",")}{filter:opacity(.28) saturate(.5);transition:filter .45s ease}`;
   }, [stageFocusKey, scene]);
 
-  // Oefening klaar: de onderdelen verbinden zich met het resultaat (een eigen tijdlijn, zoals bij een keuze).
+  // Wat de oefening op het podium laat gebeuren (verbinden, oplichten): een eigen tijdlijn, zoals bij een keuze.
+  const practiceKey = ps?.key ?? "";
+  const practiceLinks = ps ? JSON.stringify([ps.links, ps.states]) : "";
   const practiceVariant = useMemo<TimelineEvent[] | null>(() => {
-    if (!practice || !ps?.done) return null;
+    if (!practice || !practiceLinks) return null;
+    const [links, states] = JSON.parse(practiceLinks) as [Array<[string, string]>, Record<string, "ok" | "warn" | "error">];
+    if (!links.length && !Object.keys(states).length) return null;
     const ev: TimelineEvent[] = [];
-    practice.parts.forEach((p, i) => {
-      const c = scene.connections.find((x) => x.from === p.object && x.to === practice.result.object);
+    links.forEach(([from, to], i) => {
+      const c = scene.connections.find((x) => (x.from === from && x.to === to) || (x.from === to && x.to === from));
       if (c) ev.push({ action: "draw", target: c.id, start: i * 320, duration: 460, easing: "easeInOutCubic" });
     });
-    const t = practice.parts.length * 320 + 200;
-    ev.push({ action: "state", target: practice.result.object, start: t, duration: 0, easing: "linear", state: "ok" });
-    ev.push({ action: "highlight", target: practice.result.object, start: t, duration: 320, easing: "easeOutCubic", on: true });
+    const t = links.length * 320 + 200;
+    for (const [id, st] of Object.entries(states)) {
+      ev.push({ action: "state", target: id, start: t, duration: 0, easing: "linear", state: st });
+      ev.push({ action: "highlight", target: id, start: t, duration: 320, easing: "easeOutCubic", on: true });
+    }
     return ev;
-  }, [practice, ps?.done, scene]);
+  }, [practice, practiceLinks, scene]);
 
   // Ruimte voor de oefening onderin het podium (laptop): een vaste maat, zodat de camera in één beweging kadert.
-  const DOCK_RESERVE = 310;
+  // Vergelijken heeft na de keuze een hogere dock (tegenpartijen en betekenis) dan samenstellen.
+  const DOCK_RESERVE = practice?.kind === "compare" ? 350 : 310;
 
   // Lijntje en nummers volgen de objecten op het scherm (camera, zoom, slepen): elk frame meten, direct in de DOM zetten.
   useEffect(() => {
@@ -384,7 +393,7 @@ export function CanvasStage({
           step={sceneStep}
           onStepChange={onStepChange}
           variant={practice ? practiceVariant : variant}
-          variantKey={practice ? `practice:${ps?.done ? 1 : 0}` : variantKey}
+          variantKey={practice ? `practice:${practiceKey}` : variantKey}
           fill
           frameless
           rail
@@ -522,7 +531,8 @@ export function CanvasStage({
       </div>
 
       {/* Oefenstap: opdracht en bouwstenen op het podium (laptop) of eronder (telefoon). */}
-      {practice && <PracticeCompose key={sceneStep} practice={practice} stage={wrap} onState={onPractice} lessonId={scene.id} stepId={step.id} />}
+      {practice?.kind === "compose" && <PracticeCompose key={sceneStep} practice={practice} stage={wrap} onState={onPractice} lessonId={scene.id} stepId={step.id} />}
+      {practice?.kind === "compare" && <PracticeCompare key={sceneStep} practice={practice} stage={wrap} onState={onPractice} lessonId={scene.id} stepId={step.id} />}
 
       {/* Op een telefoon staat de kijkwijzer onder het model, zodat hij het niet bedekt. */}
       {!practice && (

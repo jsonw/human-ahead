@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AlertTriangle, Check, Copy, Mail, MapPin, Search, Star, X } from "lucide-react";
+import { Check, Copy, Mail, MapPin, Search, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Appear, Card, Replay, SimLabel, Toggle, useSequence } from "@/lab/geo/parts";
 
@@ -96,56 +96,6 @@ function Sentence({ picks, placeholder = "…" }: { picks: Picks; placeholder?: 
     <p className="text-[15px] leading-[1.7] text-fg">
       Voor {part("wie")} zijn wij het installatiebedrijf met {part("wat")}, zodat {part("waarom")}.
     </p>
-  );
-}
-
-/* ------------------------------------------------------------------ 2. concurrententest */
-const RIVALS = [
-  { name: "Installatiebedrijf De Wit", says: "Kwaliteit en persoonlijke aandacht. Prijs op aanvraag." },
-  { name: "Klimaatwerk Amersfoort", says: "Snel en voordelig. Planning in overleg." },
-  { name: "Groot Installatie", says: "Duurzaam advies op maat, sinds 1998." },
-];
-const CANDIDATES = [
-  { id: "kwaliteit", text: "Kwaliteit en persoonlijke aandacht", can: [true, true, true], note: "Alle drie kunnen dit zeggen zonder te liegen. Het onderscheidt niets." },
-  { id: "duurzaam", text: "Duurzaam advies op maat", can: [true, false, true], note: "Twee van de drie zeggen het al. Waar, maar niet van jou." },
-  { id: "vast", text: "Vaste prijs en vaste einddatum op papier", can: [false, false, false], note: "Geen van de drie belooft dit: zij werken met prijs op aanvraag en planning in overleg." },
-];
-
-export function PosTest() {
-  const [pick, setPick] = useState<string | null>(null);
-  const c = CANDIDATES.find((x) => x.id === pick) ?? null;
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-display text-[15px] font-semibold text-fg">Kan de concurrent dit ook zeggen?</p>
-        <SimLabel>Voorbeeld</SimLabel>
-      </div>
-      <div className="grid gap-1.5" role="group" aria-label="Kies een zin om te toetsen">
-        {CANDIDATES.map((x) => (
-          <Toggle key={x.id} on={pick === x.id} onClick={() => setPick(x.id)} className="justify-start text-left">
-            {x.text}
-          </Toggle>
-        ))}
-      </div>
-      <ul className="grid gap-1.5" aria-live="polite">
-        {RIVALS.map((r, i) => {
-          const can = c?.can[i];
-          return (
-            <li key={r.name} className={cn("rounded-[10px] p-3 ring-1 ring-inset", c ? (can ? "bg-warn-soft ring-warn" : "bg-ok-soft ring-ok") : "bg-bg-elevated ring-line")}>
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-[13.5px] font-semibold text-fg">{r.name}</p>
-                {c && <span className={cn("shrink-0 font-mono text-[10.5px] uppercase tracking-[0.06em]", can ? "text-warn-text" : "text-ok-text")}>{can ? "kan dit ook zeggen" : "kan dit niet zeggen"}</span>}
-              </div>
-              <p className="mt-0.5 text-[13px] text-fg-muted">Op hun site: &ldquo;{r.says}&rdquo;</p>
-            </li>
-          );
-        })}
-      </ul>
-      {c && <p className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5 text-[14px] leading-snug text-fg ring-1 ring-inset ring-line">{c.note}</p>}
-      <p className="text-[12.5px] leading-snug text-fg-muted">
-        <span className="font-semibold text-fg">Zo onderzoek je het: </span>lees van elke concurrent de homepage, de dienstenpagina en een paar reviews, en noteer wat ze beloven. Niet wat ze zijn.
-      </p>
-    </div>
   );
 }
 

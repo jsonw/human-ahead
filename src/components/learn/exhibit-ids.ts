@@ -3,7 +3,6 @@
  * inhoudscontroles ze kunnen lezen zonder de kaarten zelf te laden.
  */
 export const EXHIBIT_IDS = [
-  "pos-test",
   "pos-bewijs",
   "pos-waarmaken",
   "pos-kanaal",

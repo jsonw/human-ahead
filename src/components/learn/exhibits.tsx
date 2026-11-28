@@ -26,7 +26,6 @@ const pos = (name: string) => dynamic(() => import("@/lab/positionering/Position
 
 const REGISTRY: Record<ExhibitId, ComponentType> = {
   // Positionering en kanaal (werkplaats)
-  "pos-test": pos("PosTest"),
   "pos-bewijs": pos("PosBewijs"),
   "pos-waarmaken": pos("PosWaarmaken"),
   "pos-kanaal": pos("PosKanaal"),

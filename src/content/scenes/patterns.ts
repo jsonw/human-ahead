@@ -59,6 +59,7 @@ export type StepSpec = ActionSpec & {
   example?: StepExampleInput;
   /** Oefening op het podium (zie Practice in engine/types). */
   practice?: Practice;
+  insights?: Array<{ label: string; text: string }>;
   anchor?: string;
   marks?: string[];
   roles?: Record<string, string>;
@@ -323,6 +324,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       exhibit: st.exhibit,
       example: st.example,
       practice: st.practice,
+      insights: st.insights,
       anchor: st.anchor,
       marks: st.marks,
       predict: st.predict,

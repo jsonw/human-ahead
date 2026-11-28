@@ -35,7 +35,7 @@ test.describe("voorbeeldkaarten", () => {
     await open(page, 1);
     const canvas = page.locator("[data-canvas]");
     for (let i = 1; i <= 10; i++) {
-      // Stap 3 is een oefening op het podium: daar is de oefening de kaart.
+      // Stap 3 en 4 zijn oefeningen op het podium: daar is de oefening de kaart.
       await expect(canvas.locator("[data-example-card], [data-exhibit], [data-practice]").first(), `stap ${i}`).toBeVisible();
       if (i < 10) await page.locator("body").press("ArrowRight");
     }
@@ -82,11 +82,24 @@ test.describe("werkplaats positionering", () => {
     await expect(dock.getByRole("status")).toContainText("Wat maakt dit sterk?");
     await expect(dock).toContainText("Wat moet je nog controleren?");
     await expect(canvas.locator("[data-scene]")).toContainText("warmtepomp-overwegers");
-    // Concurrententest: geen van de drie kan de vaste prijs beloven.
+    // Concurrententest als vergelijking: eerst de vraag, dan een uitspraak, dan per concurrent het resultaat, dan de betekenis.
     await page.locator("body").press("ArrowRight");
-    const toets = page.locator('[data-exhibit="pos-test"]');
-    await toets.getByRole("button", { name: "Vaste prijs en vaste einddatum op papier" }).click();
-    await expect(toets.getByText("kan dit niet zeggen")).toHaveCount(3);
+    await expect(page.locator("[data-insights]")).toContainText("Het inzicht");
+    const cmp = canvas.locator("[data-practice]");
+    await expect(cmp.getByRole("heading")).toHaveText("Kan een concurrent dezelfde belofte doen?");
+    await expect(canvas.locator("[data-exhibit], [data-example-card], [data-caption]")).toHaveCount(0);
+    await cmp.getByRole("button", { name: /Vaste prijs en vaste einddatum op papier/ }).click();
+    await expect(cmp.getByRole("heading")).toContainText("geen van de concurrenten zegt dit");
+    await expect(cmp.getByText(": kan dit niet zeggen")).toHaveCount(3);
+    await expect(cmp).toContainText("Wat leer je hieruit?");
+    // Vervolgvraag: wat controleer je nu?
+    await cmp.getByRole("button", { name: /Volgende vraag/ }).click();
+    await expect(cmp.getByRole("heading")).toHaveText("Een homepage is een eerste indruk. Wat controleer je nu?");
+    await cmp.getByRole("button", { name: /Hun reviews over planning en prijs/ }).click();
+    await expect(cmp).toContainText("Goed onderbouwd");
+    await cmp.getByRole("button", { name: /Bekijk je conclusie/ }).click();
+    await expect(cmp.locator("[data-practice-result]")).toContainText("zegt geen van de drie concurrenten");
+    await expect(cmp.getByRole("status")).toContainText("Wat maakt dit sterk?");
     // Waarmaken: pas als alles geregeld is.
     await page.locator("body").press("ArrowRight");
     await page.locator("body").press("ArrowRight");
