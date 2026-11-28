@@ -146,3 +146,17 @@ Code: `PracticeCompare.tsx`; gedeelde stukken (kop, bouwsteen, feedback met labe
 - **"Goed onderbouwd" alleen bij gecontroleerd bewijs.** Labels: een keuze in een casus "Past bij deze casus"; een concrete uitspraak "Concreet en toetsbaar" (of "Te algemeen om te onderscheiden"); een controle "Levert bewijs op" (of "Levert geen bewijs op"). De conclusie heet "Wat weet je nu?" en "Wat weet je nog niet?".
 - **B1-kern** in het paneel ("Het inzicht"): *Een goede positionering helpt klanten begrijpen waarom ze voor jou kiezen. Onderzoek of andere bedrijven dezelfde belofte doen. En controleer of jij je belofte echt kunt waarmaken.*
 - **1280 × 720 als kwaliteitsgrens.** Op een lage laptop (tot 820 px hoog) ligt de oefening rechts over de volle hoogte in plaats van onderin; de camera houdt die ruimte vrij en kadert opnieuw als het venster de grens passeert. De bouwstenen schikken zich naar de breedte van de oefening (container queries). Een test bewaakt dat het model op 1280 × 720 naast de oefening blijft en minstens 56 px breed is.
+
+## Stap 5 tot en met 7: de derde leerhandeling, indelen (28 november 2026)
+
+De rest van de toets (stap 5 klantwoorden, stap 6 waarmaken, stap 7 kanaal) volgt hetzelfde patroon met de oefenvorm `classify`: één uitspraak of situatie tegelijk indelen, uitleg na elke keuze, dan het patroon als eigen moment, dan één keuze die eruit volgt, dan de conclusie ("Wat weet je nu? / Wat weet je nog niet?").
+
+| Stap | Indelen | Patroon | Keuze |
+|---|---|---|---|
+| 5 Klantwoorden | vier uitspraken van klanten: weten wat het kost, planning en einddatum, vakmanschap | zekerheid vooraf komt drie van de vier keer terug | de kern van de positionering ("Komt uit klantwoorden") |
+| 6 Waarmaken | vier risico's aan de afspraak die ze opvangt (opname, voorraad, meerwerk, reserve) | vier risico's, vier afspraken | wat er op de site komt: de belofte mét voorwaarden ("Waar te maken") |
+| 7 Kanaal | vier momenten aan de plek waar de klant is (zoeken, de buurman, Instagram) | twee via zoeken, één via de buurman; Instagram niet met dit probleem | het hoofdkanaal ("Volgt uit de klant") |
+
+- Een categorie kan bij een object horen (stap 7: Zoeken, Referentiekaart): kies je hem, dan schuift de keuze daarheen, licht het object op en verbindt het zich met de website. Alleen de nieuwe lijn tekent zich; eerdere lijnen staan er al (`PracticeState.animate`).
+- De oude kaarten (klantwoorden, waarmaken, kanaal) zijn vervallen; de slotkaart in stap 10 blijft.
+- De hele toets van de les (stap 3 tot en met 7) is nu één soort ervaring: opdracht op het podium, één vraag tegelijk, paneel met alleen inzicht en aandachtspunt.

@@ -223,6 +223,36 @@ export const practiceCompareSchema = z.object({
   result: practiceResult,
 });
 
+/**
+ * Indelen (walkthrough, derde leerhandeling): de leerling deelt een paar uitspraken of situaties één
+ * voor één in (onderwerp, afspraak, kanaal), ziet daarna het patroon, en kiest wat eruit volgt.
+ * Een categorie kan bij een object op het podium horen; dat object licht op als je hem kiest.
+ */
+export const practiceClassifySchema = z.object({
+  kind: z.literal("classify"),
+  task: z.string().min(1),
+  /** Namen van de fasen in de kop (standaard: Deel in, Patroon, Kies, Conclusie). */
+  stages: z.array(z.string().min(1)).length(4).optional(),
+  question: z.string().min(1),
+  hint: z.string().optional(),
+  /** Object waar de indeling bij hoort (bijvoorbeeld de klantmails). */
+  target: z.string().min(1),
+  /** Object waar de conclusie in schuift (bijvoorbeeld de positionering). */
+  resultObject: z.string().optional(),
+  categories: z.array(z.object({ id: z.string().min(1), label: z.string().min(1), object: z.string().optional() })).min(2).max(4),
+  items: z.array(z.object({ id: z.string().min(1), text: z.string().min(1), source: z.string().optional(), answer: z.string().min(1), why: z.string().min(1) })).min(2).max(6),
+  /** Het patroon na het indelen: de vraag en wat het laat zien. */
+  pattern: z.object({ question: z.string().min(1), text: z.string().min(1) }),
+  decide: z.object({
+    question: z.string().min(1),
+    hint: z.string().optional(),
+    options: z.array(z.object({ id: z.string().min(1), text: z.string().min(1), tone: practiceTone, why: z.string().min(1) })).min(2).max(4),
+    /** Woorden voor het oordeel bij deze vraag (standaard die van TONE). */
+    labels: z.object({ ok: z.string().optional(), warn: z.string().optional(), weak: z.string().optional() }).optional(),
+  }),
+  result: practiceResult,
+});
+
 export const practiceComposeSchema = z.object({
   kind: z.literal("compose"),
   /** De opdracht in één zin ("Bouw de positionering van Van Dijk"). */
@@ -268,10 +298,11 @@ export const practiceComposeSchema = z.object({
   /** Bewaar de keuzes in deze browser onder deze sleutel (voor een latere kaart in de les). */
   store: z.string().optional(),
 });
-export const practiceSchema = z.discriminatedUnion("kind", [practiceComposeSchema, practiceCompareSchema]);
+export const practiceSchema = z.discriminatedUnion("kind", [practiceComposeSchema, practiceCompareSchema, practiceClassifySchema]);
 export type Practice = z.infer<typeof practiceSchema>;
 export type PracticeCompose = z.infer<typeof practiceComposeSchema>;
 export type PracticeCompare = z.infer<typeof practiceCompareSchema>;
+export type PracticeClassify = z.infer<typeof practiceClassifySchema>;
 
 export const stepDefSchema = z.object({
   id: z.string().min(1),
@@ -375,7 +406,11 @@ export const sceneDefSchema = z
         }
       }
       const pr = s.practice;
-      if (pr?.kind === "compare") {
+      if (pr?.kind === "classify") {
+        const cats = new Set(pr.categories.map((c) => c.id));
+        for (const o of [pr.target, pr.resultObject, ...pr.categories.map((c) => c.object)]) if (o && !ids.has(o)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: indeling wijst naar onbekend object ${o}` });
+        for (const it of pr.items) if (!cats.has(it.answer)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: ${it.id} heeft een antwoord dat geen categorie is` });
+      } else if (pr?.kind === "compare") {
         if (!ids.has(pr.subject) || !ids.has(pr.against)) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: vergelijking wijst naar een onbekend object` });
         for (const c of pr.candidates) if (c.seen.length !== pr.rivals.length) ctx.addIssue({ code: "custom", message: `stap ${i + 1}: uitspraak ${c.id} heeft niet voor elke tegenpartij een oordeel` });
       } else if (pr) {

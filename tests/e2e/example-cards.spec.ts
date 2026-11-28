@@ -35,7 +35,7 @@ test.describe("voorbeeldkaarten", () => {
     await open(page, 1);
     const canvas = page.locator("[data-canvas]");
     for (let i = 1; i <= 10; i++) {
-      // Stap 3 en 4 zijn oefeningen op het podium: daar is de oefening de kaart.
+      // Stap 3 tot en met 7 zijn oefeningen op het podium: daar is de oefening de kaart.
       await expect(canvas.locator("[data-example-card], [data-exhibit], [data-practice]").first(), `stap ${i}`).toBeVisible();
       if (i < 10) await page.locator("body").press("ArrowRight");
     }
@@ -105,15 +105,37 @@ test.describe("werkplaats positionering", () => {
     await expect(cmp.locator("[data-practice-result]")).toContainText("bij deze 3 homepages komt deze belofte niet terug");
     await expect(cmp.getByRole("status")).toContainText("Wat weet je nu?");
     await expect(cmp).toContainText("Wat weet je nog niet?");
-    // Waarmaken: pas als alles geregeld is.
+    // Stap 5 tot en met 7: indelen, één tegelijk, dan het patroon, dan een keuze, dan de conclusie.
+    const dockNow = canvas.locator("[data-practice]");
+    const classify = async (labels: string[]) => {
+      for (const [i, label] of labels.entries()) {
+        await dockNow.getByRole("button", { name: label }).click();
+        await expect(dockNow).toContainText("Klopt");
+        await dockNow.getByRole("button", { name: i + 1 < labels.length ? /^Volgende/ : /Bekijk het patroon/ }).click();
+      }
+    };
     await page.locator("body").press("ArrowRight");
+    await expect(dockNow.getByRole("heading")).toHaveText("Waar gaat deze uitspraak over?");
+    await classify(["Weten wat het kost", "Planning en einddatum", "Planning en einddatum", "Vakmanschap"]);
+    await expect(dockNow.getByRole("status")).toContainText("drie van de vier");
+    await dockNow.getByRole("button", { name: /Wat wordt de kern/ }).click();
+    await dockNow.getByRole("button", { name: /Zekerheid over kosten en planning/ }).click();
+    await expect(dockNow).toContainText("Komt uit klantwoorden");
+    await dockNow.getByRole("button", { name: /Bekijk je conclusie/ }).click();
+    await expect(dockNow.getByRole("status")).toContainText("Wat weet je nu?");
+    // Stap 6: risico's koppelen aan afspraken.
     await page.locator("body").press("ArrowRight");
-    const check = page.locator('[data-exhibit="pos-waarmaken"]');
-    await expect(check.getByRole("status")).toContainText("Nog niet op de site");
-    for (const box of await check.getByRole("checkbox").all()) await box.click();
-    await expect(check.getByRole("status")).toContainText("Alles geregeld");
+    await expect(dockNow.getByRole("heading")).toHaveText("Welke afspraak vangt dit risico op?");
+    await classify(["Vaste prijs pas na een opname op locatie", "Einddatum pas als de warmtepomp binnen is", "Meerwerk alleen na schriftelijk akkoord", "Planning met een dag reserve per week"]);
+    await dockNow.getByRole("button", { name: /Wat zet Van Dijk nu op de site/ }).click();
+    await dockNow.getByRole("button", { name: /De belofte, met de voorwaarden erbij/ }).click();
+    await expect(dockNow).toContainText("Waar te maken");
+    // Stap 7: kanaal per moment.
+    await page.locator("body").press("ArrowRight");
+    await expect(dockNow.getByRole("heading")).toHaveText("Waar vindt deze klant Van Dijk?");
+    await expect(canvas.locator("[data-exhibit], [data-example-card], [data-caption]")).toHaveCount(0);
     // De slotkaart toont de eigen keuzes.
-    for (let i = 0; i < 4; i++) await page.locator("body").press("ArrowRight");
+    for (let i = 0; i < 3; i++) await page.locator("body").press("ArrowRight");
     const kaart = page.locator('[data-exhibit="pos-kaart"]');
     await expect(kaart).toContainText("Jouw keuzes");
     await expect(kaart).toContainText("huiseigenaren die een warmtepomp overwegen");
@@ -123,10 +145,11 @@ test.describe("werkplaats positionering", () => {
 test.describe("regie van de kijkwijzer", () => {
   test("pauze zet de zinnen stil; tempo blijft bewaard", async ({ page }) => {
     test.slow();
-    await open(page, 7, false);
+    // Stap 8 (AI) is een uitlegstap met een kijkwijzer van twee zinnen.
+    await open(page, 8, false);
     const canvas = page.locator("[data-canvas]");
     const dots = canvas.getByRole("group", { name: "Zinnen van de kijkwijzer" }).getByRole("button");
-    await expect(dots).toHaveCount(3);
+    await expect(dots).toHaveCount(2);
     await expect(dots.nth(0)).toHaveAttribute("aria-current", "step");
     // Meteen pauzeren: na ruim de leestijd van de eerste zin staat die er nog.
     await canvas.getByRole("button", { name: /^Pauzeren/ }).click();

@@ -18,6 +18,8 @@ export type PracticeState = {
   states: Record<string, "ok" | "warn" | "error">;
   /** Wisselt als de tijdlijn opnieuw moet spelen (bijvoorbeeld na een keuze). */
   key: string;
+  /** Alleen deze lijnen tekenen zich; de rest staat er meteen (standaard: alle lijnen tekenen). */
+  animate?: Array<[string, string]>;
 };
 
 export type Picks = Record<string, string>;
