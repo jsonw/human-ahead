@@ -83,8 +83,11 @@ export function ScenePlayer({
   nav,
   finale,
   wide = false,
+  initialStep = 0,
 }: {
   scene: SceneDef;
+  /** Startstap van de server (?stap=N); een #stap-N in de URL gaat voor. */
+  initialStep?: number;
   /** Breed diagram: start met ingeklapte navigatie op een laptop (zie stageOverflow). */
   wide?: boolean;
   title: string;
@@ -118,7 +121,7 @@ export function ScenePlayer({
     });
   const total = inline ? scene.steps.length : scene.steps.length + 1;
   const last = total - 1;
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(Math.min(Math.max(initialStep, 0), total - 1));
   const [picked, setPicked] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const previous = useRef<number | null>(null);
@@ -131,7 +134,7 @@ export function ScenePlayer({
   // Startpositie uit de URL (deep link), en daarna volgt de URL de stap.
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const start = Math.min(stepFromHash(), last);
+      const start = Math.min(window.location.hash ? stepFromHash() : Math.min(Math.max(initialStep, 0), last), last);
       setActive(start);
       history.replaceState(null, "", `#stap-${start + 1}`);
       previous.current = start;
@@ -142,7 +145,7 @@ export function ScenePlayer({
       window.clearTimeout(timer);
       window.removeEventListener("hashchange", onHash);
     };
-  }, [last]);
+  }, [last, initialStep]);
 
   useEffect(() => {
     if (previous.current === null || previous.current === active) return;

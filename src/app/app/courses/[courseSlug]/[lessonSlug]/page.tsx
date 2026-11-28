@@ -40,8 +40,11 @@ async function loadLesson(courseSlug: string, lessonSlug: string) {
   }
 }
 
-export default async function LessonPage({ params }: PageProps<"/app/courses/[courseSlug]/[lessonSlug]">) {
+export default async function LessonPage({ params, searchParams }: PageProps<"/app/courses/[courseSlug]/[lessonSlug]">) {
   const { courseSlug, lessonSlug } = await params;
+  // ?stap=4 opent die stap al op de server (deep link zonder JavaScript, bijvoorbeeld voor testtools); #stap-4 blijft werken.
+  const stapParam = (await searchParams)?.stap;
+  const initialStep = Math.max(0, (Number(Array.isArray(stapParam) ? stapParam[0] : stapParam) || 1) - 1);
   const course = getCourse(courseSlug);
   if (!course) notFound();
   const found = findLesson(course, lessonSlug);
@@ -140,6 +143,7 @@ export default async function LessonPage({ params }: PageProps<"/app/courses/[co
     return (
       <div data-wide style={courseStyle(course.slug)}>
         <ScenePlayer
+          initialStep={initialStep}
           scene={scene}
           wide={stageOverflow(scene) > 2}
           title={lesson.title}
