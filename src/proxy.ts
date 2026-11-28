@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigured } from "@/lib/supabase/env";
+import { DEMO_COOKIE, createDemoToken } from "@/lib/demo";
 
 /**
  * Refreshes the Supabase session on every request and guards private routes.
@@ -16,7 +17,19 @@ export async function proxy(request: NextRequest) {
   // Testomgeving zonder accounts (DEMO_ONLY=1): wie inloggen, registreren of de app zoekt, komt
   // zonder tussenstap in de demo. Zo kan iedereen met de link testen, zonder account.
   const demoOnly = process.env.DEMO_ONLY === "1" && process.env.NEXT_PUBLIC_DEMO_ENABLED === "true";
-  if (demoOnly && (isAuthPage || (path.startsWith("/app") && !hasDemoCookie))) {
+  // Een leslink zonder demosessie: meteen een sessie in dít verzoek meegeven (en als cookie terugsturen),
+  // in plaats van door te sturen naar /demo. Een browser of tool die geen cookies bewaart, kwam anders in
+  // een lus /app → /demo → /app (review iteratie 4); nu krijgt elk verzoek dan een verse demo.
+  if (demoOnly && path.startsWith("/app") && !hasDemoCookie) {
+    const token = createDemoToken();
+    const headers = new Headers(request.headers);
+    const existing = headers.get("cookie");
+    headers.set("cookie", `${existing ? `${existing}; ` : ""}${DEMO_COOKIE}=${token}`);
+    const res = NextResponse.next({ request: { headers } });
+    res.cookies.set(DEMO_COOKIE, token, { path: "/", httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 6 });
+    return res;
+  }
+  if (demoOnly && isAuthPage) {
     const url = request.nextUrl.clone();
     const wanted = isAuthPage ? request.nextUrl.searchParams.get("next") : `${path}${request.nextUrl.search}`;
     url.pathname = "/demo";
