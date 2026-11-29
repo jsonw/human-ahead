@@ -647,6 +647,14 @@ export function ScenePlayer({
                 </ul>
               </div>
             )}
+            {/* Uitleg over de les en het platform: hier, niet als knoppen op het podium. */}
+            {stageLed && (scene.opening || derivedOpening) && (
+              <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-4" data-sheet-extras>
+                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="inline-flex h-9 items-center rounded-[9px] bg-bg-muted px-3 text-[13.5px] font-medium text-fg hover:bg-line" data-opening-again>
+                  Over deze les
+                </button>
+              </div>
+            )}
           </div>
 
           <div className={cn("shrink-0 border-t border-line px-[26px] pb-6 pt-4", stageLed && !atEnd && "hidden")}>

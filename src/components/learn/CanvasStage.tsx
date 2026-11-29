@@ -14,7 +14,7 @@ import { PracticeCompare } from "@/components/learn/PracticeCompare";
 import { PracticeClassify } from "@/components/learn/PracticeClassify";
 import { PracticeDefine } from "@/components/learn/PracticeDefine";
 import { SCENE_BADGES } from "@/components/learn/LessonChrome";
-import { ProductTour, replayTour, tourSeen } from "@/components/learn/ProductTour";
+import { ProductTour, tourSeen } from "@/components/learn/ProductTour";
 import type { PracticeState } from "@/components/learn/practice-ui";
 import { cn } from "@/lib/utils";
 
@@ -202,6 +202,13 @@ export function CanvasStage({
       window.localStorage.setItem(stepKey, String(sceneStep + 1));
     } catch {}
   }, [opening, openingOn, sceneStep, stepKey]);
+  // "Over deze les" staat in de volledige uitleg (niet op het podium); die vraagt de opening via een event.
+  useEffect(() => {
+    if (!opening) return;
+    const show = () => setOpeningOn(true);
+    window.addEventListener("ha:opening", show);
+    return () => window.removeEventListener("ha:opening", show);
+  }, [opening]);
   const startLesson = (at = 0) => {
     setOpeningOn(false);
     if (at > 0) onStepChange(at);
@@ -783,19 +790,11 @@ export function CanvasStage({
                 {badgeLabel ? ` · ${badgeLabel}` : ""}
               </p>
               <span className={cn("flex items-center gap-2", paced && "lg:absolute lg:right-6 lg:top-4")}>
-              {opening && (
-                <button type="button" onClick={() => setOpeningOn(true)} className="hidden h-8 items-center rounded-full bg-bg-muted px-3 text-[12.5px] font-medium text-fg-muted hover:text-fg lg:inline-flex" data-opening-again>
-                  Over deze les
-                </button>
-              )}
               {onReadMore && (
                 <button type="button" onClick={onReadMore} className="hidden h-8 items-center rounded-full bg-bg-muted px-3 text-[12.5px] font-medium text-fg-muted hover:text-fg lg:inline-flex xl:hidden" data-read-more>
                   Volledige uitleg
                 </button>
               )}
-              <button type="button" onClick={replayTour} className="hidden h-8 items-center rounded-full bg-bg-muted px-3 text-[12.5px] text-fg-muted hover:text-fg lg:inline-flex font-medium" data-tour-replay>
-                Zo werkt Human Ahead
-              </button>
               </span>
             </div>
             <h2 className={cn("mt-1 max-w-[40rem] font-display font-semibold leading-[1.15] tracking-[-0.01em] text-fg", paced ? "text-[22px] lg:mx-auto lg:text-[24px]" : "text-[24px] lg:text-[26px]")}>{step.title}</h2>
