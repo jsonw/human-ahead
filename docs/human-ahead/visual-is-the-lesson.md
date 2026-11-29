@@ -219,6 +219,23 @@ Besluit van de eigenaar: de nieuwe lesvorm en stijl voor alle lessen en de hele 
 
 ## Nog niet
 
-- Geschreven momenten en openingen voor de andere 171 lessen: de afgeleide versie is bruikbaar, maar inhoudelijk minder rijk dan de referentieles.
+- ~~Geschreven momenten en openingen voor de andere 171 lessen~~: gedaan op 29 november, zie hieronder.
+- Objecten met inhoud (`face`) staan alleen in de referentieles.
+- Gebruikerstest van de nieuwe vorm.
+
+# Momenten voor alle lessen (29 november 2026)
+
+Opdracht van de eigenaar: "schrijf de momenten voor alle lessen zoals de referentieles". Elke les heeft nu geschreven momenten en een eigen opening; de afgeleide versie is alleen nog een vangnet.
+
+- **Telling** (`npx tsx scripts/lesson-form-inventory.ts`, schrijft `content-inventory.md`): 170 scènes met een eigen opening, 1077 van 1077 uitlegstappen met `lead`, `takeaway` en momenten, 3300 momenten. Per les mediaan 20 (12 tot 27); boven 25 alleen de GEO-les (11 stappen) en AVG en personalisatie.
+- **Hoe:** per stap 2 tot 5 momenten (`say` hooguit 160 tekens, `lines` hooguit 4 × 120), de acties van de stap (`show`, `flow`, `state`, `highlight`) verhuisd naar het moment waar ze horen, de kern van het voorbeeld en de callout in `lines`. Controlevragen krijgen een `lead` en één moment dat de situatie neerzet; de vraag zelf, ids, objecten, keuzes, `body` en `example` zijn ongewijzigd.
+- **Handgeschreven scènes** (`defineScene`): `story` met een vaste begintijd `t` per moment, en `guide`/`marks` gelijk aan de momenten via een kleine hulpfunctie `moments()`.
+- **Stellige uitspraken genuanceerd** in de nieuwe teksten: "altijd/nooit/de meeste" waar geen bron is werd "vaak/veel/kan"; geen nieuwe cijfers, bronnen of productclaims; voorbeeldcijfers getagd `meting` of `voorbeeld`. AI-geletterdheid volgt de tekst na de AI-omnibus (maatregelen, geen certificaat).
+- **Inhoudelijke fouten hersteld:** Studio Noord telde elf stukken, niet twaalf; het testverslag van Van Dijk (klantcontact) telde 24 uitkomsten op 20 vragen (nu: achttien correct afgehandeld, waaronder vier geëscaleerd en twee buiten de kennisbank); de callout over de telefoonregels van Van Dijk (AI OS) markeert alleen de regel met persoonsgegevens; het "spamfilter van tien jaar geleden" als voorbeeld van vaste regels is vervangen (spamfilters leren al lang van voorbeelden).
+- **Speler:** wie via de stappenbalk naar een andere stap springt, sluit de opening. Een stap met geschreven momenten toont geen aparte voorbeeldknop meer: het voorbeeld staat in de momenten.
+
+## Nog niet
+
+- Twee bronclaims uit de bestaande uitleg zijn niet herhaald in de momenten omdat ze niet te controleren waren: "sinds mei 2026 toont Google de FAQ-weergave niet meer" (vergelijkingstabellen, person/product) en een Search Console-wijziging "sinds 2026". Die verdienen een broncontrole.
 - Objecten met inhoud (`face`) staan alleen in de referentieles.
 - Gebruikerstest van de nieuwe vorm.

@@ -1,4 +1,7 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/** Leermomenten bij een vaste tijdlijn: de momenten, met dezelfde zinnen als kijkwijzer en hun object als nummer. */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Patroon: beslisboom.
@@ -10,6 +13,13 @@ import { defineScene } from "@/engine/types";
 export const promptNaarAppScene = defineScene({
   id: "prompt-naar-app",
   title: "Van prompt naar app",
+  opening: {
+    about: "Wat prompt-to-app-tools doen, wat je ermee kunt bouwen, en welke vragen je stelt voordat er echte gegevens in gaan.",
+    why: "Dit is de eerste les van de cursus. Je kunt in gewone taal een werkende app laten maken; daarom moet je weten waar het risico zit voordat je hem gebruikt.",
+    learn: ["Wat prompt-to-app-tools en AI-codeerassistenten doen", "Wat realistisch is voor een klein bedrijf, en wat niet", "De drie vragen voordat je echte gegevens gebruikt"],
+    doing: "Je volgt een schoonmaakbedrijf dat een urenregistratie liet bouwen, en beslist welke apps je zelf bouwt.",
+    takeaway: "Drie vragen voor elke app die je laat bouwen. In de volgende les kijk je naar grenzen, technische schuld en beveiliging.",
+  },
   outcomes: ["Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal.", "Wat er realistisch mee te bouwen is voor een klein bedrijf, en wat niet.", "De drie vragen die je stelt vóór je iets met echte gegevens gebruikt."],
   objects: [
     { id: "jij", kind: "owner", label: "Jij", sub: "beschrijft in gewone taal", about: "De eigenaar van het schoonmaakbedrijf, die de app in gewone taal beschrijft.", at: { x: -11.23, y: 3.12, z: 0 }, visible: true },
@@ -36,6 +46,14 @@ export const promptNaarAppScene = defineScene({
       id: "uur",
       title: "Een werkende app beschrijven in gewone taal, en hem binnen een uur zien draaien",
       badge: "probleem",
+      lead: "Een schoonmaakbedrijf beschrijft een app in gewone taal. Kijk wat er gebeurt.",
+      takeaway: "Je beschrijft wat je wilt hebben. Wie wat mag zien, staat er niet vanzelf in.",
+      ...moments([
+        { t: 0, at: "tool", tag: "definitie", say: "Een prompt-to-app-tool maakt van een beschrijving in gewone taal een complete webapp: schermen, database en inlog." },
+        { t: 780, at: "jij", tag: "voorbeeld", say: "De eigenaar van een schoonmaakbedrijf typt een beschrijving.", lines: ["Maak een app voor ons schoonmaakbedrijf.", "Twaalf medewerkers voeren per klant hun uren in.", "Ik wil per week een overzicht per klant en per medewerker.", "Inloggen met e-mail."] },
+        { t: 2000, at: "app", say: "Een uur later draait er een werkende app. Tot kort geleden was dat vaak een project van maanden, met een offerte en een developer." },
+        { t: 2500, at: "app", tag: "let-op", say: "Wie wat mag zien, stond niet in de beschrijving. Daar zit de valkuil." },
+      ]),
       example: {
         kind: "doc",
         title: "Wat de eigenaar van het schoonmaakbedrijf in de tool typt",
@@ -70,6 +88,13 @@ export const promptNaarAppScene = defineScene({
       id: "twee-soorten",
       title: "Twee soorten tools, twee verschillende dingen",
       badge: "idee",
+      lead: "Er zijn twee soorten AI-tools om software te maken.",
+      takeaway: "Zonder technische achtergrond is een prompt-to-app-tool je ingang.",
+      ...moments([
+        { t: 300, at: "tool", tag: "definitie", say: "Een prompt-to-app-tool maakt de hele app uit jouw beschrijving. Je zegt wat anders moet, en de tool past het aan." },
+        { t: 650, at: "tool", tag: "definitie", say: "Een AI-codeerassistent werkt in code die er al is. Je hoeft geen code te schrijven, maar je moet code wel durven lezen." },
+        { t: 1700, at: "app", tag: "let-op", say: "Grofweg kun je hier op rekenen. Bij een klantportaal begint het risico.", lines: ["Een prototype: in een middag", "Een interne tool: in een paar dagen, met controle", "Een klantportaal: kan, maar dan zijn er gegevens van anderen in het spel"] },
+      ]),
       example: {
         kind: "compare",
         title: "Twee soorten tools naast elkaar",
@@ -93,6 +118,13 @@ export const promptNaarAppScene = defineScene({
       id: "schoonmaak",
       title: "Het schoonmaakbedrijf: iedereen ziet alles",
       badge: "voorbeeld",
+      lead: "De app gaat in gebruik, met echte gegevens. Twee weken later komt er een bericht.",
+      takeaway: "De app werkte. Alleen had niemand gevraagd wie wat mag zien.",
+      ...moments([
+        { t: 0, at: "data", say: "Twaalf medewerkers voeren per klant hun uren in. Nu staan er echte gegevens in de app." },
+        { t: 1180, at: "collega", tag: "voorbeeld", say: "Twee weken later stuurt een medewerker een bericht.", lines: ["Sandra: 'Ik zie in de app ook de uren van Fatma en Joost. Is dat de bedoeling?'", "Sandra: 'En wat het kantoor aan de Stationsweg per uur betaalt.'"] },
+        { t: 2150, at: "tarieven", tag: "let-op", say: "De app had geen toegangsregels. Iedereen die inlogde, zag alles, ook de klanttarieven." },
+      ]),
       example: {
         kind: "chat",
         title: "Twee weken later, een bericht van Sandra",
@@ -128,6 +160,14 @@ export const promptNaarAppScene = defineScene({
       id: "oplossing",
       title: "Twee uur developer: toegangsregels op de database",
       badge: "techniek",
+      lead: "Een developer lost het in twee uur op. Kijk waar de oplossing zit.",
+      takeaway: "Stel de vraag 'wie ziet wat?' voordat er echte gegevens in gaan.",
+      ...moments([
+        { t: 0, at: "dev", say: "De app was niet slecht. De vraag 'wie kan wat zien?' was alleen niet gesteld. Een developer lost het in twee uur op." },
+        { t: 850, at: "regels", tag: "definitie", say: "Toegangsregels op de database zorgen dat iemand alleen zijn eigen rijen ziet. In PostgreSQL heet dat Row Level Security.", lines: ["Medewerker: ziet alleen de eigen uren, geen tarieven", "Eigenaar: ziet alle uren en de tarieven"] },
+        { t: 2300, at: "collega", say: "Nu krijgt de medewerker alleen haar eigen gegevens terug. De tarieven blijven buiten bereik." },
+        { t: 3700, at: "regels", tag: "let-op", say: "De regel zit in de database zelf, niet alleen in de schermen van de app. Zo geldt hij ook via een andere route naar de gegevens." },
+      ]),
       example: {
         kind: "table",
         title: "De toegangsregels na twee uur werk van de developer",
@@ -164,6 +204,10 @@ export const promptNaarAppScene = defineScene({
       id: "matrix",
       title: "Welke app bouw je zelf?",
       badge: "voorbeeld",
+      lead: "Vier app-ideeën van het schoonmaakbedrijf. Kies er een en zie waar hij valt.",
+      ...moments([
+        { t: 0, at: "app", tag: "voorbeeld", say: "Twee vragen bepalen of je een app zelf bouwt: hoeveel gebruikers, en hoe gevoelig zijn de gegevens?", lines: ["Checklist per schoonmaakbeurt: eigen team, weinig gevoelig", "Statuspagina voor klanten: veel gebruikers, weinig gevoelig", "Urenregistratie met tarieven: eigen team, gevoelig", "Facturen laten betalen in de app: veel gebruikers, gevoelig"] },
+      ]),
       example: {
         kind: "table",
         title: "Vier app-ideeën van het schoonmaakbedrijf",
@@ -195,6 +239,11 @@ export const promptNaarAppScene = defineScene({
       id: "drie-vragen",
       title: "Drie vragen vóór er echte gegevens in gaan",
       badge: "check",
+      lead: "Drie vragen vóór er echte gegevens in een app gaan.",
+      ...moments([
+        { t: 0, at: "data", tag: "voorbeeld", say: "Vóór de livegang werkte de eigenaar een checklist af. Alles klopte, en toch ging het mis.", lines: ["Werkt het invoeren van uren? Ja", "Klopt het weekoverzicht per klant? Ja", "Kan iedereen inloggen? Ja"] },
+        { t: 0, at: "regels", tag: "vraag", say: "Je hoeft de antwoorden niet zelf te kunnen controleren. Je moet wel de vragen kunnen stellen.", lines: ["Wie kan welke gegevens zien, en dwingt de app dat af?", "Waar staan de sleutels: de wachtwoorden en codes waarmee de app bij de gegevens kan?", "Wie begrijpt dit over drie maanden?"] },
+      ]),
       example: {
         kind: "list",
         title: "De checklist die de eigenaar afwerkte vóór de livegang",
@@ -223,6 +272,13 @@ export const promptNaarAppScene = defineScene({
       id: "samengevat",
       title: "Samengevat",
       badge: "samenvatting",
+      lead: "Wat je meeneemt over bouwen met prompt-to-app-tools.",
+      takeaway: "Snel gebouwd is niet hetzelfde als goed gebouwd. Stel de drie vragen vóór er echte gegevens in gaan.",
+      ...moments([
+        { t: 0, at: "tool", say: "Prompt-to-app-tools maken prototypes en interne tools bereikbaar, ook zonder developer." },
+        { t: 600, at: "collega", tag: "let-op", say: "Snel gebouwd is niet altijd goed gebouwd. Beveiliging, toegang en onderhoud zijn vaak niet doordacht." },
+        { t: 1050, at: "data", tag: "vraag", say: "Stel drie vragen vóór er echte gegevens in gaan.", lines: ["Wie ziet wat, en dwingt de app dat af?", "Waar staan de sleutels?", "Wie begrijpt dit later nog?"] },
+      ]),
       body: ["Prompt-to-app-tools maken prototypes en interne tools bereikbaar zonder developer. Snel gebouwd is niet goed gebouwd: beveiliging, toegang en onderhoud zijn vaak niet doordacht. Drie vragen vóór echte gegevens: wie ziet wat, waar staan de sleutels, wie begrijpt dit later."],
       changes: ["Alles in één beeld"],
       metrics: [{ id: "besluit", label: "Vóór echte gegevens", value: "drie vragen" }],

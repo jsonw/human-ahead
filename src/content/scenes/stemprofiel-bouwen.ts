@@ -1,4 +1,7 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/** Leermomenten bij een vaste tijdlijn: de momenten, met dezelfde zinnen als kijkwijzer en hun object als nummer. */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Patroon: praktische workflow.
@@ -10,6 +13,13 @@ import { defineScene } from "@/engine/types";
 export const stemprofielBouwenScene = defineScene({
   id: "stemprofiel-bouwen",
   title: "Een stemprofiel bouwen uit je eigen teksten",
+  opening: {
+    about: "Hoe je uit vijf eigen teksten een stemprofiel maakt dat een model kan volgen.",
+    why: "In module 2 hield je bij wat je aan AI-teksten verbeterde. Nu leg je vast hoe jij klinkt, zodat je minder hoeft te corrigeren.",
+    learn: ["Vijf teksten kiezen en een model er patronen in laten vinden", "Welke observaties je bewaart en welke je schrapt", "Een profiel vastzetten in een project en één keer testen"],
+    doing: "Je kijkt mee hoe Sam van Studio Noord een stemprofiel bouwt, en kiest welke observatie uit de analyse blijft.",
+    takeaway: "Een werkwijze voor je eigen stemprofiel, versie 1. In de volgende les test en verbeter je het.",
+  },
   // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
   layout: { allowOverlap: [], grid: { t1: [0, 0], t2: [0, 1], t3: [0, 2], t4: [0, 3], t5: [0, 4], model: [1, 2], sam: [2, 1], analyse: [2, 2], correctie: [2, 3], profiel: [3, 2], project: [4, 2], test: [4, 3] } },
   outcomes: ["Hoe je uit vijf eigen teksten een stemprofiel haalt dat een model kan volgen.", "Welke onderdelen erin moeten en welke je kunt weglaten.", "Waarom de voorbeeldteksten het meeste werk doen en de regels de rest."],
@@ -45,6 +55,13 @@ export const stemprofielBouwenScene = defineScene({
       id: "kiezen",
       title: "Stap 1 · Vijf teksten kiezen",
       badge: "techniek",
+      lead: "Sam van Studio Noord kiest vijf eigen teksten. Kijk waarop Sam kiest.",
+      takeaway: "Kies vijf teksten uit verschillende vormen, met één criterium: zo klink ik.",
+      ...moments([
+        { t: 0, at: "t1", tag: "voorbeeld", say: "Sam kiest vijf teksten, elk uit een andere vorm.", lines: ["Een mail aan een klant na het eerste gesprek", "De inleiding van een offerte", "Een LinkedIn-post over een afgerond project", "De over-ons-tekst en de intro van de nieuwsbrief"] },
+        { t: 1200, at: "sam", tag: "let-op", say: "Het criterium is niet 'de beste tekst', maar: bij welke tekst denkt Sam 'zo klink ik'?", lines: ["Valt af: een goed geschreven persbericht dat een bureau voor Studio Noord schreef"] },
+        { t: 1600, at: "sam", say: "Vijf is een goed aantal. Meer geeft vaak ruis, en bij minder dan vier zie je eerder toeval dan een patroon." },
+      ]),
       example: {
         kind: "list",
         title: "De vijf teksten van Sam, en één die afvalt",
@@ -78,6 +95,13 @@ export const stemprofielBouwenScene = defineScene({
       id: "analyse",
       title: "Stap 2 · De analyse laten maken",
       badge: "techniek",
+      lead: "De vijf teksten gaan naar een model, met een precieze opdracht.",
+      takeaway: "Vraag bij elke observatie een letterlijk voorbeeld. Zonder voorbeeld kun je hem niet controleren.",
+      ...moments([
+        { t: 400, at: "t1", say: "De vijf teksten gaan in één gesprek naar het model, elk met een label erbij." },
+        { t: 2080, at: "model", tag: "voorbeeld", say: "De opdracht: beschrijf patronen, en geef bij elke observatie een letterlijk voorbeeld uit de tekst.", lines: ["Aanspreekvorm, zinslengte, hoe teksten beginnen en eindigen", "Terugkerende woorden, structuurgewoontes, en wat er opvallend níet in staat", "Bij elke observatie een letterlijk voorbeeld", "Geen typeringen als 'professioneel maar toegankelijk'"] },
+        { t: 2800, at: "analyse", tag: "let-op", say: "Er komt een analyse terug: een lijst observaties met voorbeelden. Die is nog niet gecontroleerd." },
+      ]),
       example: {
         kind: "doc",
         title: "De opdracht die bij de vijf teksten hoort",
@@ -115,6 +139,11 @@ export const stemprofielBouwenScene = defineScene({
       id: "controleren",
       title: "Stap 3 · De analyse controleren en aanscherpen",
       badge: "voorbeeld",
+      lead: "Sam leest de analyse na. Welke observatie blijft?",
+      ...moments([
+        { t: 400, at: "analyse", tag: "voorbeeld", say: "Sam leest de eerste versie van de analyse na.", lines: ["Aanspreekvorm: 'je', in alle vijf teksten.", "Opening: bijna altijd een concrete ruimte of probleem.", "Toon: warm en professioneel. Gebruikt af en toe humor.", "Slot: een vraag of een voorstel. 'Zullen we volgende week gaan kijken?'"] },
+        { t: 2050, at: "correctie", tag: "let-op", say: "Wat ook over een willekeurig ander bedrijf gezegd kan worden, gaat weg. Het correctiedocument uit module 2 levert er twee don'ts bij." },
+      ]),
       example: {
         kind: "doc",
         title: "De eerste versie van de analyse",
@@ -154,6 +183,13 @@ export const stemprofielBouwenScene = defineScene({
       id: "regels",
       title: "Stap 4 en 5 · Do's en don'ts, en het profiel samenstellen",
       badge: "techniek",
+      lead: "Van observaties naar regels, en van regels naar een profiel.",
+      takeaway: "Een regel werkt als je kunt aanwijzen welke zin hij verbiedt.",
+      ...moments([
+        { t: 0, at: "analyse", tag: "definitie", say: "Een regel werkt pas als hij concreet is en iets uitsluit. Deze regels sluiten niets uit:", lines: ["'Schrijf warm en professioneel'", "'Gebruik af en toe humor'", "'Vermijd clichés'"] },
+        { t: 800, at: "profiel", tag: "voorbeeld", say: "De gecontroleerde observaties worden do's en don'ts die wel iets uitsluiten.", lines: ["Do: begin met een concrete ruimte of vraag van een klant", "Don't: geen 'inspirerende werkplek', 'maatwerk' of 'passie'", "Don't: geen uitroeptekens, geen inleidende alinea", "Hooguit één droge opmerking per tekst, nooit als opening"] },
+        { t: 2100, at: "profiel", say: "Het profiel: negen delen, met de vijf teksten als bijlage. Anderhalve pagina, met versie en datum bovenaan." },
+      ]),
       example: {
         kind: "compare",
         title: "Do's en don'ts: vaag tegen concreet",
@@ -180,6 +216,13 @@ export const stemprofielBouwenScene = defineScene({
       id: "vastzetten",
       title: "Stap 6 · Vastzetten en één keer testen",
       badge: "voorbeeld",
+      lead: "Het profiel gaat vast in een project, en dan volgt één test.",
+      takeaway: "Eén test laat zien welke regel nog niet scherp genoeg is. Een profiel is nooit af.",
+      ...moments([
+        { t: 0, at: "project", tag: "definitie", say: "Het profiel gaat als instructie in een project of eigen assistent. Dan gaat het bij elk gesprek vanzelf mee." },
+        { t: 1500, at: "test", tag: "voorbeeld", say: "Eén test: een LinkedIn-post van 120 woorden over het project bij de accountant.", lines: ["De vergaderzaal bij de accountant stond al een jaar leeg.", "We maakten er drie werkplekken en een belhoek van.", "Het is nu een lichte, rustige plek om te werken.", "Welke ruimte staat bij jou stil?"] },
+        { t: 2350, at: "test", tag: "let-op", say: "Begin, getal en slot kloppen. Maar 'een lichte, rustige plek' heeft twee bijvoeglijke naamwoorden: die regel moet duidelijker." },
+      ]),
       example: {
         kind: "doc",
         title: "De testpost over het project bij de accountant",
@@ -218,6 +261,14 @@ export const stemprofielBouwenScene = defineScene({
       id: "samengevat",
       title: "Samengevat",
       badge: "samenvatting",
+      lead: "De hele route, van vijf teksten naar een vast profiel.",
+      takeaway: "Een stemprofiel is nooit af. Het wordt beter met elke test.",
+      ...moments([
+        { t: 600, at: "t3", say: "Kies vijf teksten uit verschillende vormen, op één criterium: zo klink ik." },
+        { t: 1050, at: "analyse", say: "Laat het model observeren met letterlijke voorbeelden. Schrap wat ook over een ander bedrijf gezegd kan worden." },
+        { t: 1450, at: "profiel", say: "Een regel is pas bruikbaar als hij iets uitsluit." },
+        { t: 1900, at: "project", tag: "let-op", say: "Zet het profiel vast in een project, met een versienummer. Het is nooit af." },
+      ]),
       body: ["Vijf teksten uit verschillende vormen, gekozen op \"zo klink ik\". Laat het model observeren met letterlijke voorbeelden; schrap alles wat ook over een ander bedrijf gezegd kan worden. Een regel is pas bruikbaar als hij iets uitsluit. Zet het profiel vast in een project, met versienummer. Het is nooit af."],
       changes: ["De hele route in één beeld"],
       metrics: [{ id: "profiel", label: "Profiel", value: "v1 · over een maand v3" }],

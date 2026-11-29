@@ -1,4 +1,10 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/**
+ * Leermomenten bij een vaste tijdlijn: de kijkwijzer (guide) en de nummers (marks) komen uit
+ * dezelfde lijst, zodat ze nooit uit elkaar lopen. `t` is het begin van het moment op de tijdlijn.
+ */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Patroon: geanimeerd proces.
@@ -9,6 +15,13 @@ import { defineScene } from "@/engine/types";
 export const workflowZesBlokkenScene = defineScene({
   id: "workflow-zes-blokken",
   title: "Denk in workflows, niet in tools",
+  opening: {
+    about: "De zes blokken waar elke automatisering uit bestaat, gevolgd aan de hand van één websitelead.",
+    why: "Dit is de eerste les van de cursus. Wie eerst het proces opschrijft, kan het in elk platform bouwen; wie met de tool begint, vindt de gaten pas in productie.",
+    learn: ["De zes blokken van elke automatisering", "Waarom 'welke tool?' de verkeerde eerste vraag is", "Een proces zo beschrijven dat je het overal kunt bouwen"],
+    doing: "Je kiest wat de flow doet met een onvolledige inzending, en zoekt in welk blok een fout zit.",
+    takeaway: "Zes blokken om elk proces op papier te zetten. In de volgende les teken je een echt proces uit.",
+  },
   // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
   layout: { allowOverlap: [], grid: { formulier: [0, 0], input: [1, 0], logica: [2, 0], crm: [3, 0], output: [4, 0], tool: [0, 1], uitzondering: [2, 1], melding: [3, 1], beheerder: [2, 2] } },
   outcomes: ["De zes blokken waar elke automatisering uit bestaat.", "Waarom \"welke tool?\" de verkeerde eerste vraag is.", "Hoe je een proces zó beschrijft dat je het daarna in elk platform kunt bouwen."],
@@ -51,6 +64,13 @@ export const workflowZesBlokkenScene = defineScene({
         "Iemand opent n8n of Make en begint te klikken. In de demo werkt het. In productie blijkt er een geval te zijn waar niemand aan had gedacht.",
         "Niet de tool faalde. Het proces was nooit opgeschreven. Daarom bouwen we hier eerst het proces, in zes blokken, en kiezen we de tool pas daarna.",
       ],
+      lead: "Iemand begint aan een automatisering. Kijk waar het misgaat.",
+      takeaway: "Niet de tool faalt, maar het proces dat nooit is opgeschreven.",
+      ...moments([
+        { t: 0, at: "formulier", say: "Een bedrijf wil de inzendingen van het contactformulier op de website automatisch laten verwerken." },
+        { t: 800, at: "tool", tag: "voorbeeld", say: "Iemand opent n8n of Make en begint te klikken. In de demo werkt het.", lines: ["Na een week breekt een inzending zonder e-mailadres de flow"] },
+        { t: 1800, at: "tool", tag: "let-op", say: "Niet de tool faalde: het proces was nooit opgeschreven. Daarom eerst het proces, in zes blokken.", lines: ["De zes blokken opschrijven", "Uitzonderingen benoemen voordat je bouwt", "Dan pas de tool kiezen"] },
+      ]),
       changes: ["Het contactformulier", "De tool, nog zonder proces"],
       alt: "Links staat een website met een contactformulier. Daarboven verschijnt een applicatie die de automatiseringstool voorstelt, met een waarschuwing: de tool is er, het proces nog niet.",
       timeline: [
@@ -77,6 +97,12 @@ export const workflowZesBlokkenScene = defineScene({
         takeaway: "De trigger past in één zin: zodra iemand het contactformulier op de website verstuurt.",
       },
       body: ["Een formulier dat wordt verstuurd, een e-mail die binnenkomt, een vast tijdstip, een nieuwe rij in een spreadsheet. Schrijf de trigger op in één zin: \"Zodra iemand het contactformulier op de website verstuurt.\""],
+      lead: "Blok 1: wat zet de workflow in gang?",
+      takeaway: "De trigger past in één zin: zodra iemand het contactformulier verstuurt.",
+      ...moments([
+        { t: 0, at: "formulier", tag: "definitie", say: "De trigger is het moment waarop de workflow start.", lines: ["Een formulier wordt verstuurd", "Een e-mail komt binnen op het info-adres", "Elke maandag om 8 uur", "Een nieuwe rij in een spreadsheet"] },
+        { t: 500, at: "formulier", tag: "voorbeeld", say: "Schrijf de trigger van deze workflow op in één zin.", lines: ["'Zodra iemand het contactformulier op de website verstuurt.'"] },
+      ]),
       changes: ["Trigger: formulier verstuurd"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "1 van 6" }],
       alt: "De tool vervaagt. Het contactformulier licht op: dit is de trigger.",
@@ -106,6 +132,13 @@ export const workflowZesBlokkenScene = defineScene({
         takeaway: "Elk veld staat vast. Wat hier vaag blijft, gaat verderop stuk.",
       },
       body: ["Precies welke velden, in welk formaat. Naam, e-mail, bedrijf, bericht, en de pagina waar het formulier stond. Vaag hier, is stuk verderop."],
+      lead: "Blok 2: welke gegevens komen er binnen?",
+      takeaway: "Elk veld staat vast. Wat hier vaag blijft, gaat verderop stuk.",
+      ...moments([
+        { t: 0, at: "input", tag: "definitie", say: "De input: precies welke velden er binnenkomen, en in welk formaat." },
+        { t: 850, at: "input", tag: "voorbeeld", say: "De velden van het contactformulier, precies beschreven.", lines: ["Naam: tekst, verplicht", "E-mail: een geldig e-mailadres, verplicht", "Bedrijf: tekst, niet verplicht", "Bericht: tekst, hooguit 1000 tekens, verplicht"] },
+        { t: 1450, at: "input", tag: "let-op", say: "De pagina waar het formulier stond, komt automatisch mee. Wat hier vaag blijft, gaat verderop stuk." },
+      ]),
       changes: ["Invoer als lijst van velden"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "2 van 6" }],
       alt: "Een document met de invoervelden verschijnt rechts van het formulier. Een pakketje reist van het formulier naar het document.",
@@ -135,6 +168,13 @@ export const workflowZesBlokkenScene = defineScene({
         takeaway: "Elke vraag heeft twee uitgangen, en elke uitgang leidt naar een actie.",
       },
       body: ["Schrijf de beslissingen als ja/nee-vragen. Is het e-mailadres zakelijk? Staat er een concrete vraag in? Is dit adres al bekend? Dit blok bepaalt welke acties volgen, en het is het blok waar de meeste fouten ontstaan."],
+      lead: "Blok 3: wat moet er beslist worden?",
+      takeaway: "Schrijf elke beslissing als ja/nee-vraag, met een actie aan elke uitgang.",
+      ...moments([
+        { t: 0, at: "logica", tag: "definitie", say: "Logica: de beslissingen in je workflow, opgeschreven als ja/nee-vragen. Elke uitgang leidt naar een actie." },
+        { t: 1500, at: "logica", tag: "voorbeeld", say: "Drie vragen voor deze workflow.", lines: ["Is het e-mailadres zakelijk? Ja: label 'zakelijk'. Nee: label 'particulier'.", "Staat er een concrete vraag in het bericht? Ja: melding naar sales. Nee: alleen het CRM in.", "Is dit adres al bekend? Ja: de bestaande rij bijwerken. Nee: een nieuwe rij."] },
+        { t: 2500, at: "logica", tag: "let-op", say: "Dit blok bepaalt welke acties volgen. Hier ontstaan veel fouten, dus schrijf het zorgvuldig op." },
+      ]),
       changes: ["Beslissing als ja/nee-vragen"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "3 van 6" }],
       alt: "Een beslisknoop verschijnt. De invoer reist ernaartoe; de knoop gaat aan het werk.",
@@ -166,6 +206,13 @@ export const workflowZesBlokkenScene = defineScene({
         takeaway: "Elke actie is één handeling in één systeem.",
       },
       body: ["In volgorde: een rij in het CRM, een label, een bericht naar het saleskanaal, een conceptmail klaarzetten. Elke actie is één concrete handeling in één systeem."],
+      lead: "Blok 4: wat gebeurt er, en in welk systeem?",
+      takeaway: "Elke actie is één concrete handeling in één systeem.",
+      ...moments([
+        { t: 0, at: "crm", tag: "voorbeeld", say: "De acties voor één zakelijke lead, in volgorde. Eerst het CRM.", lines: ["1. Nieuwe rij in het CRM met naam, e-mail en bedrijf", "2. Label 'zakelijk' op die rij"] },
+        { t: 1200, at: "melding", tag: "voorbeeld", say: "Dan een bericht in het saleskanaal, en een conceptmail voor sales.", lines: ["3. Bericht in het saleskanaal met een link naar de rij", "4. Conceptmail klaarzetten in de mailbox van sales"] },
+        { t: 1800, at: "crm", tag: "definitie", say: "Elke actie is één concrete handeling in één systeem." },
+      ]),
       changes: ["CRM-rij met label", "Melding naar sales"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "4 van 6" }],
       alt: "Twee acties verschijnen: een database (het CRM) en een chatvenster (de melding). Vanuit de beslisknoop reizen pakketjes naar beide.",
@@ -197,6 +244,13 @@ export const workflowZesBlokkenScene = defineScene({
         takeaway: "Met label, bron en link kan iedereen later zien wat er met de lead gebeurde.",
       },
       body: ["De lead is zichtbaar in het CRM, met label en bron, en er ligt een melding met een link. Wie later vraagt \"wat is hiermee gebeurd?\" moet het antwoord kunnen zien zonder de automatisering te openen."],
+      lead: "Blok 5: wat is het resultaat, en waar vind je het terug?",
+      takeaway: "Met label, bron en link ziet iedereen later wat er met de lead gebeurde.",
+      ...moments([
+        { t: 0, at: "output", tag: "definitie", say: "Output: het resultaat, en de plek waar je het terugvindt. Hier staat de lead in het CRM, met label en bron." },
+        { t: 1650, at: "output", tag: "voorbeeld", say: "Sales ziet in het kanaal een melding met een link.", lines: ["Nieuwe lead: Petra de Boer, De Boer Bouw (zakelijk). Vraag: hulp bij offertes. Bron: pagina Diensten.", "Jeroen: Pak ik op, ik bel haar vanmiddag."] },
+        { t: 1700, at: "output", tag: "let-op", say: "Wie later vraagt 'wat is hiermee gebeurd?', moet het antwoord zien zonder de automatisering te openen." },
+      ]),
       changes: ["Lead zichtbaar met bron"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "5 van 6" }],
       alt: "Een resultaatblok verschijnt rechts. Pakketjes komen aan vanuit het CRM en de melding; het resultaat licht op.",
@@ -228,6 +282,12 @@ export const workflowZesBlokkenScene = defineScene({
         "Formulier half ingevuld, bijlage te groot, CRM onbereikbaar. Dit blok wordt het vaakst vergeten, en het is de meest voorkomende reden dat automatiseringen stilletjes stukgaan.",
         "Kies wat de flow doet als het e-mailadres ontbreekt.",
       ],
+      lead: "Blok 6: wat als de input niet is wat je verwachtte?",
+      ...moments([
+        { t: 0, at: "uitzondering", tag: "definitie", say: "De uitzondering: wat doet de flow als de input anders is dan verwacht? Dit blok wordt vaak vergeten.", lines: ["Formulier half ingevuld", "Bijlage te groot", "CRM onbereikbaar"] },
+        { t: 650, at: "beheerder", say: "Het uitzonderingspad leidt naar een beheerder: de collega die een onvolledige inzending kan herstellen." },
+        { t: 1050, at: "uitzondering", tag: "voorbeeld", say: "Een inzending van vanmiddag. Het e-mailadres ontbreekt. Kies zo wat de flow ermee doet.", lines: ["Naam: Petra", "E-mail: (leeg)", "Bedrijf: De Boer Bouw", "Bericht: Bel me even over de offerte."] },
+      ]),
       changes: ["Uitzonderingspad", "Beheerder"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "6 van 6" }],
       alt: "Onder de beslisknoop verschijnt een uitzonderingsblok met een pad naar een beheerder. Een keuze bepaalt of een onvolledige inzending toch het CRM in gaat, of als melding bij de beheerder komt.",
@@ -286,6 +346,10 @@ export const workflowZesBlokkenScene = defineScene({
         ],
       },
       body: ["Een klant verstuurt het formulier twee keer en krijgt twee bevestigingen. In welk blok zit de fout?"],
+      lead: "Een klant krijgt twee bevestigingen. In welk blok zit de fout?",
+      ...moments([
+        { t: 0, at: "formulier", tag: "voorbeeld", say: "Een klant verstuurt het formulier twee keer, en krijgt twee bevestigingen. Dit staat in het logboek.", lines: ["10:02 formulier verstuurd door Petra de Boer", "10:02 bevestiging verstuurd aan Petra de Boer", "10:03 formulier verstuurd door Petra de Boer", "10:03 bevestiging verstuurd aan Petra de Boer"] },
+      ]),
       changes: ["Nadruk op de blokken"],
       alt: "De hele keten staat in beeld. De keuze wijst het blok aan waar de fout zit.",
       timeline: [{ action: "focus", target: "camera", start: 0, duration: 700, on: ["formulier", "input", "logica", "crm", "melding", "output"], padding: 1.3 }],
@@ -303,6 +367,13 @@ export const workflowZesBlokkenScene = defineScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Elke automatisering bestaat uit zes blokken: trigger, input, logica, actie, output, uitzondering. Schrijf ze op vóór je bouwt; dan is bouwen een uur in plaats van een week. Tools zijn uitwisselbaar, het proces niet."],
+      lead: "Zes blokken, en het proces komt vóór de tool.",
+      takeaway: "Schrijf de zes blokken op voordat je bouwt. Tools zijn uitwisselbaar, het proces niet.",
+      ...moments([
+        { t: 0, at: "formulier", tag: "definitie", say: "Elke automatisering bestaat uit zes blokken.", lines: ["Trigger, input, logica", "Actie, output, uitzondering"] },
+        { t: 1050, at: "logica", say: "Schrijf ze op voordat je bouwt. Dan zie je de gaten vooraf, en gaat het bouwen veel sneller." },
+        { t: 1950, at: "output", tag: "let-op", say: "Tools zijn uitwisselbaar, het proces niet. In de volgende les teken je een echt proces uit." },
+      ]),
       changes: ["De hele workflow in één beeld"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "6 van 6 · klaar om te bouwen" }],
       alt: "Alle zes blokken staan in beeld met hun verbindingen. Een pakketje loopt de hele keten af, van formulier tot zichtbare lead.",

@@ -1,4 +1,7 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/** Leermomenten bij een vaste tijdlijn: de momenten, met dezelfde zinnen als kijkwijzer en hun object als nummer. */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Scène: hoe werkt een AI-assistent?
@@ -12,6 +15,13 @@ import { defineScene } from "@/engine/types";
 export const aiAssistentScene = defineScene({
   id: "ai-assistent",
   title: "Hoe werkt een AI-assistent?",
+  opening: {
+    about: "Wat er gebeurt tussen jouw vraag en het antwoord van een AI-assistent.",
+    why: "Dit is de eerste les van de cursus. Wie weet wat er achter het chatvenster gebeurt, kan beter inschatten wanneer een antwoord te vertrouwen is.",
+    learn: ["Wat er gebeurt tussen jouw vraag en het antwoord", "Waarom het model niets van je bedrijf weet tot jij het vertelt", "Waarom een nieuw gesprek leeg begint, en wat je daaraan doet"],
+    doing: "Je volgt één vraag om een offertemail van begin tot eind, en bedenkt waarom een samenvatting van een lang rapport misging.",
+    takeaway: "Eén regel: het antwoord is niet slimmer dan het venster. In de volgende les zie je waarom een briefing meer doet dan een trucje.",
+  },
   outcomes: [
     "Wat er gebeurt tussen jouw vraag en het antwoord.",
     "Waarom het model niets van je bedrijf weet tot jij het vertelt.",
@@ -39,6 +49,12 @@ export const aiAssistentScene = defineScene({
       id: "vraag",
       title: "Je typt een vraag en drukt op enter",
       badge: "probleem",
+      lead: "Je vraagt de assistent om een offertemail. Wie weet wat er dan gebeurt, kan het antwoord beter beoordelen.",
+      takeaway: "Binnen een paar seconden staat er een nette tekst. Wat er in die seconden gebeurt, zie je niet.",
+      ...moments([
+        { t: 200, at: "jij", tag: "voorbeeld", say: "Je vraagt de assistent om een offertemail voor het schilderen van een kozijn.", lines: ["Jij: 'Schrijf een offertemail voor het schilderen van een kozijn aan de voorkant.'"] },
+        { t: 870, at: "chat", tag: "vraag", say: "Een paar seconden later staat er een nette tekst. Maar wat is er in die seconden gebeurd?", lines: ["Assistent: 'Beste klant, hartelijk dank voor uw aanvraag. Graag bieden wij u een offerte aan.'"] },
+      ]),
       example: {
         kind: "chat",
         title: "Je vraagt om een offertemail voor Schildersbedrijf Bos",
@@ -68,6 +84,13 @@ export const aiAssistentScene = defineScene({
       id: "model",
       title: "Achter het venster zit een taalmodel",
       badge: "idee",
+      lead: "Achter het chatvenster zit een taalmodel. Kijk wat dat doet.",
+      takeaway: "Een taalmodel voorspelt tekst. Daarom kan het overtuigend iets verzinnen.",
+      ...moments([
+        { t: 0, at: "model", tag: "definitie", say: "Achter het chatvenster zit een taalmodel. Het heeft uit heel veel tekst geleerd welk woord waarschijnlijk op het vorige volgt." },
+        { t: 940, at: "chat", say: "Je bericht gaat van het chatvenster door naar het model. Het chatvenster is alleen de voordeur." },
+        { t: 1700, at: "model", tag: "let-op", say: "Het model zelf zoekt niets op en kent je bedrijf niet. Het voorspelt tekst die past bij wat het binnenkrijgt.", lines: ["Wat veel mensen denken: het zoekt je prijzen op en controleert de feiten", "Wat het doet: het voorspelt welk woord past, en kent alleen wat je meegeeft", "Het klinkt zeker, ook als het gokt"] },
+      ]),
       example: {
         kind: "compare",
         title: "Wat je denkt dat er gebeurt, en wat er gebeurt",
@@ -98,6 +121,13 @@ export const aiAssistentScene = defineScene({
       id: "venster",
       title: "Alles wat het model ziet, zit in één venster",
       badge: "techniek",
+      lead: "Het model kijkt naar één ding: het contextvenster.",
+      takeaway: "Alles wat het model niet in het venster ziet, bestaat voor het model niet.",
+      ...moments([
+        { t: 0, at: "venster", tag: "definitie", say: "Het contextvenster is alle tekst die op dit moment aan het model is meegegeven." },
+        { t: 880, at: "model", say: "Het model kijkt naar wat in dit venster staat. Niet naar jou, en niet naar je bedrijf." },
+        { t: 1850, at: "venster", tag: "voorbeeld", say: "Nu staat er precies één regel in: je vraag. Al het andere moet het model raden.", lines: ["Vraag: 'Schrijf een offertemail voor het schilderen van een kozijn aan de voorkant.'", "Briefing: niets", "Prijslijst: niets", "Eerdere offerte: niets"] },
+      ]),
       example: {
         kind: "doc",
         title: "Wat er nu in het contextvenster staat",
@@ -127,6 +157,13 @@ export const aiAssistentScene = defineScene({
       id: "context",
       title: "Context erbij: een briefing en je bedrijfsdocumenten",
       badge: "techniek",
+      lead: "Wil je een antwoord dat bij je bedrijf past, dan moet je bedrijf in het venster.",
+      takeaway: "De briefing zegt hoe je het wilt. De documenten zeggen waarmee.",
+      ...moments([
+        { t: 0, at: "briefing", tag: "voorbeeld", say: "Eerst een briefing: wat je wilt, hoe je klinkt en wat niet mag.", lines: ["Doel: een offertemail die de klant in één keer kan accepteren.", "Toon: je-vorm, kort, geen verkooppraat.", "Grenzen: alleen prijzen uit de prijslijst, geen korting beloven."] },
+        { t: 2320, at: "kennis", tag: "voorbeeld", say: "Dan de documenten waar het antwoord op moet leunen.", lines: ["Prijslijst 2026", "Algemene voorwaarden", "Een eerdere offerte, als voorbeeld van hoe wij schrijven"] },
+        { t: 2320, at: "venster", say: "Nu staan je vraag, de briefing en drie documenten in het venster. Dat is geen truc: het is het eigenlijke werk." },
+      ]),
       example: {
         kind: "doc",
         title: "De briefing van Schildersbedrijf Bos, met drie bijlagen",
@@ -169,6 +206,13 @@ export const aiAssistentScene = defineScene({
       id: "antwoord",
       title: "Het antwoord komt terug — op basis van wat er in het venster zat",
       badge: "voorbeeld",
+      lead: "Het antwoord komt terug. Kijk waar elk deel vandaan komt.",
+      takeaway: "Het antwoord is niet slimmer dan wat er in het venster zat.",
+      ...moments([
+        { t: 200, at: "model", say: "Het model leest het hele venster en voorspelt, woord voor woord, een antwoord dat daarbij past." },
+        { t: 2200, at: "antwoord", tag: "voorbeeld", say: "De mail klinkt als jouw bedrijf: de toon komt uit de briefing, het bedrag uit de prijslijst.", lines: ["Hoi Linda,", "Schuren, gronden en twee keer aflakken: € 485 inclusief btw.", "We kunnen in week 14 beginnen, het werk duurt één dag.", "Groet, Kees van Schildersbedrijf Bos"] },
+        { t: 2200, at: "antwoord", tag: "let-op", say: "Het antwoord is niet slimmer dan het venster. Ook met een goed venster kan het model zich vergissen, dus controleer de bedragen." },
+      ]),
       example: {
         kind: "doc",
         title: "De offertemail die terugkomt",
@@ -208,6 +252,13 @@ export const aiAssistentScene = defineScene({
       id: "blanco",
       title: "Een nieuw gesprek begint blanco",
       badge: "voorbeeld",
+      lead: "Morgen open je een nieuw gesprek en stel je dezelfde vraag. Kijk wat er verandert.",
+      takeaway: "Zelfde vraag, zelfde model. Alleen het venster verschilt, en dat zie je aan de toon en het bedrag.",
+      ...moments([
+        { t: 0, at: "venster", tag: "let-op", say: "Een nieuw gesprek begint met een leeg venster. Briefing en documenten zijn weg, tenzij je tool ze bewaart of jij ze opnieuw meegeeft." },
+        { t: 700, at: "jij", say: "Je stelt dezelfde vraag. Het model antwoordt net zo gewillig, maar nu zonder je briefing en documenten." },
+        { t: 2900, at: "antwoord", tag: "voorbeeld", say: "De mail klinkt als die van ieder ander bedrijf, en het bedrag is verzonnen.", lines: ["Nieuw gesprek: 'Geachte heer/mevrouw, de kosten bedragen circa € 650.'", "Gisteren, met briefing: 'Hoi Linda, kozijn voorkant: € 485 inclusief btw.'"] },
+      ]),
       example: {
         kind: "compare",
         title: "Dezelfde vraag, een dag later in een nieuw gesprek",
@@ -245,6 +296,12 @@ export const aiAssistentScene = defineScene({
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
+      lead: "Een rapport van tachtig pagina's en één vraag over pagina drie. Waarom gaat het mis?",
+      takeaway: "Geef een lang stuk in delen, of alleen het deel waar je vraag over gaat.",
+      ...moments([
+        { t: 400, at: "venster", tag: "voorbeeld", say: "Je plakt een rapport van tachtig pagina's in het gesprek en vraagt om een samenvatting van pagina drie.", lines: ["Assistent: 'Op pagina 3 staat dat de omzet daalde door hogere inkoopprijzen.'", "Dat staat niet op pagina 3."] },
+        { t: 400, at: "venster", tag: "let-op", say: "Denk aan het venster. Lange invoer wordt niet overal even goed gelezen: een deel kan wegvallen of minder aandacht krijgen.", lines: ["Deel het rapport op", "Of geef alleen pagina drie mee"] },
+      ]),
       example: {
         kind: "chat",
         title: "Een rapport van tachtig pagina's, één vraag over pagina drie",
@@ -271,6 +328,14 @@ export const aiAssistentScene = defineScene({
       id: "samengevat",
       title: "Samengevat",
       badge: "samenvatting",
+      lead: "De hele keten nog één keer, van vraag tot antwoord.",
+      takeaway: "Wat jij in het venster zet, bepaalt de kwaliteit van het antwoord. In de volgende les zie je waarom een briefing meer doet dan een trucje.",
+      ...moments([
+        { t: 0, at: "briefing", say: "Wat jij in het venster zet, zoals een briefing, documenten en voorbeelden, bepaalt de kwaliteit van het antwoord." },
+        { t: 900, at: "jij", say: "Je vraag gaat via het chatvenster naar een taalmodel dat tekst voorspelt." },
+        { t: 1850, at: "model", say: "Het model ziet alleen wat in het contextvenster staat. Het antwoord is niet slimmer dan dat venster." },
+        { t: 2900, at: "antwoord", tag: "let-op", say: "Een nieuw gesprek begint leeg. Geef je briefing opnieuw mee, of zet hem in een project dat hem bewaart." },
+      ]),
       body: [
         "Jouw vraag gaat naar een taalmodel dat tekst voorspelt. Het model ziet alleen het contextvenster. Wat jij daarin zet — briefing, documenten, voorbeelden — bepaalt de kwaliteit van het antwoord. Een nieuw gesprek begint leeg.",
         "In de volgende les bouw je de briefing die in elk venster thuishoort.",

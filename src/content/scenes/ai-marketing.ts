@@ -5,6 +5,13 @@ import { buildScene } from "./patterns";
 export const vierVragenScene = buildScene({
   id: "markt-doelgroep-probleem-aanbod",
   title: "Markt, doelgroep, probleem, aanbod",
+  opening: {
+    about: "De vier vragen die je vóór elke campagne beantwoordt: markt, doelgroep, probleem en aanbod.",
+    why: "Een campagne is zo scherp als de antwoorden eronder. Met deze vier begint de cursus; de volgende lessen bouwen erop voort.",
+    learn: ["De vier vragen in vaste volgorde", "AI als sparringpartner, niet als auteur", "Waarom een campagne zonder deze vier klinkt als iedereen"],
+    doing: "Je ziet de vier vragen vaag en scherp beantwoord, en beoordeelt één zin van een homepage.",
+    takeaway: "Vier scherpe antwoorden voor je eigen bedrijf. In de volgende les kies je je positionering en kanaal.",
+  },
   outcomes: ["De vier vragen die vóór elke campagne beantwoord moeten zijn, in vaste volgorde.", "Hoe AI je helpt ze scherper te krijgen: als sparringpartner, niet als auteur.", "Waarom een campagne zonder deze vier klinkt als iedereen."],
   objects: [
     { id: "markt", kind: "org", label: "Markt", sub: "kleine aannemers in de Randstad", about: "Het afgebakende deel van de bouw waarin je werkt, smal genoeg om te kennen." },
@@ -16,16 +23,47 @@ export const vierVragenScene = buildScene({
   ],
   perRow: 3,
   steps: [
-    { id: "volgorde", title: "Vier vragen, in deze volgorde", badge: "idee", example: { kind: "table", title: "De vier vragen, vaag en scherp beantwoord", at: "markt", head: ["Vraag", "Vaag", "Scherp"], rows: [["Markt", "de bouw", "kleine aannemers in de Randstad"], ["Doelgroep", "aannemers", "de eigenaar die zelf offertes schrijft"], ["Probleem", "weinig tijd", "elke avond offertes typen, klussen kwijt door te laat te zijn"], ["Aanbod", "offertesoftware", "offertes in 20 minuten"]], takeaway: "Elk scherp antwoord maakt het volgende makkelijker in te vullen." }, body: ["Markt, doelgroep, probleem, aanbod. Elk antwoord bepaalt het volgende. Niet \"de bouw\" maar \"kleine aannemers in de Randstad die moeite hebben personeel te vinden\"."], show: ["markt", "doelgroep", "probleem", "aanbod"], flow: [{ from: "markt", to: "doelgroep", tone: "data", kind: "arrow" }, { from: "doelgroep", to: "probleem", tone: "data", kind: "arrow" }, { from: "probleem", to: "aanbod", tone: "data", kind: "arrow" }] },
-    { id: "woorden", title: "Het probleem in de woorden van de klant", badge: "techniek", example: { kind: "compare", title: "Hetzelfde probleem, twee manieren om het op te schrijven", at: "probleem", a: { label: "In jouw woorden", tone: "weak", lines: ["Inefficiënt offerteproces", "Behoefte aan digitalisering"] }, b: { label: "In de woorden van de klant", tone: "strong", lines: ["Ik ben elke avond offertes aan het typen.", "Ik verlies klussen omdat ik te laat ben."] }, takeaway: "De klant herkent zichzelf in de rechterkant, niet in de linker." }, body: ["Niet jouw oplossing, hun pijn: \"ik ben elke avond offertes aan het typen en verlies klussen omdat ik te laat ben.\" Gebruik de letterlijke woorden van klanten."], highlight: ["probleem"], state: { probleem: "ok" } },
-    { id: "ai", title: "AI als sparringpartner, niet als auteur", badge: "techniek", example: { kind: "chat", title: "AI vraagt door, jij antwoordt", at: "ai", messages: [{ who: "Jij", role: "user", text: "Mijn doelgroep is aannemers. Vraag door tot het scherp is." }, { who: "AI", role: "ai", text: "Hoeveel mensen hebben ze in dienst? En wie schrijft daar de offertes?" }, { who: "Jij", role: "user", text: "Twee tot tien man. De eigenaar doet het zelf, 's avonds." }, { who: "AI", role: "ai", text: "Dan is je doelgroep: de eigenaar van een klein aannemersbedrijf die zelf offertes schrijft. Klopt dat?" }], takeaway: "Elk antwoord in dit gesprek komt van jou. AI stelt alleen de vragen." }, body: ["Laat AI doorvragen op elke vaag antwoord, tien varianten maken van de doelgroepomschrijving, de klant spelen in een rollenspel. De antwoorden blijven van jou."], flow: [{ from: "doelgroep", to: "ai", tone: "data", kind: "exchange" }, { from: "ai", to: "doelgroep", tone: "response", kind: "exchange" }], state: { ai: "ok" } },
-    { id: "vaag", title: "Vaag in, vaag uit", badge: "probleem", example: { kind: "doc", title: "Een advertentie zonder scherpe vier", at: "campagne", name: "Advertentietekst", lines: ["Slimmer werken met onze software", "Bespaar tijd en laat je bedrijf groeien", "Probeer het nu gratis"], note: "Elke offertetool zou deze tekst kunnen gebruiken.", takeaway: "Niets in deze tekst komt uit de vier antwoorden. Daarom klinkt het als iedereen." }, body: ["Een campagne zonder scherpe vier klinkt als iedereen. Dat ligt niet aan het model, maar aan de vragen die niet beantwoord waren."], flow: [["aanbod", "campagne", "response"]], state: { campagne: "warn" } },
+    { id: "volgorde", title: "Vier vragen, in deze volgorde", badge: "idee", example: { kind: "table", title: "De vier vragen, vaag en scherp beantwoord", at: "markt", head: ["Vraag", "Vaag", "Scherp"], rows: [["Markt", "de bouw", "kleine aannemers in de Randstad"], ["Doelgroep", "aannemers", "de eigenaar die zelf offertes schrijft"], ["Probleem", "weinig tijd", "elke avond offertes typen, klussen kwijt door te laat te zijn"], ["Aanbod", "offertesoftware", "offertes in 20 minuten"]], takeaway: "Elk scherp antwoord maakt het volgende makkelijker in te vullen." }, body: ["Markt, doelgroep, probleem, aanbod. Elk antwoord bepaalt het volgende. Niet \"de bouw\" maar \"kleine aannemers in de Randstad die moeite hebben personeel te vinden\"."],
+      lead: "Vier vragen, en elk antwoord bepaalt het volgende. Kijk hoe ze scherper worden.",
+      takeaway: "Elk scherp antwoord maakt het volgende makkelijker in te vullen.",
+      story: [
+        { at: "markt", show: ["markt"], tag: "voorbeeld", say: "Begin bij de markt. Niet 'de bouw', maar een deel dat smal genoeg is om te kennen.", lines: ["Vaag: de bouw", "Scherp: kleine aannemers in de Randstad"] },
+        { at: "doelgroep", flow: [{ from: "markt", to: "doelgroep", tone: "data", kind: "arrow" }], tag: "voorbeeld", say: "Dan de doelgroep: wie binnen die markt het probleem voelt en zelf beslist.", lines: ["Vaag: aannemers", "Scherp: de eigenaar die zelf offertes schrijft"] },
+        { at: "probleem", flow: [{ from: "doelgroep", to: "probleem", tone: "data", kind: "arrow" }], tag: "voorbeeld", say: "Dan het probleem van die doelgroep.", lines: ["Vaag: weinig tijd", "Scherp: elke avond offertes typen, en klussen kwijt door te laat te zijn"] },
+        { at: "aanbod", flow: [{ from: "probleem", to: "aanbod", tone: "data", kind: "arrow" }], tag: "voorbeeld", say: "Pas dan het aanbod: zo concreet dat je het kunt beloven.", lines: ["Vaag: offertesoftware", "Scherp: offertes in 20 minuten"] },
+      ] },
+    { id: "woorden", title: "Het probleem in de woorden van de klant", badge: "techniek", example: { kind: "compare", title: "Hetzelfde probleem, twee manieren om het op te schrijven", at: "probleem", a: { label: "In jouw woorden", tone: "weak", lines: ["Inefficiënt offerteproces", "Behoefte aan digitalisering"] }, b: { label: "In de woorden van de klant", tone: "strong", lines: ["Ik ben elke avond offertes aan het typen.", "Ik verlies klussen omdat ik te laat ben."] }, takeaway: "De klant herkent zichzelf in de rechterkant, niet in de linker." }, body: ["Niet jouw oplossing, hun pijn: \"ik ben elke avond offertes aan het typen en verlies klussen omdat ik te laat ben.\" Gebruik de letterlijke woorden van klanten."],
+      lead: "Hetzelfde probleem kun je op twee manieren opschrijven. Kijk welke de klant herkent.",
+      takeaway: "Schrijf het probleem op in de letterlijke woorden van klanten.",
+      story: [
+        { at: "probleem", highlight: ["probleem"], tag: "voorbeeld", say: "In jouw eigen woorden klinkt het probleem als een rapport. De klant herkent zichzelf er niet in.", lines: ["Inefficiënt offerteproces", "Behoefte aan digitalisering"] },
+        { at: "probleem", state: { probleem: "ok" }, tag: "voorbeeld", say: "Schrijf hun pijn op, niet jouw oplossing. Gebruik de letterlijke woorden van klanten.", lines: ["'Ik ben elke avond offertes aan het typen.'", "'Ik verlies klussen omdat ik te laat ben.'"] },
+      ] },
+    { id: "ai", title: "AI als sparringpartner, niet als auteur", badge: "techniek", example: { kind: "chat", title: "AI vraagt door, jij antwoordt", at: "ai", messages: [{ who: "Jij", role: "user", text: "Mijn doelgroep is aannemers. Vraag door tot het scherp is." }, { who: "AI", role: "ai", text: "Hoeveel mensen hebben ze in dienst? En wie schrijft daar de offertes?" }, { who: "Jij", role: "user", text: "Twee tot tien man. De eigenaar doet het zelf, 's avonds." }, { who: "AI", role: "ai", text: "Dan is je doelgroep: de eigenaar van een klein aannemersbedrijf die zelf offertes schrijft. Klopt dat?" }], takeaway: "Elk antwoord in dit gesprek komt van jou. AI stelt alleen de vragen." }, body: ["Laat AI doorvragen op elke vaag antwoord, tien varianten maken van de doelgroepomschrijving, de klant spelen in een rollenspel. De antwoorden blijven van jou."],
+      lead: "AI kan je helpen de vier antwoorden scherper te krijgen. Kijk welke rol het krijgt.",
+      takeaway: "AI stelt de vragen en maakt varianten. De antwoorden blijven van jou.",
+      story: [
+        { at: "ai", flow: [{ from: "doelgroep", to: "ai", tone: "data", kind: "exchange" }, { from: "ai", to: "doelgroep", tone: "response", kind: "exchange" }], tag: "voorbeeld", say: "Laat AI doorvragen op elk vaag antwoord, tot het scherp is.", lines: ["Jij: Mijn doelgroep is aannemers. Vraag door tot het scherp is.", "AI: Hoeveel mensen hebben ze in dienst? En wie schrijft daar de offertes?", "Jij: Twee tot tien man. De eigenaar doet het zelf, 's avonds."] },
+        { at: "ai", state: { ai: "ok" }, say: "AI kan ook tien varianten van je doelgroepomschrijving maken, of de klant spelen in een rollenspel." },
+        { at: "doelgroep", tag: "let-op", say: "AI kent jouw klanten niet. Wat het zelf invult, is een gok; toets het aan wat echte klanten zeggen." },
+      ] },
+    { id: "vaag", title: "Vaag in, vaag uit", badge: "probleem", example: { kind: "doc", title: "Een advertentie zonder scherpe vier", at: "campagne", name: "Advertentietekst", lines: ["Slimmer werken met onze software", "Bespaar tijd en laat je bedrijf groeien", "Probeer het nu gratis"], note: "Elke offertetool zou deze tekst kunnen gebruiken.", takeaway: "Niets in deze tekst komt uit de vier antwoorden. Daarom klinkt het als iedereen." }, body: ["Een campagne zonder scherpe vier klinkt als iedereen. Dat ligt niet aan het model, maar aan de vragen die niet beantwoord waren."],
+      lead: "Wat gebeurt er als de vier antwoorden vaag blijven? Kijk naar deze advertentie.",
+      takeaway: "Vaag in, vaag uit: dat ligt aan de vragen, niet aan het model.",
+      story: [
+        { at: "campagne", flow: [["aanbod", "campagne", "response"]], state: { campagne: "warn" }, tag: "voorbeeld", say: "Een advertentie zonder scherpe vier. Elke offertetool zou deze tekst kunnen gebruiken.", lines: ["Slimmer werken met onze software", "Bespaar tijd en laat je bedrijf groeien", "Probeer het nu gratis"] },
+        { at: "campagne", tag: "let-op", say: "Zo'n campagne klinkt als iedereen. Dat ligt niet aan het model, maar aan de vragen die niet beantwoord waren." },
+      ] },
     {
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
       example: { kind: "doc", title: "De zin die je beoordeelt", at: "campagne", name: "Homepage, bovenaan", lines: ["Wij helpen ondernemers met AI.", "Neem vandaag nog contact op."] },
       body: ["\"Wij helpen ondernemers met AI.\" Welke vraag is hier niet beantwoord?"],
+      lead: "Een zin van een homepage. Welke vraag is niet beantwoord?",
+      story: [
+        { at: "campagne", tag: "voorbeeld", say: "Bovenaan een homepage staat deze tekst.", lines: ["Wij helpen ondernemers met AI.", "Neem vandaag nog contact op."] },
+      ],
       choice: {
         prompt: "Wat ontbreekt?",
         options: [
@@ -34,13 +72,28 @@ export const vierVragenScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Markt, doelgroep, probleem, aanbod, in die volgorde en in klanttaal. AI stelt vragen en maakt varianten; de antwoorden zijn van jou."], flow: "all", state: { campagne: "ok" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Markt, doelgroep, probleem, aanbod, in die volgorde en in klanttaal. AI stelt vragen en maakt varianten; de antwoorden zijn van jou."],
+      lead: "Vier vragen die elke campagne dragen.",
+      takeaway: "Vier scherpe antwoorden in klanttaal. In de volgende les kies je je positionering en kanaal.",
+      story: [
+        { at: "markt", say: "Markt, doelgroep, probleem, aanbod: in die volgorde, en elk antwoord scherp." },
+        { at: "probleem", say: "Schrijf het probleem op in de woorden van de klant, niet in die van jou." },
+        { at: "ai", tag: "let-op", say: "AI stelt vragen en maakt varianten. De antwoorden zijn van jou." },
+      ],
+      flow: "all", state: { campagne: "ok" } },
   ],
 });
 
 export const reviewMiningScene = buildScene({
   id: "review-mining",
   title: "Review mining: classificeren, tellen, lezen",
+  opening: {
+    about: "Hoe je honderden reviews en een handvol interviews terugbrengt tot thema's, pijnpunten en letterlijke klanttaal.",
+    why: "Het probleem van je doelgroep haal je het best uit wat klanten al zeggen. Maar alleen als je het specifieke bewaart.",
+    learn: ["Waarom 'vat samen' de verkeerde eerste opdracht is", "Classificeren, tellen, dan pas lezen", "De letterlijke klantzin als product"],
+    doing: "Je volgt 300 reviews door drie stappen en kiest de eerste opdracht voor de assistent.",
+    takeaway: "Een werkwijze voor je eigen reviews. In de volgende les kijk je naar concurrenten en zoekvragen.",
+  },
   outcomes: ["Honderden reviews en een handvol interviews terugbrengen tot thema's, pijnpunten en letterlijke taal.", "Waarom \"vat samen\" de verkeerde eerste opdracht is en \"classificeer\" de juiste.", "De letterlijke klantzin is het product."],
   objects: [
     { id: "reviews", kind: "doc-stack", label: "Reviews", sub: "honderden, kort en eenzijdig", about: "Honderden korte, vaak eenzijdige uitingen van klanten op reviewsites." },
@@ -52,16 +105,46 @@ export const reviewMiningScene = buildScene({
   ],
   perRow: 3,
   steps: [
-    { id: "middelen", title: "Samenvatten middelt uit", badge: "probleem", example: { kind: "compare", title: "Wat 'vat samen' overhoudt van 300 reviews", at: "reviews", a: { label: "De samenvatting", tone: "weak", lines: ["Klanten zijn over het algemeen tevreden over de service en de kwaliteit."] }, b: { label: "Wat er ook in stond", tone: "strong", lines: ["'Na de installatie hoorde ik niemand meer.'", "'Ze kwamen drie keer terug voor hetzelfde geluid.'"] }, takeaway: "De samenvatting klopt, maar de klacht die steeds terugkomt is verdwenen." }, body: ["Marketing leeft van het specifieke: de ene klacht die twintig mensen in bijna dezelfde woorden noemen. \"Vat samen\" veegt dat glad. Daarom draai je de volgorde om."], show: ["reviews", "interviews"] },
-    { id: "classificeer", title: "Eerst classificeren", badge: "techniek", example: { kind: "table", title: "Elke uiting een thema en een lading", at: "classificeer", head: ["Uiting", "Thema", "Lading"], rows: [["'Monteur was keurig op tijd'", "planning", "positief"], ["'Piept 's nachts, niemand belt terug'", "nazorg", "negatief"], ["'Prijs viel mee, uitleg was helder'", "prijs", "positief"], ["'Derde keer terug voor hetzelfde geluid'", "nazorg", "negatief"]], takeaway: "Niets wordt samengevoegd. Elke zin houdt zijn eigen label." }, body: ["Elke uiting krijgt een thema en een lading. Bij interviews eerst per gesprek de uitspraken eruit halen; een klant zegt in een half uur drie dingen die elkaar tegenspreken."], flow: [["reviews", "classificeer", "data"], ["interviews", "classificeer", "data"]], state: { classificeer: "busy" } },
-    { id: "tellen", title: "Dan tellen", badge: "techniek", example: { kind: "table", title: "Hoe vaak komt elk thema voor?", at: "tellen", head: ["Thema", "Positief", "Negatief"], rows: [["Planning", "41", "6"], ["Prijs", "28", "9"], ["Nazorg", "3", "22"]], takeaway: "Nazorg is klein maar fel: bijna alleen negatief. Daar zit het pijnpunt." }, body: ["Welke thema's komen hoe vaak voor? Kleine, felle thema's zijn vaak de pijnpunten waar je campagne op rust."], flow: [["classificeer", "tellen", "data"]], state: { classificeer: "ok", tellen: "ok" } },
-    { id: "lezen", title: "Dan pas lezen, per thema", badge: "techniek", example: { kind: "doc", title: "Het thema nazorg, letterlijk gelezen", at: "citaat", name: "Thema nazorg", lines: ["'Na de installatie hoorde ik niemand meer.'", "'Piept 's nachts, niemand belt terug.'", "'Ik wist niet wie ik moest bellen toen hij uitviel.'", "'Ze kwamen drie keer terug voor hetzelfde geluid.'"], highlight: [2], note: "Nagekeken tegen de oorspronkelijke review.", takeaway: "'Ik wist niet wie ik moest bellen' is een zin waar je zelf nooit op was gekomen." }, body: ["Met de letterlijke zinnen erbij. De zin die een klant gebruikte waar jij nooit op zou komen, is het product. Controleer citaten tegen de bron."], flow: [["tellen", "lezen", "response"], ["lezen", "citaat", "ok"]], state: { citaat: "ok" } },
+    { id: "middelen", title: "Samenvatten middelt uit", badge: "probleem", example: { kind: "compare", title: "Wat 'vat samen' overhoudt van 300 reviews", at: "reviews", a: { label: "De samenvatting", tone: "weak", lines: ["Klanten zijn over het algemeen tevreden over de service en de kwaliteit."] }, b: { label: "Wat er ook in stond", tone: "strong", lines: ["'Na de installatie hoorde ik niemand meer.'", "'Ze kwamen drie keer terug voor hetzelfde geluid.'"] }, takeaway: "De samenvatting klopt, maar de klacht die steeds terugkomt is verdwenen." }, body: ["Marketing leeft van het specifieke: de ene klacht die twintig mensen in bijna dezelfde woorden noemen. \"Vat samen\" veegt dat glad. Daarom draai je de volgorde om."],
+      lead: "300 reviews en één samenvatting. Kijk wat er verdwijnt.",
+      takeaway: "Samenvatten middelt uit. Het specifieke, waar marketing van leeft, verdwijnt.",
+      story: [
+        { at: "reviews", show: ["reviews"], tag: "voorbeeld", say: "Je vraagt de assistent: vat samen wat klanten vinden. Dit komt eruit.", lines: ["'Klanten zijn over het algemeen tevreden over de service en de kwaliteit.'"] },
+        { at: "reviews", tag: "let-op", say: "Dat klopt, maar de klacht die steeds terugkomt is weg. 'Vat samen' veegt het specifieke glad.", lines: ["'Na de installatie hoorde ik niemand meer.'", "'Ze kwamen drie keer terug voor hetzelfde geluid.'"] },
+        { at: "interviews", show: ["interviews"], say: "Bij interviews geldt hetzelfde. Tien lange gesprekken zitten vol nuance en tegenspraak, en die wil je houden." },
+      ] },
+    { id: "classificeer", title: "Eerst classificeren", badge: "techniek", example: { kind: "table", title: "Elke uiting een thema en een lading", at: "classificeer", head: ["Uiting", "Thema", "Lading"], rows: [["'Monteur was keurig op tijd'", "planning", "positief"], ["'Piept 's nachts, niemand belt terug'", "nazorg", "negatief"], ["'Prijs viel mee, uitleg was helder'", "prijs", "positief"], ["'Derde keer terug voor hetzelfde geluid'", "nazorg", "negatief"]], takeaway: "Niets wordt samengevoegd. Elke zin houdt zijn eigen label." }, body: ["Elke uiting krijgt een thema en een lading. Bij interviews eerst per gesprek de uitspraken eruit halen; een klant zegt in een half uur drie dingen die elkaar tegenspreken."],
+      lead: "Draai de volgorde om en begin met classificeren. Kijk wat elke uiting krijgt.",
+      takeaway: "Classificeren bewaart het specifieke: elke zin houdt zijn eigen label.",
+      story: [
+        { at: "classificeer", flow: [["reviews", "classificeer", "data"]], state: { classificeer: "busy" }, tag: "definitie", say: "Classificeren: elke uiting krijgt een thema en een lading. Niets wordt samengevoegd.", lines: ["'Monteur was keurig op tijd': planning, positief", "'Piept 's nachts, niemand belt terug': nazorg, negatief", "'Derde keer terug voor hetzelfde geluid': nazorg, negatief"] },
+        { at: "interviews", flow: [["interviews", "classificeer", "data"]], tag: "let-op", say: "Bij interviews haal je eerst per gesprek de uitspraken eruit. Een klant kan in een half uur dingen zeggen die elkaar tegenspreken." },
+      ] },
+    { id: "tellen", title: "Dan tellen", badge: "techniek", example: { kind: "table", title: "Hoe vaak komt elk thema voor?", at: "tellen", head: ["Thema", "Positief", "Negatief"], rows: [["Planning", "41", "6"], ["Prijs", "28", "9"], ["Nazorg", "3", "22"]], takeaway: "Nazorg is klein maar fel: bijna alleen negatief. Daar zit het pijnpunt." }, body: ["Welke thema's komen hoe vaak voor? Kleine, felle thema's zijn vaak de pijnpunten waar je campagne op rust."],
+      lead: "Met labels kun je tellen. Kijk welk thema eruit springt.",
+      takeaway: "Een klein thema dat bijna alleen negatief is, wijst vaak naar het pijnpunt.",
+      story: [
+        { at: "tellen", flow: [["classificeer", "tellen", "data"]], state: { classificeer: "ok", tellen: "ok" }, tag: "meting", say: "Tel per thema hoe vaak het positief en negatief voorkomt.", lines: ["Planning: 41 positief, 6 negatief", "Prijs: 28 positief, 9 negatief", "Nazorg: 3 positief, 22 negatief"] },
+        { at: "tellen", tag: "let-op", say: "Nazorg is klein maar fel: bijna alleen negatief. Zulke thema's zijn vaak de pijnpunten waar je campagne op rust." },
+      ] },
+    { id: "lezen", title: "Dan pas lezen, per thema", badge: "techniek", example: { kind: "doc", title: "Het thema nazorg, letterlijk gelezen", at: "citaat", name: "Thema nazorg", lines: ["'Na de installatie hoorde ik niemand meer.'", "'Piept 's nachts, niemand belt terug.'", "'Ik wist niet wie ik moest bellen toen hij uitviel.'", "'Ze kwamen drie keer terug voor hetzelfde geluid.'"], highlight: [2], note: "Nagekeken tegen de oorspronkelijke review.", takeaway: "'Ik wist niet wie ik moest bellen' is een zin waar je zelf nooit op was gekomen." }, body: ["Met de letterlijke zinnen erbij. De zin die een klant gebruikte waar jij nooit op zou komen, is het product. Controleer citaten tegen de bron."],
+      lead: "Pas nu lees je, per thema, de letterlijke zinnen.",
+      takeaway: "De klantzin waar jij nooit op was gekomen, is je beste materiaal. Controleer hem tegen de bron.",
+      story: [
+        { at: "lezen", flow: [["tellen", "lezen", "response"]], tag: "voorbeeld", say: "Lees per thema de letterlijke zinnen. Begin bij het thema dat eruit sprong.", lines: ["'Na de installatie hoorde ik niemand meer.'", "'Piept 's nachts, niemand belt terug.'", "'Ik wist niet wie ik moest bellen toen hij uitviel.'"] },
+        { at: "citaat", flow: [["lezen", "citaat", "ok"]], state: { citaat: "ok" }, tag: "definitie", say: "De zin die een klant gebruikte en waar jij nooit op was gekomen, is het product.", lines: ["'Ik wist niet wie ik moest bellen.'"] },
+        { at: "citaat", tag: "let-op", say: "Controleer elk citaat tegen de oorspronkelijke review. Een assistent kan een zin net anders teruggeven dan hij er stond." },
+      ] },
     {
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
       example: { kind: "doc", title: "Wat je in de assistent plakt", at: "reviews", name: "reviews-export.csv", lines: ["300 reviews, van 2024 tot nu", "'Monteur was keurig op tijd.' (5 sterren)", "'Piept 's nachts, niemand belt terug.' (2 sterren)", "'Prijs viel mee.' (4 sterren)"] },
       body: ["Je plakt 300 reviews in de assistent. Wat is de eerste opdracht?"],
+      lead: "300 reviews in de assistent. Wat vraag je eerst?",
+      story: [
+        { at: "reviews", tag: "voorbeeld", say: "Je plakt een export van 300 reviews in de assistent.", lines: ["300 reviews, van 2024 tot nu", "'Monteur was keurig op tijd.' (5 sterren)", "'Piept 's nachts, niemand belt terug.' (2 sterren)", "'Prijs viel mee.' (4 sterren)"] },
+      ],
       choice: {
         prompt: "Wat vraag je eerst?",
         options: [
@@ -70,13 +153,28 @@ export const reviewMiningScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Classificeren, tellen, per thema lezen, dan pas samenvatten. Je beste marketingmateriaal is wat klanten al over je zeggen."], flow: "all", state: { citaat: "ok" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Classificeren, tellen, per thema lezen, dan pas samenvatten. Je beste marketingmateriaal is wat klanten al over je zeggen."],
+      lead: "Van honderden uitingen naar één bruikbare klantzin.",
+      takeaway: "Classificeren, tellen, per thema lezen, en dan pas samenvatten.",
+      story: [
+        { at: "classificeer", say: "Eerst classificeren: elke uiting een thema en een lading." },
+        { at: "tellen", say: "Dan tellen, en dan per thema lezen. Pas daarna vat je samen." },
+        { at: "citaat", tag: "let-op", say: "Je beste marketingmateriaal is wat klanten al over je zeggen. Gebruik het letterlijk, en controleer het tegen de bron." },
+      ],
+      flow: "all", state: { citaat: "ok" } },
   ],
 });
 
 export const boodschaphierarchieScene = buildScene({
   id: "boodschaphierarchie",
   title: "Eén belofte, drie onderbouwingen, bewijs",
+  opening: {
+    about: "Hoe je een boodschap opbouwt: één hoofdbelofte, een paar onderbouwingen en bewijs bij elke onderbouwing.",
+    why: "Uit je klantonderzoek ken je het grootste pijnpunt. Nu maak je daar een belofte van die je kunt waarmaken en aantonen.",
+    learn: ["Wat een boodschaphiërarchie is", "AI maakt twintig varianten, jij kiest met je onderzoek", "Zonder bewijs is een onderbouwing een bewering"],
+    doing: "Je bouwt de hiërarchie van een ontwerpbureau op en beslist wat je doet met een onderbouwing zonder bewijs.",
+    takeaway: "Een opzet voor je eigen boodschaphiërarchie. In de volgende les gaat het over bezwaren en bewijs.",
+  },
   outcomes: ["Wat een boodschaphiërarchie is.", "Hoe AI twintig varianten maakt en jij er met je onderzoek één kiest.", "Geen bewijs is geen onderbouwing."],
   objects: [
     { id: "pijn", kind: "caller", label: "Grootste pijnpunt", sub: "uit je onderzoek", about: "Het pijnpunt dat in je klantonderzoek het vaakst en het felst terugkwam." },
@@ -89,16 +187,48 @@ export const boodschaphierarchieScene = buildScene({
   ],
   perRow: 4,
   steps: [
-    { id: "belofte", title: "De hoofdbelofte komt uit het pijnpunt", badge: "idee", example: { kind: "compare", title: "Van wat je doet naar wat de klant daarna heeft", at: "belofte", a: { label: "Wat je doet", tone: "weak", lines: ["Wij ontwerpen kantoren."] }, b: { label: "Wat de klant daarna heeft", tone: "strong", lines: ["Een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur."] }, takeaway: "De rechterkant is het pijnpunt uit het onderzoek, omgedraaid tot een belofte." }, body: ["Niet wat je doet (\"wij ontwerpen kantoren\") maar wat de klant daarna heeft (\"een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur\"). Eén zin. Staat er een \"en\" in, dan zijn het twee beloftes."], flow: [["pijn", "belofte", "data"]], state: { belofte: "ok" } },
-    { id: "drie", title: "Drie onderbouwingen", badge: "techniek", example: { kind: "list", title: "Drie onderbouwingen onder de belofte", at: "o1", numbered: true, items: [{ text: "We kijken eerst twee weken mee hoe jullie nu werken", note: "Haakt aan bij: 'het past niet bij ons'." }, { text: "Vaste prijs per fase, vooraf op papier", note: "Haakt aan bij: 'verrassingen op de factuur'." }, { text: "Eén aanspreekpunt van schets tot oplevering", note: "Haakt aan bij: 'niemand weet hoe het zit'." }], takeaway: "Elke onderbouwing hoort bij een ander pijnpunt, zodat ze elkaar niet herhalen." }, body: ["De redenen waarom de klant de belofte kan geloven, elk liefst aan een ander pijnpunt gehaakt. Drie is het maximum dat iemand onthoudt; twee mag ook."], flow: [{ from: "belofte", to: "o1", tone: "data", kind: "dependency" }, { from: "belofte", to: "o2", tone: "data", kind: "dependency" }, { from: "belofte", to: "o3", tone: "data", kind: "dependency" }] },
-    { id: "bewijs", title: "Bewijs: het schaarse onderdeel", badge: "probleem", example: { kind: "table", title: "Bewijs per onderbouwing", at: "bewijs", head: ["Onderbouwing", "Bewijs", "Soort"], rows: [["Twee weken meekijken", "het meekijkverslag dat elke klant krijgt", "te controleren"], ["Vaste prijs per fase", "eindfactuur naast offerte, per project uit de administratie", "eigen cijfer"], ["Eén aanspreekpunt", "nog niets", "ontbreekt"]], takeaway: "De derde regel is een bewering. Zonder bewijs kan je concurrent hem ook opschrijven." }, body: ["Een onderbouwing zonder bewijs is een bewering, en die doet je concurrent ook. Van sterk naar zwak: iets dat de klant kan controleren, een cijfer uit je administratie, een klantcitaat, een voorbeeldproject."], flow: [{ from: "bewijs", to: "o1", tone: "ok", kind: "dependency" }, { from: "bewijs", to: "o2", tone: "ok", kind: "dependency" }], state: { o1: "ok", o2: "ok", o3: "error" } },
-    { id: "ai", title: "AI maakt twintig varianten; jij kiest", badge: "techniek", example: { kind: "chat", title: "Twintig varianten, één keuze met de citaten ernaast", at: "ai", messages: [{ who: "Jij", role: "user", text: "Maak twintig formuleringen van deze belofte. Gebruik waar het kan de woorden uit deze klantcitaten." }, { who: "AI", role: "ai", text: "1. Een kantoor dat werkt zoals jullie werken. 2. Geen verrassingen, wel een kantoor dat past. 3. Eerst kijken, dan tekenen..." }, { who: "Jij", role: "user", text: "Nummer 1. Drie klanten zeiden letterlijk 'zoals wij werken'." }], takeaway: "Je kiest de variant die klanten zelf al zeiden, niet de variant die jij het mooist vindt." }, body: ["Laat het model twintig formuleringen van de belofte maken. Kies met de klantcitaten ernaast, niet met je smaak."], flow: [["belofte", "ai", "data"], ["ai", "belofte", "response"]], state: { ai: "ok" } },
+    { id: "belofte", title: "De hoofdbelofte komt uit het pijnpunt", badge: "idee", example: { kind: "compare", title: "Van wat je doet naar wat de klant daarna heeft", at: "belofte", a: { label: "Wat je doet", tone: "weak", lines: ["Wij ontwerpen kantoren."] }, b: { label: "Wat de klant daarna heeft", tone: "strong", lines: ["Een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur."] }, takeaway: "De rechterkant is het pijnpunt uit het onderzoek, omgedraaid tot een belofte." }, body: ["Niet wat je doet (\"wij ontwerpen kantoren\") maar wat de klant daarna heeft (\"een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur\"). Eén zin. Staat er een \"en\" in, dan zijn het twee beloftes."],
+      lead: "Een ontwerpbureau voor kantoren zoekt zijn hoofdbelofte. Kijk waar die vandaan komt.",
+      takeaway: "De hoofdbelofte is het grootste pijnpunt, omgedraaid tot wat de klant daarna heeft.",
+      story: [
+        { at: "pijn", show: ["pijn"], tag: "voorbeeld", say: "Begin bij het pijnpunt dat in je klantonderzoek het vaakst en het felst terugkwam.", lines: ["'Het past niet bij ons.'", "'Verrassingen op de factuur.'"] },
+        { at: "belofte", flow: [["pijn", "belofte", "data"]], state: { belofte: "ok" }, tag: "definitie", say: "De hoofdbelofte zegt wat de klant daarna heeft, niet wat jij doet.", lines: ["Wat je doet: 'Wij ontwerpen kantoren.'", "Wat de klant daarna heeft: 'Een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur.'"] },
+        { at: "belofte", tag: "let-op", say: "Houd het bij één zin. Staat er 'en' in, dan zijn het twee beloftes." },
+      ] },
+    { id: "drie", title: "Drie onderbouwingen", badge: "techniek", example: { kind: "list", title: "Drie onderbouwingen onder de belofte", at: "o1", numbered: true, items: [{ text: "We kijken eerst twee weken mee hoe jullie nu werken", note: "Haakt aan bij: 'het past niet bij ons'." }, { text: "Vaste prijs per fase, vooraf op papier", note: "Haakt aan bij: 'verrassingen op de factuur'." }, { text: "Eén aanspreekpunt van schets tot oplevering", note: "Haakt aan bij: 'niemand weet hoe het zit'." }], takeaway: "Elke onderbouwing hoort bij een ander pijnpunt, zodat ze elkaar niet herhalen." }, body: ["De redenen waarom de klant de belofte kan geloven, elk liefst aan een ander pijnpunt gehaakt. Drie is het maximum dat iemand onthoudt; twee mag ook."],
+      lead: "Waarom zou de klant de belofte geloven? Kijk naar de onderbouwingen.",
+      takeaway: "Elke onderbouwing hoort bij een ander pijnpunt, zodat ze elkaar niet herhalen.",
+      story: [
+        { at: "o1", flow: [{ from: "belofte", to: "o1", tone: "data", kind: "dependency" }], tag: "definitie", say: "Een onderbouwing is een reden om de belofte te geloven. Haak elke onderbouwing liefst aan een eigen pijnpunt.", lines: ["1. We kijken eerst twee weken mee hoe jullie nu werken", "Haakt aan bij: 'het past niet bij ons'"] },
+        { at: "o2", flow: [{ from: "belofte", to: "o2", tone: "data", kind: "dependency" }], tag: "voorbeeld", say: "De tweede onderbouwing pakt een ander pijnpunt aan.", lines: ["2. Vaste prijs per fase, vooraf op papier", "Haakt aan bij: 'verrassingen op de factuur'"] },
+        { at: "o3", flow: [{ from: "belofte", to: "o3", tone: "data", kind: "dependency" }], tag: "voorbeeld", say: "En een derde. Meer dan drie onthoudt een lezer zelden; twee mag ook.", lines: ["3. Eén aanspreekpunt van schets tot oplevering", "Haakt aan bij: 'niemand weet hoe het zit'"] },
+      ] },
+    { id: "bewijs", title: "Bewijs: het schaarse onderdeel", badge: "probleem", example: { kind: "table", title: "Bewijs per onderbouwing", at: "bewijs", head: ["Onderbouwing", "Bewijs", "Soort"], rows: [["Twee weken meekijken", "het meekijkverslag dat elke klant krijgt", "te controleren"], ["Vaste prijs per fase", "eindfactuur naast offerte, per project uit de administratie", "eigen cijfer"], ["Eén aanspreekpunt", "nog niets", "ontbreekt"]], takeaway: "De derde regel is een bewering. Zonder bewijs kan je concurrent hem ook opschrijven." }, body: ["Een onderbouwing zonder bewijs is een bewering, en die doet je concurrent ook. Van sterk naar zwak: iets dat de klant kan controleren, een cijfer uit je administratie, een klantcitaat, een voorbeeldproject."],
+      lead: "Bewijs is het schaarse onderdeel. Kijk welke onderbouwing het mist.",
+      takeaway: "Een onderbouwing zonder bewijs is een bewering, en die kan je concurrent ook opschrijven.",
+      story: [
+        { at: "bewijs", flow: [{ from: "bewijs", to: "o1", tone: "ok", kind: "dependency" }], state: { o1: "ok" }, tag: "voorbeeld", say: "Twee weken meekijken heeft bewijs dat de klant kan controleren: het meekijkverslag dat elke klant krijgt." },
+        { at: "o2", flow: [{ from: "bewijs", to: "o2", tone: "ok", kind: "dependency" }], state: { o2: "ok" }, tag: "voorbeeld", say: "De vaste prijs heeft een eigen cijfer: de eindfactuur naast de offerte, per project uit de administratie." },
+        { at: "o3", state: { o3: "error" }, tag: "let-op", say: "Eén aanspreekpunt heeft nog geen bewijs. Dan is het een bewering, en die kan je concurrent ook doen." },
+        { at: "bewijs", tag: "definitie", say: "Bewijs, van sterk naar zwak.", lines: ["Iets wat de klant zelf kan controleren", "Een cijfer uit je eigen administratie", "Een klantcitaat", "Een voorbeeldproject"] },
+      ] },
+    { id: "ai", title: "AI maakt twintig varianten; jij kiest", badge: "techniek", example: { kind: "chat", title: "Twintig varianten, één keuze met de citaten ernaast", at: "ai", messages: [{ who: "Jij", role: "user", text: "Maak twintig formuleringen van deze belofte. Gebruik waar het kan de woorden uit deze klantcitaten." }, { who: "AI", role: "ai", text: "1. Een kantoor dat werkt zoals jullie werken. 2. Geen verrassingen, wel een kantoor dat past. 3. Eerst kijken, dan tekenen..." }, { who: "Jij", role: "user", text: "Nummer 1. Drie klanten zeiden letterlijk 'zoals wij werken'." }], takeaway: "Je kiest de variant die klanten zelf al zeiden, niet de variant die jij het mooist vindt." }, body: ["Laat het model twintig formuleringen van de belofte maken. Kies met de klantcitaten ernaast, niet met je smaak."],
+      lead: "AI maakt twintig formuleringen van de belofte. Kijk hoe je er één kiest.",
+      takeaway: "Kies de variant die klanten zelf al zeiden, niet de variant die jij het mooist vindt.",
+      story: [
+        { at: "ai", flow: [["belofte", "ai", "data"]], tag: "voorbeeld", say: "Vraag twintig formuleringen, met de klantcitaten erbij.", lines: ["Jij: Maak twintig formuleringen van deze belofte. Gebruik waar het kan de woorden uit deze klantcitaten.", "AI: 1. Een kantoor dat werkt zoals jullie werken. 2. Geen verrassingen, wel een kantoor dat past."] },
+        { at: "belofte", flow: [["ai", "belofte", "response"]], state: { ai: "ok" }, say: "Kies met de citaten ernaast, niet met je smaak.", lines: ["Jij: Nummer 1. Drie klanten zeiden letterlijk 'zoals wij werken'."] },
+      ] },
     {
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
       example: { kind: "doc", title: "De boodschaphiërarchie van het ontwerpbureau", at: "o3", name: "Boodschaphiërarchie", lines: ["Belofte: een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur", "1. Twee weken meekijken. Bewijs: het meekijkverslag", "2. Vaste prijs per fase. Bewijs: eindfactuur naast offerte", "3. Eén aanspreekpunt van schets tot oplevering. Bewijs: (leeg)"], highlight: [3] },
       body: ["Onderbouwing drie heeft geen bewijs. Wat doe je?"],
+      lead: "Eén onderbouwing heeft geen bewijs. Wat doe je?",
+      story: [
+        { at: "o3", tag: "voorbeeld", say: "De hiërarchie van het ontwerpbureau, met het bewijs per onderbouwing.", lines: ["1. Twee weken meekijken. Bewijs: het meekijkverslag", "2. Vaste prijs per fase. Bewijs: eindfactuur naast offerte", "3. Eén aanspreekpunt van schets tot oplevering. Bewijs: (leeg)"] },
+      ],
       choice: {
         prompt: "Wat is de regel?",
         options: [
@@ -107,13 +237,28 @@ export const boodschaphierarchieScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Eén hoofdbelofte in klanttaal, drie onderbouwingen, bewijs per onderbouwing. Alles wat je maakt, komt hieruit."], flow: "all", state: { o3: "ok" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Eén hoofdbelofte in klanttaal, drie onderbouwingen, bewijs per onderbouwing. Alles wat je maakt, komt hieruit."],
+      lead: "Belofte, onderbouwing en bewijs: de basis van alles wat je schrijft.",
+      takeaway: "Eén belofte, een paar onderbouwingen, bewijs bij elk. Wat geen bewijs heeft, maak je of schrap je.",
+      story: [
+        { at: "belofte", say: "Eén hoofdbelofte in klanttaal: wat de klant daarna heeft, in één zin." },
+        { at: "o1", say: "Twee of drie onderbouwingen, elk aan een eigen pijnpunt gehaakt." },
+        { at: "bewijs", tag: "let-op", say: "Bewijs bij elke onderbouwing. Alles wat je daarna maakt, komt uit deze hiërarchie." },
+      ],
+      flow: "all", state: { o3: "ok" } },
   ],
 });
 
 export const groteIdeeScene = buildScene({
   id: "grote-idee-kanaalplan",
   title: "Eén idee, meerdere vormen",
+  opening: {
+    about: "Hoe je van een onderwerp naar een campagne-idee komt, en dat idee verdeelt over je kanalen.",
+    why: "Met je boodschap en je stem op papier kun je een campagne maken. Zonder idee worden het losse acties die niet bij elkaar horen.",
+    learn: ["Wat een campagne-idee is, en wat niet", "Drie toetsen om met je onderzoek één idee te kiezen", "Per kanaal een rol, een deel van de boodschap en een actie"],
+    doing: "Je toetst het idee van een warmtepompbedrijf en beoordeelt een campagneplan.",
+    takeaway: "Een idee en een kanaalplan als voorbeeld. In de volgende les bouw je een campagne van idee tot landingspagina.",
+  },
   outcomes: ["Wat een campagne-idee is, en waarom \"warmtepompen promoten\" er geen is.", "Tien ideeën uit AI, één gekozen met je onderzoek.", "Per kanaal een rol, een deel van de boodschap en een actie."],
   objects: [
     { id: "bezwaar", kind: "caller", label: "Grootste bezwaar", sub: "\"wordt het wel warm genoeg?\"", about: "De twijfel die klanten het vaakst noemen, en waar het idee antwoord op geeft." },
@@ -125,16 +270,45 @@ export const groteIdeeScene = buildScene({
   ],
   perRow: 3,
   steps: [
-    { id: "hoek", title: "Een idee is een hoek, geen onderwerp", badge: "idee", example: { kind: "table", title: "Onderwerp, doel of idee?", at: "idee", head: ["Soort", "Voorbeeld", "Kun je het laten zien?"], rows: [["Onderwerp", "warmtepompen", "nee"], ["Doel", "meer aanvragen", "nee"], ["Idee", "wat de thermostaat aangaf in februari", "ja, een foto van de thermostaat"]], takeaway: "Alleen het idee beantwoordt het bezwaar en geeft je iets om te laten zien." }, body: ["\"Warmtepompen\" is een onderwerp, \"meer aanvragen\" is een doel. \"Wat de thermostaat aangaf in februari\" is een idee: het beantwoordt het grootste bezwaar en je kunt het laten zien."], flow: [["bezwaar", "idee", "data"]], state: { idee: "ok" } },
-    { id: "toets", title: "Drie toetsen", badge: "techniek", example: { kind: "list", title: "Het thermostaatidee door de drie toetsen", at: "idee", items: [{ text: "Hangt het aan je onderzoek?", state: "ok", note: "'Wordt het wel warm genoeg?' is het grootste bezwaar." }, { text: "Kun je het laten zien?", state: "ok", note: "Een foto van de thermostaat, met datum." }, { text: "Kun je het dertig dagen herhalen?", state: "ok", note: "Elke dag een ander huis, een andere stand." }], takeaway: "Een idee dat alle drie de toetsen haalt, vult een maand zonder dat het gaat vervelen." }, body: ["Hangt het aan je onderzoek? Kun je het laten zien? Kun je het dertig dagen herhalen? Laat AI tien ideeën maken en kies er met je onderzoek één."], highlight: ["idee"] },
-    { id: "kanaal", title: "Het kanaalplan: elk kanaal een rol", badge: "techniek", example: { kind: "table", title: "Eén idee, drie kanalen, drie rollen", at: "landing", head: ["Kanaal", "Rol", "Deel van de boodschap", "Actie"], rows: [["Advertentie", "aandacht", "één thermostaat: 21 graden op 7 februari", "doorklikken"], ["Landingspagina", "overtuigen", "tien huizen, met bouwjaar en stand", "berekening aanvragen"], ["Nieuwsbrief", "herinneren", "elke keer één huis uit februari", "gesprek plannen"]], takeaway: "Geen kanaal doet alles. Samen brengen ze iemand van eerste blik tot aanvraag." }, body: ["Niet elk kanaal doet alles. De advertentie trekt aandacht, de landingspagina overtuigt, de nieuwsbrief herinnert. Samen één campagne, geen vijf losse acties."], flow: [["idee", "social", "response"], ["idee", "landing", "response"], ["idee", "mail", "response"]] },
-    { id: "briefing", title: "Eén briefing voor alle uitingen", badge: "voorbeeld", example: { kind: "doc", title: "Eén briefing als enige input", at: "briefing", name: "Campagnebriefing", lines: ["Idee: wat de thermostaat aangaf in februari", "Belofte: een warm huis, ook in de koudste week", "Onderbouwing: echte standen bij klanten, met bouwjaar", "Kanalen: advertentie trekt aandacht, landingspagina overtuigt, nieuwsbrief herinnert", "Stem: nuchter, getallen in plaats van bijvoeglijke naamwoorden"], highlight: [0], takeaway: "Elke uiting die hieruit komt, deelt hetzelfde idee en klinkt hetzelfde." }, body: ["Het idee, de boodschaphiërarchie, het kanaalplan en het stemprofiel in één briefing. Elke uiting die daaruit komt, is familie van de andere."], flow: [["briefing", "idee", "data"]], state: { briefing: "ok", landing: "ok", mail: "ok", social: "ok" } },
+    { id: "hoek", title: "Een idee is een hoek, geen onderwerp", badge: "idee", example: { kind: "table", title: "Onderwerp, doel of idee?", at: "idee", head: ["Soort", "Voorbeeld", "Kun je het laten zien?"], rows: [["Onderwerp", "warmtepompen", "nee"], ["Doel", "meer aanvragen", "nee"], ["Idee", "wat de thermostaat aangaf in februari", "ja, een foto van de thermostaat"]], takeaway: "Alleen het idee beantwoordt het bezwaar en geeft je iets om te laten zien." }, body: ["\"Warmtepompen\" is een onderwerp, \"meer aanvragen\" is een doel. \"Wat de thermostaat aangaf in februari\" is een idee: het beantwoordt het grootste bezwaar en je kunt het laten zien."],
+      lead: "Een bedrijf dat warmtepompen installeert, wil een campagne. Kijk wat een idee is.",
+      takeaway: "Een idee is een hoek: het beantwoordt een bezwaar en je kunt het laten zien.",
+      story: [
+        { at: "bezwaar", show: ["bezwaar"], tag: "voorbeeld", say: "Begin bij het bezwaar dat klanten het vaakst noemen.", lines: ["'Wordt het wel warm genoeg?'"] },
+        { at: "idee", flow: [["bezwaar", "idee", "data"]], state: { idee: "ok" }, tag: "definitie", say: "Een idee is een hoek, geen onderwerp en geen doel. Het beantwoordt het bezwaar, en je kunt het laten zien.", lines: ["Onderwerp: warmtepompen. Te laten zien? Nee", "Doel: meer aanvragen. Te laten zien? Nee", "Idee: wat de thermostaat aangaf in februari. Een foto van de thermostaat"] },
+      ] },
+    { id: "toets", title: "Drie toetsen", badge: "techniek", example: { kind: "list", title: "Het thermostaatidee door de drie toetsen", at: "idee", items: [{ text: "Hangt het aan je onderzoek?", state: "ok", note: "'Wordt het wel warm genoeg?' is het grootste bezwaar." }, { text: "Kun je het laten zien?", state: "ok", note: "Een foto van de thermostaat, met datum." }, { text: "Kun je het dertig dagen herhalen?", state: "ok", note: "Elke dag een ander huis, een andere stand." }], takeaway: "Een idee dat alle drie de toetsen haalt, vult een maand zonder dat het gaat vervelen." }, body: ["Hangt het aan je onderzoek? Kun je het laten zien? Kun je het dertig dagen herhalen? Laat AI tien ideeën maken en kies er met je onderzoek één."],
+      lead: "Is het een goed idee? Kijk naar drie toetsen.",
+      takeaway: "Een idee dat alle drie de toetsen haalt, vult een maand zonder te gaan vervelen.",
+      story: [
+        { at: "idee", highlight: ["idee"], tag: "voorbeeld", say: "Drie toetsen, toegepast op het thermostaatidee.", lines: ["Hangt het aan je onderzoek? Ja: 'wordt het wel warm genoeg?' is het grootste bezwaar", "Kun je het laten zien? Ja: een foto van de thermostaat, met datum", "Kun je het dertig dagen herhalen? Ja: elke dag een ander huis, een andere stand"] },
+        { at: "idee", say: "Laat AI tien ideeën maken, en kies er met je onderzoek één." },
+      ] },
+    { id: "kanaal", title: "Het kanaalplan: elk kanaal een rol", badge: "techniek", example: { kind: "table", title: "Eén idee, drie kanalen, drie rollen", at: "landing", head: ["Kanaal", "Rol", "Deel van de boodschap", "Actie"], rows: [["Advertentie", "aandacht", "één thermostaat: 21 graden op 7 februari", "doorklikken"], ["Landingspagina", "overtuigen", "tien huizen, met bouwjaar en stand", "berekening aanvragen"], ["Nieuwsbrief", "herinneren", "elke keer één huis uit februari", "gesprek plannen"]], takeaway: "Geen kanaal doet alles. Samen brengen ze iemand van eerste blik tot aanvraag." }, body: ["Niet elk kanaal doet alles. De advertentie trekt aandacht, de landingspagina overtuigt, de nieuwsbrief herinnert. Samen één campagne, geen vijf losse acties."],
+      lead: "Eén idee, drie kanalen. Kijk welke rol elk kanaal krijgt.",
+      takeaway: "Geen kanaal doet alles. Samen brengen ze iemand van eerste blik tot aanvraag.",
+      story: [
+        { at: "social", flow: [["idee", "social", "response"]], tag: "voorbeeld", say: "De advertentie trekt aandacht, met één thermostaat en één datum.", lines: ["Rol: aandacht", "Boodschap: één thermostaat, 21 graden op 7 februari", "Actie: doorklikken"] },
+        { at: "landing", flow: [["idee", "landing", "response"]], tag: "voorbeeld", say: "De landingspagina overtuigt, met de standen van echte huizen.", lines: ["Rol: overtuigen", "Boodschap: tien huizen, met bouwjaar en stand", "Actie: berekening aanvragen"] },
+        { at: "mail", flow: [["idee", "mail", "response"]], tag: "voorbeeld", say: "De nieuwsbrief herinnert. Samen is het één campagne, geen losse acties.", lines: ["Rol: herinneren", "Boodschap: elke keer één huis uit februari", "Actie: gesprek plannen"] },
+      ] },
+    { id: "briefing", title: "Eén briefing voor alle uitingen", badge: "voorbeeld", example: { kind: "doc", title: "Eén briefing als enige input", at: "briefing", name: "Campagnebriefing", lines: ["Idee: wat de thermostaat aangaf in februari", "Belofte: een warm huis, ook in de koudste week", "Onderbouwing: echte standen bij klanten, met bouwjaar", "Kanalen: advertentie trekt aandacht, landingspagina overtuigt, nieuwsbrief herinnert", "Stem: nuchter, getallen in plaats van bijvoeglijke naamwoorden"], highlight: [0], takeaway: "Elke uiting die hieruit komt, deelt hetzelfde idee en klinkt hetzelfde." }, body: ["Het idee, de boodschaphiërarchie, het kanaalplan en het stemprofiel in één briefing. Elke uiting die daaruit komt, is familie van de andere."],
+      lead: "Alles wat je bedacht, komt in één document. Kijk wat erin staat.",
+      takeaway: "Elke uiting uit dezelfde briefing deelt hetzelfde idee en klinkt hetzelfde.",
+      story: [
+        { at: "briefing", flow: [["briefing", "idee", "data"]], state: { briefing: "ok" }, tag: "voorbeeld", say: "Idee, boodschap, kanaalplan en stem staan samen in één briefing.", lines: ["Idee: wat de thermostaat aangaf in februari", "Belofte: een warm huis, ook in de koudste week", "Kanalen: advertentie trekt aandacht, landingspagina overtuigt, nieuwsbrief herinnert", "Stem: nuchter, getallen in plaats van bijvoeglijke naamwoorden"] },
+        { at: "landing", state: { landing: "ok", mail: "ok", social: "ok" }, say: "Die briefing is de enige input voor elke uiting. Zo worden alle uitingen familie van elkaar." },
+      ] },
     {
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
       example: { kind: "doc", title: "Het campagneplan dat je beoordeelt", at: "idee", name: "Campagneplan voorjaar", lines: ["Wij gaan onze warmtepompen promoten.", "Kanalen: advertentie, landingspagina, nieuwsbrief"] },
       body: ["\"Wij gaan onze warmtepompen promoten.\" Is dit een idee?"],
+      lead: "Een campagneplan voor het voorjaar. Zit er een idee in?",
+      story: [
+        { at: "idee", tag: "voorbeeld", say: "Dit is het campagneplan voor het voorjaar.", lines: ["Wij gaan onze warmtepompen promoten.", "Kanalen: advertentie, landingspagina, nieuwsbrief"] },
+      ],
       choice: {
         prompt: "Idee of niet?",
         options: [
@@ -143,13 +317,28 @@ export const groteIdeeScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Eén idee uit je grootste pijnpunt of bezwaar, getoetst op onderzoek, zichtbaarheid en herhaalbaarheid. Elk kanaal een rol; één briefing als input."], flow: "all", state: { idee: "ok" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Eén idee uit je grootste pijnpunt of bezwaar, getoetst op onderzoek, zichtbaarheid en herhaalbaarheid. Elk kanaal een rol; één briefing als input."],
+      lead: "Van bezwaar naar idee, en van idee naar kanalen.",
+      takeaway: "Eén idee uit het grootste bezwaar, getoetst, en verdeeld over kanalen die elk een rol hebben.",
+      story: [
+        { at: "bezwaar", say: "Een idee komt uit het grootste pijnpunt of bezwaar van je klanten." },
+        { at: "idee", say: "Toets het: hangt het aan je onderzoek, kun je het laten zien, kun je het dertig dagen herhalen?" },
+        { at: "briefing", say: "Elk kanaal krijgt een rol, en één briefing is de input voor alle uitingen." },
+      ],
+      flow: "all", state: { idee: "ok" } },
   ],
 });
 
 export const personalisatieScene = buildScene({
   id: "gepaste-personalisatie",
   title: "Personaliseren op gedrag, niet op wie iemand is",
+  opening: {
+    about: "Hoe je personaliseert op wat een klant bij jou deed, en waar de grens ligt met opdringerig.",
+    why: "Met één campagne-idee kun je verschillende klanten verschillende berichten sturen. De vraag is waarop je dat baseert.",
+    learn: ["Gedrag en context versus persoonskenmerken", "De grens tussen behulpzaam en opdringerig", "Drie tot vijf segmenten, met één regel per segment"],
+    doing: "Je vergelijkt twee openingszinnen en beoordeelt een voorstel uit een marketingoverleg.",
+    takeaway: "Segmenten en een niet-lijst voor je eigen klanten. In de volgende les zie je wat de AVG over personalisatie zegt.",
+  },
   outcomes: ["Het verschil tussen gedrag en context versus persoonskenmerken.", "Waar de grens ligt tussen behulpzaam en opdringerig.", "Drie tot vijf segmenten, één regel per segment, uitlegbaar in één zin."],
   objects: [
     { id: "klant", kind: "customer", label: "Klant", about: "Een bestaande of mogelijke klant die met je bedrijf in contact is." },
@@ -161,16 +350,48 @@ export const personalisatieScene = buildScene({
   ],
   perRow: 3,
   steps: [
-    { id: "twee", title: "Twee soorten, twee gevoelens", badge: "idee", example: { kind: "doc", title: "Een mail op basis van wat de klant deed", at: "gedrag", name: "Mail", lines: ["Onderwerp: uw berekening voor een huis uit 1965", "Beste mevrouw Kok,", "U bekeek onze pagina over warmtepompen in oudere huizen en vroeg een berekening aan.", "Hierbij de berekening, met wat we als eerste zouden isoleren."], highlight: [2], takeaway: "Elk detail in deze mail gaf de klant je zelf, door iets te doen." }, body: ["Op gedrag en context: hij bekeek de pagina over oude huizen, vroeg een berekening aan, is al klant. Dat gaf hij je door iets te doen; personalisatie daarop voelt als aandacht."], show: ["klant", "gedrag", "kenmerk"], flow: [["klant", "gedrag", "data"]], state: { gedrag: "ok" } },
-    { id: "kenmerk", title: "Persoonskenmerken voelen als observatie", badge: "probleem", example: { kind: "compare", title: "Dezelfde klant, twee openingszinnen", at: "kenmerk", a: { label: "Op gedrag", tone: "strong", lines: ["U vroeg vorige week een berekening aan voor uw huis uit 1965."] }, b: { label: "Op persoonskenmerken", tone: "weak", lines: ["Nu de kinderen het huis uit zijn, is dit het moment.", "Als gepensioneerde heeft u vast tijd voor een verbouwing."] }, takeaway: "De rechterkant kan kloppen en voelt toch als bekeken worden. Juist als hij klopt." }, body: ["Leeftijd, gezinssituatie, inkomen, wat hij deelt. Informatie die hij niet voor jou bedoelde. Ook als je het goed raadt. Juist als je het goed raadt."], flow: [["klant", "kenmerk", "error"]], state: { kenmerk: "error" } },
-    { id: "regel", title: "Segmenten en regels", badge: "techniek", example: { kind: "table", title: "Drie segmenten, elk één regel", at: "regel", head: ["Segment", "Regel"], rows: [["Bekeek de pagina over oude huizen", "na drie dagen het artikel over eerst isoleren"], ["Vroeg een berekening aan, reageerde niet", "na een week het verhaal van een vergelijkbare klant"], ["Is al klant", "na de eerste winter een korte vraag hoe het bevalt"]], takeaway: "Elke regel kun je in één zin uitleggen aan de klant zelf." }, body: ["Drie tot vijf segmenten op gedrag en fase, één regel per segment: \"wie een berekening aanvroeg en niet reageerde, krijgt na een week het verhaal van een vergelijkbare klant.\" AI helpt segmenten en regels bedenken, zonder over klanten te speculeren."], flow: [["gedrag", "regel", "data"], ["regel", "bericht", "response"]], state: { regel: "ok", bericht: "ok" } },
-    { id: "grens", title: "De griezeltoets gaat vóór de juridische check", badge: "techniek", example: { kind: "list", title: "Wat er op de niet-lijst staat", at: "niet", items: [{ text: "Leeftijd, ook als je die kunt afleiden", state: "error" }, { text: "Gezinssituatie uit social media", state: "error" }, { text: "Gezondheid of zorgsituatie", state: "error" }, { text: "Wat iemand deelt buiten jouw website", state: "error" }], takeaway: "Je schrijft op wat je bewust laat liggen, zodat niemand het later toch gebruikt." }, body: ["Zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan niet. Leg vast wat je bewust niet gebruikt; die lijst hoort bij je regels."], flow: [{ from: "kenmerk", to: "niet", tone: "data", kind: "dependency" }], state: { niet: "ok", kenmerk: "waiting" } },
+    { id: "twee", title: "Twee soorten, twee gevoelens", badge: "idee", example: { kind: "doc", title: "Een mail op basis van wat de klant deed", at: "gedrag", name: "Mail", lines: ["Onderwerp: uw berekening voor een huis uit 1965", "Beste mevrouw Kok,", "U bekeek onze pagina over warmtepompen in oudere huizen en vroeg een berekening aan.", "Hierbij de berekening, met wat we als eerste zouden isoleren."], highlight: [2], takeaway: "Elk detail in deze mail gaf de klant je zelf, door iets te doen." }, body: ["Op gedrag en context: hij bekeek de pagina over oude huizen, vroeg een berekening aan, is al klant. Dat gaf hij je door iets te doen; personalisatie daarop voelt als aandacht."],
+      lead: "Een klant van een warmtepompbedrijf krijgt een mail. Kijk waarop die is gebaseerd.",
+      takeaway: "Personaliseren op wat iemand bij jou deed, voelt als aandacht.",
+      story: [
+        { at: "klant", show: ["klant", "kenmerk"], say: "Je kunt een klant op twee soorten gegevens persoonlijk benaderen: op wat hij deed, of op wie hij lijkt te zijn." },
+        { at: "gedrag", flow: [["klant", "gedrag", "data"]], state: { gedrag: "ok" }, tag: "definitie", say: "Gedrag en context: wat de klant bij jou deed. Hij bekeek een pagina, vroeg een berekening aan, of is al klant." },
+        { at: "gedrag", tag: "voorbeeld", say: "Elk detail in deze mail gaf de klant je zelf, door iets te doen. Dat voelt als aandacht.", lines: ["Onderwerp: uw berekening voor een huis uit 1965", "U bekeek onze pagina over warmtepompen in oudere huizen en vroeg een berekening aan."] },
+      ] },
+    { id: "kenmerk", title: "Persoonskenmerken voelen als observatie", badge: "probleem", example: { kind: "compare", title: "Dezelfde klant, twee openingszinnen", at: "kenmerk", a: { label: "Op gedrag", tone: "strong", lines: ["U vroeg vorige week een berekening aan voor uw huis uit 1965."] }, b: { label: "Op persoonskenmerken", tone: "weak", lines: ["Nu de kinderen het huis uit zijn, is dit het moment.", "Als gepensioneerde heeft u vast tijd voor een verbouwing."] }, takeaway: "De rechterkant kan kloppen en voelt toch als bekeken worden. Juist als hij klopt." }, body: ["Leeftijd, gezinssituatie, inkomen, wat hij deelt. Informatie die hij niet voor jou bedoelde. Ook als je het goed raadt. Juist als je het goed raadt."],
+      lead: "Dezelfde klant, maar nu op wie hij lijkt te zijn. Kijk hoe dat voelt.",
+      takeaway: "Persoonskenmerken voelen als bekeken worden, ook als je goed raadt.",
+      story: [
+        { at: "kenmerk", flow: [["klant", "kenmerk", "error"]], tag: "definitie", say: "Persoonskenmerken: leeftijd, gezinssituatie, inkomen, wat iemand elders deelt. Informatie die hij niet voor jou bedoelde." },
+        { at: "kenmerk", state: { kenmerk: "error" }, tag: "voorbeeld", say: "Vergelijk twee openingszinnen voor dezelfde klant.", lines: ["Op gedrag: 'U vroeg vorige week een berekening aan voor uw huis uit 1965.'", "Op kenmerken: 'Nu de kinderen het huis uit zijn, is dit het moment.'"] },
+        { at: "kenmerk", tag: "let-op", say: "De tweede kan kloppen, en voelt toch als bekeken worden. Juist als hij klopt." },
+      ] },
+    { id: "regel", title: "Segmenten en regels", badge: "techniek", example: { kind: "table", title: "Drie segmenten, elk één regel", at: "regel", head: ["Segment", "Regel"], rows: [["Bekeek de pagina over oude huizen", "na drie dagen het artikel over eerst isoleren"], ["Vroeg een berekening aan, reageerde niet", "na een week het verhaal van een vergelijkbare klant"], ["Is al klant", "na de eerste winter een korte vraag hoe het bevalt"]], takeaway: "Elke regel kun je in één zin uitleggen aan de klant zelf." }, body: ["Drie tot vijf segmenten op gedrag en fase, één regel per segment: \"wie een berekening aanvroeg en niet reageerde, krijgt na een week het verhaal van een vergelijkbare klant.\" AI helpt segmenten en regels bedenken, zonder over klanten te speculeren."],
+      lead: "Van gedrag naar bericht: kijk hoe segmenten en regels werken.",
+      takeaway: "Drie tot vijf segmenten, elk met één regel die je in één zin kunt uitleggen.",
+      story: [
+        { at: "regel", flow: [["gedrag", "regel", "data"]], state: { regel: "ok" }, tag: "definitie", say: "Maak drie tot vijf segmenten op gedrag en fase. Elk segment krijgt één regel.", lines: ["Bekeek de pagina over oude huizen: na drie dagen het artikel over eerst isoleren", "Vroeg een berekening aan, reageerde niet: na een week het verhaal van een vergelijkbare klant", "Is al klant: na de eerste winter een korte vraag hoe het bevalt"] },
+        { at: "bericht", flow: [["regel", "bericht", "response"]], state: { bericht: "ok" }, say: "Elke regel kun je in één zin uitleggen aan de klant zelf. Dat is de toets." },
+        { at: "regel", tag: "let-op", say: "AI kan helpen segmenten en regels te bedenken. Laat het niet speculeren over wie je klanten zijn." },
+      ] },
+    { id: "grens", title: "De griezeltoets gaat vóór de juridische check", badge: "techniek", example: { kind: "list", title: "Wat er op de niet-lijst staat", at: "niet", items: [{ text: "Leeftijd, ook als je die kunt afleiden", state: "error" }, { text: "Gezinssituatie uit social media", state: "error" }, { text: "Gezondheid of zorgsituatie", state: "error" }, { text: "Wat iemand deelt buiten jouw website", state: "error" }], takeaway: "Je schrijft op wat je bewust laat liggen, zodat niemand het later toch gebruikt." }, body: ["Zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan niet. Leg vast wat je bewust niet gebruikt; die lijst hoort bij je regels."],
+      lead: "Waar ligt de grens? Kijk naar de griezeltoets en de niet-lijst.",
+      takeaway: "Vraag eerst of de klant het prettig zou vinden, en leg vast wat je bewust niet gebruikt.",
+      story: [
+        { at: "kenmerk", tag: "vraag", say: "De griezeltoets: zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan doe je het niet." },
+        { at: "niet", flow: [{ from: "kenmerk", to: "niet", tone: "data", kind: "dependency" }], state: { niet: "ok", kenmerk: "waiting" }, tag: "definitie", say: "Leg vast wat je bewust niet gebruikt. Die niet-lijst hoort bij je regels.", lines: ["Leeftijd, ook als je die kunt afleiden", "Gezinssituatie uit social media", "Gezondheid of zorgsituatie", "Wat iemand deelt buiten jouw website"] },
+        { at: "niet", tag: "let-op", say: "De juridische check blijft nodig. Je doet hem na de griezeltoets, niet in plaats ervan." },
+      ] },
     {
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
       example: { kind: "doc", title: "Een idee uit het marketingoverleg", at: "kenmerk", name: "Notitie marketingoverleg", lines: ["We koppelen postcodes aan het gemiddelde inkomen in de wijk.", "Hogere inkomens krijgen het duurste model als eerste voorstel.", "Lagere inkomens zien alleen de basisversie."] },
       body: ["Je kunt uit de woonwijk afleiden wat iemand verdient en je aanbod daarop aanpassen. Doen?"],
+      lead: "Een voorstel uit het marketingoverleg. Doe je het?",
+      story: [
+        { at: "kenmerk", tag: "voorbeeld", say: "In het marketingoverleg komt dit voorstel op tafel.", lines: ["We koppelen postcodes aan het gemiddelde inkomen in de wijk.", "Hogere inkomens krijgen het duurste model als eerste voorstel.", "Lagere inkomens zien alleen de basisversie."] },
+      ],
       choice: {
         prompt: "Wat kies je?",
         options: [
@@ -179,13 +400,28 @@ export const personalisatieScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Personaliseer op wat de klant bij jou deed. Drie tot vijf segmenten, één regel per segment, uitlegbaar in één zin. Het griezelgevoel is een geldige toets."], flow: [["klant", "gedrag", "data"], ["gedrag", "regel", "data"], ["regel", "bericht", "ok"]], state: { bericht: "ok" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Personaliseer op wat de klant bij jou deed. Drie tot vijf segmenten, één regel per segment, uitlegbaar in één zin. Het griezelgevoel is een geldige toets."],
+      lead: "Wat je gebruikt, wat je laat liggen, en hoe je dat vastlegt.",
+      takeaway: "Personaliseer op gedrag, met een paar uitlegbare regels en een niet-lijst.",
+      story: [
+        { at: "gedrag", say: "Personaliseer op wat de klant bij jou deed. Dat voelt als aandacht." },
+        { at: "regel", say: "Drie tot vijf segmenten, één regel per segment, uitlegbaar in één zin." },
+        { at: "niet", tag: "let-op", say: "Het griezelgevoel is een geldige toets. Wat je bewust niet gebruikt, staat op de niet-lijst." },
+      ],
+      flow: [["klant", "gedrag", "data"], ["gedrag", "regel", "data"], ["regel", "bericht", "ok"]], state: { bericht: "ok" } },
   ],
 });
 
 export const nulmetingScene = buildScene({
   id: "doel-nulmeting-conversie",
   title: "Doel, nulmeting, primaire conversie",
+  opening: {
+    about: "Hoe je vóór de start vastlegt wanneer een campagne geslaagd is: een doel, een nulmeting en één primaire conversie.",
+    why: "Zonder meting vooraf kies je achteraf het cijfer dat er het best uitziet. Dan leer je niets van je campagne.",
+    learn: ["Waarom een campagne zonder nulmeting niet te beoordelen is", "Eén primaire conversie; de rest is context", "Een meetplan van één pagina, vóór de start"],
+    doing: "Je bekijkt een nulmeting van drie maanden en beoordeelt twee posts.",
+    takeaway: "Een meetplan voor je eigen campagne. In de volgende les gaat het over wat een klant kost en over experimenten.",
+  },
   outcomes: ["Waarom een campagne zonder nulmeting niet te beoordelen is.", "Eén primaire conversie; al het andere is context.", "Een meetplan van één pagina dat je vóór de start invult."],
   objects: [
     { id: "doel", kind: "prompt", label: "Doel", sub: "\"twaalf aanvragen in dertig dagen\"", about: "Een telbare uitkomst met een termijn, waaraan je na afloop de campagne afmeet." },
@@ -197,15 +433,39 @@ export const nulmetingScene = buildScene({
   ],
   perRow: 3,
   steps: [
-    { id: "doel", title: "Een doel is een telbare uitkomst", badge: "idee", example: { kind: "compare", title: "Van wens naar telbaar doel", at: "doel", a: { label: "Geen doel", tone: "weak", lines: ["Meer bekendheid in de regio", "Actiever op social media"] }, b: { label: "Telbaar doel", tone: "strong", lines: ["Twaalf aanvragen voor een berekening in dertig dagen"] }, takeaway: "Na dertig dagen kun je het rechterdoel tellen. Het linker niet." }, body: ["Niet \"meer bekendheid\" maar \"twaalf aanvragen voor een berekening\". Een uitkomst in de echte wereld: een aanvraag, een gesprek, een bestelling. Likes, bereik en opens zijn signalen onderweg, en ze liegen makkelijk."], show: ["doel", "signaal", "conversie"], state: { doel: "ok" } },
-    { id: "nul", title: "Nulmeting: saai, een uur werk, onmisbaar", badge: "techniek", example: { kind: "table", title: "De nulmeting: drie maanden terugkijken", at: "nul", head: ["Maand", "Aanvragen", "Waarvan via de website"], rows: [["Augustus", "5", "3"], ["September", "7", "4"], ["Oktober", "6", "4"]], takeaway: "Zonder campagne ongeveer zes per maand. Pas daartegen zie je wat twaalf betekent." }, body: ["Hoeveel aanvragen kwamen er de afgelopen drie maanden per maand, uit welke bron? Zonder dat kun je achteraf niet zeggen wat de campagne toevoegde."], flow: [["nul", "oordeel", "data"]], state: { nul: "ok" } },
-    { id: "conversie", title: "Eén primaire conversie", badge: "techniek", example: { kind: "list", title: "Van eerste blik tot aanvraag: wat telt?", at: "conversie", numbered: true, items: [{ text: "Iemand ziet de advertentie", note: "signaal" }, { text: "Klikt door naar de landingspagina", note: "tussenstap" }, { text: "Vult het formulier voor een berekening in", state: "ok", note: "primaire conversie" }, { text: "Tekent de offerte", note: "volg je ook, maar komt te laat om op te sturen" }], takeaway: "Alleen de derde regel telt als 'het werkte'. De rest is context." }, body: ["De ene handeling die je telt als \"het werkte\": het formulier, de aanvraag, de afspraak. Alles ervoor (klik, bezoek, open) is tussenstap; alles erna (omzet) volg je ook, maar komt te laat om op te sturen."], flow: [["campagne", "signaal", "event"], ["campagne", "conversie", "ok"], ["conversie", "oordeel", "data"]], state: { conversie: "ok" } },
+    { id: "doel", title: "Een doel is een telbare uitkomst", badge: "idee", example: { kind: "compare", title: "Van wens naar telbaar doel", at: "doel", a: { label: "Geen doel", tone: "weak", lines: ["Meer bekendheid in de regio", "Actiever op social media"] }, b: { label: "Telbaar doel", tone: "strong", lines: ["Twaalf aanvragen voor een berekening in dertig dagen"] }, takeaway: "Na dertig dagen kun je het rechterdoel tellen. Het linker niet." }, body: ["Niet \"meer bekendheid\" maar \"twaalf aanvragen voor een berekening\". Een uitkomst in de echte wereld: een aanvraag, een gesprek, een bestelling. Likes, bereik en opens zijn signalen onderweg, en ze liegen makkelijk."],
+      lead: "Een campagne heeft een doel nodig dat je kunt tellen. Kijk wat telt en wat niet.",
+      takeaway: "Een doel is een telbare uitkomst met een termijn. Likes en bereik zijn signalen onderweg.",
+      story: [
+        { at: "doel", show: ["doel"], state: { doel: "ok" }, tag: "voorbeeld", say: "Een doel is een telbare uitkomst in de echte wereld, met een termijn.", lines: ["Geen doel: meer bekendheid in de regio", "Geen doel: actiever op social media", "Telbaar doel: twaalf aanvragen voor een berekening in dertig dagen"] },
+        { at: "signaal", show: ["signaal"], tag: "let-op", say: "Likes, bereik en opens zijn signalen onderweg. Ze geven makkelijk een verkeerd beeld." },
+        { at: "conversie", show: ["conversie"], say: "Wat telt, is een handeling in de echte wereld: een aanvraag, een gesprek, een bestelling." },
+      ] },
+    { id: "nul", title: "Nulmeting: saai, een uur werk, onmisbaar", badge: "techniek", example: { kind: "table", title: "De nulmeting: drie maanden terugkijken", at: "nul", head: ["Maand", "Aanvragen", "Waarvan via de website"], rows: [["Augustus", "5", "3"], ["September", "7", "4"], ["Oktober", "6", "4"]], takeaway: "Zonder campagne ongeveer zes per maand. Pas daartegen zie je wat twaalf betekent." }, body: ["Hoeveel aanvragen kwamen er de afgelopen drie maanden per maand, uit welke bron? Zonder dat kun je achteraf niet zeggen wat de campagne toevoegde."],
+      lead: "Hoe staat het nu, voordat de campagne begint? Kijk naar de nulmeting.",
+      takeaway: "Zonder nulmeting kun je achteraf niet zeggen wat de campagne toevoegde.",
+      story: [
+        { at: "nul", show: ["nul"], state: { nul: "ok" }, tag: "meting", say: "Tel hoeveel aanvragen er de afgelopen drie maanden per maand binnenkwamen, en uit welke bron.", lines: ["Augustus: 5 aanvragen, waarvan 3 via de website", "September: 7, waarvan 4 via de website", "Oktober: 6, waarvan 4 via de website"] },
+        { at: "oordeel", flow: [["nul", "oordeel", "data"]], tag: "definitie", say: "Dat is je nulmeting. Zonder campagne kwamen er ongeveer zes per maand. Pas daartegen zie je wat twaalf betekent." },
+      ] },
+    { id: "conversie", title: "Eén primaire conversie", badge: "techniek", example: { kind: "list", title: "Van eerste blik tot aanvraag: wat telt?", at: "conversie", numbered: true, items: [{ text: "Iemand ziet de advertentie", note: "signaal" }, { text: "Klikt door naar de landingspagina", note: "tussenstap" }, { text: "Vult het formulier voor een berekening in", state: "ok", note: "primaire conversie" }, { text: "Tekent de offerte", note: "volg je ook, maar komt te laat om op te sturen" }], takeaway: "Alleen de derde regel telt als 'het werkte'. De rest is context." }, body: ["De ene handeling die je telt als \"het werkte\": het formulier, de aanvraag, de afspraak. Alles ervoor (klik, bezoek, open) is tussenstap; alles erna (omzet) volg je ook, maar komt te laat om op te sturen."],
+      lead: "Van eerste blik tot aanvraag: kijk welke handeling telt als 'het werkte'.",
+      takeaway: "Eén primaire conversie telt. Alles ervoor en erna is context.",
+      story: [
+        { at: "signaal", flow: [["campagne", "signaal", "event"]], tag: "voorbeeld", say: "Iemand ziet de advertentie en klikt door naar de landingspagina. Dat zijn tussenstappen, nog geen resultaat." },
+        { at: "conversie", flow: [["campagne", "conversie", "ok"]], state: { conversie: "ok" }, tag: "definitie", say: "De primaire conversie is de ene handeling die telt als 'het werkte'. Hier: het formulier voor een berekening invullen." },
+        { at: "oordeel", flow: [["conversie", "oordeel", "data"]], tag: "let-op", say: "Omzet volg je ook, maar die komt te laat om je campagne op bij te sturen.", lines: ["Tekent de offerte: volg je, maar komt te laat om op te sturen"] },
+      ] },
     {
       id: "check",
       title: "Controleer jezelf",
       badge: "check",
       example: { kind: "table", title: "Twee posts uit dezelfde week", at: "signaal", head: ["Post", "Likes", "Aanvragen"], rows: [["A", "400", "0"], ["B", "12", "3"]] },
       body: ["Post A: vierhonderd likes, nul aanvragen. Post B: twaalf likes, drie aanvragen. Welke is geslaagd?"],
+      lead: "Twee posts uit dezelfde week. Welke werkte?",
+      story: [
+        { at: "signaal", tag: "meting", say: "Twee posts uit dezelfde week, naast elkaar.", lines: ["Post A: 400 likes, 0 aanvragen", "Post B: 12 likes, 3 aanvragen"] },
+      ],
       choice: {
         prompt: "Welke post werkte?",
         options: [
@@ -214,6 +474,14 @@ export const nulmetingScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Doel als telbare uitkomst over dertig dagen, nulmeting vóór je iets doet, één primaire conversie. Leg het vast op één pagina vóór de start."], flow: "all", state: { oordeel: "ok" } },
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Doel als telbare uitkomst over dertig dagen, nulmeting vóór je iets doet, één primaire conversie. Leg het vast op één pagina vóór de start."],
+      lead: "Drie dingen die je vastlegt voordat de campagne start.",
+      takeaway: "Doel, nulmeting en één primaire conversie op één pagina, vóór de start.",
+      story: [
+        { at: "doel", say: "Een doel is een telbare uitkomst over een vaste termijn, zoals dertig dagen." },
+        { at: "nul", say: "De nulmeting doe je voordat je iets verandert. Daartegen meet je straks het resultaat." },
+        { at: "conversie", tag: "let-op", say: "Kies één primaire conversie, en leg alles vast op één pagina vóór de start." },
+      ],
+      flow: "all", state: { oordeel: "ok" } },
   ],
 });

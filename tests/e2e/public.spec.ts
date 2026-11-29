@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { finishLesson } from "./helpers";
+import { finishLesson, startLesson } from "./helpers";
 
 test.describe("public site", () => {
   test("homepage loads with hero, product showcase and primary CTAs", async ({ page }) => {
@@ -69,6 +69,8 @@ test.describe("public site", () => {
     await page.goto("/");
     await page.getByRole("link", { name: /Start de eerste les gratis/ }).first().click();
     await expect(page).toHaveURL(/\/courses\/ai-voor-ondernemers\/preview\/ai-zonder-jargon/);
+    // De les begint met een opening (op een telefoon zonder podium); daarna staat het podium er.
+    await startLesson(page);
     const stage = page.locator("[data-scene]");
     await expect(stage).toBeVisible();
     // De laatste stap ís de afronding (geen venster); daar staat de vervolgstap: een account maken en verder met les 2.

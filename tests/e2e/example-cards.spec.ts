@@ -58,14 +58,9 @@ test.describe("walkthrough: de les op het podium", () => {
     const insight = canvas.locator("[data-walk-insight]");
     await insight.hover();
     await expect(insight).toContainText("Dit neem je mee");
+    // Met eigen momenten staat het voorbeeld in de momenten zelf (zoals de referentieles): geen aparte kaart.
     await expect(canvas.locator('[data-example="table"]')).toHaveCount(0);
-    await insight.getByRole("button", { name: "Bekijk het voorbeeld" }).click();
-    await expect(canvas.locator('[data-example="table"]')).toContainText("Waarom wij?");
-    await expect.poll(async () => {
-      const card = await canvas.locator("[data-example-card]").boundingBox();
-      const model = await canvas.locator('[data-object="positionering"]').boundingBox();
-      return Boolean(card && model && model.x + model.width < card.x);
-    }).toBe(true);
+    await expect(insight.locator("[data-walk-example]")).toHaveCount(0);
     // Inspector met uitleg.
     await canvas.getByRole("button", { name: "Vier antwoorden: bekijken" }).click();
     await expect(canvas.locator("[data-inspect]")).toContainText("De basis, nog geen keuze");

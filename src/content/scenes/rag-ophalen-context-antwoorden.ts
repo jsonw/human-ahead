@@ -1,4 +1,10 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/**
+ * Leermomenten bij een vaste tijdlijn: de kijkwijzer (guide) en de nummers (marks) komen uit
+ * dezelfde lijst, zodat ze nooit uit elkaar lopen. `t` is het begin van het moment op de tijdlijn.
+ */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Scène: ophalen, context geven, antwoorden (RAG).
@@ -9,6 +15,13 @@ import { defineScene } from "@/engine/types";
 export const ragScene = defineScene({
   id: "rag-ophalen-context-antwoorden",
   title: "Ophalen, context geven, antwoorden",
+  opening: {
+    about: "Hoe een assistent antwoordt uit jouw kennisbank, in drie stappen: ophalen, context geven, antwoorden.",
+    why: "In de vorige les zag je een chatbot die goed klinkt maar onveilig is. Met RAG koppel je antwoorden aan je eigen kennis, zodat je ze kunt controleren.",
+    learn: ["Ophalen, context geven en antwoorden, zonder techniek", "Waarom dit verzinsels vermindert maar niet wegneemt", "Drie plekken waar het alsnog misgaat, en hoe je ze opmerkt"],
+    doing: "Je bekijkt drie missers, vergelijkt een antwoord met en zonder kennisbank, en kiest wat er gebeurt zonder passende regel.",
+    takeaway: "De bron naast het antwoord als controlemiddel. In de volgende les zie je wanneer AI het gesprek moet overdragen.",
+  },
   version: 1,
   reviewedAt: "2026-11-20",
   sources: [
@@ -69,6 +82,13 @@ export const ragScene = defineScene({
         "\"Krijg ik nog subsidie als ik de warmtepomp pas in januari laat plaatsen?\" Zonder kennisbank formuleert het model een aannemelijk antwoord uit algemene kennis. Het klinkt zeker. Het is niet te controleren.",
         "In de vorige les zag je precies dit misgaan. Het mechanisme dat het moet voorkomen heet RAG, en vrijwel elke serieuze klantcontacttool gebruikt het.",
       ],
+      lead: "Een klant stelt een vraag over subsidie. Kijk wat er gebeurt zonder kennisbank.",
+      takeaway: "Een antwoord zonder bron klinkt even zeker, maar je kunt het nergens tegen controleren.",
+      ...moments([
+        { t: 0, at: "klant", tag: "voorbeeld", say: "Een klant van een installateur van warmtepompen stelt een vraag.", lines: ["'Krijg ik nog subsidie als ik de warmtepomp pas in januari laat plaatsen?'"] },
+        { t: 1450, at: "model", say: "Zonder kennisbank formuleert het model een aannemelijk antwoord uit algemene kennis." },
+        { t: 3600, at: "antwoord", tag: "let-op", say: "Het antwoord klinkt zeker, maar er staat geen bron bij. Je kunt het nergens tegen controleren.", lines: ["Assistent: 'Ja, de subsidie loopt gewoon door in het nieuwe jaar. U ontvangt hetzelfde bedrag als nu.'", "Bron: geen"] },
+      ]),
       changes: ["Klant, vraag, model", "Antwoord zonder bron"],
       metrics: [{ id: "bron", label: "Bron bij het antwoord", value: "geen" }, { id: "risico", label: "Risico", value: "verzinsel mogelijk" }],
       alt: "Een klant stelt een vraag. De vraag reist via een boog rechtstreeks naar het taalmodel, dat een antwoord oplevert met een waarschuwing: er is geen bron.",
@@ -110,6 +130,13 @@ export const ragScene = defineScene({
         "RAG is die instructie, maar dan voor een model. Letterlijk: ophalen, context geven, antwoorden.",
       ],
       callout: { title: "Waar de metafoor stopt", body: "Een medewerker zegt uit zichzelf \"dat weet ik niet\". Een model doet dat niet vanzelf; dat moet in de instructie én in het ontwerp staan. Daarover gaat stap 8." },
+      lead: "Hoe laat je een nieuwe medewerker antwoorden? Precies zo werkt RAG.",
+      takeaway: "Met RAG antwoordt het model uit jouw kennisbank in plaats van uit zijn hoofd.",
+      ...moments([
+        { t: 300, at: "kennis", tag: "voorbeeld", say: "Een nieuwe medewerker hoeft niet alles uit zijn hoofd te weten. Je geeft hem de map met antwoorden.", lines: ["Hier is de map met antwoorden.", "Zoek de vraag op, en lees voor wat er staat.", "Staat het er niet in? Kom dan naar mij."] },
+        { t: 1300, at: "kennis", tag: "definitie", say: "RAG is die instructie, maar dan voor een model: ophalen, context geven, antwoorden.", lines: ["De kennisbank: jouw vaste antwoorden als genummerde regels", "Elke regel heeft een eigenaar en een controledatum"] },
+        { t: 1650, at: "kennis", tag: "let-op", say: "Hier stopt de vergelijking. Een medewerker zegt uit zichzelf 'dat weet ik niet'. Een model doet dat niet vanzelf." },
+      ]),
       changes: ["Kennisbank met regels", "Directe lijn naar het model vervaagt"],
       metrics: [{ id: "risico", label: "Risico", value: "wordt controleerbaar" }],
       alt: "De directe lijn van vraag naar model vervaagt. Onderaan verschijnt een kennisbank met drie regels: garantie, levertijd, subsidie.",
@@ -147,6 +174,13 @@ export const ragScene = defineScene({
         "De klantvraag komt binnen. Het systeem zoekt in je kennisbank naar de regels die er het meest op lijken, niet op trefwoord maar op betekenis. \"Waar blijft mijn spul\" en \"is mijn bestelling al verstuurd\" vinden allebei de regel over levertijd.",
         "Meestal komen er drie tot vijf regels terug. Hier: subsidie, plandata en levertijd. De regel over garantie blijft liggen.",
       ],
+      lead: "Stap 1: de klantvraag gaat naar de zoekstap. Kijk wat die vindt.",
+      takeaway: "De zoekstap zoekt op betekenis en haalt een handvol regels op die op de vraag lijken.",
+      ...moments([
+        { t: 0, at: "zoeker", tag: "definitie", say: "Ophalen: het systeem zoekt in je kennisbank naar de regels die het meest op de vraag lijken. Op betekenis, niet alleen op trefwoord." },
+        { t: 800, at: "zoeker", tag: "voorbeeld", say: "Daardoor vinden verschillende woorden dezelfde regel.", lines: ["'Waar blijft mijn spul?'", "'Is mijn bestelling al verstuurd?'", "Allebei vinden ze de regel over levertijd."] },
+        { t: 1900, at: "subsidie", tag: "voorbeeld", say: "Vaak komen er een paar regels terug, bijvoorbeeld drie tot vijf. Hier zitten subsidie en levertijd erbij; garantie niet.", lines: ["12 · subsidie: gaat over subsidie en plaatsing, opgehaald", "9 · levertijd: gaat deels over wanneer, opgehaald", "4 · garantie: lijkt niet op de vraag, niet opgehaald"] },
+      ]),
       changes: ["Ophalen", "Drie regels gevonden, één niet"],
       metrics: [{ id: "bron", label: "Bron bij het antwoord", value: "3 regels opgehaald" }],
       alt: "Een ophaalblok verschijnt. De vraag reist ernaartoe, de kennisbank stuurt een pakketje; de regels subsidie en levertijd lichten op, de garantieregel blijft grijs.",
@@ -190,6 +224,13 @@ export const ragScene = defineScene({
         "De gevonden regels gaan, samen met de klantvraag en jouw instructie, als één pakket naar het model. De instructie zegt in essentie: beantwoord deze vraag uitsluitend met wat hieronder staat, noem de regel die je gebruikt, en zeg het als het antwoord er niet in staat.",
         "Het model ziet alleen dit pakket. Niet je hele kennisbank, niet het vorige gesprek.",
       ],
+      lead: "Stap 2: de gevonden regels gaan samen met de vraag in één pakket naar het model.",
+      takeaway: "Het model ziet alleen dit pakket: niet je hele kennisbank, niet het vorige gesprek.",
+      ...moments([
+        { t: 0, at: "venster", tag: "definitie", say: "Context geven: de gevonden regels, de klantvraag en jouw instructie gaan als één pakket naar het model." },
+        { t: 950, at: "venster", tag: "voorbeeld", say: "De instructie in dat pakket zegt in essentie dit.", lines: ["Beantwoord de vraag alleen met de regels hieronder.", "Noem de regel die je gebruikt.", "Staat het antwoord er niet in, zeg dat dan."] },
+        { t: 1900, at: "venster", tag: "let-op", say: "Het model ziet alleen dit pakket. Niet je hele kennisbank, en niet het vorige gesprek.", lines: ["Regel 12 · subsidie: geldt ook bij plaatsing in een volgend jaar; aanvragen na plaatsing, met onze factuur."] },
+      ]),
       changes: ["Contextvenster gevuld"],
       metrics: [{ id: "bron", label: "Bron bij het antwoord", value: "instructie + 3 regels + vraag" }],
       alt: "Een geheugenblok verschijnt: het contextvenster. Vanuit het ophaalblok en de twee gevonden regels reizen pakketjes het venster in, dat groen wordt.",
@@ -230,6 +271,13 @@ export const ragScene = defineScene({
         "Het model leest het pakket en formuleert. Als alles goed gaat, is het antwoord jouw kennisbankregel, herschreven naar de vraag van de klant, in jouw toon, met het nummer van de regel eronder.",
         "Dat conceptantwoord gaat naar de medewerker, die het antwoord én de bron ziet. Die bron is straks het belangrijkste controlemiddel.",
       ],
+      lead: "Stap 3: het model formuleert een antwoord. Kijk wat de medewerker te zien krijgt.",
+      takeaway: "Het antwoord is jouw regel, herschreven naar de vraag, met het nummer eronder.",
+      ...moments([
+        { t: 800, at: "model", tag: "definitie", say: "Het model leest het pakket en formuleert. Gaat alles goed, dan is het antwoord jouw regel, herschreven naar de vraag." },
+        { t: 2100, at: "concept", tag: "voorbeeld", say: "Het conceptantwoord, met de bron eronder.", lines: ["Ja, ook bij plaatsing in januari kunt u subsidie aanvragen.", "Dat doet u zelf, na de plaatsing, met onze factuur erbij.", "Bron: regel 12 · subsidie · gecontroleerd 4 november"] },
+        { t: 3100, at: "medewerker", tag: "let-op", say: "Het concept gaat naar de medewerker, die het antwoord én de bron ziet. Die bron is het belangrijkste controlemiddel." },
+      ]),
       changes: ["Taalmodel formuleert", "Conceptantwoord met bron", "Medewerker"],
       metrics: [{ id: "bron", label: "Bron bij het antwoord", value: "regel 12 · subsidie" }, { id: "risico", label: "Risico", value: "controleerbaar" }],
       alt: "Het pakket reist naar het model, dat een conceptantwoord oplevert. Het concept gaat naar de medewerker, die het groen markeert.",
@@ -267,6 +315,10 @@ export const ragScene = defineScene({
         takeaway: "Voor elke misser is er een plek om te kijken, en die staat steeds naast het antwoord.",
       },
       body: ["Elke stap kan apart misgaan, en elk heeft een eigen symptoom. Kies een misser en kijk wat de medewerker ziet."],
+      lead: "Ook met RAG kan het misgaan. Kijk waar, en waaraan je het ziet.",
+      ...moments([
+        { t: 0, at: "zoeker", tag: "let-op", say: "Elke stap kan apart misgaan, en elke misser heeft een eigen symptoom.", lines: ["Verkeerd opgehaald: het antwoord gaat over een andere vraag", "Verkeerd gecombineerd: elk deel klopt, het geheel niet", "Verouderde bron: de regel zelf klopt niet meer"] },
+      ]),
       changes: ["Keuze: welke misser"],
       alt: "De hele keten staat in beeld. Per gekozen misser speelt de scène het symptoom: een verkeerde regel die oplicht, twee regels die onterecht samen in het antwoord komen, of een bron met een oude controledatum.",
       timeline: [
@@ -346,6 +398,10 @@ export const ragScene = defineScene({
         takeaway: "Beide klinken even zeker. Alleen de tweede kun je nakijken.",
       },
       body: ["Dezelfde vraag, twee keer. Het verschil is niet \"klopt\" tegenover \"klopt niet\". Het verschil is \"controleerbaar\" tegenover \"niet controleerbaar\"."],
+      lead: "Dezelfde vraag, twee keer. Kijk wat het echte verschil is.",
+      ...moments([
+        { t: 0, at: "antwoord", tag: "definitie", say: "Het verschil is niet 'klopt' tegenover 'klopt niet'. Het verschil is 'controleerbaar' tegenover 'niet controleerbaar'." },
+      ]),
       changes: ["Keuze: zonder of met kennisbank"],
       alt: "Keuze tussen twee routes voor dezelfde vraag: rechtstreeks naar het model zonder bron, of via ophalen en context met een bron bij het antwoord.",
       timeline: [
@@ -419,6 +475,11 @@ export const ragScene = defineScene({
         "De instructie \"antwoord alleen uit de context\" is een instructie, geen slot. Een model volgt haar bijna altijd. Niet altijd. Bij een vraag die net buiten de context valt, vult het soms aan uit algemene kennis, in dezelfde zelfverzekerde toon.",
         "Een klant vraagt iets waar geen regel over bestaat. Wat doet je ontwerp?",
       ],
+      lead: "Een vraag waar geen regel over bestaat. Wat doet je ontwerp?",
+      ...moments([
+        { t: 0, at: "venster", tag: "let-op", say: "'Antwoord alleen uit de context' is een instructie, geen slot. Een model volgt haar meestal, maar niet altijd." },
+        { t: 800, at: "zoeker", tag: "voorbeeld", say: "Een klant vraagt iets waar geen regel over bestaat. De zoekstap vindt niets.", lines: ["Klant: 'Kunnen jullie bij het plaatsen ook mijn zonnepanelen verplaatsen?'", "Ophalen: 0 passende regels gevonden."] },
+      ]),
       changes: ["Keuze: wat gebeurt er zonder passende regel"],
       alt: "Een vraag zonder passende regel. De keuze laat zien wat er gebeurt als je hoopt dat het model het zelf zegt, en wat er gebeurt met een ingebouwde uitzondering.",
       timeline: [
@@ -487,6 +548,10 @@ export const ragScene = defineScene({
         ],
       },
       body: ["Een antwoord klopt met de kennisbank, maar gaat over een andere vraag dan de klant stelde. Welke misser is dit?"],
+      lead: "Een concept dat klopt met de kennisbank. Welke misser is dit?",
+      ...moments([
+        { t: 0, at: "concept", tag: "voorbeeld", say: "Dit ziet de medewerker op het scherm.", lines: ["Vraag: Kan ik de warmtepomp nog terugsturen als hij niet bevalt?", "Concept: De compressor heeft vijf jaar garantie. Bij een defect komen we kosteloos langs.", "Bron: regel 4 · garantie · gecontroleerd 2 oktober"] },
+      ]),
       changes: ["Kennischeck"],
       alt: "De keten staat stil. De keuze toetst welke van de drie missers bij het symptoom hoort.",
       timeline: [
@@ -510,6 +575,13 @@ export const ragScene = defineScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["RAG: ophalen, context geven, antwoorden. Het model leest je kennisbank in plaats van uit zijn hoofd te antwoorden. Drie missers, elk met een eigen symptoom. De bron naast het antwoord is je belangrijkste controlemiddel. En \"alleen uit de context\" is een instructie, geen garantie: ontwerp de uitzondering zelf."],
+      lead: "Drie stappen, drie missers, en één controlemiddel.",
+      takeaway: "RAG maakt antwoorden controleerbaar, niet foutloos. Laat de bron zien en ontwerp zelf wat er gebeurt zonder passende regel.",
+      ...moments([
+        { t: 900, at: "zoeker", tag: "definitie", say: "RAG: ophalen, context geven, antwoorden. Het model leest je kennisbank in plaats van uit zijn hoofd te antwoorden." },
+        { t: 2500, at: "medewerker", say: "Drie missers, elk met een eigen symptoom. De bron naast het antwoord is je belangrijkste controlemiddel." },
+        { t: 3350, at: "antwoord", tag: "let-op", say: "'Alleen uit de context' is een instructie, geen garantie. Ontwerp zelf wat er gebeurt als er geen passende regel is." },
+      ]),
       changes: ["De hele keten in één beeld"],
       metrics: [{ id: "bron", label: "Bron bij het antwoord", value: "altijd zichtbaar voor de medewerker" }, { id: "risico", label: "Risico", value: "controleerbaar" }],
       alt: "Alles staat in beeld: klant, vraag, ophalen, kennisbank met regels, contextvenster, model, conceptantwoord, medewerker en antwoord. Eén pakketje loopt de hele route en het antwoord wordt groen.",

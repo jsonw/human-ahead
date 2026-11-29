@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { finishLesson, throughMoments } from "./helpers";
+import { finishLesson, startLesson } from "./helpers";
 
 /**
  * Referentieles "Wat is GEO en wat verandert er werkelijk?" (audit 27-11-2026). Controleert wat de
@@ -21,6 +21,8 @@ async function open(page: Page, step = 1) {
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${URL}#stap-${step}`);
+  // Stap 1 begint met de opening van de les (op een telefoon zonder podium).
+  if (step === 1) await startLesson(page);
   await expect(page.locator("[data-scene]")).toBeVisible();
 }
 

@@ -32,6 +32,13 @@ function grid(objects: ObjSpec[], o: { perRow: number; col: number; row: number;
 export const inventariseerWatErAlGebruiktWordtScene = buildScene({
   id: "inventariseer-wat-er-al-gebruikt-wordt",
   title: "Inventariseer wat er al gebruikt wordt",
+  opening: {
+    about: "Hoe je in een uur een eerlijk register maakt van alle AI-tools die in je bedrijf worden gebruikt.",
+    why: "In de vorige les schreef je een probleemkaart. Voordat je een oplossing kiest, wil je weten welke tools er al zijn, ook de tools waar niemand toestemming voor vroeg.",
+    learn: ["Waarom beleid, privacy en ROI beginnen bij een register", "Amnestie als voorwaarde voor een eerlijke lijst", "Eén regel per tool en taak, met accounttype, gegevens en maandbedrag"],
+    doing: "Je volgt de vijf stappen bij Van Dijk Installatie en beslist hoe je reageert op een eerlijk antwoord dat schrikt.",
+    takeaway: "Een werkwijze voor je eigen register. In de volgende les bepaal je daarmee in welke fase je bedrijf zit.",
+  },
   objective: "Een eerlijk register in een uur: amnestie, drie vragen per persoon, één regel per tool en taak, en de regels die aandacht vragen gemarkeerd.",
   outcomes: [
     "Waarom je zonder register geen beleid, privacy of ROI kunt regelen.",
@@ -69,8 +76,13 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         takeaway: "Beleid, privacy en ROI beginnen alle drie bij dezelfde lijst.",
       },
       body: ["Je kunt geen beleid schrijven voor tools die je niet kent, geen privacy regelen voor gegevens waarvan je niet weet waar ze staan, en geen ROI berekenen zonder te weten wat er nu al wordt betaald. Daarom begint alles bij een register. Niet een audit, geen controle: een eerlijke lijst van wat er in je bedrijf met AI gebeurt, inclusief de tools waar niemand toestemming voor heeft gevraagd."],
-      show: ["tools", "team", "register"],
-      flow: [{ from: "tools", to: "team", kind: "dependency", tone: "data" }],
+      lead: "Zonder lijst van wat er gebruikt wordt, kun je niets regelen. Kijk waarom.",
+      takeaway: "Beleid, privacy en ROI beginnen alle drie bij dezelfde lijst: het register.",
+      story: [
+        { at: "tools", show: ["tools"], tag: "voorbeeld", say: "In veel bedrijven wordt al AI gebruikt, vaak ook buiten de goedgekeurde tools om.", lines: ["Gratis versies en privé-accounts", "AI-functies in software die je al hebt, zoals mail of planning"] },
+        { at: "team", flow: [{ from: "tools", to: "team", kind: "dependency", tone: "data" }], tag: "vraag", say: "Drie vragen die de eigenaar van Van Dijk zonder overzicht niet kan beantwoorden.", lines: ["Mag een monteur klantadressen in een assistent zetten? Welke assistent gebruikt hij?", "Waar staan de gegevens van mevrouw Smit? In welke tools zijn ze geplakt?", "Levert AI ons iets op? Wat kost het nu al?"] },
+        { at: "register", show: ["register"], tag: "definitie", say: "Daarom begint alles bij een register: een eerlijke lijst van wat er in je bedrijf met AI gebeurt. Geen audit, geen controle.", lines: ["Ook de tools waar niemand toestemming voor heeft gevraagd"] },
+      ],
     },
     {
       id: "amnestie",
@@ -92,9 +104,13 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         takeaway: "Het bericht zegt waarom je het vraagt, en belooft wat er níet gebeurt.",
       },
       body: ["Stuur het team een kort bericht, in je eigen woorden: je wilt weten welke AI-tools er worden gebruikt, ook privé-accounts en gratis versies voor werk. Niemand krijgt hier gedoe over; je hebt het nodig om goede afspraken te maken, niet om te controleren. Meen het. Een reprimande na deze oproep maakt dit de laatste eerlijke inventarisatie die je ooit doet."],
-      flow: [["eigenaar", "team", "request"]],
-      state: { eigenaar: "ok", team: "ok" },
-      highlight: ["eigenaar"],
+      lead: "Een eerlijke lijst krijg je alleen als niemand gedoe krijgt. Kijk hoe je dat aankondigt.",
+      takeaway: "Het bericht zegt waarom je het vraagt, en belooft wat er níet gebeurt. Meen het.",
+      story: [
+        { at: "eigenaar", highlight: ["eigenaar"], state: { eigenaar: "ok" }, tag: "definitie", say: "Amnestie: je belooft vooraf dat eerlijke antwoorden geen gevolgen hebben. Dat is de voorwaarde voor een eerlijke lijst." },
+        { at: "team", flow: [["eigenaar", "team", "request"]], tag: "voorbeeld", say: "Stuur het team een kort bericht, in je eigen woorden.", lines: ["'Ik wil weten welke AI-tools jullie voor werk gebruiken.'", "'Ook gratis versies, privé-accounts en de AI-knop in je mail of planning.'", "'Niemand krijgt hier gedoe over. Ik heb het nodig om goede afspraken te maken.'", "'Vrijdag loop ik met ieder van jullie tien minuten de lijst door.'"] },
+        { at: "team", state: { team: "ok" }, tag: "let-op", say: "Meen het. Een reprimande na deze oproep maakt dit de laatste eerlijke inventarisatie die je ooit doet." },
+      ],
     },
     {
       id: "vragen",
@@ -119,8 +135,14 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         "Eén regel per combinatie van tool en taak. Accounttype: privé/gratis, zakelijk zonder of zakelijk met verwerkersovereenkomst. Weet je het niet, schrijf 'onbekend'. Dat is ook informatie.",
       ],
       callout: { title: "De vraag die mensen laat schrikken", body: "Vrijwel iedereen heeft wel eens een klantmail met naam in een gratis account geplakt. Reageer neutraal: noteren, niet oordelen. Je lost het later op door het goedgekeurde account de makkelijkste route te maken." },
-      flow: [{ from: "team", to: "register", tone: "data", count: 3 }],
-      state: { register: "busy" },
+      lead: "Drie vragen per persoon, en hoe je de antwoorden opschrijft.",
+      takeaway: "Dezelfde tool kan twee keer in het register staan, omdat de taak en de gegevens verschillen.",
+      story: [
+        { at: "team", tag: "vraag", say: "Stel iedereen drie vragen. Hoe preciezer het antwoord, hoe bruikbaarder.", lines: ["Welke AI-tools gebruik je voor werk, ook AI-functies in je mail, klantsysteem of planning?", "Waarvoor precies? 'Offertes herschrijven', niet 'schrijven'.", "Wat gaat erin: klantnamen, mails, cijfers, of alleen algemene vragen?"] },
+        { at: "register", flow: [{ from: "team", to: "register", tone: "data", count: 3 }], state: { register: "busy" }, tag: "definitie", say: "Schrijf één regel per combinatie van tool en taak, met het accounttype erbij.", lines: ["Privé of gratis", "Zakelijk zonder verwerkersovereenkomst", "Zakelijk met verwerkersovereenkomst", "Onbekend: dat is ook informatie"] },
+        { at: "register", tag: "voorbeeld", say: "Vier regels uit het register van Van Dijk.", lines: ["Zakelijke assistent, offertes herschrijven: zakelijk met overeenkomst, klantnamen", "Gratis assistent op de telefoon, storingscodes opzoeken: privé, geen gegevens", "Gratis assistent op de telefoon, berichten aan klanten: privé, naam en adres", "Transcriptie-app, keukentafelgesprek uitwerken: account en gegevens onbekend"] },
+        { at: "team", tag: "let-op", say: "Veel mensen hebben wel eens een klantmail met naam in een gratis account geplakt. Reageer neutraal: noteren, niet oordelen." },
+      ],
     },
     {
       id: "markeer",
@@ -140,9 +162,13 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         takeaway: "Een markering is geen schandaal, maar de plek waar het eerst een beter alternatief moet komen.",
       },
       body: ["Markeer elke regel waar 'wel persoonsgegevens' samenvalt met 'privé/gratis' of 'onbekend'. Dit zijn geen schandalen; het zijn de regels die als eerste een goed alternatief nodig hebben. Markeer ook de regels met status 'beoordelen': vaak zit daar een echte behoefte achter."],
-      flow: [["register", "markering", "data"]],
-      state: { register: "ok", markering: "warn" },
-      highlight: ["markering"],
+      lead: "Welke regels vragen als eerste aandacht?",
+      takeaway: "Een markering is geen schandaal, maar de plek waar het eerst een beter alternatief moet komen.",
+      story: [
+        { at: "markering", flow: [["register", "markering", "data"]], state: { register: "ok", markering: "warn" }, highlight: ["markering"], tag: "definitie", say: "Markeer elke regel waar persoonsgegevens samenvallen met een privé, gratis of onbekend account." },
+        { at: "markering", tag: "voorbeeld", say: "Bij Van Dijk krijgen deze regels een markering.", lines: ["Gratis assistent, berichten aan klanten: naam en adres in een privé-account", "Transcriptie-app: account en gegevens onbekend", "Beeldgenerator, status 'beoordelen': daar zit een echte behoefte achter", "Geen markering: storingscodes zonder gegevens, offertes in het zakelijke account"] },
+        { at: "markering", tag: "let-op", say: "Dit zijn geen schandalen. Het zijn de regels die als eerste een goed alternatief nodig hebben." },
+      ],
     },
     {
       id: "kosten",
@@ -163,8 +189,13 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         takeaway: "Twee posten kwamen pas boven tafel toen iemand de afschriften doorliep.",
       },
       body: ["Voeg een kolom toe met het maandbedrag per tool, uit de bankafschriften of de creditcardafrekening. Niet geschat. Tel op. Dit getal is de kostenkant van je ROI-case, en het is bijna altijd hoger dan je dacht."],
-      flow: [["register", "kosten", "data"]],
-      state: { kosten: "ok" },
+      lead: "Wat kost AI je nu al? Tel het, uit de afschriften.",
+      takeaway: "Tel uit de afschriften, niet uit je hoofd. Dit getal is de kostenkant van je ROI-case.",
+      story: [
+        { at: "kosten", flow: [["register", "kosten", "data"]], state: { kosten: "ok" }, tag: "definitie", say: "Zet bij elke tool het maandbedrag, uit de bankafschriften of de creditcardafrekening. Niet geschat." },
+        { at: "kosten", tag: "meting", say: "Het maandbedrag van Van Dijk, opgeteld.", lines: ["Zakelijke assistent, drie accounts: € 75 (creditcard)", "AI-module planningssoftware: € 40 (bankafschrift)", "Transcriptie-app € 15; beeldgenerator € 12 (declaratie van een monteur)", "Totaal: € 142 per maand"] },
+        { at: "kosten", tag: "let-op", say: "Twee posten kwamen pas boven tafel toen iemand de afschriften doorliep. Het totaal is vaak hoger dan je dacht." },
+      ],
     },
     {
       id: "van-dijk",
@@ -179,9 +210,14 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         takeaway: "Niemand deed iets verkeerd; er had alleen nooit iemand gevraagd wat er mocht.",
       },
       body: ["Van Dijk Installatie verwachtte twee tools: de zakelijke assistent op kantoor en de AI-functies in de planningssoftware. Het register telde zeven regels. Niemand had iets verkeerd gedaan; niemand had ooit gevraagd wat er mocht."],
-      callout: { title: "De twee gemarkeerde regels", body: "Twee monteurs gebruikten een gratis assistent op hun telefoon om storingscodes op te zoeken en om berichten aan klanten te formuleren, met naam en adres erin. Die regels kregen de markering, en de eigenaar wist nu precies waar het beleid over moest gaan." },
-      flow: [["team", "register", "data"], ["register", "markering", "data"], ["register", "beleid", "data"]],
-      state: { register: "ok", markering: "warn", beleid: "ok" },
+      callout: { title: "De gemarkeerde regel", body: "Twee monteurs gebruikten een gratis assistent op hun telefoon om storingscodes op te zoeken en om berichten aan klanten te formuleren, met naam en adres erin. De regel met de klantberichten kreeg de markering: persoonsgegevens in een privé-account. De storingscodes niet, want daar gaan geen gegevens in. Nu wist de eigenaar precies waar het beleid over moest gaan." },
+      lead: "De eigenaar van Van Dijk verwachtte twee tools. Kijk wat het register telde.",
+      takeaway: "Niemand deed iets verkeerd; er had alleen nooit iemand gevraagd wat er mocht.",
+      story: [
+        { at: "register", flow: [["team", "register", "data"]], state: { register: "ok" }, tag: "voorbeeld", say: "Van Dijk Installatie verwachtte twee tools. Het register telde zeven regels.", lines: ["Verwacht: zakelijke assistent op kantoor, AI in de planningssoftware", "Geteld: twee regels zakelijke assistent, één regel planningssoftware", "Geteld: twee regels gratis assistent op de telefoon, twee regels losse apps op kantoor"] },
+        { at: "markering", flow: [["register", "markering", "data"]], state: { markering: "warn" }, tag: "voorbeeld", say: "Twee monteurs gebruikten een gratis assistent op hun telefoon: voor storingscodes, en voor berichten aan klanten met naam en adres." },
+        { at: "beleid", flow: [["register", "beleid", "data"]], state: { beleid: "ok" }, say: "Niemand had iets verkeerd gedaan; er had nooit iemand gevraagd wat er mocht. Nu wist de eigenaar waar het beleid over moest gaan." },
+      ],
       metrics: [
         { id: "verwacht", label: "Verwacht", value: "2 tools" },
         { id: "geteld", label: "Geteld", value: "7 regels" },
@@ -201,6 +237,11 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
         ],
       },
       body: ["Een collega vertelt dat hij klantmails met naam in een gratis account plakt. Wat doe je op dat moment?"],
+      lead: "Vrijdagmiddag. Een monteur geeft een eerlijk antwoord dat schrikt.",
+      story: [
+        { at: "team", tag: "voorbeeld", say: "Je vraagt een monteur welke AI-tools hij voor werk gebruikt, en wat erin gaat.", lines: ["'Die gratis app op mijn telefoon. Ik plak er soms een klantmail in, met naam en adres, voor een net antwoord.'"] },
+        { at: "eigenaar", tag: "vraag", say: "Je hebt amnestie beloofd. Hoe reageer je?" },
+      ],
       choice: {
         prompt: "Een eerlijk antwoord dat schrikt. Hoe reageer je?",
         options: [
@@ -214,8 +255,13 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Zonder register kun je geen beleid, privacy of ROI regelen: je weet dan niet waarover. Amnestie is geen aardigheid maar een voorwaarde voor een eerlijke lijst. Eén regel per tool-en-taak, met accounttype en of er persoonsgegevens in gaan. Het maandbedrag optellen is vijf minuten werk en bijna altijd een verrassing."],
-      flow: "all",
-      state: { eigenaar: "ok", team: "ok", register: "ok", markering: "warn", kosten: "ok", beleid: "ok" },
+      lead: "Een eerlijk register, in vijf stappen.",
+      takeaway: "Je weet nu wat er gebruikt wordt. In de volgende les bepaal je daarmee in welke fase je bedrijf zit.",
+      story: [
+        { at: "eigenaar", state: { eigenaar: "ok", team: "ok" }, say: "Zonder register kun je geen beleid, privacy of ROI regelen. Amnestie is geen aardigheid, maar een voorwaarde voor een eerlijke lijst." },
+        { at: "markering", state: { register: "ok", markering: "warn" }, say: "Eén regel per tool en taak, met accounttype en of er persoonsgegevens in gaan. Markeer waar die twee botsen." },
+        { at: "kosten", flow: "all", state: { kosten: "ok", beleid: "ok" }, say: "Het maandbedrag optellen is vijf minuten werk, en vaak een verrassing." },
+      ],
     },
   ],
 });
@@ -224,6 +270,13 @@ export const inventariseerWatErAlGebruiktWordtScene = buildScene({
 export const doeDeVolwassenheidsmetingScene = buildScene({
   id: "doe-de-volwassenheidsmeting",
   title: "Doe de volwassenheidsmeting",
+  opening: {
+    about: "Twintig vragen in vijf domeinen die laten zien in welke fase je bedrijf zit en waar je volgende stap ligt.",
+    why: "In de vorige les zag je de vier fasen. 'Ongeveer' is niet genoeg om een roadmap op te bouwen; deze meting maakt het precies.",
+    learn: ["Twintig vragen beantwoorden met 0, 1 of 2, en een 2 kunnen laten zien", "Je fase uit het totaal en je zwakste domein uit de verdeling halen", "Een conclusie in één zin, met een actie die binnen een week start"],
+    doing: "Je volgt Mira, een solo-ondernemer, door de meting en trekt zelf een conclusie uit de scores van een ander bedrijf.",
+    takeaway: "Een conclusiezin met je fase, je zwakste domein en een eerste stap. In de volgende les zie je welke afspraken daarbij horen.",
+  },
   objective: "Twintig vragen in vijf domeinen geven een fase en een zwakste domein; samen worden ze één zin met een actie die binnen een week start.",
   outcomes: [
     "Twintig vragen in vijf domeinen beantwoorden met 0, 1 of 2; een 2 moet je kunnen laten zien.",
@@ -256,7 +309,13 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
         takeaway: "Het gevoel klopt half; de meting wijst aan waar de volgende stap zit.",
       },
       body: ["Je weet ongeveer in welke fase je bedrijf zit. 'Ongeveer' is niet genoeg om een roadmap op te bouwen. Deze meting vervangt het gevoel door twintig vragen in vijf domeinen. Het resultaat is geen rapportcijfer; het is een aanwijzing waar je volgende stap zit."],
-      show: ["vragen", "domeinen", "fase", "conclusie"],
+      lead: "Je weet ongeveer waar je staat. Kijk wat twintig vragen daaraan toevoegen.",
+      takeaway: "Het gevoel klopt vaak half. De meting wijst aan waar de volgende stap zit.",
+      story: [
+        { at: "vragen", show: ["vragen"], tag: "voorbeeld", say: "Mira is solo-ondernemer. Zo kijkt ze zelf naar AI in haar bedrijf.", lines: ["'Ik doe al best veel met AI.'", "'Afspraken heb ik eigenlijk niet nodig, ik werk alleen.'"] },
+        { at: "domeinen", show: ["domeinen"], tag: "definitie", say: "De meting vervangt het gevoel door twintig vragen in vijf domeinen, vier vragen per domein.", lines: ["Gebruik en afspraken", "Gegevens", "Mensen", "Meten"] },
+        { at: "fase", show: ["fase", "conclusie"], tag: "meting", say: "Mira's uitkomst: haar gevoel klopte half. Het is geen rapportcijfer, maar een aanwijzing waar haar volgende stap zit.", lines: ["19 van de 40 punten: adopteren", "Afspraken laag, Meten het laagst"] },
+      ],
     },
     {
       id: "wie",
@@ -275,8 +334,13 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
         takeaway: "Waar de twee rondes verschillen, zit de vraag die je eerlijk moet beantwoorden.",
       },
       body: ["Alleen invullen gaat snel en is onbetrouwbaar; je kent je eigen bedrijf te goed en te slecht tegelijk. Vul het zelf in en laat één collega die veel met AI werkt en één die er weinig mee doet hetzelfde doen. De verschillen zijn interessanter dan de scores. Werk je alleen, doe dan een tweede ronde alsof een kritische vriend meekijkt."],
-      flow: [{ from: "invullers", to: "vragen", tone: "request", count: 3 }],
-      state: { invullers: "ok" },
+      lead: "Wie vult de meting in? Niet alleen jij.",
+      takeaway: "Waar invullers verschillen, zit de vraag die je eerlijk moet beantwoorden.",
+      story: [
+        { at: "invullers", flow: [{ from: "invullers", to: "vragen", tone: "request", count: 3 }], state: { invullers: "ok" }, tag: "let-op", say: "Alleen invullen gaat snel, maar is onbetrouwbaar. Je kent je eigen bedrijf te goed en te slecht tegelijk." },
+        { at: "invullers", tag: "definitie", say: "Vul het zelf in, en laat twee collega's het apart doen: één die veel en één die weinig met AI werkt. De verschillen zeggen meer dan de scores." },
+        { at: "invullers", tag: "voorbeeld", say: "Werk je alleen? Doe dan een tweede ronde, alsof een kritische vriend meekijkt. Zo deed Mira het.", lines: ["Gebruik je AI elke week voor een vaste taak? Mira 2, kritische vriend 2", "Kan iemand je afspraken over AI navertellen? Mira 1, kritische vriend 0", "Staat vast welke cliëntgegevens erin mogen? Mira 2, kritische vriend 1"] },
+      ],
     },
     {
       id: "beantwoord",
@@ -295,8 +359,13 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
       },
       body: ["Per vraag drie antwoorden: 0 is nee, 1 is deels of informeel, 2 is ja, en ik kan het laten zien. Dat laatste is de toets: een document, een meting, een lijst. Vier vragen per domein: gebruik, afspraken, gegevens, mensen, meten."],
       callout: { title: "Waar bijna iedereen te hoog scoort", body: "Bij vraag 6, 9 en 13: kan een collega het beleid navertellen, weten medewerkers welke gegevens wel en niet mogen, is de basisopleiding vastgelegd? 'Ze weten het wel' is een 1, geen 2. Vraag het vandaag aan één collega." },
-      flow: [["vragen", "domeinen", "data"]],
-      state: { vragen: "busy" },
+      lead: "Per vraag 0, 1 of 2. Kijk wat een 2 vraagt.",
+      takeaway: "Een 2 kun je laten zien. Wat je alleen denkt te weten, is een 1.",
+      story: [
+        { at: "vragen", state: { vragen: "busy" }, tag: "definitie", say: "Per vraag drie antwoorden. De toets bij een 2: kun je het laten zien, met een document, een meting of een lijst?", lines: ["0: nee", "1: deels of informeel", "2: ja, en ik kan het laten zien"] },
+        { at: "vragen", tag: "voorbeeld", say: "Vraag 6: kan een collega het beleid navertellen?", lines: ["0: er is geen beleid", "1: er is een beleid, en 'ze weten het wel'", "2: een collega vertelt het na, en je kunt het A4 laten zien"] },
+        { at: "domeinen", flow: [["vragen", "domeinen", "data"]], tag: "let-op", say: "Bij drie vragen scoren veel mensen te hoog. 'Ze weten het wel' is een 1, geen 2. Vraag het vandaag aan één collega.", lines: ["Vraag 6: kan een collega het beleid navertellen?", "Vraag 9: weten medewerkers welke gegevens wel en niet mogen?", "Vraag 13: is de basisopleiding vastgelegd?"] },
+      ],
     },
     {
       id: "fase",
@@ -321,9 +390,14 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
         "Tel op, maximaal 40. 0 tot 10: verkennen. 11 tot 20: adopteren. 21 tot 30: integreren. 31 tot 40: opschalen. Een score op de grens? Kies de lagere fase.",
         "Tel daarna per domein, maximaal 8. Het domein met de laagste score is belangrijker dan je totaal, want daar breekt het als je verder bouwt. Verschillen je invullers meer dan twee punten op een domein, dan is de waarheid meestal het laagste antwoord.",
       ],
-      flow: [["domeinen", "fase", "data"], ["domeinen", "zwakste", "data"]],
-      state: { vragen: "ok", fase: "ok", zwakste: "warn" },
-      highlight: ["zwakste"],
+      lead: "Tel op. Het totaal geeft je fase, de verdeling je zwakke plek.",
+      takeaway: "Het totaal zegt in welke fase je zit. Het zwakste domein zegt waar je begint.",
+      story: [
+        { at: "fase", flow: [["domeinen", "fase", "data"]], state: { vragen: "ok", fase: "ok" }, tag: "definitie", say: "Tel alle punten op, maximaal 40. Een score op de grens? Kies de lagere fase.", lines: ["0 tot 10: verkennen", "11 tot 20: adopteren", "21 tot 30: integreren", "31 tot 40: opschalen"] },
+        { at: "zwakste", flow: [["domeinen", "zwakste", "data"]], state: { zwakste: "warn" }, highlight: ["zwakste"], tag: "meting", say: "Tel daarna per domein, maximaal 8 punten. Dit zijn de scores van Mira.", lines: ["Gebruik 7, Afspraken 2, Gegevens 5", "Mensen 4, Meten 1", "Totaal: 19 van 40, dus adopteren"] },
+        { at: "zwakste", tag: "let-op", say: "Het zwakste domein is belangrijker dan je totaal: daar breekt het als je verder bouwt. Bij Mira is dat Meten." },
+        { at: "invullers", tag: "let-op", say: "Verschillen je invullers meer dan twee punten op een domein? Dan klopt het laagste antwoord meestal het best." },
+      ],
     },
     {
       id: "conclusie",
@@ -338,9 +412,13 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
         takeaway: "De rechterzin kan Mira maandag beginnen; aan de linker begint ze nooit.",
       },
       body: ["Format: 'We zitten in fase X met zoveel punten; ons zwakste domein is Y met die score, dus onze eerste stap is Z.' Die zin is het eerste onderdeel van je eindproject en de eerste regel van 'Nu' in je roadmap. Kan de actie niet in één week starten, dan is hij te groot. Maak hem kleiner."],
-      flow: [{ from: "fase", to: "conclusie", kind: "arrow", tone: "data" }, { from: "zwakste", to: "conclusie", kind: "arrow", tone: "data" }],
-      state: { conclusie: "ok" },
-      highlight: ["conclusie"],
+      lead: "Fase en zwakste domein worden één zin, met een eerste stap.",
+      takeaway: "Kan de actie niet binnen een week starten, dan is hij te groot. Maak hem kleiner.",
+      story: [
+        { at: "conclusie", flow: [{ from: "fase", to: "conclusie", kind: "arrow", tone: "data" }, { from: "zwakste", to: "conclusie", kind: "arrow", tone: "data" }], state: { conclusie: "ok" }, highlight: ["conclusie"], tag: "definitie", say: "De conclusie past in één zin, met je fase, je zwakste domein en een eerste stap.", lines: ["'We zitten in fase X met zoveel punten;", "ons zwakste domein is Y met die score,", "dus onze eerste stap is Z.'"] },
+        { at: "conclusie", tag: "voorbeeld", say: "Twee eerste stappen voor Mira. Aan de eerste begint ze nooit; aan de tweede kan ze maandag beginnen.", lines: ["Te groot: 'Een overzicht van alle tijd die AI me oplevert.'", "Start deze week: 'Twee weken bijhouden hoeveel tijd intakeverslagen me kosten.'"] },
+        { at: "conclusie", tag: "let-op", say: "Deze zin komt terug in je eindproject, als eerste regel van Nu in je roadmap. Kan de actie niet binnen een week starten? Maak hem kleiner." },
+      ],
     },
     {
       id: "mira",
@@ -361,8 +439,12 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
       },
       body: ["Mira scoorde 19 punten: hoog op Gebruik, redelijk op Gegevens, laag op Afspraken en Meten. Als solo-ondernemer vond ze beleid eerst overdreven. Het A4-beleid kwam een week later, in een kwartier, vooral als afspraak met zichzelf over wat er met cliëntgegevens gebeurt."],
       callout: { title: "Mira's conclusiezin", body: "'Adopteren, 19 punten; zwakste domein Meten met 1; eerste stap: twee weken bijhouden hoeveel tijd intakeverslagen me kosten, met en zonder assistent.'" },
-      flow: [["domeinen", "fase", "data"], ["domeinen", "zwakste", "data"], { from: "zwakste", to: "conclusie", kind: "arrow", tone: "data" }],
-      state: { fase: "ok", zwakste: "warn", conclusie: "ok" },
+      lead: "Wat Mira met haar uitkomst deed.",
+      takeaway: "Ook als je alleen werkt, helpt een afspraak, al is het vooral met jezelf.",
+      story: [
+        { at: "conclusie", flow: [["domeinen", "fase", "data"], ["domeinen", "zwakste", "data"], { from: "zwakste", to: "conclusie", kind: "arrow", tone: "data" }], state: { fase: "ok", zwakste: "warn", conclusie: "ok" }, tag: "voorbeeld", say: "Mira scoorde hoog op Gebruik, redelijk op Gegevens, laag op Afspraken en Meten. Haar conclusiezin:", lines: ["'Adopteren, 19 punten; zwakste domein Meten met 1;", "eerste stap: twee weken bijhouden hoeveel tijd intakeverslagen me kosten,", "met en zonder assistent.'"] },
+        { at: "conclusie", tag: "voorbeeld", say: "Beleid vond ze eerst overdreven. Een week later schreef ze in een kwartier een A4, vooral als afspraak met zichzelf.", lines: ["Cliëntnamen gaan nooit in de assistent; ik gebruik initialen.", "Intakeverslagen maak ik alleen in mijn zakelijke account.", "Wat naar een cliënt gaat, lees ik zelf na.", "Herzien: 1 juni en 1 december."] },
+      ],
       metrics: [
         { id: "totaal", label: "Totaal", value: "19 van 40" },
         { id: "zwakst", label: "Zwakste domein", value: "Meten, 1 van 8" },
@@ -387,6 +469,10 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
         ],
       },
       body: ["Een bedrijf scoort 26 punten in totaal, maar 2 op Gegevens. Wat zegt de meting?"],
+      lead: "Een hoog totaal en één lage score. Wat zegt de meting?",
+      story: [
+        { at: "domeinen", tag: "meting", say: "Een bedrijf scoort 26 van de 40 punten. Kijk ook naar de verdeling.", lines: ["Gebruik 8, Afspraken 6", "Gegevens 2", "Mensen 5, Meten 5", "Totaal: 26 van 40"] },
+      ],
       choice: {
         prompt: "26 punten, 2 op Gegevens. Welke conclusie klopt?",
         options: [
@@ -400,8 +486,13 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Twintig vragen, vijf domeinen, score 0 tot 2. Een 2 moet je kunnen laten zien. Het totaal geeft je fase; het zwakste domein geeft je volgende stap. Laat minstens één ander invullen; verschillen zijn informatie. De conclusie is één zin met een actie die binnen een week start."],
-      flow: "all",
-      state: { invullers: "ok", vragen: "ok", fase: "ok", zwakste: "warn", conclusie: "ok" },
+      lead: "Twintig vragen, een fase, een zwakste domein en één zin.",
+      takeaway: "Het totaal geeft je fase, het zwakste domein je volgende stap. Die stap start binnen een week.",
+      story: [
+        { at: "vragen", state: { vragen: "ok", invullers: "ok" }, say: "Twintig vragen, vijf domeinen, een score van 0, 1 of 2. Een 2 moet je kunnen laten zien. Laat minstens één ander invullen." },
+        { at: "zwakste", state: { fase: "ok", zwakste: "warn" }, say: "Het totaal geeft je fase. Het zwakste domein geeft je volgende stap." },
+        { at: "conclusie", flow: "all", state: { conclusie: "ok" }, say: "De conclusie is één zin, met een actie die binnen een week start." },
+      ],
     },
   ],
 });
@@ -410,6 +501,13 @@ export const doeDeVolwassenheidsmetingScene = buildScene({
 export const schrijfJeAiBeleidScene = buildScene({
   id: "schrijf-je-ai-beleid",
   title: "Schrijf je AI-beleid",
+  opening: {
+    about: "Je eigen AI-beleid op één A4 schrijven, en testen of je team het begrijpt.",
+    why: "In de vorige les zag je de vijf onderdelen. Nu vul je ze in voor je eigen bedrijf, met je toepassingenregister ernaast.",
+    learn: ["Het sjabloon invullen met het register ernaast", "Risiconiveaus voor je vijf meest gebruikte toepassingen", "Testen op twee lezers; onduidelijkheid is een tekstprobleem"],
+    doing: "Je volgt Van Dijk door vijf stappen en beslist wat je doet als de leestest vastloopt.",
+    takeaway: "Een A4 dat je team kan navertellen. In de volgende les zie je welke regels er voor groen, oranje en rood gelden.",
+  },
   objective: "Het A4-beleid ingevuld met je eigen register, voorbeelden en risiconiveaus, en getest op twee lezers vóór je het deelt.",
   outcomes: [
     "Het sjabloon invullen met het register ernaast; de voorbeelden komen uit wat er echt gebeurt.",
@@ -442,7 +540,13 @@ export const schrijfJeAiBeleidScene = buildScene({
         takeaway: "Pas als een collega het zonder jou kan toepassen, doet het beleid iets.",
       },
       body: ["Een beleid dat op papier staat is stap één. Dat collega's het begrijpen en ernaar handelen is stap twee, en die wordt het vaakst overgeslagen. Deze oefening doet beide: je vult het sjabloon in met je eigen register erbij, en je test het op twee lezers vóór je het deelt."],
-      show: ["register", "beleid", "lezers"],
+      lead: "Een beleid op papier is pas de helft. Kijk wat de andere helft is.",
+      takeaway: "Pas als een collega het zonder jou kan toepassen, doet het beleid iets.",
+      story: [
+        { at: "beleid", show: ["beleid"], tag: "definitie", say: "Stap één: het beleid staat op papier. Stap twee: collega's begrijpen het en handelen ernaar. Die tweede stap wordt vaak overgeslagen." },
+        { at: "beleid", tag: "voorbeeld", say: "Het A4 van Van Dijk, eerst alleen op papier, daarna in gebruik.", lines: ["Stap één: A4 in de gedeelde map, niemand weet wat erin staat", "Stap twee: de monteur weet dat een klantadres niet in de gratis app mag", "Stap twee: kantoor weet wat te doen met een nieuwe tool"] },
+        { at: "lezers", show: ["register", "lezers"], say: "Deze oefening doet beide: je vult het A4 in met je register erbij, en je test het op twee lezers vóór je het deelt." },
+      ],
     },
     {
       id: "invullen",
@@ -466,8 +570,13 @@ export const schrijfJeAiBeleidScene = buildScene({
         "Werk de vijf onderdelen af. Eigenaar en herzieningsdatum: één naam, twee data per jaar. Tools: elke tool uit het register krijgt een status, goedgekeurd, uitfaseren of beoordelen. Gegevens: groen, oranje, rood. Controle: de kernregel en de grens bij beslissingen over mensen. Risiconiveaus.",
         "Schrijf zoals je praat. 'Alles wat naar een klant gaat, leest een mens' is beter dan 'Output bestemd voor externe communicatie wordt onderworpen aan menselijke verificatie'.",
       ],
-      flow: [["register", "beleid", "data"]],
-      state: { beleid: "busy" },
+      lead: "Vijf onderdelen invullen, met het register ernaast.",
+      takeaway: "Elke tool uit het register krijgt een status, in woorden die je ook aan de koffietafel gebruikt.",
+      story: [
+        { at: "register", flow: [["register", "beleid", "data"]], state: { beleid: "busy" }, tag: "definitie", say: "Werk de vijf onderdelen af. Elke tool uit het register krijgt een status.", lines: ["Eigenaar en herzieningsdatum: één naam, twee data per jaar", "Tools: goedgekeurd, uitfaseren of beoordelen", "Gegevens: groen, oranje, rood", "Controle met de grens bij beslissingen over mensen, en risiconiveaus"] },
+        { at: "beleid", tag: "voorbeeld", say: "Het onderdeel Tools en Controle in het A4 van Van Dijk.", lines: ["Goedgekeurd: zakelijke assistent, AI in de planningssoftware", "Uitfaseren: gratis assistenten op de telefoon, uiterlijk 1 februari", "Beoordelen: transcriptie-app, besluit in januari", "Kernregel: alles wat naar een klant gaat, leest een mens."] },
+        { at: "beleid", tag: "let-op", say: "Schrijf zoals je praat. Een zin die collega's zelf zouden zeggen, onthouden ze.", lines: ["Wel: 'Alles wat naar een klant gaat, leest een mens.'", "Niet: 'Output bestemd voor externe communicatie wordt onderworpen aan menselijke verificatie.'"] },
+      ],
     },
     {
       id: "voorbeelden",
@@ -488,8 +597,13 @@ export const schrijfJeAiBeleidScene = buildScene({
         takeaway: "Oranje komt uit wat er nu al gebeurt; rood is wat er in zou kunnen, maar nooit mag.",
       },
       body: ["Per categorie twee voorbeelden die het team herkent. Wat gaat er nu feitelijk in de tools? Dat zijn je oranje voorbeelden. Wat zou er in kúnnen gaan en mag dat nooit? Dat zijn je rode. Groen is het makkelijkst en het minst belangrijk. Test: zou je nieuwste collega dit herkennen? Zo niet, concreter."],
-      flow: [["register", "gegevens", "data"], { from: "gegevens", to: "beleid", kind: "dependency", tone: "data" }],
-      state: { gegevens: "ok" },
+      lead: "Groen, oranje en rood worden pas duidelijk met eigen voorbeelden.",
+      takeaway: "Oranje komt uit wat er nu al gebeurt; rood is wat erin zou kunnen, maar nooit mag.",
+      story: [
+        { at: "gegevens", flow: [["register", "gegevens", "data"]], tag: "definitie", say: "Schrijf per kleur twee voorbeelden die het team herkent. Haal ze uit je register." },
+        { at: "gegevens", state: { gegevens: "ok" }, tag: "voorbeeld", say: "Wat gaat er nu al in de tools? Dat is oranje. Wat zou erin kúnnen, maar mag nooit? Dat is rood. Groen is het makkelijkst.", lines: ["Groen: storingscode opzoeken zonder klantgegevens; algemene vraag over subsidieregels", "Oranje: klantbericht met naam en adres; offerte met de naam van de klant", "Rood: kopie van een identiteitsbewijs; betaalgegevens van een klant"] },
+        { at: "beleid", flow: [{ from: "gegevens", to: "beleid", kind: "dependency", tone: "data" }], tag: "vraag", say: "De test: zou je nieuwste collega dit herkennen? Zo niet, maak het concreter." },
+      ],
     },
     {
       id: "risico",
@@ -511,9 +625,13 @@ export const schrijfJeAiBeleidScene = buildScene({
       },
       body: ["Pak de vijf meest gebruikte regels uit het register en zet per regel laag, midden of hoog, met één woord waarom. Kom je een regel tegen die hoog scoort, dan heb je waarschijnlijk iets gevonden dat nu al gebeurt en niet zou moeten. Noteer het als eerste actie onder het beleid."],
       callout: { title: "Drie regels, drie niveaus", body: "'Offertes herschrijven: midden, gaat naar klant.' 'Storingscodes opzoeken: laag, intern, geen gegevens.' 'Klantbericht met adres opstellen: midden, oranje gegevens, alleen zakelijk account.'" },
-      flow: [["register", "risico", "data"], { from: "risico", to: "beleid", kind: "dependency", tone: "data" }],
-      state: { risico: "ok", beleid: "ok" },
-      highlight: ["risico"],
+      lead: "Welke toepassingen vragen meer controle? Zet je top vijf op een niveau.",
+      takeaway: "Een regel die hoog scoort en al gebeurt, wordt de eerste actie onder het beleid.",
+      story: [
+        { at: "risico", flow: [["register", "risico", "data"]], highlight: ["risico"], tag: "definitie", say: "Pak de vijf meest gebruikte regels uit het register. Zet per regel laag, midden of hoog, met één woord waarom." },
+        { at: "risico", state: { risico: "ok" }, tag: "voorbeeld", say: "De top vijf van Van Dijk.", lines: ["Offertes herschrijven: midden, gaat naar klant", "Storingscodes opzoeken en ritten plannen: laag, intern", "Klantbericht met adres: midden, oranje gegevens, alleen zakelijk account", "Klanten sorteren op betaalgedrag: hoog, besluit over mensen"] },
+        { at: "beleid", flow: [{ from: "risico", to: "beleid", kind: "dependency", tone: "data" }], state: { beleid: "ok" }, tag: "let-op", say: "Scoort een regel hoog, dan heb je waarschijnlijk iets gevonden dat nu al gebeurt en niet zou moeten. Noteer het als eerste actie." },
+      ],
     },
     {
       id: "leestest",
@@ -535,9 +653,13 @@ export const schrijfJeAiBeleidScene = buildScene({
         "Een assistent kan het concept ook lezen als iemand die vorige week is begonnen, en aanwijzen waar het onduidelijk, te streng of te vaag is.",
       ],
       callout: { title: "Herschrijf de zin, niet de lezer", body: "Als een lezer een vraag niet kan beantwoorden, is dat een tekstprobleem, geen leesprobleem. Let op de collega die weinig met AI doet: diens vragen zijn de vragen die het hele team straks heeft." },
-      flow: [{ from: "beleid", to: "lezers", kind: "exchange", tone: "data" }, { from: "beleid", to: "assistent", kind: "exchange", tone: "data" }],
-      state: { lezers: "busy", assistent: "ok" },
-      highlight: ["lezers"],
+      lead: "Begrijpt je team het A4 zonder jouw uitleg? Test het.",
+      takeaway: "Kan een lezer een vraag niet beantwoorden, dan herschrijf je de zin, niet de lezer.",
+      story: [
+        { at: "lezers", flow: [{ from: "beleid", to: "lezers", kind: "exchange", tone: "data" }], state: { lezers: "busy" }, highlight: ["lezers"], tag: "definitie", say: "Geef het A4 aan twee mensen: één die veel en één die weinig met AI werkt. Geen toelichting vooraf, wel drie vragen.", lines: ["Mag je een klantmail met naam in deze tool plakken, en waarom?", "Je wilt morgen een nieuwe tool proberen. Wat doe je?", "Welke toepassing van jou valt onder midden, en wat betekent dat?"] },
+        { at: "assistent", flow: [{ from: "beleid", to: "assistent", kind: "exchange", tone: "data" }], state: { assistent: "ok" }, tag: "voorbeeld", say: "Een assistent kan het concept ook lezen als een nieuwe collega, en aanwijzen waar het onduidelijk is.", lines: ["Eigenaar: 'Lees dit A4 als iemand die vorige week is begonnen. Waar loop je vast?'", "AI: 'Midden wordt nergens uitgelegd. Wat moet ik dan anders doen dan bij laag?'", "AI: 'Er staat dat de eigenaar beslist, maar geen naam. Wie vraag ik het?'"] },
+        { at: "lezers", tag: "let-op", say: "Kan een lezer een vraag niet beantwoorden? Dan is dat een tekstprobleem. Let vooral op wie weinig met AI doet: die vragen heeft straks het hele team." },
+      ],
     },
     {
       id: "delen",
@@ -558,8 +680,13 @@ export const schrijfJeAiBeleidScene = buildScene({
       },
       body: ["Verwerk wat je hoorde. Zet versie en datum erop. Deel het waar mensen het tegenkomen: het gedeelde kanaal, de onboarding van nieuwe collega's, en ja, de keuken. Zet de herzieningsdata in de agenda van de eigenaar."],
       callout: { title: "Een interne afspraak, geen juridisch document", body: "Voor een klein bedrijf zonder hoog-risicotoepassingen is dit A4 een redelijke werkafspraak. Gebruik je AI bij werving, kredietbeoordeling of beslissingen over toegang tot diensten, dan geldt veel meer en is dit A4 niet genoeg. Win dan advies in." },
-      flow: [{ from: "herziening", to: "beleid", kind: "dependency", tone: "event" }],
-      state: { lezers: "ok", beleid: "ok", herziening: "ok" },
+      lead: "Pas aan wat je hoorde, en leg het A4 waar mensen langskomen.",
+      takeaway: "Het hangt waar mensen langskomen, niet alleen waar het bewaard wordt.",
+      story: [
+        { at: "beleid", state: { lezers: "ok", beleid: "ok" }, tag: "voorbeeld", say: "Verwerk wat je hoorde, zet versie en datum erop, en deel het waar mensen het tegenkomen.", lines: ["Versie 1.1 en de datum bovenaan het A4", "Vastgepind in de teamapp", "In de map voor nieuwe collega's, eerste werkdag", "Geprint op de koelkast in de kantine"] },
+        { at: "herziening", flow: [{ from: "herziening", to: "beleid", kind: "dependency", tone: "event" }], state: { herziening: "ok" }, say: "Zet de twee herzieningsdata in de agenda van de eigenaar.", lines: ["1 juni en 1 december"] },
+        { at: "beleid", tag: "let-op", say: "Dit A4 is een werkafspraak, geen juridisch document. Gebruik je AI bij werving, krediet of toegang tot diensten? Dan geldt veel meer; win advies in." },
+      ],
     },
     {
       id: "check",
@@ -577,6 +704,10 @@ export const schrijfJeAiBeleidScene = buildScene({
         ],
       },
       body: ["Een lezer kan niet uit de tekst halen of hij een klantmail met naam in de goedgekeurde tool mag plakken. Wat doe je?"],
+      lead: "De leestest loopt vast op vraag één. Wat nu?",
+      story: [
+        { at: "beleid", tag: "voorbeeld", say: "Een lezer kan uit deze zinnen niet halen of hij een klantmail met naam in de goedgekeurde tool mag plakken.", lines: ["'Wees voorzichtig met persoonsgegevens.'", "'Gebruik bij voorkeur de goedgekeurde tool.'", "'Twijfel je, overleg dan even.'"] },
+      ],
       choice: {
         prompt: "De leestest faalt op vraag één. Wat nu?",
         options: [
@@ -590,8 +721,14 @@ export const schrijfJeAiBeleidScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vul het sjabloon in met het register ernaast; de voorbeelden komen uit wat er echt gebeurt. Risiconiveaus voor je top-vijf toepassingen maken het beleid bruikbaar in het dagelijks werk. Test op twee lezers met drie vragen; onduidelijkheid is een tekstprobleem. Het beleid werkt omdat mensen het kennen, niet omdat het bestaat."],
-      flow: "all",
-      state: { register: "ok", beleid: "ok", gegevens: "ok", risico: "ok", lezers: "ok", herziening: "ok" },
+      lead: "Invullen, voorbeelden, risiconiveaus, testen en delen.",
+      takeaway: "Het beleid werkt omdat mensen het kennen, niet omdat het bestaat.",
+      story: [
+        { at: "register", state: { register: "ok" }, say: "Vul het sjabloon in met het register ernaast. De voorbeelden komen uit wat er echt gebeurt." },
+        { at: "risico", state: { gegevens: "ok", risico: "ok" }, say: "Risiconiveaus voor je top vijf maken het beleid bruikbaar in het dagelijks werk." },
+        { at: "lezers", state: { lezers: "ok" }, say: "Test op twee lezers met drie vragen. Onduidelijkheid is een tekstprobleem." },
+        { at: "beleid", flow: "all", state: { beleid: "ok", herziening: "ok" }, say: "Deel het waar mensen langskomen. Het beleid werkt omdat mensen het kennen, niet omdat het bestaat." },
+      ],
     },
   ],
 });
@@ -600,6 +737,13 @@ export const schrijfJeAiBeleidScene = buildScene({
 export const bewaartermijnenEnRechtenScene = buildScene({
   id: "bewaartermijnen-en-rechten",
   title: "Bewaartermijnen en rechten",
+  opening: {
+    about: "Waar wat je in een AI-tool invoert blijft staan, welke rechten mensen hebben, en wat je een leverancier vraagt.",
+    why: "In de vorige les zag je welke gegevens waar mogen. Maar wat je invoert, blijft staan. Wie niet weet waar, kan het niet vinden of weghalen als iemand erom vraagt.",
+    learn: ["Vier plekken waar invoer achterblijft, en hoe lang", "Welke rechten klanten en medewerkers hebben", "De twaalf vragen die je een leverancier stelt vóór je tekent"],
+    doing: "Je volgt Studio Noord bij een inzageverzoek en beslist of een verwijderd gesprek overal weg is.",
+    takeaway: "Een eigen bewaartermijn en twaalf vragen voor je leverancier. In de volgende les gaat het over de mensen die met AI werken.",
+  },
   objective: "Vier plekken waar invoer in een AI-tool achterblijft, wat betrokkenen mogen vragen, en de twaalf vragen die je een leverancier stelt.",
   outcomes: [
     "Op welke vier plekken gegevens in een AI-tool achterblijven, en hoe lang.",
@@ -640,7 +784,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
         "De meeste mensen denken bij een AI-tool aan het gesprek van nu. Maar wat je invoert, blijft staan: in je chatgeschiedenis, in geüploade bestanden, in het geheugen van de assistent, en in de logs van de leverancier. Als je niet weet waar het staat, kun je het niet vinden, en dus ook niet verwijderen.",
         "Ook deze les is educatief, geen juridisch advies.",
       ],
-      show: ["eigenaar", "geschiedenis", "uploads", "logs", "training"],
+      lead: "Je denkt aan het gesprek van nu. Kijk waar het daarna blijft staan.",
+      takeaway: "Eén keer invoeren betekent op meer dan één plek opruimen.",
+      story: [
+        { at: "geschiedenis", show: ["eigenaar", "geschiedenis", "uploads", "logs"], tag: "definitie", say: "Studio Noord zet een klantbriefing in de assistent, om een plattegrond te bespreken. Die invoer blijft daarna op meerdere plekken staan.", lines: ["Chatgeschiedenis: het gesprek, tot iemand het verwijdert", "Uploads: de briefing als pdf, tot iemand hem weghaalt", "Geheugen: 'klant wil een stiltekamer', tot iemand het wist", "Logs van de leverancier: de invoer, zo lang als de leverancier bewaart"] },
+        { at: "training", show: ["training"], tag: "let-op", say: "En staat training aan, dan kan je invoer ook worden gebruikt om een model verder te trainen." },
+        { at: "eigenaar", tag: "let-op", say: "Weet je niet waar het staat, dan kun je het niet vinden, en ook niet verwijderen. Ook deze les is educatief, geen juridisch advies." },
+      ],
     },
     {
       id: "jouw-kant",
@@ -665,8 +815,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
       },
       body: ["Zakelijke omgevingen hebben vaak beheerdersinstellingen voor hoe lang gesprekken bewaard blijven; sommige verwijderen automatisch na een periode. Geüploade bestanden en het geheugen van een assistent blijven staan tot iemand ze weghaalt. Een project waarin een jaar aan klantbriefings zit, is een gegevensverzameling met een bewaartermijn, ook al voelt het niet zo."],
       callout: { title: "Eigen bewaartermijn: korter dan je denkt", body: "De AVG zegt: niet langer dan nodig voor het doel. Een werkafspraak als 'gesprekken met klantgegevens verwijderen we na dertig dagen; projecten met klantmateriaal ruimen we op bij afronding van de opdracht' is concreet, haalbaar en verdedigbaar." },
-      flow: [["eigenaar", "geschiedenis", "data"], ["eigenaar", "uploads", "data"]],
-      state: { geschiedenis: "ok", uploads: "warn" },
+      lead: "Twee plekken die je zelf in de hand hebt.",
+      takeaway: "Een afgerond project is nog steeds een verzameling klantgegevens. Spreek af wanneer je opruimt.",
+      story: [
+        { at: "geschiedenis", flow: [["eigenaar", "geschiedenis", "data"]], state: { geschiedenis: "ok" }, tag: "definitie", say: "Zakelijke omgevingen hebben vaak een instelling voor hoe lang gesprekken bewaard blijven. Sommige verwijderen ze automatisch." },
+        { at: "uploads", flow: [["eigenaar", "uploads", "data"]], state: { uploads: "warn" }, tag: "voorbeeld", say: "Uploads en geheugen blijven staan tot iemand ze weghaalt. Kijk naar de projectenlijst van Studio Noord.", lines: ["Advocatenkantoor en reclamebureau: lopend", "Huisartsenpraktijk, accountantskantoor, makelaardij: afgerond", "En zeven andere klantprojecten", "Afgerond, maar de briefings en plattegronden staan er nog."] },
+        { at: "uploads", tag: "let-op", say: "De AVG zegt: bewaar niet langer dan nodig voor het doel. Maak daar een concrete werkafspraak van.", lines: ["'Gesprekken met klantgegevens verwijderen we na dertig dagen.'", "'Projecten met klantmateriaal ruimen we op bij afronding van de opdracht.'"] },
+      ],
     },
     {
       id: "leverancier",
@@ -688,8 +843,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
         "Leveranciers bewaren invoer vaak een beperkte tijd, bijvoorbeeld om misbruik te kunnen onderzoeken, ook als je zelf het gesprek hebt verwijderd. De termijn verschilt per leverancier en per abonnement. Dit hoort in je verwerkersovereenkomst te staan. Staat het er niet, vraag het.",
         "Training is het punt waar het misging bij de gratis accounts in je register. In een zakelijke omgeving kun je het meestal uitzetten of staat het standaard uit. Controleer het, neem het niet aan.",
       ],
-      flow: [["eigenaar", "logs", "data"], ["eigenaar", "training", "data"]],
-      state: { logs: "warn", training: "warn" },
+      lead: "Twee plekken die je niet zelf beheert: logs en training.",
+      takeaway: "Wat je zelf kunt controleren, controleer je. Wat niet in de overeenkomst staat, vraag je na.",
+      story: [
+        { at: "logs", flow: [["eigenaar", "logs", "data"]], state: { logs: "warn" }, tag: "definitie", say: "Leveranciers bewaren invoer vaak een tijd, bijvoorbeeld om misbruik te onderzoeken. Ook als jij het gesprek al hebt verwijderd.", lines: ["De termijn verschilt per leverancier en per abonnement", "Hij hoort in je verwerkersovereenkomst; staat hij er niet in, vraag het"] },
+        { at: "training", flow: [["eigenaar", "training", "data"]], state: { training: "warn" }, tag: "let-op", say: "Training is waar het misging bij de gratis accounts in je register. Zakelijk staat het meestal uit, of kun je het uitzetten. Controleer het." },
+        { at: "logs", tag: "voorbeeld", say: "Wat Studio Noord vond in de instellingen en de overeenkomst.", lines: ["Training in het zakelijke account: standaard uit, gecontroleerd in de beheerinstellingen", "Training in de gratis accounts: aan", "Bewaartermijn van logs: stond niet in de overeenkomst, per mail nagevraagd"] },
+      ],
     },
     {
       id: "rechten",
@@ -712,9 +872,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
         "Klanten, medewerkers en anderen van wie je gegevens verwerkt, hebben onder de AVG onder meer recht op inzage, rectificatie, verwijdering, beperking, bezwaar en overdraagbaarheid. Als iemand vraagt wat je van hem hebt, moet je het kunnen vinden, ook in de AI-tool. Vraagt iemand verwijdering, dan moet je het kunnen weghalen, ook uit projecten en geheugen.",
         "Hier zit ook de reden dat training uit moet staan. Gegevens die in een model zijn verwerkt, haal je er niet meer uit.",
       ],
-      flow: [["klant", "eigenaar", "request"], { from: "eigenaar", to: "uploads", tone: "request" }],
-      state: { uploads: "warn", training: "error" },
-      highlight: ["klant"],
+      lead: "Een oud-klant vraagt wat je van hem hebt. Kun je het vinden?",
+      takeaway: "Bij elk recht moet je eerst weten waar de gegevens staan, ook in de AI-tool.",
+      story: [
+        { at: "klant", flow: [["klant", "eigenaar", "request"]], highlight: ["klant"], tag: "definitie", say: "Mensen van wie je gegevens verwerkt, hebben onder de AVG rechten. Vier ervan, in de woorden van een klant:", lines: ["Inzage: 'Wat hebben jullie van mij?'", "Rectificatie: 'Mijn adres klopt niet.'", "Verwijdering: 'Haal alles weg.'", "Bezwaar: 'Gebruik mijn gegevens hier niet voor.'"] },
+        { at: "uploads", flow: [{ from: "eigenaar", to: "uploads", tone: "request" }], state: { uploads: "warn" }, tag: "let-op", say: "Vraagt iemand inzage, dan moet je het kunnen vinden, ook in de AI-tool. Vraagt iemand verwijdering, dan ook uit projecten en geheugen." },
+        { at: "training", state: { training: "error" }, tag: "let-op", say: "Hier zit ook de reden dat training uit moet. Gegevens die in een model zijn verwerkt, haal je er niet meer uit." },
+      ],
     },
     {
       id: "twaalf",
@@ -743,9 +907,14 @@ export const bewaartermijnenEnRechtenScene = buildScene({
         "Vraag tien verdient toelichting: moet jij een datalek melden bij de Autoriteit Persoonsgegevens, dan geldt in beginsel 72 uur na ontdekking. Dat lukt alleen als je leverancier je snel informeert.",
       ],
       callout: { title: "Eén map per leverancier", body: "Verwerkersovereenkomst, de antwoorden op de twaalf vragen, de datum, en wie het heeft gecontroleerd. Bij de halfjaarlijkse herziening van het A4 loop je de map langs." },
-      flow: [{ from: "vragen", to: "logs", kind: "dependency", tone: "data" }],
-      state: { vragen: "ok", logs: "ok" },
-      highlight: ["vragen"],
+      lead: "Twaalf vragen die je een leverancier stelt, vóór je tekent.",
+      takeaway: "Het antwoord op de datalekvraag bepaalt of jij je eigen meldtermijn kunt halen.",
+      story: [
+        { at: "vragen", highlight: ["vragen"], tag: "voorbeeld", say: "Stel deze vragen vóór je tekent, en opnieuw als je overstapt. Vier ervan uit de mail van Studio Noord:", lines: ["Waar worden onze gegevens opgeslagen?", "Gebruikt u onze invoer voor training, en kunnen we dat uitzetten?", "Hoe lang bewaart u logs, ook nadat wij iets verwijderen?", "Hoe snel meldt u ons een datalek?"] },
+        { at: "vragen", tag: "definitie", say: "De andere onderwerpen uit de lijst.", lines: ["Verwerkersovereenkomst, wie kan inzien, sub-verwerkers", "Verwijderen, exporteren, beveiliging", "Wat er gebeurt als je opzegt", "Wat je als beheerder kunt zien"] },
+        { at: "logs", flow: [{ from: "vragen", to: "logs", kind: "dependency", tone: "data" }], state: { vragen: "ok", logs: "ok" }, tag: "let-op", say: "Moet jij een datalek melden bij de Autoriteit Persoonsgegevens? Dan heb je in beginsel 72 uur. Dat lukt alleen als je leverancier je snel informeert." },
+        { at: "vragen", tag: "voorbeeld", say: "Bewaar alles in één map per leverancier, en loop die na bij de herziening van het A4.", lines: ["De verwerkersovereenkomst", "De antwoorden op de twaalf vragen", "De datum, en wie het heeft gecontroleerd"] },
+      ],
     },
     {
       id: "studio-noord",
@@ -767,9 +936,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
       },
       body: ["Studio Noord had na een jaar twaalf projecten in de assistent, één per klant, met briefings, plattegronden en gespreksnotities. Drie van die klanten waren al een half jaar afgerond. Een oud-klant vroeg welke gegevens de studio nog had. De eigenaar vond de mails en de offertes in het CRM, en pas na een dag ook het project in de assistent."],
       callout: { title: "Wat er sindsdien in het A4 staat", body: "Project opruimen is onderdeel van de opleveringschecklist, en de beheerder controleert elk kwartaal welke projecten nog openstaan. Het antwoord op de vraag over logs stond niet in de verwerkersovereenkomst en kwam per mail. Die mail zit nu in de map." },
-      flow: [["klant", "eigenaar", "request"], { from: "eigenaar", to: "uploads", tone: "request" }],
-      state: { uploads: "ok", klant: "ok", vragen: "ok" },
-      highlight: ["uploads"],
+      lead: "Een oud-klant van Studio Noord vraagt om inzage. Kijk waar de gegevens stonden.",
+      takeaway: "Het project in de assistent was het laatste wat ze vond, en wordt nu als eerste opgeruimd.",
+      story: [
+        { at: "uploads", tag: "voorbeeld", say: "Studio Noord had na een jaar twaalf projecten in de assistent, één per klant. Drie klanten waren al een half jaar afgerond.", lines: ["Briefings, plattegronden en gespreksnotities"] },
+        { at: "klant", flow: [["klant", "eigenaar", "request"]], state: { klant: "ok" }, tag: "voorbeeld", say: "Een oud-klant vroeg wat de studio nog van hem had. Mails en offertes stonden in het klantsysteem; het project in de assistent vond de eigenaar pas na een dag." },
+        { at: "uploads", flow: [{ from: "eigenaar", to: "uploads", tone: "request" }], state: { uploads: "ok", vragen: "ok" }, highlight: ["uploads"], say: "Dit staat er sindsdien in het A4 van de studio.", lines: ["Project opruimen hoort bij de opleveringschecklist", "Elk kwartaal: welke projecten staan nog open?", "Het antwoord over logs kwam per mail; die mail zit nu in de map"] },
+      ],
     },
     {
       id: "check",
@@ -785,6 +958,10 @@ export const bewaartermijnenEnRechtenScene = buildScene({
         ],
       },
       body: ["Je verwijdert een gesprek met klantgegevens uit je chatgeschiedenis. Is het daarmee overal weg?"],
+      lead: "Je verwijdert een gesprek met klantgegevens. Is het overal weg?",
+      story: [
+        { at: "geschiedenis", tag: "voorbeeld", say: "In een gesprek stonden namen van medewerkers van een klant. Je verwijdert het.", lines: ["Jij: 'Verwijder dit gesprek, er staan namen van medewerkers van de klant in.'", "Systeem: 'Het gesprek Plattegrond huisartsenpraktijk is verwijderd uit je geschiedenis.'"] },
+      ],
       choice: {
         prompt: "Gesprek verwijderd. Overal weg?",
         options: [
@@ -798,8 +975,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Invoer blijft op vier plekken: chatgeschiedenis, uploads en geheugen, logs bij de leverancier, en training als dat aanstaat. Betrokkenen hebben rechten op inzage en verwijdering; je moet dus kunnen vinden en weghalen wat je in een tool hebt gezet. Een eigen bewaartermijn is concreet en kort. Twaalf vragen vóór je tekent, antwoorden in één map, jaarlijks nalopen."],
-      flow: "all",
-      state: { geschiedenis: "ok", uploads: "ok", logs: "ok", training: "warn", vragen: "ok", klant: "ok" },
+      lead: "Vier plekken, de rechten van betrokkenen en twaalf vragen.",
+      takeaway: "Weet waar je invoer staat, spreek een korte bewaartermijn af, en stel je vragen vóór je tekent.",
+      story: [
+        { at: "geschiedenis", state: { geschiedenis: "ok", uploads: "ok", training: "warn" }, say: "Invoer blijft op vier plekken: chatgeschiedenis, uploads en geheugen, logs bij de leverancier, en training als die aanstaat." },
+        { at: "klant", state: { klant: "ok" }, say: "Mensen hebben recht op inzage en verwijdering. Je moet dus kunnen vinden en weghalen wat je in een tool hebt gezet." },
+        { at: "vragen", flow: "all", state: { logs: "ok", vragen: "ok" }, say: "Een eigen bewaartermijn, concreet en kort. Twaalf vragen vóór je tekent, met de antwoorden in één map." },
+      ],
     },
   ],
 });
@@ -808,6 +990,13 @@ export const bewaartermijnenEnRechtenScene = buildScene({
 export const eenLeerplanVoorJeTeamScene = buildScene({
   id: "een-leerplan-voor-je-team",
   title: "Een leerplan voor je team",
+  opening: {
+    about: "Een leerplan op één pagina: per rol wat iemand met AI moet kunnen, welke cursus, wanneer, en hoe je het vastlegt.",
+    why: "In de vorige les zag je dat AI-geletterdheid bij de rol moet passen. Nu maak je daar een plan van dat je team echt uitvoert.",
+    learn: ["Een leerplan als tabel per rol: niveau, vaardigheden, cursus, moment en bewijs", "Drie niveaus, en waarom de meeste mensen bij Gebruiker stoppen", "Leertijd als werktijd, en een registratie van wie wat afrondde"],
+    doing: "Je bouwt het leerplan van Van Dijk op en kiest het niveau voor een monteur.",
+    takeaway: "Een leerplan per rol. In de volgende les reken je uit wat AI oplevert, en leertijd hoort daar bij de kosten.",
+  },
   objective: "Per rol een niveau, toetsbare vaardigheden, een cursus, een vast moment in werktijd en een registratie: de maatregelen die je neemt, op één pagina.",
   outcomes: [
     "Een leerplan als tabel per rol: niveau, vaardigheden, cursus, moment, bewijs.",
@@ -841,7 +1030,13 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
         takeaway: "De tabel zegt wie wat moet kunnen; de catalogus alleen wat er te leren valt.",
       },
       body: ["Een leerplan voor een klein bedrijf is geen opleidingscatalogus. Het is een tabel met rollen, wat iemand in die rol met AI moet kunnen, welke cursus daarbij hoort en wanneer het gebeurt. Het is tegelijk je praktische invulling van de AI-geletterdheidsplicht: de maatregelen die je neemt, per rol op één pagina. Niet omdat een tabel een wettelijke eis is."],
-      show: ["rollen", "basis", "gebruiker", "bouwer"],
+      lead: "Een leerplan is geen catalogus. Kijk wat het wel is.",
+      takeaway: "De tabel zegt wie wat moet kunnen; een catalogus alleen wat er te leren valt.",
+      story: [
+        { at: "rollen", show: ["rollen"], tag: "let-op", say: "Een catalogus met veertig cursussen helpt een klein bedrijf weinig. Iedereen kiest zelf, als het uitkomt, en niemand weet wie wat kan." },
+        { at: "gebruiker", show: ["basis", "gebruiker", "bouwer"], tag: "definitie", say: "Een leerplan is een tabel: per rol wat iemand met AI moet kunnen, welke cursus daarbij hoort en wanneer.", lines: ["Drie rollen, drie niveaus", "Per rol een cursus en een vast moment", "Per persoon een regel in de registratie"] },
+        { at: "rollen", tag: "let-op", say: "Zo leg je ook vast welke maatregelen je neemt voor AI-geletterdheid. De tabel is geen wettelijke eis, wel een praktische manier." },
+      ],
     },
     {
       id: "niveaus",
@@ -863,9 +1058,14 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
         "Niet de functietitels, maar de rollen zoals ze met AI in aanraking komen; bij acht mensen meestal drie tot vijf. Per rol kies je een niveau en schrijf je drie tot vijf toetsbare dingen op.",
         "Basis: weet wat een taalmodel wel en niet is, kent de gegevenscategorieën en de controleregel. Gebruiker: alles van basis, plus een goede briefing schrijven en output controleren. Bouwer of eigenaar: alles van gebruiker, plus de bedrijfscontext onderhouden, de leveranciersvragen stellen, de ROI-meting bijhouden.",
       ],
-      flow: [{ from: "rollen", to: "basis", kind: "dependency", tone: "data" }, { from: "basis", to: "gebruiker", kind: "arrow", tone: "data" }, { from: "gebruiker", to: "bouwer", kind: "arrow", tone: "data" }],
-      state: { rollen: "ok", gebruiker: "ok" },
-      highlight: ["gebruiker"],
+      lead: "Welke rollen zijn er, en welk niveau past bij elke rol?",
+      takeaway: "Elk niveau heeft toetsbare punten. 'Kan goed met AI omgaan' kun je niet laten zien.",
+      story: [
+        { at: "rollen", flow: [{ from: "rollen", to: "basis", kind: "dependency", tone: "data" }], state: { rollen: "ok" }, tag: "definitie", say: "Begin bij de rollen zoals mensen met AI in aanraking komen, niet bij functietitels. Bij acht mensen zijn het er meestal drie tot vijf." },
+        { at: "basis", tag: "definitie", say: "Basis: weten wat een taalmodel wel en niet is, de gegevenscategorieën kennen en de controleregel." },
+        { at: "gebruiker", flow: [{ from: "basis", to: "gebruiker", kind: "arrow", tone: "data" }], state: { gebruiker: "ok" }, highlight: ["gebruiker"], tag: "voorbeeld", say: "Gebruiker: alles van Basis, plus een goede briefing schrijven en output controleren. Voor kantoor zijn dat vier toetsbare dingen.", lines: ["Weet welke klantgegevens oranje en welke rood zijn", "Schrijft een briefing voor een offertemail met doel, materiaal en toon", "Controleert elke offerte op prijs, datum en naam vóór verzending", "Legt uit waarom een mens leest wat naar een klant gaat"] },
+        { at: "bouwer", flow: [{ from: "gebruiker", to: "bouwer", kind: "arrow", tone: "data" }], tag: "definitie", say: "Bouwer of eigenaar: alles van Gebruiker, plus de bedrijfscontext onderhouden, leveranciersvragen stellen en bijhouden wat AI oplevert." },
+      ],
     },
     {
       id: "cursussen",
@@ -884,8 +1084,12 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
         takeaway: "Elk niveau bouwt voort op het vorige; niemand begint bovenaan.",
       },
       body: ["Basis: AI voor ondernemers (cursus 1), plus het eigen A4-beleid lezen. Gebruiker: daarbovenop cursus 2 en één vakcursus die bij de rol past. Bouwer of eigenaar: daarbovenop cursus 6 of 7 voor wie processen inricht, en cursus 9 voor wie het beleid en de roadmap beheert. Ander materiaal mag, als het de vaardigheden dekt. Het leerplan gaat over wat iemand kan, niet over waar hij het leerde."],
-      flow: [{ from: "cursussen", to: "basis", kind: "dependency", tone: "data" }, { from: "cursussen", to: "gebruiker", kind: "dependency", tone: "data" }, { from: "cursussen", to: "bouwer", kind: "dependency", tone: "data" }],
-      state: { cursussen: "ok" },
+      lead: "Welke cursus hoort bij welk niveau?",
+      takeaway: "Elk niveau bouwt voort op het vorige. Het leerplan gaat over wat iemand kan, niet over waar hij het leerde.",
+      story: [
+        { at: "cursussen", flow: [{ from: "cursussen", to: "basis", kind: "dependency", tone: "data" }, { from: "cursussen", to: "gebruiker", kind: "dependency", tone: "data" }, { from: "cursussen", to: "bouwer", kind: "dependency", tone: "data" }], state: { cursussen: "ok" }, tag: "voorbeeld", say: "Per niveau de cursussen, elk niveau bovenop het vorige.", lines: ["Basis: AI voor ondernemers (cursus 1) en het eigen A4-beleid lezen", "Gebruiker: daarbovenop cursus 2 en één vakcursus, bij kantoor klantcontact (8)", "Bouwer of eigenaar: daarbovenop cursus 6 of 7, en cursus 9 voor beleid en roadmap"] },
+        { at: "cursussen", tag: "let-op", say: "Ander materiaal mag, als het dezelfde vaardigheden dekt. Het gaat om wat iemand kan, niet om waar hij het leerde." },
+      ],
     },
     {
       id: "planning",
@@ -906,9 +1110,12 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
         takeaway: "Een vast uur op een vaste dag; 'als het uitkomt' komt nooit.",
       },
       body: ["Per rol een maand en een vast moment: een uur per week op een vaste ochtend werkt beter dan 'als het uitkomt'. Leertijd is werktijd. De registratie is simpel: naam, rol, niveau, cursus, datum afgerond, certificaat of toetsresultaat. In de personeelsmap of in één spreadsheet. Zo leg je vast welke maatregelen je hebt genomen."],
-      flow: [{ from: "planning", to: "cursussen", kind: "dependency", tone: "event" }, ["cursussen", "registratie", "data"]],
-      state: { planning: "ok", registratie: "ok" },
-      highlight: ["registratie"],
+      lead: "Een vast moment in werktijd, en een lijst van wie wat afrondde.",
+      takeaway: "Een vast uur op een vaste dag werkt beter dan 'als het uitkomt'.",
+      story: [
+        { at: "planning", flow: [{ from: "planning", to: "cursussen", kind: "dependency", tone: "event" }], state: { planning: "ok" }, tag: "voorbeeld", say: "Per rol een maand en een vast moment. Leertijd is werktijd.", lines: ["Monteurs: twee ochtenden in de rustige weken van februari, 7.30 tot 8.30", "Kantoor: elke donderdag 9.00 tot 10.00, in maart en april", "Eigenaar: cursus 9 nu, op vrijdagmiddag", "Dit uur gaat voor ander werk."] },
+        { at: "registratie", flow: [["cursussen", "registratie", "data"]], state: { registratie: "ok" }, highlight: ["registratie"], tag: "definitie", say: "De registratie is simpel: één spreadsheet of de personeelsmap. Zo leg je vast welke maatregelen je hebt genomen.", lines: ["Naam, rol en niveau", "Cursus en datum afgerond", "Certificaat of toetsresultaat"] },
+      ],
     },
     {
       id: "toets",
@@ -926,7 +1133,13 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
         takeaway: "Je toetst met echt werk, niet met een vinkje bij 'afgerond'.",
       },
       body: ["Een cursus afronden is niet hetzelfde als het kunnen. Basis: de drie leestestvragen bij het A4 goed beantwoorden. Gebruiker: één eigen taak laten zien met briefing, output en controle. Bouwer of eigenaar: één proces of één onderdeel van het beleid dat deze persoon zelf onderhoudt. Het maakt duidelijk dat het om werk gaat, niet om een vinkje."],
-      state: { basis: "ok", gebruiker: "ok", bouwer: "ok" },
+      lead: "Een cursus afronden is niet hetzelfde als het kunnen. Kijk hoe je dat toetst.",
+      takeaway: "Je toetst met echt werk, niet met een vinkje bij 'afgerond'.",
+      story: [
+        { at: "basis", state: { basis: "ok" }, tag: "voorbeeld", say: "Basis: de monteur beantwoordt de drie leestestvragen bij het A4 goed." },
+        { at: "gebruiker", state: { gebruiker: "ok" }, tag: "voorbeeld", say: "Gebruiker: kantoor laat één offertemail zien, met de briefing, de output en de controle." },
+        { at: "bouwer", state: { bouwer: "ok" }, tag: "voorbeeld", say: "Bouwer of eigenaar: hij laat een proces of een deel van het beleid zien dat hij zelf onderhoudt, zoals de bedrijfscontext." },
+      ],
     },
     {
       id: "van-dijk",
@@ -947,9 +1160,12 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
       },
       body: ["Het leerplan van Van Dijk past op een half A4. Niemand doet alles, en daardoor doet iedereen het."],
       callout: { title: "Drie rollen, drie niveaus", body: "Monteurs (acht): Basis, cursus 1 in twee ochtenden in de rustige weken van februari. Kantoormedewerker: Gebruiker, cursus 2 en klantcontact (8), in maart en april. Eigenaar: Bouwer, cursus 6 na de zomer, en cursus 9 nu. Registratie: één tabblad in de personeelsspreadsheet." },
-      flow: [["cursussen", "registratie", "data"]],
-      state: { basis: "ok", gebruiker: "ok", bouwer: "ok", registratie: "ok" },
-      highlight: ["basis"],
+      lead: "Het leerplan van Van Dijk past op een half A4.",
+      takeaway: "Niemand doet alles, en daardoor doet iedereen het.",
+      story: [
+        { at: "basis", highlight: ["basis"], state: { basis: "ok", gebruiker: "ok", bouwer: "ok" }, tag: "voorbeeld", say: "Drie rollen, drie niveaus. Niemand doet alles, en daardoor doet iedereen het.", lines: ["Acht monteurs: Basis, cursus 1, twee ochtenden in februari", "Kantoormedewerker: Gebruiker, cursus 2 en klantcontact (8), maart en april", "Eigenaar: Bouwer, cursus 9 nu en cursus 6 na de zomer"] },
+        { at: "registratie", flow: [["cursussen", "registratie", "data"]], state: { registratie: "ok" }, tag: "voorbeeld", say: "Eén tabblad in de personeelsspreadsheet laat per persoon zien wat er is gedaan.", lines: ["Ruud, monteur: Basis, afgerond 12 februari, leestest A4 goed", "Sem, monteur: Basis, afgerond 19 februari, leestest A4 goed", "Linda, kantoor: Gebruiker, gepland in maart en april", "Eigenaar: Bouwer, cursus 9 afgerond in januari, certificaat"] },
+      ],
     },
     {
       id: "check",
@@ -965,6 +1181,10 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
         ],
       },
       body: ["Een monteur zoekt twee keer per week een storingscode op met AI. Welk niveau zet je hem op?"],
+      lead: "Een monteur zoekt twee keer per week een storingscode op. Welk niveau past?",
+      story: [
+        { at: "rollen", tag: "voorbeeld", say: "Dit doet een monteur ongeveer twee keer per week met AI.", lines: ["Monteur: 'Storingscode E-104 op een buitenunit. Wat betekent dat?'", "AI: 'Die code wijst meestal op de ventilator. Controleer eerst of er iets in de unit vastzit.'"] },
+      ],
       choice: {
         prompt: "Twee keer per week een storingscode. Welk niveau?",
         options: [
@@ -978,8 +1198,14 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een leerplan is een tabel per rol: niveau, vaardigheden, cursus, moment, bewijs. Drie niveaus, en de meeste mensen stoppen bij Gebruiker; dat is goed. Leertijd is werktijd, met een vast moment. De registratie van wie wat heeft afgerond is je praktische invulling van de AI-geletterdheidsplicht."],
-      flow: "all",
-      state: { rollen: "ok", basis: "ok", gebruiker: "ok", bouwer: "ok", cursussen: "ok", planning: "ok", registratie: "ok" },
+      lead: "Een tabel per rol, een vast moment en een registratie.",
+      takeaway: "Een leerplan dat past bij elke rol, in werktijd, en vastgelegd. Zo laat je zien welke maatregelen je neemt.",
+      story: [
+        { at: "rollen", state: { rollen: "ok" }, say: "Een leerplan is een tabel per rol: niveau, vaardigheden, cursus, moment en bewijs." },
+        { at: "gebruiker", state: { basis: "ok", gebruiker: "ok", bouwer: "ok" }, say: "Drie niveaus. De meeste mensen stoppen bij Gebruiker, en dat is goed." },
+        { at: "planning", state: { planning: "ok", cursussen: "ok" }, say: "Leertijd is werktijd, met een vast moment in de week." },
+        { at: "registratie", flow: "all", state: { registratie: "ok" }, say: "De registratie van wie wat afrondde, is je praktische invulling van de maatregelen voor AI-geletterdheid." },
+      ],
     },
   ],
 });
@@ -988,6 +1214,13 @@ export const eenLeerplanVoorJeTeamScene = buildScene({
 export const rekenJeEersteUseCaseDoorScene = buildScene({
   id: "reken-je-eerste-use-case-door",
   title: "Reken je eerste use case door",
+  opening: {
+    about: "Je eerste use case (één taak die met AI verandert) doorrekenen op één pagina, met een getal dat je over een kwartaal nog verdedigt.",
+    why: "In de vorige les zag je vijf soorten opbrengst en zes kostenposten. Nu pas je ze toe op één taak, vanaf je nulmeting.",
+    learn: ["Een use case in drie zinnen, met nulmeting, kosten en opbrengst in twee kolommen", "Omzet en vermeden kosten als aanname markeren, en ze later meten", "Wanneer een case te presenteren is: ook voorzichtig gerekend positief"],
+    doing: "Je rekent met Van Dijk de offertetaak door en beslist in welke kolom een verwacht omzeteffect hoort.",
+    takeaway: "Een doorgerekende eerste use case. In de volgende les krijgt hij een plek op je roadmap.",
+  },
   objective: "Eén use case met nulmeting, zes kostenposten en vijf soorten opbrengst in twee kolommen, zodat het getal over een kwartaal nog verdedigbaar is.",
   outcomes: [
     "Een use case in drie zinnen, een nulmeting, zes kostenposten, vijf opbrengstsoorten, twee kolommen.",
@@ -1021,7 +1254,13 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
         takeaway: "Het kleinere getal overleeft de eerste kritische vraag.",
       },
       body: ["Je rekent je eerste experiment door: één taak, één tool. Niet om een mooi getal te krijgen, maar om een getal te krijgen dat je over een kwartaal nog kunt verdedigen. Op één pagina: de taak, de nulmeting, volledige kosten, opbrengst per soort in een conservatieve en een realistische variant, en een lijst met aannames."],
-      show: ["usecase", "nulmeting", "kosten", "opbrengst"],
+      lead: "Niet een mooi getal, maar een getal dat standhoudt.",
+      takeaway: "Het kleinere getal overleeft de eerste kritische vraag.",
+      story: [
+        { at: "usecase", show: ["usecase"], tag: "definitie", say: "Je rekent één use case door: één taak, één tool. Het doel is een getal dat je over een kwartaal nog kunt verdedigen." },
+        { at: "usecase", tag: "voorbeeld", say: "Een mooi getal zonder basis. Over een kwartaal kan niemand het nog uitleggen.", lines: ["'AI bespaart ons tien uur per week.'", "Geen nulmeting, geen kosten"] },
+        { at: "nulmeting", show: ["nulmeting", "kosten", "opbrengst"], tag: "voorbeeld", say: "Een verdedigbaar getal staat op één pagina, met alles erbij.", lines: ["Nulmeting: zes offertes per week, drie kwartier per stuk", "Volledige kosten", "Opbrengst per soort, voorzichtig gerekend: één uur per week", "Aannames apart, met een meetdatum"] },
+      ],
     },
     {
       id: "nulmeting",
@@ -1046,8 +1285,14 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
         "Welke taak, wie doet hem, hoe vaak, met welke tool, en wat precies verandert. Kun je de verandering niet in drie zinnen beschrijven, dan is de use case nog niet scherp genoeg om door te rekenen.",
         "Gebruik de cijfers van een week bijhouden: minuten per keer, keren per week, wie. Heb je die niet, schrijf dan een schatting op met het woord 'aanname' ernaast en een datum waarop je hem vervangt door een meting. Noteer ook één kwaliteitsmaat: correcties achteraf, vragen van klanten, herwerk.",
       ],
-      flow: [{ from: "nulmeting", to: "usecase", kind: "dependency", tone: "data" }],
-      state: { usecase: "ok", nulmeting: "ok" },
+      lead: "Eerst de taak in drie zinnen, dan wat die taak nu kost.",
+      takeaway: "Drie zinnen voor de verandering, en een nulmeting uit tellen, niet uit je hoofd.",
+      story: [
+        { at: "usecase", state: { usecase: "ok" }, tag: "voorbeeld", say: "Beschrijf de use case in drie zinnen: welke taak, wie, hoe vaak, met welke tool, en wat er verandert.", lines: ["De kantoormedewerker maakt zes offertes per week na een inspectie.", "Nu schrijft ze elke offerte zelf uit het inspectieformulier.", "Voortaan maakt de zakelijke assistent een concept, en controleert zij prijs en naam."] },
+        { at: "usecase", tag: "let-op", say: "Lukt dat niet in drie zinnen? Dan is de use case nog niet scherp genoeg om door te rekenen." },
+        { at: "nulmeting", flow: [{ from: "nulmeting", to: "usecase", kind: "dependency", tone: "data" }], state: { nulmeting: "ok" }, tag: "meting", say: "De nulmeting komt uit een week bijhouden: minuten per keer, keren per week, wie. Plus één maat voor kwaliteit.", lines: ["Een week bijgehouden: drie kwartier per offerte", "Kwaliteitsmaat: correcties achteraf"] },
+        { at: "nulmeting", tag: "let-op", say: "Geen meting? Schrijf een schatting op met het woord 'aanname' ernaast, en een datum waarop je hem vervangt door een meting." },
+      ],
     },
     {
       id: "kosten",
@@ -1069,9 +1314,12 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
         takeaway: "Ook 'nul' is een antwoord; een lege regel niet.",
       },
       body: ["Zes posten, elk met een getal of een eerlijk 'nul': licenties per maand, opzetten, leren, controleren, fouten, beheer. Zet eenmalige en structurele kosten apart. Een case die in maand één negatief is en vanaf maand drie positief, is een normale case; dat moet je kunnen laten zien."],
-      flow: [{ from: "kosten", to: "usecase", kind: "dependency", tone: "data" }],
-      state: { kosten: "ok" },
-      highlight: ["kosten"],
+      lead: "Alle kosten, ook die je liever vergeet.",
+      takeaway: "Ook 'nul' is een antwoord; een lege regel niet.",
+      story: [
+        { at: "kosten", flow: [{ from: "kosten", to: "usecase", kind: "dependency", tone: "data" }], state: { kosten: "ok" }, highlight: ["kosten"], tag: "meting", say: "Zes posten, elk met een getal of een eerlijk 'nul'. Eenmalige en maandelijkse kosten apart.", lines: ["Licentie: € 25 per maand", "Opzetten 4 uur en leren 3 uur: eenmalig", "Controleren: 5 minuten per offerte", "Fouten: aanname 1 uur per maand; beheer: 30 minuten per maand"] },
+        { at: "kosten", tag: "let-op", say: "Een case die in maand één negatief is en vanaf maand drie positief, is een normale case. Dat moet je kunnen laten zien." },
+      ],
     },
     {
       id: "opbrengst",
@@ -1096,8 +1344,14 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
         "Een case die in de conservatieve kolom positief is na de eenmalige kosten, is een case die je kunt presenteren.",
       ],
       callout: { title: "De verleiding zit bij omzet", body: "'Sneller reageren levert vast meer klanten op' is een hypothese, geen opbrengst. Zet hem in de realistische kolom met 'aanname' ernaast, en in de conservatieve kolom als nul. Dat is geen zwakte van de case; het is wat hem geloofwaardig maakt." },
-      flow: [["nulmeting", "opbrengst", "data"], ["opbrengst", "aannames", "data"]],
-      state: { opbrengst: "ok", aannames: "warn" },
+      lead: "Vijf soorten opbrengst, twee keer gerekend: voorzichtig en realistisch.",
+      takeaway: "De voorzichtige kolom bevat alleen wat je nu al kunt aanwijzen.",
+      story: [
+        { at: "opbrengst", flow: [["nulmeting", "opbrengst", "data"]], state: { opbrengst: "ok" }, tag: "definitie", say: "Tijd: nulmeting min nieuwe tijd, maal hoe vaak, min controletijd. Voorzichtig (conservatief) reken je de helft, met waar die tijd heen gaat.", lines: ["Conservatief: 1 uur per week, naar nabellen", "Realistisch: ruim 2 uur per week"] },
+        { at: "opbrengst", tag: "voorbeeld", say: "De andere vier soorten, in de conservatieve kolom.", lines: ["Omzet: nul", "Vermeden kosten: transcriptietool opgezegd, een feit", "Kwaliteit: gelijk", "Risico: in woorden, de prijs blijft door een mens gecontroleerd"] },
+        { at: "aannames", flow: [["opbrengst", "aannames", "data"]], state: { aannames: "warn" }, tag: "let-op", say: "De verleiding zit bij omzet. 'Sneller reageren levert vast meer klanten op' is een hypothese: realistisch met 'aanname' erbij, conservatief nul." },
+        { at: "opbrengst", say: "Is de conservatieve kolom positief na de eenmalige kosten? Dan kun je de case presenteren." },
+      ],
     },
     {
       id: "aannames",
@@ -1118,9 +1372,13 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
         takeaway: "De samenvattende zin noemt alleen de conservatieve opbrengst; de aannames staan eronder.",
       },
       body: ["Elke regel die niet uit een meting komt, staat onderaan: wat je aanneemt, waarom, en hoe je het over een kwartaal meet. Zet de datum van de volgende meting in de agenda van de beleidseigenaar. Sluit af met één zin die de case in gewone taal samenvat, zodat een directie hem zonder toelichting begrijpt."],
-      flow: [{ from: "meetdatum", to: "aannames", kind: "dependency", tone: "event" }, { from: "kosten", to: "conclusie", kind: "arrow", tone: "data" }, { from: "opbrengst", to: "conclusie", kind: "arrow", tone: "data" }],
-      state: { meetdatum: "ok", conclusie: "ok" },
-      highlight: ["conclusie"],
+      lead: "Wat je aanneemt, zet je apart, met een datum om het te meten.",
+      takeaway: "De samenvattende zin noemt alleen de conservatieve opbrengst; de aannames staan eronder.",
+      story: [
+        { at: "aannames", tag: "definitie", say: "Elke regel die niet uit een meting komt, staat onderaan: wat je aanneemt, waarom, en hoe je het over een kwartaal meet.", lines: ["Aanname: nabellen verhoogt de conversie. Meten: offertes en opdrachten per kwartaal.", "Aanname: minder correcties. Meten: correcties tellen tot de meetdatum."] },
+        { at: "meetdatum", flow: [{ from: "meetdatum", to: "aannames", kind: "dependency", tone: "event" }], state: { meetdatum: "ok" }, tag: "voorbeeld", say: "Zet de volgende meting in de agenda van de eigenaar van het beleid.", lines: ["Volgende meting: 1 maart"] },
+        { at: "conclusie", flow: [{ from: "kosten", to: "conclusie", kind: "arrow", tone: "data" }, { from: "opbrengst", to: "conclusie", kind: "arrow", tone: "data" }], state: { conclusie: "ok" }, highlight: ["conclusie"], tag: "voorbeeld", say: "Sluit af met één zin in gewone taal, die een directie zonder toelichting begrijpt.", lines: ["'Kost € 25 per maand en een middag opzetten; levert vanaf maand drie minstens een uur per week op.'"] },
+      ],
     },
     {
       id: "van-dijk",
@@ -1136,8 +1394,13 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
       },
       body: ["Nulmeting uit een week bijhouden: zes offertes, drie kwartier per stuk. Met de assistent vanuit het inspectieformulier: twintig minuten, waarvan vijf minuten lezen. Tijdwinst ruim twee uur per week; conservatief één uur. Bestemming: openstaande offertes nabellen, wat voorheen bleef liggen. Conservatief positief vanaf de derde maand."],
       callout: { title: "Feit en aanname, apart", body: "Omzet: conservatief nul; realistisch een aanname dat nabellen de conversie verhoogt, te meten over een kwartaal. Vermeden kosten: de losse transcriptietool opgezegd, een feit. Kwaliteit: twee correcties tegenover gemiddeld vier, te klein om iets te concluderen, dus als voorlopig genoteerd." },
-      flow: [["nulmeting", "opbrengst", "data"], ["opbrengst", "aannames", "data"], { from: "opbrengst", to: "conclusie", kind: "arrow", tone: "data" }],
-      state: { opbrengst: "ok", aannames: "warn", conclusie: "ok" },
+      lead: "De offertes van Van Dijk, doorgerekend. Wat staat vast, en wat nog niet?",
+      takeaway: "De aannames staan er gewoon in, alleen niet in de conservatieve kolom.",
+      story: [
+        { at: "nulmeting", flow: [["nulmeting", "opbrengst", "data"]], state: { opbrengst: "ok" }, tag: "meting", say: "Gemeten: van drie kwartier naar twintig minuten per offerte, waarvan vijf minuten lezen.", lines: ["Tijdwinst: ruim twee uur per week", "Conservatief gerekend: één uur per week", "Bestemming: openstaande offertes nabellen, dat bleef eerder liggen"] },
+        { at: "aannames", flow: [["opbrengst", "aannames", "data"]], state: { aannames: "warn" }, tag: "voorbeeld", say: "Feit en aanname staan apart.", lines: ["Feit: de losse transcriptietool is opgezegd", "Aanname: nabellen verhoogt de conversie, te meten over een kwartaal", "Voorlopig: twee correcties tegenover gemiddeld vier, te weinig om iets te concluderen"] },
+        { at: "conclusie", flow: [{ from: "opbrengst", to: "conclusie", kind: "arrow", tone: "data" }], state: { conclusie: "ok" }, say: "De uitkomst: conservatief gerekend positief vanaf de derde maand." },
+      ],
       metrics: [
         { id: "tijd", label: "Per offerte", value: "45 naar 20 minuten" },
         { id: "conservatief", label: "Tijdwinst, conservatief", value: "1 uur per week" },
@@ -1156,6 +1419,10 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
         ],
       },
       body: ["'Sneller reageren levert vast meer klanten op.' Waar zet je dat in je case?"],
+      lead: "Een verwacht omzeteffect. Waar zet je het in je case?",
+      story: [
+        { at: "opbrengst", tag: "voorbeeld", say: "In het overleg over de case zegt de eigenaar dit.", lines: ["'Sneller reageren levert vast meer klanten op. Dat moet toch in de case?'"] },
+      ],
       choice: {
         prompt: "Een verwacht omzeteffect. Welke kolom?",
         options: [
@@ -1169,8 +1436,14 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Drie zinnen, een nulmeting, zes kostenposten, vijf opbrengstsoorten, twee kolommen. Omzet en vermeden kosten zijn meestal aannames; markeer ze zo en meet ze over een kwartaal. Een case die conservatief positief is na de eenmalige kosten, kun je presenteren. Risico blijft tekst. Verzonnen euro's maken de case zwakker, niet sterker."],
-      flow: "all",
-      state: { usecase: "ok", nulmeting: "ok", kosten: "ok", opbrengst: "ok", aannames: "warn", meetdatum: "ok", conclusie: "ok" },
+      lead: "Eén pagina, twee kolommen, en eerlijke aannames.",
+      takeaway: "Een case die conservatief gerekend positief is, kun je presenteren. Verzonnen euro's maken hem zwakker.",
+      story: [
+        { at: "usecase", state: { usecase: "ok", nulmeting: "ok" }, say: "Drie zinnen, een nulmeting, zes kostenposten, vijf soorten opbrengst en twee kolommen." },
+        { at: "aannames", state: { aannames: "warn", meetdatum: "ok" }, tag: "let-op", say: "Omzet en vermeden kosten zijn vaak aannames. Markeer ze zo, en meet ze over een kwartaal." },
+        { at: "conclusie", state: { kosten: "ok", opbrengst: "ok", conclusie: "ok" }, say: "Is de conservatieve kolom positief na de eenmalige kosten, dan kun je de case presenteren." },
+        { at: "opbrengst", flow: "all", say: "Risico blijft tekst. Verzonnen euro's maken de case zwakker, niet sterker." },
+      ],
     },
   ],
 });
@@ -1179,6 +1452,13 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
 export const eindprojectHumanAheadAiRoadmapScene = buildScene({
   id: "eindproject-human-ahead-ai-roadmap",
   title: "Human Ahead AI Roadmap",
+  opening: {
+    about: "Je meting, beleid, leerplan en ROI-case samenvoegen tot één roadmap, met een samenvatting van twee pagina's.",
+    why: "Je hebt in deze cursus vijf onderdelen gemaakt. Pas als ze samen één verhaal vertellen, kun je ermee naar je team, je managementteam of je bank.",
+    learn: ["Elk roadmap-item terugleiden naar een van je onderdelen", "Een samenvatting van twee pagina's die een buitenstaander begrijpt", "Drie tests: maandag beginnen, laten lezen, opnieuw meten"],
+    doing: "Je volgt Studio Noord van vijf losse onderdelen naar één roadmap, en beslist wat je doet als Nu te vol raakt.",
+    takeaway: "Een AI-roadmap voor je eigen bedrijf, met een eerste stap die je maandag zet. Over een kwartaal meet je opnieuw.",
+  },
   objective: "Vier onderdelen leveren elk items aan de roadmap; elk item is terug te leiden, Nu heeft hooguit drie, en de samenvatting overleeft drie tests.",
   outcomes: [
     "Vijf onderdelen tot één verhaal maken: meting, beleid, leerplan, ROI-case, roadmap.",
@@ -1218,7 +1498,13 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         takeaway: "Vijf stukken die elk kloppen; of ze samen één verhaal vertellen, zie je pas als je ze koppelt.",
       },
       body: ["Je hebt in zeven modules vijf dingen gemaakt. Nu voeg je ze samen tot één document dat je aan je MT kunt geven, aan je bank, aan een nieuwe collega, of aan jezelf over een jaar. Geen nieuw werk; wel het werk om er één verhaal van te maken dat klopt, van voor naar achter. Elk onderdeel levert items aan de roadmap."],
-      show: ["meting", "beleid", "leerplan", "roi", "roadmap"],
+      lead: "Vijf onderdelen die elk kloppen. Kijk of ze samen één verhaal vertellen.",
+      takeaway: "Elk onderdeel levert items aan de roadmap. Pas als je ze koppelt, zie je of het één verhaal is.",
+      story: [
+        { at: "meting", show: ["meting", "beleid", "leerplan", "roi"], tag: "voorbeeld", say: "In deze cursus heb je vier onderdelen gemaakt. Bij Studio Noord zien ze er zo uit.", lines: ["Meting: adopteren, zwakste domein Meten", "Beleid: A4 met risiconiveaus", "Leerplan: basis voor iedereen in november", "ROI-case: een voorstel in één uur in plaats van drie"] },
+        { at: "roadmap", show: ["roadmap"], tag: "definitie", say: "Het vijfde onderdeel is de roadmap. Elk ander onderdeel levert er items aan. Geen nieuw werk, wel het werk om er één verhaal van te maken." },
+        { at: "roadmap", tag: "voorbeeld", say: "Het document dat je zo maakt, geef je aan wie het nodig heeft.", lines: ["Je managementteam of je bank", "Een nieuwe collega", "Jezelf, over een jaar"] },
+      ],
     },
     {
       id: "meting-beleid",
@@ -1236,8 +1522,13 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         "De meting: controleer of de conclusiezin nog klopt; vaak is het zwakste domein inmiddels verschoven, en dan noteer je dat als voortgang. Zet de datum erbij en die van de volgende meting, een kwartaal verder.",
         "Het beleid: de versie na de leestest. Elke tool met een status, groen, oranje en rood met eigen voorbeelden, je top-vijf op risiconiveau, en de bewaartermijn-afspraak onder gegevensomgang.",
       ],
-      flow: [{ from: "meting", to: "roadmap", kind: "dependency", tone: "data" }, { from: "beleid", to: "roadmap", kind: "dependency", tone: "data" }],
-      state: { meting: "ok", beleid: "ok" },
+      lead: "De eerste twee onderdelen: klopt het nog, en welke datum staat erbij?",
+      takeaway: "Een verschoven zwakste domein noteer je als voortgang, met de datum van de volgende meting.",
+      story: [
+        { at: "meting", flow: [{ from: "meting", to: "roadmap", kind: "dependency", tone: "data" }], state: { meting: "ok" }, tag: "definitie", say: "De meting: controleer of je conclusiezin nog klopt. Zet de datum erbij, en die van de volgende meting, een kwartaal verder." },
+        { at: "meting", tag: "meting", say: "Bij Studio Noord was het zwakste domein verschoven. Dat noteer je als voortgang.", lines: ["Juni: adopteren, 14 punten, zwakste domein Afspraken met 1", "December: adopteren, 19 punten, zwakste domein Meten met 2", "Volgende meting: maart"] },
+        { at: "beleid", flow: [{ from: "beleid", to: "roadmap", kind: "dependency", tone: "data" }], state: { beleid: "ok" }, tag: "definitie", say: "Het beleid: de versie na de leestest.", lines: ["Elke tool met een status", "Groen, oranje en rood met eigen voorbeelden", "Je top vijf op risiconiveau", "De afspraak over bewaartermijnen onder gegevensomgang"] },
+      ],
     },
     {
       id: "leerplan-roi",
@@ -1259,8 +1550,13 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         "Het leerplan: elke rol uit het register staat erin, en de planning past bij de roadmap. De basis voor iedereen hoort bij Nu of vroeg in Volgende; de verdieping per rol volgt. Noemt het leerplan maanden die niet in de roadmap terugkomen, pas één van beide aan.",
         "De ROI-case: de conservatieve kolom voorop. Is hij positief na de eenmalige kosten? Zo niet, zeg het eerlijk en wat je daarom besluit.",
       ],
-      flow: [{ from: "leerplan", to: "roadmap", kind: "dependency", tone: "data" }, { from: "roi", to: "roadmap", kind: "dependency", tone: "data" }],
-      state: { leerplan: "ok", roi: "ok" },
+      lead: "Leerplan en ROI-case: passen de maanden bij de roadmap?",
+      takeaway: "Noemen twee onderdelen verschillende maanden, dan schuift één van beide.",
+      story: [
+        { at: "leerplan", flow: [{ from: "leerplan", to: "roadmap", kind: "dependency", tone: "data" }], state: { leerplan: "ok" }, tag: "definitie", say: "Het leerplan: elke rol uit het register staat erin. De basis hoort bij Nu of vroeg in Volgende, de verdieping per rol volgt." },
+        { at: "leerplan", tag: "voorbeeld", say: "Bij Studio Noord klopt één regel niet.", lines: ["Leerplan: basis voor iedereen in november. Roadmap: Nu, november. Klopt.", "Leerplan: verdieping kantoor in januari. Roadmap: Volgende, februari. Klopt niet.", "Eén van beide schuift een maand."] },
+        { at: "roi", flow: [{ from: "roi", to: "roadmap", kind: "dependency", tone: "data" }], state: { roi: "ok" }, tag: "let-op", say: "De ROI-case: de conservatieve kolom voorop. Is hij positief na de eenmalige kosten? Zo niet, zeg dat eerlijk, en wat je daarom besluit." },
+      ],
     },
     {
       id: "consistentie",
@@ -1285,8 +1581,14 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         "Uit de meting (zwakste domein): Nu. Uit het beleid (hoog-risico-regel, tool uitfaseren): Nu of vroeg in Volgende. Uit het leerplan: basis in Nu, verdieping in Volgende. Uit de ROI-case: Volgende, met de voorwaarde dat de eerste case conservatief positief is. Komt het nergens vandaan? Dan is het een wens. Naar Later, of eruit.",
         "Controleer ook de andere richting: staat elke actie die de vier onderdelen beloven, ergens in de roadmap?",
       ],
-      state: { roadmap: "busy" },
-      highlight: ["roadmap"],
+      lead: "Waar komt elk item op de roadmap vandaan?",
+      takeaway: "Een item dat nergens vandaan komt, is een wens, geen roadmap-item.",
+      story: [
+        { at: "roadmap", state: { roadmap: "busy" }, highlight: ["roadmap"], tag: "definitie", say: "Elk item komt uit een onderdeel, en elk onderdeel heeft een eigen plek op de roadmap.", lines: ["Meting, zwakste domein: Nu", "Beleid, hoog-risicoregel of tool uitfaseren: Nu of vroeg in Volgende", "Leerplan: basis in Nu, verdieping in Volgende", "ROI-case: Volgende, zodra de eerste case conservatief positief is"] },
+        { at: "roadmap", tag: "voorbeeld", say: "De items van Studio Noord, teruggeleid naar hun onderdeel.", lines: ["Nu: tijd per voorstel bijhouden (meting) en gratis beeldtool uitfaseren (beleid)", "Nu: basisopleiding voor iedereen (leerplan)", "Volgende: voorstellen met de assistent (ROI-case)", "Later: workflow voor websiteaanvragen (meting: proces nog niet vast)"] },
+        { at: "roadmap", tag: "let-op", say: "Een eigen chatbot op de website kwam nergens vandaan. Dat is een wens: naar Later, of eruit." },
+        { at: "roadmap", tag: "vraag", say: "Controleer ook de andere kant op: staat elke actie die je onderdelen beloven, ergens op de roadmap?" },
+      ],
     },
     {
       id: "samenvatting",
@@ -1310,8 +1612,12 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         takeaway: "Drie items met naam en datum; de rest staat in de bijlagen voor wie doorvraagt.",
       },
       body: ["Schrijf dan de samenvatting van twee pagina's: fase en zwakste domein, de kernregel van het beleid, wie wat leert, wat de eerste use case oplevert in de conservatieve variant, en de drie items van Nu met naam en datum. Dat is wat je presenteert; de rest is er voor wie doorvraagt."],
-      flow: [{ from: "roadmap", to: "samenvatting", kind: "arrow", tone: "data" }],
-      state: { roadmap: "ok", samenvatting: "ok" },
+      lead: "Twee pagina's bovenop de vijf onderdelen. Wat staat erin?",
+      takeaway: "Drie items met naam en datum; de rest staat in de bijlagen voor wie doorvraagt.",
+      story: [
+        { at: "samenvatting", flow: [{ from: "roadmap", to: "samenvatting", kind: "arrow", tone: "data" }], state: { roadmap: "ok", samenvatting: "ok" }, tag: "definitie", say: "De samenvatting van twee pagina's is wat je presenteert. De rest is er voor wie doorvraagt." },
+        { at: "samenvatting", tag: "voorbeeld", say: "De eerste pagina van Studio Noord.", lines: ["Fase: adopteren, 19 punten. Zwakste domein: Meten. Kernregel: wat naar een klant gaat, leest een mens.", "Leren: iedereen basis in november, kantoor daarna Gebruiker.", "Eerste use case: een voorstel in één uur in plaats van drie, positief vanaf maand drie.", "Nu: tijd bijhouden (Sam, vanaf 1 december), beeldtool uitfaseren (voor 15 december), basisopleiding"] },
+      ],
     },
     {
       id: "studio-noord",
@@ -1333,9 +1639,14 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         "Studio Noord presenteerde de roadmap in een teamoverleg van twintig minuten, met de samenvatting op tafel en de vijf onderdelen als bijlage.",
       ],
       callout: { title: "Waarom de workflow in Later stond", body: "Eén teamlid vroeg waarom de workflow voor websiteaanvragen in Later stond terwijl iedereen hem wilde. Het antwoord stond in de meting: het proces was nog niet gestandaardiseerd. Dat was het moment waarop de roadmap een afspraak werd in plaats van een document." },
-      flow: [["samenvatting", "overleg", "data"]],
-      state: { overleg: "ok", samenvatting: "ok" },
-      highlight: ["overleg"],
+      lead: "Drie tests voordat je presenteert. En dan het teamoverleg.",
+      takeaway: "Een roadmap wordt een afspraak als het team hem hoort en er vragen over kan stellen.",
+      story: [
+        { at: "samenvatting", tag: "definitie", say: "Drie tests laten zien of je roadmap werkt.", lines: ["Maandagtest: begin met het eerste item van Nu. Loop je binnen een uur vast? Dan hoort het in Volgende.", "Nieuwe-collega-test: laat iemand die er niet bij was vertellen wat jullie de komende dertig dagen doen.", "Kwartaaltest: de twintig vragen opnieuw, Nu afvinken, Later opruimen."] },
+        { at: "samenvatting", tag: "voorbeeld", say: "Studio Noord deed er twee. De derde staat in de agenda.", lines: ["Maandagtest: het bijhouden van tijd per voorstel liep binnen een uur", "Nieuwe-collega-test: de stagiair vertelde de komende dertig dagen na", "Kwartaaltest: de twintig vragen opnieuw, in maart"] },
+        { at: "overleg", flow: [["samenvatting", "overleg", "data"]], state: { overleg: "ok" }, highlight: ["overleg"], tag: "voorbeeld", say: "Studio Noord presenteerde de roadmap in een teamoverleg van twintig minuten, met de samenvatting op tafel en de onderdelen als bijlage." },
+        { at: "overleg", tag: "voorbeeld", say: "Iemand vroeg waarom de workflow voor websiteaanvragen in Later stond. Het antwoord stond in de meting: het proces lag nog niet vast." },
+      ],
     },
     {
       id: "check",
@@ -1355,6 +1666,10 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
         ],
       },
       body: ["Na het koppelen van alle onderdelen staan er vijf items bij Nu. Wat doe je?"],
+      lead: "Na het koppelen staan er vijf items in Nu. Wat doe je?",
+      story: [
+        { at: "roadmap", tag: "voorbeeld", say: "Na het koppelen van alle onderdelen staat dit in de kolom Nu.", lines: ["Tijd per voorstel bijhouden (meting) en gratis beeldtool uitfaseren (beleid)", "Basisopleiding voor iedereen (leerplan)", "Verdieping voor kantoor (leerplan)", "Tweede use case starten (ROI-case)"] },
+      ],
       choice: {
         prompt: "Nu heeft vijf items. Wat nu?",
         options: [
@@ -1368,8 +1683,14 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vijf onderdelen, één verhaal: meting, beleid, leerplan, ROI-case, roadmap. Elk roadmap-item is terug te leiden naar één van de vier andere. De samenvatting van twee pagina's is wat je presenteert; de rest is voor wie doorvraagt. Drie tests: maandag beginnen, een buitenstaander laten lezen, over een kwartaal opnieuw meten. Als Nu te vol is, heb je elders te veel beloofd. De roadmap wint."],
-      flow: "all",
-      state: { meting: "ok", beleid: "ok", leerplan: "ok", roi: "ok", roadmap: "ok", samenvatting: "ok", overleg: "ok" },
+      lead: "Vijf onderdelen, één verhaal en drie tests.",
+      takeaway: "Je hebt een roadmap die je maandag kunt starten. Is Nu te vol, dan heb je elders te veel beloofd: de roadmap wint.",
+      story: [
+        { at: "roadmap", state: { meting: "ok", beleid: "ok", leerplan: "ok", roi: "ok" }, say: "Vijf onderdelen, één verhaal. Elk roadmap-item is terug te leiden naar de meting, het beleid, het leerplan of de ROI-case." },
+        { at: "samenvatting", state: { samenvatting: "ok" }, say: "De samenvatting van twee pagina's is wat je presenteert. De rest is voor wie doorvraagt." },
+        { at: "overleg", state: { overleg: "ok" }, say: "Drie tests: maandag beginnen, een buitenstaander laten lezen, en over een kwartaal opnieuw meten." },
+        { at: "roadmap", flow: "all", state: { roadmap: "ok" }, tag: "let-op", say: "Is Nu te vol, dan heb je elders te veel beloofd. De roadmap wint; de onderdelen passen zich aan." },
+      ],
     },
   ],
 });

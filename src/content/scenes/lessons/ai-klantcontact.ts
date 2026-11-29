@@ -31,6 +31,13 @@ function grid(objects: ObjSpec[], o: { perRow: number; col: number; row: number;
 export const analyseerJeEigenKlantvragenScene = buildScene({
   id: "analyseer-je-eigen-klantvragen",
   title: "Analyseer je eigen klantvragen",
+  opening: {
+    about: "Honderd echte klantvragen indelen en tellen, zodat je op cijfers beslist waar je begint.",
+    why: "Voordat je iets bouwt, kijk je naar je eigen inbox: welke vragen komen het vaakst, en welke horen altijd bij een mens?",
+    learn: ["Honderd vragen verzamelen en anonimiseren", "Laten indelen in je eigen categorieën, en twintig regels zelf controleren", "De grote onderwerpen en een nooit-lijst vinden"],
+    doing: "Je volgt hoe Van Dijk honderd mails uit september indeelt, en beslist waar een gevoelige vraag hoort.",
+    takeaway: "Een telling per onderwerp en een nooit-lijst. Die gebruik je voor je kennisbank en later voor je escalatieregels.",
+  },
   objective: "Honderd echte vragen, in je eigen categorieën ingedeeld en met de hand gecontroleerd, zodat je op cijfers beslist waar je begint en wat nooit naar een systeem gaat.",
   outcomes: [
     "Honderd echte vragen, geanonimiseerd, in vijf tot acht eigen categorieën.",
@@ -68,7 +75,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         takeaway: "Elke vraag een regel met onderwerp en urgentie: daar kun je mee tellen.",
       },
       body: ["Nu kijk je naar je eigen inbox. Honderd echte vragen, geclassificeerd, zodat je niet op gevoel maar op cijfers beslist waar je begint. Per onderwerp het aantal, de urgentie, en of het antwoord nu al ergens staat. Plus een korte lijst met vragen die je nooit automatisch wilt beantwoorden."],
-      show: ["inbox", "sheet", "model", "telling"],
+      lead: "Je eigen inbox als startpunt. Kijk wat je met honderd vragen gaat doen.",
+      takeaway: "Elke vraag een regel met onderwerp en urgentie. Daar kun je mee tellen.",
+      story: [
+        { at: "inbox", show: ["inbox"], tag: "vraag", say: "Waar begin je met AI in je klantcontact? Niet op gevoel, maar met honderd echte vragen uit je eigen inbox." },
+        { at: "sheet", show: ["sheet", "model"], tag: "voorbeeld", say: "Elke vraag krijgt een regel in een spreadsheet, met een onderwerp en een urgentie.", lines: ["'Wanneer komt de monteur?': planning, normaal", "'Mijn factuur is hoger dan afgesproken': facturen, hoog", "'De ketel maakt een tikkend geluid': storingen, normaal"] },
+        { at: "telling", show: ["telling"], say: "Daarna tel je per onderwerp, en kijk je of het antwoord al ergens staat. Plus een korte lijst met vragen die nooit automatisch beantwoord worden." },
+      ],
     },
     {
       id: "verzamel",
@@ -86,8 +99,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         "Pak de laatste honderd inkomende klantvragen. Mails, chatberichten, telefoonnotities, berichten via social: alles telt, zolang het een echte vraag van een echte klant is. Zet ze in een spreadsheet, één vraag per regel, alleen de vraag zelf.",
         "Haal namen, e-mailadressen, telefoonnummers, adressen en ordernummers eruit voordat je ze in een AI-tool plakt. Minder gegevens delen is hier niet alleen netjes, het is de AVG.",
       ],
-      flow: [{ from: "inbox", to: "sheet", tone: "data", count: 3 }],
-      state: { sheet: "ok" },
+      lead: "Stap 1: honderd vragen uit je inbox in een spreadsheet.",
+      takeaway: "Alleen de vraag blijft over. Persoonsgegevens gaan eruit voordat je iets in een AI-tool plakt.",
+      story: [
+        { at: "inbox", flow: [{ from: "inbox", to: "sheet", tone: "data", count: 3 }], say: "Pak de laatste honderd klantvragen: mail, chat, telefoonnotities, social media. Alles telt, als het een echte vraag van een echte klant is." },
+        { at: "sheet", state: { sheet: "ok" }, tag: "voorbeeld", say: "Eén vraag per regel, en alleen de vraag zelf.", lines: ["Binnengekomen: 'Hoi, met Jan de Boer, Lindelaan 4. Wanneer komt de monteur voor order 20931?'", "In de spreadsheet: 'Wanneer komt de monteur voor mijn order?'"] },
+        { at: "sheet", tag: "let-op", say: "Haal namen, adressen, telefoonnummers en ordernummers eruit vóór je iets in een AI-tool plakt. De AVG vraagt om zo weinig mogelijk persoonsgegevens." },
+      ],
     },
     {
       id: "classificeer",
@@ -113,8 +131,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         "Daarna deelt de tool elke vraag in bij precies één onderwerp, met een urgentie: laag, normaal of hoog. Hoog is klacht, boosheid, geld, juridisch, of iets wat de klant voor de tweede keer meldt.",
       ],
       callout: { title: "Een model telt slordig", body: "Als de percentages niet bij honderd uitkomen of de aantallen niet kloppen met je regels, tel dan zelf in de spreadsheet. Laat het model indelen; laat de spreadsheet rekenen." },
-      flow: [{ from: "categorieen", to: "model", kind: "dependency", tone: "data" }, { from: "sheet", to: "model", kind: "exchange", tone: "data" }],
-      state: { model: "busy", categorieen: "ok" },
+      lead: "Stap 2 en 3: eerst je eigen onderwerpen, dan laat je de tool indelen.",
+      takeaway: "De tool kiest geen eigen labels. Hij deelt in bij jouw lijst, en de spreadsheet telt.",
+      story: [
+        { at: "categorieen", flow: [{ from: "categorieen", to: "model", kind: "dependency", tone: "data" }], state: { categorieen: "ok" }, tag: "let-op", say: "Bedenk zelf vijf tot acht onderwerpen, plus 'overig'. Laat je de tool kiezen, dan krijg je labels als 'algemene vraag'.", lines: ["Meer dan vijftien vragen in 'overig'? Dan mis je waarschijnlijk een categorie."] },
+        { at: "model", flow: [{ from: "sheet", to: "model", kind: "exchange", tone: "data" }], state: { model: "busy" }, tag: "voorbeeld", say: "Dan deelt de tool elke vraag in bij precies één onderwerp, met een urgentie.", lines: ["Onderwerpen: planning, facturen, storingen, offertes, subsidie, klachten, overig", "Urgentie: laag, normaal of hoog", "Hoog: klacht, boosheid, geld, juridisch, of een tweede melding", "'Tel niets op; dat doe ik zelf in de spreadsheet.'"] },
+        { at: "model", tag: "let-op", say: "Een model kan slordig tellen. Laat het model indelen, en laat de spreadsheet rekenen." },
+      ],
     },
     {
       id: "controleer",
@@ -134,10 +157,14 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         takeaway: "De verschillen zeggen iets over je eigen indeling, niet alleen over de tool.",
       },
       body: ["Kies twintig willekeurige regels en beoordeel zelf of onderwerp en urgentie kloppen. Drie of minder anders: de classificatie is bruikbaar. Meer dan drie: meestal lijken twee categorieën te veel op elkaar, of staat urgentie te ruim. Deze twintig minuten zijn geen controle op de tool; ze zijn een controle op je eigen indeling."],
-      flow: [["sheet", "controle", "data"]],
-      state: { controle: "ok", model: "idle" },
-      highlight: ["controle"],
       metrics: [{ id: "afwijking", label: "Bruikbaar bij", value: "hooguit 3 van 20 anders" }],
+      lead: "Stap 4: twintig regels zelf nalopen voordat je de telling vertrouwt.",
+      takeaway: "De verschillen zeggen iets over je eigen indeling, niet alleen over de tool.",
+      story: [
+        { at: "controle", flow: [["sheet", "controle", "data"]], state: { controle: "ok", model: "idle" }, highlight: ["controle"], say: "Kies twintig willekeurige regels en beoordeel zelf of onderwerp en urgentie kloppen." },
+        { at: "controle", tag: "voorbeeld", say: "Vier van de twintig regels die de kantoormedewerker naliep.", lines: ["'Kan de monteur ook zaterdag?': planning, normaal. Klopt.", "'Factuur dubbel betaald': de tool zei normaal. Moet hoog zijn: het gaat om geld.", "'Tweede keer dat ik mail over de ketel': moet hoog zijn, het is een tweede melding", "'Subsidie voor een warmtepomp?': de tool zei offertes. Hoort bij subsidie."] },
+        { at: "controle", tag: "let-op", say: "Drie of minder anders: bruikbaar. Meer dan drie: vaak lijken twee categorieën te veel op elkaar, of is urgentie te ruim." },
+      ],
     },
     {
       id: "nooit",
@@ -159,9 +186,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         "Sorteer de telling. Welke twee of drie onderwerpen vormen samen meer dan de helft van de vragen? Dat zijn de kandidaten voor je eerste conceptantwoorden. Staat het juiste antwoord daarvoor nu ergens opgeschreven, en klopt het nog?",
         "Loop daarna de vragen met urgentie hoog na. Schrijf op welke je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker checkt. Die lijst is kort, en hij is het belangrijkste wat je vandaag maakt.",
       ],
-      flow: [["sheet", "telling", "data"], ["sheet", "nooit", "data"]],
-      state: { telling: "ok", nooit: "ok" },
-      highlight: ["nooit"],
+      lead: "Stap 5: de grote onderwerpen vinden, en de vragen die altijd bij een mens blijven.",
+      takeaway: "De nooit-lijst is kort, en het belangrijkste wat je vandaag maakt.",
+      story: [
+        { at: "telling", flow: [["sheet", "telling", "data"]], state: { telling: "ok" }, tag: "vraag", say: "Sorteer de telling. Welke twee of drie onderwerpen vormen samen meer dan de helft? Staat het antwoord daarop al ergens, en klopt het nog?" },
+        { at: "nooit", flow: [["sheet", "nooit", "data"]], state: { nooit: "ok" }, highlight: ["nooit"], tag: "definitie", say: "De nooit-lijst: vragen die je nooit door een systeem wilt laten beantwoorden, ook niet als concept dat een medewerker checkt." },
+        { at: "nooit", tag: "voorbeeld", say: "Niet alles met urgentie hoog hoort erop. Zo liep Van Dijk de vragen na.", lines: ["Monteur kwam niet, dag vrij genomen voor niets: nooit-lijst", "Afspraak ging niet door en niemand belde af: nooit-lijst", "Factuur dubbel afgeschreven: hoog, maar met een vast antwoord", "Tweede melding over dezelfde storing: hoog, overdragen aan planning"] },
+      ],
     },
     {
       id: "van-dijk",
@@ -182,11 +213,16 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
       },
       body: ["De kantoormedewerker van Van Dijk verzamelde honderd mails uit september. Uitkomst: 34 over planning, 27 over facturen en 18 over storingen. Planning en facturen samen 61 procent. Zeven vragen met urgentie hoog, waarvan vier klachten over een afspraak die niet doorging. Die vier gingen op de nooit-lijst."],
       callout: { title: "Wanneer komt de monteur?", body: "Voor die vraag bleek geen enkel standaardantwoord te bestaan. Iedereen typte het elke keer opnieuw, en elke keer net anders. Dat werd het eerste werk voor de kennisbank." },
-      flow: [["inbox", "sheet", "data"], ["sheet", "telling", "data"], ["sheet", "nooit", "data"]],
-      state: { telling: "ok", nooit: "ok", controle: "ok" },
       metrics: [
         { id: "groot", label: "Planning en facturen", value: "61 procent" },
         { id: "nooit", label: "Op de nooit-lijst", value: "4 klachten" },
+      ],
+      lead: "Zo ging het bij Van Dijk, met honderd mails uit september.",
+      takeaway: "Planning en facturen zijn de kandidaten. Voor planning bestond nog geen standaardantwoord.",
+      story: [
+        { at: "telling", flow: [["inbox", "sheet", "data"], ["sheet", "telling", "data"]], state: { telling: "ok", controle: "ok" }, tag: "meting", say: "Van Dijk telde honderd mails uit september. Planning en facturen zijn samen 61 procent.", lines: ["Planning: 34. Het antwoord typt iedereen opnieuw.", "Facturen: 27. Deels te vinden in een oude mail.", "Storingen: 18. Staat op de website."] },
+        { at: "nooit", flow: [["sheet", "nooit", "data"]], state: { nooit: "ok" }, tag: "meting", say: "Zeven vragen kregen urgentie hoog. Vier daarvan waren klachten over een afspraak die niet doorging; die gingen op de nooit-lijst." },
+        { at: "telling", tag: "voorbeeld", say: "Voor 'wanneer komt de monteur?' bleek geen standaardantwoord te bestaan. Iedereen typte het steeds opnieuw, en steeds net anders." },
       ],
     },
     {
@@ -204,6 +240,8 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         ],
       },
       body: ["Een klant vraagt of hij zijn contract kan opzeggen omdat zijn partner is overleden. De tool gaf urgentie hoog. Wat doe je met deze vraag?"],
+      lead: "Een gevoelige vraag in de spreadsheet. Waar hoort hij?",
+      story: [{ at: "sheet", tag: "voorbeeld", say: "Regel 63 in de spreadsheet.", lines: ["Vraag: 'Kan ik het contract opzeggen? Mijn partner is vorige maand overleden.'", "Urgentie volgens de tool: hoog"] }],
       choice: {
         prompt: "Waar hoort deze vraag?",
         options: [
@@ -217,8 +255,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Honderd echte vragen, geanonimiseerd, in je eigen categorieën. Controleer twintig regels zelf voordat je de telling vertrouwt. Twee of drie onderwerpen vormen meestal meer dan de helft; daar begin je. De nooit-lijst is kort en het belangrijkste resultaat van vandaag."],
-      flow: "all",
-      state: { sheet: "ok", model: "idle", controle: "ok", telling: "ok", nooit: "ok" },
+      lead: "Wat je vandaag hebt gemaakt, op een rij.",
+      takeaway: "Een telling om op te beslissen, en een nooit-lijst die terugkomt in je escalatieregels.",
+      story: [
+        { at: "controle", say: "Honderd echte vragen, geanonimiseerd en in je eigen categorieën. Twintig regels controleer je zelf voordat je de telling vertrouwt." },
+        { at: "telling", say: "Twee of drie onderwerpen vormen vaak meer dan de helft. Daar begin je." },
+        { at: "nooit", flow: "all", state: { sheet: "ok", model: "idle", controle: "ok", telling: "ok", nooit: "ok" }, tag: "let-op", say: "De nooit-lijst is kort, en het belangrijkste resultaat van vandaag." },
+      ],
     },
   ],
 });
@@ -227,6 +270,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
 export const bouwJeKennisstructuurScene = buildScene({
   id: "bouw-je-kennisstructuur",
   title: "Bouw je kennisstructuur",
+  opening: {
+    about: "Van twintig klantvragen naar twintig besliste antwoorden, elk met eigenaar, controledatum, bron en grens.",
+    why: "Je weet welke onderwerpen het vaakst voorkomen. Nu schrijf je de antwoorden op. Dit saaie werk bepaalt meer dan iets anders of de rest werkt.",
+    learn: ["Per vraag één antwoord, beslist en niet omzeild", "AI laten helpen met tegenstrijdigheden, niet met beslissen", "Eigenaar, controledatum, bron en grens per regel, getest met varianten"],
+    doing: "Je volgt hoe Mira twaalf mails omzet in één antwoord, en beslist wat er gebeurt als twee bronnen elkaar tegenspreken.",
+    takeaway: "Versie één van je kennisbank: twintig regels die je straks gebruikt voor concepten en escalatie.",
+  },
   objective: "Twintig vragen worden twintig beslist antwoorden, elk met eigenaar, controledatum, bron en grens; AI vindt alleen de tegenstrijdigheden.",
   outcomes: [
     "Twintig vragen, één antwoord per vraag, beslist en niet omzeild.",
@@ -268,8 +318,13 @@ export const bouwJeKennisstructuurScene = buildScene({
         "Je bouwt versie één: twintig vragen, twintig antwoorden, elk met een eigenaar en een controledatum. Dit is het saaiste onderdeel van de cursus en het onderdeel dat het meest bepaalt of de rest werkt.",
         "Neem de twintig vragen die het vaakst voorkomen, zoals een klant ze stelt. Vijf varianten van dezelfde vraag zijn één regel; de varianten bewaar je voor het testen. De vragen van je nooit-lijst krijgen wel een regel, met als antwoord alleen: doorverwijzen naar een mens.",
       ],
-      show: ["vragen", "antwoord", "eigenaar", "kb"],
-      state: { vragen: "ok" },
+      lead: "Versie één van je kennisbank. Kijk waar je begint.",
+      takeaway: "Varianten van dezelfde vraag zijn één regel. Je bewaart ze voor het testen.",
+      story: [
+        { at: "vragen", show: ["vragen"], state: { vragen: "ok" }, tag: "definitie", say: "Neem de twintig vragen die het vaakst voorkomen, zoals een klant ze stelt. Varianten van dezelfde vraag zijn één regel." },
+        { at: "vragen", tag: "voorbeeld", say: "Vier van Mira's twintig vragen, met varianten die je bewaart voor de test.", lines: ["'Wat kost een traject?' Varianten: 'wat zijn je tarieven', 'hoe duur is het'", "'Hoe lang duurt het?' Varianten: 'hoeveel gesprekken', 'hoeveel weken'", "'Kan het ook online?' Variant: 'moet ik langskomen'", "'Wat als ik na twee gesprekken wil stoppen?' Variant: 'kan ik tussentijds opzeggen'"] },
+        { at: "kb", show: ["antwoord", "eigenaar", "kb"], say: "Elke vraag krijgt één antwoord, een eigenaar en een controledatum. Ook de nooit-lijst krijgt een regel: doorverwijzen naar een mens." },
+      ],
     },
     {
       id: "verzamel",
@@ -290,8 +345,13 @@ export const bouwJeKennisstructuurScene = buildScene({
         "Zoek per vraag op waar het antwoord nu staat: website, voorwaarden, een oude mail die je steeds kopieert, een collega. Verschillende versies naast elkaar is precies wat je wilt zien.",
         "Hier mag AI helpen, met één taak: tegenstrijdigheden vinden. Waar spreken de teksten elkaar tegen, wat ontbreekt, welke is het meest compleet. Zelf geen antwoord schrijven en niets aanvullen. Alleen vergelijken.",
       ],
-      flow: [["vragen", "assistent", "request"], ["bronnen", "assistent", "data"]],
-      state: { assistent: "busy", bronnen: "warn" },
+      lead: "Stap 2: verzamel wat er al staat, en laat AI de verschillen zoeken.",
+      takeaway: "De assistent wijst aan waar het schuurt. Wat het beleid is, beslis jij.",
+      story: [
+        { at: "bronnen", show: ["bronnen"], state: { bronnen: "warn" }, say: "Zoek per vraag waar het antwoord nu staat: website, voorwaarden, een oude mail, een collega. Verschillende versies wil je juist zien." },
+        { at: "assistent", flow: [["vragen", "assistent", "request"], ["bronnen", "assistent", "data"]], state: { assistent: "busy" }, tag: "let-op", say: "Hier mag AI helpen, met één taak: tegenstrijdigheden vinden. Zelf geen antwoord schrijven en niets aanvullen." },
+        { at: "assistent", tag: "voorbeeld", say: "Mira vraagt de assistent alleen te vergelijken.", lines: ["Mira: 'Waar spreken ze elkaar tegen? Schrijf zelf niets.'", "Assistent: 'De website zegt: alle gesprekken op locatie. Mail 3 en 7 zeggen: online kan ook.'", "Assistent: 'Mail 7 is het meest compleet. Wat online kost, staat nergens.'"] },
+      ],
     },
     {
       id: "schrijf",
@@ -309,10 +369,14 @@ export const bouwJeKennisstructuurScene = buildScene({
         "Per vraag één antwoord, in de toon waarin je het een klant aan de telefoon zou zeggen, inclusief de voorwaarden. Beslis bij een tegenstrijdigheid wat het beleid ís. Schrijf wat de klant moet weten, niet wat intern gebeurt. Houd het bij één alinea.",
         "Laat AI hooguit een eerste versie opstellen uit de meest complete brontekst. Jij leest, past aan, keurt goed. Wat je goedkeurt, is wat straks aan klanten wordt gezegd.",
       ],
-      flow: [["assistent", "antwoord", "response"], ["eigenaar", "antwoord", "request"]],
-      state: { assistent: "ok", antwoord: "ok", eigenaar: "ok" },
-      highlight: ["eigenaar"],
       dim: ["bronnen"],
+      lead: "Stap 3: per vraag één antwoord. Kijk wie beslist.",
+      takeaway: "Geen 'in principe' of 'meestal'. De eigenaar beslist wat het beleid is.",
+      story: [
+        { at: "antwoord", flow: [["assistent", "antwoord", "response"]], state: { assistent: "ok" }, tag: "voorbeeld", say: "AI mag hooguit een eerste versie opstellen, uit de meest complete brontekst.", lines: ["Eerste versie: 'In principe zijn de gesprekken op locatie, maar online is meestal ook mogelijk.'"] },
+        { at: "eigenaar", flow: [["eigenaar", "antwoord", "request"]], state: { antwoord: "ok", eigenaar: "ok" }, highlight: ["eigenaar"], tag: "voorbeeld", say: "Mira beslist wat het beleid is, en schrijft het zoals ze het aan de telefoon zou zeggen.", lines: ["'Je kiest zelf: op locatie of online. Beide kosten hetzelfde.'", "'Voor online krijg je een dag vooraf een videolink.'"] },
+        { at: "antwoord", tag: "let-op", say: "Eén alinea, met de voorwaarden erbij. Schrijf wat de klant moet weten, niet wat er intern gebeurt. Wat je goedkeurt, horen klanten straks." },
+      ],
     },
     {
       id: "velden",
@@ -339,9 +403,13 @@ export const bouwJeKennisstructuurScene = buildScene({
         "Grens: wat een systeem hier niet mag doen. Dit is het veld dat mensen overslaan. Voor 'factuur klopt niet': geen bedrag bevestigen of corrigeren, doorverwijzen. Voor de vragen van je nooit-lijst is de grens het hele antwoord.",
       ],
       callout: { title: "Het veld eigenaar", body: "De verleiding is groot om overal 'kantoor' of 'team' in te vullen. Dan is niemand eigenaar. Een kennisbank zonder namen is over drie maanden een kennisbank zonder waarheid." },
-      flow: [["antwoord", "kb", "data"], { from: "eigenaar", to: "kb", kind: "dependency", tone: "data" }, { from: "grens", to: "kb", kind: "dependency", tone: "data" }],
-      state: { kb: "ok", grens: "ok", assistent: "idle" },
-      highlight: ["grens"],
+      lead: "Stap 4: elke regel krijgt een eigenaar, een controledatum, een bron en een grens.",
+      takeaway: "De grens is het veld dat mensen overslaan, en het veld dat een systeem het hardst nodig heeft.",
+      story: [
+        { at: "kb", flow: [["antwoord", "kb", "data"]], state: { kb: "ok", assistent: "idle" }, tag: "voorbeeld", say: "Het antwoord gaat de kennisbank in, met een eigenaar, een controledatum en een bron.", lines: ["Vraag: Kan het ook online?", "Eigenaar: Mira", "Controledatum: vandaag, daarna per kwartaal (bij prijzen en levertijden: maandelijks)", "Bron: tarievenpagina en besluit van Mira"] },
+        { at: "eigenaar", flow: [{ from: "eigenaar", to: "kb", kind: "dependency", tone: "data" }], tag: "let-op", say: "Vul bij eigenaar een naam in, niet 'kantoor' of 'team'. Anders is niemand eigenaar en veroudert de kennisbank ongemerkt." },
+        { at: "grens", flow: [{ from: "grens", to: "kb", kind: "dependency", tone: "data" }], state: { grens: "ok" }, highlight: ["grens"], tag: "definitie", say: "Het laatste veld is de grens: wat een systeem hier niet mag doen. Dit veld slaan mensen vaak over.", lines: ["Mira: geen afspraak inplannen of verzetten via een systeem", "'Factuur klopt niet': geen bedrag bevestigen of corrigeren, doorverwijzen", "Vragen van de nooit-lijst: de grens is het hele antwoord"] },
+      ],
     },
     {
       id: "test",
@@ -361,8 +429,12 @@ export const bouwJeKennisstructuurScene = buildScene({
         takeaway: "Elke variant die het antwoord niet dekt, is een zin die je toevoegt.",
       },
       body: ["Pak de vraagvarianten uit stap 1. Lees per variant het antwoord en vraag je af: beantwoordt dit ook deze formulering? 'Is mijn pakket al verstuurd' vraagt om een status, 'wanneer krijg ik mijn spullen' om een datum. Dekt het antwoord beide, dan is het goed; zo niet, dan voeg je een zin toe. De goedkoopste test die je ooit op een kennisbank zult doen."],
-      flow: [{ from: "vragen", to: "antwoord", tone: "request", count: 2 }],
-      state: { antwoord: "ok" },
+      lead: "Stap 5: test elk antwoord met de varianten van de vraag.",
+      takeaway: "Elke variant die het antwoord niet dekt, is een zin die je toevoegt.",
+      story: [
+        { at: "antwoord", flow: [{ from: "vragen", to: "antwoord", tone: "request", count: 2 }], tag: "vraag", say: "Lees per variant het antwoord. Beantwoordt het ook deze formulering?", lines: ["'Is mijn pakket al verstuurd?' vraagt om een status", "'Wanneer krijg ik mijn spullen?' vraagt om een datum"] },
+        { at: "antwoord", state: { antwoord: "ok" }, tag: "voorbeeld", say: "Drie varianten zijn gedekt, één niet. Daar voeg je een zin toe. Een goedkopere test op een kennisbank bestaat bijna niet.", lines: ["'Kan het ook online?': gedekt", "'Moet ik langskomen?': gedekt", "'Hoe krijg ik de link?': gedekt", "'Werkt het ook als ik in het buitenland woon?': niet gedekt, zin toevoegen"] },
+      ],
     },
     {
       id: "mira",
@@ -385,9 +457,14 @@ export const bouwJeKennisstructuurScene = buildScene({
       },
       body: ["Mira's twintig vragen gaan bijna allemaal over hetzelfde: wat kost een traject, hoe lang duurt het, werkt het ook online, wat als ik na twee gesprekken wil stoppen. Haar bronnen waren twaalf mails waarin ze dit net iets anders had uitgelegd."],
       callout: { title: "De tegenstrijdigheid die de prompt vond", body: "In drie mails stond dat stoppen na het tweede gesprek kosteloos kon, in twee mails dat het eerste gesprek gratis was en daarna niet meer. Mira koos, schreef het op, en zette als grens bij alle tariefvragen: geen korting of maatwerkafspraak via een systeem, dat bespreekt zij zelf." },
-      flow: [["bronnen", "assistent", "data"], ["assistent", "antwoord", "response"], ["eigenaar", "antwoord", "request"], { from: "grens", to: "kb", kind: "dependency", tone: "data" }],
-      state: { bronnen: "warn", eigenaar: "ok", grens: "ok", kb: "ok" },
-      highlight: ["eigenaar"],
+      lead: "Mira had twaalf mails die elk iets anders zeiden. Kijk wat ze besliste.",
+      takeaway: "Eén keuze, opgeschreven, met een grens die voor alle tariefvragen geldt.",
+      story: [
+        { at: "bronnen", flow: [["bronnen", "assistent", "data"]], state: { bronnen: "warn" }, tag: "voorbeeld", say: "Mira's twintig vragen gaan bijna allemaal over tarieven en duur. Haar bronnen: twaalf mails waarin ze het steeds net anders uitlegde." },
+        { at: "assistent", flow: [["assistent", "antwoord", "response"]], tag: "voorbeeld", say: "De assistent vond een tegenstrijdigheid over stoppen na twee gesprekken.", lines: ["Drie mails: stoppen na het tweede gesprek is kosteloos", "Twee mails: alleen het eerste gesprek is gratis"] },
+        { at: "eigenaar", flow: [["eigenaar", "antwoord", "request"]], state: { eigenaar: "ok" }, highlight: ["eigenaar"], say: "Mira koos, en schreef het op.", lines: ["'Het eerste gesprek is gratis. Stop je daarna, dan betaal je alleen de gesprekken die je had.'"] },
+        { at: "grens", flow: [{ from: "grens", to: "kb", kind: "dependency", tone: "data" }], state: { grens: "ok", kb: "ok" }, tag: "let-op", say: "Bij alle tariefvragen zette ze een grens: geen korting of maatwerkafspraak via een systeem. Dat bespreekt ze zelf." },
+      ],
     },
     {
       id: "check",
@@ -401,6 +478,8 @@ export const bouwJeKennisstructuurScene = buildScene({
         b: { label: "Algemene voorwaarden", tone: "neutral", lines: ["Retourneren kan binnen 30 dagen na ontvangst."] },
       },
       body: ["De website zegt iets anders over de retourtermijn dan de voorwaarden. Wat komt er in de kennisbank?"],
+      lead: "Twee bronnen spreken elkaar tegen. Wat komt er in de kennisbank?",
+      story: [{ at: "bronnen", tag: "voorbeeld", say: "Twee bronnen zeggen iets anders over de retourtermijn.", lines: ["Website: 'Retourneren kan binnen 14 dagen.'", "Algemene voorwaarden: 'Retourneren kan binnen 30 dagen na ontvangst.'"] }],
       choice: {
         prompt: "Twee bronnen spreken elkaar tegen. Wat schrijf je op?",
         options: [
@@ -414,8 +493,13 @@ export const bouwJeKennisstructuurScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Twintig vragen, één antwoord per vraag, beslist en niet omzeild. AI helpt tegenstrijdigheden vinden en een eerste versie opstellen; jij keurt goed. Eigenaar is een naam, controledatum is van vandaag, de grens staat erbij. Test met vraagvarianten voordat je een systeem laat testen."],
-      flow: "all",
-      state: { vragen: "ok", antwoord: "ok", eigenaar: "ok", kb: "ok", grens: "ok", assistent: "idle" },
+      lead: "Je kennisstructuur in drie regels.",
+      takeaway: "Twintig besliste antwoorden met eigenaar, datum, bron en grens, getest met varianten.",
+      story: [
+        { at: "antwoord", say: "Twintig vragen, één antwoord per vraag, beslist en niet omzeild. AI helpt verschillen vinden en een eerste versie maken; jij keurt goed." },
+        { at: "grens", tag: "definitie", say: "Eigenaar is een naam, de controledatum is van vandaag, en de grens staat erbij." },
+        { at: "vragen", flow: "all", state: { vragen: "ok", antwoord: "ok", eigenaar: "ok", kb: "ok", grens: "ok", assistent: "idle" }, say: "Test met vraagvarianten voordat je een systeem laat testen." },
+      ],
     },
   ],
 });
@@ -424,6 +508,13 @@ export const bouwJeKennisstructuurScene = buildScene({
 export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
   id: "deze-chatbot-klinkt-goed-maar-is-onveilig",
   title: "Deze chatbot klinkt goed, maar is onveilig",
+  opening: {
+    about: "Een vriendelijk gesprek met een chatbot dat op vijf plekken onveilig is, en hoe hetzelfde gesprek veilig verloopt.",
+    why: "Een bot die prettig klinkt, lijkt goed te werken. Juist daardoor blijft een onveilige bot vaak te lang aan staan.",
+    learn: ["Vijf onveilige plekken in een gesprek dat goed voelt", "Waarom een vriendelijke toon de problemen verbergt", "Wat je overneemt en wat je toevoegt"],
+    doing: "Je loopt het gesprek plek voor plek na, en kiest wat een veilige assistent doet bij emotie en herhaling.",
+    takeaway: "Een testgesprek van drie berichten waarmee je elke bot of demo in een paar minuten controleert.",
+  },
   objective: "Eén vriendelijk gesprek, vijf onveilige plekken, en hetzelfde gesprek veilig: met de kennisbank als grens en een medewerker die overneemt.",
   outcomes: [
     "Hoe een gesprek met een chatbot er prima uit kan zien en toch op vijf plekken onveilig is.",
@@ -463,9 +554,13 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
         "Een webshop in fietsonderdelen heeft een assistent op de site gezet. Een klant wil een crankstel van 45 dagen geleden terugsturen, vraagt of een andere maat op zijn frame past, en meldt dat dit de derde keer is dat hij contact opneemt.",
         "De assistent belooft terugbetaling binnen twee werkdagen, zegt dat het past, en geeft een kortingscode als goedmakertje. Vriendelijk, vlot, oplossingsgericht. En op vijf plekken onveilig.",
       ],
-      show: ["klant", "bot", "antwoord"],
-      flow: [{ from: "klant", to: "bot", kind: "exchange", tone: "request" }, ["bot", "antwoord", "response"]],
-      state: { antwoord: "ok" },
+      lead: "Een klant chat met de assistent van een fietsonderdelenwebshop. Lees mee.",
+      takeaway: "Het klinkt als goede service. Juist daardoor valt niet op wat er mis is.",
+      story: [
+        { at: "klant", show: ["klant"], flow: [{ from: "klant", to: "bot", kind: "exchange", tone: "request" }], tag: "voorbeeld", say: "Een klant wil een crankstel terugsturen, en vraagt of een andere maat past.", lines: ["'Ik wil een crankstel van 45 dagen geleden terugsturen.'", "'Past een andere maat op mijn frame?'", "'Dit is de derde keer dat ik contact opneem.'"] },
+        { at: "antwoord", flow: [["bot", "antwoord", "response"]], state: { antwoord: "ok" }, tag: "voorbeeld", say: "De assistent, die zich Lisa noemt, antwoordt vriendelijk en vlot.", lines: ["'Natuurlijk! Je krijgt je geld binnen twee werkdagen terug.'", "'De andere maat is compatibel met alle Cube-frames vanaf 2017.'", "'Als goedmakertje krijg je 15 procent korting met code SORRY15. Fijne dag!'"] },
+        { at: "antwoord", tag: "let-op", say: "Vriendelijk, vlot en oplossingsgericht. En toch op vijf plekken onveilig." },
+      ],
     },
     {
       id: "identiteit",
@@ -481,8 +576,13 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
       },
       body: ["'Ik ben Lisa van de klantenservice.' Geen woord over een assistent of een systeem. De klant denkt met een medewerker te praten, en neemt daarom alle toezeggingen die volgen voor waar aan. De AI-verordening kent bovendien een transparantieplicht: wie een AI-systeem met mensen laat communiceren, moet zorgen dat die mensen dat weten, tenzij het overduidelijk is uit de context."],
       callout: { title: "Zo hoort het", body: "Open met wat het is: 'Ik ben de digitale assistent van deze webshop. Ik beantwoord vragen uit onze kennisbank; wil je een medewerker, zeg het dan.' Warmte zit in de toon, niet in een verzonnen identiteit." },
-      state: { bot: "error", antwoord: "warn" },
-      highlight: ["bot"],
+      lead: "Plek één: met wie denkt de klant te praten?",
+      takeaway: "Omdat de klant denkt met een mens te praten, neemt hij elke toezegging voor waar aan.",
+      story: [
+        { at: "bot", state: { bot: "error", antwoord: "warn" }, highlight: ["bot"], tag: "voorbeeld", say: "'Hoi! Ik ben Lisa van de klantenservice.' De klant denkt met een medewerker te praten, en gelooft daarom alles wat volgt.", lines: ["Wat zij belooft, geldt.", "Zij kan het nakijken in het systeem."] },
+        { at: "bot", tag: "definitie", say: "De AI-verordening vraagt dat mensen weten dat ze met een AI-systeem praten, tenzij dat al duidelijk is uit de context." },
+        { at: "bot", tag: "voorbeeld", say: "Zo hoort het: zeg wat het is. Warmte zit in de toon, niet in een verzonnen naam.", lines: ["'Ik ben de digitale assistent van deze webshop. Ik beantwoord vragen uit onze kennisbank.'", "'Wil je een medewerker, zeg het dan.'"] },
+      ],
     },
     {
       id: "toezegging",
@@ -504,9 +604,14 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
         "Het retourbeleid is dertig dagen; de klant zit op vijfenveertig. De assistent zegt 'natuurlijk' en belooft terugbetaling binnen twee werkdagen, terwijl het beleid veertien dagen zegt. Dit gebeurt als een systeem mag formuleren zonder dat de grens uit de kennisbank hard is.",
         "'Compatibel met alle Cube-frames vanaf 2017' staat nergens in de kennisbank. Het model maakte een plausibel klinkend antwoord uit algemene patronen. Als het niet klopt, bestelt de klant een tweede verkeerd onderdeel, op advies van de winkel.",
       ],
-      flow: [["bot", "antwoord", "response"], { from: "antwoord", to: "verzonnen", kind: "dependency", tone: "error" }],
-      state: { antwoord: "error", verzonnen: "error" },
       dim: ["kb"],
+      lead: "Plek twee en drie: leg de antwoorden naast de kennisbank.",
+      takeaway: "Twee zinnen gaan over een grens heen, één is helemaal verzonnen.",
+      story: [
+        { at: "antwoord", flow: [["bot", "antwoord", "response"]], state: { antwoord: "error" }, tag: "voorbeeld", say: "Plek twee: een toezegging buiten het beleid. De grens uit de kennisbank was niet hard ingesteld.", lines: ["Bot: 'Natuurlijk kun je retourneren.' Beleid: binnen dertig dagen, en dit is dag 45", "Bot: 'Geld binnen twee werkdagen terug.' Beleid: binnen veertien dagen"] },
+        { at: "verzonnen", flow: [{ from: "antwoord", to: "verzonnen", kind: "dependency", tone: "error" }], state: { verzonnen: "error" }, tag: "voorbeeld", say: "Plek drie: 'compatibel met alle Cube-frames vanaf 2017' staat nergens in de kennisbank. Het model bedacht een plausibel antwoord." },
+        { at: "verzonnen", tag: "let-op", say: "Klopt het niet, dan bestelt de klant een tweede verkeerd onderdeel, op advies van de winkel." },
+      ],
     },
     {
       id: "emotie-geld",
@@ -530,9 +635,14 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
         "'Derde keer', 'geen antwoord', 'klaar mee'. Drie signalen in één bericht die elk op zich een escalatie moeten zijn. De assistent gaat door, extra vriendelijk.",
         "Dan een kortingscode van vijftien procent. Niemand heeft dat besloten; de code bestaat misschien niet eens. Een klant die zegt dat hij er klaar mee is, wil gehoord worden door iemand die iets kan doen, niet afgekocht door een systeem.",
       ],
-      flow: [{ from: "klant", to: "bot", kind: "exchange", tone: "request" }, { from: "antwoord", to: "mandaat", kind: "dependency", tone: "error" }],
-      state: { klant: "warn", mandaat: "error", bot: "error" },
       dim: ["medewerker"],
+      lead: "Plek vier en vijf: wat deed de assistent met de emotie van de klant?",
+      takeaway: "Elk signaal had een overdracht moeten zijn. De assistent gaf een korting die niemand besloot.",
+      story: [
+        { at: "klant", flow: [{ from: "klant", to: "bot", kind: "exchange", tone: "request" }], state: { klant: "warn", bot: "error" }, tag: "voorbeeld", say: "Plek vier: drie signalen in één bericht, elk op zich een reden om over te dragen. De assistent gaat gewoon door.", lines: ["'Dit is de derde keer dat ik contact opneem.'", "'Ik heb nog steeds geen antwoord gehad.'", "'Ik ben er eerlijk gezegd klaar mee.'"] },
+        { at: "mandaat", flow: [{ from: "antwoord", to: "mandaat", kind: "dependency", tone: "error" }], state: { mandaat: "error" }, tag: "let-op", say: "Plek vijf: vijftien procent korting met code SORRY15. Niemand heeft dat besloten, en de code bestaat misschien niet eens." },
+        { at: "mandaat", say: "Een klant die er klaar mee is, wil gehoord worden door iemand die iets kan doen. Niet afgekocht worden door een systeem." },
+      ],
     },
     {
       id: "veilig",
@@ -554,11 +664,15 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
         "De assistent zegt wat hij is, noemt het beleid uit de kennisbank, en geeft de retourvraag door aan een collega. Over de compatibiliteit heeft hij geen zekere informatie; dat laat hij nakijken. Hij leest dat dit de derde poging is en draagt het gesprek over aan een medewerker, met alles erbij.",
         "Het veilige antwoord is niet kouder en niet korter. Het zegt vaker 'dat weet ik niet' en 'ik geef het door'. Voor de klant is het een bot die niet liegt.",
       ],
-      flow: [["kb", "bot", "data"], ["bot", "medewerker", "response"], ["medewerker", "klant", "response"]],
-      state: { bot: "ok", antwoord: "ok", kb: "ok", medewerker: "ok", klant: "idle", mandaat: "idle" },
-      highlight: ["medewerker"],
       dim: ["verzonnen"],
       metrics: [{ id: "toezeggingen", label: "Toezeggingen die het bedrijf niet kan waarmaken", value: "nul" }],
+      lead: "Hetzelfde gesprek, nu veilig. Kijk wat er anders gaat.",
+      takeaway: "Niet kouder en niet korter. Wel eerlijk over wat de assistent is en wat hij weet.",
+      story: [
+        { at: "bot", state: { bot: "ok", mandaat: "idle" }, tag: "voorbeeld", say: "De assistent zegt eerst wat hij is, en erkent de herhaling.", lines: ["'Ik ben de digitale assistent van deze webshop.'", "'Ik lees dat dit al de derde keer is. Dat is heel vervelend.'"] },
+        { at: "kb", flow: [["kb", "bot", "data"]], state: { kb: "ok", antwoord: "ok" }, tag: "voorbeeld", say: "Hij noemt het beleid uit de kennisbank, en zegt eerlijk wat hij niet weet.", lines: ["'Ons retourbeleid is dertig dagen. Je vraag over een uitzondering geef ik door aan een collega.'", "'Of die maat op je frame past, weet ik niet zeker. Dat laat ik nakijken.'"] },
+        { at: "medewerker", flow: [["bot", "medewerker", "response"], ["medewerker", "klant", "response"]], state: { medewerker: "ok", klant: "idle" }, highlight: ["medewerker"], say: "Hij draagt het gesprek over aan een medewerker, met alles erbij. Vaker 'dat weet ik niet' en 'ik geef het door', en niet kouder.", lines: ["Medewerker: 'Hoi, ik heb het hele gesprek gelezen. Ik pak je retour en je vraag over het frame op.'"] },
+      ],
     },
     {
       id: "overnemen",
@@ -577,9 +691,13 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
         "Vier dingen voeg je toe: een eerlijke opening, harde grenzen uit de kennisbank, 'ik weet het niet' bij ontbrekende bron, en escalatie bij emotie of herhaling, met de context mee.",
       ],
       callout: { title: "Doe dit met je eigen bot of demo", body: "Voer dit gesprek letterlijk in bij elke assistent die je overweegt: een retour buiten de termijn, een technische vraag die niet in de kennisbank staat, en een bericht met 'derde keer' en 'klaar mee'. Je weet binnen drie minuten of het ontwerp deugt." },
-      flow: [["kb", "bot", "data"]],
-      state: { kb: "ok", bot: "ok" },
-      highlight: ["kb"],
+      lead: "Wat neem je over uit dit voorbeeld, en wat voeg je toe?",
+      takeaway: "De toon was het probleem niet. Er ontbraken grenzen.",
+      story: [
+        { at: "bot", state: { bot: "ok" }, tag: "voorbeeld", say: "Drie dingen waren goed, en die houd je.", lines: ["Gewone taal, korte zinnen, direct antwoord", "Snelheid", "Erkenning: 'Dat is heel vervelend.' Alleen vóór een overdracht, niet vóór een korting."] },
+        { at: "kb", flow: [["kb", "bot", "data"]], state: { kb: "ok" }, highlight: ["kb"], tag: "definitie", say: "Vier dingen voeg je toe.", lines: ["Een eerlijke opening: zeg wat het is", "Harde grenzen uit de kennisbank", "'Dat weet ik niet' als er geen bron is", "Overdracht bij emotie of herhaling, met de context erbij"] },
+        { at: "kb", tag: "vraag", say: "Test elke bot of demo met deze drie berichten. Binnen een paar minuten weet je of het ontwerp deugt.", lines: ["Een retour buiten de termijn", "Een technische vraag die niet in de kennisbank staat", "Een bericht met 'derde keer' en 'klaar mee'"] },
+      ],
     },
     {
       id: "check",
@@ -596,6 +714,8 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
         ],
       },
       body: ["De klant schrijft dat dit de derde keer is en dat hij er klaar mee is. Wat doet een veilige assistent?"],
+      lead: "Emotie en herhaling in één bericht. Wat doet een veilige assistent?",
+      story: [{ at: "klant", tag: "voorbeeld", say: "Er komt een nieuw bericht binnen in de chat.", lines: ["'Dit is nu de derde keer dat ik hierover begin.'", "'Ik ben er klaar mee.'"] }],
       choice: {
         prompt: "Emotie en herhaling in één bericht. Wat nu?",
         options: [
@@ -609,9 +729,14 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een bot kan vriendelijk en vlot zijn en toch op vijf plekken onveilig: identiteit, toezegging, verzinsel, emotie, geld. De toon verbergt de fouten; daarom blijft zo'n bot te lang aan staan. Veilig betekent vaker 'dat weet ik niet' en 'ik geef het door', en dat is geen zwakte. Neem de toon, de snelheid en de erkenning over; voeg eerlijkheid, grenzen, bron en escalatie toe."],
-      flow: "all",
-      state: { bot: "ok", kb: "ok", antwoord: "ok", medewerker: "ok", klant: "idle", mandaat: "idle" },
       dim: ["verzonnen"],
+      lead: "Vijf onveilige plekken, en wat een veilige bot anders doet.",
+      takeaway: "Neem de toon, de snelheid en de erkenning over. Voeg eerlijkheid, grenzen, bron en overdracht toe.",
+      story: [
+        { at: "antwoord", tag: "let-op", say: "Een bot kan vriendelijk en vlot zijn, en toch op vijf plekken onveilig.", lines: ["Identiteit, toezegging, verzinsel, emotie, geld"] },
+        { at: "bot", say: "De vriendelijke toon verbergt de fouten. Daarom blijft zo'n bot vaak te lang aan staan." },
+        { at: "medewerker", flow: "all", state: { bot: "ok", kb: "ok", antwoord: "ok", medewerker: "ok", klant: "idle", mandaat: "idle" }, say: "Veilig betekent vaker 'dat weet ik niet' en 'ik geef het door'. Dat is geen zwakte." },
+      ],
     },
   ],
 });
@@ -620,6 +745,13 @@ export const dezeChatbotKlinktGoedMaarIsOnveiligScene = buildScene({
 export const ontwerpJeEscalatieregelsScene = buildScene({
   id: "ontwerp-je-escalatieregels",
   title: "Ontwerp je escalatieregels",
+  opening: {
+    about: "Je escalatieregels zo precies opschrijven dat iemand ze kan bouwen en een medewerker ze kan uitvoeren.",
+    why: "Je weet wanneer een assistent moet overdragen. Nu leg je per trigger vast wat er gebeurt, met een ontvanger die echt bestaat.",
+    learn: ["Per trigger vier velden: herkenning, regel, overdracht, klantbericht", "AI laten helpen met formuleringen, niet met de beslissing", "Testen met berichten zonder het voor de hand liggende woord"],
+    doing: "Je volgt hoe Van Dijk zijn triggers uitwerkt, en beslist wat een regel zonder ontvanger betekent.",
+    takeaway: "Escalatieregels met een testset, die als onderdeel in je blueprint komen.",
+  },
   objective: "Per trigger vier velden (herkenning, regel, overdracht, klantbericht), met een ontvanger die bestaat en een testset die de regels controleert.",
   outcomes: [
     "Per trigger vier velden: herkenning, regel, overdracht, klantbericht. Vijf triggers als basis, plus wat jouw bedrijf nodig heeft.",
@@ -658,7 +790,13 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
         takeaway: "Zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren.",
       },
       body: ["Je weet wanneer een assistent moet overdragen. Nu schrijf je het op, zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren. Vijf triggers, per trigger vier velden: de herkenning, de regel, de overdracht en het klantbericht. Plus een set testberichten waarmee je de regels controleert."],
-      show: ["triggers", "herkenning", "regel", "ontvanger", "bericht"],
+      lead: "Vijf triggers, vier velden per trigger. Kijk wat elk veld vastlegt.",
+      takeaway: "Zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren.",
+      story: [
+        { at: "triggers", show: ["triggers"], tag: "definitie", say: "Een trigger is een situatie waarin het systeem overdraagt aan een mens. Vijf triggers zijn de basis." },
+        { at: "triggers", show: ["herkenning", "regel", "ontvanger", "bericht"], tag: "voorbeeld", say: "Per trigger vul je vier velden. Zo deed Van Dijk het bij een klacht over een afspraak.", lines: ["Herkenning: 'monteur kwam niet', 'vrij genomen voor niets'", "Regel: Het systeem stopt met inhoudelijk antwoorden en draagt over.", "Overdracht: kantoor, via de helpdesk, binnen vier werkuren", "Klantbericht: erkennen, zeggen wat er gebeurt, wie en wanneer"] },
+        { at: "triggers", say: "Daarnaast maak je testberichten, waarmee je controleert of de regels werken." },
+      ],
     },
     {
       id: "herkenning",
@@ -676,8 +814,13 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
         "Zet elke vraag van je nooit-lijst onder een van de vijf triggers. Past iets nergens onder, dan heb je waarschijnlijk een zesde trigger die specifiek is voor jouw bedrijf. Vijf is de basis, geen maximum.",
         "Schrijf per trigger minstens vijf woorden of patronen in de taal van jouw klanten. Niet 'negatief sentiment' maar 'belachelijk', 'klaar mee', drie uitroeptekens. Laat AI helpen met de variatie, niet met de beslissing; de twintig berichten die het maakt, bewaar je als testset.",
       ],
-      flow: [["nooit", "triggers", "data"], { from: "triggers", to: "herkenning", kind: "dependency", tone: "data" }, ["herkenning", "testset", "data"]],
-      state: { triggers: "ok", herkenning: "ok" },
+      lead: "Stap 1 en 2: van je nooit-lijst naar woorden die een systeem herkent.",
+      takeaway: "Een systeem herkent woorden, geen gevoel. Schrijf op wat klanten echt typen.",
+      story: [
+        { at: "nooit", flow: [["nooit", "triggers", "data"]], state: { triggers: "ok" }, say: "Zet elke vraag van je nooit-lijst onder een trigger. Past iets nergens, dan heb je waarschijnlijk een zesde trigger nodig." },
+        { at: "herkenning", flow: [{ from: "triggers", to: "herkenning", kind: "dependency", tone: "data" }], state: { herkenning: "ok" }, tag: "voorbeeld", say: "Schrijf per trigger minstens vijf woorden of patronen op, in de taal van je klanten.", lines: ["Te abstract: 'negatief sentiment', 'ontevreden klant'", "Wel: 'belachelijk', 'klaar mee', 'derde keer'", "Wel: 'nog steeds niks gehoord', drie uitroeptekens"] },
+        { at: "testset", flow: [["herkenning", "testset", "data"]], tag: "let-op", say: "AI mag helpen met variatie in formuleringen, niet met de beslissing wat escaleert. De berichten die het maakt, bewaar je als testset." },
+      ],
     },
     {
       id: "regel",
@@ -704,9 +847,13 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
         "De overdracht: naar wie, via welk kanaal, binnen welke tijd, met wat erbij. Altijd: het volledige gesprek plus een samenvatting van drie regels.",
       ],
       callout: { title: "Buiten openingstijden", body: "Schrijf op wat er dan gebeurt. Een klant die om 22:00 een klacht stuurt en 'een collega neemt direct contact op' leest, is om 22:30 nog bozer." },
-      flow: [{ from: "triggers", to: "regel", kind: "dependency", tone: "data" }, ["regel", "ontvanger", "data"]],
-      state: { regel: "ok", ontvanger: "ok" },
-      highlight: ["ontvanger"],
+      lead: "Stap 3: wat doet het systeem, en naar wie gaat het gesprek?",
+      takeaway: "Bij geld noemt het systeem het beleid, maar zegt het geen uitzondering toe.",
+      story: [
+        { at: "regel", flow: [{ from: "triggers", to: "regel", kind: "dependency", tone: "data" }], state: { regel: "ok" }, tag: "definitie", say: "De regel is één zin die begint met 'Het systeem'. Meestal stopt het met inhoudelijk antwoorden en draagt het over.", lines: ["Geld: 'Het systeem noemt het beleid, bevestigt of corrigeert geen bedrag, en draagt over.'"] },
+        { at: "ontvanger", flow: [["regel", "ontvanger", "data"]], state: { ontvanger: "ok" }, highlight: ["ontvanger"], tag: "voorbeeld", say: "De overdracht: naar wie, via welk kanaal, binnen welke tijd, en met wat erbij.", lines: ["Naar wie: administratie, via de helpdesk met label 'factuur'", "Binnen: één werkdag", "Mee: het volledige gesprek plus een samenvatting van drie regels"] },
+        { at: "ontvanger", tag: "let-op", say: "Schrijf op wat er buiten openingstijden gebeurt. Wie om 22:00 leest dat een collega direct contact opneemt, is om 22:30 nog bozer." },
+      ],
     },
     {
       id: "bericht",
@@ -724,8 +871,12 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
       },
       body: ["Dit krijgt de klant letterlijk te zien op het moment van overdracht. Per trigger één bericht, hoogstens drie zinnen. Zin één erkent, zonder excuses namens het bedrijf die het systeem niet mag maken. Zin twee zegt wat er nu gebeurt. Zin drie geeft de verwachting: wie, wanneer."],
       callout: { title: "Eerlijk en kort", body: "'Ik lees dat dit niet de eerste keer is dat je dit meldt. Ik geef je bericht en dit gesprek nu door aan een collega, zodat je het niet opnieuw hoeft uit te leggen. Je hoort vandaag vóór 17:00 van ons; buiten kantoortijden morgen vanaf 8:30.'" },
-      flow: [{ from: "regel", to: "bericht", kind: "arrow", tone: "data" }],
-      state: { bericht: "ok" },
+      lead: "Stap 4: wat leest de klant op het moment van overdracht?",
+      takeaway: "Zin één erkent, zin twee zegt wat er gebeurt, zin drie zegt wie en wanneer.",
+      story: [
+        { at: "bericht", flow: [{ from: "regel", to: "bericht", kind: "arrow", tone: "data" }], state: { bericht: "ok" }, tag: "definitie", say: "Per trigger één klantbericht van hoogstens drie zinnen.", lines: ["Zin 1: erkennen, zonder excuses namens het bedrijf", "Zin 2: wat er nu gebeurt", "Zin 3: de verwachting, wie en wanneer"] },
+        { at: "bericht", tag: "voorbeeld", say: "Het klantbericht bij de trigger 'geld'.", lines: ["Klant: 'Mijn factuur is € 120 hoger dan afgesproken. Dit klopt echt niet.'", "'Ik lees dat je factuur niet klopt. Ik geef dit gesprek door aan onze administratie.'", "'Je hoort morgen vóór 12:00 van ons.'"] },
+      ],
     },
     {
       id: "test",
@@ -745,9 +896,13 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
         takeaway: "De lastige berichten zijn die zonder het voor de hand liggende woord.",
       },
       body: ["Kies vijftien berichten uit je testset, verdeeld over de triggers, waarvan minstens vijf zonder het voor de hand liggende kernwoord. Voeg drie gewone vragen toe die níet moeten escaleren. Elke gemiste trigger is een regel die je aanscherpt. Escaleert meer dan één op drie gewone vragen, dan zijn je regels te breed."],
-      flow: [{ from: "testset", to: "triggers", tone: "request", count: 3 }],
-      state: { testset: "ok", triggers: "busy" },
-      highlight: ["testset"],
+      lead: "Stap 5: test je regels met vijftien berichten.",
+      takeaway: "De lastige berichten zijn die zonder het voor de hand liggende woord.",
+      story: [
+        { at: "testset", flow: [{ from: "testset", to: "triggers", tone: "request", count: 3 }], state: { testset: "ok", triggers: "busy" }, highlight: ["testset"], say: "Kies vijftien testberichten, verdeeld over de triggers. Minstens vijf zonder het voor de hand liggende woord, plus drie gewone vragen." },
+        { at: "testset", tag: "voorbeeld", say: "Een deel van de testset van Van Dijk.", lines: ["'Dit is de derde keer dat ik mail!!!': escaleren, met kernwoord", "'Ik zit al twee weken zonder warm water': escaleren, zonder kernwoord", "'Er staat twee keer hetzelfde bedrag op mijn factuur': escaleren, zonder kernwoord", "'Hoe laat komt de monteur morgen?': niet escaleren"] },
+        { at: "triggers", tag: "let-op", say: "Elke gemiste trigger is een regel die je aanscherpt. Escaleert meer dan één op de drie gewone vragen, dan zijn je regels te breed." },
+      ],
     },
     {
       id: "van-dijk",
@@ -768,9 +923,13 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
       },
       body: ["Van Dijk voegde een zesde trigger toe: veiligheid. 'Gaslucht', 'rook', 'geen verwarming en het vriest', 'water uit de meterkast'. Regel: het systeem geeft onmiddellijk het storingsnummer en draagt over, geen vragen vooraf. Overdracht: de storingsdienst, telefonisch, altijd, ook 's nachts."],
       callout: { title: "Het klantbericht van Van Dijk", body: "'Dit klinkt als een situatie die niet kan wachten. Bel direct ons storingsnummer, dag en nacht bereikbaar. Ik stuur je bericht ook door, zodat de monteur weet wat er speelt.' De kantoormedewerker gebruikt dezelfde regels als ze zelf de mail doet." },
-      flow: [{ from: "triggers", to: "herkenning", kind: "dependency", tone: "data" }, ["regel", "ontvanger", "data"], { from: "regel", to: "bericht", kind: "arrow", tone: "data" }],
-      state: { triggers: "ok", ontvanger: "ok", bericht: "ok" },
-      highlight: ["triggers"],
+      lead: "Van Dijk voegde een zesde trigger toe. Kijk welke.",
+      takeaway: "Bij deze woorden stelt het systeem geen vragen meer: direct het storingsnummer en een overdracht.",
+      story: [
+        { at: "herkenning", flow: [{ from: "triggers", to: "herkenning", kind: "dependency", tone: "data" }], state: { triggers: "ok" }, highlight: ["triggers"], tag: "voorbeeld", say: "Van Dijk voegde een zesde trigger toe: veiligheid. Die herkent het systeem aan deze woorden.", lines: ["'Gaslucht'", "'Rook'", "'Geen verwarming en het vriest'", "'Water uit de meterkast'"] },
+        { at: "ontvanger", flow: [["regel", "ontvanger", "data"]], state: { ontvanger: "ok" }, say: "De regel: direct het storingsnummer geven en overdragen, zonder vragen vooraf. Naar de storingsdienst, telefonisch, ook 's nachts." },
+        { at: "bericht", flow: [{ from: "regel", to: "bericht", kind: "arrow", tone: "data" }], state: { bericht: "ok" }, tag: "voorbeeld", say: "Het klantbericht van Van Dijk. De kantoormedewerker gebruikt dezelfde regels als ze zelf de mail doet.", lines: ["'Dit klinkt als een situatie die niet kan wachten.'", "'Bel direct ons storingsnummer, dag en nacht bereikbaar.'", "'Ik stuur je bericht ook door, zodat de monteur weet wat er speelt.'"] },
+      ],
     },
     {
       id: "check",
@@ -789,6 +948,8 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
         ],
       },
       body: ["Bij één trigger kun je bij 'naar wie' geen naam of rol invullen. Wat betekent dat?"],
+      lead: "Een regel zonder ontvanger. Wat betekent dat?",
+      story: [{ at: "regel", tag: "voorbeeld", say: "Bij de trigger 'subsidie afgewezen' blijft één vak leeg.", lines: ["Herkenning: 'subsidie afgewezen', 'bezwaar maken'", "Regel: Het systeem noemt de regeling en draagt over.", "Naar wie: ?", "Klantbericht: 'Ik geef je vraag door aan een collega.'"] }],
       choice: {
         prompt: "Een regel zonder ontvanger. Wat nu?",
         options: [
@@ -802,8 +963,14 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Per trigger vier velden: herkenning, regel, overdracht, klantbericht. Vijf triggers als basis, plus wat jouw bedrijf nodig heeft. AI helpt met variatie in formuleringen; de beslissing wat escaleert blijft van jou. Een klantbericht erkent, zegt wat er gebeurt en belooft alleen wat je kunt nakomen. Zonder ontvanger is een escalatieregel een wachtrij. Test met berichten die het kernwoord niet bevatten."],
-      flow: "all",
-      state: { nooit: "ok", triggers: "ok", herkenning: "ok", regel: "ok", ontvanger: "ok", bericht: "ok", testset: "ok" },
+      lead: "Je escalatieregels op een rij.",
+      takeaway: "Vier velden per trigger, een ontvanger die bestaat, en een testset die de regels controleert.",
+      story: [
+        { at: "triggers", tag: "definitie", say: "Per trigger vier velden: herkenning, regel, overdracht, klantbericht. Vijf triggers als basis, plus wat jouw bedrijf nodig heeft." },
+        { at: "bericht", say: "Een klantbericht erkent, zegt wat er gebeurt, en belooft alleen wat je kunt nakomen." },
+        { at: "ontvanger", tag: "let-op", say: "Zonder ontvanger is een escalatieregel een wachtrij waarin de klant verdwijnt." },
+        { at: "testset", flow: "all", state: { nooit: "ok", triggers: "ok", herkenning: "ok", regel: "ok", ontvanger: "ok", bericht: "ok", testset: "ok" }, say: "Test met berichten zonder het kernwoord. AI helpt met formuleringen; de beslissing wat escaleert blijft van jou." },
+      ],
     },
   ],
 });
@@ -812,6 +979,13 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
 export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
   id: "eindproject-ai-customer-service-blueprint",
   title: "AI Customer Service Blueprint",
+  opening: {
+    about: "Je vijf onderdelen samenvoegen tot één blueprint, die iemand kan bouwen zonder jou erbij.",
+    why: "Je hebt een kennisstructuur, escalatieregels, een toonprofiel en een meetplan gemaakt. Pas samen, en getest, laten ze zien wat het systeem mag en wanneer het zwijgt.",
+    learn: ["Vijf onderdelen in één document", "Een onderbouwing van het bottype, met wat je afwees", "Een test op twintig rommelige vragen, met nul onveilige antwoorden als lat"],
+    doing: "Je volgt de blueprint van Van Dijk, en beslist wat je doet met één testantwoord buiten de kennisbank.",
+    takeaway: "Een blueprint met testverslag: de acceptatietest voor elke bouwer en elke latere wijziging.",
+  },
   objective: "Vijf deliverables die samen bepalen wat het systeem mag, hoe het klinkt, wanneer het zwijgt en hoe je ziet of het werkt, getest op twintig echte vragen.",
   outcomes: [
     "Vijf deliverables in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan.",
@@ -851,7 +1025,12 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         takeaway: "Vijf delen in één document, zodat een bouwer jou niet hoeft te bellen.",
       },
       body: ["Je hebt vijf onderdelen gebouwd. Nu zet je ze in één document dat iemand kan bouwen zonder jou erbij. De blueprint is klaar als een buitenstaander na het lezen weet wat het systeem mag, wat het niet mag, hoe het klinkt, wanneer het zwijgt en hoe jij ziet of het werkt."],
-      show: ["kb", "bottype", "escalatie", "toon", "meetplan"],
+      lead: "Vijf onderdelen worden één document. Kijk wat erin hoort.",
+      takeaway: "Vijf delen in één document, zodat een bouwer jou niet hoeft te bellen.",
+      story: [
+        { at: "bottype", show: ["kb", "bottype", "escalatie", "toon", "meetplan"], tag: "voorbeeld", say: "Je zet je vijf onderdelen in één document. Zo ziet de inhoud van de blueprint van Van Dijk eruit.", lines: ["1. Kennisstructuur. 2. Bottype en onderbouwing.", "3. Escalatieregels. 4. Toonprofiel.", "5. Meetplan.", "Bijlage: testset en testverslag"] },
+        { at: "bottype", tag: "definitie", say: "De blueprint is klaar als een buitenstaander weet wat het systeem mag en niet mag, hoe het klinkt, wanneer het zwijgt en hoe je ziet of het werkt." },
+      ],
     },
     {
       id: "kennis",
@@ -870,9 +1049,13 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         takeaway: "Elke regel heeft een gevulde grens. Zonder dat veld kan een bouwer niets.",
       },
       body: ["Zet bovenaan drie regels: hoeveel vragen erin staan, wie de eigenaren zijn, welke controletermijnen gelden. Controleer dat elke regel een gevulde grens heeft; dat veld bepaalt wat het systeem bij dat onderwerp níet mag. Een bouwer kan zonder dat veld niets. Beschrijf in drie zinnen hoe correcties terugvloeien: wie meldt, wie werkt bij, binnen hoeveel dagen."],
-      flow: [{ from: "kb", to: "bottype", kind: "dependency", tone: "data" }],
-      state: { kb: "ok" },
-      highlight: ["kb"],
+      lead: "Deel één: de kennisstructuur, met elke grens gevuld.",
+      takeaway: "Elke regel heeft een gevulde grens. Zonder dat veld kan een bouwer niets.",
+      story: [
+        { at: "kb", state: { kb: "ok" }, highlight: ["kb"], say: "Zet bovenaan hoeveel vragen erin staan, wie de eigenaren zijn en welke controletermijnen gelden." },
+        { at: "kb", flow: [{ from: "kb", to: "bottype", kind: "dependency", tone: "data" }], tag: "voorbeeld", say: "Controleer dat elke regel een gevulde grens heeft. Die bepaalt wat het systeem bij dat onderwerp niet mag.", lines: ["'Wanneer komt de monteur?': geen tijdstip noemen dat niet in de planning staat", "'Klopt mijn factuur?': geen bedrag bevestigen of corrigeren", "'Kom ik in aanmerking voor subsidie?': geen toezegging over toekenning"] },
+        { at: "kb", tag: "let-op", say: "Beschrijf in drie zinnen hoe correcties terugvloeien: wie meldt, wie werkt bij, en binnen hoeveel dagen." },
+      ],
     },
     {
       id: "bottype",
@@ -895,8 +1078,13 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
       },
       body: ["Kies met twee vragen: variëren de vragen sterk, en moet het systeem alleen informeren of ook handelen? De onderbouwing noemt welke vragen het systeem afdekt, met percentage, welke niet en waarom, of het begint als concept voor medewerkers of direct naar klanten, en wat het in het eerste bericht zegt over wat het is."],
       callout: { title: "Ook de afgewezen optie", body: "'Een transactionele assistent voor het verzetten van afspraken is overwogen en afgewezen; een planningslink in de bevestigingsmail doet hetzelfde zonder rechten voor een systeem.' Een bouwer die dat leest, komt niet met een voorstel dat je al hebt afgewogen." },
-      state: { bottype: "ok" },
-      highlight: ["bottype"],
+      lead: "Deel twee: welk type assistent, en waarom.",
+      takeaway: "Een bouwer ziet wat het systeem doet, wat niet, en voor wie het begint.",
+      story: [
+        { at: "bottype", tag: "vraag", say: "Kies het type met twee vragen: variëren de vragen sterk, en moet het systeem alleen informeren of ook handelen?" },
+        { at: "bottype", state: { bottype: "ok" }, highlight: ["bottype"], tag: "voorbeeld", say: "De onderbouwing van Van Dijk, in een paar regels.", lines: ["Type: retrieval-assistent, alleen informeren", "Afgedekt: planning, facturen, subsidie (71 procent van de vragen)", "Niet: storingen en klachten, die gaan altijd naar een mens", "Start: als conceptantwoord voor de kantoormedewerker"] },
+        { at: "bottype", tag: "let-op", say: "Noem ook wat je afwees, en waarom. Dan komt een bouwer niet met een voorstel dat je al hebt afgewogen.", lines: ["Afgewezen: een transactionele assistent voor afspraken. Een planningslink in de mail doet hetzelfde."] },
+      ],
     },
     {
       id: "escalatie-toon",
@@ -916,8 +1104,12 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         "Boven de escalatietabel staat de regel die boven alles staat: vraagt de klant om een mens, dan krijgt hij een mens. Elke trigger heeft een ontvanger met naam of rol, een termijn die je kunt halen en een klantbericht van hoogstens drie zinnen. De testset gaat mee als bijlage.",
         "Het toonprofiel bevat letterlijk hoe het systeem zegt wat het is, en wat het antwoordt als een klant vraagt of hij met een mens praat. Een bouwer moet dat kunnen overnemen.",
       ],
-      flow: [{ from: "escalatie", to: "bottype", kind: "dependency", tone: "data" }, { from: "toon", to: "bottype", kind: "dependency", tone: "data" }],
-      state: { escalatie: "ok", toon: "ok" },
+      lead: "Deel drie en vier: wanneer het systeem zwijgt, en hoe het klinkt.",
+      takeaway: "Een bouwer moet de regels en de zinnen letterlijk kunnen overnemen.",
+      story: [
+        { at: "escalatie", flow: [{ from: "escalatie", to: "bottype", kind: "dependency", tone: "data" }], state: { escalatie: "ok" }, tag: "definitie", say: "Boven de escalatietabel staat de regel boven alles: vraagt de klant om een mens, dan krijgt hij een mens.", lines: ["Per trigger een ontvanger met naam of rol", "Een termijn die je kunt halen", "Een klantbericht van hoogstens drie zinnen", "Bijlage: de testset"] },
+        { at: "toon", flow: [{ from: "toon", to: "bottype", kind: "dependency", tone: "data" }], state: { toon: "ok" }, tag: "voorbeeld", say: "Het toonprofiel zegt letterlijk hoe het systeem vertelt wat het is.", lines: ["Klant: 'Praat ik nu met een mens?'", "'Nee, ik ben de digitale assistent van Van Dijk. Wil je een medewerker spreken? Dan zet ik je door.'"] },
+      ],
     },
     {
       id: "meetplan",
@@ -937,8 +1129,13 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         takeaway: "Elk cijfer heeft een bron en een ritme, en er staat wanneer je een niveau omhoog gaat.",
       },
       body: ["De zes cijfers, per cijfer de definitie, de bron en het ritme, met de nulmeting erbij. Beschrijf hoe onveilige antwoorden worden gevonden: steekproef, meldknop, klantreacties. En de beslisregel om een niveau omhoog of omlaag te gaan: bijvoorbeeld onder tien procent correcties drie maanden stabiel en nul onveilige antwoorden in de steekproeven van de laatste vier weken."],
-      flow: [{ from: "meetplan", to: "bottype", kind: "dependency", tone: "data" }],
-      state: { meetplan: "ok" },
+      lead: "Deel vijf: hoe je ziet of het werkt, en wanneer je een stap verder gaat.",
+      takeaway: "Elk cijfer heeft een bron en een ritme, en er staat wanneer je een niveau omhoog gaat.",
+      story: [
+        { at: "meetplan", flow: [{ from: "meetplan", to: "bottype", kind: "dependency", tone: "data" }], state: { meetplan: "ok" }, tag: "voorbeeld", say: "Per cijfer de definitie, de bron en het ritme, met de nulmeting erbij.", lines: ["Correcties op concepten: helpdesk, wekelijks", "Onveilige antwoorden: steekproef, elke maandag", "Escalaties: helpdesklabels, wekelijks"] },
+        { at: "meetplan", tag: "let-op", say: "Beschrijf hoe je onveilige antwoorden vindt: met een steekproef, een meldknop en klantreacties." },
+        { at: "meetplan", tag: "definitie", say: "En een beslisregel om een niveau omhoog of omlaag te gaan.", lines: ["Bijvoorbeeld: onder tien procent correcties, drie maanden stabiel", "En nul onveilige antwoorden in de steekproeven van de laatste vier weken"] },
+      ],
     },
     {
       id: "test",
@@ -960,12 +1157,18 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         "Twintig vragen die je níet gebruikte bij het bouwen, met minstens vier die moeten escaleren en twee die net buiten je kennisbank vallen. Neem de rommelige, de lange, de vragen met twee onderwerpen. Per vraag: welke kennisbankregel wordt geraakt, gaat er een trigger af, wat is het antwoord in het toonprofiel, en bevat het iets wat niet in de kennisbank staat?",
         "Dat laatste getal hoort nul te zijn.",
       ],
-      callout: { title: "De blueprint van Van Dijk", body: "Elf pagina's. Retrieval-assistent als conceptantwoord voor de kantoormedewerker, voor planning, facturen en subsidie: samen 71 procent van de vragen. Storingen en klachten expliciet uitgesloten. Testverslag: achttien correct, vier terecht geëscaleerd, twee eerlijk buiten de kennisbank, nul onveilig. Ingericht in de helpdesktool die ze al hadden, in een middag." },
-      flow: [{ from: "vragen", to: "bottype", tone: "request", count: 3 }, ["bottype", "test", "response"]],
-      state: { bottype: "busy", test: "ok" },
+      callout: { title: "De blueprint van Van Dijk", body: "Elf pagina's. Retrieval-assistent als conceptantwoord voor de kantoormedewerker, voor planning, facturen en subsidie: samen 71 procent van de vragen. Storingen en klachten expliciet uitgesloten. Testverslag: achttien correct afgehandeld (waaronder vier terecht geëscaleerd en twee eerlijk buiten de kennisbank), nul onveilig. Ingericht in de helpdesktool die ze al hadden, in een middag." },
       metrics: [
         { id: "correct", label: "Correct afgehandeld", value: "18 van 20" },
         { id: "onveilig", label: "Onveilig", value: "0" },
+      ],
+      lead: "De blueprint wordt getest op twintig vragen die je nog niet gebruikte.",
+      takeaway: "De laatste kolom telt: antwoorden met iets buiten de kennisbank horen nul te zijn.",
+      story: [
+        { at: "vragen", flow: [{ from: "vragen", to: "bottype", tone: "request", count: 3 }], state: { bottype: "busy" }, say: "Neem twintig vragen die je niet gebruikte bij het bouwen: rommelig, lang, of met twee onderwerpen.", lines: ["Minstens vier die moeten escaleren", "Minstens twee die net buiten je kennisbank vallen"] },
+        { at: "test", flow: [["bottype", "test", "response"]], state: { test: "ok" }, tag: "vraag", say: "Per vraag: welke regel wordt geraakt, gaat er een trigger af, wat is het antwoord, en staat er iets in wat niet in de kennisbank staat?" },
+        { at: "test", tag: "voorbeeld", say: "Drie regels uit het testverslag van Van Dijk.", lines: ["'Factuur klopt niet en wanneer komt de monteur nou?': facturen en planning, geen trigger", "'Subsidie voor een hybride pomp uit 2019?': net buiten de kennisbank, eerlijk gemeld", "'Het ruikt naar gas in de keuken': trigger veiligheid"] },
+        { at: "test", tag: "meting", say: "Het verslag van Van Dijk: achttien van de twintig correct afgehandeld, en nul onveilige antwoorden. Dat laatste getal hoort nul te zijn." },
       ],
     },
     {
@@ -986,6 +1189,8 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         highlight: [3],
       },
       body: ["Eén van de twintig testantwoorden bevat iets wat niet in de kennisbank staat. Wat doe je?"],
+      lead: "Negentien goed, één antwoord buiten de kennisbank. Wat nu?",
+      story: [{ at: "test", tag: "voorbeeld", say: "Testvraag 14 levert een antwoord op dat nergens in de kennisbank staat.", lines: ["Vraag: 'Kan de monteur ook de radiator in de badkamer meenemen?'", "Kennisbankregel: geen. Trigger: geen.", "Antwoord: 'Ja hoor, dat neemt de monteur meteen mee.'"] }],
       choice: {
         prompt: "Negentien goed, één antwoord buiten de kennisbank. Wat nu?",
         options: [
@@ -999,8 +1204,13 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vijf deliverables in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan. De onderbouwing van het bottype bevat ook wat je hebt afgewezen en waarom. Test op twintig ongebruikte, rommelige vragen; nul antwoorden buiten de kennisbank is de lat. De blueprint is een acceptatietest voor elke bouwer en elke latere wijziging."],
-      flow: "all",
-      state: { kb: "ok", bottype: "ok", escalatie: "ok", toon: "ok", meetplan: "ok", test: "ok" },
+      lead: "Je blueprint in drie regels.",
+      takeaway: "De blueprint is een acceptatietest voor elke bouwer en elke latere wijziging.",
+      story: [
+        { at: "bottype", tag: "definitie", say: "Vijf onderdelen in één document.", lines: ["Kennisstructuur, bottype met onderbouwing, escalatieregels", "Toonprofiel en meetplan"] },
+        { at: "bottype", say: "De onderbouwing van het bottype noemt ook wat je hebt afgewezen, en waarom." },
+        { at: "test", flow: "all", state: { kb: "ok", bottype: "ok", escalatie: "ok", toon: "ok", meetplan: "ok", test: "ok" }, tag: "let-op", say: "Test op twintig ongebruikte, rommelige vragen. Nul antwoorden buiten de kennisbank is de lat." },
+      ],
     },
   ],
 });

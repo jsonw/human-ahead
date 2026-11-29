@@ -16,6 +16,13 @@ import { buildScene } from "./patterns";
 export const opzoekenVersusVoorspellenScene = buildScene({
   id: "opzoeken-versus-voorspellen",
   title: "Opzoeken versus voorspellen",
+  opening: {
+    about: "Wat een database, een zoekmachine en een taalmodel teruggeven op dezelfde vraag, en waarom een model bijna nooit zwijgt.",
+    why: "In de vorige les zag je wat AI is, zonder jargon. Nu het verschil dat je elke dag nodig hebt: opzoeken of voorspellen. Zo kies je het juiste gereedschap.",
+    learn: ["Het verschil tussen opzoeken en voorspellen", "Waarom een model zelden 'dat weet ik niet' zegt", "Welk gereedschap je voor welke vraag pakt"],
+    doing: "Je stelt één vraag aan drie gereedschappen en kiest waar je begint bij een vraag over btw.",
+    takeaway: "Een vuistregel: een feitvraag begint bij de bron, een vormvraag bij het model. In de volgende les gaat het over chatbots en assistenten.",
+  },
   objective: "Drie gereedschappen voor één vraag: wat een database, een zoekmachine en een taalmodel teruggeven, en waarom het model nooit zwijgt.",
   outcomes: ["Het verschil tussen opzoeken (database, zoekmachine) en voorspellen (taalmodel).", "Waarom een model bijna nooit 'dat weet ik niet' zegt.", "Hoe je dat verschil gebruikt om te bepalen welke tool je voor welke vraag pakt."],
   objects: [
@@ -46,7 +53,12 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         takeaway: "Ze lijken op elkaar, maar alleen de eerste twee halen iets op dat al bestond.",
       },
       body: ["Drie dingen die op elkaar lijken en totaal verschillend werken. Een database bewaart, een zoekmachine vindt, een taalmodel voorspelt. Je stelt alle drie dezelfde vraag en kijkt wat er terugkomt."],
-      show: ["ondernemer", "database", "zoekmachine", "model"],
+      lead: "Drie gereedschappen, één vraag. Kijk wat er terugkomt.",
+      takeaway: "Ze lijken op elkaar, maar alleen een database en een zoekmachine halen iets op dat al bestond.",
+      story: [
+        { at: "ondernemer", show: ["ondernemer"], say: "Je wilt het telefoonnummer van klant Jansen weten. Je stelt dezelfde vraag aan drie gereedschappen." },
+        { at: "model", show: ["database", "zoekmachine", "model"], tag: "definitie", say: "Ze lijken op elkaar, maar werken totaal verschillend.", lines: ["Database: bewaart. Staat het er niet in, dan krijg je niets", "Zoekmachine: vindt. Staat het nergens, dan zie je andere pagina's", "Taalmodel: voorspelt. Weet het iets niet, dan komt er toch een antwoord"] },
+      ],
     },
     {
       id: "database",
@@ -61,8 +73,12 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         takeaway: "Een database geeft wat erin staat, of niets. Raden doet hij nooit.",
       },
       body: ["Een database bewaart. Je vraagt het telefoonnummer van klant Jansen, en je krijgt het nummer dat iemand ooit heeft ingevoerd. Staat het er niet, dan krijg je niets. Een database verzint nooit, maar weet ook alleen wat erin is gezet."],
-      flow: [["ondernemer", "database", "request"], ["database", "ondernemer", "data"]],
-      state: { database: "ok" },
+      lead: "Een database bewaart. Kijk wat je terugkrijgt, en wat niet.",
+      takeaway: "Een database geeft wat erin staat, of niets. Raden doet hij niet.",
+      story: [
+        { at: "database", flow: [["ondernemer", "database", "request"]], tag: "definitie", say: "Een database bewaart. Je vraagt het nummer van Jansen en krijgt het nummer dat iemand ooit heeft ingevoerd." },
+        { at: "database", flow: [["database", "ondernemer", "data"]], state: { database: "ok" }, tag: "voorbeeld", say: "Staat het er niet in, dan krijg je niets. Een database verzint niets, maar weet ook alleen wat erin is gezet.", lines: ["Zoek: Jansen Techniek. Resultaat: het nummer dat een collega vorig jaar invoerde", "Zoek: Bakkerij Jansen. Resultaat: geen resultaten"] },
+      ],
     },
     {
       id: "zoekmachine",
@@ -80,8 +96,12 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         takeaway: "Elke regel is een pagina van iemand anders. De zoekmachine beweert zelf niets.",
       },
       body: ["Een zoekmachine vindt. Je typt 'loodgieter Amersfoort' en krijgt pagina's die iemand anders heeft geschreven, gerangschikt op relevantie. De zoekmachine beweert niets zelf; hij wijst naar bronnen."],
-      flow: [["ondernemer", "zoekmachine", "request"], { from: "zoekmachine", to: "bron", kind: "arrow", tone: "response" }],
-      state: { zoekmachine: "ok", bron: "ok" },
+      lead: "Een zoekmachine vindt. Kijk waar hij naar wijst.",
+      takeaway: "Een zoekmachine beweert zelf niets: hij wijst naar bronnen van anderen.",
+      story: [
+        { at: "zoekmachine", flow: [["ondernemer", "zoekmachine", "request"]], tag: "voorbeeld", say: "Je typt 'loodgieter Amersfoort' en krijgt pagina's die anderen schreven, gerangschikt op relevantie.", lines: ["Website van een loodgieter, pagina 'Werkgebied Amersfoort'", "Vergelijkingssite met reviews van loodgieters", "Bedrijvengids, rubriek installateurs in de regio"] },
+        { at: "bron", flow: [{ from: "zoekmachine", to: "bron", kind: "arrow", tone: "response" }], state: { zoekmachine: "ok", bron: "ok" }, tag: "definitie", say: "De zoekmachine beweert zelf niets. Hij wijst naar bronnen, en jij leest wat daar staat." },
+      ],
     },
     {
       id: "model",
@@ -102,8 +122,14 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         "Het laatste is geen storing. Het model kan niet anders. Voor elke vraag bestaat er een waarschijnlijkst vervolg, ook als er geen juist antwoord bestaat. 'Dat weet ik niet' is zelden het waarschijnlijkste vervolg, dus komt het zelden.",
       ],
       callout: { title: "Waarom het zo overtuigend klinkt", body: "De toon van een antwoord wordt ook voorspeld. Op een stellige vraag past een stellig antwoord. Het model klinkt dus even zeker bij een verzonnen nummer als bij een juiste hoofdstad. Zelfvertrouwen in de tekst zegt niets over juistheid." },
-      flow: [["ondernemer", "model", "request"], ["model", "antwoord", "response"], { from: "antwoord", to: "verzonnen", kind: "dependency", tone: "error" }],
-      state: { antwoord: "warn", verzonnen: "error" },
+      lead: "Een taalmodel voorspelt. Kijk wat er gebeurt als je het om een nummer vraagt.",
+      takeaway: "Het model geeft het waarschijnlijkste vervolg, ook als er geen juist antwoord is. Een stellige toon zegt niets over juistheid.",
+      story: [
+        { at: "model", flow: [["ondernemer", "model", "request"]], tag: "definitie", say: "Een taalmodel voorspelt: het maakt het vervolg dat het best bij je vraag past." },
+        { at: "antwoord", flow: [["model", "antwoord", "response"]], state: { antwoord: "warn" }, tag: "voorbeeld", say: "Je krijgt cijfers die eruitzien als een Nederlands telefoonnummer. Het model heeft dat nummer nooit gezien.", lines: ["Ondernemer: Wat is het telefoonnummer van Jansen Techniek?", "Taalmodel: Jansen Techniek is bereikbaar op 033, gevolgd door zeven cijfers."] },
+        { at: "verzonnen", flow: [{ from: "antwoord", to: "verzonnen", kind: "dependency", tone: "error" }], state: { verzonnen: "error" }, tag: "let-op", say: "Dat is geen storing. 'Dat weet ik niet' is zelden het waarschijnlijkste vervolg, dus zegt een model het zelden." },
+        { at: "antwoord", tag: "let-op", say: "Ook de toon wordt voorspeld. Het model klinkt even zeker bij een verzonnen nummer als bij een juist antwoord." },
+      ],
       dim: ["database", "zoekmachine"],
     },
     {
@@ -127,8 +153,13 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         "Bestaat het antwoord ergens als vastgelegd feit? Een nummer, een bedrag, een datum, een naam, een wetsartikel. Database of zoekmachine, of een model met die bron erbij. Gaat het om vorm, toon, structuur of variatie? Herschrijven, samenvatten, indelen, bedenken. Taalmodel.",
         "Moderne assistenten kunnen zoeken. ChatGPT Search, Perplexity en Copilot halen eerst webpagina's op en antwoorden dan op basis daarvan. Dat is een model dat een zoekmachine gebruikt: beter dan een model alleen, maar nog steeds een samenvatting van bronnen. Lees de bron als het ertoe doet.",
       ],
-      flow: [["model", "zoekmachine", "request"], ["bron", "model", "data"], ["model", "antwoord", "response"]],
-      state: { zoekmachine: "ok", bron: "ok", antwoord: "ok" },
+      lead: "Welke vraag stel je aan welk gereedschap? En wat als een model zelf zoekt?",
+      takeaway: "Feit: begin bij de bron. Vorm of variatie: begin bij het model.",
+      story: [
+        { at: "bron", tag: "definitie", say: "Bestaat het antwoord als vastgelegd feit, zoals een nummer, bedrag, datum, naam of wetsartikel? Begin dan bij de bron.", lines: ["Het nummer van Jansen Techniek: je klantenbestand", "Wanneer de gemeente het afval ophaalt: de bron, via een zoekmachine"] },
+        { at: "model", tag: "definitie", say: "Gaat het om vorm, toon, structuur of variatie? Dan is het taalmodel het juiste gereedschap.", lines: ["Een offertemail korter maken", "Tien onderwerpen voor de nieuwsbrief"] },
+        { at: "zoekmachine", flow: [["model", "zoekmachine", "request"], ["bron", "model", "data"], ["model", "antwoord", "response"]], state: { zoekmachine: "ok", bron: "ok", antwoord: "ok" }, tag: "let-op", say: "Veel assistenten zoeken eerst op internet en antwoorden dan. Beter dan een model alleen, maar nog steeds een samenvatting.", lines: ["Lees de bron zelf als het ertoe doet"] },
+      ],
       dim: ["verzonnen"],
     },
     {
@@ -151,9 +182,14 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         "Een webshop in sportvoeding wil weten of een nieuw ingrediënt in Nederland is toegestaan. De eigenaar vraagt het aan een assistent zonder zoekfunctie. Antwoord: 'Ja, dit ingrediënt is toegestaan onder de Europese Novel Food-verordening sinds 2019.' Klinkt goed. Is verzonnen: de verordening bestaat, het jaartal en de goedkeuring niet.",
         "Ze vraagt het opnieuw aan een assistent met zoekfunctie. Antwoord: samenvatting van drie webpagina's, met links. Beter, maar één van de drie bronnen is een blog van een leverancier. Ze pakt uiteindelijk de bron zelf: de openbare lijst van de toezichthouder. Vijf minuten. Zekerheid.",
       ],
-      flow: [["ondernemer", "model", "request"], ["model", "antwoord", "response"], ["ondernemer", "bron", "request"], ["bron", "ondernemer", "data"]],
-      state: { antwoord: "warn", bron: "ok", ondernemer: "ok" },
-      highlight: ["bron"],
+      lead: "Een webshop in sportvoeding heeft een feitvraag. Kijk hoe de eigenaar zekerheid krijgt.",
+      takeaway: "Pas bij de bron zelf wist de eigenaar het zeker.",
+      story: [
+        { at: "ondernemer", tag: "voorbeeld", say: "Een webshop in sportvoeding wil weten of een nieuw ingrediënt in Nederland is toegestaan." },
+        { at: "antwoord", flow: [["ondernemer", "model", "request"], ["model", "antwoord", "response"]], state: { antwoord: "warn" }, tag: "voorbeeld", say: "Een assistent zonder zoekfunctie geeft een stellig antwoord. Het klinkt goed, maar is deels verzonnen.", lines: ["'Toegestaan onder de Europese Novel Food-verordening sinds 2019.'", "De verordening bestaat. Het jaartal en de goedkeuring zijn verzonnen."] },
+        { at: "model", tag: "voorbeeld", say: "Een assistent met zoekfunctie vat drie webpagina's samen, met links. Beter, maar één bron is een blog van een leverancier." },
+        { at: "bron", flow: [["ondernemer", "bron", "request"], ["bron", "ondernemer", "data"]], state: { bron: "ok", ondernemer: "ok" }, highlight: ["bron"], tag: "voorbeeld", say: "Uiteindelijk pakt ze de bron zelf: de openbare lijst van de toezichthouder. Vijf minuten, en ze weet het zeker." },
+      ],
     },
     {
       id: "check",
@@ -169,6 +205,10 @@ export const opzoekenVersusVoorspellenScene = buildScene({
         ],
       },
       body: ["Je vraagt een model naar het btw-tarief op een specifiek product. Welk gereedschap had je moeten pakken?"],
+      lead: "Een vraag over btw. Welk gereedschap had je moeten pakken?",
+      story: [
+        { at: "model", tag: "voorbeeld", say: "Je vraagt een model naar het btw-tarief van één product.", lines: ["Ondernemer: Welk btw-tarief geldt voor onze sportdrank met toegevoegde vitamines?", "Taalmodel: Voor dit product geldt zeker het lage btw-tarief."] },
+      ],
       choice: {
         prompt: "Een feitvraag over een tarief. Waar begin je?",
         options: [
@@ -182,6 +222,13 @@ export const opzoekenVersusVoorspellenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een database bewaart, een zoekmachine vindt, een taalmodel voorspelt. Een model verzint geen onzin uit kwade wil; het produceert het waarschijnlijkste vervolg, ook als er geen juist antwoord is. Feitvragen: begin bij de bron. Vormvragen: begin bij het model. Assistenten met zoekfunctie zijn beter, maar blijven samenvattingen. Lees de bron als het ertoe doet."],
+      lead: "Bewaren, vinden, voorspellen: wat je nu weet.",
+      takeaway: "Een feitvraag begint bij de bron, een vormvraag bij het model. Een assistent met zoekfunctie helpt, maar lees de bron als het ertoe doet.",
+      story: [
+        { at: "database", tag: "definitie", say: "Een database bewaart, een zoekmachine vindt, een taalmodel voorspelt." },
+        { at: "model", say: "Een model verzint niet uit kwade wil. Het maakt het waarschijnlijkste vervolg, ook als er geen juist antwoord is." },
+        { at: "bron", tag: "let-op", say: "Feitvragen: begin bij de bron. Vormvragen: begin bij het model. En lees de bron als het ertoe doet." },
+      ],
       flow: "all",
       state: { database: "ok", zoekmachine: "ok", bron: "ok", model: "idle", antwoord: "ok" },
       dim: ["verzonnen"],
@@ -194,6 +241,13 @@ export const opzoekenVersusVoorspellenScene = buildScene({
 export const schemaTypesInDePraktijkScene = buildScene({
   id: "schema-types-in-de-praktijk",
   title: "Vier schema-types, één entiteit",
+  opening: {
+    about: "Welke vier schema-types op welke pagina horen, en hoe ze via één @id samen één bedrijf beschrijven.",
+    why: "In de vorige les zag je wat gestructureerde data is en waarom het helpt. Nu pas je het toe op de types die bijna elk bedrijf nodig heeft.",
+    learn: ["De vier schema-types en op welke pagina's ze horen", "Per type de velden die ertoe doen, en wat je weglaat", "Hoe de vier via één @id samenhangen"],
+    doing: "Je volgt de markup van Van Dijk Installatie en beoordeelt of een dienstenpagina als Article mag.",
+    takeaway: "Een plan voor de markup van je eigen site. In de volgende les gaat het over Person, Product en wanneer je markup weglaat.",
+  },
   objective: "Welk type op welke pagina hoort, hoe ze via één @id naar elkaar verwijzen, en wat een crawler daardoor zeker weet.",
   outcomes: ["De vier schema-types die bijna elk bedrijf nodig heeft, en op welke pagina's ze horen.", "Per type: de velden die ertoe doen, en de velden die je weglaat als je ze niet zeker weet.", "Hoe de vier samenhangen, zodat ze samen één entiteit beschrijven in plaats van vier losse blokjes."],
   objects: [
@@ -225,7 +279,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
         takeaway: "Organization is de basis. De andere drie verwijzen ernaar.",
       },
       body: ["Organization: wie is dit? Article: wat is dit stuk, wie schreef het, wanneer? Course: wat is dit leeraanbod, van wie? BreadcrumbList: waar staat deze pagina in de site? Organization is de basis waar de andere drie naar verwijzen. Een principe dat voor alle vier geldt: verwijs naar elkaar met één identiteit."],
-      show: ["org", "article", "course", "pad"],
+      lead: "Vier types, elk met een eigen vraag. Kijk welke op welke pagina hoort.",
+      takeaway: "Organization is de basis. De andere drie verwijzen ernaar.",
+      story: [
+        { at: "org", show: ["org"], tag: "definitie", say: "Organization beantwoordt de vraag: wie is dit? Het hoort op elke pagina, en is de basis voor de andere drie." },
+        { at: "article", show: ["article", "course", "pad"], tag: "definitie", say: "De andere drie beantwoorden elk een eigen vraag.", lines: ["Article: wat is dit stuk, wie schreef het en wanneer?", "Course: wat is dit leeraanbod, en van wie?", "BreadcrumbList: waar staat deze pagina in de site?"] },
+        { at: "org", tag: "let-op", say: "Eén principe geldt voor alle vier: ze verwijzen naar elkaar met één identiteit." },
+      ],
     },
     {
       id: "organization",
@@ -243,9 +303,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
       },
       body: ["Hoort op elke pagina, meestal in de template zodat hij overal gelijk is. Dit is de machineversie van je entiteitskaart. Geef je organisatie een vast @id (een URL op je eigen domein, bijvoorbeeld je homepage met #organization erachter) en gebruik dat @id overal waar de organisatie als uitgever of aanbieder voorkomt. Zo worden vier blokken één samenhangende beschrijving."],
       callout: { title: "Wat je weglaat", body: "aggregateRating met je eigen reviews (Google ziet zelfbeoordelingen van een organisatie als zelfpromotie), foundingDate als je het niet zeker weet, en elke eigenschap die niet zichtbaar op de pagina staat." },
-      flow: [{ from: "org", to: "pagina", kind: "dependency", tone: "data" }],
-      state: { org: "ok" },
-      highlight: ["org"],
+      lead: "Organization staat op elke pagina, met één vast @id. Kijk hoe dat eruitziet.",
+      takeaway: "Eén vaste URL als identiteit maakt van losse blokken één beschrijving.",
+      story: [
+        { at: "org", flow: [{ from: "org", to: "pagina", kind: "dependency", tone: "data" }], highlight: ["org"], tag: "definitie", say: "Organization hoort op elke pagina, meestal via de template. Het is de machineversie van je entiteitskaart." },
+        { at: "org", state: { org: "ok" }, tag: "voorbeeld", say: "Geef je organisatie een vast @id: een URL op je eigen domein. Gebruik dat overal waar Van Dijk uitgever of aanbieder is.", lines: ["@type: Organization", "@id: https://www.vandijk.example/#organization", "name: Van Dijk Installatie"] },
+        { at: "org", tag: "let-op", say: "Laat weg wat je niet zeker weet, en alles wat niet zichtbaar op de pagina staat.", lines: ["aggregateRating met je eigen reviews: Google ziet dat als zelfpromotie", "foundingDate, als je het niet zeker weet"] },
+      ],
     },
     {
       id: "article",
@@ -264,8 +328,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
         "De auteur is de belangrijkste regel voor deze cursus. Een artikel met een herkenbare, echte auteur die ook zichtbaar op de pagina staat, koppelt het bewijs (wie schrijft dit en waarom weet die het) aan de machinelaag. 'Redactie' als auteur zegt niets.",
       ],
       callout: { title: "Over de datum", body: "dateModified is de datum waarop de inhoud echt is gewijzigd. Een CMS dat deze datum bij elke opslag vernieuwt, maakt het veld waardeloos. Als het niet te sturen is, is een correcte datePublished zonder dateModified eerlijker dan een dateModified die niets betekent." },
-      flow: [{ from: "auteur", to: "article", kind: "dependency", tone: "data" }, { from: "article", to: "org", kind: "arrow", tone: "data" }, { from: "article", to: "pagina", kind: "dependency", tone: "data" }],
-      state: { article: "ok", auteur: "ok" },
+      lead: "Article hoort op artikelen en kennisstukken. Kijk welke velden ertoe doen.",
+      takeaway: "Een echte auteur en een eerlijke datum maken de markup geloofwaardig.",
+      story: [
+        { at: "article", tag: "definitie", say: "Article hoort op artikelen, blogposts en kennisstukken. Niet op dienstenpagina's: die zijn geen artikel.", lines: ["headline, datePublished en dateModified", "author: een echte persoon, liefst met een auteurspagina", "publisher: het @id van je organisatie", "image"] },
+        { at: "auteur", flow: [{ from: "auteur", to: "article", kind: "dependency", tone: "data" }], state: { auteur: "ok" }, tag: "voorbeeld", say: "Een echte auteur die ook zichtbaar op de pagina staat, koppelt het bewijs aan de markup. 'Redactie' zegt niets.", lines: ["Zegt niets: author: Redactie", "Koppelt het bewijs: author: de monteur, met link naar zijn auteurspagina"] },
+        { at: "org", flow: [{ from: "article", to: "org", kind: "arrow", tone: "data" }, { from: "article", to: "pagina", kind: "dependency", tone: "data" }], state: { article: "ok" }, tag: "let-op", say: "Publisher verwijst naar het @id van Van Dijk. En dateModified verandert alleen bij een echte wijziging, niet bij elke opslag." },
+      ],
     },
     {
       id: "course-pad",
@@ -289,8 +358,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
         "BreadcrumbList hoort op elke pagina die een pad heeft in je site: Home, Diensten, Warmtepompen, Oudere woningen. Het beschrijft het pad dat de bezoeker ook zichtbaar ziet in de broodkruimels op de pagina. Het laatste item is de huidige pagina en heeft geen item-URL nodig. De namen zijn de zichtbare namen uit je navigatie, niet verzonnen zoekwoorden.",
       ],
       callout: { title: "Mira Coaching", body: "Mira biedt naast individuele coaching één groepstraject aan met een eigen pagina, vaste duur en vaste prijs. Dat is een Course. Haar losse coachingsgesprekken zijn dat niet; die blijven zonder Course-markup. Eén juist gemarkeerde cursus is meer waard dan vijf twijfelgevallen." },
-      flow: [{ from: "course", to: "org", kind: "arrow", tone: "data" }, { from: "pad", to: "pagina", kind: "dependency", tone: "data" }],
-      state: { course: "ok", pad: "ok", pagina: "ok" },
+      lead: "Course en BreadcrumbList: markeer alleen wat er echt is.",
+      takeaway: "Markup beschrijft wat er echt is: echt leeraanbod, en het pad dat de bezoeker ziet.",
+      story: [
+        { at: "course", flow: [{ from: "course", to: "org", kind: "arrow", tone: "data" }], state: { course: "ok" }, tag: "definitie", say: "Course gebruik je alleen bij echt leeraanbod met een eigen pagina per cursus. Een workshop van een middag telt, een adviesgesprek niet.", lines: ["Velden: name, description, en provider (het @id van je organisatie)"] },
+        { at: "course", tag: "voorbeeld", say: "Mira Coaching heeft één groepstraject met een eigen pagina, vaste duur en vaste prijs. Dat is een Course; haar losse gesprekken niet." },
+        { at: "pad", flow: [{ from: "pad", to: "pagina", kind: "dependency", tone: "data" }], state: { pad: "ok", pagina: "ok" }, tag: "voorbeeld", say: "BreadcrumbList beschrijft het pad dat de bezoeker ook in de broodkruimels op de pagina ziet.", lines: ["Home › Diensten › Warmtepompen › Oudere woningen", "Het laatste item is de huidige pagina en heeft geen item-URL nodig", "Gebruik de zichtbare namen uit je navigatie, geen verzonnen zoekwoorden"] },
+      ],
     },
     {
       id: "crawler",
@@ -308,9 +382,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
         takeaway: "Doordat het @id overeenkomt, hoeft de crawler niet te raden welk bedrijf erachter zit.",
       },
       body: ["Samen vertellen ze een systeem wat het anders moet raden. De crawler leest de blokken op de pagina en volgt het @id: zo weet een systeem dat het artikel, de cursus en het pad bij hetzelfde bedrijf horen, in plaats van vier losse beschrijvingen die net van elkaar verschillen. Google toont dit pad vaak in de zoekresultaten in plaats van de URL, en het bevestigt de hiërarchie voor elk systeem dat je site in kaart brengt."],
-      flow: [["crawler", "pagina", "request"], ["pagina", "crawler", "data"], { from: "crawler", to: "org", kind: "arrow", tone: "ok" }],
-      state: { crawler: "ok", org: "ok" },
-      highlight: ["org"],
+      lead: "Een crawler leest de markup. Kijk wat hij daardoor zeker weet.",
+      takeaway: "Doordat het @id overeenkomt, hoeft de crawler niet te raden welk bedrijf erachter zit.",
+      story: [
+        { at: "crawler", flow: [["crawler", "pagina", "request"], ["pagina", "crawler", "data"]], state: { crawler: "ok" }, tag: "voorbeeld", say: "De crawler leest de blokken op de pagina en volgt het @id.", lines: ["Gelezen: Article, publisher verwijst naar #organization", "Gelezen: Organization met @id #organization, Van Dijk Installatie"] },
+        { at: "org", flow: [{ from: "crawler", to: "org", kind: "arrow", tone: "ok" }], state: { org: "ok" }, highlight: ["org"], tag: "definitie", say: "Conclusie: artikel, cursus en pad horen bij hetzelfde bedrijf. Geen vier losse beschrijvingen die net van elkaar verschillen." },
+        { at: "pad", say: "Zoekmachines kunnen het pad ook in de zoekresultaten tonen, en het bevestigt de opbouw van je site voor elk systeem dat hem leest." },
+      ],
     },
     {
       id: "check",
@@ -331,6 +409,10 @@ export const schemaTypesInDePraktijkScene = buildScene({
         highlight: [4],
       },
       body: ["Van Dijk wil de dienstenpagina over warmtepompen als Article markeren, omdat er veel tekst op staat en het misschien een rijke weergave oplevert. Mag dat?"],
+      lead: "Van Dijk wil een dienstenpagina als Article markeren. Mag dat?",
+      story: [
+        { at: "pagina", tag: "voorbeeld", say: "Op de dienstenpagina over warmtepompen staat veel tekst. Van Dijk hoopt op een rijkere weergave in de zoekresultaten.", lines: ["Warmtepompen voor oudere woningen", "Wij plaatsen warmtepompen in woningen van voor 1990.", "Vraag een offerte aan", "Geplande markup: Organization en Article"] },
+      ],
       choice: {
         prompt: "Een dienstenpagina als Article?",
         options: [
@@ -344,6 +426,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vier types voor bijna elk bedrijf: Organization op elke pagina, Article op artikelen, Course alleen bij echt leeraanbod, BreadcrumbList op alles met een pad. Eén vast @id voor de organisatie, waar publisher en provider naar verwijzen. De auteur is echt, zichtbaar en gekoppeld aan een auteurspagina. Alles wat in het schema staat, staat ook zichtbaar op de pagina en is waar."],
+      lead: "Vier types, één identiteit.",
+      takeaway: "Vier types, verbonden door één @id, en alleen markup voor wat echt en zichtbaar is.",
+      story: [
+        { at: "org", say: "Organization op elke pagina, met één vast @id waar publisher en provider naar verwijzen." },
+        { at: "article", say: "Article op artikelen, met een echte auteur. Course alleen bij echt leeraanbod. BreadcrumbList op alles met een pad." },
+        { at: "pagina", tag: "let-op", say: "Alles wat in de markup staat, staat ook zichtbaar op de pagina, en is waar." },
+      ],
       flow: "all",
       state: { org: "ok", article: "ok", course: "ok", pad: "ok", pagina: "ok", crawler: "ok" },
     },
@@ -355,6 +444,13 @@ export const schemaTypesInDePraktijkScene = buildScene({
 export const multimodaalVierIngangenScene = buildScene({
   id: "multimodaal-vier-ingangen",
   title: "Multimodaal: van wat naar wat?",
+  opening: {
+    about: "Wat 'multimodaal' betekent: één model dat tekst, beeld, audio en video leest, en soms maakt.",
+    why: "Je kent chatbots en assistenten nu als tekstgereedschap. Maar je kunt ook foto's en spraak aanleveren, en voor werk op locatie levert dat vaak direct tijd op.",
+    learn: ["Wat multimodaal betekent, en waarom het meer is dan plaatjes maken", "De vraag die elke toepassing samenvat: van wat naar wat?", "Waar lezen tijd oplevert, en waar je extra controleert"],
+    doing: "Je volgt een monteur van foto en spraak naar werkbon, en kiest de controlestap bij een meterstand.",
+    takeaway: "De vraag 'van wat naar wat?' voor je eigen werk. In de volgende les gaat het over reasoning-modellen.",
+  },
   objective: "Eén model met vier ingangen; de richting van de vertaling bepaalt het risico en wat je zelf controleert.",
   outcomes: ["Wat 'multimodaal' betekent en waarom het meer is dan plaatjes genereren.", "De vraag die elke multimodale toepassing samenvat: van wat naar wat?", "Waar beeld en geluid lezen in een klein bedrijf direct tijd oplevert, en waar je extra controleert."],
   objects: [
@@ -386,7 +482,13 @@ export const multimodaalVierIngangenScene = buildScene({
         takeaway: "Er zit geen los programma tussen: het model leest de foto zelf.",
       },
       body: ["Multimodaal betekent dat één model met meerdere soorten informatie werkt: tekst, beeld, audio, video en documenten met opmaak. Het hoeft niet eerst alles naar tekst te vertalen via een los programma; het leest de foto zelf."],
-      show: ["tekst", "beeld", "audio", "video", "model"],
+      lead: "Eén model, en vier soorten informatie die erin kunnen. Kijk wat het leest.",
+      takeaway: "Multimodaal: één model leest tekst, beeld, audio en video, zonder los programma ertussen.",
+      story: [
+        { at: "model", show: ["model"], tag: "definitie", say: "Multimodaal betekent: één model werkt met meerdere soorten informatie. Tekst, beeld, audio, video en documenten met opmaak." },
+        { at: "beeld", show: ["tekst", "beeld", "audio", "video"], tag: "voorbeeld", say: "Dit kan één model bij Van Dijk Installatie lezen.", lines: ["Tekst: een getypte vraag", "Beeld: een foto van de installatie", "Audio: dertig seconden ingesproken", "Video: een korte instructieopname"] },
+        { at: "model", say: "Het hoeft niet eerst alles naar tekst te vertalen via een los programma. Het leest de foto zelf." },
+      ],
     },
     {
       id: "vertaling",
@@ -405,8 +507,12 @@ export const multimodaalVierIngangenScene = buildScene({
         takeaway: "Benoem de vertaling, en je weet wat je erin stopt en wat eruit moet komen.",
       },
       body: ["De meest bruikbare manier om erover na te denken is de vraag: van wat naar wat? Elke toepassing is een vertaling van de ene vorm naar de andere. Benoem de vertaling: 'van foto van de installatie naar conceptwerkbon', 'van whiteboard-foto naar actielijst', 'van ingesproken bericht naar klantmail'."],
-      flow: [["tekst", "model", "request"], ["beeld", "model", "data"], ["audio", "model", "data"], ["video", "model", "data"], ["model", "resultaat", "response"]],
-      state: { model: "busy", resultaat: "ok" },
+      lead: "Elke toepassing is een vertaling. Kijk hoe je die benoemt.",
+      takeaway: "Benoem de vertaling, en je weet wat je erin stopt en wat eruit moet komen.",
+      story: [
+        { at: "model", flow: [["tekst", "model", "request"], ["beeld", "model", "data"], ["audio", "model", "data"], ["video", "model", "data"]], state: { model: "busy" }, tag: "definitie", say: "Zie elke toepassing als een vertaling van de ene vorm naar de andere. De vraag is steeds: van wat naar wat?" },
+        { at: "resultaat", flow: [["model", "resultaat", "response"]], state: { resultaat: "ok" }, tag: "voorbeeld", say: "Drie vertalingen, benoemd.", lines: ["Van foto van de installatie naar conceptwerkbon", "Van foto van het whiteboard naar actielijst", "Van ingesproken bericht naar klantmail"] },
+      ],
     },
     {
       id: "lezen",
@@ -425,8 +531,14 @@ export const multimodaalVierIngangenScene = buildScene({
         "Audio naar tekst: inspreken in plaats van typen, gesprekken samenvatten, snel notities op locatie. Namen en vaktermen gaan mis; toestemming nodig bij opnemen van anderen. Sterk voor eigen notities; voorzichtig met gesprekken van anderen.",
       ],
       callout: { title: "Lezen is niet hetzelfde als meten", body: "Een model dat een foto van een meterstand 'leest', voorspelt welke cijfers er waarschijnlijk staan. Meestal klopt dat. Bij een vlekkerige foto, een ongewoon lettertype of een serienummer met veel tekens niet altijd. Alles wat exact moet zijn (standen, nummers, bedragen op een bon) controleer je tegen het origineel voordat het een administratie in gaat." },
-      flow: [["beeld", "model", "data"], ["audio", "model", "data"], ["model", "resultaat", "response"]],
-      state: { beeld: "ok", audio: "ok", resultaat: "warn" },
+      lead: "Lezen: beeld en audio gaan erin. Kijk waar het misgaat.",
+      takeaway: "Lezen levert veel tijd op, maar alles wat exact moet zijn, controleer je tegen het origineel.",
+      story: [
+        { at: "beeld", flow: [["beeld", "model", "data"]], state: { beeld: "ok" }, tag: "definitie", say: "Beeld naar tekst: beschrijven wat er te zien is, handschrift uitwerken, tabellen uit screenshots halen. Voor werk op locatie scheelt dat vaak veel tijd." },
+        { at: "resultaat", flow: [["model", "resultaat", "response"]], state: { resultaat: "warn" }, tag: "voorbeeld", say: "Kleine cijfers en serienummers worden soms verkeerd gelezen, en het model meldt die twijfel zelden.", lines: ["Op het typeplaatje: HR-288", "Gelezen door het model: HR-2B8"] },
+        { at: "audio", flow: [["audio", "model", "data"]], state: { audio: "ok" }, tag: "let-op", say: "Audio naar tekst werkt goed voor eigen notities. Namen en vaktermen gaan soms mis. Neem je anderen op, vraag dan eerst toestemming." },
+        { at: "beeld", tag: "let-op", say: "Lezen is niet meten: het model voorspelt welke cijfers er waarschijnlijk staan. Controleer standen, nummers en bedragen tegen het origineel." },
+      ],
       dim: ["tekst", "video"],
     },
     {
@@ -449,8 +561,13 @@ export const multimodaalVierIngangenScene = buildScene({
         "De richting bepaalt het risico. Beeld en audio lezen is een patroontaak op materiaal dat je zelf aanlevert. Dat is de veilige kant: het model hoeft niets te weten, alleen te verwerken wat het ziet. Beeld maken is iets nieuws produceren, en daar gelden andere vragen: klopt het met je merk, mag je het gebruiken, herkent een klant het als gegenereerd?",
         "Tekst naar beeld: snel een visueel idee, varianten om over te praten. Tekst in beeld gaat vaak fout, merkconsistentie is lastig, rechten en herkenbaarheid controleren. Voor conceptwerk; zelden voor het eindproduct.",
       ],
-      flow: [["tekst", "model", "request"], { from: "model", to: "beeld", kind: "arrow", tone: "response" }],
-      state: { tekst: "ok", beeld: "warn", audio: "idle", video: "idle" },
+      lead: "Maken: van tekst naar beeld. Kijk welke andere vragen dan gelden.",
+      takeaway: "Bij maken controleer je iets anders dan bij lezen: merk, rechten en herkenbaarheid.",
+      story: [
+        { at: "tekst", flow: [["tekst", "model", "request"]], state: { tekst: "ok", audio: "idle", video: "idle" }, tag: "let-op", say: "De richting bepaalt het risico. Bij lezen verwerkt het model wat jij aanlevert. Bij maken produceert het iets nieuws." },
+        { at: "beeld", flow: [{ from: "model", to: "beeld", kind: "arrow", tone: "response" }], state: { beeld: "warn" }, tag: "voorbeeld", say: "Een gemaakte afbeelding voor de nieuwsbrief. Vier vragen voordat je hem gebruikt.", lines: ["Klopt het met je merk: kleuren, stijl, logo?", "Mag je het gebruiken?", "Herkent een klant het als gegenereerd?", "Staat er tekst in het beeld? Lees die letter voor letter na."] },
+        { at: "beeld", say: "Tekst naar beeld is sterk voor snelle ideeën en varianten om over te praten. Voor het eindproduct is het minder vaak geschikt." },
+      ],
     },
     {
       id: "voorbeeld",
@@ -476,9 +593,14 @@ export const multimodaalVierIngangenScene = buildScene({
         "Een monteur van Van Dijk Installatie rondt een klus af en moet een werkbon invullen: wat is er gedaan, welke materialen, bijzonderheden. Nieuwe werkwijze: de monteur maakt twee foto's van de installatie en spreekt dertig seconden in. De assistent maakt daar een conceptwerkbon van in het vaste format van Van Dijk. De monteur leest hem na, corrigeert het typenummer van de ketel (dat las het model verkeerd van de foto) en verstuurt.",
         "Van wat naar wat: foto plus spraak naar gestructureerde werkbon. Richting: lezen. Exact onderdeel: het typenummer. Wie staat erop: niemand, de foto's tonen alleen de installatie.",
       ],
-      flow: [["monteur", "beeld", "data"], ["monteur", "audio", "data"], ["beeld", "model", "data"], ["audio", "model", "data"], ["model", "resultaat", "response"], ["resultaat", "monteur", "response"]],
-      state: { monteur: "ok", beeld: "ok", audio: "ok", resultaat: "ok" },
-      highlight: ["monteur"],
+      lead: "Een monteur van Van Dijk rondt een klus af. Kijk hoe hij nu zijn werkbon maakt.",
+      takeaway: "Het vaste format komt van de assistent, het juiste typenummer van de monteur.",
+      story: [
+        { at: "monteur", flow: [["monteur", "beeld", "data"], ["monteur", "audio", "data"]], highlight: ["monteur"], tag: "voorbeeld", say: "De monteur maakt twee foto's van de installatie en spreekt dertig seconden in." },
+        { at: "resultaat", flow: [["beeld", "model", "data"], ["audio", "model", "data"], ["model", "resultaat", "response"]], state: { beeld: "ok", audio: "ok", resultaat: "ok" }, tag: "voorbeeld", say: "De assistent maakt er een conceptwerkbon van, in het vaste format van Van Dijk.", lines: ["Klant: familie Bakker, Leusden", "Werk: onderhoud cv-ketel, drukventiel vervangen", "Materialen: drukventiel, afdichtring", "Typenummer ketel: HR-2B8"] },
+        { at: "monteur", flow: [["resultaat", "monteur", "response"]], state: { monteur: "ok" }, tag: "let-op", say: "De monteur leest de werkbon na en corrigeert het typenummer: HR-2B8 moet HR-288 zijn. Pas dan verstuurt hij hem." },
+        { at: "resultaat", tag: "definitie", say: "Van foto plus spraak naar werkbon. Richting: lezen. Exact onderdeel: het typenummer. Op de foto's staat alleen de installatie." },
+      ],
     },
     {
       id: "check",
@@ -494,6 +616,10 @@ export const multimodaalVierIngangenScene = buildScene({
         ],
       },
       body: ["Een monteur laat een foto van een meterstand uitlezen. Wat is de verplichte controlestap?"],
+      lead: "Een meterstand, gelezen van een foto. Wat moet je nu doen?",
+      story: [
+        { at: "monteur", tag: "voorbeeld", say: "Een monteur laat de assistent een foto van de gasmeter uitlezen.", lines: ["Monteur: Foto van de gasmeter bijgevoegd. Wat is de stand?", "Assistent: De meterstand is 04812,365."] },
+      ],
       choice: {
         prompt: "Het model heeft de stand gelezen. Wat nu?",
         options: [
@@ -507,6 +633,13 @@ export const multimodaalVierIngangenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Multimodaal: één model dat tekst, beeld, audio en documenten leest en soms maakt. Elke toepassing is een vertaling: van wat naar wat? Lezen is laag risico, maken vraagt om merk- en rechtenvragen. Alles wat exact moet zijn (standen, nummers, bedragen) controleer je zelf. Foto's en opnames met mensen erop zijn persoonsgegevens; ga daar net zo mee om als met een klantdossier."],
+      lead: "Van wat naar wat, en wat je zelf controleert.",
+      takeaway: "Benoem de vertaling, controleer wat exact moet zijn, en ga zorgvuldig om met beeld en geluid van mensen.",
+      story: [
+        { at: "model", tag: "definitie", say: "Multimodaal: één model dat tekst, beeld, audio en documenten leest, en soms maakt." },
+        { at: "resultaat", say: "Elke toepassing is een vertaling: van wat naar wat? Lezen is de veiligste kant; bij maken spelen merk en rechten." },
+        { at: "monteur", tag: "let-op", say: "Controleer zelf alles wat exact moet zijn. En beeld of geluid met mensen erin zijn persoonsgegevens.", lines: ["Standen, nummers en bedragen: tegen het origineel", "Mensen in beeld of geluid: ga ermee om als met een klantdossier"] },
+      ],
       flow: "all",
       state: { tekst: "ok", beeld: "ok", audio: "ok", video: "ok", model: "idle", resultaat: "ok", monteur: "ok" },
     },
@@ -518,6 +651,13 @@ export const multimodaalVierIngangenScene = buildScene({
 export const nulmetingInVierStappenScene = buildScene({
   id: "nulmeting-in-vier-stappen",
   title: "Nulmeting in vier stappen",
+  opening: {
+    about: "Hoe je een nulmeting doet van je zichtbaarheid in AI-assistenten: zestig metingen onder vaste omstandigheden, elk met bewijs.",
+    why: "In de vorige les formuleerde je tien commerciële vragen. Nu meet je hoe assistenten daar vandaag op antwoorden, zodat je over een jaar kunt vergelijken.",
+    learn: ["Een meetopstelling die je een jaar lang gelijk houdt", "Per meting vier dingen noteren, plus een schermafbeelding", "Waarom je drie keer per vraag meet en pas daarna kijkt"],
+    doing: "Je volgt de nulmeting van Van Dijk Installatie en beslist wat je noteert bij twee tegenstrijdige antwoorden.",
+    takeaway: "Een meetprotocol en een planning voor deze week. In de volgende les leg je je eigen AI Visibility Baseline vast.",
+  },
   objective: "Zestig metingen onder vaste omstandigheden, elk vastgelegd met bewijs, zodat het getal over een jaar nog vergelijkbaar is.",
   outcomes: ["De meetopstelling die je een jaar lang gelijk houdt: twee assistenten, niet ingelogd, nieuw gesprek, geen locatie.", "Per meting vier dingen noteren: genoemd, geciteerd, concurrenten, notitie. Plus een schermafbeelding als bewijs.", "Waarom je drie keer per vraag meet en pas daarna kijkt wat het betekent."],
   objects: [
@@ -549,7 +689,13 @@ export const nulmetingInVierStappenScene = buildScene({
         takeaway: "Tien vragen, twee assistenten, drie keer: zestig metingen onder dezelfde omstandigheden.",
       },
       body: ["Zestig metingen: tien vragen, elk drie keer gesteld in twee AI-assistenten met zoekfunctie, onder vaste omstandigheden. Per meting vastgelegd in AI Visibility: genoemd, geciteerd, welke concurrenten, en een notitie. Plus een map met schermafbeeldingen met datum, zodat een tweede persoon kan controleren wat je zag."],
-      show: ["vragen", "assistenten", "tool", "bewijs"],
+      lead: "Een nulmeting in getallen. Kijk waar de zestig metingen vandaan komen.",
+      takeaway: "Tien vragen, twee assistenten, drie keer: zestig metingen onder dezelfde omstandigheden.",
+      story: [
+        { at: "vragen", show: ["vragen", "assistenten"], tag: "definitie", say: "Zestig metingen: tien vragen, elk drie keer gesteld in twee AI-assistenten met zoekfunctie.", lines: ["Vragen: 10", "Assistenten: 2", "Herhalingen per vraag per assistent: 3", "Metingen in totaal: 60"] },
+        { at: "tool", show: ["tool"], say: "Elke meting leg je vast in AI Visibility: genoemd, geciteerd, welke concurrenten, en een notitie." },
+        { at: "bewijs", show: ["bewijs"], say: "Plus een map met schermafbeeldingen met de datum erbij. Zo kan een tweede persoon controleren wat je zag." },
+      ],
     },
     {
       id: "opstelling",
@@ -570,9 +716,12 @@ export const nulmetingInVierStappenScene = buildScene({
         takeaway: "Zo staat op papier wat je over een jaar precies zo herhaalt.",
       },
       body: ["Kies twee assistenten met zoekfunctie. Welke twee maakt minder uit dan dat je ze een jaar lang dezelfde houdt; kies de twee die je klanten het vaakst noemen. Schrijf op: welke twee assistenten, en of je de zoekfunctie expliciet aanzet. Dat je niet ingelogd meet, of in een schoon account zonder geschiedenis, en dat elke vraag in een nieuw gesprek gaat. Dat je geen locatie deelt met de browser. De datum en het dagdeel. Dit is je meetprotocol."],
-      flow: [{ from: "protocol", to: "assistenten", kind: "dependency", tone: "data" }],
-      state: { protocol: "ok" },
-      highlight: ["protocol"],
+      lead: "Stap 1: leg vast onder welke omstandigheden je meet.",
+      takeaway: "Het meetprotocol zet op papier wat je over een jaar precies zo herhaalt.",
+      story: [
+        { at: "assistenten", tag: "definitie", say: "Kies twee assistenten met zoekfunctie. Welke twee maakt minder uit dan dat je ze een jaar lang dezelfde houdt.", lines: ["Kies de twee die je klanten het vaakst noemen"] },
+        { at: "protocol", flow: [{ from: "protocol", to: "assistenten", kind: "dependency", tone: "data" }], state: { protocol: "ok" }, highlight: ["protocol"], tag: "voorbeeld", say: "Schrijf de vaste omstandigheden op. Dat is je meetprotocol.", lines: ["Account: niet ingelogd, of een schoon account zonder geschiedenis", "Gesprek: elke vraag in een nieuw gesprek", "Locatie: niet gedeeld met de browser", "Datum en dagdeel: 3 december, ochtend"] },
+      ],
     },
     {
       id: "per-vraag",
@@ -593,8 +742,13 @@ export const nulmetingInVierStappenScene = buildScene({
       },
       body: ["Per vraag, per assistent, drie keer: open een nieuw gesprek, plak de vraag letterlijk zoals hij in AI Visibility staat, wacht op het volledige antwoord. Lees het antwoord en noteer: genoemd (komt je bedrijfsnaam voor in het antwoord?), geciteerd (wordt je domein of een pagina als bron genoemd of gelinkt?), concurrenten (welke andere bedrijven worden genoemd, in volgorde), notitie (wat zegt het antwoord over jou, en klopt dat?)."],
       callout: { title: "Lees tot het einde", body: "Bronnen staan soms onderaan, soms als nummers in de tekst, soms alleen zichtbaar als je op een knop klikt. Een citatie die je over het hoofd ziet, is een meting die te laag uitvalt. Tel een vermelding alleen als het antwoord jou noemt op een vraag zonder je naam erin." },
-      flow: [{ from: "vragen", to: "assistenten", tone: "request", count: 3 }, { from: "assistenten", to: "antwoord", tone: "response", count: 3 }],
-      state: { assistenten: "busy", antwoord: "ok" },
+      lead: "Stap 2: stel elke vraag drie keer, en lees elk antwoord op vier dingen.",
+      takeaway: "Vier vakjes per meting, elk met een vraag die je met ja, nee of een naam beantwoordt.",
+      story: [
+        { at: "assistenten", flow: [{ from: "vragen", to: "assistenten", tone: "request", count: 3 }], state: { assistenten: "busy" }, tag: "definitie", say: "Per vraag, per assistent, drie keer: open een nieuw gesprek, plak de vraag letterlijk, en wacht op het volledige antwoord." },
+        { at: "antwoord", flow: [{ from: "assistenten", to: "antwoord", tone: "response", count: 3 }], state: { antwoord: "ok" }, tag: "definitie", say: "Lees het antwoord en noteer vier dingen.", lines: ["Genoemd: komt je bedrijfsnaam voor in het antwoord?", "Geciteerd: staat je domein of een pagina erbij als bron?", "Concurrenten: welke andere bedrijven, in welke volgorde?", "Notitie: wat zegt het over jou, en klopt dat?"] },
+        { at: "antwoord", tag: "let-op", say: "Lees tot het einde. Bronnen staan soms onderaan, als nummer in de tekst, of achter een knop. Een gemiste bron maakt je meting te laag." },
+      ],
     },
     {
       id: "vastleggen",
@@ -618,8 +772,14 @@ export const nulmetingInVierStappenScene = buildScene({
       },
       body: ["Leg elke meting direct vast in AI Visibility bij de bijbehorende vraag: meting toevoegen, genoemd aan of uit, geciteerd aan of uit, concurrenten gescheiden door komma's, notitie. Maak van elk antwoord een schermafbeelding met de datum in de bestandsnaam. Dat is je bewijs. Niet tussendoor nadenken over wat het betekent. Eerst meten, dan kijken. Wie tijdens het meten gaat interpreteren, gaat onbewust anders lezen bij de volgende meting."],
       callout: { title: "Geen scrapen, geen trucs", body: "Meet met de hand of via de officiële toegang van een dienst, binnen de voorwaarden. Geautomatiseerd antwoorden ophalen buiten die voorwaarden om is niet toegestaan en levert bovendien een andere meting op dan wat een klant ziet. Zestig handmatige metingen per maand is te doen; dat is het punt." },
-      flow: [["antwoord", "tool", "data"], ["antwoord", "bewijs", "data"]],
-      state: { assistenten: "idle", tool: "ok", bewijs: "ok" },
+      lead: "Stap 3: leg elke meting direct vast, met bewijs.",
+      takeaway: "Feiten in de velden, het bewijs in de bestandsnaam. Wat het betekent, komt later.",
+      story: [
+        { at: "tool", flow: [["antwoord", "tool", "data"]], state: { assistenten: "idle", tool: "ok" }, tag: "voorbeeld", say: "Leg elke meting direct vast bij de bijbehorende vraag.", lines: ["Vraag: welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?", "Genoemd: ja. Geciteerd: nee", "Concurrenten: Warmtehuis Leusden, Klimaatwerk Amersfoort", "Notitie: noemt ons als tweede, zonder link"] },
+        { at: "bewijs", flow: [["antwoord", "bewijs", "data"]], state: { bewijs: "ok" }, tag: "voorbeeld", say: "Maak van elk antwoord een schermafbeelding, met de datum in de bestandsnaam. Dat is je bewijs.", lines: ["2026-12-03_vraag04_assistentA_1.png"] },
+        { at: "tool", tag: "let-op", say: "Eerst meten, dan kijken. Wie tijdens het meten gaat interpreteren, leest de volgende meting onbewust anders." },
+        { at: "assistenten", tag: "let-op", say: "Meet met de hand of via de officiële toegang van een dienst, binnen de voorwaarden. Automatisch ophalen buiten die voorwaarden om mag niet." },
+      ],
     },
     {
       id: "plannen",
@@ -641,9 +801,13 @@ export const nulmetingInVierStappenScene = buildScene({
         "Zet twee blokken van dertig minuten in je agenda deze week, onder dezelfde omstandigheden als vandaag: zelfde assistenten, niet ingelogd, nieuw gesprek, geen locatie. Zeven vragen, 42 metingen. Doe ze niet over drie weken verspreid; een nulmeting hoort binnen één week te vallen.",
         "Kijk na de achttien metingen van vandaag naar drie dingen, en schrijf ze op zonder er iets aan te verbinden: welke concurrent komt in de meeste antwoorden voor? Wordt er iets over jou gezegd dat niet klopt? Welke pagina van jou is geciteerd, als er een is?",
       ],
-      flow: [{ from: "protocol", to: "agenda", kind: "dependency", tone: "data" }, { from: "agenda", to: "vragen", kind: "arrow", tone: "event" }],
-      state: { agenda: "ok" },
-      highlight: ["tool"],
+      lead: "Stap 4: plan de overige metingen, en kijk daarna voor het eerst.",
+      takeaway: "Alle zestig in dezelfde week, onder dezelfde omstandigheden. Pas daarna een eerste blik.",
+      story: [
+        { at: "agenda", flow: [{ from: "protocol", to: "agenda", kind: "dependency", tone: "data" }, { from: "agenda", to: "vragen", kind: "arrow", tone: "event" }], state: { agenda: "ok" }, tag: "voorbeeld", say: "Zet deze week twee blokken van dertig minuten in je agenda, onder dezelfde omstandigheden als vandaag.", lines: ["Vandaag: 3 vragen, 18 metingen", "Woensdag, 30 minuten: 4 vragen, 24 metingen", "Vrijdag, 30 minuten: 3 vragen, 18 metingen"] },
+        { at: "agenda", tag: "let-op", say: "Verspreid de metingen niet over drie weken. Een nulmeting hoort binnen één week te vallen." },
+        { at: "tool", highlight: ["tool"], tag: "vraag", say: "Kijk na de eerste achttien metingen naar drie dingen. Schrijf ze op, zonder er al iets aan te verbinden.", lines: ["Welke concurrent komt in de meeste antwoorden voor?", "Wordt er iets over jou gezegd dat niet klopt?", "Welke pagina van jou is geciteerd, als er een is?"] },
+      ],
     },
     {
       id: "voorbeeld",
@@ -662,8 +826,13 @@ export const nulmetingInVierStappenScene = buildScene({
         takeaway: "Het getal zegt hoe vaak. De notitie zegt wat er niet klopt.",
       },
       body: ["Van Dijk mat de vraag 'welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?' zes keer. Genoemd: vier van zes. Geciteerd: twee van zes, beide keren de warmtepomppagina met de tabel. In de twee antwoorden zonder vermelding stonden drie regionale concurrenten, waarvan één die niet op de verwachtingslijst stond. Eén antwoord beschreef Van Dijk als 'cv-specialist', zonder warmtepompen te noemen. Dat ene zinnetje werd de eerste taak in module 8."],
-      flow: [{ from: "vragen", to: "assistenten", tone: "request", count: 2 }, { from: "assistenten", to: "antwoord", tone: "response", count: 2 }, { from: "antwoord", to: "tool", tone: "data", count: 2 }],
-      state: { antwoord: "warn", tool: "ok" },
+      lead: "Van Dijk meet één vraag zes keer. Kijk wat eruit komt.",
+      takeaway: "Het getal zegt hoe vaak. De notitie zegt wat er niet klopt.",
+      story: [
+        { at: "assistenten", flow: [{ from: "vragen", to: "assistenten", tone: "request", count: 2 }, { from: "assistenten", to: "antwoord", tone: "response", count: 2 }], tag: "voorbeeld", say: "Van Dijk stelt één vraag zes keer: drie keer in elke assistent.", lines: ["'Welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?'"] },
+        { at: "tool", flow: [{ from: "antwoord", to: "tool", tone: "data", count: 2 }], state: { tool: "ok" }, tag: "meting", say: "Dit is het resultaat van de zes metingen.", lines: ["Genoemd in 4 van de 6 antwoorden", "Geciteerd in 2 van de 6, beide keren de warmtepomppagina met de tabel", "Drie regionale concurrenten, één niet op de verwachtingslijst"] },
+        { at: "antwoord", state: { antwoord: "warn" }, tag: "let-op", say: "Eén antwoord noemt Van Dijk 'cv-specialist', zonder warmtepompen. Dat ene zinnetje werd de eerste taak in module 8." },
+      ],
       metrics: [
         { id: "genoemd", label: "Genoemd", value: "4 van 6" },
         { id: "geciteerd", label: "Geciteerd", value: "2 van 6" },
@@ -685,6 +854,10 @@ export const nulmetingInVierStappenScene = buildScene({
         ],
       },
       body: ["Bij de eerste herhaling word je genoemd, bij de tweede niet, en er staat een concurrent bij die er net niet stond. Wat noteer je?"],
+      lead: "Twee antwoorden op dezelfde vraag spreken elkaar tegen. Wat noteer je?",
+      story: [
+        { at: "antwoord", tag: "voorbeeld", say: "Je stelt dezelfde vraag twee keer, en krijgt twee verschillende antwoorden.", lines: ["Herhaling 1: genoemd, naast Warmtehuis Leusden", "Herhaling 2: niet genoemd; wel Warmtehuis Leusden en Klimaatwerk Amersfoort"] },
+      ],
       choice: {
         prompt: "Twee antwoorden die elkaar tegenspreken. Wat nu?",
         options: [
@@ -698,6 +871,14 @@ export const nulmetingInVierStappenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vaste opstelling: twee assistenten, niet ingelogd, nieuw gesprek, geen locatie, zelfde week. Per meting vier dingen: genoemd, geciteerd, concurrenten, notitie. Plus een schermafbeelding. Drie keer per vraag, omdat antwoorden variëren. Het aandeel is het getal. Eerst meten, dan pas kijken. Onjuiste beweringen over jou zijn bevindingen, geen ergernissen."],
+      lead: "Een nulmeting die je over een jaar precies zo kunt herhalen.",
+      takeaway: "Een vaste opstelling, vier vakjes plus bewijs per meting, drie keer per vraag, en pas daarna interpreteren.",
+      story: [
+        { at: "protocol", say: "Een vaste opstelling: twee assistenten, niet ingelogd, nieuw gesprek, geen locatie, alles in dezelfde week." },
+        { at: "antwoord", say: "Per meting vier dingen: genoemd, geciteerd, concurrenten, notitie. Plus een schermafbeelding als bewijs." },
+        { at: "tool", tag: "let-op", say: "Antwoorden variëren, dus meet je drie keer per vraag. Het aandeel over alle metingen is het getal." },
+        { at: "antwoord", say: "Eerst meten, dan pas kijken. Een onjuiste bewering over jou is een bevinding, geen ergernis." },
+      ],
       flow: "all",
       state: { protocol: "ok", vragen: "ok", assistenten: "idle", antwoord: "ok", tool: "ok", bewijs: "ok", agenda: "ok" },
     },

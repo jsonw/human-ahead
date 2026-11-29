@@ -10,6 +10,13 @@ import { buildScene } from "../patterns";
 export const hetProcesUittekenenScene = buildScene({
   id: "het-proces-uittekenen",
   title: "Het proces uittekenen",
+  opening: {
+    about: "Hoe je één echt proces uittekent tot op de losse handeling, zodat je ziet waar de tijd weglekt.",
+    why: "In de vorige les leerde je de zes blokken van een workflow. Die vul je pas goed in als je weet wat iemand nu precies doet, klik voor klik.",
+    learn: ["Een proces uittekenen tot op de handeling, met systeem en seconden", "Handelingen markeren als overdracht, beslissing of mens-moment", "De drie overdrachten kiezen die de meeste tijd kosten"],
+    doing: "Je volgt de tekening van Van Dijk, kiest aan het eind waar je begint, en tekent daarna één proces uit je eigen bedrijf.",
+    takeaway: "Een procestekening met drie kandidaten. In de volgende les toets je of je dat proces wel moet automatiseren.",
+  },
   objective: "Van vier stappen naar twintig handelingen: zie waar de tijd weglekt, welke stap een beslissing is en wat je als eerste automatiseert.",
   outcomes: [
     "Een procestekening van één echt proces, tot op de klik, met per handeling wie, hoe lang, welk systeem en wat er misgaat.",
@@ -42,7 +49,13 @@ export const hetProcesUittekenenScene = buildScene({
         "De zes blokken uit de vorige les zijn de architectuur. Deze oefening gaat een laag dieper: naar de losse handelingen die een mens nu uitvoert. Pas op dat niveau zie je waar de tijd weglekt, welke stap eigenlijk een beslissing is, en of automatiseren überhaupt het antwoord is.",
         "Kies een proces dat minstens wekelijks terugkomt, meer dan tien minuten handwerk per keer kost, en iemand die het nu doet. Is dat meer dan één persoon, kies er één.",
       ],
-      show: ["uitvoerder", "handelingen"],
+      lead: "Een proces dat op het oog vier stappen heeft. Kijk wat er overblijft als je het op de klik bekijkt.",
+      takeaway: "Pas op het niveau van de losse handeling zie je waar de tijd weglekt.",
+      story: [
+        { at: "uitvoerder", show: ["uitvoerder"], tag: "voorbeeld", say: "Bij Van Dijk verwerkt een kantoormedewerker de storingsmeldingen van klanten. Op het oog zijn dat vier stappen.", lines: ["Mail lezen", "Klant opzoeken", "Monteur inplannen", "Klant bevestigen"] },
+        { at: "handelingen", show: ["handelingen"], tag: "voorbeeld", say: "Bekijk je hetzelfde werk op de klik, dan worden het veel meer regels. Pas dan zie je waar de tijd weglekt.", lines: ["Open de storingen-inbox", "Kopieer het adres uit de mail", "Open de planning, plak het adres, zoek de klant op postcode", "... en nog achttien regels"] },
+        { at: "uitvoerder", tag: "let-op", say: "Kies zelf een proces dat minstens wekelijks terugkomt en meer dan tien minuten handwerk kost. Teken het met één persoon die het nu doet." },
+      ],
     },
     {
       id: "noteren",
@@ -67,8 +80,13 @@ export const hetProcesUittekenenScene = buildScene({
         "Noteer per handeling drie dingen: het systeem (mail, CRM, spreadsheet, agenda, hoofd), de geschatte tijd in seconden, en of het een beslissing is of een overdracht.",
       ],
       callout: { title: "Handelingen die in het hoofd gebeuren", body: "Regels waar het systeem 'hoofd' is, zijn je logica-blokken. Schrijf erbij op grond van welke informatie die beoordeling wordt gemaakt. Kan de uitvoerder het niet uitleggen, dan kun jij het niet automatiseren." },
-      flow: [["uitvoerder", "handelingen", "data"]],
-      state: { handelingen: "ok" },
+      lead: "Je doet het proces één keer en schrijft elke handeling op. Kijk wat een handeling precies is.",
+      takeaway: "Elke regel is één handeling in één systeem, met de seconden erbij. Ook 'hoofd' telt als systeem.",
+      story: [
+        { at: "handelingen", flow: [["uitvoerder", "handelingen", "data"]], tag: "definitie", say: "Een handeling is iets dat je in één systeem doet, zonder te wisselen.", lines: ["Wel een handeling: 'open de mail', 'kopieer het e-mailadres'", "Geen handeling: 'zet de lead in het CRM'. Dat zijn er zes.", "Tel je echt, dan kom je vaak op twintig tot dertig handelingen"] },
+        { at: "handelingen", state: { handelingen: "ok" }, tag: "voorbeeld", say: "Noteer per handeling het systeem, de geschatte seconden, en of het een beslissing of een overdracht is.", lines: ["Open de mail in de storingen-inbox · mail · 5 seconden", "Kopieer naam en adres · mail · 15 seconden", "Open het CRM (klantsysteem) en zoek de klant · CRM · 20 seconden", "Schat in hoe urgent het is · hoofd · 30 seconden"] },
+        { at: "uitvoerder", tag: "let-op", say: "Staat er 'hoofd' als systeem? Vraag waarop de beoordeling rust. Kan de uitvoerder dat niet uitleggen, dan kun jij het niet automatiseren." },
+      ],
     },
     {
       id: "letters",
@@ -92,8 +110,14 @@ export const hetProcesUittekenenScene = buildScene({
         "O voor overdracht: kopiëren, plakken, overtypen, doorsturen. Hier levert automatisering het meest op, met het minste risico. B voor beslissing: beoordelen, kiezen, inschatten. Hier komt eventueel een AI-stap of een vaste regel, met de controle die erbij hoort. M voor mens-moment: iets wat je bewust bij een mens wilt houden.",
         "Tel de seconden per letter op. In de meeste processen zit zestig tot tachtig procent van de tijd in de O-regels. Dat is je businesscase.",
       ],
-      flow: [["handelingen", "overdracht", "data"], ["handelingen", "beslissing", "data"], ["handelingen", "mensmoment", "data"]],
-      state: { overdracht: "ok", beslissing: "ok", mensmoment: "ok" },
+      lead: "Elke handeling krijgt een letter. Kijk welke letter de meeste tijd kost.",
+      takeaway: "De overdrachten zijn vaak je beste kandidaat: veel tijd, weinig risico.",
+      story: [
+        { at: "overdracht", flow: [["handelingen", "overdracht", "data"]], state: { overdracht: "ok" }, tag: "definitie", say: "O staat voor overdracht: kopiëren, plakken, overtypen, doorsturen. Hier levert automatiseren vaak het meest op, met het minste risico.", lines: ["Adres overtypen in het CRM", "Melding doorsturen naar de planning"] },
+        { at: "beslissing", flow: [["handelingen", "beslissing", "data"]], state: { beslissing: "ok" }, tag: "definitie", say: "B staat voor beslissing: beoordelen, kiezen, inschatten. Daar past een vaste regel of een AI-stap, met de controle die erbij hoort.", lines: ["Kiezen welke monteur gaat: op regio en vak", "Inschatten hoe urgent het is"] },
+        { at: "mensmoment", flow: [["handelingen", "mensmoment", "data"]], state: { mensmoment: "ok" }, tag: "definitie", say: "M staat voor mens-moment: iets wat je bewust bij een mens houdt.", lines: ["Klant bellen die water in huis heeft"] },
+        { at: "overdracht", tag: "let-op", say: "Tel de seconden per letter op. Vaak zit het grootste deel van de tijd in de O-regels. Dat is je businesscase.", lines: ["Vuistregel uit de les: meestal 60 tot 80 procent van de tijd", "Tel het na in je eigen tekening; elk proces is anders"] },
+      ],
       metrics: [{ id: "tijd-o", label: "Tijd in O-regels", value: "meestal 60 tot 80 procent" }],
     },
     {
@@ -117,8 +141,12 @@ export const hetProcesUittekenenScene = buildScene({
         "Vraag per handeling: wat gebeurt er als dit niet lukt of niet klopt? Het e-mailadres ontbreekt. De klant staat al in het CRM. De aanvraag is eigenlijk spam. Zet elke uitzondering als zijtak naast de handeling waar hij ontstaat.",
         "Vaak is het antwoord 'dan laat ik het liggen tot morgen'. Dat zijn precies de plekken waar een automatisering stilletjes stukgaat. Minder dan vijf uitzonderingen? Dan heb je niet goed genoeg gekeken.",
       ],
-      flow: [{ from: "uitzondering", to: "handelingen", kind: "dependency" }],
-      state: { uitzondering: "warn" },
+      lead: "Wat gebeurt er als een handeling niet lukt? Kijk waar de uitzonderingen ontstaan.",
+      takeaway: "Elke uitzondering hangt aan de handeling waar hij ontstaat. Juist daar gaat een automatisering anders stilletjes stuk.",
+      story: [
+        { at: "uitzondering", flow: [{ from: "uitzondering", to: "handelingen", kind: "dependency" }], state: { uitzondering: "warn" }, tag: "voorbeeld", say: "Vraag per handeling: wat gebeurt er als dit niet lukt of niet klopt? Teken het antwoord als zijtak naast die handeling.", lines: ["Klant stuurt geen adres · ontstaat bij: kopieer het adres", "Klant mailt twee keer over dezelfde storing · bij: open de mail", "Klant staat al in het CRM · bij: klant aanmaken", "Geen monteur vrij deze week · bij: monteur kiezen"] },
+        { at: "uitzondering", tag: "let-op", say: "Vaak is het antwoord 'dan laat ik het liggen tot morgen'. Precies op die plekken gaat een automatisering stilletjes stuk.", lines: ["Vind je minder dan vijf uitzonderingen? Kijk dan nog eens goed."] },
+      ],
     },
     {
       id: "blokken",
@@ -141,9 +169,12 @@ export const hetProcesUittekenenScene = buildScene({
         "Vul de zes blokken nu vanuit de losse handelingen. De trigger is de eerste regel. De logica zijn de B-regels. De acties zijn de O-regels, gebundeld per systeem. De uitzonderingen zijn je zijtakken.",
         "Kies tot slot de drie handelingen met de letter O die samen de meeste seconden kosten. Niet het hele proces: deze drie.",
       ],
-      flow: [{ from: "overdracht", to: "blokken", kind: "dependency" }, { from: "beslissing", to: "blokken", kind: "dependency" }],
-      state: { blokken: "ok", uitzondering: "ok" },
-      highlight: ["overdracht"],
+      lead: "De zes blokken uit de vorige les vul je nu vanuit je handelingen. Kijk waar elke regel terechtkomt.",
+      takeaway: "De blokken zijn geen nieuw ontwerp: je sorteert wat je al hebt opgeschreven.",
+      story: [
+        { at: "blokken", flow: [{ from: "overdracht", to: "blokken", kind: "dependency" }, { from: "beslissing", to: "blokken", kind: "dependency" }], state: { blokken: "ok", uitzondering: "ok" }, tag: "voorbeeld", say: "Vul de zes blokken nu vanuit de losse handelingen. Je sorteert wat je al hebt opgeschreven.", lines: ["Trigger: de eerste regel, een nieuwe mail in de storingen-inbox", "Logica: de B-regels, urgentie en welke monteur", "Acties: de O-regels, gebundeld per systeem", "Uitzonderingen: de zijtakken, zoals geen adres of een dubbele mail"] },
+        { at: "overdracht", highlight: ["overdracht"], say: "Kies tot slot de drie O-handelingen die samen de meeste seconden kosten. Niet het hele proces: deze drie." },
+      ],
     },
     {
       id: "van-dijk",
@@ -172,8 +203,13 @@ export const hetProcesUittekenenScene = buildScene({
         "De 16 overdrachten kostten samen ruim zes minuten per melding, bij vijftien meldingen per week. Dat werd de eerste automatisering. De beslissingen en de belmomenten bleven bij haar.",
       ],
       callout: { title: "Wat je bewaart", body: "De tekening is je nulmeting: zoveel handelingen, zoveel seconden, zo vaak per week. Bewaar hem met de datum en de naam van de uitvoerder." },
-      state: { overdracht: "ok", uitvoerder: "ok", beslissing: "idle", mensmoment: "idle" },
-      highlight: ["overdracht"],
+      lead: "De hele tekening van Van Dijk op één blad. Kijk wat ze als eerste automatiseerden.",
+      takeaway: "De tekening is je nulmeting: zoveel handelingen, zoveel seconden, zo vaak per week. Daar meet je later tegen.",
+      story: [
+        { at: "handelingen", tag: "voorbeeld", say: "Op het oog vier stappen. Op de klik 23 handelingen en zeven uitzonderingen.", lines: ["Handelingen: 23, waarvan 16 O, 4 B en 3 M", "Uitzonderingen: 7, het vaakst 'geen adres' en 'mailt twee keer'"] },
+        { at: "overdracht", state: { overdracht: "ok", beslissing: "idle", mensmoment: "idle" }, highlight: ["overdracht"], tag: "meting", say: "De zestien overdrachten kostten samen ruim zes minuten per melding. Die werden de eerste automatisering.", lines: ["Overdrachten: ruim zes minuten per melding", "Volume: vijftien meldingen per week"] },
+        { at: "uitvoerder", state: { uitvoerder: "ok" }, say: "De beslissingen en het bellen bleven bij de kantoormedewerker. Bewaar de tekening met datum en naam: dit is je nulmeting.", lines: ["Getekend op 3 september, met de kantoormedewerker zelf"] },
+      ],
       metrics: [
         { id: "handelingen", label: "Handelingen", value: "23 (16 O, 4 B, 3 M)" },
         { id: "tijd-o", label: "Overdrachten", value: "ruim 6 minuten per melding" },
@@ -197,6 +233,10 @@ export const hetProcesUittekenenScene = buildScene({
         ],
       },
       body: ["Je tekening is af. Wat kies je als eerste automatisering?"],
+      lead: "Je tekening is af. Kies waar je begint.",
+      story: [
+        { at: "handelingen", tag: "vraag", say: "Vijf regels uit je tekening, met letter en seconden. Wat kies je als eerste automatisering?", lines: ["Adres overtypen in het CRM · O · 40 seconden", "Melding doorsturen naar de planning · O · 35 seconden", "Bevestiging typen voor de klant · O · 50 seconden", "Monteur kiezen · B · 60 seconden; klant bellen bij lekkage · M · 120 seconden"] },
+      ],
       choice: {
         prompt: "Waar begin je met automatiseren?",
         options: [
@@ -211,8 +251,14 @@ export const hetProcesUittekenenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een proces van 'vier stappen' bestaat op de klik uit twintig tot dertig handelingen. Drie soorten: overdracht (automatiseer), beslissing (regel of AI-stap met controle), mens-moment (laat staan). Uitzonderingen teken je erbij op de plek waar ze ontstaan. Begin met de drie overdrachten die de meeste tijd kosten."],
-      flow: "all",
-      state: { uitvoerder: "ok", handelingen: "ok", overdracht: "ok", beslissing: "idle", mensmoment: "idle", uitzondering: "ok", blokken: "ok" },
+      lead: "Wat je nu weet over één proces, tot op de klik.",
+      takeaway: "Teken één eigen proces uit tot op de klik, en kies de drie overdrachten die samen de meeste tijd kosten.",
+      story: [
+        { at: "handelingen", flow: "all", state: { uitvoerder: "ok", handelingen: "ok", overdracht: "ok", beslissing: "idle", mensmoment: "idle", uitzondering: "ok", blokken: "ok" }, say: "Een proces van 'vier stappen' bestaat op de klik vaak uit twintig tot dertig handelingen, elk in één systeem." },
+        { at: "overdracht", tag: "definitie", say: "Drie soorten handelingen, elk met een eigen aanpak.", lines: ["O, overdracht: automatiseer", "B, beslissing: een vaste regel of een AI-stap met controle", "M, mens-moment: laat staan"] },
+        { at: "uitzondering", say: "Uitzonderingen teken je erbij, op de plek waar ze ontstaan." },
+        { at: "blokken", say: "Begin met de drie overdrachten die de meeste tijd kosten. In de volgende les toets je of automatiseren hier wel past." },
+      ],
     },
   ],
 });
@@ -221,6 +267,13 @@ export const hetProcesUittekenenScene = buildScene({
 export const wanneerJeJuistNietAutomatiseertScene = buildScene({
   id: "wanneer-je-juist-niet-automatiseert",
   title: "Drie stopsignalen",
+  opening: {
+    about: "Drie stopsignalen die zeggen dat je een proces beter niet automatiseert, en wat je dan wel doet.",
+    why: "Je hebt net een proces uitgetekend. Voordat je bouwt, toets je of het een workflow verdient: bouwen en onderhouden kost ook tijd.",
+    learn: ["De drie stopsignalen: te weinig volume, te veel uitzonderingen, te hoge foutkosten", "Wat je in plaats daarvan doet: checklist, sjabloon, afspraak of deelautomatisering", "Een nee opschrijven met datum en reden"],
+    doing: "Je loopt met Sam van Studio Noord de drie signalen langs en beoordeelt daarna zelf één proces.",
+    takeaway: "Een oordeel over je eigen proces, met datum en reden. In de volgende module zie je met welke platforms je bouwt.",
+  },
   objective: "Drie vragen die een proces moet passeren voordat het een workflow verdient, en wat je doet als het er één niet haalt.",
   outcomes: [
     "De drie stopsignalen die zeggen dat je dit proces niet moet automatiseren.",
@@ -258,7 +311,13 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         "Automatisering loont bij herhaling en voorspelbaarheid, en bij een fout die goedkoop is. Valt een van de drie weg, dan is de bouwtijd, het onderhoud en het risico meestal meer dan de winst. Dat zijn de drie stopsignalen.",
         "Een goede automatiseerder zegt vaker nee dan ja. Eén signaal is genoeg om te stoppen of eerst iets anders te doen.",
       ],
-      show: ["proces", "volume", "variatie", "foutkosten"],
+      lead: "Drie vragen die een proces moet passeren voordat het een workflow verdient.",
+      takeaway: "Eén nee is genoeg om te stoppen, of om eerst iets anders te doen.",
+      story: [
+        { at: "proces", show: ["proces"], tag: "voorbeeld", say: "Sam van Studio Noord wil het opstellen van offertes automatiseren. Toets eerst of dat loont." },
+        { at: "volume", show: ["volume", "variatie", "foutkosten"], tag: "definitie", say: "Automatiseren loont bij herhaling, voorspelbaarheid en een goedkope fout. Valt er één weg, dan kost het vaak meer dan het oplevert.", lines: ["Herhaling: ja als het minstens wekelijks gebeurt", "Voorspelbaar: ja als het steeds dezelfde stappen zijn", "Goedkope fout: ja als jij het herstelt, niet de klant"] },
+        { at: "proces", tag: "let-op", say: "Eén nee is genoeg om te stoppen of eerst iets anders te doen. Wie goed automatiseert, zegt dus vaak nee." },
+      ],
     },
     {
       id: "volume",
@@ -283,9 +342,12 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         "Reken het uit met je procestekening: handelingen × seconden × keren per week. Een proces dat twintig minuten per maand kost en een dag bouwen plus een uur onderhoud per kwartaal vraagt, heeft een terugverdientijd van jaren.",
         "Vuistregel: automatiseer pas wat je minstens wekelijks doet, of wat per keer een uur of meer kost.",
       ],
-      flow: [{ from: "volume", to: "proces", kind: "dependency" }],
-      state: { volume: "warn" },
-      highlight: ["volume"],
+      lead: "Signaal 1. Reken uit wat het proces nu kost, en wat bouwen kost.",
+      takeaway: "Bij weinig volume verdien je de bouwtijd pas na jaren terug.",
+      story: [
+        { at: "volume", flow: [{ from: "volume", to: "proces", kind: "dependency" }], state: { volume: "warn" }, tag: "meting", say: "Reken het uit met je tekening: handelingen maal seconden maal keren per week. Zet daar bouwen en onderhoud tegenover.", lines: ["Tijd nu: 20 minuten per maand, 4 uur per jaar", "Bouwen: één dag; onderhoud: één uur per kwartaal", "Kosten eerste jaar: ongeveer 12 uur", "Terugverdiend: na jaren, niet na maanden"] },
+        { at: "volume", highlight: ["volume"], tag: "let-op", say: "Vuistregel: automatiseer pas wat je minstens wekelijks doet, of wat per keer een uur of meer kost." },
+      ],
     },
     {
       id: "variatie",
@@ -307,9 +369,12 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         "Vond je bij het uittekenen meer uitzonderingen dan handelingen, dan is het geen proces maar een reeks losse gevallen die op elkaar lijken. Een workflow die voor elk geval een zijtak nodig heeft, wordt onhoudbaar: elke nieuwe situatie is een wijziging in de bouw.",
         "Het signaal: de uitvoerder zegt 'dat hangt ervan af' bij meer dan de helft van de stappen.",
       ],
-      flow: [{ from: "variatie", to: "proces", kind: "dependency" }],
-      state: { variatie: "warn" },
-      highlight: ["variatie"],
+      lead: "Signaal 2. Luister hoe de uitvoerder het werk uitlegt.",
+      takeaway: "Hoor je bij bijna elke stap 'dat hangt ervan af', dan is het geen proces maar een reeks losse gevallen.",
+      story: [
+        { at: "variatie", flow: [{ from: "variatie", to: "proces", kind: "dependency" }], state: { variatie: "warn" }, tag: "voorbeeld", say: "Vraag Sam hoe een offerte ontstaat. Het antwoord is steeds: dat hangt ervan af.", lines: ["'Een badkamer begint bij de tegels, een keuken bij de apparatuur.'", "'Welke blokken erin komen? Dat hangt ervan af wat de klant al heeft.'"] },
+        { at: "variatie", highlight: ["variatie"], tag: "let-op", say: "Meer uitzonderingen dan handelingen? Dan wordt een workflow onhoudbaar: elke nieuwe situatie is een wijziging in de bouw.", lines: ["Signaal: 'dat hangt ervan af' bij meer dan de helft van de stappen"] },
+      ],
     },
     {
       id: "foutkosten",
@@ -328,8 +393,13 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         "Dat is geen nee, maar een nee tegen het volledig automatiseren. Verzenden, betalen, publiceren, verwijderen: altijd met een mens ervoor.",
       ],
       callout: { title: "Een vierde signaal dat vaak meespeelt", body: "Een proces dat je nu slecht doet, wordt door automatisering sneller slecht. Automatiseren bevriest een proces. Bevries alleen wat goed is." },
-      flow: [{ from: "foutkosten", to: "proces", kind: "dependency" }, { from: "foutkosten", to: "mens", kind: "arrow" }],
-      state: { foutkosten: "error", mens: "ok" },
+      lead: "Signaal 3. Wat kost één fout, en wie merkt hem als eerste?",
+      takeaway: "Hoge foutkosten zijn een nee tegen volledig automatiseren, niet tegen alles.",
+      story: [
+        { at: "foutkosten", flow: [{ from: "foutkosten", to: "proces", kind: "dependency" }], state: { foutkosten: "error" }, tag: "vraag", say: "Wat gebeurt er als de automatisering één keer verkeerd gaat, en wie merkt het als eerste?", lines: ["Volledig automatisch: offerte opgesteld, prijs berekend, naar de klant", "Een prijsfout? De klant ziet hem als eerste."] },
+        { at: "mens", flow: [{ from: "foutkosten", to: "mens", kind: "arrow" }], state: { mens: "ok" }, tag: "voorbeeld", say: "Merkt de klant, de boekhouding of de Belastingdienst het als eerste? Zet dan een mens vóór de stap die niet terug kan.", lines: ["Met een mens ervoor: Sam controleert de prijs en verstuurt zelf", "Verzenden, betalen, publiceren, verwijderen: altijd met een mens ervoor"] },
+        { at: "proces", tag: "let-op", say: "Een proces dat nu slecht loopt, wordt door automatisering sneller slecht. Automatiseer alleen wat al goed werkt." },
+      ],
     },
     {
       id: "anders",
@@ -354,8 +424,13 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         "Checklist: voor weinig volume of veel variatie, een kwartier werk en geen onderhoud. Sjabloon: als de tijd vooral in schrijven zit. Afspraak: als informatie op de verkeerde plek binnenkomt. Deelautomatisering: alleen de overdrachten, de beslissingen en het verzenden bij een mens.",
         "Later: schrijf op waarom het nu niet kan en wanneer je opnieuw kijkt. Over een half jaar is het antwoord soms anders.",
       ],
-      flow: [{ from: "volume", to: "alternatief", kind: "arrow" }, { from: "variatie", to: "alternatief", kind: "arrow" }, { from: "alternatief", to: "oordeel", kind: "arrow" }, { from: "mens", to: "oordeel", kind: "arrow" }],
-      state: { alternatief: "ok", oordeel: "ok" },
+      lead: "Een nee eindigt niet bij nee. Kijk welk alternatief bij welk signaal past.",
+      takeaway: "Een nee tegen een workflow is een ja tegen iets anders: checklist, sjabloon, afspraak of deelautomatisering.",
+      story: [
+        { at: "alternatief", flow: [{ from: "volume", to: "alternatief", kind: "arrow" }, { from: "variatie", to: "alternatief", kind: "arrow" }], state: { alternatief: "ok" }, tag: "voorbeeld", say: "Bij weinig volume of veel variatie past vaak een checklist of sjabloon: een kwartier werk, en geen onderhoud.", lines: ["Weinig volume: een checklist", "Veel variatie: een checklist of sjabloon", "Tijd zit in schrijven: een sjabloon met vaste blokken", "Informatie komt op de verkeerde plek binnen: een afspraak"] },
+        { at: "mens", tag: "voorbeeld", say: "Is een fout duur, kies dan deelautomatisering: alleen de overdrachten automatisch. Beslissen en verzenden blijven bij een mens." },
+        { at: "oordeel", flow: [{ from: "alternatief", to: "oordeel", kind: "arrow" }, { from: "mens", to: "oordeel", kind: "arrow" }], state: { oordeel: "ok" }, say: "Kan het nu niet, schrijf dan op waarom en wanneer je opnieuw kijkt. Over een half jaar is het antwoord soms anders." },
+      ],
     },
     {
       id: "studio-noord",
@@ -384,8 +459,13 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         "Het antwoord werd een offertesjabloon met vaste blokken en een AI-assistent die uit de intakenotities een conceptopsomming van ruimtes en wensen maakt. Sam zet die zelf in het sjabloon en prijst zelf. Geen workflow, geen risico.",
       ],
       callout: { title: "Het patroon", body: "De tijd zat niet in het proces, maar in één handeling erbinnen: notities omzetten in een gestructureerde lijst. Die handeling is wél geschikt voor een AI-stap. De rest niet." },
-      state: { volume: "warn", variatie: "warn", foutkosten: "error", alternatief: "ok", mens: "ok" },
-      highlight: ["alternatief"],
+      lead: "Sam wilde de offertes van Studio Noord automatiseren. Kijk wat de drie vragen opleveren.",
+      takeaway: "De tijd zat niet in het hele proces, maar in één handeling. Alleen die kreeg een AI-stap.",
+      story: [
+        { at: "proces", state: { volume: "warn", variatie: "warn", foutkosten: "error" }, tag: "voorbeeld", say: "Studio Noord maakt twee tot drie offertes per maand, elke offerte is anders, en een prijsfout ligt direct bij de klant.", lines: ["Volume: twee tot drie per maand (stop)", "Variatie: elke offerte anders opgebouwd (stop)", "Foutkosten: een prijsfout ligt bij de klant (stop)"] },
+        { at: "alternatief", state: { alternatief: "ok", mens: "ok" }, highlight: ["alternatief"], tag: "voorbeeld", say: "Het werd geen workflow, maar een sjabloon met vaste blokken. Plus één AI-stap die van intakenotities een lijst van ruimtes en wensen maakt.", lines: ["Sam zet die lijst zelf in het sjabloon en prijst zelf", "Winst in dit voorbeeld: dertig minuten korter per offerte"] },
+        { at: "oordeel", tag: "let-op", say: "Het patroon: de tijd zat in één handeling, notities omzetten in een lijst. Die handeling past bij een AI-stap, de rest niet.", lines: ["Oordeel van 12 maart: geen workflow, wel sjabloon en één AI-stap"] },
+      ],
       metrics: [{ id: "winst", label: "Winst", value: "dertig minuten korter per offerte" }],
     },
     {
@@ -404,6 +484,10 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
         ],
       },
       body: ["Een proces heeft hoog volume en weinig uitzonderingen, maar een fout bereikt direct de klant. Automatiseren?"],
+      lead: "Een ander proces, langs dezelfde drie vragen. Wat doe je?",
+      story: [
+        { at: "proces", tag: "vraag", say: "Hoog volume en weinig uitzonderingen, maar een fout bereikt direct de klant. Automatiseer je dit?", lines: ["Herhaling: elke werkdag, meerdere keren", "Voorspelbaar: zelden een uitzondering", "Goedkope fout: nee, een verkeerde leverdatum gaat direct naar de klant"] },
+      ],
       choice: {
         prompt: "Hoog volume, voorspelbaar, dure fout. Wat doe je?",
         options: [
@@ -418,8 +502,14 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Drie stopsignalen: te weinig volume, te veel uitzonderingen, te hoge foutkosten. Eén is genoeg om te stoppen of anders te kiezen. Hoge foutkosten betekenen een mens vóór de onomkeerbare stap. Een nee tegen automatiseren is een ja tegen een checklist, sjabloon, afspraak of deelautomatisering. Schrijf elk oordeel op met datum en reden."],
-      flow: "all",
-      state: { proces: "ok", volume: "idle", variatie: "idle", foutkosten: "idle", alternatief: "ok", mens: "ok", oordeel: "ok" },
+      lead: "De drie stopsignalen, en wat je in plaats daarvan doet.",
+      takeaway: "Toets elk proces op volume, uitzonderingen en foutkosten, en schrijf je oordeel op met datum en reden.",
+      story: [
+        { at: "proces", flow: "all", state: { proces: "ok", volume: "idle", variatie: "idle", foutkosten: "idle", alternatief: "ok", mens: "ok", oordeel: "ok" }, tag: "definitie", say: "Drie stopsignalen. Eén is genoeg om te stoppen of anders te kiezen.", lines: ["Te weinig volume", "Te veel uitzonderingen", "Te hoge foutkosten"] },
+        { at: "mens", say: "Hoge foutkosten betekenen: een mens vóór de stap die niet terug kan." },
+        { at: "alternatief", say: "Een nee tegen automatiseren is een ja tegen een checklist, sjabloon, afspraak of deelautomatisering." },
+        { at: "oordeel", say: "Schrijf elk oordeel op met datum en reden. Dan heb je er over een half jaar nog iets aan." },
+      ],
     },
   ],
 });
@@ -428,6 +518,13 @@ export const wanneerJeJuistNietAutomatiseertScene = buildScene({
 export const jeEersteWorkflowInTienMinutenScene = buildScene({
   id: "je-eerste-workflow-in-tien-minuten",
   title: "Formulier naar chatbericht",
+  opening: {
+    about: "Je bouwt in tien minuten een workflow: een ingevuld formulier wordt een bericht in je teamchat.",
+    why: "Je kent nu de platforms. Door één keer zelf een trigger en een actie te verbinden, zie je het principe achter elke automatisering in deze cursus.",
+    learn: ["Eén trigger en één actie met elkaar verbinden", "Velden uit de trigger gebruiken in de actie", "Veilig testen: testkanaal, beperkt account, productieadres"],
+    doing: "Je volgt de bouw in drie stappen en zoekt aan het eind uit waarom een naam in het bericht ontbreekt.",
+    takeaway: "Een werkende workflow. In de volgende les krijgt de trigger met een eigen adres een naam: de webhook.",
+  },
   objective: "Iets gebeurt in systeem A, systeem B doet daarop iets: één trigger, één actie, en de velden die ertussen stromen.",
   outcomes: [
     "Een werkende workflow: een formulierinzending wordt binnen een paar seconden een bericht in een chatkanaal.",
@@ -460,7 +557,12 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
         takeaway: "Eén trigger, één actie. Alles wat later komt, is hier een variant op.",
       },
       body: ["Alles wat je hierna in deze cursus bouwt, is een variant op wat je nu in tien minuten doet: iets gebeurt in systeem A, en systeem B doet daarop iets. Vandaag: een formulier wordt ingevuld, en er verschijnt een bericht in je teamchat. Geen AI, geen logica. Eén trigger, één actie."],
-      show: ["formulier", "chat"],
+      lead: "Iets gebeurt in systeem A, en systeem B doet daarop iets. Kijk hoe klein een workflow kan zijn.",
+      takeaway: "Eén trigger, één actie. Alles wat je later bouwt, is hier een variant op.",
+      story: [
+        { at: "formulier", show: ["formulier"], tag: "definitie", say: "Een trigger is wat de workflow start. Hier: iemand vult een formulier in met naam, e-mail en bericht." },
+        { at: "chat", show: ["chat"], tag: "definitie", say: "Een actie is wat er daarna gebeurt. Hier: er verschijnt een bericht in je teamchat. Geen logica, geen AI.", lines: ["A, formulier: iemand vult naam, e-mail en bericht in", "B, teamchat: er verschijnt een bericht met die gegevens"] },
+      ],
     },
     {
       id: "trigger",
@@ -484,8 +586,13 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
         "Maak een lege workflow en voeg als eerste blok de ingebouwde formulier-trigger toe, met drie velden: naam, e-mail, bericht. Open het testadres en vul het in met herkenbare testgegevens.",
         "Terug in de editor zie je de inzending binnenkomen als een set velden. Dit is je input. Kijk goed hoe de veldnamen heten; die gebruik je zo.",
       ],
-      flow: [["jij", "formulier", "request"], ["formulier", "velden", "data"]],
-      state: { formulier: "ok", velden: "ok" },
+      lead: "Stap 1: de trigger. Kijk wat er binnenkomt als je het formulier invult.",
+      takeaway: "De veldnamen die je in de inzending ziet, gebruik je straks letterlijk in de actie.",
+      story: [
+        { at: "formulier", flow: [["jij", "formulier", "request"]], state: { formulier: "ok" }, tag: "voorbeeld", say: "Voeg de ingebouwde formulier-trigger toe met drie velden. Open het testadres en vul het in met herkenbare testgegevens.", lines: ["Velden: naam, e-mail, bericht", "Testgegevens: 'test 1', zodat je ze straks herkent"] },
+        { at: "velden", flow: [["formulier", "velden", "data"]], state: { velden: "ok" }, tag: "voorbeeld", say: "Terug in de editor komt de inzending binnen als een set velden. Dit is je input.", lines: ["naam: test 1", "e_mail: test1@voorbeeld.nl", "bericht: Dit is test 1"] },
+        { at: "velden", tag: "let-op", say: "Kijk goed hoe de velden heten. Hier heet het veld 'e_mail', niet 'email'. Die naam gebruik je straks letterlijk." },
+      ],
     },
     {
       id: "actie",
@@ -509,8 +616,13 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
         "Maak een testkanaal; nooit direct in een kanaal waar collega's werken. Geef toestemming met een account dat alleen berichten mag plaatsen, niet je beheerdersaccount.",
         "Schrijf de berichttekst en kies daarin de velden uit de trigger. Dat is het hele idee: gegevens uit blok één stromen naar blok twee.",
       ],
-      flow: [{ from: "account", to: "chat", kind: "dependency" }, ["velden", "chat", "data"]],
-      state: { account: "ok", chat: "ok" },
+      lead: "Stap 2: de actie. Kijk hoe de velden uit de trigger in het bericht terechtkomen.",
+      takeaway: "De tekst van het bericht ligt vast; de velden vullen zich met wat er in het formulier stond.",
+      story: [
+        { at: "chat", tag: "let-op", say: "Maak eerst een apart testkanaal. Test niet in een kanaal waar collega's werken." },
+        { at: "account", flow: [{ from: "account", to: "chat", kind: "dependency" }], state: { account: "ok" }, tag: "let-op", say: "Geef toestemming met een account dat alleen berichten mag plaatsen, niet met je beheerdersaccount." },
+        { at: "chat", flow: [["velden", "chat", "data"]], state: { chat: "ok" }, tag: "voorbeeld", say: "Schrijf de berichttekst en kies daarin de velden uit de trigger. Zo stromen gegevens van blok één naar blok twee.", lines: ["Nieuw bericht via het formulier", "Van: [veld naam]", "E-mail: [veld e_mail]", "Bericht: [veld bericht]"] },
+      ],
     },
     {
       id: "live",
@@ -535,8 +647,13 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
         "Voer de workflow één keer uit in testmodus. Staat het bericht er, met de juiste velden op de juiste plek? Zo niet: negen van de tien keer is een veldnaam net anders.",
         "Zet de workflow aan en gebruik vanaf nu het productieadres van het formulier. Vul het nog één keer in. Het bericht moet verschijnen zonder dat jij in de editor iets doet.",
       ],
-      flow: [["jij", "formulier", "request"], ["formulier", "velden", "data"], ["velden", "chat", "data"]],
-      state: { chat: "ok", jij: "ok" },
+      lead: "Stap 3: test, zet aan, en test opnieuw. Kijk wanneer je weet dat hij echt werkt.",
+      takeaway: "De laatste test doe je zonder editor: dan weet je dat de workflow echt vanzelf draait.",
+      story: [
+        { at: "chat", flow: [["jij", "formulier", "request"], ["formulier", "velden", "data"], ["velden", "chat", "data"]], tag: "vraag", say: "Voer de workflow één keer uit in testmodus. Staat het bericht er, met de juiste velden op de juiste plek?" },
+        { at: "velden", tag: "let-op", say: "Klopt het niet? Vaak is een veldnaam net anders. Kies de velden uit de echte inzending in plaats van ze over te typen." },
+        { at: "jij", state: { chat: "ok", jij: "ok" }, say: "Zet de workflow aan, gebruik het productieadres en vul het formulier nog één keer in. Het bericht moet verschijnen zonder de editor." },
+      ],
     },
     {
       id: "check",
@@ -551,6 +668,10 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
         ],
       },
       body: ["Het bericht komt binnen in het testkanaal, maar de naam staat er niet in. Waar kijk je eerst?"],
+      lead: "Er gaat iets mis in de test. Waar zoek je?",
+      story: [
+        { at: "chat", tag: "vraag", say: "Het bericht komt binnen in het testkanaal, maar de naam staat er niet in. Waar kijk je eerst?", lines: ["Nieuw bericht via het formulier. Van: (leeg).", "E-mail: test1@voorbeeld.nl. Bericht: Dit is test 1"] },
+      ],
       choice: {
         prompt: "Naam ontbreekt in het bericht. Waar zoek je?",
         options: [
@@ -565,8 +686,14 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
       badge: "samenvatting",
       body: ["Elke automatisering is een variant hierop: iets gebeurt in A, B doet iets. Gegevens uit de trigger zijn velden die je in de actie gebruikt. Test in een testkanaal, met een account met beperkte rechten, en wissel naar het productieadres als je activeert."],
       callout: { title: "Wat je net hebt geleerd zonder het te merken", body: "Een trigger die een webadres oplevert waar iets naartoe gestuurd kan worden: dat is een webhook. Een actie die met toestemming een bericht plaatst in een ander systeem: dat is een API-aanroep. In module 3 krijgen die twee een naam." },
-      flow: "all",
-      state: { jij: "ok", formulier: "ok", velden: "ok", chat: "ok", account: "ok" },
+      lead: "Wat je net hebt gebouwd, en waar het naartoe gaat.",
+      takeaway: "Elke automatisering is een variant op: A gebeurt, B doet iets. Test veilig voordat je hem aanzet.",
+      story: [
+        { at: "formulier", flow: "all", state: { jij: "ok", formulier: "ok", velden: "ok", chat: "ok", account: "ok" }, say: "Elke automatisering is een variant hierop: iets gebeurt in A, en B doet daarop iets." },
+        { at: "velden", say: "Gegevens uit de trigger zijn velden die je in de actie gebruikt. Kopieer de veldnamen uit een echte inzending." },
+        { at: "account", tag: "let-op", say: "Test in een testkanaal, met een account met beperkte rechten. Wissel naar het productieadres als je de workflow aanzet." },
+        { at: "formulier", tag: "definitie", say: "Je gebruikte al twee begrippen zonder het te merken. In de volgende les krijgen ze een naam.", lines: ["Een trigger met een eigen webadres waar iets naartoe gestuurd wordt: een webhook", "Een actie die met toestemming iets plaatst in een ander systeem: een API-aanroep"] },
+      ],
     },
   ],
 });
@@ -575,6 +702,13 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
 export const apisHetLoketScene = buildScene({
   id: "apis-het-loket",
   title: "API: het loket",
+  opening: {
+    about: "Wat een API is: het loket waar software een vraag stelt aan een ander systeem en een antwoord terugkrijgt.",
+    why: "Bij een webhook belt een systeem bij jou aan. Bij een API stel jij zelf de vraag. Zo koppel je ook systemen waarvoor je platform geen kant-en-klaar blok heeft.",
+    learn: ["De vier woorden: endpoint, verzoek, antwoord, sleutel", "Statuscodes lezen, en per code bepalen wat de workflow doet", "Een sleutel veilig bewaren, met alleen de rechten die nodig zijn"],
+    doing: "Je volgt de koppeling van Van Dijk met hun planningssoftware en beslist wat je workflow doet bij statuscode 401.",
+    takeaway: "De woorden waarmee je API-documentatie leest. In de volgende les voeg je AI-stappen toe aan een workflow.",
+  },
   objective: "Een vraag in een afgesproken vorm, aan een afgesproken adres, met een bewijs dat je het mag: endpoint, verzoek, antwoord en sleutel.",
   outcomes: [
     "Wat een API is, met de vier woorden die in elke uitleg terugkomen: endpoint, verzoek, antwoord, sleutel.",
@@ -607,7 +741,13 @@ export const apisHetLoketScene = buildScene({
         "Een API is het loket van een systeem voor andere systemen. Je stelt een vraag in een afgesproken vorm, aan een afgesproken adres, met een bewijs dat je dat mag. Het systeem geeft een antwoord in een afgesproken vorm terug.",
         "Mensen gebruiken het scherm; software gebruikt het loket. Wie het loket begrijpt, is niet meer afhankelijk van wat de platformleverancier toevallig heeft gebouwd.",
       ],
-      show: ["node", "endpoint", "systeem"],
+      lead: "Een systeem heeft een scherm voor mensen en een loket voor software. Kijk hoe dezelfde vraag twee ingangen heeft.",
+      takeaway: "Het scherm is voor mensen, het loket voor software. De gegevens erachter zijn hetzelfde.",
+      story: [
+        { at: "systeem", show: ["systeem"], tag: "voorbeeld", say: "Bij Van Dijk wil iemand weten welke monteur dinsdag vrij is. Een mens logt in op de planning en leest het af.", lines: ["Logt in op de planning", "Klikt naar 'monteurs'", "Leest af wie dinsdag vrij is"] },
+        { at: "endpoint", show: ["node", "endpoint"], tag: "definitie", say: "Een API is het loket van een systeem voor andere systemen. Je stelt een vraag in een afgesproken vorm en krijgt antwoord in een afgesproken vorm.", lines: ["De workflow stuurt een vraag naar een vast adres", "Hij stuurt een sleutel mee als bewijs", "Hij krijgt de vrije monteurs terug als velden"] },
+        { at: "node", say: "Wie het loket begrijpt, is niet afhankelijk van de blokken die de platformleverancier toevallig heeft gebouwd." },
+      ],
     },
     {
       id: "endpoint",
@@ -626,9 +766,12 @@ export const apisHetLoketScene = buildScene({
         takeaway: "Elke soort vraag heeft een eigen adres. Een systeem heeft er meestal tientallen.",
       },
       body: ["Een webadres dat één soort vraag beantwoordt, bijvoorbeeld 'geef mij de klant met dit e-mailadres' of 'maak een nieuwe taak aan'. Een systeem heeft meestal tientallen endpoints, één per soort vraag."],
-      flow: [{ from: "endpoint", to: "systeem", kind: "dependency" }],
-      state: { endpoint: "ok" },
-      highlight: ["endpoint"],
+      lead: "Het eerste woord: endpoint. Kijk waarom een systeem er meestal veel heeft.",
+      takeaway: "Elke soort vraag heeft een eigen adres: één endpoint per soort vraag.",
+      story: [
+        { at: "endpoint", flow: [{ from: "endpoint", to: "systeem", kind: "dependency" }], state: { endpoint: "ok" }, highlight: ["endpoint"], tag: "definitie", say: "Een endpoint is een webadres dat één soort vraag beantwoordt. Een systeem heeft er meestal tientallen.", lines: ["/monteurs/beschikbaarheid · wie is wanneer vrij", "/afspraken · een nieuwe afspraak", "/klanten · een klant opzoeken"] },
+        { at: "systeem", say: "Achter elke balie zit hetzelfde systeem. Het endpoint bepaalt welke soort vraag je stelt." },
+      ],
     },
     {
       id: "verzoek",
@@ -656,8 +799,14 @@ export const apisHetLoketScene = buildScene({
         "200 betekent gelukt, 401 dat je bewijs niet klopt, 404 dat het gevraagde niet bestaat, 429 dat je te vaak hebt gevraagd, en alles vanaf 500 dat het systeem zelf een probleem heeft.",
       ],
       callout: { title: "Probeer het in je browser", body: "Een browser doet niets anders dan GET-verzoeken sturen. Plak het adres van de open weer-API uit de les in je adresbalk: je krijgt geen webpagina maar een blok tekst met velden. Het deel tot het vraagteken is het endpoint, alles erna zijn de parameters." },
-      flow: [{ from: "node", to: "endpoint", kind: "exchange", tone: "request" }, ["endpoint", "antwoord", "data"]],
-      state: { antwoord: "ok" },
+      lead: "Je workflow stelt een vraag en krijgt antwoord. Kijk wat er heen gaat en wat er terugkomt.",
+      takeaway: "Je krijgt geen pagina terug maar velden, plus een code die zegt of het lukte.",
+      story: [
+        { at: "node", flow: [{ from: "node", to: "endpoint", kind: "exchange", tone: "request" }], tag: "definitie", say: "Het verzoek heeft een type: meestal GET om iets op te halen, POST om iets aan te maken. Na het vraagteken staan de parameters.", lines: ["Verzoek: GET /monteurs/beschikbaarheid?week=12", "Parameter: week=12"] },
+        { at: "antwoord", flow: [["endpoint", "antwoord", "data"]], state: { antwoord: "ok" }, tag: "voorbeeld", say: "Het antwoord is gestructureerde tekst met velden (JSON), plus een statuscode.", lines: ["Status: 200", "{ \"monteur\": \"Kees\", \"vrij\": \"dinsdag 14:00\" }"] },
+        { at: "antwoord", tag: "definitie", say: "De statuscode zegt of het lukte, en zo niet, waarom niet.", lines: ["200: gelukt", "401: je bewijs klopt niet; 404: het gevraagde bestaat niet", "429: je hebt te vaak gevraagd", "500 en hoger: het systeem zelf heeft een probleem"] },
+        { at: "endpoint", tag: "voorbeeld", say: "Probeer het zelf: plak het adres van de open weer-API uit de les in je adresbalk. Je browser stuurt dan een GET-verzoek.", lines: ["Je krijgt geen webpagina, maar tekst met velden", "Tot het vraagteken: het endpoint. Daarna: de parameters"] },
+      ],
     },
     {
       id: "sleutel",
@@ -675,8 +824,12 @@ export const apisHetLoketScene = buildScene({
         "Een API-sleutel of token dat je in het systeem aanmaakt en bij elk verzoek meestuurt. De sleutel bepaalt wat je mag: alleen lezen, ook schrijven, ook verwijderen. Maak een sleutel die alleen mag wat de workflow nodig heeft.",
         "Bewaar hem in de credential-opslag van je platform en verwijs ernaar vanuit de HTTP-node. Nooit de sleutel als platte tekst in een veld plakken.",
       ],
-      flow: [{ from: "sleutel", to: "kluis", kind: "dependency" }, { from: "node", to: "kluis", kind: "arrow" }],
-      state: { sleutel: "ok", kluis: "ok" },
+      lead: "Het vierde woord: de sleutel. Kijk wat hij mag en waar hij hoort te staan.",
+      takeaway: "Een sleutel met minimale rechten, in de credential-opslag, één per workflow. Lekt hij, dan is de schade beperkt.",
+      story: [
+        { at: "sleutel", state: { sleutel: "ok" }, tag: "definitie", say: "Een sleutel (API-sleutel of token) maak je aan in het systeem en stuur je bij elk verzoek mee. Hij bepaalt wat je mag.", lines: ["Alleen lezen, ook schrijven, of ook verwijderen", "Maak een sleutel die alleen mag wat de workflow nodig heeft"] },
+        { at: "kluis", flow: [{ from: "sleutel", to: "kluis", kind: "dependency" }, { from: "node", to: "kluis", kind: "arrow" }], state: { kluis: "ok" }, tag: "let-op", say: "Bewaar de sleutel versleuteld in de credential-opslag van je platform. De node verwijst ernaar; plak hem nooit als platte tekst in een veld.", lines: ["Zo niet: de sleutel als tekst in de node, of de sleutel van je beheerdersaccount", "Zo wel: 'Planning, alleen lezen' in de opslag, één sleutel per workflow"] },
+      ],
     },
     {
       id: "niet-200",
@@ -697,8 +850,12 @@ export const apisHetLoketScene = buildScene({
       },
       body: ["Bij 401: stop en meld, de sleutel is verlopen of klopt niet. Bij 429 of 500: wacht en probeer opnieuw, een beperkt aantal keren. Dit is je uitzonderingsblok."],
       callout: { title: "Limieten", body: "Bijna elke API heeft een limiet op het aantal verzoeken per minuut of per dag. Een workflow die per lead drie keer het CRM bevraagt en 300 leads per uur verwerkt, krijgt 429 terug. Bouw hem zo dat hij netjes wacht in plaats van blijft hameren." },
-      flow: [{ from: "antwoord", to: "uitzondering", kind: "arrow" }],
-      state: { antwoord: "warn", uitzondering: "warn" },
+      lead: "Niet elk antwoord is 200. Kijk wat je workflow per statuscode doet.",
+      takeaway: "Elke code krijgt een eigen route. Opnieuw proberen heeft alleen zin bij 429 en 500.",
+      story: [
+        { at: "uitzondering", flow: [{ from: "antwoord", to: "uitzondering", kind: "arrow" }], state: { antwoord: "warn", uitzondering: "warn" }, tag: "voorbeeld", say: "Bepaal voor elk antwoord dat geen 200 is wat de workflow doet. Dat is je uitzonderingsblok.", lines: ["401, bewijs klopt niet: stoppen en melden", "429, te vaak gevraagd: wachten en een beperkt aantal keren opnieuw", "500, probleem bij het systeem: wachten en een beperkt aantal keren opnieuw"] },
+        { at: "uitzondering", tag: "let-op", say: "Veel API's hebben een limiet per minuut of per dag. Bouw je workflow zo dat hij netjes wacht in plaats van blijft hameren.", lines: ["Voorbeeld: per lead drie keer het CRM bevragen, bij 300 leads per uur", "Dan loop je al snel tegen de limiet aan, en krijg je 429 terug"] },
+      ],
     },
     {
       id: "van-dijk",
@@ -723,9 +880,12 @@ export const apisHetLoketScene = buildScene({
         "De planningssoftware van Van Dijk had geen koppeling in hun platform, wel een API. In de documentatie vond de kantoormedewerker twee endpoints: 'beschikbaarheid monteurs opvragen' (GET) en 'afspraak aanmaken' (POST).",
         "Ze maakte een sleutel met alleen leesrechten en bouwde eerst het ophalen. Het aanmaken van de afspraak liet ze bewust bij zichzelf. De sleutel krijgt pas schrijfrechten als een kwartaal lezen zonder verrassingen is verlopen.",
       ],
-      flow: [{ from: "node", to: "endpoint", kind: "exchange", tone: "request" }, ["endpoint", "antwoord", "data"]],
-      state: { systeem: "ok", antwoord: "ok", uitzondering: "idle", sleutel: "ok" },
-      highlight: ["sleutel"],
+      lead: "De planningssoftware van Van Dijk had geen kant-en-klaar blok, wel een API. Kijk wat ze eerst bouwden.",
+      takeaway: "Eerst alleen lezen. Schrijfrechten komen pas als lezen een tijd goed ging.",
+      story: [
+        { at: "endpoint", flow: [{ from: "node", to: "endpoint", kind: "exchange", tone: "request" }, ["endpoint", "antwoord", "data"]], state: { systeem: "ok", antwoord: "ok", uitzondering: "idle" }, tag: "voorbeeld", say: "In de documentatie vond de kantoormedewerker twee endpoints. Ze bouwde eerst alleen het ophalen.", lines: ["Endpoint 1: beschikbaarheid monteurs opvragen (GET), gebouwd", "Endpoint 2: afspraak aanmaken (POST), nog niet"] },
+        { at: "sleutel", state: { sleutel: "ok" }, highlight: ["sleutel"], tag: "let-op", say: "Haar sleutel mag alleen lezen, en de afspraak maakt ze zelf. Schrijfrechten komen pas na een kwartaal lezen zonder verrassingen." },
+      ],
     },
     {
       id: "check",
@@ -744,6 +904,10 @@ export const apisHetLoketScene = buildScene({
         highlight: [1],
       },
       body: ["Je workflow krijgt statuscode 401 terug. Wat is er aan de hand en wat doe je?"],
+      lead: "Een melding van vanochtend. Wat doe je?",
+      story: [
+        { at: "antwoord", tag: "vraag", say: "Je workflow staat stil. In de log zie je statuscode 401. Wat is er aan de hand, en wat doe je?", lines: ["09:14 HTTP-node: GET /monteurs/beschikbaarheid", "09:14 Antwoord: statuscode 401", "09:14 Workflow staat stil"] },
+      ],
       choice: {
         prompt: "Statuscode 401. Wat nu?",
         options: [
@@ -758,8 +922,13 @@ export const apisHetLoketScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een API is het loket van een systeem voor software: endpoint (de balie), verzoek (je vraag), antwoord (JSON plus statuscode), sleutel (je bewijs). Sleutels met minimale rechten, in de credential-opslag, één per workflow. Ontwerp wat je doet bij elk ander antwoord dan 200, en respecteer de limieten."],
-      flow: "all",
-      state: { node: "ok", endpoint: "ok", systeem: "ok", antwoord: "ok", sleutel: "ok", kluis: "ok", uitzondering: "idle" },
+      lead: "De vier woorden van het loket op een rij.",
+      takeaway: "Met endpoint, verzoek, antwoord en sleutel lees je API-documentatie, en je weet wat er moet gebeuren als het antwoord geen 200 is.",
+      story: [
+        { at: "endpoint", flow: "all", state: { node: "ok", endpoint: "ok", systeem: "ok", antwoord: "ok", sleutel: "ok", kluis: "ok", uitzondering: "idle" }, tag: "definitie", say: "Een API is het loket van een systeem voor software. Vier woorden komen steeds terug.", lines: ["Endpoint: de balie voor één soort vraag", "Verzoek: je vraag, bijvoorbeeld GET of POST", "Antwoord: velden (JSON) plus een statuscode", "Sleutel: je bewijs dat je het mag"] },
+        { at: "sleutel", say: "Sleutels met minimale rechten, in de credential-opslag, één per workflow." },
+        { at: "uitzondering", say: "Ontwerp wat je doet bij elk antwoord dat geen 200 is, en respecteer de limieten." },
+      ],
     },
   ],
 });
@@ -768,6 +937,13 @@ export const apisHetLoketScene = buildScene({
 export const eenAiStapInbouwenScene = buildScene({
   id: "een-ai-stap-inbouwen",
   title: "Een AI-stap inbouwen",
+  opening: {
+    about: "Je voegt een AI-stap toe aan je eerste workflow: elk bericht krijgt een label uit een vaste lijst.",
+    why: "In de vorige les zag je vijf plekken waar een model een workflow slimmer maakt. Nu bouw je er één, en test je hem op echte berichten in plaats van op een paar voorbeelden.",
+    learn: ["Een AI-stap met een vaste antwoordvorm en ONZEKER als uitweg", "Een controlestap die elk ander antwoord ONZEKER maakt", "Testen op twintig echte berichten en tellen: goed, fout, onzeker"],
+    doing: "Je volgt de bouw in vijf stappen en beslist wat je aanpast als vier berichten een verkeerd label krijgen.",
+    takeaway: "Een AI-stap met een testlog. In de volgende les zie je het verschil tussen een workflow en een agent.",
+  },
   objective: "Een afgebakende vraag aan het model, een antwoord in vaste vorm, een controle erachter, en twintig echte berichten als toets.",
   outcomes: [
     "Een AI-stap die elk bericht indeelt in een vaste lijst categorieën, met ONZEKER als uitweg.",
@@ -797,7 +973,13 @@ export const eenAiStapInbouwenScene = buildScene({
         takeaway: "Dezelfde berichten, maar nu zie je in één oogopslag wat voor bericht het is.",
       },
       body: ["Je formulier-naar-chat-workflow behandelt elk bericht hetzelfde. Vandaag leer je hem het verschil zien tussen een offerteaanvraag, een vraag en spam, en test je of dat klopt op twintig echte berichten. Niet op drie zelfgemaakte voorbeelden; op twintig echte."],
-      show: ["formulier", "ainode", "controle", "route", "chat"],
+      lead: "Je workflow behandelt nu elk bericht hetzelfde. Kijk wat een label verandert.",
+      takeaway: "Dezelfde berichten, maar met een label zie je in één oogopslag wat voor bericht het is.",
+      story: [
+        { at: "chat", show: ["formulier", "chat"], tag: "voorbeeld", say: "Je formulier-naar-chat-workflow uit module 2 behandelt elk bericht hetzelfde.", lines: ["Nieuw bericht: 'Kunnen jullie een prijs maken voor...'", "Nieuw bericht: 'Wij leveren verpakkingen, interesse?'", "Nieuw bericht: 'Zijn jullie zaterdag open?'"] },
+        { at: "ainode", show: ["ainode", "controle", "route"], tag: "voorbeeld", say: "Vandaag leert hij het verschil zien. Een AI-stap geeft elk bericht een label, daarna volgen een controle en een routering.", lines: ["OFFERTE: 'Kunnen jullie een prijs maken voor...'", "LEVERANCIER: 'Wij leveren verpakkingen, interesse?'", "VRAAG: 'Zijn jullie zaterdag open?'"] },
+        { at: "ainode", tag: "let-op", say: "Je test het op twintig echte berichten, niet op drie zelfgemaakte voorbeelden." },
+      ],
     },
     {
       id: "testset",
@@ -820,9 +1002,13 @@ export const eenAiStapInbouwenScene = buildScene({
         "Zet de laatste twintig berichten in een spreadsheet: kolom A de tekst, kolom B jouw eigen label. Dit is je antwoordsleutel.",
         "Bepaal nu pas je categorieën, drie tot vijf plus altijd ONZEKER. Bijvoorbeeld OFFERTE, VRAAG, LEVERANCIER, OVERIG, ONZEKER. Twijfel je zelf bij een bericht, dan is dat je eerste bevinding: dat bericht gaat het model ook niet goed doen.",
       ],
-      show: ["testset"],
-      state: { testset: "ok" },
-      highlight: ["testset"],
+      lead: "Stap 1: vóór je iets bouwt, maak je een antwoordsleutel. Kijk hoe.",
+      takeaway: "Je eigen labels zijn de maat. Twijfel je zelf bij een bericht, dan doet het model het waarschijnlijk ook niet goed.",
+      story: [
+        { at: "testset", show: ["testset"], state: { testset: "ok" }, tag: "definitie", say: "Zet de laatste twintig echte berichten in een spreadsheet, met je eigen label erbij. Dat is je antwoordsleutel.", lines: ["Kolom A: de tekst van het bericht", "Kolom B: jouw label"] },
+        { at: "testset", highlight: ["testset"], tag: "voorbeeld", say: "Bepaal nu pas je categorieën: drie tot vijf, plus altijd ONZEKER.", lines: ["Graag een prijs voor 40 m2 vloer · OFFERTE", "Zijn jullie zaterdag open? · VRAAG", "Wij bieden goedkope verpakkingen aan · LEVERANCIER", "Kunnen jullie dit ook in het groot? · twijfel: OFFERTE of VRAAG?"] },
+        { at: "testset", tag: "let-op", say: "Twijfel je zelf bij een bericht? Dat is je eerste bevinding: dat bericht deelt het model waarschijnlijk ook niet goed in." },
+      ],
     },
     {
       id: "ainode",
@@ -849,8 +1035,12 @@ export const eenAiStapInbouwenScene = buildScene({
         "Voeg na de trigger een AI-node toe, met de sleutel uit de credential-opslag en de temperatuur zo laag mogelijk. De kern van de instructie: antwoord met precies één categorienaam uit de lijst, in hoofdletters, zonder uitleg. Bij twijfel: ONZEKER.",
         "Alles wat je daarna bouwt, leunt op die vorm.",
       ],
-      flow: [["formulier", "ainode", "request"]],
-      state: { ainode: "busy" },
+      lead: "Stap 2: de AI-node. Kijk hoe je de vorm van het antwoord vastlegt.",
+      takeaway: "De vorm van het antwoord ligt vast, zodat alles daarna erop kan leunen.",
+      story: [
+        { at: "ainode", flow: [["formulier", "ainode", "request"]], state: { ainode: "busy" }, tag: "voorbeeld", say: "Voeg na de trigger een AI-node toe. Gebruik de sleutel uit de credential-opslag en zet de temperatuur zo laag mogelijk.", lines: ["Temperatuur: hoe vrij het model kiest. Laag geeft voorspelbaardere antwoorden."] },
+        { at: "ainode", tag: "voorbeeld", say: "De kern van de instructie: precies één categorienaam uit de lijst, in hoofdletters, zonder uitleg. Bij twijfel: ONZEKER.", lines: ["Categorieën: OFFERTE, VRAAG, LEVERANCIER, OVERIG, ONZEKER", "OFFERTE: iemand vraagt een prijs of voorstel voor werk", "VRAAG: iemand wil informatie, geen prijs", "Geen uitleg, geen leestekens"] },
+      ],
     },
     {
       id: "controle",
@@ -874,8 +1064,12 @@ export const eenAiStapInbouwenScene = buildScene({
         "Dit ene blokje voorkomt de meest voorkomende storing in AI-workflows: een antwoord als 'Dit lijkt een OFFERTE-aanvraag' dat nergens op past.",
       ],
       callout: { title: "Kijk naar de ruwe tekst", body: "Staat er in de eerste testrun regelmatig meer dan één woord vóór je controle, dan is je instructie niet strak genoeg. Een controlestap is een vangnet, geen excuus voor een slordige instructie." },
-      flow: [["ainode", "controle", "response"]],
-      state: { ainode: "idle", controle: "ok" },
+      lead: "Stap 3: een controle vóór je het label gebruikt. Kijk wat er met een afwijkend antwoord gebeurt.",
+      takeaway: "Wat het model ook teruggeeft, het label is altijd één van je eigen woorden.",
+      story: [
+        { at: "controle", flow: [["ainode", "controle", "response"]], state: { ainode: "idle", controle: "ok" }, tag: "voorbeeld", say: "Een logica-node haalt witruimte weg en kijkt: staat het antwoord letterlijk in je lijst? Zo niet, dan wordt het ONZEKER.", lines: ["OFFERTE → OFFERTE", "'  VRAAG  ' met witruimte → VRAAG", "'Dit lijkt een OFFERTE-aanvraag' → ONZEKER", "'Offerte' → ONZEKER"] },
+        { at: "controle", tag: "let-op", say: "Dit blokje vangt een veelvoorkomende storing op: een antwoord dat nergens op past. Het is een vangnet, geen excuus voor een slordige instructie.", lines: ["Zie je in de eerste testrun vaak meer dan één woord? Maak de instructie strakker."] },
+      ],
     },
     {
       id: "route",
@@ -896,8 +1090,13 @@ export const eenAiStapInbouwenScene = buildScene({
         "OFFERTE en VRAAG gaan naar je chatkanaal, met het label vooraan. LEVERANCIER gaat nergens heen, of naar een apart kanaal. ONZEKER gaat naar het chatkanaal met 'niet ingedeeld, lees zelf'.",
         "Let op wat hier níet gebeurt: geen antwoord naar de inzender, niets wat een klant raakt. Vandaag doet het model alleen iets wat jij ziet.",
       ],
-      flow: [["controle", "route", "data"], ["route", "chat", "data"]],
-      state: { route: "ok", chat: "ok" },
+      lead: "Stap 4: per categorie een route. Kijk ook wat er bewust niet gebeurt.",
+      takeaway: "Alles komt bij jou terecht. Er gaat niets terug naar de inzender.",
+      story: [
+        { at: "route", flow: [["controle", "route", "data"]], state: { route: "ok" }, tag: "voorbeeld", say: "Per label een route. OFFERTE en VRAAG gaan naar je chatkanaal, LEVERANCIER nergens heen of naar een apart kanaal." },
+        { at: "chat", flow: [["route", "chat", "data"]], state: { chat: "ok" }, tag: "voorbeeld", say: "ONZEKER gaat ook naar het chatkanaal, met 'niet ingedeeld, lees zelf' erbij.", lines: ["OFFERTE · Graag een prijs voor 40 m2 vloer", "VRAAG · Zijn jullie zaterdag open?", "Niet ingedeeld, lees zelf · Kunnen jullie dit ook in het groot?"] },
+        { at: "chat", tag: "let-op", say: "Let op wat hier niet gebeurt: geen antwoord naar de inzender, niets wat een klant raakt. Het model doet alleen iets wat jij ziet." },
+      ],
     },
     {
       id: "tellen",
@@ -920,8 +1119,13 @@ export const eenAiStapInbouwenScene = buildScene({
         "Een goede eerste score voor vijf categorieën: zestien of meer goed. Is ONZEKER meer dan een kwart, dan zijn je categorieën te fijn of overlappen ze.",
       ],
       callout: { title: "Het model is nooit de laatste stap", body: "Er staat een controle achter die het antwoord in een vaste vorm dwingt, en een mens aan het eind die het bericht alsnog leest. Eerst meten." },
-      flow: [{ from: "testset", to: "formulier", tone: "data", count: 3 }, ["route", "score", "data"], { from: "testset", to: "score", kind: "dependency" }],
-      state: { score: "ok" },
+      lead: "Stap 5: stuur de twintig berichten erdoor en tel. Kijk wat je met de fouten doet.",
+      takeaway: "Elke fout wijst naar een omschrijving die je kunt aanscherpen. Pas de omschrijvingen aan, niet het model.",
+      story: [
+        { at: "score", flow: [{ from: "testset", to: "formulier", tone: "data", count: 3 }, ["route", "score", "data"], { from: "testset", to: "score", kind: "dependency" }], state: { score: "ok" }, tag: "meting", say: "Stuur de twintig berichten door de workflow en tel drie getallen: goed, fout en ONZEKER.", lines: ["Bericht 3: jouw label OFFERTE, workflow VRAAG", "Bericht 12: jouw label LEVERANCIER, workflow ONZEKER", "Totaal: 15 goed, 3 fout, 2 ONZEKER"] },
+        { at: "testset", tag: "let-op", say: "Bekijk elke fout: was het bericht dubbelzinnig, of is je omschrijving onduidelijk? Pas de omschrijving aan en draai dezelfde twintig opnieuw.", lines: ["Bericht 3: de omschrijving van OFFERTE noemt 'prijs voor' niet"] },
+        { at: "score", say: "Vuistregel bij vijf categorieën: zestien of meer goed. Is ONZEKER meer dan een kwart, dan overlappen je categorieën of zijn ze te fijn." },
+      ],
       metrics: [
         { id: "score", label: "Goede eerste score", value: "16 of meer van 20" },
         { id: "onzeker", label: "ONZEKER", value: "hooguit een kwart" },
@@ -944,6 +1148,10 @@ export const eenAiStapInbouwenScene = buildScene({
         ],
       },
       body: ["Vier van de twintig berichten krijgen het verkeerde label, en het zijn geen twijfelgevallen. Wat pas je aan?"],
+      lead: "Je testrun laat vier fouten zien. Wat verander je?",
+      story: [
+        { at: "score", tag: "vraag", say: "Vier van de twintig berichten krijgen het verkeerde label, en het zijn geen twijfelgevallen. Wat pas je aan?", lines: ["Wat kost een nieuwe vloer in de hal? · jij OFFERTE, workflow VRAAG", "Prijsopgave voor de keuken graag · jij OFFERTE, workflow VRAAG", "Hoeveel kost het per m2? · jij OFFERTE, workflow VRAAG", "Kunnen jullie een prijs geven voor de trap? · jij OFFERTE, workflow VRAAG"] },
+      ],
       choice: {
         prompt: "Vier fouten op twintig. Wat verander je?",
         options: [
@@ -957,8 +1165,14 @@ export const eenAiStapInbouwenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een AI-stap in een workflow is een afgebakende vraag met een antwoord in een vaste vorm, gevolgd door een controle. Test op twintig echte berichten, met je eigen label als antwoordsleutel. Fouten los je op in de categorieomschrijving. Het model doet vandaag alleen iets dat jij ziet."],
-      flow: "all",
-      state: { testset: "ok", formulier: "ok", ainode: "idle", controle: "ok", route: "ok", chat: "ok", score: "ok" },
+      lead: "Een AI-stap in een workflow, in vier zinnen.",
+      takeaway: "Een afgebakende vraag, een vaste antwoordvorm, een controle erachter en een testset om te meten.",
+      story: [
+        { at: "ainode", flow: "all", state: { testset: "ok", formulier: "ok", ainode: "idle", controle: "ok", route: "ok", chat: "ok", score: "ok" }, tag: "definitie", say: "Een AI-stap is een afgebakende vraag aan het model, met een antwoord in een vaste vorm." },
+        { at: "controle", say: "Daarachter staat een controle die alles buiten je lijst ONZEKER maakt." },
+        { at: "testset", say: "Test op twintig echte berichten, met je eigen label als antwoordsleutel. Fouten los je op in de categorieomschrijving." },
+        { at: "chat", say: "Het model doet vandaag alleen iets wat jij ziet. In de volgende les zie je wanneer een model zelf stappen kiest." },
+      ],
     },
   ],
 });
@@ -967,6 +1181,13 @@ export const eenAiStapInbouwenScene = buildScene({
 export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
   id: "wanneer-wel-en-wanneer-niet-een-agent",
   title: "Agent: vijf vragen",
+  opening: {
+    about: "Vijf vragen in vaste volgorde die bepalen of een agent in een proces zinvol is.",
+    why: "In de vorige les zag je het verschil tussen een workflow en een agent. Nu toets je per taak welke van de twee past, voordat je iets bouwt.",
+    learn: ["De vijf vragen: regels, foutkosten, wie leest, leestools, logging en plafond", "Waarom 'nog niet' vaak een goed antwoord is", "Een agent klein beginnen: binnen een workflow, alleen lezen"],
+    doing: "Je loopt de vijf vragen langs met Mira en Van Dijk, en beoordeelt zelf een taak waarbij een fout de klant raakt.",
+    takeaway: "Een onderbouwd antwoord voor je eigen taak. In de volgende les zie je wat er misgaat als deze vragen worden overgeslagen.",
+  },
   objective: "Vijf vragen in vaste volgorde maken van 'misschien een agent' een onderbouwd antwoord: workflow, agent-stap of nog niet.",
   outcomes: [
     "Vijf vragen die bepalen of een agent in een proces zinvol is.",
@@ -1005,7 +1226,13 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
         "Een agent is zinvol bij open, variabele taken met lage foutkosten, waar een mens het resultaat leest voordat er iets mee gebeurt. Elk van die vier voorwaarden is een vraag. De vijfde gaat over of je er klaar voor bent.",
         "Elke vraag kan de boom afsluiten. Alleen wie alle vijf passeert, bouwt een agent-stap.",
       ],
-      show: ["taak", "agent"],
+      lead: "Vijf vragen die een taak moet passeren voordat er een agent-stap komt.",
+      takeaway: "Elke vraag kan de boom afsluiten. Alleen wie alle vijf passeert, bouwt een agent-stap.",
+      story: [
+        { at: "taak", show: ["taak"], tag: "voorbeeld", say: "Mira bereidt intakegesprekken met nieuwe cliënten voor. Is daar een agent zinvol?" },
+        { at: "agent", show: ["agent"], tag: "definitie", say: "Een agent-stap is een AI-stap die zelf kiest welke tools hij gebruikt. Zinvol bij open, wisselende taken met lage foutkosten." },
+        { at: "taak", tag: "vraag", say: "Vier voorwaarden worden vier vragen. De vijfde gaat over jou: ben je er klaar voor? Elke vraag kan de boom afsluiten.", lines: ["1. Kun je de regels opschrijven? Ja: bouw een workflow.", "2. Bereikt een fout een klant, de boekhouding of iets onomkeerbaars?", "3. Leest een mens het resultaat voordat er iets mee gebeurt?", "4. Alleen leestools? 5. Logging en een plafond? Nee: nog niet."] },
+      ],
     },
     {
       id: "regels",
@@ -1020,9 +1247,12 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
         takeaway: "Alles links kan een workflow. Pas rechts komt een agent in beeld.",
       },
       body: ["Lead naar collega A of B op drie criteria. Factuur klaarzetten. Retour verwerken. Als jij de stappen kunt opschrijven, kan een workflow ze uitvoeren, en die is goedkoper en voorspelbaarder. 'Het hangt ervan af' is pas een argument voor een agent als je ook na een uur nadenken de regels niet kunt opschrijven."],
-      flow: [{ from: "taak", to: "workflow", kind: "arrow" }],
-      state: { workflow: "ok" },
-      highlight: ["workflow"],
+      lead: "Vraag 1. Kun je de stappen opschrijven?",
+      takeaway: "Kun je de regels opschrijven, dan bouw je een workflow: goedkoper en voorspelbaarder dan een agent.",
+      story: [
+        { at: "workflow", flow: [{ from: "taak", to: "workflow", kind: "arrow" }], state: { workflow: "ok" }, highlight: ["workflow"], tag: "voorbeeld", say: "Kun jij de stappen opschrijven, dan kan een workflow ze uitvoeren. Die is goedkoper en voorspelbaarder dan een agent.", lines: ["Lead naar collega A of B op drie criteria", "Factuur klaarzetten", "Retour verwerken"] },
+        { at: "taak", tag: "let-op", say: "'Het hangt ervan af' telt pas als argument als je ook na een uur nadenken de regels niet kunt opschrijven.", lines: ["Een intake voorbereiden: elke cliënt vraagt iets anders", "Een probleem verkennen dat je nog niet kent"] },
+      ],
     },
     {
       id: "mens",
@@ -1042,8 +1272,13 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
         "Bereikt een fout een klant, de boekhouding of iets dat niet terug te draaien is? Dan hoort er een mens vóór die actie. De agent mag onderzoeken en voorstellen; een mens verstuurt, boekt of verwijdert.",
         "Leest een mens het resultaat voordat er iets mee gebeurt? Een voorbereiding, een eerste concept, een analyse. Zet het resultaat direct een vervolgactie in gang zonder dat iemand kijkt, dan zit je bij vraag 2.",
       ],
-      flow: [["agent", "mens", "response"]],
-      state: { mens: "ok" },
+      lead: "Vraag 2 en 3. Wat kost een fout, en leest een mens het resultaat?",
+      takeaway: "De agent bereidt voor en stelt voor. Een mens beslist en verstuurt.",
+      story: [
+        { at: "agent", tag: "vraag", say: "Bereikt een fout een klant, de boekhouding of iets dat niet terug te draaien is? Dan hoort er een mens vóór die actie." },
+        { at: "mens", flow: [["agent", "mens", "response"]], state: { mens: "ok" }, tag: "voorbeeld", say: "Leest een mens het resultaat voordat er iets mee gebeurt? Bij Mira wel: zij leest de voorbereiding en verstuurt zelf.", lines: ["Agent: 'Voorbereiding klaar: drie vragen over werkdruk, één over het vorige traject.'", "Mira: 'Vraag twee schrap ik. De bevestigingsmail stuur ik zelf.'"] },
+        { at: "mens", tag: "let-op", say: "Zet het resultaat direct een actie in gang zonder dat iemand kijkt? Dan zit je weer bij vraag 2." },
+      ],
     },
     {
       id: "lezen",
@@ -1066,8 +1301,13 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
         "Zoeken, lezen, samenvatten. Kan de agent zijn werk daarmee doen, begin daar en blijf daar tot maanden aan logs laten zien dat het goed gaat. Moet hij ook kunnen aanmaken, bouw dan eerst de leesversie en voeg schrijven toe als voorstel met bevestiging.",
         "Zinvolle agent-stappen: onderzoek vóór een beslissing, een eerste concept waarvan je de vorm niet kent, verkenning van een probleem.",
       ],
-      flow: [{ from: "leestools", to: "agent", kind: "dependency" }],
-      state: { leestools: "ok" },
+      lead: "Vraag 4. Welke tools krijgt de agent?",
+      takeaway: "Begin met lezen. Schrijven komt later, als voorstel met bevestiging.",
+      story: [
+        { at: "leestools", flow: [{ from: "leestools", to: "agent", kind: "dependency" }], state: { leestools: "ok" }, tag: "voorbeeld", say: "Zoeken, lezen, samenvatten. Kan de agent zijn werk daarmee doen, begin dan daar.", lines: ["Zoek in eerdere notities · lezen · ja", "Lees het aanmeldformulier · lezen · ja", "Maak een afspraak aan · schrijven · later, als voorstel", "Verwijder een dossier · verwijderen · nee"] },
+        { at: "leestools", tag: "let-op", say: "Blijf bij lezen tot maanden aan logs laten zien dat het goed gaat. Voeg schrijven daarna toe als voorstel met bevestiging." },
+        { at: "agent", tag: "voorbeeld", say: "Zinvolle agent-stappen: onderzoek vóór een beslissing, een eerste concept waarvan je de vorm niet kent, een probleem verkennen." },
+      ],
     },
     {
       id: "klaar",
@@ -1091,9 +1331,13 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
       },
       body: ["Elke tool-aanroep en elke keuze zichtbaar, en een maximum aan stappen en kosten per run. Zonder die twee is het antwoord 'nog niet', ongeacht hoe geschikt de taak is."],
       callout: { title: "Nog niet is een volwaardig antwoord", body: "De meeste processen in een klein bedrijf eindigen bij vraag 1 (workflow) of vraag 5 (nog niet). Dat is geen gebrek aan ambitie. Je weet wat je bouwt, en je bewaart de agent voor de plek waar hij echt iets toevoegt." },
-      flow: [{ from: "log", to: "agent", kind: "dependency" }, { from: "log", to: "nognie", kind: "arrow" }],
+      lead: "Vraag 5. Zie je wat de agent doet, en is er een grens?",
+      takeaway: "Zonder logging en plafond is het antwoord 'nog niet', hoe geschikt de taak ook is.",
+      story: [
+        { at: "log", flow: [{ from: "log", to: "agent", kind: "dependency" }], state: { log: "warn" }, tag: "definitie", say: "Logging: elke tool-aanroep en elke keuze is zichtbaar. Plafond: een maximum aan stappen en kosten per run.", lines: ["Stap 1: zoek in notities 'nieuwe cliënt'", "Stap 2: lees aanmeldformulier", "...", "Stap 10: plafond bereikt, run gestopt"] },
+        { at: "nognie", flow: [{ from: "log", to: "nognie", kind: "arrow" }], state: { nognie: "warn" }, tag: "let-op", say: "Ontbreekt een van de twee, dan is het antwoord 'nog niet'. Dat is een volwaardig antwoord, geen gebrek aan ambitie.", lines: ["Veel processen in een klein bedrijf eindigen bij vraag 1 (workflow) of vraag 5 (nog niet)"] },
+      ],
       focus: ["agent", "log", "nognie"],
-      state: { log: "warn", nognie: "warn" },
     },
     {
       id: "voorbeeld",
@@ -1118,9 +1362,12 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
         "Mira's intakevoorbereiding: de stappen variëren per cliënt, een fout is een scheve voorbereiding die zij leest, alleen zoeken en lezen, en haar platform logt elke tool-aanroep met een plafond van tien stappen per run. Ja, als agent-stap met alleen leestools. De bevestigingsmail stuurt ze zelf.",
         "Van Dijk wilde een agent die storingsmeldingen volledig afhandelt. De regels voor monteurkeuze zijn opschrijfbaar en inplannen en mailen raken de klant. Antwoord: workflow met een AI-stap, en de kantoormedewerker bevestigt de afspraak.",
       ],
-      flow: [["taak", "agent", "request"], ["agent", "mens", "response"]],
-      state: { log: "ok", nognie: "idle", agent: "ok", workflow: "ok" },
-      highlight: ["agent"],
+      lead: "Twee bedrijven, dezelfde vijf vragen. Kijk waar ze uitkomen.",
+      takeaway: "Dezelfde vragen, twee antwoorden. Van Dijk was al klaar bij vraag 1.",
+      story: [
+        { at: "agent", flow: [["taak", "agent", "request"], ["agent", "mens", "response"]], state: { log: "ok", nognie: "idle", agent: "ok" }, highlight: ["agent"], tag: "voorbeeld", say: "Mira: de stappen verschillen per cliënt, zij leest alles, en de agent zoekt en leest alleen, met een plafond van tien stappen.", lines: ["1. Regels op te schrijven? Nee, het verschilt per cliënt", "2 en 3. Fout bij de klant? Nee, zij leest het eerst", "4 en 5. Alleen leestools, en een log met plafond? Ja", "Uitkomst: agent-stap, alleen lezen. De bevestigingsmail stuurt ze zelf."] },
+        { at: "workflow", state: { workflow: "ok" }, tag: "voorbeeld", say: "Van Dijk wilde een agent die storingsmeldingen volledig afhandelt. Maar de regels voor de monteurkeuze zijn op te schrijven.", lines: ["1. Regels op te schrijven? Ja, monteur op regio", "2. Fout bij de klant? Ja, inplannen en mailen raken de klant", "Uitkomst: workflow met een AI-stap; kantoor bevestigt de afspraak"] },
+      ],
       metrics: [
         { id: "mira", label: "Mira", value: "agent-stap, alleen lezen" },
         { id: "van-dijk", label: "Van Dijk", value: "workflow met AI-stap" },
@@ -1142,6 +1389,10 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
         ],
       },
       body: ["Een taak is heel variabel, maar een fout kost een klant. Agent?"],
+      lead: "Een nieuwe taak. Wat bouw je?",
+      story: [
+        { at: "taak", tag: "vraag", say: "Elke klacht is anders, maar een fout raakt de klant. Bouw je hier een agent?", lines: ["Taak: een antwoord op een klantklacht opstellen", "Variatie: elke klacht is anders", "Als het misgaat: de klant krijgt een verkeerd antwoord"] },
+      ],
       choice: {
         prompt: "Variabel, maar een fout raakt de klant. Wat bouw je?",
         options: [
@@ -1155,8 +1406,13 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vijf vragen in vaste volgorde: vaste regels, foutkosten, leest een mens het, alleen leestools, logging en plafond. De meeste processen eindigen bij vraag 1 (workflow) of 5 (nog niet). Zinvolle agent-stappen zitten altijd binnen een workflow, met een mens die leest. Begin met lezen. Schrijven als voorstel. Verwijderen niet."],
-      flow: "all",
-      state: { taak: "ok", workflow: "ok", agent: "ok", mens: "ok", leestools: "ok", log: "ok", nognie: "idle" },
+      lead: "De vijf vragen op een rij.",
+      takeaway: "Toets elke agent-wens met de vijf vragen. Begin met lezen, schrijven als voorstel, verwijderen niet.",
+      story: [
+        { at: "taak", flow: "all", state: { taak: "ok", workflow: "ok", agent: "ok", mens: "ok", leestools: "ok", log: "ok", nognie: "idle" }, tag: "definitie", say: "Vijf vragen, in vaste volgorde.", lines: ["Vaste regels? Foutkosten? Leest een mens het?", "Alleen leestools? Logging en een plafond?"] },
+        { at: "workflow", say: "Veel processen eindigen bij vraag 1 (workflow) of vraag 5 (nog niet)." },
+        { at: "agent", say: "Een zinvolle agent-stap zit binnen een workflow, met een mens die leest. Begin met lezen, schrijven als voorstel, verwijderen niet." },
+      ],
     },
   ],
 });
@@ -1165,6 +1421,13 @@ export const wanneerWelEnWanneerNietEenAgentScene = buildScene({
 export const watErMisgaatInDezeAutomationScene = buildScene({
   id: "wat-er-misgaat-in-deze-automation",
   title: "De storingsagent ontleed",
+  opening: {
+    about: "We ontleden een storingsagent die in de demo overtuigde en in de eerste week vier keer misging, en bouwen hem om.",
+    why: "In de vorige les leerde je vijf vragen voor een agent. Hier zie je wat er in productie gebeurt als je ze overslaat.",
+    learn: ["Vier fouten van een agent-opzet zonder logica, mens en uitzonderingen", "Welke van de vijf vragen zijn overgeslagen", "De ombouw: regels waar het kan, een mens vóór alles wat de klant raakt"],
+    doing: "Je volgt vier incidenten bij Van Dijk en de ombouw, en beslist waar het plafond van de agent hoort.",
+    takeaway: "Vaste vragen voor elke opzet die je krijgt aangeboden. In de volgende les bouw je wat hier ontbrak: retries, logging, timeouts en ontdubbeling.",
+  },
   objective: "Een agent-opzet die in de demo overtuigt, vier incidenten in de eerste week, en de ombouw naar een workflow met een mens op de juiste plek.",
   outcomes: [
     "Hoe een agent-opzet die in de demo overtuigt, in productie op vier plekken misgaat.",
@@ -1209,8 +1472,13 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         "Een leverancier bouwt voor Van Dijk een 'storingsagent'. Elke mail in de storingen-inbox gaat naar een agent met het doel: handel deze melding af. Vijf tools: lees mail, zoek klant, bekijk beschikbaarheid, maak afspraak aan, verstuur mail naar klant. In de demo met drie nette testmails werkt het vlekkeloos.",
         "Wat opvalt: geen logica-blok, geen mens, geen uitzondering. Alles zit in één AI-stap die zelf kiest. En de laatste twee tools zijn onomkeerbaar.",
       ],
-      flow: [["inbox", "agent", "request"], { from: "agent", to: "planning", kind: "exchange", tone: "response" }, ["agent", "mail", "response"]],
-      state: { agent: "ok", planning: "ok", mail: "ok" },
+      lead: "Een leverancier bouwt voor Van Dijk een storingsagent. Kijk hoe de opzet in elkaar zit.",
+      takeaway: "Alles zit in één AI-stap die zelf kiest, en twee van de vijf tools zijn niet terug te draaien.",
+      story: [
+        { at: "agent", flow: [["inbox", "agent", "request"]], state: { agent: "ok" }, tag: "voorbeeld", say: "Elke mail in de storingen-inbox gaat naar een agent met één doel: handel deze melding af.", lines: ["Tool 1: lees mail", "Tool 2: zoek klant", "Tool 3: bekijk beschikbaarheid"] },
+        { at: "mail", flow: [{ from: "agent", to: "planning", kind: "exchange", tone: "response" }, ["agent", "mail", "response"]], state: { planning: "ok", mail: "ok" }, tag: "let-op", say: "De laatste twee tools zijn niet terug te draaien: een afspraak aanmaken en een mail naar de klant sturen.", lines: ["Tool 4: maak afspraak aan", "Tool 5: verstuur mail naar klant"] },
+        { at: "agent", tag: "let-op", say: "Geen logica-blok, geen mens, geen uitzondering. In de demo met drie nette testmails werkt het vlekkeloos.", lines: ["Logica: geen", "Mens: geen", "Uitzonderingen: geen"] },
+      ],
     },
     {
       id: "dinsdag",
@@ -1229,8 +1497,12 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         takeaway: "Niemand vroeg: is hier al een afspraak voor?",
       },
       body: ["Een klant mailt over een lekkende cv-ketel, krijgt geen antwoord binnen een uur en mailt opnieuw met 'zie onder'. Twee mails, twee agent-runs, twee afspraken bij twee verschillende monteurs. Geen ontdubbeling op klant plus klacht, en geen stap die vraagt 'is hier al een afspraak voor?'."],
-      flow: [{ from: "inbox", to: "agent", tone: "request", count: 2 }, { from: "agent", to: "planning", kind: "exchange", tone: "response", count: 2 }],
-      state: { planning: "error", agent: "warn" },
+      lead: "Dinsdag. Een klant mailt twee keer over dezelfde storing.",
+      takeaway: "Niemand vroeg: is hier al een afspraak voor? Er was geen ontdubbeling.",
+      story: [
+        { at: "inbox", flow: [{ from: "inbox", to: "agent", tone: "request", count: 2 }], state: { agent: "warn" }, tag: "voorbeeld", say: "Een klant mailt over een lekkende cv-ketel, krijgt binnen een uur geen antwoord, en mailt opnieuw.", lines: ["'Onze cv-ketel lekt. Kan er vandaag iemand komen?'", "'Zie onder. Nog geen reactie en het lekt nog steeds.'"] },
+        { at: "planning", flow: [{ from: "agent", to: "planning", kind: "exchange", tone: "response", count: 2 }], state: { planning: "error" }, tag: "voorbeeld", say: "Twee mails, twee agent-runs, twee afspraken bij twee verschillende monteurs.", lines: ["Afspraak gemaakt: woensdag 9:00, monteur Kees", "Afspraak gemaakt: woensdag 13:00, monteur Ruud", "Ontbrak: ontdubbeling, herkennen dat twee mails over dezelfde klacht gaan"] },
+      ],
     },
     {
       id: "woensdag",
@@ -1247,8 +1519,12 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         takeaway: "Een bedrag dat niemand controleerde, ging rechtstreeks naar de klant.",
       },
       body: ["Een klant vraagt 'wat gaat dit kosten?' De agent beantwoordt het in de bevestigingsmail met een bedrag uit een oude mail in de inbox. Het bedrag klopte voor een ander toestel. De klant houdt Van Dijk aan de prijs. Een fout bereikt de klant én geld, en er zat niemand voor de verzending."],
-      flow: [["agent", "mail", "response"]],
-      state: { mail: "error", planning: "idle" },
+      lead: "Woensdag. Een klant vraagt wat de reparatie gaat kosten.",
+      takeaway: "Een bedrag dat niemand controleerde, ging rechtstreeks naar de klant.",
+      story: [
+        { at: "mail", flow: [["agent", "mail", "response"]], state: { mail: "error", planning: "idle" }, tag: "voorbeeld", say: "De agent zet een bedrag in de bevestigingsmail. Hij vond het in een oude mail in de inbox.", lines: ["Klant: 'Wat gaat dit kosten?'", "Agent: 'De reparatie kost € 185, inclusief voorrijden.'", "Het bedrag hoorde bij een ander toestel"] },
+        { at: "mail", tag: "let-op", say: "De klant houdt Van Dijk aan de prijs. De fout raakt de klant én geld, en niemand keek vóór de verzending." },
+      ],
     },
     {
       id: "donderdag",
@@ -1273,8 +1549,13 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         "De planning is twintig minuten in onderhoud. De agent probeert het opnieuw, en opnieuw: veertig keer, elk met een nieuwe aanroep van het model. De kosten van die ene run waren hoger dan die van de hele week ervoor. Geen plafond, geen timeout.",
         "Vrijdag wacht een klant een ochtend op een monteur die vrij had. De beschikbaarheidstool gaf de verkeerde week terug. Niemand had het gezien, omdat niemand de afspraken las.",
       ],
-      flow: [{ from: "agent", to: "planning", kind: "exchange", tone: "error", count: 6 }],
-      state: { agent: "error", planning: "error", mail: "idle" },
+      lead: "Donderdag en vrijdag. Een systeem in onderhoud, en een fout die niemand ziet.",
+      takeaway: "Zonder plafond en timeout blijft een agent proberen. Zonder iemand die meeleest, valt een fout niet op.",
+      story: [
+        { at: "agent", flow: [{ from: "agent", to: "planning", kind: "exchange", tone: "error", count: 6 }], state: { agent: "error", planning: "error", mail: "idle" }, tag: "voorbeeld", say: "Donderdag is de planning twintig minuten in onderhoud. De agent probeert het veertig keer, elk met een nieuwe aanroep van het model.", lines: ["10:02 bekijk beschikbaarheid: fout 500", "10:02 opnieuw proberen", "... nog 37 keer hetzelfde ...", "10:22 bekijk beschikbaarheid: fout 500, poging 40"] },
+        { at: "agent", tag: "let-op", say: "Die ene run kostte meer dan de hele week ervoor. Er was geen plafond en geen timeout.", lines: ["Plafond: een maximum aan stappen en kosten per run", "Timeout: hoe lang je maximaal op een antwoord wacht"] },
+        { at: "planning", tag: "voorbeeld", say: "Vrijdag wacht een klant een ochtend op een monteur die vrij had. De tool gaf de verkeerde week terug, en niemand las de afspraken." },
+      ],
       metrics: [{ id: "incidenten", label: "Incidenten", value: "vier in de eerste week" }],
     },
     {
@@ -1299,8 +1580,13 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         "Van Dijk zette de agent niet weg; ze zetten hem op de juiste plek. Logica vooraf: is er voor dit adres een open melding van de afgelopen 48 uur? Dan toevoegen, niets nieuws aanmaken. Een AI-stap classificeert type en urgentie. Vaste regels kiezen de monteur op regio en specialisme.",
         "Om de agent heen: een plafond van tien stappen per run. Bij een fout van een systeem twee keer opnieuw met wachttijd, daarna stoppen en een mens waarschuwen.",
       ],
-      flow: [["inbox", "grens", "request"], ["grens", "regels", "data"], ["regels", "agent", "data"]],
-      state: { grens: "ok", regels: "ok", agent: "idle", planning: "idle" },
+      lead: "De ombouw. Van Dijk zet de agent niet weg, maar op de juiste plek.",
+      takeaway: "Wat een regel kan zijn, wordt een regel. Daar hoeft de agent niet meer over te kiezen.",
+      story: [
+        { at: "grens", flow: [["inbox", "grens", "request"]], state: { grens: "ok", agent: "idle", planning: "idle" }, tag: "voorbeeld", say: "Logica vooraf: is er voor dit adres een open melding van de afgelopen 48 uur? Dan toevoegen, niets nieuws aanmaken." },
+        { at: "regels", flow: [["grens", "regels", "data"], ["regels", "agent", "data"]], state: { regels: "ok" }, tag: "voorbeeld", say: "Een AI-stap deelt type en urgentie in. Vaste regels kiezen de monteur op regio en specialisme." },
+        { at: "grens", tag: "let-op", say: "Om de agent heen: een plafond van tien stappen per run. Bij een systeemfout twee keer opnieuw met wachttijd, dan stoppen en een mens waarschuwen." },
+      ],
     },
     {
       id: "mens",
@@ -1318,9 +1604,13 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         "Wat van de agent overbleef, is het deel dat echt variabel is: een goed tijdstip voorstellen en een passend concept schrijven. Alleen lezen. Prijzen staan nooit in een concept.",
         "De kantoormedewerker bevestigt afspraak en mail met één klik. Dertig seconden per melding, en de fout van vrijdag was in die dertig seconden opgevallen.",
       ],
-      flow: [{ from: "agent", to: "planning", kind: "exchange", tone: "response" }, ["agent", "kantoor", "response"], ["kantoor", "planning", "request"], ["kantoor", "mail", "request"]],
-      state: { agent: "ok", kantoor: "ok", planning: "ok", mail: "ok" },
-      highlight: ["kantoor"],
+      lead: "Wat er van de agent overblijft, en wie op verzenden drukt.",
+      takeaway: "De agent stelt voor, de kantoormedewerker bevestigt. Een halve minuut lezen per melding vangt fouten op vóór de klant ze ziet.",
+      story: [
+        { at: "agent", flow: [{ from: "agent", to: "planning", kind: "exchange", tone: "response" }, ["agent", "kantoor", "response"]], state: { agent: "ok" }, tag: "voorbeeld", say: "Van de agent blijft het deel dat echt wisselt: een goed tijdstip voorstellen en een passend concept schrijven. Alleen lezen.", lines: ["Prijzen staan nooit in een concept"] },
+        { at: "kantoor", flow: [["kantoor", "planning", "request"], ["kantoor", "mail", "request"]], state: { kantoor: "ok", planning: "ok", mail: "ok" }, highlight: ["kantoor"], tag: "voorbeeld", say: "De kantoormedewerker bevestigt afspraak en mail met één klik. Dat kost dertig seconden per melding.", lines: ["Voor de ombouw: de agent maakt de afspraak en verstuurt de mail; niemand leest mee", "Na de ombouw: de agent stelt voor, kantoor bevestigt"] },
+        { at: "kantoor", tag: "meting", say: "In die dertig seconden had de fout van vrijdag kunnen opvallen.", lines: ["Incidenten: van vier per week naar nul", "Handwerk: dertig seconden per melding"] },
+      ],
       metrics: [
         { id: "incidenten", label: "Incidenten", value: "van vier per week naar nul" },
         { id: "handwerk", label: "Handwerk", value: "dertig seconden per melding" },
@@ -1338,6 +1628,10 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
         b: { label: "In de workflow", tone: "neutral", lines: ["Workflow-instelling: maximaal tien stappen per run, daarna stoppen"] },
       },
       body: ["Waar hoort het plafond van tien stappen per run: in de instructie van de agent, of in de workflow om de agent heen?"],
+      lead: "Een laatste ontwerpkeuze. Waar hoort de grens?",
+      story: [
+        { at: "grens", tag: "vraag", say: "Het plafond van tien stappen per run kan op twee plekken staan. Waar zet je het?", lines: ["In de instructie: 'Gebruik nooit meer dan tien stappen.'", "In de workflow: maximaal tien stappen per run, daarna stoppen"] },
+      ],
       choice: {
         prompt: "Waar zet je het plafond?",
         options: [
@@ -1352,8 +1646,14 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
       badge: "samenvatting",
       body: ["Een opzet zonder logica-blok, mens en uitzondering is een demo, geen productie. De vier klassieke fouten: geen ontdubbeling, onomkeerbare tools bij de agent, geen plafond of timeout, niemand die het resultaat leest. De ombouw maakt van alles wat een regel kan zijn een regel, en zet een mens vóór elke actie die de klant raakt. Wat overblijft is een agent-stap met leestools."],
       callout: { title: "Wat je hieruit overneemt", body: "Teken bij elke opzet die je krijgt aangeboden de workflow-kaart. Vraag: wat gebeurt er bij een dubbele mail, bij een systeem dat niet antwoordt, en wie leest wat er naar de klant gaat." },
-      flow: "all",
-      state: { inbox: "idle", agent: "idle", planning: "idle", mail: "idle", grens: "ok", regels: "ok", kantoor: "ok" },
+      lead: "Wat er misging, en wat je ervan overneemt.",
+      takeaway: "Teken bij elke opzet de workflow-kaart, en vraag naar dubbele mails, systemen die niet antwoorden, en wie leest wat naar de klant gaat.",
+      story: [
+        { at: "agent", flow: "all", state: { inbox: "idle", agent: "idle", planning: "idle", mail: "idle", grens: "ok", regels: "ok", kantoor: "ok" }, tag: "let-op", say: "Een opzet zonder logica-blok, mens en uitzondering is een demo, geen productie. Vier fouten kwamen hier samen.", lines: ["Geen ontdubbeling", "Onomkeerbare tools bij de agent", "Geen plafond of timeout", "Niemand die het resultaat leest"] },
+        { at: "regels", say: "De ombouw maakt van alles wat een regel kan zijn een regel." },
+        { at: "kantoor", say: "Een mens staat vóór elke actie die de klant raakt. Wat overblijft, is een agent-stap met leestools." },
+        { at: "inbox", tag: "vraag", say: "Krijg je een opzet aangeboden? Vraag wat er gebeurt bij een dubbele mail, bij een systeem dat niet antwoordt, en wie leest wat naar de klant gaat." },
+      ],
     },
   ],
 });
@@ -1362,6 +1662,13 @@ export const watErMisgaatInDezeAutomationScene = buildScene({
 export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
   id: "menselijke-goedkeuring-fallback-en-kosten",
   title: "Goedkeuring, fallback, kosten",
+  opening: {
+    about: "Drie dingen die je op papier ontwerpt: waar de mens zit, wat er gebeurt als een dienst uitvalt, en hoe je de kosten begrenst.",
+    why: "Retries en logging vangen kleine storingen op. Deze les gaat over wat daarna komt: een actie die een klant raakt, een storing van een dag, en een rekening die ineens oploopt.",
+    learn: ["Een goedkeuringsstap op precies één plek, met een verlooptijd", "Een fallback kiezen: wachtrij, mens, of zonder de stap verder", "Kosten per verwerking berekenen en begrenzen"],
+    doing: "Je volgt de leadflow van Mira en kiest de juiste fallback als de AI-dienst drie uur uitvalt.",
+    takeaway: "Drie ontwerpkeuzes voor je eigen workflow. In de volgende les bouw je de bewaking en de noodstop.",
+  },
   objective: "Drie dingen die je op papier ontwerpt: waar de mens zit, wat er gebeurt als een dienst een dag weg is, en hoe je de rekening begrenst.",
   outcomes: [
     "Waar de menselijke goedkeuringsstap zit, en hoe je hem bouwt zodat hij niet vervelend wordt.",
@@ -1398,9 +1705,12 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
       body: [
         "Een actie die een klant raakt zonder dat iemand keek, een dienst die een dag uitvalt terwijl de workflow doordraait, en een AI-stap die bij een lange bijlage ineens tien keer zoveel kost. Alle drie zijn op papier te ontwerpen, en alle drie worden meestal pas ontworpen nadat het één keer misging.",
       ],
-      flow: [["lead", "ai", "request"], ["ai", "crm", "data"]],
-      show: ["goedkeuring", "verstuur"],
-      state: { crm: "ok" },
+      lead: "Mira's leadflow werkt. Kijk welke drie dingen er nog mis kunnen gaan.",
+      takeaway: "Alle drie kun je op papier ontwerpen, voordat het één keer misgaat.",
+      story: [
+        { at: "crm", flow: [["lead", "ai", "request"], ["ai", "crm", "data"]], state: { crm: "ok" }, tag: "voorbeeld", say: "Een aanmelding bij Mira komt binnen. Een AI-stap deelt hem in en schrijft een concept, en het CRM krijgt een nieuwe rij." },
+        { at: "verstuur", show: ["goedkeuring", "verstuur"], tag: "let-op", say: "Drie dingen kunnen hier misgaan. Vaak ontwerp je ze pas nadat het één keer misging.", lines: ["Een mail gaat naar een klant zonder dat iemand keek: goedkeuring", "De AI-dienst ligt een dag plat: fallback", "Een lange bijlage maakt de AI-stap veel duurder: kostengrens"] },
+      ],
     },
     {
       id: "goedkeuring",
@@ -1427,9 +1737,13 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
         "Hij verloopt: na een werkdag een herinnering, na twee dagen een uitzondering. Een goedkeuring die oneindig open blijft, is een inzending die kwijt is.",
       ],
       callout: { title: "Wanneer de goedkeuring eraf mag", body: "Pas als je log weken laat zien dat een specifieke categorie altijd zonder aanpassing wordt goedgekeurd. Eén categorie tegelijk, met een steekproef die blijft. Nooit op gevoel." },
-      flow: [["crm", "goedkeuring", "data"], ["goedkeuring", "verstuur", "request"]],
-      state: { goedkeuring: "ok", verstuur: "ok" },
-      highlight: ["goedkeuring"],
+      lead: "De mens vóór de actie. Kijk waar hij precies zit en wat hij ziet.",
+      takeaway: "Eén goedkeuring, vlak vóór de onomkeerbare stap, met alles wat nodig is om te beslissen, en een verlooptijd.",
+      story: [
+        { at: "verstuur", state: { verstuur: "ok" }, tag: "definitie", say: "Een mens staat vóór elke onomkeerbare actie: verzenden, betalen, publiceren, verwijderen, en ook een afspraak met een klant.", lines: ["Een rij in het CRM aanmaken is terug te draaien. Daar hoeft niemand te kijken."] },
+        { at: "goedkeuring", flow: [["crm", "goedkeuring", "data"], ["goedkeuring", "verstuur", "request"]], state: { goedkeuring: "ok" }, highlight: ["goedkeuring"], tag: "voorbeeld", say: "Vlak vóór die actie, niet eerder. Mira ziet het eindresultaat en twee knoppen.", lines: ["Aanmelding: Petra de Vries · label INTAKE", "Concept: 'Ik heb dinsdag of donderdag ruimte voor een kennismaking.'", "Bron: aanmeldformulier van 14 mei", "[Versturen]   [Aanpassen]"] },
+        { at: "goedkeuring", tag: "let-op", say: "Een goedkeuring verloopt: na een werkdag een herinnering, na twee dagen een uitzondering. Anders raakt een inzending kwijt.", lines: ["Goedkeuring eraf? Alleen per categorie, als de log weken lang niets aangepast laat zien, en met een steekproef"] },
+      ],
     },
     {
       id: "fallback",
@@ -1451,8 +1765,13 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
         "Retries vangen een storing van minuten op. Een fallback regelt wat er gebeurt als het langer duurt. Wachtrij: de inzending wordt bewaard en een aparte workflow probeert elk uur opnieuw. Naar een mens: als de klant niet kan wachten. Zonder de stap doorgaan: alleen als de stap echt optioneel is.",
         "Wat nooit het antwoord is: stil doorgaan alsof de stap wel lukte.",
       ],
-      flow: [["crm", "wachtrij", "data"]],
-      state: { crm: "error", wachtrij: "ok" },
+      lead: "Retries vangen een storing van minuten op. Kijk wat er gebeurt als een dienst een dag weg is.",
+      takeaway: "Voor een storing van een dag heb je een plan nodig. Stil doorgaan alsof het lukte, is nooit dat plan.",
+      story: [
+        { at: "crm", state: { crm: "error" }, tag: "definitie", say: "Een fallback regelt wat er gebeurt als een storing langer duurt dan je retries opvangen.", lines: ["Retry: dezelfde stap na korte tijd opnieuw proberen"] },
+        { at: "wachtrij", flow: [["crm", "wachtrij", "data"]], state: { wachtrij: "ok" }, tag: "voorbeeld", say: "Kies een route die past bij hoe lang de klant kan wachten.", lines: ["Wachtrij: bewaren en elk uur opnieuw proberen, als de klant even kan wachten", "Naar een mens: als de klant niet kan wachten", "Zonder de stap doorgaan: alleen als de stap echt optioneel is"] },
+        { at: "wachtrij", tag: "let-op", say: "Wat nooit het antwoord is: stil doorgaan alsof de stap wel lukte." },
+      ],
     },
     {
       id: "kosten",
@@ -1475,8 +1794,12 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
         "Wat varieert zijn de verwerkingen en de AI-stappen, die per hoeveelheid tekst worden afgerekend. Voor de leadflow komt dat bij kleine modellen per lead op een fractie van een cent tot een paar cent. Dat is het normale scenario.",
         "Het dure scenario zit in lange input, herhaling (een retry die ook de AI-stap herhaalt, een agent in een lus) en volume. Elk daarvan kan de kosten met een factor tien of meer vergroten. Controleer de actuele tarieven; prijzen veranderen vaak.",
       ],
-      flow: [["lead", "ai", "request"]],
-      state: { ai: "warn", crm: "idle" },
+      lead: "Wat kost één verwerking? Kijk waar de rekening ineens kan oplopen.",
+      takeaway: "Het normale scenario is meestal goedkoop. De rekening zit in lange input, herhaling en volume.",
+      story: [
+        { at: "ai", flow: [["lead", "ai", "request"]], state: { ai: "warn", crm: "idle" }, tag: "definitie", say: "Reken per verwerking, niet per maand. Een AI-stap wordt afgerekend naar de hoeveelheid tekst die erin en eruit gaat.", lines: ["Normaal scenario met kleine modellen: per lead een fractie van een cent tot een paar cent", "Controleer de actuele tarieven; prijzen veranderen vaak"] },
+        { at: "ai", tag: "let-op", say: "Het dure scenario zit in lange input, herhaling en volume. Elk daarvan kan de kosten flink vergroten, soms tien keer of meer.", lines: ["Lange input: een aanmelding met een lange bijlage", "Herhaling: een retry die ook de AI-stap herhaalt, of een agent in een lus", "Piek: ineens veel meer aanmeldingen"] },
+      ],
       metrics: [{ id: "kosten", label: "Normaal scenario", value: "per lead een fractie van een cent tot een paar cent" }],
     },
     {
@@ -1498,8 +1821,13 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
         takeaway: "De grens staat in de workflow zelf, niet in de hoop dat het goed gaat.",
       },
       body: ["Knip de input af: de eerste 3.000 tekens zijn genoeg om te classificeren. Herhaal AI-stappen niet bij een retry, alleen de externe actie die faalde. Zet een plafond per run en per dag; daarboven gaat alles in de wachtrij. Zet een budgetmelding bij de AI-leverancier op het dubbele van je normale scenario."],
-      flow: [{ from: "plafond", to: "ai", kind: "dependency" }, { from: "plafond", to: "wachtrij", kind: "arrow" }],
-      state: { plafond: "ok", ai: "ok", wachtrij: "ok" },
+      lead: "Vier grenzen die je in de workflow zelf zet.",
+      takeaway: "De grens staat in de workflow zelf, niet in de hoop dat het goed gaat.",
+      story: [
+        { at: "ai", state: { ai: "ok" }, tag: "voorbeeld", say: "Knip de input af: de eerste 3.000 tekens zijn genoeg om in te delen. En herhaal bij een retry alleen de mislukte actie, niet de AI-stap." },
+        { at: "plafond", flow: [{ from: "plafond", to: "ai", kind: "dependency" }, { from: "plafond", to: "wachtrij", kind: "arrow" }], state: { plafond: "ok", wachtrij: "ok" }, tag: "voorbeeld", say: "Zet een plafond per run en per dag. Wat erboven komt, gaat naar de wachtrij.", lines: ["Plafond in dit voorbeeld: vijftig runs per dag"] },
+        { at: "plafond", tag: "let-op", say: "Zet ook een budgetmelding bij je AI-leverancier, als die dat aanbiedt. Kies het dubbele van je normale scenario." },
+      ],
     },
     {
       id: "mira",
@@ -1520,9 +1848,13 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
         "Mira's goedkeuringsstap is haar eigen concepten-map: elk conceptantwoord staat daar klaar, zij leest en verstuurt. Fallback bij een storing van de AI-dienst: de aanmelding komt zonder concept in haar inbox met het label 'zelf schrijven'.",
         "Ze rekende drie scenario's door en kwam op enkele euro's per maand. Toch zette ze een plafond van vijftig runs per dag; alles daarboven komt in de wachtrij. Het geld was het kleinste argument: ze kan simpelweg geen vijftig concepten op een dag lezen.",
       ],
-      flow: [["lead", "ai", "request"], ["ai", "crm", "data"], ["crm", "goedkeuring", "data"], ["goedkeuring", "verstuur", "request"]],
-      state: { goedkeuring: "ok", verstuur: "ok", plafond: "ok", crm: "ok" },
-      highlight: ["goedkeuring"],
+      lead: "Hoe Mira de drie keuzes maakte. Kijk wat ze in haar inbox ziet.",
+      takeaway: "Goedkeuring, fallback en plafond zijn voor Mira gewoon drie soorten berichten.",
+      story: [
+        { at: "goedkeuring", flow: [["lead", "ai", "request"], ["ai", "crm", "data"], ["crm", "goedkeuring", "data"], ["goedkeuring", "verstuur", "request"]], state: { goedkeuring: "ok", verstuur: "ok", crm: "ok" }, highlight: ["goedkeuring"], tag: "voorbeeld", say: "Mira's goedkeuring is haar eigen concepten-map. Bij een storing van de AI-dienst komt de aanmelding zonder concept binnen.", lines: ["'Concept voor Petra de Vries staat in je concepten-map.'", "'Aanmelding van Joost Bakker zonder concept: AI-dienst niet bereikbaar. Label: zelf schrijven.'"] },
+        { at: "plafond", state: { plafond: "ok" }, tag: "meting", say: "Ze rekende drie scenario's door en kwam op enkele euro's per maand. Toch zette ze een plafond van vijftig runs per dag.", lines: ["'Plafond van vijftig runs bereikt. Nieuwe aanmeldingen staan in de wachtrij.'"] },
+        { at: "goedkeuring", tag: "let-op", say: "Het geld was het kleinste argument. Mira kan simpelweg geen vijftig concepten op een dag lezen." },
+      ],
       metrics: [
         { id: "kosten", label: "Kosten Mira", value: "enkele euro's per maand" },
         { id: "plafond", label: "Plafond", value: "vijftig runs per dag" },
@@ -1545,6 +1877,10 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
         ],
       },
       body: ["De AI-dienst heeft een storing van drie uur. Je workflow classificeert. Wat is de juiste fallback voor die classificatie?"],
+      lead: "Een storing van vanochtend. Wat doet je workflow?",
+      story: [
+        { at: "ai", tag: "vraag", say: "De AI-dienst heeft een storing van drie uur, en je workflow moet aanmeldingen indelen. Wat is de juiste fallback?", lines: ["10:00 AI-dienst: geen antwoord", "10:01 Classificatie mislukt na drie retries", "10:05 Nieuwe aanmelding binnen", "Storing volgens de leverancier tot 13:00"] },
+      ],
       choice: {
         prompt: "Geen classificatie mogelijk. Wat doet de workflow?",
         options: [
@@ -1559,8 +1895,13 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een mens vóór elke onomkeerbare actie, op één plek, met alleen wat nodig is om te beslissen, en met een verlooptijd. Fallback is wat er gebeurt na de retries: wachtrij, mens of optioneel. Nooit stil doorgaan. Reken kosten per verwerking in drie scenario's: normaal, lange input, piek. Begrens in de workflow met afknippen, geen dubbele AI-stappen en een plafond."],
-      flow: "all",
-      state: { lead: "ok", ai: "ok", crm: "ok", goedkeuring: "ok", verstuur: "ok", wachtrij: "ok", plafond: "ok" },
+      lead: "Goedkeuring, fallback en kosten op een rij.",
+      takeaway: "Ontwerp voor je eigen workflow waar de mens zit, wat er gebeurt na de retries, en waar de kostengrens ligt.",
+      story: [
+        { at: "goedkeuring", flow: "all", state: { lead: "ok", ai: "ok", crm: "ok", goedkeuring: "ok", verstuur: "ok", wachtrij: "ok", plafond: "ok" }, say: "Een mens vóór elke onomkeerbare actie: op één plek, met alleen wat nodig is om te beslissen, en met een verlooptijd." },
+        { at: "wachtrij", say: "Fallback is wat er gebeurt na de retries: wachtrij, mens, of zonder de stap als die optioneel is. Nooit stil doorgaan." },
+        { at: "plafond", say: "Reken kosten per verwerking: normaal, lange input, piek. Begrens met afknippen, geen dubbele AI-stappen en een plafond." },
+      ],
     },
   ],
 });
@@ -1569,6 +1910,13 @@ export const menselijkeGoedkeuringFallbackEnKostenScene = buildScene({
 export const monitoringEnNoodstopScene = buildScene({
   id: "monitoring-en-noodstop",
   title: "Monitoring en noodstop",
+  opening: {
+    about: "Je voegt vier dingen toe aan je workflow: een noodstop, een bruikbare foutmelding, een dagelijkse samenvatting en een stilte-alarm.",
+    why: "Je hebt ontworpen wat er mis kan gaan. Nu zorg je dat je het merkt vóór je klant, en dat iemand anders het kan stoppen als jij er niet bent.",
+    learn: ["Een noodstop die iedereen kan bedienen, als eerste stap na de trigger", "Een foutmelding die zegt wat er faalde en wat je kunt doen", "Een dagelijkse samenvatting en een alarm bij nul runs"],
+    doing: "Je bouwt de vier onderdelen stap voor stap, test ze, en kiest wat er moet staan als een klant belt terwijl jij weg bent.",
+    takeaway: "Een workflow die je bewaakt en kunt stoppen. In de volgende les zie je een complete leadflow gebouwd worden.",
+  },
   objective: "Merken dat het misgaat vóór je klant het merkt, en het stoppen met één handeling die ook een collega kan doen.",
   outcomes: [
     "Een noodstop die iedereen in je bedrijf kan bedienen, als eerste stap in de workflow.",
@@ -1602,8 +1950,12 @@ export const monitoringEnNoodstopScene = buildScene({
         "Een automatisering die niemand bekijkt, is binnen drie maanden stuk zonder dat iemand het weet. En een automatisering die op hol slaat, moet je kunnen stoppen zonder eerst de editor te openen.",
         "Deze oefening bouwt beide: je merkt het vóór je klant, en je stopt het met één handeling.",
       ],
-      flow: [["trigger", "workflow", "event"], ["workflow", "log", "data"]],
-      state: { workflow: "ok", log: "ok" },
+      lead: "Een automatisering die niemand bekijkt. Kijk wat er gebeurt als er iets stukgaat.",
+      takeaway: "Zonder bewaking hoor je het van je klant. Met bewaking hoor je het van je workflow.",
+      story: [
+        { at: "workflow", flow: [["trigger", "workflow", "event"]], state: { workflow: "ok" }, tag: "voorbeeld", say: "Een workflow die niemand bekijkt, kan dagen stuk zijn zonder dat iemand het merkt.", lines: ["Maandag: de CRM-sleutel verloopt", "Dinsdag tot vrijdag: geen enkele lead in het CRM", "Vrijdag: een klant belt waarom niemand reageert"] },
+        { at: "log", flow: [["workflow", "log", "data"]], state: { log: "ok" }, tag: "voorbeeld", say: "Met bewaking hoor je het dezelfde dag van je workflow. En slaat hij op hol, dan stop je hem zonder eerst de editor te openen.", lines: ["Maandag: de CRM-sleutel verloopt", "Maandag: melding in het storingskanaal", "Maandag: sleutel vervangen"] },
+      ],
     },
     {
       id: "noodstop",
@@ -1627,9 +1979,13 @@ export const monitoringEnNoodstopScene = buildScene({
         "Eén schakelaar op een plek die iedereen kan bereiken: een cel in een gedeelde spreadsheet met AAN of UIT. Zet er in gewone taal naast wat hij doet en wie hem mag omzetten. Direct na de trigger, vóór de ontdubbeling, haalt de workflow die waarde op. UIT: log 'gestopt door noodstop' en stop de run.",
         "Waarom niet de workflow uitzetten in het platform? Dat kan alleen wie inlogrechten heeft en weet welke workflow het is. De noodstop is voor de persoon die het als eerste merkt, en dat ben jij meestal niet.",
       ],
-      flow: [["collega", "noodstop", "request"], ["noodstop", "workflow", "data"]],
-      state: { noodstop: "ok", collega: "ok" },
-      highlight: ["noodstop"],
+      lead: "Stap 1: de noodstop. Kijk waar hij staat en wie hem kan bedienen.",
+      takeaway: "Wie het als eerste merkt, kan het stoppen zonder de editor te openen.",
+      story: [
+        { at: "noodstop", state: { noodstop: "ok" }, highlight: ["noodstop"], tag: "definitie", say: "Een noodstop is één schakelaar op een plek die iedereen kan bereiken, zoals een cel in een gedeelde spreadsheet.", lines: ["Leadflow actief: AAN", "UIT betekent: nieuwe aanvragen worden niet verwerkt, alleen gelogd", "Mag omzetten: iedereen op kantoor, zonder eerst te overleggen", "Op UIT gezet? Meld het in het storingskanaal."] },
+        { at: "workflow", flow: [["noodstop", "workflow", "data"]], tag: "voorbeeld", say: "Direct na de trigger, vóór de ontdubbeling, leest de workflow die cel. Staat hij op UIT, dan logt hij 'gestopt door noodstop' en stopt." },
+        { at: "collega", flow: [["collega", "noodstop", "request"]], state: { collega: "ok" }, tag: "let-op", say: "Waarom niet uitzetten in het platform? Dat kan alleen wie toegang heeft. De noodstop is voor wie het als eerste merkt, en dat ben jij vaak niet." },
+      ],
     },
     {
       id: "melding",
@@ -1648,8 +2004,13 @@ export const monitoringEnNoodstopScene = buildScene({
         "Voeg één regel toe: wat de ontvanger kan doen. Die regel is het verschil tussen een melding die paniek geeft en een melding die werk oplevert.",
       ],
       callout: { title: "Het meldingskanaal", body: "Stuur storingsmeldingen niet naar het kanaal waar de gewone resultaten komen; ze verdrinken daar. Een apart kanaal, dat minstens twee mensen volgen. Een melding die alleen jij ontvangt, is tijdens jouw vakantie geen melding." },
-      flow: [["workflow", "storing", "error"]],
-      state: { storing: "warn" },
+      lead: "Stap 2: een foutmelding waar je iets mee kunt. Kijk wat erin moet.",
+      takeaway: "Een melding zegt wat er faalde en wat de ontvanger kan doen. Die laatste regel maakt van paniek werk.",
+      story: [
+        { at: "storing", flow: [["workflow", "storing", "error"]], state: { storing: "warn" }, tag: "voorbeeld", say: "'Workflow mislukt' is waardeloos om drie uur 's nachts. Een bruikbare melding zegt wat er faalde, waar en wanneer.", lines: ["Leadflow · inzending 4821", "Node: contact aanmaken in CRM", "Fout: 401, sleutel ongeldig", "03:12 · link naar de log"] },
+        { at: "storing", tag: "voorbeeld", say: "Voeg één regel toe: wat de ontvanger kan doen. Dat is het verschil tussen paniek en werk.", lines: ["Doe dit: vervang de CRM-sleutel, de inzending staat in de wachtrij"] },
+        { at: "storing", tag: "let-op", say: "Stuur storingen naar een apart kanaal dat minstens twee mensen volgen. Een melding die alleen jij krijgt, is tijdens je vakantie geen melding." },
+      ],
     },
     {
       id: "samenvatting",
@@ -1673,8 +2034,12 @@ export const monitoringEnNoodstopScene = buildScene({
         "Een tweede, kleine workflow met een tijd-trigger leest elke werkdag de log van de afgelopen 24 uur en telt: runs, per label, onzeker, uitzonderingen, wachtrij, dubbel. Vijf regels naar het gewone kanaal.",
         "Na een week weet de lezer wat normaal is en valt elke afwijking op. Vijftig runs op een dinsdag: campagne, of een lus?",
       ],
-      flow: [["log", "samenvatting", "data"], ["samenvatting", "collega", "data"]],
-      state: { samenvatting: "ok", storing: "idle" },
+      lead: "Stap 3: elke ochtend vijf regels. Kijk waarom dat genoeg is.",
+      takeaway: "Na een week weet je wat normaal is, en valt elke afwijking op.",
+      story: [
+        { at: "samenvatting", flow: [["log", "samenvatting", "data"]], state: { samenvatting: "ok", storing: "idle" }, tag: "voorbeeld", say: "Een tweede, kleine workflow leest elke werkdag de log van de afgelopen 24 uur en telt. Vijf regels gaan naar het gewone kanaal.", lines: ["Runs: 15", "Per label: 9 OFFERTE, 4 VRAAG, 2 ONZEKER", "Uitzonderingen: 0 · Wachtrij: 0", "Dubbel: 1"] },
+        { at: "collega", flow: [["samenvatting", "collega", "data"]], tag: "vraag", say: "Na een week weet de lezer wat normaal is, en valt een afwijking op. Vijftig runs op een dinsdag: een campagne, of een lus?" },
+      ],
       metrics: [{ id: "normaal", label: "Normaal na een week", value: "vijftien runs, twee onzeker, nul uitzonderingen" }],
     },
     {
@@ -1695,9 +2060,13 @@ export const monitoringEnNoodstopScene = buildScene({
         "De gevaarlijkste storing is de stille: de webhook is losgekoppeld, de sleutel is verlopen. Er komt niets binnen, er is geen fout, en de samenvatting zegt braaf 'nul runs'. Niemand reageert op nul.",
         "Nul runs op een werkdag terwijl het gemiddelde van de afgelopen twee weken hoger ligt dan drie: aparte melding naar het storingskanaal. Stilte wordt een melding in plaats van een leeg vakje.",
       ],
-      flow: [["samenvatting", "storing", "event"]],
+      lead: "Stap 4: het stilte-alarm. Kijk waarom de gevaarlijkste storing geen foutmelding geeft.",
+      takeaway: "Stilte is pas een signaal als iets het hardop zegt.",
+      story: [
+        { at: "samenvatting", state: { samenvatting: "warn" }, tag: "let-op", say: "De gevaarlijkste storing is de stille. De webhook is losgekoppeld of de sleutel verlopen: er komt niets binnen, en er is geen fout.", lines: ["Dagsamenvatting: 'Runs: 0. Uitzonderingen: 0. Wachtrij: 0.'", "Niemand reageert op nul."] },
+        { at: "storing", flow: [["samenvatting", "storing", "event"]], state: { storing: "warn" }, tag: "voorbeeld", say: "Nul runs op een werkdag, terwijl het gemiddelde van twee weken hoger is dan drie? Dan volgt een aparte melding in het storingskanaal.", lines: ["'Nul runs op een werkdag. Controleer de webhook en de sleutel.'"] },
+      ],
       dim: ["trigger"],
-      state: { samenvatting: "warn", storing: "warn" },
     },
     {
       id: "testen",
@@ -1722,9 +2091,13 @@ export const monitoringEnNoodstopScene = buildScene({
         "Loop daarna naar een collega. Laat zien waar de noodstop staat en wat UIT doet. Vraag of die persoon het zonder jou zou durven.",
       ],
       callout: { title: "Wat de noodstop niet doet", body: "De noodstop stopt nieuwe runs. Hij draait niets terug. Daarom hoort hij bij een mens vóór elke onomkeerbare actie, niet in plaats daarvan." },
-      flow: [["collega", "noodstop", "request"], ["noodstop", "workflow", "data"], ["workflow", "log", "data"]],
-      state: { trigger: "ok", samenvatting: "ok", storing: "idle", collega: "ok" },
-      highlight: ["collega"],
+      lead: "Stap 5: test alle vier, en laat een collega de noodstop zien.",
+      takeaway: "Pas als een collega het zonder jou durft, is de noodstop af.",
+      story: [
+        { at: "noodstop", flow: [["collega", "noodstop", "request"], ["noodstop", "workflow", "data"], ["workflow", "log", "data"]], state: { trigger: "ok" }, tag: "voorbeeld", say: "Test elk onderdeel door de storing zelf te veroorzaken.", lines: ["Noodstop UIT, inzending sturen: de log zegt 'gestopt door noodstop'", "CRM-sleutel tijdelijk ongeldig: de foutmelding komt binnen", "Samenvatting met de hand draaien: vijf regels verschijnen", "Drempel stilte-alarm tijdelijk hoog: het alarm gaat af"] },
+        { at: "collega", state: { samenvatting: "ok", storing: "idle", collega: "ok" }, highlight: ["collega"], tag: "let-op", say: "Loop daarna naar een collega. Laat zien waar de noodstop staat en wat UIT doet, en vraag of die het zonder jou zou durven." },
+        { at: "noodstop", tag: "let-op", say: "De noodstop stopt nieuwe runs, maar draait niets terug. Hij vervangt dus niet de mens vóór een onomkeerbare actie." },
+      ],
     },
     {
       id: "check",
@@ -1740,6 +2113,10 @@ export const monitoringEnNoodstopScene = buildScene({
         ],
       },
       body: ["Om acht uur 's ochtends belt de eerste klant over een dubbele mail. Jij bent er niet. Wat moet er dan al staan?"],
+      lead: "Een ochtend zonder jou. Wie stopt het?",
+      story: [
+        { at: "collega", tag: "vraag", say: "Om acht uur belt de eerste klant over een dubbele mail. Jij bent er niet. Wat moet er dan al staan?", lines: ["Klant: 'Ik kreeg vannacht twee keer dezelfde mail van jullie.'", "Kantoormedewerker: 'Hij is er vandaag niet. Wat moet ik nu doen?'"] },
+      ],
       choice: {
         prompt: "Wie kan het stoppen, en waar?",
         options: [
@@ -1753,8 +2130,14 @@ export const monitoringEnNoodstopScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Een noodstop is een schakelaar voor de persoon die het als eerste merkt: op een plek zonder platformtoegang, als eerste stap in de workflow. Een foutmelding is pas bruikbaar als hij zegt wat er faalde en wat de ontvanger kan doen. Vijf regels per ochtend maken afwijkingen zichtbaar; een stilte-alarm maakt nul runs een melding. De noodstop draait niets terug."],
-      flow: "all",
-      state: { trigger: "ok", noodstop: "ok", workflow: "ok", log: "ok", storing: "ok", samenvatting: "ok", collega: "ok" },
+      lead: "Bewaken en stoppen, op een rij.",
+      takeaway: "Een noodstop voor wie het als eerste merkt, meldingen waar je iets mee kunt, en een ochtendoverzicht dat ook stilte meldt.",
+      story: [
+        { at: "noodstop", flow: "all", state: { trigger: "ok", noodstop: "ok", workflow: "ok", log: "ok", storing: "ok", samenvatting: "ok", collega: "ok" }, say: "De noodstop is een schakelaar voor wie het als eerste merkt: zonder platformtoegang, als eerste stap na de trigger." },
+        { at: "storing", say: "Een foutmelding is pas bruikbaar als hij zegt wat er faalde en wat de ontvanger kan doen." },
+        { at: "samenvatting", say: "Vijf regels per ochtend maken afwijkingen zichtbaar. Een stilte-alarm maakt van nul runs een melding." },
+        { at: "collega", tag: "let-op", say: "De noodstop draait niets terug. In module 7 bouw je deze onderdelen in een complete leadflow." },
+      ],
     },
   ],
 });
@@ -1763,6 +2146,13 @@ export const monitoringEnNoodstopScene = buildScene({
 export const bouwJeEigenVersieScene = buildScene({
   id: "bouw-je-eigen-versie",
   title: "Jouw leadflow, blok voor blok",
+  opening: {
+    about: "Je bouwt de leadflow uit de vorige les na, met je eigen formulier, categorieën, CRM en verzender.",
+    why: "In de vorige les zag je een complete leadflow gebouwd worden. Nu bouw je hem zelf, op de workflow die je al hebt, en test je elke stap door de uitzondering te veroorzaken.",
+    learn: ["De leadflow vertalen naar je eigen systemen", "Waar je afwijkt van het voorbeeld, en waar beter niet", "Stap voor stap testen, zodat je weet dat het werkt"],
+    doing: "Je bouwt mee in zes stappen, met een test per stap, en beslist wat je doet als de concepten heel goed worden.",
+    takeaway: "Je eigen werkende leadflow, een week in proef. In het eindproject maak je hem overdraagbaar.",
+  },
   objective: "Dezelfde blokken als de leadflow van Studio Noord, met jouw formulier, categorieën, CRM en verzender, en per stap een test die de uitzondering veroorzaakt.",
   outcomes: [
     "Hoe je de leadflow uit de vorige les vertaalt naar je eigen formulier, CRM en categorieën.",
@@ -1800,7 +2190,13 @@ export const bouwJeEigenVersieScene = buildScene({
         "Je bouwt dezelfde flow als in de vorige les, met jouw systemen en jouw aanvragen. Je bouwt verder op de workflow uit module 2, 4 en 6; je begint niet opnieuw. Leg de procestekening en je testset van twintig berichten naast je.",
         "Vul eerst op papier in: welk formulier, welke categorieën, waar de lead landt, wie het concept verstuurt. Een spreadsheet als CRM is voor je eerste versie prima; het systeem waar de lead landt, wissel je later zonder de rest te raken.",
       ],
-      show: ["formulier", "poort", "kwalificatie", "crm", "concept", "verzender"],
+      lead: "Dezelfde blokken als in de vorige les, maar met jouw systemen. Kijk wat je eerst op papier zet.",
+      takeaway: "Met vier antwoorden op papier weet je wat je in elk blok invult.",
+      story: [
+        { at: "formulier", show: ["formulier", "poort", "kwalificatie"], tag: "voorbeeld", say: "Je bouwt verder op de workflow uit module 2, 4 en 6; je begint niet opnieuw. Leg je procestekening en je twintig testberichten naast je." },
+        { at: "crm", show: ["crm", "concept", "verzender"], tag: "vraag", say: "Vul eerst op papier vier dingen in.", lines: ["Welk formulier? Bijvoorbeeld het offerteformulier op je website", "Welke categorieën? Bijvoorbeeld OFFERTE, VRAAG, OVERIG, ONZEKER", "Waar landt de lead? Voorlopig een spreadsheet 'Leads'", "Wie verstuurt het concept? Jij, vanuit je concepten-map"] },
+        { at: "crm", tag: "let-op", say: "Een spreadsheet als CRM is voor je eerste versie prima. Het systeem waar de lead landt, wissel je later zonder de rest te raken." },
+      ],
     },
     {
       id: "poort",
@@ -1824,8 +2220,13 @@ export const bouwJeEigenVersieScene = buildScene({
         "Test: twee inzendingen binnen een paar seconden. De tweede moet stoppen met 'dubbel'.",
       ],
       callout: { title: "Veldnamen uit je formuliertool", body: "Een veld dat in je formulier 'E-mailadres' heet, komt in de webhook soms binnen als 'email', 'fields.email' of een nummer. Kopieer de veldverwijzingen uit de echte testinzending; typ ze niet over." },
-      flow: [["formulier", "poort", "request"], { from: "poort", to: "uitzondering", tone: "error" }],
-      state: { poort: "ok", uitzondering: "warn" },
+      lead: "Trigger, noodstop en ontdubbeling. Kijk wat er gebeurt als hetzelfde formulier twee keer binnenkomt.",
+      takeaway: "De tweede inzending stopt bij de poort en komt niet verder.",
+      story: [
+        { at: "formulier", tag: "let-op", say: "Vervang de ingebouwde formulier-trigger door de trigger van je echte formulier. Kopieer de veldnamen uit een echte testinzending.", lines: ["'E-mailadres' in je formulier kan binnenkomen als 'email', 'fields.email' of een nummer"] },
+        { at: "poort", flow: [["formulier", "poort", "request"]], state: { poort: "ok" }, tag: "definitie", say: "Direct daarachter: eerst de noodstop, dan de ontdubbeling. Die herkent een inzending aan een uniek kenmerk.", lines: ["Het inzending-id, als je formulier dat meestuurt", "Anders: e-mail plus tijdstip op het uur plus de eerste vijftig tekens"] },
+        { at: "uitzondering", flow: [{ from: "poort", to: "uitzondering", tone: "error" }], state: { uitzondering: "warn" }, tag: "voorbeeld", say: "Test het: twee inzendingen binnen een paar seconden. De tweede moet stoppen met 'dubbel'.", lines: ["10:14:02 test@voorbeeld.nl · noodstop AAN · verwerkt", "10:14:05 test@voorbeeld.nl · noodstop AAN · dubbel, gestopt"] },
+      ],
     },
     {
       id: "kwalificatie",
@@ -1849,8 +2250,12 @@ export const bouwJeEigenVersieScene = buildScene({
         "Vervang in de kwalificatie-instructie de bedrijfscontext, de categorieën en de velden die je wilt extraheren. Laat de antwoordregels staan: vaste volgorde, leeg als onbekend, verzin niets. Knip het bericht af op 3.000 tekens vóór de node, en bouw de controle-node erachter.",
         "Test met je twintig berichten. Minder dan zestien goed: pas de omschrijvingen aan en draai opnieuw. Dit is de stap waar je de meeste tijd kwijt bent, en terecht.",
       ],
-      flow: [["poort", "kwalificatie", "data"]],
-      state: { kwalificatie: "ok", uitzondering: "idle" },
+      lead: "De kwalificatie met jouw categorieën. Kijk wat je vervangt en wat blijft staan.",
+      takeaway: "Jouw bedrijf gaat erin. De regels die het antwoord voorspelbaar maken, blijven.",
+      story: [
+        { at: "kwalificatie", flow: [["poort", "kwalificatie", "data"]], state: { kwalificatie: "ok", uitzondering: "idle" }, tag: "voorbeeld", say: "Vervang in de instructie wat over jouw bedrijf gaat. Laat de regels staan die het antwoord voorspelbaar maken.", lines: ["Vervang: de bedrijfscontext, je categorieën en de velden die je wilt", "Laat staan: vaste volgorde, leeg als onbekend, verzin niets", "Laat staan: afknippen op 3.000 tekens vóór de node", "Laat staan: de controle-node erachter"] },
+        { at: "kwalificatie", tag: "let-op", say: "Test met je twintig berichten. Minder dan zestien goed? Pas de omschrijvingen aan en draai opnieuw. Hier ben je de meeste tijd kwijt." },
+      ],
       metrics: [{ id: "score", label: "Score op je testset", value: "16 of meer van 20" }],
     },
     {
@@ -1873,8 +2278,13 @@ export const bouwJeEigenVersieScene = buildScene({
         "Alleen categorieën die een echte aanvraag zijn, gaan door. Vóór de CRM-stap: is het e-mailadres geldig? Zo niet: melding 'onvolledige lead' en stop. Dan zoeken op e-mail: bestaat het contact, notitie toevoegen, anders aanmaken. Timeout 20 seconden, drie retries; faalt het, dan naar de wachtrij en een melding.",
         "Test: een nep-e-mailadres, een bestaand contact, en een tijdelijk ongeldige CRM-sleutel.",
       ],
-      flow: [["kwalificatie", "crm", "data"], { from: "crm", to: "uitzondering", tone: "error" }],
-      state: { crm: "ok", uitzondering: "warn" },
+      lead: "Routering en CRM. Kijk hoe je test met leads die niet kloppen.",
+      takeaway: "Je test een stap door de uitzondering zelf te veroorzaken.",
+      story: [
+        { at: "crm", flow: [["kwalificatie", "crm", "data"]], state: { crm: "ok" }, tag: "voorbeeld", say: "Alleen echte aanvragen gaan door. Eerst de controle op het e-mailadres, dan zoeken: bestaat het contact al, of maak je een nieuw aan?" },
+        { at: "uitzondering", flow: [{ from: "crm", to: "uitzondering", tone: "error" }], state: { uitzondering: "warn" }, tag: "let-op", say: "Reageert het CRM niet? Wacht hooguit 20 seconden, probeer drie keer opnieuw, en zet de lead daarna in de wachtrij met een melding." },
+        { at: "crm", tag: "voorbeeld", say: "Test met drie gevallen die misgaan.", lines: ["Nep-e-mailadres: melding 'onvolledige lead', stop", "Bestaand contact: notitie toegevoegd, geen nieuw contact", "CRM-sleutel tijdelijk ongeldig: drie retries, dan wachtrij en melding"] },
+      ],
     },
     {
       id: "concept",
@@ -1893,9 +2303,13 @@ export const bouwJeEigenVersieScene = buildScene({
         "Test met drie echte aanvragen: zou je de concepten met één aanpassing versturen? Zo niet, dan is het meestal het stemprofiel.",
       ],
       callout: { title: "Het concept dat te goed is", body: "Is een concept zo compleet dat je het blind zou versturen, dan is dat een reden voor extra aandacht. Een model beweert iets over jouw bedrijf met evenveel overtuiging als wanneer het klopt. Lees elke zin met een belofte erin." },
-      flow: [["crm", "concept", "data"], ["concept", "verzender", "response"]],
-      state: { concept: "ok", verzender: "ok", uitzondering: "idle" },
-      highlight: ["verzender"],
+      lead: "Het concept, de melding en de taak. Kijk wat er wel en niet in een concept mag.",
+      takeaway: "Prijzen, termijnen en beloftes zijn aan de verzender, niet aan het model.",
+      story: [
+        { at: "concept", flow: [["crm", "concept", "data"]], state: { concept: "ok", uitzondering: "idle" }, tag: "voorbeeld", say: "Vervang het stemprofiel door het jouwe. De verboden blijven: geen prijzen, geen termijnen, geen beloftes.", lines: ["Niet: 'De verbouwing kost rond de € 8.000.'", "Niet: 'We kunnen in maart beginnen.'", "Wel: 'Dank voor je bericht over de verbouwing van je zolder.'", "Wel: 'Ik lees je wensen door en neem contact met je op.'"] },
+        { at: "verzender", flow: [["concept", "verzender", "response"]], state: { verzender: "ok" }, highlight: ["verzender"], tag: "let-op", say: "Het concept gaat naar de concepten-map van wie verstuurt, nooit naar de lead. Daarna volgen de interne melding en de opvolgtaak." },
+        { at: "concept", tag: "let-op", say: "Test met drie echte aanvragen. Is een concept zo goed dat je het blind zou versturen? Lees dan extra goed: een model klinkt even zeker als het fout zit." },
+      ],
     },
     {
       id: "live",
@@ -1920,8 +2334,13 @@ export const bouwJeEigenVersieScene = buildScene({
         "Kopieer de samenvatting-workflow uit module 6 en richt hem op deze log. Zet de workflow aan en wissel naar het productieadres. Stuur één echte testinzending via de live website en volg hem door de log.",
         "Laat hem een week draaien met de goedkeuring erin en kijk elke ochtend naar de vijf regels.",
       ],
-      flow: [["formulier", "poort", "request"], ["poort", "kwalificatie", "data"], ["kwalificatie", "crm", "data"], ["crm", "concept", "data"], ["concept", "verzender", "response"]],
-      state: { formulier: "ok", poort: "ok", kwalificatie: "ok", crm: "ok", concept: "ok", verzender: "ok" },
+      lead: "Samenvatting, stilte-alarm en live. Kijk hoe je één echte inzending door de log volgt.",
+      takeaway: "Elke logregel is een blok. Zie je ze allemaal, dan draait de flow van begin tot eind.",
+      story: [
+        { at: "formulier", tag: "voorbeeld", say: "Kopieer de samenvatting-workflow uit module 6 en richt hem op deze log. Zet de workflow aan en wissel naar het productieadres." },
+        { at: "verzender", flow: [["formulier", "poort", "request"], ["poort", "kwalificatie", "data"], ["kwalificatie", "crm", "data"], ["crm", "concept", "data"], ["concept", "verzender", "response"]], state: { formulier: "ok", poort: "ok", kwalificatie: "ok", crm: "ok", concept: "ok", verzender: "ok" }, tag: "voorbeeld", say: "Stuur één echte testinzending via de live website en volg hem door de log.", lines: ["Poort: noodstop AAN, niet dubbel", "Kwalificatie: OFFERTE", "CRM: nieuw contact aangemaakt", "Concept klaar in de concepten-map; melding en opvolgtaak aangemaakt"] },
+        { at: "verzender", tag: "let-op", say: "Laat hem een week draaien met de goedkeuring erin, en kijk elke ochtend naar de vijf regels." },
+      ],
     },
     {
       id: "check",
@@ -1941,6 +2360,10 @@ export const bouwJeEigenVersieScene = buildScene({
         ],
       },
       body: ["Na een paar dagen zijn de concepten zo goed dat je ze bijna blind verstuurt. Wat doe je met de goedkeuring?"],
+      lead: "De concepten zijn goed. Wat doe je met de goedkeuring?",
+      story: [
+        { at: "concept", tag: "vraag", say: "Na een paar dagen zijn de concepten zo goed dat je ze bijna blind verstuurt. Lees concept twaalf. Wat doe je met de goedkeuring?", lines: ["Hoi Anouk,", "Dank voor je bericht over je zolder. Leuk plan!", "We kunnen binnen zes weken beginnen.", "Ik hoor graag wanneer het je uitkomt om langs te komen."] },
+      ],
       choice: {
         prompt: "De concepten zijn goed. En nu?",
         options: [
@@ -1954,8 +2377,13 @@ export const bouwJeEigenVersieScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Dezelfde blokken, jouw systemen. Een spreadsheet als CRM is voor de eerste versie prima. Veldnamen kopieer je uit een echte inzending. Test elke stap door de uitzondering te veroorzaken: dubbel, UIT, ongeldig adres, bestaand contact, ongeldige sleutel. Een week draaien met goedkeuring en dagelijks vijf regels lezen, vóór je het eindproject afrondt."],
-      flow: "all",
-      state: { formulier: "ok", poort: "ok", kwalificatie: "ok", crm: "ok", concept: "ok", verzender: "ok", uitzondering: "ok" },
+      lead: "Je eigen leadflow, en hoe je weet dat hij werkt.",
+      takeaway: "Een week draaien met goedkeuring en elke ochtend vijf regels lezen, vóór je het eindproject afrondt.",
+      story: [
+        { at: "formulier", flow: "all", state: { formulier: "ok", poort: "ok", kwalificatie: "ok", crm: "ok", concept: "ok", verzender: "ok", uitzondering: "ok" }, say: "Dezelfde blokken, jouw systemen. Een spreadsheet als CRM is voor de eerste versie prima; veldnamen kopieer je uit een echte inzending." },
+        { at: "uitzondering", tag: "let-op", say: "Test elke stap door de uitzondering zelf te veroorzaken.", lines: ["Dubbele inzending, noodstop UIT, ongeldig adres", "Bestaand contact, ongeldige sleutel"] },
+        { at: "verzender", say: "Laat de flow een week draaien met goedkeuring, en lees elke ochtend de vijf regels. Daarna rond je het eindproject af." },
+      ],
     },
   ],
 });
@@ -1964,6 +2392,13 @@ export const bouwJeEigenVersieScene = buildScene({
 export const eindprojectMyFirstAiAutomationScene = buildScene({
   id: "eindproject-my-first-ai-automation",
   title: "Van werkend naar overdraagbaar",
+  opening: {
+    about: "Je maakt je werkende leadflow overdraagbaar: vijf onderdelen waarmee een collega hem kan uitleggen, bewaken en stoppen.",
+    why: "Je flow draait. Zolang alleen jij weet hoe hij werkt, is het een hobbyproject. Dit eindproject brengt alles uit de cursus samen.",
+    learn: ["Een architectuurcanvas vanuit de werkende flow", "Bewijs per uitzondering en per checklistpunt", "Documentatie en een noodstop die een collega zelf heeft bediend"],
+    doing: "Je loopt de vijf onderdelen langs en beslist wat je collega doet als een klant twee mails krijgt terwijl jij weg bent.",
+    takeaway: "My First AI Automation: een flow die ook zonder jou kan draaien. Kijk na een week terug in de log, en daarna elke maand.",
+  },
   objective: "Vijf deliverables die bij elkaar horen: een collega kan de flow uitleggen, bewaken en stopzetten zonder jou te bellen.",
   outcomes: [
     "Een architectuurcanvas en een werkende workflow, met de uitzonderingen aantoonbaar getest.",
@@ -1994,8 +2429,13 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         takeaway: "Het verschil zit niet in de workflow, maar in wat een ander ermee kan.",
       },
       body: ["Een workflow die werkt op jouw laptop, in jouw hoofd, met jouw kennis van waar alles staat, is een hobbyproject. Een workflow die een collega kan uitleggen, stopzetten en herstarten zonder jou te bellen, is in productie. Het eindproject is die stap: vijf dingen, en ze horen bij elkaar."],
-      show: ["workflow", "collega"],
-      state: { workflow: "ok" },
+      lead: "Dezelfde workflow kan een hobbyproject zijn of in productie draaien. Kijk waar het verschil zit.",
+      takeaway: "Het verschil zit niet in de workflow, maar in wat een ander ermee kan.",
+      story: [
+        { at: "workflow", show: ["workflow"], state: { workflow: "ok" }, tag: "definitie", say: "Een workflow die alleen werkt met jouw kennis van waar alles staat, is een hobbyproject.", lines: ["Draait op jouw laptop", "Alleen jij weet waar alles staat", "Stopt niet als jij weg bent"] },
+        { at: "collega", show: ["collega"], tag: "definitie", say: "In productie betekent: een collega kan de flow uitleggen, stopzetten en herstarten zonder jou te bellen." },
+        { at: "workflow", say: "Het eindproject is die stap: vijf onderdelen die bij elkaar horen.", lines: ["Architectuurcanvas", "Bewijs van de uitzonderingen", "Checklist met bewijs", "Documentatie en een geoefende noodstop"] },
+      ],
     },
     {
       id: "canvas",
@@ -2018,8 +2458,12 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         "Vul het canvas in vanuit je werkende flow, niet vanuit je plan van module 1. De trigger precies, de velden met hun echte veldnamen, de beslissingen en categorieën, de acties in volgorde, de output, en alle uitzonderingspaden die je hebt gebouwd.",
         "Leg het naast je tekening uit module 1. De verschillen zijn de dingen die je tijdens het bouwen hebt ontdekt.",
       ],
-      flow: [{ from: "canvas", to: "workflow", kind: "dependency" }],
-      state: { canvas: "ok" },
+      lead: "Het canvas, ingevuld vanuit wat er echt draait. Kijk wat er veranderd is sinds module 1.",
+      takeaway: "De verschillen tussen plan en werkende flow zijn wat je tijdens het bouwen hebt ontdekt.",
+      story: [
+        { at: "canvas", flow: [{ from: "canvas", to: "workflow", kind: "dependency" }], state: { canvas: "ok" }, tag: "voorbeeld", say: "Vul de zes blokken in vanuit je werkende flow, niet vanuit je plan. Met de echte veldnamen en alle uitzonderingspaden.", lines: ["Trigger: webhook van het offerteformulier", "Input: fields.naam, fields.email, fields.bericht", "Logica: AI-node plus controle, ONZEKER als uitweg", "Uitzonderingen: dubbel, onvolledig, CRM weg, AI weg"] },
+        { at: "canvas", tag: "vraag", say: "Leg het naast je tekening uit module 1. Wat is er anders?", lines: ["Plan: 'AI deelt in'. Werkend: AI-node plus controle.", "Plan: geen uitzonderingen. Werkend: vier uitzonderingspaden."] },
+      ],
     },
     {
       id: "bewijs",
@@ -2044,8 +2488,12 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         "Veroorzaak de uitzonderingen één voor één en maak van elk een schermafbeelding van de logregel: dubbele inzending, noodstop UIT, ongeldig e-mailadres, ONZEKER, CRM onbereikbaar, AI-stap onbereikbaar.",
         "Dit is geen bureaucratie. Wie over een half jaar iets wijzigt, kan deze zes opnieuw veroorzaken en zien of alles nog werkt.",
       ],
-      flow: [{ from: "bewijs", to: "workflow", kind: "dependency" }],
-      state: { bewijs: "ok" },
+      lead: "Bewijs dat de uitzonderingen werken. Kijk welke zes je zelf veroorzaakt.",
+      takeaway: "Wie later iets wijzigt, veroorzaakt deze zes opnieuw en ziet of alles nog werkt.",
+      story: [
+        { at: "bewijs", flow: [{ from: "bewijs", to: "workflow", kind: "dependency" }], state: { bewijs: "ok" }, tag: "voorbeeld", say: "Veroorzaak de uitzonderingen één voor één, en maak van elke logregel een schermafbeelding.", lines: ["Dubbele inzending: 'dubbel, gestopt'. Noodstop UIT: 'gestopt door noodstop'", "Ongeldig e-mailadres: 'onvolledige lead'. Onduidelijk bericht: ONZEKER", "CRM onbereikbaar: 'naar wachtrij'", "AI-stap onbereikbaar: ONZEKER, naar een mens"] },
+        { at: "bewijs", tag: "definitie", say: "Dit is geen bureaucratie, maar je regressietest. Wie over een half jaar iets wijzigt, veroorzaakt deze zes opnieuw.", lines: ["Regressietest: na een wijziging controleren of wat werkte, nog steeds werkt"] },
+      ],
       metrics: [{ id: "uitzonderingen", label: "Uitzonderingen veroorzaakt", value: "zes, elk met een logregel" }],
     },
     {
@@ -2070,8 +2518,12 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         "Retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten, noodstop. Zet bij elk punt één regel bewijs: waar het zit en hoe je het hebt getest. Bijvoorbeeld: 'Retries: CRM-node, 3x, getest met ongeldige sleutel op 3 oktober.'",
         "Een punt dat je niet kunt onderbouwen, is niet afgevinkt. Dat is geen falen; het is je takenlijst voor volgende week.",
       ],
-      flow: [{ from: "checklist", to: "workflow", kind: "dependency" }, { from: "bewijs", to: "checklist", kind: "dependency" }],
-      state: { checklist: "ok" },
+      lead: "De betrouwbaarheidschecklist. Kijk wanneer een punt echt afgevinkt is.",
+      takeaway: "Een punt zonder bewijs is niet afgevinkt. Het staat op je lijst voor volgende week.",
+      story: [
+        { at: "checklist", flow: [{ from: "checklist", to: "workflow", kind: "dependency" }, { from: "bewijs", to: "checklist", kind: "dependency" }], state: { checklist: "ok" }, tag: "voorbeeld", say: "Acht punten, elk met één regel bewijs: waar het zit en hoe je het testte.", lines: ["Retries: CRM-node, 3x, getest met ongeldige sleutel op 3 oktober", "Ontdubbeling: poort, getest met twee inzendingen op 3 oktober", "Goedkeuring: concepten-map, niets gaat direct naar de lead", "Fallback: nog niet getest"] },
+        { at: "checklist", tag: "let-op", say: "Kun je een punt niet onderbouwen, dan is het niet afgevinkt. Dat is geen falen; het is je takenlijst voor volgende week.", lines: ["De acht: retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten, noodstop"] },
+      ],
     },
     {
       id: "documentatie",
@@ -2097,8 +2549,12 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         "Eén pagina, voor iemand die de cursus niet heeft gedaan: wat doet het in drie zinnen, waar staat alles, de normale dag, wat te doen bij elke soort melding, de noodstop, en wat je nooit doet.",
         "Laat de pagina lezen door de collega die hem moet kunnen gebruiken. Elke vraag die diegene stelt, is een zin die ontbreekt.",
       ],
-      flow: [{ from: "canvas", to: "doc", kind: "arrow" }, ["doc", "collega", "data"]],
-      state: { doc: "ok" },
+      lead: "Eén pagina voor een collega die de cursus niet deed. Kijk wat erop moet.",
+      takeaway: "Elke vraag die je collega stelt, is een zin die nog ontbreekt.",
+      story: [
+        { at: "doc", flow: [{ from: "canvas", to: "doc", kind: "arrow" }], state: { doc: "ok" }, tag: "voorbeeld", say: "Eén pagina voor iemand die de cursus niet heeft gedaan: wat het doet, waar alles staat, en wat te doen bij elke melding.", lines: ["Wat het doet: elke aanvraag via de site komt als concept in de concepten-map", "Waar alles staat: workflow 'Leadflow', spreadsheet 'Noodstop', kanaal 'storingen'", "Noodstop: zet de cel op UIT en meld het in het storingskanaal", "Nooit: een concept versturen zonder het te lezen"] },
+        { at: "collega", flow: [["doc", "collega", "data"]], tag: "let-op", say: "Laat de pagina lezen door de collega die hem moet gebruiken. Elke vraag die diegene stelt, is een zin die ontbreekt." },
+      ],
     },
     {
       id: "noodstop",
@@ -2119,9 +2575,12 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         "Loop met een collega naar de plek waar de noodstop staat. Laat diegene de schakelaar zelf op UIT zetten, een testinzending sturen, de logregel 'gestopt' zien, en hem terugzetten.",
         "Noteer onder de documentatie de naam van de tweede persoon en de datum waarop die het heeft geoefend.",
       ],
-      flow: [{ from: "noodstop", to: "workflow", kind: "dependency" }, ["collega", "noodstop", "request"]],
-      state: { noodstop: "ok", collega: "ok" },
-      highlight: ["collega"],
+      lead: "De noodstop overdragen. Kijk wat je collega zelf moet doen.",
+      takeaway: "Zelf omgezet, de logregel gezien, teruggezet: nu kan het ook zonder jou.",
+      story: [
+        { at: "noodstop", flow: [{ from: "noodstop", to: "workflow", kind: "dependency" }, ["collega", "noodstop", "request"]], state: { noodstop: "ok" }, tag: "voorbeeld", say: "Laat je collega de schakelaar zelf op UIT zetten, een testinzending sturen, de logregel zien, en hem terugzetten.", lines: ["Collega: 'Cel op UIT gezet en een testinzending gestuurd.'", "Log: '10:41 gestopt door noodstop'", "Collega: 'Zie ik. Ik zet hem weer op AAN.'"] },
+        { at: "collega", state: { collega: "ok" }, highlight: ["collega"], say: "Noteer onder de documentatie de naam van de tweede persoon en de datum waarop die het heeft geoefend." },
+      ],
     },
     {
       id: "check",
@@ -2139,6 +2598,10 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
         ],
       },
       body: ["Morgenochtend belt een klant dat hij twee mails kreeg, en jij bent niet bereikbaar. Wat moet je collega dan doen?"],
+      lead: "Morgenochtend, en jij bent weg. Wat gebeurt er?",
+      story: [
+        { at: "collega", tag: "vraag", say: "Morgenochtend krijgt een klant twee keer dezelfde mail, en jij bent niet bereikbaar. Wat doet je collega?", lines: ["Onderwerp: twee keer dezelfde mail?", "'Ik kreeg vanochtend twee keer dezelfde bevestiging van jullie.'", "'Klopt dat, of is er iets misgegaan?'"] },
+      ],
       choice: {
         prompt: "Twee mails bij een klant, jij bent weg. Wat doet je collega?",
         options: [
@@ -2152,8 +2615,13 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Van werkend naar overdraagbaar: canvas, bewijs van de uitzonderingen, checklist met bewijs, documentatie op één pagina, een noodstop die iemand anders heeft geoefend. Kijk na een week terug in de log met vier vragen: juiste labels, concepten zonder aanpassing, onvoorziene uitzonderingen, tijd per lead tegenover je nulmeting. Daarna elke maand een half uur."],
-      flow: "all",
-      state: { workflow: "ok", canvas: "ok", bewijs: "ok", checklist: "ok", doc: "ok", noodstop: "ok", collega: "ok" },
+      lead: "Van werkend naar overdraagbaar, en hoe je daarna bijhoudt of het goed gaat.",
+      takeaway: "Een flow die een collega kan uitleggen, bewaken en stoppen. Kijk na een week terug in de log, daarna elke maand een half uur.",
+      story: [
+        { at: "workflow", flow: "all", state: { workflow: "ok", canvas: "ok", bewijs: "ok", checklist: "ok", doc: "ok", noodstop: "ok", collega: "ok" }, tag: "definitie", say: "Van werkend naar overdraagbaar: vijf onderdelen die bij elkaar horen.", lines: ["Canvas vanuit de werkende flow", "Bewijs van de zes uitzonderingen, en een checklist met bewijs", "Documentatie op één pagina", "Een noodstop die iemand anders heeft geoefend"] },
+        { at: "checklist", tag: "vraag", say: "Kijk na een week terug in de log, met vier vragen.", lines: ["Kloppen de labels?", "Gaan de concepten zonder aanpassing de deur uit?", "Zijn er uitzonderingen die je niet voorzag?", "Hoeveel tijd kost een lead nu, tegenover je nulmeting?"] },
+        { at: "collega", say: "Daarna kijk je elke maand een half uur. Zo merk je op tijd als er iets verandert." },
+      ],
     },
   ],
 });

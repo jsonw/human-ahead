@@ -1,4 +1,10 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/**
+ * Leermomenten bij een vaste tijdlijn: de kijkwijzer (guide) en de nummers (marks) komen uit
+ * dezelfde lijst, zodat ze nooit uit elkaar lopen. `t` is het begin van het moment op de tijdlijn.
+ */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Patroon: systeemarchitectuur.
@@ -9,6 +15,13 @@ import { defineScene } from "@/engine/types";
 export const vijfLagenWebappScene = defineScene({
   id: "vijf-lagen-webapp",
   title: "Frontend, backend, database, authenticatie, hosting",
+  opening: {
+    about: "De vijf lagen van een webapp, gevolgd aan de hand van één klik van Sam: frontend, authenticatie, backend, database en hosting.",
+    why: "Een gegenereerde app levert alle lagen tegelijk. Wie de lagen kent, weet waar hij moet kijken als het om rechten en sleutels gaat.",
+    learn: ["De vijf lagen en wat elke laag wel en niet mag", "Waar de controle 'mag deze gebruiker dit zien' thuishoort", "Hoe Next.js, Supabase en Vercel op die lagen passen"],
+    doing: "Je volgt één klik door de lagen, kiest waar een geheime sleutel hoort, en beoordeelt een projectenpagina.",
+    takeaway: "Een kaart van de vijf lagen. In de volgende les zie je hoe een verzoek aan een API en het antwoord werken.",
+  },
   outcomes: ["De vijf lagen waaruit elke moderne webapp bestaat, en wat elke laag wel en niet mag.", "Waar een controle als 'mag deze gebruiker dit zien' thuishoort, en waarom nooit alleen in het scherm.", "Hoe Next.js, Supabase en Vercel op die lagen passen."],
   objects: [
     { id: "sam", kind: "owner", label: "Sam", sub: "eigenaar Studio Noord", about: "Gebruikt de projectenapp van Studio Noord als eigenaar en mag alle projecten zien.", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
@@ -48,6 +61,13 @@ export const vijfLagenWebappScene = defineScene({
         takeaway: "Het scherm is één laag. De beslissingen die ertoe doen, zitten in de lagen eronder.",
       },
       body: ["Als je een app laat genereren, krijg je alle lagen tegelijk. De beslissingen die ertoe doen, wie mag wat, waar staan de gegevens, waar staan de sleutels, spelen zich af in lagen die je niet ziet. Wie de lagen kent, weet waar hij moet kijken."],
+      lead: "Sam opent de projectenapp van Studio Noord. Kijk wat hij ziet, en wat niet.",
+      takeaway: "Het scherm is één laag. De beslissingen die ertoe doen, zitten in de lagen eronder.",
+      ...moments([
+        { t: 0, at: "sam", say: "Sam is eigenaar van Studio Noord en opent de projectenapp. Hij ziet een projectenlijst, knoppen en formulieren." },
+        { t: 700, at: "frontend", tag: "let-op", say: "Wat hij niet ziet, is waar de belangrijke beslissingen vallen.", lines: ["Wie welk project mag zien", "Waar de gegevens staan", "Waar de sleutels staan"] },
+        { t: 1050, at: "frontend", say: "Laat je een app genereren, dan krijg je alle lagen tegelijk. Wie de lagen kent, weet waar hij moet kijken." },
+      ]),
       changes: ["Sam en de frontend"],
       alt: "Links staat Sam, daarnaast een applicatiescherm: de frontend. Een lijn verbindt beide; de frontend licht op.",
       timeline: [
@@ -69,6 +89,12 @@ export const vijfLagenWebappScene = defineScene({
         takeaway: "Alles in de frontend staat op de computer van de gebruiker, dus binnen zijn bereik.",
       },
       body: ["Alles wat in de browser draait: schermen, knoppen, formulieren. Het staat op de computer van de gebruiker, die er alles in kan lezen en veranderen. Een knop verbergen is daarom geen beveiliging. Een sleutel in de frontend is een sleutel voor iedereen."],
+      lead: "Laag 1: de frontend. Kijk wie er allemaal bij kan.",
+      takeaway: "Alles in de frontend staat op de computer van de gebruiker, dus binnen zijn bereik.",
+      ...moments([
+        { t: 0, at: "frontend", tag: "definitie", say: "De frontend is alles wat in de browser draait: schermen, knoppen, formulieren. Het staat op de computer van de gebruiker." },
+        { t: 200, at: "frontend", tag: "let-op", say: "De gebruiker kan er alles in lezen en veranderen. Een knop verbergen is daarom geen beveiliging.", lines: ["Verborgen knop 'Alle projecten': via de browser weer zichtbaar te maken", "Een sleutel in de code van de pagina: door iedereen te lezen en te gebruiken"] },
+      ]),
       changes: ["Frontend: zichtbaar en aanpasbaar"],
       metrics: [{ id: "lagen", label: "Lagen", value: "1 van 5" }],
       alt: "De frontend krijgt een waarschuwingsmarkering: alles hierin is zichtbaar voor de gebruiker.",
@@ -93,6 +119,13 @@ export const vijfLagenWebappScene = defineScene({
         takeaway: "Het bewijs zegt wie je bent. Wat je mag, beslist een andere laag.",
       },
       body: ["Sam typt e-mail en wachtwoord. De authenticatiedienst controleert ze en geeft een toegangsbewijs terug: 'dit is Sam, rol eigenaar, geldig tot vanavond'. De browser stuurt dat bewijs voortaan bij elk verzoek mee. Inloggen is het makkelijke deel; rechten zijn waar het misgaat."],
+      lead: "Laag 4: authenticatie. Kijk hoe Sam laat zien wie hij is.",
+      takeaway: "Het toegangsbewijs zegt wie je bent. Wat je mag, beslist een andere laag.",
+      ...moments([
+        { t: 0, at: "auth", tag: "definitie", say: "Authenticatie controleert wie je bent. Sam typt zijn e-mailadres en wachtwoord." },
+        { t: 1900, at: "auth", tag: "voorbeeld", say: "De dienst geeft een toegangsbewijs terug. De browser stuurt het voortaan bij elk verzoek mee.", lines: ["Gebruiker: Sam", "Rol: eigenaar", "Geldig tot: vanavond 23:59"] },
+        { t: 2550, at: "auth", tag: "let-op", say: "Inloggen is het makkelijke deel. Het gaat vaker mis bij de rechten: wat iemand mag zien en doen." },
+      ]),
       changes: ["Authenticatiedienst", "Toegangsbewijs terug naar de browser"],
       metrics: [{ id: "lagen", label: "Lagen", value: "2 van 5" }],
       alt: "Onder de frontend verschijnt een beveiligingsblok. Een pakketje gaat van de frontend naar de dienst en een groen pakketje komt terug: het toegangsbewijs.",
@@ -128,6 +161,14 @@ export const vijfLagenWebappScene = defineScene({
         "De database geeft alleen rijen terug die bij die regel passen. Als frontend en backend allebei een fout maken, is de database de laatste verdedigingslinie.",
       ],
       callout: { title: "Niet omdat de knop zichtbaar was", body: "Zet je de controle alleen in de frontend, dan kan een ontwerper met wat kennis van URL's alsnog elk project opvragen. De frontend is zijn computer." },
+      lead: "Laag 2 en 3: backend en database. Kijk waar de controle plaatsvindt.",
+      takeaway: "De controle zit op de server en in de database, waar de gebruiker niet bij kan.",
+      ...moments([
+        { t: 0, at: "backend", tag: "definitie", say: "Sam klikt op een project. De browser vraagt de gegevens op bij de backend, met het toegangsbewijs erbij." },
+        { t: 1700, at: "backend", tag: "definitie", say: "Op de server controleert de backend of Sam dit project mag zien.", lines: ["Eigenaren zien alle projecten", "Ontwerpers zien alleen hun eigen projecten"] },
+        { t: 2350, at: "db", tag: "voorbeeld", say: "De database geeft alleen rijen terug die bij die regel passen.", lines: ["Sam, eigenaar: alle projecten", "Noor, ontwerper: alleen haar eigen projecten", "Noor, met een aangepaste URL: nog steeds alleen haar eigen projecten"] },
+        { t: 3700, at: "project", tag: "let-op", say: "Maken frontend en backend allebei een fout, dan is de database de laatste verdediging. Pas daarna ziet Sam het project." },
+      ]),
       changes: ["Backend", "Database", "Project terug naar Sam"],
       metrics: [{ id: "lagen", label: "Lagen", value: "4 van 5" }],
       alt: "Backend en database verschijnen rechts. Een pakketje met het toegangsbewijs reist van de frontend via de backend naar de database; alleen de toegestane rijen komen terug en het project verschijnt bij Sam.",
@@ -170,6 +211,12 @@ export const vijfLagenWebappScene = defineScene({
         "De hostingdienst zet de app op internet en bewaart de omgevingsvariabelen: instellingen en sleutels die de backend nodig heeft, buiten de code. Supabase heeft een publieke sleutel (publishable key) die binnen de toegangsregels werkt, en een geheime sleutel (secret key, voorheen service-role) die ze allemaal omzeilt.",
         "Waar zet je die tweede sleutel?",
       ],
+      lead: "Laag 5: hosting. En waar laat je de geheime sleutel?",
+      ...moments([
+        { t: 0, at: "hosting", tag: "definitie", say: "De hosting zet de app op internet en bewaart de omgevingsvariabelen: instellingen en sleutels, buiten de code." },
+        { t: 500, at: "sleutel", tag: "voorbeeld", say: "Supabase heeft twee sleutels met een heel ander bereik.", lines: ["Publieke sleutel (publishable key): werkt binnen de toegangsregels", "Geheime sleutel (secret key, voorheen service role): omzeilt alle toegangsregels"] },
+        { t: 920, at: "sleutel", tag: "vraag", say: "Waar zet je die geheime sleutel?" },
+      ]),
       changes: ["Hosting", "Geheime sleutel"],
       metrics: [{ id: "lagen", label: "Lagen", value: "5 van 5" }],
       alt: "Een hostingblok verschijnt met een boog naar de backend, en daarnaast een rood document: de geheime sleutel. De keuze bepaalt waar de sleutel terechtkomt.",
@@ -231,6 +278,10 @@ export const vijfLagenWebappScene = defineScene({
         ],
       },
       body: ["De app toont per gebruiker alleen zijn eigen gegevens. Zijn de rechten daarmee geregeld?"],
+      lead: "Elke gebruiker ziet alleen zijn eigen projecten. Zijn de rechten daarmee geregeld?",
+      ...moments([
+        { t: 0, at: "frontend", tag: "voorbeeld", say: "Zo werkt de projectenpagina nu.", lines: ["1. De pagina vraagt alle projecten op.", "2. De pagina toont alleen de projecten van wie is ingelogd.", "3. Noor ziet op haar scherm alleen haar eigen drie projecten."] },
+      ]),
       changes: ["Nadruk op de lagen"],
       alt: "Alle lagen in beeld. De keuze wijst de laag aan waar rechten worden afgedwongen.",
       timeline: [{ action: "focus", target: "camera", start: 0, duration: 700, on: ["frontend", "backend", "db"], padding: 1.4 }],
@@ -247,6 +298,13 @@ export const vijfLagenWebappScene = defineScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vijf lagen, elk met één taak. De frontend is de computer van de gebruiker: niets daar is geheim of afgedwongen. Rechten horen in de backend en de database. Sleutels staan in omgevingsvariabelen aan de serverkant. Eén verkeerd voorvoegsel maakt een sleutel openbaar."],
+      lead: "Vijf lagen, elk met één taak.",
+      takeaway: "Rechten in de backend en de database, sleutels aan de serverkant, en niets geheims in de frontend.",
+      ...moments([
+        { t: 0, at: "frontend", tag: "let-op", say: "De frontend is de computer van de gebruiker. Niets daar is geheim, en niets wordt daar afgedwongen." },
+        { t: 1150, at: "backend", say: "Rechten horen in de backend en de database, waar de gebruiker niet bij kan." },
+        { t: 2950, at: "sleutel", tag: "let-op", say: "Sleutels staan in omgevingsvariabelen aan de serverkant. Eén verkeerd voorvoegsel, zoals NEXT_PUBLIC_ in Next.js, maakt een sleutel openbaar." },
+      ]),
       changes: ["De vijf lagen in één beeld"],
       alt: "Alle lagen staan in beeld: Sam, frontend, authenticatie, backend, database, hosting en de sleutel bij de hosting. Een pakketje loopt de keten af en het project komt bij Sam terug.",
       timeline: [

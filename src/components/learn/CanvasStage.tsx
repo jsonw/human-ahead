@@ -188,6 +188,10 @@ export function CanvasStage({
     }, 0);
     return () => window.clearTimeout(t);
   }, [hasOpening, stepKey, scene.steps.length, introHref]);
+  // Wie via de stappenbalk naar een andere stap springt, is begonnen: de opening gaat weg.
+  useEffect(() => {
+    if (sceneStep > 0 && decided.current) setOpeningOn(false);
+  }, [sceneStep]);
   // Waar je gebleven was (alleen in deze browser; de voortgang van de les zelf staat in het LMS).
   useEffect(() => {
     if (!opening || openingOn || !decided.current) return;

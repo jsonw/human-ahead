@@ -1,4 +1,7 @@
-import { defineScene } from "@/engine/types";
+import { defineScene, type StoryBeat } from "@/engine/types";
+
+/** Leermomenten bij een vaste tijdlijn: de momenten, met dezelfde zinnen als kijkwijzer en hun object als nummer. */
+const moments = (story: StoryBeat[]) => ({ story, guide: story.map((b) => b.say), marks: story.map((b) => b.at ?? "") });
 
 /**
  * Patroon: interactieve vergelijking.
@@ -9,6 +12,13 @@ import { defineScene } from "@/engine/types";
 export const trucjeOfBriefingScene = defineScene({
   id: "trucje-of-briefing",
   title: "Waarom context belangrijker is dan de perfecte prompt",
+  opening: {
+    about: "Waarom een goede briefing meer oplevert dan de perfecte prompt.",
+    why: "In de vorige les zag je dat het model alleen het venster ziet. Nu zie je wat er gebeurt als je dat venster vult met een trucje of met een briefing.",
+    learn: ["Waarom 'de perfecte prompt' niet bestaat, en wat wel", "Het verschil tussen een trucje en een briefing", "Een snelle test om te zien of een opdracht gaat werken"],
+    doing: "Je vergelijkt drie versies van dezelfde opdracht en kiest de vraag waarmee je elke opdracht test.",
+    takeaway: "Een snelle test voor elke opdracht. In de volgende les werk je de zes onderdelen van een briefing uit.",
+  },
   // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
   layout: { allowOverlap: [["collega", "model"]], grid: { jij: [0, 0], model: [1, 0], collega: [1, 0], venster: [2, 0], resultaat: [3, 0], trucje: [0, 1], doel: [1, 1], context: [2, 1], grenzen: [3, 1], materiaal: [1, 2], vorm: [2, 2], criteria: [3, 2] } },
   outcomes: ["Waarom \"de perfecte prompt\" niet bestaat, en wat er wél bestaat.", "Het verschil tussen een trucje en een briefing.", "Hoe je in één zin kunt zien of een opdracht gaat werken."],
@@ -43,6 +53,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "collega",
       title: "\"Schrijf een nieuwsbrief.\" Wat krijg je?",
       badge: "probleem",
+      lead: "Je neemt een nieuwe collega aan en geeft één zin als opdracht. Kijk wat je terugkrijgt.",
+      takeaway: "De collega kan schrijven. Hij weet alleen niet voor wie, waarover of waarom.",
+      ...moments([
+        { t: 0, at: "collega", say: "Stel: je neemt een nieuwe collega aan. Slim, snel en goed in schrijven, maar hij weet nog niets van je bedrijf." },
+        { t: 850, at: "jij", tag: "voorbeeld", say: "Op de eerste dag geef je één zin als opdracht.", lines: ["Jij: 'Schrijf een nieuwsbrief.'"] },
+        { t: 1500, at: "resultaat", tag: "voorbeeld", say: "Je krijgt iets algemeens. Niet omdat de collega slecht is, maar omdat je niets hebt verteld.", lines: ["'Beste lezer, in deze nieuwsbrief praten we je graag bij over de laatste ontwikkelingen bij ons bedrijf.'"] },
+      ]),
       example: {
         kind: "chat",
         title: "De eerste dag van de nieuwe collega",
@@ -71,6 +88,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "model",
       title: "Precies dat gebeurt met een AI-assistent",
       badge: "idee",
+      lead: "Met een AI-assistent gebeurt precies hetzelfde.",
+      takeaway: "Het model heeft geen gebrek aan vaardigheid, maar aan context.",
+      ...moments([
+        { t: 250, at: "model", say: "Zet een taalmodel op de plek van de collega. Het kan al veel.", lines: ["Vlot schrijven", "Een nieuwsbrief opbouwen", "Elke toon nadoen"] },
+        { t: 1450, at: "venster", say: "Wat het mist, krijgt het maar op één manier: doordat jij het in het venster zet.", lines: ["Wie je klanten zijn", "Wat je nieuwe app doet", "Hoe jij klinkt"] },
+        { t: 1450, at: "venster", tag: "definitie", say: "Je kunt het venster vullen met een trucje of met een briefing.", lines: ["Trucje: een slim zinnetje of een rol, zoals 'Je bent een wereldklasse copywriter'", "Briefing: wat je een goede collega vertelt: doel, situatie, grenzen, materiaal, vorm, criteria"] },
+      ]),
       example: {
         kind: "table",
         title: "Wat het model al kan, en wat het van jou moet krijgen",
@@ -101,6 +125,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "trucje",
       title: "Het trucje: \"Je bent een wereldklasse copywriter\"",
       badge: "voorbeeld",
+      lead: "Eerst het trucje: één slimme zin in het venster.",
+      takeaway: "Een trucje zet één regel in het venster, en die regel zegt niets over jouw werk.",
+      ...moments([
+        { t: 0, at: "trucje", tag: "voorbeeld", say: "Het trucje: geef het model een rol en vraag om iets pakkends.", lines: ["'Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief.'"] },
+        { t: 800, at: "venster", say: "Er komt één regel in het venster, en die zegt niets over jouw klanten, je product of je toon." },
+        { t: 1900, at: "resultaat", tag: "voorbeeld", say: "Resultaat: een nieuwsbrief die bij elk bedrijf zou passen, met veel bijvoeglijke naamwoorden.", lines: ["Ontdek de kracht van innovatie!", "Bij ons draait alles om slimme, krachtige en vernieuwende oplossingen.", "Ons gepassioneerde team staat klaar om jou te helpen groeien."] },
+      ]),
       example: {
         kind: "doc",
         title: "Wat het trucje oplevert",
@@ -135,6 +166,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "briefing",
       title: "De briefing: zes dingen die je een collega ook vertelt",
       badge: "techniek",
+      lead: "Nu de briefing: zes dingen die je een nieuwe collega ook zou vertellen.",
+      takeaway: "Elk onderdeel van de briefing beantwoordt een vraag die een nieuwe collega ook zou stellen.",
+      ...moments([
+        { t: 200, at: "doel", tag: "definitie", say: "Een briefing vertelt wat een goede collega ook zou willen weten. Zes onderdelen, te beginnen met het doel.", lines: ["Doel: bestaande klanten laten overstappen op de nieuwe urenregistratie-app."] },
+        { t: 2800, at: "venster", tag: "voorbeeld", say: "De andere vijf gaan ook het venster in: context, grenzen, materiaal, vorm en criteria.", lines: ["Context: onze klanten zijn zzp'ers in de bouw.", "Grenzen: 200 woorden, geen prijzen noemen.", "Materiaal: de vorige nieuwsbrief en de drie belangrijkste verbeteringen.", "Vorm: direct, je-vorm, drie korte alinea's. Criteria: een zzp'er weet hoe hij overstapt."] },
+        { t: 3300, at: "resultaat", say: "In dit voorbeeld is de nieuwsbrief bruikbaar na één redactieronde." },
+      ]),
       example: {
         kind: "doc",
         title: "De briefing voor de nieuwsbrief over de urenregistratie-app",
@@ -189,6 +227,10 @@ export const trucjeOfBriefingScene = defineScene({
       id: "vergelijk",
       title: "Dezelfde taak, drie keer",
       badge: "voorbeeld",
+      lead: "Drie versies van dezelfde opdracht. Kies er een en kijk wat er in het venster zat.",
+      ...moments([
+        { t: 0, at: "venster", say: "Dezelfde taak, drie keer: trucje, halve briefing en briefing. Het verschil zit in wat je vertelt, niet in slimme woorden." },
+      ]),
       example: {
         kind: "compare",
         title: "Halve briefing tegen hele briefing: de eerste regels",
@@ -253,6 +295,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "materiaal",
       title: "Materiaal wordt het vaakst vergeten en maakt het grootste verschil",
       badge: "idee",
+      lead: "Eén onderdeel wordt vaak vergeten en maakt veel verschil. Kijk wat het doet.",
+      takeaway: "Je eigen voorbeelden laten beter zien hoe je klinkt dan een beschrijving of een trucje.",
+      ...moments([
+        { t: 300, at: "materiaal", tag: "voorbeeld", say: "De eigenaar van een fysiotherapiepraktijk probeerde twintig 'beste prompts'. Alles klonk als een folder." },
+        { t: 700, at: "venster", tag: "voorbeeld", say: "Toen plakte ze vijf van haar beste posts erbij, met 'zo klink ik', en beschreef ze haar praktijk in drie zinnen.", lines: ["'We praten zoals we behandelen: kort, eerlijk, met één oefening die je meteen kunt doen.'", "'Rugpijn na het tuinieren? Blijf niet op de bank liggen.'", "'Eén oefening voor je schouder, terwijl de koffie doorloopt.'"] },
+        { t: 1900, at: "resultaat", say: "De volgende post was in één keer bruikbaar. Haar eigen woorden maakten het verschil." },
+      ]),
       example: {
         kind: "doc",
         title: "Wat de fysiotherapeut erbij plakte",
@@ -285,6 +334,10 @@ export const trucjeOfBriefingScene = defineScene({
       id: "check",
       title: "De snelle test",
       badge: "check",
+      lead: "Een snelle test om te zien of een opdracht gaat werken.",
+      ...moments([
+        { t: 0, at: "venster", tag: "voorbeeld", say: "Lees deze opdracht hardop. Gaat hij werken?", lines: ["Schrijf een korte, pakkende nieuwsbrief voor onze klanten.", "Maak het enthousiast en professioneel."] },
+      ]),
       example: {
         kind: "doc",
         title: "Een opdracht, hardop gelezen",
@@ -312,6 +365,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "samengevat",
       title: "Samengevat",
       badge: "samenvatting",
+      lead: "Wat je meeneemt over trucjes en briefings.",
+      takeaway: "De perfecte prompt bestaat niet. Een goede briefing wel.",
+      ...moments([
+        { t: 0, at: "venster", say: "Een assistent heeft geen gebrek aan vaardigheid, maar aan context. Die krijgt het alleen via het venster." },
+        { t: 600, at: "jij", say: "De perfecte prompt bestaat niet. Een goede briefing wel: doel, context, grenzen, materiaal, vorm en criteria." },
+        { t: 1100, at: "resultaat", tag: "vraag", say: "De snelle test: zou een nieuwe collega uit je opdracht begrijpen wat je bedoelt? Zo nee, dan weet het model het ook niet." },
+      ]),
       body: ["Een assistent heeft geen gebrek aan vaardigheid, maar aan context. De perfecte prompt bestaat niet; een goede briefing wel: doel, context, grenzen, materiaal, vorm, criteria. Test: zou een nieuwe collega dit begrijpen?"],
       changes: ["De briefing in één beeld"],
       metrics: [{ id: "venster", label: "In het venster", value: "wat je een collega ook vertelt" }],
