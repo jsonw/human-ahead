@@ -3,16 +3,16 @@ import type { Course } from "@/content/types";
 export const aiContent: Course = {
   number: 5,
   slug: "ai-content",
-  title: "AI Content Engine",
+  title: "Content maken met AI",
   subtitle: "Maak meer content zonder te klinken alsof AI hem schreef.",
   category: "content",
   level: "intermediate",
   hours: "6–8 uur",
   outcome: "Na deze cursus heb je een herhaalbaar contentsysteem dat elke maand draait — in jouw stem.",
-  builds: "30-Day Content Engine",
+  builds: "Contentplan van 30 dagen",
   description:
     "Meer content maken is met AI niet het probleem. Content maken die van jou is, dat is het werk. Deze cursus begint bij strategie, bouwt een stemprofiel dat AI kan volgen, behandelt tekst, beeld, video en audio, en eindigt bij een werkend productieproces: van idee tot publicatie tot hergebruik tot meting.",
-  forWho: ["Ondernemers die zelf publiceren", "Kleine marketingteams", "Experts die hun kennis willen delen zonder er elke avond aan te zitten"],
+  forWho: ["Je maakt je posts, nieuwsbrieven of artikelen zelf", "Je wilt vaker publiceren, maar hebt er weinig tijd voor", "Je wilt je kennis delen zonder er elke avond aan te zitten"],
   youLearn: [
     "Contentstrategie vóór generatie: doel, doelgroep, onderwerp, vorm, verspreiding, conversie",
     "Schrijven met AI: briefing, outline, concept, menselijke redactie, factcheck, merkstem",
@@ -106,7 +106,7 @@ export const aiContent: Course = {
       promise: "Je hebt een proces dat volgende maand ook nog draait.",
       lessons: [
         { slug: "idee-brief-concept-review-publiceren-hergebruiken-meten", scene: "contentworkflow-zeven-stappen", version: 2, title: "Idee → brief → concept → review → publiceren → hergebruiken → meten", kind: "explain", minutes: 16, summary: "Zeven stappen, met per stap wie het doet, hoe lang het duurt en wat de controle is." },
-        { slug: "eindproject-30-day-content-engine", scene: "eindproject-30-day-content-engine", version: 2, title: "Eindproject: 30-Day Content Engine", kind: "project", minutes: 60, summary: "Pijlers, kalender, workflow, stemprofiel en sjablonen in één systeem dat je deze maand start." },
+        { slug: "eindproject-30-day-content-engine", scene: "eindproject-30-day-content-engine", version: 2, title: "Eindproject: Contentplan van 30 dagen", kind: "project", minutes: 60, summary: "Pijlers, kalender, workflow, stemprofiel en sjablonen in één systeem dat je deze maand start." },
       ],
       quiz: [
         { id: "c5m7q1", kind: "reflection", prompt: "Welke stap in je contentworkflow sla je nu meestal over, en wat kost dat?", explanation: "Bij de meeste mensen: review of meten. Beide zijn de reden dat content niet beter wordt." },
@@ -120,7 +120,7 @@ export const aiContent: Course = {
     { title: "Contentkalender (30 dagen)", kind: "workbook", description: "Kalender met pijlers, vormen en kanalen.", file: "contentkalender.md" },
   ],
   finalProject: {
-    title: "30-Day Content Engine",
+    title: "Contentplan van 30 dagen",
     description: "Een herhaalbaar contentsysteem in jouw stem: pijlers, kalender, workflow, stemprofiel en sjablonen.",
     deliverables: ["Drie tot vijf contentpijlers", "Stemprofiel", "30-dagenkalender", "Workflow met rollen en controles", "Sjablonen per vorm"],
   },

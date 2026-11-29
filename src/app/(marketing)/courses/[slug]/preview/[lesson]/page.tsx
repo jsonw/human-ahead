@@ -61,7 +61,7 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
   const cta = (
     <div>
       <p className="text-[15px] leading-[1.5] text-fg">
-        Met een gratis account houden we bij waar je bent{after ? <> en ga je verder met <span className="font-medium">les {found.flat.index + 2}: {after.title}</span></> : null}. Met Ahead krijg je de hele cursus en bouw je <span className="font-medium">{course.builds}</span>.
+        Met een gratis account houden we bij waar je bent{after ? <> en ga je verder met <span className="font-medium">les {found.flat.index + 2}: {after.title}</span></> : null}. Als lid krijg je de hele cursus en bouw je <span className="font-medium">{course.builds}</span>.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Button href={`/register?next=${encodeURIComponent(next)}`}>Bewaar je voortgang en ga verder<ArrowRight className="size-4" aria-hidden /></Button>

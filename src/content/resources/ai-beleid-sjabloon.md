@@ -1,6 +1,6 @@
 # AI-beleid op één A4
 
-*Human Ahead · Cursus 9 — AI Operating System voor je bedrijf · Module 3: Governance*
+*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 3: Governance*
 
 Een werkafspraak, geen juridisch document: dit mag, zo doen we het, hier kijkt een mens, en bij twijfel vraag je die persoon. Schrijf zoals je praat.
 

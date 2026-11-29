@@ -1391,12 +1391,12 @@ export const rowLevelSecurityUitgelegdScene = buildScene({
   ],
 });
 
-/** Module 7 · Eindproject: Mijn eerste AI-enabled business app (project). */
+/** Module 7 · Eindproject: Mijn eerste bedrijfsapp met AI (project). */
 export const eindprojectMijnEersteAiEnabledBusinessAppScene = buildScene({
   id: "eindproject-mijn-eerste-ai-enabled-business-app",
-  title: "Je eerste AI-enabled business app",
+  title: "Je eerste bedrijfsapp met AI",
   opening: {
-    about: "Je eigen eerste AI-enabled business app: van specificatie tot een eerlijk ingevulde checklist.",
+    about: "Je eigen eerste bedrijfsapp met AI: van specificatie tot een eerlijk ingevulde checklist.",
     why: "Je kent nu de werkwijze, API's, MCP, Row Level Security en de vier beveiligingsregels. In dit project breng je ze samen op een probleem uit je eigen bedrijf.",
     learn: ["Vier onderdelen: specificatie, datamodel met rechten, prototype, checklist", "Waarom de rechten het datamodel en de RLS-regels bepalen", "Bouwen in rondes, testen als elke rol, en proberen wat niet mag"],
     doing: "Je kiest een startproject, schrijft een specificatie en een datamodel, bouwt een prototype met nepgegevens en vult de checklist eerlijk in.",

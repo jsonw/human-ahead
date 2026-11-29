@@ -1,6 +1,6 @@
 # App-specificatie (sjabloon)
 
-*Human Ahead · Cursus 7 — Bouwen met AI · Eindproject Mijn eerste AI-enabled business app*
+*Human Ahead · Cursus 7 — Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
 
 Eén pagina met zes kopjes die je schrijft vóór je een bouwtool opent. De kwaliteit van je app wordt bepaald in het beschrijven en het inspecteren, niet in het genereren: begin je bij knoppen, dan krijg je knoppen.
 

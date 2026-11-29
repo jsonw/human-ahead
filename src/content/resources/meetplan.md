@@ -1,6 +1,6 @@
 # Meetplan
 
-*Human Ahead · Cursus 4 — AI Marketing · Module 6, Meten*
+*Human Ahead · Cursus 4 — Marketing met AI · Module 6, Meten*
 
 Eén pagina die je invult vóór dag 1. Zonder nulmeting is elke stijging een gevoel en elke daling een discussie; met dit plan vergelijk je op dag 30 alleen wat je vooraf hebt opgeschreven.
 

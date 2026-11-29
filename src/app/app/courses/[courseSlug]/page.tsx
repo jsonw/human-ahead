@@ -82,7 +82,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
                 </StartCourseLink>
               ) : next ? (
                 <Button href={paid || next.free ? `/app/courses/${course.slug}/${next.slug}` : `/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${course.slug}/${next.slug}`)}`} className="w-full">
-                  {!(paid || next.free) ? "Word Ahead en ga verder" : done.size === 0 ? "Begin de eerste les" : "Ga verder"}
+                  {!(paid || next.free) ? "Word lid om verder te gaan" : done.size === 0 ? "Begin de eerste les" : "Ga verder"}
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
               ) : (
@@ -117,11 +117,11 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
             </div>
             {!paid && (
               <p className="mt-3 text-copy text-fg-subtle">
-                Met Explore volg je de gratis lessen.{" "}
+                Gratis volg je de eerste lessen. Als{" "}
                 <Link href="/app/billing?plan=ahead&interval=yearly" className="text-accent-text underline underline-offset-4">
-                  Ahead
+                  lid
                 </Link>{" "}
-                opent de hele cursus.
+                volg je de hele cursus.
               </p>
             )}
           </Card>
@@ -133,7 +133,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
       <section>
         <h2 className="font-display text-h2 font-bold tracking-[-0.01em]">Het programma</h2>
         <p className="mt-2 text-copy text-fg-muted">
-          {course.modules.length} modules, {total} lessen. {next ? "De module met je volgende les staat open." : "Alles afgerond; bekijk een les opnieuw wanneer je wilt."}
+          {course.modules.length} modules, {total} lessen. {next ? "De module met je volgende les staat open." : "Alles afgerond. Bekijk een les opnieuw wanneer je wilt."}
         </p>
         <Curriculum course={course} mode="learn" done={done} paid={paid} className="mt-6" />
       </section>

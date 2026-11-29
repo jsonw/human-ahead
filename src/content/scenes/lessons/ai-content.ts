@@ -1,7 +1,7 @@
 import { buildScene } from "../patterns";
 
 /**
- * Scènes voor de lessen van cursus 05 · AI Content Engine die nog geen scène hadden (visual-first, golf 4).
+ * Scènes voor de lessen van cursus 05 · Content maken met AI die nog geen scène hadden (visual-first, golf 4).
  * Elke export eindigt op `Scene` en is gebouwd met `buildScene`; het register leest alle exports.
  * Alle tekst komt uit de les; het bedrijfsvoorbeeld staat in de `sub`-labels en een callout.
  */
@@ -1415,10 +1415,10 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
   ],
 });
 
-/** Module 7 · Eindproject: 30-Day Content Engine (project). */
+/** Module 7 · Eindproject: Contentplan van 30 dagen (project). */
 export const eindproject30DayContentEngineScene = buildScene({
   id: "eindproject-30-day-content-engine",
-  title: "De 30-Day Content Engine",
+  title: "Het contentplan van 30 dagen",
   objective: "Vijf onderdelen op één plek, met de kalender als middelpunt, getest door de engine een week te laten draaien.",
   outcomes: [
     "De vijf onderdelen op één plek: pijlers, stemprofiel met stijlgids, kalender, workflow, sjablonen.",
@@ -1439,7 +1439,7 @@ export const eindproject30DayContentEngineScene = buildScene({
     why: "Je hebt pijlers, een stemprofiel, een beeldstijlgids, een workflow en sjablonen elk één keer gemaakt. Pas als ze samen draaien, wordt content iets wat elke maand gebeurt.",
     learn: ["De vijf onderdelen op één plek, met de kalender als middelpunt", "Een haalbare kalender en een regel voor overslaan", "Het systeem testen door het een week te laten draaien"],
     doing: "Je volgt een interieurstudio door de eerste maand en kiest zelf wat je aanpast na de testweek.",
-    takeaway: "Je eigen 30-Day Content Engine, versie 1. Na elke maand pas je één stap aan.",
+    takeaway: "Je eigen contentplan van 30 dagen, versie 1. Na elke maand pas je één stap aan.",
   },
   steps: [
     {
@@ -1452,7 +1452,7 @@ export const eindproject30DayContentEngineScene = buildScene({
         kind: "doc",
         title: "De map van Studio Noord, versie 1",
         at: "kalender",
-        name: "Content Engine Studio Noord",
+        name: "Contentplan Studio Noord",
         lines: [
           "01 Pijlers, met kernideeën voor december",
           "02 Stemprofiel v2 en beeldstijlgids",
@@ -1665,9 +1665,9 @@ export const eindproject30DayContentEngineScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      lead: "De 30-Day Content Engine, nog één keer op een rij.",
+      lead: "Het contentplan van 30 dagen, nog één keer op een rij.",
       takeaway: "Vijf onderdelen op één plek, een haalbare kalender, en per maand één stap beter.",
-      body: ["De 30-Day Content Engine is vijf onderdelen op één plek: pijlers, stemprofiel met stijlgids, kalender, workflow, sjablonen. Begin met twaalf tot vijftien rijen in de kalender; een kalender die gehaald wordt, wordt in maand twee groter. Leg vast wat er gebeurt als een stap wordt overgeslagen, want druk wordt het. Test het systeem door het te laten draaien en pas per maand één stap aan, niet het geheel."],
+      body: ["Het contentplan van 30 dagen is vijf onderdelen op één plek: pijlers, stemprofiel met stijlgids, kalender, workflow, sjablonen. Begin met twaalf tot vijftien rijen in de kalender; een kalender die gehaald wordt, wordt in maand twee groter. Leg vast wat er gebeurt als een stap wordt overgeslagen, want druk wordt het. Test het systeem door het te laten draaien en pas per maand één stap aan, niet het geheel."],
       story: [
         { at: "kalender", flow: "all", state: { pijlers: "ok", kalender: "ok", stem: "ok", workflow: "ok", sjablonen: "ok", testweek: "ok" }, tag: "definitie", say: "Vijf onderdelen op één plek: pijlers, stemprofiel met stijlgids, kalender, workflow en sjablonen." },
         { at: "workflow", tag: "let-op", say: "Begin met twaalf tot vijftien rijen, en leg vast wat er gebeurt als een stap wordt overgeslagen. Het wordt vroeg of laat druk." },

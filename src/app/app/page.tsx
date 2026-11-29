@@ -89,7 +89,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
   const current = active[0];
   const currentDone = current ? progress.get(current.course.slug) ?? new Set<string>() : new Set<string>();
   const currentNext = current ? nextLesson(current.course, currentDone) : null;
-  // Staat de volgende les achter Ahead, dan zegt het blok dat eerlijk en gaat de knop naar afrekenen.
+  // Hoort de volgende les bij het lidmaatschap, dan zegt het blok dat eerlijk en gaat de knop naar afrekenen.
   const ent = getEntitlements(profile);
   const nextLocked = Boolean(currentNext && !ent.canAccessCourse(currentNext));
 
@@ -125,7 +125,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
             {greeting()}, {firstName}. Hier begin je.
           </h1>
           <p className="mt-4 max-w-2xl text-lead text-fg-muted">
-            Ontdek eerst waar AI voor jouw bedrijf het meeste verschil kan maken, of begin direct met de eerste cursus. De eerste lessen zijn gratis.
+            Kijk eerst waar AI in je bedrijf het meest helpt, of begin meteen met de eerste cursus. De eerste lessen zijn gratis.
           </p>
         </header>
 
@@ -135,7 +135,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
             <div>
               <h2 className="font-display text-h2 font-semibold">AI voor ondernemers</h2>
               <p className="mt-2 text-copy text-fg-muted">
-                Je bouwt: <span className="font-medium text-fg">AI Opportunity Map</span> — tien concrete kansen voor je bedrijf, eerlijk gerangschikt.
+                Je bouwt: <span className="font-medium text-fg">AI-kansenkaart</span>. Tien concrete kansen voor je bedrijf, op volgorde van belang.
               </p>
               <div className="mt-5">
                 <Button href="/app/courses/ai-voor-ondernemers">
@@ -151,7 +151,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
         <Card variant="quiet" padding="md" className="mt-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <div>
             <p className="font-display text-copy font-semibold">Liever eerst weten waar je staat?</p>
-            <p className="mt-1 text-copy text-fg-muted">Zes vragen, vijf minuten, drie kansen met een quick win voor deze week.</p>
+            <p className="mt-1 text-copy text-fg-muted">Zes vragen, vijf minuten. Je krijgt drie kansen en iets wat je deze week al kunt doen.</p>
           </div>
           <Button href="/app/scan" variant="secondary" className="mt-4 shrink-0 sm:mt-0">
             Doe de scan
@@ -195,7 +195,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
               <h2 className="mt-2 font-display text-h1 font-semibold">{current.course.title}</h2>
               <p className="mt-3 text-lead text-fg-muted">
                 {nextLocked ? (
-                  <>Je gratis lessen zitten erop. Met Ahead ga je verder met <span className="text-fg">{currentNext.title}</span>.</>
+                  <>Je hebt de gratis lessen gedaan. Als lid ga je verder met <span className="text-fg">{currentNext.title}</span>.</>
                 ) : (
                   <>
                     {currentNext.moduleTitle} · <span className="text-fg">{currentNext.title}</span>
@@ -205,7 +205,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
               <p className="mt-1 text-copy text-fg-muted sm:hidden">{percentDone(current.course, currentDone)}% afgerond</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href={nextLocked ? `/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${current.course.slug}/${currentNext.slug}`)}` : `/app/courses/${current.course.slug}/${currentNext.slug}`} size="lg">
-                  {nextLocked ? "Word Ahead en ga verder" : "Ga verder"}
+                  {nextLocked ? "Word lid om verder te gaan" : "Ga verder"}
                   <ArrowRight className="size-4" aria-hidden />
                 </Button>
                 <Button href={`/app/courses/${current.course.slug}`} variant="ghost">
@@ -299,7 +299,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
                 <p className="font-display text-h3 font-semibold">
                   {thisWeek} van {goal} lessen
                 </p>
-                <p className="text-copy text-fg-muted">{thisWeek >= goal ? "Weekdoel gehaald. Mooi bezig." : `Nog ${goal - thisWeek} ${goal - thisWeek === 1 ? "les" : "lessen"} voor je weekdoel (+50 XP).`}</p>
+                <p className="text-copy text-fg-muted">{thisWeek >= goal ? "Weekdoel gehaald." : `Nog ${goal - thisWeek} ${goal - thisWeek === 1 ? "les" : "lessen"} voor je weekdoel (+50 XP).`}</p>
               </div>
             </div>
 
@@ -343,7 +343,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
         </div>
       </section>
 
-      {/* 4 — AI Visibility: het enige donkere vlak op de pagina. De trend
+      {/* 4 — AI-zichtbaarheid: het enige donkere vlak op de pagina. De trend
           staat in `--ok-soft`: de lichte variant van ok, zodat hij op het
           inktvlak in beide thema's leesbaar blijft. */}
       <section className="surface-inverse p-7 sm:p-9">
@@ -351,7 +351,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
           <div>
             <p className="eyebrow inline-flex items-center gap-2 text-fg-inverse/70">
               <TrendingUp className="size-3.5" aria-hidden />
-              AI Visibility
+              AI-zichtbaarheid
             </p>
             {referral ? (
               <>
@@ -364,12 +364,12 @@ export default async function TodayPage({ searchParams }: PageProps<"/app">) {
             ) : (
               <>
                 <p className="mt-2 font-display text-h1 font-semibold">Nog geen meting</p>
-                <p className="mt-1 text-copy text-fg-inverse/75">Leg tien commerciële vragen vast en doe een nulmeting.</p>
+                <p className="mt-1 text-copy text-fg-inverse/75">Leg tien vragen vast die klanten aan AI stellen en doe een eerste meting.</p>
               </>
             )}
           </div>
           <Button href="/app/visibility" variant="inverse" className="shrink-0">
-            Naar AI Visibility
+            Naar AI-zichtbaarheid
             <ArrowRight className="size-4" aria-hidden />
           </Button>
         </div>

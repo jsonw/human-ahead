@@ -26,3 +26,16 @@ Selectiecriteria (zie launch-pass §6–8): echte werkomgevingen, breedte in lee
 ## Niet gebruikt
 
 - **Higgsfield** (AI-beeldgeneratie): de aangeleverde skills werken via een ingelogde browsersessie op higgsfield.ai en Playwright. In deze omgeving is geen ingelogd Higgsfield-account beschikbaar; de skills zijn uitgepakt en bekeken, maar niet ingezet. Zie README → "Higgsfield".
+
+## Hero-portretten (29 november 2026)
+
+Gegenereerd met Higgsfield Soul 2.0 in het eigen Higgsfield-account (plan Plus). Het zijn geen echte personen. De prompt staat in `docs/human-ahead/beeld-prompt-higgsfield.md`.
+
+| Bestand | Higgsfield-job |
+|---|---|
+| `public/photos/hero/installateur.jpg` | 6118edc1-7bf5-4c71-ada8-1061c3797a56 |
+| `public/photos/hero/bakker.jpg` | 2e68a78d-d69f-40e4-a454-6bdf6428f663 |
+| `public/photos/hero/boekhouder.jpg` | 959a4ff5-d784-4d38-9d65-fb26d84c2c43 |
+| `public/photos/hero/webshop.jpg` | 71af10ee-24bf-4c20-a380-d9dcd2df477a |
+| `public/photos/hero/kapper.jpg` | f8ada4c6-9e5f-4753-9f4e-f9eea6255cab |
+| `public/photos/hero/marketeer.jpg` | a31da00c-78cd-48bd-a923-e1255bb1b186 |

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 /**
@@ -10,13 +9,10 @@ import { cn } from "@/lib/utils";
  */
 export const FIRST_LESSON = {
   label: "Start de eerste les gratis",
-  short: "Start gratis",
+  short: "Begin gratis",
   href: "/courses/ai-voor-ondernemers/preview/ai-zonder-jargon",
   note: "Geen account nodig",
 } as const;
-
-/** De merkregel. Komt uit config/site.ts, zodat er maar één versie bestaat. */
-export const TAGLINE = site.brandLine;
 
 /** Rustige verwijzing naar de eerste les, voor kennis- en contentpagina's. */
 export function LessonNudge({ className }: { className?: string }) {

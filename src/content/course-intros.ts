@@ -17,7 +17,7 @@ export type CourseIntro = {
   to: string;
   /**
    * Welkomstscène (rework 4.0): een rustige opening met één uitspraak, drie herkenbare onderdelen
-   * die na elkaar verschijnen, en wat je leert. Eerst in AI Operating System.
+   * die na elkaar verschijnen, en wat je leert. Eerst in AI organiseren in je bedrijf.
    */
   welcome?: { quote: string; parts: Array<{ id: string; kind: string; label: string; sub?: string; about: string }>; promise: string };
   /** Eigen leerdoelen voor de introductie (gecontroleerd tegen de modules); anders de eerste vier van youLearn. */

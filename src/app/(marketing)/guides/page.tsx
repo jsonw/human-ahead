@@ -10,8 +10,8 @@ import { JsonLd, breadcrumbLd } from "@/lib/seo";
 import { readingTime } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Guides",
-  description: "Uitleg die je kunt gebruiken: wat iets is, waarom het ertoe doet, wanneer je het gebruikt en hoe. Evergreen, gedateerd en gecontroleerd.",
+  title: "Gidsen",
+  description: "Uitleg die je kunt gebruiken: wat iets is, waarom het ertoe doet, wanneer je het gebruikt en hoe. Blijvend bruikbaar, gedateerd en gecontroleerd.",
   alternates: { canonical: "/guides" },
 };
 
@@ -22,10 +22,10 @@ const guides = publishedArticles.filter((a) => !a.flagship && (a.category === "u
 export default function GuidesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Guides", path: "/guides" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Gidsen", path: "/guides" }])} />
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
-          <SectionHeading eyebrow="Guides" title="Uitleg die je kunt gebruiken." intro="Wat is het? Waarom doet het ertoe? Wanneer gebruik je het? Hoe? Wat kan er misgaan? Elke guide beantwoordt die vragen in die volgorde." as="h1" size="lg" />
+          <SectionHeading eyebrow="Gidsen" title="Uitleg die je kunt gebruiken." intro="Wat is het? Waarom doet het ertoe? Wanneer gebruik je het? Hoe? Wat kan er misgaan? Elke gids beantwoordt die vragen in die volgorde." as="h1" size="lg" />
           <LessonNudge className="mt-5" />
         </Reveal>
       </Section>
@@ -34,7 +34,7 @@ export default function GuidesPage() {
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {flagships.map((a) => (
             <Link key={a.slug} href={`/guides/${a.slug}`} className="group flex h-full flex-col rounded-xl border border-accent/60 bg-bg-elevated p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float">
-              <Badge tone="accent">Flagship</Badge>
+              <Badge tone="accent">Uitgelicht</Badge>
               <h3 className="mt-4 font-display text-xl font-bold leading-snug">{a.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-fg-muted">{a.description}</p>
               <p className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs text-fg-subtle"><Clock className="size-3" aria-hidden />{readingTime(a.words)} min lezen</p>

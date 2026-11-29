@@ -2,7 +2,7 @@ import { foundingOffer, getPlan } from "@/config/pricing";
 import { formatEuro } from "@/lib/utils";
 
 /**
- * Vragen die op meer dan één pagina terugkomen (prijzen, membership, teams).
+ * Vragen die op meer dan één pagina terugkomen (prijzen, lidmaatschap, teams).
  * Eén antwoord per vraag, zodat de site zichzelf niet tegenspreekt. De
  * voorwaarden zelf staan in /terms en /abonnementsvoorwaarden; deze tekst
  * vat ze samen en mag ze nooit tegenspreken.
@@ -30,7 +30,7 @@ export const sharedFaq = {
   },
   teams: {
     q: "Hoe werkt de prijs voor teams?",
-    a: `Teams kost ${formatEuro(teams.monthly!)} per maand of ${formatEuro(teams.yearly!)} per jaar voor maximaal vijf gebruikers, exclusief btw. Jaarlijks betalen scheelt twee maanden. Ieder teamlid krijgt alle Ahead-content, jij een beheeromgeving met voortgang, certificaten en gedeelde bedrijfscontext. Meer dan vijf gebruikers? Dan maken we een voorstel.`,
+    a: `Teams kost ${formatEuro(teams.monthly!)} per maand of ${formatEuro(teams.yearly!)} per jaar voor maximaal vijf gebruikers, exclusief btw. Jaarlijks betalen scheelt twee maanden. Ieder teamlid krijgt alle cursussen, jij een beheeromgeving met voortgang, certificaten en gedeelde bedrijfscontext. Meer dan vijf gebruikers? Dan maken we een voorstel.`,
   },
   founding: {
     q: "Hoe lang houd ik de Founding Member-prijs?",

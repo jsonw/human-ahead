@@ -12,11 +12,12 @@ import { CATEGORY_LABEL, publishedCourses } from "@/content/courses";
 import { countWord } from "@/lib/utils";
 import { learningPaths } from "@/content/paths";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
+import { HeroPortrait } from "@/components/marketing/Vignettes";
 
 export const metadata: Metadata = {
   title: "Cursussen",
   description:
-    `${countWord(publishedCourses.length, true)} AI-cursussen voor ondernemers: van AI begrijpen tot SEO + GEO, marketing, content, automatisering, bouwen, klantcontact en strategie. Elk met een eindproject voor je eigen bedrijf.`,
+    `${countWord(publishedCourses.length, true)} AI-cursussen voor ondernemers die met AI willen beginnen: van AI begrijpen tot vindbaarheid, marketing, content, automatisering, bouwen, klantcontact en strategie. Elk met een eindproject voor je eigen bedrijf.`,
   alternates: { canonical: "/courses" },
 };
 
@@ -68,11 +69,12 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Cursussen", path: "/courses" }])} />
 
       <Section className="pb-10 pt-14 sm:pb-12 sm:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
           <SectionHeading
             eyebrow="Cursussen"
-            title={`${countWord(publishedCourses.length, true)} cursussen. Elk eindigt in iets dat je voor je bedrijf bouwt.`}
-            intro="Korte lessen waarin je ziet hoe het werkt, daarna een eindproject voor je eigen bedrijf. Nieuw met AI? Begin bij AI voor ondernemers."
+            title={`${countWord(publishedCourses.length, true)} cursussen, elk met een eindproject voor je bedrijf.`}
+            intro="Korte lessen waarin je ziet hoe AI werkt. Daarna pas je het toe in je eigen bedrijf. Begin je net met AI? Start dan bij AI voor ondernemers."
             as="h1" size="lg"
           />
           <div className="mt-7 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
@@ -83,6 +85,19 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
             <span className="text-ui text-fg-muted">{FIRST_LESSON.note}</span>
           </div>
         </Reveal>
+        <HeroPortrait
+          src="/photos/hero/installateur.jpg"
+          alt="Installateur zit in de zijdeur van zijn bus en leest een bericht op zijn telefoon"
+          a="sky"
+          b="lavender"
+          priority
+          className="mx-auto hidden h-[28rem] w-full max-w-[24rem] lg:block"
+          cards={[
+            { icon: "mail", title: "Storingsmail beantwoord", sub: "jij leest mee en verstuurt", hue: "sky" },
+            { icon: "spark", title: "Volgende les", sub: "AI zonder jargon · 12 minuten", hue: "lavender" },
+          ]}
+        />
+        </div>
       </Section>
 
       <Section className="pt-0">
@@ -192,8 +207,8 @@ export default async function CoursesPage({ searchParams }: PageProps<"/courses"
       <CtaBand
         title="Twijfel je waar je begint?"
         follow="Begin bij de eerste les."
-        body={`AI voor ondernemers legt de basis voor alle andere cursussen. Alle ${publishedCourses.length} cursussen zitten in Ahead.`}
-        secondary={{ label: "Word Ahead", href: "/membership" }}
+        body={`AI voor ondernemers legt de basis voor alle andere cursussen. Alle ${publishedCourses.length} cursussen zitten in het lidmaatschap.`}
+        secondary={{ label: "Bekijk het lidmaatschap", href: "/membership" }}
       />
     </>
   );

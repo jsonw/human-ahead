@@ -6,13 +6,13 @@ import { completeOnboarding } from "@/app/app/actions";
 import { Button } from "@/components/ui/Button";
 
 const personas = [
-  ["starter", "Starter"],
-  ["zzp", "Zzp'er"],
-  ["mkb", "MKB"],
-  ["marketing", "Marketingprofessional"],
-  ["operations", "Operations"],
-  ["developer", "Developer / technisch"],
-  ["other", "Anders"],
+  ["starter", "Ik begin een bedrijf"],
+  ["zzp", "Ik werk voor mezelf"],
+  ["mkb", "Ik heb een bedrijf met personeel"],
+  ["marketing", "Ik doe de marketing"],
+  ["operations", "Ik regel de bedrijfsvoering"],
+  ["developer", "Ik bouw zelf software"],
+  ["other", "Iets anders"],
 ];
 const interests = [
   ["marketing", "Marketing"],
@@ -25,10 +25,10 @@ const interests = [
   ["strategie", "Strategie"],
 ];
 const experience = [
-  ["new", "Nieuw"],
+  ["new", "Ik ben nieuw met AI"],
   ["occasional", "Ik gebruik AI af en toe"],
   ["daily", "Ik gebruik AI dagelijks"],
-  ["advanced", "Gevorderd"],
+  ["advanced", "Ik ben gevorderd"],
 ];
 
 function Submit() {
@@ -47,7 +47,7 @@ export function OnboardingForm({ plan = "", then = "" }: { plan?: string; /** Ee
       {state && !state.ok && <p role="alert" className="rounded-md border border-error/40 bg-error-soft px-4 py-3 text-sm">{state.message}</p>}
 
       <fieldset>
-        <legend className="font-display text-lg font-bold">Wat beschrijft jou het beste?</legend>
+        <legend className="font-display text-lg font-bold">Wat past het best bij jou?</legend>
         <div className="mt-4 flex flex-wrap gap-2">
           {personas.map(([v, l]) => (
             <label key={v} className={chip}><input type="radio" name="persona" value={v} required className="sr-only" />{l}</label>

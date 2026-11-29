@@ -45,3 +45,4 @@ next-env.d.ts
 /playwright-report
 /tests/e2e/__screenshots__
 .tmp
+.higgsfield-out/

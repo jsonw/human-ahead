@@ -67,7 +67,7 @@ export function CostCalculator() {
             <li>AI-gebruik via API kan oplopen als elke stap een lang document meestuurt. Begin met de assistent; ga pas naar API-gebruik als er een proces is.</li>
             <li>Meet de taak eerst een week echt. Zonder nulmeting is elke tijdwinst een gevoel.</li>
           </ul>
-          <p className="mt-3">De vijf soorten ROI (tijd, omzet, vermeden kosten, kwaliteit, risico) en de vier fasen staan in <Link href="/blog/ai-roadmap-voor-je-bedrijf" className="text-accent-text underline underline-offset-4">de AI-roadmap</Link> en de cursus <Link href="/courses/ai-operating-system" className="text-accent-text underline underline-offset-4">AI Operating System</Link>.</p>
+          <p className="mt-3">De vijf soorten ROI (tijd, omzet, vermeden kosten, kwaliteit, risico) en de vier fasen staan in <Link href="/blog/ai-roadmap-voor-je-bedrijf" className="text-accent-text underline underline-offset-4">de AI-roadmap</Link> en de cursus <Link href="/courses/ai-operating-system" className="text-accent-text underline underline-offset-4">AI organiseren in je bedrijf</Link>.</p>
         </div>
       </div>
     </div>

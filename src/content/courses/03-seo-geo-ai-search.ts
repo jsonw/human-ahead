@@ -9,10 +9,10 @@ export const seoGeoAiSearch: Course = {
   level: "intermediate",
   hours: "10–12 uur",
   outcome: "Na deze cursus heb je een meetbaar plan om beter zichtbaar te worden in Google én in AI-assistenten.",
-  builds: "AI Search Growth System",
+  builds: "Vindbaarheidsplan voor Google en AI",
   description:
     "De vlaggenschipcursus. Zoeken verandert: steeds meer klanten stellen een vraag aan een AI-assistent voordat ze ooit een website zien. Je leert wat er van SEO overeind blijft, wat GEO toevoegt, hoe je schrijft voor mensen, zoekmachines én antwoordmachines, hoe je gestructureerde data inzet, hoe je AI-verkeer en AI-zichtbaarheid meet, en hoe je je kanalen AI-ready maakt. Het eindproject is een compleet groeisysteem met nulmeting, audit, concurrentiebenchmark en 90-dagenplan.",
-  forWho: ["Ondernemers wiens klanten online zoeken", "Marketeers en bureaus die GEO erbij willen", "Iedereen die zich afvraagt of ChatGPT zijn bedrijf kent"],
+  forWho: ["Je klanten zoeken online naar wat jij aanbiedt", "Je wilt ook gevonden worden in AI-assistenten", "Je vraagt je af of ChatGPT je bedrijf kent"],
   youLearn: [
     "Hoe zoekgedrag verschuift van zoeken naar vragen, en wat dat voor jou betekent",
     "Welke SEO-fundamenten blijven en welke niet meer werken",
@@ -196,7 +196,7 @@ export const seoGeoAiSearch: Course = {
         { slug: "de-complete-geo-audit", scene: "geo-audit-zeven-dimensies", version: 2, title: "De complete GEO-audit", kind: "explain", minutes: 18, summary: "Vindbaarheid, entiteit, antwoordbaarheid, bewijs, structuur, onderwerpdekking en conversie. De checklist en hoe je scoort." },
         { slug: "van-audit-naar-actieplan", scene: "van-audit-naar-actieplan", version: 2, title: "Van audit naar actieplan", kind: "exercise", minutes: 30, summary: "Zet bevindingen om in taken met impact, en koppel elke taak aan een les." },
         { slug: "meet-vandaag-je-eerste-ai-referral-traffic", scene: "meet-vandaag-je-eerste-ai-referral-traffic", version: 2, title: "Meet vandaag je eerste AI referral traffic", kind: "quick-win", minutes: 6, summary: "Eén filter, één rapport, vijf minuten. Dan weet je of er nu al iets binnenkomt.", video: { provider: "placeholder", id: "c3-quickwin-referral", durationSeconds: 348 } },
-        { slug: "eindproject-ai-search-growth-system", scene: "eindproject-ai-search-growth-system", version: 2, title: "Eindproject: AI Search Growth System", kind: "project", minutes: 60, summary: "SEO-baseline, AI-referral-baseline, AI-visibility-baseline, concurrentiebenchmark, GEO-audit, 90-dagenplan en meetdashboard in één document." },
+        { slug: "eindproject-ai-search-growth-system", scene: "eindproject-ai-search-growth-system", version: 2, title: "Eindproject: Vindbaarheidsplan voor Google en AI", kind: "project", minutes: 60, summary: "SEO-baseline, AI-referral-baseline, AI-visibility-baseline, concurrentiebenchmark, GEO-audit, 90-dagenplan en meetdashboard in één document." },
       ],
       quiz: [
         { id: "c3m11q1", kind: "single", prompt: "Je audit geeft 73/100. Wat is de juiste interpretatie?", options: [{ id: "a", text: "Google beoordeelt ons met een 7,3" }, { id: "b", text: "Op onze eigen checklist van zichtbare factoren halen we 73%; de score zegt niets over ranking op zichzelf", correct: true }, { id: "c", text: "We zijn beter dan 73% van de concurrenten" }], explanation: "Een auditscore is een interne meetlat met transparante methode. Nooit presenteren als een officieel oordeel van een zoekmachine." },
@@ -213,7 +213,7 @@ export const seoGeoAiSearch: Course = {
     { title: "90-dagen actieplan", kind: "workbook", description: "Het werkboek voor het eindproject.", file: "90-dagen-actieplan.md" },
   ],
   finalProject: {
-    title: "AI Search Growth System",
+    title: "Vindbaarheidsplan voor Google en AI",
     description: "Een compleet, meetbaar systeem om beter zichtbaar te worden in Google én AI-assistenten.",
     deliverables: ["SEO-baseline", "AI-referral-baseline", "AI-visibility-baseline", "Concurrentiebenchmark", "GEO-audit", "90-dagen actieplan", "Meetdashboard"],
   },

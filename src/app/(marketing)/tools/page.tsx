@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Tools",
-  description: "Een redactionele AI-tool directory voor ondernemers: wat het is, voor wie, waar het goed in is, waar niet, en welke cursus erbij hoort. Geen prijzen die volgende maand verouderd zijn.",
+  description: "Een overzicht van AI-tools voor ondernemers, door onze redactie: wat een tool is, voor wie, waar hij goed in is, waar niet, en welke cursus erbij hoort. Zonder prijzen die volgende maand al verouderd zijn.",
   alternates: { canonical: "/tools" },
 };
 
@@ -30,13 +30,13 @@ export default function ToolsPage() {
 
       <Section className="pt-0">
         <h2 className="font-display text-xl font-bold">Interactieve hulpmiddelen</h2>
-        <p className="mt-1 text-sm text-fg-muted">Vier dingen die je nu kunt gebruiken, zonder account.</p>
+        <p className="mt-1 text-sm text-fg-muted">Vier hulpmiddelen die je meteen kunt gebruiken, zonder account.</p>
         <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
-            ["/tools/keuzehulp", "AI Tool Keuzehulp", "Vijf vragen, tool-categorieën zonder merkvoorkeur."],
-            ["/tools/geo-checklist", "GEO Readiness Checklist", "21 punten, zeven dimensies, deelbaar resultaat."],
-            ["/tools/use-cases", "AI Use Case Library", "Twintig toepassingen, gefilterd op sector en risico."],
-            ["/tools/kostencalculator", "AI Kostencalculator", "Uren, waarde, kosten en terugverdientijd."],
+            ["/tools/keuzehulp", "Keuzehulp voor AI-tools", "Vijf vragen. Je krijgt soorten tools, zonder merkvoorkeur."],
+            ["/tools/geo-checklist", "Checklist voor AI-zoeken", "21 punten in zeven onderdelen. Je kunt het resultaat delen."],
+            ["/tools/use-cases", "Voorbeelden van AI-toepassingen", "Twintig toepassingen, te filteren op sector en risico."],
+            ["/tools/kostencalculator", "AI-kostencalculator", "Uren, waarde, kosten en terugverdientijd."],
           ].map(([href, title, text]) => (
             <Link key={href} href={href} className="group flex h-full flex-col rounded-xl border border-accent/50 bg-bg-elevated p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-float">
               <Badge tone="accent">Interactief</Badge>

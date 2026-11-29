@@ -64,7 +64,7 @@ export type Finale = {
   next: LessonNeighbour;
   notes?: ReactNode;
   resources?: ResourceItem[];
-  /** Mag de lezer het materiaal downloaden (Ahead)? */
+  /** Mag de lezer het materiaal downloaden (leden)? */
   paid?: boolean;
   sources?: SourceItem[];
   /** Verdieping: de volledige uitleg als tekst, ingeklapt. */

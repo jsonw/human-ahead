@@ -1,6 +1,6 @@
 import { buildScene } from "./patterns";
 
-/** Scènes voor cursus 05 · AI Content Engine. Eén per module. */
+/** Scènes voor cursus 05 · Content maken met AI. Eén per module. */
 
 export const zesVragenVoorGeneratieScene = buildScene({
   id: "zes-vragen-voor-generatie",

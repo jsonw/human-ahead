@@ -14,7 +14,7 @@ import { learningPaths } from "@/content/paths";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Academy",
+  title: "Zo werkt leren",
   description:
     "Zo werkt leren bij Human Ahead: elke les laat in een diagram stap voor stap zien wat er gebeurt. Daarna pas je het toe in je eigen bedrijf.",
   alternates: { canonical: "/academy" },
@@ -25,9 +25,9 @@ const format = [
   { title: "Wat je leert", text: "Twee tot vier concrete uitkomsten per les." },
   { title: "Waarom dit belangrijk is", text: "De bedrijfscontext, niet de techniek om de techniek." },
   { title: "De kern", text: "Heldere uitleg, zonder jargon." },
-  { title: "Voorbeeld", text: "Een realistisch MKB-scenario." },
+  { title: "Voorbeeld", text: "Een herkenbaar voorbeeld uit een klein bedrijf." },
   { title: "Zelf doen", text: "Een praktische opdracht voor je eigen bedrijf." },
-  { title: "Human Ahead template", text: "Een herbruikbare prompt, checklist of workflow." },
+  { title: "Template", text: "Een herbruikbare prompt, checklist of workflow." },
   { title: "Controleer jezelf", text: "Twee tot vijf vragen, met uitleg waarom." },
   { title: "Samengevat", text: "Drie tot vijf punten om te onthouden." },
   { title: "Volgende les", text: "Een duidelijke overgang." },
@@ -36,13 +36,13 @@ const format = [
 export default function AcademyPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Academy", path: "/academy" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Zo werkt leren", path: "/academy" }])} />
 
       <Section className="pb-12 pt-14 sm:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [&>*]:min-w-0">
           <Reveal>
             <SectionHeading
-              eyebrow="Academy"
+              eyebrow="Zo werkt leren"
               title="Leer AI door te zien hoe het werkt."
               intro="Elke les laat stap voor stap zien wat er gebeurt. Daarna doe je het zelf, met je eigen bedrijf als voorbeeld."
               as="h1" size="lg"
@@ -116,7 +116,7 @@ export default function AcademyPage() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: BookOpen, title: "Niveaus", text: `${Object.values(LEVEL_LABEL).slice(0, 2).join(" en ")}. Elke cursus zegt vooraf wat je nodig hebt.` },
-            { icon: Flame, title: "Voortgang", text: "Lessen, modules, quizzen en projecten. Berekend uit wat je echt hebt gedaan, nooit nep." },
+            { icon: Flame, title: "Voortgang", text: "Lessen, modules, toetsvragen en projecten. Berekend uit wat je echt hebt gedaan." },
             { icon: Award, title: "Certificaten", text: "Na afronding van een cursus, met verificatielink die je zelf aan of uit zet." },
             { icon: Download, title: "Templates", text: "Canvassen, checklists, promptsets en werkboeken, per cursus." },
           ].map((item) => (
@@ -131,7 +131,7 @@ export default function AcademyPage() {
 
       <Section>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading eyebrow="Cursussen" title={`${countWord(publishedCourses.length, true)} cursussen, ${countWord(publishedCourses.length)} eindprojecten.`} intro="Van AI voor ondernemers tot een AI-operating-system voor je bedrijf; elke cursus met een gratis eerste les." />
+          <SectionHeading eyebrow="Cursussen" title={`${countWord(publishedCourses.length, true)} cursussen, ${countWord(publishedCourses.length)} eindprojecten.`} intro="Van de basis tot een plan voor AI in je hele bedrijf. Van elke cursus is de eerste les gratis." />
           <Button href="/courses" variant="secondary" className="shrink-0">
             Bekijk de cursussen
             <ArrowRight className="size-4" aria-hidden />
@@ -139,7 +139,7 @@ export default function AcademyPage() {
         </div>
       </Section>
 
-      <CtaBand title="Kijk mee met de eerste les." body="De eerste les van elke cursus is gratis en werkt zonder account." secondary={{ label: "Word Ahead", href: "/membership" }} />
+      <CtaBand title="Kijk mee met de eerste les." body="De eerste les van elke cursus is gratis en werkt zonder account." secondary={{ label: "Bekijk het lidmaatschap", href: "/membership" }} />
     </>
   );
 }

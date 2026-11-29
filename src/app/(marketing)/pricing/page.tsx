@@ -19,19 +19,17 @@ const lessons = publishedCourses.reduce((n, c) => n + lessonCount(c), 0);
 
 export const metadata: Metadata = {
   title: "Prijzen",
-  description: `Explore is gratis. Ahead kost ${aheadOffer().label}, of ${formatEuro(ahead.monthly!)} per maand. Ahead Pro voor doorlopende meting, Teams voor organisaties. Zonder verborgen kosten.`,
+  description: `Twee keuzes: gratis beginnen, of lid worden voor ${aheadOffer().label} of ${formatEuro(ahead.monthly!)} per maand. Alle cursussen, oefeningen en eindprojecten. Geen verborgen kosten.`,
   alternates: { canonical: "/pricing" },
 };
 
 const faq = [
   sharedFaq.cancel,
   sharedFaq.access,
-  { q: "Zijn de prijzen inclusief btw?", a: "Voor particuliere leden (Explore, Ahead, Ahead Pro) zijn de getoonde prijzen inclusief btw. Voor Teams zijn de prijzen exclusief btw. Bij het afrekenen zie je altijd het exacte bedrag." },
-  { q: "Wat is het verschil tussen Ahead en Ahead Pro?", a: "Ahead is het complete leer- en implementatieplatform. Pro voegt doorlopende meting toe: geavanceerde AI Visibility, concurrentievergelijking en diepere audits. Maandelijkse implementatielabs en live sessies komen er binnenkort bij. Pro is voor wie wil blijven meten en verbeteren, niet alleen leren." },
+  { q: "Zijn de prijzen inclusief btw?", a: "Ja. Bij het afrekenen zie je altijd het exacte bedrag voordat je betaalt." },
+  { q: "Wat is het verschil tussen gratis en lid?", a: "Gratis krijg je de eerste les van elke cursus en alle gidsen en artikelen. Als lid open je alle lessen, oefeningen en eindprojecten, en krijg je een certificaat bij elke cursus die je afrondt." },
   { q: "Hoe vaak wordt de content bijgewerkt?", a: "Doorlopend. Elke les toont wanneer hij voor het laatst is gecontroleerd. We beloven geen vaste frequentie, wel dat tijdgevoelige vergelijkingen gedateerd zijn en worden herzien als tools of modellen veranderen." },
   sharedFaq.guarantee,
-  sharedFaq.teams,
-  sharedFaq.founding,
   sharedFaq.tryFirst,
 ];
 
@@ -44,8 +42,8 @@ export default function PricingPage() {
         <Reveal>
           <SectionHeading
             eyebrow="Prijzen"
-            title="Begin gratis. Word Ahead als het werkt."
-            intro="Explore kost niets en vraagt geen betaalgegevens. Ahead geeft je alle cursussen, eindprojecten en templates. Je ziet zelf wanneer dat de volgende stap is."
+            title="Begin gratis. Word lid als het je helpt."
+            intro="Gratis kost niets en vraagt geen betaalgegevens. Als lid krijg je alle cursussen, oefeningen en eindprojecten. Jij bepaalt wanneer dat de volgende stap is."
             as="h1"
             size="lg"
             align="center"
@@ -61,8 +59,14 @@ export default function PricingPage() {
       </Section>
 
       <Section className="pt-2" spacing="tight">
-        <PricingSection showTeams showHeading={false} />
-        <p className="mt-6 text-center text-ui text-fg-muted">Explore, Ahead en Ahead Pro zijn inclusief btw. Teams is exclusief btw.</p>
+        <PricingSection showHeading={false} />
+        <p className="mt-6 text-center text-ui text-fg-muted">
+          Alle prijzen zijn inclusief btw. Leren met je hele team?{" "}
+          <Link href="/teams" className="text-fg underline underline-offset-4 hover:no-underline">
+            Vraag een voorstel aan
+          </Link>
+          .
+        </p>
         {demoEnabled && (
           <p className="mt-4 text-center text-copy text-fg-muted">
             Eerst zien hoe het er als lid uitziet?{" "}
@@ -76,9 +80,9 @@ export default function PricingPage() {
 
       <Section>
         <div className="surface mx-auto max-w-3xl p-6 sm:p-10">
-          <SectionHeading eyebrow="Eerlijk over de prijs" title="Wat krijg je met Ahead?" />
+          <SectionHeading eyebrow="Eerlijk over de prijs" title="Wat krijg je als lid?" />
           <ul className="mt-6 grid gap-x-8 gap-y-2.5 text-copy text-fg-muted sm:grid-cols-2">
-            {[`Alle ${publishedCourses.length} cursussen, ${lessons} lessen`, "Een eindproject per cursus", "Templates, playbooks en werkboeken", `AI Visibility met tot ${LIMITS.visibilityQueries.ahead} vragen, en GEO-audits`].map((item) => (
+            {[`Alle ${publishedCourses.length} cursussen, ${lessons} lessen`, "Een eindproject per cursus", "Templates, playbooks en werkboeken", `Zien of AI-assistenten je bedrijf noemen (tot ${LIMITS.visibilityQueries.ahead} vragen)`].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-edge" />
                 {item}

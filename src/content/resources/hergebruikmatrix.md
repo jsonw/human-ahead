@@ -1,6 +1,6 @@
 # Hergebruikmatrix
 
-*Human Ahead · Cursus 5 — AI Content Engine · Module 6 Hergebruik*
+*Human Ahead · Cursus 5 — Content maken met AI · Module 6 Hergebruik*
 
 Van één bron naar tien vormen. Hergebruik vermenigvuldigt wat erin zit: een echt gesprek met eigen kennis, cijfers en fouten levert tien originele stukken; een gegenereerd artikel levert tien keer het gemiddelde.
 

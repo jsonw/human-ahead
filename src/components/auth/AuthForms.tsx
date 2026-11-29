@@ -109,7 +109,7 @@ export function RegisterForm({ plan, next }: { plan?: string; /** Waar de nieuwe
       </label>
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="newsletter" className="mt-1 size-4 accent-[var(--accent)]" />
-        <span>Stuur me af en toe een nieuwsbrief met nieuwe lessen en guides. <span className="text-fg-subtle">Optioneel; afmelden kan altijd.</span></span>
+        <span>Stuur me af en toe een nieuwsbrief over nieuwe lessen en gidsen. <span className="text-fg-subtle">Niet verplicht. Afmelden kan altijd.</span></span>
       </label>
       <Submit label="Account aanmaken" />
     </form>
@@ -125,7 +125,7 @@ export function ForgotPasswordForm() {
         <label htmlFor="email" className="mb-2 block text-sm font-medium text-fg-muted">E-mailadres</label>
         <input id="email" name="email" type="email" autoComplete="email" required placeholder="jij@bedrijf.nl" className={field} />
       </div>
-      <Submit label="Stuur herstel-link" />
+      <Submit label="Stuur me een link" />
     </form>
   );
 }

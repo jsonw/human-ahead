@@ -1,6 +1,6 @@
 # Stemprofiel-sjabloon
 
-*Human Ahead · Cursus 5 — AI Content Engine · Module 3 Merkstemsysteem*
+*Human Ahead · Cursus 5 — Content maken met AI · Module 3 Merkstemsysteem*
 
 Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of custom assistent, en verbeter het profiel in plaats van de tekst.
 

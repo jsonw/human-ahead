@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/guides/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
-  if (!article) return { title: "Guide niet gevonden" };
+  if (!article) return { title: "Gids niet gevonden" };
   return {
     title: article.title,
     description: article.description,

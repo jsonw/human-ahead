@@ -53,7 +53,7 @@ export function CourseCard({
           {course.flagship && (
             <Badge tone="neutral">
               <Sparkles className="size-3" aria-hidden />
-              Flagship
+              Uitgelicht
             </Badge>
           )}
         </div>

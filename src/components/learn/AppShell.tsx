@@ -52,7 +52,7 @@ const groups: Group[] = [
     icon: BookOpen,
     items: [
       { label: "Cursussen", href: "/app/learn", icon: BookOpen },
-      { label: "Playbooks", href: "/app/playbooks", icon: ListChecks },
+      { label: "Stappenplannen", href: "/app/playbooks", icon: ListChecks },
       { label: "Opgeslagen", href: "/app/bookmarks", icon: Bookmark },
     ],
   },
@@ -70,13 +70,13 @@ const groups: Group[] = [
     href: "/app/visibility",
     icon: BarChart3,
     items: [
-      { label: "AI Visibility", href: "/app/visibility", icon: BarChart3 },
+      { label: "AI-zichtbaarheid", href: "/app/visibility", icon: BarChart3 },
       { label: "Groei", href: "/app/growth", icon: TrendingUp },
     ],
   },
 ];
 
-const planLabel: Record<string, string> = { explore: "Explore", ahead: "Ahead", "ahead-pro": "Ahead Pro", teams: "Teams" };
+const planLabel: Record<string, string> = { explore: "Gratis", ahead: "Lidmaatschap", "ahead-pro": "Lidmaatschap Pro", teams: "Teams" };
 
 /** Wat een pagina van de schil mag weten en gebruiken: het zoekvenster en wie er is ingelogd. */
 export type ShellUser = { name: string; plan: string; isAdmin: boolean; isDemo: boolean };
@@ -128,7 +128,7 @@ export function AccountMenu({ user, compact = false }: { user: ShellUser; compac
   }, [open]);
 
   const items = [
-    { label: "Achievements", href: "/app/achievements", icon: Award },
+    { label: "Prestaties", href: "/app/achievements", icon: Award },
     ...(user.isAdmin ? [{ label: "Admin", href: "/admin", icon: Shield }] : []),
     { label: "Profiel", href: "/app/profile", icon: User },
     { label: "Instellingen", href: "/app/settings", icon: Settings },
@@ -307,7 +307,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
   const groupActive = (g: Group) => isActive(g.href, g.exact) || Boolean(g.items?.some((i) => isActive(i.href)));
 
   const accountItems = [
-    { label: "Achievements", href: "/app/achievements", icon: Award },
+    { label: "Prestaties", href: "/app/achievements", icon: Award },
     ...(isAdmin ? [{ label: "Admin", href: "/admin", icon: Shield }] : []),
     { label: "Profiel", href: "/app/profile", icon: User },
     { label: "Instellingen", href: "/app/settings", icon: Settings },
@@ -348,9 +348,9 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       {isDemo && (
         <div className="flex items-center justify-center gap-3 bg-bg-muted px-4 py-1.5 text-ui text-fg-muted">
           <span className="eyebrow">Demo</span>
-          <span>Je kijkt mee als Sam de Vries (Studio Noord). In de demo staat alles open en wordt alles na de sessie gewist; met een gratis account begin je met de gratis lessen.</span>
+          <span>Je kijkt mee als Sam de Vries (Studio Noord). In de demo staat alles open en wordt alles na de sessie gewist. Met een gratis account begin je met de gratis lessen.</span>
           <Link href="/register?from=demo" className="rounded-[8px] bg-bg-inverse px-2.5 py-1 font-medium text-fg-inverse hover:opacity-[0.88]">
-            Zelf beginnen: start gratis
+            Begin gratis
           </Link>
           <a href="/demo?exit=1" className="rounded-[8px] px-2 py-1 font-medium text-fg hover:bg-bg-elevated">
             Demo verlaten

@@ -1,6 +1,6 @@
 # Prompts voor klantonderzoek
 
-*Human Ahead · Cursus 4 — AI Marketing · Module 2 en 3, Klantonderzoek en bezwaren*
+*Human Ahead · Cursus 4 — Marketing met AI · Module 2 en 3, Klantonderzoek en bezwaren*
 
 Acht prompts om reviews, interviews en bezwaren te sorteren zonder dat de samenvatting alles uitmiddelt. Vul de {variabelen} in; de volgorde is classificeren, tellen, per thema lezen, dan pas samenvatten.
 

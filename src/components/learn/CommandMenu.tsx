@@ -14,7 +14,7 @@ import { tools } from "@/content/tools";
 import { cn } from "@/lib/utils";
 
 type Hit = {
-  kind: "Cursus" | "Les" | "Stap" | "Artikel" | "Playbook" | "Tool" | "Begrip";
+  kind: "Cursus" | "Les" | "Stap" | "Artikel" | "Stappenplan" | "Tool" | "Begrip";
   title: string;
   sub: string;
   href: string;
@@ -65,7 +65,7 @@ function buildIndex(getScene: SceneLookup | null): Hit[] {
     }
   });
   for (const a of publishedArticles) hits.push({ kind: "Artikel", title: a.title, sub: a.description, href: `/blog/${a.slug}`, group: "Artikelen", icon: FileText });
-  for (const p of playbooks) hits.push({ kind: "Playbook", title: p.title, sub: p.subtitle, href: `/app/playbooks/${p.slug}`, group: "Playbooks", icon: ListChecks });
+  for (const p of playbooks) hits.push({ kind: "Stappenplan", title: p.title, sub: p.subtitle, href: `/app/playbooks/${p.slug}`, group: "Stappenplannen", icon: ListChecks });
   for (const t of tools) hits.push({ kind: "Tool", title: t.name, sub: t.what, href: `/tools/${t.slug}`, group: "Tools", icon: Wrench });
   for (const g of glossary) hits.push({ kind: "Begrip", title: g.term, sub: g.short, href: `/glossary/${g.slug}`, group: "Begrippen", icon: Type });
   return [...hits, ...steps];

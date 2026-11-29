@@ -48,7 +48,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
   const terms = (article.relatedTerms ?? []).map(getTerm).filter((t) => t !== undefined);
   const related = publishedArticles.filter((a) => a.slug !== article.slug && (a.category === article.category || a.relatedCourse === article.relatedCourse)).slice(0, 3);
   const path = `${basePath}/${article.slug}`;
-  const label = basePath === "/blog" ? "Blog" : "Guides";
+  const label = basePath === "/blog" ? "Blog" : "Gidsen";
   const needsReview = now - new Date(article.reviewedAt).getTime() > 1000 * 60 * 60 * 24 * 180;
 
   return (
@@ -143,7 +143,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
             <div className="surface mt-8 p-4 text-sm">
               <p className="font-display font-semibold">Wil je dit toepassen?</p>
               <p className="mt-1 text-xs text-fg-muted">Explore is gratis; de eerste les van elke cursus ook.</p>
-              <Button href="/register" size="sm" className="mt-3 w-full">Start gratis</Button>
+              <Button href="/register" size="sm" className="mt-3 w-full">Begin gratis</Button>
             </div>
             <p className="mt-6 text-xs text-fg-subtle">Over onze werkwijze: <Link href="/redactie" className="underline underline-offset-4">redactie</Link>.</p>
           </div>

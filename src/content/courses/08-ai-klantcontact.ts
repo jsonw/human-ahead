@@ -9,10 +9,10 @@ export const aiKlantcontact: Course = {
   level: "intermediate",
   hours: "6–7 uur",
   outcome: "Na deze cursus heb je een veilige, AI-ondersteunde klantservice ontworpen — met de mens op de juiste plek.",
-  builds: "AI Customer Service Blueprint",
+  builds: "Blauwdruk voor AI-klantenservice",
   description:
     "Klantcontact is waar AI het snelst tijd wint en het snelst vertrouwen verliest. Deze cursus leert je waar AI helpt (triage, zoeken, concepten, samenvatten, zelfservice), waarom kennis vóór de bot komt, het verschil tussen een FAQ-bot en een agent, hoe RAG werkt zonder valse zekerheden, wanneer AI moet overdragen aan een mens, hoe je toon bewaakt, en wat je meet.",
-  forWho: ["Eigenaren met een inbox vol klantvragen", "Klantenservicemedewerkers en teamleiders", "Bedrijven die een chatbot overwegen"],
+  forWho: ["Je inbox staat vol klantvragen", "Je beantwoordt elke dag dezelfde vragen", "Je overweegt een chatbot"],
   youLearn: [
     "Waar AI in klantcontact helpt: triage, zoeken, concepten, samenvatten, classificeren, zelfservice",
     "Een kennisbank opzetten die goed genoeg is om op te bouwen",
@@ -102,7 +102,7 @@ export const aiKlantcontact: Course = {
       promise: "Je weet of het beter wordt — en waar het onveilig is.",
       lessons: [
         { slug: "oplossingsgraad-escalatie-tevredenheid-reactietijd-correcties", scene: "vijf-klantcontact-metingen", version: 2, title: "Oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige antwoorden", kind: "explain", minutes: 14, summary: "Zes cijfers die samen het verhaal vertellen. En waarom 'onveilige antwoorden' het belangrijkste is." },
-        { slug: "eindproject-ai-customer-service-blueprint", scene: "eindproject-ai-customer-service-blueprint", version: 2, title: "Eindproject: AI Customer Service Blueprint", kind: "project", minutes: 60, summary: "Kennisstructuur, bottype, escalatieregels, toonprofiel en meetplan in één ontwerp dat je kunt laten bouwen." },
+        { slug: "eindproject-ai-customer-service-blueprint", scene: "eindproject-ai-customer-service-blueprint", version: 2, title: "Eindproject: Blauwdruk voor AI-klantenservice", kind: "project", minutes: 60, summary: "Kennisstructuur, bottype, escalatieregels, toonprofiel en meetplan in één ontwerp dat je kunt laten bouwen." },
       ],
       quiz: [
         { id: "c8m7q1", kind: "reflection", prompt: "Hoe ga je ontdekken dat je assistent een onveilig of onjuist antwoord heeft gegeven?", explanation: "Steekproeven, klantfeedback en een meldknop voor medewerkers. Zonder antwoord op deze vraag ga je niet live." },
@@ -116,7 +116,7 @@ export const aiKlantcontact: Course = {
     { title: "Meetplan klantcontact", kind: "checklist", description: "Zes cijfers met definitie en meetmethode.", file: "meetplan-klantcontact.md" },
   ],
   finalProject: {
-    title: "AI Customer Service Blueprint",
+    title: "Blauwdruk voor AI-klantenservice",
     description: "Een compleet ontwerp voor veilige, AI-ondersteunde klantservice, klaar om te laten bouwen.",
     deliverables: ["Kennisstructuur", "Gekozen bottype met onderbouwing", "Escalatieregels", "Toonprofiel", "Meetplan"],
   },

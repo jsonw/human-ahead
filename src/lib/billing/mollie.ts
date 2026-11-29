@@ -221,7 +221,7 @@ export async function cancelMembership(userId: string): Promise<{ ok: boolean; m
     await sendEmail({ to: authUser.user.email, subject: m.subject, html: m.html, text: m.text, template: "membership_cancelled", userId });
   }
   const end = sub.current_period_end ? new Date(sub.current_period_end as string).toLocaleDateString("nl-NL") : "het einde van de betaalde periode";
-  return { ok: true, message: `Opgezegd. Je houdt toegang tot ${end}; daarna gaat je account door als Explore.` };
+  return { ok: true, message: `Opgezegd. Je houdt toegang tot ${end}. Daarna gaat je account gratis verder.` };
 }
 
 /** Ends memberships whose paid period has passed without renewal. Run by the daily cron. */

@@ -51,3 +51,15 @@ Alle vignetten staan in `src/components/marketing/Vignettes.tsx`. Het korrelvlak
 Hersteld: bij de randen-sweep (`df2ee7e`) was de rand over foto's in `PhotoSplit` een dekkende vulling geworden, waardoor de foto onzichtbaar was. Die rand is weer een ring.
 
 Nog te doen: portretten maken in Higgsfield (Soul 2.0, daarna een uitsnede met Seedream 5.5) en die op de plek van de stockfoto's zetten.
+
+## Hero-portretten gegenereerd (29 november 2026)
+
+Gemaakt via de Higgsfield CLI (`~/.local/bin/higgsfield`, workspace Private). De koppeling in Claude kan alleen lezen; de CLI kan genereren.
+
+- **Model:** `text2image_soul_v2`, 3:4, 2k.
+- **Kosten:** 0,12 credit per portret; voor 12 portretten ongeveer 1,5 credit.
+- **Gekozen:** 6 van de 12. Afgevallen: beelden met merklogo's of verminkte tekst.
+- **Op de site:** /membership (webshop), /courses (installateur), /about (bakker) en /stories (kapper), via `HeroPortrait` in `Vignettes.tsx`.
+- **Nog niet gebruikt:** boekhouder en marketeer.
+- **Herkomst:** staat in `docs/image-licenses.md`. De ruwe uitvoer staat in `.higgsfield-out/` (genegeerd door git).
+- **Limiet:** maximaal 8 taken tegelijk (plan Plus).

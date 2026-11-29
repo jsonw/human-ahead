@@ -22,7 +22,7 @@ export function BusinessForm({ initial }: { initial: Record<string, string> }) {
       <label className="text-sm"><span className="mb-1 block text-xs text-fg-subtle">Doelgroep</span><input name="audience" defaultValue={initial.audience} className={field} /></label>
       <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Diensten of producten</span><textarea name="services" rows={2} defaultValue={initial.services} className={field} /></label>
       <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Doelen voor de komende maanden</span><textarea name="objectives" rows={2} defaultValue={initial.objectives} className={field} /></label>
-      <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Concurrenten (komma-gescheiden)</span><input name="competitors" defaultValue={initial.competitors} className={field} /></label>
+      <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Concurrenten (met komma&apos;s ertussen)</span><input name="competitors" defaultValue={initial.competitors} className={field} /></label>
       <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Hoe omschrijf je je merk in twee zinnen?</span><textarea name="brandDescription" rows={3} defaultValue={initial.brandDescription} className={field} /></label>
       <div className="flex items-center gap-3 sm:col-span-2">
         <Submit />

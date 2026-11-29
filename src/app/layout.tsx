@@ -16,7 +16,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono-family", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Human Ahead — AI leren en toepassen voor ondernemers",
+    default: "Human Ahead · Leer AI door te zien hoe het werkt",
     template: "%s · Human Ahead",
   },
   description: site.description,
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "nl_NL",
     siteName: site.name,
-    title: "Human Ahead — AI leren en toepassen voor ondernemers",
+    title: "Human Ahead · Leer AI door te zien hoe het werkt",
     description: site.description,
-    images: [{ url: ogImage({ title: "AI leren en toepassen voor ondernemers", sub: "Learn · Build · Measure · Improve" }), width: 1200, height: 630 }],
+    images: [{ url: ogImage({ title: "Leer AI door te zien hoe het werkt", sub: "Daarna pas je het toe in je eigen bedrijf" }), width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Human Ahead — AI leren en toepassen voor ondernemers",
+    title: "Human Ahead · Leer AI door te zien hoe het werkt",
     description: site.description,
-    images: [ogImage({ title: "AI leren en toepassen voor ondernemers", sub: "Learn · Build · Measure · Improve" })],
+    images: [ogImage({ title: "Leer AI door te zien hoe het werkt", sub: "Daarna pas je het toe in je eigen bedrijf" })],
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],

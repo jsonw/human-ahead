@@ -24,6 +24,8 @@ export type Plan = {
   /** Teams is priced per seat bundle, not per person. */
   perSeatsLabel?: string;
   highlighted: boolean;
+  /** Staat in het aanbod op de site. Niet-getoonde plannen blijven werken voor bestaande klanten. */
+  listed: boolean;
   badge?: string;
   cta: string;
   ctaHref: string;
@@ -36,88 +38,86 @@ export type Plan = {
   vat: "excl" | "incl";
 };
 
+/**
+ * Het aanbod is bewust klein: twee keuzes op de site (Gratis en Lidmaatschap,
+ * per maand of per jaar). Pro en Teams bestaan nog voor bestaande klanten en
+ * offertes, maar staan niet in het aanbod (`listed: false`).
+ */
 export const plans: Plan[] = [
   {
     id: "explore",
-    name: "Explore",
-    headline: "Eerst zien of het bij je past.",
+    name: "Gratis",
+    headline: "Kijk eerst of het bij je past.",
     monthly: 0,
     yearly: 0,
     highlighted: false,
-    cta: "Maak een gratis account",
+    listed: true,
+    cta: "Begin gratis",
     ctaHref: "/register",
     includes: [
-      "De eerste les van elke cursus, ook zonder account",
-      "Guides, blog, playbooks en de toolgids",
-      "Begrippenlijst",
-      "Voortgang en profiel",
-      `${LIMITS.auditsPerDay.free} automatische GEO-audit per dag`,
-      "Eén korte AI-scan van je bedrijf",
+      "De eerste les van elke cursus",
+      "Alle gidsen, artikelen en de begrippenlijst",
+      "Je voortgang blijft bewaard",
+      `${LIMITS.auditsPerDay.free} vindbaarheidscheck van je website per dag`,
     ],
     note: "Geen betaalgegevens nodig.",
     vat: "incl",
   },
   {
     id: "ahead",
-    name: "Ahead",
-    headline: "Alles om het in je bedrijf toe te passen.",
+    name: "Lidmaatschap",
+    headline: "Alle cursussen, toegepast op je eigen bedrijf.",
     monthly: 39,
     yearly: 349,
     highlighted: true,
-    cta: "Word Ahead",
+    listed: true,
+    cta: "Word lid",
     ctaHref: "/register?plan=ahead",
     includes: [
-      "Alle cursussen, met alle lessen en bouwlessen",
-      "Alle quizzen, oefeningen en eindprojecten",
-      "Een certificaat per afgeronde cursus",
-      "De complete template- en promptbibliotheek",
-      "Alle playbooks en werkboeken",
-      "Leerroutes per doel",
-      "XP, badges, bladwijzers en notities",
-      "Persoonlijke aanbevelingen",
-      "AI-verkeer meten: bezoek vanuit AI-assistenten",
-      `AI Visibility: tot ${LIMITS.visibilityQueries.ahead} gemonitorde vragen`,
-      `${LIMITS.auditsPerDay.ahead} automatische GEO-audits per dag`,
-      "Nieuwe cursussen en doorlopende updates",
+      "Alle cursussen en lessen",
+      "Oefeningen en een eindproject per cursus",
+      "Een certificaat bij elke afgeronde cursus",
+      "Templates, prompts en werkboeken",
+      `AI-zichtbaarheid: zie of AI-assistenten je bedrijf noemen (tot ${LIMITS.visibilityQueries.ahead} vragen)`,
+      `${LIMITS.auditsPerDay.ahead} vindbaarheidschecks van je website per dag`,
+      "Nieuwe cursussen en updates zonder meerprijs",
     ],
-    note: "Direct toegang zodra je betaling rond is.",
+    note: "Per maand betalen? Dan zeg je maandelijks op.",
     vat: "incl",
   },
   {
     id: "ahead-pro",
-    name: "Ahead Pro",
-    headline: "Voor wie wil blijven meten en verbeteren.",
+    name: "Lidmaatschap Pro",
+    headline: "Lidmaatschap met uitgebreide meting.",
     monthly: 79,
     yearly: 749,
     highlighted: false,
-    cta: "Word Ahead Pro",
+    listed: false,
+    cta: "Kies Pro",
     ctaHref: "/register?plan=ahead-pro",
     addsTo: "ahead",
     includes: [
-      `AI Visibility: tot ${LIMITS.visibilityQueries.pro} gemonitorde vragen`,
-      "Vergelijking met concurrenten op AI-zichtbaarheid",
-      "Citaties volgen, met historische trends",
-      `${LIMITS.auditsPerDay.pro} automatische GEO-audits per dag, met kanaaladvies`,
-      "Uitgebreide rapportages, maandelijks te downloaden",
-      "Als eerste nieuwe functies",
-      "Maandelijkse implementatielabs (binnenkort)",
-      "Maandelijkse masterclass en live vragenuur (binnenkort)",
-      "Pro-playbooks en Pro-templates (binnenkort)",
+      `AI-zichtbaarheid: tot ${LIMITS.visibilityQueries.pro} vragen`,
+      "Vergelijking met concurrenten",
+      "Bronvermeldingen volgen, met trends",
+      `${LIMITS.auditsPerDay.pro} vindbaarheidschecks per dag, met advies per kanaal`,
+      "Maandelijkse rapportage om te downloaden",
     ],
     vat: "incl",
   },
   {
     id: "teams",
     name: "Teams",
-    headline: "AI-vaardigheid voor je hele team, met overzicht.",
+    headline: "Alle cursussen voor je team, met overzicht.",
     monthly: 299,
     yearly: 2990,
     perSeatsLabel: "tot vijf gebruikers",
     highlighted: false,
-    cta: "Bekijk Teams",
+    listed: false,
+    cta: "Plan een gesprek",
     ctaHref: "/teams",
     includes: [
-      "Alle Ahead-content voor ieder teamlid",
+      "Alle cursussen voor ieder teamlid",
       "Eén werkruimte, met uitnodigingen",
       "Plekken toewijzen en overdragen",
       "Leerroutes per rol",
@@ -132,13 +132,17 @@ export const plans: Plan[] = [
   },
 ];
 
+/** De twee keuzes die de site toont. */
+export const LISTED_PLAN_IDS: PlanId[] = plans.filter((p) => p.listed).map((p) => p.id);
+
 /**
  * Founding Member offer. Rendered only while `active` is true.
  * Set `maxMembers` to null when there is no real hard cap — never show a
  * number that is not actually enforced.
  */
 export const foundingOffer = {
-  active: true,
+  // Uit (29-11-2026): één prijs per periode, geen derde variant. Bestaande Founding-leden houden hun tarief.
+  active: false,
   yearly: 249,
   regularPlan: "ahead" as PlanId,
   maxMembers: null as number | null,
@@ -149,7 +153,7 @@ export const foundingOffer = {
 };
 
 /**
- * Het Ahead-aanbod zoals het overal op de site staat: met Founding Member
+ * Het lidmaatschap zoals het overal op de site staat: met Founding Member
  * zolang dat loopt, anders de gewone jaarprijs. Eén plek, zodat de homepage,
  * de membership-pagina en de prijspagina hetzelfde zeggen.
  */
@@ -161,7 +165,7 @@ export function aheadOffer() {
       founding: true,
       yearly: foundingOffer.yearly,
       href: "/register?plan=founding",
-      label: `${formatEuroPlain(foundingOffer.yearly)} per jaar als Founding Member`,
+      label: `${formatEuroPlain(foundingOffer.yearly)} per jaar (Founding Member)`,
       terms: `Dat tarief houd je ook bij de volgende ${years === 1 ? "verlenging" : `${years} verlengingen`}. Daarna ${formatEuroPlain(ahead.yearly!)} per jaar. Of ${formatEuroPlain(ahead.monthly!)} per maand, maandelijks opzegbaar.`,
     };
   }

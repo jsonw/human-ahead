@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { track } from "@/lib/analytics";
-import { getEntitlements } from "@/lib/entitlements";
+import { getEntitlements, LIMITS } from "@/lib/entitlements";
 import { runGeoAudit } from "@/lib/geo/audit";
 import { validateAuditUrl } from "@/lib/geo/safe-fetch";
 import { rateLimit } from "@/lib/rate-limit";
@@ -96,16 +96,16 @@ export async function saveAudit(form: FormData) {
 
 export type AutoAuditResult = { ok: boolean; message: string } | null;
 
-/** Human Ahead GEO Readiness Audit — automated, observable factors only, SSRF-guarded, rate-limited per member. */
+/** Vindbaarheidscheck (GEO Readiness Audit) — automated, observable factors only, SSRF-guarded, rate-limited per member. */
 export async function runAutomatedAudit(_prev: AutoAuditResult, form: FormData): Promise<AutoAuditResult> {
   const session = await getSession();
-  if (!session) return { ok: false, message: "Niet ingelogd." };
+  if (!session) return { ok: false, message: "Je bent niet ingelogd." };
   const ent = getEntitlements(session.profile);
   const raw = String(form.get("url") ?? "").trim();
   const v = validateAuditUrl(raw.startsWith("http") ? raw : `https://${raw}`);
   if (!v.ok) return { ok: false, message: v.error };
   const limit = await rateLimit("audit", session.isDemo ? `demo:${session.user.id}` : session.user.id, ent.automatedAuditsPerDay, 86_400);
-  if (!limit.ok) return { ok: false, message: `Je hebt het maximum van ${ent.automatedAuditsPerDay} automatische audits per dag bereikt${ent.canUseAdvancedVisibility ? "" : " — Ahead Pro geeft er twintig"}.` };
+  if (!limit.ok) return { ok: false, message: `Je hebt vandaag al ${ent.automatedAuditsPerDay === 1 ? "je check" : `${ent.automatedAuditsPerDay} checks`} gedaan. Morgen kan het weer.${ent.paid ? "" : ` Als lid doe je er ${LIMITS.auditsPerDay.ahead} per dag.`}` };
 
   const res = await runGeoAudit(v.url.toString());
   if (!res.ok) return { ok: false, message: res.error };
@@ -114,5 +114,5 @@ export async function runAutomatedAudit(_prev: AutoAuditResult, form: FormData):
   await track("audit_run", { overall: result.overall, mode: "automated" }, session.isDemo ? null : session.user.id);
   revalidatePath("/app/visibility/audit");
   revalidatePath("/app/visibility");
-  return { ok: true, message: `Audit klaar: ${result.overall}/100. Het actieplan staat hierboven.` };
+  return { ok: true, message: `Check klaar: ${result.overall}/100. Wat je kunt verbeteren, staat hierboven.` };
 }

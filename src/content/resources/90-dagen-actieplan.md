@@ -1,6 +1,6 @@
 # 90-dagen actieplan
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 11, Eindproject AI Search Growth System*
+*Human Ahead · Cursus 3 — SEO + GEO · Module 11, Eindproject Vindbaarheidsplan voor Google en AI*
 
 Het werkboek voor het eindproject: één pagina per deliverable, de actielijst in drie blokken en het meetdashboard. Geen nieuw werk; alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen.
 

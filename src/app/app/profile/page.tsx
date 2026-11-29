@@ -13,7 +13,7 @@ export default async function ProfilePage() {
     <div className="mx-auto max-w-3xl space-y-10">
       <header>
         <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Profiel</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Wie je bent en wat je bedrijf doet. Dit personaliseert oefeningen en aanbevelingen; je houdt zelf de controle over wat je opslaat.</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Wie je bent en wat je bedrijf doet. Daarmee passen we oefeningen en aanbevelingen aan op jouw bedrijf. Je bepaalt zelf wat je opslaat.</p>
       </header>
       <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">Jij</h2>

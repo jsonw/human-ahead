@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/marketing/LegalPage";
 import { company } from "@/config/company";
 
-export const metadata: Metadata = { title: "Disclaimer", description: "Wat Human Ahead wel en niet belooft: educatieve inhoud, AI-tools van derden, en de grenzen van AI Visibility-metingen.", alternates: { canonical: "/disclaimer" } };
+export const metadata: Metadata = { title: "Disclaimer", description: "Wat Human Ahead wel en niet belooft: educatieve inhoud, AI-tools van derden, en de grenzen van metingen van AI-zichtbaarheid.", alternates: { canonical: "/disclaimer" } };
 
 export default function DisclaimerPage() {
   return (
@@ -13,7 +13,7 @@ export default function DisclaimerPage() {
       <h2>AI-tools van derden</h2>
       <p>De cursussen gebruiken voorbeelden van tools zoals ChatGPT, Claude, Gemini, n8n, Make, Lovable en anderen. Deze aanbieders wijzigen functies, voorwaarden en prijzen regelmatig. We controleren materiaal periodiek (de controledatum staat bij elke les en elk artikel), maar een beschrijving kan op het moment van lezen afwijken. Lees altijd de actuele voorwaarden van een tool, zeker als je er bedrijfs- of persoonsgegevens in zet. Human Ahead is niet verbonden aan deze aanbieders en ontvangt geen vergoeding voor vermeldingen.</p>
 
-      <h2 id="ai-visibility">AI Visibility en de GEO Readiness Audit</h2>
+      <h2 id="ai-visibility">AI-zichtbaarheid en de GEO Readiness Audit</h2>
       <ul>
         <li><strong>Geen garanties.</strong> Human Ahead garandeert geen posities, vermeldingen, citaties of verkeer in Google, ChatGPT, Perplexity, Copilot, Gemini of welk systeem dan ook. Niemand kent de volledige werking van deze systemen; wie dat beweert, overdrijft.</li>
         <li><strong>Wat de audit meet.</strong> De GEO Readiness Audit toetst waarneembare factoren op een openbare pagina (techniek, entiteit, antwoordbaarheid, bewijs, structuur, dekking, conversie). De score is een checklist-score, geen voorspelling van zichtbaarheid.</li>

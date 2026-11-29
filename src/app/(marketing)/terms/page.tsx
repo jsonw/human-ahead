@@ -9,12 +9,12 @@ export const metadata: Metadata = { title: "Algemene voorwaarden", description: 
 export default function TermsPage() {
   const ahead = getPlan("ahead");
   return (
-    <LegalPage title="Algemene voorwaarden" updated="2026-10-05" intro="Deze voorwaarden gelden voor elk gebruik van Human Ahead: het gratis Explore-account en de betaalde lidmaatschappen Ahead, Ahead Pro en Teams.">
+    <LegalPage title="Algemene voorwaarden" updated="2026-10-05" intro="Deze voorwaarden gelden voor elk gebruik van Human Ahead: het gratis account (Gratis), het betaalde Lidmaatschap, Teams en bestaande abonnementen op Lidmaatschap Pro.">
       <h2>1. Wie wij zijn</h2>
       <p>Human Ahead wordt aangeboden door {company.legalName} (handelsnaam {company.tradeName}), {company.address.street}, {company.address.postalCode} {company.address.city}, KVK {company.kvk}, btw-nummer {company.vat}. Contact: <a href={`mailto:${company.email}`}>{company.email}</a>.</p>
 
       <h2>2. De dienst</h2>
-      <p>Human Ahead is een online leer- en groeiplatform met cursussen, oefeningen, templates, playbooks en meetinstrumenten (AI Visibility, GEO Readiness Audit) over het toepassen van AI in kleine en middelgrote bedrijven. De inhoud is educatief: ze helpt je zelf keuzes te maken en dingen te bouwen. Wat je ermee bereikt, hangt af van je eigen inzet en situatie; zie ook de <a href="/disclaimer">disclaimer</a>.</p>
+      <p>Human Ahead is een online leer- en groeiplatform met cursussen, oefeningen, templates, playbooks en meetinstrumenten (AI-zichtbaarheid, GEO Readiness Audit) over het toepassen van AI in kleine en middelgrote bedrijven. De inhoud is educatief: ze helpt je zelf keuzes te maken en dingen te bouwen. Wat je ermee bereikt, hangt af van je eigen inzet en situatie; zie ook de <a href="/disclaimer">disclaimer</a>.</p>
 
       <h2>3. Account</h2>
       <ul>
@@ -26,8 +26,8 @@ export default function TermsPage() {
 
       <h2>4. Lidmaatschap en prijzen</h2>
       <ul>
-        <li>Prijzen op de site zijn in euro&apos;s. Voor leden die als consument afnemen zijn de prijzen van Ahead en Ahead Pro <strong>inclusief btw</strong>; voor Teams zijn prijzen <strong>exclusief btw</strong>. Het exacte bedrag inclusief btw zie je altijd vóór je betaalt.</li>
-        <li>Je kiest maandelijks of jaarlijks betalen. De actuele tarieven staan op de prijzenpagina; bij het schrijven van deze voorwaarden kost Ahead {formatEuro(ahead.monthly!)} per maand of {formatEuro(ahead.yearly!)} per jaar.</li>
+        <li>Prijzen op de site zijn in euro&apos;s. Voor leden die als consument afnemen zijn de prijzen van Lidmaatschap en (voor bestaande abonnementen) Lidmaatschap Pro <strong>inclusief btw</strong>; voor Teams zijn prijzen <strong>exclusief btw</strong>. Het exacte bedrag inclusief btw zie je altijd vóór je betaalt.</li>
+        <li>Je kiest maandelijks of jaarlijks betalen. De actuele tarieven staan op de prijzenpagina; bij het schrijven van deze voorwaarden kost het Lidmaatschap {formatEuro(ahead.monthly!)} per maand of {formatEuro(ahead.yearly!)} per jaar.</li>
         <li>Prijswijzigingen gelden pas vanaf de eerstvolgende verlenging na een aankondiging per e-mail van minimaal 30 dagen. Ben je het er niet mee eens, dan kun je vóór de verlenging opzeggen.</li>
         <li>Betaling verloopt via onze betaalprovider (Mollie). Je geeft bij de eerste betaling een machtiging voor de automatische verlenging; dat staat duidelijk bij het afrekenen.</li>
       </ul>
@@ -36,7 +36,7 @@ export default function TermsPage() {
       <p>De details — inclusief je herroepingsrecht en hoe opzeggen werkt — staan in de <a href="/abonnementsvoorwaarden">abonnements- en annuleringsvoorwaarden</a>, die onderdeel zijn van deze voorwaarden. Kort: een maandlidmaatschap loopt per maand en is maandelijks opzegbaar; een jaarlidmaatschap loopt een jaar, verlengt daarna automatisch en is na de eerste periode op elk moment opzegbaar met een opzegtermijn van maximaal één maand. Opzeggen kan altijd zelf via Lidmaatschap, zonder opgaaf van reden.</p>
 
       <h2>6. Founding Member</h2>
-      <p>Het Founding Member-tarief ({formatEuro(foundingOffer.yearly)} per jaar) geldt voor het eerste jaar en de {foundingOffer.lockedRenewalYears} verlengingsjaren daarna, zolang het lidmaatschap ononderbroken doorloopt. Daarna geldt het dan geldende reguliere tarief. Het is een prijsafspraak voor een vaste periode, geen levenslange garantie.</p>
+      <p>Voor bestaande Founding-leden geldt het Founding Member-tarief ({formatEuro(foundingOffer.yearly)} per jaar) voor het eerste jaar en de {foundingOffer.lockedRenewalYears} verlengingsjaren daarna, zolang het lidmaatschap ononderbroken doorloopt. Daarna geldt het dan geldende reguliere tarief. Het is een prijsafspraak voor een vaste periode, geen levenslange garantie.</p>
 
       <h2>7. Toegang tot content en intellectueel eigendom</h2>
       <ul>
@@ -48,7 +48,7 @@ export default function TermsPage() {
       <h2>8. AI-output en meetinstrumenten</h2>
       <ul>
         <li>De lessen laten je werken met AI-tools van derden. Hun output kan onjuist, verouderd of ongeschikt zijn; je blijft zelf verantwoordelijk voor controle en gebruik. Aanbieders, functies en prijzen van tools veranderen; we actualiseren het materiaal, maar kunnen niet garanderen dat alles op elk moment overeenkomt met de laatste versie van een tool.</li>
-        <li>AI Visibility en de GEO Readiness Audit meten waarneembare factoren en door jou ingevoerde gegevens. Ze voorspellen geen posities, vermeldingen of verkeer en garanderen die niet. Zie de <a href="/disclaimer#ai-visibility">AI Visibility-disclaimer</a>.</li>
+        <li>AI-zichtbaarheid en de GEO Readiness Audit meten waarneembare factoren en door jou ingevoerde gegevens. Ze voorspellen geen posities, vermeldingen of verkeer en garanderen die niet. Zie de <a href="/disclaimer#ai-visibility">disclaimer over AI-zichtbaarheid</a>.</li>
       </ul>
 
       <h2>9. Aanvaardbaar gebruik</h2>

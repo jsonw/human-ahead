@@ -13,7 +13,7 @@ export default function AppToolsPage() {
     <div className="space-y-8">
       <header>
         <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Tools</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Welke tool voor welk werk. Redactioneel, gedateerd, zonder prijzen die volgende maand verouderd zijn.</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Welke tool voor welk werk. Door ons gekozen, met datum, en zonder prijzen die volgende maand al niet meer kloppen.</p>
       </header>
       {categories.map((cat) => {
         const list = tools.filter((t) => t.category === cat);

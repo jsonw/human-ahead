@@ -44,7 +44,7 @@ function recommend(g: Goal, s: Size, t: Tech, p: Privacy, b: Budget): Rec[] {
   if (g === "bouwen") {
     out.push(t === "hoog" ? { category: "AI-codeerassistent in een editor", why: "Je leest code mee; de assistent schrijft en verklaart. Snelste route als iemand het kan beoordelen.", course: "bouwen-met-ai", courseTitle: "Bouwen met AI" } : { category: "Prompt-to-app-tool (beschrijf, bekijk, pas aan)", why: "Interne tools en prototypes zonder developer. Vier controles vóór echte data.", course: "bouwen-met-ai", courseTitle: "Bouwen met AI", caution: p !== "laag" ? "Met klant- of persoonsgegevens: laat toegangsregels (RLS) controleren vóór livegang." : undefined });
   }
-  if (g === "beeld") out.push({ category: "Beeldgenerator voor sfeer en illustratie", why: "Goed voor headers, moodboards en concepten; slecht voor je eigen product, logo of tekst in beeld. Controleer de licentie voor commercieel gebruik.", course: "ai-content", courseTitle: "AI Content Engine" });
+  if (g === "beeld") out.push({ category: "Beeldgenerator voor sfeer en illustratie", why: "Goed voor headers, moodboards en concepten; slecht voor je eigen product, logo of tekst in beeld. Controleer de licentie voor commercieel gebruik.", course: "ai-content", courseTitle: "Content maken met AI" });
   if (out.length === 0) out.push(assistant);
   if (b === "0" && out.length > 1) out.splice(1);
   return out;

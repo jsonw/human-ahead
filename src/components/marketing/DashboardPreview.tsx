@@ -92,7 +92,7 @@ export function DashboardPreview({ className }: { className?: string }) {
             </div>
 
             <div className="rounded-lg bg-bg-inverse p-4 text-fg-inverse">
-              <p className="text-label font-medium opacity-60">AI Visibility</p>
+              <p className="text-label font-medium opacity-60">AI-zichtbaarheid</p>
               <p className="mt-1.5 font-display text-2xl font-bold">14 AI-verwijzingen</p>
               <p className="inline-flex items-center gap-1 text-xs text-accent-text">
                 <TrendingUp className="size-3.5" aria-hidden />

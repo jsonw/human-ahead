@@ -36,12 +36,12 @@ export function LessonBar({ courseTitle, courseHref, title, children, tree, acti
       <div className="ml-auto flex shrink-0 items-center gap-1">
       {tree && <TreeDrawer>{tree}</TreeDrawer>}
       {actions}
-      {/* Tijdens de les is de leerhandeling primair; "Start gratis" is een rustige omlijnde knop (masterrework 28-11-2026). */}
+      {/* Tijdens de les is de leerhandeling primair; "Begin gratis" is een rustige omlijnde knop (masterrework 28-11-2026). */}
       {shell ? (
         <>
           {shell.user.isDemo && (
             <Link href="/register?from=demo" className="hidden h-9 shrink-0 items-center rounded-full px-3.5 text-[13px] font-medium text-fg hover:bg-bg-muted md:inline-flex bg-bg-muted" title="Je kijkt mee in de demo. Maak een eigen account om je voortgang te bewaren.">
-              Start gratis
+              Begin gratis
             </Link>
           )}
           <button type="button" onClick={shell.openSearch} className="grid size-10 shrink-0 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg pointer-coarse:size-11" aria-label="Zoeken (⌘K)">
@@ -51,7 +51,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, tree, acti
         </>
       ) : (
         <Link href="/register" className="inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[14px] font-medium text-fg transition-colors hover:bg-bg-muted bg-bg-muted">
-          Start gratis
+          Begin gratis
         </Link>
       )}
       </div>

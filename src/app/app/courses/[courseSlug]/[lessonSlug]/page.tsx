@@ -69,13 +69,13 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
             <Lock className="size-5" aria-hidden />
           </span>
           <p className="eyebrow mt-4">Les {flat.index + 1} van {totalHere} · {course.title}</p>
-          <h1 className="mt-2 font-display text-h2 font-bold">{doneHere > 0 ? "Je gratis lessen zitten erop" : "Deze les hoort bij Ahead"}</h1>
+          <h1 className="mt-2 font-display text-h2 font-bold">{doneHere > 0 ? "Je hebt de gratis lessen gedaan" : "Deze les is voor leden"}</h1>
           <p className="mt-2 text-copy text-fg-muted">
-            {doneHere > 0 ? `Je hebt ${doneHere} van ${totalHere} lessen gedaan. ` : ""}Met Ahead ga je verder met “{lesson.title}” en open je alle negen cursussen, de eindprojecten en het materiaal.
+            {doneHere > 0 ? `Je hebt ${doneHere} van ${totalHere} lessen gedaan. ` : ""}Als lid ga je verder met “{lesson.title}”. Je krijgt alle cursussen, de eindprojecten en het materiaal.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button href={`/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${course.slug}/${lesson.slug}`)}`}>
-              Word Ahead en ga verder
+              Word lid om verder te gaan
               <ArrowRight className="size-4" aria-hidden />
             </Button>
             <Button href={`/app/courses/${courseSlug}`} variant="secondary">

@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 const stages = [
   { key: "learn", label: "Leren", title: "Begrijp wat ertoe doet", body: "Een les van twaalf minuten, met één beslisregel die je morgen gebruikt.", href: "/courses", link: "Bekijk de cursussen", artifact: "Beslisregel" },
   { key: "build", label: "Bouwen", title: "Maak het voor je bedrijf", body: "Elke module eindigt met iets dat in je bedrijf blijft staan: een briefing, een workflow, een pagina.", href: "/academy", link: "Zo werkt leren", artifact: "Workflow" },
-  { key: "measure", label: "Meten", title: "Zie wat het oplevert", body: "AI-verkeer, vermeldingen en citaties apart gemeten; een audit die zegt wat als eerste moet.", href: "/membership#visibility", link: "Bekijk AI Visibility", artifact: "Meting" },
-  { key: "improve", label: "Verbeteren", title: "Verbeter gericht", body: "Elke bevinding wijst naar de les die hem oplost. Zo blijft het een cirkel, geen cursus.", href: "/membership", link: "Bekijk membership", artifact: "Actieplan" },
+  { key: "measure", label: "Meten", title: "Zie wat het oplevert", body: "AI-verkeer, vermeldingen en citaties apart gemeten; een audit die zegt wat als eerste moet.", href: "/membership#visibility", link: "Bekijk AI-zichtbaarheid", artifact: "Meting" },
+  { key: "improve", label: "Verbeteren", title: "Verbeter gericht", body: "Elke bevinding wijst naar de les die hem oplost. Zo blijft het een cirkel, geen cursus.", href: "/membership", link: "Bekijk het lidmaatschap", artifact: "Actieplan" },
 ];
 
 export function JourneyPath({ className }: { className?: string }) {

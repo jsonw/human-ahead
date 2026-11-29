@@ -10,7 +10,7 @@ import { EMPTY_MINI } from "@/content/mini-scenes";
 
 export const metadata: Metadata = { title: "Opgeslagen", robots: { index: false } };
 
-const kindLabel: Record<string, string> = { lesson: "Les", article: "Artikel", tool: "Tool", playbook: "Playbook", glossary: "Begrip", prompt: "Prompt" };
+const kindLabel: Record<string, string> = { lesson: "Les", article: "Artikel", tool: "Tool", playbook: "Stappenplan", glossary: "Begrip", prompt: "Prompt" };
 
 export default async function BookmarksPage() {
   const { repo } = await requireSession("/app/bookmarks");
@@ -20,16 +20,16 @@ export default async function BookmarksPage() {
     <div className="space-y-8">
       <header>
         <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Opgeslagen</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Lessen, guides, tools en playbooks die je later opnieuw wilt gebruiken.</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Lessen, gidsen, tools en stappenplannen die je later opnieuw wilt gebruiken.</p>
       </header>
       {bookmarks.length === 0 ? (
         <EmptyState
           scene={EMPTY_MINI.bookmarks}
           title="Nog niets opgeslagen"
-          body="Bewaar lessen, guides en tools die je later opnieuw wilt gebruiken."
+          body="Bewaar lessen, gidsen en tools die je later opnieuw wilt gebruiken."
           action={
             <Button href="/app/learn">
-              Ontdek content
+              Bekijk de cursussen
               <ArrowRight className="size-4" aria-hidden />
             </Button>
           }

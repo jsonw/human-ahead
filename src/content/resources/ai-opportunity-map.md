@@ -1,4 +1,4 @@
-# AI Opportunity Map
+# AI-kansenkaart
 
 *Human Ahead · Cursus 1 — AI voor ondernemers · Eindproject*
 

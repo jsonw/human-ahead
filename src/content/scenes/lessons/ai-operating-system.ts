@@ -22,7 +22,7 @@ function grid(objects: ObjSpec[], o: { perRow: number; col: number; row: number;
  * Scènes voor de lessen van deze cursus die nog geen scène hadden (visual-first, golf 1–5).
  * Elke export eindigt op `Scene` en is gebouwd met `buildScene`; het register leest alle exports.
  *
- * Cursus 09 · AI Operating System voor je bedrijf. Vijf oefenlessen als bouwstappen, één
+ * Cursus 09 · AI organiseren in je bedrijf. Vijf oefenlessen als bouwstappen, één
  * leesles als stapsgewijze uitleg (waar invoer achterblijft) en het eindproject als samenhang
  * van vijf onderdelen. Elke zin in `body` komt uit de les; het bedrijfsvoorbeeld (Van Dijk,
  * Mira, Studio Noord) staat in `sub` en callout.
@@ -1448,10 +1448,10 @@ export const rekenJeEersteUseCaseDoorScene = buildScene({
   ],
 });
 
-/** Module 7 · Eindproject: Human Ahead AI Roadmap (project). */
+/** Module 7 · Eindproject: Mijn AI-roadmap (project). */
 export const eindprojectHumanAheadAiRoadmapScene = buildScene({
   id: "eindproject-human-ahead-ai-roadmap",
-  title: "Human Ahead AI Roadmap",
+  title: "Mijn AI-roadmap",
   opening: {
     about: "Je meting, beleid, leerplan en ROI-case samenvoegen tot één roadmap, met een samenvatting van twee pagina's.",
     why: "Je hebt in deze cursus vijf onderdelen gemaakt. Pas als ze samen één verhaal vertellen, kun je ermee naar je team, je managementteam of je bank.",

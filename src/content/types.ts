@@ -56,7 +56,7 @@ export type Lesson = {
   sources?: SourceRef[];
   /** Inhoudelijke versie van de les; verhoog bij een betekenisvolle herschrijving. */
   version?: number;
-  /** Free lessons are readable by Explore members and visitors (preview). */
+  /** Free lessons are readable by free (Gratis, id `explore`) accounts and visitors (preview). */
   free?: boolean;
   video?: VideoRef;
   /** Geanimeerde scène (src/content/scenes) die de les stap voor stap vertelt. */

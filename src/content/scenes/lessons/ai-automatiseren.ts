@@ -2388,7 +2388,7 @@ export const bouwJeEigenVersieScene = buildScene({
   ],
 });
 
-/** Module 7 · Eindproject: My First AI Automation. De vijf deliverables en hoe ze samenhangen. */
+/** Module 7 · Eindproject: Mijn eerste AI-automatisering. De vijf deliverables en hoe ze samenhangen. */
 export const eindprojectMyFirstAiAutomationScene = buildScene({
   id: "eindproject-my-first-ai-automation",
   title: "Van werkend naar overdraagbaar",
@@ -2397,7 +2397,7 @@ export const eindprojectMyFirstAiAutomationScene = buildScene({
     why: "Je flow draait. Zolang alleen jij weet hoe hij werkt, is het een hobbyproject. Dit eindproject brengt alles uit de cursus samen.",
     learn: ["Een architectuurcanvas vanuit de werkende flow", "Bewijs per uitzondering en per checklistpunt", "Documentatie en een noodstop die een collega zelf heeft bediend"],
     doing: "Je loopt de vijf onderdelen langs en beslist wat je collega doet als een klant twee mails krijgt terwijl jij weg bent.",
-    takeaway: "My First AI Automation: een flow die ook zonder jou kan draaien. Kijk na een week terug in de log, en daarna elke maand.",
+    takeaway: "Mijn eerste AI-automatisering: een flow die ook zonder jou kan draaien. Kijk na een week terug in de log, en daarna elke maand.",
   },
   objective: "Vijf deliverables die bij elkaar horen: een collega kan de flow uitleggen, bewaken en stopzetten zonder jou te bellen.",
   outcomes: [

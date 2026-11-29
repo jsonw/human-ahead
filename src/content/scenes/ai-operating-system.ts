@@ -1,6 +1,6 @@
 import { buildScene } from "./patterns";
 
-/** Scènes voor cursus 09 · AI Operating System voor je bedrijf. Eén per module. */
+/** Scènes voor cursus 09 · AI organiseren in je bedrijf. Eén per module. */
 
 /**
  * Referentieles "de visualisatie is de les" (masterrework 28-11-2026). Het podium vertelt de hele

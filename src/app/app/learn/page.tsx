@@ -24,11 +24,11 @@ export default async function LearnPage() {
     <div className="space-y-10">
       <header>
         <h1 className="font-display text-h1 font-semibold">Leren</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Negen cursussen, negen eindprojecten. {paid ? "Je hebt toegang tot alles." : "Met Explore lees je de gratis lessen; Ahead opent de rest."}</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Negen cursussen, negen eindprojecten. {paid ? "Je hebt toegang tot alles." : "Gratis volg je de eerste lessen van elke cursus. Als lid volg je alles."}</p>
       </header>
 
       <section>
-        <p className="eyebrow">Gecureerde volgordes</p>
+        <p className="eyebrow">Cursussen in een vaste volgorde</p>
         <h2 className="mt-1 font-display text-h2 font-semibold">Routes</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {learningPaths.map((p) => (

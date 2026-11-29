@@ -975,10 +975,10 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
   ],
 });
 
-/** Module 7 · Eindproject: AI Customer Service Blueprint (project). */
+/** Module 7 · Eindproject: Blauwdruk voor AI-klantenservice (project). */
 export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
   id: "eindproject-ai-customer-service-blueprint",
-  title: "AI Customer Service Blueprint",
+  title: "Blauwdruk voor AI-klantenservice",
   opening: {
     about: "Je vijf onderdelen samenvoegen tot één blueprint, die iemand kan bouwen zonder jou erbij.",
     why: "Je hebt een kennisstructuur, escalatieregels, een toonprofiel en een meetplan gemaakt. Pas samen, en getest, laten ze zien wat het systeem mag en wanneer het zwijgt.",
@@ -1013,7 +1013,7 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         kind: "doc",
         title: "De inhoudsopgave van de blueprint van Van Dijk",
         at: "bottype",
-        name: "Blueprint klantcontact Van Dijk",
+        name: "Blauwdruk klantcontact Van Dijk",
         lines: [
           "1. Kennisstructuur",
           "2. Bottype en onderbouwing",

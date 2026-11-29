@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/Button";
 
 const steps = [
   { icon: PlayCircle, text: "Hier ga je verder waar je gebleven was." },
-  { icon: Hammer, text: "Human Ahead volgt niet alleen wat je leert, maar ook wat je uitvoert." },
-  { icon: BarChart3, text: "Bij AI Visibility zie je hoe je digitale vindbaarheid zich ontwikkelt." },
-  { icon: Lightbulb, text: "Elke aanbeveling brengt je terug naar wat je kunt leren of uitvoeren. Zelf beginnen kan altijd: met een gratis account bewaar je je eigen voortgang." },
+  { icon: Hammer, text: "Hier zie je niet alleen wat je leert, maar ook wat je ermee doet." },
+  { icon: BarChart3, text: "Bij AI-zichtbaarheid zie je of AI-assistenten je bedrijf noemen." },
+  { icon: Lightbulb, text: "Elke aanbeveling wijst je naar iets wat je kunt leren of doen. Zelf beginnen kan altijd. Met een gratis account bewaar je je eigen voortgang." },
 ];
 
 /** Is er al een cookiekeuze gemaakt? De banner meldt een nieuwe keuze met "ha:consent:changed". */
@@ -93,7 +93,7 @@ function TourDialog({ open, close, i, setI }: { open: boolean; close: () => void
             <Button size="sm" onClick={() => setI((x) => x + 1)}>Volgende<ArrowRight className="size-3.5" aria-hidden /></Button>
           ) : (
             <>
-              <Button size="sm" variant="secondary" href="/register?from=demo">Start gratis</Button>
+              <Button size="sm" variant="secondary" href="/register?from=demo">Begin gratis</Button>
               <Button size="sm" onClick={close}>Verder kijken</Button>
             </>
           )}

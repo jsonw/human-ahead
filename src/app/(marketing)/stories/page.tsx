@@ -11,6 +11,7 @@ import { getCourse } from "@/content/courses";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
+import { HeroPortrait } from "@/components/marketing/Vignettes";
 
 export const metadata: Metadata = {
   title: "Voorbeeldtrajecten",
@@ -31,9 +32,9 @@ const stories = [
     who: "Interieurontwerpstudio, vijf mensen, Rotterdam",
     problem: "Voorstellen kostten drie uur per stuk en klanten vonden de studio niet als ze een AI-assistent vroegen om een interieurbureau voor een klein kantoor.",
     path: ["ai-voor-ondernemers", "ai-assistenten", "seo-geo-ai-search"],
-    built: ["Een bedrijfsassistent met stemprofiel die voorstellen schrijft uit een gedicteerde briefing", "Drie dienstenpagina's herschreven als antwoord op een echte klantvraag", "Een monitorset van tien vragen, maandelijks gemeten"],
-    measured: "Voorstel van drie uur naar één. Vermelding in gemonitorde antwoorden van 20% naar 38% na drie maanden; AI-verkeer een vijfde van het organische verkeer.",
-    quote: "Het verschil zat niet in de tool, maar in dat we eindelijk opschreven hoe we klinken.",
+    built: ["Een bedrijfsassistent die klinkt als de studio en voorstellen schrijft uit een ingesproken briefing", "Drie dienstenpagina's herschreven als antwoord op een echte klantvraag", "Tien vaste vragen aan AI-assistenten, elke maand opnieuw gesteld"],
+    measured: "Hoe lang een voorstel kost, en of de studio genoemd wordt in de antwoorden op die tien vragen.",
+    quote: "Het verschil zat niet in de tool. Het zat erin dat we eindelijk opschreven hoe we klinken.",
   },
   {
     id: "van-dijk" as const,
@@ -41,8 +42,8 @@ const stories = [
     who: "Installatiebedrijf, acht monteurs en één kantoormedewerker, Amersfoort",
     problem: "Elke ochtend een volle inbox met dezelfde twintig vragen over warmtepompen, subsidies en onderhoud. De eigenaar wilde ‘de administratie automatiseren’.",
     path: ["ai-voor-ondernemers", "ai-automatiseren", "ai-klantcontact"],
-    built: ["Mailtriage: binnenkomende vragen gesorteerd en doorgestuurd, urgent gemarkeerd", "Conceptantwoorden uit een kennisbank van dertig vragen; de medewerker leest en verstuurt", "Een niet-lijst: offertebedragen en klachten blijven bij mensen"],
-    measured: "Van anderhalf uur mailen naar twintig minuten per dag. Na zes weken past de medewerker nog één op de tien concepten aan. Dat is het signaal om de drie simpelste vragen naar zelfservice te brengen.",
+    built: ["Mail sorteren: binnenkomende vragen gesorteerd en doorgestuurd, spoed gemarkeerd", "Conceptantwoorden uit een kennisbank van dertig vragen; de medewerker leest en verstuurt", "Een niet-lijst: offertebedragen en klachten blijven bij mensen"],
+    measured: "Hoeveel tijd het mailen per dag kost, en hoe vaak de medewerker een concept moet aanpassen. Gebeurt dat zelden, dan kunnen de simpelste vragen naar zelfservice.",
     quote: "Twee dingen geautomatiseerd, twee dingen bewust niet. Dat is een plan.",
   },
   {
@@ -52,7 +53,7 @@ const stories = [
     problem: "Een wekelijkse nieuwsbrief die steeds oversloeg, intakemails van twintig minuten, en vier AI-abonnementen waarvan er één werd gebruikt.",
     path: ["ai-voor-ondernemers", "ai-content", "ai-operating-system"],
     built: ["Eén zakelijke assistent met vijf eigen nieuwsbrieven als stemvoorbeeld en één harde regel", "De maandmiddag: één kernidee, één kernstuk, vier posts en een nieuwsbrief", "Een A4-beleid met een rode categorie: niets uit een sessie in een AI-tool"],
-    measured: "Nieuwsbrief van twee uur naar twintig minuten, elke maand verschenen. Van vier abonnementen naar één. Intakemails van twintig naar vijf minuten.",
+    measured: "Hoe lang de nieuwsbrief en een intakemail kosten, of de nieuwsbrief elke maand verschijnt, en welke abonnementen ze echt gebruikt.",
     quote: "Ik dacht dat ik een tool miste. Ik miste een werkwijze.",
   },
 ];
@@ -62,13 +63,27 @@ export default function StoriesPage() {
     <>
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Voorbeeldtrajecten", path: "/stories" }])} />
       <Section className="pb-10 pt-14 sm:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
-          <SectionHeading eyebrow="Voorbeeldtrajecten" title="Zo ziet een traject eruit." intro="Drie voorbeeldbedrijven die door de hele site terugkomen: wat het probleem was, welke route ze volgden, wat ze bouwden en wat ze meten. De bedrijven, citaten en cijfers zijn verzonnen om te laten zien hoe het werkt. Echte ledenverhalen publiceren we alleen met toestemming en met de cijfers erbij." as="h1" size="lg" />
+          <SectionHeading eyebrow="Voorbeeldtrajecten" title="Zo ziet een traject eruit." intro="Drie voorbeeldbedrijven die door de hele site terugkomen: wat het probleem was, welke route ze volgden, wat ze bouwden en wat ze meten. De bedrijven, citaten en details zijn verzonnen om te laten zien hoe het werkt. Echte ledenverhalen publiceren we alleen met toestemming en met de cijfers erbij." as="h1" size="lg" />
           <div className="mt-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
             <Button href={FIRST_LESSON.href} size="lg">{FIRST_LESSON.label}</Button>
             <span className="text-ui text-fg-muted">Alle drie begonnen hier. {FIRST_LESSON.note}.</span>
           </div>
         </Reveal>
+        <HeroPortrait
+          src="/photos/hero/kapper.jpg"
+          alt="Kapper zit tussen twee afspraken aan de receptie met een laptop"
+          a="mint"
+          b="sky"
+          priority
+          className="mx-auto hidden h-[28rem] w-full max-w-[24rem] lg:block"
+          cards={[
+            { icon: "mail", title: "Afspraak bevestigd", sub: "bericht in opzet, jij verstuurt", hue: "mint" },
+            { icon: "chart", title: "Wat ze bijhouden", sub: "hoe lang de inbox duurt", hue: "lemon" },
+          ]}
+        />
+        </div>
       </Section>
       <Section className="pt-0">
         <div className="space-y-16">
@@ -98,8 +113,8 @@ export default function StoriesPage() {
                     {s.built.map((b) => <li key={b} className="flex gap-3 text-sm text-fg-muted"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-edge" />{b}</li>)}
                   </ul>
                   <div className="surface mt-5 p-4 text-copy">
-                    <Badge tone="outline" mono>Voorbeeldcijfers</Badge>
-                    <p className="mt-2"><strong>Gemeten.</strong> {s.measured}</p>
+                    <Badge tone="outline" mono>Voorbeeld</Badge>
+                    <p className="mt-2"><strong>Wat ze meten.</strong> {s.measured}</p>
                   </div>
                   <figure className="mt-4">
                     <blockquote className="font-display text-lg font-semibold">&ldquo;{s.quote}&rdquo;</blockquote>

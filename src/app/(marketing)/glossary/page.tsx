@@ -7,7 +7,7 @@ import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Begrippen",
-  description: "AI uitgelegd zonder jargon: LLM, token, context window, prompt, hallucinatie, RAG, agent, MCP, SEO, GEO, AI Search en meer. Kort antwoord, uitleg, voorbeeld.",
+  description: "AI uitgelegd zonder jargon: LLM, token, context window, prompt, hallucinatie, RAG, agent, MCP, SEO, GEO, AI Search en meer. Per begrip een kort antwoord, uitleg en een voorbeeld.",
   alternates: { canonical: "/glossary" },
 };
 

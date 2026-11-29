@@ -9,10 +9,10 @@ export const aiAutomatiseren: Course = {
   level: "intermediate",
   hours: "7–9 uur",
   outcome: "Na deze cursus heb je één betrouwbare bedrijfsautomatisering die in productie draait.",
-  builds: "Live Business Automation",
+  builds: "Werkende automatisering",
   description:
     "Van losse AI-gesprekken naar processen die vanzelf lopen. Je leert denken in workflows, kiest tussen no-code platforms zonder vendorpraatjes, begrijpt webhooks en API's visueel, voegt AI toe waar het helpt, weet wanneer een agent géén goed idee is, en bouwt met betrouwbaarheid als uitgangspunt: retries, logging, ontdubbeling, menselijke goedkeuring en een noodstop.",
-  forWho: ["Operations- en procesmensen", "De collega die altijd al de Excel-formules bouwde", "Kleine bedrijven zonder eigen ontwikkelaars"],
+  forWho: ["Je doet elke week hetzelfde werk met de hand", "Je bent degene die altijd al de Excel-formules bouwde", "Je hebt geen ontwikkelaar in dienst"],
   youLearn: [
     "Een proces uittekenen als trigger, input, logica, actie, output en uitzondering",
     "n8n, Make en vergelijkbare platforms begrijpen en kiezen",
@@ -109,7 +109,7 @@ export const aiAutomatiseren: Course = {
       lessons: [
         { slug: "van-formulier-naar-automatische-leadflow", scene: "formulier-naar-leadflow", version: 2, title: "Van formulier naar automatische leadflow", kind: "watch-me-build", minutes: 32, summary: "Bouwles: website-lead → kwalificatie → CRM → persoonlijk conceptbericht → interne melding → opvolgtaak. Compleet, met uitzonderingspad.", video: { provider: "placeholder", id: "c6-leadflow", durationSeconds: 1920 } },
         { slug: "bouw-je-eigen-versie", scene: "bouw-je-eigen-versie", version: 2, title: "Bouw je eigen versie", kind: "build-with-me", minutes: 60, summary: "Bouw mee, met je eigen formulier en je eigen CRM. Pauzeer tussen stappen; de checklist loopt mee." },
-        { slug: "eindproject-my-first-ai-automation", scene: "eindproject-my-first-ai-automation", version: 2, title: "Eindproject: My First AI Automation", kind: "project", minutes: 45, summary: "Architectuurcanvas, werkende workflow, documentatie en een noodstop die iedereen kan bedienen." },
+        { slug: "eindproject-my-first-ai-automation", scene: "eindproject-my-first-ai-automation", version: 2, title: "Eindproject: Mijn eerste AI-automatisering", kind: "project", minutes: 45, summary: "Architectuurcanvas, werkende workflow, documentatie en een noodstop die iedereen kan bedienen." },
       ],
       quiz: [
         { id: "c6m7q1", kind: "reflection", prompt: "Wie in je bedrijf kan jouw automatisering stopzetten als jij er niet bent, en weet die persoon dat?", explanation: "Als het antwoord 'niemand' is, is je automatisering nog niet klaar voor productie." },
@@ -123,7 +123,7 @@ export const aiAutomatiseren: Course = {
     { title: "Kostenrekenblad per verwerking", kind: "template", description: "Reken per verwerking, niet per maand.", file: "kosten-per-verwerking.md" },
   ],
   finalProject: {
-    title: "My First AI Automation",
+    title: "Mijn eerste AI-automatisering",
     description: "Eén werkende automatisering in productie, met architectuurcanvas, documentatie en noodstop.",
     deliverables: ["Architectuurcanvas", "Werkende workflow met uitzonderingspad", "Betrouwbaarheidschecklist afgevinkt", "Documentatie voor een collega", "Noodstop"],
   },

@@ -23,33 +23,33 @@ export default async function VisibilitySetupPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <Breadcrumbs items={[{ label: "AI Visibility", href: "/app/visibility" }, { label: "AI-verkeer koppelen" }]} />
+      <Breadcrumbs items={[{ label: "AI-zichtbaarheid", href: "/app/visibility" }, { label: "Bezoek uit AI meten" }]} />
       <header>
-        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">AI-verkeer koppelen</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Kies wat bij je website past. In alle gevallen meet je een ondergrens: niet elke AI-assistent stuurt een verwijzing mee.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Bezoek uit AI meten</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Kies wat bij je website past. Niet elke AI-assistent geeft door waar een bezoeker vandaan komt. Het echte aantal is dus altijd hoger dan wat je meet.</p>
       </header>
 
       <section className="rounded-xl border border-accent/40 bg-bg-elevated p-6">
-        <div className="flex items-center gap-2"><h2 className="font-display text-lg font-bold">1. Human Ahead-snippet</h2><Badge tone="accent">Werkt direct</Badge></div>
-        <p className="mt-1 text-sm text-fg-muted">Eén regel in de &lt;head&gt; van je website. Stuurt alleen bij een bezoek vanuit een herkende AI-bron de bron, de verwijzende host en het landingspad naar Human Ahead. Geen cookies, geen IP-adressen, geen bezoekersprofielen — ook geen toestemming nodig onder de cookieregels.</p>
+        <div className="flex items-center gap-2"><h2 className="font-display text-lg font-bold">1. Code van Human Ahead</h2><Badge tone="accent">Werkt direct</Badge></div>
+        <p className="mt-1 text-sm text-fg-muted">Eén regel in de &lt;head&gt; van je website. Alleen bij een bezoek vanuit een bekende AI-bron stuurt die regel drie dingen naar Human Ahead: de bron, de verwijzende website en de pagina waarop iemand binnenkomt. Geen cookies, geen IP-adressen en geen bezoekersprofielen. Je hebt dus geen toestemming nodig volgens de cookieregels.</p>
         {snippet ? (
           <>
             <pre className="mt-4 overflow-x-auto rounded-md bg-bg p-4 text-xs"><code>{snippet}</code></pre>
             <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-fg-muted">
-              <li>Plak de regel in de &lt;head&gt; van elke pagina (of in de sjabloon van je CMS / tag manager).</li>
-              <li>Open je site via een link uit ChatGPT of Perplexity om te testen; binnen een minuut verschijnt het bezoek op AI Visibility.</li>
+              <li>Plak de regel in de &lt;head&gt; van elke pagina (of in de template van je CMS of tagmanager).</li>
+              <li>Test het: open je website via een link uit ChatGPT of Perplexity. Binnen een minuut zie je het bezoek bij AI-zichtbaarheid.</li>
               <li>Wil je conversies tellen? Voeg op je bedankpagina toe: <code className="text-xs">navigator.sendBeacon(&quot;{site.url}/api/visibility/collect&quot;, JSON.stringify(&#123;key:&quot;{key}&quot;,referrer:document.referrer,path:location.pathname,converted:true&#125;))</code>.</li>
             </ol>
             {isDemo && <p className="mt-3 text-xs text-fg-subtle">Demo: de sleutel hierboven is een voorbeeld en slaat niets op.</p>}
           </>
         ) : (
-          <p className="mt-4 text-sm text-fg-muted">De snippet hoort bij Ahead. <Link href="/app/billing?plan=ahead" className="text-accent-text underline underline-offset-4">Bekijk lidmaatschap</Link>.</p>
+          <p className="mt-4 text-sm text-fg-muted">Deze code is voor leden. <Link href="/app/billing?plan=ahead" className="text-accent-text underline underline-offset-4">Bekijk het lidmaatschap</Link>.</p>
         )}
       </section>
 
       <section className="surface p-6">
         <div className="flex items-center gap-2"><h2 className="font-display text-lg font-bold">2. Google Analytics 4 importeren</h2><Badge tone={ga4Ready ? "accent" : "outline"}>{ga4Ready ? "Beschikbaar" : "Nog niet ingericht"}</Badge></div>
-        <p className="mt-1 text-sm text-fg-muted">Leest via de officiële Google Analytics Data API sessies per verwijzende bron en classificeert ze met dezelfde bronnenlijst. Je logt in met Google (OAuth), kiest je property en we vragen alleen leesrechten op rapporten. Geen wachtwoorden, geen schrijfrechten.</p>
+        <p className="mt-1 text-sm text-fg-muted">Haalt via de officiële koppeling van Google Analytics je bezoeken per bron op en sorteert ze met dezelfde lijst met AI-bronnen. Je logt in met Google en kiest je property. We vragen alleen toestemming om rapporten te lezen. We zien geen wachtwoorden en kunnen niets wijzigen.</p>
         {ga4Ready ? (
           <div className="mt-4"><Link href="/api/integrations/ga4/start" className="inline-flex items-center rounded-full bg-bg-inverse px-4 py-2 text-sm font-medium text-fg-inverse">Verbind Google Analytics</Link></div>
         ) : (
@@ -59,9 +59,9 @@ export default async function VisibilitySetupPage() {
 
       <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">3. Zelf aflezen in je analytics</h2>
-        <p className="mt-1 text-sm text-fg-muted">Plausible, Matomo, GA4 of iets anders: filter op verwijzende bron en zoek de hosts hieronder. De les laat stap voor stap zien hoe. <Link href="/app/courses/seo-geo-ai-search/ai-verkeer-herkennen-in-analytics" className="text-accent-text underline underline-offset-4">Naar de les</Link></p>
+        <p className="mt-1 text-sm text-fg-muted">Plausible, Matomo, GA4 of iets anders: filter op verwijzende bron en zoek de websites hieronder. De les laat stap voor stap zien hoe. <Link href="/app/courses/seo-geo-ai-search/ai-verkeer-herkennen-in-analytics" className="text-accent-text underline underline-offset-4">Naar de les</Link></p>
         <table className="mt-4 w-full text-sm">
-          <thead className="text-left text-xs text-fg-subtle font-medium"><tr><th className="py-1">Bron</th><th>Verwijzende hosts</th></tr></thead>
+          <thead className="text-left text-xs text-fg-subtle font-medium"><tr><th className="py-1">Bron</th><th>Verwijzende websites</th></tr></thead>
           <tbody className="divide-y divide-line">{aiReferrerSources.map((s) => <tr key={s.id}><td className="py-1.5">{s.name}</td><td className="font-mono text-xs text-fg-muted">{s.hosts.join(", ")}</td></tr>)}</tbody>
         </table>
       </section>

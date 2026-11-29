@@ -60,9 +60,9 @@ export default async function ResourcePage({ params }: { params: Promise<{ name:
         <ResourceViewer name={name} src={resourceMarkdownHref(file)} />
       ) : (
         <div className="surface-outline max-w-2xl p-5">
-          <p className="text-copy text-fg">Dit materiaal hoort bij Ahead. Met een lidmaatschap lees en vink je het hier af, of download je het als PDF en Word.</p>
+          <p className="text-copy text-fg">Dit materiaal is voor leden. Als lid lees je het hier en vink je af wat je gedaan hebt. Of je downloadt het als PDF en Word.</p>
           <Link href="/app/billing?plan=ahead&interval=yearly" className="mt-3 inline-flex h-10 items-center rounded-[8px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-[0.88]">
-            Bekijk Ahead
+            Word lid
           </Link>
         </div>
       )}

@@ -9,20 +9,20 @@ export const site = {
   locale: "nl-NL",
   language: "nl",
   /**
-   * De boodschap in drie lagen. Gebruik deze, verzin per pagina geen nieuwe slogan.
-   * - brandLine: de merkregel. Footer, slotbanden, certificaat.
-   * - proposition: wat we doen, in één zin. Titels en metabeschrijvingen.
+   * De boodschap. Gebruik deze, verzin per pagina geen nieuwe slogan
+   * (zie docs/human-ahead/copy-richtlijn.md).
+   * - proposition: wat we doen, in één zin. Titels, metabeschrijvingen, footer en slotbanden.
    * - campaignLine: de campagnekop van de homepage (het wisselende woord staat in de hero).
    */
-  brandLine: "Blijf mens. Blijf voor.",
   proposition: "Leer AI door te zien hoe het werkt.",
   campaignLine: "Minder handwerk. Meer ondernemen.",
   description:
-    "Korte, visuele AI-lessen voor ondernemers en MKB. Je ziet stap voor stap hoe AI werkt en past het daarna toe in je eigen bedrijf: van mail en offertes tot vindbaarheid en automatisering. De eerste les is gratis.",
+    "Korte, visuele AI-lessen voor ondernemers die met AI willen beginnen. Je ziet stap voor stap hoe AI werkt en past het daarna toe in je eigen bedrijf: van e-mail en offertes tot vindbaarheid en automatisering. De eerste les is gratis.",
   /** Short, consistent entity description for structured data and llms.txt. */
   entityDescription:
-    "Human Ahead is een Nederlands leer- en groeiplatform dat ondernemers, zzp'ers, startups en MKB helpt AI te begrijpen en praktisch toe te passen: vindbaarheid (SEO en GEO), marketing, content, automatisering, software bouwen, klantcontact en AI-strategie.",
-  audience: ["Startende ondernemers", "Zzp'ers", "Kleine bedrijven (2–50)", "MKB"],
+    "Human Ahead is een Nederlands leerplatform voor ondernemers die met AI willen beginnen. Je ziet in korte lessen hoe AI werkt en past het daarna toe in je eigen bedrijf: vindbaarheid, marketing, content, automatisering, eenvoudige software bouwen, klantcontact en een plan voor AI in je bedrijf.",
+  /** Eén doelgroep. Noem geen lijst van branches of bedrijfsgroottes. */
+  audience: ["Ondernemers die met AI willen beginnen"],
   region: "Nederland",
   email: "hallo@humanahead.nl",
   /**
@@ -39,7 +39,7 @@ export const site = {
   editorialAuthor: {
     name: "Human Ahead Redactie",
     slug: "redactie",
-    bio: "De redactie van Human Ahead schrijft en controleert lesmateriaal, guides en artikelen. We vermelden bij elke tekst wanneer die voor het laatst is gecontroleerd.",
+    bio: "De redactie van Human Ahead schrijft en controleert lesmateriaal, gidsen en artikelen. We vermelden bij elke tekst wanneer die voor het laatst is gecontroleerd.",
   },
 } as const;
 

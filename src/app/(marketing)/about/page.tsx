@@ -9,10 +9,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { site } from "@/config/site";
 import { JsonLd, breadcrumbLd, organizationLd } from "@/lib/seo";
+import { HeroPortrait } from "@/components/marketing/Vignettes";
 
 export const metadata: Metadata = {
   title: "Over ons",
-  description: "Technologie hoort mensen vooruit te helpen. Human Ahead vertaalt nieuwe technologie naar praktische kennis voor bedrijven.",
+  description: "Human Ahead is er voor ondernemers die met AI willen beginnen. Je leert AI door te zien hoe het werkt en past het daarna toe in je eigen bedrijf.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,6 +30,7 @@ export default function AboutPage() {
       <JsonLd data={[organizationLd(), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Over ons", path: "/about" }])]} />
 
       <Section className="pb-12 pt-14 sm:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
         <Reveal>
           <SectionHeading eyebrow="Over Human Ahead" title="Technologie hoort mensen vooruit te helpen." intro="Daarom leggen we AI uit door te laten zien wat er gebeurt, stap voor stap, en helpen we je het daarna toe te passen in je eigen bedrijf." as="h1" size="lg" />
           <div className="mt-8 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
@@ -36,6 +38,19 @@ export default function AboutPage() {
             <span className="text-ui text-fg-muted">{FIRST_LESSON.note}</span>
           </div>
         </Reveal>
+        <HeroPortrait
+          src="/photos/hero/bakker.jpg"
+          alt="Bakker achter de toonbank bekijkt bestellingen op een tablet"
+          a="peach"
+          b="rose"
+          priority
+          className="mx-auto h-[28rem] w-full max-w-[24rem] sm:h-[32rem]"
+          cards={[
+            { icon: "file", title: "Bestellingen op een rij", sub: "AI zet ze klaar, jij checkt", hue: "peach" },
+            { icon: "check", title: "Zelf gedaan", sub: "het eindproject van je cursus", hue: "mint" },
+          ]}
+        />
+        </div>
       </Section>
 
       <PhotoBand photo={photos.shop} caption={<span>Onze lezer: iemand met een bedrijf, een inbox en te weinig tijd om alles over AI te lezen.</span>} />
@@ -45,7 +60,7 @@ export default function AboutPage() {
           <h2 className="font-display text-h2 font-semibold sm:text-h1">Het probleem is niet een tekort aan informatie.</h2>
           <div className="space-y-4 text-lead leading-relaxed text-fg-muted">
             <p>AI ontwikkelt zich sneller dan de meeste ondernemers kunnen bijhouden. Het probleem is weten wat relevant is.</p>
-            <p className="text-fg">Human Ahead vertaalt nieuwe technologie naar praktische kennis voor bedrijven.</p>
+            <p className="text-fg">Human Ahead vertaalt nieuwe technologie naar praktische kennis voor ondernemers.</p>
             <p>{site.entityDescription}</p>
           </div>
         </div>

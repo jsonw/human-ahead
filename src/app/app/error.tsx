@@ -11,7 +11,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
   return (
     <div role="alert" className="mx-auto max-w-lg rounded-card bg-error-soft p-5 text-error-text">
       <h1 className="text-copy font-medium">
-        Dit onderdeel laadde niet; je voortgang is veilig{error.digest ? <> (referentie <code className="font-mono text-label">{error.digest}</code>)</> : null}.
+        Dit onderdeel laadde niet. Je voortgang is bewaard{error.digest ? <> (referentie <code className="font-mono text-label">{error.digest}</code>)</> : null}.
       </h1>
       <div className="mt-4">
         <Button onClick={reset} size="sm">Opnieuw proberen</Button>

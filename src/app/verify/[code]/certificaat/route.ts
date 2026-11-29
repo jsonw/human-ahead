@@ -85,7 +85,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
   page.drawText(`ID ${c.verificationCode}`, { x: 64, y: 82, size: 9, font: mono, color: muted });
   page.drawText(`Controleer dit bewijs: ${url}`, { x: 64, y: 62, size: 9.5, font: regular, color: ink });
   page.drawText("Geen formele accreditatie. De geldigheid staat op de verificatiepagina.", { x: 470, y: 98, size: 8.5, font: regular, color: muted });
-  page.drawText(site.brandLine, { x: 470, y: 82, size: 8.5, font: regular, color: muted });
+  page.drawText(site.proposition, { x: 470, y: 82, size: 8.5, font: regular, color: muted });
 
   const bytes = await pdf.save();
   const file = `human-ahead-${d.course?.slug ?? c.courseSlug}-${c.kind}.pdf`;

@@ -82,7 +82,7 @@ export default async function AchievementsPage() {
                 Certificaat (pdf)
               </a>
             </div>
-            {!featured.public && <p className="mt-3 text-[13px] text-fg-muted">Dit bewijs staat op privé; de link werkt pas als je het openbaar maakt in je instellingen.</p>}
+            {!featured.public && <p className="mt-3 text-[13px] text-fg-muted">Dit bewijs is privé. De link werkt pas als je het openbaar maakt in je instellingen.</p>}
           </div>
         </section>
       ) : (

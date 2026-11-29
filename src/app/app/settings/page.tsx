@@ -24,7 +24,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/app/set
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-bold">Lidmaatschap</h2>
-            <p className="mt-1 text-sm">Huidig plan: <span className="font-medium">{plan.name}</span>{profile?.foundingMember && <Badge tone="accent" className="ml-2 align-middle">Founding Member</Badge>} — {plan.headline}</p>
+            <p className="mt-1 text-sm">Huidig plan: <span className="font-medium">{plan.name}</span>{profile?.foundingMember && <Badge tone="accent" className="ml-2 align-middle">Founding Member</Badge>} · {plan.headline}</p>
           </div>
           <Link href="/app/billing" className="inline-flex items-center gap-1.5 text-sm text-accent-text underline underline-offset-4">Beheer lidmaatschap<ArrowRight className="size-3.5" aria-hidden /></Link>
         </div>

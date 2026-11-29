@@ -32,12 +32,12 @@ type Result = { course: string; title: string; why: string; quickWin: string; sc
 
 function evaluate(a: Record<string, number>): Result[] {
   const r: Result[] = [
-    { course: "ai-klantcontact", title: "Klantvragen sneller beantwoorden", why: "Dezelfde vragen kosten je elke week tijd. Conceptantwoorden uit een kennisbank halveren die tijd, terwijl een mens blijft versturen.", quickWin: "Verzamel de tien meest gestelde vragen en schrijf per vraag één goed antwoord.", score: a.mails * 1.2 },
-    { course: "ai-assistenten", title: "Teksten in jouw toon, in een kwart van de tijd", why: "Offertes, mails en posts zijn patroontaken: precies waar een assistent met een stemprofiel goed in is.", quickWin: "Zet vijf eigen teksten in een project als stijlvoorbeeld en laat de volgende offerte als concept schrijven.", score: a.teksten * 1.1 },
-    { course: "ai-automatiseren", title: "Overtypen laten verdwijnen", why: "Gegevens tussen systemen verplaatsen is de goedkoopste automatisering die er is: trigger, actie, uitzondering.", quickWin: "Teken één wekelijks proces uit in zes blokken; bouw het kleinste werkende stuk.", score: a.admin * 1.1 },
-    { course: "seo-geo-ai-search", title: "Gevonden worden in Google én in AI-antwoorden", why: "Steeds meer klanten vragen een assistent vóór ze een site openen. Of je genoemd wordt, is meetbaar — en beïnvloedbaar.", quickWin: "Stel drie klantvragen aan een assistent met zoekfunctie en noteer wie wordt genoemd.", score: a.vindbaar * 1.2 },
-    { course: "ai-content", title: "Eén kernidee per maand, zonder je stem te verliezen", why: "Regelmaat verslaat volume. Eén maandmiddag levert een kernstuk, vier posts en een nieuwsbrief op.", quickWin: "Kies één vraag die klanten deze maand drie keer stelden en dicteer vijf minuten wat je erover weet.", score: a.content },
-    { course: "ai-operating-system", title: "Afspraken die AI veilig en bruikbaar maken", why: "Zonder A4-beleid gebruikt iedereen iets anders, met gegevens die er niet in horen. Eén uur met het team lost dat op.", quickWin: "Schrijf de drie categorieën gegevens op: groen, oranje, rood — met twee voorbeelden per categorie.", score: a.afspraken },
+    { course: "ai-klantcontact", title: "Klantvragen sneller beantwoorden", why: "Dezelfde vragen kosten je elke week tijd. AI kan conceptantwoorden maken uit je eigen kennisbank. Een mens leest ze na en verstuurt ze.", quickWin: "Verzamel de tien meest gestelde vragen en schrijf per vraag één goed antwoord.", score: a.mails * 1.2 },
+    { course: "ai-assistenten", title: "Teksten in je eigen toon", why: "Offertes, e-mails en posts volgen vaak een vast patroon. Daar is een AI-assistent die je toon kent goed in.", quickWin: "Zet vijf eigen teksten in een project als stijlvoorbeeld en laat de volgende offerte als concept schrijven.", score: a.teksten * 1.1 },
+    { course: "ai-automatiseren", title: "Overtypen laten verdwijnen", why: "Gegevens van het ene systeem naar het andere zetten is vaak de eenvoudigste automatisering: een aanleiding, een actie en een regel voor uitzonderingen.", quickWin: "Teken één proces dat elke week terugkomt uit in zes blokken. Bouw dan het kleinste stuk dat werkt.", score: a.admin * 1.1 },
+    { course: "seo-geo-ai-search", title: "Gevonden worden in Google én in AI-antwoorden", why: "Steeds meer klanten vragen een AI-assistent om advies voordat ze een website openen. Of je genoemd wordt, kun je meten en beïnvloeden.", quickWin: "Stel drie klantvragen aan een assistent met zoekfunctie en noteer wie wordt genoemd.", score: a.vindbaar * 1.2 },
+    { course: "ai-content", title: "Eén kernidee per maand, zonder je stem te verliezen", why: "Regelmaat werkt beter dan veel. Uit één middag per maand haal je een hoofdartikel, vier posts en een nieuwsbrief.", quickWin: "Kies één vraag die klanten deze maand drie keer stelden en dicteer vijf minuten wat je erover weet.", score: a.content },
+    { course: "ai-operating-system", title: "Afspraken die AI veilig en bruikbaar maken", why: "Zonder afspraken op papier gebruikt iedereen iets anders, met gegevens die er niet in horen. Een uur met je team is een goed begin.", quickWin: "Verdeel je gegevens in drie groepen: groen, oranje en rood. Geef bij elke groep twee voorbeelden.", score: a.afspraken },
   ];
   return r.sort((x, y) => y.score - x.score).slice(0, 3);
 }
@@ -61,13 +61,13 @@ export function ScanForm({ isDemo }: { isDemo: boolean }) {
                 <p className="text-label text-fg-subtle font-medium">{i === 0 ? "Grootste kans" : `Kans ${i + 1}`}</p>
                 <h2 className="mt-1 font-display text-lg font-bold">{r.title}</h2>
                 <p className="mt-1 text-sm text-fg-muted">{r.why}</p>
-                <p className="mt-2 text-sm"><span className="font-medium">Quick win deze week:</span> {r.quickWin}</p>
+                <p className="mt-2 text-sm"><span className="font-medium">Deze week al te doen:</span> {r.quickWin}</p>
                 <Link href={`/app/courses/${r.course}`} className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent-text underline underline-offset-4">Naar de cursus<ArrowRight className="size-3.5" aria-hidden /></Link>
               </div>
             </li>
           ))}
         </ol>
-        <p className="text-xs text-fg-subtle">Een startpunt, geen oordeel. De volledige AI Opportunity Map — tien kansen, eerlijk gerangschikt — maak je in module 5 van AI voor ondernemers.{isDemo ? " In de demo wordt de scan niet opgeslagen." : ""}</p>
+        <p className="text-xs text-fg-subtle">Een startpunt, geen oordeel. Een volledige lijst met tien kansen, op volgorde van belang, maak je in module 5 van AI voor ondernemers.{isDemo ? " In de demo wordt de scan niet opgeslagen." : ""}</p>
         <Button href="/app">Naar je dashboard</Button>
       </div>
     );

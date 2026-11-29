@@ -2297,16 +2297,16 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
   ],
 });
 
-/** Module 11 · Eindproject: AI Search Growth System (project). */
+/** Module 11 · Eindproject: Vindbaarheidsplan voor Google en AI (project). */
 export const eindprojectAiSearchGrowthSystemScene = buildScene({
   id: "eindproject-ai-search-growth-system",
-  title: "Eindproject: AI Search Growth System",
+  title: "Eindproject: Vindbaarheidsplan voor Google en AI",
   opening: {
     about: "Hoe je alles wat je in deze cursus maakte samenbrengt in één document en één meetdashboard.",
     why: "In de vorige les deed je je eerste meting van AI-verkeer. Nu heb je alle onderdelen, en dit eindproject zet ze op één plek in een vorm die je elke maand kunt herhalen.",
     learn: ["Zeven onderdelen in één document", "Vijf getallen los van elkaar, nooit één totaalscore", "Een plan in drie blokken, met de verwachting vooraf opgeschreven"],
     doing: "Je volgt hoe Studio Noord haar systeem opbouwt, en beoordeelt zelf een taak die de overdrachtstest niet haalt.",
-    takeaway: "Een AI Search Growth System met een plan voor negentig dagen. Op dag 91 doe je de audit opnieuw.",
+    takeaway: "Een vindbaarheidsplan met een actieplan voor negentig dagen. Op dag 91 doe je de audit opnieuw.",
   },
   objective: "Zeven onderdelen in één document en één dashboard: vijf dimensies los van elkaar, een plan in drie blokken, en drie tests voor het af is.",
   outcomes: [
@@ -2336,7 +2336,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         kind: "doc",
         title: "De eerste pagina van het systeem van Studio Noord",
         at: "visibility",
-        name: "AI Search Growth System · Studio Noord",
+        name: "Vindbaarheidsplan voor Google en AI · Studio Noord",
         lines: [
           "Datum: 10 maart 2026. Methode: één zin per meting, zie bijlage.",
           "Alle cijfers zijn ondergrenzen of interne meetlatten; dit document voorspelt geen rankings.",
@@ -2351,9 +2351,9 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         highlight: [1],
         takeaway: "Niets nieuws, alleen alles op één plek, met bovenaan wat de cijfers niet beloven.",
       },
-      body: ["Het AI Search Growth System is geen nieuw werk; het is alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen. Bovenaan: de datum, de methode in één zin per meting, en 'Alle cijfers zijn ondergrenzen of interne meetlatten; dit document voorspelt geen rankings.'"],
+      body: ["Het vindbaarheidsplan is geen nieuw werk; het is alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen. Bovenaan: de datum, de methode in één zin per meting, en 'Alle cijfers zijn ondergrenzen of interne meetlatten; dit document voorspelt geen rankings.'"],
       story: [
-        { at: "visibility", show: ["seo", "referral", "visibility", "benchmark", "audit"], tag: "definitie", say: "Het AI Search Growth System brengt zeven onderdelen bij elkaar in één document.", lines: ["1 tot 3: SEO-baseline, AI-referral-baseline, AI-visibility-baseline", "4 en 5: benchmark en GEO-audit", "6 en 7: 90-dagenplan en meetdashboard"] },
+        { at: "visibility", show: ["seo", "referral", "visibility", "benchmark", "audit"], tag: "definitie", say: "Het vindbaarheidsplan brengt zeven onderdelen bij elkaar in één document.", lines: ["1 tot 3: SEO-baseline, AI-referral-baseline, AI-visibility-baseline", "4 en 5: benchmark en GEO-audit", "6 en 7: 90-dagenplan en meetdashboard"] },
         { at: "visibility", tag: "let-op", say: "Bovenaan staan de datum, de methode in één zin per meting, en wat de cijfers niet beloven.", lines: ["'Alle cijfers zijn ondergrenzen of interne meetlatten;", "dit document voorspelt geen rankings.'"] },
       ],
     },
@@ -2395,7 +2395,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         kind: "doc",
         title: "Onderdeel 4 en 5 van Studio Noord",
         at: "audit",
-        name: "AI Search Growth System · Benchmark en audit",
+        name: "Vindbaarheidsplan voor Google en AI · Benchmark en audit",
         lines: [
           "Benchmark: Studio Noord verliest op onderwerpdekking. Eén cel blijft 'onverklaard'.",
           "Verband: wie wint op de vraag over hergebruik, heeft er een cluster over; wij één pagina.",

@@ -3,16 +3,16 @@ import type { Course } from "@/content/types";
 export const aiOperatingSystem: Course = {
   number: 9,
   slug: "ai-operating-system",
-  title: "AI Operating System voor je bedrijf",
+  title: "AI organiseren in je bedrijf",
   subtitle: "Van losse experimenten naar een bedrijf dat AI bewust inzet.",
   category: "strategie",
   level: "intermediate",
   hours: "6–8 uur",
   outcome: "Na deze cursus heb je een realistische AI-roadmap voor 90 dagen, met governance, privacy en ROI erin.",
-  builds: "90-Day AI Operating Roadmap",
+  builds: "AI-roadmap voor 90 dagen",
   description:
     "De slotcursus. Je hebt dingen geprobeerd; nu maak je er een manier van werken van. Van tool-first naar probleem-first, een volwassenheidsmeting, governance die medewerkers begrijpen, privacy en beveiliging in de Europese context, mensen en AI naast elkaar, een ROI-raamwerk zonder luchtkastelen, en een Nu/Volgende/Later-roadmap.",
-  forWho: ["Eigenaren en directie", "Managers die AI-gebruik in hun team willen organiseren", "Iedereen die klaar is met losse experimenten"],
+  forWho: ["Je wilt bewust kiezen waar AI in je bedrijf wel en niet komt", "Je medewerkers gebruiken AI al, maar ieder op een eigen manier", "Je bent klaar met losse experimenten"],
   youLearn: [
     "Van tool-first naar probleem-first denken",
     "Je AI-volwassenheid meten: verkennen, adopteren, integreren, opschalen",
@@ -103,7 +103,7 @@ export const aiOperatingSystem: Course = {
       promise: "Je hebt een plan voor 90 dagen dat je maandag kunt starten.",
       lessons: [
         { slug: "nu-volgende-later", scene: "roadmap-nu-volgende-later", version: 2, title: "Nu, Volgende, Later", kind: "explain", minutes: 14, summary: "Drie horizonten, met per horizon wat erin hoort en wat je eruit laat." },
-        { slug: "eindproject-human-ahead-ai-roadmap", scene: "eindproject-human-ahead-ai-roadmap", version: 2, title: "Eindproject: Human Ahead AI Roadmap", kind: "project", minutes: 60, summary: "Volwassenheid, beleid, leerplan, ROI-case en roadmap in één document voor je MT of voor jezelf." },
+        { slug: "eindproject-human-ahead-ai-roadmap", scene: "eindproject-human-ahead-ai-roadmap", version: 2, title: "Eindproject: Mijn AI-roadmap", kind: "project", minutes: 60, summary: "Volwassenheid, beleid, leerplan, ROI-case en roadmap in één document voor je MT of voor jezelf." },
       ],
       quiz: [
         { id: "c9m7q1", kind: "reflection", prompt: "Wat staat er bij 'Nu' in jouw roadmap, en wie is de eigenaar?", explanation: "Eén item, één eigenaar, één datum. Meer is geen roadmap maar een wensenlijst." },
@@ -119,7 +119,7 @@ export const aiOperatingSystem: Course = {
     { title: "Roadmap Nu/Volgende/Later", kind: "canvas", description: "Het canvas voor het eindproject.", file: "roadmap-canvas.md" },
   ],
   finalProject: {
-    title: "Human Ahead AI Roadmap",
+    title: "Mijn AI-roadmap",
     description: "Een realistische 90-dagen implementatieroadmap met governance, privacy, leerplan en ROI-onderbouwing.",
     deliverables: ["Volwassenheidsmeting", "AI-beleid op één A4", "Leerplan per rol", "ROI-case voor de eerste use case", "Nu/Volgende/Later-roadmap"],
   },

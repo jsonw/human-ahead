@@ -13,7 +13,7 @@ export function ImplementationList({ tasks }: { tasks: Array<{ id: string; title
   return (
     <div>
       <div className="flex items-center gap-3">
-        <div className="flex-1"><ProgressBar value={(done / Math.max(1, state.length)) * 100} tone="info" label="Implementatievoortgang" /></div>
+        <div className="flex-1"><ProgressBar value={(done / Math.max(1, state.length)) * 100} tone="info" label="Taken af" /></div>
         <span className="text-xs font-medium">{done} / {state.length}</span>
       </div>
       <ul className="mt-4 space-y-1.5">

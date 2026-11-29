@@ -159,7 +159,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-ok" />
             </span>
-            Voor ondernemers en MKB · eerste les gratis
+            Voor ondernemers die met AI willen beginnen
           </p>
 
           <h1 className="mt-6 font-display font-semibold leading-[0.95] tracking-[-0.04em] text-[clamp(2.75rem,6vw,5rem)]">
@@ -193,7 +193,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
           </h1>
 
           <p className="mt-8 max-w-xl text-lead text-fg-muted">
-            Korte, visuele lessen waarin je ziet hoe AI werkt. Daarna zet je het meteen in voor je eigen bedrijf. Zonder jargon, zonder programmeren, en jij houdt de regie.
+            Korte lessen waarin je ziet hoe AI werkt. Daarna pas je het toe in je eigen bedrijf. Zonder jargon en zonder programmeren. Jij houdt de regie.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -318,7 +318,10 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
   );
 }
 
-/** Een schuivende band met branches: wie zich herkent, leest verder. */
+/**
+ * Een schuivende band met branches. Niet meer in gebruik op de homepage:
+ * de site noemt één doelgroep (ondernemers), geen lijst van branches.
+ */
 export function SectorTicker() {
   const sectors = ["installateurs", "kappers", "webshops", "accountants", "bureaus", "coaches", "aannemers", "consultants", "winkeliers", "makelaars", "fotografen", "fysiotherapeuten"];
   const row = (hidden: boolean) => (

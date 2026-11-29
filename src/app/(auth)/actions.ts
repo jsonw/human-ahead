@@ -26,7 +26,7 @@ const registerSchema = z.object({
   newsletter: z.boolean(),
 });
 
-const TOO_MANY = "Te veel pogingen vanaf dit adres. Wacht een kwartier en probeer het opnieuw.";
+const TOO_MANY = "Te veel pogingen. Wacht een kwartier en probeer het opnieuw.";
 
 export async function login(_prev: AuthResult, form: FormData): Promise<AuthResult> {
   const parsed = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
@@ -91,11 +91,11 @@ export async function register(_prev: AuthResult, form: FormData): Promise<AuthR
   });
 
   // Same outcome for "already registered" so addresses cannot be enumerated.
-  if (error && !/already|registered|exists/i.test(error.message)) return { kind: "error", message: "Registreren lukte niet. Controleer je gegevens en probeer het opnieuw." };
+  if (error && !/already|registered|exists/i.test(error.message)) return { kind: "error", message: "Je account maken lukte niet. Controleer je gegevens en probeer het opnieuw." };
 
   return {
     kind: "success",
-    message: "Bijna klaar. Open je mail en klik op de bevestigingslink; daarna ga je meteen verder. Geen mail binnen een paar minuten? Kijk in je spam, of registreer opnieuw met hetzelfde adres.",
+    message: "Bijna klaar. We hebben je een bevestigingsmail gestuurd. Klik op de link in die e-mail, dan ga je meteen verder. Na een paar minuten nog niets ontvangen? Kijk in je spam, of maak opnieuw een account met hetzelfde adres.",
   };
 }
 
@@ -113,7 +113,7 @@ export async function requestPasswordReset(_prev: AuthResult, form: FormData): P
   await supabase.auth.resetPasswordForEmail(email.data, { redirectTo: `${site.url}/auth/callback?type=recovery&next=${encodeURIComponent("/app/settings?reset=1")}` });
 
   // Same message whether or not the address exists.
-  return { kind: "success", message: "Als dit adres bij ons bekend is, ontvang je binnen enkele minuten een e-mail om je wachtwoord te herstellen." };
+  return { kind: "success", message: "Als we dit adres kennen, krijg je binnen een paar minuten een e-mail om een nieuw wachtwoord te kiezen." };
 }
 
 /** Google sign-in. Only offered when NEXT_PUBLIC_AUTH_GOOGLE=true and the provider is configured in Supabase. */

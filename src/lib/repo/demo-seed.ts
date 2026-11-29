@@ -146,7 +146,7 @@ export function createDemoState(): DemoState {
     const c = getCourse(slug)!;
     c.finalProject.deliverables.forEach((title, i) => tasks.push({ id: id("task"), courseSlug: slug, title, position: i, doneAt: i < doneCount ? iso(20 - i * 2) : null }));
   };
-  addTasks("ai-voor-ondernemers", 4); // AI Opportunity Map — done
+  addTasks("ai-voor-ondernemers", 4); // AI-kansenkaart — done
   addTasks("ai-assistenten", 2); // company assistant started
   addTasks("seo-geo-ai-search", 2); // SEO + AI referral baseline done; GEO action plan in progress
   addTasks("ai-marketing", 0);

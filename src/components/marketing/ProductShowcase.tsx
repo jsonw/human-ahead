@@ -70,10 +70,10 @@ export function ProductShowcase({ className, initial = "learn" }: { className?: 
           {tab === "build" && (
             <div>
               <p className="text-label font-medium text-fg-muted">Eindproject</p>
-              <p className="mt-1 font-display text-lg font-semibold">AI Search Growth System</p>
+              <p className="mt-1 font-display text-lg font-semibold">Vindbaarheidsplan voor Google en AI</p>
               <div className="mt-4 flex items-center gap-4"><div className="flex-1"><ProgressBar value={70} label="Taken" tone="info" /></div><span className="font-mono text-sm">7 / 10</span></div>
               <ul className="mt-4 space-y-2 text-sm">
-                {[["SEO-baseline vastgelegd", true], ["Tien monitorvragen gedefinieerd", true], ["AI-referral-baseline", true], ["Optimaliseer je belangrijkste dienstenpagina", false], ["Concurrentiebenchmark", false]].map(([l, d]) => (
+                {[["Nulmeting SEO vastgelegd", true], ["Tien vaste vragen voor AI-assistenten", true], ["Nulmeting AI-verkeer", true], ["Verbeter je belangrijkste dienstenpagina", false], ["Vergelijking met concurrenten", false]].map(([l, d]) => (
                   <li key={String(l)} className={cn("flex items-center gap-2", d ? "text-fg-muted" : "font-medium")}>{d ? <CheckCircle2 className="size-4 text-accent-text" aria-hidden /> : <Circle className="size-4 text-info" aria-hidden />}{l}</li>
                 ))}
               </ul>
@@ -82,9 +82,9 @@ export function ProductShowcase({ className, initial = "learn" }: { className?: 
 
           {tab === "measure" && (
             <div>
-              <p className="text-label font-medium text-fg-muted">AI Visibility · Studio Noord</p>
+              <p className="text-label font-medium text-fg-muted">AI-zichtbaarheid · Studio Noord</p>
               <div className="mt-3 grid grid-cols-3 gap-3">
-                {[["AI-verwijzingen", "312", "+22%"], ["Mentions", "38%", ""], ["Citations", "24%", ""]].map(([l, v, s]) => (
+                {[["AI-verwijzingen", "312", "+22%"], ["Genoemd", "38%", ""], ["Als bron", "24%", ""]].map(([l, v, s]) => (
                   <div key={l} className="rounded-lg bg-bg p-3.5"><p className="text-xs text-fg-subtle">{l}</p><p className="mt-1 font-display text-2xl font-bold">{v}</p>{s && <p className="text-xs text-accent-text">{s}</p>}</div>
                 ))}
               </div>

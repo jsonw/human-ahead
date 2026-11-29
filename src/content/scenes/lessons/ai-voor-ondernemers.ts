@@ -1791,7 +1791,7 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         lines: ["Cv's rangschikken of selecteren. Reden: persoon.", "Marges en btw op offertes. Reden: cijfers.", "Mails aan klanten die al drie keer mailden. Reden: vertrouwen."],
         takeaway: "Drie regels met een reden: zo weet het team waarom, en niet alleen dat het niet mag.",
       },
-      body: ["Schrijf drie taken of situaties in je bedrijf op waar je bewust géén AI inzet, met per taak de reden: persoon, cijfers, vertrouwen. Kijk naar klantcontact en personeel; daar zitten ze bijna altijd. De lijst wordt een vast onderdeel van je AI Opportunity Map, en later van je AI-beleid."],
+      body: ["Schrijf drie taken of situaties in je bedrijf op waar je bewust géén AI inzet, met per taak de reden: persoon, cijfers, vertrouwen. Kijk naar klantcontact en personeel; daar zitten ze bijna altijd. De lijst wordt een vast onderdeel van je AI-kansenkaart, en later van je AI-beleid."],
       callout: { title: "Mira's niet-lijst", body: "Geen AI in het eerste contact met een cliënt in crisis, geen AI die iets zegt over diagnoses of uitkomsten, en geen AI in de mail waarin ze een traject beëindigt. Planning, nieuwsbrief en verslagstructuur wel. De lijst staat in haar systeeminstructie." },
       lead: "Leg vast waar je bewust geen AI inzet, zodat je team het weet.",
       takeaway: "Drie regels met een reden: zo weet het team waarom, en niet alleen dat het niet mag.",
@@ -2241,16 +2241,16 @@ export const rangschikkenEnKiezenScene = buildScene({
   ],
 });
 
-/** Module 5 · Eindproject: Mijn AI Opportunity Map (project). De vier onderdelen en hoe ze samenhangen. */
+/** Module 5 · Eindproject: Mijn AI-kansenkaart (project). De vier onderdelen en hoe ze samenhangen. */
 export const eindprojectMijnAiOpportunityMapScene = buildScene({
   id: "eindproject-mijn-ai-opportunity-map",
-  title: "Eindproject: Mijn AI Opportunity Map",
+  title: "Eindproject: Mijn AI-kansenkaart",
   opening: {
     about: "Je zet je kansen, matrix, quick wins en niet-doen op één canvas, laat het aan één persoon zien, en voert de eerste quick win uit.",
     why: "De onderdelen maakte je in de vorige lessen. Een kansenkaart die niemand heeft gezien en waar niets mee is gedaan, blijft een oefening.",
     learn: ["De vier onderdelen op één canvas", "Een quick win uitvoerbaar maken, met een nulmeting", "Feedback vragen en je eerste uitvoering meten"],
     doing: "Je volgt coach Mira in zes stappen naar een afgerond canvas en beantwoordt één controlevraag over een tegenvallende meting.",
-    takeaway: "Je eigen AI Opportunity Map, gedeeld en getest, met een herbeoordeling over zes maanden.",
+    takeaway: "Je eigen AI-kansenkaart, gedeeld en getest, met een herbeoordeling over zes maanden.",
   },
   objective: "Vier onderdelen op één canvas, gedeeld met één persoon en getest met een eerste quick win tegen een nulmeting.",
   outcomes: [
@@ -2264,7 +2264,7 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
     { id: "quickwins", kind: "trigger", label: "Twee quick wins", sub: "met instructie en datum", about: "Twee taken uitgeschreven met materiaal, instructie, controle en een uur in de agenda.", at: g(0.5, 0) },
     { id: "nietdoen", kind: "guardrail", label: "Bewuste niet-doen", sub: "met reden en wat wél mag", about: "Eén taak waar je geen AI voor gebruikt, met de reden en wat wél mag.", at: g(1.5, 0) },
     { id: "meting", kind: "eval", label: "Nulmeting", sub: "tijd nu tegen gemeten tijd", about: "Hoe lang de taak nu kost, naast de gemeten tijd bij de eerste uitvoering.", at: g(1.3, 1.2) },
-    { id: "map", kind: "report", label: "Opportunity Map", sub: "één canvas, voor het team", about: "Het ene canvas met alle vier onderdelen, op een plek waar het team het ziet.", at: g(0, 1.2) },
+    { id: "map", kind: "report", label: "Kansenkaart", sub: "één canvas, voor het team", about: "Het ene canvas met alle vier onderdelen, op een plek waar het team het ziet.", at: g(0, 1.2) },
     { id: "collega", kind: "employee", label: "Sparringpartner", sub: "welke kans mis ik?", about: "Iemand die je werk kent en je inschattingen durft tegen te spreken.", at: g(-1.3, 1.2) },
   ],
   steps: [
@@ -2426,7 +2426,7 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vier onderdelen op één plek: tien kansen in taakvorm, de matrix, twee quick wins met datum, één bewuste niet-doen met wat wél mag. Een quick win is pas een plan met materiaal, uitgeschreven instructie, controle en een uur in de agenda. Laat één persoon ernaar kijken, vooral naar je inschattingen van inspanning. Meet de eerste uitvoering tegen een nulmeting. Hang het canvas waar het team het ziet en herbeoordeel over zes maanden."],
-      lead: "Je Opportunity Map: afgemaakt, gedeeld en getest.",
+      lead: "Je kansenkaart: afgemaakt, gedeeld en getest.",
       takeaway: "Een kansenkaart is pas af als iemand hem heeft gezien en jij de eerste quick win hebt gemeten.",
       story: [
         { at: "map", flow: "all", state: { kansen: "ok", matrix: "ok", quickwins: "ok", nietdoen: "ok", meting: "ok", map: "ok", collega: "ok" }, say: "Vier onderdelen op één canvas: tien kansen, de matrix, twee quick wins met datum, en een niet-doen met wat wél mag." },

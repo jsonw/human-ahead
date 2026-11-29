@@ -115,7 +115,7 @@ export function Curriculum({
                       )}
                       {mode === "learn" && !unlocked && (
                         <Badge tone="neutral" className="shrink-0">
-                          Ahead
+                          Leden
                         </Badge>
                       )}
                       {isCurrent && (

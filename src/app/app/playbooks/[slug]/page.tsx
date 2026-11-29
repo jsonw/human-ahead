@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/app/playbooks/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  return { title: getPlaybook(slug)?.title ?? "Playbook", robots: { index: false } };
+  return { title: getPlaybook(slug)?.title ?? "Stappenplan", robots: { index: false } };
 }
 
 export default async function AppPlaybookPage({ params }: PageProps<"/app/playbooks/[slug]">) {
@@ -25,7 +25,7 @@ export default async function AppPlaybookPage({ params }: PageProps<"/app/playbo
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Breadcrumbs items={[{ label: "Playbooks", href: "/app/playbooks" }, { label: p.title }]} />
+      <Breadcrumbs items={[{ label: "Stappenplannen", href: "/app/playbooks" }, { label: p.title }]} />
       <header className="mt-6 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{p.title}</h1>

@@ -227,13 +227,13 @@ test.describe("demo member experience", () => {
     if ((await result.textContent())?.includes("Gehaald")) await expect(page.getByText(/\+\d+ XP/)).toBeVisible();
   });
 
-  test("AI Visibility renders stats, charts and the audit", async ({ page }) => {
+  test("AI-zichtbaarheid renders stats, charts and the check", async ({ page }) => {
     await page.goto("/app/visibility");
     await expect(page.getByText("312")).toBeVisible();
     expect(await page.locator("svg").count()).toBeGreaterThan(2);
     await page.goto("/app/visibility/audit");
-    await expect(page.locator("h1")).toContainText("GEO Readiness");
-    await expect(page.getByRole("button", { name: /Start audit/ })).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Vindbaarheidscheck");
+    await expect(page.getByRole("button", { name: /Start de check/ })).toBeVisible();
   });
 
   test("certificate is publicly verifiable", async ({ page }) => {

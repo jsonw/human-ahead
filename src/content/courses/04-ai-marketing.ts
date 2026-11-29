@@ -3,16 +3,16 @@ import type { Course } from "@/content/types";
 export const aiMarketing: Course = {
   number: 4,
   slug: "ai-marketing",
-  title: "AI Marketing",
+  title: "Marketing met AI",
   subtitle: "Van onderzoek tot campagne — sneller, maar niet generieker.",
   category: "marketing",
   level: "intermediate",
   hours: "6–7 uur",
   outcome: "Na deze cursus heb je een complete, AI-ondersteunde campagne van klantinzicht tot meting.",
-  builds: "30-Day Growth Campaign",
+  builds: "Groeicampagne van 30 dagen",
   description:
     "AI maakt marketing sneller. Het maakt marketing ook gemakkelijk generiek. Deze cursus leert je het eerste zonder het tweede: klantonderzoek met AI zonder de valkuilen, positionering en boodschap die van jou zijn, campagneontwikkeling over kanalen heen, verstandige personalisatie binnen de AVG, en meten wat je kunt meten — eerlijk over wat je niet kunt.",
-  forWho: ["Ondernemers die hun eigen marketing doen", "Marketeers in kleine teams", "Bureaus die AI willen inbouwen zonder kwaliteitsverlies"],
+  forWho: ["Je doet je marketing zelf", "Je hebt weinig tijd voor marketing en wilt die goed besteden", "Je wilt AI gebruiken zonder dat je marketing generiek wordt"],
   youLearn: [
     "Een marketingstrategie opbouwen: markt, doelgroep, probleem, aanbod, positionering, kanaal",
     "Klantonderzoek met AI: reviews, interviews, concurrenten, zoekvragen — en de bias die erin sluipt",
@@ -101,7 +101,7 @@ export const aiMarketing: Course = {
       lessons: [
         { slug: "doel-nulmeting-en-conversie", scene: "doel-nulmeting-conversie", version: 2, title: "Doel, nulmeting en conversie", kind: "explain", minutes: 14, summary: "Zonder nulmeting is elke stijging een gevoel. Hoe je vóór de campagne meet." },
         { slug: "cac-attributiegrenzen-en-experimenten", scene: "cac-attributiegrenzen-en-experimenten", version: 2, title: "CAC, attributiegrenzen en experimenten", kind: "read", minutes: 14, summary: "Wat een klant je kost, waarom je niet alles kunt toewijzen, en hoe je toch leert." },
-        { slug: "eindproject-30-day-growth-campaign", scene: "eindproject-30-day-growth-campaign", version: 2, title: "Eindproject: 30-Day Growth Campaign", kind: "project", minutes: 60, summary: "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document — klaar om morgen te starten." },
+        { slug: "eindproject-30-day-growth-campaign", scene: "eindproject-30-day-growth-campaign", version: 2, title: "Eindproject: Groeicampagne van 30 dagen", kind: "project", minutes: 60, summary: "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document — klaar om morgen te starten." },
       ],
       quiz: [
         { id: "c4m6q1", kind: "single", prompt: "Je campagne start en de omzet stijgt 20%. Wat kun je concluderen?", options: [{ id: "a", text: "De campagne werkte" }, { id: "b", text: "Pas na vergelijking met de nulmeting en uitsluiting van andere oorzaken kun je iets zeggen", correct: true }, { id: "c", text: "Niets" }], explanation: "Seizoen, een concurrent die wegvalt, een eerder gestarte actie — correlatie is geen bewijs. Daarom meet je vooraf en vergelijk je waar mogelijk met een controlegroep." },
@@ -116,7 +116,7 @@ export const aiMarketing: Course = {
     { title: "Meetplan", kind: "template", description: "Doel, nulmeting, primaire conversie, attributie-aannames.", file: "meetplan.md" },
   ],
   finalProject: {
-    title: "30-Day Growth Campaign",
+    title: "Groeicampagne van 30 dagen",
     description: "Een complete, AI-ondersteunde campagne van klantinzicht tot meetplan, klaar om te starten.",
     deliverables: ["Strategie op één pagina", "Vijf pijnpunten in klanttaal", "Boodschaphiërarchie met bewijs", "Kanaalplan met varianten", "Personalisatieregels", "Meetplan met nulmeting"],
   },

@@ -10,20 +10,20 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { getPlan } from "@/config/pricing";
 import { JsonLd, breadcrumbLd } from "@/lib/seo";
-import { formatEuro } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Teams",
-  description: "Human Ahead Teams: alle cursussen voor je team, leerroutes per rol, voortgang, certificaten en een AI-volwassenheidsscan. Eén prijs voor maximaal vijf gebruikers.",
+  title: "Met je team leren",
+  description: "Met je team AI leren: alle cursussen voor ieder teamlid, leerroutes per rol, voortgang en certificaten. Na een kort gesprek krijg je een voorstel.",
   alternates: { canonical: "/teams" },
 };
 
 const teams = getPlan("teams");
 
-// Alleen wat je nu kunt afnemen; geen lege "binnenkort"-rijen.
-const tiers = [
-  { seats: "Tot vijf gebruikers", label: `${formatEuro(teams.monthly!)} / maand, excl. btw` },
-  { seats: "Meer dan vijf gebruikers", label: "Op aanvraag" },
+// Teams staat niet als vaste prijs in het aanbod (zie config/pricing.ts): na een gesprek volgt een voorstel.
+const steps = [
+  { step: "Gesprek", label: "Een half uur over je team en wat jullie willen leren" },
+  { step: "Voorstel", label: "Met een prijs voor jullie teamgrootte" },
+  { step: "Start", label: "Ieder teamlid een eigen account, jij het overzicht" },
 ];
 
 const faq = [
@@ -36,12 +36,12 @@ const faq = [
 export default function TeamsPage() {
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Voor bedrijven", path: "/for-business" }, { name: "Teams", path: "/teams" }])} />
+      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Met je team leren", path: "/teams" }])} />
 
       <Section className="pb-12 pt-14 sm:pt-20">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
         <Reveal>
-          <SectionHeading eyebrow="Human Ahead Teams" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, leerroutes per rol, voortgang en certificaten. Eén gesprek van een half uur, daarna een voorstel; geen verkooptraject." as="h1" size="lg" />
+          <SectionHeading eyebrow="Met je team leren" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, leerroutes per rol, voortgang en certificaten. Na een gesprek van een half uur krijg je een voorstel. Geen verkooptraject." as="h1" size="lg" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="#contact" size="lg">
               Plan een gesprek
@@ -59,14 +59,8 @@ export default function TeamsPage() {
       <Section tone="muted">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div className="rounded-card border border-edge bg-bg-elevated p-6 ring-1 ring-edge sm:p-8">
-            <Eyebrow>Teams</Eyebrow>
-            <p className="mt-3 font-display text-4xl font-bold">
-              {formatEuro(teams.monthly!)}
-              <span className="ml-1.5 text-base font-medium text-fg-muted">/ maand · {teams.perSeatsLabel}</span>
-            </p>
-            <p className="mt-1 text-sm text-fg-muted">
-              Of {formatEuro(teams.yearly!)} per jaar, dat scheelt twee maanden. Prijzen exclusief btw.
-            </p>
+            <Eyebrow>Wat je team krijgt</Eyebrow>
+            <p className="mt-3 font-display text-h2 font-semibold">Eén werkruimte voor het hele team.</p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {teams.includes.map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-fg-muted">
@@ -77,16 +71,16 @@ export default function TeamsPage() {
             </ul>
           </div>
           <div className="surface p-6 sm:p-8">
-            <Eyebrow>Teamgroottes</Eyebrow>
+            <Eyebrow>Zo werkt het</Eyebrow>
             <ul className="mt-4 divide-y divide-line">
-              {tiers.map((t) => (
-                <li key={t.seats} className="flex items-center justify-between py-3 text-sm">
-                  <span className="font-medium">{t.seats}</span>
-                  <span className="text-fg-muted">{t.label}</span>
+              {steps.map((t) => (
+                <li key={t.step} className="flex items-center justify-between gap-4 py-3 text-sm">
+                  <span className="font-medium">{t.step}</span>
+                  <span className="text-right text-fg-muted">{t.label}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-ui text-fg-muted">Meer dan vijf gebruikers nodig? Vertel het ons via het formulier hieronder, dan maken we een voorstel.</p>
+            <p className="mt-4 text-ui text-fg-muted">Vertel via het formulier hieronder hoe groot je team is, dan maken we een voorstel.</p>
           </div>
         </div>
       </Section>
@@ -101,7 +95,7 @@ export default function TeamsPage() {
       </Section>
 
       <Section className="pt-0 sm:pt-0">
-        <SectionHeading eyebrow="Veelgestelde vragen" title="Over Teams" />
+        <SectionHeading eyebrow="Veelgestelde vragen" title="Over leren met je team" />
         <div className="mt-10">
           <FAQ items={faq} />
         </div>

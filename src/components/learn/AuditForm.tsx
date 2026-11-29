@@ -16,7 +16,7 @@ export function AuditForm({ dimensions }: { dimensions: Dim[] }) {
     <form action={(fd) => start(async () => { await saveAudit(fd); })} className="surface p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <label className="flex-1 text-sm">
-          <span className="mb-1 block text-xs text-fg-subtle">URL van de pagina of het domein *</span>
+          <span className="mb-1 block text-xs text-fg-subtle">Adres van de pagina of website *</span>
           <input name="url" type="url" required placeholder="https://jouwbedrijf.nl/diensten" className="field" />
         </label>
         <p className="font-display text-3xl font-bold">{avg} <span className="text-sm font-medium text-fg-subtle">/ 100</span></p>
@@ -39,13 +39,13 @@ export function AuditForm({ dimensions }: { dimensions: Dim[] }) {
       </ul>
 
       <label className="mt-6 block text-sm">
-        <span className="mb-1 block text-xs text-fg-subtle">Bevindingen (één per regel)</span>
+        <span className="mb-1 block text-xs text-fg-subtle">Wat je ziet (één punt per regel)</span>
         <textarea name="findings" rows={4} placeholder={"Dienstenpagina beantwoordt de hoofdvraag niet in de eerste alinea\nOrganization-schema ontbreekt"} className="field" />
       </label>
 
       <div className="mt-5 flex items-center justify-between gap-3">
-        <p className="text-xs text-fg-subtle">Een interne meetlat met transparante methode. Geen officieel oordeel van een zoekmachine.</p>
-        <Button type="submit" disabled={pending}>{pending ? "Opslaan…" : "Audit opslaan"}</Button>
+        <p className="text-xs text-fg-subtle">Onze eigen meetlat, met een open methode. Geen oordeel van een zoekmachine.</p>
+        <Button type="submit" disabled={pending}>{pending ? "Opslaan…" : "Check opslaan"}</Button>
       </div>
     </form>
   );

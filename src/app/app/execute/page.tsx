@@ -43,7 +43,7 @@ export default async function ExecutePage() {
         <EmptyState
           scene={EMPTY_MINI.tasks}
           title="Nog geen eindproject"
-          body="Start een cursus; de onderdelen van het eindproject worden dan je taken."
+          body="Start een cursus. De onderdelen van het eindproject worden dan je taken."
           action={
             <Button href="/app/learn">
               Kies een cursus

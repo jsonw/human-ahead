@@ -9,10 +9,10 @@ export const bouwenMetAi: Course = {
   level: "intermediate",
   hours: "7–9 uur",
   outcome: "Na deze cursus begrijp je hoe moderne AI-ondersteunde software in elkaar zit en heb je een werkend prototype.",
-  builds: "Working AI App Prototype",
+  builds: "Werkend AI-prototype",
   description:
-    "Software maken is veranderd. Je beschrijft, een systeem genereert, jij inspecteert en stuurt bij. Deze cursus leert je de principes achter prompt-to-app-tools, de moderne webstack (frontend, backend, database, auth, hosting), wat API's en MCP zijn, hoe een database met Supabase werkt, en de beveiligingsregels die je nooit mag overslaan. Je eindigt met een specificatie en een prototype van je eerste AI-enabled bedrijfsapp.",
-  forWho: ["Ondernemers met een idee voor een tool", "Niet-technische mensen die willen begrijpen wat een developer doet", "Iedereen die 'kunnen we dat niet zelf bouwen?' heeft gedacht"],
+    "Software maken is veranderd. Je beschrijft, een systeem genereert, jij inspecteert en stuurt bij. Deze cursus leert je de principes achter prompt-to-app-tools, de moderne webstack (frontend, backend, database, auth, hosting), wat API's en MCP zijn, hoe een database met Supabase werkt, en de beveiligingsregels die je nooit mag overslaan. Je eindigt met een specificatie en een prototype van je eerste bedrijfsapp met AI.",
+  forWho: ["Je hebt een idee voor een eigen tool", "Je bent niet technisch, maar wilt begrijpen wat een ontwikkelaar doet", "Je hebt weleens gedacht: kunnen we dat niet zelf bouwen?"],
   youLearn: [
     "Hoe AI softwarecreatie verandert — en wat de grenzen en risico's zijn",
     "Beschrijf → genereer → inspecteer → itereer → test, los van een specifiek product",
@@ -104,7 +104,7 @@ export const bouwenMetAi: Course = {
       promise: "Je kent de regels die je nooit overslaat.",
       lessons: [
         { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen invoer, geef minimale rechten." },
-        { slug: "eindproject-mijn-eerste-ai-enabled-business-app", scene: "eindproject-mijn-eerste-ai-enabled-business-app", version: 2, title: "Eindproject: Mijn eerste AI-enabled business app", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
+        { slug: "eindproject-mijn-eerste-ai-enabled-business-app", scene: "eindproject-mijn-eerste-ai-enabled-business-app", version: 2, title: "Eindproject: Mijn eerste bedrijfsapp met AI", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
       ],
       quiz: [
         { id: "c7m7q1", kind: "scenario", prompt: "Je AI-codeertool zet je API-sleutel direct in de frontend-code 'zodat het werkt'. Wat doe je?", options: [{ id: "a", text: "Laten staan, het werkt" }, { id: "b", text: "Verwijderen en via een omgevingsvariabele aan de serverkant laten lopen", correct: true }, { id: "c", text: "De sleutel hernoemen" }], explanation: "Alles in de frontend is openbaar. Een sleutel daar is een sleutel voor iedereen. Dit is de meest voorkomende fout in AI-gegenereerde apps." },
@@ -117,7 +117,7 @@ export const bouwenMetAi: Course = {
     { title: "Beveiligingschecklist voor AI-gegenereerde apps", kind: "checklist", description: "Wat je controleert vóór je iets met echte gegevens gebruikt.", file: "beveiligingschecklist.md" },
   ],
   finalProject: {
-    title: "Mijn eerste AI-enabled business app",
+    title: "Mijn eerste bedrijfsapp met AI",
     description: "Een specificatie en werkend prototype van een app die een echt probleem in je bedrijf oplost.",
     deliverables: ["Specificatie", "Datamodel met rechten", "Werkend prototype", "Beveiligingschecklist afgevinkt"],
   },

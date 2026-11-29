@@ -7,7 +7,7 @@ import { aheadOffer, foundingOffer, getPlan, type PlanId } from "@/config/pricin
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { formatEuro } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Start gratis", robots: { index: false } };
+export const metadata: Metadata = { title: "Account maken", robots: { index: false } };
 
 export default async function RegisterPage({ searchParams }: PageProps<"/register">) {
   const params = await searchParams;
@@ -21,9 +21,9 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
   const lessonCourse = lessonMatch ? getCourse(lessonMatch[1]) : undefined;
   const lessonTitle = lessonCourse ? findLesson(lessonCourse, lessonMatch![2])?.lesson.title : undefined;
   const context = lessonTitle
-    ? `Na registratie ga je verder met: ${lessonTitle} (${lessonCourse!.title}).`
+    ? `Na het aanmaken van je account ga je verder met: ${lessonTitle} (${lessonCourse!.title}).`
     : courseParam
-      ? `Je koos: ${courseParam.title}. Na registratie staat de cursus voor je klaar.`
+      ? `Je koos: ${courseParam.title}. Na het aanmaken van je account staat de cursus voor je klaar.`
       : params.from === "demo"
         ? "Je komt uit de demo. Met een eigen account bewaar je je voortgang, notities en materiaal."
         : null;
@@ -32,16 +32,16 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
   return (
     <div className="grid w-full max-w-4xl gap-10 lg:grid-cols-[1.1fr_1fr]">
       <div>
-        <h1 className="text-3xl font-bold">{plan.id === "explore" ? "Start gratis" : `Start met ${plan.name}`}</h1>
+        <h1 className="text-3xl font-bold">{plan.id === "explore" ? "Begin gratis" : "Word lid"}</h1>
         <p className="mt-2.5 text-sm text-fg-muted">
           {plan.id === "explore"
             ? "Een account is genoeg om te beginnen. Geen betaalgegevens nodig."
-            : "Maak eerst je account aan. Na het bevestigen van je e-mailadres rond je het lidmaatschap af."}
+            : "Maak eerst je account aan. Als je je e-mailadres hebt bevestigd, word je lid."}
         </p>
         {context && <p className="mt-3 rounded-[10px] bg-bg-muted px-4 py-3 text-sm text-fg">{context}</p>}
         {!supabaseConfigured && (
           <p className="mt-6 rounded-md bg-bg-muted/60 px-4 py-3 text-sm text-fg-muted">
-            Registreren werkt zodra de database is gekoppeld. Zie <code className="font-mono text-xs">.env.example</code>.
+            Een account maken werkt zodra de database is gekoppeld. Zie <code className="font-mono text-xs">.env.example</code>.
           </p>
         )}
         <div className="mt-8 space-y-5">
@@ -72,7 +72,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
         </ul>
         {plan.id !== "explore" && (
           <p className="mt-5 text-xs text-fg-subtle">
-            Je begint altijd met een Explore-account. Betaling volgt pas na e-mailbevestiging; je kunt ook eerst rondkijken.
+            Je begint met een gratis account. Je betaalt pas als je je e-mailadres hebt bevestigd. Je kunt ook eerst rondkijken.
           </p>
         )}
       </aside>

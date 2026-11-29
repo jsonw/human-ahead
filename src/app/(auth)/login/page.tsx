@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       </div>
       <p className="mt-8 text-center text-sm text-fg-subtle">
         Nog geen account?{" "}
-        <Link href="/register" className="text-accent-text underline underline-offset-4">Start gratis</Link>
+        <Link href="/register" className="text-accent-text underline underline-offset-4">Begin gratis</Link>
       </p>
     </div>
   );

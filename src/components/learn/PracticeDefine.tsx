@@ -211,7 +211,7 @@ export function PracticeDefine({ practice, stage, onState, lessonId, stepId, nex
                   </button>
                 </div>
               )}
-              <p className="mt-2 text-[12.5px] leading-snug text-fg-muted">De feedback kijkt alleen of je antwoord concreet en meetbaar is, niet of het klopt. Je tekst blijft in deze browser.</p>
+              <p className="mt-2 text-[12.5px] leading-snug text-fg-muted">Deze controle kijkt alleen of je antwoord concreet en meetbaar is, niet of het klopt. Je tekst blijft in deze browser.</p>
             </form>
           )}
 

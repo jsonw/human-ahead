@@ -22,9 +22,9 @@ describe("progress helpers", () => {
   });
   it("levels follow the XP thresholds", () => {
     expect(levelInfo(0).current.name).toBe("Starter");
-    expect(levelInfo(1840).current.name).toBe("Builder");
-    expect(levelInfo(1840).next?.name).toBe("Operator");
-    expect(levelInfo(8000).current.name).toBe("Ahead");
+    expect(levelInfo(1840).current.name).toBe("Bouwer");
+    expect(levelInfo(1840).next?.name).toBe("Uitvoerder");
+    expect(levelInfo(8000).current.name).toBe("Expert");
     expect(levelInfo(8000).next).toBeNull();
   });
   it("streak counts consecutive days ending today or yesterday", () => {

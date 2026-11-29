@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 
 function Submit() {
   const { pending } = useFormStatus();
-  return <Button type="submit" disabled={pending}>{pending ? "Pagina wordt gelezen…" : <>Start audit<Search className="size-4" aria-hidden /></>}</Button>;
+  return <Button type="submit" disabled={pending}>{pending ? "Pagina wordt gelezen…" : <>Start de check<Search className="size-4" aria-hidden /></>}</Button>;
 }
 
 export function AutoAuditForm({ perDay, defaultUrl }: { perDay: number; defaultUrl?: string }) {
@@ -16,12 +16,12 @@ export function AutoAuditForm({ perDay, defaultUrl }: { perDay: number; defaultU
   return (
     <form action={action} className="rounded-xl border border-accent/40 bg-accent-soft/30 p-6">
       <label className="block text-sm">
-        <span className="mb-1 block text-xs text-fg-subtle">URL van de pagina die je wilt laten lezen</span>
+        <span className="mb-1 block text-xs text-fg-subtle">Adres van de pagina die je wilt laten checken</span>
         <input name="url" type="text" inputMode="url" required defaultValue={defaultUrl} placeholder="https://jouwbedrijf.nl/diensten" className="field" />
       </label>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Submit />
-        <span className="text-xs text-fg-subtle">Max. {perDay} per dag. Leest alleen openbare pagina&apos;s; duurt 5–15 seconden.</span>
+        <span className="text-xs text-fg-subtle">{perDay === 1 ? "Eén check" : `${perDay} checks`} per dag. Alleen openbare pagina&apos;s. Duurt 5 tot 15 seconden.</span>
       </div>
       {state?.message && <p className={state.ok ? "mt-3 text-sm text-accent-text" : "mt-3 text-sm text-error-text"} role="status">{state.message}</p>}
     </form>

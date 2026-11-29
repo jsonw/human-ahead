@@ -29,7 +29,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
     <div className="mx-auto max-w-3xl space-y-10">
       <header>
         <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Lidmaatschap</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Je plan, verlenging, betalingen en opzeggen — zonder omwegen.</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Je lidmaatschap, je betalingen en opzeggen. Alles op één plek.</p>
       </header>
 
       {params.return === "1" && (
@@ -55,21 +55,21 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
           )}
         </div>
         {isDemo && <p className="mt-4 text-xs text-fg-subtle">In de demo kun je het plan niet wijzigen.</p>}
-        {!isDemo && ent.plan === "explore" && <p className="mt-4 text-sm text-fg-muted">Met Ahead open je alle negen cursussen, de eindprojecten, templates en AI Visibility.</p>}
+        {!isDemo && ent.plan === "explore" && <p className="mt-4 text-sm text-fg-muted">Als lid open je alle cursussen, oefeningen, eindprojecten en templates.</p>}
       </section>
 
-      {!isDemo && (
+      {!isDemo && ent.plan !== "ahead" && ent.plan !== "teams" && (
         <section className="surface p-6">
-          <h2 className="font-display text-lg font-bold">{ent.plan === "explore" ? "Word lid" : ent.plan === "ahead" ? "Upgraden naar Ahead Pro" : "Plan wijzigen"}</h2>
-          <p className="mt-1 text-sm text-fg-muted">Prijzen zijn inclusief 21% btw. Je ziet het exacte bedrag vóór je betaalt; betalen kan met iDEAL, creditcard of via automatische incasso. Maandplannen zijn maandelijks opzegbaar, jaarplannen lopen een jaar en verlengen daarna automatisch per jaar tenzij je opzegt.</p>
+          <h2 className="font-display text-lg font-bold">{ent.plan === "explore" ? "Word lid" : "Overstappen naar het lidmaatschap"}</h2>
+          <p className="mt-1 text-sm text-fg-muted">Prijzen zijn inclusief 21% btw. Je ziet het precieze bedrag voordat je betaalt. Je betaalt met iDEAL, creditcard of automatische incasso. Betaal je per maand, dan zeg je per maand op. Betaal je per jaar, dan loopt je lidmaatschap een jaar en wordt het daarna elk jaar verlengd, tenzij je opzegt.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {plans.filter((p): p is typeof p & { id: PaidPlan } => p.id === "ahead" || p.id === "ahead-pro").filter((p) => p.id !== ent.plan).map((p) => (
+            {plans.filter((p): p is typeof p & { id: PaidPlan } => p.listed && p.id === "ahead").filter((p) => p.id !== ent.plan).map((p) => (
               <article key={p.id} className={`rounded-lg border p-5 ${wanted === p.id ? "border-accent ring-1 ring-accent" : "border-line"}`}>
                 <p className="font-display text-lg font-bold">{p.name}</p>
                 <p className="text-sm text-fg-muted">{p.headline}</p>
                 <p className="mt-3 text-2xl font-bold">{formatEuro(p.yearly!)}<span className="text-sm font-normal text-fg-subtle"> / jaar</span></p>
-                <p className="text-xs text-fg-subtle">≈ {formatEuro(yearlyAsMonthly(p)!)} per maand · bespaar {formatEuro(yearlySavings(p)!)} t.o.v. maandelijks ({formatEuro(p.monthly!)})</p>
-                <Link href={`/app/billing?plan=${p.id}&interval=yearly`} className="mt-4 inline-block text-sm text-accent-text underline underline-offset-4">Kies {p.name}</Link>
+                <p className="text-xs text-fg-subtle">Dat is {formatEuro(yearlyAsMonthly(p)!)} per maand. Per maand betalen kan ook: {formatEuro(p.monthly!)}.</p>
+                <Link href={`/app/billing?plan=${p.id}&interval=yearly`} className="mt-4 inline-block text-sm text-accent-text underline underline-offset-4">Word lid</Link>
               </article>
             ))}
           </div>
@@ -85,7 +85,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       {!isDemo && sub && (sub.status === "active" || sub.status === "past_due") && !sub.cancel_at_period_end && (
         <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">Opzeggen</h2>
-          <p className="mt-1 text-sm text-fg-muted">Opzeggen kan altijd, zonder opzegtermijn of verplichte reden. Je houdt toegang tot het einde van de betaalde periode{sub.current_period_end ? ` (${formatDate(sub.current_period_end as string)})` : ""}. Niets wordt verwijderd; je account gaat door als Explore.</p>
+          <p className="mt-1 text-sm text-fg-muted">Opzeggen kan altijd, zonder opzegtermijn of verplichte reden. Je houdt toegang tot het einde van de betaalde periode{sub.current_period_end ? ` (${formatDate(sub.current_period_end as string)})` : ""}. Er wordt niets verwijderd: je account gaat daarna gratis verder.</p>
           <CancelForm />
         </section>
       )}

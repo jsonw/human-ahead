@@ -37,7 +37,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
           </label>
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="certificatePublic" defaultChecked={certificatePublic} className="mt-1 size-4 accent-[var(--accent)]" />
-            <span><span className="font-medium">Certificaten openbaar verifieerbaar</span><span className="block text-xs text-fg-subtle">Uit = verificatielinks werken niet meer, ook niet voor wie ze al heeft.</span></span>
+            <span><span className="font-medium">Certificaten openbaar verifieerbaar</span><span className="block text-xs text-fg-subtle">Zet je dit uit, dan werken links om je certificaat te controleren niet meer. Ook niet voor wie de link al heeft.</span></span>
           </label>
           <div className="flex items-center gap-3"><Submit /><Status s={s1} /></div>
         </form>
@@ -45,11 +45,11 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
 
       <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">Nieuwsbrief</h2>
-        <p className="mt-1 text-sm text-fg-muted">Los van je account. Alleen als je het zelf aanzet; afmelden kan hier of via de link onderaan elke mail.</p>
+        <p className="mt-1 text-sm text-fg-muted">Staat los van je account en krijg je alleen als je hem zelf aanzet. Afmelden kan hier of via de link onderaan elke e-mail.</p>
         <form action={a4} className="mt-4 space-y-4">
           <label className="flex items-start gap-3 text-sm">
             <input type="checkbox" name="newsletter" defaultChecked={newsletter} className="mt-1 size-4 accent-[var(--accent)]" />
-            <span>Ik wil af en toe een nieuwsbrief met nieuwe lessen, guides en veranderingen in AI-tools.</span>
+            <span>Ik wil af en toe een nieuwsbrief over nieuwe lessen, gidsen en veranderingen in AI-tools.</span>
           </label>
           <div className="flex items-center gap-3"><Submit /><Status s={s4} /></div>
         </form>
@@ -57,7 +57,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
 
       <section className="surface p-6">
         <h2 className="font-display text-lg font-bold">E-mailadres</h2>
-        <p className="mt-1 text-sm text-fg-muted">Huidig adres: <span className="font-medium text-fg">{email}</span>. Een nieuw adres wordt pas actief na bevestiging via de mail die we ernaartoe sturen.</p>
+        <p className="mt-1 text-sm text-fg-muted">Huidig adres: <span className="font-medium text-fg">{email}</span>. Een nieuw adres werkt pas als je het bevestigt via de e-mail die we ernaar sturen.</p>
         <form action={a3} className="mt-4 space-y-4">
           <label className="block text-sm"><span className="mb-1 block text-xs text-fg-subtle">Nieuw e-mailadres</span><input type="email" name="email" required autoComplete="email" disabled={isDemo} className={input} /></label>
           <div className="flex items-center gap-3"><Submit label="Wijzig e-mailadres" variant="secondary" /><Status s={s3} /></div>
@@ -74,7 +74,7 @@ export function SettingsForms({ email, learningReminders, certificatePublic, new
 
       <section className="rounded-xl border border-error/40 bg-bg-elevated p-6">
         <h2 className="font-display text-lg font-bold">Account verwijderen</h2>
-        <p className="mt-1 text-sm text-fg-muted">Verwijdert je account, voortgang, notities, metingen en certificaten direct en definitief. Een lopend lidmaatschap wordt eerst opgezegd. Betaalgegevens bij onze betaalprovider blijven bewaard zolang de wet dat voorschrijft.</p>
+        <p className="mt-1 text-sm text-fg-muted">Je account, voortgang, notities, metingen en certificaten worden meteen en voorgoed verwijderd. Een lopend lidmaatschap zeggen we eerst op. Je betaalgegevens bij onze betaalprovider blijven bewaard zolang de wet dat verplicht.</p>
         <form action={a5} className="mt-4 space-y-4">
           <label className="block text-sm"><span className="mb-1 block text-xs text-fg-subtle">Typ <strong>VERWIJDER</strong> om te bevestigen</span><input type="text" name="confirm" autoComplete="off" disabled={isDemo} className={input} /></label>
           <div className="flex items-center gap-3"><Submit label="Account definitief verwijderen" variant="coral" /><Status s={s5} /></div>

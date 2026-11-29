@@ -9,13 +9,13 @@ export const aiVoorOndernemers: Course = {
   level: "beginner",
   hours: "4–5 uur",
   outcome: "Na deze cursus weet je waar AI in jouw bedrijf werkelijk waarde kan opleveren — en waar niet.",
-  builds: "AI Opportunity Map",
+  builds: "AI-kansenkaart",
   description:
     "De basis voor iedereen die een bedrijf runt. Je leert wat AI wel en niet is, hoe de belangrijkste modellen zich tot elkaar verhouden, waar de waarde zit en hoe je je eerste kansen kiest. Geen techniek om de techniek: elke module eindigt met iets dat je voor je eigen bedrijf hebt gemaakt.",
   forWho: [
-    "Ondernemers die AI al gebruiken maar het gevoel hebben dat ze er meer uit kunnen halen",
-    "Starters die willen begrijpen waar ze over meepraten",
-    "Eigenaren van kleine bedrijven die een eerste, onderbouwde keuze willen maken",
+    "Je gebruikt AI al, maar hebt het gevoel dat er meer in zit",
+    "Je wilt begrijpen waar je over meepraat",
+    "Je wilt een eerste, onderbouwde keuze maken",
   ],
   youLearn: [
     "In gewone taal uitleggen wat een taalmodel doet en waarom het soms onzin vertelt",
@@ -215,7 +215,7 @@ export const aiVoorOndernemers: Course = {
         { slug: "de-impact-inspanning-matrix", scene: "impact-inspanning-matrix", version: 2, title: "De impact × inspanning-matrix", kind: "explain", minutes: 12, summary: "Vier vakken: quick wins, strategisch, experimenteel en vermijden. Hoe je eerlijk inschat." },
         { slug: "tien-kansen-voor-je-bedrijf", scene: "tien-kansen-voor-je-bedrijf", version: 2, title: "Tien kansen voor je bedrijf", kind: "exercise", minutes: 35, summary: "Loop je week door en schrijf tien concrete kansen op. Niet 'marketing', maar 'de wekelijkse nieuwsbrief in 20 minuten in plaats van twee uur'." },
         { slug: "rangschikken-en-kiezen", scene: "rangschikken-en-kiezen", version: 2, title: "Rangschikken en kiezen", kind: "exercise", minutes: 25, summary: "Zet de tien kansen in de matrix. Kies er twee om deze maand te doen en één om te laten liggen." },
-        { slug: "eindproject-mijn-ai-opportunity-map", scene: "eindproject-mijn-ai-opportunity-map", version: 2, title: "Eindproject: Mijn AI Opportunity Map", kind: "project", minutes: 40, summary: "Vul het sjabloon in, deel het met één collega of sparringpartner en plan de eerste quick win in je agenda." },
+        { slug: "eindproject-mijn-ai-opportunity-map", scene: "eindproject-mijn-ai-opportunity-map", version: 2, title: "Eindproject: Mijn AI-kansenkaart", kind: "project", minutes: 40, summary: "Vul het sjabloon in, deel het met één collega of sparringpartner en plan de eerste quick win in je agenda." },
       ],
       quiz: [
         {
@@ -250,12 +250,12 @@ export const aiVoorOndernemers: Course = {
     },
   ],
   resources: [
-    { title: "AI Opportunity Map (canvas)", kind: "canvas", description: "Het invulsjabloon voor het eindproject: tien kansen, matrix, keuze en planning.", file: "ai-opportunity-map.md" },
+    { title: "AI-kansenkaart (canvas)", kind: "canvas", description: "Het invulsjabloon voor het eindproject: tien kansen, matrix, keuze en planning.", file: "ai-opportunity-map.md" },
     { title: "Beslisraster modelkeuze", kind: "checklist", description: "De acht criteria als invultabel, met ruimte voor datum en herbeoordeling.", file: "beslisraster-modelkeuze.md" },
     { title: "Controlelijst betrouwbaarheid", kind: "checklist", description: "De drie controles die je vóór verzenden doet, als afvinklijst.", file: "controlelijst-betrouwbaarheid.md" },
   ],
   finalProject: {
-    title: "Mijn AI Opportunity Map",
+    title: "Mijn AI-kansenkaart",
     description:
       "Een ingevulde kansenkaart voor je eigen bedrijf: tien concrete kansen, gerangschikt op impact en inspanning, met twee gekozen quick wins en één bewuste 'niet doen'.",
     deliverables: ["Tien concrete kansen in taakvorm", "Ingevulde impact × inspanning-matrix", "Twee quick wins met datum in de agenda", "Eén bewuste 'gebruik hier geen AI voor'"],

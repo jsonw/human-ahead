@@ -161,7 +161,7 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
             )}
             <Button href={primaryCta.href} size={docked ? "sm" : "md"}>
               {funnelCta ? (
-                // Gedockt is de balk smaller: zichtbaar "Start gratis", voorgelezen blijft de volledige naam.
+                // Gedockt is de balk smaller: zichtbaar "Begin gratis", voorgelezen blijft de volledige naam.
                 <span>
                   Start <span className={cn(docked && "sr-only")}>de eerste les </span>gratis
                 </span>

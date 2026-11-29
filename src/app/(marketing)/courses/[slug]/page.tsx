@@ -61,7 +61,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
   // Eén urenaantal op de hele pagina, berekend uit de lessen zelf.
   const hours = Math.max(1, Math.round(totalMinutes(course) / 60));
   const hoursLabel = `Ongeveer ${hours} uur`;
-  const aheadCta = { label: `Word Ahead: alle ${publishedCourses.length} cursussen`, href: `/register?plan=ahead&course=${course.slug}` };
+  const aheadCta = { label: `Word lid: alle ${publishedCourses.length} cursussen`, href: `/register?plan=ahead&course=${course.slug}` };
 
   return (
     <>
@@ -80,7 +80,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               {course.flagship && (
                 <Badge tone="accent">
                   <Sparkles className="size-3" aria-hidden />
-                  Flagship
+                  Uitgelicht
                 </Badge>
               )}
             </div>
@@ -252,7 +252,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
 
               <div className="mt-6 border-t border-line pt-5">
                 <p className="text-copy">
-                  Inbegrepen bij <span className="font-medium">Ahead</span>
+                  Inbegrepen in het <span className="font-medium">lidmaatschap</span>
                 </p>
                 <p className="mt-1 flex items-baseline gap-2">
                   <span className="font-display text-h2 font-bold">{formatEuro(ahead.yearly!)}</span>
@@ -329,14 +329,14 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
         <CtaBand
           title={`Bouw je eigen ${course.builds}.`}
           follow="Begin met de eerste les."
-          body={`De eerste les is gratis en werkt zonder account. Wil je verder, dan zit deze cursus in Ahead, samen met de andere ${publishedCourses.length - 1} cursussen en alle templates.`}
+          body={`De eerste les is gratis en werkt zonder account. Wil je verder, dan zit deze cursus in het lidmaatschap, samen met de andere ${publishedCourses.length - 1} cursussen en alle templates.`}
           primary={{ label: FIRST_LESSON.label, href: freeHref }}
           secondary={aheadCta}
         />
       ) : (
         <CtaBand
           title={`Bouw je eigen ${course.builds}.`}
-          body={`Inbegrepen bij Ahead, samen met de andere ${publishedCourses.length - 1} cursussen en alle templates.`}
+          body={`Inbegrepen in het lidmaatschap, samen met de andere ${publishedCourses.length - 1} cursussen en alle templates.`}
           primary={aheadCta}
           secondary={{ label: "Bekijk de prijzen", href: "/pricing" }}
           note={null}

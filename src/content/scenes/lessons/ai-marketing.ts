@@ -2646,10 +2646,10 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
   ],
 });
 
-/** Module 6 · Eindproject: 30-Day Growth Campaign (project). Patroon: deliverables en hun samenhang. */
+/** Module 6 · Eindproject: Groeicampagne van 30 dagen (project). Patroon: deliverables en hun samenhang. */
 export const eindproject30DayGrowthCampaignScene = buildScene({
   id: "eindproject-30-day-growth-campaign",
-  title: "30-Day Growth Campaign",
+  title: "Groeicampagne van 30 dagen",
   opening: {
     about: "Hoe je zes onderdelen uit de cursus samenvoegt tot één campagne van dertig dagen, die iemand anders zonder jou kan uitvoeren.",
     why: "Los van elkaar waren de lessen oefeningen. Samen worden ze een campagne die je morgen kunt starten, als de onderdelen op elkaar steunen.",

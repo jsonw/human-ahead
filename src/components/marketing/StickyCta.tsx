@@ -34,7 +34,7 @@ export function StickyCta({ label, href }: { label: string; href: string }) {
         </p>
         <div className="flex items-center gap-1">
           <Button href={href} size="sm">
-            Word Ahead
+            Word lid
           </Button>
           <button type="button" onClick={() => setDismissed(true)} aria-label="Sluiten" className="grid size-9 place-items-center rounded-full text-fg-subtle hover:bg-bg-muted hover:text-fg">
             <X className="size-4" aria-hidden />

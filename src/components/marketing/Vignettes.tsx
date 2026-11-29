@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { Check, ClipboardList, FileText, Mail, Sparkles, UserRound, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -320,6 +321,61 @@ export function AnswerVignette({ className }: { className?: string }) {
           Jouw pagina is genoemd
         </motion.span>
       </GrainPanel>
+    </div>
+  );
+}
+
+/* ------------------------------------------------- Hero: portret met kaartjes */
+
+export type FloatCard = { icon: "mail" | "file" | "spark" | "check" | "chart"; title: string; sub: string; hue: Hue };
+
+const FLOAT_ICONS = { mail: Mail, file: FileText, spark: Sparkles, check: Check, chart: ClipboardList } as const;
+// Volledige klassen (geen samengestelde strings), zodat Tailwind ze vindt.
+const HUE_CHIP: Record<Hue, string> = {
+  sky: "bg-tint-sky text-ink-sky",
+  lavender: "bg-tint-lavender text-ink-lavender",
+  peach: "bg-tint-peach text-ink-peach",
+  mint: "bg-tint-mint text-ink-mint",
+  lemon: "bg-tint-lemon text-ink-lemon",
+  rose: "bg-tint-rose text-ink-rose",
+  clay: "bg-tint-clay text-ink-clay",
+};
+
+/**
+ * Hero-beeld: een portret van een ondernemer aan het werk op een korrelvlak,
+ * met twee zwevende kaartjes uit het product. Het portret is een gewone foto
+ * (Higgsfield Soul, zie docs/human-ahead/beeld-prompt-higgsfield.md); de
+ * beweging zit in de kaartjes en stippen, in code.
+ */
+export function HeroPortrait({ src, alt, cards, a = "peach", b = "lavender", className, priority = false }: { src: string; alt: string; cards: [FloatCard, FloatCard]; a?: Hue; b?: Hue; className?: string; priority?: boolean }) {
+  const reduce = useReducedMotion();
+  const float = (d: number) => (reduce ? {} : { animate: { y: [0, -7, 0] }, transition: { duration: 5.5 + d, repeat: Infinity, ease: "easeInOut" as const, delay: d } });
+  return (
+    <div className={cn("relative", className)}>
+      <GrainPanel a={a} b={b} className="absolute inset-0 rounded-[22px]">
+        <span />
+      </GrainPanel>
+      <div className="relative z-[1] h-full p-4 sm:p-6">
+        <Image src={src} alt={alt} width={1050} height={1400} priority={priority} sizes="(min-width: 1024px) 34vw, 90vw" className="h-full w-full rounded-[16px] object-cover" />
+      </div>
+      <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden>
+        {cards.map((c, i) => {
+          const Icon = FLOAT_ICONS[c.icon];
+          return (
+            <motion.div key={c.title} className={cn(card, "absolute flex items-center gap-2.5 px-3 py-2", i === 0 ? "-left-2 top-[14%] sm:-left-6" : "-right-2 bottom-[16%] sm:-right-6")} {...float(i * 1.3)}>
+              <span className={cn("grid size-8 place-items-center rounded-[8px]", HUE_CHIP[c.hue])}>
+                <Icon className="size-4" />
+              </span>
+              <span>
+                <span className="block text-[13px] font-medium leading-tight text-fg">{c.title}</span>
+                <span className="block text-[12px] leading-tight text-fg-muted">{c.sub}</span>
+              </span>
+            </motion.div>
+          );
+        })}
+        <motion.span className="absolute right-[10%] top-[6%] size-4 rounded-full bg-line-lemon" {...float(0.7)} />
+        <motion.span className="absolute bottom-[6%] left-[14%] size-3 rounded-full bg-line-sky" {...float(2.1)} />
+      </div>
     </div>
   );
 }

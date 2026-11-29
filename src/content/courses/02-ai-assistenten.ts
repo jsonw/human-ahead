@@ -12,7 +12,7 @@ export const aiAssistenten: Course = {
   builds: "Bedrijfs-AI-assistent",
   description:
     "De meeste mensen gebruiken een AI-assistent als een betere zoekmachine. Deze cursus maakt er een collega van: je leert instructies geven die werken, context meegeven in plaats van trucjes, de tien patronen die vrijwel al het werk afdekken, en hoe je dat vastlegt in herbruikbare assistenten voor marketing, offertes, klantmails, onderzoek en vergaderingen.",
-  forWho: ["Iedereen die dagelijks met tekst werkt", "Ondernemers die een vaste manier van werken met AI willen", "Teams die willen standaardiseren"],
+  forWho: ["Je schrijft elke dag mails, offertes of andere teksten", "Je wilt een vaste manier van werken met AI", "Je legt AI elke keer opnieuw uit wie je bent en wat je doet"],
   youLearn: [
     "Een opdracht opbouwen uit doel, context, grenzen, bronmateriaal, vorm en kwaliteitscriteria",
     "Waarom context belangrijker is dan de perfecte prompt",

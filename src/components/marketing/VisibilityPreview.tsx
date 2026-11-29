@@ -25,8 +25,8 @@ export function VisibilityPreview() {
               <p className="mt-1 font-display text-h1 font-semibold tabular-nums">312 <span className="font-mono text-copy font-medium text-ok-text">+22%</span></p>
             </div>
             <div className="text-right font-mono text-label text-fg-muted">
-              <p>Mentions <span className="text-fg">38%</span></p>
-              <p>Citations <span className="text-fg">24%</span></p>
+              <p>Genoemd <span className="text-fg">38%</span></p>
+              <p>Als bron <span className="text-fg">24%</span></p>
             </div>
           </div>
           <svg viewBox={`0 0 ${w} ${h}`} className="mt-3 h-24 w-full" role="img" aria-label="Wekelijkse AI-bezoeken, stijgend van 31 naar 94">

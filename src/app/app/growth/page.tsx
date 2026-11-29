@@ -21,13 +21,13 @@ export default async function GrowthPage() {
   const tasksDone = tasks.filter((t) => t.doneAt).length;
   const coursesDone = enrollments.filter((e) => e.completedAt).length;
   const nextHref = enrollments.length === 0 ? "/app/learn" : tasksDone < tasks.length ? "/app/execute" : measurements.length === 0 ? "/app/visibility" : "/app/learn";
-  const nextLabel = enrollments.length === 0 ? "Start je eerste cursus." : tasksDone < tasks.length ? "Maak je huidige eindproject af." : measurements.length === 0 ? "Doe een AI Visibility-nulmeting." : "Kies je volgende cursus.";
+  const nextLabel = enrollments.length === 0 ? "Start je eerste cursus." : tasksDone < tasks.length ? "Maak je huidige eindproject af." : measurements.length === 0 ? "Doe een eerste meting van je AI-zichtbaarheid." : "Kies je volgende cursus.";
 
   return (
     <div className="space-y-8">
       <header>
         <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Groei</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Vier vragen die een Human Ahead-lid moet kunnen beantwoorden.</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Vier vragen om te zien hoe ver je bent.</p>
       </header>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -40,15 +40,15 @@ export default async function GrowthPage() {
         <section className="surface p-6">
           <p className="inline-flex items-center gap-2 text-label font-medium text-fg-subtle"><Hammer className="size-3.5" aria-hidden />Wat heb ik gebouwd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{tasksDone} van {tasks.length} taken</p>
-          <p className="text-sm text-fg-muted">Implementatievoortgang over je eindprojecten.</p>
-          {tasks.length > 0 && <div className="mt-4"><ProgressBar value={(tasksDone / tasks.length) * 100} tone="info" label="Implementatievoortgang" /></div>}
+          <p className="text-sm text-fg-muted">Hoeveel taken uit je eindprojecten af zijn.</p>
+          {tasks.length > 0 && <div className="mt-4"><ProgressBar value={(tasksDone / tasks.length) * 100} tone="info" label="Taken af" /></div>}
           <Link href="/app/execute" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar uitvoeren</Link>
         </section>
         <section className="surface p-6">
           <p className="inline-flex items-center gap-2 text-label font-medium text-fg-subtle"><BarChart3 className="size-3.5" aria-hidden />Wat is er veranderd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{measurements.length} metingen</p>
-          <p className="text-sm text-fg-muted">{measurements.length === 0 ? "Nog geen AI Visibility-meting. Begin met een nulmeting." : "AI Visibility-metingen vastgelegd."}</p>
-          <Link href="/app/visibility" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar AI Visibility</Link>
+          <p className="text-sm text-fg-muted">{measurements.length === 0 ? "Je hebt je AI-zichtbaarheid nog niet gemeten. Begin met een eerste meting." : "Metingen van je AI-zichtbaarheid."}</p>
+          <Link href="/app/visibility" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar AI-zichtbaarheid</Link>
         </section>
         <section className="rounded-xl bg-bg-inverse p-6 text-fg-inverse">
           <p className="inline-flex items-center gap-2 text-label font-medium opacity-60"><TrendingUp className="size-3.5" aria-hidden />Wat moet ik hierna doen?</p>

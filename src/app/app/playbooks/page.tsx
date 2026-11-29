@@ -5,14 +5,14 @@ import { Badge } from "@/components/ui/Badge";
 import { CATEGORY_LABEL } from "@/content/courses";
 import { playbooks } from "@/content/playbooks";
 
-export const metadata: Metadata = { title: "Playbooks", robots: { index: false } };
+export const metadata: Metadata = { title: "Stappenplannen", robots: { index: false } };
 
 export default function AppPlaybooksPage() {
   return (
     <div className="space-y-8">
       <header>
-        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Playbooks</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Stap-voor-stap uitvoeren, in één sessie. Elk playbook eindigt met een concreet resultaat.</p>
+        <h1 className="font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Stappenplannen</h1>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Stap voor stap uitvoeren, in één keer. Elk stappenplan eindigt met een concreet resultaat.</p>
       </header>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {playbooks.map((p) => (

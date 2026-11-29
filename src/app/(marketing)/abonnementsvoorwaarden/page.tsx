@@ -11,21 +11,21 @@ export default function SubscriptionTermsPage() {
       <table>
         <thead><tr><th>Plan</th><th>Looptijd</th><th>Verlenging</th><th>Opzeggen</th></tr></thead>
         <tbody>
-          <tr><td>Explore</td><td>Onbepaald, gratis</td><td>—</td><td>Account verwijderen via Instellingen</td></tr>
-          <tr><td>Ahead / Ahead Pro, maandelijks</td><td>1 maand</td><td>Automatisch per maand</td><td>Elk moment, tegen het einde van de lopende maand</td></tr>
-          <tr><td>Ahead / Ahead Pro, jaarlijks</td><td>12 maanden</td><td>Automatisch; na het eerste jaar loopt het lidmaatschap voor onbepaalde tijd door</td><td>Vóór het einde van het eerste jaar: tegen het einde van dat jaar. Daarna: elk moment, met een opzegtermijn van maximaal één maand</td></tr>
+          <tr><td>Gratis</td><td>Onbepaald, gratis</td><td>—</td><td>Account verwijderen via Instellingen</td></tr>
+          <tr><td>Lidmaatschap en bestaand Lidmaatschap Pro, maandelijks</td><td>1 maand</td><td>Automatisch per maand</td><td>Elk moment, tegen het einde van de lopende maand</td></tr>
+          <tr><td>Lidmaatschap en bestaand Lidmaatschap Pro, jaarlijks</td><td>12 maanden</td><td>Automatisch; na het eerste jaar loopt het lidmaatschap voor onbepaalde tijd door</td><td>Vóór het einde van het eerste jaar: tegen het einde van dat jaar. Daarna: elk moment, met een opzegtermijn van maximaal één maand</td></tr>
           <tr><td>Teams</td><td>Volgens offerte (12 maanden tenzij anders afgesproken)</td><td>Volgens offerte</td><td>Volgens offerte, minimaal de wettelijke regels voor zakelijke klanten</td></tr>
         </tbody>
       </table>
       <p>Bij een jaarlidmaatschap sturen we je uiterlijk 30 dagen vóór de verlenging een herinnering met het bedrag en de datum. Je bent dus nooit verrast door een afschrijving.</p>
 
       <h2>2. Betaling</h2>
-      <p>Je betaalt vooraf per periode via onze betaalprovider (Mollie): iDEAL, creditcard of automatische incasso. Bij de eerste betaling geef je een machtiging voor de automatische verlenging; dat staat op het betaalscherm. Lukt een verlenging niet (bijvoorbeeld door een verlopen kaart), dan mailen we je, proberen we het opnieuw en houd je toegang tot het einde van de al betaalde periode. Daarna gaat je account door als Explore totdat de betaling is hersteld.</p>
+      <p>Je betaalt vooraf per periode via onze betaalprovider (Mollie): iDEAL, creditcard of automatische incasso. Bij de eerste betaling geef je een machtiging voor de automatische verlenging; dat staat op het betaalscherm. Lukt een verlenging niet (bijvoorbeeld door een verlopen kaart), dan mailen we je, proberen we het opnieuw en houd je toegang tot het einde van de al betaalde periode. Daarna gaat je account door op het plan Gratis totdat de betaling is hersteld.</p>
 
       <h2>3. Opzeggen</h2>
       <ul>
         <li>Opzeggen doe je zelf via <strong>Lidmaatschap</strong> in de leeromgeving, met één bevestiging. Geen telefoontje, geen verplichte reden, geen wachttijd.</li>
-        <li>Na opzegging houd je toegang tot het einde van de betaalde periode. Niets wordt verwijderd: je voortgang, certificaten en projecten blijven staan en je account gaat door als Explore.</li>
+        <li>Na opzegging houd je toegang tot het einde van de betaalde periode. Niets wordt verwijderd: je voortgang, certificaten en projecten blijven staan en je account gaat door op het plan Gratis.</li>
         <li>Lukt opzeggen via de site niet, dan mail je <a href={`mailto:${company.supportEmail}`}>{company.supportEmail}</a>; de opzegging geldt dan vanaf de datum van je mail.</li>
       </ul>
 
@@ -35,7 +35,7 @@ export default function SubscriptionTermsPage() {
       <p>Zakelijke afnemers (Teams en leden die als bedrijf afnemen) hebben geen wettelijk herroepingsrecht.</p>
 
       <h2>5. Plan wijzigen</h2>
-      <p>Upgraden naar Ahead Pro kan altijd; het nieuwe plan gaat direct in en de nieuwe periode start bij die betaling. Downgraden naar Ahead of Explore gaat in aan het einde van de lopende periode. Wisselen van maandelijks naar jaarlijks (of andersom) kan bij elke verlenging.</p>
+      <p>Upgraden naar Lidmaatschap Pro kan altijd; het nieuwe plan gaat direct in en de nieuwe periode start bij die betaling. Downgraden naar Lidmaatschap of Gratis gaat in aan het einde van de lopende periode. Wisselen van maandelijks naar jaarlijks (of andersom) kan bij elke verlenging.</p>
 
       <h2>6. Teruggave</h2>
       <p>Buiten de situaties hierboven geven we geen geld terug voor al betaalde periodes. Beëindigen wij de dienst of een plan, dan betalen we het resterende deel van een vooruitbetaalde periode terug.</p>

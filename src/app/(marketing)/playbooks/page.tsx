@@ -11,7 +11,7 @@ import { JsonLd, breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Playbooks",
-  description: "Stap-voor-stap uitvoeren: contentworkflow, GEO-audit, leadautomatisering, klantmails, concurrentieonderzoek, toolkeuze en AI-beleid. Elk playbook is in een sessie uit te voeren.",
+  description: "Stappenplannen die je in één werksessie uitvoert: een contentworkflow, een check van je website, leads automatisch verwerken, klantmails, concurrentieonderzoek, een AI-tool kiezen en AI-beleid.",
   alternates: { canonical: "/playbooks" },
 };
 
@@ -21,7 +21,7 @@ export default function PlaybooksPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Playbooks", path: "/playbooks" }])} />
       <Section className="pb-10 pt-14 sm:pt-20">
         <Reveal>
-          <SectionHeading eyebrow="Playbooks" title="Geen idee waar je moet beginnen? Pak een playbook." intro="Elk playbook is een reeks stappen die je in één sessie kunt uitvoeren, met een concreet resultaat aan het eind." as="h1" size="lg" />
+          <SectionHeading eyebrow="Playbooks" title="Weet je niet waar je moet beginnen? Kies een stappenplan." intro="Elk stappenplan voer je in één werksessie uit. Aan het eind heb je een concreet resultaat." as="h1" size="lg" />
           <LessonNudge className="mt-5" />
         </Reveal>
       </Section>

@@ -1,6 +1,6 @@
 # Contentkalender (30 dagen)
 
-*Human Ahead · Cursus 5 — AI Content Engine · Eindproject 30-Day Content Engine*
+*Human Ahead · Cursus 5 — Content maken met AI · Eindproject Contentplan van 30 dagen*
 
 Het middelpunt van je contentsysteem: elke rij verwijst naar een pijler, gebruikt het stemprofiel, loopt door de workflow en wordt gemaakt met een sjabloon. Begin met twaalf tot vijftien rijen; een kalender die gehaald wordt, wordt in maand twee groter.
 

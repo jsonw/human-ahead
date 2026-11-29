@@ -18,7 +18,7 @@ export default async function TemplatesPage({ searchParams }: PageProps<"/app/te
     <div className="space-y-8">
       <header>
         <h1 className="font-display text-h1 font-semibold">Materiaal</h1>
-        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Sjablonen, checklists, canvassen, promptsets en werkboeken per cursus. Invullen in Word (DOCX), printen of lezen (PDF), prompts kopiëren. {!paid && "Met Ahead download je alles."}</p>
+        <p className="mt-2 max-w-2xl text-lead text-fg-muted">Templates, checklists, canvassen, prompts en werkboeken per cursus. Vul ze in in Word, print of lees ze als PDF, of kopieer de prompts. {!paid && "Als lid download je alles."}</p>
       </header>
       {list.map((c) => (
         <section key={c.slug}>

@@ -1,6 +1,6 @@
 import { buildScene } from "./patterns";
 
-/** Scènes voor cursus 04 · AI Marketing. Eén per module. */
+/** Scènes voor cursus 04 · Marketing met AI. Eén per module. */
 
 export const vierVragenScene = buildScene({
   id: "markt-doelgroep-probleem-aanbod",

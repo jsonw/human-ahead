@@ -143,7 +143,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
             <h1 ref={heading} tabIndex={-1} className="font-display text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-fg outline-none lg:text-[36px]">
               Wat je leert
             </h1>
-            {data.forWho && <p className="mt-2 text-[16px] text-fg-muted">Voor {data.forWho.charAt(0).toLowerCase() + data.forWho.slice(1)}</p>}
+            {data.forWho && <p className="mt-2 text-[16px] text-fg-muted">{data.forWho}</p>}
             <ul className="mt-6 grid gap-3 lg:grid-cols-2">
               {data.learn.map((l, k) => (
                 <li key={l} className="example-in flex items-start gap-3 rounded-[12px] bg-bg-elevated px-4 py-3" style={{ ["--in" as string]: `${k * 220}ms` }}>

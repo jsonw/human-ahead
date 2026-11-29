@@ -55,7 +55,7 @@ async function awardCredentials(repo: LearningRepo, userId: string | null): Prom
 /** Enrol the current member in a course. */
 export async function enroll(courseSlug: string): Promise<Result> {
   const session = await getSession();
-  if (!session) return { ok: false, message: "Niet ingelogd." };
+  if (!session) return { ok: false, message: "Je bent niet ingelogd." };
   if (!getCourse(courseSlug)) return { ok: false, message: "Onbekende cursus." };
   const ok = await session.repo.enroll(courseSlug);
   if (!ok) return { ok: false, message: "Inschrijven mislukt." };
@@ -77,7 +77,7 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
   const lesson = flatLessons(course).find((l) => l.slug === lessonSlug);
   if (!lesson) return { ok: false, message: "Onbekende les." };
   // Alleen lessen die je mag openen, kun je afronden (en daarmee XP verdienen).
-  if (!getEntitlements(session.profile).canAccessCourse(lesson)) return { ok: false, message: "Deze les hoort bij Ahead." };
+  if (!getEntitlements(session.profile).canAccessCourse(lesson)) return { ok: false, message: "Deze les is alleen voor leden." };
 
   if (!complete) {
     const ok = await repo.setLessonDone(courseSlug, lesson.moduleSlug, lessonSlug, false);
@@ -174,7 +174,7 @@ export async function saveNote(courseSlug: string, lessonSlug: string, body: str
 
 export async function toggleBookmark(kind: string, ref: string, title: string, href: string): Promise<Result & { bookmarked?: boolean }> {
   const session = await getSession();
-  if (!session) return { ok: false, message: "Niet ingelogd." };
+  if (!session) return { ok: false, message: "Je bent niet ingelogd." };
   const bookmarked = await session.repo.toggleBookmark(kind, ref, title, href);
   revalidatePath("/app/bookmarks");
   return { ok: true, bookmarked };
@@ -182,7 +182,7 @@ export async function toggleBookmark(kind: string, ref: string, title: string, h
 
 export async function submitQuiz(courseSlug: string, moduleSlug: string, answers: Record<string, string>): Promise<Result & { score?: number; total?: number; passed?: boolean }> {
   const session = await getSession();
-  if (!session) return { ok: false, message: "Niet ingelogd." };
+  if (!session) return { ok: false, message: "Je bent niet ingelogd." };
   const course = getCourse(courseSlug);
   const courseModule = course?.modules.find((m) => m.slug === moduleSlug);
   if (!course || !courseModule || !courseModule.quiz) return { ok: false, message: "Onbekende quiz." };
@@ -232,7 +232,7 @@ const onboardingSchema = z.object({
 
 export async function completeOnboarding(_prev: Result | null, form: FormData): Promise<Result> {
   const session = await getSession();
-  if (!session) return { ok: false, message: "Niet ingelogd." };
+  if (!session) return { ok: false, message: "Je bent niet ingelogd." };
   const parsed = onboardingSchema.safeParse({ persona: form.get("persona"), interests: form.getAll("interests"), experience: form.get("experience"), weeklyGoal: form.get("weeklyGoal") });
   if (!parsed.success) return { ok: false, message: "Beantwoord alle vragen." };
   await session.repo.savePreferences({ persona: parsed.data.persona, interests: parsed.data.interests, experience: parsed.data.experience });
@@ -241,7 +241,7 @@ export async function completeOnboarding(_prev: Result | null, form: FormData): 
   revalidatePath("/app", "layout");
   const plan = String(form.get("plan") ?? "");
   const then = safeInternalPath(form.get("then"), "");
-  // Kwam je van een les zonder betaald plan: meteen terug naar die les. Anders het startpunt (met de keuze voor Ahead).
+  // Kwam je van een les zonder betaald plan: meteen terug naar die les. Anders het startpunt (met de keuze voor het lidmaatschap).
   if (then.startsWith("/app/") && (!plan || plan === "explore")) redirect(then);
   const q = new URLSearchParams();
   if (plan && plan !== "explore") q.set("plan", plan);

@@ -6,7 +6,7 @@ import { Check, Link2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Public GEO Readiness Checklist. 21 observable items in the seven
+ * Public checklist for AI search ("Checklist voor AI-zoeken"). 21 observable items in the seven
  * dimensions the course teaches. State is encoded in the URL hash so a
  * result is shareable without an account or a database.
  */
@@ -79,7 +79,7 @@ export function GeoChecklist() {
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="surface p-6" aria-live="polite">
-          <p className="text-label font-medium text-fg-subtle">GEO Readiness</p>
+          <p className="text-label font-medium text-fg-subtle">Checklist voor AI-zoeken</p>
           <p className="mt-1 font-display text-5xl font-bold">{score}<span className="text-lg font-medium text-fg-subtle"> / 100</span></p>
           <p className="mt-2 text-sm text-fg-muted">{done.size} van {total} punten. {score < 40 ? "De basis ontbreekt nog; begin bij vindbaarheid en antwoordbaarheid." : score < 75 ? `Goede basis. Zwakste dimensie: ${weakest.label}.` : "Sterk. Nu meten of het vermeldingen oplevert."}</p>
           <div className="mt-4 space-y-1.5">
@@ -96,7 +96,7 @@ export function GeoChecklist() {
           <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} }} className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-bg-muted">
             <Link2 className="size-4" aria-hidden />{copied ? "Link gekopieerd" : "Deel dit resultaat"}
           </button>
-          <p className="mt-4 text-xs text-fg-subtle">Dit is een zelfbeoordeling van waarneembare factoren, geen rankingvoorspelling. Leden laten dezelfde zeven dimensies automatisch meten met de <Link href="/membership#visibility" className="underline underline-offset-4">GEO Readiness Audit</Link>.</p>
+          <p className="mt-4 text-xs text-fg-subtle">Dit is een zelfbeoordeling van wat je op de pagina kunt zien, geen voorspelling van je positie. Leden laten dezelfde zeven onderdelen automatisch meten met de <Link href="/membership#visibility" className="underline underline-offset-4">vindbaarheidscheck</Link>: een check of je website goed te vinden is in Google en AI-assistenten.</p>
         </div>
       </aside>
     </div>

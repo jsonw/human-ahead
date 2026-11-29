@@ -25,13 +25,13 @@ export function CheckoutForm({ plan, planName, interval, amount, founding, confi
       {!founding && <p className="mt-1 text-xs"><Link href={`/app/billing?plan=${plan}&interval=${other}`} className="text-accent-text underline underline-offset-4">Liever {other === "yearly" ? "jaarlijks" : "maandelijks"} betalen?</Link></p>}
       <label className="mt-4 flex items-start gap-3 text-sm">
         <input type="checkbox" name="consent" required className="mt-1 size-4 accent-[var(--accent)]" />
-        <span>Ik ga akkoord met de <Link href="/terms" className="underline underline-offset-4" target="_blank">algemene voorwaarden</Link> en de <Link href="/abonnementsvoorwaarden" className="underline underline-offset-4" target="_blank">abonnementsvoorwaarden</Link>, en ik wil direct toegang. Ik weet dat ik daarmee afzie van mijn herroepingsrecht van 14 dagen voor deze digitale dienst.</span>
+        <span>Ik ga akkoord met de <Link href="/terms" className="underline underline-offset-4" target="_blank">algemene voorwaarden</Link> en de <Link href="/abonnementsvoorwaarden" className="underline underline-offset-4" target="_blank">abonnementsvoorwaarden</Link>, en ik wil meteen toegang. Ik weet dat ik daardoor geen herroepingsrecht van 14 dagen heb voor deze digitale dienst.</span>
       </label>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Submit label={configured ? "Naar betalen" : "Betalen nog niet beschikbaar"} />
+        <Submit label={configured ? "Naar betalen" : "Betalen kan nog niet"} />
         {state?.message && <span className={state.ok ? "text-sm text-accent-text" : "text-sm text-error-text"} role="status">{state.message}</span>}
       </div>
-      {!configured && <p className="mt-3 text-xs text-fg-subtle">De betaalprovider is op deze omgeving nog niet gekoppeld (MOLLIE_API_KEY). Zodra die is ingesteld, werkt deze knop direct.</p>}
+      {!configured && <p className="mt-3 text-xs text-fg-subtle">De betaalprovider is hier nog niet gekoppeld (MOLLIE_API_KEY). Zodra dat is ingesteld, werkt deze knop.</p>}
     </form>
   );
 }

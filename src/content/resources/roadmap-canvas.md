@@ -1,6 +1,6 @@
 # Roadmap Nu/Volgende/Later
 
-*Human Ahead · Cursus 9 — AI Operating System voor je bedrijf · Module 7: AI-roadmap · Eindproject*
+*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 7: AI-roadmap · Eindproject*
 
 Drie horizonten die dwingen tot kiezen: wat gebeurt nu, wat volgt pas als het eerste werkt, en wat laat je bewust liggen. Nu is een verplichting. Volgende is een voornemen. Later is een parkeerplaats.
 
@@ -92,4 +92,4 @@ Datum: ___________   Wie erbij: ______________________
 - [ ] Elk roadmap-item is terug te leiden naar één van de vier andere onderdelen
 - [ ] De kwartaalherziening staat in de agenda, een half uur, met het team
 
-**De maandagtest.** Kies het eerste item van Nu en begin er maandag mee. Loop je binnen een uur vast omdat er eerst iets anders moet, dan hoort het item in Volgende en moet er iets anders in Nu. Dit canvas is de laatste pagina van je Human Ahead AI Roadmap.
+**De maandagtest.** Kies het eerste item van Nu en begin er maandag mee. Loop je binnen een uur vast omdat er eerst iets anders moet, dan hoort het item in Volgende en moet er iets anders in Nu. Dit canvas is de laatste pagina van je AI-roadmap.

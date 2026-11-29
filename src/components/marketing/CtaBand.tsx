@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
-import { FIRST_LESSON, TAGLINE } from "@/components/marketing/funnel";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
+import { site } from "@/config/site";
 
 /**
  * De ene `surface-inverse`-CTA per pagina. Geen gloed, geen verloop.
@@ -10,7 +11,7 @@ import { FIRST_LESSON, TAGLINE } from "@/components/marketing/funnel";
  * passende `note` mee (of `null`).
  */
 export function CtaBand({
-  eyebrow = TAGLINE,
+  eyebrow = site.proposition,
   title,
   follow,
   body,

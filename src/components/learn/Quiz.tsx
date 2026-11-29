@@ -98,7 +98,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
             {result.passed && result.xp ? <p className="mt-1 text-sm text-accent-text">+{result.xp} XP</p> : null}
             {result.credentials && result.credentials.length > 0 && <CredentialReveal items={result.credentials} />}
             <p className="mt-2 text-sm text-fg-muted">
-              {result.passed ? "Mooi werk. Je hebt nu alles om dit in je bedrijf toe te passen." : "Lees de toelichtingen nog eens en probeer het opnieuw wanneer je wilt. Niets staat vast."}
+              {result.passed ? "Gehaald. Je kunt dit nu toepassen in je eigen bedrijf." : "Lees de toelichtingen nog eens en probeer het opnieuw wanneer je wilt."}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {result.passed && next ? (
