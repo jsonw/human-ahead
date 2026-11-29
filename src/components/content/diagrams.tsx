@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export function ConceptDiagram({ title, steps, caption }: { title?: string; steps: Array<{ label: string; sub?: string; accent?: boolean }>; caption?: string }) {
   return (
     <figure className="surface my-8 p-5 sm:p-6">
-      {title && <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
+      {title && <p className="text-label text-fg-subtle font-medium">{title}</p>}
       <ol data-build className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-stretch">
         {steps.map((s, i) => (
           <li key={s.label} className="flex flex-1 items-center gap-2">
@@ -61,12 +61,12 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
   };
   return (
     <figure className="surface my-8 overflow-x-auto p-5 sm:p-6">
-      {title && <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{title}</p>}
+      {title && <p className="text-label text-fg-subtle font-medium">{title}</p>}
       <ol data-build className="mt-4 flex min-w-max items-center gap-2">
         {nodes.map((n, i) => (
           <li key={i} className="flex items-center gap-2">
             <div className={cn("w-40 rounded-md border px-3 py-2.5", kinds[n.kind].cls)}>
-              <p className="font-mono text-micro uppercase tracking-[0.12em] opacity-70">{kinds[n.kind].name}</p>
+              <p className="text-micro opacity-70 font-medium">{kinds[n.kind].name}</p>
               <p className="mt-0.5 text-sm font-medium">{n.label}</p>
             </div>
             {i < nodes.length - 1 && (
@@ -87,12 +87,12 @@ export function BeforeAfter({ before, after, beforeLabel = "Voor", afterLabel = 
   return (
     <figure data-build className="my-8 grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
       <div className="rounded-lg bg-bg-muted/60 p-5">
-        <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{beforeLabel}</p>
+        <p className="text-label text-fg-subtle font-medium">{beforeLabel}</p>
         <div className="mt-2 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{before}</div>
       </div>
       <div className="hidden items-center md:flex"><ArrowRight className="size-5 text-accent-text" aria-hidden /></div>
       <div className="rounded-lg border border-accent bg-accent-soft/30 p-5">
-        <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">{afterLabel}</p>
+        <p className="text-label text-accent-text font-medium">{afterLabel}</p>
         <div className="mt-2 text-copy leading-relaxed [&>p]:m-0 [&>p]:text-copy">{after}</div>
         {metric && <p className="mt-3 font-display text-lg font-bold text-accent-text">{metric}</p>}
       </div>
@@ -117,7 +117,7 @@ export function DecisionMatrix({ xLabel, yLabel, quadrants }: { xLabel: [string,
   return (
     <figure className="surface my-8 p-5 sm:p-6">
       <div className="grid grid-cols-[auto_1fr] gap-3">
-        <div className="flex flex-col justify-around font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle [writing-mode:vertical-rl] rotate-180">
+        <div className="flex flex-col justify-around text-micro text-fg-subtle [writing-mode:vertical-rl] rotate-180 font-medium">
           <span>{yLabel[1]}</span>
           <span>{yLabel[0]}</span>
         </div>
@@ -128,7 +128,7 @@ export function DecisionMatrix({ xLabel, yLabel, quadrants }: { xLabel: [string,
           <MatrixCell q={quadrants.bottomRight} />
         </div>
       </div>
-      <div className="ml-8 mt-2 flex justify-around font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">
+      <div className="ml-8 mt-2 flex justify-around text-micro text-fg-subtle font-medium">
         <span>{xLabel[0]}</span>
         <span>{xLabel[1]}</span>
       </div>
@@ -144,9 +144,9 @@ export function ComparisonCards({ items }: { items: Array<{ title: string; sub?:
         <div key={it.title} className="surface flex flex-col p-5">
           <p className="font-display text-base font-semibold">{it.title}</p>
           {it.sub && <p className="text-xs text-fg-subtle">{it.sub}</p>}
-          <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Sterk in</p>
+          <p className="mt-3 text-micro text-accent-text font-medium">Sterk in</p>
           <ul className="mt-1 space-y-1 text-sm text-fg-muted">{it.strong.map((s) => <li key={s}>+ {s}</li>)}</ul>
-          <p className="mt-3 font-mono text-micro uppercase tracking-[0.12em] text-error-text">Let op</p>
+          <p className="mt-3 text-micro text-error-text font-medium">Let op</p>
           <ul className="mt-1 space-y-1 text-sm text-fg-muted">{it.weak.map((s) => <li key={s}>− {s}</li>)}</ul>
           {it.verdict && <p className="mt-auto border-t border-line pt-3 text-sm font-medium">{it.verdict}</p>}
         </div>
@@ -164,9 +164,9 @@ export function MetricExplainer({ name, measures, misses, readAs }: { name: stri
         <p className="font-display text-base font-semibold">{name}</p>
       </div>
       <dl data-build className="mt-4 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">Meet</dt><dd className="mt-1 text-sm">{measures}</dd></div>
-        <div className="rounded-lg bg-bg p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle">Mist</dt><dd className="mt-1 text-sm">{misses}</dd></div>
-        <div className="rounded-lg bg-accent-soft/30 p-3"><dt className="font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Lees als</dt><dd className="mt-1 text-sm">{readAs}</dd></div>
+        <div className="rounded-lg bg-bg p-3"><dt className="text-micro text-fg-subtle font-medium">Meet</dt><dd className="mt-1 text-sm">{measures}</dd></div>
+        <div className="rounded-lg bg-bg p-3"><dt className="text-micro text-fg-subtle font-medium">Mist</dt><dd className="mt-1 text-sm">{misses}</dd></div>
+        <div className="rounded-lg bg-accent-soft/30 p-3"><dt className="text-micro text-accent-text font-medium">Lees als</dt><dd className="mt-1 text-sm">{readAs}</dd></div>
       </dl>
     </figure>
   );
@@ -183,7 +183,7 @@ export function ExampleBusiness({ id, children }: { id: keyof typeof businesses;
   const b = businesses[id];
   return (
     <aside className="my-7 rounded-xl bg-bg-muted/50 p-5">
-      <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Voorbeeld · {b.name} <span className="normal-case tracking-normal">(fictief)</span></p>
+      <p className="text-label text-fg-subtle font-medium">Voorbeeld · {b.name} <span className="normal-case tracking-normal">(fictief)</span></p>
       <p className="mt-1 text-xs text-fg-subtle">{b.what}</p>
       {children && <div className="mt-3 space-y-3 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{children}</div>}
     </aside>
@@ -227,11 +227,11 @@ export function MistakeCard({ mistake, fix }: { mistake: string; fix: string }) 
     <figure data-build className="my-7 grid gap-3 sm:grid-cols-2">
       <div className="flex gap-3 rounded-lg border border-error/40 bg-error-soft p-4">
         <HumanIcon icon={AlertTriangle} tone="coral" size="sm" />
-        <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-error-text">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>
+        <div><p className="text-micro text-error-text font-medium">Veelgemaakte fout</p><p className="mt-1 text-sm">{mistake}</p></div>
       </div>
       <div className="flex gap-3 rounded-lg border border-accent/50 bg-accent-soft/30 p-4">
         <HumanIcon icon={Lightbulb} tone="accent" size="sm" />
-        <div><p className="font-mono text-micro uppercase tracking-[0.12em] text-accent-text">Beter</p><p className="mt-1 text-sm">{fix}</p></div>
+        <div><p className="text-micro text-accent-text font-medium">Beter</p><p className="mt-1 text-sm">{fix}</p></div>
       </div>
     </figure>
   );
@@ -241,7 +241,7 @@ export function MistakeCard({ mistake, fix }: { mistake: string; fix: string }) 
 export function KeyTakeaways({ items }: { items: string[] }) {
   return (
     <aside className="surface my-7 p-5">
-      <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">In het kort</p>
+      <p className="text-label text-accent-text font-medium">In het kort</p>
       <ul className="mt-3 space-y-2">
         {items.map((it) => (
           <li key={it} className="flex items-start gap-2.5 text-copy leading-relaxed"><ArrowRight className="mt-1 size-4 shrink-0 text-accent-text" aria-hidden />{it}</li>

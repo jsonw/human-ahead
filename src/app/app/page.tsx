@@ -50,7 +50,7 @@ function SectionTitle({ eyebrow, children }: { eyebrow: string; children: ReactN
 
 /** Chip in `surface`: mono-kapitalen, pill. Voor badges en tellers. */
 function Chip({ children, href }: { children: ReactNode; href?: string }) {
-  const cls = "surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-label uppercase tracking-[0.08em] text-fg-muted";
+  const cls = "surface inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-label text-fg-muted font-medium";
   if (href) {
     return (
       <Link href={href} className={`${cls} transition-colors hover:border-line-strong hover:text-fg`}>

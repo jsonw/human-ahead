@@ -222,7 +222,7 @@ export function LessonPlayer({
             ref={dialogRef}
             aria-labelledby="finale-title"
             onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
-            className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+            className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] border border-line-strong bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
             data-finale
           >
             <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">

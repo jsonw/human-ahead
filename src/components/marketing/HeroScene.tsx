@@ -27,7 +27,7 @@ export function HeroScene({ scene = aiAssistentScene, caption }: { scene?: Scene
   return (
     <div ref={ref} className="relative">
       <SceneView scene={scene} step={step} onStepChange={setStep} autoplay={inView} loop controls={false} compact className="shadow-raised" />
-      <p className="mt-3 flex items-center justify-between gap-3 font-mono text-micro uppercase tracking-[0.12em] text-fg-muted">
+      <p className="mt-3 flex items-center justify-between gap-3 text-micro text-fg-muted font-medium">
         <span>{caption ?? `Uit een les · ${scene.title}`}</span>
         <span className="shrink-0 tabular-nums">
           Stap {step + 1} / {scene.steps.length}

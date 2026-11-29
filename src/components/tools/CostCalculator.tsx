@@ -49,7 +49,7 @@ export function CostCalculator() {
       </div>
       <div className="space-y-4" aria-live="polite">
         <div className="rounded-xl border border-accent/40 bg-accent-soft/30 p-6">
-          <p className="text-label font-medium uppercase text-fg-subtle">Schatting per jaar</p>
+          <p className="text-label font-medium text-fg-subtle">Schatting per jaar</p>
           <p className="mt-1 font-display text-4xl font-bold">{Math.round(yearlySavedHours)} uur</p>
           <p className="text-sm text-fg-muted">vrijgespeelde tijd ({weeklySaved.toFixed(1)} uur per week, 46 werkweken)</p>
           <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">

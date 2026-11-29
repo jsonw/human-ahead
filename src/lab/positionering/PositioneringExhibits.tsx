@@ -140,13 +140,13 @@ export function PosKaart() {
         <SimLabel>{own ? "Jouw keuzes" : "Voorbeeld van Van Dijk"}</SimLabel>
       </div>
       <div className="rounded-[12px] bg-bg-elevated p-3.5 ring-1 ring-inset ring-line">
-        <p className="mb-1 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">Positionering</p>
+        <p className="mb-1 font-sans font-semibold text-[10.5px] text-fg-muted">Positionering</p>
         <Sentence picks={use} />
       </div>
       <dl className="grid gap-1.5">
         {rows.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-2 rounded-[10px] bg-bg-elevated px-3 py-2 ring-1 ring-inset ring-line">
-            <dt className="font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">{k}</dt>
+            <dt className="font-sans font-semibold text-[10.5px] text-fg-muted">{k}</dt>
             <dd className="text-[13.5px] leading-snug text-fg">{v}</dd>
           </div>
         ))}

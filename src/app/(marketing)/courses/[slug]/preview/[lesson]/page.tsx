@@ -120,7 +120,7 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
             <Badge tone="neutral">{LESSON_KIND_LABEL[found.lesson.kind]}</Badge>
             <span className="inline-flex items-center gap-1 font-mono text-xs text-fg-subtle"><Clock className="size-3" aria-hidden />{found.lesson.minutes} min</span>
           </div>
-          <p className="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-fg-subtle">{found.module.title}</p>
+          <p className="mt-5 text-xs text-fg-subtle font-medium">{found.module.title}</p>
           <h1 className="mt-2 text-4xl font-bold leading-[1.08] sm:text-5xl">{found.lesson.title}</h1>
           <p className="mt-4 text-lg leading-relaxed text-fg-muted">{found.lesson.summary}</p>
           <p className="mt-4 text-xs text-fg-subtle">Gecontroleerd {formatDate(found.lesson.reviewedAt ?? course.reviewedAt)}</p>

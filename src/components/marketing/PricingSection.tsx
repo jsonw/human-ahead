@@ -150,7 +150,7 @@ export function PricingSection({
 
               <ul className="mt-6 space-y-2.5 border-t border-line pt-5">
                 {plan.addsTo && (
-                  <li className="text-xs font-medium uppercase tracking-[0.12em] text-fg-muted">
+                  <li className="text-xs font-medium text-fg-muted">
                     Alles in {getPlan(plan.addsTo).name}, plus
                   </li>
                 )}

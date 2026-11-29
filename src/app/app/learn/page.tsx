@@ -34,7 +34,7 @@ export default async function LearnPage() {
           {learningPaths.map((p) => (
             <Link key={p.slug} href={`/app/paths/${p.slug}`} className="surface p-4 transition-colors hover:border-line-strong">
               <p className="font-display text-h3 font-semibold">{p.title}</p>
-              <p className="mt-1 font-mono text-label uppercase tracking-[0.08em] text-fg-subtle">{p.courses.length} cursussen</p>
+              <p className="mt-1 text-label text-fg-subtle font-medium">{p.courses.length} cursussen</p>
             </Link>
           ))}
         </div>
@@ -54,12 +54,12 @@ export default async function LearnPage() {
                 <div className="tile flex items-start justify-between gap-3 p-4">
                   <MiniScene items={courseMini(c.slug)} className="w-28" />
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-label uppercase tracking-[0.08em] text-fg-subtle">{String(c.number).padStart(2, "0")}</span>
+                    <span className="text-label text-fg-subtle font-medium">{String(c.number).padStart(2, "0")}</span>
                     {!paid && <Badge tone="outline"><Lock className="size-3" aria-hidden />{freeCount} gratis</Badge>}
                   </div>
                 </div>
                 <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-fg-subtle">{LEVEL_LABEL[c.level]} · {hoursLabel(c)} · {lessonCount(c)} lessen</p>
+                  <p className="text-[11px] text-fg-subtle font-medium">{LEVEL_LABEL[c.level]} · {hoursLabel(c)} · {lessonCount(c)} lessen</p>
                   <h3 className="mt-2 font-display text-h3 font-semibold">{c.title}</h3>
                   <p className="mt-2 text-copy text-fg-muted">Je bouwt: <span className="font-medium text-fg">{c.builds}</span></p>
                   <div className="mt-auto pt-4">

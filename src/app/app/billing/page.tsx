@@ -42,7 +42,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       <section className="surface p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-label font-medium uppercase text-fg-subtle">Huidig plan</p>
+            <p className="text-label font-medium text-fg-subtle">Huidig plan</p>
             <p className="mt-1 font-display text-2xl font-bold">{plan.name}{profile?.foundingMember && <Badge tone="accent" className="ml-2 align-middle">Founding Member</Badge>}</p>
             <p className="mt-1 text-sm text-fg-muted">{plan.headline}</p>
           </div>
@@ -97,7 +97,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
             <p className="mt-2 text-sm text-fg-subtle">Nog geen betalingen. Zodra je lid wordt, staan hier je betalingen met een betalingsbewijs.</p>
           ) : (
             <table className="mt-3 w-full text-sm">
-              <thead className="text-left text-xs uppercase tracking-[0.12em] text-fg-subtle"><tr><th className="py-2">Datum</th><th>Omschrijving</th><th>Bedrag</th><th>Status</th><th></th></tr></thead>
+              <thead className="text-left text-xs text-fg-subtle font-medium"><tr><th className="py-2">Datum</th><th>Omschrijving</th><th>Bedrag</th><th>Status</th><th></th></tr></thead>
               <tbody className="divide-y divide-line">
                 {payments.map((p) => (
                   <tr key={p.id}><td className="py-2">{formatDate(p.date)}</td><td>{p.description}</td><td>{p.amount}</td><td>{p.status === "paid" ? "Betaald" : p.status}</td><td className="text-right">{p.status === "paid" && <Link href={`/app/billing/receipt/${p.id}`} className="text-accent-text underline underline-offset-4">Bewijs</Link>}</td></tr>

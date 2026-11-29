@@ -49,7 +49,7 @@ export function CourseCard({
       <div className={cn("tile flex items-start justify-between gap-4 p-4", large && "sm:w-60 sm:shrink-0 sm:flex-col sm:justify-start sm:p-5")}>
         <MiniScene items={courseMini(course.slug)} className={large ? "w-40" : "w-28"} />
         <div className={cn("flex items-center gap-1.5", large && "sm:mt-auto")}>
-          <span className="font-mono text-label uppercase tracking-[0.08em] text-fg-subtle">{String(course.number).padStart(2, "0")}</span>
+          <span className="text-label text-fg-subtle font-medium">{String(course.number).padStart(2, "0")}</span>
           {course.flagship && (
             <Badge tone="neutral">
               <Sparkles className="size-3" aria-hidden />
@@ -60,7 +60,7 @@ export function CourseCard({
       </div>
 
       <div className={cn("flex flex-1 flex-col px-3 pb-2 pt-4", large && "sm:px-5 sm:py-3")}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em]">
+        <p className="text-[11px] font-medium">
           <span className="text-[var(--hue-ink)]">{CATEGORY_LABEL[course.category]}</span>
           <span className="text-fg-subtle"> · {LEVEL_LABEL[course.level]}</span>
         </p>
@@ -69,7 +69,7 @@ export function CourseCard({
 
         {typeof progress === "number" && (
           <div className="mt-4">
-            <div className="mb-1.5 flex items-center justify-between font-mono text-label uppercase tracking-[0.08em]">
+            <div className="mb-1.5 flex items-center justify-between text-label font-medium">
               <span className="text-fg-subtle">Voortgang</span>
               <span className="tabular-nums">{progress}%</span>
             </div>
@@ -83,7 +83,7 @@ export function CourseCard({
             <span className="font-semibold">{course.builds}</span>
           </p>
           <div className="mt-3 flex items-center justify-between gap-4 border-t border-line pt-3">
-            <span className="flex items-center gap-4 font-mono text-label uppercase tracking-[0.08em] text-fg-subtle">
+            <span className="flex items-center gap-4 text-label text-fg-subtle font-medium">
               <span className="inline-flex items-center gap-1.5">
                 <BookOpen className="size-3.5" aria-hidden />
                 {lessonCount(course)}

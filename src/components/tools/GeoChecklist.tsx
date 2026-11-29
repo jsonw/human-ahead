@@ -79,7 +79,7 @@ export function GeoChecklist() {
       </div>
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="surface p-6" aria-live="polite">
-          <p className="text-label font-medium uppercase text-fg-subtle">GEO Readiness</p>
+          <p className="text-label font-medium text-fg-subtle">GEO Readiness</p>
           <p className="mt-1 font-display text-5xl font-bold">{score}<span className="text-lg font-medium text-fg-subtle"> / 100</span></p>
           <p className="mt-2 text-sm text-fg-muted">{done.size} van {total} punten. {score < 40 ? "De basis ontbreekt nog; begin bij vindbaarheid en antwoordbaarheid." : score < 75 ? `Goede basis. Zwakste dimensie: ${weakest.label}.` : "Sterk. Nu meten of het vermeldingen oplevert."}</p>
           <div className="mt-4 space-y-1.5">

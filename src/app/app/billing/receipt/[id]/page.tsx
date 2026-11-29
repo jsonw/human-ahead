@@ -36,21 +36,21 @@ export default async function ReceiptPage({ params }: PageProps<"/app/billing/re
       </div>
       <div className="mt-6 grid gap-6 text-sm sm:grid-cols-2">
         <div>
-          <p className="text-label font-medium uppercase text-fg-subtle">Van</p>
+          <p className="text-label font-medium text-fg-subtle">Van</p>
           <p className="mt-1 font-medium">{company.tradeName}</p>
           <p>{company.legalName}</p>
           <p>{company.address.street}, {company.address.postalCode} {company.address.city}</p>
           <p>KVK {company.kvk} · Btw {company.vat}</p>
         </div>
         <div>
-          <p className="text-label font-medium uppercase text-fg-subtle">Aan</p>
+          <p className="text-label font-medium text-fg-subtle">Aan</p>
           <p className="mt-1 font-medium">{profile?.fullName || user.email}</p>
           {prof?.company ? <p>{prof.company as string}</p> : null}
           <p>{user.email}</p>
         </div>
       </div>
       <table className="mt-8 w-full text-sm">
-        <thead className="text-left text-xs uppercase tracking-[0.12em] text-fg-subtle"><tr><th className="py-2">Omschrijving</th><th className="text-right">Bedrag</th></tr></thead>
+        <thead className="text-left text-xs text-fg-subtle font-medium"><tr><th className="py-2">Omschrijving</th><th className="text-right">Bedrag</th></tr></thead>
         <tbody className="divide-y divide-line">
           <tr><td className="py-2">{payment.description}</td><td className="text-right">{eur(net)}</td></tr>
           <tr><td className="py-2">Btw 21%</td><td className="text-right">{eur(vat)}</td></tr>

@@ -66,7 +66,7 @@ export async function GET(request: NextRequest) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={markUri} width={34} height={42} alt="" />
             <div style={{ fontSize: 26, fontWeight: 600, fontFamily: display, letterSpacing: -0.6 }}>Human Ahead</div>
-            <div style={{ marginLeft: 14, fontSize: 15, color: T["--fg-subtle"], letterSpacing: 1.6, textTransform: "uppercase", fontFamily: "ui-monospace, monospace" }}>{label}</div>
+            <div style={{ marginLeft: 14, fontSize: 15, color: T["--fg-subtle"], letterSpacing: 1.6, textTransform: "font-medium", fontFamily: "ui-monospace, monospace" }}>{label}</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             <div style={{ fontSize: big ? 66 : 52, fontWeight: 600, lineHeight: 1.04, letterSpacing: big ? -2 : -1.4, fontFamily: display }}>{title}</div>

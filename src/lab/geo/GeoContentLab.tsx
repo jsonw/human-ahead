@@ -90,10 +90,10 @@ export function GeoContentLab() {
   return (
     <div className="space-y-4" data-geo-lab>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-sans font-semibold text-[11px] uppercase tracking-[0.04em] text-fg-muted">GEO Content Lab · Klimaatwerk Eemland (website A)</p>
+        <p className="font-sans font-semibold text-[11px] text-fg-muted">GEO Content Lab · Klimaatwerk Eemland (website A)</p>
         <div className="flex items-center gap-2">
           {doneBefore && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-2 py-0.5 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-ok-text">
+            <span className="inline-flex items-center gap-1 rounded-full bg-ok-soft px-2 py-0.5 font-sans font-semibold text-[10.5px] text-ok-text">
               <Check className="size-3" aria-hidden /> Oefening gedaan
             </span>
           )}

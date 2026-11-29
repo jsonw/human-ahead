@@ -96,7 +96,7 @@ export default function MembershipPage() {
                 </Button>
               </div>
               <p className="mt-6 text-copy text-fg-muted">Ahead: {offer.label}.</p>
-              <p className="mt-2 font-mono text-label uppercase text-fg-muted">
+              <p className="mt-2 text-label text-fg-muted font-medium">
                 {publishedCourses.length} cursussen · {lessons} lessen · Eindproject per cursus · Templates · AI Visibility
               </p>
             </Reveal>

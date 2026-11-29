@@ -28,7 +28,7 @@ export function NotesPanel({ courseSlug, lessonSlug, initial }: { courseSlug: st
   return (
     <div className="surface p-4">
       <div className="flex items-center justify-between">
-        <label htmlFor="notes" className="text-label font-medium uppercase text-fg-subtle">Notities</label>
+        <label htmlFor="notes" className="text-label font-medium text-fg-subtle">Notities</label>
         <span className="text-label text-fg-subtle" aria-live="polite">
           {status === "saving" ? "Opslaan…" : status === "saved" ? "Opgeslagen" : status === "error" ? "Niet opgeslagen" : "Privé"}
         </span>

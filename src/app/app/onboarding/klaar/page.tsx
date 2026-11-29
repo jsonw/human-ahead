@@ -37,7 +37,7 @@ export default async function OnboardingDonePage({ searchParams }: PageProps<"/a
 
   return (
     <div className="mx-auto max-w-2xl">
-      <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">Jouw startpunt</p>
+      <p className="text-xs text-accent-text font-medium">Jouw startpunt</p>
       <h1 className="mt-3 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">Dit is waar je begint.</h1>
       <dl className="mt-8 grid gap-4 sm:grid-cols-2">
         <div className="surface p-5"><dt className="text-xs text-fg-subtle">Je doel</dt><dd className="mt-1 text-sm">{personaGoal[prefs?.persona ?? "other"] ?? personaGoal.other}</dd></div>

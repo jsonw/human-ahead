@@ -247,7 +247,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <Card variant="raised" padding="lg">
               <CourseVisual slug={course.slug} className="size-16" />
-              <p className="mt-5 font-mono text-label uppercase text-fg-subtle">Je bouwt</p>
+              <p className="mt-5 text-label text-fg-subtle font-medium">Je bouwt</p>
               <p className="mt-1.5 font-display text-h2 font-bold">{course.builds}</p>
 
               <div className="mt-6 border-t border-line pt-5">
@@ -286,7 +286,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
 
             {inPaths.length > 0 && (
               <div className="mt-5 px-1">
-                <p className="font-mono text-label uppercase text-fg-subtle">Onderdeel van</p>
+                <p className="text-label text-fg-subtle font-medium">Onderdeel van</p>
                 <ul className="mt-2 space-y-1">
                   {inPaths.map((p) => (
                     <li key={p.slug}>

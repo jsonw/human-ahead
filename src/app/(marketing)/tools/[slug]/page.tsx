@@ -103,7 +103,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
           )}
           {courses.length > 0 && (
             <aside className="rounded-xl bg-bg-muted/60 p-7">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer het gebruiken</p>
+              <p className="text-label text-accent-text font-medium">Leer het gebruiken</p>
               <ul className="mt-3 space-y-2">
                 {courses.map((c) => (
                   <li key={c.slug}>

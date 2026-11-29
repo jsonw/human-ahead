@@ -20,7 +20,7 @@ export default async function AdminAuditPage() {
       </div>
       <div className="surface overflow-x-auto">
         <table className="w-full min-w-[48rem] text-sm">
-          <thead className="border-b border-line text-left text-xs uppercase tracking-[0.12em] text-fg-subtle"><tr><th className="px-4 py-3">Wanneer</th><th className="px-4 py-3">Beheerder</th><th className="px-4 py-3">Actie</th><th className="px-4 py-3">Doel</th><th className="px-4 py-3">Metadata</th></tr></thead>
+          <thead className="border-b border-line text-left text-xs text-fg-subtle font-medium"><tr><th className="px-4 py-3">Wanneer</th><th className="px-4 py-3">Beheerder</th><th className="px-4 py-3">Actie</th><th className="px-4 py-3">Doel</th><th className="px-4 py-3">Metadata</th></tr></thead>
           <tbody className="divide-y divide-line">
             {(data ?? []).length === 0 && <tr><td colSpan={5} className="px-4 py-6 text-center text-fg-subtle">Nog geen beheerdersacties vastgelegd.</td></tr>}
             {(data ?? []).map((r) => (

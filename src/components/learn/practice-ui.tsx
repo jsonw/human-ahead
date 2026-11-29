@@ -88,7 +88,7 @@ export function flyToObject(from: HTMLElement, root: HTMLElement | null, objectI
 export function PracticeHead({ task, steps, label }: { task: string; steps: Array<{ done: boolean; now: boolean; name?: string }>; label?: string }) {
   return (
     <div className="pointer-events-none z-10 px-4 pt-3 lg:absolute lg:left-[14px] lg:top-[14px] lg:p-0" data-practice-head>
-      <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg-elevated/95 px-3 py-2 shadow-raised lg:max-w-[30rem] [@media(min-width:64rem)_and_(max-height:820px)]:max-w-[18rem]">
+      <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] border border-line-strong bg-bg-elevated px-3 py-2 shadow-raised lg:max-w-[30rem] [@media(min-width:64rem)_and_(max-height:820px)]:max-w-[18rem]">
         <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
           <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Oefening</span>
           Nu doe jij het

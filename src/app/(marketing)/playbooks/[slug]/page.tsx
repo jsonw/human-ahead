@@ -54,7 +54,7 @@ export default async function PlaybookPage({ params }: PageProps<"/playbooks/[sl
           <h1 className="mt-4 text-4xl font-bold leading-[1.08] sm:text-5xl">{p.title}</h1>
           <p className="mt-2 font-display text-lg text-fg-muted">{p.subtitle}</p>
           <div className="mt-6 rounded-lg border border-accent/40 bg-accent-soft/30 p-5">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Resultaat</p>
+            <p className="text-label text-accent-text font-medium">Resultaat</p>
             <p className="mt-2 text-lead leading-relaxed">{p.outcome}</p>
           </div>
           <div className="mt-6">
@@ -91,7 +91,7 @@ export default async function PlaybookPage({ params }: PageProps<"/playbooks/[sl
 
         {course && (
           <aside className="mt-10 rounded-xl bg-bg-muted/60 p-7">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Dieper</p>
+            <p className="text-label text-accent-text font-medium">Dieper</p>
             <h2 className="mt-2 text-2xl font-bold">Dit playbook komt uit {course.title}</h2>
             <p className="mt-2 text-copy text-fg-muted">Daar leer je het waarom achter elke stap, en bouw je je eigen {course.builds}.</p>
             <div className="mt-5">

@@ -6,7 +6,7 @@ export function TryIt({ title, minutes, children }: { title: string; minutes?: n
   return (
     <section className="my-8 rounded-xl bg-bg-muted/60 p-6 sm:p-7">
       <div className="flex items-center justify-between gap-3">
-        <p className="inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.16em] text-accent-text">
+        <p className="inline-flex items-center gap-2 text-label text-accent-text font-medium">
           <Hammer className="size-3.5" aria-hidden />
           Zelf doen
         </p>

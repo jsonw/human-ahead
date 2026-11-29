@@ -60,12 +60,12 @@ export default async function AuditPage() {
           <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
             <HBars rows={dimensions.map((d) => ({ name: d.label, value: latest.scores[d.key] ?? 0 }))} max={100} />
             <div>
-              <p className="text-label font-medium uppercase text-fg-subtle">Actieplan</p>
+              <p className="text-label font-medium text-fg-subtle">Actieplan</p>
               <ol className="mt-2 space-y-3">
                 {latest.findings.length === 0 && <li className="text-sm text-fg-muted">Geen openstaande punten gevonden in de waarneembare checks.</li>}
                 {latest.findings.map((f, i) => (
                   <li key={i} className={f.impact === "high" ? "rounded-lg border border-accent/40 bg-accent-soft/30 p-4" : "rounded-lg p-4 bg-bg-muted"}>
-                    <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{impactLabel[f.impact]}</p>
+                    <p className="text-label text-fg-subtle font-medium">{impactLabel[f.impact]}</p>
                     <p className="mt-1 font-medium">{f.title}</p>
                     {f.body && <p className="mt-1 text-sm text-fg-muted">{f.body}</p>}
                     {f.lesson && <Link href={f.lesson} className="mt-2 inline-block text-sm text-accent-text underline underline-offset-4">Bekijk hoe</Link>}

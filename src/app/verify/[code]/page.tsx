@@ -45,7 +45,7 @@ export default async function VerifyPage({ params }: PageProps<"/verify/[code]">
       <header className="px-5 py-6 sm:px-8">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <Logo />
-          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted">Verificatie{c.verificationCode.startsWith("demo-") ? " · demo" : ""}</p>
+          <p className="text-[11px] text-fg-muted font-medium">Verificatie{c.verificationCode.startsWith("demo-") ? " · demo" : ""}</p>
         </div>
       </header>
 

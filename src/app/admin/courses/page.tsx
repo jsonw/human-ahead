@@ -17,7 +17,7 @@ export default async function AdminCoursesPage() {
       <h1 className="text-3xl font-bold">Cursussen</h1>
       <div className="surface overflow-x-auto">
         <table className="w-full min-w-[56rem] text-sm">
-          <thead className="border-b border-line text-left text-xs uppercase tracking-[0.12em] text-fg-subtle">
+          <thead className="border-b border-line text-left text-xs text-fg-subtle font-medium">
             <tr><th className="px-4 py-3">#</th><th className="px-4 py-3">Titel</th><th className="px-4 py-3">Lessen</th><th className="px-4 py-3">Video</th><th className="px-4 py-3">Quiz</th><th className="px-4 py-3">Repo-status</th><th className="px-4 py-3">DB-status</th><th className="px-4 py-3">Gecontroleerd</th></tr>
           </thead>
           <tbody className="divide-y divide-line">

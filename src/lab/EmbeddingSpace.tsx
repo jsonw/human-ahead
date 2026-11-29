@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * woord en zie zijn buren; zet de ruimte op 3D om te zien dat het een
  * echte ruimte is (de 3D-weergave laadt alleen als je erom vraagt).
  */
-const Space3D = dynamic(() => import("@/lab/EmbeddingSpace3D").then((m) => m.EmbeddingSpace3D), { ssr: false, loading: () => <div className="stage grid h-[320px] place-items-center rounded-[10px] border border-line font-sans font-semibold text-[11px] uppercase tracking-[0.04em] text-fg-subtle">3D laden…</div> });
+const Space3D = dynamic(() => import("@/lab/EmbeddingSpace3D").then((m) => m.EmbeddingSpace3D), { ssr: false, loading: () => <div className="stage grid h-[320px] place-items-center rounded-[10px] border border-line font-sans font-semibold text-[11px] text-fg-subtle">3D laden…</div> });
 
 const GROUP_TONE: Record<Point["group"], Tone> = { klantcontact: "human", geld: "ai", techniek: "data", dieren: "event" };
 const W = 560;
@@ -43,7 +43,7 @@ export function EmbeddingSpace() {
         <Legend items={[{ tone: "human", label: "klantcontact" }, { tone: "ai", label: "geld" }, { tone: "data", label: "techniek" }, { tone: "event", label: "dieren" }]} />
         <div className="inline-flex rounded-[8px] border border-line-strong p-0.5" role="group" aria-label="Weergave">
           {(["2d", "3d"] as const).map((m) => (
-            <button key={m} type="button" onClick={() => setMode(m)} aria-pressed={mode === m} className={cn("rounded-[6px] px-2.5 py-1 font-sans font-semibold text-[11px] uppercase tracking-[0.04em]", mode === m ? "bg-bg-inverse text-fg-inverse" : "text-fg-muted hover:text-fg")}>
+            <button key={m} type="button" onClick={() => setMode(m)} aria-pressed={mode === m} className={cn("rounded-[6px] px-2.5 py-1 font-sans font-semibold text-[11px]", mode === m ? "bg-bg-inverse text-fg-inverse" : "text-fg-muted hover:text-fg")}>
               {m}
             </button>
           ))}

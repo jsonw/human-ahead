@@ -104,7 +104,7 @@ export default async function VisibilityPage() {
           </div>
           {topFinding ? (
             <div className="mt-4 rounded-lg border border-accent/40 bg-accent-soft/30 p-4">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Volgende kans · {topFinding.impact === "high" ? "hoge impact" : "impact"}</p>
+              <p className="text-label text-accent-text font-medium">Volgende kans · {topFinding.impact === "high" ? "hoge impact" : "impact"}</p>
               <p className="mt-1 font-medium">{topFinding.title}</p>
               {topFinding.body && <p className="mt-1 text-sm text-fg-muted">{topFinding.body}</p>}
               <div className="mt-3 flex flex-wrap gap-3 text-sm">

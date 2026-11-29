@@ -40,7 +40,7 @@ export default function BlogPage() {
               </p>
             </div>
             <div className="rounded-lg bg-bg-muted p-6 text-sm leading-relaxed text-fg-muted">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Direct antwoord</p>
+              <p className="text-label text-fg-subtle font-medium">Direct antwoord</p>
               <p className="mt-2">{featured.directAnswer}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-accent-text transition-transform group-hover:translate-x-0.5">
                 Lees verder

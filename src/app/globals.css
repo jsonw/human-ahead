@@ -99,12 +99,13 @@
   --text-copy--line-height: 1.6;
   --text-ui: 0.875rem;
   --text-ui--line-height: 1.43;
-  --text-label: 0.6875rem;
-  --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.08em;
-  --text-micro: 0.625rem;
-  --text-micro--line-height: 1.2;
-  --text-micro--letter-spacing: 0.1em;
+  /* Labels in gewone zinsletters (geen kapitalen): iets groter, geen extra spatiëring. */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.3;
+  --text-micro--letter-spacing: 0;
 
   /* Rechte hoeken op het podium, zachte hoeken in de UI. Geen pill-knoppen
      meer; pill alleen voor chips en statuslabels. */
@@ -361,6 +362,8 @@
 @utility surface-raised {
   background-color: var(--bg-elevated);
   border-radius: var(--radius-card);
+  /* Zwevend (popover, menu, dialoog): een duidelijke rand, zodat wit op papier niet wegvalt. */
+  border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-raised);
 }
 @utility surface-outline {
@@ -412,8 +415,7 @@
   font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--fg-muted);
 }
 

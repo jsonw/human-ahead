@@ -125,7 +125,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId, ne
       <PracticeHead task={practice.task} steps={STAGES.map((name, i) => ({ name, done: i < at, now: i === at }))} />
 
       <div className={DOCK} data-practice={phase}>
-        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float">
+        <div className="rounded-[16px] border border-line-strong bg-bg-elevated p-4 shadow-raised">
           {phase === "choose" && (
             <>
               <p className="text-[12.5px] text-fg-muted font-medium">1 · Kies een uitspraak</p>

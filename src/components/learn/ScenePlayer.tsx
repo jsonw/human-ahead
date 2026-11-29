@@ -471,7 +471,7 @@ export function ScenePlayer({
             "flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0",
             canvas && !showPanel && (stageLed ? "lg:hidden" : "xl:hidden"),
             // Verdiepingsblad: over het podium, rechts, zonder het podium te verkleinen.
-            stageLed && "lg:absolute lg:inset-y-0 lg:right-0 lg:z-[40] lg:w-[min(25rem,42vw)] lg:border-l lg:border-t-0 lg:shadow-float xl:right-[56px]",
+            stageLed && "lg:absolute lg:inset-y-0 lg:right-0 lg:z-[40] lg:w-[min(25rem,42vw)] lg:border-l lg:border-t-0 lg:border-l-line-strong lg:shadow-float xl:right-[56px]",
           )}
         >
           {sheet && (
@@ -699,7 +699,7 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
       aria-labelledby="finale-title"
       onClose={() => open && onClose()}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+      className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] border border-line-strong bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
       data-finale
     >
       <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">

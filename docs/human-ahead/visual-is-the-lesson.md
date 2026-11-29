@@ -250,3 +250,12 @@ Feedback (screenshots GEO-les, stap 1, 2 en 5): met een voorbeeld- of voorspelka
 - **Camera:** bepaalt de hoogte het kader, dan schoof het model maar half zo ver opzij als bedoeld; nu staat het midden in het vrije deel.
 - **Kaartkop** dicht (geen inhoud die zichtbaar onderdoor schuift); kopjes in de voorbeeldkaarten (`src/lab`) in Instrument Sans in plaats van mono.
 - Test: `visual-lesson.spec.ts`, "vertelkaart naast een open voorbeeldkaart" op 1680 × 880, 1440 × 900 en 1280 × 720.
+
+## Rust op het podium en randen op zwevende kaarten (29 november 2026)
+
+Gebruikersfeedback: "zo druk en rommelig", witte kaarten zonder rand vallen weg op het papier.
+
+- Zwevende vlakken (vertelkaart, voorbeeldkaart, objectkaart, inzicht, dialogen, menu's, `surface-raised`, verdiepingsblad, oefendock) hebben weer een rand in `--line-strong`; de schaduw is lichter (`shadow-raised`).
+- Eén ding tegelijk: bij een open verdiepingsblad verdwijnen vertelkaart en voorbeeldkaart van het podium; bij een open objectkaart verdwijnt de vertelkaart (de les staat dan stil).
+- Geen lange lijnen meer over het model: het lijntje van de vertelkaart alleen bij minder dan 150 px afstand; de gestippelde lijn naar de voorbeeldkaart alleen zonder vertelkaart en bij korte afstand.
+- Labels in gewone zinsletters: `uppercase`, `font-mono` en extra spatiëring verwijderd uit 121 labelklassen; `eyebrow`, `text-label` (13 px) en `text-micro` (12 px) zonder kapitalen.

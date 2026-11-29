@@ -159,7 +159,7 @@ export function PracticeDefine({ practice, stage, onState, lessonId, stepId, nex
     <>
       <PracticeHead task={practice.task} steps={steps} />
       <div className={DOCK} data-practice="define" data-phase={phase}>
-        <div className="rounded-[16px] bg-bg/95 p-4 shadow-float">
+        <div className="rounded-[16px] border border-line-strong bg-bg-elevated p-4 shadow-raised">
           {!done && (
             <form onSubmit={submit}>
               <p className="text-[13px] font-medium text-fg-muted">

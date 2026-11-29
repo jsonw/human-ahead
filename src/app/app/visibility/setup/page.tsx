@@ -61,7 +61,7 @@ export default async function VisibilitySetupPage() {
         <h2 className="font-display text-lg font-bold">3. Zelf aflezen in je analytics</h2>
         <p className="mt-1 text-sm text-fg-muted">Plausible, Matomo, GA4 of iets anders: filter op verwijzende bron en zoek de hosts hieronder. De les laat stap voor stap zien hoe. <Link href="/app/courses/seo-geo-ai-search/ai-verkeer-herkennen-in-analytics" className="text-accent-text underline underline-offset-4">Naar de les</Link></p>
         <table className="mt-4 w-full text-sm">
-          <thead className="text-left text-xs uppercase tracking-[0.12em] text-fg-subtle"><tr><th className="py-1">Bron</th><th>Verwijzende hosts</th></tr></thead>
+          <thead className="text-left text-xs text-fg-subtle font-medium"><tr><th className="py-1">Bron</th><th>Verwijzende hosts</th></tr></thead>
           <tbody className="divide-y divide-line">{aiReferrerSources.map((s) => <tr key={s.id}><td className="py-1.5">{s.name}</td><td className="font-mono text-xs text-fg-muted">{s.hosts.join(", ")}</td></tr>)}</tbody>
         </table>
       </section>

@@ -36,7 +36,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium leading-none", mono && "text-[11.5px] font-semibold uppercase tracking-[0.04em]", !hue && tones[tone], className)}
+      className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium leading-none", mono && "text-[11.5px] font-semibold", !hue && tones[tone], className)}
       style={hue ? { backgroundColor: `var(--tint-${hue})`, color: `var(--ink-${hue})` } : undefined}
     >
       {children}

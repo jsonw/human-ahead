@@ -34,7 +34,7 @@ export default async function AppPlaybookPage({ params }: PageProps<"/app/playbo
         <BookmarkButton kind="playbook" refId={p.slug} title={p.title} href={`/app/playbooks/${p.slug}`} initial={bookmarked} />
       </header>
       <div className="mt-6 rounded-lg border border-accent/40 bg-accent-soft/30 p-5">
-        <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Resultaat</p>
+        <p className="text-label text-accent-text font-medium">Resultaat</p>
         <p className="mt-2 text-lead">{p.outcome}</p>
       </div>
       <Checklist id={`playbook-${p.slug}`} title="Voortgang" items={p.steps.map((s) => s.title)} />

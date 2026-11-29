@@ -46,7 +46,7 @@ export function JargonClaims() {
       <ul className="grid gap-2 @md:grid-cols-2">
         {CLAIMS.map((c) => (
           <li key={c.who} className="rounded-[12px] border border-line bg-bg-elevated p-3.5">
-            <p className="font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">{c.who}</p>
+            <p className="font-sans font-semibold text-[10.5px] text-fg-muted">{c.who}</p>
             <p className="mt-1 text-[15px] font-semibold text-fg">&ldquo;{c.says}&rdquo;</p>
             {shown ? (
               <div className="mt-2 space-y-1.5">
@@ -92,7 +92,7 @@ export function JargonRegels() {
                 <span className="text-fg-muted">{m.from} · </span>
                 <span className="font-medium text-fg">{m.subject}</span>
               </span>
-              {ran && <span className="shrink-0 font-sans font-semibold text-[11px] uppercase tracking-[0.04em] text-fg-muted">{m.match ? "→ Administratie" : "→ Inbox"}</span>}
+              {ran && <span className="shrink-0 font-sans font-semibold text-[11px] text-fg-muted">{m.match ? "→ Administratie" : "→ Inbox"}</span>}
             </div>
             {ran && m.why && <p className="mt-1.5 pl-6 text-[13px] leading-snug text-fg">{m.why}</p>}
           </li>
@@ -134,7 +134,7 @@ export function JargonMl() {
           {TRAIN.map(([t, l]) => (
             <li key={t} className="flex items-center justify-between gap-2 rounded-[6px] bg-bg px-2.5 py-1.5 text-[13px]">
               <span className="truncate">{t}</span>
-              <span className={cn("shrink-0 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em]", l === "verdacht" ? "text-error-text" : "text-ok-text")}>{l}</span>
+              <span className={cn("shrink-0 font-sans font-semibold text-[10.5px]", l === "verdacht" ? "text-error-text" : "text-ok-text")}>{l}</span>
             </li>
           ))}
         </ul>
@@ -151,7 +151,7 @@ export function JargonMl() {
               <li key={x.t} className={cn("rounded-[8px] px-3 py-2 ring-1 ring-inset", x.right ? "bg-ok-soft ring-ok" : "bg-warn-soft ring-warn")}>
                 <p className="flex items-center justify-between gap-2 text-[14px] font-medium text-fg">
                   {x.t}
-                  <span className="font-sans font-semibold text-[11px] uppercase tracking-[0.04em]">{x.out}</span>
+                  <span className="font-sans font-semibold text-[11px]">{x.out}</span>
                 </p>
                 <p className="text-[13px] leading-snug text-fg-muted">{x.why}</p>
               </li>
@@ -250,7 +250,7 @@ export function JargonAgent() {
                   <span className="mr-2 font-mono text-[11px] text-fg-muted">{i + 1}</span>
                   {p.t}
                 </span>
-                <span className="shrink-0 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">{p.sys}</span>
+                <span className="shrink-0 font-sans font-semibold text-[10.5px] text-fg-muted">{p.sys}</span>
               </p>
               {reached && p.oops && <p className="mt-1 pl-5 text-[13px] leading-snug text-fg">{p.oops}</p>}
               {reached && blocked && i === stopAt && (

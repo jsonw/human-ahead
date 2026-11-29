@@ -32,26 +32,26 @@ export default async function GrowthPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <section className="surface p-6">
-          <p className="inline-flex items-center gap-2 text-label font-medium uppercase text-fg-subtle"><Sparkles className="size-3.5" aria-hidden />Wat heb ik geleerd?</p>
+          <p className="inline-flex items-center gap-2 text-label font-medium text-fg-subtle"><Sparkles className="size-3.5" aria-hidden />Wat heb ik geleerd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{lessonsDone} lessen</p>
           <p className="text-sm text-fg-muted">{coursesDone} cursus{coursesDone === 1 ? "" : "sen"} afgerond · {formatNumber(level.xp)} XP · {level.current.name}</p>
           {lessonsTotal > 0 && <div className="mt-4"><ProgressBar value={(lessonsDone / lessonsTotal) * 100} label="Leervoortgang" /></div>}
         </section>
         <section className="surface p-6">
-          <p className="inline-flex items-center gap-2 text-label font-medium uppercase text-fg-subtle"><Hammer className="size-3.5" aria-hidden />Wat heb ik gebouwd?</p>
+          <p className="inline-flex items-center gap-2 text-label font-medium text-fg-subtle"><Hammer className="size-3.5" aria-hidden />Wat heb ik gebouwd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{tasksDone} van {tasks.length} taken</p>
           <p className="text-sm text-fg-muted">Implementatievoortgang over je eindprojecten.</p>
           {tasks.length > 0 && <div className="mt-4"><ProgressBar value={(tasksDone / tasks.length) * 100} tone="info" label="Implementatievoortgang" /></div>}
           <Link href="/app/execute" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar uitvoeren</Link>
         </section>
         <section className="surface p-6">
-          <p className="inline-flex items-center gap-2 text-label font-medium uppercase text-fg-subtle"><BarChart3 className="size-3.5" aria-hidden />Wat is er veranderd?</p>
+          <p className="inline-flex items-center gap-2 text-label font-medium text-fg-subtle"><BarChart3 className="size-3.5" aria-hidden />Wat is er veranderd?</p>
           <p className="mt-2 font-display text-3xl font-bold">{measurements.length} metingen</p>
           <p className="text-sm text-fg-muted">{measurements.length === 0 ? "Nog geen AI Visibility-meting. Begin met een nulmeting." : "AI Visibility-metingen vastgelegd."}</p>
           <Link href="/app/visibility" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar AI Visibility</Link>
         </section>
         <section className="rounded-xl bg-bg-inverse p-6 text-fg-inverse">
-          <p className="inline-flex items-center gap-2 text-label font-medium uppercase opacity-60"><TrendingUp className="size-3.5" aria-hidden />Wat moet ik hierna doen?</p>
+          <p className="inline-flex items-center gap-2 text-label font-medium opacity-60"><TrendingUp className="size-3.5" aria-hidden />Wat moet ik hierna doen?</p>
           <p className="mt-2 font-display text-xl font-bold">{nextLabel}</p>
           <p className="mt-1 text-sm opacity-75">Eén volgende stap tegelijk. De rest komt daarna.</p>
           <div className="mt-4"><Button href={nextHref} size="sm">Ga verder<ArrowRight className="size-4" aria-hidden /></Button></div>

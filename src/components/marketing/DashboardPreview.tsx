@@ -35,7 +35,7 @@ export function DashboardPreview({ className }: { className?: string }) {
 
             <div className="rounded-lg bg-bg p-4">
               <div className="flex items-center justify-between">
-                <span className="text-label font-medium uppercase text-fg-subtle">Verdergaan</span>
+                <span className="text-label font-medium text-fg-subtle">Verdergaan</span>
                 <Badge tone="accent">6 / 9 lessen</Badge>
               </div>
               <p className="mt-2 font-display text-base font-semibold">Gevonden worden in AI Search</p>
@@ -51,7 +51,7 @@ export function DashboardPreview({ className }: { className?: string }) {
 
             <div className="rounded-lg bg-bg p-4">
               <div className="flex items-center justify-between">
-                <span className="text-label font-medium uppercase text-fg-subtle">Nu uitvoeren</span>
+                <span className="text-label font-medium text-fg-subtle">Nu uitvoeren</span>
                 <span className="font-mono text-xs text-fg-subtle">7 / 10</span>
               </div>
               <p className="mt-2 text-sm font-medium">Optimaliseer je belangrijkste dienstenpagina</p>
@@ -69,7 +69,7 @@ export function DashboardPreview({ className }: { className?: string }) {
               <div className="flex items-center gap-3">
                 <ProgressRing value={64} size={52} stroke={5} />
                 <div>
-                  <p className="text-label font-medium uppercase text-fg-subtle">Weekdoel</p>
+                  <p className="text-label font-medium text-fg-subtle">Weekdoel</p>
                   <p className="font-display text-sm font-semibold">64% · 3 van 4 lessen</p>
                 </div>
               </div>
@@ -92,7 +92,7 @@ export function DashboardPreview({ className }: { className?: string }) {
             </div>
 
             <div className="rounded-lg bg-bg-inverse p-4 text-fg-inverse">
-              <p className="text-label font-medium uppercase opacity-60">AI Visibility</p>
+              <p className="text-label font-medium opacity-60">AI Visibility</p>
               <p className="mt-1.5 font-display text-2xl font-bold">14 AI-verwijzingen</p>
               <p className="inline-flex items-center gap-1 text-xs text-accent-text">
                 <TrendingUp className="size-3.5" aria-hidden />

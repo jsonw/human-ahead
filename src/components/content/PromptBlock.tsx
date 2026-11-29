@@ -56,7 +56,7 @@ export function PromptBlock({
     <section className="surface my-8 overflow-hidden">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4">
         <div>
-          <p className="font-mono text-label uppercase tracking-[0.16em] text-accent-text">Prompt</p>
+          <p className="text-label text-accent-text font-medium">Prompt</p>
           <h3 className="mt-1 font-display text-base font-semibold">{title}</h3>
           {goal && <p className="mt-0.5 text-sm text-fg-subtle">{goal}</p>}
         </div>

@@ -109,6 +109,9 @@ export function CanvasStage({
   const card = useRef<HTMLElement>(null);
   const leader = useRef<SVGPathElement>(null);
   const noteLeader = useRef<SVGPathElement>(null);
+  // Verdiepingsblad open: niets van de les mag eronder uit piepen.
+  const holdRef = useRef(hold);
+  holdRef.current = hold;
   const noteDot = useRef<SVGCircleElement>(null);
   const pins = useRef<Array<HTMLSpanElement | null>>([]);
   // Verbergen geldt voor deze stap: bij de volgende stap staat de kaart weer open, zodat je een oefening niet mist.
@@ -433,7 +436,8 @@ export function CanvasStage({
         const k = card.current?.getBoundingClientRect();
         const a = anchor ? rectOf(anchor) : null;
         if (path) {
-          if (a && k && k.left > a.right + 8 && showCard) {
+          // Met een vertelkaart wijst die al naar het object; een tweede lange lijn over het model is ruis.
+          if (a && k && k.left > a.right + 8 && showCard && !note.current && !holdRef.current && k.left - a.right < 260) {
             const x1 = a.right - c.left + 6;
             const y1 = a.top + a.height / 2 - c.top;
             const x2 = k.left - c.left;
@@ -698,7 +702,7 @@ export function CanvasStage({
           const id = note.current ? marks[curBeat] : capTarget;
           const nb = el && el.style.visibility !== "hidden" ? el.getBoundingClientRect() : null;
           const ob = id ? rectOf(id) : null;
-          if (lg && nb && nb.width > 1 && ob) {
+          if (lg && nb && nb.width > 1 && ob && !holdRef.current && !selected) {
             const ncy = nb.top + nb.height / 2;
             const ocx = ob.left + ob.width / 2;
             const ocy = ob.top + ob.height / 2;
@@ -717,7 +721,8 @@ export function CanvasStage({
               y2 = below ? ob.bottom + 4 : ob.top - 4;
             }
             const gap = Math.hypot(x2 - x1, y2 - y1);
-            if (gap > 6) {
+            // Alleen een kort lijntje: een lange lijn dwars over het model maakt het beeld onrustig.
+            if (gap > 6 && gap < 150) {
               nl.setAttribute("d", `M${(x1 - c.left).toFixed(1)} ${(y1 - c.top).toFixed(1)} L${(x2 - c.left).toFixed(1)} ${(y2 - c.top).toFixed(1)}`);
               nd.setAttribute("cx", (x2 - c.left).toFixed(1));
               nd.setAttribute("cy", (y2 - c.top).toFixed(1));
@@ -915,7 +920,7 @@ export function CanvasStage({
             role="dialog"
             aria-modal="false"
             aria-label={`Over ${selectedDef.label ?? labelOf(selectedDef.kind)}`}
-            className="absolute left-0 top-0 z-[14] w-[min(19rem,calc(100%-24px))] rounded-[14px] bg-bg-elevated p-4 text-fg shadow-float outline-none focus-visible:ring-2 focus-visible:ring-edge"
+            className="absolute left-0 top-0 z-[14] w-[min(19rem,calc(100%-24px))] rounded-[14px] border border-line-strong bg-bg-elevated p-4 text-fg shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-edge"
             style={{ visibility: "hidden" }}
             data-inspect={selectedDef.id}
           >
@@ -958,7 +963,7 @@ export function CanvasStage({
         {/* Opening van de les: rustig, zonder beweging; de cursist start de les zelf. */}
         {openingOn && opening && (
           <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:p-8" data-lesson-opening>
-            <div className="example-in w-full max-w-[44rem] rounded-[20px] bg-bg-elevated p-6 shadow-float lg:p-8">
+            <div className="example-in w-full max-w-[44rem] rounded-[20px] border border-line-strong bg-bg-elevated p-6 shadow-float lg:p-8">
               {lessonMeta && (
                 <p className="text-[13px] font-medium text-fg-muted">
                   {lessonMeta.where} · ongeveer {lessonMeta.minutes} minuten · {scene.steps.length} stappen
@@ -1028,7 +1033,7 @@ export function CanvasStage({
 
         {/* De zin van de kijkwijzer naast zijn object (laptop), met het nummer dat ook bij het object staat. */}
         {anchoredCaption && (
-          <div ref={capNote} key={`cap:${beatKey}:${beat}`} className="pointer-events-none absolute left-0 top-0 z-[12] hidden max-w-[19rem] items-start gap-2 rounded-[12px] bg-bg-elevated px-3 py-2.5 shadow-raised lg:flex" style={{ visibility: "hidden" }} data-anchored-caption>
+          <div ref={capNote} key={`cap:${beatKey}:${beat}`} className="pointer-events-none absolute left-0 top-0 z-[12] hidden max-w-[19rem] items-start gap-2 rounded-[12px] border border-line-strong bg-bg-elevated px-3 py-2.5 shadow-raised lg:flex" style={{ visibility: "hidden" }} data-anchored-caption>
             <span className="mt-px grid size-[20px] shrink-0 place-items-center rounded-full bg-bg-inverse text-[11.5px] font-semibold tabular-nums text-fg-inverse" aria-hidden>
               {beat + 1}
             </span>
@@ -1043,7 +1048,7 @@ export function CanvasStage({
           <div
             ref={note}
             key={`${beatKey}:${curBeat}`}
-            className="z-[13] mx-4 mb-3 shrink-0 rounded-[16px] bg-bg-elevated p-5 text-fg shadow-float lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]"
+            className={cn("z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-line-strong bg-bg-elevated p-5 text-fg shadow-raised transition-opacity duration-200 lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]", (hold || selected) && "lg:pointer-events-none lg:opacity-0")}
             onPointerEnter={() => setNoteHover(true)}
             onPointerLeave={() => setNoteHover(false)}
             onFocus={() => setNoteHover(true)}
@@ -1134,7 +1139,7 @@ export function CanvasStage({
       {/* Walkthrough: het inzicht pas als de stap uitgespeeld is, met de volgende handeling erbij. */}
       {walk && done && revealed && !step.choice && (
         <div className={cn("z-[12] px-4 pb-4 lg:absolute lg:bottom-[78px] lg:p-0", showCard ? "lg:left-6 lg:right-[calc(min(26rem,40%)+88px)]" : "lg:left-1/2 lg:w-[min(40rem,calc(100%-140px))] lg:-translate-x-1/2")} data-walk-insight>
-          <div className="example-in rounded-[18px] bg-bg-elevated p-5 shadow-float" onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
+          <div className="example-in rounded-[18px] border border-line-strong bg-bg-elevated p-5 shadow-raised" onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
             {takeaway && (
               <div className="rounded-[12px] bg-ok-soft/70 px-4 py-3">
                 <p className="text-[13px] font-semibold text-ok-text">Dit neem je mee</p>
@@ -1188,7 +1193,7 @@ export function CanvasStage({
       {/* Walkthrough: de controlevraag op het podium, met het gevolg van je keuze in het model. */}
       {walk && step.choice && everDone === sceneStep && revealed && onPick && (
         <div className={cn("z-[12] px-4 pb-4 lg:absolute lg:bottom-[78px] lg:p-0", showCard ? "lg:left-6 lg:right-[calc(min(26rem,40%)+88px)]" : "lg:left-1/2 lg:w-[min(42rem,calc(100%-140px))] lg:-translate-x-1/2")} data-stage-choice>
-          <div className="example-in rounded-[18px] bg-bg-elevated p-5 shadow-float">
+          <div className="example-in rounded-[18px] border border-line-strong bg-bg-elevated p-5 shadow-raised">
             <p className="text-[13px] font-medium text-fg-muted">Controleer jezelf</p>
             {!story && step.body[0] && <p className="mt-1 text-[15px] leading-snug text-fg">{step.body[0]}</p>}
             <div data-choice>
@@ -1262,7 +1267,8 @@ export function CanvasStage({
           ref={card}
           className={cn(
             // Laptop: een kaart op het podium, rechts naast de zoomknoppen; het model blijft de achtergrond.
-            "stage relative min-w-0 lg:absolute lg:right-[64px] lg:z-[11]", walk ? "lg:top-[60px] lg:max-h-[calc(100%-150px)]" : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:bg-bg-elevated lg:shadow-float",
+            "stage relative min-w-0 lg:absolute lg:right-[64px] lg:z-[11]", walk ? "lg:top-[60px] lg:max-h-[calc(100%-150px)]" : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:border lg:border-line-strong lg:bg-bg-elevated lg:shadow-raised lg:transition-opacity lg:duration-200",
+            hold && "lg:pointer-events-none lg:opacity-0",
             // Telefoon: onderblad over de pagina, met drie standen.
             "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:border-t max-lg:border-line-strong max-lg:shadow-float max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",
             sheet === "peek" ? "max-lg:h-[68px] max-lg:overflow-hidden" : sheet === "half" ? "max-lg:h-[40dvh] max-lg:overflow-y-auto" : "max-lg:h-[86dvh] max-lg:overflow-y-auto",
@@ -1295,7 +1301,7 @@ export function CanvasStage({
           >
             <span className="h-1.5 w-12 rounded-full bg-line-strong" aria-hidden />
           </button>
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-bg-elevated px-4 shadow-[0_1px_0_var(--line)] py-2.5 max-lg:top-[22px]">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated px-4 py-2.5 max-lg:top-[22px]">
             <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">Voorbeeld{anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}</p>
             {sheet !== "peek" && (
               <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] px-2.5 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:hidden bg-bg-muted">
@@ -1321,7 +1327,7 @@ export function CanvasStage({
         </aside>
       )}
       {hasCard && !showCard && !walk && (
-        <button type="button" onClick={toggleCard} className="absolute right-[64px] top-[14px] z-10 hidden h-9 items-center gap-1.5 rounded-[10px] bg-bg-elevated px-3 text-[13px] font-medium text-fg shadow-raised hover:bg-bg-muted lg:inline-flex">
+        <button type="button" onClick={toggleCard} className="absolute right-[64px] top-[14px] z-10 hidden h-9 items-center gap-1.5 rounded-[10px] border border-line-strong bg-bg-elevated px-3 text-[13px] font-medium text-fg hover:bg-bg-muted lg:inline-flex">
           <PanelRightOpen className="size-4" aria-hidden />
           Toon voorbeeld
         </button>

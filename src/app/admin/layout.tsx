@@ -28,7 +28,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             <Logo compact />
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-fg-subtle">Admin</span>
+            <span className="text-xs text-fg-subtle font-medium">Admin</span>
             <nav className="hidden items-center gap-1 md:flex">
               {nav.map((n) => (
                 <Link key={n.href} href={n.href} className="rounded-full px-3 py-1.5 text-sm text-fg-muted hover:bg-bg-muted hover:text-fg">{n.label}</Link>

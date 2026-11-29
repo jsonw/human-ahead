@@ -90,7 +90,7 @@ export function Legend({ items }: { items: Array<{ tone: Tone; label: string }> 
   return (
     <ul className="flex flex-wrap items-center gap-3" aria-label="Legenda">
       {items.map((i) => (
-        <li key={i.label} className="inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] uppercase tracking-[0.04em] text-fg-muted">
+        <li key={i.label} className="inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] text-fg-muted">
           <span className="size-2.5 rounded-[2px] border" style={{ backgroundColor: TONE[i.tone].tint, borderColor: TONE[i.tone].line }} aria-hidden />
           {i.label}
         </li>

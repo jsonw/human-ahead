@@ -44,7 +44,7 @@ export default async function CertificatesPage() {
               <li key={c.id} className="surface flex gap-4 p-6">
                 <CredentialBadge kind={c.kind ?? "completion"} subject={course?.slug} hue={course ? undefined : "lavender"} state={c.revokedAt ? "revoked" : "earned"} size={76} />
                 <div className="min-w-0">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{KIND_LABEL[c.kind ?? "completion"]}{c.revokedAt ? " · ingetrokken" : ""}</p>
+                <p className="text-[10.5px] text-fg-muted font-medium">{KIND_LABEL[c.kind ?? "completion"]}{c.revokedAt ? " · ingetrokken" : ""}</p>
                 <p className="mt-1 font-display text-lg font-bold">{course?.title ?? path?.title ?? c.courseSlug}</p>
                 <p className="text-sm text-fg-muted">Uitgereikt {formatDate(c.issuedAt)}</p>
                 <p className="mt-2 font-mono text-xs text-fg-subtle">{c.verificationCode}</p>

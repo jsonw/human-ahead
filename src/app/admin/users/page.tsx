@@ -53,7 +53,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
       </form>
       <div className="surface overflow-x-auto">
         <table className="w-full min-w-[56rem] text-sm">
-          <thead className="border-b border-line text-left text-xs uppercase tracking-[0.12em] text-fg-subtle">
+          <thead className="border-b border-line text-left text-xs text-fg-subtle font-medium">
             <tr><th className="px-4 py-3">Naam</th><th className="px-4 py-3">Bedrijf</th><th className="px-4 py-3">Plan</th><th className="px-4 py-3">Rol</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Onboarding</th><th className="px-4 py-3">Sinds</th><th className="px-4 py-3">Laatst actief</th></tr>
           </thead>
           <tbody className="divide-y divide-line">

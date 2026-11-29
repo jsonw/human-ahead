@@ -194,7 +194,7 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
               {publicNav.map((item) =>
                 isGroup(item) ? (
                   <div key={item.label} className="border-b border-line py-3 last:border-0">
-                    <p className="px-2 font-mono text-label uppercase tracking-[0.16em] text-fg-subtle">{item.label}</p>
+                    <p className="px-2 text-label text-fg-subtle font-medium">{item.label}</p>
                     <div className="mt-1.5 flex flex-col">
                       {item.links.map((link) => (
                         <Link key={link.href} href={link.href} className="rounded-md px-2 py-2 text-copy text-fg hover:bg-bg-muted">

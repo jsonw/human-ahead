@@ -398,7 +398,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-edge/40" onClick={() => setOpen(false)} aria-hidden />
-          <nav aria-label="App-navigatie" className="absolute inset-y-0 right-0 flex w-80 max-w-[90vw] flex-col overflow-y-auto bg-bg-elevated p-4 shadow-float">
+          <nav aria-label="App-navigatie" className="absolute inset-y-0 right-0 flex w-80 max-w-[90vw] flex-col overflow-y-auto border-l border-line-strong bg-bg-elevated p-4 shadow-float">
             <div className="flex items-center justify-between pb-4">
               <Logo />
               <button type="button" onClick={() => setOpen(false)} className="grid size-9 place-items-center rounded-full text-fg-subtle hover:bg-bg-muted" aria-label="Menu sluiten">

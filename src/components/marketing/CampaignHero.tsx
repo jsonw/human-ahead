@@ -221,7 +221,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div aria-hidden className={cn("absolute -inset-x-3 -inset-y-5 rotate-[2.5deg] rounded-[28px] transition-colors duration-500 sm:-inset-x-5", ex.tint)} />
 
-          <figure className="relative rounded-[20px] bg-bg-elevated p-5 shadow-float sm:p-6">
+          <figure className="relative rounded-[20px] border border-line-strong bg-bg-elevated p-5 shadow-float sm:p-6">
             <figcaption className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2.5 font-display text-copy font-semibold">
                 <span className={cn("grid size-9 place-items-center rounded-control transition-colors duration-500", ex.tint, ex.ink)}>
@@ -234,13 +234,13 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
             <ol className="mt-5 space-y-3">
               {/* 1. Wat er binnenkomt */}
               <li className="rounded-[12px] bg-bg p-3.5">
-                <p className="font-mono text-micro uppercase text-fg-muted">{ex.inLabel}</p>
+                <p className="text-micro text-fg-muted font-medium">{ex.inLabel}</p>
                 <p className="mt-1.5 text-ui text-fg">{ex.input}</p>
               </li>
 
               {/* 2. Wat AI ervan maakt */}
               <li className={cn("rounded-[12px] border p-3.5 transition-colors duration-300", phase >= 1 ? "border-line-strong bg-bg-elevated" : "border-dashed border-line bg-bg-elevated")}>
-                <p className="flex items-center gap-1.5 font-mono text-micro uppercase text-fg-muted">
+                <p className="flex items-center gap-1.5 text-micro text-fg-muted font-medium">
                   <Sparkles className={cn("size-3.5", ex.ink)} aria-hidden />
                   {phase === 0 ? "AI leest mee…" : phase === 1 ? "AI schrijft een opzet" : "Opzet van AI"}
                 </p>
@@ -274,7 +274,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
                 </span>
               </li>
             </ol>
-            <p className="mt-4 font-mono text-micro uppercase text-fg-muted">Voorbeeld · namen en bedragen zijn verzonnen</p>
+            <p className="mt-4 text-micro text-fg-muted font-medium">Voorbeeld · namen en bedragen zijn verzonnen</p>
           </figure>
 
           {/* Sticker: de uitnodiging, zichtbaar naast het voorbeeld. */}

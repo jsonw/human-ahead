@@ -80,7 +80,7 @@ export function AutomationMap() {
         ))}
       </div>
       <div role="tabpanel" className="p-4 sm:p-5">
-        <div className="hidden grid-cols-[1.6fr_repeat(3,5rem)_1.4fr] gap-3 px-3 pb-2 font-mono text-micro uppercase tracking-[0.12em] text-fg-subtle sm:grid">
+        <div className="hidden grid-cols-[1.6fr_repeat(3,5rem)_1.4fr] gap-3 px-3 pb-2 text-micro text-fg-subtle sm:grid font-medium">
           <span>Taak</span><span>Automatiseerbaar</span><span>AI-geschikt</span><span>Risico</span><span>Menselijke controle</span>
         </div>
         <ul className="divide-y divide-line">

@@ -15,11 +15,11 @@ export function ExampleComparison({
   return (
     <div className="my-8 grid gap-4 md:grid-cols-2">
       <div className="rounded-lg border border-error/40 bg-error-soft/60 p-5">
-        <p className="font-mono text-label uppercase tracking-[0.16em] text-error-text">{beforeLabel}</p>
+        <p className="text-label text-error-text font-medium">{beforeLabel}</p>
         <div className="mt-2.5 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{before}</div>
       </div>
       <div className="rounded-lg border border-accent/50 bg-accent-soft/40 p-5">
-        <p className="font-mono text-label uppercase tracking-[0.16em] text-accent-text">{afterLabel}</p>
+        <p className="text-label text-accent-text font-medium">{afterLabel}</p>
         <div className="mt-2.5 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{after}</div>
       </div>
     </div>

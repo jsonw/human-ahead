@@ -52,7 +52,7 @@ export function VideoPlayer({ video, title }: { video: VideoRef; title: string }
       </div>
       {video.chapters && video.chapters.length > 0 && (
         <figcaption className="border-t border-line p-3">
-          <p className="inline-flex items-center gap-1.5 text-label font-medium uppercase text-fg-subtle"><ListVideo className="size-3.5" aria-hidden />Hoofdstukken</p>
+          <p className="inline-flex items-center gap-1.5 text-label font-medium text-fg-subtle"><ListVideo className="size-3.5" aria-hidden />Hoofdstukken</p>
           <ol className="mt-2 grid gap-1 sm:grid-cols-2">
             {video.chapters.map((c, i) => (
               <li key={c.at}>

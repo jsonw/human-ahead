@@ -85,7 +85,7 @@ export function ToolMatrix() {
           <ol className="space-y-4">
             {recs.map((r, i) => (
               <li key={r.category} className={cn("rounded-xl border p-5", i === 0 ? "border-accent bg-accent-soft/30" : "border-line bg-bg-elevated")}>
-                <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{i === 0 ? "Begin hier" : "Daarna"}</p>
+                <p className="text-label text-fg-subtle font-medium">{i === 0 ? "Begin hier" : "Daarna"}</p>
                 <p className="mt-1 font-display text-lg font-bold">{r.category}</p>
                 <p className="mt-1.5 text-sm text-fg-muted">{r.why}</p>
                 {r.caution && <p className="mt-2 rounded-md border border-error/40 bg-error-soft px-3 py-2 text-sm">{r.caution}</p>}

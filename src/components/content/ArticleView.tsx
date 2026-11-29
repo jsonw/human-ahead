@@ -77,7 +77,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
               </div>
             </div>
             <div className="rounded-xl border border-accent/40 bg-accent-soft/30 p-5">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Direct antwoord</p>
+              <p className="text-label text-accent-text font-medium">Direct antwoord</p>
               <p className="mt-2 text-lead leading-relaxed">{article.directAnswer}</p>
             </div>
           </div>
@@ -102,7 +102,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
             <aside className="mt-14 flex flex-col gap-5 rounded-xl bg-bg-muted/60 p-6 sm:flex-row sm:items-center">
               <CourseVisual slug={course.slug} className="size-20 shrink-0" />
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer dit toepassen</p>
+                <p className="text-label text-accent-text font-medium">Leer dit toepassen</p>
                 <p className="mt-1 font-display text-xl font-bold">{course.title}</p>
                 <p className="mt-1 text-sm text-fg-muted">Je bouwt: {course.builds}.</p>
               </div>
@@ -112,7 +112,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
 
           {related.length > 0 && (
             <section className="mt-12">
-              <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Lees ook</p>
+              <p className="text-label text-fg-subtle font-medium">Lees ook</p>
               <ul className="mt-3 grid gap-3 sm:grid-cols-3">
                 {related.map((a) => (
                   <li key={a.slug}>
@@ -132,7 +132,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
             {headings.length > 2 && <ArticleToc headings={headings} />}
             {terms.length > 0 && (
               <div className="mt-8">
-                <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Begrippen</p>
+                <p className="text-label text-fg-subtle font-medium">Begrippen</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {terms.map((t) => (
                     <li key={t.slug}><Link href={`/glossary/${t.slug}`} className="rounded-full px-2.5 py-1 text-xs bg-bg-muted">{t.term}</Link></li>

@@ -18,7 +18,7 @@ export function CredentialReveal({ items }: { items: Array<{ kind: CredentialKin
         <li key={`${c.subject}:${c.kind}`} className="credential-reveal flex items-center gap-3.5 rounded-[12px] bg-bg-elevated p-3" data-credential={`${c.subject}:${c.kind}`}>
           <CredentialBadge kind={c.kind} subject={c.kind === "path" ? undefined : c.subject} size={72} className="credential-reveal-badge" title={`Badge: ${KIND_LABEL[c.kind]}`} />
           <div className="min-w-0">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">Nieuw bewijs · {KIND_LABEL[c.kind]}</p>
+            <p className="text-[10.5px] text-fg-muted font-medium">Nieuw bewijs · {KIND_LABEL[c.kind]}</p>
             <p className="font-display text-[16px] font-semibold leading-tight text-fg">{c.title}</p>
             {c.code && (
               <Link href={`/verify/${c.code}`} className="mt-1 inline-flex items-center gap-1 text-[13.5px] font-medium text-fg underline underline-offset-4">

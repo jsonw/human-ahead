@@ -39,7 +39,7 @@ export function Checklist({ id, title, items }: { id: string; title?: string; it
   return (
     <section className="surface my-8 p-5">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-label uppercase tracking-[0.16em] text-accent-text">Checklist</p>
+        <p className="text-label text-accent-text font-medium">Checklist</p>
         <span className="font-mono text-xs text-fg-subtle">
           {count}/{items.length}
         </span>

@@ -75,7 +75,7 @@ export default function AcademyPage() {
             <Reveal key={path.slug} delay={i * 60}>
               <article className="surface h-full p-6">
                 <Route className="size-5 text-accent-text" aria-hidden />
-                <p className="mt-4 font-mono text-label uppercase tracking-[0.16em] text-fg-muted">{path.forWho}</p>
+                <p className="mt-4 text-label text-fg-muted font-medium">{path.forWho}</p>
                 <h3 className="mt-1.5 font-display text-lg font-bold">{path.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-fg-muted">{path.description}</p>
                 <ol className="mt-5 space-y-1.5">

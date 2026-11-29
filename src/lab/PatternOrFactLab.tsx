@@ -124,11 +124,11 @@ export function PatternOrFactLab() {
             <Legend items={[{ tone: "human", label: "jouw begin" }, { tone: "ai", label: "voorspeld" }]} />
             {checked && (
               <ul className="flex flex-wrap items-center gap-3" aria-label="Legenda controle">
-                <li className="inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] uppercase tracking-[0.04em] text-fg-muted">
+                <li className="inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] text-fg-muted">
                   <span className="size-2.5 rounded-[2px] border" style={{ backgroundColor: TONE.ok.tint, borderColor: TONE.ok.line }} aria-hidden />
                   met bron
                 </li>
-                <li className="inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] uppercase tracking-[0.04em] text-fg-muted">
+                <li className="inline-flex items-center gap-1.5 font-sans font-semibold text-[11px] text-fg-muted">
                   <span className="size-2.5 rounded-[2px] border" style={{ backgroundColor: WARN.tint, borderColor: WARN.line }} aria-hidden />
                   alleen patroon
                 </li>
@@ -177,7 +177,7 @@ export function PatternOrFactLab() {
                       <motion.div initial={reduced ? false : { opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={T.state} className="mt-1 flex items-start gap-2 px-1.5 text-[12.5px] leading-[1.45]" style={{ color: tone.ink }}>
                         {c.grounded ? <Check className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.2} aria-hidden /> : <TriangleAlert className="mt-0.5 size-3.5 shrink-0" strokeWidth={2} aria-hidden />}
                         <span>
-                          <span className="font-sans font-semibold text-[11px] uppercase tracking-[0.04em]">{c.grounded ? "met bron" : "alleen patroon"}</span>
+                          <span className="font-sans font-semibold text-[11px]">{c.grounded ? "met bron" : "alleen patroon"}</span>
                           <span className="sr-only">: </span>
                           <span className="block text-fg-muted">{c.why}</span>
                         </span>

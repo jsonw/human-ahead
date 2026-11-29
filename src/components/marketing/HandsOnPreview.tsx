@@ -28,7 +28,7 @@ export function HandsOnPreview() {
           </ol>
         </div>
         <div className="border-t border-line bg-bg-muted/40 p-5 sm:p-6 lg:border-l lg:border-t-0">
-          <p className="text-label font-medium uppercase text-fg-subtle">Bouw mee</p>
+          <p className="text-label font-medium text-fg-subtle">Bouw mee</p>
           <ul className="mt-3 space-y-2 text-sm">
             {tasks.map(([l, d]) => (
               <li key={l} className="flex items-start gap-2">{d ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden /> : <Circle className="mt-0.5 size-4 shrink-0 text-fg-subtle" aria-hidden />}<span className={d ? "text-fg-muted" : ""}>{l}</span></li>

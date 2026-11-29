@@ -11,7 +11,7 @@ export default function NotFound() {
       </header>
       <main className="flex flex-1 items-center justify-center px-5 py-16">
         <div className="max-w-lg text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-fg-subtle">404</p>
+          <p className="text-xs text-fg-subtle font-medium">404</p>
           <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Deze pagina liep niet helemaal voor.</h1>
           <p className="mt-5 text-lg text-fg-muted">
             Wat je zocht is verplaatst, verwijderd of nooit gepubliceerd.

@@ -77,7 +77,7 @@ export default async function TermPage({ params }: PageProps<"/glossary/[term]">
 
         {courses.length > 0 && (
           <aside className="mt-10 rounded-xl bg-bg-muted/60 p-7">
-            <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer het toepassen</p>
+            <p className="text-label text-accent-text font-medium">Leer het toepassen</p>
             <ul className="mt-3 space-y-2">
               {courses.map((c) => (
                 <li key={c.slug}>

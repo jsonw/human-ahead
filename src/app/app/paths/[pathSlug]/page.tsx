@@ -29,7 +29,7 @@ export default async function PathPage({ params }: PageProps<"/app/paths/[pathSl
   return (
     <div className="mx-auto max-w-3xl">
       <Breadcrumbs items={[{ label: "Leren", href: "/app/learn" }, { label: "Routes", href: "/app/learn#routes" }, { label: path.title }]} />
-      <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-fg-subtle">Route · {path.forWho}</p>
+      <p className="mt-6 text-xs text-fg-subtle font-medium">Route · {path.forWho}</p>
       <h1 className="mt-2 font-display text-h1 font-bold leading-[1.1] tracking-[-0.02em]">{path.title}</h1>
       <p className="mt-2 max-w-2xl text-lead text-fg-muted">{path.description}</p>
       <ol className="mt-8 space-y-3">
