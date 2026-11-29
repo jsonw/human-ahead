@@ -87,7 +87,7 @@ export const tools: Tool[] = [
     vendor: "Perplexity AI",
     category: "search",
     website: "https://www.perplexity.ai",
-    what: "Antwoordmachine: beantwoordt vragen met bronvermelding op basis van actuele webresultaten.",
+    what: "Answer engine: beantwoordt vragen met bronvermelding op basis van actuele webresultaten.",
     forWho: "Wie onderzoek doet en bronnen wil zien.",
     bestFor: ["Snel onderzoek met bronnen", "Actuele informatie", "Zien hoe AI-zoeken bronnen kiest"],
     limitations: ["Bronnen zijn niet altijd de beste bronnen", "Antwoorden zijn samenvattingen; lees de bron bij belangrijke zaken"],

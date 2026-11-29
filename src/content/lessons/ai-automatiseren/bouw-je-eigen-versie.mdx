@@ -49,7 +49,7 @@ Test met je twintig berichten uit module 4. Noteer de score. Zestien of meer goe
 <BuildStep n={4} title="Routering, CRM en de controle op onvolledige leads" minutes={12}>
 Bouw de vertakking op CATEGORIE. Bepaal per categorie: stop, melding, of door. Alleen de categorieën die een echte aanvraag zijn, gaan door naar het CRM en het concept.
 
-Vóór de CRM-stap: controleer of het e-mailadres geldig is (bevat een apenstaart en een punt erna). Zo niet: melding 'onvolledige lead' met wat er wél is, en stop. Dan de CRM-stap: zoek op e-mail, bestaat het dan notitie toevoegen, anders aanmaken met bron en geëxtraheerde velden. Time-out 20 seconden, drie herhaalpogingen. Faalt het: rij in het tabblad 'wachtrij' en melding naar het storingskanaal.
+Vóór de CRM-stap: controleer of het e-mailadres geldig is (bevat een apenstaart en een punt erna). Zo niet: melding 'onvolledige lead' met wat er wél is, en stop. Dan de CRM-stap: zoek op e-mail, bestaat het dan notitie toevoegen, anders aanmaken met bron en geëxtraheerde velden. Time-out 20 seconden, drie retries. Faalt het: rij in het tabblad 'wachtrij' en melding naar het storingskanaal.
 
 Test: een inzending met een nep-e-mailadres (moet stoppen met melding), een inzending van een bestaand contact (moet een notitie geven, geen dubbel contact), en een inzending terwijl je de CRM-sleutel tijdelijk ongeldig hebt gemaakt (moet in de wachtrij komen).
 </BuildStep>
@@ -78,7 +78,7 @@ Laat hem daarna een week draaien met de goedkeuring erin en kijk elke ochtend na
   "Noodstop en ontdubbeling direct na de trigger, getest met dubbele inzending en met UIT",
   "Kwalificatie scoort zestien of meer op mijn twintig testberichten; fouten zitten in twijfelgevallen",
   "Ongeldig e-mailadres stopt met een melding; bestaand contact krijgt een notitie, geen dubbel",
-  "CRM-stap heeft time-out, herhaalpogingen en een wachtrij; getest met een ongeldige sleutel",
+  "CRM-stap heeft time-out, retries en een wachtrij; getest met een ongeldige sleutel",
   "Concept gaat naar de concepten-map van de verzender, nooit naar de lead; verboden op prijzen en beloftes staan erin",
   "Interne melding en opvolgtaak komen aan met label, velden en links",
   "Dagelijkse samenvatting en stilte-alarm draaien; productieadres staat in het formulier",

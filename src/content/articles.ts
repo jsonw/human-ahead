@@ -46,7 +46,7 @@ export const articles: Article[] = [
     words: 1358,
     relatedCourse: "ai-automatiseren",
     relatedTerms: ["automation", "workflow", "agent"],
-    directAnswer: "De AI-automatiseringskaart deelt het werk in een klein bedrijf in acht functies (marketing, verkoop, klantenservice, financiën, bedrijfsvoering, HR, kennis, IT) en scoort per taak drie dingen: hoe automatiseerbaar hij is, hoe geschikt een taalmodel ervoor is en hoe groot het risico bij een fout is. Taken met hoge geschiktheid en laag risico leveren je snelle winst op; taken met hoog risico en lage geschiktheid laat je bij mensen.",
+    directAnswer: "De AI-automatiseringskaart deelt het werk in een klein bedrijf in acht functies (marketing, verkoop, klantenservice, financiën, bedrijfsvoering, HR, kennis, IT) en scoort per taak drie dingen: hoe automatiseerbaar hij is, hoe geschikt een taalmodel ervoor is en hoe groot het risico bij een fout is. Taken met hoge geschiktheid en laag risico leveren je quick win op; taken met hoog risico en lage geschiktheid laat je bij mensen.",
     status: "published",
     flagship: true,
   },

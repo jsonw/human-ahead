@@ -3,7 +3,7 @@
 *In de animatie hierboven zie je wat gestructureerde data is, met schema.org als woordenschat en JSON-LD als formaat; hieronder de definitie, de code, het voorbeeld en wat je meeneemt.*
 
 - Wat gestructureerde data is: een machineleesbare laag over wie je bent en wat een pagina is.
-- Wat het wel doet (begrijpelijkheid, rijke weergaven) en wat het niet doet (ranking).
+- Wat het wel doet (begrijpelijkheid, rich results) en wat het niet doet (ranking).
 - Hoe het technisch in je pagina zit, en hoe je controleert of het klopt.
 
 ## Waarom dit belangrijk is
@@ -26,17 +26,17 @@ Drie begrippen die vaak door elkaar lopen:
   { label: "Zichtbare pagina", sub: "Tekst, koppen, afbeeldingen" },
   { label: "JSON-LD-blok", sub: "Dit is een Organization, dit is haar naam, adres, logo", accent: true },
   { label: "Systeem leest beide", sub: "Vergelijkt de laag met de zichtbare inhoud" },
-  { label: "Begrip", sub: "Entiteit herkend; soms een rijke weergave" },
+  { label: "Begrip", sub: "Entiteit herkend; soms een rich result" },
 ]} caption="De laag beschrijft wat er al op de pagina staat. Hij voegt geen informatie toe die er niet is, en hij mag dat ook niet." />
 
 ## Wat het wel en niet doet
 
-**Wel:** zoals stap 3 van de animatie laat zien, maakt het expliciet wat een pagina is en over wie hij gaat. Dat helpt bij entiteitshelderheid (module 3): zegt je Organization-schema hetzelfde als je zichtbare pagina, je Google Business Profile en LinkedIn, dan is er één ding minder te raden. Het kan rijke weergaven mogelijk maken voor de types die Google ondersteunt, en het is controleerbaar met een validator.
+**Wel:** zoals stap 3 van de animatie laat zien, maakt het expliciet wat een pagina is en over wie hij gaat. Dat helpt bij entiteitshelderheid (module 3): zegt je Organization-schema hetzelfde als je zichtbare pagina, je Google Business Profile en LinkedIn, dan is er één ding minder te raden. Het kan rich results mogelijk maken voor de types die Google ondersteunt, en het is controleerbaar met een validator.
 
-**Niet:** het is geen rankingfactor op zichzelf. Google zegt dat expliciet. Een pagina met perfect schema en zonder antwoord wint niets van een pagina met een goed antwoord en zonder schema. Het dwingt ook geen rijke weergave af: Google beslist per zoekopdracht of die getoond wordt. En voor AI-assistenten buiten Google is de rol onduidelijk. Het is plausibel dat systemen die entiteiten herkennen baat hebben bij een expliciete beschrijving, maar niemand buiten de makers kan zeggen hoeveel gewicht het krijgt. Je doet het omdat het je pagina ondubbelzinniger maakt, niet omdat het je in een antwoord zet.
+**Niet:** het is geen rankingfactor op zichzelf. Google zegt dat expliciet. Een pagina met perfect schema en zonder antwoord wint niets van een pagina met een goed antwoord en zonder schema. Het dwingt ook geen rich result af: Google beslist per zoekopdracht of die getoond wordt. En voor AI-assistenten buiten Google is de rol onduidelijk. Het is plausibel dat systemen die entiteiten herkennen baat hebben bij een expliciete beschrijving, maar niemand buiten de makers kan zeggen hoeveel gewicht het krijgt. Je doet het omdat het je pagina ondubbelzinniger maakt, niet omdat het je in een antwoord zet.
 
 <Callout kind="warning" title="De harde regel">
-Gestructureerde data mag alleen beschrijven wat zichtbaar op de pagina staat en waar is. Een prijs in het schema die niet op de pagina staat, een beoordeling die niemand kan zien, een auteur die de tekst niet schreef: dat is in strijd met Googles richtlijnen en kan leiden tot het verlies van rijke weergaven of een handmatige maatregel. En een systeem dat betrouwbaarheid inschat, vindt een pagina waarvan de machinelaag iets anders zegt dan de zichtbare laag niet betrouwbaarder, maar minder.
+Gestructureerde data mag alleen beschrijven wat zichtbaar op de pagina staat en waar is. Een prijs in het schema die niet op de pagina staat, een beoordeling die niemand kan zien, een auteur die de tekst niet schreef: dat is in strijd met Googles richtlijnen en kan leiden tot het verlies van rich results of een handmatige maatregel. En een systeem dat betrouwbaarheid inschat, vindt een pagina waarvan de machinelaag iets anders zegt dan de zichtbare laag niet betrouwbaarder, maar minder.
 </Callout>
 
 ## Zo werkt het
@@ -70,7 +70,7 @@ Hoe het op je site komt, hangt af van je systeem:
 2. **Handmatig blok per pagina.** Bij een eigen gebouwde site of voor types die je CMS niet kent. Je bouwer zet het blok in de template; jij levert de inhoud.
 3. **Via een tagmanager.** Kan, maar is kwetsbaar: het blok verschijnt pas na JavaScript, en veel crawlers voeren dat niet uit. Liever in de HTML zelf.
 
-Controle in twee stappen. Eerst de **Schema Markup Validator** (validator.schema.org): is de code geldig volgens schema.org? Daarna Googles **Rich Results Test**: herkent Google de types, en komt een pagina in aanmerking voor een rijke weergave? Daarna, als de site live is, Search Console: onder Verbeteringen zie je per type hoeveel pagina's geldig zijn en welke fouten er zijn.
+Controle in twee stappen. Eerst de **Schema Markup Validator** (validator.schema.org): is de code geldig volgens schema.org? Daarna Googles **Rich Results Test**: herkent Google de types, en komt een pagina in aanmerking voor een rich result? Daarna, als de site live is, Search Console: onder Verbeteringen zie je per type hoeveel pagina's geldig zijn en welke fouten er zijn.
 
 <MistakeCard mistake="Een plugin installeren, alles aanvinken en nooit kijken wat er gegenereerd wordt. Resultaat: een Organization met de naam van de webbouwer, een leeg logo-veld en een adres van drie verhuizingen geleden." fix="Eén keer de gegenereerde code bekijken met de validator, vergelijken met de entiteitskaart, en elk veld corrigeren. Daarna per kwartaal controleren in Search Console. Een plugin is een hulpmiddel; de inhoud blijft jouw verantwoordelijkheid." />
 
@@ -99,12 +99,12 @@ De kantoormedewerker corrigeerde met de entiteitskaart ernaast: naam, adres, bes
 1. Wat is het verschil tussen schema.org, JSON-LD en rich results?
 2. Waarom is gestructureerde data geen rankingfactor, en waarom doe je het dan toch?
 
-*Antwoorden: 1 — schema.org is de woordenschat (types en eigenschappen), JSON-LD het formaat waarin je die opschrijft, rich results de uitgebreide weergaven die Google soms toont op basis daarvan. 2 — Google zegt expliciet dat markup op zichzelf niet rankt; je doet het omdat het je entiteit en je pagina's ondubbelzinnig maakt voor machines, rijke weergaven mogelijk kan maken, en controleerbaar is.*
+*Antwoorden: 1 — schema.org is de woordenschat (types en eigenschappen), JSON-LD het formaat waarin je die opschrijft, rich results de uitgebreide weergaven die Google soms toont op basis daarvan. 2 — Google zegt expliciet dat markup op zichzelf niet rankt; je doet het omdat het je entiteit en je pagina's ondubbelzinnig maakt voor machines, rich results mogelijk kan maken, en controleerbaar is.*
 
 ## Samengevat
 
 - Gestructureerde data is een machineleesbare laag die zegt wat een pagina is en over wie hij gaat, in de woordenschat van schema.org, meestal als JSON-LD.
-- Het verduidelijkt en kan rijke weergaven mogelijk maken. Het rankt niet op zichzelf en dwingt niets af.
+- Het verduidelijkt en kan rich results mogelijk maken. Het rankt niet op zichzelf en dwingt niets af.
 - Harde regel: alleen markeren wat zichtbaar en waar is.
 - Controleer met de validator en de Rich Results Test; vertrouw nooit blind op een plugin.
 

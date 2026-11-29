@@ -51,7 +51,7 @@ Bij een AI-stap: het model vult één stap in, de workflow bepaalt wat er daarna
 
 Wat gebeurt er, in volgorde, in welk systeem. Markeer elke onomkeerbare actie (verzenden, betalen, publiceren, verwijderen, afspraak maken met een klant): daar zit een mens vóór.
 
-| # | Actie | Systeem | Omkeerbaar? | Mens ervoor? | Time-out | Herhaalpogingen |
+| # | Actie | Systeem | Omkeerbaar? | Mens ervoor? | Time-out | Retries |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
@@ -74,7 +74,7 @@ Het blok dat het vaakst wordt vergeten en de meeste productiefouten veroorzaakt.
 |---|---|---|---|
 | Verplicht veld leeg | | niet in CRM, wel melding "onvolledig" | |
 | Trigger vuurt dubbel | uniek kenmerk al gezien | stop, log "dubbel" | |
-| Extern systeem onbereikbaar na 3 herhaalpogingen | | wachtrij, uurlijks opnieuw | |
+| Extern systeem onbereikbaar na 3 retries | | wachtrij, uurlijks opnieuw | |
 | AI-stap antwoordt buiten de lijst | controle-node | label ONZEKER, naar mens | |
 | Noodstop staat op UIT | eerste node na trigger | stop, log "gestopt door noodstop" | |
 | | | | |

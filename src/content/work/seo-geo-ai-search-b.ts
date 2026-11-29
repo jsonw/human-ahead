@@ -27,22 +27,22 @@ export const work: Record<string, WorkInput> = {
           { text: "Rapportageregels AI-verkeer", head: true },
           { text: "Het getal: 31 bezoeken. Uitgangspunt: een **ondergrens**." },
           { text: "Wat het segment telt", head: true, mark: "new" },
-          { text: "Alleen een klik met een **AI-domein als verwijzer**.", mark: "new" },
+          { text: "Alleen een klik met een **AI-domein als referrer**: het adres van de vorige site, dat de browser meestuurt.", mark: "new" },
           { text: "Naam gelezen en later getypt: telt als direct. Later gegoogeld: telt als organisch.", mark: "new" },
         ],
       },
       {
         step: "geen-klik",
         at: "direct",
-        say: "De eerste twee lekken: geen klik, en een verwijzing die onderweg verdwijnt. Beide komen binnen als direct.",
+        say: "De eerste twee lekken: zero-click, en een referrer die onderweg verdwijnt. Wie later toch komt, komt binnen als direct.",
         lines: [
           { text: "Rapportageregels AI-verkeer", head: true },
           { text: "Het getal: 31 bezoeken. Uitgangspunt: een ondergrens." },
           { text: "Wat het segment telt", head: true },
-          { text: "Alleen een klik met een AI-domein als verwijzer." },
+          { text: "Alleen een klik met een AI-domein als referrer." },
           { text: "Vijf lekken", head: true, mark: "new" },
-          { text: "1. **Geen klik**: genoemd, onthouden, dagen later zelf het adres getypt.", mark: "new" },
-          { text: "2. **Verwijzing weg**: een app geeft de herkomst niet door, dus telt de klik als direct.", mark: "new" },
+          { text: "1. **Zero-click**: genoemd in het antwoord, niet doorgeklikt, dagen later zelf het adres getypt.", mark: "new" },
+          { text: "2. **Referrer weg**: een app geeft de herkomst niet door, dus telt de klik als direct.", mark: "new" },
         ],
       },
       {
@@ -53,10 +53,10 @@ export const work: Record<string, WorkInput> = {
           { text: "Rapportageregels AI-verkeer", head: true },
           { text: "Het getal: 31 bezoeken. Uitgangspunt: een ondergrens." },
           { text: "Wat het segment telt", head: true },
-          { text: "Alleen een klik met een AI-domein als verwijzer." },
+          { text: "Alleen een klik met een AI-domein als referrer." },
           { text: "Vijf lekken", head: true },
-          { text: "1. Geen klik. 2. Verwijzing weg." },
-          { text: "3. **Verstopt in Google**: een klik uit AI Overviews telt als Google.", mark: "new" },
+          { text: "1. Zero-click. 2. Referrer weg." },
+          { text: "3. **Verstopt in Google**: een klik uit AI Overviews, de AI-samenvatting boven de zoekresultaten, telt als Google.", mark: "new" },
           { text: "4. **Antwoorden variëren**: vandaag genoemd, morgen niet.", mark: "new" },
           { text: "5. **Geen gedeelde definitie**: jouw 31 is niet de 31 van een ander.", mark: "new" },
         ],
@@ -69,7 +69,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Rapportageregels AI-verkeer", head: true },
           { text: "Uitgangspunt: elk getal over AI-verkeer is een ondergrens." },
           { text: "Vijf lekken", head: true },
-          { text: "Geen klik, verwijzing weg, verstopt in Google, wisselende antwoorden, geen gedeelde definitie." },
+          { text: "Zero-click, referrer weg, verstopt in Google, wisselende antwoorden, geen gedeelde definitie." },
           { text: "Regels", head: true, mark: "new" },
           { text: "1. Schrijf **minstens**: 'Minstens 31 bezoeken zijn herleidbaar naar een AI-dienst.'", mark: "new" },
           { text: "Niet: 'AI bracht ons deze maand 31 bezoekers.'", mark: "new" },
@@ -102,7 +102,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Uitgangspunt", head: true },
           { text: "Elk getal over AI-verkeer is een **ondergrens**.", mark: "key" },
           { text: "Vijf lekken", head: true },
-          { text: "Geen klik, verwijzing weg, verstopt in Google, wisselende antwoorden, geen gedeelde definitie.", mark: "key" },
+          { text: "Zero-click, referrer weg, verstopt in Google, wisselende antwoorden, geen gedeelde definitie.", mark: "key" },
           { text: "Regels", head: true },
           { text: "1. Schrijf **minstens** voor elk getal.", mark: "key" },
           { text: "2. Formulier- en telefoonantwoorden **ernaast**, niet erbij.", mark: "key" },
@@ -253,7 +253,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "In het antwoord", head: true },
           { text: "Vermelding: je naam staat erin. Citatie: je pagina is de bron." },
-          { text: "**Zichtbaarheid**: in hoeveel antwoorden kom je voor, over je **vragenset**?", mark: "new" },
+          { text: "**Zichtbaarheid**: in hoeveel antwoorden kom je voor, over je **prompt set** (je vaste vragen)?", mark: "new" },
           { text: "De Vries Duurzaam: in 3 van de 5 vragen, waarvan 2 met citatie.", mark: "new" },
           { text: "Zichtbaarheid meet het antwoord, niet je site.", mark: "new" },
         ],
@@ -263,7 +263,7 @@ export const work: Record<string, WorkInput> = {
         at: "verkeer",
         say: "De andere wereld komt erbij: verkeer en conversie op je site. Twee werelden, dus twee getallen.",
         lines: [
-          { text: "In het antwoord: meet je met je vragenset", head: true },
+          { text: "In het antwoord: meet je met je prompt set", head: true },
           { text: "Vermelding, citatie, en zichtbaarheid als aandeel (3 van de 5)." },
           { text: "Op je site: meet je in analytics", head: true, mark: "new" },
           { text: "**Verkeer**: mensen die doorklikken naar je site.", mark: "new" },
@@ -277,7 +277,7 @@ export const work: Record<string, WorkInput> = {
         at: "antwoord",
         say: "De vijf begrippen op één kaart, elk met de plek waar je het meet.",
         lines: [
-          { text: "In het antwoord: meet je met je vragenset", head: true },
+          { text: "In het antwoord: meet je met je prompt set", head: true },
           { text: "**Vermelding**: je naam. **Citatie**: je pagina als bron.", mark: "key" },
           { text: "**Zichtbaarheid**: het aandeel antwoorden waarin je voorkomt.", mark: "key" },
           { text: "Op je site: meet je in analytics", head: true },
@@ -290,8 +290,8 @@ export const work: Record<string, WorkInput> = {
   },
 
   "tien-commerciele-vragen-formuleren": {
-    title: "De vragenset van Mira Coaching",
-    name: "vragenset-mira-coaching.md",
+    title: "De prompt set van Mira Coaching",
+    name: "promptset-mira-coaching.md",
     kind: "data",
     versions: [
       {
@@ -299,7 +299,7 @@ export const work: Record<string, WorkInput> = {
         at: "set",
         say: "De vragen bepalen wat de meting waard is. Mira begint met het doel van de set.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true, mark: "new" },
+          { text: "Prompt set Mira Coaching", head: true, mark: "new" },
           { text: "Doel: vragen van iemand die op het punt staat **een coach te kiezen**.", mark: "new" },
           { text: "Meet niets: 'Wat is loopbaancoaching?' en 'Is Mira Coaching een goede coach?'", mark: "new" },
           { text: "Meet een keuze: 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?'", mark: "new" },
@@ -310,7 +310,7 @@ export const work: Record<string, WorkInput> = {
         at: "ruw",
         say: "Eerst breed verzamelen uit echte klantvragen, aangevuld met een brainstorm. Elke vraag als volledige zin.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true },
+          { text: "Prompt set Mira Coaching", head: true },
           { text: "Doel: vragen van iemand die op het punt staat een coach te kiezen." },
           { text: "Ruwe vragen (twintig tot dertig, als **volledige zin**)", head: true, mark: "new" },
           { text: "Gesprek: 'Hoe weet ik of coaching werkt voor een nieuwe teamleider?'", mark: "new" },
@@ -324,7 +324,7 @@ export const work: Record<string, WorkInput> = {
         at: "regels",
         say: "Drie regels bepalen wat blijft. Dat er vragen afvallen, is precies de bedoeling.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true },
+          { text: "Prompt set Mira Coaching", head: true },
           { text: "Ruwe vragen: uit gesprekken, inbox, formulier en een brainstorm." },
           { text: "Drie regels", head: true, mark: "new" },
           { text: "**Commercieel**: gesteld door iemand die gaat kiezen.", mark: "new" },
@@ -342,7 +342,7 @@ export const work: Record<string, WorkInput> = {
         at: "concurrenten",
         say: "Elke vraag krijgt drie labels en een voorspelling van wie er in het antwoord staat.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true },
+          { text: "Prompt set Mira Coaching", head: true },
           { text: "Regels: commercieel, vast, niet gestuurd." },
           { text: "Verdeling: **vijf lokaal, vijf landelijk**, minstens zes onderwerpen.", mark: "new" },
           { text: "Vragen, met labels en voorspelling", head: true, mark: "new" },
@@ -358,7 +358,7 @@ export const work: Record<string, WorkInput> = {
         at: "tool",
         say: "De set gaat letterlijk in AI-zichtbaarheid en in het sjabloon, en ligt daarna een jaar vast.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true },
+          { text: "Prompt set Mira Coaching", head: true },
           { text: "Regels: commercieel, vast, niet gestuurd. Vijf lokaal, vijf landelijk." },
           { text: "Vragen, met labels en voorspelling", head: true },
           { text: "Kiezen, Utrecht: verwacht twee lokale coaches." },
@@ -374,7 +374,7 @@ export const work: Record<string, WorkInput> = {
         at: "set",
         say: "De set is compleet: tien vragen over zeven onderwerpen, zonder Mira's eigen naam.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true },
+          { text: "Prompt set Mira Coaching", head: true },
           { text: "Regels: commercieel, vast, niet gestuurd. Bevroren tot 14 januari 2027." },
           { text: "Vragen", head: true },
           { text: "'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' (kiezen, Utrecht)" },
@@ -388,9 +388,9 @@ export const work: Record<string, WorkInput> = {
       {
         step: "samen",
         at: "set",
-        say: "De vragenset als meetinstrument: breed verzameld, streng gefilterd en een jaar bevroren.",
+        say: "De prompt set als meetinstrument: breed verzameld, streng gefilterd en een jaar bevroren.",
         lines: [
-          { text: "Vragenset Mira Coaching", head: true },
+          { text: "Prompt set Mira Coaching", head: true },
           { text: "Tien vragen als volledige zin, uit echte klantvragen en een brainstorm.", mark: "key" },
           { text: "Regels: **commercieel**, **vast**, zonder bedrijfsnaam.", mark: "key" },
           { text: "Vijf lokaal, vijf landelijk, zeven onderwerpen." },
@@ -526,7 +526,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Nulmeting AI-zichtbaarheid Studio Noord", head: true, mark: "new" },
           { text: "1. Methode", head: true, mark: "new" },
-          { text: "2. Vragenset", head: true, mark: "new" },
+          { text: "2. Prompt set", head: true, mark: "new" },
           { text: "3. Aandelen: vermelding en citatie, als **x van 60**", head: true, mark: "new" },
           { text: "4. Concurrenten", head: true, mark: "new" },
           { text: "5. Bevindingen", head: true, mark: "new" },
@@ -536,14 +536,14 @@ export const work: Record<string, WorkInput> = {
       {
         step: "methode",
         at: "methode",
-        say: "Methode en vragenset staan erin zoals het echt ging, ook wat je niet deed.",
+        say: "Methode en prompt set staan erin zoals het echt ging, ook wat je niet deed.",
         lines: [
           { text: "Nulmeting AI-zichtbaarheid Studio Noord", head: true },
           { text: "1. Methode", head: true },
           { text: "Twee assistenten, niet ingelogd, zonder locatie. Per vraag een nieuw gesprek.", mark: "new" },
           { text: "Gemeten in week 11 van 2026: 60 metingen.", mark: "new" },
           { text: "**Niet gedaan**: vragen met onze eigen naam, geautomatiseerde bevraging.", mark: "new" },
-          { text: "2. Vragenset", head: true },
+          { text: "2. Prompt set", head: true },
           { text: "De tien vragen letterlijk. Deze set is **bevroren** tot maart 2027.", mark: "new" },
           { text: "Wijzigingen in de set: (leeg)", mark: "new" },
           { text: "3. Aandelen", head: true },
@@ -559,7 +559,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Nulmeting AI-zichtbaarheid Studio Noord", head: true },
           { text: "1. Methode: twee assistenten, week 11 van 2026, 60 metingen." },
-          { text: "2. Vragenset: tien vragen, bevroren tot maart 2027." },
+          { text: "2. Prompt set: tien vaste vragen, bevroren tot maart 2027." },
           { text: "3. Aandelen", head: true },
           { text: "Vermelding: **12 van 60** (20%).", mark: "new" },
           { text: "Citatie: **5 van 60** (9%), alle vijf naar de kostenpagina voor kleine kantoren.", mark: "new" },
@@ -575,7 +575,7 @@ export const work: Record<string, WorkInput> = {
         say: "Concurrenten geteld over de zestig metingen, en hooguit vijf bevindingen, elk met de module waar het werk ligt.",
         lines: [
           { text: "Nulmeting AI-zichtbaarheid Studio Noord", head: true },
-          { text: "1. Methode en 2. Vragenset: zie boven." },
+          { text: "1. Methode en 2. Prompt set: zie boven." },
           { text: "3. Aandelen: vermelding 12 van 60 (20%), citatie 5 van 60 (9%)." },
           { text: "4. Concurrenten", head: true },
           { text: "Twee grote landelijke inrichters: in 41 van 60 antwoorden.", mark: "new" },
@@ -593,7 +593,7 @@ export const work: Record<string, WorkInput> = {
         say: "Het document is pas af met de volgende meetdatum, en met de regel die je straks wilt overtreden.",
         lines: [
           { text: "Nulmeting AI-zichtbaarheid Studio Noord", head: true },
-          { text: "1. Methode en 2. Vragenset: zie boven." },
+          { text: "1. Methode en 2. Prompt set: zie boven." },
           { text: "3. Aandelen: vermelding 12 van 60 (20%), citatie 5 van 60 (9%)." },
           { text: "4. Concurrenten: twee landelijke inrichters in 41 van 60." },
           { text: "5. Bevindingen: drie, met module 8, 9 en 10." },
@@ -610,7 +610,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Nulmeting AI-zichtbaarheid Studio Noord", head: true },
           { text: "1. **Methode**: zoals echt uitgevoerd, ook wat niet gedaan is.", mark: "key" },
-          { text: "2. Vragenset: tien vragen, bevroren tot maart 2027." },
+          { text: "2. Prompt set: tien vaste vragen, bevroren tot maart 2027." },
           { text: "3. **Aandelen** met steekproef: vermelding 12 van 60, citatie 5 van 60.", mark: "key" },
           { text: "Geen oordeel bij een nulmeting." },
           { text: "4. Concurrenten: twee landelijke inrichters in 41 van 60." },
@@ -977,7 +977,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "citeren",
         at: "ai",
-        say: "De proef: de antwoordmachine nam de zin met het eigen cijfer en de naam over, niet de algemene uitleg.",
+        say: "De proef: de answer engine (een AI-dienst die het web doorzoekt en met bronnen antwoordt) nam de zin met het eigen cijfer en de naam over, niet de algemene uitleg.",
         lines: [
           { text: "Toetslijst bronwaardige pagina", head: true },
           { text: "1. Directheid. 2. Bewijs. 3. Expertise. 4. Originele bijdrage." },
@@ -1000,7 +1000,7 @@ export const work: Record<string, WorkInput> = {
           { text: "4. Staat er een zin die **alleen jij** kon schrijven?", mark: "key" },
           { text: "Waarom", head: true },
           { text: "De praktijk van veel bedrijven staat nog niet online. Daar zit je kans." },
-          { text: "Een antwoordmachine kiest eerder eigen bewijs met een naam dan algemene uitleg." },
+          { text: "Een answer engine kiest eerder eigen bewijs met een naam dan algemene uitleg." },
         ],
       },
     ],
@@ -1026,7 +1026,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "kop",
         at: "antwoord",
-        say: "De bovenkant wordt een vraag uit de vragenset, met direct twee zinnen antwoord.",
+        say: "De bovenkant wordt een vraag uit de prompt set, met direct twee zinnen antwoord.",
         lines: [
           {
             text: "Is een warmtepomp zinvol voor mijn woning uit de jaren 80?",
@@ -1225,7 +1225,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "drie",
         at: "machine",
-        say: "Eerst het raster: zeven factoren op drie plekken waar een antwoordmachine je ziet.",
+        say: "Eerst het raster: zeven factoren op drie plekken waar een answer engine je ziet, een AI-dienst die het web doorzoekt en met bronnen antwoordt.",
         lines: [
           { text: "Eigen site", head: true, mark: "new" },
           { text: "**Dekking**: samenhangende pagina's over het onderwerp.", mark: "new" },
@@ -1781,8 +1781,8 @@ export const work: Record<string, WorkInput> = {
           { text: "Datum. **Minstens** [totaal] sessies uit herkenbare AI-bronnen in de 90 dagen tot vandaag.", mark: "new" },
           { text: "Daarachter het aantal per bron.", mark: "new" },
           { text: "Waarom minstens", head: true, mark: "new" },
-          { text: "Geen verwijzing meegestuurd of later zelf het adres getypt: telt als direct.", mark: "new" },
-          { text: "Genoemd zonder klik: niet te zien. Klik uit AI Overviews: telt als Google.", mark: "new" },
+          { text: "Geen referrer meegestuurd of later zelf het adres getypt: telt als direct.", mark: "new" },
+          { text: "Zero-click, genoemd zonder doorklik: niet te zien. Klik uit AI Overviews: telt als Google.", mark: "new" },
         ],
       },
       {
@@ -1798,7 +1798,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Ernaast, niet erbij", head: true, mark: "new" },
           { text: "Drie cliënten noemden een AI-assistent in het kennismakingsgesprek.", mark: "new" },
           { text: "Waarom minstens", head: true },
-          { text: "Geen klik, geen verwijzing of via AI Overviews: dat ziet het rapport niet als AI." },
+          { text: "Zero-click, geen referrer of via AI Overviews: dat ziet het rapport niet als AI." },
         ],
       },
       {
@@ -1810,8 +1810,8 @@ export const work: Record<string, WorkInput> = {
           { text: "Waar: één standaardrapport, **Sessiebron**, 90 dagen, vijf zoekopdrachten.", mark: "key" },
           { text: "Regel 1: '**Minstens 14**, derde kwartaal.' Nul is ook een meting.", mark: "key" },
           { text: "Ernaast: drie cliënten noemden een AI-assistent." },
-          { text: "Het getal mist bezoek zonder klik, zonder verwijzing of via AI Overviews.", mark: "key" },
-          { text: "Zichtbaarheid meet je apart, met je vragenset." },
+          { text: "Het getal mist zero-click, bezoek zonder referrer en klikken uit AI Overviews.", mark: "key" },
+          { text: "Zichtbaarheid meet je apart, met je prompt set." },
           { text: "Regel 2: over een maand.", mark: "new" },
         ],
       },
@@ -1917,9 +1917,9 @@ export const work: Record<string, WorkInput> = {
           { text: "1 tot 5. Nulmetingen, benchmark en audit: zie boven." },
           { text: "6. Drie blokken, verwachting vooraf opgeschreven." },
           { text: "7. Meetdashboard: één rij per maand, conclusies na drie rijen." },
-          { text: "Na drie maanden, met dezelfde vragenset", head: true, mark: "new" },
+          { text: "Na drie maanden, met dezelfde prompt set", head: true, mark: "new" },
           { text: "Vermelding: van 12 van 60 (20%) naar 38%.", mark: "new" },
-          { text: "Citatie: van 5 van 60 (9%) naar 24%. De clusterpagina's twee keer geciteerd.", mark: "new" },
+          { text: "Citatie: van 5 van 60 (9%) naar 25%. De clusterpagina's twee keer geciteerd.", mark: "new" },
           { text: "Blok 3, reviews: **niets zichtbaars** in de metingen. Zo blijft het in het document staan.", mark: "new" },
         ],
       },

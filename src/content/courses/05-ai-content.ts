@@ -42,12 +42,12 @@ export const aiContent: Course = {
       title: "Schrijven met AI",
       promise: "Je werkt in een vaste volgorde die kwaliteit afdwingt.",
       lessons: [
-        { slug: "briefing-outline-concept", scene: "briefing-outline-concept", version: 2, title: "Briefing, opzet, concept", kind: "explain", minutes: 14, summary: "Nooit direct 'schrijf een artikel'. Eerst de briefing, dan de structuur, dan pas tekst." },
+        { slug: "briefing-outline-concept", scene: "briefing-outline-concept", version: 2, title: "Briefing, outline, concept", kind: "explain", minutes: 14, summary: "Nooit direct 'schrijf een artikel'. Eerst de briefing, dan de outline, dan pas tekst." },
         { slug: "menselijke-redactie-en-factcheck", scene: "menselijke-redactie-en-factcheck", version: 2, title: "Menselijke redactie en factcheck", kind: "read", minutes: 14, summary: "Wat jij toevoegt dat het model niet kan: ervaring, voorbeelden, mening, controle." },
         { slug: "schrijf-een-artikel-in-vijf-rondes", scene: "schrijf-een-artikel-in-vijf-rondes", version: 2, title: "Schrijf een artikel in vijf rondes", kind: "exercise", minutes: 40, summary: "Van briefing tot gepubliceerd stuk, met in elke ronde een vaste controle." },
       ],
       quiz: [
-        { id: "c5m2q1", kind: "scenario", prompt: "Het AI-concept bevat een overtuigende statistiek over jouw branche. Wat doe je?", options: [{ id: "a", text: "Gebruiken, het klinkt goed" }, { id: "b", text: "De bron zoeken; zonder vindbare bron gaat het eruit", correct: true }, { id: "c", text: "'Ongeveer' ervoor zetten" }], explanation: "Verzonnen statistieken zijn de meest voorkomende en meest schadelijke fout in AI-content. Jouw naam staat eronder." },
+        { id: "c5m2q1", kind: "scenario", prompt: "Het AI-concept bevat een overtuigende statistiek over jouw branche. Wat doe je?", options: [{ id: "a", text: "Gebruiken, het klinkt goed" }, { id: "b", text: "De bron zoeken; zonder vindbare bron gaat het eruit", correct: true }, { id: "c", text: "'Ongeveer' ervoor zetten" }], explanation: "Een verzonnen statistiek is een hallucinatie: het model voorspelt wat waarschijnlijk klinkt, niet wat waar is. Zulke cijfers zijn een van de schadelijkste fouten in AI-content. Jouw naam staat eronder." },
         { id: "c5m2q2", kind: "reflection", prompt: "Welk eigen voorbeeld uit je praktijk kan in je volgende artikel dat geen AI had kunnen bedenken?", explanation: "Dat voorbeeld is wat het stuk van jou maakt. Zonder zo'n element is het verwisselbaar." },
       ],
     },
@@ -60,7 +60,7 @@ export const aiContent: Course = {
         { slug: "het-profiel-testen-en-bijstellen", scene: "het-profiel-testen-en-bijstellen", version: 2, title: "Het profiel testen en bijstellen", kind: "exercise", minutes: 30, summary: "Laat AI drie teksten schrijven met het profiel. Markeer wat niet klopt en verbeter het profiel, niet de tekst." },
       ],
       quiz: [
-        { id: "c5m3q1", kind: "single", prompt: "Wat AI schrijft, klinkt nog steeds niet als jij, ook met je stemprofiel. Wat verbeter je?", options: [{ id: "a", text: "De tekst, elke keer" }, { id: "b", text: "Het profiel: voeg voorbeelden toe van wat wel en niet klopt", correct: true }, { id: "c", text: "Het model" }], explanation: "Een stemprofiel is een systeem. Elke correctie die je aan de tekst doet in plaats van aan het profiel, moet je volgende keer opnieuw doen." },
+        { id: "c5m3q1", kind: "single", prompt: "Wat AI schrijft, klinkt nog steeds niet als jij, ook met je stemprofiel. Wat verbeter je?", options: [{ id: "a", text: "De tekst, elke keer" }, { id: "b", text: "Het profiel: voeg voorbeelden toe van wat wel en niet klopt", correct: true }, { id: "c", text: "Het model" }], explanation: "Een stemprofiel is een systeem. Elke correctie die je aan de tekst doet in plaats van aan het profiel, moet je volgende keer opnieuw doen. Voorbeelden van goed en fout werken het best: een model leert meer van voorbeelden dan van omschrijvingen (few-shot prompting)." },
         { id: "c5m3q2", kind: "reflection", prompt: "Noem drie woorden die jij nooit zou gebruiken, en drie die typisch jou zijn.", explanation: "Dit zijn de eerste regels van je lijst met do's en don'ts." },
       ],
     },
@@ -83,21 +83,21 @@ export const aiContent: Course = {
       promise: "Je maakt korte video en audio zonder studio.",
       lessons: [
         { slug: "scripts-storyboards-en-stem", scene: "script-storyboard-stem", version: 2, title: "Scripts, storyboards en stem", kind: "explain", minutes: 14, summary: "Van tekst naar script naar beeldvolgorde. Waar AI helpt en waar je zelf voor de camera moet." },
-        { slug: "short-form-hergebruik-en-ondertitels", scene: "short-form-hergebruik-en-ondertitels", version: 2, title: "Korte video's, hergebruik en ondertitels", kind: "read", minutes: 12, summary: "Eén lange opname wordt tien korte. Ondertitels als standaard, niet als extra." },
+        { slug: "short-form-hergebruik-en-ondertitels", scene: "short-form-hergebruik-en-ondertitels", version: 2, title: "Korte video's, hergebruik en ondertitels", kind: "read", minutes: 12, summary: "Eén lange opname wordt tien korte clips (short-form video). Ondertitels als standaard, niet als extra." },
       ],
       quiz: [
-        { id: "c5m5q1", kind: "single", prompt: "Wat is de beste bron voor korte video's voor een klein bedrijf?", options: [{ id: "a", text: "Volledig gegenereerde video" }, { id: "b", text: "Een echte, langere opname van jezelf, opgeknipt en ondertiteld", correct: true }, { id: "c", text: "Stockvideo" }], explanation: "Vertrouwen komt van een echt gezicht. AI helpt bij script, knippen en ondertitelen — niet bij het vervangen van jou." },
+        { id: "c5m5q1", kind: "single", prompt: "Wat is de beste bron voor korte video's voor een klein bedrijf?", options: [{ id: "a", text: "Volledig gegenereerde video" }, { id: "b", text: "Een echte, langere opname van jezelf, opgeknipt en ondertiteld", correct: true }, { id: "c", text: "Stockvideo" }], explanation: "Vertrouwen komt van een echt gezicht. AI helpt bij script, knippen en ondertitelen, niet bij het vervangen van jou." },
       ],
     },
     {
       slug: "repurposing",
-      title: "Hergebruik",
+      title: "Repurposing",
       promise: "Eén interview wordt tien contentstukken.",
       lessons: [
         { slug: "van-een-expertinterview-naar-tien-stukken", scene: "interview-naar-tien-stukken", version: 2, title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, een verkoopblad en twee citaten — uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
       ],
       quiz: [
-        { id: "c5m6q1", kind: "single", prompt: "Wat is de beste bron voor hergebruik?", options: [{ id: "a", text: "Een al gegenereerd artikel" }, { id: "b", text: "Een echt gesprek of interview met eigen kennis en voorbeelden", correct: true }, { id: "c", text: "Een persbericht" }], explanation: "Hergebruik vermenigvuldigt wat erin zit. Steek er iets origineels in, dan komen er tien originele stukken uit. Steek er AI-tekst in, dan krijg je tien keer niets." },
+        { id: "c5m6q1", kind: "single", prompt: "Wat is de beste bron voor repurposing?", options: [{ id: "a", text: "Een al gegenereerd artikel" }, { id: "b", text: "Een echt gesprek of interview met eigen kennis en voorbeelden", correct: true }, { id: "c", text: "Een persbericht" }], explanation: "Repurposing, één bron omzetten in veel vormen, vermenigvuldigt wat erin zit. Steek er iets origineels in, dan komen er tien originele stukken uit. Steek er AI-tekst in, dan krijg je tien keer niets." },
       ],
     },
     {

@@ -58,7 +58,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "routes",
         at: "ai",
-        say: "Het werk is herhalend, en de aanvragen zijn steeds anders geformuleerd. Daarom AI, met een mens die controleert.",
+        say: "Het werk is herhalend, en de aanvragen zijn steeds anders geformuleerd. Daarom AI, met human-in-the-loop: een mens controleert vóór er iets gebeurt.",
         lines: [
           { text: "Probleem", head: true },
           { text: "Offerteaanvragen overtypen: 15 per dag, 6 à 8 minuten, soms een verkeerd artikelnummer" },
@@ -66,18 +66,18 @@ export const work: Record<string, WorkInput> = {
           { text: "Herhalend en voorspelbaar: ja, **elke dag** hetzelfde werk", mark: "new" },
           { text: "Eerst de vraag: past een betere afspraak of gewone software?", mark: "new" },
           { text: "Gekozen: **AI met controle**, want elke mail is anders geformuleerd", mark: "new" },
-          { text: "Controle: een mens checkt elk artikelnummer", mark: "new" },
+          { text: "Controle (human-in-the-loop): een mens checkt elk artikelnummer", mark: "new" },
         ],
       },
       {
         step: "vraag3",
         at: "experiment",
-        say: "Geen uitrol, maar één taak, één week, één medewerker. Vooraf staat vast wanneer het gelukt is.",
+        say: "Geen uitrol, maar een pilot: één taak, één week, één medewerker. Vooraf staat vast wanneer het gelukt is.",
         lines: [
           { text: "Probleem en nulmeting", head: true },
           { text: "Offerteaanvragen overtypen: 15 per dag, 6 à 8 minuten" },
           { text: "Route: AI met controle op het artikelnummer" },
-          { text: "Kleinste experiment", head: true, mark: "new" },
+          { text: "Kleinste experiment: een pilot", head: true, mark: "new" },
           { text: "Taak: offerteaanvragen overnemen met Copilot", mark: "new" },
           { text: "Wie: één medewerker van de binnendienst, één week", mark: "new" },
           { text: "Meting: minuten per aanvraag en fouten, **vóór en na**", mark: "new" },
@@ -119,11 +119,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "register",
         at: "register",
-        say: "Het register begint met vier kolommen. Zonder deze lijst kun je geen beleid, privacy of ROI regelen.",
+        say: "Het AI-register begint met vier kolommen. Zonder deze lijst kun je geen beleid, privacy of ROI regelen.",
         lines: [
           { text: "Register AI-gebruik, Van Dijk Installatie", head: true },
           { text: "Kolommen: **tool**, **taak**, accounttype, gegevens" },
-          { text: "Ook: gratis versies, privé-accounts en AI-functies in mail of planning" },
+          { text: "Ook: gratis versies, privé-accounts (**shadow AI**) en AI-functies in mail of planning" },
           { text: "Waarvoor", head: true },
           { text: "Beleid: welke assistent gebruikt de monteur?" },
           { text: "Privacy: in welke tools staan de gegevens van mevrouw Smit?" },
@@ -295,7 +295,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Standaardbriefings, gedeelde bedrijfscontext, leesronde in de planning", mark: "new" },
           { text: "Valkuil: automatiseren **zonder uitzonderingen**", mark: "new" },
           { text: "Opschalen", head: true, mark: "new" },
-          { text: "Vaste route voor nieuwe toepassingen, eigenaar, opbrengst per kwartaal", mark: "new" },
+          { text: "Vaste route voor nieuwe use cases, eigenaar, ROI per kwartaal", mark: "new" },
           { text: "Valkuil: **tempo boven controle**; dan zit je weer in verkennen", mark: "new" },
         ],
       },
@@ -456,16 +456,16 @@ export const work: Record<string, WorkInput> = {
 
   // Het A4 groeit onderdeel voor onderdeel, in de woorden die een collega kan navertellen.
   "governance-vijf-onderdelen": {
-    title: "Afspraken over AI op één A4, met Anouk als eigenaar",
+    title: "AI-beleid op één A4, met Anouk als eigenaar",
     name: "ai-beleid-a4.md",
     kind: "content",
     versions: [
       {
         step: "werkafspraak",
         at: "a4",
-        say: "Geen verbod, maar een werkafspraak in gewone woorden. Daarna volgen de vijf onderdelen.",
+        say: "Geen verbod, maar een werkafspraak in gewone woorden: het praktische deel van AI-governance. Daarna volgen de vijf onderdelen.",
         lines: [
-          { text: "Afspraken over AI", head: true },
+          { text: "AI-beleid", head: true },
           { text: "**Dit mag:** teksten en samenvattingen in de zakelijke assistent." },
           { text: "**Hier kijkt een mens:** alles wat naar een klant gaat." },
           { text: "Twijfel? Vraag het aan Anouk." },
@@ -479,7 +479,7 @@ export const work: Record<string, WorkInput> = {
         at: "tools",
         say: "Eén naam als eigenaar, en elke tool met het accounttype erbij. Plus de route voor iets nieuws.",
         lines: [
-          { text: "Afspraken over AI", head: true },
+          { text: "AI-beleid", head: true },
           { text: "Dit mag: teksten en samenvattingen in de zakelijke assistent." },
           { text: "Hier kijkt een mens: alles wat naar een klant gaat." },
           { text: "Eigenaar", head: true, mark: "new" },
@@ -495,7 +495,7 @@ export const work: Record<string, WorkInput> = {
         at: "gegevens",
         say: "Gegevens krijgen een kleur, met twee voorbeelden uit het eigen bedrijf. Zo onthoudt iedereen het.",
         lines: [
-          { text: "Afspraken over AI", head: true },
+          { text: "AI-beleid", head: true },
           { text: "Dit mag: teksten en samenvattingen. Hier kijkt een mens: alles naar een klant." },
           { text: "Eigenaar en tools", head: true },
           { text: "Anouk de Vries. Zakelijke assistent en transcriptietool, zakelijk." },
@@ -510,7 +510,7 @@ export const work: Record<string, WorkInput> = {
         at: "risico",
         say: "De kernregel over controle, en drie risiconiveaus die zeggen hoeveel controle een taak nodig heeft.",
         lines: [
-          { text: "Afspraken over AI", head: true },
+          { text: "AI-beleid", head: true },
           { text: "Eigenaar: Anouk de Vries. Tools: zakelijke assistent, transcriptietool." },
           { text: "Gegevens: groen, oranje, rood, met eigen voorbeelden" },
           { text: "Controle", head: true, mark: "new" },
@@ -539,7 +539,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Wat naar buiten gaat, heeft een mens gelezen.", mark: "key" },
           { text: "Risiconiveaus", head: true },
           { text: "Laag vrij, midden met een leesronde, hoog niet of met advies", mark: "key" },
-          { text: "Dit is een werkafspraak. De AI-verordening heeft eigen risicocategorieën." },
+          { text: "Dit is een werkafspraak. De AI-verordening (AI Act) heeft eigen risicocategorieën." },
         ],
       },
     ],
@@ -556,7 +556,7 @@ export const work: Record<string, WorkInput> = {
         at: "register",
         say: "Elke tool uit het register krijgt een status, en de kernregel staat erin zoals collega's hem zelf zeggen.",
         lines: [
-          { text: "Afspraken over AI, Van Dijk Installatie", head: true },
+          { text: "AI-beleid, Van Dijk Installatie", head: true },
           { text: "Eigenaar: de eigenaar beslist. Herzien: twee keer per jaar." },
           { text: "Tools", head: true },
           { text: "**Goedgekeurd**: zakelijke assistent, AI in de planningssoftware" },
@@ -572,7 +572,7 @@ export const work: Record<string, WorkInput> = {
         at: "gegevens",
         say: "Per kleur twee voorbeelden die het team herkent, uit het register. De nieuwste collega moet ze snappen.",
         lines: [
-          { text: "Afspraken over AI, Van Dijk Installatie", head: true },
+          { text: "AI-beleid, Van Dijk Installatie", head: true },
           { text: "Tools: goedgekeurd, uitfaseren per 1 februari, transcriptie-app beoordelen" },
           { text: "Gegevens", head: true, mark: "new" },
           { text: "Groen: een storingscode opzoeken zonder klantgegevens", mark: "new" },
@@ -590,7 +590,7 @@ export const work: Record<string, WorkInput> = {
         at: "risico",
         say: "De vijf meest gebruikte regels krijgen een risiconiveau. De regel met hoog wordt de eerste actie.",
         lines: [
-          { text: "Afspraken over AI, Van Dijk Installatie", head: true },
+          { text: "AI-beleid, Van Dijk Installatie", head: true },
           { text: "Tools: goedgekeurd, uitfaseren, beoordelen" },
           { text: "Gegevens: groen, oranje, rood, met eigen voorbeelden" },
           { text: "Controle: alles wat naar een klant gaat, leest een mens." },
@@ -608,7 +608,7 @@ export const work: Record<string, WorkInput> = {
         at: "lezers",
         say: "Twee lezers en de assistent liepen vast op 'midden' en op een ontbrekende naam. Dat zijn tekstproblemen.",
         lines: [
-          { text: "Afspraken over AI, Van Dijk Installatie", head: true },
+          { text: "AI-beleid, Van Dijk Installatie", head: true },
           {
             text: "Eigenaar: **[naam]**. Twijfel of iets nieuws? Vraag het aan [naam].",
             mark: "changed",
@@ -630,7 +630,7 @@ export const work: Record<string, WorkInput> = {
         at: "herziening",
         say: "Versie en datum erop, twee herzieningsdata in de agenda, en het A4 hangt waar mensen langskomen.",
         lines: [
-          { text: "Afspraken over AI, Van Dijk Installatie, **versie 1.1**", head: true, mark: "new" },
+          { text: "AI-beleid, Van Dijk Installatie, **versie 1.1**", head: true, mark: "new" },
           { text: "Eigenaar: [naam]. Herzien: **1 juni en 1 december**.", mark: "new" },
           { text: "Tools: goedgekeurd, uitfaseren, beoordelen" },
           { text: "Gegevens: groen, oranje, rood, met eigen voorbeelden" },
@@ -647,7 +647,7 @@ export const work: Record<string, WorkInput> = {
         at: "beleid",
         say: "Het complete A4: ingevuld vanuit het register, getest op twee lezers en gedeeld waar mensen het zien.",
         lines: [
-          { text: "Afspraken over AI, Van Dijk Installatie, versie 1.1", head: true },
+          { text: "AI-beleid, Van Dijk Installatie, versie 1.1", head: true },
           { text: "Eigenaar: [naam]. Herzien: 1 juni en 1 december." },
           { text: "Tools", head: true },
           { text: "Elke tool uit het register heeft een **status**", mark: "key" },
@@ -715,14 +715,14 @@ export const work: Record<string, WorkInput> = {
       {
         step: "gratis",
         at: "gratis",
-        say: "Een gratis account valt af voor oranje gegevens: je kunt niet regelen wat er met de invoer gebeurt.",
+        say: "Een gratis account valt af voor oranje gegevens: je kunt niet regelen wat er met de input gebeurt.",
         lines: [
           { text: "1-3. Soort gegevens, herkenbaar, bijzonder?", head: true },
           { text: "Groen, oranje of rood. Rood gaat er niet in." },
           { text: "4. Is de tool een verwerker?", head: true },
           { text: "Verwerkersovereenkomst met doel, subverwerkers, einde contract, training uit" },
           { text: "5. Welk account?", head: true, mark: "new" },
-          { text: "**Gratis account**: invoer kan worden gebruikt voor training. Niet voor oranje.", mark: "new" },
+          { text: "**Gratis account**: input kan worden gebruikt voor training. Niet voor oranje.", mark: "new" },
           { text: "Zakelijk abonnement: training uit te zetten, overeenkomst meestal beschikbaar", mark: "new" },
           { text: "Standaardinstelling verschilt per leverancier: **controleer per tool**", mark: "new" },
         ],
@@ -730,14 +730,14 @@ export const work: Record<string, WorkInput> = {
       {
         step: "beginselen",
         at: "persoons",
-        say: "Minimalisatie wordt de laatste vraag: wat de taak niet nodig heeft, plak je er niet in.",
+        say: "Dataminimalisatie wordt de laatste vraag: wat de taak niet nodig heeft, plak je er niet in.",
         lines: [
           { text: "1-3. Soort gegevens, herkenbaar, bijzonder?", head: true },
           { text: "Groen, oranje of rood. Rood gaat er niet in." },
           { text: "4-5. Verwerker en account", head: true },
           { text: "Verwerkersovereenkomst, zakelijk account, training uit" },
           { text: "6. Wat heeft de taak echt nodig?", head: true, mark: "new" },
-          { text: "**Minimalisatie**: naam, adres en telefoon laat je weg als het antwoord ze niet nodig heeft", mark: "new" },
+          { text: "**Dataminimalisatie**: naam, adres en telefoon laat je weg als het antwoord ze niet nodig heeft", mark: "new" },
           { text: "Wel: 'twee stellingkasten, besteld op 3 november'", mark: "new" },
           { text: "7. Waar wordt het verwerkt?", head: true, mark: "new" },
           { text: "Buiten de Europese Economische Ruimte? Vraag naar een geldige basis.", mark: "new" },
@@ -755,8 +755,8 @@ export const work: Record<string, WorkInput> = {
           { text: "Tool en account", head: true },
           { text: "Jij bent verantwoordelijk; de leverancier is **verwerker**, met overeenkomst", mark: "key" },
           { text: "Gratis account valt af voor oranje", mark: "key" },
-          { text: "Invoer", head: true },
-          { text: "Alleen wat de taak nodig heeft", mark: "key" },
+          { text: "Input", head: true },
+          { text: "Alleen wat de taak nodig heeft (dataminimalisatie)", mark: "key" },
           { text: "Hoog risico of bijzondere gegevens: advies inwinnen" },
         ],
       },
@@ -772,9 +772,9 @@ export const work: Record<string, WorkInput> = {
       {
         step: "blijft",
         at: "uploads",
-        say: "Eerst de vraag waar invoer blijft staan. Wat je niet kunt vinden, kun je ook niet verwijderen.",
+        say: "Eerst de vraag waar je input blijft staan. Wat je niet kunt vinden, kun je ook niet verwijderen.",
         lines: [
-          { text: "Waar onze invoer blijft staan", head: true },
+          { text: "Waar onze input blijft staan", head: true },
           { text: "Chatgeschiedenis: tot iemand het gesprek verwijdert" },
           { text: "Uploads: tot iemand het bestand weghaalt" },
           { text: "Geheugen: tot iemand het wist" },
@@ -787,7 +787,7 @@ export const work: Record<string, WorkInput> = {
         at: "uploads",
         say: "Voor wat onder je eigen controle staat, komt een concrete bewaartermijn.",
         lines: [
-          { text: "Waar onze invoer blijft staan", head: true },
+          { text: "Waar onze input blijft staan", head: true },
           { text: "Chatgeschiedenis, uploads, geheugen, logs leverancier, training" },
           { text: "Onze afspraken", head: true, mark: "new" },
           { text: "Gesprekken met klantgegevens verwijderen we **na dertig dagen**.", mark: "new" },
@@ -834,7 +834,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Inzage en verwijdering: ook in de assistent" },
           { text: "Vóór we tekenen", head: true, mark: "new" },
           { text: "Waar worden onze gegevens opgeslagen?", mark: "new" },
-          { text: "Gebruikt u onze invoer voor training, en kunnen we dat uitzetten?", mark: "new" },
+          { text: "Gebruikt u onze input voor training, en kunnen we dat uitzetten?", mark: "new" },
           { text: "Hoe lang bewaart u logs, ook nadat wij iets verwijderen?", mark: "new" },
           { text: "Hoe snel meldt u ons een **datalek**? Wij hebben in beginsel 72 uur.", mark: "new" },
           { text: "En de andere acht vragen uit de lijst", mark: "new" },
@@ -862,7 +862,7 @@ export const work: Record<string, WorkInput> = {
         at: "geschiedenis",
         say: "De complete bewaarafspraken: kort, concreet, en terug te vinden als een klant erom vraagt.",
         lines: [
-          { text: "Waar invoer blijft", head: true },
+          { text: "Waar input blijft", head: true },
           { text: "Chatgeschiedenis, uploads en geheugen, logs, training", mark: "key" },
           { text: "Onze afspraken", head: true },
           { text: "Gesprekken met klantgegevens na dertig dagen weg", mark: "key" },
@@ -937,13 +937,13 @@ export const work: Record<string, WorkInput> = {
           { text: "Monteur: basis, plus storingscodes opzoeken en controleren (12 november)", mark: "new" },
           { text: "Kantoor: basis, plus offertes en klantmails (5 november)", mark: "new" },
           { text: "Beheerder workflow: basis, plus briefings, logs en uitzonderingen (december)", mark: "new" },
-          { text: "We leggen vast wie wat deed: zo tonen we onze **AI-geletterdheid** aan.", mark: "new" },
+          { text: "We leggen vast wie wat deed: zo laten we zien welke maatregelen we nemen voor **AI-geletterdheid**.", mark: "new" },
         ],
       },
       {
         step: "verandering",
         at: "scepticus",
-        say: "Bezwaren krijgen elk een eigen antwoord. Weerstand vertelt waar het om draait: baan, fouten of tijd.",
+        say: "Bezwaren krijgen elk een eigen antwoord. Weerstand vertelt waar het om draait: baan, fouten of tijd. Dat is change management.",
         lines: [
           { text: "Wat verschuift: conceptwerk naar de assistent, oordeel bij de mens" },
           { text: "Controle: 5 minuten lezen per offerte, checklist van vijf vragen" },
@@ -953,7 +953,7 @@ export const work: Record<string, WorkInput> = {
           { text: "'Straks ben ik overbodig': een eerlijk gesprek, en **klein beginnen**", mark: "new" },
           { text: "'Ik zet mijn naam niet onder een fout': maak hem **kwaliteitsbewaker**", mark: "new" },
           { text: "'Geen tijd': leertijd is werktijd", mark: "new" },
-          { text: "Wie het al doet, vertelt erover in het teamoverleg, zonder presentatie", mark: "new" },
+          { text: "Wie het al doet (de **AI-champion**), vertelt erover in het teamoverleg, zonder presentatie", mark: "new" },
         ],
       },
       {
@@ -967,7 +967,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Leestijd ingepland, checklist naast het scherm, fouten naar één lijstje", mark: "key" },
           { text: "Vaardigheden", head: true },
           { text: "Basis voor iedereen, verdieping per rol, vastgelegd", mark: "key" },
-          { text: "Verandering", head: true },
+          { text: "Verandering (change management)", head: true },
           { text: "Eerst het gesprek, dan klein beginnen. Leertijd is werktijd.", mark: "key" },
         ],
       },
@@ -1203,7 +1203,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Getal", head: true },
           { text: "'AI bespaart ons tien uur per week.'" },
           { text: "Wat ontbreekt", head: true },
-          { text: "Toepassing in drie zinnen, **nulmeting**, volledige kosten" },
+          { text: "Use case in drie zinnen, **nulmeting**, volledige kosten" },
           { text: "Opbrengst per soort, voorzichtig gerekend" },
           { text: "Aannames apart, met een meetdatum" },
         ],
@@ -1211,9 +1211,9 @@ export const work: Record<string, WorkInput> = {
       {
         step: "nulmeting",
         at: "nulmeting",
-        say: "De toepassing past in drie zinnen, en de nulmeting komt uit een week bijhouden.",
+        say: "De use case past in drie zinnen, en de nulmeting komt uit een week bijhouden.",
         lines: [
-          { text: "Toepassing", head: true, mark: "new" },
+          { text: "Use case", head: true, mark: "new" },
           { text: "De kantoormedewerker maakt zes offertes per week na een inspectie.", mark: "new" },
           { text: "Nu schrijft ze elke offerte zelf uit het inspectieformulier.", mark: "new" },
           { text: "Voortaan maakt de zakelijke assistent een concept; zij controleert **prijs en naam**.", mark: "new" },
@@ -1232,7 +1232,7 @@ export const work: Record<string, WorkInput> = {
         at: "kosten",
         say: "Zes kostenposten, elk met een getal of een eerlijk 'nul'. Eenmalig en per maand staan apart.",
         lines: [
-          { text: "Toepassing", head: true },
+          { text: "Use case", head: true },
           { text: "Zes offertes per week; de assistent maakt een concept, zij controleert" },
           { text: "Nulmeting: drie kwartier per offerte. Kwaliteit: correcties achteraf." },
           { text: "Kosten eenmalig", head: true, mark: "new" },
@@ -1248,7 +1248,7 @@ export const work: Record<string, WorkInput> = {
         at: "opbrengst",
         say: "Vijf soorten opbrengst, in twee kolommen. Omzet staat conservatief op nul, want het is een aanname.",
         lines: [
-          { text: "Toepassing en nulmeting", head: true },
+          { text: "Use case en nulmeting", head: true },
           { text: "Zes offertes per week, drie kwartier per stuk" },
           { text: "Kosten: 4 uur opzetten en 3 uur leren; per maand € 25, controle, fouten en beheer" },
           { text: "Opbrengst: conservatief | realistisch", head: true, mark: "new" },
@@ -1264,7 +1264,7 @@ export const work: Record<string, WorkInput> = {
         at: "conclusie",
         say: "Onderaan komen de aannames met hoe je ze meet, de meetdatum en één zin voor de directie.",
         lines: [
-          { text: "Toepassing, nulmeting en kosten", head: true },
+          { text: "Use case, nulmeting en kosten", head: true },
           { text: "Zes offertes per week, drie kwartier per stuk; € 25 per maand, een middag opzetten" },
           { text: "Opbrengst conservatief: 1 uur per week, omzet nul" },
           { text: "Aannames", head: true, mark: "new" },
@@ -1298,7 +1298,7 @@ export const work: Record<string, WorkInput> = {
         at: "conclusie",
         say: "De complete berekening op één pagina. De conservatieve kolom is positief na de eenmalige kosten.",
         lines: [
-          { text: "Toepassing", head: true },
+          { text: "Use case", head: true },
           { text: "Zes offertes per week; de assistent maakt een concept, zij controleert prijs en naam", mark: "key" },
           { text: "Nulmeting", head: true },
           { text: "Drie kwartier per offerte, nu twintig minuten inclusief lezen", mark: "key" },
@@ -1389,7 +1389,7 @@ export const work: Record<string, WorkInput> = {
             mark: "changed",
             was: "Leeg",
           },
-          { text: "Klantmails met concepten: zodra de eerste toepassing conservatief positief is", mark: "new" },
+          { text: "Klantmails met concepten: zodra de eerste use case conservatief positief is", mark: "new" },
           { text: "Verdieping per rol: zodra iedereen de basis heeft afgerond", mark: "new" },
           { text: "Later", head: true },
           { text: "Chatbot, kennisbank, facturen matchen en de andere zeven" },
@@ -1488,7 +1488,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Verdieping kantoor in januari; roadmap Volgende, februari: **klopt niet**", mark: "new" },
           { text: "Actie: één van beide schuift een maand", mark: "new" },
           { text: "ROI-berekening", head: true },
-          { text: "Conservatief positief **vanaf maand drie**; tweede toepassing na maart", mark: "new" },
+          { text: "Conservatief positief **vanaf maand drie**; tweede use case na maart", mark: "new" },
         ],
       },
       {
@@ -1518,7 +1518,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Fase: adopteren, 19 punten. Zwakste domein: Meten.", mark: "new" },
           { text: "Kernregel: alles wat naar een klant gaat, **leest een mens**.", mark: "new" },
           { text: "Leren: iedereen basis in november, kantoor daarna Gebruiker.", mark: "new" },
-          { text: "Eerste toepassing: een voorstel in één uur in plaats van drie, positief vanaf maand drie.", mark: "new" },
+          { text: "Eerste use case: een voorstel in één uur in plaats van drie, positief vanaf maand drie.", mark: "new" },
           { text: "Nu", head: true },
           {
             text: "Tijd per voorstel bijhouden: **Sam, vanaf 1 december**",

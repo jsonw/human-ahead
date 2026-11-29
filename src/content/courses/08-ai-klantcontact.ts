@@ -14,9 +14,9 @@ export const aiKlantcontact: Course = {
     "Klantcontact is waar AI het snelst tijd wint en het snelst vertrouwen verliest. Deze cursus leert je waar AI helpt (triage, zoeken, concepten, samenvatten, zelfservice), waarom kennis vóór de bot komt, het verschil tussen een FAQ-bot en een agent, hoe RAG werkt zonder valse zekerheden, wanneer AI moet overdragen aan een mens, hoe je toon bewaakt, en wat je meet.",
   forWho: ["Je inbox staat vol klantvragen", "Je beantwoordt elke dag dezelfde vragen", "Je overweegt een chatbot"],
   youLearn: [
-    "Waar AI in klantcontact helpt: triage, zoeken, concepten, samenvatten, classificeren, zelfservice",
+    "Waar AI in klantcontact helpt: triage, zoeken, concepten (agent assist), samenvatten, classificeren, zelfservice",
     "Een kennisbank opzetten die goed genoeg is om op te bouwen",
-    "FAQ-bot, opzoekassistent, transactionele assistent en agent onderscheiden",
+    "FAQ-bot, RAG-assistent, transactionele assistent en agent onderscheiden",
     "RAG begrijpen: ophalen, context geven, antwoorden — en de grenzen",
     "Escalatie ontwerpen: wanneer de mens overneemt",
     "Toon, empathie en transparantie bewaken",
@@ -30,11 +30,11 @@ export const aiKlantcontact: Course = {
       title: "Waar AI helpt",
       promise: "Je ziet de zes plekken waar AI klantcontact beter maakt.",
       lessons: [
-        { slug: "triage-zoeken-concepten-samenvatten-classificeren-zelfservice", scene: "klantcontact-zes-toepassingen", title: "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice", kind: "explain", minutes: 16, free: true, summary: "Zes toepassingen, elk met een voorbeeld uit een klein bedrijf en de controle die erbij hoort." },
+        { slug: "triage-zoeken-concepten-samenvatten-classificeren-zelfservice", scene: "klantcontact-zes-toepassingen", title: "Triage, zoeken, concepten, samenvatten, classificeren, zelfservice", kind: "explain", minutes: 16, free: true, summary: "Zes toepassingen, van triage tot zelfservice, elk met een voorbeeld uit een klein bedrijf en de controle die erbij hoort. Waarom je begint met agent assist: AI stelt voor, de medewerker beslist." },
         { slug: "analyseer-je-eigen-klantvragen", scene: "analyseer-je-eigen-klantvragen", version: 2, title: "Analyseer je eigen klantvragen", kind: "exercise", minutes: 30, summary: "Classificeer honderd echte vragen. Welke 20% van de onderwerpen veroorzaakt 80% van de vragen?" },
       ],
       quiz: [
-        { id: "c8m1q1", kind: "single", prompt: "Wat is meestal de eerste en veiligste AI-toepassing in klantcontact?", options: [{ id: "a", text: "Een chatbot die alles beantwoordt" }, { id: "b", text: "Conceptantwoorden voor medewerkers, die zelf controleren en versturen", correct: true }, { id: "c", text: "Automatisch sluiten van tickets" }], explanation: "De mens blijft verzender. AI maakt sneller, de medewerker bewaakt. Pas als dat goed werkt, kijk je naar zelfservice." },
+        { id: "c8m1q1", kind: "single", prompt: "Wat is meestal de eerste en veiligste AI-toepassing in klantcontact?", options: [{ id: "a", text: "Een chatbot die alles beantwoordt" }, { id: "b", text: "Conceptantwoorden voor medewerkers, die zelf controleren en versturen", correct: true }, { id: "c", text: "Automatisch sluiten van tickets" }], explanation: "De mens blijft verzender: dit heet human-in-the-loop. AI maakt sneller, de medewerker bewaakt, en een fout blijft binnen. Wat de medewerker aanpast, laat zien wat de kennisbank mist. Pas als dat maandenlang goed werkt, kijk je naar zelfservice." },
       ],
     },
     {
@@ -46,7 +46,7 @@ export const aiKlantcontact: Course = {
         { slug: "bouw-je-kennisstructuur", scene: "bouw-je-kennisstructuur", version: 2, title: "Bouw je kennisstructuur", kind: "exercise", minutes: 35, summary: "Zet de twintig meest gestelde vragen om in een gestructureerde kennisbank met eigenaar en controledatum." },
       ],
       quiz: [
-        { id: "c8m2q1", kind: "scenario", prompt: "Je wilt een chatbot, maar je kennisbank bestaat uit een map met oude PDF's. Wat is de juiste volgorde?", options: [{ id: "a", text: "Eerst de bot, dan de kennis" }, { id: "b", text: "Eerst de kennis opschonen en structureren, dan pas de bot", correct: true }, { id: "c", text: "Beide tegelijk" }], explanation: "Een bot op slechte kennis geeft slechte antwoorden met zelfvertrouwen. Kennis eerst is geen vertraging, het is het werk." },
+        { id: "c8m2q1", kind: "scenario", prompt: "Je wilt een chatbot, maar je kennisbank bestaat uit een map met oude PDF's. Wat is de juiste volgorde?", options: [{ id: "a", text: "Eerst de bot, dan de kennis" }, { id: "b", text: "Eerst de kennis opschonen en structureren, dan pas de bot", correct: true }, { id: "c", text: "Beide tegelijk" }], explanation: "Een bot op slechte kennis geeft slechte antwoorden met zelfvertrouwen: hij weet niet welke van drie versies geldt. Kennis eerst is geen vertraging, het is het werk." },
       ],
     },
     {
@@ -54,11 +54,11 @@ export const aiKlantcontact: Course = {
       title: "Chatbots en assistenten",
       promise: "Je kiest het juiste type voor je situatie.",
       lessons: [
-        { slug: "faq-bot-retrieval-assistent-transactioneel-agent", scene: "vier-soorten-assistenten", version: 2, title: "FAQ-bot, opzoekassistent, transactionele assistent, agent", kind: "explain", minutes: 16, summary: "Vier types met oplopende kracht en oplopend risico. Welke bij welk bedrijf past." },
+        { slug: "faq-bot-retrieval-assistent-transactioneel-agent", scene: "vier-soorten-assistenten", version: 2, title: "FAQ-bot, RAG-assistent, transactionele assistent, agent", kind: "explain", minutes: 16, summary: "Vier types met oplopende kracht en oplopend risico, van vaste antwoorden tot een agent die zelf handelt. Welk type bij welk bedrijf past, en waarom je het laagste kiest dat je vragen afdekt." },
         { slug: "deze-chatbot-klinkt-goed-maar-is-onveilig", scene: "deze-chatbot-klinkt-goed-maar-is-onveilig", version: 2, title: "Deze chatbot klinkt goed, maar is onveilig — waarom?", kind: "teardown", minutes: 14, summary: "We ontleden een bot die vriendelijk antwoordt en ondertussen beloftes doet die het bedrijf niet kan waarmaken.", video: { provider: "placeholder", id: "c8-teardown-bot", durationSeconds: 840 } },
       ],
       quiz: [
-        { id: "c8m3q1", kind: "scenario", prompt: "Een klant vraagt de bot om een retour te regelen en geld terug te storten. Welk type bot mag dat?", options: [{ id: "a", text: "Elke bot" }, { id: "b", text: "Alleen een transactionele assistent met expliciete, begrensde rechten en bevestiging", correct: true }, { id: "c", text: "Een FAQ-bot" }], explanation: "Geld en wijzigingen zijn transacties. Die vragen om een ontwerp met rechten, bevestiging en een logboek — geen 'slimme' chat." },
+        { id: "c8m3q1", kind: "scenario", prompt: "Een klant vraagt de bot om een retour te regelen en geld terug te storten. Welk type bot mag dat?", options: [{ id: "a", text: "Elke bot" }, { id: "b", text: "Alleen een transactionele assistent met expliciete, begrensde rechten en bevestiging", correct: true }, { id: "c", text: "Een FAQ-bot" }], explanation: "Geld en wijzigingen zijn transacties. Die vragen om een ontwerp met begrensde rechten (least privilege), een bevestiging vooraf en een log achteraf, geen 'slimme' chat." },
       ],
     },
     {
@@ -66,10 +66,10 @@ export const aiKlantcontact: Course = {
       title: "RAG, conceptueel",
       promise: "Je snapt hoe een assistent uit jouw kennis antwoordt — en waar het misgaat.",
       lessons: [
-        { slug: "ophalen-context-geven-antwoorden", scene: "rag-ophalen-context-antwoorden", version: 2, sources: [{ title: "Lewis e.a., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)", url: "https://arxiv.org/abs/2005.11401", accessed: "2026-11-19", note: "definitie en doel van RAG" }, { title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "het venster als werkgeheugen; meer context is niet automatisch beter" }, { title: "OpenAI, Why language models hallucinate (september 2025)", url: "https://openai.com/index/why-language-models-hallucinate/", accessed: "2026-11-19", note: "waarom een model liever gokt dan 'weet ik niet' zegt" }], title: "Ophalen, context geven, antwoorden", kind: "explain", minutes: 16, summary: "RAG (Retrieval-Augmented Generation: eerst opzoeken, dan antwoorden) in drie stappen, zonder techniek. En de drie plekken waar het alsnog fout kan gaan." },
+        { slug: "ophalen-context-geven-antwoorden", scene: "rag-ophalen-context-antwoorden", version: 2, sources: [{ title: "Lewis e.a., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)", url: "https://arxiv.org/abs/2005.11401", accessed: "2026-11-19", note: "definitie en doel van RAG" }, { title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "het venster als werkgeheugen; meer context is niet automatisch beter" }, { title: "OpenAI, Why language models hallucinate (september 2025)", url: "https://openai.com/index/why-language-models-hallucinate/", accessed: "2026-11-19", note: "waarom een model liever gokt dan 'weet ik niet' zegt" }], title: "Ophalen, context geven, antwoorden", kind: "explain", minutes: 16, summary: "RAG (retrieval-augmented generation: eerst ophalen, dan antwoorden) in drie stappen, zonder techniek. De drie plekken waar het alsnog fout kan gaan, en waarom je een fallback ontwerpt voor als er geen passende regel is." },
       ],
       quiz: [
-        { id: "c8m4q1", kind: "truefalse", prompt: "Waar of niet waar: met RAG kan een assistent geen onjuiste antwoorden meer geven.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "RAG vermindert verzinsels door bronnen mee te geven. Het model kan nog steeds verkeerd ophalen, verkeerd combineren of een verouderde bron gebruiken. Controle en meting blijven nodig." },
+        { id: "c8m4q1", kind: "truefalse", prompt: "Waar of niet waar: met RAG kan een assistent geen onjuiste antwoorden meer geven.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "RAG vermindert verzinsels (hallucinaties) door bronnen mee te geven. Het model kan nog steeds verkeerd ophalen, verkeerd combineren of een verouderde bron gebruiken. Controle en meting blijven nodig." },
       ],
     },
     {
@@ -77,7 +77,7 @@ export const aiKlantcontact: Course = {
       title: "Escalatie",
       promise: "Je weet precies wanneer de mens overneemt.",
       lessons: [
-        { slug: "wanneer-ai-moet-overdragen", scene: "wanneer-ai-overdraagt", version: 2, title: "Wanneer AI moet overdragen", kind: "explain", minutes: 14, summary: "Klachten, gevoelige zaken, betalingen, juridische onduidelijkheid, hoge emotie. Vijf triggers en hoe je ze herkent." },
+        { slug: "wanneer-ai-moet-overdragen", scene: "wanneer-ai-overdraagt", version: 2, title: "Wanneer AI moet overdragen", kind: "explain", minutes: 14, summary: "Klachten, gevoelige zaken, betalingen, juridische onduidelijkheid, hoge emotie. Vijf triggers voor escalatie naar een mens, hoe je ze herkent, en hoe een goede overdracht eruitziet." },
         { slug: "ontwerp-je-escalatieregels", scene: "ontwerp-je-escalatieregels", version: 2, title: "Ontwerp je escalatieregels", kind: "exercise", minutes: 30, summary: "Schrijf per trigger de regel, de overdracht en wat de klant te zien krijgt." },
       ],
       quiz: [
@@ -90,7 +90,7 @@ export const aiKlantcontact: Course = {
       promise: "Je antwoorden blijven menselijk, ook als AI ze voorbereidt.",
       lessons: [
         { slug: "empathie-helderheid-transparantie-bevestiging", scene: "toon-vier-elementen", version: 2, title: "Empathie, helderheid, transparantie, bevestiging", kind: "explain", minutes: 14, summary: "Vier eigenschappen van een goed antwoord, en hoe je ze in een toonprofiel vastlegt." },
-        { slug: "antwoordsjablonen-die-meebewegen", scene: "kcc-agent-assist", version: 2, title: "Antwoordsjablonen die meebewegen", kind: "exercise", minutes: 30, summary: "Sjablonen die zich aanpassen aan toon en situatie, in plaats van tien losse standaardmails." },
+        { slug: "antwoordsjablonen-die-meebewegen", scene: "kcc-agent-assist", version: 2, title: "Antwoordsjablonen die meebewegen", kind: "exercise", minutes: 30, summary: "Agent assist aan de telefoon: één sjabloon per onderwerp met een vaste kern uit de kennisbank en een schil die meebeweegt met de toon, in plaats van tien losse standaardmails. De medewerker beslist." },
       ],
       quiz: [
         { id: "c8m6q1", kind: "single", prompt: "Moet je klanten vertellen dat een antwoord met AI is voorbereid?", options: [{ id: "a", text: "Nooit" }, { id: "b", text: "Transparant zijn waar het ertoe doet, zeker bij een bot zonder mens erachter", correct: true }, { id: "c", text: "Altijd in elke zin" }], explanation: "Een klant die denkt met een mens te praten en een bot blijkt te treffen, verliest vertrouwen. Bij een menselijk gecontroleerd conceptantwoord ligt dat anders. Transparantie waar het de ervaring beïnvloedt." },

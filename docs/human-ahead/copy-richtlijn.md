@@ -53,32 +53,43 @@ Uit het aanbod:
 | stappenplannen | playbooks (in lopende tekst) |
 | AI-assistent, e-mail, website | AI assistent, email |
 | eindproject, certificaat, oefening, les, cursus | |
-| nulmeting | baseline |
-| verwijzingen uit AI, AI-verkeer | AI referral traffic |
-| vragenset (de tien vaste vragen) | monitorset |
-| kanalencheck | AI Presence Audit |
-| dashboard voor AI-verkeer | AI Traffic Dashboard |
-| antwoordmachines, chatbots | answer engines, LLM-assistenten |
-| zoeken zonder klik | zero-click (mag één keer als uitleg tussen haakjes) |
-| autoriteit op een onderwerp | topic authority |
-| klaar voor AI | AI-ready |
-| invoer, resultaat | input, output |
-| snelle winst | quick win |
-| toepassing | use case |
-| terugvaloptie | fallback |
-| herhaalpoging, logboek, uitvoering | retry, logging, run |
-| opzoekassistent | retrieval-assistent |
-| hulp voor medewerkers | agent assist |
-| afspraken over AI | governance |
-| blauwdruk, oplevering, kansenkaart | blueprint, deliverable, opportunity map |
-| opzet, hergebruik, korte video's | outline, repurposing, short-form |
-| ontwikkelaar, minimale rechten | developer, least privilege |
+| nulmeting | baseline (nulmeting is de gangbare Nederlandse term) |
+| eindproject, certificaat, oefening, les, cursus | |
+
+## Vakjargon in de cursussen (besluit 29-11-2026)
+
+Gebruik de echte vakterm die je in het vak, in tools en in documentatie tegenkomt, en leg hem de eerste keer in een les beschrijvend uit. Verzin geen eigen vertaling of vereenvoudiging. Een cursist moet de term later herkennen in ChatGPT, GA4, Zapier of een artikel.
+
+Vorm van de eerste keer: **term** + korte uitleg in gewone woorden, bijvoorbeeld: "een *answer engine*: een AI-dienst die bij elke vraag het web doorzoekt en een antwoord met bronnen geeft, zoals Perplexity." Daarna gebruik je de term gewoon.
+
+| Gebruik (vakterm, met uitleg) | Niet (zelfbedacht) |
+|---|---|
+| answer engine | antwoordmachine |
+| zero-click (zoekopdracht zonder klik) | zoeken zonder klik (als vervanging) |
+| topical authority | autoriteit op een onderwerp (als vervanging) |
+| RAG (retrieval-augmented generation), RAG-assistent | opzoekassistent |
+| agent assist | hulp voor medewerkers |
+| fallback | terugvaloptie |
+| retry, logs / logging, run | herhaalpoging, logboek, uitvoering (als vervanging) |
+| guardrails | vangrails |
+| quick win | snelle winst |
+| use case, business case | toepassing, berekening (als vervanging van de vakterm) |
+| AI-governance | afspraken over AI (als vervanging) |
+| least privilege | minimale rechten (als vervanging) |
+| input en output (van een model of workflowstap) | invoer, resultaat |
+| prompt set (de vaste vragen die je meet) | vragenset |
+| outline, repurposing | opzet, hergebruik (als vervanging) |
+| human-in-the-loop | een mens die meekijkt (als vervanging) |
+
+Gewoon Nederlands blijft waar dat in het vak zelf ook zo heet: nulmeting, bron, citatie, vermelding, kennisbank, escalatie, ontwikkelaar, blauwdruk, eindproject.
+
+Schrijf niet summier. Een moment of uitleg vertelt wat er gebeurt, waarom dat zo werkt en waar het in de praktijk misgaat, met het concrete voorbeeld uit de les. Kwaliteit boven lengte: geen opvulling, geen herhaling, wel de redenering.
 
 De merknaam "Human Ahead" blijft, maar alleen als naam.
 
 Schermnamen in lessen volgen de app letterlijk (AI-zichtbaarheid, Je vragen, Vindbaarheidscheck, Automatische check, Wat je kunt verbeteren). Het GA4-medium `referral` blijft als code staan, met uitleg erachter.
 
-Ingeburgerd Engels dat mag blijven: workflow, agent, briefing, review, roadmap, canvas, prototype, intake, trigger, ROI, dashboard, template, prompt, FAQ, chatbot.
+Ingeburgerd Engels dat mag blijven: workflow, agent, briefing, review, roadmap, canvas, prototype, intake, trigger, ROI, dashboard, template, prompt, FAQ, chatbot, en het vakjargon hierboven.
 
 Verboden, nergens meer gebruiken:
 - "Blijf mens. Blijf voor."

@@ -16,14 +16,14 @@ Vier types. Elk volgende type kan meer en kan meer kapotmaken.
 
 <ConceptDiagram title="Oplopende kracht, oplopend risico" steps={[
   { label: "FAQ-bot", sub: "Herkent, toont vast antwoord" },
-  { label: "Opzoekassistent", sub: "Zoekt in kennisbank, formuleert", accent: true },
+  { label: "RAG-assistent", sub: "Zoekt in kennisbank, formuleert", accent: true },
   { label: "Transactionele assistent", sub: "Voert begrensde handelingen uit" },
   { label: "Agent", sub: "Kiest zelf stappen en tools" },
 ]} caption="Voor de meeste kleine bedrijven ligt de grens tussen twee en drie." />
 
 **1. FAQ-bot.** Herkent waar een vraag over gaat en toont het bijbehorende vaste antwoord. Soms via een menu ("Kies: bestelling, retour, contact"), soms via trefwoorden. Formuleert niets zelf. Kan geen vraag beantwoorden die niet in zijn lijst staat, en zegt dat dan ook. Saai, voorspelbaar, veilig. Een fout betekent een niet-herkende vraag, geen fout antwoord.
 
-**2. Opzoekassistent.** Een assistent die bij elke vraag de relevante regels in je kennisbank opzoekt en daar een antwoord mee formuleert, in gewone taal, bij voorkeur met de bron erbij. Dit is wat de meeste mensen bedoelen met "een slimme chatbot", en het is de techniek achter de conceptantwoorden uit module 1. Kan vragen begrijpen die anders zijn geformuleerd dan in je lijst. Kan ook verkeerd ophalen of twee regels onjuist combineren. Module 4 gaat hier dieper op in.
+**2. RAG-assistent.** Een assistent die bij elke vraag de relevante regels in je kennisbank opzoekt en daar een antwoord mee formuleert, in gewone taal, bij voorkeur met de bron erbij. Dit is wat de meeste mensen bedoelen met "een slimme chatbot", en het is de techniek achter de conceptantwoorden uit module 1. Kan vragen begrijpen die anders zijn geformuleerd dan in je lijst. Kan ook verkeerd ophalen of twee regels onjuist combineren. Module 4 gaat hier dieper op in.
 
 **3. Transactionele assistent.** Doet iets. Kijkt een orderstatus na in je systeem, verzet een afspraak, zet een retour in gang. Daarvoor is hij gekoppeld aan je software en heeft hij rechten. Hier komt een nieuwe soort fout bij: niet een verkeerd antwoord, maar een verkeerde handeling. Een afspraak op de verkeerde dag. Een terugbetaling die niet mocht.
 
@@ -39,27 +39,27 @@ Zo kies je. Twee vragen bepalen het type.
 
 <DecisionMatrix xLabel={["Voorspelbare vragen", "Vragen variëren sterk"]} yLabel={["Ook handelingen", "Alleen informatie"]} quadrants={{
   topLeft: { title: "FAQ-bot", items: ["Vaste set vragen, vaste antwoorden", "Openingstijden, levertijd, retourbeleid", "Vaak gratis in je website- of helpdesktool"] },
-  topRight: { title: "Opzoekassistent", items: ["Vragen in alle vormen, antwoord uit kennisbank", "Eerst als conceptantwoord voor medewerkers", "Pas daarna richting klant, met escalatie"] },
+  topRight: { title: "RAG-assistent", items: ["Vragen in alle vormen, antwoord uit kennisbank", "Eerst als conceptantwoord voor medewerkers", "Pas daarna richting klant, met escalatie"] },
   bottomLeft: { title: "Transactionele assistent", items: ["Begrensde handelingen: status, afspraak, retour", "Bevestiging vóór elke handeling", "Alles wat is gedaan wordt vastgelegd"] },
   bottomRight: { title: "Agent", items: ["Zelfstandig meerdere stappen", "Alleen met strikte grenzen en menselijke controle achteraf", "Voor de meeste mkb-bedrijven niet nodig"] },
 }} />
 
-Vraag één: zijn de vragen voorspelbaar of variëren ze sterk? Past tachtig procent van je vragen in twintig regels en stellen klanten ze herkenbaar, dan red je het met een FAQ-bot; schrijven ze lange, persoonlijke verhalen waar de vraag in verstopt zit, dan heb je een opzoekassistent nodig. Vraag twee: moet het systeem alleen informeren, of ook iets doen? Zolang het antwoord een tekst is, blijf je bij één of twee. Zodra een klant iets wil laten wijzigen, kom je bij drie, en dan verandert het ontwerp fundamenteel (stap 4 van de animatie): rechten, bevestiging, een logboek, en een mens die dat logboek leest.
+Vraag één: zijn de vragen voorspelbaar of variëren ze sterk? Past tachtig procent van je vragen in twintig regels en stellen klanten ze herkenbaar, dan red je het met een FAQ-bot; schrijven ze lange, persoonlijke verhalen waar de vraag in verstopt zit, dan heb je een RAG-assistent nodig. Vraag twee: moet het systeem alleen informeren, of ook iets doen? Zolang het antwoord een tekst is, blijf je bij één of twee. Zodra een klant iets wil laten wijzigen, kom je bij drie, en dan verandert het ontwerp fundamenteel (stap 4 van de animatie): rechten, bevestiging, een logboek, en een mens die dat logboek leest.
 
-De meeste kleine bedrijven komen uit op: een opzoekassistent voor medewerkers (conceptantwoorden), een FAQ-bot of een begrensde opzoekassistent voor klanten, en voor handelingen een gewone knop in het klantportaal. "Verzet je afspraak" als formulier is vaak veiliger en goedkoper dan dezelfde handeling via een chat.
+De meeste kleine bedrijven komen uit op: een RAG-assistent voor medewerkers (conceptantwoorden), een FAQ-bot of een begrensde RAG-assistent voor klanten, en voor handelingen een gewone knop in het klantportaal. "Verzet je afspraak" als formulier is vaak veiliger en goedkoper dan dezelfde handeling via een chat.
 
 <MistakeCard mistake="Een agent kiezen omdat de demo indrukwekkend was en de leverancier zei dat je dan toekomstbestendig bent." fix="Kies het laagste type dat je vragen afdekt. Je kunt altijd omhoog als de meting zegt dat het veilig is. Terug naar een lager type nadat klanten een fout hebben gezien, is veel duurder." />
 
 ## Voorbeeld
 
 <ExampleBusiness id="van-dijk">
-De vragen van Van Dijk vallen in twee groepen. "Wanneer komt de monteur" en "hoe werkt de subsidie" zijn informatievragen, maar klanten stellen ze op honderd manieren en vaak met hun hele situatie erbij. Daar past een opzoekassistent: eerst als concept voor de kantoormedewerker, later misschien direct naar klanten.
+De vragen van Van Dijk vallen in twee groepen. "Wanneer komt de monteur" en "hoe werkt de subsidie" zijn informatievragen, maar klanten stellen ze op honderd manieren en vaak met hun hele situatie erbij. Daar past een RAG-assistent: eerst als concept voor de kantoormedewerker, later misschien direct naar klanten.
 
 "Kan de afspraak naar volgende week" is een handeling. Van Dijk heeft geen transactionele assistent gebouwd. Ze hebben een link naar een planningspagina in de bevestigingsmail gezet waar klanten zelf een ander tijdslot kiezen. Zelfde resultaat, geen rechten voor een systeem, geen bevestigingsdialoog nodig. De storingsmeldingen tot slot gaan rechtstreeks naar een mens; een klant zonder warm water wil geen gesprek met een assistent.
 </ExampleBusiness>
 
 <Callout kind="note" title="Wat een klant moet weten">
-Bij type twee tot vier praat de klant met een systeem. De AI-verordening kent een transparantieplicht: mensen die met een AI-systeem communiceren, moeten dat weten, tenzij het uit de context al overduidelijk is. Formeel rust die plicht op de aanbieder van het systeem; zet je een chatbot onder je eigen naam in, dan ben je dat vaak zelf. Dit is geen juridisch advies; controleer de actuele uitleg voor jouw situatie. Maar de praktische regel is eenvoudig en geldt voor elk type: het eerste bericht zegt dat dit een assistent is, en de weg naar een mens is vanaf dat moment zichtbaar. Een FAQ-bot met een menu is doorgaans overduidelijk een systeem. Een opzoekassistent die vloeiend Nederlands schrijft, is dat niet.
+Bij type twee tot vier praat de klant met een systeem. De AI-verordening kent een transparantieplicht: mensen die met een AI-systeem communiceren, moeten dat weten, tenzij het uit de context al overduidelijk is. Formeel rust die plicht op de aanbieder van het systeem; zet je een chatbot onder je eigen naam in, dan ben je dat vaak zelf. Dit is geen juridisch advies; controleer de actuele uitleg voor jouw situatie. Maar de praktische regel is eenvoudig en geldt voor elk type: het eerste bericht zegt dat dit een assistent is, en de weg naar een mens is vanaf dat moment zichtbaar. Een FAQ-bot met een menu is doorgaans overduidelijk een systeem. Een RAG-assistent die vloeiend Nederlands schrijft, is dat niet.
 </Callout>
 
 ## Human Ahead template
@@ -77,14 +77,14 @@ Bij type twee tot vier praat de klant met een systeem. De AI-verordening kent ee
 
 ## Controleer jezelf
 
-1. Wat is het verschil in soort fout tussen een opzoekassistent en een transactionele assistent?
-2. Wanneer is een FAQ-bot de betere keuze boven een opzoekassistent?
+1. Wat is het verschil in soort fout tussen een RAG-assistent en een transactionele assistent?
+2. Wanneer is een FAQ-bot de betere keuze boven een RAG-assistent?
 
-*Antwoorden: 1 — een opzoekassistent geeft hoogstens een verkeerd antwoord dat een mens of de klant kan corrigeren; een transactionele assistent voert een verkeerde handeling uit die al is gebeurd. 2 — als de vragen voorspelbaar zijn en in een vaste set passen; een FAQ-bot formuleert niets zelf en kan dus niets verzinnen.*
+*Antwoorden: 1 — een RAG-assistent geeft hoogstens een verkeerd antwoord dat een mens of de klant kan corrigeren; een transactionele assistent voert een verkeerde handeling uit die al is gebeurd. 2 — als de vragen voorspelbaar zijn en in een vaste set passen; een FAQ-bot formuleert niets zelf en kan dus niets verzinnen.*
 
 ## Samengevat
 
-- Vier types: FAQ-bot, opzoekassistent, transactionele assistent, agent. Elk kan meer en kan meer kapotmaken.
+- Vier types: FAQ-bot, RAG-assistent, transactionele assistent, agent. Elk kan meer en kan meer kapotmaken.
 - Twee vragen bepalen de keuze: variëren de vragen, en moet het systeem iets doen?
 - Kies het laagste type dat je vragen afdekt. Omhoog kan altijd; terug is duur.
 - Handelingen vragen om begrensde rechten, bevestiging en een logboek. Een formulier is vaak de veiligere versie.

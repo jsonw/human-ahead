@@ -14,7 +14,7 @@
 | 01:30 | De opzet getekend | WorkflowMap met één agent-blok en vijf tools wordt opgebouwd, node voor node. Observatie: geen logica, geen mens, geen uitzondering. |
 | 03:00 | Dinsdag: de dubbele afspraak | Twee mails van dezelfde klant naast elkaar, twee agent-rondes, twee afspraken bij twee monteurs. MistakeCard verschijnt. |
 | 05:00 | Woensdag: de belofte | Klantmail met prijsvraag, agent-antwoord met verkeerd bedrag uit een oude mail. MistakeCard verschijnt. |
-| 07:00 | Donderdag: de lus | Storing in de planningssoftware, teller loopt op tot veertig herhaalpogingen in twintig minuten. MistakeCard verschijnt. |
+| 07:00 | Donderdag: de lus | Storing in de planningssoftware, teller loopt op tot veertig retries in twintig minuten. MistakeCard verschijnt. |
 | 09:30 | Vrijdag: de stilte | Verkeerde roosterdata, monteur die niet komt, niemand die de afspraak heeft gelezen. MistakeCard verschijnt. |
 | 11:00 | De ombouw | BeforeAfter-vergelijking, dan de nieuwe WorkflowMap met logica, AI-stap, mens en uitzonderingspad, node voor node opgebouwd. |
 | 13:00 | Wat je hieruit overneemt | Terugkerende vraag bij elke opzet: wat gebeurt er bij een dubbele mail, een systeem dat niet antwoordt, en wie leest wat er naar de klant gaat. Brug naar volgende les. |
@@ -67,7 +67,7 @@ Wat er van de agent overbleef is het deel dat echt variabel is: op basis van bes
 
 Teken bij elke opzet die je krijgt aangeboden deze workflow-kaart. Staat er geen logica-blok, geen mens en geen uitzondering in, dan is het geen opzet maar een demo. Vraag dan: wat gebeurt er bij een dubbele mail, bij een systeem dat niet antwoordt, en wie leest wat er naar de klant gaat.
 
-Alle vier de incidenten van deze week hadden te maken met betrouwbaarheid, niet met intelligentie. De volgende module begint daar: herhaalpogingen, logboek, time-outs en ontdubbeling, de vier dingen die je toevoegt voordat iets in productie gaat, met of zonder AI.
+Alle vier de incidenten van deze week hadden te maken met betrouwbaarheid, niet met intelligentie. De volgende module begint daar: retries, logboek, time-outs en ontdubbeling, de vier dingen die je toevoegt voordat iets in productie gaat, met of zonder AI.
 
 ## Schermacties
 
@@ -115,4 +115,4 @@ Van Dijk zet de agent niet weg, maar op de juiste plek. Logica vooraf bepaalt of
 
 Wat overblijft van de agent is precies het deel dat variabel is: een goed tijdstip en een passend concept voorstellen op basis van beschikbaarheid en inhoud. Alles wat een regel kon zijn, werd een regel. Alles wat de klant raakt, kreeg een mens ervoor.
 
-Teken bij elke opzet die je krijgt aangeboden deze workflow-kaart. Zonder logica-blok, mens en uitzondering is het geen opzet maar een demo. Alle vier de incidenten van deze week gingen over betrouwbaarheid, niet over intelligentie, en daar begint de volgende module: herhaalpogingen, logboek, time-outs en ontdubbeling.
+Teken bij elke opzet die je krijgt aangeboden deze workflow-kaart. Zonder logica-blok, mens en uitzondering is het geen opzet maar een demo. Alle vier de incidenten van deze week gingen over betrouwbaarheid, niet over intelligentie, en daar begint de volgende module: retries, logboek, time-outs en ontdubbeling.

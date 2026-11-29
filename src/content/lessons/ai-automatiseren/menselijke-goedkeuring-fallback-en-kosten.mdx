@@ -1,7 +1,7 @@
 ## Wat je leert
 
 - Waar de menselijke goedkeuringsstap zit, en hoe je hem bouwt zodat hij niet vervelend wordt.
-- Wat een terugvaloptie is en wat je workflow doet als een dienst langer uitvalt dan drie herhaalpogingen.
+- Wat een fallback is en wat je workflow doet als een dienst langer uitvalt dan drie retries.
 - Hoe je kosten per verwerking berekent en begrenst, vóór de factuur komt.
 
 ## Waarom dit belangrijk is
@@ -36,9 +36,9 @@ De meeste platforms hebben hiervoor een wacht-node: de workflow pauzeert tot er 
 Pas als je log weken laat zien dat een specifieke categorie altijd zonder aanpassing wordt goedgekeurd, kun je voor díe categorie overwegen de stap te verwijderen. Eén categorie tegelijk, met een steekproef die blijft. Nooit voor alles tegelijk, en nooit op gevoel.
 </Callout>
 
-### Terugvaloptie: wat als de dienst een dag weg is
+### Fallback: wat als de dienst een dag weg is
 
-Herhaalpogingen vangen een storing van minuten op. Een terugvaloptie regelt wat er gebeurt als het langer duurt: je CRM is een halve dag onbereikbaar, de AI-dienst heeft een storing, je mailprovider weigert te versturen. De vraag is per actie: wat is de minst slechte uitkomst als dit niet kan?
+Retries vangen een storing van minuten op. Een fallback regelt wat er gebeurt als het langer duurt: je CRM is een halve dag onbereikbaar, de AI-dienst heeft een storing, je mailprovider weigert te versturen. De vraag is per actie: wat is de minst slechte uitkomst als dit niet kan?
 
 Drie standaardantwoorden, in volgorde van voorkeur:
 
@@ -54,12 +54,12 @@ Een platform-abonnement is een vast bedrag. Wat varieert zijn de verwerkingen (o
 
 Neem de leadopvolging uit module 4: één classificatie van een kort bericht, één extractie, één concept van 150 woorden. Per lead stuur je enkele honderden tot een paar duizend tekens naar het model. Bij de prijzen die op het moment van schrijven gangbaar zijn voor kleine modellen, komt dat per lead op een fractie van een cent tot een paar cent. Bij 200 leads per maand is het totaal een paar euro. Dat is het normale scenario.
 
-Het dure scenario zit in drie dingen: lange invoer (iemand plakt een offerte van tien pagina's in het bericht), herhaling (een herhaalpoging die ook de AI-stap herhaalt, een agent in een lus) en volume (een campagne die 2.000 inzendingen in een dag oplevert). Elk daarvan kan de kosten per verwerking of het aantal verwerkingen met een factor tien of meer vergroten.
+Het dure scenario zit in drie dingen: lange invoer (iemand plakt een offerte van tien pagina's in het bericht), herhaling (een retry die ook de AI-stap herhaalt, een agent in een lus) en volume (een campagne die 2.000 inzendingen in een dag oplevert). Elk daarvan kan de kosten per verwerking of het aantal verwerkingen met een factor tien of meer vergroten.
 
 Daarom begrens je, niet in het abonnement maar in de workflow:
 
 - **Knip de invoer af.** Stuur nooit meer dan een vast aantal tekens naar een AI-stap. De eerste 3.000 tekens van een bericht zijn genoeg om te classificeren.
-- **Herhaal AI-stappen niet bij een herhaalpoging.** Bewaar het antwoord van de AI-stap en herhaal alleen de externe actie die faalde.
+- **Herhaal AI-stappen niet bij een retry.** Bewaar het antwoord van de AI-stap en herhaal alleen de externe actie die faalde.
 - **Zet een plafond per uitvoering en per dag.** Maximaal aantal stappen per uitvoering (bij agent-stappen: tien). Maximaal aantal uitvoeringen per dag; daarboven gaat alles in de wachtrij en krijg jij een melding. Een campagne mag drukte geven; hij mag geen onbegrensde rekening geven.
 - **Zet een budgetmelding bij de AI-leverancier.** De meeste bieden een maandlimiet of een waarschuwing bij een drempel. Zet hem op het dubbele van je verwachte normale scenario.
 
@@ -70,40 +70,40 @@ Prijzen van modellen en platforms veranderen vaak. Controleer de actuele tarieve
 ## Zo werkt het
 
 1. **Markeer de onomkeerbare acties** op je workflow-kaart. Zet vlak vóór elk ervan de goedkeuringsstap, met wat de mens moet zien en een verlooptijd.
-2. **Bepaal per externe actie de terugvaloptie.** Wachtrij, mens of optioneel. Schrijf het als één zin bij de node.
+2. **Bepaal per externe actie de fallback.** Wachtrij, mens of optioneel. Schrijf het als één zin bij de node.
 3. **Reken drie scenario's door** op het rekenblad: normaal, lange invoer, piek. Noteer het bedrag per verwerking en per maand.
 4. **Bouw de begrenzingen in.** Afknippen, geen dubbele AI-stappen, plafond per uitvoering en per dag, budgetmelding.
-5. **Test de terugvaloptie door hem te veroorzaken.** Zet de sleutel van het CRM tijdelijk uit en kijk of de inzending in de wachtrij komt en de wachtrij later leegloopt.
+5. **Test de fallback door hem te veroorzaken.** Zet de sleutel van het CRM tijdelijk uit en kijk of de inzending in de wachtrij komt en de wachtrij later leegloopt.
 
 <ExampleBusiness id="mira">
-Mira's goedkeuringsstap is haar eigen concepten-map: elk conceptantwoord staat daar klaar, zij leest en verstuurt. Terugvaloptie bij een storing van de AI-dienst: de aanmelding komt zonder concept in haar inbox met het label 'zelf schrijven'. Kosten: ze rekende haar drie scenario's door en kwam op enkele euro's per maand in het normale geval. Het piekscenario (een LinkedIn-post die viraal gaat en 300 aanmeldingen in een dag geeft) zou nog steeds beperkt zijn, maar ze zette een plafond van vijftig uitvoeringen per dag; alles daarboven komt in de wachtrij en zij krijgt één bericht. Het geld was daarbij het kleinste argument; ze kan simpelweg geen vijftig concepten op een dag lezen.
+Mira's goedkeuringsstap is haar eigen concepten-map: elk conceptantwoord staat daar klaar, zij leest en verstuurt. Fallback bij een storing van de AI-dienst: de aanmelding komt zonder concept in haar inbox met het label 'zelf schrijven'. Kosten: ze rekende haar drie scenario's door en kwam op enkele euro's per maand in het normale geval. Het piekscenario (een LinkedIn-post die viraal gaat en 300 aanmeldingen in een dag geeft) zou nog steeds beperkt zijn, maar ze zette een plafond van vijftig uitvoeringen per dag; alles daarboven komt in de wachtrij en zij krijgt één bericht. Het geld was daarbij het kleinste argument; ze kan simpelweg geen vijftig concepten op een dag lezen.
 </ExampleBusiness>
 
 ## Human Ahead template
 
-<Checklist id="ai-automatiseren-menselijke-goedkeuring-fallback-en-kosten-1" title="Goedkeuring, terugvaloptie en kosten geregeld" items={[
+<Checklist id="ai-automatiseren-menselijke-goedkeuring-fallback-en-kosten-1" title="Goedkeuring, fallback en kosten geregeld" items={[
   "Elke onomkeerbare actie (verzenden, betalen, publiceren, verwijderen, afspraak maken) heeft een mens ervoor",
   "De goedkeuringsstap toont alleen wat nodig is om te beslissen, met twee of drie knoppen en een verlooptijd",
-  "Per externe actie is de terugvaloptie bepaald: wachtrij, mens of optioneel; nooit stil doorgaan",
+  "Per externe actie is de fallback bepaald: wachtrij, mens of optioneel; nooit stil doorgaan",
   "De wachtrij wordt automatisch opnieuw geprobeerd en is zichtbaar voor een collega",
   "Kosten per verwerking zijn doorgerekend in drie scenario's: normaal, lange invoer, piek",
   "Invoer naar AI-stappen wordt afgeknipt op een vast aantal tekens",
-  "Een herhaalpoging herhaalt nooit de AI-stap, alleen de actie die faalde",
+  "Een retry herhaalt nooit de AI-stap, alleen de actie die faalde",
   "Plafond per uitvoering en per dag staat in de workflow; budgetmelding staat bij de AI-leverancier",
 ]} />
 
 ## Controleer jezelf
 
 1. Waar hoort een menselijke goedkeuringsstap?
-2. De AI-dienst heeft een storing van drie uur. Je workflow classificeert en schrijft concepten. Wat is de juiste terugvaloptie per stap?
+2. De AI-dienst heeft een storing van drie uur. Je workflow classificeert en schrijft concepten. Wat is de juiste fallback per stap?
 3. Noem de drie dingen die de kosten per verwerking met een factor tien kunnen vergroten.
 
-*Antwoorden: 1 — vóór de actie die niet terug te draaien is of die een klant raakt; niet overal, wel elke onomkeerbare. 2 — classificatie: alles naar 'onzeker' en naar een mens, want zonder label kan de workflow niet routeren; concept: doorgaan met de melding 'geen concept, zelf schrijven', want die stap is optioneel. 3 — lange invoer, herhaling (herhaalpogingen die de AI-stap meenemen, agents in een lus) en piekvolume.*
+*Antwoorden: 1 — vóór de actie die niet terug te draaien is of die een klant raakt; niet overal, wel elke onomkeerbare. 2 — classificatie: alles naar 'onzeker' en naar een mens, want zonder label kan de workflow niet routeren; concept: doorgaan met de melding 'geen concept, zelf schrijven', want die stap is optioneel. 3 — lange invoer, herhaling (retries die de AI-stap meenemen, agents in een lus) en piekvolume.*
 
 ## Samengevat
 
 - Een mens vóór elke onomkeerbare actie, op één plek, met alleen wat nodig is om te beslissen, en met een verlooptijd.
-- Terugvaloptie is wat er gebeurt na de herhaalpogingen: wachtrij, mens of optioneel. Nooit stil doorgaan.
+- Fallback is wat er gebeurt na de retries: wachtrij, mens of optioneel. Nooit stil doorgaan.
 - Reken kosten per verwerking in drie scenario's; begrens in de workflow met afknippen, geen dubbele AI-stappen en een plafond.
 - De goedkeuring mag pas weg als de log weken laat zien dat hij voor die ene categorie nooit iets verandert.
 

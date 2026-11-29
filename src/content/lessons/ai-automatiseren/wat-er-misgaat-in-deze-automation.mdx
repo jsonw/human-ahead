@@ -47,7 +47,7 @@ Wat opvalt aan deze tekening: er is geen logica-blok, geen mens, geen uitzonderi
 
 Van Dijk zette de agent niet weg; ze zetten hem op de juiste plek. De vraag was niet 'agent of niet' maar: welke stappen hebben vaste regels, welke zijn variabel, en welke raken de klant.
 
-<BeforeAfter beforeLabel="Agent-opzet" afterLabel="Workflow met AI-stap en mens" before={<p>Eén agent met vijf tools, inclusief afspraak aanmaken en mail versturen. Geen ontdubbeling, geen plafond, geen mens. Vier incidenten in de eerste week, kosten onvoorspelbaar, kantoormedewerker besteedt haar tijd aan herstellen.</p>} after={<p>Logica vooraf: bestaande zaak of nieuw. AI-stap classificeert urgentie en type. Vaste regels kiezen de monteur op regio en specialisme. Een agent-stap met alleen leestools stelt een tijdstip voor en schrijft een concept. De kantoormedewerker bevestigt afspraak en mail met één klik. Plafond, herhaalpogingen en melding bij storing.</p>} metric="Van vier incidenten per week naar nul, bij dertig seconden handwerk per melding" />
+<BeforeAfter beforeLabel="Agent-opzet" afterLabel="Workflow met AI-stap en mens" before={<p>Eén agent met vijf tools, inclusief afspraak aanmaken en mail versturen. Geen ontdubbeling, geen plafond, geen mens. Vier incidenten in de eerste week, kosten onvoorspelbaar, kantoormedewerker besteedt haar tijd aan herstellen.</p>} after={<p>Logica vooraf: bestaande zaak of nieuw. AI-stap classificeert urgentie en type. Vaste regels kiezen de monteur op regio en specialisme. Een agent-stap met alleen leestools stelt een tijdstip voor en schrijft een concept. De kantoormedewerker bevestigt afspraak en mail met één klik. Plafond, retries en melding bij storing.</p>} metric="Van vier incidenten per week naar nul, bij dertig seconden handwerk per melding" />
 
 <WorkflowMap title="De ombouw" nodes={[
   { kind: "trigger", label: "Mail in storingen-inbox" },
@@ -82,4 +82,4 @@ Teken bij elke opzet die je krijgt aangeboden de workflow-kaart. Als er geen log
 
 ## Volgende les
 
-Alle vier de incidenten hadden te maken met betrouwbaarheid, niet met intelligentie. Module 6 begint daar: **Herhaalpogingen, logboek, time-outs en ontdubbeling** zijn de vier dingen die je toevoegt voordat iets in productie gaat, ongeacht of er AI in zit.
+Alle vier de incidenten hadden te maken met betrouwbaarheid, niet met intelligentie. Module 6 begint daar: **Retries, logboek, time-outs en ontdubbeling** zijn de vier dingen die je toevoegt voordat iets in productie gaat, ongeacht of er AI in zit.

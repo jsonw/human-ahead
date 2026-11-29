@@ -43,13 +43,13 @@ export const aiMarketing: Course = {
       title: "Klantonderzoek",
       promise: "Je weet wat klanten zeggen — en hoe vertekend dat beeld is.",
       lessons: [
-        { slug: "review-mining-en-interviewsynthese", scene: "review-mining", version: 2, title: "Reviews uitpluizen en interviews samenvatten", kind: "explain", minutes: 16, summary: "Honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en letterlijke taal." },
+        { slug: "review-mining-en-interviewsynthese", scene: "review-mining", version: 2, title: "Review mining en interviews samenvatten", kind: "explain", minutes: 16, summary: "Met review mining honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en de letterlijke woorden van klanten (voice of customer)." },
         { slug: "concurrentie-en-zoekvragen", scene: "concurrentie-en-zoekvragen", version: 2, title: "Concurrentie en zoekvragen", kind: "read", minutes: 12, summary: "Wat concurrenten beloven, wat klanten zoeken, en waar het gat zit." },
         { slug: "steekproefbias-en-grenzen", scene: "steekproefbias-en-grenzen", version: 2, title: "Steekproefbias en grenzen", kind: "read", minutes: 10, summary: "Reviews schrijven de boze en de blije. Waarom AI-synthese dat versterkt en hoe je corrigeert." },
         { slug: "onderzoek-je-eigen-klanten", scene: "onderzoek-je-eigen-klanten", version: 2, title: "Onderzoek je eigen klanten", kind: "exercise", minutes: 35, summary: "Verzamel echte klantuitingen en clusters ze tot vijf pijnpunten in de taal van de klant." },
       ],
       quiz: [
-        { id: "c4m2q1", kind: "scenario", prompt: "AI vat 300 reviews samen als 'klanten zijn overwegend tevreden'. Wat ontbreekt?", options: [{ id: "a", text: "Niets" }, { id: "b", text: "De kleine groep met het grootste probleem, en de letterlijke woorden van klanten", correct: true }, { id: "c", text: "Een cijfer" }], explanation: "Samenvatten middelt uit. Marketing leeft van de specifieke klacht en de letterlijke klantzin. Eerst classificeren, dan per groep kijken." },
+        { id: "c4m2q1", kind: "scenario", prompt: "AI vat 300 reviews samen als 'klanten zijn overwegend tevreden'. Wat ontbreekt?", options: [{ id: "a", text: "Niets" }, { id: "b", text: "De kleine groep met het grootste probleem, en de letterlijke woorden van klanten", correct: true }, { id: "c", text: "Een cijfer" }], explanation: "Samenvatten middelt uit. Marketing leeft van de specifieke klacht en de letterlijke klantzin. Eerst classificeren (thema en sentiment per review), dan tellen en per thema lezen." },
         { id: "c4m2q2", kind: "single", prompt: "Welke klanten schrijven reviews?", options: [{ id: "a", text: "Een representatieve steekproef" }, { id: "b", text: "Vooral de zeer tevreden en de zeer ontevreden", correct: true }, { id: "c", text: "Alleen ontevreden klanten" }], explanation: "De stille middengroep ontbreekt. Reviews zijn waardevol voor taal en pijnpunten, niet voor het meten van tevredenheid." },
       ],
     },
@@ -58,9 +58,9 @@ export const aiMarketing: Course = {
       title: "Positionering en boodschap",
       promise: "Je hebt een boodschap die van jou is, met bewijs erbij.",
       lessons: [
-        { slug: "waardepropositie-en-boodschaphierarchie", scene: "boodschaphierarchie", version: 2, title: "Waardepropositie en boodschaphiërarchie", kind: "explain", minutes: 16, summary: "Eén hoofdbelofte, drie onderbouwingen, bewijs per onderbouwing. Hoe AI je helpt varianten te maken en de beste te kiezen." },
+        { slug: "waardepropositie-en-boodschaphierarchie", scene: "boodschaphierarchie", version: 2, title: "Waardepropositie en boodschaphiërarchie", kind: "explain", minutes: 16, summary: "Eén hoofdbelofte, drie onderbouwingen (reasons to believe), bewijs per onderbouwing. Hoe AI je helpt varianten te maken en de beste te kiezen." },
         { slug: "bezwaren-en-bewijs", scene: "bezwaren-en-bewijs", version: 2, title: "Bezwaren en bewijs", kind: "read", minutes: 12, summary: "Laat AI je klant spelen en alle bezwaren opnoemen. Dan zoek je per bezwaar het bewijs." },
-        { slug: "je-stem-vastleggen", scene: "je-stem-vastleggen", version: 2, title: "Je stem vastleggen", kind: "exercise", minutes: 25, summary: "Een toonprofiel dat AI kan volgen, gebouwd uit je eigen beste teksten." },
+        { slug: "je-stem-vastleggen", scene: "je-stem-vastleggen", version: 2, title: "Je stem vastleggen", kind: "exercise", minutes: 25, summary: "Een stemprofiel dat AI kan volgen: je tone of voice op één pagina, gebouwd uit je eigen beste teksten." },
       ],
       quiz: [
         { id: "c4m3q1", kind: "single", prompt: "Je laat AI twintig waardeproposities genereren. Wat is de volgende stap?", options: [{ id: "a", text: "De mooiste kiezen" }, { id: "b", text: "Elke variant toetsen aan je klantonderzoek: welke gebruikt de taal en het pijnpunt van de klant?", correct: true }, { id: "c", text: "Ze allemaal gebruiken" }], explanation: "Genereren is makkelijk. Kiezen op basis van onderzoek is het werk. Zonder die toets kies je op smaak en klink je als iedereen." },
@@ -72,7 +72,7 @@ export const aiMarketing: Course = {
       title: "Campagneontwikkeling",
       promise: "Je hebt een campagne over alle kanalen, vanuit één idee.",
       lessons: [
-        { slug: "het-grote-idee-en-het-kanaalplan", scene: "grote-idee-kanaalplan", version: 2, title: "Het grote idee en het kanaalplan", kind: "explain", minutes: 14, summary: "Eén idee dat op elk kanaal werkt, en per kanaal wat het moet doen." },
+        { slug: "het-grote-idee-en-het-kanaalplan", scene: "grote-idee-kanaalplan", version: 2, title: "Het grote idee en het kanaalplan", kind: "explain", minutes: 14, summary: "Eén big idea dat op elk kanaal werkt, en per kanaal welke rol het heeft." },
         { slug: "we-bouwen-een-campagne-van-idee-tot-landingspagina", scene: "we-bouwen-een-campagne-van-idee-tot-landingspagina", version: 2, title: "We bouwen een campagne: van idee tot landingspagina", kind: "watch-me-build", minutes: 30, summary: "Bouwles: landingspagina-concept, e-mailreeks, posts voor sociale media en advertentievarianten, allemaal uit dezelfde briefing.", video: { provider: "placeholder", id: "c4-campaign-build", durationSeconds: 1800 } },
         { slug: "varianten-maken-zonder-te-verwateren", scene: "varianten-maken-zonder-te-verwateren", version: 2, title: "Varianten maken zonder te verwateren", kind: "exercise", minutes: 30, summary: "Maak per kanaal drie varianten en kies met een vast criterium, niet op gevoel." },
       ],
@@ -86,7 +86,7 @@ export const aiMarketing: Course = {
       title: "Personalisatie",
       promise: "Je personaliseert waar het helpt en laat het waar het eng wordt.",
       lessons: [
-        { slug: "gepaste-personalisatie", scene: "gepaste-personalisatie", version: 2, title: "Gepaste personalisatie", kind: "explain", minutes: 14, summary: "Segmenteren op gedrag en context in plaats van op persoonskenmerken. Waar de grens ligt." },
+        { slug: "gepaste-personalisatie", scene: "gepaste-personalisatie", version: 2, title: "Gepaste personalisatie", kind: "explain", minutes: 14, summary: "Segmenteren op gedrag en context (first-party data) in plaats van op persoonskenmerken. Waar de grens ligt." },
         { slug: "avg-en-personalisatie", scene: "avg-en-personalisatie", version: 2, title: "AVG en personalisatie", kind: "read", minutes: 14, summary: "Grondslag, doelbinding, dataminimalisatie. Wat je mag met wat je hebt — in gewone taal, geen juridisch advies." },
       ],
       quiz: [
@@ -99,13 +99,13 @@ export const aiMarketing: Course = {
       title: "Meting",
       promise: "Je weet wat werkt, wat je niet kunt weten, en wat je volgende experiment is.",
       lessons: [
-        { slug: "doel-nulmeting-en-conversie", scene: "doel-nulmeting-conversie", version: 2, title: "Doel, nulmeting en conversie", kind: "explain", minutes: 14, summary: "Zonder nulmeting is elke stijging een gevoel. Hoe je vóór de campagne meet." },
-        { slug: "cac-attributiegrenzen-en-experimenten", scene: "cac-attributiegrenzen-en-experimenten", version: 2, title: "CAC, attributiegrenzen en experimenten", kind: "read", minutes: 14, summary: "Wat een klant je kost, waarom je niet alles kunt toewijzen, en hoe je toch leert." },
+        { slug: "doel-nulmeting-en-conversie", scene: "doel-nulmeting-conversie", version: 2, title: "Doel, nulmeting en conversie", kind: "explain", minutes: 14, summary: "Zonder nulmeting is elke stijging een gevoel. Hoe je vóór de campagne meet, en waarom likes vanity metrics zijn." },
+        { slug: "cac-attributiegrenzen-en-experimenten", scene: "cac-attributiegrenzen-en-experimenten", version: 2, title: "CAC, attributiegrenzen en experimenten", kind: "read", minutes: 14, summary: "Wat een nieuwe klant je kost (CAC), waarom geen attributiemodel precies zegt welk kanaal hem opleverde, en hoe je met experimenten toch leert." },
         { slug: "eindproject-30-day-growth-campaign", scene: "eindproject-30-day-growth-campaign", version: 2, title: "Eindproject: Groeicampagne van 30 dagen", kind: "project", minutes: 60, summary: "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document — klaar om morgen te starten." },
       ],
       quiz: [
         { id: "c4m6q1", kind: "single", prompt: "Je campagne start en de omzet stijgt 20%. Wat kun je concluderen?", options: [{ id: "a", text: "De campagne werkte" }, { id: "b", text: "Pas na vergelijking met de nulmeting en uitsluiting van andere oorzaken kun je iets zeggen", correct: true }, { id: "c", text: "Niets" }], explanation: "Seizoen, een concurrent die wegvalt, een eerder gestarte actie — correlatie is geen bewijs. Daarom meet je vooraf en vergelijk je waar mogelijk met een controlegroep." },
-        { id: "c4m6q2", kind: "reflection", prompt: "Wat is de ene conversie waar je deze campagne op beoordeelt?", explanation: "Eén primaire conversie. Alles daarnaast is context." },
+        { id: "c4m6q2", kind: "reflection", prompt: "Wat is de ene conversie waar je deze campagne op beoordeelt?", explanation: "Eén primaire conversie. Likes, bereik en kliks zijn context: vanity metrics en micro-conversies, geen bewijs dat het werkte." },
       ],
     },
   ],

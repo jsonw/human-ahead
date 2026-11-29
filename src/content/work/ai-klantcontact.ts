@@ -16,7 +16,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Vraag van de webshop", head: true },
           { text: "'Een chatbot, zodat we 's avonds niet meer hoeven te antwoorden.'" },
           { text: "Beslisregel", head: true, mark: "new" },
-          { text: "Begin waar AI **de medewerker helpt**: een fout blijft dan binnen.", mark: "new" },
+          { text: "Begin bij **agent assist**: AI helpt de medewerker, en een fout blijft dan binnen.", mark: "new" },
           { text: "Een chatbot die alles beantwoordt, stuurt een fout rechtstreeks naar de klant.", mark: "new" },
           { text: "Toepassingen", head: true, mark: "new" },
           { text: "Nog leeg. Per toepassing: wat AI doet, wie beslist, en de controle.", mark: "new" },
@@ -25,10 +25,10 @@ export const work: Record<string, WorkInput> = {
       {
         step: "triage",
         at: "ai",
-        say: "Triage is de eerste toepassing: AI deelt in, een mens beantwoordt. Een fout komt bij een collega terecht.",
+        say: "Triage is de eerste toepassing: vragen sorteren voordat iemand ze beantwoordt. AI deelt in, een mens beantwoordt. Een fout komt bij een collega terecht.",
         lines: [
           { text: "Beslisregel", head: true },
-          { text: "Begin waar AI de medewerker helpt: een fout blijft dan binnen." },
+          { text: "Begin bij agent assist: AI helpt de medewerker, en een fout blijft dan binnen." },
           { text: "Toepassingen", head: true },
           { text: "1 Triage: AI deelt elke mail in op **onderwerp en urgentie** en stuurt hem door.", mark: "new" },
           { text: "Levertijd en retour: normaal. Klacht ('ketting knapte'): hoog, naar de teamleider.", mark: "new" },
@@ -41,7 +41,7 @@ export const work: Record<string, WorkInput> = {
         say: "Zoeken komt erbij. De controle zit in de kennisbank zelf: wat verouderd is, vindt AI ook.",
         lines: [
           { text: "Beslisregel", head: true },
-          { text: "Begin waar AI de medewerker helpt: een fout blijft dan binnen." },
+          { text: "Begin bij agent assist: AI helpt de medewerker, en een fout blijft dan binnen." },
           { text: "Toepassingen", head: true },
           { text: "1 Triage: AI deelt in op onderwerp en urgentie, een mens beantwoordt." },
           { text: "2 Zoeken: AI vindt passages in handleidingen, voorwaarden en eerdere antwoorden.", mark: "new" },
@@ -55,12 +55,12 @@ export const work: Record<string, WorkInput> = {
         say: "Concepten worden het startpunt: AI schrijft met bron, Ilse leest en verstuurt. Wat ze aanpast, zegt wat de kennisbank mist.",
         lines: [
           { text: "Beslisregel", head: true },
-          { text: "Begin waar AI de medewerker helpt: een fout blijft dan binnen." },
+          { text: "Begin bij agent assist: AI helpt de medewerker, en een fout blijft dan binnen." },
           { text: "Toepassingen", head: true },
           { text: "1 Triage: AI deelt in op onderwerp en urgentie, een mens beantwoordt." },
           { text: "2 Zoeken: AI vindt passages, de medewerker formuleert. Controle: geen verouderde regels." },
           { text: "3 Concepten: AI schrijft een antwoord in jullie toon, **met de bron eronder**.", mark: "new" },
-          { text: "De medewerker leest, past aan en verstuurt. **Hier begin je.**", mark: "new" },
+          { text: "Human-in-the-loop: de medewerker leest, past aan en verstuurt. **Hier begin je.**", mark: "new" },
           { text: "Controle: noteer wat vaak wordt aangepast. Dat mist de kennisbank.", mark: "new" },
         ],
       },
@@ -70,7 +70,7 @@ export const work: Record<string, WorkInput> = {
         say: "Samenvatten scheelt leestijd, maar bij emotie of een klacht lees je het origineel. Dat wordt de uitzondering in het plan.",
         lines: [
           { text: "Beslisregel", head: true },
-          { text: "Begin waar AI de medewerker helpt: een fout blijft dan binnen." },
+          { text: "Begin bij agent assist: AI helpt de medewerker, en een fout blijft dan binnen." },
           { text: "Toepassingen", head: true },
           { text: "1 Triage: AI deelt in, een mens beantwoordt." },
           { text: "2 Zoeken: AI vindt, de medewerker formuleert." },
@@ -86,12 +86,12 @@ export const work: Record<string, WorkInput> = {
         say: "Zelfservice is het meest zichtbaar en het meest risicovol: er zit geen mens tussen. Het plan zet het op één onderwerp.",
         lines: [
           { text: "Beslisregel", head: true },
-          { text: "Begin waar AI de medewerker helpt: een fout blijft dan binnen." },
+          { text: "Begin bij agent assist: AI helpt de medewerker, en een fout blijft dan binnen." },
           { text: "Toepassingen", head: true },
           { text: "1 Triage, 2 Zoeken, 3 Concepten (hier begin je), 4 Samenvatten (origineel bij emotie)." },
           { text: "6 Zelfservice: een assistent antwoordt klanten uit de kennisbank, **zonder mens ertussen**.", mark: "new" },
           { text: "Alleen op één onderwerp, zoals levertijd.", mark: "new" },
-          { text: "Buiten de kennisbank: 'Daar geef ik geen antwoord op. Wil je een medewerker spreken?'", mark: "new" },
+          { text: "Fallback buiten de kennisbank: 'Daar geef ik geen antwoord op. Wil je een medewerker spreken?'", mark: "new" },
         ],
       },
       {
@@ -100,7 +100,7 @@ export const work: Record<string, WorkInput> = {
         say: "Het complete plan: eerst classificeren, dan concepten met een mens als vangnet. Zelfservice komt pas als de kennis bewezen klopt.",
         lines: [
           { text: "Beslisregel", head: true },
-          { text: "Begin waar AI **de medewerker helpt**: een fout blijft dan binnen.", mark: "key" },
+          { text: "Begin bij **agent assist**: AI helpt de medewerker, en een fout blijft dan binnen.", mark: "key" },
           { text: "Volgorde", head: true, mark: "new" },
           { text: "Eerst: classificeer **honderd echte vragen**. Dan weet je welke onderwerpen het vaakst komen.", mark: "new" },
           { text: "Dan: concepten die een medewerker controleert en verstuurt.", mark: "key" },
@@ -257,7 +257,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "kwaliteit",
         at: "kb",
-        say: "Van map naar artikel: vijf velden per antwoord, plus de grens. De documenten blijven de bron.",
+        say: "Van map naar artikel: vijf velden per antwoord, plus de grens. Die grens is een guardrail: wat het systeem nooit mag toezeggen. De documenten blijven de bron.",
         lines: [
           { text: "Kennisbank, antwoord 7", head: true, mark: "new" },
           { text: "Vraag: Hoe lang duurt het voordat alles geleverd is?", mark: "new" },
@@ -379,7 +379,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "velden",
         at: "grens",
-        say: "Het antwoord krijgt eigenaar, controledatum, bron en grens. De grens is het veld dat mensen vaak overslaan.",
+        say: "Het antwoord krijgt eigenaar, controledatum, bron en grens. De grens, in AI-tools een guardrail, is het veld dat mensen vaak overslaan.",
         lines: [
           { text: "Regel: Kan het ook online?", head: true },
           { text: "Antwoord: Je kiest zelf: op locatie of online. Beide kosten hetzelfde. Videolink een dag vooraf." },
@@ -453,7 +453,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Vier types", head: true },
           { text: "FAQ-bot: toont een vast antwoord. Ergste: vraag niet herkend." },
-          { text: "Opzoekassistent: zoekt en formuleert zelf. Ergste: een verkeerd antwoord." },
+          { text: "RAG-assistent: zoekt in de kennisbank en formuleert zelf. Ergste: een verkeerd antwoord." },
           { text: "Transactionele assistent: doet iets, begrensd. Ergste: een verkeerde handeling." },
           { text: "Agent: kiest zelf stappen en tools. Ergste: een reeks handelingen die niemand voorzag." },
           { text: "Vraag bij elke demo", head: true },
@@ -466,7 +466,7 @@ export const work: Record<string, WorkInput> = {
         say: "De FAQ-bot als eerste optie: hij formuleert niets zelf en zegt eerlijk wanneer hij een vraag niet kent.",
         lines: [
           { text: "Vier types", head: true },
-          { text: "FAQ-bot, opzoekassistent, transactionele assistent, agent: oplopende kracht en risico." },
+          { text: "FAQ-bot, RAG-assistent, transactionele assistent, agent: oplopende kracht en risico." },
           { text: "FAQ-bot", head: true, mark: "new" },
           { text: "Past als de vragen **voorspelbaar** zijn.", mark: "new" },
           { text: "'Wat kost verzenden?': vast antwoord, € 4,95, boven € 50 gratis.", mark: "new" },
@@ -476,13 +476,13 @@ export const work: Record<string, WorkInput> = {
       {
         step: "retrieval",
         at: "retrieval",
-        say: "De opzoekassistent legt het verband tussen 'kan die terug' en 'retour', en noemt de bron. Voor veel kleine bedrijven is dit genoeg.",
+        say: "De RAG-assistent (retrieval-augmented generation: eerst ophalen, dan formuleren) legt het verband tussen 'kan die terug' en 'retour', en noemt de bron. Voor veel kleine bedrijven is dit genoeg.",
         lines: [
           { text: "Vier types", head: true },
-          { text: "FAQ-bot, opzoekassistent, transactionele assistent, agent: oplopende kracht en risico." },
+          { text: "FAQ-bot, RAG-assistent, transactionele assistent, agent: oplopende kracht en risico." },
           { text: "FAQ-bot", head: true },
           { text: "Past als de vragen voorspelbaar zijn. Onbekende vraag: eerlijk 'geen antwoord'." },
-          { text: "Opzoekassistent", head: true, mark: "new" },
+          { text: "RAG-assistent", head: true, mark: "new" },
           { text: "Past als de vragen **sterk variëren**: 'kan die terug' vindt de regel over retour.", mark: "new" },
           { text: "Noemt de bron: retourbeleid, artikel 2.", mark: "new" },
           { text: "Risico: verkeerd ophalen, of twee regels onjuist combineren.", mark: "new" },
@@ -496,11 +496,11 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "FAQ-bot", head: true },
           { text: "Voorspelbare vragen. Onbekende vraag: eerlijk 'geen antwoord'." },
-          { text: "Opzoekassistent", head: true },
+          { text: "RAG-assistent", head: true },
           { text: "Variërende vragen. Noemt de bron. Risico: verkeerd ophalen of combineren." },
           { text: "Transactionele assistent", head: true, mark: "new" },
           { text: "Doet iets: orderstatus nakijken, afspraak verzetten, retour starten.", mark: "new" },
-          { text: "Alleen met **begrensde rechten**, een **bevestiging vooraf** en een logregel erna.", mark: "new" },
+          { text: "Alleen met **begrensde rechten** (least privilege), een **bevestiging vooraf** en een logregel erna.", mark: "new" },
           { text: "Agent", head: true, mark: "new" },
           { text: "Krachtigst en minst voorspelbaar. In klantcontact wil je dat zelden.", mark: "new" },
         ],
@@ -517,7 +517,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Moet er toch iets gebeuren? Een formulier is vaak de veiligere versie.", mark: "new" },
           { text: "Types", head: true },
           { text: "FAQ-bot: voorspelbare vragen, vaste antwoorden." },
-          { text: "Opzoekassistent: variërende vragen, antwoord met bron." },
+          { text: "RAG-assistent: variërende vragen, antwoord met bron." },
           { text: "Transactioneel: begrensde rechten, bevestiging, logregel. Agent: zelden." },
         ],
       },
@@ -567,7 +567,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Feiten", head: true, mark: "new" },
           { text: "Gebruik **alleen de kennisbank**: retour binnen dertig dagen, terugbetaling binnen veertien dagen.", mark: "new" },
           { text: "Zeg nooit iets toe buiten die grens.", mark: "new" },
-          { text: "Staat het er niet in? Zeg: '**Dat weet ik niet zeker.** Dat laat ik nakijken.'", mark: "new" },
+          { text: "Fallback als het er niet in staat: '**Dat weet ik niet zeker.** Dat laat ik nakijken.'", mark: "new" },
           { text: "Nulmeting", head: true },
           { text: "'Lisa' beloofde een retour op dag 45, verzon een maat en gaf korting." },
         ],
@@ -646,8 +646,8 @@ export const work: Record<string, WorkInput> = {
 
   // Uitleg over RAG: het werkstuk is de instructie die met de opgehaalde regels naar het model gaat.
   "rag-ophalen-context-antwoorden": {
-    title: "Instructie voor de opzoekassistent van de warmtepompinstallateur",
-    name: "instructie-opzoekassistent.txt",
+    title: "Instructie voor de RAG-assistent van de warmtepompinstallateur",
+    name: "instructie-rag-assistent.txt",
     kind: "prompt",
     versions: [
       {
@@ -668,7 +668,7 @@ export const work: Record<string, WorkInput> = {
         at: "zoeker",
         say: "Eerst ophalen: het systeem zoekt in de kennisbank op betekenis en geeft een paar regels mee.",
         lines: [
-          { text: "Stap 1: ophalen", head: true, mark: "new" },
+          { text: "Stap 1: ophalen (retrieval)", head: true, mark: "new" },
           { text: "Zoek in de kennisbank op **betekenis**, niet alleen op trefwoord.", mark: "new" },
           { text: "Geef een paar regels mee, bijvoorbeeld drie tot vijf.", mark: "new" },
           { text: "Subsidievraag: regel 12 (subsidie) en regel 9 (levertijd). Regel 4 (garantie) niet.", mark: "new" },
@@ -733,7 +733,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Stap 1: ophalen", head: true },
           { text: "Zoek op betekenis. Geef drie tot vijf regels mee." },
-          { text: "Geen passende regel", head: true, mark: "new" },
+          { text: "Fallback: geen passende regel", head: true, mark: "new" },
           { text: "Vindt ophalen **0 passende regels**, dan schrijft het model geen concept.", mark: "new" },
           { text: "De medewerker krijgt de vraag met de melding: geen passende regel.", mark: "new" },
           { text: "Voorbeeld: 'Kunnen jullie bij het plaatsen ook mijn zonnepanelen verplaatsen?'", mark: "new" },
@@ -746,11 +746,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "samengevat",
         at: "medewerker",
-        say: "De complete opzet: ophalen, context geven, antwoorden met bron, en een eigen route als er geen regel is.",
+        say: "De complete opzet: ophalen, context geven, antwoorden met bron, en een fallback als er geen regel is.",
         lines: [
           { text: "Stap 1: ophalen", head: true },
           { text: "Zoek op betekenis. Geef drie tot vijf regels mee." },
-          { text: "Geen passende regel? Geen concept; de medewerker krijgt de vraag.", mark: "key" },
+          { text: "Fallback bij geen passende regel: geen concept, de medewerker krijgt de vraag.", mark: "key" },
           { text: "Stap 2: het pakket voor het model", head: true },
           { text: "Beantwoord de vraag **alleen met de regels hieronder**.", mark: "key" },
           { text: "Noem de regel die je gebruikt. Staat het er niet in, zeg dat dan." },
@@ -1092,7 +1092,7 @@ export const work: Record<string, WorkInput> = {
         at: "transcript",
         say: "De transcriptie zet het gesprek om in tekst. Voor het sjabloon telt één regel: de vraag.",
         lines: [
-          { text: "Invoer", head: true, mark: "new" },
+          { text: "Input", head: true, mark: "new" },
           { text: "Uit de transcriptie **alleen de vraag**: 'Wanneer komt de monteur nou eigenlijk?'", mark: "new" },
           { text: "Wie de vraag stelde, doet er voor het systeem niet toe.", mark: "new" },
           { text: "Sjabloon", head: true },
@@ -1104,7 +1104,7 @@ export const work: Record<string, WorkInput> = {
         at: "triage",
         say: "De triage kiest één van drie toonstanden, of escaleert. Bij escaleren schrijft het systeem geen antwoord.",
         lines: [
-          { text: "Invoer", head: true },
+          { text: "Input", head: true },
           { text: "Alleen de vraag uit de transcriptie." },
           { text: "Toonstand (kies er één)", head: true, mark: "new" },
           { text: "**Neutraal**: 'Wanneer komt de monteur?'", mark: "new" },
@@ -1119,7 +1119,7 @@ export const work: Record<string, WorkInput> = {
         at: "kennis",
         say: "Het sjabloon krijgt een vaste kern uit de kennisbank en een schil per toonstand. Herformuleren mag, aanvullen niet.",
         lines: [
-          { text: "Invoer en toonstand", head: true },
+          { text: "Input en toonstand", head: true },
           { text: "De vraag uit de transcriptie. Neutraal, wachtend of teleurgesteld; anders escaleren." },
           { text: "Schil bij 'wachtend'", head: true, mark: "new" },
           { text: "'Ik snap dat u hier al even op wacht.'", mark: "new" },
@@ -1135,13 +1135,13 @@ export const work: Record<string, WorkInput> = {
         at: "crm",
         say: "De medewerker beslist en praat met de klant. Elke aanpassing heeft een oorzaak, en het gesprek landt in het CRM.",
         lines: [
-          { text: "Invoer en toonstand", head: true },
+          { text: "Input en toonstand", head: true },
           { text: "De vraag uit de transcriptie. Neutraal, wachtend of teleurgesteld; anders escaleren." },
           { text: "Schil en kern", head: true },
           { text: "Wachtend: 'Ik snap dat u hier al even op wacht.' + kern: afgesproken dag, 8 tot 12 uur." },
           { text: "Herformuleren mag, aanvullen niet." },
           { text: "Medewerker", head: true, mark: "new" },
-          { text: "Leest, past aan en zegt het antwoord zelf. **Alleen de medewerker praat met de klant.**", mark: "new" },
+          { text: "Human-in-the-loop: leest, past aan en zegt het antwoord zelf. **Alleen de medewerker praat met de klant.**", mark: "new" },
           { text: "Feit ontbreekt? Kennisbankregel aanvullen. Toon klopt niet? Openingszin aanpassen.", mark: "new" },
           { text: "In het CRM", head: true, mark: "new" },
           { text: "Vraag · toonstand · wat gezegd is · wat aangepast is · vervolg", mark: "new" },
@@ -1320,10 +1320,10 @@ export const work: Record<string, WorkInput> = {
           { text: "1. Kennisstructuur", head: true },
           { text: "24 regels, drie eigenaren, elke regel met een gevulde grens." },
           { text: "2. Bottype en onderbouwing", head: true, mark: "new" },
-          { text: "Type: **opzoekassistent**, alleen informeren.", mark: "new" },
+          { text: "Type: **RAG-assistent**, alleen informeren.", mark: "new" },
           { text: "Afgedekt: planning, facturen, subsidie (71 procent van de vragen).", mark: "new" },
           { text: "Niet: storingen en klachten, die gaan altijd naar een mens.", mark: "new" },
-          { text: "Start: als **conceptantwoord** voor de kantoormedewerker.", mark: "new" },
+          { text: "Start: als **conceptantwoord** voor de kantoormedewerker (human-in-the-loop).", mark: "new" },
           { text: "Afgewezen: een transactionele assistent voor afspraken. Een planningslink in de mail doet hetzelfde.", mark: "new" },
           { text: "Nog te vullen", head: true },
           { text: "3. Escalatieregels · 4. Toonprofiel · 5. Meetplan · Bijlage" },
@@ -1335,7 +1335,7 @@ export const work: Record<string, WorkInput> = {
         say: "Hoofdstuk 3 en 4: escalatieregels met de regel boven alles, en een toonprofiel dat letterlijk zegt wat het systeem is.",
         lines: [
           { text: "1. Kennisstructuur · 2. Bottype", head: true },
-          { text: "24 regels met grens. Opzoekassistent als concept; storingen en klachten naar een mens." },
+          { text: "24 regels met grens. RAG-assistent als concept; storingen en klachten naar een mens." },
           { text: "3. Escalatieregels", head: true, mark: "new" },
           { text: "Boven alles: vraagt de klant om een mens, dan **krijgt hij een mens**.", mark: "new" },
           { text: "Zes triggers, elk met een ontvanger (naam of rol) en een termijn die je kunt halen.", mark: "new" },
@@ -1353,7 +1353,7 @@ export const work: Record<string, WorkInput> = {
         say: "Hoofdstuk 5: per cijfer een bron en een ritme, en een beslisregel om een niveau omhoog of omlaag te gaan.",
         lines: [
           { text: "1 t/m 4", head: true },
-          { text: "Kennisstructuur met grenzen, opzoekassistent als concept, zes triggers, toonprofiel." },
+          { text: "Kennisstructuur met grenzen, RAG-assistent als concept, zes triggers, toonprofiel." },
           { text: "5. Meetplan", head: true, mark: "new" },
           { text: "Correcties op concepten: helpdesk, wekelijks", mark: "new" },
           { text: "Onveilige antwoorden: **steekproef, elke maandag**. Plus meldknop en klantreacties.", mark: "new" },
@@ -1389,7 +1389,7 @@ export const work: Record<string, WorkInput> = {
           { text: "1. Kennisstructuur", head: true },
           { text: "24 regels, drie eigenaren, **elke regel met een grens**.", mark: "key" },
           { text: "2. Bottype en onderbouwing", head: true },
-          { text: "Opzoekassistent als concept. **Ook wat je afwees**, en waarom.", mark: "key" },
+          { text: "RAG-assistent als concept. **Ook wat je afwees**, en waarom.", mark: "key" },
           { text: "3. Escalatieregels", head: true },
           { text: "Vraagt de klant om een mens, dan krijgt hij een mens. Zes triggers met ontvanger.", mark: "key" },
           { text: "4. Toonprofiel", head: true },

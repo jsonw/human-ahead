@@ -67,7 +67,7 @@ De node erna leest de vijf regels uit en controleert of CATEGORIE een van de vij
 <BuildStep n={3} title="Routeren en het CRM bijwerken" minutes={6}>
 Een vertakking op CATEGORIE. LEVERANCIER: log en stop. PARTICULIER: een vriendelijk standaardconcept dat uitlegt dat Studio Noord alleen zakelijk werkt, in de concepten-map; geen CRM. ONZEKER: melding in het teamkanaal met het volledige bericht en de tekst 'niet ingedeeld, lees zelf'; geen CRM, geen concept. OFFERTE en VRAAG gaan door.
 
-De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een time-out van 20 seconden en drie herhaalpogingen met oplopende wachttijd. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
+De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een time-out van 20 seconden en drie retries met oplopende wachttijd. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
 </BuildStep>
 
 <WatchPoint at="15:40">
@@ -113,7 +113,7 @@ Het proces uittekenen, de categorieën bepalen op basis van echte aanvragen, het
 
 - De complete leadopvolging is een keten van blokken die je elk apart al kent; de volgorde en de controles maken hem productierijp.
 - Eén AI-node kwalificeert en extraheert in een vaste vorm; een tweede schrijft een concept dat nooit automatisch wordt verstuurd.
-- Noodstop en ontdubbeling staan vooraan, de mens staat vlak vóór het verzenden, en elk extern systeem heeft een time-out, herhaalpogingen en een terugvaloptie.
+- Noodstop en ontdubbeling staan vooraan, de mens staat vlak vóór het verzenden, en elk extern systeem heeft een time-out, retries en een fallback.
 - Twintig echte aanvragen als test, en fouten oplossen in de omschrijving, niet in het model.
 
 ## Volgende les

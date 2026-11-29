@@ -86,5 +86,5 @@ Bewust geminimaliseerd of verwijderd: ______________________
 
 - De scores van vandaag zijn je nulmeting; herhaal de audit over drie maanden met dezelfde kanalen.
 - De scoretabel onderbouwt het criterium Entiteitshelderheid in de GEO-audit van module 11.
-- De controle zit in je volgende meetronde van de vragenset: verdwijnt de onjuiste bewering uit de antwoorden nu de bron is gecorrigeerd? Dat duurt weken, geen dagen; noteer de datum van de reparatie.
+- De controle zit in je volgende meetronde van de prompt set: verdwijnt de onjuiste bewering uit de antwoorden nu de bron is gecorrigeerd? Dat duurt weken, geen dagen; noteer de datum van de reparatie.
 - Minder kanalen, allemaal consistent. Drie kanalen die kloppen slaan tien die afwijken.

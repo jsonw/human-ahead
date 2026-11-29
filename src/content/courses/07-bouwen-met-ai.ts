@@ -30,11 +30,11 @@ export const bouwenMetAi: Course = {
       title: "AI verandert hoe software wordt gemaakt",
       promise: "Je snapt wat er kan, wat er niet kan, en wat de rekening is.",
       lessons: [
-        { slug: "van-prompt-naar-app", scene: "prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat bouwtools en AI-codeerassistenten doen, in gewone taal." },
-        { slug: "grenzen-technische-schuld-en-beveiliging", scene: "grenzen-technische-schuld-en-beveiliging", version: 2, title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Waar de kosten later terugkomen." },
+        { slug: "van-prompt-naar-app", scene: "prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat bouwtools (AI app builders) en AI-codeerassistenten doen, in gewone taal." },
+        { slug: "grenzen-technische-schuld-en-beveiliging", scene: "grenzen-technische-schuld-en-beveiliging", version: 2, title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Wat technical debt is, en waar de kosten later terugkomen." },
       ],
       quiz: [
-        { id: "c7m1q1", kind: "single", prompt: "Een bouwtool genereert in een uur een werkend klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht — en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie is geen prototype maar een datalek in wording." },
+        { id: "c7m1q1", kind: "single", prompt: "Een bouwtool genereert in een uur een werkend klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht — en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie, de controle wie wat mag zien, is geen prototype maar een datalek in wording." },
       ],
     },
     {
@@ -69,13 +69,13 @@ export const bouwenMetAi: Course = {
         { slug: "je-eerste-api-aanroep", scene: "je-eerste-api-aanroep", version: 2, title: "Je eerste API-aanroep", kind: "exercise", minutes: 25, summary: "Haal gegevens op uit een openbare API en lees het antwoord. Geen code nodig." },
       ],
       quiz: [
-        { id: "c7m4q1", kind: "single", prompt: "Wat is JSON?", options: [{ id: "a", text: "Een programmeertaal" }, { id: "b", text: "Een leesbaar formaat waarin systemen gegevens uitwisselen", correct: true }, { id: "c", text: "Een database" }], explanation: "JSON is de gemeenschappelijke taal van API's: sleutel-waardeparen die zowel mensen als machines kunnen lezen." },
+        { id: "c7m4q1", kind: "single", prompt: "Wat is JSON?", options: [{ id: "a", text: "Een programmeertaal" }, { id: "b", text: "Een leesbaar formaat waarin systemen gegevens uitwisselen", correct: true }, { id: "c", text: "Een database" }], explanation: "JSON is de gemeenschappelijke taal van API's: namen met waarden (key-value-paren) die zowel mensen als machines kunnen lezen." },
       ],
     },
     {
       slug: "mcp",
       title: "MCP: Model Context Protocol",
-      promise: "Je kunt MCP uitleggen zonder jargon — en weet waar de risico's zitten.",
+      promise: "Je kunt MCP in gewone woorden uitleggen, en je weet waar de risico's zitten.",
       lessons: [
         { slug: "host-client-server-tools-en-context", scene: "mcp-host-client-server", version: 2, title: "Host, client, server, tools en context", kind: "explain", minutes: 18, summary: "Hoe een AI-assistent via MCP veilig bij jouw systemen en gegevens kan. De onderdelen en wie wat mag." },
         { slug: "permissies-en-beveiligingsgrenzen", scene: "permissies-en-beveiligingsgrenzen", version: 2, title: "Permissies en beveiligingsgrenzen", kind: "read", minutes: 14, summary: "Wat een MCP-server mag, wie dat bepaalt, en waarom 'de AI kan overal bij' nooit het ontwerp mag zijn." },
@@ -83,7 +83,7 @@ export const bouwenMetAi: Course = {
       ],
       quiz: [
         { id: "c7m5q1", kind: "single", prompt: "Wat doet een MCP-server?", options: [{ id: "a", text: "Het is een AI-model" }, { id: "b", text: "Het stelt tools en context van een systeem beschikbaar aan een AI-assistent, binnen afgesproken grenzen", correct: true }, { id: "c", text: "Het host je website" }], explanation: "De server is de bemiddelaar tussen jouw systeem en de assistent. Welke tools hij aanbiedt en met welke rechten, bepaal jij." },
-        { id: "c7m5q2", kind: "scenario", prompt: "Je geeft een assistent via MCP toegang tot je boekhouding met alle rechten, 'voor het gemak'. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is handig" }, { id: "b", text: "Least privilege: geef alleen lezen, en alleen wat nodig is — een fout of misbruik heeft anders volledige impact", correct: true }, { id: "c", text: "Het is te traag" }], explanation: "Rechten zijn een ontwerpbeslissing. Begin met lezen, voeg schrijven pas toe met goedkeuringsstap." },
+        { id: "c7m5q2", kind: "scenario", prompt: "Je geeft een assistent via MCP toegang tot je boekhouding met alle rechten, 'voor het gemak'. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is handig" }, { id: "b", text: "Least privilege: geef alleen lezen, en alleen wat nodig is — een fout of misbruik heeft anders volledige impact", correct: true }, { id: "c", text: "Het is te traag" }], explanation: "Rechten zijn een ontwerpbeslissing. Begin met lezen, en voeg schrijven pas toe met een goedkeuringsstap waarin een mens bevestigt (human-in-the-loop)." },
       ],
     },
     {
@@ -95,7 +95,7 @@ export const bouwenMetAi: Course = {
         { slug: "row-level-security-uitgelegd", scene: "row-level-security-uitgelegd", version: 2, title: "Row Level Security uitgelegd", kind: "explain", minutes: 14, summary: "De regel die bepaalt welke rijen een gebruiker mag zien. Waarom dit niet optioneel is bij klantgegevens." },
       ],
       quiz: [
-        { id: "c7m6q1", kind: "single", prompt: "Wat doet Row Level Security?", options: [{ id: "a", text: "Het versleutelt de database" }, { id: "b", text: "Het beperkt per gebruiker welke rijen hij mag lezen of wijzigen, afgedwongen in de database zelf", correct: true }, { id: "c", text: "Het maakt back-ups" }], explanation: "RLS is de laatste verdedigingslinie: ook als de app een fout maakt, geeft de database geen rijen vrij die niet van de gebruiker zijn." },
+        { id: "c7m6q1", kind: "single", prompt: "Wat doet Row Level Security?", options: [{ id: "a", text: "Het versleutelt de database" }, { id: "b", text: "Het beperkt per gebruiker welke rijen hij mag lezen of wijzigen, afgedwongen in de database zelf", correct: true }, { id: "c", text: "Het maakt back-ups" }], explanation: "RLS is de laatste verdedigingslinie: ook als de app een fout maakt, geeft de database geen rijen vrij die niet van de gebruiker zijn. De regels heten policies, per tabel en per actie." },
       ],
     },
     {
@@ -103,7 +103,7 @@ export const bouwenMetAi: Course = {
       title: "Beveiliging",
       promise: "Je kent de regels die je nooit overslaat.",
       lessons: [
-        { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen invoer, geef minimale rechten." },
+        { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen input, en least privilege: geef minimale rechten." },
         { slug: "eindproject-mijn-eerste-ai-enabled-business-app", scene: "eindproject-mijn-eerste-ai-enabled-business-app", version: 2, title: "Eindproject: Mijn eerste bedrijfsapp met AI", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
       ],
       quiz: [

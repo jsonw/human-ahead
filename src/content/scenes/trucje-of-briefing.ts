@@ -70,7 +70,10 @@ export const trucjeOfBriefingScene = defineScene({
         ],
         takeaway: "De collega kan schrijven. Hij weet alleen niet voor wie, waarover of waarom.",
       },
-      body: ["Stel je neemt een nieuwe collega aan. Slim, snel, goed in schrijven. Op de eerste dag zeg je: \"Schrijf een nieuwsbrief.\" Je krijgt iets algemeens. Niet omdat de collega slecht is, maar omdat je niets hebt verteld: voor wie, waarover, in welke toon, met welk doel."],
+      body: [
+        "Stel je neemt een nieuwe collega aan. Slim, snel, goed in schrijven. Op de eerste dag zeg je: \"Schrijf een nieuwsbrief.\" Je krijgt iets algemeens. Niet omdat de collega slecht is, maar omdat je niets hebt verteld: voor wie, waarover, in welke toon, met welk doel.",
+        "Een goede collega zou eerst vragen stellen. Een AI-assistent doet dat meestal niet: die vult de gaten zelf in en levert meteen iets op. Daardoor lijkt het alsof het werk af is, terwijl het model vooral heeft gegokt.",
+      ],
       changes: ["Jij en een nieuwe collega", "Een algemene nieuwsbrief"],
       alt: "Jij staat links. Een nieuwe collega verschijnt rechts van je; een pakketje gaat naar de collega en er komt een resultaat terug met een waarschuwing: algemeen.",
       timeline: [
@@ -93,7 +96,7 @@ export const trucjeOfBriefingScene = defineScene({
       ...moments([
         { t: 250, at: "model", say: "Zet een taalmodel op de plek van de collega. Het kan al veel.", lines: ["Vlot schrijven", "Een nieuwsbrief opbouwen", "Elke toon nadoen"] },
         { t: 1450, at: "venster", say: "Wat het mist, krijgt het maar op één manier: doordat jij het in het venster zet.", lines: ["Wie je klanten zijn", "Wat je nieuwe app doet", "Hoe jij klinkt"] },
-        { t: 1450, at: "venster", tag: "definitie", say: "Je kunt het venster vullen met een trucje of met een briefing.", lines: ["Trucje: een slim zinnetje of een rol, zoals 'Je bent een wereldklasse copywriter'", "Briefing: wat je een goede collega vertelt: doel, situatie, grenzen, materiaal, vorm, criteria"] },
+        { t: 1450, at: "venster", tag: "definitie", say: "Je kunt het venster vullen met een trucje of met een briefing. In het vak heet het werk aan die briefing context engineering.", lines: ["Trucje: een slim zinnetje of een rol, zoals 'Je bent een wereldklasse copywriter'", "Briefing: wat je een goede collega vertelt: doel, situatie, grenzen, materiaal, vorm, criteria"] },
       ]),
       example: {
         kind: "table",
@@ -107,7 +110,10 @@ export const trucjeOfBriefingScene = defineScene({
         ],
         takeaway: "Alles in de rechterkolom krijgt het model alleen via het venster.",
       },
-      body: ["Het model heeft geen gebrek aan vaardigheid. Het heeft een gebrek aan context. En context krijgt het maar op één manier: doordat jij het meegeeft, in het venster dat het model ziet."],
+      body: [
+        "Het model heeft geen gebrek aan vaardigheid. Het kan vlot schrijven, een nieuwsbrief opbouwen en elke toon nadoen. Het heeft een gebrek aan context: wie je klanten zijn, wat je nieuwe app doet, hoe jij klinkt. Die context krijgt het maar op één manier: doordat jij hem meegeeft, in het venster dat het model ziet.",
+        "Je kunt dat venster op twee manieren vullen. Met een trucje: een slimme formulering of een rol die het model zou moeten 'ontsluiten'. Of met een briefing: wat je een goede collega ook vertelt. In het vak heet dat tweede steeds vaker context engineering: het werk zit in wat je het model meegeeft, niet in de perfecte formulering.",
+      ],
       callout: { title: "Trucje of briefing", body: "Een trucje is een formulering die het model zou moeten 'ontsluiten': een magisch zinnetje, een rol. Een briefing is wat je een goede collega geeft: doel, situatie, grenzen, materiaal, vorm en hoe je beoordeelt." },
       changes: ["Collega wordt taalmodel", "Contextvenster"],
       alt: "De collega maakt plaats voor een taalmodel op dezelfde plek. Rechts verschijnt het contextvenster, verbonden met het model. Het venster is leeg.",
@@ -128,9 +134,9 @@ export const trucjeOfBriefingScene = defineScene({
       lead: "Eerst het trucje: één slimme zin in het venster.",
       takeaway: "Een trucje zet één regel in het venster, en die regel zegt niets over jouw werk.",
       ...moments([
-        { t: 0, at: "trucje", tag: "voorbeeld", say: "Het trucje: geef het model een rol en vraag om iets pakkends.", lines: ["'Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief.'"] },
-        { t: 800, at: "venster", say: "Er komt één regel in het venster, en die zegt niets over jouw klanten, je product of je toon." },
-        { t: 1900, at: "resultaat", tag: "voorbeeld", say: "Resultaat: een nieuwsbrief die bij elk bedrijf zou passen, met veel bijvoeglijke naamwoorden.", lines: ["Ontdek de kracht van innovatie!", "Bij ons draait alles om slimme, krachtige en vernieuwende oplossingen.", "Ons gepassioneerde team staat klaar om jou te helpen groeien."] },
+        { t: 0, at: "trucje", tag: "voorbeeld", say: "Het trucje: geef het model een rol en vraag om iets pakkends. Dat heet role prompting.", lines: ["'Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief.'"] },
+        { t: 800, at: "venster", say: "Er komt één regel in het venster. De rol zegt hoe het model moet klinken, maar niets over jouw klanten, je product of je toon." },
+        { t: 1900, at: "resultaat", tag: "voorbeeld", say: "Resultaat: een nieuwsbrief die bij elk bedrijf zou passen. Het model vult de gaten met wat in veel nieuwsbrieven staat: innovatie, passie, groeien.", lines: ["Ontdek de kracht van innovatie!", "Bij ons draait alles om slimme, krachtige en vernieuwende oplossingen.", "Ons gepassioneerde team staat klaar om jou te helpen groeien."] },
       ]),
       example: {
         kind: "doc",
@@ -147,7 +153,11 @@ export const trucjeOfBriefingScene = defineScene({
         note: "Prompt: 'Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief.'",
         takeaway: "Veel bijvoeglijke naamwoorden, en geen woord over jouw klanten of product.",
       },
-      body: ["\"Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief.\" Resultaat: een nieuwsbrief die bij elk bedrijf zou passen. Veel bijvoeglijke naamwoorden. Het trucje zet één regel in het venster, en die regel zegt niets over jouw werk."],
+      body: [
+        "\"Je bent een wereldklasse copywriter. Schrijf een pakkende nieuwsbrief.\" Dat heet role prompting: je geeft het model een rol, in de hoop dat het daardoor beter schrijft. Het resultaat is een nieuwsbrief die bij elk bedrijf zou passen, met veel bijvoeglijke naamwoorden.",
+        "Dat komt doordat de rol het model vertelt hoe het moet klinken, maar niet waarover. Het trucje zet één regel in het venster, en die regel zegt niets over jouw klanten, je product of je toon. Het model vult de rest in met wat in veel nieuwsbrieven staat.",
+        "Een rol is niet verboden. Naast een goede briefing kan 'lees dit als een kritische klant' juist helpen. Maar een rol vervangt de briefing niet.",
+      ],
       changes: ["Trucje in het venster", "Resultaat: algemeen"],
       metrics: [{ id: "venster", label: "In het venster", value: "1 trucje" }, { id: "resultaat", label: "Resultaat", value: "algemeen, voor elk bedrijf" }],
       alt: "Een rood document, het trucje, verschijnt onder het venster en reist erin. Het model werkt en het resultaat krijgt een waarschuwing: algemeen.",
@@ -171,7 +181,7 @@ export const trucjeOfBriefingScene = defineScene({
       ...moments([
         { t: 200, at: "doel", tag: "definitie", say: "Een briefing vertelt wat een goede collega ook zou willen weten. Zes onderdelen, te beginnen met het doel.", lines: ["Doel: bestaande klanten laten overstappen op de nieuwe urenregistratie-app."] },
         { t: 2800, at: "venster", tag: "voorbeeld", say: "De andere vijf gaan ook het venster in: context, grenzen, materiaal, vorm en criteria.", lines: ["Context: onze klanten zijn zzp'ers in de bouw.", "Grenzen: 200 woorden, geen prijzen noemen.", "Materiaal: de vorige nieuwsbrief en de drie belangrijkste verbeteringen.", "Vorm: direct, je-vorm, drie korte alinea's. Criteria: een zzp'er weet hoe hij overstapt."] },
-        { t: 3300, at: "resultaat", say: "In dit voorbeeld is de nieuwsbrief bruikbaar na één redactieronde." },
+        { t: 3300, at: "resultaat", say: "In dit voorbeeld is de nieuwsbrief bruikbaar na één redactieronde. Het model hoefde niets meer te raden over de lezer of het doel." },
       ]),
       example: {
         kind: "doc",
@@ -189,7 +199,9 @@ export const trucjeOfBriefingScene = defineScene({
         highlight: [3],
         takeaway: "Zes regels, en elke regel beantwoordt een vraag die een nieuwe collega ook zou stellen.",
       },
-      body: ["Doel, context, grenzen, materiaal, vorm, criteria. \"Een nieuwsbrief van 200 woorden voor onze bestaande klanten, zzp'ers in de bouw, over onze nieuwe urenregistratie-app. Doel: laten overstappen. Toon: direct, je-vorm. Hieronder onze vorige nieuwsbrief en de drie belangrijkste verbeteringen.\" Resultaat: bruikbaar na één redactieronde."],
+      body: ["Doel, context, grenzen, materiaal, vorm, criteria. \"Een nieuwsbrief van 200 woorden voor onze bestaande klanten, zzp'ers in de bouw, over onze nieuwe urenregistratie-app. Doel: laten overstappen. Toon: direct, je-vorm. Hieronder onze vorige nieuwsbrief en de drie belangrijkste verbeteringen.\" Resultaat: bruikbaar na één redactieronde.",
+        "Elk onderdeel beantwoordt een vraag die een nieuwe collega ook zou stellen. Waarom schrijven we dit? Voor wie? Hoe lang mag het zijn en wat mag er niet in? Waar kan ik op voortbouwen? Hoe moet het eruitzien? Wanneer is het goed? Wat je open laat, vult het model in met een gemiddelde.",
+      ],
       changes: ["Zes onderdelen in het venster", "Resultaat: bruikbaar"],
       metrics: [{ id: "venster", label: "In het venster", value: "doel + context + grenzen + materiaal + vorm + criteria" }, { id: "resultaat", label: "Resultaat", value: "bruikbaar na één redactieronde" }],
       alt: "Het trucje vervaagt. Zes onderdelen verschijnen in een boog: doel, context, grenzen, materiaal, vorm, criteria. Elk stuurt een pakketje naar het venster. Het model werkt en het resultaat wordt groen.",
@@ -300,7 +312,7 @@ export const trucjeOfBriefingScene = defineScene({
       ...moments([
         { t: 300, at: "materiaal", tag: "voorbeeld", say: "De eigenaar van een fysiotherapiepraktijk probeerde twintig 'beste prompts'. Alles klonk als een folder." },
         { t: 700, at: "venster", tag: "voorbeeld", say: "Toen plakte ze vijf van haar beste posts erbij, met 'zo klink ik', en beschreef ze haar praktijk in drie zinnen.", lines: ["'We praten zoals we behandelen: kort, eerlijk, met één oefening die je meteen kunt doen.'", "'Rugpijn na het tuinieren? Blijf niet op de bank liggen.'", "'Eén oefening voor je schouder, terwijl de koffie doorloopt.'"] },
-        { t: 1900, at: "resultaat", say: "De volgende post was in één keer bruikbaar. Haar eigen woorden maakten het verschil." },
+        { t: 1900, at: "resultaat", say: "De volgende post was in één keer bruikbaar. Voorbeelden meegeven heet few-shot prompting: het model neemt zinslengte, woordkeus en opbouw over." },
       ]),
       example: {
         kind: "doc",
@@ -318,7 +330,10 @@ export const trucjeOfBriefingScene = defineScene({
         highlight: [2, 3, 4],
         takeaway: "Na twintig 'beste prompts' maakten haar eigen woorden het verschil.",
       },
-      body: ["De eigenaar van een fysiotherapiepraktijk probeerde twintig \"beste prompts\". Alles klonk als een folder. Toen plakte ze vijf van haar eigen beste posts erbij met \"zo klink ik\", en beschreef ze haar praktijk in drie zinnen. De volgende post was in één keer bruikbaar."],
+      body: ["De eigenaar van een fysiotherapiepraktijk probeerde twintig \"beste prompts\". Alles klonk als een folder. Toen plakte ze vijf van haar eigen beste posts erbij met \"zo klink ik\", en beschreef ze haar praktijk in drie zinnen. De volgende post was in één keer bruikbaar.",
+        "Dat werkt omdat een taalmodel patronen overneemt. Vijf echte posts laten zinslengte, woordkeus en opbouw zien. Een beschrijving als 'kort en eerlijk' kan dat niet. In het vak heet dit few-shot prompting: voorbeelden meegeven in plaats van alleen beschrijven.",
+        "Kies wel voorbeelden die je echt goed vindt. Het model neemt ook de zwakke plekken over, zoals een openingszin die je in elke post gebruikt.",
+      ],
       changes: ["Nadruk op materiaal"],
       alt: "Het materiaalblok licht op en stuurt een reeks pakketjes naar het venster. Het resultaat wordt groen.",
       timeline: [
@@ -348,7 +363,7 @@ export const trucjeOfBriefingScene = defineScene({
           "Maak het enthousiast en professioneel.",
         ],
       },
-      body: ["Lees je opdracht hardop. Welke vraag vertelt je of hij gaat werken?"],
+      body: ["Lees je opdracht hardop. Let op woorden als 'pakkend', 'enthousiast' en 'professioneel': die beschrijven een gevoel, maar niet voor wie, waarover of waarom. Welke vraag vertelt je of de opdracht gaat werken?"],
       changes: ["Eén testvraag"],
       alt: "Het model en het venster staan centraal. De keuze toont de testvraag.",
       timeline: [{ action: "focus", target: "camera", start: 0, duration: 650, on: ["jij", "model", "venster"], padding: 1.4 }],
@@ -372,7 +387,10 @@ export const trucjeOfBriefingScene = defineScene({
         { t: 600, at: "jij", say: "De perfecte prompt bestaat niet. Een goede briefing wel: doel, context, grenzen, materiaal, vorm en criteria." },
         { t: 1100, at: "resultaat", tag: "vraag", say: "De snelle test: zou een nieuwe collega uit je opdracht begrijpen wat je bedoelt? Zo nee, dan weet het model het ook niet." },
       ]),
-      body: ["Een assistent heeft geen gebrek aan vaardigheid, maar aan context. De perfecte prompt bestaat niet; een goede briefing wel: doel, context, grenzen, materiaal, vorm, criteria. Test: zou een nieuwe collega dit begrijpen?"],
+      body: [
+        "Een assistent heeft geen gebrek aan vaardigheid, maar aan context. De perfecte prompt bestaat niet; een goede briefing wel: doel, context, grenzen, materiaal, vorm en criteria. Een rol (role prompting) kan helpen, maar vervangt de briefing niet.",
+        "Materiaal maakt het grootste verschil: echte voorbeelden van hoe jij klinkt (few-shot prompting). En de snelle test voor elke opdracht: zou een nieuwe collega dit begrijpen? Zo nee, dan weet het model het ook niet.",
+      ],
       changes: ["De briefing in één beeld"],
       metrics: [{ id: "venster", label: "In het venster", value: "wat je een collega ook vertelt" }],
       alt: "Alle zes onderdelen, het model, het venster en een groen resultaat staan in beeld.",

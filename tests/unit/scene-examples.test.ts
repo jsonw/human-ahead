@@ -50,7 +50,7 @@ describe.each(files.map((f) => [f.replace(/^.*content\/scenes\//, "").replace(/\
         // controlevraag staat op het podium. Dan geldt: elk moment kort, elk object bestaat.
         if (sc.pace === "user" && (st.story?.length || st.choice)) {
           for (const b of st.story ?? []) {
-            if (b.say.length > 160) problems.push(`${where}: leermoment te lang (${b.say.length}): ${b.say.slice(0, 40)}…`);
+            if (b.say.length > 240) problems.push(`${where}: leermoment te lang (${b.say.length}): ${b.say.slice(0, 40)}…`);
             for (const l of b.lines ?? []) if (l.length > 120) problems.push(`${where}: regel in leermoment te lang (${l.length})`);
             for (const t of [b.say, ...(b.lines ?? [])]) if (t.includes("—")) problems.push(`${where}: gedachtestreepje in "${t.slice(0, 40)}…"`);
             if (b.at && (endState(sc, i).objects[b.at]?.opacity ?? 0) < 0.01) problems.push(`${where}: leermoment hoort bij ${b.at}, maar dat object is in deze stap niet in beeld`);

@@ -134,8 +134,8 @@ export const work: Record<string, WorkInput> = {
         say: "Eerst de twee plekken waar een antwoord vandaan komt. Alleen bij de tweede kan jouw pagina als bron staan.",
         lines: [
           { text: "Waar komt het antwoord vandaan?", head: true, mark: "new" },
-          { text: "**Weten**: wat het model ooit las. Bron te noemen: nee.", mark: "new" },
-          { text: "**Ophalen**: pagina's die het nu opzoekt en leest. Bron te noemen: ja.", mark: "new" },
+          { text: "**Weten** (parametrische kennis): wat het model ooit las. Bron te noemen: nee.", mark: "new" },
+          { text: "**Ophalen** (retrieval): pagina's die het nu opzoekt en leest. Bron te noemen: ja.", mark: "new" },
         ],
       },
       {
@@ -147,9 +147,9 @@ export const work: Record<string, WorkInput> = {
           {
             text: "Weten: wat het model ooit las. Geen bron, en een **lokaal bedrijf** zit daar zelden in.",
             mark: "changed",
-            was: "Weten: wat het model ooit las. Bron te noemen: nee.",
+            was: "Weten (parametrische kennis): wat het model ooit las. Bron te noemen: nee.",
           },
-          { text: "Ophalen: pagina's die het nu opzoekt en leest. Bron te noemen: ja." },
+          { text: "Ophalen (retrieval): pagina's die het nu opzoekt en leest. Bron te noemen: ja." },
           { text: "Voor een klein bedrijf", head: true, mark: "new" },
           { text: "Richt je op de **ophaalstap**.", mark: "new" },
         ],
@@ -181,7 +181,7 @@ export const work: Record<string, WorkInput> = {
           { text: "[ ] **Crawlbaar**: een systeem kan de pagina ophalen.", mark: "new" },
           { text: "[ ] **Duidelijk**: het kan begrijpen wat er staat.", mark: "new" },
           { text: "[ ] **Consistent**: overal hetzelfde verhaal over je bedrijf.", mark: "new" },
-          { text: "Geldt voor Googles antwoordlaag, antwoordmachines en chatbots.", mark: "new" },
+          { text: "Geldt voor **AI Overviews**, **answer engines** (zoals Perplexity) en **LLM-assistenten** (zoals ChatGPT).", mark: "new" },
         ],
       },
       {
@@ -195,7 +195,7 @@ export const work: Record<string, WorkInput> = {
           { text: "[ ] **Crawlbaar, duidelijk en consistent**, bij alle drie de types.", mark: "key" },
           { text: "Meten", head: true, mark: "new" },
           { text: "Eén antwoord is **geen meting**.", mark: "new" },
-          { text: "Herhaal dezelfde vragen, vergelijk systemen, en noteer wat je ziet.", mark: "new" },
+          { text: "Herhaal dezelfde vragen (je **prompt set**), vergelijk systemen, en noteer wat je ziet.", mark: "new" },
         ],
       },
     ],
@@ -248,7 +248,7 @@ export const work: Record<string, WorkInput> = {
         at: "meting",
         say: "AI-zichtbaarheid meet je zelf: je stelt de vragen en schrijft op wat terugkomt.",
         lines: [
-          { text: "AI-zichtbaarheid (eigen vragen)", head: true, mark: "new" },
+          { text: "AI-zichtbaarheid (prompt set: je vaste vragen)", head: true, mark: "new" },
           { text: "Vraag | genoemd | geciteerd", mark: "new" },
           { text: "Installateur warmtepomp oudere woning Amersfoort | ja | nee", mark: "new" },
           { text: "Welke isolatie heb ik nodig voor een warmtepomp? | nee | ja", mark: "new" },
@@ -265,7 +265,7 @@ export const work: Record<string, WorkInput> = {
         at: "telefoon",
         say: "De eerste maanden ingevuld: weinig AI-verkeer, maar zes bellers in één maand die ChatGPT noemen.",
         lines: [
-          { text: "AI-zichtbaarheid (eigen vragen)", head: true },
+          { text: "AI-zichtbaarheid (prompt set)", head: true },
           { text: "Per vraag: genoemd, geciteerd, of geen van beide." },
           { text: "AI-verkeer (analytics)", head: true },
           { text: "**18 AI-verwijzingen** in twee maanden, bijna allemaal op het artikel over isolatie-eisen.", mark: "new" },
@@ -279,8 +279,8 @@ export const work: Record<string, WorkInput> = {
         at: "meting",
         say: "Drie kolommen met elk een eigen methode. Je houdt ze apart en telt ze nooit bij elkaar op.",
         lines: [
-          { text: "AI-zichtbaarheid (eigen vragen)", head: true },
-          { text: "Per vraag: **genoemd** en **geciteerd**, steeds dezelfde vragen.", mark: "key" },
+          { text: "AI-zichtbaarheid (prompt set)", head: true },
+          { text: "Per vraag: **genoemd** en **geciteerd**, steeds dezelfde vragen uit je prompt set.", mark: "key" },
           { text: "AI-verkeer (analytics)", head: true },
           { text: "Bezoeken met een AI-dienst als verwijzer: altijd een **ondergrens**.", mark: "key" },
           { text: "Telefoon", head: true },
@@ -865,7 +865,7 @@ export const work: Record<string, WorkInput> = {
         at: "kern",
         say: "Eén kernpagina met de hoofdvraag, en deelpagina's die er elk één deelvraag onder beantwoorden.",
         lines: [
-          { text: "Kernpagina", head: true, mark: "new" },
+          { text: "Kernpagina (pillar page)", head: true, mark: "new" },
           { text: "Hoofdvraag: is een warmtepomp **verstandig in een woning van vóór 1990**?", mark: "new" },
           { text: "Deelpagina's", head: true, mark: "new" },
           { text: "Isolatie: wat is minimaal nodig?", mark: "new" },
@@ -1253,7 +1253,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "rich",
         at: "rich",
-        say: "Het artikel krijgt Article en een broodkruimel. Dat kan een rijke weergave geven, geen hogere plek.",
+        say: "Het artikel krijgt Article en een broodkruimel. Dat kan een rich result geven, geen hogere plek.",
         lines: [
           { text: "Organization (elke pagina)", head: true },
           { text: '"@type": "Organization", "name": "De Vries Duurzaam", "address": "Amersfoort"' },

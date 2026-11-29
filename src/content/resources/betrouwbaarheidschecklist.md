@@ -6,16 +6,16 @@ Acht onderwerpen die je toevoegt voordat een workflow in productie gaat. Elk pun
 
 Workflow: ______________________   Datum: ___________   Ingevuld door: ______________________
 
-Drie soorten storingen: tijdelijk geen antwoord (herhaalpogingen), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). Het logboek vertelt achteraf welke. De andere vier zijn ontwerp: goedkeuring, terugvaloptie, kosten, noodstop.
+Drie soorten storingen: tijdelijk geen antwoord (retries), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). Het logboek vertelt achteraf welke. De andere vier zijn ontwerp: goedkeuring, fallback, kosten, noodstop.
 
-## 1. Herhaalpogingen
+## 1. Retries
 
 - [ ] Alleen bij tijdelijke fouten: 500, 429 en time-outs
-- [ ] Geen herhaalpoging bij 401 (sleutel klopt niet) en 404 (bestaat niet); die gaan direct naar het uitzonderingspad
+- [ ] Geen retry bij 401 (sleutel klopt niet) en 404 (bestaat niet); die gaan direct naar het uitzonderingspad
 - [ ] Oplopende wachttijd, bijvoorbeeld 10, 30, 90 seconden
 - [ ] Maximaal drie pogingen, daarna uitzonderingspad
 - [ ] Alleen ingeschakeld op nodes die met externe systemen praten
-- [ ] Een herhaalpoging herhaalt nooit de AI-stap, alleen de externe actie die faalde
+- [ ] Een retry herhaalt nooit de AI-stap, alleen de externe actie die faalde
 
 Bewijs (voorbeeld: "CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober"): ______________________________________________
 
@@ -34,7 +34,7 @@ Bewijs: ______________________________________________
 
 - [ ] Elke node die met een extern systeem praat heeft een time-out
 - [ ] Waarde past bij het systeem: CRM-aanroep 15 tot 30 seconden, AI-stap op lange tekst 60 tot 120 seconden
-- [ ] Een time-out telt als tijdelijke fout en krijgt een herhaalpoging
+- [ ] Een time-out telt als tijdelijke fout en krijgt een retry
 
 Bewijs: ______________________________________________
 
@@ -59,9 +59,9 @@ Bewijs: ______________________________________________
 
 Bewijs: ______________________________________________
 
-## 6. Terugvaloptie
+## 6. Fallback
 
-- [ ] Per externe actie bepaald wat er gebeurt na drie mislukte herhaalpogingen: wachtrij, mens of optioneel doorgaan
+- [ ] Per externe actie bepaald wat er gebeurt na drie mislukte retries: wachtrij, mens of optioneel doorgaan
 - [ ] Wachtrij wordt automatisch opnieuw geprobeerd (bijvoorbeeld elk uur) en is zichtbaar voor een collega
 - [ ] Wat niet kan wachten (storingsmelding, deadline) gaat ongewijzigd naar een mens met label "handmatig"
 - [ ] Alleen echt optionele stappen gaan door zonder de stap, met melding ("geen concept, schrijf zelf")
@@ -101,8 +101,8 @@ Zes uitzonderingen, zes schermafbeeldingen van de logregel. Dit is je regressiet
 | Noodstop op UIT | gestopt door noodstop | | |
 | Verplicht veld leeg | melding onvolledig | | |
 | Bericht dat in geen categorie past | ONZEKER, naar mens, geen concept | | |
-| Sleutel CRM tijdelijk ongeldig (401) | geen herhaalpoging, uitzonderingspad | | |
-| CRM onbereikbaar (time-out) | drie herhaalpogingen, dan wachtrij plus melding | | |
+| Sleutel CRM tijdelijk ongeldig (401) | geen retry, uitzonderingspad | | |
+| CRM onbereikbaar (time-out) | drie retries, dan wachtrij plus melding | | |
 
 ## Zo gebruik je dit
 

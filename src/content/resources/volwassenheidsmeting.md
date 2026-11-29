@@ -77,7 +77,7 @@ Bij vraag 6, 9 en 13 scoren bijna alle bedrijven zichzelf te hoog. Test het: vra
 | Score | Fase | Typisch | Volgende stap |
 |---|---|---|---|
 | 0 tot 10 | **Verkennen** | Individueel gebruik, geen structuur | Register, zakelijke omgeving, één taak meten |
-| 11 tot 20 | **Adopteren** | De basis staat deels | Beleid dat mensen kennen, eerste snelle winst afronden en meten |
+| 11 tot 20 | **Adopteren** | De basis staat deels | Beleid dat mensen kennen, eerste quick win afronden en meten |
 | 21 tot 30 | **Integreren** | AI zit in het werk | Leerplan per rol, controle als werk, tweede en derde taak |
 | 31 tot 40 | **Opschalen** | Meerdere processen, vaste route voor nieuwe toepassingen | Per kwartaal één strategisch project, ROI in vijf soorten lezen |
 

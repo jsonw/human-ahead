@@ -1,4 +1,4 @@
-# Vragenset: tien commerciële vragen
+# Prompt set: tien commerciële vragen
 
 *Human Ahead · Cursus 3 — SEO + GEO · Module 7, AI-zichtbaarheid meten*
 

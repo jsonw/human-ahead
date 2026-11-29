@@ -11,7 +11,7 @@ export const seoGeoAiSearch: Course = {
   outcome: "Na deze cursus heb je een meetbaar plan om beter zichtbaar te worden in Google én in AI-assistenten.",
   builds: "Vindbaarheidsplan voor Google en AI",
   description:
-    "De vlaggenschipcursus. Zoeken verandert: steeds meer klanten stellen een vraag aan een AI-assistent voordat ze ooit een website zien. Je leert wat er van SEO overeind blijft, wat GEO toevoegt, hoe je schrijft voor mensen, zoekmachines én antwoordmachines, hoe je gestructureerde data inzet, hoe je AI-verkeer en AI-zichtbaarheid meet, en hoe je je kanalen klaar maakt voor AI. Het eindproject is een compleet groeisysteem met nulmeting, audit, concurrentiebenchmark en 90-dagenplan.",
+    "De vlaggenschipcursus. Zoeken verandert: steeds meer klanten stellen een vraag aan een AI-assistent voordat ze ooit een website zien. Je leert wat er van SEO overeind blijft, wat GEO toevoegt, hoe je schrijft voor mensen, zoekmachines én answer engines, hoe je gestructureerde data inzet, hoe je AI-verkeer en AI-zichtbaarheid meet, en hoe je je kanalen klaar maakt voor AI. Het eindproject is een compleet groeisysteem met nulmeting, audit, concurrentiebenchmark en 90-dagenplan.",
   forWho: ["Je klanten zoeken online naar wat jij aanbiedt", "Je wilt ook gevonden worden in AI-assistenten", "Je vraagt je af of ChatGPT je bedrijf kent"],
   youLearn: [
     "Hoe zoekgedrag verschuift van zoeken naar vragen, en wat dat voor jou betekent",
@@ -40,13 +40,13 @@ export const seoGeoAiSearch: Course = {
           { title: "OpenAI, Overview of OpenAI crawlers", url: "https://developers.openai.com/api/docs/bots", accessed: "2026-11-27", note: "OAI-SearchBot voor ChatGPT-zoeken, los van GPTBot" },
           { title: "Aggarwal e.a., GEO: Generative Engine Optimization (KDD 2024)", url: "https://arxiv.org/abs/2311.09735", accessed: "2026-11-27", note: "onderzoek in een nagebootste AI-zoekmachine; geen universeel recept" },
         ], title: "Wat is GEO en wat verandert er werkelijk?", kind: "read", minutes: 20, free: true, summary: "Van klantvraag tot mogelijk AI-antwoord: hoe je informatie wel of niet in een antwoord komt, wat je kunt verbeteren en wat je nooit zeker weet." },
-        { slug: "answer-engines-ai-overviews-en-llm-antwoorden", scene: "drie-soorten-ai-zoeken", version: 2, title: "Antwoordmachines, AI Overviews en chatbotantwoorden", kind: "explain", minutes: 14, summary: "Drie soorten AI-zoeken naast elkaar, en hoe elk zijn bronnen kiest." },
-        { slug: "zero-click-en-citatiegedrag", scene: "zero-click-en-citatiegedrag", version: 2, title: "Zoeken zonder klik, en wie er geciteerd wordt", kind: "read", minutes: 12, summary: "Steeds vaker komt er geen klik. Waarom genoemd worden soms meer waard is dan bezocht worden." },
+        { slug: "answer-engines-ai-overviews-en-llm-antwoorden", scene: "drie-soorten-ai-zoeken", version: 2, title: "Answer engines, AI Overviews en LLM-antwoorden", kind: "explain", minutes: 14, summary: "AI Overviews, answer engines zoals Perplexity en LLM-assistenten zoals ChatGPT naast elkaar: hoe elk aan zijn antwoord komt en zijn bronnen kiest." },
+        { slug: "zero-click-en-citatiegedrag", scene: "zero-click-en-citatiegedrag", version: 2, title: "Zero-click en citatiegedrag", kind: "read", minutes: 12, summary: "Zero-click: steeds vaker krijgt de zoeker het antwoord zonder door te klikken. Waarom genoemd worden soms meer waard is dan bezocht worden, en waarom je verkeer en zichtbaarheid apart meet." },
       ],
       quiz: [
         { id: "c3m1q1", kind: "truefalse", prompt: "Waar of niet waar: er bestaat één algemeen aanvaard GEO-algoritme dat je kunt optimaliseren.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "Elk systeem kiest bronnen anders en de werking is grotendeels niet openbaar. Wie je een gegarandeerd recept verkoopt, verkoopt je iets anders. Wat wél werkt zijn principes die bij alle systemen terugkomen." },
-        { id: "c3m1q2", kind: "single", prompt: "Wat betekent 'zoeken zonder klik'?", options: [{ id: "a", text: "Zoeken zonder muis" }, { id: "b", text: "De zoeker krijgt het antwoord in de zoekomgeving en klikt niet door naar een website", correct: true }, { id: "c", text: "Een advertentie zonder klikken" }], explanation: "Dit verschuift de waarde van bezoek naar vermelding. Daarom meet de cursus straks beide: AI-verkeer én AI-zichtbaarheid." },
-        { id: "c3m1q3", kind: "reflection", prompt: "Stel drie vragen die een potentiële klant aan een AI-assistent zou kunnen stellen vóór hij jouw bedrijf vindt.", explanation: "Dit zijn de eerste drie van de tien vaste vragen die je in module 7 vastlegt." },
+        { id: "c3m1q2", kind: "single", prompt: "Wat betekent zero-click?", options: [{ id: "a", text: "Zoeken zonder muis" }, { id: "b", text: "De zoeker krijgt het antwoord in de zoekomgeving en klikt niet door naar een website", correct: true }, { id: "c", text: "Een advertentie zonder klikken" }], explanation: "Bij zero-click verschuift de waarde van bezoek naar vermelding. Daarom meet de cursus straks beide: AI-verkeer én AI-zichtbaarheid." },
+        { id: "c3m1q3", kind: "reflection", prompt: "Stel drie vragen die een potentiële klant aan een AI-assistent zou kunnen stellen vóór hij jouw bedrijf vindt.", explanation: "Dit zijn de eerste drie vragen van je prompt set: de tien vaste vragen die je in module 7 vastlegt en daarna steeds opnieuw meet." },
       ],
     },
     {
@@ -56,7 +56,7 @@ export const seoGeoAiSearch: Course = {
       lessons: [
         { slug: "zoekintentie-en-informatiearchitectuur", scene: "zoekintentie-en-informatiearchitectuur", version: 2, title: "Zoekintentie en informatiearchitectuur", kind: "read", minutes: 14, summary: "Welke vraag zit achter de zoekterm, en hoe je site daarop is ingedeeld." },
         { slug: "crawlbaarheid-interne-links-en-paginakwaliteit", scene: "crawlen-lezen-indexeren", version: 2, title: "Crawlbaarheid, interne links en paginakwaliteit", kind: "explain", minutes: 16, summary: "De technische basis waar ook AI-systemen op leunen. Zonder dit bestaat je content niet." },
-        { slug: "autoriteit-en-prestaties", scene: "autoriteit-en-prestaties", version: 2, title: "Autoriteit en prestaties", kind: "read", minutes: 12, summary: "Waarom links, vermeldingen en snelheid nog steeds meetellen — ook voor antwoordmachines." },
+        { slug: "autoriteit-en-prestaties", scene: "autoriteit-en-prestaties", version: 2, title: "Autoriteit en prestaties", kind: "read", minutes: 12, summary: "Waarom backlinks, vermeldingen en snelheid nog steeds meetellen, ook voor answer engines, en wat daarvan bekend is en wat een hypothese blijft." },
       ],
       quiz: [
         { id: "c3m2q1", kind: "single", prompt: "Een pagina staat niet in de sitemap, heeft geen interne links en is traag. Wat is het effect op AI-zoeken?", options: [{ id: "a", text: "Geen: AI leest alles" }, { id: "b", text: "Groot: wat niet crawlbaar is, kan niet als bron gekozen worden", correct: true }, { id: "c", text: "Alleen effect op Google" }], explanation: "AI-systemen bouwen op dezelfde crawl- en indexinfrastructuur. Technische vindbaarheid is de voorwaarde, niet een optie." },
@@ -67,12 +67,12 @@ export const seoGeoAiSearch: Course = {
     {
       slug: "geo",
       title: "GEO: Generative Engine Optimization",
-      promise: "Je kent de tien principes die bij elke antwoordmachine terugkomen.",
+      promise: "Je kent de tien principes die bij elke answer engine terugkomen.",
       lessons: [
         { slug: "entiteitshelderheid-en-antwoordbaarheid", scene: "entiteit-vijf-plekken", version: 2, title: "Entiteitshelderheid en antwoordbaarheid", kind: "explain", minutes: 16, summary: "Weet een systeem wie je bent, wat je doet en voor wie? En beantwoorden je pagina's een duidelijke vraag?" },
         { slug: "bronkwaliteit-bewijs-en-originele-data", scene: "bronkwaliteit-bewijs-en-originele-data", version: 2, title: "Bronkwaliteit, bewijs en originele data", kind: "read", minutes: 14, summary: "Waarom eigen cijfers, voorbeelden en expertise zwaarder wegen dan samenvattingen van anderen." },
         { slug: "citeerbare-uitspraken-merkconsistentie-en-versheid", scene: "citeerbare-uitspraken-merkconsistentie-en-versheid", version: 2, title: "Citeerbare uitspraken, merkconsistentie en versheid", kind: "read", minutes: 14, summary: "Zinnen die buiten hun alinea blijven staan, één verhaal op elk kanaal, en zichtbaar onderhoud." },
-        { slug: "topic-authority-opbouwen", scene: "topic-authority-opbouwen", version: 2, title: "Autoriteit op een onderwerp opbouwen", kind: "explain", minutes: 14, summary: "Niet één pagina over alles, maar een samenhangend cluster dat een onderwerp afdekt." },
+        { slug: "topic-authority-opbouwen", scene: "topic-authority-opbouwen", version: 2, title: "Topical authority opbouwen", kind: "explain", minutes: 14, summary: "Topical authority: niet één pagina over alles, maar een samenhangend topic cluster met een kernpagina en deelvragen van echte klanten." },
       ],
       quiz: [
         { id: "c3m3q1", kind: "single", prompt: "Je 'Over ons', footer en gestructureerde data beschrijven je bedrijf alle drie anders. Wat is het risico?", options: [{ id: "a", text: "Geen, variatie is goed" }, { id: "b", text: "Het systeem kan je entiteit niet eenduidig vaststellen en kiest een ander als bron", correct: true }, { id: "c", text: "Google straft dubbele content" }], explanation: "Entiteitshelderheid is de basis van GEO: één naam, één beschrijving, één set diensten en locaties, overal hetzelfde." },
@@ -90,7 +90,7 @@ export const seoGeoAiSearch: Course = {
         { slug: "van-gemiddelde-dienstenpagina-naar-sterke-bronpagina", scene: "van-gemiddelde-dienstenpagina-naar-sterke-bronpagina", version: 2, title: "Van gemiddelde dienstenpagina naar sterke bronpagina", kind: "build-with-me", minutes: 32, summary: "Volledige voor-en-na: we herschrijven samen een dienstenpagina tot een pagina die vragen beantwoordt, bewijs levert en citeerbaar is.", video: { provider: "placeholder", id: "c3-service-page", durationSeconds: 1920 } },
       ],
       quiz: [
-        { id: "c3m4q1", kind: "single", prompt: "Waar hoort het directe antwoord op de hoofdvraag van een pagina te staan?", options: [{ id: "a", text: "In de conclusie" }, { id: "b", text: "Bovenaan, binnen de eerste twee zinnen", correct: true }, { id: "c", text: "In de FAQ" }], explanation: "Mensen scannen, zoekmachines nemen fragmenten, antwoordmachines citeren. Alle drie belonen een antwoord dat vooraan staat." },
+        { id: "c3m4q1", kind: "single", prompt: "Waar hoort het directe antwoord op de hoofdvraag van een pagina te staan?", options: [{ id: "a", text: "In de conclusie" }, { id: "b", text: "Bovenaan, binnen de eerste twee zinnen", correct: true }, { id: "c", text: "In de FAQ" }], explanation: "Mensen scannen, zoekmachines nemen fragmenten over, answer engines citeren. Alle drie belonen een antwoord dat vooraan staat." },
         { id: "c3m4q2", kind: "scenario", prompt: "Je voegt een FAQ toe met twaalf vragen die niemand stelt, om maar zoekwoorden te dekken. Wat gebeurt er?", options: [{ id: "a", text: "Meer verkeer" }, { id: "b", text: "Lagere paginakwaliteit en verwatering van wat je echt beantwoordt", correct: true }, { id: "c", text: "Niets" }], explanation: "Een FAQ is nuttig als de vragen echt gesteld worden. Anders verdunt hij je pagina en leert hij systemen dat je over alles een beetje schrijft." },
         { id: "c3m4q3", kind: "reflection", prompt: "Welke dienstenpagina ga je in de Build With Me-les herschrijven?", explanation: "Kies de pagina die commercieel het meest telt, niet de makkelijkste." },
       ],
@@ -105,7 +105,7 @@ export const seoGeoAiSearch: Course = {
         { slug: "person-product-en-wanneer-je-het-laat", scene: "person-product-en-wanneer-je-het-laat", version: 2, title: "Person, Product en wanneer je het laat", kind: "read", minutes: 10, summary: "Alleen markeren wat waar is. Misleidende schema's werken tegen je." },
       ],
       quiz: [
-        { id: "c3m5q1", kind: "truefalse", prompt: "Waar of niet waar: gestructureerde data toevoegen zorgt automatisch voor hogere rankings.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "Schema maakt je pagina begrijpelijker voor machines en kan rijke weergaven mogelijk maken. Het is een verduidelijking, geen rankingfactor op zichzelf." },
+        { id: "c3m5q1", kind: "truefalse", prompt: "Waar of niet waar: gestructureerde data toevoegen zorgt automatisch voor hogere rankings.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "Schema maakt je pagina begrijpelijker voor machines en kan rich results mogelijk maken. Het is een verduidelijking, geen rankingfactor op zichzelf." },
         { id: "c3m5q2", kind: "scenario", prompt: "Je markeert je dienstenpagina als 'Product' met een prijs die niet op de pagina staat. Wat is het probleem?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Misleidende markup: wat niet zichtbaar is mag je niet markeren, en het kan tegen je werken", correct: true }, { id: "c", text: "Product bestaat niet in schema.org" }], explanation: "Richtlijnen eisen dat markup overeenkomt met zichtbare inhoud. Eerlijkheid is hier geen deugd maar een vereiste." },
         { id: "c3m5q3", kind: "reflection", prompt: "Welke vier schema-types ga je als eerste toevoegen, en op welke pagina's?", explanation: "Organization op elke pagina, BreadcrumbList op alles met een pad, Article op artikelen en Course op cursuspagina's — als je die hebt." },
       ],
@@ -134,7 +134,7 @@ export const seoGeoAiSearch: Course = {
       promise: "Je hebt een nulmeting van hoe AI jouw bedrijf ziet.",
       lessons: [
         { slug: "verkeer-vermelding-citatie-zichtbaarheid-conversie", scene: "vermelding-citatie-zichtbaarheid", version: 2, title: "Verkeer, vermelding, citatie, zichtbaarheid, conversie", kind: "explain", minutes: 14, summary: "Vijf begrippen die door elkaar worden gebruikt, één keer scherp uit elkaar gehaald." },
-        { slug: "tien-commerciele-vragen-formuleren", scene: "tien-commerciele-vragen-formuleren", version: 2, title: "Tien commerciële vragen formuleren", kind: "exercise", minutes: 30, summary: "De vragen die klanten echt stellen, met onderwerp, intentie en locatie. Dit wordt je vragenset." },
+        { slug: "tien-commerciele-vragen-formuleren", scene: "tien-commerciele-vragen-formuleren", version: 2, title: "Tien commerciële vragen formuleren", kind: "exercise", minutes: 30, summary: "De vragen die klanten echt stellen, met onderwerp, intentie en locatie. Dit wordt je prompt set: de vaste vragen die je elke maand opnieuw meet." },
         { slug: "een-nulmeting-doen-en-vastleggen", scene: "nulmeting-in-vier-stappen", version: 2, title: "Een nulmeting doen en vastleggen", kind: "exercise", minutes: 35, summary: "Per vraag: word je genoemd, geciteerd, en wie nog meer? Leg het vast met datum." },
         { slug: "mijn-ai-visibility-baseline", scene: "mijn-ai-visibility-baseline", version: 2, title: "Mijn nulmeting van AI-zichtbaarheid", kind: "project", minutes: 30, summary: "Zet je metingen om in één document met je nulmeting, dat je elke maand opnieuw kunt doen." },
       ],
@@ -207,7 +207,7 @@ export const seoGeoAiSearch: Course = {
   ],
   resources: [
     { title: "GEO-auditchecklist", kind: "checklist", description: "Zeven categorieën, scorebaar, met toelichting per punt.", file: "geo-audit-checklist.md" },
-    { title: "Vragenset: tien commerciële vragen", kind: "template", description: "Sjabloon voor vraag, onderwerp, intentie, locatie en meting.", file: "monitorset-vragen.md" },
+    { title: "Prompt set: tien commerciële vragen", kind: "template", description: "Sjabloon voor vraag, onderwerp, intentie, locatie en meting.", file: "monitorset-vragen.md" },
     { title: "Benchmarkraster concurrenten", kind: "canvas", description: "Analyseraster voor drie concurrenten naast jezelf.", file: "benchmark-concurrenten.md" },
     { title: "Kanaalchecklist: klaar voor AI", kind: "checklist", description: "Per kanaal wat consistent, volledig en geloofwaardig moet zijn.", file: "kanaalchecklist.md" },
     { title: "90-dagen actieplan", kind: "workbook", description: "Het werkboek voor het eindproject.", file: "90-dagen-actieplan.md" },

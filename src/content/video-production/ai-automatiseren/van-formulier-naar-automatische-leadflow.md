@@ -14,8 +14,8 @@
 | 02:00 | Noodstop en ontdubbeling | Twee logica-nodes: spreadsheetcel "Leadopvolging actief" raadplegen, inzending-id controleren in tabblad "gezien". Twee inzendingen binnen een seconde versturen; de tweede stopt. |
 | 05:00 | Kwalificatie: één AI-stap | De AI-node met de kwalificatie-instructie opbouwen: categorieën, vaste antwoordvorm met vijf velden. Node die de vijf regels uitleest en op ONZEKER terugvalt. |
 | 12:00 | Routeren op categorie | Vertakking op CATEGORIE: leverancier, particulier, onzeker, offerte/vraag. Elk pad kort getoond met zijn eigen uitkomst. |
-| 12:00 | CRM bijwerken | Zoeken op e-mailadres, notitie toevoegen of nieuw contact aanmaken, time-out en drie herhaalpogingen, wachtrij-tabblad bij falen. Inzending met leeg e-mailveld als uitzonderingstest. |
-| 18:00 | Het persoonlijke concept | Tweede AI-node met het stemprofiel van Studio Noord, regels voor lengte, vraag en afsluiting. Concept landt in de conceptenmap van Sam. Terugvaloptie bij storing. |
+| 12:00 | CRM bijwerken | Zoeken op e-mailadres, notitie toevoegen of nieuw contact aanmaken, time-out en drie retries, wachtrij-tabblad bij falen. Inzending met leeg e-mailveld als uitzonderingstest. |
+| 18:00 | Het persoonlijke concept | Tweede AI-node met het stemprofiel van Studio Noord, regels voor lengte, vraag en afsluiting. Concept landt in de conceptenmap van Sam. Fallback bij storing. |
 | 24:00 | Interne melding en opvolgtaak | Bericht in teamkanaal met links naar CRM en concept. Taak aangemaakt en toegewezen op basis van categorie. Test met twintig echte aanvragen uit de afgelopen maand. |
 | 28:00 | Monitoring en live | Dagelijkse samenvatting bouwen, stilte-alarm instellen, noodstop testen, dan productieadres in het formulier zetten en de eerste echte lead live zien binnenkomen. |
 
@@ -53,7 +53,7 @@ Een vertakking op CATEGORIE. LEVERANCIER: loggen en stoppen, dat hoeft niemand t
 
 De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact al, dan voeg ik een notitie toe met de aanvraag en het label. Bestaat het nog niet, dan maak ik het aan: naam, bedrijf, e-mail, telefoon, bron "website", en de geëxtraheerde velden als eigenschappen.
 
-Op deze node staat een time-out van twintig seconden en drie herhaalpogingen met oplopende wachttijd, want een CRM dat even niet reageert mag de hele uitvoering niet laten vastlopen. Faalt het alsnog, dan gaat de inzending naar het tabblad "wachtrij" en komt er een melding in het storingskanaal.
+Op deze node staat een time-out van twintig seconden en drie retries met oplopende wachttijd, want een CRM dat even niet reageert mag de hele uitvoering niet laten vastlopen. Faalt het alsnog, dan gaat de inzending naar het tabblad "wachtrij" en komt er een melding in het storingskanaal.
 
 En nu de uitzonderingstest die je in productie gegarandeerd tegenkomt: een inzending met een spatie als e-mailadres, iemand die de validatie van het formulier omzeilde. Vóór de CRM-stap staat een controle die kijkt of het adres geldig is. Is dat niet zo, dan komt er een melding "onvolledige lead" met het telefoonnummer, als dat er is, en stopt de uitvoering. Dit is het uitzonderingsblok uit de eerste module van deze cursus, zes modules later in actie.
 
@@ -94,7 +94,7 @@ Wat je in deze dertig minuten niet hebt gezien: het proces uittekenen, de catego
 7. AI-node toevoegen. Instructietekst typen (versneld), met de vijf categorieën en de vaste antwoordvorm. Sleutel uit sleutelopslag kiezen, temperatuur instellen, tekenlimiet instellen.
 8. Validatienode erna: de vijf uitgelezen regels tonen, CATEGORIE controleren, terugval op ONZEKER demonstreren met een afwijkend testantwoord.
 9. Vertakkingsnode op CATEGORIE, vier paden kort doorlopen met een voorbeeldinzending per pad (leverancier, particulier, onzeker, offerte).
-10. CRM-stap: zoekactie op e-mailadres tonen (gevonden en niet-gevonden geval), instellingen voor time-out en herhaalpogingen in het configuratiescherm, wachtrij-tabblad bij een gesimuleerde storing.
+10. CRM-stap: zoekactie op e-mailadres tonen (gevonden en niet-gevonden geval), instellingen voor time-out en retries in het configuratiescherm, wachtrij-tabblad bij een gesimuleerde storing.
 11. Testinzending met een spatie als e-mailadres versturen, de validatiecontrole ervoor tonen, melding "onvolledige lead" in het teamkanaal.
 12. Tweede AI-node: stemprofiel-document kort openen, instructietekst typen met de regels over lengte, vraag en afsluiting. Concept laten verschijnen in de conceptenmap (mailprogramma-venster).
 13. Storing simuleren op de AI-node (tijdelijk uitschakelen), terugvalmelding "geen concept, zelf schrijven" tonen in het teamkanaal.
@@ -137,7 +137,7 @@ Je hebt zes modules lang losse onderdelen geleerd: zes blokken, webhooks, AI-sta
 
 We beginnen met een webhook-trigger op het contactformulier, direct gevolgd door twee logica-nodes: een noodstop die de cel "Leadopvolging actief" controleert, en ontdubbeling op het inzending-id, geschreven vóórdat er iets anders gebeurt. Twee inzendingen binnen een seconde laten zien waarom die volgorde telt.
 
-Eén AI-node classificeert en extraheert tegelijk, in een vaste vorm van vijf regels, met een vangrail die alles buiten de vijf categorieën naar ONZEKER stuurt. Een vertakking routeert leveranciers en particulieren naar een eigen, korte afhandeling, onzekere gevallen naar een mens, en offertes en vragen naar de CRM-stap, met time-out, herhaalpogingen en een wachtrij bij een falende koppeling, plus een apart pad voor een ontbrekend e-mailadres.
+Eén AI-node classificeert en extraheert tegelijk, in een vaste vorm van vijf regels, met een vangrail die alles buiten de vijf categorieën naar ONZEKER stuurt. Een vertakking routeert leveranciers en particulieren naar een eigen, korte afhandeling, onzekere gevallen naar een mens, en offertes en vragen naar de CRM-stap, met time-out, retries en een wachtrij bij een falende koppeling, plus een apart pad voor een ontbrekend e-mailadres.
 
 Een tweede AI-node schrijft een persoonlijk concept in de toon van Sam, zonder prijzen of beloftes, met precies één vervolgvraag, en landt in zijn conceptenmap. Nooit automatisch verzonden. Daarna een interne melding met links naar CRM en concept, en een opvolgtaak toegewezen op basis van het label.
 

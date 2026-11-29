@@ -8,11 +8,11 @@ export const drieSoortenAiZoekenScene = buildScene({
   opening: {
     about: "Hoe een AI-assistent aan zijn antwoord komt: uit wat het ooit las, of uit pagina's die het nu ophaalt.",
     why: "In de vorige les zag je wat GEO is. Nu kijk je hoe een antwoord ontstaat, want pas dan weet je waar jouw pagina een kans heeft.",
-    learn: ["Het verschil tussen weten (parametrische kennis) en ophalen (retrieval)", "Drie soorten AI-zoeken en de eis die ze delen", "Waarom één antwoord nog geen meting is"],
+    learn: ["Het verschil tussen weten (parametrische kennis) en ophalen (retrieval)", "AI Overviews, answer engines en LLM-assistenten, en de eis die ze delen", "Waarom één antwoord nog geen meting is"],
     doing: "Je volgt één vraag van een klant langs beide routes en beantwoordt één controlevraag.",
     takeaway: "Je weet waarom de ophaalstap telt voor een klein bedrijf. In de volgende les zie je wat dat betekent voor klikken en citaties.",
   },
-  outcomes: ["De drie soorten AI-zoeken die je klanten gebruiken.", "Parametrische kennis versus retrieval, en waarom dat voor het MKB alles bepaalt.", "Waarom \"in ChatGPT staan\" geen doel is: herhaal, vergelijk, noteer."],
+  outcomes: ["De drie soorten AI-zoeken die je klanten gebruiken: AI Overviews, answer engines en LLM-assistenten.", "Parametrische kennis versus retrieval, en waarom dat voor het MKB alles bepaalt.", "Waarom \"in ChatGPT staan\" geen doel is: herhaal, vergelijk, noteer."],
   objects: [
     { id: "vraag", kind: "caller", label: "Vraag", sub: "\"installateur warmtepomp Amersfoort\"", about: "De vraag die je klant aan een AI-assistent stelt, met een dienst en een plaats erin." },
     { id: "model", kind: "ai-model", label: "Taalmodel", sub: "weet of zoekt", about: "Het taalmodel dat antwoordt uit wat het ooit las, of eerst gaat zoeken." },
@@ -30,12 +30,16 @@ export const drieSoortenAiZoekenScene = buildScene({
       lead: "Een klant stelt een AI-assistent een vraag. Kijk waar het antwoord vandaan kan komen.",
       takeaway: "Waar het antwoord vandaan komt, bepaalt of jouw pagina erin kan staan.",
       example: { kind: "table", title: "Twee plekken waar een antwoord vandaan komt", at: "model", head: ["Bron", "Wat het is", "Bron te noemen?"], rows: [["Weten (parametrische kennis)", "wat het model in de training las", "nee"], ["Ophalen (retrieval)", "pagina's die het nu opzoekt en leest", "ja"]], takeaway: "Waar het antwoord vandaan komt, bepaalt of jouw pagina erin kan staan." },
-      body: ["Uit wat het model tijdens de training las (parametrische kennis), of uit pagina's die het op het moment van de vraag ophaalt (retrieval). Dat onderscheid is belangrijker dan het logo boven het antwoord."],
+      body: [
+        "Een AI-antwoord kan uit twee plekken komen. Uit wat het taalmodel tijdens de training las: dat heet parametrische kennis, omdat het is opgeslagen in de instellingen (parameters) van het model zelf. Of uit pagina's die het systeem op het moment van de vraag opzoekt en leest: dat heet retrieval, ophalen.",
+        "Dat onderscheid is belangrijker dan het logo boven het antwoord. Uit parametrische kennis kan een model geen bron noemen, want het weet niet meer waar het iets las. Bij retrieval ligt de pagina er nog, en kan het systeem hem als bron aanwijzen. Die werkwijze, eerst ophalen en dan schrijven, heet RAG: retrieval-augmented generation.",
+        "Waar het misgaat: ondernemers testen één keer in ChatGPT en weten niet welke route het antwoord nam. Kijk of er bronnen bij staan. Staan die er niet, dan kwam het antwoord vaak uit het geheugen, en dan zegt het weinig over je website.",
+      ],
       story: [
-        { at: "vraag", show: ["vraag"], tag: "voorbeeld", say: "Een klant vraagt een AI-assistent naar een installateur in zijn eigen plaats.", lines: ["'installateur warmtepomp Amersfoort'"] },
-        { at: "model", flow: [["vraag", "model"]], say: "Het taalmodel kan op twee manieren aan een antwoord komen." },
-        { at: "training", show: ["training"], tag: "definitie", say: "Weten: het antwoordt uit wat het tijdens de training las. Dat heet parametrische kennis.", lines: ["Wat het is: tekst die het model ooit las", "Bron te noemen: nee"] },
-        { at: "index", show: ["index"], tag: "definitie", say: "Ophalen: het zoekt pagina's op het moment van de vraag en leest ze. Dat heet retrieval.", lines: ["Wat het is: pagina's die het nu opzoekt en leest", "Bron te noemen: ja"] },
+        { at: "vraag", show: ["vraag"], tag: "voorbeeld", say: "Een klant vraagt een AI-assistent naar een installateur in zijn eigen plaats. Hij typt geen losse trefwoorden in een zoekbalk, maar stelt een vraag in een chatvenster.", lines: ["'installateur warmtepomp Amersfoort'"] },
+        { at: "model", flow: [["vraag", "model"]], say: "Het taalmodel achter de assistent kan op twee manieren aan een antwoord komen. Welke route het neemt, bepaalt of jouw pagina een kans heeft." },
+        { at: "training", show: ["training"], tag: "definitie", say: "Weten: het model antwoordt uit wat het tijdens de training las. Dat heet parametrische kennis: kennis die in het model zelf zit.", lines: ["Wat het is: tekst die het model ooit las, tot een vaste datum", "Bron te noemen: nee, het weet niet meer waar het iets las"] },
+        { at: "index", show: ["index"], tag: "definitie", say: "Ophalen: het systeem zoekt op het moment van de vraag pagina's op en leest ze. Dat heet retrieval.", lines: ["Wat het is: pagina's die het nu opzoekt en leest", "Bron te noemen: ja, de pagina ligt er nog", "RAG (retrieval-augmented generation): eerst ophalen, dan het antwoord schrijven"] },
       ],
     },
     {
@@ -45,11 +49,15 @@ export const drieSoortenAiZoekenScene = buildScene({
       lead: "Eerst de route zonder zoeken. Kijk wat er uit het geheugen van het model komt.",
       takeaway: "Een antwoord uit het geheugen heeft geen bron, en een lokaal bedrijf zit daar zelden in.",
       example: { kind: "chat", title: "Een antwoord uit het geheugen van het model", at: "antwoord", messages: [{ who: "Klant", role: "user", text: "Welke installateur in Amersfoort kan een warmtepomp plaatsen?" }, { who: "AI", role: "ai", text: "Je kunt kijken bij bekende landelijke installatiebedrijven. Vraag altijd een paar offertes aan.", mark: "warn", note: "Geen bron en geen lokaal bedrijf." }], takeaway: "Het model noemt wat het vaak las. Een lokaal bedrijf zit daar zelden tussen." },
-      body: ["Een bekend merk komt vaak genoeg voor in de trainingsdata en wordt genoemd zonder link. Een klein installatiebedrijf in Amersfoort komt daar zelden in voor."],
+      body: [
+        "Zonder zoekstap gebruikt het model alleen wat het ooit las. Een bekend merk komt vaak voor in de trainingsdata en blijft daardoor hangen. Een klein installatiebedrijf in Amersfoort staat er hooguit een paar keer in, en meestal helemaal niet.",
+        "Het resultaat is een algemeen antwoord, zoals 'kijk bij bekende landelijke installatiebedrijven', zonder bron en zonder lokale naam. Dat is geen oordeel over jouw bedrijf. Het model weet het gewoon niet.",
+        "Let op: trainingsdata loopt tot een vaste datum. Wat je daarna op je site zet, zit er niet in. Aan deze route verander je op korte termijn weinig, en daarom is hij voor een klein bedrijf niet de plek om je tijd in te steken.",
+      ],
       story: [
-        { at: "training", flow: [["model", "training", "data"], ["training", "model", "data"]], say: "Het model zoekt niets op. Het gebruikt wat het ooit las." },
-        { at: "antwoord", flow: [["model", "antwoord", "response"]], state: { antwoord: "warn" }, tag: "voorbeeld", say: "Het antwoord noemt geen bron en geen lokaal bedrijf.", lines: ["Klant: 'Welke installateur in Amersfoort kan een warmtepomp plaatsen?'", "AI: 'Je kunt kijken bij bekende landelijke installatiebedrijven.'"] },
-        { at: "training", tag: "let-op", say: "Een bekend merk staat vaak genoeg in de trainingsdata om genoemd te worden. Een klein bedrijf in Amersfoort zelden." },
+        { at: "training", flow: [["model", "training", "data"], ["training", "model", "data"]], say: "Het model zoekt niets op. Het gebruikt alleen wat het tijdens de training las, en dat loopt tot een vaste datum." },
+        { at: "antwoord", flow: [["model", "antwoord", "response"]], state: { antwoord: "warn" }, tag: "voorbeeld", say: "Het antwoord blijft algemeen: geen bron en geen lokaal bedrijf. Dat is geen oordeel over jou; het model weet het niet.", lines: ["Klant: 'Welke installateur in Amersfoort kan een warmtepomp plaatsen?'", "AI: 'Je kunt kijken bij bekende landelijke installatiebedrijven.'"] },
+        { at: "training", tag: "let-op", say: "Een bekend merk staat vaak genoeg in de trainingsdata om te blijven hangen. Een klein bedrijf in Amersfoort zelden. Aan deze route verander je op korte termijn weinig." },
       ],
     },
     {
@@ -59,12 +67,16 @@ export const drieSoortenAiZoekenScene = buildScene({
       lead: "Nu de route waarbij het systeem eerst gaat zoeken.",
       takeaway: "Alleen een pagina die opgehaald en begrepen kan worden, kan bron worden.",
       example: { kind: "list", title: "Wat er gebeurt als het systeem gaat zoeken", at: "site", numbered: true, items: [{ text: "Het zoekt in de webindex op 'warmtepomp installateur Amersfoort'" }, { text: "Het haalt een handvol pagina's op" }, { text: "Het leest ze, ook de dienstpagina van een installateur in Amersfoort" }, { text: "Het schrijft het antwoord en noemt die pagina als bron" }], takeaway: "Alleen een pagina die opgehaald en begrepen kan worden, komt bij stap vier." },
-      body: ["Het systeem zoekt eerst in een webindex, haalt een handvol pagina's op, leest ze en formuleert het antwoord. De bronnen zijn te noemen. Alleen pagina's die opgehaald en begrepen kunnen worden, komen in aanmerking."],
+      body: [
+        "Bij retrieval zoekt het systeem eerst in een webindex: een grote, doorzoekbare verzameling webpagina's die een crawler eerder heeft opgehaald. Het haalt een handvol pagina's op, leest de stukken die bij de vraag passen en schrijft daarmee het antwoord. Omdat de pagina's er nog liggen, kan het ze als bron noemen.",
+        "Hier heeft een klein bedrijf een eerlijke kans. Het systeem kiest niet op naamsbekendheid, maar op wat het bij deze ene vraag vindt en begrijpt. Een dienstpagina die precies over warmtepompen in Amersfoort gaat, past beter bij die vraag dan een algemene landelijke pagina.",
+        "Waar het misgaat: een pagina die niet in de index staat, die het systeem niet mag ophalen, of waarvan de tekst pas na JavaScript verschijnt, valt hier stil af. Je krijgt geen melding. Je wordt gewoon niet genoemd.",
+      ],
       story: [
-        { at: "index", flow: [["model", "index", "data"]], say: "Het systeem zoekt eerst in een webindex: een grote verzameling webpagina's.", lines: ["Zoekopdracht: 'warmtepomp installateur Amersfoort'"] },
-        { at: "site", flow: [["index", "site", "data"]], say: "Het haalt een handvol pagina's op, ook de dienstpagina van een installateur in Amersfoort." },
-        { at: "site", flow: [["site", "model", "data"]], state: { site: "ok" }, tag: "let-op", say: "Het leest die pagina's. Een pagina die het niet kan ophalen of niet begrijpt, valt hier af." },
-        { at: "antwoord", flow: [["model", "antwoord", "response"]], state: { antwoord: "ok" }, say: "Het schrijft het antwoord en kan die pagina als bron noemen." },
+        { at: "index", flow: [["model", "index", "data"]], say: "Het systeem zoekt eerst in een webindex: een doorzoekbare verzameling webpagina's die een crawler eerder heeft opgehaald.", lines: ["Zoekopdracht: 'warmtepomp installateur Amersfoort'"] },
+        { at: "site", flow: [["index", "site", "data"]], say: "Het haalt een handvol pagina's op, ook de dienstpagina van een installateur in Amersfoort. Hier telt niet naamsbekendheid, maar of de pagina bij de vraag past." },
+        { at: "site", flow: [["site", "model", "data"]], state: { site: "ok" }, tag: "let-op", say: "Het leest die pagina's. Een pagina die het niet mag ophalen, niet kan lezen of niet begrijpt, valt hier stil af. Je krijgt geen melding: je wordt gewoon niet genoemd." },
+        { at: "antwoord", flow: [["model", "antwoord", "response"]], state: { antwoord: "ok" }, say: "Het schrijft het antwoord en kan die pagina als bron noemen, omdat hij er nog ligt. Dit is de route waar een klein bedrijf invloed op heeft." },
       ],
     },
     {
@@ -73,11 +85,15 @@ export const drieSoortenAiZoekenScene = buildScene({
       badge: "voorbeeld",
       lead: "Er zijn verschillende soorten AI-zoeken. Kijk wat ze van jouw pagina vragen.",
       takeaway: "De systemen verschillen, maar wat jouw pagina nodig heeft, is overal hetzelfde.",
-      example: { kind: "table", title: "Drie types AI-zoeken, één eis", at: "site", head: ["Type", "Werkwijze", "Eis aan jouw pagina"], rows: [["Googles antwoordlaag", "antwoord boven de zoekresultaten", "crawlbaar, duidelijk, consistent"], ["Antwoordmachine", "zoekt bij elke vraag", "crawlbaar, duidelijk, consistent"], ["Chatbot", "schakelt tussen weten en zoeken", "crawlbaar, duidelijk, consistent"]], takeaway: "De systemen verschillen, maar wat jouw pagina nodig heeft, is overal hetzelfde." },
-      body: ["Googles antwoordlaag, antwoordmachines die altijd zoeken, en chatbots die schakelen tussen weten en zoeken. Ze verschillen in bronkeuze en zichtbaarheid van citaties, maar delen één eis: crawlbaar, duidelijk, consistent."],
+      example: { kind: "table", title: "Drie types AI-zoeken, één eis", at: "site", head: ["Type", "Werkwijze", "Eis aan jouw pagina"], rows: [["AI Overviews", "antwoord boven de zoekresultaten van Google", "crawlbaar, duidelijk, consistent"], ["Answer engine", "zoekt bij elke vraag, zoals Perplexity", "crawlbaar, duidelijk, consistent"], ["LLM-assistent", "schakelt tussen weten en zoeken, zoals ChatGPT", "crawlbaar, duidelijk, consistent"]], takeaway: "De systemen verschillen, maar wat jouw pagina nodig heeft, is overal hetzelfde." },
+      body: [
+        "AI Overviews is het AI-antwoord dat Google boven de gewone zoekresultaten zet. Het bouwt op de Google-index en toont links naar de pagina's die het gebruikte.",
+        "Een answer engine is een AI-dienst die bij (bijna) elke vraag het web doorzoekt en een antwoord met bronnen geeft, zoals Perplexity. Een LLM-assistent, zoals ChatGPT of Copilot, draait op een groot taalmodel (large language model, LLM) en kiest zelf of hij uit zijn geheugen antwoordt of eerst gaat zoeken.",
+        "Ze verschillen in hoe ze bronnen kiezen en hoe zichtbaar ze die bronnen tonen. Maar ze delen één eis aan jouw pagina: crawlbaar, duidelijk en consistent. Een aparte aanpak per systeem is dus niet nodig. Wie aan die drie eisen werkt, helpt ze alle drie tegelijk.",
+      ],
       story: [
-        { at: "antwoord", tag: "definitie", say: "Je klanten gebruiken drie soorten AI-zoeken.", lines: ["Googles antwoordlaag: een antwoord boven de gewone zoekresultaten", "Antwoordmachine: zoekt bij (bijna) elke vraag op het web", "Assistent met een taalmodel: schakelt tussen weten en zoeken"] },
-        { at: "site", highlight: ["site"], tag: "let-op", say: "Ze kiezen hun bronnen anders en tonen ze anders. Maar ze vragen hetzelfde van jouw pagina.", lines: ["Crawlbaar: een systeem kan de pagina ophalen", "Duidelijk: het kan begrijpen wat er staat", "Consistent: overal hetzelfde verhaal over je bedrijf"] },
+        { at: "antwoord", tag: "definitie", say: "Je klanten gebruiken drie soorten AI-zoeken. Dit zijn de namen die je in artikelen en tools tegenkomt.", lines: ["AI Overviews: het AI-antwoord van Google boven de gewone zoekresultaten", "Answer engine: een AI-dienst die bij elke vraag het web doorzoekt en bronnen geeft, zoals Perplexity", "LLM-assistent: een assistent op een groot taalmodel, zoals ChatGPT, die schakelt tussen weten en zoeken"] },
+        { at: "site", highlight: ["site"], tag: "let-op", say: "Ze kiezen hun bronnen anders en tonen ze anders. Maar ze vragen hetzelfde van jouw pagina, dus je hoeft niet per systeem iets apart te doen.", lines: ["Crawlbaar: een systeem kan de pagina ophalen", "Duidelijk: het kan begrijpen wat er staat", "Consistent: overal hetzelfde verhaal over je bedrijf"] },
       ],
     },
     {
@@ -93,7 +109,7 @@ export const drieSoortenAiZoekenScene = buildScene({
       choice: {
         prompt: "Wat is de juiste conclusie?",
         options: [
-          { id: "niets", label: "Weinig: één antwoord is geen meting", correct: true, note: "Antwoorden variëren per keer, per systeem, per formulering. Herhaal, vergelijk, noteer.", highlight: ["antwoord"] },
+          { id: "niets", label: "Weinig: één antwoord is geen meting", correct: true, note: "Antwoorden variëren per keer, per systeem en per formulering. Je weet ook niet of dit antwoord uit het geheugen kwam of uit een zoekstap. Herhaal, vergelijk, noteer.", highlight: ["antwoord"] },
           { id: "onzichtbaar", label: "Je bent onzichtbaar in AI", correct: false, note: "Eén antwoord is een steekproef van één. Zonder herhaling over een vaste set vragen weet je niets.", state: { antwoord: "warn" } },
         ],
       },
@@ -104,7 +120,10 @@ export const drieSoortenAiZoekenScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Voor een klein bedrijf telt de ophaalstap. Zorg dat je pagina op te halen en te begrijpen is, en meet met herhaling.",
-      body: ["Weten of ophalen. Voor het MKB telt de retrieval-stap: alleen pagina's die opgehaald en begrepen kunnen worden, worden bron. Eén antwoord is geen meting."],
+      body: [
+        "Een AI-antwoord komt uit wat het model ooit las (parametrische kennis) of uit pagina's die het nu ophaalt (retrieval). Voor het MKB telt de retrieval-stap: alleen pagina's die opgehaald en begrepen kunnen worden, kunnen bron worden.",
+        "AI Overviews, answer engines en LLM-assistenten verschillen in bronkeuze, maar vragen hetzelfde van je pagina: crawlbaar, duidelijk en consistent. En één antwoord is geen meting. Herhaal dezelfde vragen, vergelijk systemen en noteer wat je ziet.",
+      ],
       story: [
         { at: "model", flow: "all", tag: "definitie", say: "Een AI-antwoord komt uit wat het model ooit las (weten), of uit pagina's die het nu ophaalt (ophalen)." },
         { at: "site", state: { site: "ok" }, say: "Voor een klein bedrijf telt de ophaalstap. Alleen pagina's die opgehaald en begrepen kunnen worden, kunnen bron worden." },
@@ -142,12 +161,16 @@ export const crawlenLezenIndexerenScene = buildScene({
       lead: "Een crawler wil je pagina ophalen. Kijk wat hij eerst moet weten.",
       takeaway: "Een pagina wordt pas opgehaald als de crawler weet dat hij bestaat en hem mag ophalen.",
       example: { kind: "doc", title: "Mag de crawler erin, en weet hij wat er is?", at: "robots", name: "robots.txt", lines: ["User-agent: *", "Disallow: /beheer/", "Sitemap: https://www.voorbeeld.nl/sitemap.xml"], highlight: [2], takeaway: "robots.txt zegt waar de crawler niet mag komen en wijst naar de lijst met URL's die bestaan." },
-      body: ["De crawler moet weten dat de URL bestaat (via een link of je sitemap) en hem mogen ophalen (robots.txt). Een pagina zonder inkomende links en buiten de sitemap wordt zelden gevonden."],
+      body: [
+        "Een crawler is het programma dat pagina's ophaalt voor een zoekmachine of AI-systeem: Googlebot voor Google, Bingbot voor Bing, OAI-SearchBot voor ChatGPT-zoeken. Voordat hij een pagina ophaalt, moet hij twee dingen weten: dat de URL bestaat, en dat hij hem mag ophalen.",
+        "Dat de URL bestaat, leert hij via een link vanaf een pagina die hij al kent, of via je sitemap: een lijst met de adressen van je site. Of hij de pagina mag ophalen, staat in robots.txt, een bestand in de hoofdmap van je site met regels per crawler.",
+        "Waar het misgaat: een nieuwe pagina die nergens naar gelinkt wordt en niet in de sitemap staat, wordt zelden gevonden. En een te brede regel in robots.txt, bijvoorbeeld blijven staan van een oude testomgeving, kan een hele map afsluiten zonder dat iemand het merkt.",
+      ],
       story: [
-        { at: "crawler", show: ["crawler"], tag: "definitie", say: "Een crawler is het programma dat pagina's ophaalt voor een zoekmachine of een AI-systeem." },
+        { at: "crawler", show: ["crawler"], tag: "definitie", say: "Een crawler is het programma dat pagina's ophaalt voor een zoekmachine of een AI-systeem. Googlebot doet dat voor Google, OAI-SearchBot voor ChatGPT-zoeken." },
         { at: "sitemap", flow: [["sitemap", "crawler", "data"]], say: "Eerst moet hij weten dat je pagina bestaat. Dat leert hij via een link, of via je sitemap: een lijst met de adressen van je site." },
-        { at: "robots", flow: [["crawler", "robots"]], tag: "voorbeeld", say: "Dan kijkt hij in het bestand robots.txt of hij de pagina mag ophalen.", lines: ["User-agent: *", "Disallow: /beheer/ (daar mag de crawler niet komen)", "Sitemap: https://www.voorbeeld.nl/sitemap.xml"] },
-        { at: "pagina", flow: [{ from: "robots", to: "pagina", tone: "ok", kind: "dependency" }], state: { robots: "ok" }, tag: "let-op", say: "Een pagina zonder links ernaartoe en buiten de sitemap wordt zelden gevonden." },
+        { at: "robots", flow: [["crawler", "robots"]], tag: "voorbeeld", say: "Dan kijkt hij in robots.txt of hij de pagina mag ophalen. Dat bestand staat in de hoofdmap van je site en geeft regels per crawler.", lines: ["User-agent: * (deze regels gelden voor alle crawlers)", "Disallow: /beheer/ (daar mag de crawler niet komen)", "Sitemap: https://www.voorbeeld.nl/sitemap.xml"] },
+        { at: "pagina", flow: [{ from: "robots", to: "pagina", tone: "ok", kind: "dependency" }], state: { robots: "ok" }, tag: "let-op", say: "Een pagina zonder links ernaartoe en buiten de sitemap wordt zelden gevonden. Kijk ook robots.txt na: een oude regel kan ongemerkt een hele map afsluiten." },
       ],
     },
     {
@@ -157,11 +180,15 @@ export const crawlenLezenIndexerenScene = buildScene({
       lead: "De crawler heeft de pagina opgehaald. Kijk wat hij kan lezen.",
       takeaway: "Zet de tekst die ertoe doet in de HTML die de server stuurt.",
       example: { kind: "compare", title: "Dezelfde pagina, twee keer opgehaald", at: "pagina", a: { label: "Tekst pas na JavaScript", tone: "weak", lines: ["<div id=\"app\"></div>", "(de tekst verschijnt pas als JavaScript draait)"] }, b: { label: "Tekst in de HTML", tone: "strong", lines: ["<h1>Warmtepomp in een jaren-80-woning</h1>", "<p>Dit moet je weten voordat je een offerte aanvraagt.</p>"] }, takeaway: "Een crawler die geen JavaScript uitvoert, leest links niets en rechts alles." },
-      body: ["De crawler haalt HTML op en leest de tekst. Googlebot kan JavaScript uitvoeren, met vertraging; veel AI-crawlers doen dat beperkt of niet. Staat je kerntekst alleen in content die pas na JavaScript verschijnt, dan lezen ze een lege pagina."],
+      body: [
+        "Na het ophalen heeft de crawler de HTML: de code die de server stuurt. Daarin zoekt hij de tekst. Bij veel moderne sites staat die tekst er nog niet in. Hij verschijnt pas als JavaScript in de browser draait en de pagina opbouwt. Dat opbouwen heet renderen.",
+        "Googlebot kan JavaScript uitvoeren, maar doet dat later dan het ophalen, met vertraging. Veel AI-crawlers doen het beperkt of niet. Zij lezen dan een lege pagina, terwijl een bezoeker in de browser alles ziet.",
+        "Controleer het zelf: open de paginabron (niet de pagina) en zoek je kernzin. Staat hij er niet in, vraag je websitebouwer dan om de belangrijkste tekst direct in de HTML te zetten. Dat heet server-side rendering.",
+      ],
       story: [
-        { at: "pagina", flow: [["pagina", "crawler", "data"]], say: "De crawler haalt de HTML op: de code die de server stuurt. Daarin zoekt hij de tekst." },
-        { at: "pagina", tag: "voorbeeld", say: "Staat de tekst al in de HTML, of verschijnt hij pas als JavaScript draait? Dat maakt veel uit.", lines: ["Pas na JavaScript: <div id=\"app\"></div> en verder niets", "In de HTML: <h1>Warmtepomp in een jaren-80-woning</h1> en de uitleg eronder"] },
-        { at: "crawler", state: { pagina: "ok" }, tag: "let-op", say: "Googlebot kan JavaScript uitvoeren, met vertraging. Veel AI-crawlers doen dat beperkt of niet, en lezen dan een lege pagina." },
+        { at: "pagina", flow: [["pagina", "crawler", "data"]], say: "De crawler haalt de HTML op: de code die de server stuurt. Daarin zoekt hij de tekst. Wat er niet in staat, kan hij niet lezen." },
+        { at: "pagina", tag: "voorbeeld", say: "Staat de tekst al in de HTML, of verschijnt hij pas als JavaScript de pagina opbouwt? Dat opbouwen heet renderen, en het maakt veel uit.", lines: ["Pas na JavaScript: <div id=\"app\"></div> en verder niets", "In de HTML: <h1>Warmtepomp in een jaren-80-woning</h1> en de uitleg eronder"] },
+        { at: "crawler", state: { pagina: "ok" }, tag: "let-op", say: "Googlebot kan JavaScript uitvoeren, met vertraging. Veel AI-crawlers doen dat beperkt of niet, en lezen dan een lege pagina. Test het: open de paginabron en zoek je kernzin." },
       ],
     },
     {
@@ -171,11 +198,15 @@ export const crawlenLezenIndexerenScene = buildScene({
       lead: "De pagina is gelezen. Nu wordt hij opgeslagen.",
       takeaway: "Elk instrument regelt vinden, ophalen of opslaan. Geen ervan zet je hoger.",
       example: { kind: "table", title: "Vier instrumenten, geen rankingknop", at: "index", head: ["Instrument", "Wat het doet"], rows: [["Sitemap", "een lijst met URL's die bestaan"], ["robots.txt", "zegt wat de crawler mag ophalen"], ["Canonical", "kiest de voorkeurs-URL als dezelfde pagina op meer adressen staat"], ["Noindex", "houdt de pagina uit de index"]], takeaway: "Elk instrument regelt vinden, ophalen of opslaan. Geen van de vier zet je hoger." },
-      body: ["De pagina wordt opgeslagen en gekoppeld aan onderwerpen en aan jouw bedrijf als entiteit. Canonical kiest de voorkeurs-URL, noindex houdt hem uit de index. Geen van de vier instrumenten is een rankingknop."],
+      body: [
+        "Indexeren betekent: de gelezen pagina wordt opgeslagen in de index en gekoppeld aan onderwerpen, en aan jouw bedrijf als entiteit. Pas dan kan een zoekmachine of AI-systeem hem bij een vraag terugvinden.",
+        "Vier instrumenten sturen het hele proces. De sitemap helpt bij vinden, robots.txt bepaalt wat opgehaald mag worden. Canonical zegt welke URL de voorkeursversie is als dezelfde inhoud op meer adressen staat, bijvoorbeeld met en zonder www. Noindex vraagt een pagina uit de index te houden.",
+        "Geen van de vier is een rankingknop. Ze zorgen dat de juiste pagina gevonden en opgeslagen wordt. Een veelgemaakte fout is een noindex die na de lancering van een nieuwe site is blijven staan, waardoor belangrijke pagina's nooit in de index komen. Google Search Console toont per pagina of hij geïndexeerd is.",
+      ],
       story: [
-        { at: "index", flow: [["crawler", "index", "data"]], state: { index: "ok" }, tag: "definitie", say: "Indexeren: de pagina wordt opgeslagen en gekoppeld aan onderwerpen, en aan jouw bedrijf." },
-        { at: "index", tag: "definitie", say: "Vier instrumenten regelen vinden, ophalen en opslaan.", lines: ["Sitemap: een lijst met adressen die bestaan", "robots.txt: wat de crawler mag ophalen", "Canonical: het voorkeursadres als dezelfde pagina op meer adressen staat", "Noindex: houdt de pagina uit de index"] },
-        { at: "index", tag: "let-op", say: "Geen van de vier zet je hoger in de resultaten. Ze zorgen dat de goede pagina gevonden en opgeslagen wordt." },
+        { at: "index", flow: [["crawler", "index", "data"]], state: { index: "ok" }, tag: "definitie", say: "Indexeren: de pagina wordt opgeslagen en gekoppeld aan onderwerpen, en aan jouw bedrijf. Pas dan kan een systeem hem bij een vraag terugvinden." },
+        { at: "index", tag: "definitie", say: "Vier instrumenten regelen vinden, ophalen en opslaan.", lines: ["Sitemap: een lijst met adressen die bestaan", "robots.txt: wat de crawler mag ophalen", "Canonical: het voorkeursadres als dezelfde pagina op meer adressen staat, zoals met en zonder www", "Noindex: houdt de pagina uit de index"] },
+        { at: "index", tag: "let-op", say: "Geen van de vier zet je hoger. Wel kan één vergeten noindex een belangrijke pagina uit de index houden. Search Console laat per pagina zien of hij geïndexeerd is." },
       ],
     },
     {
@@ -185,12 +216,16 @@ export const crawlenLezenIndexerenScene = buildScene({
       lead: "Hoe help je de crawler naar een pagina die nog niet gevonden wordt?",
       takeaway: "Een beschrijvende link vanaf een pagina die al gevonden wordt, brengt de crawler naar de volgende.",
       example: { kind: "compare", title: "Dezelfde link, twee linkteksten", at: "link", a: { label: "Zegt niets", tone: "weak", lines: ["Meer weten? Klik hier."] }, b: { label: "Beschrijvend", tone: "strong", lines: ["Lees over onze warmtepompen voor jaren-80-woningen."] }, takeaway: "De beschrijvende tekst vertelt crawler en lezer waar de volgende pagina over gaat." },
-      body: ["Een link met beschrijvende tekst vanaf een pagina die al gevonden wordt, brengt de crawler bij de volgende. Niet \"klik hier\", maar \"onze warmtepompen voor jaren-80-woningen\"."],
+      body: [
+        "Een interne link is een link van de ene pagina op je site naar een andere. Staat zo'n link op een pagina die de crawler al kent, dan volgt hij hem naar de volgende. Zo vindt hij ook pagina's die nergens anders genoemd worden.",
+        "De klikbare tekst van een link heet de anchor text, en die telt mee. 'Klik hier' zegt niets over de bestemming. 'Onze warmtepompen voor jaren-80-woningen' vertelt crawler en lezer waar de volgende pagina over gaat, nog voordat ze hem openen.",
+        "Het is vaak een van de goedkoopste verbeteringen: je past alleen tekst aan op pagina's die je al hebt. Begin bij je best bezochte pagina's, en link vandaar naar de pagina's die commercieel het meest tellen.",
+      ],
       story: [
         { at: "link", show: ["link"], tag: "definitie", say: "Een interne link is een link van de ene pagina op je site naar een andere." },
         { at: "pagina", flow: [{ from: "link", to: "pagina", tone: "data", kind: "arrow" }], say: "Staat die link op een pagina die al gevonden wordt, dan volgt de crawler hem naar de volgende." },
-        { at: "link", state: { link: "ok" }, tag: "voorbeeld", say: "De tekst van de link vertelt crawler en lezer waar de volgende pagina over gaat.", lines: ["Zegt niets: 'Meer weten? Klik hier.'", "Beschrijvend: 'Lees over onze warmtepompen voor jaren-80-woningen.'"] },
-        { at: "link", say: "Vaak is dit een van de goedkoopste verbeteringen: je past alleen tekst aan op pagina's die je al hebt." },
+        { at: "link", state: { link: "ok" }, tag: "voorbeeld", say: "De klikbare tekst van een link heet de anchor text. Die vertelt crawler en lezer waar de volgende pagina over gaat.", lines: ["Zegt niets: 'Meer weten? Klik hier.'", "Beschrijvend: 'Lees over onze warmtepompen voor jaren-80-woningen.'"] },
+        { at: "link", say: "Vaak is dit een van de goedkoopste verbeteringen: je past alleen tekst aan op pagina's die je al hebt. Begin bij je best bezochte pagina's." },
       ],
     },
     {
@@ -206,7 +241,7 @@ export const crawlenLezenIndexerenScene = buildScene({
       choice: {
         prompt: "Wat gebeurt er?",
         options: [
-          { id: "leeg", label: "Vaak een lege pagina", correct: true, note: "Gevonden wel, gelezen niet. De tekst die ertoe doet hoort in de HTML die de server stuurt.", state: { pagina: "error" } },
+          { id: "leeg", label: "Vaak een lege pagina", correct: true, note: "Gevonden wel, gelezen niet. Een crawler die geen JavaScript uitvoert, ziet een lege pagina. De tekst die ertoe doet, hoort in de HTML die de server stuurt.", state: { pagina: "error" } },
           { id: "prima", label: "Niets aan de hand: de sitemap regelt het", correct: false, note: "De sitemap is een lijst; hij helpt bij vinden, niet bij lezen.", state: { sitemap: "warn" } },
         ],
       },
@@ -217,7 +252,10 @@ export const crawlenLezenIndexerenScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Eerst gevonden, gelezen en opgeslagen worden. Pas daarna telt hoe goed je pagina is.",
-      body: ["Crawlen, lezen, indexeren; pas daarna speelt kwaliteit. Kerntekst in HTML, en interne links met beschrijvende tekst."],
+      body: [
+        "Crawlen, lezen, indexeren: pas daarna speelt de kwaliteit van je pagina mee. Zet je kerntekst in de HTML die de server stuurt, want veel AI-crawlers voeren geen JavaScript uit.",
+        "Sitemap, robots.txt, canonical en noindex regelen vinden en opslaan, niet je positie. Interne links met beschrijvende anchor text brengen de crawler naar de pagina's die tellen.",
+      ],
       story: [
         { at: "crawler", flow: "all", say: "Drie stappen: crawlen, lezen en indexeren. Pas daarna speelt de kwaliteit van je pagina mee." },
         { at: "pagina", state: { pagina: "ok" }, tag: "let-op", say: "Zet je kerntekst in de HTML. Veel AI-crawlers lezen geen tekst die pas na JavaScript verschijnt." },
@@ -257,10 +295,14 @@ export const entiteitScene = buildScene({
       lead: "Een zoeksysteem probeert je bedrijf te herkennen. Kijk waar het naar zoekt.",
       takeaway: "Naam, eigenschappen en relaties: zo herkent een systeem één afgebakend bedrijf.",
       example: { kind: "doc", title: "De Vries Duurzaam als één entiteit", at: "entiteit", name: "Vaste kern", lines: ["Naam: De Vries Duurzaam", "Zin: installateur van warmtepompen voor bestaande woningen in Amersfoort en omgeving", "Diensten: warmtepomp, zonnepanelen, isolatieadvies", "Locaties: Amersfoort, Leusden, Soest", "Mensen: Jeroen de Vries, eigenaar"], takeaway: "Naam, eigenschappen en relaties: zo herkent een systeem één afgebakend bedrijf." },
-      body: ["Eén ding dat het als afgebakend herkent: een bedrijf met een naam, eigenschappen (wat, waar, voor wie) en relaties. Jouw bedrijf moet er één zijn, niet vier halve."],
+      body: [
+        "Een zoeksysteem zoekt niet alleen losse woorden. Het probeert te begrijpen over welk ding een tekst gaat: een persoon, een plaats, een product of een bedrijf. Zo'n afgebakend ding heet een entiteit. Google bewaart entiteiten en hun eigenschappen in zijn Knowledge Graph. Een AI-systeem dat bronnen combineert, moet net zo vaststellen of die bronnen over hetzelfde bedrijf gaan.",
+        "Een bedrijf als entiteit heeft een naam, eigenschappen (wat het doet, waar, voor wie) en relaties (wie er werkt, waar het gevestigd is). Hoe eenduidiger die gegevens, hoe zekerder een systeem weet dat vijf bronnen over één en hetzelfde bedrijf gaan.",
+        "Jouw bedrijf moet er één zijn, niet vier halve. Daarom leg je eerst een vaste kern vast: naam, één zin, diensten, locaties en mensen. Alles wat je daarna schrijft, put uit die kern.",
+      ],
       story: [
         { at: "systeem", show: ["systeem"], say: "Een zoeksysteem zoekt niet alleen losse woorden, maar één afgebakend ding. Jouw bedrijf moet er één zijn, niet vier halve." },
-        { at: "entiteit", show: ["entiteit"], tag: "definitie", say: "Zo'n ding heet een entiteit: een bedrijf met een naam, eigenschappen (wat, waar, voor wie) en relaties." },
+        { at: "entiteit", show: ["entiteit"], tag: "definitie", say: "Zo'n ding heet een entiteit: een bedrijf, persoon of plaats met een naam, eigenschappen (wat, waar, voor wie) en relaties. Google bewaart entiteiten in zijn Knowledge Graph." },
         { at: "entiteit", tag: "voorbeeld", say: "Dit is de vaste kern van De Vries Duurzaam.", lines: ["Naam: De Vries Duurzaam", "Zin: installateur van warmtepompen voor bestaande woningen in Amersfoort en omgeving", "Diensten: warmtepomp, zonnepanelen, isolatieadvies", "Locaties: Amersfoort, Leusden, Soest. Mensen: Jeroen de Vries, eigenaar"] },
       ],
     },
@@ -271,11 +313,15 @@ export const entiteitScene = buildScene({
       lead: "Je bedrijf staat op meer plekken dan je website. Kijk wat daar moet staan.",
       takeaway: "Hoe meer bronnen precies hetzelfde zeggen, hoe zekerder het systeem weet wie je bent.",
       example: { kind: "table", title: "Vijf plekken, letterlijk dezelfde kern", at: "systeem", head: ["Plek", "Naam", "Zin"], rows: [["Website", "De Vries Duurzaam", "warmtepompen voor bestaande woningen, Amersfoort"], ["Bedrijfsprofiel", "De Vries Duurzaam", "warmtepompen voor bestaande woningen, Amersfoort"], ["LinkedIn", "De Vries Duurzaam", "warmtepompen voor bestaande woningen, Amersfoort"], ["Reviewplatform", "De Vries Duurzaam", "warmtepompen voor bestaande woningen, Amersfoort"], ["Branchegids", "De Vries Duurzaam", "warmtepompen voor bestaande woningen, Amersfoort"]], takeaway: "Vijf bronnen zeggen precies hetzelfde. Daardoor weet het systeem zeker wie je bent." },
-      body: ["Naam, één zin, diensten, locaties, mensen. Letterlijk gelijk op je website, bedrijfsprofiel, LinkedIn, reviewplatform en branchegids. Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem."],
+      body: [
+        "Je bedrijf staat op meer plekken dan je website: je Google Bedrijfsprofiel, je bedrijfspagina op LinkedIn, reviewplatforms en branchegidsen. Een systeem dat over De Vries Duurzaam leest, legt die bronnen naast elkaar.",
+        "Staat overal letterlijk dezelfde kern, dan bevestigen de bronnen elkaar: dezelfde naam, dezelfde zin, dezelfde diensten en plaatsen. Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem weet wie je bent en wat je doet.",
+        "Letterlijk betekent hier echt letterlijk. 'Warmtepompen voor bestaande woningen' op de site en 'duurzame installaties' op LinkedIn is voor een mens hetzelfde verhaal. Een systeem leest twee verschillende beschrijvingen.",
+      ],
       story: [
-        { at: "site", flow: [["site", "systeem", "data"]], say: "Je website is de eerste plek waar het systeem over je leest." },
-        { at: "gbp", flow: [["gbp", "systeem", "data"], ["linkedin", "systeem", "data"]], say: "Maar het leest ook je bedrijfsprofiel en je pagina op LinkedIn." },
-        { at: "gids", flow: [["reviews", "systeem", "data"], ["gids", "systeem", "data"]], say: "En je reviews, en de branchegidsen waarin je staat." },
+        { at: "site", flow: [["site", "systeem", "data"]], say: "Je website is de eerste plek waar het systeem over je leest, en meestal de uitgebreidste." },
+        { at: "gbp", flow: [["gbp", "systeem", "data"], ["linkedin", "systeem", "data"]], say: "Maar het leest ook je Google Bedrijfsprofiel en je bedrijfspagina op LinkedIn, en legt die naast je site." },
+        { at: "gids", flow: [["reviews", "systeem", "data"], ["gids", "systeem", "data"]], say: "En je reviews, en de branchegidsen waarin je staat. Daar heb je minder controle over, dus kijk ze regelmatig na." },
         { at: "entiteit", state: { entiteit: "ok" }, tag: "voorbeeld", say: "Op alle vijf plekken staat letterlijk dezelfde kern. Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem.", lines: ["Naam: De Vries Duurzaam, op alle vijf plekken", "Zin: warmtepompen voor bestaande woningen, Amersfoort, op alle vijf plekken"] },
       ],
     },
@@ -286,10 +332,14 @@ export const entiteitScene = buildScene({
       lead: "Wat gebeurt er als één plek iets anders zegt?",
       takeaway: "Een andere naam of andere diensten op één plek kan het systeem twee bedrijven laten zien.",
       example: { kind: "compare", title: "Eén bedrijf, of twee?", at: "linkedin", a: { label: "LinkedIn", tone: "weak", lines: ["Installatietechniek De Vries", "Cv-ketels en sanitair, Amersfoort"] }, b: { label: "Website", tone: "neutral", lines: ["De Vries Duurzaam", "Warmtepompen voor bestaande woningen, Amersfoort"] }, takeaway: "Andere naam, andere diensten. Voor het systeem kunnen dit twee bedrijven zijn." },
-      body: ["Op LinkedIn heet je nog \"Installatietechniek De Vries\", op de site \"De Vries Duurzaam\". Voor het systeem zijn dat misschien twee bedrijven. Een vaag beeld wordt niet geciteerd."],
+      body: [
+        "Op LinkedIn heet het bedrijf nog 'Installatietechniek De Vries', met cv-ketels en sanitair. Op de site heet het 'De Vries Duurzaam', met warmtepompen. Een mens snapt dat dit een naamswijziging is. Een systeem ziet twee namen en twee dienstenpakketten in dezelfde plaats, en weet niet zeker of het om één bedrijf gaat.",
+        "Een vaag beeld wordt minder snel geciteerd. Bij twijfel over wie je bent, ligt een bron waarover geen twijfel is meer voor de hand.",
+        "Zulke afwijkingen ontstaan bijna altijd na een verandering: een nieuwe naam, een nieuwe dienst, een verhuizing. Werk na zo'n verandering alle vijf plekken in één keer bij, niet alleen je website.",
+      ],
       story: [
-        { at: "linkedin", state: { linkedin: "error" }, tag: "voorbeeld", say: "Op LinkedIn staat nog de oude naam, met de oude diensten.", lines: ["LinkedIn: Installatietechniek De Vries, cv-ketels en sanitair, Amersfoort", "Website: De Vries Duurzaam, warmtepompen voor bestaande woningen, Amersfoort"] },
-        { at: "entiteit", flow: [["linkedin", "systeem", "error"]], state: { entiteit: "warn" }, tag: "let-op", say: "Voor het systeem zijn dat misschien twee bedrijven. Een vaag beeld wordt minder snel geciteerd." },
+        { at: "linkedin", state: { linkedin: "error" }, tag: "voorbeeld", say: "Op LinkedIn staat nog de oude naam, met de oude diensten. Zo'n afwijking ontstaat bijna altijd na een verandering, zoals een nieuwe naam.", lines: ["LinkedIn: Installatietechniek De Vries, cv-ketels en sanitair, Amersfoort", "Website: De Vries Duurzaam, warmtepompen voor bestaande woningen, Amersfoort"] },
+        { at: "entiteit", flow: [["linkedin", "systeem", "error"]], state: { entiteit: "warn" }, tag: "let-op", say: "Voor het systeem zijn dat misschien twee bedrijven. Een vaag beeld wordt minder snel geciteerd. Werk na een verandering alle vijf plekken in één keer bij." },
       ],
     },
     {
@@ -299,9 +349,13 @@ export const entiteitScene = buildScene({
       lead: "Een herkenbaar bedrijf is één kant. Kijk nu naar één pagina.",
       takeaway: "Wie alleen de eerste alinea leest, moet het antwoord al weten.",
       example: { kind: "doc", title: "De eerste-alineatest op een dienstpagina", at: "site", name: "Dienstpagina, bovenaan", lines: ["Kan een warmtepomp in een jaren-30-woning?", "Ja, als dak en vloer eerst goed geïsoleerd zijn.", "Hieronder lees je wat dat kost, hoe lang het duurt en wat we eerst controleren."], highlight: [1], takeaway: "Wie alleen de eerste alinea leest, weet het antwoord al." },
-      body: ["Elke belangrijke pagina beantwoordt één vraag, in de eerste twee zinnen. Test: lees alleen de eerste alinea. Weet je dan wat het antwoord is? Zo niet, dan weet het systeem het ook niet."],
+      body: [
+        "Een herkenbaar bedrijf is één kant. De andere kant is antwoordbaarheid: elke belangrijke pagina beantwoordt één duidelijke vraag, en doet dat in de eerste twee zinnen.",
+        "Dat werkt zo omdat systemen passages ophalen, geen hele pagina's. Hoe eerder het antwoord staat, hoe makkelijker een lezer en een systeem het vinden. Begint de pagina met een inleiding over je bedrijf, dan staat het antwoord ver weg van de vraag.",
+        "De test: lees alleen de eerste alinea. Weet je dan het antwoord op de vraag in de kop? Zo niet, dan weet het systeem het waarschijnlijk ook niet. Herschrijf die alinea voordat je iets anders aan de pagina doet.",
+      ],
       story: [
-        { at: "site", flow: [["systeem", "site", "data"]], tag: "definitie", say: "Antwoordbaarheid: elke belangrijke pagina beantwoordt één vraag, in de eerste twee zinnen." },
+        { at: "site", flow: [["systeem", "site", "data"]], tag: "definitie", say: "Antwoordbaarheid: elke belangrijke pagina beantwoordt één vraag, in de eerste twee zinnen. Systemen halen passages op, geen hele pagina's." },
         { at: "site", state: { site: "ok" }, tag: "voorbeeld", say: "Een dienstpagina die het antwoord meteen geeft.", lines: ["Kop: Kan een warmtepomp in een jaren-30-woning?", "Ja, als dak en vloer eerst goed geïsoleerd zijn.", "Hieronder lees je wat dat kost, hoe lang het duurt en wat we eerst controleren."] },
         { at: "entiteit", state: { linkedin: "idle", entiteit: "ok" }, tag: "vraag", say: "De test: lees alleen de eerste alinea. Weet je dan het antwoord? Zo niet, dan weet het systeem het waarschijnlijk ook niet." },
       ],
@@ -330,10 +384,13 @@ export const entiteitScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Eén vaste kern, overal gelijk, en pagina's die meteen antwoord geven.",
-      body: ["Eén entiteit: naam, één zin, diensten, locaties, mensen, letterlijk gelijk op vijf plekken. Elke belangrijke pagina beantwoordt één vraag in de eerste twee zinnen."],
+      body: [
+        "Een systeem herkent je bedrijf als entiteit: één naam met vaste eigenschappen en relaties. Leg een vaste kern vast (naam, één zin, diensten, locaties, mensen) en zet die letterlijk gelijk op vijf plekken: website, Google Bedrijfsprofiel, LinkedIn, reviews en branchegids.",
+        "Eén afwijking, zoals een oude naam op LinkedIn, maakt het beeld vager. En elke belangrijke pagina beantwoordt één vraag in de eerste twee zinnen.",
+      ],
       story: [
         { at: "entiteit", flow: "all", state: { entiteit: "ok" }, tag: "definitie", say: "Eén entiteit: naam, één zin, diensten, locaties en mensen." },
-        { at: "systeem", say: "Letterlijk gelijk op vijf plekken: website, bedrijfsprofiel, LinkedIn, reviews en branchegids. Eén afwijking maakt het beeld vager." },
+        { at: "systeem", say: "Letterlijk gelijk op vijf plekken: website, Google Bedrijfsprofiel, LinkedIn, reviews en branchegids. Eén afwijking maakt het beeld vager." },
         { at: "site", state: { site: "ok" }, say: "Elke belangrijke pagina beantwoordt één vraag, in de eerste twee zinnen." },
       ],
     },
@@ -350,12 +407,12 @@ export const antwoordblokScene = buildScene({
     doing: "Je ziet een pagina die het antwoord uitstelt, bekijkt hoe het beter kan en beantwoordt één controlevraag.",
     takeaway: "Je kunt een antwoordblok schrijven voor je eigen pagina. In de volgende les gaat het over tabellen, veelgestelde vragen en structuur.",
   },
-  outcomes: ["Wat een direct antwoordblok is en waarom het bovenaan hoort.", "Drie lezers die dezelfde structuur belonen: mensen, zoekmachines, antwoordmachines.", "Wanneer een definitie helpt en wanneer niet."],
+  outcomes: ["Wat een direct antwoordblok is en waarom het bovenaan hoort.", "Drie lezers die dezelfde structuur belonen: mensen, zoekmachines, answer engines.", "Wanneer een definitie helpt en wanneer niet."],
   objects: [
     { id: "pagina", kind: "article", label: "Pagina", sub: "kop, eerste alinea, uitleg", about: "Een pagina op je site, opgebouwd uit kop, eerste alinea en uitleg." },
     { id: "mens", kind: "customer", label: "Lezer", about: "De bezoeker die scant en binnen een paar seconden wil weten of hij goed zit." },
     { id: "google", kind: "retrieval", label: "Zoekmachine", about: "De zoekmachine die je pagina indexeert en het belangrijkste bovenaan het best gebruikt." },
-    { id: "ai", kind: "ai-model", label: "Antwoordmachine", about: "Het systeem dat een zin zoekt die het kan overnemen in een antwoord." },
+    { id: "ai", kind: "ai-model", label: "Answer engine", about: "De answer engine: een AI-dienst die het web doorzoekt en een zin zoekt die hij in zijn antwoord kan overnemen." },
     { id: "blok", kind: "prompt", label: "Antwoordblok", sub: "oordeel · voorwaarde · wat volgt", about: "Twee tot vier zinnen direct onder de kop: oordeel, voorwaarde en wat volgt." },
   ],
   perRow: 5,
@@ -366,14 +423,18 @@ export const antwoordblokScene = buildScene({
       badge: "idee",
       lead: "Eén pagina, drie soorten lezers. Kijk wat elk van hen zoekt.",
       takeaway: "Alle drie hebben het meest aan wat bovenaan staat.",
-      example: { kind: "table", title: "Drie lezers van dezelfde pagina", at: "pagina", head: ["Lezer", "Wat hij doet", "Wat hij zoekt"], rows: [["Bezoeker", "scant", "of hij op de goede pagina is"], ["Zoekmachine", "indexeert", "waar de pagina over gaat"], ["Antwoordmachine", "zoekt een zin om over te nemen", "het antwoord zelf"]], takeaway: "Alle drie hebben het meest aan wat bovenaan staat." },
-      body: ["Een mens scant, een zoekmachine indexeert, een antwoordmachine zoekt de zin die het kan overnemen. Alle drie belonen hetzelfde: het belangrijkste eerst. De omgekeerde piramide, maar nu voor drie systemen tegelijk."],
+      example: { kind: "table", title: "Drie lezers van dezelfde pagina", at: "pagina", head: ["Lezer", "Wat hij doet", "Wat hij zoekt"], rows: [["Bezoeker", "scant", "of hij op de goede pagina is"], ["Zoekmachine", "indexeert", "waar de pagina over gaat"], ["Answer engine", "zoekt een zin om over te nemen", "het antwoord zelf"]], takeaway: "Alle drie hebben het meest aan wat bovenaan staat." },
+      body: [
+        "Je pagina heeft drie soorten lezers. Een bezoeker scant: hij kijkt binnen een paar seconden of hij op de goede pagina is. Een zoekmachine indexeert: ze wil weten waar de pagina over gaat, en toont soms een stuk tekst als featured snippet, een uitgelicht fragment boven de resultaten. Een answer engine, een AI-dienst die het web doorzoekt en een antwoord met bronnen schrijft, zoekt een zin die hij kan overnemen.",
+        "Alle drie belonen hetzelfde: het belangrijkste eerst. Journalisten noemen die opbouw de omgekeerde piramide: eerst de kern, dan de details, dan de achtergrond. Op het web werkt hij nu voor drie lezers tegelijk.",
+        "De valkuil is dat je voor elke lezer iets anders gaat schrijven: een inleiding voor de mens, zoekwoorden voor Google, een samenvatting voor AI. Dat is niet nodig. Eén goed antwoord bovenaan bedient ze alle drie.",
+      ],
       story: [
         { at: "pagina", show: ["pagina"], say: "Je pagina wordt door drie soorten lezers gelezen, elk op een eigen manier." },
-        { at: "mens", show: ["mens"], say: "Een bezoeker scant. Hij wil snel weten of hij op de goede pagina is." },
-        { at: "google", show: ["google"], say: "Een zoekmachine indexeert. Ze wil weten waar de pagina over gaat." },
-        { at: "ai", show: ["ai"], say: "Een antwoordmachine zoekt een zin die ze kan overnemen in haar antwoord." },
-        { at: "pagina", tag: "definitie", say: "Alle drie belonen hetzelfde: het belangrijkste eerst. Dat heet de omgekeerde piramide." },
+        { at: "mens", show: ["mens"], say: "Een bezoeker scant. Hij wil binnen een paar seconden weten of hij op de goede pagina is, anders gaat hij terug." },
+        { at: "google", show: ["google"], say: "Een zoekmachine indexeert. Ze wil weten waar de pagina over gaat, en toont soms een stuk tekst als featured snippet bovenaan de resultaten." },
+        { at: "ai", show: ["ai"], say: "Een answer engine, een AI-dienst die het web doorzoekt en een antwoord met bronnen geeft, zoekt een zin die hij kan overnemen." },
+        { at: "pagina", tag: "definitie", say: "Alle drie belonen hetzelfde: het belangrijkste eerst. Journalisten noemen dat de omgekeerde piramide: eerst de kern, dan de details." },
       ],
     },
     {
@@ -383,10 +444,14 @@ export const antwoordblokScene = buildScene({
       lead: "Veel pagina's beginnen met een inleiding. Kijk wat dat de lezers kost.",
       takeaway: "Vijf alinea's inleiding voor het antwoord komt. Wie scant, is dan al weg.",
       example: { kind: "doc", title: "Het antwoord pas onderaan", at: "pagina", name: "Pagina: warmtepomp in een oud huis", lines: ["Duurzaamheid is belangrijker dan ooit.", "Steeds meer huiseigenaren denken na over hun energierekening.", "De Vries Duurzaam is al jaren actief in Amersfoort.", "Wij geloven in persoonlijk advies.", "Er spelen veel factoren mee.", "Kan het in uw huis? Meestal wel, als de isolatie op orde is."], highlight: [5], note: "Het antwoord staat in de zesde alinea.", takeaway: "Vijf alinea's inleiding voor het antwoord komt. Wie scant, is dan al weg." },
-      body: ["Eerst een inleiding over hoe belangrijk het onderwerp is, dan een alinea over je bedrijf, en in alinea zes het antwoord. Niemand wacht; een concurrent maakt het makkelijker."],
+      body: [
+        "Veel dienstpagina's beginnen met een inleiding over hoe belangrijk het onderwerp is, dan een alinea over het bedrijf, en pas in alinea zes het antwoord. Dat voelt beleefd en volledig, maar het kost alle drie de lezers iets.",
+        "De bezoeker scant de eerste regels, vindt geen antwoord en gaat terug naar de zoekresultaten. De zoekmachine moet raden welke alinea de kern is. Een answer engine die een passage zoekt, vindt bovenaan alleen zinnen als 'Duurzaamheid is belangrijker dan ooit', en die beantwoorden niets.",
+        "Een concurrent die het antwoord bovenaan zet, maakt het iedereen makkelijker. De inleiding hoeft niet weg; ze hoort alleen niet bovenaan.",
+      ],
       story: [
         { at: "pagina", flow: [["mens", "pagina", "request"], ["google", "pagina", "request"], ["ai", "pagina", "request"]], state: { pagina: "warn" }, tag: "voorbeeld", say: "Op deze pagina staat het antwoord pas in de zesde alinea.", lines: ["1: Duurzaamheid is belangrijker dan ooit.", "2 tot 5: de energierekening, het bedrijf, persoonlijk advies, veel factoren.", "6: Kan het in uw huis? Meestal wel, als de isolatie op orde is."] },
-        { at: "mens", state: { mens: "error" }, tag: "let-op", say: "De meeste bezoekers wachten daar niet op. Een concurrent die het antwoord bovenaan zet, maakt het ze makkelijker." },
+        { at: "mens", state: { mens: "error" }, tag: "let-op", say: "De meeste bezoekers wachten daar niet op, en een answer engine vindt bovenaan alleen zinnen die niets beantwoorden. Een concurrent met het antwoord bovenaan maakt het iedereen makkelijker." },
       ],
     },
     {
@@ -396,11 +461,15 @@ export const antwoordblokScene = buildScene({
       lead: "De oplossing past in twee tot vier zinnen, direct onder de kop.",
       takeaway: "Wie alleen deze zinnen leest, heeft het antwoord en weet wat er nog komt.",
       example: { kind: "list", title: "Het antwoordblok in drie zinnen", at: "blok", numbered: true, items: [{ text: "Ja, een warmtepomp kan in een huis uit 1970.", note: "oordeel" }, { text: "Voorwaarde: dak, vloer en spouwmuur zijn eerst geïsoleerd.", note: "voorwaarde" }, { text: "Hieronder lees je hoe je dat controleert, wat het kost en hoe lang het duurt.", note: "wat volgt" }], takeaway: "Wie alleen deze drie zinnen leest, heeft het antwoord en weet wat er nog komt." },
-      body: ["Direct onder de hoofdkop: het oordeel, de belangrijkste voorwaarde, en wat de lezer hieronder verder krijgt. Alles daarna is uitleg, bewijs en nuance."],
+      body: [
+        "Een direct antwoordblok is twee tot vier zinnen direct onder de hoofdkop. Het heeft drie onderdelen: het oordeel (ja, nee, meestal), de belangrijkste voorwaarde (wanneer het anders ligt) en wat de lezer hieronder nog krijgt. Alles daarna is uitleg, bewijs en nuance.",
+        "Bij De Vries Duurzaam: 'Ja, een warmtepomp kan in een huis uit 1970. Voorwaarde: dak, vloer en spouwmuur zijn eerst geïsoleerd. Hieronder lees je hoe je dat controleert, wat het kost en hoe lang het duurt.' Wie alleen dit leest, weet genoeg om te beslissen of hij verder leest.",
+        "Let op de voorwaarde. Een oordeel zonder voorwaarde ('Ja, dat kan altijd') is te stellig en klopt niet. Een voorwaarde zonder oordeel ('Het hangt ervan af') beantwoordt niets. Je hebt ze allebei nodig.",
+      ],
       story: [
         { at: "blok", show: ["blok"], tag: "definitie", say: "Een direct antwoordblok: twee tot vier zinnen direct onder de hoofdkop.", lines: ["Het oordeel", "De belangrijkste voorwaarde", "Wat de lezer hieronder nog krijgt"] },
         { at: "blok", flow: [{ from: "blok", to: "pagina", tone: "data", kind: "dependency" }], state: { blok: "ok", pagina: "ok" }, tag: "voorbeeld", say: "Zo ziet dat eruit voor de vraag of een warmtepomp in een oud huis kan.", lines: ["Oordeel: Ja, een warmtepomp kan in een huis uit 1970.", "Voorwaarde: dak, vloer en spouwmuur zijn eerst geïsoleerd.", "Wat volgt: hoe je dat controleert, wat het kost en hoe lang het duurt."] },
-        { at: "mens", state: { mens: "ok" }, say: "Alles daarna is uitleg, bewijs en nuance. De bezoeker weet meteen dat hij goed zit, en leest verder als hij meer wil." },
+        { at: "mens", state: { mens: "ok" }, say: "Alles daarna is uitleg en bewijs. Let op de voorwaarde: 'ja, altijd' is te stellig en 'het hangt ervan af' beantwoordt niets. Je hebt ze allebei nodig." },
       ],
     },
     {
@@ -410,11 +479,15 @@ export const antwoordblokScene = buildScene({
       lead: "Soms begint het antwoord met een definitie. Kijk wanneer dat past.",
       takeaway: "Een definitie past bij een wat-is-vraag. Bij een hoe-doe-ik-vraag begin je met de stap.",
       example: { kind: "table", title: "Een wat-is-vraag en een hoe-doe-ik-vraag", at: "ai", head: ["Vraag", "Begin met", "Eerste zin"], rows: [["Wat is een hybride warmtepomp?", "een definitie", "Een hybride warmtepomp is een warmtepomp die samenwerkt met je cv-ketel."], ["Hoe vraag ik een berekening aan?", "de eerste stap", "Vul het formulier in met je bouwjaar en je gasverbruik van vorig jaar."]], takeaway: "De definitie past bij de eerste vraag. Bij de tweede wil de lezer meteen de stap." },
-      body: ["Een definitie is een antwoordblok voor een wat-is-vraag: term, categorie, onderscheid. Overal gelijk. Bij een hoe-doe-ik-vraag begin je niet met een definitie, maar met de stap."],
+      body: [
+        "Soms begint het antwoord met een definitie. Dat past bij een wat-is-vraag, zoals 'Wat is een hybride warmtepomp?' Een goede definitie heeft drie delen: de term, de categorie waartoe hij hoort, en wat hem van de rest onderscheidt. 'Een hybride warmtepomp is een warmtepomp (categorie) die samenwerkt met je cv-ketel (onderscheid).'",
+        "Gebruik overal op je site dezelfde definitie. Staan er twee versies, dan weet een systeem niet welke het moet overnemen, en twijfelt een lezer of je hetzelfde bedoelt.",
+        "Bij een hoe-doe-ik-vraag begin je niet met een definitie, maar met de eerste stap. Wie vraagt hoe hij een berekening aanvraagt, weet al wat het is.",
+      ],
       story: [
         { at: "ai", flow: [["pagina", "ai", "response"]], state: { ai: "ok" }, tag: "definitie", say: "Een definitie is een antwoordblok voor een wat-is-vraag: de term, de categorie en wat hem onderscheidt.", lines: ["Wat is een hybride warmtepomp?", "Een hybride warmtepomp is een warmtepomp die samenwerkt met je cv-ketel."] },
-        { at: "google", flow: [["pagina", "google", "response"]], state: { google: "ok" }, tag: "let-op", say: "Gebruik overal op je site dezelfde definitie. Twee verschillende versies maken onduidelijk wat je bedoelt." },
-        { at: "pagina", tag: "voorbeeld", say: "Bij een hoe-doe-ik-vraag begin je niet met een definitie, maar met de eerste stap.", lines: ["Hoe vraag ik een berekening aan?", "Vul het formulier in met je bouwjaar en je gasverbruik van vorig jaar."] },
+        { at: "google", flow: [["pagina", "google", "response"]], state: { google: "ok" }, tag: "let-op", say: "Gebruik overal op je site dezelfde definitie. Staan er twee versies, dan weet een systeem niet welke het moet overnemen." },
+        { at: "pagina", tag: "voorbeeld", say: "Bij een hoe-doe-ik-vraag begin je niet met een definitie, maar met de eerste stap. Wie vraagt hoe hij een berekening aanvraagt, weet al wat het is.", lines: ["Hoe vraag ik een berekening aan?", "Vul het formulier in met je bouwjaar en je gasverbruik van vorig jaar."] },
       ],
     },
     {
@@ -430,7 +503,7 @@ export const antwoordblokScene = buildScene({
       choice: {
         prompt: "Wat is de grens?",
         options: [
-          { id: "toevoegen", label: "Iets toevoegen wat jij niet hebt gezegd", correct: true, note: "Het blok is jouw oordeel en jouw voorwaarde. AI maakt het scherper, niet anders.", highlight: ["blok"] },
+          { id: "toevoegen", label: "Iets toevoegen wat jij niet hebt gezegd", correct: true, note: "Het blok is jouw oordeel en jouw voorwaarde. 'Wij installeren binnen een week' stond niet in je kernpunten. AI maakt het scherper, niet anders.", highlight: ["blok"] },
           { id: "korter", label: "Het korter maken", correct: false, note: "Korter maken is precies wat AI goed doet. De grens zit bij inhoud die van jou moet komen.", highlight: ["ai"] },
         ],
       },
@@ -441,10 +514,13 @@ export const antwoordblokScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Zet het antwoord bovenaan, in twee tot vier zinnen. Daarna mag je uitleggen.",
-      body: ["Oordeel, voorwaarde, wat volgt: in de eerste twee tot vier zinnen. Daarna mag je uitleggen. Een definitie is een antwoordblok voor een wat-is-vraag."],
+      body: [
+        "Oordeel, voorwaarde, wat volgt: in de eerste twee tot vier zinnen onder de hoofdkop. Daarna mag je uitleggen. Bezoekers, zoekmachines en answer engines hebben alle drie het meest aan wat bovenaan staat.",
+        "Een definitie is een antwoordblok voor een wat-is-vraag: term, categorie, onderscheid, overal gelijk. Bij een hoe-doe-ik-vraag begin je met de stap. En laat je AI het blok herschrijven, dan komt er niets bij wat jij niet zei.",
+      ],
       story: [
         { at: "blok", flow: "all", tag: "definitie", say: "Oordeel, voorwaarde, wat volgt: in de eerste twee tot vier zinnen." },
-        { at: "pagina", state: { pagina: "ok" }, say: "Daarna mag je uitleggen. Bezoekers, zoekmachines en antwoordmachines hebben alle drie het meest aan wat bovenaan staat." },
+        { at: "pagina", state: { pagina: "ok" }, say: "Daarna mag je uitleggen. Bezoekers, zoekmachines en answer engines hebben alle drie het meest aan wat bovenaan staat." },
         { at: "ai", say: "Een definitie is een antwoordblok voor een wat-is-vraag. Bij een hoe-doe-ik-vraag begin je met de stap." },
       ],
     },
@@ -457,17 +533,17 @@ export const gestructureerdeDataScene = buildScene({
   opening: {
     about: "Wat gestructureerde data is: een onzichtbare laag die machines vertelt wat er op je pagina staat.",
     why: "Je pagina's zijn nu goed te lezen voor mensen. Deze module voegt een laag toe die machines lezen zonder te hoeven raden.",
-    learn: ["schema.org als woordenschat en JSON-LD als formaat", "Wat het wel doet (begrijpelijkheid, rijke weergaven) en wat niet (hoger ranken)", "De regel: alleen markeren wat zichtbaar en waar is"],
+    learn: ["schema.org als woordenschat en JSON-LD als formaat", "Wat het wel doet (begrijpelijkheid, rich results) en wat niet (hoger ranken)", "De regel: alleen markeren wat zichtbaar en waar is"],
     doing: "Je bekijkt een blokje JSON-LD, ziet wat een zoekmachine ermee doet en beslist over een plugin die sterren toevoegt.",
     takeaway: "Je weet wat je wel en niet mag markeren. In de volgende les zie je de types Organization, Article, Course en BreadcrumbList in de praktijk.",
   },
-  outcomes: ["Wat gestructureerde data is: schema.org als woordenschat, JSON-LD als formaat.", "Wat het wel doet (begrijpelijkheid, rijke weergaven) en wat niet (ranking).", "De harde regel: alleen markeren wat zichtbaar en waar is."],
+  outcomes: ["Wat gestructureerde data is: schema.org als woordenschat, JSON-LD als formaat.", "Wat het wel doet (begrijpelijkheid, rich results) en wat niet (ranking).", "De harde regel: alleen markeren wat zichtbaar en waar is."],
   objects: [
     { id: "pagina", kind: "article", label: "Pagina", sub: "wat bezoekers zien", about: "De pagina zoals bezoekers hem zien; de markup mag alleen beschrijven wat hier staat." },
     { id: "jsonld", kind: "chunks", label: "JSON-LD", sub: "blokje code, onzichtbaar", about: "Een onzichtbaar blokje code in de pagina dat de inhoud in vaste velden beschrijft." },
     { id: "schema", kind: "knowledge-base", label: "schema.org", sub: "de woordenschat", about: "De gedeelde woordenschat van types en eigenschappen, zoals Organization en address." },
     { id: "google", kind: "retrieval", label: "Zoekmachine", about: "De zoekmachine die de markup leest en daardoor zeker weet wat de pagina is." },
-    { id: "rich", kind: "output", label: "Rijke weergave", sub: "sterren, broodkruimels, auteur", about: "Een uitgebreidere weergave in de zoekresultaten, die de zoekmachine soms toont." },
+    { id: "rich", kind: "output", label: "Rich result", sub: "sterren, broodkruimels, auteur", about: "Een uitgebreidere weergave in de zoekresultaten, die de zoekmachine soms toont." },
     { id: "validator", kind: "eval", label: "Validator", sub: "klopt het?", about: "De test die controleert of je markup klopt en past bij wat er op de pagina staat." },
   ],
   perRow: 3,
@@ -479,11 +555,15 @@ export const gestructureerdeDataScene = buildScene({
       lead: "Een pagina heeft een laag die bezoekers niet zien. Kijk wat erin staat.",
       takeaway: "schema.org levert de woorden, JSON-LD de vorm. Samen beschrijven ze je pagina voor machines.",
       example: { kind: "doc", title: "Een blokje JSON-LD voor De Vries Duurzaam", at: "jsonld", name: "JSON-LD in de pagina", lines: ["{", "\"@context\": \"https://schema.org\",", "\"@type\": \"Organization\",", "\"name\": \"De Vries Duurzaam\",", "\"address\": \"Amersfoort\"", "}"], highlight: [2, 3], takeaway: "schema.org levert de woorden, zoals Organization en name. JSON-LD is de vorm." },
-      body: ["Een gestandaardiseerde beschrijving van de inhoud, in een vorm die machines zonder interpretatie lezen. Drie begrippen: schema.org is de woordenschat, JSON-LD het formaat, rich results de uitgebreide weergaven die Google soms toont."],
+      body: [
+        "Gestructureerde data is een vaste beschrijving van wat er op je pagina staat, in een vorm die machines lezen zonder te raden. Een bezoeker ziet hem niet: hij staat als een blokje code in de pagina.",
+        "Drie begrippen horen erbij. schema.org is de woordenschat: afgesproken namen voor soorten dingen (Organization, Article, Person) en hun eigenschappen (name, address, author). JSON-LD is het formaat: de manier waarop je die woorden in een blokje code zet. Google raadt JSON-LD aan, omdat het los van de zichtbare tekst staat en makkelijk te onderhouden is. Een rich result is de uitgebreidere weergave in de zoekresultaten die Google soms op basis daarvan toont.",
+        "Zie het als een etiket op een doos. De inhoud verandert er niet door, maar wie de doos oppakt, hoeft hem niet open te maken om te weten wat erin zit. Daarom moet het etiket ook kloppen met wat erin zit.",
+      ],
       story: [
-        { at: "pagina", show: ["pagina"], tag: "definitie", say: "Gestructureerde data is een vaste beschrijving van je pagina, in een vorm die machines lezen zonder te raden." },
+        { at: "pagina", show: ["pagina"], tag: "definitie", say: "Gestructureerde data is een vaste beschrijving van je pagina, in een vorm die machines lezen zonder te raden. Bezoekers zien hem niet." },
         { at: "schema", show: ["schema"], tag: "definitie", say: "schema.org is de woordenschat: afgesproken woorden voor soorten dingen en hun eigenschappen.", lines: ["Soort: Organization (een organisatie)", "Eigenschappen: name (naam), address (adres)"] },
-        { at: "jsonld", flow: [{ from: "schema", to: "jsonld", tone: "data", kind: "dependency" }, { from: "jsonld", to: "pagina", tone: "data", kind: "dependency" }], tag: "voorbeeld", say: "JSON-LD is het formaat: een blokje code in de pagina dat bezoekers niet zien.", lines: ["\"@type\": \"Organization\",", "\"name\": \"De Vries Duurzaam\",", "\"address\": \"Amersfoort\""] },
+        { at: "jsonld", flow: [{ from: "schema", to: "jsonld", tone: "data", kind: "dependency" }, { from: "jsonld", to: "pagina", tone: "data", kind: "dependency" }], tag: "voorbeeld", say: "JSON-LD is het formaat: een blokje code in de pagina dat bezoekers niet zien. Google raadt dit formaat aan, omdat het los van de tekst staat.", lines: ["\"@type\": \"Organization\",", "\"name\": \"De Vries Duurzaam\",", "\"address\": \"Amersfoort\""] },
       ],
     },
     {
@@ -493,10 +573,14 @@ export const gestructureerdeDataScene = buildScene({
       lead: "Een zoekmachine komt langs. Kijk wat ze uit de laag haalt.",
       takeaway: "Niets om te interpreteren: elk veld zegt precies wat het is.",
       example: { kind: "table", title: "Types en eigenschappen die de machine leest", at: "google", head: ["Type", "Eigenschappen"], rows: [["Organization", "name, address, telephone"], ["Article", "headline, author, datePublished"], ["Person", "name, jobTitle"], ["Product", "name, offers met price"]], takeaway: "Niets om te interpreteren: elk veld zegt precies wat het is." },
-      body: ["Organization, Article, Person, Product: types met eigenschappen als name, address, author, price. De zoekmachine weet nu zeker wat het is, zonder te raden."],
+      body: [
+        "Een zoekmachine haalt de pagina op en leest de onzichtbare laag mee. Daarin staan types met eigenschappen: Organization met name, address en telephone; Article met headline, author en datePublished; Person met name en jobTitle; Product met name en offers met een price.",
+        "Zonder die laag moet de machine afleiden dat een reeks cijfers een telefoonnummer is, en dat 'Jeroen de Vries' de auteur is en niet een klant die geciteerd wordt. Met de laag hoeft dat niet: elk veld zegt precies wat het is.",
+        "Het helpt vooral bij gegevens die makkelijk verkeerd gelezen worden: wie de schrijver is, wanneer iets gepubliceerd is, welk bedrijf erachter zit. Het vervangt de zichtbare tekst niet. Het bevestigt hem.",
+      ],
       story: [
         { at: "google", flow: [["google", "pagina", "request"], ["pagina", "google", "data"]], say: "De zoekmachine haalt de pagina op en leest de onzichtbare laag mee." },
-        { at: "google", state: { google: "ok" }, tag: "voorbeeld", say: "Ze ziet soorten met eigenschappen. Zo weet ze wat er staat, zonder te raden.", lines: ["Organization: name, address, telephone", "Article: headline, author, datePublished", "Person: name, jobTitle", "Product: name, offers met price"] },
+        { at: "google", state: { google: "ok" }, tag: "voorbeeld", say: "Ze ziet types met eigenschappen. Zo hoeft ze niet te raden of 'Jeroen de Vries' de auteur is of een klant die geciteerd wordt.", lines: ["Organization: name, address, telephone", "Article: headline, author, datePublished", "Person: name, jobTitle", "Product: name, offers met price"] },
       ],
     },
     {
@@ -505,12 +589,16 @@ export const gestructureerdeDataScene = buildScene({
       badge: "voorbeeld",
       lead: "Wat levert die laag op? En wat niet?",
       takeaway: "Broodkruimels en auteur maken een resultaat duidelijker. Hoger in de lijst komt het daardoor niet.",
-      example: { kind: "compare", title: "Hetzelfde zoekresultaat, met en zonder rijke weergave", at: "rich", a: { label: "Gewoon resultaat", tone: "neutral", lines: ["Warmtepomp in een oud huis: dit moet je weten", "voorbeeld.nl › blog › warmtepomp-oud-huis"] }, b: { label: "Rijke weergave", tone: "strong", lines: ["Warmtepomp in een oud huis: dit moet je weten", "Home › Blog › Warmtepompen", "Door Jeroen de Vries, installateur"] }, takeaway: "Broodkruimels en auteur maken het duidelijker. Hoger in de lijst komt het daardoor niet." },
-      body: ["Begrijpelijkheid, en soms een rijkere weergave: sterren, broodkruimels, een auteur. Wat het niet doet: ranken. Het dwingt niets af."],
+      example: { kind: "compare", title: "Hetzelfde zoekresultaat, met en zonder rich result", at: "rich", a: { label: "Gewoon resultaat", tone: "neutral", lines: ["Warmtepomp in een oud huis: dit moet je weten", "voorbeeld.nl › blog › warmtepomp-oud-huis"] }, b: { label: "Rich result", tone: "strong", lines: ["Warmtepomp in een oud huis: dit moet je weten", "Home › Blog › Warmtepompen", "Door Jeroen de Vries, installateur"] }, takeaway: "Broodkruimels en auteur maken het duidelijker. Hoger in de lijst komt het daardoor niet." },
+      body: [
+        "Wat het wel doet: de pagina begrijpelijker maken voor machines, en soms een rich result mogelijk maken. Dat is een zoekresultaat met extra's, zoals broodkruimels (het pad naar de pagina), een auteur of sterren bij reviews. Zo'n resultaat is duidelijker voor wie zoekt.",
+        "Wat het niet doet: je hoger zetten. Gestructureerde data is geen rankingfactor op zichzelf, en of er een rich result komt, beslist de zoekmachine zelf. Markup is een verzoek, geen garantie.",
+        "De juiste verwachting is dus: duidelijker, niet hoger. Wie gestructureerde data verkoopt als manier om bovenaan te komen, verkoopt iets wat het niet doet.",
+      ],
       story: [
-        { at: "rich", flow: [["google", "rich", "response"]], tag: "definitie", say: "Soms toont de zoekmachine een rijke weergave: een zoekresultaat met extra's, zoals sterren, broodkruimels of een auteur." },
-        { at: "rich", state: { rich: "ok" }, tag: "voorbeeld", say: "Hetzelfde zoekresultaat, zonder en met rijke weergave.", lines: ["Gewoon: de titel en het adres voorbeeld.nl › blog › warmtepomp-oud-huis", "Rijk: dezelfde titel, met broodkruimels: Home › Blog › Warmtepompen", "En de auteur: Door Jeroen de Vries, installateur"] },
-        { at: "google", tag: "let-op", say: "Wat het niet doet: je hoger zetten. En of er een rijke weergave komt, beslist de zoekmachine zelf." },
+        { at: "rich", flow: [["google", "rich", "response"]], tag: "definitie", say: "Soms toont de zoekmachine een rich result (rich result): een zoekresultaat met extra's, zoals sterren, broodkruimels of een auteur." },
+        { at: "rich", state: { rich: "ok" }, tag: "voorbeeld", say: "Hetzelfde zoekresultaat, zonder en met rich result. Het tweede vertelt meer, nog voordat iemand klikt.", lines: ["Gewoon: de titel en het adres voorbeeld.nl › blog › warmtepomp-oud-huis", "Rijk: dezelfde titel, met broodkruimels: Home › Blog › Warmtepompen", "En de auteur: Door Jeroen de Vries, installateur"] },
+        { at: "google", tag: "let-op", say: "Wat het niet doet: je hoger zetten. En of er een rich result komt, beslist de zoekmachine zelf. Markup is een verzoek, geen garantie." },
       ],
     },
     {
@@ -520,11 +608,15 @@ export const gestructureerdeDataScene = buildScene({
       lead: "Er is één regel die je niet mag breken.",
       takeaway: "Alleen wat zichtbaar en waar is. De validator kijkt naar de vorm; of het waar is, controleer jij.",
       example: { kind: "list", title: "Mag dit in de markup?", at: "validator", items: [{ text: "Adres en telefoonnummer, ook zichtbaar in de footer", state: "ok" }, { text: "Auteur Jeroen de Vries, met zijn naam onder het artikel", state: "ok" }, { text: "Een auteur 'Redactie Expertteam' die niet bestaat", state: "error" }, { text: "Een prijs die al een jaar niet meer klopt", state: "error" }], takeaway: "Alleen wat zichtbaar en waar is. De validator kijkt naar de vorm; of het waar is, controleer jij." },
-      body: ["Alleen markeren wat zichtbaar en waar is. Sterren zonder reviews, een auteur die niet bestaat: dat is een overtreding, geen slimmigheid. Controleer met de validator en de Rich Results Test; vertrouw nooit blind op een plugin."],
+      body: [
+        "De harde regel: markeer alleen wat zichtbaar op de pagina staat en waar is. Sterren zonder reviews op de pagina, een auteur die niet bestaat, een prijs die al een jaar niet klopt: dat is misleidende markup, geen slimmigheid. Google kan dan je rich results intrekken of een handmatige maatregel opleggen.",
+        "Controleer je markup op twee manieren. De Schema Markup Validator kijkt of de code klopt met schema.org. De Rich Results Test van Google kijkt of de pagina in aanmerking komt voor een rich result. Allebei controleren ze de vorm, niet de waarheid.",
+        "Of het waar is, controleer jij. Vertrouw daarbij niet blind op een plugin: plugins vullen velden vaak automatisch, ook als de pagina die informatie niet toont.",
+      ],
       story: [
         { at: "jsonld", tag: "let-op", say: "Markeer alleen wat zichtbaar en waar is. Sterren zonder reviews of een auteur die niet bestaat, zijn een overtreding.", lines: ["Mag: adres en telefoonnummer die ook onderaan de pagina staan", "Mag: auteur Jeroen de Vries, met zijn naam onder het artikel", "Mag niet: een auteur 'Redactie Expertteam' die niet bestaat", "Mag niet: een prijs die al een jaar niet meer klopt"] },
-        { at: "validator", flow: [["jsonld", "validator", "data"]], state: { validator: "ok" }, say: "Controleer je markup met een validator en met de Rich Results Test van Google. Vertrouw niet blind op een plugin." },
-        { at: "validator", tag: "let-op", say: "De validator kijkt of de vorm klopt. Of het ook waar is, controleer jij." },
+        { at: "validator", flow: [["jsonld", "validator", "data"]], state: { validator: "ok" }, say: "Controleer je markup met de Schema Markup Validator en de Rich Results Test van Google. Vertrouw niet blind op een plugin: die vult soms velden die niet op de pagina staan." },
+        { at: "validator", tag: "let-op", say: "De tests kijken of de vorm klopt. Of het ook waar is, controleer jij. Klopt het niet, dan kan Google je rich results intrekken." },
       ],
     },
     {
@@ -540,7 +632,7 @@ export const gestructureerdeDataScene = buildScene({
       choice: {
         prompt: "Wat is juist?",
         options: [
-          { id: "uit", label: "Uitzetten: alleen wat zichtbaar en waar is", correct: true, note: "Markup die niet overeenkomt met de pagina is misleidend en kan je rijke weergaven kosten.", state: { validator: "ok" } },
+          { id: "uit", label: "Uitzetten: alleen wat zichtbaar en waar is", correct: true, note: "Markup die niet overeenkomt met de pagina is misleidend. Het levert niets op en kan je rich results kosten.", state: { validator: "ok" } },
           { id: "laten", label: "Laten staan, het helpt de ranking", correct: false, note: "Gestructureerde data rankt niet op zichzelf; onware markup is een risico zonder opbrengst.", state: { rich: "error" } },
         ],
       },
@@ -551,10 +643,13 @@ export const gestructureerdeDataScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Gestructureerde data maakt je pagina duidelijker voor machines, zolang het klopt met wat er staat.",
-      body: ["Schema.org als woordenschat, JSON-LD als formaat. Het verduidelijkt en kan rijke weergaven mogelijk maken; het rankt niet. Alleen wat zichtbaar en waar is, en altijd valideren."],
+      body: [
+        "schema.org is de woordenschat, JSON-LD het formaat. Samen vormen ze een onzichtbare laag die machines vertelt wat er op je pagina staat. Het verduidelijkt en kan rich results mogelijk maken; het zet je niet hoger.",
+        "Markeer alleen wat zichtbaar en waar is, en controleer altijd met de Schema Markup Validator en de Rich Results Test. Die tests kijken naar de vorm. Of het klopt, controleer jij.",
+      ],
       story: [
         { at: "schema", flow: "all", tag: "definitie", say: "schema.org is de woordenschat, JSON-LD het formaat." },
-        { at: "rich", state: { rich: "ok" }, say: "Het maakt je pagina begrijpelijker en kan rijke weergaven mogelijk maken. Hoger zetten doet het niet." },
+        { at: "rich", state: { rich: "ok" }, say: "Het maakt je pagina begrijpelijker en kan rich results mogelijk maken. Hoger zetten doet het niet." },
         { at: "validator", state: { validator: "ok" }, tag: "let-op", say: "Markeer alleen wat zichtbaar en waar is, en controleer altijd met een validator." },
       ],
     },
@@ -589,11 +684,15 @@ export const aiVerkeerRoutesScene = buildScene({
       lead: "Iemand leest een antwoord met jouw link erin en klikt. Kijk wat je statistieken zien.",
       takeaway: "Alleen bezoek met een meegestuurde verwijzer staat herkenbaar als AI-bron in je rapport.",
       example: { kind: "doc", title: "Waar AI-verkeer in je rapport opduikt", at: "analytics", name: "Analytics: bron / medium", lines: ["google / organic", "(direct) / (none)", "chatgpt.com / referral", "perplexity.ai / referral", "nieuwsbrief / email"], highlight: [2, 3], takeaway: "Alleen bezoek met een meegestuurde verwijzer staat herkenbaar als AI-bron in de lijst." },
-      body: ["Klikt iemand in een antwoord op een link, dan stuurt de browser meestal het verwijzingsadres mee. Je analytics ziet dan chatgpt.com als bron. Dat is de ene route die je goed ziet."],
+      body: [
+        "Klikt iemand in een AI-antwoord op een link, dan stuurt de browser meestal mee van welke site de klik kwam. Dat heet de referrer, in het Nederlands de verwijzer. Je analytics leest die en zet het bezoek onder bron chatgpt.com of perplexity.ai, met als medium 'referral': verkeer dat via een link op een andere site binnenkwam.",
+        "Dit is de ene route die je goed ziet. In GA4 vind je hem onder Sessiebron/medium, als 'chatgpt.com / referral'. Je hoeft er niets voor in te stellen. Je moet alleen weten welke domeinen bij AI-diensten horen.",
+        "Sommige assistenten zetten zelf een UTM-parameter in hun links, zoals utm_source=chatgpt.com. Dat is een label in het adres dat analytics als bron leest. Het helpt, maar je kunt er niet op rekenen dat elke dienst het doet.",
+      ],
       story: [
         { at: "ai", show: ["ai"], say: "Een AI-assistent noemt je bedrijf in een antwoord, met een link naar je site." },
         { at: "klik", flow: [["ai", "klik", "request"]], tag: "definitie", say: "Klikt iemand op die link, dan stuurt de browser meestal mee waar het bezoek vandaan komt. Dat heet de verwijzer (referrer)." },
-        { at: "analytics", flow: [["klik", "analytics", "data"]], state: { klik: "ok" }, tag: "voorbeeld", say: "Je statistieken (analytics) tonen dan de assistent als bron. Dit is de route die je goed ziet.", lines: ["google / organic", "(direct) / (none)", "chatgpt.com / referral", "perplexity.ai / referral"] },
+        { at: "analytics", flow: [["klik", "analytics", "data"]], state: { klik: "ok" }, tag: "voorbeeld", say: "Je statistieken (analytics) tonen dan de assistent als bron, met als medium 'referral': bezoek via een link op een andere site. Dit is de route die je goed ziet.", lines: ["google / organic", "(direct) / (none)", "chatgpt.com / referral", "perplexity.ai / referral"] },
       ],
     },
     {
@@ -603,12 +702,16 @@ export const aiVerkeerRoutesScene = buildScene({
       lead: "Niet iedereen klikt op de link. Kijk waar de andere bezoekers terechtkomen.",
       takeaway: "Drie van de vier routes komen binnen onder een ander kanaal.",
       example: { kind: "table", title: "Vier routes vanuit hetzelfde antwoord", at: "zoek", head: ["Route", "Wat de bezoeker doet", "Telt in analytics als"], rows: [["1", "klikt op de link in het antwoord", "referral: chatgpt.com"], ["2", "klikt, maar zonder verwijzer", "direct"], ["3", "googelt later je naam", "organisch"], ["4", "typt later je adres in", "direct"]], takeaway: "Drie van de vier routes komen binnen onder een ander kanaal." },
-      body: ["Zonder referrer telt het bezoek als direct. Wie de naam onthoudt en later googelt, telt als organisch. Wie het later intypt, ook als direct. Drie van de vier routes zie je niet als AI-verkeer."],
+      body: [
+        "Niet iedereen klikt op de link. Soms komt een klik binnen zonder referrer, bijvoorbeeld uit een app of een browser die de verwijzer weglaat. Dan telt het bezoek als direct: verkeer zonder bekende herkomst.",
+        "Wie je naam onthoudt en later googelt, komt binnen als organisch zoekverkeer. Wie je adres later zelf intypt, telt weer als direct. In alle drie de gevallen kwam de klant via een AI-antwoord, maar je rapport schrijft het bezoek toe aan een ander kanaal.",
+        "Dat is geen fout in je analytics. Het registreert correct hoe het bezoek binnenkwam; het kan alleen niet weten wat er daarvoor gebeurde. Onthoud dat als je de cijfers leest: drie van de vier routes zie je niet als AI-verkeer.",
+      ],
       story: [
-        { at: "direct", flow: [["ai", "direct", "request"]], state: { direct: "warn" }, say: "Soms komt een klik binnen zonder verwijzer. Dan telt het bezoek als direct." },
+        { at: "direct", flow: [["ai", "direct", "request"]], state: { direct: "warn" }, say: "Soms komt een klik binnen zonder verwijzer, bijvoorbeeld uit een app die hem weglaat. Dan telt het bezoek als direct: zonder bekende herkomst." },
         { at: "zoek", flow: [["ai", "zoek", "request"]], state: { zoek: "warn" }, say: "Wie je naam onthoudt en later googelt, telt als organisch: bezoek via een zoekmachine." },
         { at: "typen", flow: [["ai", "typen", "request"]], state: { typen: "warn" }, say: "Wie je adres later zelf intypt, telt weer als direct." },
-        { at: "analytics", tag: "let-op", say: "Drie van de vier routes zie je dus niet als AI-verkeer.", lines: ["1. Klik met verwijzer: referral, bijvoorbeeld chatgpt.com", "2. Klik zonder verwijzer: direct", "3. Later googelen: organisch", "4. Later intypen: direct"] },
+        { at: "analytics", tag: "let-op", say: "Drie van de vier routes zie je dus niet als AI-verkeer. Dat is geen fout in analytics: het weet alleen niet wat er vóór het bezoek gebeurde.", lines: ["1. Klik met verwijzer: referral, bijvoorbeeld chatgpt.com", "2. Klik zonder verwijzer: direct", "3. Later googelen: organisch", "4. Later intypen: direct"] },
       ],
     },
     {
@@ -618,10 +721,14 @@ export const aiVerkeerRoutesScene = buildScene({
       lead: "Wat betekent dat voor het getal in je rapport?",
       takeaway: "Met domeinen, parameters en datum op papier kun je volgend kwartaal eerlijk vergelijken.",
       example: { kind: "doc", title: "Een meetdefinitie, vastgelegd voordat je meet", at: "analytics", name: "Meetdefinitie AI-verkeer", lines: ["Telt mee: sessies met verwijzer chatgpt.com of perplexity.ai", "Telt mee: links met utm_source=chatgpt.com", "Vastgelegd op: 1 december 2026", "Rapporteren als: minstens dit aantal"], highlight: [3], takeaway: "Met domeinen, parameter en datum op papier kun je volgend kwartaal eerlijk vergelijken." },
-      body: ["Wat je meet, is het deel met een herkenbare referrer. Rapporteer het ook zo: \"minstens\". Leg je definitie (domeinen, parameters, datum) vast vóór je gaat meten."],
+      body: [
+        "Wat je meet, is alleen het deel met een herkenbare referrer. Het echte aantal bezoekers dat via AI kwam, ligt minstens zo hoog en meestal hoger. Zo'n getal heet een ondergrens, en zo rapporteer je het ook: 'minstens'.",
+        "Leg je meetdefinitie vast voordat je gaat meten: welke domeinen tellen mee, welke UTM-parameters, en vanaf welke datum. Komt er een nieuwe AI-dienst bij, dan voeg je die toe met de datum erbij. Zo weet je volgend kwartaal of een stijging echt is, of komt doordat je meer bent gaan tellen.",
+        "Wie dat niet doet, vergelijkt de ene maand met drie domeinen met de volgende maand met zes. Dan stijgt het getal, terwijl er niets veranderde.",
+      ],
       story: [
         { at: "analytics", flow: [["direct", "analytics", "data"], ["zoek", "analytics", "data"]], state: { analytics: "warn" }, tag: "definitie", say: "Je meet alleen het deel met een herkenbare verwijzer. Het echte aantal ligt minstens zo hoog. Dat noem je een ondergrens." },
-        { at: "analytics", tag: "voorbeeld", say: "Leg vóór je gaat meten vast wat je telt. Dan meet je volgend kwartaal op dezelfde manier.", lines: ["Telt mee: sessies met verwijzer chatgpt.com of perplexity.ai", "Telt mee: links met het label utm_source=chatgpt.com in het adres", "Vastgelegd op: 1 december 2026", "Rapporteren als: minstens dit aantal"] },
+        { at: "analytics", tag: "voorbeeld", say: "Leg vóór je gaat meten vast wat je telt. Voeg je later een domein toe, zet de datum erbij. Dan vergelijk je volgend kwartaal eerlijk.", lines: ["Telt mee: sessies met verwijzer chatgpt.com of perplexity.ai", "Telt mee: links met de UTM-parameter utm_source=chatgpt.com in het adres", "Vastgelegd op: 1 december 2026", "Rapporteren als: minstens dit aantal"] },
       ],
     },
     {
@@ -648,11 +755,14 @@ export const aiVerkeerRoutesScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Rapporteer AI-verkeer als 'minstens', en leg vast hoe je meet voordat je begint.",
-      body: ["Vier routes, één goed zichtbaar. Verwijzingen uit AI zijn een ondergrens; rapporteer het zo en leg je definitie vast vóór je meet."],
+      body: [
+        "Vier routes lopen van een AI-antwoord naar je site. Alleen de klik met referrer zie je herkenbaar als AI-verkeer; de andere drie komen binnen als direct of organisch.",
+        "Verwijzingen uit AI zijn daarom altijd een ondergrens. Rapporteer ze als 'minstens', en leg je meetdefinitie (domeinen, UTM-parameters, datum) vast voordat je meet.",
+      ],
       story: [
         { at: "ai", flow: "all", say: "Vier routes lopen van een AI-antwoord naar je site. Eén ervan zie je goed: de klik met verwijzer." },
         { at: "analytics", state: { analytics: "ok" }, tag: "let-op", say: "AI-verkeer in je rapport is een ondergrens. Rapporteer het als 'minstens'." },
-        { at: "analytics", say: "Leg je meetdefinitie vast voordat je meet: welke domeinen, welke labels in het adres en vanaf welke datum." },
+        { at: "analytics", say: "Leg je meetdefinitie vast voordat je meet: welke domeinen, welke UTM-parameters in het adres en vanaf welke datum." },
       ],
     },
   ],
@@ -666,15 +776,15 @@ export const vijfBegrippenScene = buildScene({
     why: "Deze module gaat over je zichtbaarheid in AI meten. Dat kan pas als je weet wat je precies telt.",
     learn: ["Het verschil tussen een vermelding en een citatie", "Zichtbaarheid als aandeel over een vaste set vragen", "Waarom je zichtbaarheid en verkeer apart rapporteert"],
     doing: "Je volgt één vraag van het antwoord tot een aanvraag op je site, en kiest wat je je compagnon antwoordt.",
-    takeaway: "Twee getallen in plaats van één. In de volgende les formuleer je de tien vragen voor je eigen vragenset.",
+    takeaway: "Twee getallen in plaats van één. In de volgende les formuleer je de tien vragen voor je eigen prompt set.",
   },
   outcomes: ["Vijf begrippen die door elkaar worden gebruikt, scherp uit elkaar.", "Waarom verkeer en zichtbaarheid twee werelden zijn die je nooit optelt.", "Antwoord op \"hoe doen we het in AI?\" met twee getallen."],
   objects: [
-    { id: "vraag", kind: "caller", label: "Vraag aan AI", about: "Een vraag uit je vragenset, zoals een klant die aan een AI-assistent stelt." },
+    { id: "vraag", kind: "caller", label: "Vraag aan AI", about: "Een vraag uit je prompt set, zoals een klant die aan een AI-assistent stelt." },
     { id: "antwoord", kind: "output", label: "Antwoord", about: "Het antwoord van het AI-systeem, waarin je wel of niet voorkomt." },
     { id: "vermelding", kind: "article", label: "Vermelding", sub: "je naam staat erin", about: "Je bedrijfsnaam staat in het antwoord, met of zonder link." },
     { id: "citatie", kind: "document", label: "Citatie", sub: "je pagina is bron", about: "Je pagina is als bron aangewezen: je content is gebruikt voor het antwoord." },
-    { id: "zichtbaarheid", kind: "report", label: "Zichtbaarheid", sub: "aandeel over je vragenset", about: "In hoeveel antwoorden over de vaste set vragen je voorkomt." },
+    { id: "zichtbaarheid", kind: "report", label: "Zichtbaarheid", sub: "aandeel over je prompt set", about: "In hoeveel antwoorden je voorkomt, over de vaste set vragen die je meet." },
     { id: "verkeer", kind: "browser", label: "Verkeer", sub: "in analytics", about: "De mensen die vanuit een antwoord doorklikken naar je site, zichtbaar in analytics." },
     { id: "conversie", kind: "approval", label: "Conversie", sub: "iemand doet iets", about: "Van die bezoekers: wie iets doet, zoals een berekening aanvragen." },
   ],
@@ -687,11 +797,15 @@ export const vijfBegrippenScene = buildScene({
       lead: "Het begint bij een vraag aan een AI-systeem. Kijk op welke twee manieren je in het antwoord kunt staan.",
       takeaway: "Bij een citatie is jouw pagina gebruikt en aangewezen. Dat is sterker dan alleen je naam.",
       example: { kind: "compare", title: "Genoemd worden of bron zijn", at: "citatie", a: { label: "Vermelding", tone: "neutral", lines: ["Installateurs in Amersfoort zijn onder meer De Vries Duurzaam."] }, b: { label: "Citatie", tone: "strong", lines: ["Volgens De Vries Duurzaam kan het in een jaren-30-woning als dak en vloer geïsoleerd zijn. [1]", "[1] voorbeeld.nl/warmtepomp-jaren-30"] }, takeaway: "Bij een citatie is jouw pagina gebruikt en aangewezen. Dat is sterker dan alleen je naam." },
-      body: ["Een systeem noemt je (vermelding) of wijst je pagina aan als bron (citatie). Citatie is sterker: je content is gebruikt."],
+      body: [
+        "Een klant stelt een vraag aan een AI-systeem en krijgt een antwoord. Daarin kun je op twee manieren voorkomen. Een vermelding: je bedrijfsnaam staat in de tekst. Een citatie: je pagina wordt als bron aangewezen, met een nummer, een link of een bronkaart.",
+        "Een citatie is sterker. Het betekent dat het systeem jouw content heeft opgehaald en gebruikt om het antwoord te schrijven, en dat de lezer met één klik bij je pagina is. Een vermelding kan ook uit het geheugen van het model komen, zonder dat je site eraan te pas kwam.",
+        "Je kunt ook geciteerd worden zonder vermelding: het antwoord gebruikt jouw uitleg, maar noemt je naam niet in de tekst. Tel die twee daarom apart.",
+      ],
       story: [
         { at: "antwoord", show: ["vraag"], flow: [["vraag", "antwoord", "request"]], say: "Een klant stelt een vraag aan een AI-systeem en krijgt een antwoord." },
-        { at: "vermelding", flow: [["antwoord", "vermelding", "response"]], tag: "definitie", say: "Vermelding: je bedrijfsnaam staat in het antwoord.", lines: ["'Installateurs in Amersfoort zijn onder meer De Vries Duurzaam.'"] },
-        { at: "citatie", flow: [["antwoord", "citatie", "response"]], state: { citatie: "ok" }, tag: "definitie", say: "Citatie: je pagina wordt als bron aangewezen. Dat is sterker, want je content is gebruikt voor het antwoord.", lines: ["'Volgens De Vries Duurzaam kan het als dak en vloer geïsoleerd zijn. [1]'", "[1] voorbeeld.nl/warmtepomp-jaren-30"] },
+        { at: "vermelding", flow: [["antwoord", "vermelding", "response"]], tag: "definitie", say: "Vermelding: je bedrijfsnaam staat in het antwoord. Dat kan ook uit het geheugen van het model komen, zonder dat je site eraan te pas kwam.", lines: ["'Installateurs in Amersfoort zijn onder meer De Vries Duurzaam.'"] },
+        { at: "citatie", flow: [["antwoord", "citatie", "response"]], state: { citatie: "ok" }, tag: "definitie", say: "Citatie: je pagina wordt als bron aangewezen. Dat is sterker, want je content is opgehaald en gebruikt, en de lezer is één klik van je pagina.", lines: ["'Volgens De Vries Duurzaam kan het als dak en vloer geïsoleerd zijn. [1]'", "[1] voorbeeld.nl/warmtepomp-jaren-30"] },
       ],
     },
     {
@@ -700,12 +814,16 @@ export const vijfBegrippenScene = buildScene({
       badge: "techniek",
       lead: "Eén antwoord zegt weinig. Kijk hoe je over veel vragen telt.",
       takeaway: "Drie van de vijf antwoorden: dat aandeel is je zichtbaarheid, geen gevoel.",
-      example: { kind: "table", title: "Zichtbaarheid: tellen over een vaste set vragen", at: "zichtbaarheid", head: ["Vraag uit de vragenset", "Komt De Vries Duurzaam voor?"], rows: [["Installateur warmtepomp Amersfoort", "ja, met citatie"], ["Warmtepomp in een oud huis", "ja, vermelding"], ["Hybride of volledig elektrisch?", "nee"], ["Kosten warmtepomp jaren-30-woning", "ja, met citatie"], ["Installateur warmtepomp Leusden", "nee"]], takeaway: "Drie van de vijf antwoorden: dat aandeel is je zichtbaarheid, geen gevoel." },
-      body: ["Over een vaste set vragen (de vragenset): in hoeveel antwoorden kom je voor? Dat aandeel is je zichtbaarheid. Het meet het antwoord, niet je site."],
+      example: { kind: "table", title: "Zichtbaarheid: tellen over een vaste set vragen", at: "zichtbaarheid", head: ["Vraag uit de prompt set", "Komt De Vries Duurzaam voor?"], rows: [["Installateur warmtepomp Amersfoort", "ja, met citatie"], ["Warmtepomp in een oud huis", "ja, vermelding"], ["Hybride of volledig elektrisch?", "nee"], ["Kosten warmtepomp jaren-30-woning", "ja, met citatie"], ["Installateur warmtepomp Leusden", "nee"]], takeaway: "Drie van de vijf antwoorden: dat aandeel is je zichtbaarheid, geen gevoel." },
+      body: [
+        "Eén antwoord zegt weinig, want antwoorden verschillen per keer, per systeem en per formulering. Daarom meet je over een vaste set vragen die klanten echt stellen. In het vak heet die set de prompt set: de vaste vragen die je steeds opnieuw stelt en meet.",
+        "Zichtbaarheid is dan een aandeel: in hoeveel van die antwoorden kom je voor? Bij De Vries Duurzaam is dat drie van de vijf, twee keer met citatie en één keer als vermelding. Dat getal kun je volgende maand opnieuw meten en vergelijken.",
+        "Let op wat het meet: het antwoord, niet je site. Een hoge zichtbaarheid zegt nog niets over bezoekers of aanvragen. En verander de vragen niet tussendoor, anders vergelijk je twee verschillende metingen.",
+      ],
       story: [
-        { at: "zichtbaarheid", flow: [["vermelding", "zichtbaarheid", "data"], ["citatie", "zichtbaarheid", "data"]], tag: "definitie", say: "Zichtbaarheid: in hoeveel antwoorden kom je voor, over een vaste set vragen? Die set heet de vragenset." },
+        { at: "zichtbaarheid", flow: [["vermelding", "zichtbaarheid", "data"], ["citatie", "zichtbaarheid", "data"]], tag: "definitie", say: "Zichtbaarheid: in hoeveel antwoorden kom je voor, over een vaste set vragen? Die set heet je prompt set: de vaste vragen die je steeds opnieuw meet." },
         { at: "zichtbaarheid", state: { zichtbaarheid: "ok" }, tag: "meting", say: "In dit voorbeeld kom je in drie van de vijf antwoorden voor.", lines: ["Installateur warmtepomp Amersfoort: ja, met citatie", "Warmtepomp in een oud huis: ja, vermelding", "Hybride of volledig elektrisch? Nee", "Kosten jaren-30-woning: ja, met citatie. Installateur Leusden: nee"] },
-        { at: "zichtbaarheid", tag: "let-op", say: "Zichtbaarheid meet het antwoord, niet je site. Wat er daarna gebeurt, meet je ergens anders." },
+        { at: "zichtbaarheid", tag: "let-op", say: "Zichtbaarheid meet het antwoord, niet je site. Verander de vragen niet tussendoor, anders vergelijk je twee verschillende metingen." },
       ],
     },
     {
@@ -714,12 +832,16 @@ export const vijfBegrippenScene = buildScene({
       badge: "techniek",
       lead: "Na het antwoord begint een tweede wereld: je eigen site.",
       takeaway: "Zichtbaarheid en verkeer meten verschillende momenten. Daarom tel je ze niet bij elkaar op.",
-      example: { kind: "table", title: "Twee werelden, twee plekken om te meten", at: "verkeer", head: ["Wereld", "Wat je meet", "Waar"], rows: [["Het antwoord", "vermelding, citatie, zichtbaarheid", "je vragenset"], ["Je site", "verkeer en conversie", "analytics"]], takeaway: "Ze meten verschillende momenten. Daarom tel je ze nooit bij elkaar op." },
-      body: ["Een deel van de mensen klikt door (verkeer, in analytics) en een deel daarvan doet iets (conversie). Verkeer en zichtbaarheid meten verschillende momenten en kunnen los van elkaar bewegen. Optellen vernietigt de informatie."],
+      example: { kind: "table", title: "Twee werelden, twee plekken om te meten", at: "verkeer", head: ["Wereld", "Wat je meet", "Waar"], rows: [["Het antwoord", "vermelding, citatie, zichtbaarheid", "je prompt set"], ["Je site", "verkeer en conversie", "analytics"]], takeaway: "Ze meten verschillende momenten. Daarom tel je ze nooit bij elkaar op." },
+      body: [
+        "Na het antwoord begint een tweede wereld: je eigen site. Een deel van de mensen klikt door; dat is verkeer, en dat zie je in je analytics. Een deel van die bezoekers doet iets wat je wilt, zoals een berekening aanvragen; dat is een conversie.",
+        "Zichtbaarheid en verkeer meten verschillende momenten en kunnen los van elkaar bewegen. Je zichtbaarheid kan stijgen terwijl het verkeer gelijk blijft, bijvoorbeeld omdat klanten je naam onthouden en later bellen. Andersom kan één artikel veel verkeer trekken terwijl je bij je belangrijkste vragen niet genoemd wordt.",
+        "Tel je ze op, dan zie je niet meer wat er veranderde. Houd ze daarom altijd apart: zichtbaarheid uit je prompt set, verkeer en conversie uit analytics.",
+      ],
       story: [
         { at: "verkeer", flow: [["citatie", "verkeer", "request"]], state: { verkeer: "ok" }, tag: "definitie", say: "Verkeer: een deel van de mensen klikt door naar je site. Dat zie je in je statistieken (analytics)." },
         { at: "conversie", flow: [["verkeer", "conversie", "ok"]], state: { conversie: "ok" }, tag: "definitie", say: "Conversie: een deel van die bezoekers doet iets, bijvoorbeeld een berekening aanvragen." },
-        { at: "zichtbaarheid", tag: "let-op", say: "Zichtbaarheid en verkeer kunnen los van elkaar stijgen of dalen. Tel je ze op, dan zie je niet meer wat er veranderde.", lines: ["Het antwoord: vermelding, citatie, zichtbaarheid. Dat meet je met je vragenset", "Je site: verkeer en conversie. Dat meet je in analytics"] },
+        { at: "zichtbaarheid", tag: "let-op", say: "Zichtbaarheid en verkeer kunnen los van elkaar stijgen of dalen, bijvoorbeeld als klanten je naam onthouden en later bellen. Tel je ze op, dan zie je niet meer wat er veranderde.", lines: ["Het antwoord: vermelding, citatie, zichtbaarheid. Dat meet je met je prompt set", "Je site: verkeer en conversie. Dat meet je in analytics"] },
       ],
     },
     {
@@ -746,10 +868,13 @@ export const vijfBegrippenScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Rapporteer twee getallen: zichtbaarheid in de antwoorden en verkeer op je site.",
-      body: ["Vermelding en citatie in het antwoord, zichtbaarheid als aandeel over de vragenset, verkeer en conversie in analytics. Twee werelden; altijd twee getallen."],
+      body: [
+        "In het antwoord: een vermelding (je naam) of een citatie (je pagina als bron). Zichtbaarheid is het aandeel antwoorden waarin je voorkomt, gemeten over je prompt set.",
+        "Op je site: verkeer en conversie, in analytics. Dat zijn twee werelden die los van elkaar bewegen. Rapporteer daarom altijd twee getallen, en tel ze nooit op.",
+      ],
       story: [
         { at: "antwoord", flow: "all", say: "In het antwoord: een vermelding (je naam) of een citatie (je pagina als bron)." },
-        { at: "zichtbaarheid", say: "Zichtbaarheid: het aandeel antwoorden waarin je voorkomt, over je vragenset." },
+        { at: "zichtbaarheid", say: "Zichtbaarheid: het aandeel antwoorden waarin je voorkomt, over je prompt set." },
         { at: "verkeer", say: "Op je site: verkeer en conversie, in analytics. Twee werelden, dus twee getallen." },
       ],
     },
@@ -785,12 +910,16 @@ export const kanalenScene = buildScene({
       lead: "Een AI-systeem vormt een beeld van je bedrijf. Kijk waar het dat beeld vandaan haalt.",
       takeaway: "Vier bronnen zeggen hetzelfde, één wijkt af. Die ene maakt het beeld vager.",
       example: { kind: "table", title: "Vijf bronnen over één bedrijf", at: "systeem", head: ["Bron", "Adres", "Diensten"], rows: [["Website", "Kernweg 12, Amersfoort", "warmtepomp, zonnepanelen"], ["Bedrijfsprofiel", "Kernweg 12, Amersfoort", "warmtepomp, zonnepanelen"], ["LinkedIn", "Amersfoort", "warmtepomp, zonnepanelen"], ["Reviews", "Amersfoort", "warmtepomp"], ["Directory", "Stationsstraat 3, Leusden", "cv-ketels"]], takeaway: "Vier bronnen zeggen hetzelfde, één wijkt af. Die ene maakt het beeld vager." },
-      body: ["Je website is één bron, vaak de grootste, zelden de enige. Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem; hoe meer ze afwijken, hoe vager, en een vaag beeld wordt niet geciteerd."],
+      body: [
+        "Een AI-systeem vormt een beeld van je bedrijf uit alles wat het kan lezen. Je website is één bron, vaak de grootste, maar zelden de enige. Het leest ook je Google Bedrijfsprofiel, je LinkedIn-pagina, reviews en directories: online bedrijvengidsen zoals branchegidsen en vergelijkingssites.",
+        "Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem. In lokale SEO heet dat NAP-consistentie: naam, adres en telefoonnummer (name, address, phone) overal gelijk. Voor AI-zoeken trek je dat door naar je diensten en je bedrijfsbeschrijving.",
+        "Bij De Vries Duurzaam zeggen vier bronnen hetzelfde over adres en diensten. De directory noemt een adres in Leusden en cv-ketels. Die ene afwijking maakt het beeld vager, en een vaag beeld wordt minder snel geciteerd.",
+      ],
       story: [
         { at: "site", show: ["systeem", "site"], say: "Je website is één bron over je bedrijf, vaak de grootste. Maar zelden de enige." },
         { at: "profiel", show: ["profiel", "linkedin", "reviews", "gids"], say: "Het systeem leest ook je bedrijfsprofiel, LinkedIn, reviews en directories: online bedrijvengidsen." },
         { at: "gids", tag: "voorbeeld", say: "Vier bronnen zeggen hetzelfde over adres en diensten. De directory wijkt af.", lines: ["Website en bedrijfsprofiel: Kernweg 12, Amersfoort; warmtepomp, zonnepanelen", "LinkedIn en reviews: Amersfoort; warmtepomp, en op LinkedIn ook zonnepanelen", "Directory: Stationsstraat 3, Leusden; cv-ketels"] },
-        { at: "systeem", tag: "let-op", say: "Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem. Een vaag beeld wordt minder snel geciteerd." },
+        { at: "systeem", tag: "let-op", say: "Hoe meer bronnen hetzelfde zeggen, hoe zekerder het systeem. In lokale SEO heet dat NAP-consistentie: naam, adres en telefoonnummer overal gelijk." },
       ],
     },
     {
@@ -800,10 +929,14 @@ export const kanalenScene = buildScene({
       lead: "Niet alles wat een systeem over je weet, kun je veranderen. Kijk wat wel.",
       takeaway: "Wat ooit geleerd is, kun je niet aanpassen. Wat live wordt opgezocht wel.",
       example: { kind: "compare", title: "Waar je wel invloed op hebt", at: "training", a: { label: "Ooit geleerd", tone: "neutral", lines: ["Wat het model in de training las", "Niet te wijzigen, vaak verouderd"] }, b: { label: "Live opgezocht", tone: "strong", lines: ["Je site, profiel, LinkedIn en reviews", "Vandaag aangepast, gebruikt zodra het opnieuw wordt opgehaald"] }, takeaway: "Aan de linkerkant kun je niets doen. Aan de rechterkant alles." },
-      body: ["Wat in de training zat, verandert niet door een aanpassing van vandaag; voor het MKB is dat weinig en vaak verouderd. Wat live wordt opgezocht, kun je wél aanpassen. Werk aan het tweede."],
+      body: [
+        "Niet alles wat een systeem over je weet, kun je veranderen. Wat het model tijdens de training las, zit vast tot er een nieuwe versie van het model komt. Voor een klein bedrijf is dat vaak weinig, en soms verouderd.",
+        "Wat het systeem live opzoekt (retrieval), kun je wél aanpassen. Je site, je bedrijfsprofiel, LinkedIn en reviews worden bij een vraag opnieuw opgehaald. Pas je vandaag je dienstenlijst aan, dan telt die mee zodra de pagina opnieuw is opgehaald. Hoe snel dat gaat, bepaal je niet zelf.",
+        "Hier zit je invloed. Besteed je tijd aan de kant die live wordt opgezocht, en niet aan de vraag wat een model ooit over je las.",
+      ],
       story: [
-        { at: "training", flow: [["training", "systeem", "data"]], state: { training: "waiting" }, tag: "definitie", say: "Ooit geleerd: wat het model tijdens de training las. Dat verandert niet door een aanpassing van vandaag.", lines: ["Voor een klein bedrijf is dat vaak weinig, en soms verouderd"] },
-        { at: "site", flow: [["site", "systeem", "data"], ["profiel", "systeem", "data"], ["linkedin", "systeem", "data"], ["reviews", "systeem", "data"]], tag: "definitie", say: "Live opgezocht: wat het systeem nu ophaalt van je site, profiel, LinkedIn en reviews. Dat kun je wel aanpassen.", lines: ["Vandaag aangepast, gebruikt zodra het opnieuw wordt opgehaald", "Hier zit je invloed: werk aan deze kant"] },
+        { at: "training", flow: [["training", "systeem", "data"]], state: { training: "waiting" }, tag: "definitie", say: "Ooit geleerd: wat het model tijdens de training las. Dat zit vast tot er een nieuwe versie van het model komt, en verandert niet door een aanpassing van vandaag.", lines: ["Voor een klein bedrijf is dat vaak weinig, en soms verouderd"] },
+        { at: "site", flow: [["site", "systeem", "data"], ["profiel", "systeem", "data"], ["linkedin", "systeem", "data"], ["reviews", "systeem", "data"]], tag: "definitie", say: "Live opgezocht (retrieval): wat het systeem nu ophaalt van je site, profiel, LinkedIn en reviews. Dat kun je wel aanpassen. Hoe snel het meetelt, bepaal je niet zelf.", lines: ["Vandaag aangepast, gebruikt zodra het opnieuw wordt opgehaald", "Hier zit je invloed: werk aan deze kant"] },
       ],
     },
     {
@@ -813,11 +946,15 @@ export const kanalenScene = buildScene({
       lead: "Eén kanaal dat je niet bijhoudt. Kijk wat het met het antwoord doet.",
       takeaway: "Het systeem weet niet wie gelijk heeft en geeft een vaag antwoord.",
       example: { kind: "chat", title: "Twee bronnen spreken elkaar tegen", at: "gids", messages: [{ who: "Klant", role: "user", text: "Waar zit De Vries Duurzaam, en doen ze ook cv-ketels?" }, { who: "AI", role: "ai", text: "De Vries Duurzaam zit in Amersfoort, al noemt een bron een adres in Leusden. Mogelijk doen ze ook cv-ketels.", mark: "warn" }], takeaway: "Het systeem weet niet wie gelijk heeft en geeft een vaag antwoord." },
-      body: ["Een directory met je oude adres en een dienst die je niet meer doet, spreekt je website tegen. Het systeem weet niet wie gelijk heeft. Minder kanalen, allemaal consistent."],
+      body: [
+        "Een directory die je niet bijhoudt, met je oude adres en een dienst die je niet meer doet, spreekt je website tegen. Het systeem weet niet welke bron gelijk heeft. Het antwoord wordt vaag ('al noemt een bron een adres in Leusden'), of noemt een dienst die je niet levert.",
+        "Daarom doet een verouderd kanaal vaak meer schade dan een kanaal dat er niet is. Een ontbrekend profiel zegt niets. Een verkeerd profiel zegt iets wat niet klopt.",
+        "De les is dus niet: overal een profiel aanmaken. Liever minder kanalen, allemaal consistent. Maak een lijst van waar je bedrijf staat, en ruim op wat je niet kunt bijhouden.",
+      ],
       story: [
         { at: "gids", flow: [["gids", "systeem", "error"]], state: { gids: "error" }, say: "De directory noemt je oude adres en een dienst die je niet meer doet. Dat spreekt je website tegen." },
         { at: "systeem", state: { systeem: "warn" }, tag: "voorbeeld", say: "Het systeem weet niet wie gelijk heeft. Het antwoord wordt vaag.", lines: ["Klant: 'Waar zit De Vries Duurzaam, en doen ze ook cv-ketels?'", "AI: 'In Amersfoort, al noemt een bron een adres in Leusden. Mogelijk doen ze ook cv-ketels.'"] },
-        { at: "gids", tag: "let-op", say: "Een verouderd kanaal doet vaak meer schade dan een kanaal dat er niet is. Liever minder kanalen, allemaal consistent." },
+        { at: "gids", tag: "let-op", say: "Een verouderd kanaal doet vaak meer schade dan een kanaal dat er niet is: een ontbrekend profiel zegt niets, een verkeerd profiel iets wat niet klopt. Liever minder kanalen, allemaal consistent." },
       ],
     },
     {
@@ -844,7 +981,10 @@ export const kanalenScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Werk aan de kanalen die live worden opgezocht, en ruim op wat niet meer klopt.",
-      body: ["Vijf kanalen tellen voor het MKB: bedrijfsprofiel, LinkedIn, reviews, directories, bronnen van derden. Wat live wordt opgezocht kun je aanpassen. Verouderd is erger dan ontbrekend."],
+      body: [
+        "Een AI-systeem leest meer dan je website. Voor het MKB tellen vooral je Google Bedrijfsprofiel, LinkedIn, reviews, directories en bronnen van anderen. Hoe meer ze hetzelfde zeggen, hoe zekerder het beeld; in lokale SEO heet dat NAP-consistentie.",
+        "Wat ooit geleerd is, kun je niet veranderen. Wat live wordt opgezocht wel, en daar zit je werk. Verouderd is erger dan ontbrekend: ruim op wat je niet bijhoudt.",
+      ],
       story: [
         { at: "systeem", flow: [["site", "systeem", "data"], ["profiel", "systeem", "data"], ["linkedin", "systeem", "data"], ["reviews", "systeem", "data"]], say: "Een AI-systeem leest meer dan je website: ook je bedrijfsprofiel, LinkedIn, reviews, directories en bronnen van anderen." },
         { at: "training", tag: "let-op", say: "Wat ooit geleerd is, kun je niet veranderen. Wat live wordt opgezocht wel: daar zit je werk." },
@@ -858,7 +998,7 @@ export const bronwaardigScene = buildScene({
   id: "bronwaardig-vier-eigenschappen",
   title: "Directheid, bewijs, expertise, originele bijdrage",
   opening: {
-    about: "Vier eigenschappen die bepalen of een antwoordmachine jouw pagina als bron gebruikt.",
+    about: "Vier eigenschappen die de kans vergroten dat een answer engine jouw pagina als bron gebruikt.",
     why: "Je kanalen zijn op orde. Nu de inhoud zelf: wat maakt een pagina de moeite waard om te citeren?",
     learn: ["De vier eigenschappen: directheid, bewijs, expertise en originele bijdrage", "Een bestaande pagina toetsen met vier vragen", "Waarom een samenvatting van wat er al is zelden wordt geciteerd"],
     doing: "Je toetst een pagina van De Vries Duurzaam en beoordeelt een pagina die AI schreef.",
@@ -871,7 +1011,7 @@ export const bronwaardigScene = buildScene({
     { id: "bewijs", kind: "report", label: "Bewijs", sub: "eigen cijfer, project, bron", about: "Waar een bewering aan hangt: een eigen cijfer, een project of een bron." },
     { id: "expert", kind: "coach", label: "Expertise", sub: "wie zegt dit, en waarom", about: "Wie de tekst schreef, en waarom die persoon het kan weten." },
     { id: "origineel", kind: "canvas", label: "Originele bijdrage", sub: "de zin die alleen jij kon schrijven", about: "Wat alleen jij kon schrijven uit je eigen praktijk; dit weegt het zwaarst." },
-    { id: "ai", kind: "ai-model", label: "Antwoordmachine", sub: "kiest wat het kan overnemen", about: "Het systeem dat de pagina kiest die het makkelijkst te gebruiken is en iets toevoegt." },
+    { id: "ai", kind: "ai-model", label: "Answer engine", sub: "kiest wat het kan overnemen", about: "De answer engine, die de pagina kiest die het makkelijkst te gebruiken is en iets toevoegt." },
   ],
   perRow: 3,
   steps: [
@@ -879,14 +1019,18 @@ export const bronwaardigScene = buildScene({
       id: "vier",
       title: "Vier eigenschappen",
       badge: "idee",
-      lead: "Een antwoordmachine kiest uit veel pagina's. Kijk waar ze op let.",
+      lead: "Een answer engine kiest uit veel pagina's. Kijk waar hij op let.",
       takeaway: "Vier vragen die je op elke bestaande pagina kunt loslaten.",
       example: { kind: "list", title: "Vier vragen voor elke pagina", at: "pagina", numbered: true, items: [{ text: "Staat het antwoord in de eerste twee zinnen?" }, { text: "Hangt elke bewering ergens aan?" }, { text: "Staat erbij wie dit schrijft en waarom die het weet?" }, { text: "Staat er een zin die alleen jij kon schrijven?", note: "Deze weegt het zwaarst." }], takeaway: "Vier vragen die je op elke bestaande pagina kunt loslaten." },
-      body: ["Een antwoordmachine zoekt de pagina die het makkelijkst te gebruiken is én iets toevoegt. Vier eigenschappen bepalen dat; de laatste weegt het zwaarst."],
+      body: [
+        "Een answer engine, een AI-dienst die het web doorzoekt en een antwoord met bronnen schrijft, kiest uit veel pagina's die over hetzelfde gaan. Hij zoekt de pagina die het makkelijkst te gebruiken is én iets toevoegt wat de andere niet hebben.",
+        "Vier eigenschappen maken een pagina bronwaardig: directheid (het antwoord staat vooraan), bewijs (beweringen hangen ergens aan), expertise (je ziet wie het zegt en waarom die het weet) en originele bijdrage (er staat iets wat alleen jij kon schrijven).",
+        "De eerste drie kun je met discipline op elke pagina regelen. De vierde weegt het zwaarst, omdat hij niet te kopiëren is: een concurrent kan jouw opbouw nadoen, maar niet jouw projecten.",
+      ],
       story: [
-        { at: "pagina", show: ["pagina"], say: "Een antwoordmachine zoekt de pagina die het makkelijkst te gebruiken is én iets toevoegt." },
+        { at: "pagina", show: ["pagina"], say: "Een answer engine, een AI-dienst die het web doorzoekt en een antwoord met bronnen geeft, zoekt de pagina die het makkelijkst te gebruiken is én iets toevoegt." },
         { at: "bewijs", show: ["direct", "bewijs", "expert", "origineel"], tag: "definitie", say: "Vier eigenschappen bepalen dat. Bij elk hoort één vraag.", lines: ["Directheid: staat het antwoord in de eerste twee zinnen?", "Bewijs: hangt elke bewering ergens aan?", "Expertise: staat erbij wie dit schrijft en waarom die het weet?", "Originele bijdrage: staat er een zin die alleen jij kon schrijven?"] },
-        { at: "origineel", tag: "let-op", say: "In deze cursus weegt de laatste het zwaarst: een zin uit je eigen praktijk kan niemand anders schrijven." },
+        { at: "origineel", tag: "let-op", say: "In deze cursus weegt de laatste het zwaarst. Een concurrent kan je opbouw nadoen, maar niet je projecten: een zin uit je eigen praktijk kan niemand anders schrijven." },
       ],
     },
     {
@@ -896,10 +1040,14 @@ export const bronwaardigScene = buildScene({
       lead: "De eerste twee eigenschappen: het antwoord vooraan, en iets waar het op steunt.",
       takeaway: "Een bewering met een eigen cijfer kun je navragen. 'Meestal rendabel' kan iedereen opschrijven.",
       example: { kind: "compare", title: "Dezelfde bewering, met en zonder bewijs", at: "bewijs", a: { label: "Mening", tone: "weak", lines: ["Een warmtepomp is meestal rendabel."] }, b: { label: "Bewijs", tone: "strong", lines: ["In 31 van onze 40 projecten in woningen uit 1975 tot 1990 lag het verbruik onder de berekening."] }, takeaway: "De tweede zin kun je navragen. De eerste kan iedereen opschrijven." },
-      body: ["Het antwoord staat in de eerste twee zinnen. En elke bewering hangt ergens aan: \"in 31 van onze 40 projecten in woningen uit 1975–1990 lag het verbruik onder de berekening\" is bewijs; \"meestal rendabel\" is een mening."],
+      body: [
+        "Directheid: het antwoord staat in de eerste twee zinnen. Een systeem dat een passage zoekt, kan een zin overnemen die meteen antwoord geeft. Een zin die eerst drie alinea's context nodig heeft, niet.",
+        "Bewijs: elke bewering hangt ergens aan. 'Een warmtepomp is meestal rendabel' kan iedereen opschrijven; het is een mening. 'In 31 van onze 40 projecten in woningen uit 1975 tot 1990 lag het verbruik onder de berekening' kun je navragen. De zin noemt de omvang, het type woning en wat er gemeten is.",
+        "Valkuil: bewijs dat groter klinkt dan het is. Een percentage zonder omvang en periode wekt eerder wantrouwen dan vertrouwen.",
+      ],
       story: [
-        { at: "direct", flow: [{ from: "direct", to: "pagina", tone: "data", kind: "dependency" }], state: { direct: "ok" }, tag: "definitie", say: "Directheid: het antwoord staat in de eerste twee zinnen. Dan kan een machine het overnemen." },
-        { at: "bewijs", flow: [{ from: "bewijs", to: "pagina", tone: "data", kind: "dependency" }], state: { bewijs: "ok" }, tag: "meting", say: "Bewijs: elke bewering steunt ergens op. Vergelijk een mening met een eigen cijfer.", lines: ["Mening: 'Een warmtepomp is meestal rendabel.'", "Bewijs: 'In 31 van onze 40 projecten in woningen uit 1975 tot 1990 lag het verbruik onder de berekening.'"] },
+        { at: "direct", flow: [{ from: "direct", to: "pagina", tone: "data", kind: "dependency" }], state: { direct: "ok" }, tag: "definitie", say: "Directheid: het antwoord staat in de eerste twee zinnen. Dan kan een machine het overnemen, zonder eerst drie alinea's context te lezen." },
+        { at: "bewijs", flow: [{ from: "bewijs", to: "pagina", tone: "data", kind: "dependency" }], state: { bewijs: "ok" }, tag: "meting", say: "Bewijs: elke bewering steunt ergens op. Het eigen cijfer noemt omvang, type woning en wat er gemeten is. Dat kun je navragen.", lines: ["Mening: 'Een warmtepomp is meestal rendabel.'", "Bewijs: 'In 31 van onze 40 projecten in woningen uit 1975 tot 1990 lag het verbruik onder de berekening.'"] },
       ],
     },
     {
@@ -909,24 +1057,32 @@ export const bronwaardigScene = buildScene({
       lead: "De andere twee eigenschappen: wie het zegt, en wat alleen jij kunt zeggen.",
       takeaway: "De naam laat zien wie het weet. De zin uit de praktijk kon alleen hij schrijven.",
       example: { kind: "doc", title: "Wie zegt dit, en wat zag hij zelf?", at: "origineel", name: "Artikel, onder de kop", lines: ["Door Jeroen de Vries, installateur en eigenaar van De Vries Duurzaam", "Wat we bij opnames steeds zien: klanten vragen naar het rendement, maar twijfelen eigenlijk over het geluid.", "Daarom laten we bij elke opname een buitenunit horen die al draait."], highlight: [1], takeaway: "De naam laat zien wie het weet. De tweede regel kon alleen iemand uit de praktijk schrijven." },
-      body: ["Wie zegt dit, en waarom kan die het weten? En: de zin die alleen jij kon schrijven, uit je eigen praktijk. Samenvatten wat anderen al schreven is geen bijdrage."],
+      body: [
+        "Expertise: wie zegt dit, en waarom kan die het weten? 'Door Jeroen de Vries, installateur en eigenaar' onder een artikel vertelt lezer en systeem dat hier iemand uit het vak schrijft. Google beschrijft dit in zijn richtlijnen als E-E-A-T: ervaring, expertise, autoriteit en betrouwbaarheid.",
+        "Originele bijdrage: de zin die alleen jij kon schrijven, uit je eigen praktijk. 'Klanten vragen naar het rendement, maar twijfelen eigenlijk over het geluid' staat in geen enkele handleiding. Het komt uit opnames bij mensen thuis.",
+        "Samenvatten wat anderen al schreven, voegt weinig toe. Die informatie vindt een answer engine ook ergens anders, vaak bij de oorspronkelijke bron.",
+      ],
       story: [
-        { at: "expert", flow: [{ from: "expert", to: "pagina", tone: "data", kind: "dependency" }], state: { expert: "ok" }, tag: "definitie", say: "Expertise: wie zegt dit, en waarom kan die het weten?", lines: ["Door Jeroen de Vries, installateur en eigenaar van De Vries Duurzaam"] },
-        { at: "origineel", flow: [{ from: "origineel", to: "pagina", tone: "data", kind: "dependency" }], state: { origineel: "ok" }, tag: "voorbeeld", say: "Originele bijdrage: de zin die alleen jij kon schrijven, uit je eigen praktijk.", lines: ["'Klanten vragen naar het rendement, maar twijfelen eigenlijk over het geluid.'", "'Daarom laten we bij elke opname een buitenunit horen die al draait.'"] },
-        { at: "origineel", tag: "let-op", say: "Samenvatten wat anderen al schreven, voegt weinig toe. Die informatie vindt een antwoordmachine ook ergens anders." },
+        { at: "expert", flow: [{ from: "expert", to: "pagina", tone: "data", kind: "dependency" }], state: { expert: "ok" }, tag: "definitie", say: "Expertise: wie zegt dit, en waarom kan die het weten? Google noemt dit in zijn richtlijnen E-E-A-T: ervaring, expertise, autoriteit en betrouwbaarheid.", lines: ["Door Jeroen de Vries, installateur en eigenaar van De Vries Duurzaam"] },
+        { at: "origineel", flow: [{ from: "origineel", to: "pagina", tone: "data", kind: "dependency" }], state: { origineel: "ok" }, tag: "voorbeeld", say: "Originele bijdrage: de zin die alleen jij kon schrijven, uit je eigen praktijk. Dit staat in geen enkele handleiding.", lines: ["'Klanten vragen naar het rendement, maar twijfelen eigenlijk over het geluid.'", "'Daarom laten we bij elke opname een buitenunit horen die al draait.'"] },
+        { at: "origineel", tag: "let-op", say: "Samenvatten wat anderen al schreven, voegt weinig toe. Die informatie vindt een answer engine ook ergens anders, vaak bij de oorspronkelijke bron." },
       ],
     },
     {
       id: "citeren",
       title: "Wat geciteerd wordt",
       badge: "voorbeeld",
-      lead: "De antwoordmachine komt langs. Kijk wat ze overneemt.",
+      lead: "De answer engine komt langs. Kijk wat hij overneemt.",
       takeaway: "Het systeem nam de zin met het eigen cijfer en de naam over, niet de algemene uitleg.",
-      example: { kind: "chat", title: "Wat de antwoordmachine overneemt", at: "ai", messages: [{ who: "Klant", role: "user", text: "Is een warmtepomp rendabel in een huis uit 1980?" }, { who: "AI", role: "ai", text: "Dat hangt af van de isolatie. Een installateur in Amersfoort meldt dat in 31 van 40 projecten in woningen uit 1975 tot 1990 het verbruik onder de berekening lag. [1]", mark: "ok", note: "Bron: De Vries Duurzaam, Jeroen de Vries" }], takeaway: "Het systeem nam de zin met het eigen cijfer en de naam over, niet de algemene uitleg." },
-      body: ["De machine haalt je pagina op en vindt bovenaan een overneembare zin met een cijfer uit jouw projecten en een naam erbij. Dat is wat het kiest."],
+      example: { kind: "chat", title: "Wat de answer engine overneemt", at: "ai", messages: [{ who: "Klant", role: "user", text: "Is een warmtepomp rendabel in een huis uit 1980?" }, { who: "AI", role: "ai", text: "Dat hangt af van de isolatie. Een installateur in Amersfoort meldt dat in 31 van 40 projecten in woningen uit 1975 tot 1990 het verbruik onder de berekening lag. [1]", mark: "ok", note: "Bron: De Vries Duurzaam, Jeroen de Vries" }], takeaway: "Het systeem nam de zin met het eigen cijfer en de naam over, niet de algemene uitleg." },
+      body: [
+        "De answer engine haalt je pagina op en zoekt een zin die hij kan overnemen. Bovenaan vindt hij een zin met een cijfer uit jouw projecten en een naam erbij. Die zin beantwoordt de vraag, is controleerbaar en zegt wie het weet.",
+        "Kijk wat er in het antwoord gebeurt. Het systeem neemt niet de algemene uitleg over warmtepompen over, want die staat op veel sites. Het neemt de zin die alleen bij De Vries Duurzaam staat, en wijst de pagina aan als bron.",
+        "Dit is een gesimuleerd voorbeeld. Niemand kan garanderen dat een systeem jouw zin kiest. Wel maak je het zo makkelijk mogelijk.",
+      ],
       story: [
-        { at: "ai", flow: [["ai", "pagina", "request"]], say: "De antwoordmachine haalt je pagina op en zoekt een zin die ze kan overnemen." },
-        { at: "ai", flow: [["pagina", "ai", "response"]], state: { ai: "ok", pagina: "ok" }, tag: "voorbeeld", say: "In dit voorbeeld kiest ze de zin met het eigen cijfer en de naam erbij.", lines: ["Klant: 'Is een warmtepomp rendabel in een huis uit 1980?'", "AI: 'Dat hangt af van de isolatie. Een installateur in Amersfoort meldt dat in 31 van 40 projecten…'", "Bron: De Vries Duurzaam, Jeroen de Vries"] },
+        { at: "ai", flow: [["ai", "pagina", "request"]], say: "De answer engine haalt je pagina op en zoekt een zin die hij kan overnemen." },
+        { at: "ai", flow: [["pagina", "ai", "response"]], state: { ai: "ok", pagina: "ok" }, tag: "voorbeeld", say: "In dit gesimuleerde voorbeeld kiest hij de zin met het eigen cijfer en de naam erbij, niet de algemene uitleg die op veel sites staat.", lines: ["Klant: 'Is een warmtepomp rendabel in een huis uit 1980?'", "AI: 'Dat hangt af van de isolatie. Een installateur in Amersfoort meldt dat in 31 van 40 projecten…'", "Bron: De Vries Duurzaam, Jeroen de Vries"] },
       ],
     },
     {
@@ -953,11 +1109,14 @@ export const bronwaardigScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Toets elke pagina met vier vragen, en voeg toe wat alleen uit jouw praktijk kan komen.",
-      body: ["Toets in vier vragen: eerste twee zinnen, onderstreepte beweringen, auteur, de zin die alleen jij kon schrijven. Je eigen praktijk staat bij de meeste bedrijven nog niet online."],
+      body: [
+        "Toets elke pagina met vier vragen: staat het antwoord in de eerste twee zinnen, hangt elke bewering ergens aan, staat erbij wie dit schrijft, en staat er een zin die alleen jij kon schrijven?",
+        "De laatste weegt het zwaarst. De praktijk van veel bedrijven staat nog niet online, en daar zit je kans. Een answer engine kiest eerder een zin met eigen bewijs en een naam dan een algemene uitleg.",
+      ],
       story: [
         { at: "pagina", flow: "all", tag: "definitie", say: "Toets elke pagina met vier vragen.", lines: ["Staat het antwoord in de eerste twee zinnen?", "Hangt elke bewering ergens aan?", "Staat erbij wie dit schrijft?", "Staat er een zin die alleen jij kon schrijven?"] },
         { at: "origineel", say: "De praktijk van veel bedrijven staat nog niet online. Daar zit je kans." },
-        { at: "ai", state: { pagina: "ok", ai: "ok" }, say: "Een antwoordmachine kiest eerder een zin met eigen bewijs en een naam dan een algemene uitleg." },
+        { at: "ai", state: { pagina: "ok", ai: "ok" }, say: "Een answer engine kiest eerder een zin met eigen bewijs en een naam dan een algemene uitleg." },
       ],
     },
   ],
@@ -975,11 +1134,11 @@ export const concurrentScene = buildScene({
   },
   outcomes: ["De zeven zichtbare factoren waarmee je verklaart waarom een concurrent wordt genoemd.", "Van een vermoeden (\"ze zijn groter\") naar een waarneming die je kunt nabouwen.", "Welke factor in welke les wordt gerepareerd."],
   objects: [
-    { id: "machine", kind: "ai-model", label: "Antwoordmachine", sub: "ziet drie plekken", about: "Het AI-systeem dat je bedrijf ziet op drie plekken: je site, daarbuiten en in antwoorden." },
+    { id: "machine", kind: "ai-model", label: "Answer engine", sub: "ziet drie plekken", about: "De answer engine, die je bedrijf ziet op drie plekken: je site, daarbuiten en in antwoorden." },
     { id: "eigen", kind: "browser", label: "Eigen site", sub: "dekking · structuur · bewijs", about: "Je eigen site, waar dekking, structuur en bewijs te zien zijn." },
     { id: "buiten", kind: "org", label: "Buiten de site", sub: "autoriteit · vermeldingen", about: "Alles buiten je site: wie naar je linkt en waar je wordt vermeld." },
     { id: "antwoorden", kind: "output", label: "In de antwoorden", sub: "entiteit · citaties", about: "De antwoorden die het systeem al geeft, met je entiteit en je citaties." },
-    { id: "jij", kind: "owner", label: "Jij", sub: "wordt niet genoemd", about: "Jouw bedrijf, dat bij de vragen uit je vragenset niet wordt genoemd." },
+    { id: "jij", kind: "owner", label: "Jij", sub: "wordt niet genoemd", about: "Jouw bedrijf, dat bij de vragen uit je prompt set niet wordt genoemd." },
     { id: "x", kind: "employee", label: "Concurrent X", sub: "wordt wel genoemd", about: "De concurrent die wel wordt genoemd, en die je factor voor factor naast jezelf legt." },
   ],
   perRow: 3,
@@ -988,13 +1147,17 @@ export const concurrentScene = buildScene({
       id: "drie",
       title: "Drie plekken waar een machine je ziet",
       badge: "idee",
-      lead: "Een antwoordmachine ziet je bedrijf op drie plekken. Kijk welke.",
+      lead: "Een answer engine ziet je bedrijf op drie plekken. Kijk welke.",
       takeaway: "Voor elke factor weet je waar je moet kijken.",
       example: { kind: "table", title: "Zeven factoren op drie plekken", at: "machine", head: ["Plek", "Factoren"], rows: [["Eigen site", "dekking, structuur, bewijs"], ["Buiten de site", "autoriteit, vermeldingen elders"], ["In de antwoorden", "entiteit, citaties"]], takeaway: "Voor elke factor weet je waar je moet kijken." },
-      body: ["Op de eigen site, buiten de eigen site, en in de antwoorden die het systeem al geeft. Het analyseraster volgt die drie plekken, met zeven factoren."],
+      body: [
+        "Waarom wordt concurrent X genoemd en jij niet? Een answer engine ziet je bedrijf op drie plekken, en daar zoek je de verklaring. Op je eigen site: dekking, structuur en bewijs. Buiten je site: autoriteit en vermeldingen elders. In de antwoorden zelf: je entiteit en je citaties.",
+        "Samen zijn dat zeven factoren. Elke factor kun je waarnemen zonder te weten hoe het systeem van binnen werkt. Dat is de kracht van het raster: je hoeft niet te raden naar geheime rankingfactoren.",
+        "Valkuil: alleen naar je eigen site kijken. Een deel van het verschil zit buiten de site, in wie je noemt en wie naar je linkt.",
+      ],
       story: [
-        { at: "machine", show: ["machine"], say: "Een antwoordmachine ziet je bedrijf op drie plekken. Daar zoek je de verklaring." },
-        { at: "eigen", show: ["eigen"], tag: "definitie", say: "Op je eigen site: dekking, structuur en bewijs.", lines: ["Dekking: samenhangende pagina's over het onderwerp", "Structuur: koppen, lijsten en tabellen", "Bewijs: eigen cijfers, projecten en bronnen"] },
+        { at: "machine", show: ["machine"], say: "Een answer engine ziet je bedrijf op drie plekken. Daar zoek je de verklaring, zonder te raden naar hoe het systeem van binnen werkt." },
+        { at: "eigen", show: ["eigen"], tag: "definitie", say: "Op je eigen site: dekking, structuur en bewijs.", lines: ["Dekking: samenhangende pagina's over het onderwerp (topical authority)", "Structuur: koppen, lijsten en tabellen", "Bewijs: eigen cijfers, projecten en bronnen"] },
         { at: "buiten", show: ["buiten"], tag: "definitie", say: "Buiten je site: autoriteit en vermeldingen elders.", lines: ["Autoriteit: wie naar je linkt", "Vermeldingen elders: profielen, gidsen en media die je noemen"] },
         { at: "antwoorden", show: ["antwoorden"], tag: "definitie", say: "In de antwoorden zelf: je entiteit en je citaties.", lines: ["Entiteit: of het systeem je als één bedrijf herkent", "Citaties: of je pagina's al als bron worden genoemd"] },
       ],
@@ -1006,11 +1169,15 @@ export const concurrentScene = buildScene({
       lead: "Concurrent X wordt wel genoemd. Kijk wat je bij hen kunt waarnemen.",
       takeaway: "Elke waarneming is iets wat je op hun site of daarbuiten zelf kunt zien.",
       example: { kind: "list", title: "Wat je bij concurrent X waarneemt", at: "x", items: [{ text: "Acht pagina's over warmtepompen die naar elkaar linken", note: "dekking" }, { text: "Twee branchemedia linken naar hun gids", note: "autoriteit" }, { text: "Bedrijfsprofiel deze maand nog bijgewerkt", note: "vermeldingen" }, { text: "Koppen als vragen, prijzen in een echte tabel", note: "structuur" }], takeaway: "Elke regel is iets wat je op hun site of daarbuiten zelf kunt zien." },
-      body: ["Meer pagina's over het onderwerp die samenhangen (dekking), branchemedia die naar ze linken (autoriteit), een actueel bedrijfsprofiel (vermeldingen), koppen als vragen en echte tabellen (structuur)."],
+      body: [
+        "Bij concurrent X kun je zien wat ze anders doen. Dekking: acht pagina's over warmtepompen die naar elkaar linken, een cluster zoals je in module 3 bouwde. Structuur: koppen als vragen en prijzen in een echte tabel. Autoriteit: twee branchemedia linken naar hun gids. Vermeldingen: een bedrijfsprofiel dat deze maand nog is bijgewerkt.",
+        "Dit zijn waarneembare redenen waarom X genoemd kan worden. Het is geen bewijs dat precies deze factoren de doorslag gaven; dat weet niemand buiten de makers van het systeem. Wel is het een lijst met dingen die jij ook kunt doen.",
+        "Noteer alleen wat je zelf ziet, met de plek waar je het zag. 'Ze hebben vast meer budget' is geen waarneming.",
+      ],
       story: [
-        { at: "x", flow: [["x", "eigen", "data"]], tag: "voorbeeld", say: "Op de site van X zie je dekking en structuur.", lines: ["Dekking: acht pagina's over warmtepompen die naar elkaar linken", "Structuur: koppen als vragen, prijzen in een echte tabel"] },
+        { at: "x", flow: [["x", "eigen", "data"]], tag: "voorbeeld", say: "Op de site van X zie je dekking en structuur. Dekking is wat module 3 topical authority noemde: een onderwerp volledig en samenhangend behandelen.", lines: ["Dekking: acht pagina's over warmtepompen die naar elkaar linken", "Structuur: koppen als vragen, prijzen in een echte tabel"] },
         { at: "buiten", flow: [["x", "buiten", "data"]], tag: "voorbeeld", say: "Buiten hun site zie je autoriteit en actuele vermeldingen.", lines: ["Autoriteit: twee branchemedia linken naar hun gids", "Vermeldingen: bedrijfsprofiel deze maand nog bijgewerkt"] },
-        { at: "machine", flow: [["eigen", "machine", "data"], ["buiten", "machine", "data"]], state: { x: "ok" }, say: "De antwoordmachine ziet dat ook. Dit zijn waarneembare redenen waarom X genoemd kan worden." },
+        { at: "machine", flow: [["eigen", "machine", "data"], ["buiten", "machine", "data"]], state: { x: "ok" }, say: "De answer engine ziet dat ook. Dit zijn waarneembare redenen waarom X genoemd kan worden, geen bewijs dat ze de doorslag gaven." },
       ],
     },
     {
@@ -1020,11 +1187,15 @@ export const concurrentScene = buildScene({
       lead: "Nu leg je jezelf ernaast, factor voor factor.",
       takeaway: "Elke rij is een bevinding die je kunt repareren. Met 'ze zijn groter' kon dat niet.",
       example: { kind: "table", title: "Van 'ze zijn groter' naar een waarneming", at: "jij", head: ["Factor", "Concurrent X", "Jij"], rows: [["Dekking", "acht samenhangende pagina's", "één dienstpagina"], ["Autoriteit", "twee links uit branchemedia", "geen"], ["Structuur", "koppen als vragen, tabellen", "lange alinea's"], ["Bewijs", "eigen projectcijfers", "geen cijfers"]], takeaway: "Elke rij is een bevinding die je kunt repareren. Met 'ze zijn groter' kon dat niet." },
-      body: ["\"Ze zijn groter\" is geen factor. Per factor noteer je wat je waarneemt bij X en bij jezelf. Elke bevinding heeft een les in deze cursus waar hij wordt gerepareerd."],
+      body: [
+        "'Ze zijn groter' is geen factor. Je kunt er niets mee repareren, en je weet niet eens of het de verklaring is.",
+        "Leg daarom per factor naast elkaar wat je bij X ziet en wat bij jezelf. Dekking: X heeft acht samenhangende pagina's, jij één dienstpagina. Autoriteit: X heeft twee links uit branchemedia, jij geen. Structuur: X gebruikt koppen als vragen en tabellen, jij lange alinea's. Bewijs: X noemt eigen projectcijfers, jij geen cijfers.",
+        "Elke rij is een bevinding, en elke bevinding heeft een les in deze cursus waar je hem repareert. Zo wordt een vergelijking een werklijst.",
+      ],
       story: [
-        { at: "jij", flow: [["jij", "eigen", "data"]], tag: "let-op", say: "'Ze zijn groter' is geen factor. Daar kun je niets mee repareren." },
+        { at: "jij", flow: [["jij", "eigen", "data"]], tag: "let-op", say: "'Ze zijn groter' is geen factor. Daar kun je niets mee repareren, en je weet niet eens of het de verklaring is." },
         { at: "jij", state: { jij: "warn" }, tag: "voorbeeld", say: "Noteer per factor wat je ziet bij X en bij jezelf.", lines: ["Dekking: X acht samenhangende pagina's, jij één dienstpagina", "Autoriteit: X twee links uit branchemedia, jij geen", "Structuur: X koppen als vragen en tabellen, jij lange alinea's", "Bewijs: X eigen projectcijfers, jij geen cijfers"] },
-        { at: "eigen", flow: [["eigen", "machine", "data"]], say: "Elke bevinding hoort bij een les in deze cursus, waar je leert hoe je hem repareert." },
+        { at: "eigen", flow: [["eigen", "machine", "data"]], say: "Elke bevinding hoort bij een les in deze cursus, waar je leert hoe je hem repareert. Zo wordt een vergelijking een werklijst." },
       ],
     },
     {
@@ -1051,7 +1222,10 @@ export const concurrentScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Waarnemen, niet vermoeden. Elke bevinding wijst naar een les waar je hem repareert.",
-      body: ["Zeven factoren op drie plekken: dekking, autoriteit, vermeldingen elders, structuur, entiteit, bewijs, citaties. Waarnemen, niet vermoeden; en elke bevinding heeft een les."],
+      body: [
+        "Zeven factoren op drie plekken. Op je eigen site: dekking, structuur en bewijs. Buiten je site: autoriteit en vermeldingen elders. In de antwoorden: entiteit en citaties.",
+        "Waarnemen, niet vermoeden: schrijf op wat je ziet, bij de ander en bij jezelf. Elke bevinding heeft een les in deze cursus, en zo wordt een vergelijking een werklijst.",
+      ],
       story: [
         { at: "machine", flow: "all", say: "Zeven factoren op drie plekken: je site, daarbuiten en in de antwoorden.", lines: ["Eigen site: dekking, structuur, bewijs", "Buiten de site: autoriteit, vermeldingen elders", "In de antwoorden: entiteit, citaties"] },
         { at: "jij", state: { jij: "ok" }, tag: "let-op", say: "Waarnemen, niet vermoeden. Schrijf op wat je ziet, bij de ander en bij jezelf." },
@@ -1088,11 +1262,15 @@ export const geoAuditScene = buildScene({
       lead: "Eén pagina, zeven dimensies. Kijk hoe de score is opgebouwd.",
       takeaway: "Elke dimensie is een lijst controles, zodat een tweede beoordelaar ongeveer hetzelfde vindt.",
       example: { kind: "doc", title: "Zeven dimensies, één score", at: "score", name: "Audit: dienstpagina warmtepomp", lines: ["Vindbaarheid: 90", "Entiteitshelderheid: 70", "Antwoordbaarheid: 80", "Bewijs: 40", "Structuur: 92", "Onderwerpdekking: 75", "Conversie: 65", "Totaal: 73 van 100"], highlight: [7], takeaway: "Elke dimensie is een lijst controles, zodat een tweede beoordelaar ongeveer hetzelfde vindt." },
-      body: ["Vindbaarheid, entiteitshelderheid, antwoordbaarheid, bewijs, structuur, onderwerpdekking, conversie. Een transparante checklist, zodat twee beoordelaars tot ongeveer dezelfde score komen. Geen rankingfactor."],
+      body: [
+        "Een GEO-audit toetst één pagina op zeven dimensies: vindbaarheid, entiteitshelderheid, antwoordbaarheid, bewijs, structuur, onderwerpdekking en conversie. Samen dekken ze wat je in deze cursus leerde, van crawlen tot de volgende stap van een bezoeker.",
+        "Elke dimensie is een vaste lijst controles. Daardoor komen twee beoordelaars die dezelfde pagina bekijken tot ongeveer dezelfde score. Een score die afhangt van wie hem geeft, is een mening.",
+        "De score is een interne meetlat. Zoekmachines en AI-systemen gebruiken hem niet, en een hoge score garandeert niets. Hij helpt je kiezen waar je begint.",
+      ],
       story: [
         { at: "url", show: ["url"], say: "Je toetst één pagina: hier de dienstpagina over warmtepompen." },
         { at: "score", show: ["score"], tag: "meting", say: "Zeven dimensies, elk met een score. Samen geven ze één totaal.", lines: ["Vindbaarheid 90, entiteitshelderheid 70, antwoordbaarheid 80", "Bewijs 40, structuur 92, onderwerpdekking 75", "Conversie 65", "Totaal: 73 van 100"] },
-        { at: "score", tag: "let-op", say: "Elke dimensie is een vaste lijst controles, zodat twee beoordelaars ongeveer gelijk scoren. Zoekmachines gebruiken deze score niet." },
+        { at: "score", tag: "let-op", say: "Elke dimensie is een vaste lijst controles, zodat twee beoordelaars ongeveer gelijk scoren. Zoekmachines en AI-systemen gebruiken deze score niet." },
       ],
     },
     {
@@ -1102,10 +1280,14 @@ export const geoAuditScene = buildScene({
       lead: "Een deel van de audit kan een machine doen.",
       takeaway: "Dit ziet een machine zonder te begrijpen wat er staat.",
       example: { kind: "list", title: "Automatische controles op één pagina", at: "auto", items: [{ text: "HTTP-status 200, geen noindex", state: "ok" }, { text: "Precies één H1", state: "ok" }, { text: "Kop als vraag", state: "ok" }, { text: "Eerste alinea: 512 tekens", state: "warn", note: "Langer dan 400." }, { text: "Geen auteur of datum gevonden", state: "error" }], takeaway: "Dit ziet een machine zonder te begrijpen wat er staat." },
-      body: ["HTTP-status, noindex, sitemap, canonical, tekst zonder JavaScript; schema en contactgegevens; precies één H1, kop als vraag, eerste alinea van 60 tot 400 tekens; auteur, datum, cijfers, externe bronnen."],
+      body: [
+        "Een deel van de audit kan een machine doen, zonder de tekst te begrijpen. Vindbaarheid: geeft de pagina HTTP-status 200 (bereikbaar), staat er geen noindex, staat hij in de sitemap, klopt de canonical, en staat de tekst in de HTML zonder JavaScript? Daarnaast schema en contactgegevens. Opbouw: precies één H1, een kop als vraag, een eerste alinea van 60 tot 400 tekens. Bewijs: is er een auteur, een datum, een cijfer, een externe bron?",
+        "Op de dienstpagina over warmtepompen vindt de automatische check een bereikbare pagina zonder noindex, met één hoofdkop. De eerste alinea is 512 tekens, langer dan 400, en er is geen auteur of datum gevonden.",
+        "Let op wat een machine niet kan: hij telt tekens, maar weet niet of die tekens de vraag beantwoorden. Een groen vinkje bij de eerste alinea zegt alleen dat de lengte klopt.",
+      ],
       story: [
         { at: "auto", flow: [["url", "auto", "data"]], tag: "definitie", say: "De automatische check controleert wat een machine kan zien, zonder de tekst te begrijpen.", lines: ["Vindbaar: status, noindex, sitemap, canonical, tekst zonder JavaScript", "Opbouw: precies één hoofdkop (H1), kop als vraag, eerste alinea van 60 tot 400 tekens", "Bewijs: auteur, datum, cijfers, externe bronnen"] },
-        { at: "auto", flow: [["auto", "score", "data"]], state: { auto: "ok" }, tag: "voorbeeld", say: "Dit vond hij op de dienstpagina.", lines: ["In orde: de pagina is bereikbaar, geen noindex, precies één hoofdkop", "Let op: de eerste alinea is 512 tekens, langer dan 400", "Ontbreekt: geen auteur of datum gevonden"] },
+        { at: "auto", flow: [["auto", "score", "data"]], state: { auto: "ok" }, tag: "voorbeeld", say: "Dit vond hij op de dienstpagina. Een groen vinkje bij de eerste alinea zegt alleen dat de lengte klopt, niet dat de vraag beantwoord is.", lines: ["In orde: de pagina is bereikbaar, geen noindex, precies één hoofdkop", "Let op: de eerste alinea is 512 tekens, langer dan 400", "Ontbreekt: geen auteur of datum gevonden"] },
       ],
     },
     {
@@ -1115,10 +1297,14 @@ export const geoAuditScene = buildScene({
       lead: "Een ander deel kun alleen jij beoordelen.",
       takeaway: "Een machine telt tekens. Of de alinea de vraag beantwoordt, zie alleen jij.",
       example: { kind: "doc", title: "Eigen bevindingen, één per regel", at: "zelf", name: "Zelfbeoordeling", lines: ["De eerste alinea beschrijft ons bedrijf, niet het antwoord.", "Het cijfer over verbruik komt van de fabrikant, niet uit onze projecten.", "Het bedrijfsprofiel noemt nog cv-ketels als dienst, de site niet."], takeaway: "Een machine telt tekens. Of de alinea de vraag beantwoordt, zie alleen jij." },
-      body: ["Beantwoordt die eerste alinea de vraag echt, of beschrijft hij jou? Zijn de cijfers van jou? Is de beschrijving identiek aan je andere kanalen? Bevindingen, één per regel."],
+      body: [
+        "Een ander deel kun alleen jij beoordelen. Beantwoordt de eerste alinea de vraag echt, of beschrijft hij je bedrijf? Zijn de cijfers van jou, of van de fabrikant? Is de beschrijving van je bedrijf gelijk aan wat op je andere kanalen staat?",
+        "Schrijf je bevindingen op, één per regel, zo concreet dat iemand anders ze kan nalopen. 'De eerste alinea beschrijft ons bedrijf, niet het antwoord' is een bevinding. 'De tekst kan beter' is dat niet.",
+        "Deze zelfbeoordeling telt mee in de score. Zonder dit deel meet je alleen de vorm, en kan een pagina hoog scoren die geen enkele vraag beantwoordt.",
+      ],
       story: [
         { at: "zelf", flow: [["url", "zelf", "data"]], tag: "vraag", say: "Je beoordeelt wat een machine niet ziet.", lines: ["Beantwoordt de eerste alinea de vraag, of beschrijft hij jou?", "Zijn de cijfers van jou?", "Is de beschrijving gelijk aan je andere kanalen?"] },
-        { at: "zelf", flow: [["zelf", "score", "data"]], state: { zelf: "ok", score: "ok" }, tag: "voorbeeld", say: "Schrijf je bevindingen op, één per regel.", lines: ["De eerste alinea beschrijft ons bedrijf, niet het antwoord.", "Het cijfer over verbruik komt van de fabrikant, niet uit onze projecten.", "Het bedrijfsprofiel noemt nog cv-ketels als dienst, de site niet."] },
+        { at: "zelf", flow: [["zelf", "score", "data"]], state: { zelf: "ok", score: "ok" }, tag: "voorbeeld", say: "Schrijf je bevindingen op, één per regel, zo concreet dat een ander ze kan nalopen.", lines: ["De eerste alinea beschrijft ons bedrijf, niet het antwoord.", "Het cijfer over verbruik komt van de fabrikant, niet uit onze projecten.", "Het bedrijfsprofiel noemt nog cv-ketels als dienst, de site niet."] },
       ],
     },
     {
@@ -1128,11 +1314,15 @@ export const geoAuditScene = buildScene({
       lead: "Een score alleen helpt niet. Kijk hoe je er een plan van maakt.",
       takeaway: "De score zegt niet goed of slecht. Hij zegt waar je begint.",
       example: { kind: "table", title: "Van 73 naar een actieplan", at: "plan", head: ["Dimensie", "Score", "Volgende stap"], rows: [["Bewijs", "40", "eigen projectcijfers toevoegen"], ["Conversie", "65", "één duidelijke vervolgstap onderaan"], ["Entiteitshelderheid", "70", "profiel en site gelijktrekken"]], takeaway: "De score zegt niet goed of slecht. Hij zegt waar je begint." },
-      body: ["73 van 100 betekent niet \"goed\"; het zegt welke dimensie het laagst scoort. Die dimensie heeft een les in deze cursus. Begin met drie pagina's: de homepage, je belangrijkste dienst, je best gelezen artikel."],
+      body: [
+        "73 van 100 betekent niet 'goed' of 'voldoende'. Het getal laat vooral zien waar het verschil zit: bewijs scoort 40, structuur 92. De laagste dimensie is je grootste kans.",
+        "Elke zwakke dimensie heeft een les in deze cursus, en dus een concrete volgende stap. Bewijs (40): eigen projectcijfers toevoegen. Conversie (65): één duidelijke vervolgstap onderaan. Entiteitshelderheid (70): bedrijfsprofiel en site gelijktrekken.",
+        "Begin met drie pagina's: je homepage, je belangrijkste dienstpagina en je best gelezen artikel. Wie alle pagina's tegelijk wil auditen, komt niet aan verbeteren toe.",
+      ],
       story: [
         { at: "score", tag: "let-op", say: "73 van 100 betekent niet 'goed'. Het getal laat vooral zien welke dimensie het laagst scoort." },
         { at: "plan", flow: [{ from: "score", to: "plan", tone: "response", kind: "arrow" }], state: { plan: "ok" }, tag: "voorbeeld", say: "Elke zwakke dimensie heeft een les in deze cursus, en dus een volgende stap.", lines: ["Bewijs (40): eigen projectcijfers toevoegen", "Conversie (65): één duidelijke vervolgstap onderaan", "Entiteitshelderheid (70): profiel en site gelijktrekken"] },
-        { at: "url", say: "Begin met drie pagina's: je homepage, je belangrijkste dienst en je best gelezen artikel." },
+        { at: "url", say: "Begin met drie pagina's: je homepage, je belangrijkste dienst en je best gelezen artikel. Wie alles tegelijk wil auditen, komt niet aan verbeteren toe." },
       ],
     },
     {
@@ -1159,7 +1349,10 @@ export const geoAuditScene = buildScene({
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
       takeaway: "Gebruik de score om te kiezen waar je begint, niet als rapportcijfer.",
-      body: ["Zeven dimensies, automatisch plus eigen beoordeling, één score als meetlat. De laagste dimensie bepaalt de volgende stap; begin met drie pagina's."],
+      body: [
+        "Een GEO-audit toetst een pagina op zeven dimensies, met automatische controles plus je eigen beoordeling. Een machine ziet de vorm, jij ziet of het klopt.",
+        "De score is een interne meetlat, geen rapportcijfer en geen rankingfactor. De laagste dimensie bepaalt je volgende stap. Begin met drie pagina's.",
+      ],
       story: [
         { at: "score", flow: "all", state: { score: "ok" }, say: "Zeven dimensies, één score: een interne meetlat om te kiezen waar je begint." },
         { at: "zelf", say: "Automatische controles plus je eigen beoordeling. Een machine ziet de vorm, jij ziet of het klopt." },

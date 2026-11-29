@@ -104,7 +104,7 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
       anchor: "ai",
       predict: { prompt: "Een klant vraagt een AI-zoekfunctie om een installateur. Wat krijgt hij te zien?", options: [{ id: "lijst", label: "Een lijst met tien links, zoals vroeger" }, { id: "antwoord", label: "Een kort antwoord met een paar bedrijfsnamen, soms met bron" }, { id: "een", label: "Precies één bedrijf: het beste" }], answer: "antwoord", explain: "Meestal een samengevat antwoord dat een paar bedrijven noemt, niet altijd met een link naar de bron." },
       body: [
-        "Steeds meer mensen stellen hun vraag aan een AI-zoekfunctie, zoals AI Overviews in Google, ChatGPT-zoeken of Copilot. Het antwoord noemt een paar bedrijven, soms met een link.",
+        "Steeds meer mensen stellen hun vraag aan een AI-zoekfunctie, zoals AI Overviews in Google (het AI-antwoord boven de gewone zoekresultaten), ChatGPT-zoeken of Copilot. Het antwoord noemt een paar bedrijven, soms met een link.",
         "Voor jou als ondernemer is de vraag: kom ik daarin voor, en zo ja, als naam, als bron of met een link?",
       ],
       exhibit: "geo-vraag",
@@ -375,16 +375,16 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
   ],
 });
 
-/** Module 1 · Zoeken zonder klik en citatiegedrag. */
+/** Module 1 · Zero-click en citatiegedrag. */
 export const zeroClickEnCitatiegedragScene = buildScene({
   id: "zero-click-en-citatiegedrag",
-  title: "Zoeken zonder klik: wel genoemd, geen bezoek",
+  title: "Zero-click: wel genoemd, geen bezoek",
   objective: "Hetzelfde AI-antwoord heeft twee uitkomsten, een klik of een onthouden naam; daarom meet je verkeer en zichtbaarheid apart.",
-  outcomes: ["Wat zoeken zonder klik precies betekent en waarom het al bestond vóór AI.", "Hoe antwoordmachines bronnen noemen, en waarom dat gedrag per systeem verschilt.", "Waarom je verkeer en zichtbaarheid vanaf nu als twee aparte cijfers behandelt."],
+  outcomes: ["Wat zero-click precies betekent en waarom het al bestond vóór AI.", "Hoe answer engines, AI Overviews en LLM-assistenten bronnen noemen, en waarom dat gedrag per systeem verschilt.", "Waarom je verkeer en zichtbaarheid vanaf nu als twee aparte cijfers behandelt."],
   opening: {
     about: "Waarom een klant je via een AI-antwoord kan vinden zonder ooit je website te bezoeken.",
     why: "In de vorige les zag je drie soorten AI-zoeken en hoe ze bronnen kiezen. Nu kijk je wat dat betekent voor je cijfers: genoemd worden is iets anders dan bezocht worden.",
-    learn: ["Wat zoeken zonder klik betekent, en waarom het al bestond vóór AI", "Het verschil tussen een vermelding en een citatie", "Waarom je AI-verkeer en AI-zichtbaarheid apart meet"],
+    learn: ["Wat zero-click betekent, en waarom het al bestond vóór AI", "Het verschil tussen een vermelding en een citatie", "Waarom je AI-verkeer en AI-zichtbaarheid apart meet"],
     doing: "Meekijken hoe Van Dijk Installatie zijn bellers telt, en zelf een conceptrapport beoordelen.",
     takeaway: "Twee aparte cijfers: verkeer en zichtbaarheid. In de volgende module begin je bij de basis van SEO: zoekintentie en de indeling van je site.",
   },
@@ -425,7 +425,7 @@ export const zeroClickEnCitatiegedragScene = buildScene({
     },
     {
       id: "zero-click",
-      title: "Zoeken zonder klik: het antwoord staat er al",
+      title: "Zero-click: het antwoord staat er al",
       badge: "idee",
       example: {
         kind: "compare",
@@ -436,13 +436,13 @@ export const zeroClickEnCitatiegedragScene = buildScene({
         takeaway: "Bij de tweede vraag wordt een keuze voorbereid, ook als niemand doorklikt.",
       },
       body: [
-        "Bij zoeken zonder klik krijgt de zoeker het antwoord in de zoekomgeving zelf en klikt hij niet door naar een website. Dit is niet nieuw: weerberichten, openingstijden en kennisblokken staan al jaren direct in de resultaten. AI-antwoorden maken dat deel groter, omdat ze ook complexe vragen afhandelen die vroeger wél een klik vereisten.",
+        "Bij een zero-click zoekopdracht krijgt de zoeker het antwoord in de zoekomgeving zelf en klikt hij niet door naar een website: nul klikken. Dit is niet nieuw: weerberichten, openingstijden en kennisblokken staan al jaren direct in de resultaten. AI-antwoorden maken dat deel groter, omdat ze ook complexe vragen afhandelen die vroeger wél een klik vereisten.",
         "Het verschil zit in het soort vraag. \"Hoe laat sluit het gemeentehuis\" zonder klik kost niemand omzet. \"Welke installateur in Amersfoort is goed in warmtepompen voor oudere woningen\" zonder klik is iets anders: hier wordt een keuze voorbereid, en jouw naam staat er wel of niet in.",
       ],
       lead: "Een antwoord zonder bezoek is niet nieuw. Kijk wat AI eraan verandert.",
-      takeaway: "Zoeken zonder klik doet ertoe bij vragen waarin een keuze wordt voorbereid. Daar staat jouw naam erin, of niet.",
+      takeaway: "Zero-click doet ertoe bij vragen waarin een keuze wordt voorbereid. Daar staat jouw naam erin, of niet.",
       story: [
-        { at: "assistent", flow: [["klant", "assistent", "request"], ["assistent", "klant", "response"]], state: { assistent: "ok", website: "idle" }, tag: "definitie", say: "Zoeken zonder klik (zero-click): de zoeker krijgt het antwoord in de zoekomgeving zelf, en klikt niet door naar een website." },
+        { at: "assistent", flow: [["klant", "assistent", "request"], ["assistent", "klant", "response"]], state: { assistent: "ok", website: "idle" }, tag: "definitie", say: "Zero-click: de zoeker krijgt het antwoord in de zoekomgeving zelf, en klikt niet door naar een website. Het aantal klikken is nul, vandaar de naam." },
         { at: "assistent", tag: "let-op", say: "Dit is niet nieuw. Weerberichten en openingstijden staan al jaren direct in de zoekresultaten. AI-antwoorden maken dat deel groter.", lines: ["AI handelt ook complexe vragen af die vroeger wel een klik vroegen"] },
         { at: "klant", highlight: ["klant"], tag: "voorbeeld", say: "Het verschil zit in het soort vraag. Bij de ene vraag kost geen klik niemand omzet, bij de andere wordt een keuze voorbereid.", lines: ["Geen schade: 'Hoe laat sluit het gemeentehuis?'", "Wel een keuze: 'Welke installateur in Amersfoort is goed in warmtepompen voor oudere woningen?'", "Bij de tweede vraag staat Van Dijk in het antwoord, of niet"] },
       ],
@@ -464,14 +464,14 @@ export const zeroClickEnCitatiegedragScene = buildScene({
         takeaway: "Alleen als je pagina als bron wordt aangewezen, weet je dat je content is gebruikt.",
       },
       body: [
-        "Nummers in de tekst: AI-zoekmachines zoals Perplexity zetten achter zinnen een bronnummer dat naar een pagina linkt. Een bronnenlijst: AI Overviews tonen gebruikte pagina's als kaarten, soms ingeklapt. Namen zonder link: een LLM-assistent noemt \"Van Dijk Installatie in Amersfoort\" in een zin, zonder link en zonder bronvermelding.",
+        "Nummers in de tekst: een answer engine, een AI-dienst die bij elke vraag het web doorzoekt, zoals Perplexity, zet achter zinnen een bronnummer dat naar een pagina linkt. Een bronnenlijst: AI Overviews, het AI-antwoord boven de zoekresultaten van Google, tonen gebruikte pagina's als kaarten, soms ingeklapt. Namen zonder link: een LLM-assistent, een assistent op een groot taalmodel (large language model), noemt \"Van Dijk Installatie in Amersfoort\" in een zin, zonder link en zonder bronvermelding.",
         "Vermelding: je naam komt voor in het antwoord. Citatie: je domein of een pagina wordt expliciet als bron aangewezen. Citatie is het sterkste signaal dat je content daadwerkelijk is gebruikt.",
       ],
       lead: "Hoe een AI-antwoord laat zien waar zijn informatie vandaan komt.",
       takeaway: "Een citatie is het sterkste signaal dat je content echt is gebruikt. Een naam zonder bron zegt minder.",
       story: [
-        { at: "website", flow: [["website", "assistent", "data"]], state: { website: "ok" }, tag: "voorbeeld", say: "Systemen tonen hun bronnen op verschillende manieren. AI-zoekmachines zoals Perplexity zetten een nummer achter een zin.", lines: ["'...ervaring met oudere woningen [2]'", "Nummer 2 linkt naar de warmtepomppagina van Van Dijk"] },
-        { at: "assistent", state: { assistent: "ok" }, tag: "voorbeeld", say: "AI Overviews tonen gebruikte pagina's als kaarten, soms ingeklapt. Een AI-assistent noemt soms alleen een naam, zonder link.", lines: ["Bronnenlijst: kaarten onder het antwoord, met de pagina van Van Dijk", "Naam zonder link: 'Van Dijk Installatie in Amersfoort doet dit vaak.'"] },
+        { at: "website", flow: [["website", "assistent", "data"]], state: { website: "ok" }, tag: "voorbeeld", say: "Systemen tonen hun bronnen op verschillende manieren. Een answer engine zoals Perplexity, een AI-dienst die bij elke vraag het web doorzoekt, zet een nummer achter een zin.", lines: ["'...ervaring met oudere woningen [2]'", "Nummer 2 linkt naar de warmtepomppagina van Van Dijk"] },
+        { at: "assistent", state: { assistent: "ok" }, tag: "voorbeeld", say: "AI Overviews, het AI-antwoord van Google boven de zoekresultaten, tonen gebruikte pagina's als kaarten. Een LLM-assistent noemt soms alleen een naam, zonder link.", lines: ["Bronnenlijst: kaarten onder het antwoord, met de pagina van Van Dijk", "Naam zonder link: 'Van Dijk Installatie in Amersfoort doet dit vaak.'"] },
         { at: "klant", flow: [["assistent", "klant", "response"]], tag: "definitie", say: "Vermelding en citatie zijn twee verschillende signalen.", lines: ["Vermelding: je naam komt voor in het antwoord", "Citatie: je domein of een pagina wordt als bron aangewezen", "Een citatie is het sterkste signaal dat je content is gebruikt"] },
       ],
       focus: ["klant", "assistent", "website"],
@@ -519,7 +519,7 @@ export const zeroClickEnCitatiegedragScene = buildScene({
         takeaway: "Zichtbaarheid haal je niet uit analytics: je stelt de vragen zelf en schrijft op wat terugkomt.",
       },
       body: [
-        "AI-zichtbaarheid: hoe vaak je wordt genoemd en geciteerd bij vragen die klanten stellen. Alleen te meten door die vragen zelf te stellen en vast te leggen. Niet in analytics te vinden.",
+        "AI-zichtbaarheid: hoe vaak je wordt genoemd en geciteerd bij vragen die klanten stellen. Alleen te meten door die vragen zelf te stellen en vast te leggen, steeds dezelfde. Die vaste lijst vragen heet in het vak je prompt set; in module 7 stel je hem samen. Niet in analytics te vinden.",
         "Wie ze optelt, of het ene als vervanging van het andere ziet, meet niets. Een pagina kan veel AI-verkeer trekken en nooit geciteerd worden bij de vragen die commercieel tellen.",
       ],
       callout: { title: "De verleiding van één getal", body: "Een \"AI-zichtbaarheidsscore van 64\" zonder uitleg verbergt precies het onderscheid dat ertoe doet. Vraag altijd: is dit verkeer, vermelding of citatie? Bij hoeveel vragen, hoe vaak gemeten, in welke systemen?" },
@@ -527,7 +527,7 @@ export const zeroClickEnCitatiegedragScene = buildScene({
       takeaway: "Verkeer en zichtbaarheid zijn twee cijfers met twee methoden. Houd ze apart.",
       story: [
         { at: "meting", flow: [{ from: "meting", to: "assistent", kind: "exchange", tone: "request" }], tag: "definitie", say: "AI-zichtbaarheid: hoe vaak je wordt genoemd en geciteerd bij vragen die klanten stellen." },
-        { at: "meting", state: { meting: "ok" }, tag: "voorbeeld", say: "Dit vind je niet in analytics. Je stelt de vragen zelf, herhaaldelijk, en schrijft op wat terugkomt.", lines: ["Installateur warmtepomp oudere woning Amersfoort: genoemd, niet geciteerd", "Welke isolatie heb ik nodig voor een warmtepomp? Niet genoemd, wel geciteerd", "Hybride of volledig elektrisch bij een woning uit 1985? Geen van beide"] },
+        { at: "meting", state: { meting: "ok" }, tag: "voorbeeld", say: "Dit vind je niet in analytics. Je stelt een vaste lijst vragen zelf, herhaaldelijk, en schrijft op wat terugkomt. Die vaste lijst heet je prompt set.", lines: ["Installateur warmtepomp oudere woning Amersfoort: genoemd, niet geciteerd", "Welke isolatie heb ik nodig voor een warmtepomp? Niet genoemd, wel geciteerd", "Hybride of volledig elektrisch bij een woning uit 1985? Geen van beide"] },
         { at: "analytics", tag: "let-op", say: "Een pagina kan veel AI-verkeer trekken en nooit geciteerd worden bij de vragen die commercieel tellen.", lines: ["Wantrouw één getal, zoals 'AI-zichtbaarheidsscore 64'", "Vraag: is dit verkeer, vermelding of citatie? Bij hoeveel vragen, in welke systemen?"] },
       ],
       focus: ["assistent", "meting", "analytics"],
@@ -602,11 +602,11 @@ export const zeroClickEnCitatiegedragScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Zoeken zonder klik bestond al; AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid. Systemen citeren verschillend: bronnummers, bronkaarten of alleen een naam zonder link. Vermelding en citatie zijn twee signalen; citatie bewijst dat je content is gebruikt. Verkeer en zichtbaarheid meet je apart."],
-      lead: "Wat je meeneemt over zoeken zonder klik, bronnen en je twee cijfers.",
+      body: ["Zero-click bestond al; AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid. Systemen citeren verschillend: bronnummers, bronkaarten of alleen een naam zonder link. Vermelding en citatie zijn twee signalen; citatie bewijst dat je content is gebruikt. Verkeer en zichtbaarheid meet je apart."],
+      lead: "Wat je meeneemt over zero-click, bronnen en je twee cijfers.",
       takeaway: "Genoemd worden en bezocht worden zijn twee uitkomsten. Meet ze allebei, en apart.",
       story: [
-        { at: "assistent", say: "Zoeken zonder klik bestond al. AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid.", lines: ["Bronnen staan er verschillend bij: een nummer in de tekst, bronkaarten, of alleen een naam zonder link"] },
+        { at: "assistent", say: "Zero-click bestond al. AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid.", lines: ["Bronnen staan er verschillend bij: een nummer in de tekst, bronkaarten, of alleen een naam zonder link"] },
         { at: "meting", tag: "definitie", say: "Vermelding en citatie zijn twee signalen. Een citatie laat het sterkst zien dat je content is gebruikt." },
         { at: "analytics", tag: "let-op", say: "Verkeer en zichtbaarheid meet je apart: verkeer in analytics, zichtbaarheid met je eigen vragen, en bellers aan de telefoon." },
       ],
@@ -632,7 +632,7 @@ export const zoekintentieEnInformatiearchitectuurScene = buildScene({
   objects: spaced([
     { id: "zoekterm", kind: "prompt", label: "Zoekterm", about: "De paar woorden die iemand intypt of vraagt, zoals 'warmtepomp'; ze zeggen nog niet wat hij wil." },
     { id: "intentie", kind: "decision", label: "Intentie", sub: "begrijpen, vergelijken, regelen", about: "Het doel achter de zoekterm: iets begrijpen, vergelijken, regelen of een bedrijf vinden." },
-    { id: "systeem", kind: "assistant", label: "Antwoordmachine", sub: "zoekt het beste antwoord", about: "Het systeem dat bij elke vraag de pagina zoekt die precies die vraag beantwoordt." },
+    { id: "systeem", kind: "assistant", label: "Answer engine", sub: "zoekt het beste antwoord", about: "De answer engine: een AI-dienst die bij elke vraag de pagina zoekt die precies die vraag beantwoordt." },
     { id: "uitleg", kind: "article", label: "Uitlegpagina", sub: "informationeel", about: "Een pagina die uitlegt hoe iets werkt, zonder verkooppraat." },
     { id: "vergelijking", kind: "spreadsheet", label: "Vergelijking", sub: "vergelijkend", about: "Een pagina die opties naast elkaar zet, met criteria en een eerlijk oordeel." },
     { id: "dienst", kind: "browser", label: "Dienstpagina", sub: "transactioneel", about: "De pagina voor wie iets wil regelen: prijsindicatie, werkwijze en een duidelijke volgende stap." },
@@ -652,13 +652,13 @@ export const zoekintentieEnInformatiearchitectuurScene = buildScene({
         b: { label: "Ingedeeld naar vragen", tone: "strong", lines: ["Hoe werkt een hybride warmtepomp?", "Hybride of volledig elektrisch bij een woning uit 1985?", "Warmtepomp laten installeren in Amersfoort: prijs en werkwijze"] },
         takeaway: "Rechts heeft elke klantvraag een eigen pagina waar een systeem naartoe kan.",
       },
-      body: ["De meeste MKB-websites zijn ingedeeld naar hoe het bedrijf over zichzelf denkt: Home, Over ons, Diensten, Projecten, Contact. Klanten zoeken niet zo. Voor antwoordmachines is dat een uitsluiting: een systeem dat zoekt naar het beste antwoord op een specifieke vraag, slaat een pagina die \"Diensten\" heet over."],
+      body: ["De meeste MKB-websites zijn ingedeeld naar hoe het bedrijf over zichzelf denkt: Home, Over ons, Diensten, Projecten, Contact. Klanten zoeken niet zo.", "Voor answer engines, AI-diensten die bij een vraag het web doorzoeken en een antwoord met bronnen geven, is dat een uitsluiting. Zo'n systeem zoekt het beste antwoord op één specifieke vraag, zoals 'Hybride of volledig elektrisch bij een woning uit 1985?'. Een pagina die \"Diensten\" heet, beantwoordt die vraag niet en wordt overgeslagen, hoe goed de tekst ook is.", "De oplossing is geen nieuwe dienst, maar een andere indeling: elke vraag die klanten stellen, krijgt een eigen pagina met die vraag als uitgangspunt."],
       lead: "Kijk hoe de meeste MKB-websites zijn ingedeeld, en hoe klanten zoeken.",
       takeaway: "Een site die is ingedeeld naar afdelingen, geeft een klantvraag geen eigen plek.",
       story: [
         { at: "overzicht", show: ["overzicht"], state: { overzicht: "warn" }, tag: "voorbeeld", say: "De meeste MKB-websites zijn ingedeeld naar hoe het bedrijf over zichzelf denkt.", lines: ["Het menu van Van Dijk: Home, Over ons, Diensten, Projecten, Contact"] },
         { at: "zoekterm", show: ["zoekterm"], tag: "voorbeeld", say: "Klanten zoeken niet zo. Ze zoeken met een vraag.", lines: ["'Hoe werkt een hybride warmtepomp?'", "'Hybride of volledig elektrisch bij een woning uit 1985?'", "'Warmtepomp laten installeren in Amersfoort: prijs en werkwijze'"] },
-        { at: "systeem", flow: [["zoekterm", "systeem", "request"]], tag: "let-op", say: "Een antwoordmachine zoekt het beste antwoord op die ene vraag. Een pagina die 'Diensten' heet, past daar slecht bij en wordt snel overgeslagen." },
+        { at: "systeem", flow: [["zoekterm", "systeem", "request"]], tag: "let-op", say: "Een answer engine, een AI-dienst die het web doorzoekt en antwoordt met bronnen, zoekt het beste antwoord op die ene vraag. Een pagina die 'Diensten' heet, wordt dan snel overgeslagen." },
       ],
     },
     {
@@ -720,7 +720,7 @@ export const zoekintentieEnInformatiearchitectuurScene = buildScene({
     },
     {
       id: "matchen",
-      title: "Antwoordmachines matchen ook",
+      title: "Answer engines matchen ook",
       badge: "techniek",
       example: {
         kind: "chat",
@@ -728,14 +728,17 @@ export const zoekintentieEnInformatiearchitectuurScene = buildScene({
         at: "systeem",
         messages: [
           { who: "Klant", role: "user", text: "Hoe werkt een hybride warmtepomp?" },
-          { who: "Antwoordmachine", role: "ai", text: "Hij verwarmt het grootste deel van het jaar, en de cv-ketel springt bij als het koud is.", note: "Bron: een uitlegpagina." },
+          { who: "Answer engine", role: "ai", text: "Hij verwarmt het grootste deel van het jaar, en de cv-ketel springt bij als het koud is.", note: "Bron: een uitlegpagina." },
           { who: "Klant", role: "user", text: "Wie installeert er een in Amersfoort?" },
-          { who: "Antwoordmachine", role: "ai", text: "Een paar installateurs in de regio, waaronder Van Dijk Installatie.", note: "Bron: dienstpagina's van aanbieders." },
+          { who: "Answer engine", role: "ai", text: "Een paar installateurs in de regio, waaronder Van Dijk Installatie.", note: "Bron: dienstpagina's van aanbieders." },
         ],
         takeaway: "Bij een uitlegvraag komt een uitlegpagina in beeld, bij de vraag naar een bedrijf een aanbieder.",
       },
-      body: ["Antwoordmachines maken dit onderscheid ook, impliciet. Een informatieve vraag krijgt een uitleg met bronnen die uitleggen. Een vraag naar een aanbieder krijgt namen van aanbieders. Een pagina die de intentie niet matcht, komt in geen van beide antwoorden terecht."],
-      lead: "Antwoordmachines maken hetzelfde onderscheid. Kijk welke pagina bij welke vraag in beeld komt.",
+      body: [
+        "Answer engines maken dit onderscheid ook, zonder dat iemand het ze vertelt. Een informatieve vraag krijgt een uitleg, met bronnen die uitleggen. Een vraag naar een aanbieder krijgt namen van aanbieders, met hun dienstpagina's als bron.",
+        "Een pagina die de intentie niet matcht, komt in geen van beide antwoorden terecht. Een dienstpagina vol verkooptekst is geen goede bron voor 'hoe werkt het?', en een uitlegartikel zonder werkgebied en contact is geen goede bron voor 'wie doet het bij mij in de buurt?'.",
+      ],
+      lead: "Answer engines maken hetzelfde onderscheid. Kijk welke pagina bij welke vraag in beeld komt.",
       takeaway: "Een pagina die de intentie van de vraag niet matcht, maakt weinig kans om in het antwoord te komen.",
       story: [
         { at: "systeem", flow: [["zoekterm", "systeem", "request"]], tag: "voorbeeld", say: "Een klant vraagt hoe een hybride warmtepomp werkt. Dat is een uitlegvraag.", lines: ["'Hoe werkt een hybride warmtepomp?'"] },
@@ -855,11 +858,11 @@ export const autoriteitEnPrestatiesScene = buildScene({
   id: "autoriteit-en-prestaties",
   title: "Autoriteit komt van buiten",
   objective: "Links, vermeldingen en een echte auteur geven een systeem reden om jouw pagina te kiezen; snelheid is een drempel, geen wedstrijd.",
-  outcomes: ["Wat autoriteit in zoeken concreet betekent: links, vermeldingen en aantoonbare expertise.", "Waarom die signalen ook meewegen bij antwoordmachines, en waar dat een hypothese blijft.", "Wat Core Web Vitals meten, en hoeveel aandacht snelheid verdient."],
+  outcomes: ["Wat autoriteit in zoeken concreet betekent: links, vermeldingen en aantoonbare expertise.", "Waarom die signalen ook meewegen bij answer engines, en waar dat een hypothese blijft.", "Wat Core Web Vitals meten, en hoeveel aandacht snelheid verdient."],
   opening: {
     about: "Waarom een systeem de ene pagina meer vertrouwt dan de andere, en hoeveel snelheid daarbij telt.",
     why: "In de vorige les zorgde je dat zoekmachines je pagina's kunnen bereiken en lezen. Maar bij twee even goede pagina's moet een systeem kiezen. Dan tellen signalen van buiten je site.",
-    learn: ["Wat autoriteit concreet is: links, vermeldingen en aantoonbare expertise", "Wat bekend is over antwoordmachines, en wat een hypothese blijft", "Waarom snelheid een drempel is en geen wedstrijd"],
+    learn: ["Wat autoriteit concreet is: links, vermeldingen en aantoonbare expertise", "Wat bekend is over answer engines, en wat een hypothese blijft", "Waarom snelheid een drempel is en geen wedstrijd"],
     doing: "Meekijken hoe Studio Noord met drie kleine acties herkenbaarder wordt, en zelf beslissen wat je doet met groene snelheidscijfers.",
     takeaway: "Een beeld van waar je bedrijf genoemd wordt, en waar het kan. In de volgende module kijk je of systemen begrijpen wie je bent en wat je doet.",
   },
@@ -912,12 +915,12 @@ export const autoriteitEnPrestatiesScene = buildScene({
         b: { label: "Zegt veel", tone: "strong", lines: ["Een link van de brancheorganisatie", "Een link van een leverancier op zijn projectpagina", "Een link in een artikel van een vakblad"] },
         takeaway: "Eén link van een organisatie die klanten kennen, zegt meer dan een stapel gekochte.",
       },
-      body: ["Autoriteit is geen score die je kunt opzoeken. Het is een verzameling signalen van buiten je eigen site. Een verwijzing van een andere site is nog steeds een stem. Een link van een brancheorganisatie, een gemeente, een vakblad of een leverancier zegt meer dan honderd links uit een gekochte directory."],
+      body: ["Autoriteit is geen score die je kunt opzoeken. Het is een verzameling signalen van buiten je eigen site. Een backlink, een link van een andere site naar jouw pagina, is nog steeds een stem. Een link van een brancheorganisatie, een gemeente, een vakblad of een leverancier zegt meer dan honderd links uit een gekochte directory."],
       callout: { title: "Wat je niet koopt", body: "Linkpakketten, \"autoriteitsboost\" en gastblogs op sites die alleen bestaan om links te verkopen. Autoriteit die werkt, komt uit dingen die je ook zonder zoekmachines zou willen: vakpublicaties, samenwerkingen, pers, tevreden klanten die het opschrijven." },
       lead: "Een link van een andere site is een stem. Maar niet elke stem telt even zwaar.",
       takeaway: "Eén link van een organisatie die klanten kennen, zegt meer dan een stapel gekochte.",
       story: [
-        { at: "links", flow: [{ from: "links", to: "pagina", kind: "arrow", tone: "data" }], state: { links: "ok", systeem: "idle" }, tag: "definitie", say: "Autoriteit is geen score die je kunt opzoeken. Het is een verzameling signalen van buiten je site. Een link is er één van.", lines: ["Een link van de brancheorganisatie", "Een link van een leverancier op zijn projectpagina", "Een link in een artikel van een vakblad"] },
+        { at: "links", flow: [{ from: "links", to: "pagina", kind: "arrow", tone: "data" }], state: { links: "ok", systeem: "idle" }, tag: "definitie", say: "Autoriteit is geen score die je kunt opzoeken. Het is een verzameling signalen van buiten je site. Een backlink, een link van een andere site naar de jouwe, is er één van.", lines: ["Een link van de brancheorganisatie", "Een link van een leverancier op zijn projectpagina", "Een link in een artikel van een vakblad"] },
         { at: "gekocht", flow: [{ from: "gekocht", to: "pagina", kind: "arrow", tone: "error" }], state: { gekocht: "error" }, tag: "let-op", say: "Honderd links uit een gekochte directory zeggen weinig. Gekochte links kunnen zelfs tegen je werken.", lines: ["Een linkpakket met 'autoriteitsboost'", "Een gastblog op een site die alleen bestaat om links te verkopen"] },
         { at: "links", say: "Autoriteit die werkt, komt uit dingen die je ook zonder zoekmachines wilt: vakpublicaties, samenwerkingen, pers en klanten die het opschrijven." },
       ],
@@ -970,13 +973,13 @@ export const autoriteitEnPrestatiesScene = buildScene({
       },
       body: [
         "Bekend: Google AI Overviews bouwen op de Google-index en de bijbehorende kwaliteitssignalen. Plausibel: systemen die bronnen ophalen, geven vaker de voorkeur aan bronnen die elders vaak genoemd en gelinkt worden, omdat die signalen al in de onderliggende webindex zitten.",
-        "Hypothese: dat vermeldingen zonder link een eigen gewicht hebben in de bronkeuze van LLM-assistenten. Niemand buiten de makers kan het aantonen. Je werkt eraan omdat het ook voor klassieke vindbaarheid en voor klanten goed is.",
+        "Hypothese: dat vermeldingen zonder link een eigen gewicht hebben in de bronkeuze van LLM-assistenten, assistenten op een groot taalmodel zoals ChatGPT. Niemand buiten de makers kan het aantonen. Je werkt eraan omdat het ook voor klassieke vindbaarheid en voor klanten goed is.",
       ],
-      lead: "Wegen deze signalen ook mee bij antwoordmachines? Een deel weten we, een deel vermoeden we.",
+      lead: "Wegen deze signalen ook mee bij answer engines? Een deel weten we, een deel vermoeden we.",
       takeaway: "Alleen voor AI Overviews is het bekend. Aan de rest werk je, omdat het ook zonder AI nuttig is.",
       story: [
-        { at: "systeem", flow: [{ from: "links", to: "pagina", kind: "arrow", tone: "data" }, ["pagina", "systeem", "data"]], state: { pagina: "ok", systeem: "ok" }, say: "Bekend: AI Overviews van Google bouwen op de Google-index en de bijbehorende kwaliteitssignalen." },
-        { at: "systeem", say: "Plausibel: systemen die bronnen ophalen, kiezen vaker bronnen die elders genoemd en gelinkt worden. Die signalen zitten al in de webindex." },
+        { at: "systeem", flow: [{ from: "links", to: "pagina", kind: "arrow", tone: "data" }, ["pagina", "systeem", "data"]], state: { pagina: "ok", systeem: "ok" }, say: "Bekend: AI Overviews, het AI-antwoord van Google boven de zoekresultaten, bouwen op de Google-index en de bijbehorende kwaliteitssignalen." },
+        { at: "systeem", say: "Plausibel: answer engines, die bij elke vraag bronnen ophalen, kiezen vaker bronnen die elders genoemd en gelinkt worden. Die signalen zitten al in de webindex." },
         { at: "vermeldingen", flow: [["vermeldingen", "systeem", "data"]], state: { vermeldingen: "warn" }, tag: "let-op", say: "Hypothese: vermeldingen zonder link zouden apart meewegen bij AI-assistenten. Niemand buiten de makers kan dat aantonen." },
       ],
     },
@@ -1113,7 +1116,7 @@ export const bronkwaliteitBewijsEnOrigineleDataScene = buildScene({
   objects: spaced([
     { id: "vijf", kind: "doc-stack", label: "Vijf artikelen", sub: "wat anderen al schreven", about: "Artikelen die al online staan en die iedereen, ook een systeem, zelf kan lezen." },
     { id: "samenvatting", kind: "summary", label: "Samenvatting", sub: "netjes herschreven", about: "Een nette herschrijving van die artikelen, zonder iets wat er niet al in stond." },
-    { id: "systeem", kind: "assistant", label: "Antwoordmachine", sub: "zoekt nieuwe informatie", about: "Het systeem dat bij elke vraag kiest uit duizenden gelijke pagina's en zoekt naar wat nieuw is." },
+    { id: "systeem", kind: "assistant", label: "Answer engine", sub: "zoekt nieuwe informatie", about: "De answer engine, die bij elke vraag kiest uit duizenden gelijke pagina's en zoekt naar wat nieuw is." },
     { id: "cijfers", kind: "report", label: "Eigen cijfers", sub: "60 trajecten, 2022–2025", about: "Tellingen uit je eigen werk, zoals Mira's aanleidingen uit haar laatste trajecten." },
     { id: "extern", kind: "document", label: "Externe bron", sub: "rapport met vindplaats", about: "Een betrouwbare bron van buiten, zoals een rapport of regeling, met de plek waar je hem vindt." },
     { id: "raamwerk", kind: "eval", label: "Eigen raamwerk", sub: "beslisboom, checklist", about: "Jouw eigen manier van kijken, zoals een beslisboom of checklist die je echt gebruikt." },
@@ -1137,11 +1140,11 @@ export const bronkwaliteitBewijsEnOrigineleDataScene = buildScene({
         ],
         takeaway: "De laatste regel valt op omdat hij informatie bevat die alleen dat bedrijf heeft.",
       },
-      body: ["Een antwoordmachine heeft bij elke vraag duizenden pagina's die ongeveer hetzelfde zeggen. Ze zijn allemaal geschreven door iemand die eerst drie andere pagina's las. Daartussen valt een pagina met iets wat nergens anders staat op. Niet omdat het mooier is geschreven, maar omdat het nieuwe informatie bevat."],
-      lead: "Een antwoordmachine vindt bij elke vraag duizenden pagina's die ongeveer hetzelfde zeggen.",
+      body: ["Een answer engine, een AI-dienst die bij een vraag het web doorzoekt en een antwoord met bronnen schrijft, heeft bij elke vraag duizenden pagina's die ongeveer hetzelfde zeggen. Ze zijn allemaal geschreven door iemand die eerst drie andere pagina's las. Daartussen valt een pagina met iets wat nergens anders staat op. Niet omdat het mooier is geschreven, maar omdat het nieuwe informatie bevat."],
+      lead: "Een answer engine vindt bij elke vraag duizenden pagina's die ongeveer hetzelfde zeggen.",
       takeaway: "Een pagina valt op door informatie die nergens anders staat, niet door mooiere zinnen.",
       story: [
-        { at: "vijf", show: ["vijf"], say: "Over warmtepompen staan al heel veel artikelen online. Vaak geschreven door iemand die eerst drie andere pagina's las." },
+        { at: "vijf", show: ["vijf"], say: "Over warmtepompen staan al heel veel artikelen online. Vaak geschreven door iemand die eerst drie andere pagina's las. Een answer engine kiest daaruit zijn bronnen." },
         { at: "samenvatting", flow: [["vijf", "samenvatting", "data"]], state: { samenvatting: "warn" }, tag: "voorbeeld", say: "Een nieuwe pagina vat ze netjes samen. Er staat niets in wat er niet al stond.", lines: ["'Een warmtepomp is duurzaam en bespaart energie.'", "'Duurzaam en zuinig: daarom kiezen steeds meer mensen een warmtepomp.'"] },
         { at: "systeem", flow: [["samenvatting", "systeem", "data"]], tag: "voorbeeld", say: "Daartussen valt een pagina op met iets wat nergens anders staat. Niet omdat hij mooier is geschreven, maar omdat hij nieuwe informatie bevat.", lines: ["'In 38 van onze laatste 40 projecten rond Amersfoort was een warmtepomp rendabel.'"] },
       ],
@@ -1336,7 +1339,7 @@ export const citeerbareUitsprakenMerkconsistentieEnVersheidScene = buildScene({
   objects: spaced([
     { id: "pagina", kind: "article", label: "Jouw pagina", sub: "warmtepomppagina", about: "De warmtepomppagina van Van Dijk, waaruit een systeem losse zinnen kan halen." },
     { id: "zin", kind: "chunks", label: "Citeerbare zin", sub: "staat op zichzelf", about: "Eén zin die los van de pagina nog klopt en die een systeem kan overnemen." },
-    { id: "systeem", kind: "assistant", label: "Antwoordmachine", about: "Het systeem dat geen hele pagina's maar losse fragmenten in zijn antwoord overneemt." },
+    { id: "systeem", kind: "assistant", label: "Answer engine", about: "De answer engine, die geen hele pagina's maar losse fragmenten in zijn antwoord overneemt." },
     { id: "antwoord", kind: "output", label: "Antwoord", sub: "met of zonder link", about: "Het antwoord waarin jouw zin terechtkomt, soms met een link naar je pagina." },
     { id: "linkedin", kind: "chat", label: "LinkedIn", sub: "zelfde woorden", about: "Het LinkedIn-kanaal van Van Dijk, waar dezelfde termen en uitspraken terugkomen." },
     { id: "kaart", kind: "folder", label: "Entiteitskaart", sub: "drie kernuitspraken", about: "Het document met je bedrijfsgegevens en drie kernuitspraken waar elke tekst uit put." },
@@ -1361,11 +1364,14 @@ export const citeerbareUitsprakenMerkconsistentieEnVersheidScene = buildScene({
         highlight: [0, 2],
         takeaway: "Elke zin leunt op een andere zin; een systeem kan er niets los uit halen.",
       },
-      body: ["Een antwoordmachine neemt geen pagina's over. Hij neemt fragmenten over: een zin, een definitie, een cijfer met context. Als je pagina geen enkele zin bevat die op zichzelf staat, is er niets om te pakken. Dan kan het systeem je wel begrijpen en zelfs geloven, maar niet citeren."],
-      lead: "Een antwoordmachine neemt geen hele pagina's over. Kijk wat hij wel pakt.",
+      body: [
+        "Een answer engine, een AI-dienst die het web doorzoekt en een antwoord met bronnen schrijft, neemt geen pagina's over. Hij neemt fragmenten over: een zin, een definitie, een cijfer met context. Zulke stukken tekst heten in het vak passages of chunks. Veel systemen knippen een pagina in zulke stukken en halen alleen de stukken op die bij de vraag passen.",
+        "Als je pagina geen enkele zin bevat die op zichzelf staat, is er niets om te pakken. Een zin als 'Zoals hierboven uitgelegd hangt dit sterk af van de situatie' betekent los van de pagina niets. Dan kan het systeem je wel begrijpen en zelfs geloven, maar niet citeren.",
+      ],
+      lead: "Een answer engine neemt geen hele pagina's over. Kijk wat hij wel pakt.",
       takeaway: "Zonder zinnen die op zichzelf staan, is er weinig om te citeren.",
       story: [
-        { at: "systeem", show: ["systeem", "antwoord"], say: "Een antwoordmachine neemt fragmenten over: een zin, een definitie, een cijfer met context." },
+        { at: "systeem", show: ["systeem", "antwoord"], say: "Een answer engine, een AI-dienst die het web doorzoekt en antwoordt met bronnen, neemt fragmenten over: een zin, een definitie, een cijfer. Die stukken heten passages of chunks." },
         { at: "pagina", show: ["pagina"], state: { pagina: "warn" }, tag: "voorbeeld", say: "Op deze pagina leunt elke zin op een andere zin. Er valt niets los uit te halen.", lines: ["'Zoals hierboven uitgelegd hangt dit sterk af van de situatie.'", "'Daarom kijken we altijd eerst naar uw woning.'", "'Dit geldt ook voor de kosten, die we in het gesprek bespreken.'"] },
         { at: "pagina", tag: "let-op", say: "Dan kan een systeem je pagina begrijpen en zelfs geloven, maar heeft het weinig om te citeren." },
       ],
@@ -1553,16 +1559,16 @@ export const citeerbareUitsprakenMerkconsistentieEnVersheidScene = buildScene({
   ],
 });
 
-/** Module 3 · Autoriteit op een onderwerp opbouwen. */
+/** Module 3 · Topical authority opbouwen. */
 export const topicAuthorityOpbouwenScene = buildScene({
   id: "topic-authority-opbouwen",
   title: "Eén kernpagina, een handvol deelvragen",
   objective: "Een cluster rond één onderwerp: de kernpagina met oordeel, deelpagina's die elk één klantvraag beantwoorden, en links in beide richtingen.",
-  outcomes: ["Wat autoriteit op een onderwerp is en waarom dat iets anders is dan veel content hebben.", "Hoe je een onderwerpcluster opbouwt: één kernpagina, een handvol deelvragen, en de links ertussen.", "Hoe je kiest welk onderwerp je als eerste claimt, en welke je bewust laat liggen."],
+  outcomes: ["Wat topical authority is en waarom dat iets anders is dan veel content hebben.", "Hoe je een topic cluster opbouwt: één kernpagina, een handvol deelvragen, en de links ertussen.", "Hoe je kiest welk onderwerp je als eerste claimt, en welke je bewust laat liggen."],
   opening: {
     about: "Hoe je met één kernpagina en een handvol deelpagina's laat zien dat je een onderwerp echt beheerst.",
     why: "In de vorige lessen maakte je losse pagina's sterker: met bewijs, citeerbare zinnen en zichtbaar onderhoud. Nu verbind je ze tot een geheel rond één onderwerp.",
-    learn: ["Wat autoriteit op een onderwerp is, en waarom dat iets anders is dan veel content", "Een cluster bouwen: kernpagina, deelvragen en de links ertussen", "Kiezen welk onderwerp je eerst claimt, en welke je laat liggen"],
+    learn: ["Wat topical authority (topical authority) is, en waarom dat iets anders is dan veel content", "Een cluster bouwen: kernpagina, deelvragen en de links ertussen", "Kiezen welk onderwerp je eerst claimt, en welke je laat liggen"],
     doing: "Meekijken hoe Van Dijk deelvragen verzamelt en Mira 48 artikelen terugbrengt tot één cluster, en zelf een onderwerp beoordelen.",
     takeaway: "Eén onderwerp voor je eerste cluster, met deelvragen van echte klanten. In de volgende module leer je een vraag in de eerste twee zinnen te beantwoorden.",
   },
@@ -1572,7 +1578,7 @@ export const topicAuthorityOpbouwenScene = buildScene({
     { id: "hybride", kind: "document", label: "Hybride?", sub: "of volledig elektrisch?", about: "De deelpagina die hybride en volledig elektrisch tegen elkaar afweegt.", at: [0, -5] },
     { id: "kosten", kind: "document", label: "Kosten", sub: "met en zonder subsidie", about: "De deelpagina over wat een warmtepomp kost, met en zonder subsidie.", at: [5, 0] },
     { id: "geluid", kind: "document", label: "Geluid", sub: "van de buitenunit", about: "De deelpagina over hoeveel je en je buren van de buitenunit horen.", at: [0, 5] },
-    { id: "systeem", kind: "assistant", label: "Antwoordmachine", sub: "splitst in deelvragen", about: "Het systeem dat een vraag opsplitst en voor elke deelvraag een antwoord zoekt.", at: [6.5, -6.5] },
+    { id: "systeem", kind: "assistant", label: "Answer engine", sub: "splitst in deelvragen", about: "De answer engine, die een vraag opsplitst en voor elke deelvraag een antwoord zoekt.", at: [6.5, -6.5] },
     { id: "blog", kind: "doc-stack", label: "Losse artikelen", sub: "breed, zonder samenhang", about: "Artikelen over veel verschillende onderwerpen die niet naar elkaar verwijzen.", at: [-6.5, 6.5] },
   ],
   steps: [
@@ -1599,7 +1605,7 @@ export const topicAuthorityOpbouwenScene = buildScene({
     },
     {
       id: "cluster",
-      title: "Autoriteit op een onderwerp: een cluster",
+      title: "Topical authority: een cluster",
       badge: "idee",
       example: {
         kind: "doc",
@@ -1616,12 +1622,16 @@ export const topicAuthorityOpbouwenScene = buildScene({
         highlight: [1, 2, 3, 4],
         takeaway: "Eén hoofdvraag bovenaan, en elke deelpagina linkt hiernaar terug.",
       },
-      body: ["Autoriteit op een onderwerp is de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt. De bouwsteen is een cluster: één kernpagina die de hoofdvraag beantwoordt, met daaromheen een handvol pagina's die elk één deelvraag beantwoorden. Alle deelpagina's linken naar de kernpagina; de kernpagina linkt naar alle deelpagina's."],
-      lead: "De bouwsteen van autoriteit op een onderwerp is een cluster.",
+      body: [
+        "Topical authority is de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt. In het Nederlands: topical authority. Het gaat niet om hoeveel je schrijft, maar om hoe goed je één onderwerp van alle kanten afdekt.",
+        "De bouwsteen is een topic cluster: één kernpagina die de hoofdvraag beantwoordt, met daaromheen een handvol pagina's die elk één deelvraag beantwoorden. In SEO-tools en artikelen heet de kernpagina ook wel de pillar page. Alle deelpagina's linken naar de kernpagina; de kernpagina linkt naar alle deelpagina's.",
+        "Die links in beide richtingen zijn geen detail. Ze laten mens en crawler zien dat de pagina's bij elkaar horen, en welke pagina het overzicht geeft.",
+      ],
+      lead: "De bouwsteen van topical authority is een cluster.",
       takeaway: "Eén kernpagina, een handvol deelpagina's, en links in beide richtingen.",
       story: [
-        { at: "kern", state: { kern: "ok", systeem: "idle" }, tag: "definitie", say: "Autoriteit op een onderwerp: de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt.", lines: ["Hoofdvraag van Van Dijk: is een warmtepomp verstandig in een woning van vóór 1990?"] },
-        { at: "kern", flow: [{ from: "kern", to: "isolatie", kind: "dependency", tone: "data" }, { from: "kern", to: "hybride", kind: "dependency", tone: "data" }, { from: "kern", to: "kosten", kind: "dependency", tone: "data" }, { from: "kern", to: "geluid", kind: "dependency", tone: "data" }], tag: "voorbeeld", say: "Om de kernpagina staan pagina's die elk één deelvraag beantwoorden. De kernpagina linkt naar elk ervan, en elk linkt terug.", lines: ["Isolatie: wat is minimaal nodig?", "Hybride of volledig elektrisch?", "Kosten, met en zonder subsidie", "Hoe hard is de buitenunit?"] },
+        { at: "kern", state: { kern: "ok", systeem: "idle" }, tag: "definitie", say: "Topical authority, ofwel topical authority: de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt.", lines: ["Hoofdvraag van Van Dijk: is een warmtepomp verstandig in een woning van vóór 1990?"] },
+        { at: "kern", flow: [{ from: "kern", to: "isolatie", kind: "dependency", tone: "data" }, { from: "kern", to: "hybride", kind: "dependency", tone: "data" }, { from: "kern", to: "kosten", kind: "dependency", tone: "data" }, { from: "kern", to: "geluid", kind: "dependency", tone: "data" }], tag: "voorbeeld", say: "Om de kernpagina (in het vak ook pillar page) staan pagina's die elk één deelvraag beantwoorden. De kernpagina linkt naar elk ervan, en elk linkt terug.", lines: ["Isolatie: wat is minimaal nodig?", "Hybride of volledig elektrisch?", "Kosten, met en zonder subsidie", "Hoe hard is de buitenunit?"] },
       ],
       dim: ["blog"],
     },
@@ -1638,19 +1648,19 @@ export const topicAuthorityOpbouwenScene = buildScene({
           ["Mens", "vindt zijn deelvraag en ziet dat de rest er ook is"],
           ["Zoekmachine", "ziet aan de interne links dat de site het onderwerp serieus neemt"],
           ["AI Overviews", "splitst de vraag op en vindt per deelvraag een antwoord"],
-          ["Antwoordmachine", "vindt een specifieke pagina, op een site die er meer over weet"],
+          ["Answer engine", "vindt een specifieke pagina, op een site die er meer over weet"],
         ],
         takeaway: "Dezelfde opbouw helpt elke lezer, op een eigen manier.",
       },
       body: [
-        "Mensen vinden de deelvraag die ze hebben, en zien dat de rest er ook is. Zoekmachines zien aan de interne links dat de site het onderwerp serieus neemt. AI Overviews splitsen vragen op in deelvragen; een cluster heeft voor elke deelvraag een antwoord klaar.",
-        "Antwoordmachines vinden bij een specifieke vraag een specifieke pagina, en bij het controleren van de bron een site die er meer over weet. Dat laatste is plausibel een signaal, geen bewezen factor.",
+        "Mensen vinden de deelvraag die ze hebben, en zien dat de rest er ook is. Zoekmachines zien aan de interne links dat de site het onderwerp serieus neemt. AI Overviews splitsen vragen op in deelvragen en zoeken per deelvraag (Google noemt dat query fan-out); een cluster heeft voor elke deelvraag een antwoord klaar.",
+        "Answer engines vinden bij een specifieke vraag een specifieke pagina, en bij het controleren van de bron een site die er meer over weet. Dat laatste is plausibel een signaal, geen bewezen factor.",
       ],
       lead: "Waarom een cluster werkt, voor mensen, zoekmachines en AI-systemen.",
       takeaway: "Dezelfde opbouw helpt elke lezer, op een eigen manier.",
       story: [
         { at: "kern", say: "Een mens vindt de deelvraag die hij heeft, en ziet dat de rest er ook is. Een zoekmachine ziet aan de interne links dat je het onderwerp serieus neemt." },
-        { at: "systeem", flow: [["hybride", "systeem", "data"], ["kosten", "systeem", "data"]], state: { hybride: "ok", kosten: "ok", systeem: "ok" }, say: "AI Overviews kunnen een vraag opsplitsen in deelvragen. Een cluster heeft voor elke deelvraag een antwoord klaar." },
+        { at: "systeem", flow: [["hybride", "systeem", "data"], ["kosten", "systeem", "data"]], state: { hybride: "ok", kosten: "ok", systeem: "ok" }, say: "AI Overviews kunnen een vraag opsplitsen in deelvragen en per deelvraag zoeken. Google noemt dat query fan-out. Een cluster heeft voor elke deelvraag een antwoord klaar." },
         { at: "systeem", tag: "let-op", say: "Dat een systeem een bron hoger waardeert omdat de site er meer over weet, is plausibel. Het is geen bewezen factor." },
       ],
       focus: ["kern", "hybride", "kosten", "systeem"],
@@ -1775,7 +1785,7 @@ export const topicAuthorityOpbouwenScene = buildScene({
         prompt: "Veel kennis, weinig commerciële waarde. Cluster of niet?",
         options: [
           { id: "een-pagina", label: "Nee: hooguit één goede pagina", correct: true, note: "Een cluster kost onderhoud en hoort bij een onderwerp dat zowel kennis als commerciële waarde heeft.", highlight: ["kern"], state: { kern: "ok" } },
-          { id: "cluster", label: "Ja: hoe meer pagina's, hoe meer autoriteit", correct: false, note: "Autoriteit op een onderwerp komt van diepte en samenhang, niet van een groot aantal pagina's. Breedte zonder diepte leert systemen dat je over alles een beetje schrijft.", state: { blog: "error", systeem: "warn" } },
+          { id: "cluster", label: "Ja: hoe meer pagina's, hoe meer autoriteit", correct: false, note: "Topical authority komt van diepte en samenhang, niet van een groot aantal pagina's. Breedte zonder diepte leert systemen dat je over alles een beetje schrijft.", state: { blog: "error", systeem: "warn" } },
         ],
       },
     },
@@ -1783,11 +1793,11 @@ export const topicAuthorityOpbouwenScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Autoriteit op een onderwerp is aantoonbare diepte, niet een groot aantal pagina's. Bouwsteen: een cluster met één kernpagina, vijf tot acht deelpagina's en links in beide richtingen. Deelvragen komen uit echte klantgesprekken; het cluster is klaar als die beantwoord zijn. Kies het onderwerp waar kennis en commerciële waarde samenkomen."],
-      lead: "Wat je meeneemt over autoriteit op een onderwerp.",
+      body: ["Topical authority is aantoonbare diepte, niet een groot aantal pagina's. Bouwsteen: een topic cluster met één kernpagina, vijf tot acht deelpagina's en links in beide richtingen. Deelvragen komen uit echte klantgesprekken; het cluster is klaar als die beantwoord zijn. Kies het onderwerp waar kennis en commerciële waarde samenkomen."],
+      lead: "Wat je meeneemt over topical authority.",
       takeaway: "Kies één onderwerp, bouw er een cluster omheen met vragen van echte klanten, en stop als die beantwoord zijn.",
       story: [
-        { at: "kern", tag: "definitie", say: "Autoriteit op een onderwerp is aantoonbare diepte, niet een groot aantal pagina's." },
+        { at: "kern", tag: "definitie", say: "Topical authority, topical authority, is aantoonbare diepte, niet een groot aantal pagina's." },
         { at: "isolatie", say: "De bouwsteen is een cluster: één kernpagina, vijf tot acht deelpagina's en links in beide richtingen." },
         { at: "systeem", say: "Deelvragen komen uit echte klantgesprekken. Kies het onderwerp waar kennis en commerciële waarde samenkomen." },
       ],
@@ -2327,12 +2337,12 @@ export const personProductEnWanneerJeHetLaatScene = buildScene({
         highlight: [0],
         takeaway: "Het ziet er volledig uit, maar niets ervan is nog getoetst.",
       },
-      body: ["Na de vier basistypes komt de verleiding: reviews, prijzen, veelgestelde vragen, instructies, evenementen, personen. Voor de meeste geldt dat ze óf niet van toepassing zijn op wat je doet, óf dat Google er geen rijke weergave meer voor toont, óf dat je ze alleen kunt invullen door iets te beweren dat niet zichtbaar op de pagina staat."],
+      body: ["Na de vier basistypes komt de verleiding: reviews, prijzen, veelgestelde vragen, instructies, evenementen, personen. Voor de meeste geldt dat ze óf niet van toepassing zijn op wat je doet, óf dat Google er geen rich result meer voor toont, óf dat je ze alleen kunt invullen door iets te beweren dat niet zichtbaar op de pagina staat."],
       lead: "Na de basistypes komt de verleiding om alles te markeren.",
       takeaway: "Veel types passen niet bij wat je doet, of vragen om iets te beweren wat niet op de pagina staat.",
       story: [
         { at: "voorstel", show: ["voorstel"], tag: "voorbeeld", say: "Een bureau stelt Studio Noord voor om zoveel mogelijk markup toe te voegen: gestructureerde data voor reviews, prijzen, vragen en instructies.", lines: ["Doel: 'het maximale uit markup halen'", "Product op elke dienst, met vanafprijzen", "FAQPage op elke pagina, HowTo op het stappenplan", "aggregateRating (een gemiddelde score) met de Google-reviews"] },
-        { at: "vragen", flow: [["voorstel", "vragen", "data"]], state: { vragen: "busy" }, tag: "let-op", say: "Veel ervan past niet bij wat je doet, levert in Google geen rijke weergave meer op, of beweert iets wat niet op de pagina staat." },
+        { at: "vragen", flow: [["voorstel", "vragen", "data"]], state: { vragen: "busy" }, tag: "let-op", say: "Veel ervan past niet bij wat je doet, levert in Google geen rich result meer op, of beweert iets wat niet op de pagina staat." },
       ],
     },
     {
@@ -3341,7 +3351,7 @@ export const waaromJeNietAllesKuntMetenScene = buildScene({
         takeaway: "Ook als iemand wel klikt, komt hij niet altijd als AI in je rapport.",
       },
       body: [
-        "Verstopt in Google: klikken vanuit AI Overviews hebben Google als verwijzer. Je kunt ze niet van klassieke zoekresultaten scheiden, in analytics niet en in Search Console ook niet. Search Console toont sinds 2026 alleen apart hoe vaak je in die antwoorden verschijnt, zonder klikken.",
+        "Verstopt in Google: klikken vanuit AI Overviews hebben Google als verwijzer. Je kunt ze niet van klassieke zoekresultaten scheiden, in analytics niet en in Search Console ook niet: Search Console telt verkeer uit AI-functies mee onder het zoektype Web, zonder apart AI-rapport. Bing Webmaster Tools toont in een proefversie wel hoe vaak je in Copilot-antwoorden geciteerd wordt, maar zonder klikken.",
         "Antwoorden variëren: vandaag genoemd, morgen niet; een maandcijfer is deels toeval. En er is geen gedeelde definitie: jouw 31 is niet vergelijkbaar met de 31 van een ander. Daarom legde je die vast.",
       ],
       lead: "Lek 3 tot 5: Google, wisselende antwoorden en definities.",

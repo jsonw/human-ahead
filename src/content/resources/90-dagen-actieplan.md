@@ -47,7 +47,7 @@ Het woord 'minstens' staat voor elk aantal: wat zonder klik of verwijzer binnenk
 
 ## 3. Nulmeting van AI-zichtbaarheid
 
-Uit het sjabloon Vragenset, ongewijzigd. Set bevroren tot: ___________
+Uit het sjabloon Prompt set, ongewijzigd. Set bevroren tot: ___________
 
 Vermelding: ______ van 60 (______%)
 

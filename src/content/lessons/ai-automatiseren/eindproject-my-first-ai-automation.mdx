@@ -6,7 +6,7 @@ Vijf dingen, en ze horen bij elkaar.
 
 1. **Architectuurcanvas**: de zes blokken van jouw automatisering, ingevuld, op één pagina.
 2. **Werkende workflow met uitzonderingspad**: de workflow uit de vorige les, aantoonbaar getest op de uitzonderingen.
-3. **Betrouwbaarheidschecklist afgevinkt**: herhaalpogingen, logboek, time-outs, ontdubbeling, goedkeuring, terugvaloptie, kosten, noodstop; elk punt met bewijs.
+3. **Betrouwbaarheidschecklist afgevinkt**: retries, logboek, time-outs, ontdubbeling, goedkeuring, fallback, kosten, noodstop; elk punt met bewijs.
 4. **Documentatie voor een collega**: één pagina waarmee iemand anders de workflow begrijpt, bewaakt en stopt.
 5. **Noodstop**: op een plek zonder platformtoegang, getest, met een tweede persoon die hem durft te gebruiken.
 
@@ -25,7 +25,7 @@ Zet de zes schermafbeeldingen bij je canvas. Dit is geen bureaucratie: wie over 
 </BuildStep>
 
 <BuildStep n={3} title="Betrouwbaarheidschecklist met bewijs" minutes={8}>
-Loop de acht punten van de checklist af en zet bij elk punt niet alleen een vinkje maar één regel bewijs: waar het zit en hoe je het hebt getest. 'Herhaalpogingen: CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober.' 'Kosten: normaal scenario 200 leads, lange invoer, piek 2.000, doorgerekend op het rekenblad; plafond 100 uitvoeringen per dag; budgetmelding bij de leverancier op het dubbele.'
+Loop de acht punten van de checklist af en zet bij elk punt niet alleen een vinkje maar één regel bewijs: waar het zit en hoe je het hebt getest. 'Retries: CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober.' 'Kosten: normaal scenario 200 leads, lange invoer, piek 2.000, doorgerekend op het rekenblad; plafond 100 uitvoeringen per dag; budgetmelding bij de leverancier op het dubbele.'
 
 Een punt dat je niet kunt onderbouwen, is niet afgevinkt. Dat is geen falen; het is je takenlijst voor volgende week.
 </BuildStep>
@@ -58,7 +58,7 @@ Noteer onder de documentatie: naam van de tweede persoon en de datum waarop die 
   { kind: "trigger", label: "Jouw trigger" },
   { kind: "logic", label: "Noodstop, ontdubbeling, log" },
   { kind: "ai", label: "Kwalificatie, vaste vorm, gecontroleerd" },
-  { kind: "action", label: "CRM met time-out, herhaalpogingen, wachtrij" },
+  { kind: "action", label: "CRM met time-out, retries, wachtrij" },
   { kind: "ai", label: "Concept, nooit verzonden" },
   { kind: "human", label: "Mens verstuurt; tweede mens kent noodstop" },
   { kind: "exception", label: "Zes paden, zes schermafbeeldingen" },

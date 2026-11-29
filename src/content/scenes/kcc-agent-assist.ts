@@ -13,10 +13,10 @@ import { buildScene } from "./patterns";
  */
 export const kccAgentAssistScene = buildScene({
   id: "kcc-agent-assist",
-  title: "Hulp voor medewerkers: de assistent stelt voor, de medewerker beslist",
+  title: "Agent assist: de assistent stelt voor, de medewerker beslist",
   objective: "Eén telefoongesprek van klant tot CRM, met de medewerker als enige die beslist.",
   opening: {
-    about: "Hoe een assistent tijdens een telefoongesprek een antwoord voorstelt, en waarom de medewerker beslist wat de klant hoort.",
+    about: "Hoe een assistent tijdens een telefoongesprek een antwoord voorstelt (agent assist), en waarom de medewerker beslist wat de klant hoort.",
     why: "Losse standaardmails raken na een beleidswijziging snel verouderd. Eén sjabloon per onderwerp, met een vaste kern, blijft kloppen, ook aan de telefoon.",
     learn: ["Eén sjabloon per onderwerp: een vaste kern en een schil die meebeweegt", "Waarom de kern alleen wordt herformuleerd, nooit aangevuld", "Waar de assistent stopt en de medewerker beslist"],
     doing: "Je volgt één telefoongesprek van klant tot CRM, en beslist wat er gebeurt met een concept dat iets toevoegt.",
@@ -34,7 +34,7 @@ export const kccAgentAssistScene = buildScene({
     { id: "triage", kind: "classifier", label: "Triage", sub: "neutraal, wachtend, teleurgesteld, of escaleren", about: "Leest het klantbericht en kiest één van drie toonstanden, of zegt: escaleren." },
     { id: "kennis", kind: "knowledge-base", label: "Kennisbank", sub: "vaste kern per vraag", about: "Het vaste antwoord per onderwerp, met voorwaarden en grens, dat alleen de eigenaar aanpast." },
     { id: "assist", kind: "assistant", label: "Assistent", sub: "stelt een concept voor", about: "Zet de kern en de passende schil samen tot een concept op het scherm van de medewerker." },
-    { id: "medewerker", kind: "kcc-agent", label: "KCC-medewerker", sub: "leest, past aan, beslist", about: "De enige die beslist wat de klant hoort, en die het ook zelf zegt." },
+    { id: "medewerker", kind: "kcc-agent", label: "KCC-medewerker", sub: "leest, past aan, beslist", about: "De medewerker van het klantcontactcentrum (KCC): de enige die beslist wat de klant hoort, en die het ook zelf zegt." },
     { id: "crm", kind: "crm", label: "CRM", sub: "gesprek plus samenvatting", about: "Bewaart het gesprek met een korte samenvatting, zodat een collega later verder kan." },
   ],
   perRow: 4,
@@ -57,7 +57,8 @@ export const kccAgentAssistScene = buildScene({
       },
       body: [
         "Tien standaardmails per onderwerp, voor elke stemming een andere, en na een beleidswijziging mag je ze alle tien aanpassen. Zo gebruiken de meeste bedrijven sjablonen, en daarom kloppen ze na een jaar niet meer. Aan de telefoon is het erger: voor 'wanneer komt de monteur' bestaat geen standaardantwoord, iedereen zegt het elke keer opnieuw, en elke keer net anders.",
-        "In deze scène volgt één gesprek de hele keten: van de klant die belt tot de samenvatting in het CRM. De assistent helpt onderweg; de medewerker beslist.",
+        "In deze les volgt één gesprek de hele keten: van de klant die belt tot de samenvatting in het CRM. Dit patroon heet agent assist: een AI-assistent helpt de medewerker tijdens het gesprek met een voorstel. In klantcontactcentra heet de medewerker 'agent'. Dat is dus de mens aan de telefoon, niet een AI-agent die zelf handelt.",
+        "De assistent helpt; de medewerker beslist. Het werkt alleen als het voorstel klopt met de kennisbank, en daarom staat in het hart van de keten één sjabloon per onderwerp, met een vaste kern die niemand mag aanvullen.",
       ],
       lead: "Drie collega's krijgen dezelfde vraag aan de telefoon. Kijk hoe verschillend ze antwoorden.",
       takeaway: "Zonder vaste kern zegt iedereen het net anders, en na een wijziging klopt geen enkele versie meer.",
@@ -65,7 +66,7 @@ export const kccAgentAssistScene = buildScene({
         { at: "klant", show: ["klant"], flow: [["klant", "lijn", "request"]], tag: "voorbeeld", say: "Een klant belt met een gewone vraag over zijn ketel.", lines: ["'Wanneer komt de monteur nou eigenlijk?'"] },
         { at: "medewerker", show: ["medewerker"], state: { medewerker: "warn" }, tag: "voorbeeld", say: "Drie collega's geven drie verschillende antwoorden. Niemand weet welk antwoord klopt.", lines: ["Anouk: 'Ergens deze week, denk ik.'", "Ruben: 'Dat weet de planning, ik bel u terug.'", "Sanne: 'Dinsdag, tenzij het uitloopt.'"] },
         { at: "medewerker", tag: "let-op", say: "Veel bedrijven werken met losse standaardmails per stemming. Na een beleidswijziging moet je ze allemaal aanpassen, en dat gebeurt vaak niet.", lines: ["Tien standaardmails per onderwerp, voor elke stemming een andere", "Aan de telefoon is er vaak helemaal geen standaardantwoord"] },
-        { at: "lijn", say: "In deze les volg je één gesprek door de hele keten, tot de samenvatting in het CRM. De assistent helpt onderweg; de medewerker beslist." },
+        { at: "lijn", say: "Je volgt één gesprek door de hele keten. Dit heet agent assist: AI helpt de medewerker tijdens het gesprek. 'Agent' is hier de mens aan de telefoon, geen AI-agent." },
       ],
     },
     {
@@ -83,13 +84,13 @@ export const kccAgentAssistScene = buildScene({
         ],
         takeaway: "De vraag is de regel die telt. Wie hem stelde, hoeft het systeem niet te weten.",
       },
-      body: ["Wat de klant zegt, wordt meteen tekst. Dat is het klantbericht waar de rest van de keten mee werkt, net als een mail of een chatbericht. Haal er wat niet nodig is uit: de vraag 'wanneer komt de monteur' is genoeg, wie het vroeg doet er voor het systeem niet toe."],
+      body: ["Wat de klant zegt, wordt meteen tekst. Dat heet transcriptie, of speech-to-text. Die tekst is het klantbericht waar de rest van de keten mee werkt, net als een mail of een chatbericht. Daardoor gebruik je aan de telefoon dezelfde kennisbank en dezelfde regels als bij de mail.", "Haal er wat niet nodig is uit: de vraag 'wanneer komt de monteur' is genoeg, wie het vroeg doet er voor het systeem niet toe. Minder persoonsgegevens in de keten betekent minder om te beschermen.", "Let op: een transcriptie is niet foutloos. Een verkeerd verstaan woord kan de triage op het verkeerde been zetten. De medewerker hoort het gesprek zelf; de tekst is een hulpmiddel, geen verslag waar je blind op vaart."],
       lead: "Wat de klant zegt, wordt tekst. Kijk welke regel de keten gebruikt.",
       takeaway: "De transcriptie is een klantbericht, net als een mail. Alleen de vraag telt.",
       story: [
-        { at: "transcript", flow: [["lijn", "transcript", "data"]], state: { transcript: "busy", medewerker: "idle" }, tag: "definitie", say: "Een transcriptie zet het gesprek meteen om in tekst. Dat is het klantbericht waar de rest van de keten mee werkt." },
+        { at: "transcript", flow: [["lijn", "transcript", "data"]], state: { transcript: "busy", medewerker: "idle" }, tag: "definitie", say: "Transcriptie (speech-to-text) zet het gesprek meteen om in tekst. Dat is het klantbericht waar de rest van de keten mee werkt, net als een mail." },
         { at: "transcript", tag: "voorbeeld", say: "Van het begin van het gesprek telt één regel: de vraag.", lines: ["Klant: 'Goedemorgen, ik heb vorige week een afspraak gemaakt voor de ketel.'", "Klant: 'Wanneer komt de monteur nou eigenlijk?' Deze regel telt.", "Medewerker: 'Ik kijk het even voor u na.'"] },
-        { at: "transcript", tag: "let-op", say: "Haal eruit wat niet nodig is. Wie de vraag stelde, doet er voor het systeem niet toe." },
+        { at: "transcript", tag: "let-op", say: "Haal eruit wat niet nodig is: wie de vraag stelde, doet er voor het systeem niet toe. En een transcriptie kan een woord verkeerd verstaan; de medewerker hoort het gesprek zelf." },
       ],
     },
     {
@@ -110,14 +111,15 @@ export const kccAgentAssistScene = buildScene({
         takeaway: "Drie standen voor de toon, en één uitgang waar geen sjabloon aan te pas komt.",
       },
       body: [
-        "De eerste stap van het sjabloon: lees het klantbericht en bepaal de toonstand. Neutraal (een gewone vraag), wachtend (de klant wacht al op iets), of teleurgesteld (ontevreden, maar binnen de grens). Drie standen, niet meer; bij vijf kiest niemand meer bewust.",
-        "Bevat het bericht boosheid, een herhaalde klacht, een gevoelige situatie, een verzoek om geld of een juridische vraag, dan schrijft het systeem geen antwoord maar alleen: escaleren, met de reden. Dan komt er geen sjabloon aan te pas.",
+        "Triage betekent: eerst bepalen wat iets is, dan pas wie het oppakt en hoe. De term komt uit de zorg, waar je bij binnenkomst inschat wat er speelt en hoe dringend het is. Hier leest de triage het klantbericht en bepaalt de toonstand.",
+        "Drie toonstanden: neutraal (een gewone vraag), wachtend (de klant wacht al op iets), of teleurgesteld (ontevreden, maar binnen de grens). Drie, niet meer; bij vijf kiest niemand meer bewust, en lijken de schillen te veel op elkaar.",
+        "Bevat het bericht boosheid, een herhaalde klacht, een gevoelige situatie, een verzoek om geld of een juridische vraag, dan schrijft het systeem geen antwoord maar alleen: escaleren, met de reden. Escaleren betekent hier: geen voorstel op het scherm. De medewerker handelt het zelf af of geeft het door aan wie erover beslist.",
       ],
       lead: "De triage leest het bericht en kiest hoe het antwoord moet klinken, of dat er een mens nodig is.",
       takeaway: "Drie toonstanden voor gewone vragen, en één uitgang naar een mens waar geen sjabloon aan te pas komt.",
       story: [
-        { at: "triage", flow: [["transcript", "triage", "data"]], state: { transcript: "ok" }, tag: "definitie", say: "De triage leest het klantbericht en kiest één van drie toonstanden. Meer standen maken het kiezen al snel willekeurig.", lines: ["Neutraal: een gewone vraag", "Wachtend: de klant wacht al op iets", "Teleurgesteld: ontevreden, maar binnen de grens"] },
-        { at: "triage", tag: "let-op", say: "Bij boosheid, een herhaalde klacht, een gevoelige situatie, geld of een juridische vraag schrijft het systeem geen antwoord. Alleen: escaleren, met de reden." },
+        { at: "triage", flow: [["transcript", "triage", "data"]], state: { transcript: "ok" }, tag: "definitie", say: "Triage betekent: eerst bepalen wat iets is, dan pas wie het oppakt en hoe. Hier leest de triage het klantbericht en kiest één van drie toonstanden.", lines: ["Neutraal: een gewone vraag", "Wachtend: de klant wacht al op iets", "Teleurgesteld: ontevreden, maar binnen de grens"] },
+        { at: "triage", tag: "let-op", say: "Bij boosheid, een herhaalde klacht, een gevoelige situatie, geld of een juridische vraag komt er geen voorstel. Alleen: escaleren, met de reden. Dan beslist een mens zonder sjabloon." },
         { at: "triage", state: { triage: "ok" }, highlight: ["triage"], tag: "voorbeeld", say: "Vier berichten, vier uitkomsten.", lines: ["'Wanneer komt de monteur?': neutraal", "'Ik wacht al een week op de monteur.': wachtend", "'Hij zou dinsdag komen en kwam niet.': teleurgesteld", "'Derde keer dat ik bel. Ik wil mijn geld terug.': escaleren"] },
       ],
     },
@@ -142,6 +144,7 @@ export const kccAgentAssistScene = buildScene({
       body: [
         "De assistent haalt de vaste kern op: het antwoord uit de kennisbank, letterlijk, inclusief voorwaarden en grens. Daaromheen komt de schil die bij de toonstand hoort: bij wachtend één zin die het wachten erkent, het antwoord, en een concrete verwachting met tijdstip.",
         "De kern wordt alleen in formulering aangepast, zodat hij aansluit op de vraag. Geen feiten, termijnen, bedragen of voorwaarden erbij. Het resultaat is een voorstel op het scherm van de medewerker, geen antwoord aan de klant.",
+        "Waarom die strenge scheiding? Na een beleidswijziging pas je alleen de kern in de kennisbank aan, en kloppen alle gesprekken meteen weer. Met tien losse standaardmails moest je er tien aanpassen. En wat niet in de kern staat, kan de assistent ook niet per ongeluk beloven.",
       ],
       lead: "De assistent zet een concept samen uit twee delen. Kijk welk deel vast is en welk deel meebeweegt.",
       takeaway: "De kern staat er letterlijk. Alleen de zin eromheen beweegt mee met de klant.",
@@ -172,13 +175,14 @@ export const kccAgentAssistScene = buildScene({
         takeaway: "Een collega leest in vijf regels wat er speelde, zonder dat de klant het opnieuw vertelt.",
       },
       body: [
-        "De medewerker leest het concept, past het aan en geeft het antwoord aan de klant. Alleen de medewerker praat met de klant; de assistent is nooit de laatste schakel. Elke aanpassing heeft een oorzaak: een ontbrekend feit is een onvolledige kennisbankregel, een verkeerde toon is een openingszin die niet klopt, en die repareer je op één plek.",
+        "De medewerker leest het concept, past het aan en geeft het antwoord aan de klant. Dit heet human-in-the-loop: een mens zit in de keten en beslist voordat er iets naar de klant gaat. Alleen de medewerker praat met de klant; de assistent is nooit de laatste schakel.",
+        "Elke aanpassing heeft een oorzaak: een ontbrekend feit is een onvolledige kennisbankregel, een verkeerde toon is een openingszin die niet past bij de toonstand. Die repareer je op één plek, zodat de volgende collega hetzelfde niet opnieuw hoeft te verbeteren.",
         "Na het gesprek gaat het volledige gesprek plus een samenvatting van een paar regels het CRM in, zodat een collega later weet wat er speelde zonder dat de klant het opnieuw hoeft uit te leggen.",
       ],
       lead: "Het concept staat op het scherm. Kijk wie het antwoord geeft, en wat er bewaard wordt.",
       takeaway: "De medewerker is altijd de laatste schakel, en het CRM onthoudt wat er speelde.",
       story: [
-        { at: "medewerker", flow: [["medewerker", "klant", "response"]], state: { medewerker: "ok", assist: "idle" }, highlight: ["medewerker"], say: "De medewerker leest het concept, past het aan en zegt het antwoord zelf. Alleen de medewerker praat met de klant." },
+        { at: "medewerker", flow: [["medewerker", "klant", "response"]], state: { medewerker: "ok", assist: "idle" }, highlight: ["medewerker"], say: "De medewerker leest het concept, past het aan en zegt het antwoord zelf. Dat heet human-in-the-loop: een mens beslist voordat er iets naar de klant gaat." },
         { at: "medewerker", tag: "let-op", say: "Elke aanpassing heeft een oorzaak, en die repareer je op één plek.", lines: ["Ontbreekt een feit? Dan is de kennisbankregel onvolledig.", "Klopt de toon niet? Dan past de openingszin niet bij de toonstand."] },
         { at: "crm", flow: [["medewerker", "crm", "data"]], state: { crm: "ok" }, tag: "voorbeeld", say: "Het gesprek en een korte samenvatting gaan het CRM in. Een collega hoeft de klant later niets opnieuw te vragen.", lines: ["Vraag: wanneer komt de monteur voor de ketel", "Toonstand: wachtend", "Gezegd: afgesproken dag tussen 8 en 12 uur, planning belt bij uitstel", "Aangepast: openingszin, de klant noemde de afspraak van vorige week"] },
       ],
@@ -218,7 +222,7 @@ export const kccAgentAssistScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Eén sjabloon per onderwerp: vaste kern uit de kennisbank, schil met drie toonstanden, één samenvoeginstructie. Triage kiest de toonstand of escaleert. De assistent stelt een concept voor; de medewerker leest, past aan en beslist, en alleen de medewerker praat met de klant. Het gesprek en de samenvatting landen in het CRM. De kern wordt herformuleerd, nooit aangevuld: elke toevoeging is een toezegging zonder goedkeuring."],
+      body: ["Agent assist met één sjabloon per onderwerp: een vaste kern uit de kennisbank, een schil met drie toonstanden, en één instructie die ze samenvoegt. De triage kiest de toonstand of escaleert.", "De assistent stelt een concept voor; de medewerker leest, past aan en beslist, en alleen de medewerker praat met de klant: human-in-the-loop. Het gesprek en de samenvatting landen in het CRM.", "De kern wordt herformuleerd, nooit aangevuld: elke toevoeging is een toezegging zonder goedkeuring, ook als hij toevallig klopt."],
       lead: "De hele keten op een rij, van de klant tot het CRM.",
       takeaway: "De kern wordt herformuleerd, nooit aangevuld. De assistent stelt voor; de medewerker beslist.",
       story: [

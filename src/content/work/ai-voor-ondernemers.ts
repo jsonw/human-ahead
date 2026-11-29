@@ -224,7 +224,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "context",
         at: "map",
-        say: "Hetzelfde soort model, nu met het materiaal van Van Dijk erbij. Het verschil zit in wat het model te lezen krijgt.",
+        say: "Hetzelfde soort model, nu met het materiaal van Van Dijk erbij. Dat principe heet RAG: eerst zoeken in je eigen documenten, dan antwoorden.",
         lines: [
           { text: "Projectmap: Klantmails", head: true, mark: "changed", was: "Projectmap" },
           { text: "**prijslijst-2026.pdf**", mark: "new" },
@@ -232,7 +232,7 @@ export const work: Record<string, WorkInput> = {
           { text: "offerte-hybride-warmtepomp.docx", mark: "new" },
           { text: "offerte-volledig-elektrisch.docx", mark: "new" },
           { text: "offerte-cv-ketel-vervangen.docx", mark: "new" },
-          { text: "Resultaat", head: true, mark: "new" },
+          { text: "Output", head: true, mark: "new" },
           { text: "'Ja, dat doen we vaak. In een jaren-30-woning beginnen we met een isolatiecheck aan huis.'", mark: "new" },
         ],
       },
@@ -291,11 +291,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "een-model",
         at: "model",
-        say: "De invoer staat vast: één model leest de foto's en de ingesproken notitie zelf.",
+        say: "De input staat vast, alles wat erin gaat: één model leest de foto's en de ingesproken notitie zelf.",
         lines: [
           { text: "Trigger", head: true, mark: "new" },
           { text: "De monteur is klaar bij een klant.", mark: "new" },
-          { text: "Invoer", head: true, mark: "new" },
+          { text: "Input", head: true, mark: "new" },
           { text: "Twee **foto's van de installatie** en **dertig seconden ingesproken**.", mark: "new" },
           { text: "Eén model leest beide, zonder los programma ertussen.", mark: "new" },
         ],
@@ -307,7 +307,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Trigger", head: true },
           { text: "De monteur is klaar bij een klant." },
-          { text: "Invoer", head: true },
+          { text: "Input", head: true },
           { text: "Twee foto's van de installatie en dertig seconden ingesproken." },
           { text: "Vertaling", head: true, mark: "new" },
           { text: "Van **foto plus spraak** naar **conceptwerkbon**.", mark: "new" },
@@ -322,7 +322,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Trigger", head: true },
           { text: "De monteur is klaar bij een klant." },
-          { text: "Invoer", head: true },
+          { text: "Input", head: true },
           { text: "Twee foto's van de installatie en dertig seconden ingesproken." },
           { text: "Vertaling", head: true },
           { text: "Van foto plus spraak naar conceptwerkbon." },
@@ -340,7 +340,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Trigger", head: true },
           { text: "De monteur is klaar bij familie Bakker in Leusden.", mark: "changed", was: "De monteur is klaar bij een klant." },
-          { text: "Invoer en vertaling", head: true },
+          { text: "Input en vertaling", head: true },
           { text: "Twee foto's plus dertig seconden spraak, naar een conceptwerkbon." },
           { text: "Actie", head: true, mark: "new" },
           { text: "De assistent vult de werkbon in de **vaste opmaak** van Van Dijk.", mark: "new" },
@@ -359,7 +359,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Trigger", head: true },
           { text: "De monteur is klaar bij een klant." },
-          { text: "Invoer", head: true },
+          { text: "Input", head: true },
           { text: "Foto's van de installatie en een ingesproken notitie." },
           { text: "Vertaling", head: true },
           { text: "Van **foto plus spraak** naar conceptwerkbon, in de vaste opmaak.", mark: "key" },
@@ -517,11 +517,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "samen",
         at: "mens",
-        say: "De complete afspraken: minimale rechten, een mens vóór elke actie die niet terug kan, en een workflow bij vaste stappen.",
+        say: "De complete afspraken: least privilege (alleen de nodige rechten), human-in-the-loop vóór elke actie die niet terug kan, en een workflow bij vaste stappen.",
         lines: [
           { text: "Rechten", head: true },
           { text: "Eerst **alleen lezen**, pas later schrijven.", mark: "key" },
-          { text: "Alleen de rechten die nodig zijn voor het doel." },
+          { text: "Alleen de rechten die nodig zijn voor het doel: **least privilege**." },
           { text: "Mens ertussen", head: true },
           { text: "Een mens vóór elke actie die **niet terug te draaien** is, zoals een mail versturen.", mark: "key" },
           { text: "Weegvraag: wat gebeurt er als het fout gaat, en wie merkt het eerst?" },
@@ -733,11 +733,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "idee",
         at: "antwoord",
-        say: "Een AI-zoekmachine zoekt eerst en antwoordt dan, met verwijzingen. Daar begint de controle.",
+        say: "Een AI-zoekmachine, in het vak een answer engine, zoekt eerst en antwoordt dan, met verwijzingen. Daar begint de controle.",
         lines: [
           { text: "Wanneer", head: true, mark: "new" },
           { text: "Een feitvraag, zoals de voorwaarden van de subsidie op warmtepompen.", mark: "new" },
-          { text: "Kies een **AI-zoekmachine**: die antwoordt met verwijzingen naar pagina's.", mark: "new" },
+          { text: "Kies een **AI-zoekmachine** (answer engine): die antwoordt met verwijzingen naar pagina's.", mark: "new" },
           { text: "Voorbeelden: Perplexity, Google AI Overviews, ChatGPT Search.", mark: "new" },
         ],
       },
@@ -788,7 +788,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "vindbaarheid",
         at: "website",
-        say: "Nu de andere kant: klanten krijgen een paar namen in plaats van tien links. Van Dijk werd niet genoemd.",
+        say: "Nu de andere kant: klanten krijgen een paar namen in plaats van tien links, vaak zonder door te klikken (zero-click). Van Dijk werd niet genoemd.",
         lines: [
           { text: "Controle als gebruiker", head: true, mark: "changed", was: "Controle" },
           { text: "Bronnen bekijken, op oud of commercieel letten, de bron openen, bedragen vergelijken." },
@@ -945,7 +945,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Taken", head: true },
           { text: "Klantupdate (Outlook), offerte (Google Docs), gespreksverslag (telefoon)" },
           { text: "Poortwachters, gespreksverslag", head: true, mark: "new" },
-          { text: "Privacy, geen training op je invoer: A ja, B alleen bij het zakelijke abonnement.", mark: "new" },
+          { text: "Privacy, geen training op je input: A ja, B alleen bij het zakelijke abonnement.", mark: "new" },
           { text: "Integratie, werkt op de telefoon: A en B ja.", mark: "new" },
           { text: "Kosten, drie accounts per maand: A € 66, B € 60.", mark: "new" },
           { text: "B valt af **voor deze taak**, niet voor de andere twee.", mark: "new" },
@@ -1393,7 +1393,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Wel als ondersteuning", head: true },
           { text: "Een mens beslist, rekent of schrijft. AI vat samen of licht toe." },
           { text: "Waar deze lijst heen gaat", head: true, mark: "new" },
-          { text: "Naar je kansenkaart, en later naar je afspraken over AI.", mark: "new" },
+          { text: "Naar je kansenkaart, en later naar je AI-governance: wie wat met AI mag.", mark: "new" },
         ],
       },
     ],
@@ -1408,13 +1408,13 @@ export const work: Record<string, WorkInput> = {
       {
         step: "assen",
         at: "quick",
-        say: "Twee vragen, vier vakken. Elk vak krijgt een voorbeeldkans.",
+        say: "Twee vragen, vier vakken. Hoge impact en lage inspanning heet een quick win: daar begin je. Elk vak krijgt een voorbeeldkans.",
         lines: [
           { text: "Assen", head: true, mark: "new" },
           { text: "**Impact**: wat levert het op als het werkt?", mark: "new" },
           { text: "**Inspanning**: wat kost het om het werkend te krijgen én te houden?", mark: "new" },
           { text: "Vakken", head: true, mark: "new" },
-          { text: "Snelle winst (hoog, laag): offertes voorbereiden uit je sjabloon.", mark: "new" },
+          { text: "Quick win (hoog, laag): offertes voorbereiden uit je sjabloon.", mark: "new" },
           { text: "Strategisch (hoog, hoog): klantenservice met een eigen chatbot.", mark: "new" },
           { text: "Experimenteel (laag, laag): socialmediaposts in drie tonen testen.", mark: "new" },
           { text: "Vermijden (laag, hoog): een eigen model trainen op je archief.", mark: "new" },
@@ -1433,7 +1433,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Assen", head: true },
           { text: "Impact: wat levert het op? Inspanning: werkend krijgen én houden." },
           { text: "Vakken", head: true },
-          { text: "Snelle winst, strategisch, experimenteel, vermijden." },
+          { text: "Quick win, strategisch, experimenteel, vermijden." },
         ],
       },
       {
@@ -1449,7 +1449,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Samen: **ruim 38 uur per jaar**.", mark: "new" },
           { text: "Wie het merkt: **de klant** krijgt dezelfde dag een offerte.", mark: "new" },
           { text: "Vakken", head: true },
-          { text: "Snelle winst, strategisch, experimenteel, vermijden." },
+          { text: "Quick win, strategisch, experimenteel, vermijden." },
         ],
       },
       {
@@ -1466,7 +1466,7 @@ export const work: Record<string, WorkInput> = {
           { text: "**Controleren** en **onderhouden**: komen elke maand terug.", mark: "new" },
           { text: "Klantchatbot: leren een middag, inrichten een dag, plus antwoorden nalezen en prijzen bijwerken.", mark: "new" },
           { text: "Vakken", head: true },
-          { text: "Snelle winst, strategisch, experimenteel, vermijden." },
+          { text: "Quick win, strategisch, experimenteel, vermijden." },
         ],
       },
       {
@@ -1480,7 +1480,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Impact: tijd per keer maal hoe vaak, en wie het merkt." },
           { text: "Inspanning: leren, inrichten, controleren en onderhouden." },
           { text: "Per vak", head: true },
-          { text: "Snelle winst: **nu doen**, zoals offertes voorbereiden.", mark: "key" },
+          { text: "Quick win: **nu doen**, zoals offertes voorbereiden.", mark: "key" },
           { text: "Strategisch: plannen, **één tegelijk**.", mark: "key" },
           { text: "Experimenteel: een vrijdagmiddag proberen." },
           { text: "Vermijden: laten liggen, **met de reden erbij**.", mark: "key" },
@@ -1604,7 +1604,7 @@ export const work: Record<string, WorkInput> = {
     ],
   },
 
-  // Mira's kansenkaart: scores, matrix, twee snelle winsten in de agenda en één bewuste niet-doen.
+  // Mira's kansenkaart: scores, matrix, twee quick wins in de agenda en één bewuste niet-doen.
   "rangschikken-en-kiezen": {
     title: "Mira's kansenkaart, gescoord en gekozen",
     name: "kansenkaart-mira.md",
@@ -1644,7 +1644,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Scores", head: true, mark: "changed", was: "Impact" },
           { text: "Impact en inspanning per kans, van 1 tot 3." },
           { text: "Matrix", head: true, mark: "new" },
-          { text: "**Snelle winst**: verslagen, intakesamenvatting, opvolgmail.", mark: "new" },
+          { text: "**Quick win**: verslagen, intakesamenvatting, opvolgmail.", mark: "new" },
           { text: "Strategisch: nieuwsbrief, voorbereidingsmodule voor deelnemers.", mark: "new" },
           { text: "Experimenteel: factuurtekst, agenda-mails, LinkedIn-post.", mark: "new" },
           { text: "Vermijden: slotbericht van een traject, eigen chatbot op de website.", mark: "new" },
@@ -1653,15 +1653,15 @@ export const work: Record<string, WorkInput> = {
       {
         step: "quickwins",
         at: "agenda",
-        say: "Twee snelle winsten, gekozen op frequentie. De eerste krijgt materiaal, controle en een dag in de agenda.",
+        say: "Twee quick wins, gekozen op frequentie. De eerste krijgt materiaal, controle en een dag in de agenda.",
         lines: [
           { text: "Matrix", head: true },
-          { text: "Snelle winst: verslagen, intakesamenvatting, opvolgmail. Elk vak heeft iets." },
+          { text: "Quick win: verslagen, intakesamenvatting, opvolgmail. Elk vak heeft iets." },
           { text: "Deze maand", head: true, mark: "new" },
           { text: "1. Verslag na coachgesprek: **drie keer per week**.", mark: "new" },
           { text: "2. Intakesamenvatting: twee keer per week.", mark: "new" },
           { text: "De opvolgmail wacht.", mark: "new" },
-          { text: "Snelle winst 1", head: true, mark: "new" },
+          { text: "Quick win 1", head: true, mark: "new" },
           { text: "Materiaal: mijn aantekeningen en het vaste verslagformat.", mark: "new" },
           { text: "Controle: één keer doorlezen naast mijn aantekeningen.", mark: "new" },
           { text: "Eerste keer: **dinsdag 8 december, 10:00 tot 11:00**.", mark: "new" },
@@ -1673,7 +1673,7 @@ export const work: Record<string, WorkInput> = {
         say: "Eén kans gaat bewust niet door: het slotbericht. Het kan wel, en Mira doet het niet.",
         lines: [
           { text: "Matrix", head: true },
-          { text: "Snelle winst: verslagen, intakesamenvatting, opvolgmail. Elk vak heeft iets." },
+          { text: "Quick win: verslagen, intakesamenvatting, opvolgmail. Elk vak heeft iets." },
           { text: "Deze maand", head: true },
           { text: "1. Verslag na coachgesprek. Eerste keer: dinsdag 8 december, 10:00." },
           { text: "2. Intakesamenvatting." },
@@ -1687,12 +1687,12 @@ export const work: Record<string, WorkInput> = {
       {
         step: "samen",
         at: "agenda",
-        say: "De complete kaart: twee snelle winsten in de agenda en één bewuste niet-doen. Een keuze, geen wensenlijst.",
+        say: "De complete kaart: twee quick wins in de agenda en één bewuste niet-doen. Een keuze, geen wensenlijst.",
         lines: [
           { text: "Scores", head: true },
           { text: "Impact: uren per maand en wie het merkt. Inspanning: leren, inrichten, controleren, onderhouden." },
           { text: "Matrix", head: true },
-          { text: "Iets in elk vak. Zeven snelle winsten? Dan is de **inspanning te licht** geschat.", mark: "key" },
+          { text: "Iets in elk vak. Zeven quick wins? Dan is de **inspanning te licht** geschat.", mark: "key" },
           { text: "Deze maand", head: true },
           { text: "Verslag en intakesamenvatting, **gekozen op frequentie**, met een dag in de agenda.", mark: "key" },
           { text: "Bewust laten liggen", head: true },
@@ -1715,7 +1715,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Kansen en matrix", head: true, mark: "new" },
           { text: "Tien kansen in taakvorm, alle tien in de matrix. Klaar.", mark: "new" },
-          { text: "Snelle winsten", head: true, mark: "new" },
+          { text: "Quick wins", head: true, mark: "new" },
           { text: "Verslag na coachgesprek en intakesamenvatting. **Nog zonder instructie en datum**.", mark: "new" },
           { text: "Niet-doen", head: true, mark: "new" },
           { text: "Het slotbericht. **Nog zonder 'wat wél mag'**.", mark: "new" },
@@ -1733,8 +1733,8 @@ export const work: Record<string, WorkInput> = {
           { text: "2. Intakesamenvatting | 10 min, nu 40 | 2x per week | impact 3 | inspanning 1", mark: "new" },
           { text: "3 tot 10: in dezelfde vorm, elk op één regel.", mark: "new" },
           { text: "Matrix", head: true, mark: "new" },
-          { text: "Wat valt op: **alle snelle winsten zitten in het schrijfwerk ná een gesprek**.", mark: "new" },
-          { text: "Snelle winsten", head: true },
+          { text: "Wat valt op: **alle quick wins zitten in het schrijfwerk ná een gesprek**.", mark: "new" },
+          { text: "Quick wins", head: true },
           { text: "Verslag en intakesamenvatting. Nog zonder instructie en datum." },
           { text: "Niet-doen", head: true },
           { text: "Het slotbericht. Nog zonder 'wat wél mag'." },
@@ -1743,13 +1743,13 @@ export const work: Record<string, WorkInput> = {
       {
         step: "quickwins",
         at: "quickwins",
-        say: "Snelle winst 2 krijgt vijf regels en een nulmeting. Nu kan iemand anders hem ook uitvoeren.",
+        say: "Quick win 2 krijgt vijf regels en een nulmeting. Nu kan iemand anders hem ook uitvoeren.",
         lines: [
           { text: "Kansen en matrix", head: true },
-          { text: "Tien kansen op één regel. Patroon: snelle winsten zitten in het schrijfwerk ná een gesprek." },
-          { text: "Snelle winst 1: verslag na coachgesprek", head: true },
+          { text: "Tien kansen op één regel. Patroon: quick wins zitten in het schrijfwerk ná een gesprek." },
+          { text: "Quick win 1: verslag na coachgesprek", head: true },
           { text: "Eerste keer: dinsdag 8 december, 10:00. Nulmeting: 30 minuten." },
-          { text: "Snelle winst 2: intakesamenvatting", head: true, mark: "new" },
+          { text: "Quick win 2: intakesamenvatting", head: true, mark: "new" },
           { text: "Taak: samenvatting van het intakegesprek voor het dossier.", mark: "new" },
           { text: "Materiaal: mijn aantekeningen en het ingevulde intakeformulier.", mark: "new" },
           { text: "Instructie: **verzin niets**, laat ontbrekende velden leeg, markeer wat onzeker is.", mark: "new" },
@@ -1765,8 +1765,8 @@ export const work: Record<string, WorkInput> = {
         say: "De niet-doen wordt van een verbod een afspraak, met de reden en wat wél mag.",
         lines: [
           { text: "Kansen en matrix", head: true },
-          { text: "Tien kansen op één regel. Patroon: snelle winsten zitten in het schrijfwerk ná een gesprek." },
-          { text: "Snelle winsten", head: true },
+          { text: "Tien kansen op één regel. Patroon: quick wins zitten in het schrijfwerk ná een gesprek." },
+          { text: "Quick wins", head: true },
           { text: "1. Verslag: dinsdag 8 december, nulmeting 30 minuten." },
           { text: "2. Intakesamenvatting: vijf regels, donderdag 10 december, nulmeting 40 minuten." },
           { text: "Niet-doen", head: true },
@@ -1780,9 +1780,9 @@ export const work: Record<string, WorkInput> = {
         say: "Ruud kijkt mee. Hij mist een kans en gelooft één inschatting niet; Mira past die aan en noteert waarom.",
         lines: [
           { text: "Kansen en matrix", head: true },
-          { text: "Tien kansen op één regel. Patroon: snelle winsten zitten in het schrijfwerk ná een gesprek." },
+          { text: "Tien kansen op één regel. Patroon: quick wins zitten in het schrijfwerk ná een gesprek." },
           { text: "Reisplanning voor sessies op locatie: **aangedragen door Ruud**.", mark: "new" },
-          { text: "Snelle winsten", head: true },
+          { text: "Quick wins", head: true },
           { text: "1. Verslag: dinsdag 8 december, nulmeting 30 minuten." },
           { text: "2. Intakesamenvatting: **inspanning 2**. Ik lees alles twee keer na, dat is geen minuut.", mark: "changed", was: "2. Intakesamenvatting: vijf regels, donderdag 10 december, nulmeting 40 minuten." },
           { text: "Niet-doen", head: true },
@@ -1798,7 +1798,7 @@ export const work: Record<string, WorkInput> = {
         lines: [
           { text: "Kansen en matrix", head: true },
           { text: "Tien kansen op één regel, plus de reisplanning van Ruud." },
-          { text: "Snelle winsten", head: true },
+          { text: "Quick wins", head: true },
           { text: "1. Verslag: geschat 10, **gemeten 16 minuten** met controle. Zonder AI: 30.", mark: "changed", was: "1. Verslag: dinsdag 8 december, nulmeting 30 minuten." },
           { text: "Aanpassen: twee zinnen over vervolgafspraken. Zonder gêne te gebruiken: ja.", mark: "new" },
           { text: "2. Intakesamenvatting: inspanning 2, eerste keer donderdag 10 december." },
@@ -1813,11 +1813,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "samen",
         at: "map",
-        say: "De complete kansenkaart: iemand heeft hem gezien, en de eerste snelle winst is gemeten.",
+        say: "De complete kansenkaart: iemand heeft hem gezien, en de eerste quick win is gemeten.",
         lines: [
           { text: "Kansen en matrix", head: true },
           { text: "Tien kansen op één regel, in de matrix, met één zin over het patroon." },
-          { text: "Snelle winsten", head: true },
+          { text: "Quick wins", head: true },
           { text: "Materiaal, instructie, controle en **een uur in de agenda**.", mark: "key" },
           { text: "Verslag: gemeten 16 minuten tegen een **nulmeting** van 30.", mark: "key" },
           { text: "Niet-doen", head: true },

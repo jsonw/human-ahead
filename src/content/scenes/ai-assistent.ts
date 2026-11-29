@@ -87,9 +87,9 @@ export const aiAssistentScene = defineScene({
       lead: "Achter het chatvenster zit een taalmodel. Kijk wat dat doet.",
       takeaway: "Een taalmodel voorspelt tekst. Daarom kan het overtuigend iets verzinnen.",
       ...moments([
-        { t: 0, at: "model", tag: "definitie", say: "Achter het chatvenster zit een taalmodel. Het heeft uit heel veel tekst geleerd welk woord waarschijnlijk op het vorige volgt." },
+        { t: 0, at: "model", tag: "definitie", say: "Achter het chatvenster zit een taalmodel, in het vak een large language model (LLM). Het heeft uit heel veel tekst geleerd welk stukje tekst waarschijnlijk op het vorige volgt." },
         { t: 940, at: "chat", say: "Je bericht gaat van het chatvenster door naar het model. Het chatvenster is alleen de voordeur." },
-        { t: 1700, at: "model", tag: "let-op", say: "Het model zelf zoekt niets op en kent je bedrijf niet. Het voorspelt tekst die past bij wat het binnenkrijgt.", lines: ["Wat veel mensen denken: het zoekt je prijzen op en controleert de feiten", "Wat het doet: het voorspelt welk woord past, en kent alleen wat je meegeeft", "Het klinkt zeker, ook als het gokt"] },
+        { t: 1700, at: "model", tag: "let-op", say: "Het model zelf zoekt niets op en kent je bedrijf niet. Het voorspelt tekst die past bij wat het binnenkrijgt. Klinkt dat overtuigend maar klopt het niet, dan heet dat een hallucinatie.", lines: ["Wat veel mensen denken: het zoekt je prijzen op en controleert de feiten", "Wat het doet: het voorspelt welk woord past, en kent alleen wat je meegeeft", "Het klinkt zeker, ook als het gokt"] },
       ]),
       example: {
         kind: "compare",
@@ -100,10 +100,11 @@ export const aiAssistentScene = defineScene({
         takeaway: "Een taalmodel voorspelt tekst. Daarom kan het overtuigend iets verzinnen.",
       },
       body: [
-        "Het chatvenster is alleen de voordeur. Je bericht gaat door naar een taalmodel: een systeem dat op basis van enorm veel tekst heeft geleerd welk woord waarschijnlijk op het vorige volgt.",
-        "Het zoekt niets op en het begrijpt je bedrijf niet. Het voorspelt tekst die past bij wat het binnenkrijgt.",
+        "Het chatvenster is alleen de voordeur. Je bericht gaat door naar een taalmodel, in het vak een large language model of LLM. Dat is een systeem dat uit enorm veel tekst heeft geleerd welk stukje tekst waarschijnlijk op het vorige volgt. Die stukjes heten tokens: een woord of een deel van een woord. Het antwoord ontstaat token voor token.",
+        "Het model begrijpt je bedrijf niet en zoekt zelf niets op. Het voorspelt tekst die past bij wat het binnenkrijgt. Sommige assistenten kunnen wel het web doorzoeken of bestanden lezen, maar dat doet de tool eromheen. Ook die zoekresultaten komen pas via het venster bij het model.",
+        "Daarom kan een antwoord overtuigend klinken en toch niet kloppen. Als een model met vaste stem iets verzint, zoals een prijs of een bron, heet dat een hallucinatie. Het model merkt dat zelf niet: een verzonnen bedrag is voor het model gewoon een waarschijnlijk vervolg.",
       ],
-      callout: { title: "Geen zoekmachine", body: "Een taalmodel slaat geen feiten op zoals een database. Het heeft patronen geleerd. Dat verklaart waarom het soms overtuigend iets verzint." },
+      callout: { title: "Geen zoekmachine", body: "Een taalmodel slaat geen feiten op zoals een database. Het heeft patronen geleerd. Dat verklaart waarom het soms overtuigend iets verzint: een hallucinatie." },
       changes: ["Taalmodel", "Verbinding chat → model"],
       metrics: [{ id: "stappen", label: "Stappen", value: "vraag → model" }],
       alt: "Rechts van het chatvenster verschijnt een bol met een ster: het taalmodel. Het pakketje reist van het chatvenster naar het model, dat begint te werken.",
@@ -124,7 +125,7 @@ export const aiAssistentScene = defineScene({
       lead: "Het model kijkt naar één ding: het contextvenster.",
       takeaway: "Alles wat het model niet in het venster ziet, bestaat voor het model niet.",
       ...moments([
-        { t: 0, at: "venster", tag: "definitie", say: "Het contextvenster is alle tekst die op dit moment aan het model is meegegeven." },
+        { t: 0, at: "venster", tag: "definitie", say: "Het contextvenster (context window) is alle tekst die op dit moment aan het model is meegegeven. Het heeft een maximale omvang, gemeten in tokens." },
         { t: 880, at: "model", say: "Het model kijkt naar wat in dit venster staat. Niet naar jou, en niet naar je bedrijf." },
         { t: 1850, at: "venster", tag: "voorbeeld", say: "Nu staat er precies één regel in: je vraag. Al het andere moet het model raden.", lines: ["Vraag: 'Schrijf een offertemail voor het schilderen van een kozijn aan de voorkant.'", "Briefing: niets", "Prijslijst: niets", "Eerdere offerte: niets"] },
       ]),
@@ -139,7 +140,8 @@ export const aiAssistentScene = defineScene({
       },
       body: [
         "Het model kijkt niet naar jou, je bedrijf of je vorige gesprekken. Het kijkt naar één ding: het contextvenster. Dat is de tekst die op dit moment is meegegeven.",
-        "Nu zit daar precies één regel in: je vraag. Alles wat het model niet in dat venster ziet, bestaat voor het model niet.",
+        "Nu zit daar precies één regel in: je vraag. Alles wat het model niet in dat venster ziet, bestaat voor het model niet. Je prijslijst, je toon en je klant moet het dus raden.",
+        "Het venster is groot, maar niet onbeperkt. De omvang wordt gemeten in tokens. Bij een heel lang gesprek of document valt er iets buiten het venster, of krijgt een deel minder aandacht. Daar kom je in module 2 op terug.",
       ],
       changes: ["Contextvenster", "Inhoud: 1 bericht"],
       metrics: [{ id: "context", label: "In het venster", value: "1 bericht" }],
@@ -184,7 +186,7 @@ export const aiAssistentScene = defineScene({
         "Wil je een antwoord dat bij jouw bedrijf past, dan moet jouw bedrijf in het venster. Een briefing met doel, toon en grenzen. En de documenten waar het antwoord op moet leunen: je prijslijst, je voorwaarden, een eerdere offerte.",
         "Dat is geen truc. Het is het hele werk.",
       ],
-      callout: { title: "Twee goede voorbeelden", body: "Twee echte voorbeelden van wat je wilt doen meer dan tien regels uitleg. Het model leert van patronen, ook van jouw patronen." },
+      callout: { title: "Twee goede voorbeelden", body: "Twee echte voorbeelden van wat je wilt doen meer dan tien regels uitleg. In het vak heet dat few-shot prompting: je laat zien in plaats van beschrijven. Het model neemt patronen over, ook die van jou." },
       changes: ["Briefing", "Bedrijfscontext", "Inhoud venster: bericht + briefing + 3 documenten"],
       metrics: [{ id: "context", label: "In het venster", value: "bericht + briefing + 3 documenten" }],
       alt: "Onderaan verschijnen een document (de briefing) en een kennisbank met bedrijfsdocumenten. Beide sturen pakketjes via een boog naar het contextvenster, dat zich vult.",
@@ -209,7 +211,7 @@ export const aiAssistentScene = defineScene({
       lead: "Het antwoord komt terug. Kijk waar elk deel vandaan komt.",
       takeaway: "Het antwoord is niet slimmer dan wat er in het venster zat.",
       ...moments([
-        { t: 200, at: "model", say: "Het model leest het hele venster en voorspelt, woord voor woord, een antwoord dat daarbij past." },
+        { t: 200, at: "model", say: "Het model leest het hele venster en voorspelt, token voor token, een antwoord dat daarbij past." },
         { t: 2200, at: "antwoord", tag: "voorbeeld", say: "De mail klinkt als jouw bedrijf: de toon komt uit de briefing, het bedrag uit de prijslijst.", lines: ["Hoi Linda,", "Schuren, gronden en twee keer aflakken: € 485 inclusief btw.", "We kunnen in week 14 beginnen, het werk duurt één dag.", "Groet, Kees van Schildersbedrijf Bos"] },
         { t: 2200, at: "antwoord", tag: "let-op", say: "Het antwoord is niet slimmer dan het venster. Ook met een goed venster kan het model zich vergissen, dus controleer de bedragen." },
       ]),
@@ -231,8 +233,9 @@ export const aiAssistentScene = defineScene({
         takeaway: "Elk bedrag en elke zin is terug te leiden naar iets dat in het venster zat.",
       },
       body: [
-        "Het model leest het hele venster en voorspelt, woord voor woord, een antwoord dat daarbij past. Omdat je prijslijst en je toon erin zaten, klinkt de offertemail als jouw bedrijf en kloppen de bedragen.",
+        "Het model leest het hele venster en voorspelt, token voor token, een antwoord dat daarbij past. Omdat je prijslijst en je toon erin zaten, klinkt de offertemail als jouw bedrijf en komt het bedrag van € 485 uit je eigen prijslijst.",
         "Het antwoord is dus niet slimmer dan het venster. Dat is de regel om te onthouden.",
+        "Een goed venster maakt fouten veel minder waarschijnlijk, maar niet onmogelijk. Het model kan een bedrag verkeerd overnemen of een belofte toevoegen die nergens stond. Controleer daarom de bedragen en de planning voordat de mail weggaat.",
       ],
       changes: ["Antwoord terug naar het chatvenster", "Resultaat"],
       metrics: [{ id: "bronnen", label: "Antwoord leunt op", value: "5 stukken context" }],
@@ -269,7 +272,8 @@ export const aiAssistentScene = defineScene({
       },
       body: [
         "Morgen open je een nieuw gesprek en vraagt om nog zo'n offertemail. Het venster is leeg. De briefing en je documenten zijn weg, tenzij je tool ze expliciet bewaart of jij ze opnieuw meegeeft.",
-        "Het model antwoordt dan net zo gewillig, maar nu op basis van niets. De mail klinkt als iedereen en de bedragen zijn verzonnen.",
+        "Het model antwoordt dan net zo gewillig, maar nu op basis van niets. De mail klinkt als iedereen en het bedrag van € 650 is verzonnen. Het model waarschuwt je daar niet voor.",
+        "Sommige tools hebben een geheugenfunctie die losse feiten over jou onthoudt tussen gesprekken. Dat is iets anders dan je briefing en documenten: je weet niet precies wat er bewaard is. Reken er dus niet op voor je prijzen en je toon.",
       ],
       callout: { title: "Projectkennis", body: "Tools als ChatGPT en Claude hebben 'projecten' waarin je briefing en documenten bewaard blijven. Dat lost precies dit op. Losse chats niet." },
       changes: ["Venster leeg", "Briefing en documenten niet meer in beeld", "Antwoord: waarschuwing"],
@@ -300,7 +304,7 @@ export const aiAssistentScene = defineScene({
       takeaway: "Geef een lang stuk in delen, of alleen het deel waar je vraag over gaat.",
       ...moments([
         { t: 400, at: "venster", tag: "voorbeeld", say: "Je plakt een rapport van tachtig pagina's in het gesprek en vraagt om een samenvatting van pagina drie.", lines: ["Assistent: 'Op pagina 3 staat dat de omzet daalde door hogere inkoopprijzen.'", "Dat staat niet op pagina 3."] },
-        { t: 400, at: "venster", tag: "let-op", say: "Denk aan het venster. Lange invoer wordt niet overal even goed gelezen: een deel kan wegvallen of minder aandacht krijgen.", lines: ["Deel het rapport op", "Of geef alleen pagina drie mee"] },
+        { t: 400, at: "venster", tag: "let-op", say: "Denk aan het venster. Een lange input wordt niet overal even goed gelezen: een deel kan wegvallen of minder aandacht krijgen.", lines: ["Deel het rapport op", "Of geef alleen pagina drie mee"] },
       ]),
       example: {
         kind: "chat",
@@ -313,7 +317,7 @@ export const aiAssistentScene = defineScene({
       },
       body: [
         "Je plakt een rapport van tachtig pagina's in een gesprek en vraagt om een samenvatting van pagina drie. Het antwoord klopt niet. Wat is de waarschijnlijkste oorzaak?",
-        "Denk aan het venster. Lange invoer wordt niet gelijkmatig gelezen: het begin kan eruit vallen of minder aandacht krijgen. Deel op, of geef alleen pagina drie mee.",
+        "Denk aan het venster. Een lange input wordt niet gelijkmatig gelezen: een deel kan eruit vallen of minder aandacht krijgen. Het model vult het gat dan met iets dat aannemelijk klinkt, zoals hier de dalende omzet. Deel het rapport op, of geef alleen pagina drie mee.",
       ],
       changes: ["Nadruk op het contextvenster"],
       alt: "De camera zoomt in op het contextvenster, dat oplicht. De andere objecten blijven zichtbaar maar staan op de achtergrond.",
@@ -337,7 +341,7 @@ export const aiAssistentScene = defineScene({
         { t: 2900, at: "antwoord", tag: "let-op", say: "Een nieuw gesprek begint leeg. Geef je briefing opnieuw mee, of zet hem in een project dat hem bewaart." },
       ]),
       body: [
-        "Jouw vraag gaat naar een taalmodel dat tekst voorspelt. Het model ziet alleen het contextvenster. Wat jij daarin zet — briefing, documenten, voorbeelden — bepaalt de kwaliteit van het antwoord. Een nieuw gesprek begint leeg.",
+        "Jouw vraag gaat naar een taalmodel dat tekst voorspelt. Het model ziet alleen het contextvenster. Wat jij daarin zet (briefing, documenten, voorbeelden) bepaalt de kwaliteit van het antwoord. Wat er niet in staat, vult het model aan met iets dat aannemelijk klinkt. Een nieuw gesprek begint leeg.",
         "In de volgende les bouw je de briefing die in elk venster thuishoort.",
       ],
       changes: ["Overzicht van de hele keten"],

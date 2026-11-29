@@ -4,7 +4,7 @@
 
 Zeven zichtbare factoren, vier kolommen: jij en drie concurrenten die vaker genoemd worden dan jij. Het raster vervangt 'ze zijn groter' door waarnemingen die je kunt controleren en nabouwen.
 
-Vraag uit de vragenset: ______________________   Datum: ___________
+Vraag uit de prompt set: ______________________   Datum: ___________
 
 ## Kies drie concurrenten en één pagina per concurrent
 

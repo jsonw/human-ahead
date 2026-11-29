@@ -369,11 +369,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "classificeer",
         at: "classificeer",
-        say: "De volgorde draait om: eerst krijgt elke uiting een thema en een lading, en niets wordt samengevoegd.",
+        say: "De volgorde draait om: eerst krijgt elke uiting een thema en een sentiment (positief, negatief of gemengd), en niets wordt samengevoegd.",
         lines: [
           { text: "Opdracht", head: true },
-          { text: "Stap 1: geef elke uiting een **thema** en een **lading**. Voeg niets samen.", mark: "changed", was: "Vat samen wat klanten vinden." },
-          { text: "Vorm: uiting | thema | lading (positief of negatief)", mark: "new" },
+          { text: "Stap 1: geef elke uiting een **thema** en een **sentiment**. Voeg niets samen.", mark: "changed", was: "Vat samen wat klanten vinden." },
+          { text: "Vorm: uiting | thema | sentiment (positief of negatief)", mark: "new" },
           { text: "Voorbeeld", head: true, mark: "new" },
           { text: "'Monteur was keurig op tijd' | planning | positief", mark: "new" },
           { text: "'Piept 's nachts, niemand belt terug' | nazorg | negatief", mark: "new" },
@@ -387,7 +387,7 @@ export const work: Record<string, WorkInput> = {
         say: "Met labels kun je tellen. Een klein thema dat bijna alleen negatief is, springt er dan uit.",
         lines: [
           { text: "Opdracht", head: true },
-          { text: "Stap 1: geef elke uiting een thema en een lading. Voeg niets samen." },
+          { text: "Stap 1: geef elke uiting een thema en een sentiment. Voeg niets samen." },
           { text: "Stap 2: **tel per thema** hoe vaak het positief en negatief voorkomt.", mark: "new" },
           { text: "Vorm: thema | positief | negatief", mark: "new" },
           { text: "Uitkomst", head: true, mark: "new" },
@@ -403,7 +403,7 @@ export const work: Record<string, WorkInput> = {
         say: "Dan pas lezen, per thema en letterlijk. Elk citaat gaat terug naar de bron, want een assistent kan een zin anders teruggeven.",
         lines: [
           { text: "Opdracht", head: true },
-          { text: "Stap 1: geef elke uiting een thema en een lading. Voeg niets samen." },
+          { text: "Stap 1: geef elke uiting een thema en een sentiment. Voeg niets samen." },
           { text: "Stap 2: tel per thema hoe vaak het positief en negatief voorkomt." },
           { text: "Stap 3: geef per thema de **letterlijke zinnen**, te beginnen bij nazorg.", mark: "new" },
           { text: "Citeer woord voor woord. Herformuleer niets.", mark: "new" },
@@ -420,7 +420,7 @@ export const work: Record<string, WorkInput> = {
         say: "De complete prompt: classificeren, tellen, lezen, en pas als laatste samenvatten.",
         lines: [
           { text: "Opdracht", head: true },
-          { text: "Stap 1: geef elke uiting een thema en een lading. Voeg niets samen.", mark: "key" },
+          { text: "Stap 1: geef elke uiting een thema en een sentiment. Voeg niets samen.", mark: "key" },
           { text: "Stap 2: tel per thema hoe vaak het positief en negatief voorkomt.", mark: "key" },
           { text: "Stap 3: geef per thema de letterlijke zinnen. Citeer woord voor woord.", mark: "key" },
           { text: "Stap 4: vat pas daarna samen.", mark: "new" },
@@ -668,7 +668,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "classificeer",
         at: "classificeer",
-        say: "Het model classificeert met een ingekorte themalijst: per uiting een nummer, thema, lading en zinsdeel.",
+        say: "Het model classificeert met een ingekorte themalijst: per uiting een nummer, thema, sentiment en zinsdeel.",
         lines: [
           { text: "Bronbestand", head: true },
           { text: "Eén uiting per regel, met bron en datum, geanonimiseerd." },
@@ -701,7 +701,7 @@ export const work: Record<string, WorkInput> = {
         say: "Per thema geteld en gesorteerd. Het grootste thema is een compliment; het kleinste is fel en krijgt een eigen plek.",
         lines: [
           { text: "Classificatie", head: true },
-          { text: "Per uiting: nummer, thema, lading en een letterlijk zinsdeel. Citaten nagelopen." },
+          { text: "Per uiting: nummer, thema, sentiment en een letterlijk zinsdeel. Citaten nagelopen." },
           { text: "Geteld", head: true, mark: "new" },
           { text: "Kosten: 11, vrijwel alleen negatief. Pijnpunt.", mark: "new" },
           { text: "Ontwerp: 14, vrijwel alleen positief. **Compliment, telt niet.**", mark: "new" },
@@ -1542,11 +1542,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "doel",
         at: "doel",
-        say: "Een wens wordt een telbaar doel met een termijn. Likes en bereik zijn signalen, geen doel.",
+        say: "Een wens wordt een telbaar doel met een termijn. Likes en bereik zijn vanity metrics, geen doel.",
         lines: [
           { text: "Doel", head: true },
           { text: "Twaalf aanvragen voor een berekening in **dertig dagen**", mark: "changed", was: "Meer bekendheid in de regio" },
-          { text: "Signalen onderweg", head: true },
+          { text: "Vanity metrics", head: true },
           { text: "Likes, bereik, geopende mails: geven makkelijk een verkeerd beeld." },
         ],
       },
@@ -1562,14 +1562,14 @@ export const work: Record<string, WorkInput> = {
           { text: "September: 7, waarvan 4 via de website", mark: "new" },
           { text: "Oktober: 6, waarvan 4 via de website", mark: "new" },
           { text: "Zonder campagne: **ongeveer zes per maand**", mark: "new" },
-          { text: "Signalen onderweg", head: true },
+          { text: "Vanity metrics", head: true },
           { text: "Likes, bereik, geopende mails." },
         ],
       },
       {
         step: "conversie",
         at: "conversie",
-        say: "Eén primaire conversie: de handeling die telt als 'het werkte'. Kliks zijn tussenstappen.",
+        say: "Eén primaire conversie: de handeling die telt als 'het werkte'. Kliks zijn micro-conversies.",
         lines: [
           { text: "Doel", head: true },
           { text: "Twaalf aanvragen voor een berekening in dertig dagen" },
@@ -1577,7 +1577,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Augustus 5, september 7, oktober 6: ongeveer zes per maand." },
           { text: "Primaire conversie", head: true, mark: "new" },
           { text: "Het **formulier voor een berekening** invullen", mark: "new" },
-          { text: "Signalen en tussenstappen", head: true, mark: "changed", was: "Signalen onderweg" },
+          { text: "Vanity metrics en micro-conversies", head: true, mark: "changed", was: "Vanity metrics" },
           { text: "Advertentie gezien, doorgeklikt naar de landingspagina: nog geen resultaat", mark: "new" },
           { text: "Offerte getekend: volgen we ook, maar komt te laat om op bij te sturen", mark: "new" },
         ],
@@ -1593,7 +1593,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Ongeveer zes per maand (augustus 5, september 7, oktober 6)", mark: "key" },
           { text: "Primaire conversie", head: true },
           { text: "Het formulier voor een berekening invullen", mark: "key" },
-          { text: "Signalen en tussenstappen", head: true },
+          { text: "Vanity metrics en micro-conversies", head: true },
           { text: "Kliks en likes zijn onderweg. Getekende offertes volgen we, maar sturen er niet op." },
           { text: "Vastgelegd **vóór de start**, op deze ene pagina.", mark: "new" },
         ],
@@ -1610,11 +1610,11 @@ export const work: Record<string, WorkInput> = {
       {
         step: "concluderen",
         at: "dashboard",
-        say: "Het dashboard lijkt zeker te weten waar aanvragen vandaan kwamen. Onderaan staat de rekenregel.",
+        say: "Het dashboard lijkt zeker te weten waar aanvragen vandaan kwamen. Onderaan staat het attributiemodel.",
         lines: [
           { text: "Dashboard oktober", head: true },
           { text: "Aanvragen: 9. Bron: LinkedIn 6, Google 2, direct 1" },
-          { text: "Rekenregel: **laatste klik**" },
+          { text: "Attributiemodel: **last-click** (alle eer naar de laatste klik)" },
           { text: "Wat ik eruit haal", head: true },
           { text: "Een klant komt vaak via meerdere wegen. Welk deel elke weg had, weet niemand precies." },
         ],
@@ -1625,20 +1625,20 @@ export const work: Record<string, WorkInput> = {
         say: "CAC is grof en eerlijk, en betekent pas iets naast wat een klant opbrengt.",
         lines: [
           { text: "Dashboard oktober", head: true },
-          { text: "9 aanvragen; LinkedIn 6, Google 2, direct 1, volgens de laatste klik." },
+          { text: "9 aanvragen; LinkedIn 6, Google 2, direct 1, volgens last-click." },
           { text: "CAC", head: true, mark: "new" },
           { text: "Alle marketing- en verkoopkosten in een periode, **ook eigen uren** en tools", mark: "new" },
           { text: "Gedeeld door het aantal nieuwe klanten in die periode", mark: "new" },
-          { text: "Lezen naast wat een klant opbrengt over de hele relatie", mark: "new" },
+          { text: "Lezen naast de customer lifetime value: wat een klant over de hele relatie opbrengt", mark: "new" },
         ],
       },
       {
         step: "attributie",
         at: "dashboard",
-        say: "Elke tool kiest een rekenregel en brengt die als feit. Daarom staat erbij hoe zeker elk getal is.",
+        say: "Elke tool kiest een attributiemodel en brengt dat als feit. Daarom staat erbij hoe zeker elk getal is.",
         lines: [
           { text: "Dashboard oktober", head: true },
-          { text: "9 aanvragen; LinkedIn 6, Google 2, direct 1, volgens de laatste klik." },
+          { text: "9 aanvragen; LinkedIn 6, Google 2, direct 1, volgens last-click." },
           { text: "CAC", head: true },
           { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast opbrengst." },
           { text: "Hoe zeker is het?", head: true, mark: "new" },

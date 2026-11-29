@@ -36,7 +36,7 @@ Per AI-stap: hoeveel tekst gaat erin (instructie plus invoer) en hoeveel komt er
 
 ## 2. Drie scenario's
 
-Het dure scenario zit in drie dingen: lange invoer (iemand plakt een offerte van tien pagina's in het bericht), herhaling (een herhaalpoging die ook de AI-stap herhaalt, een agent in een lus) en volume (een campagne die in één dag duizenden inzendingen oplevert). Elk kan de kosten per verwerking of het aantal verwerkingen met een factor tien of meer vergroten.
+Het dure scenario zit in drie dingen: lange invoer (iemand plakt een offerte van tien pagina's in het bericht), herhaling (een retry die ook de AI-stap herhaalt, een agent in een lus) en volume (een campagne die in één dag duizenden inzendingen oplevert). Elk kan de kosten per verwerking of het aantal verwerkingen met een factor tien of meer vergroten.
 
 | Scenario | Verwerkingen per maand | Tekens per verwerking | Kosten per verwerking | Kosten per maand |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ Niet in het abonnement, maar in de workflow zelf.
 | Begrenzing | Instelling | Waar in de workflow | Getest op |
 |---|---|---|---|
 | Invoer afknippen vóór elke AI-stap | eerste ________ tekens (3.000 is genoeg om te classificeren) | | |
-| AI-antwoord bewaren; een herhaalpoging herhaalt alleen de externe actie | | | |
+| AI-antwoord bewaren; een retry herhaalt alleen de externe actie | | | |
 | Plafond per uitvoering (agent-stap: maximaal tien stappen) | ________ stappen | | |
 | Plafond per dag; daarboven wachtrij plus één melding | ________ uitvoeringen per dag | | |
 | Budgetmelding bij de AI-leverancier | op het dubbele van het normale scenario: € ________ per maand | bij de leverancier | |

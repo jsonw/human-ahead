@@ -33,12 +33,12 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
   title: "Tien commerciële vragen formuleren",
   opening: {
     about: "Hoe je tien vragen kiest waarmee je een jaar lang meet of AI-assistenten je bedrijf noemen.",
-    why: "In de vorige les heb je vermelding, citatie en zichtbaarheid uit elkaar gehaald. Om ze te meten heb je vaste vragen nodig, en die vragen bepalen wat de meting waard is.",
+    why: "In de vorige les heb je vermelding, citatie en zichtbaarheid uit elkaar gehaald. Om ze te meten heb je vaste vragen nodig, een prompt set, en die vragen bepalen wat de meting waard is.",
     learn: ["Breed verzamelen en streng filteren op drie regels", "Elke vraag labelen met onderwerp, intentie en locatie", "De set vastleggen en een jaar bevriezen"],
     doing: "Je volgt Mira Coaching van ruwe klantvragen naar een set van tien, en kiest zelf welke vragen erin horen.",
-    takeaway: "Een vragenset van tien. In de volgende les doe je daarmee je nulmeting.",
+    takeaway: "Een prompt set van tien vragen. In de volgende les doe je daarmee je nulmeting.",
   },
-  objective: "Van twintig tot dertig ruwe klantvragen naar een vragenset van tien: streng gefilterd, gelabeld en een jaar bevroren.",
+  objective: "Van twintig tot dertig ruwe klantvragen naar een prompt set van tien: streng gefilterd, gelabeld en een jaar bevroren.",
   outcomes: [
     "Tien vragen die klanten echt stellen vóór ze kiezen: commercieel, vast en zonder bedrijfsnaam. Vijf lokaal, vijf generiek.",
     "Breed verzamelen (gesprekken, inbox, formulier, brainstorm) en streng filteren.",
@@ -50,7 +50,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     { id: "brainstorm", kind: "assistant", label: "Brainstorm", sub: "25 vragen; jij filtert", about: "Een assistent die extra vragen bedenkt. Hij kent je klanten niet, dus jij beslist wat blijft." },
     { id: "ruw", kind: "chunks", label: "Ruwe vragen", sub: "twintig tot dertig, als zin", about: "De ongefilterde verzameling: elke vraag als volledige zin met vraagteken." },
     { id: "regels", kind: "guardrail", label: "Drie regels", sub: "commercieel, vast, geen naam", about: "Het filter: alleen vragen van iemand die gaat kiezen, die over een jaar nog kloppen en zonder bedrijfsnaam." },
-    { id: "set", kind: "doc-stack", label: "Vragenset", sub: "Mira: zeven onderwerpen", about: "De tien vragen waarmee je een jaar lang zichtbaarheid meet, elk met drie labels." },
+    { id: "set", kind: "doc-stack", label: "Prompt set", sub: "Mira: zeven onderwerpen", about: "De prompt set: de tien vaste vragen waarmee je een jaar lang zichtbaarheid meet, elk met drie labels." },
     { id: "concurrenten", kind: "crowd", label: "Verwacht", sub: "twee of drie per vraag", about: "Je voorspelling per vraag: welke twee of drie bedrijven je verwacht in het antwoord." },
     { id: "tool", kind: "spreadsheet", label: "AI-zichtbaarheid", sub: "plus het sjabloon, met datum", about: "De plek waar de set vastligt, met datum, zodat elke volgende meting dezelfde vragen stelt." },
   ], 4),
@@ -70,11 +70,15 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         b: { label: "Meet een keuze", tone: "strong", lines: ["Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?"] },
         takeaway: "Alleen de vraag rechts stelt iemand die op het punt staat een coach te kiezen.",
       },
-      body: ["Alles wat je over zichtbaarheid gaat meten, hangt af van de vragen die je stelt. Verkeerde vragen geven een nulmeting die niets zegt en een trend die je verkeerd bijstuurt. Deze oefening levert tien vragen op die klanten echt stellen vóór ze kiezen."],
+      body: [
+        "Je meet AI-zichtbaarheid door AI-assistenten als ChatGPT en Perplexity steeds dezelfde vragen te stellen, en op te schrijven wie er in het antwoord staat. Die vaste vragen heten samen je prompt set. Alles wat je later meet, hangt af van welke vragen daarin staan.",
+        "Een assistent stelt per vraag een antwoord samen uit bronnen die bij die vraag passen. 'Wat is loopbaancoaching?' levert een uitleg op; daar kiest niemand een coach, dus of Mira genoemd wordt, zegt weinig. 'Is Mira Coaching een goede coach?' noemt haar bijna altijd, want haar naam staat al in de vraag. Pas 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' laat zien of ze in beeld is op het moment dat iemand kiest.",
+        "De valkuil: vragen kiezen die prettig voelen in plaats van vragen die klanten echt stellen. Dan krijg je een nulmeting die niets zegt en een trend waarop je verkeerd bijstuurt. Deze oefening levert tien vragen op die klanten stellen vlak voordat ze kiezen.",
+      ],
       story: [
-        { at: "klant", show: ["klant", "ruw"], say: "Je meet zichtbaarheid door AI-assistenten steeds dezelfde vragen te stellen. Welke vragen dat zijn, bepaalt wat je meting waard is." },
-        { at: "set", show: ["set"], tag: "voorbeeld", say: "Vergelijk twee soorten vragen voor Mira Coaching. Alleen de laatste stelt iemand die op het punt staat een coach te kiezen.", lines: ["Meet niets: 'Wat is loopbaancoaching?'", "Meet niets: 'Is Mira Coaching een goede coach?'", "Meet een keuze: 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?'"] },
-        { at: "tool", show: ["tool"], tag: "let-op", say: "Verkeerde vragen geven een nulmeting die niets zegt, en een trend waarop je verkeerd bijstuurt." },
+        { at: "klant", show: ["klant", "ruw"], say: "Je meet zichtbaarheid door AI-assistenten steeds dezelfde vragen te stellen. Die vaste vragen heten samen je prompt set. Welke vragen erin staan, bepaalt wat je meting waard is." },
+        { at: "set", show: ["set"], tag: "voorbeeld", say: "Vergelijk drie vragen voor Mira Coaching. De eerste vraagt om uitleg, de tweede bevat haar naam al. Alleen de laatste stelt iemand die op het punt staat een coach te kiezen.", lines: ["Meet niets: 'Wat is loopbaancoaching?'", "Meet niets: 'Is Mira Coaching een goede coach?'", "Meet een keuze: 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?'"] },
+        { at: "tool", show: ["tool"], tag: "let-op", say: "Verkeerde vragen geven een nulmeting die niets zegt, en een trend waarop je verkeerd bijstuurt. Kies dus niet de vragen die prettig voelen, maar de vragen die klanten stellen vlak voor ze kiezen." },
       ],
     },
     {
@@ -97,13 +101,14 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         takeaway: "Elke bron levert een volledige zin met vraagteken, geen losse zoekwoorden.",
       },
       body: [
-        "Voeg toe uit vier bronnen: de laatste tien offerte- of kennismakingsgesprekken, je inbox, de formulierantwoorden van wie 'AI-assistent' aankruiste, en een brainstorm met een assistent. De assistent kent je klanten niet; jij wel.",
-        "Streef naar twintig tot dertig ruwe vragen, als volledige zin met vraagteken. Niet 'warmtepomp Amersfoort' maar 'welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?'",
+        "Verzamel eerst breed, uit vier bronnen. De laatste tien offerte- of kennismakingsgesprekken: wat vroeg de klant als eerste? Je inbox: de vragen die steeds terugkomen. De formulierantwoorden van wie 'AI-assistent' aankruiste: die mensen hebben hun vraag al eens aan een assistent gesteld. En een brainstorm met een assistent, als aanvulling.",
+        "De assistent kent je klanten niet; jij wel. Hij bedenkt ook vragen die logisch klinken maar die niemand stelt. Gebruik de brainstorm om gaten te vinden, niet om de lijst te vullen.",
+        "Streef naar twintig tot dertig ruwe vragen, als volledige zin met vraagteken, zoals een klant hem zou uitspreken. Niet 'warmtepomp Amersfoort' maar 'Welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?' In een AI-assistent typen mensen meestal hele vragen, en juist de details (plaats, type woning, situatie) bepalen wie er in het antwoord komt.",
       ],
       story: [
-        { at: "klant", flow: [{ from: "klant", to: "ruw", tone: "request", count: 3 }], tag: "voorbeeld", say: "Begin bij echte klantvragen: de laatste tien kennismakingsgesprekken, je inbox en het formulier van wie 'AI-assistent' aankruiste.", lines: ["Gesprek: 'Hoe weet ik of coaching werkt voor een nieuwe teamleider?'", "Inbox: 'Wat kost een traject van zes gesprekken?'", "Formulier: 'Welke coach helpt bij feedback geven aan je oud-collega's?'"] },
-        { at: "brainstorm", flow: [["brainstorm", "ruw", "response"]], tag: "let-op", say: "Laat een assistent extra vragen bedenken. Hij kent je klanten niet, dus jij beslist wat blijft.", lines: ["Brainstorm: 'Is online coaching net zo goed als coaching op locatie?'"] },
-        { at: "ruw", state: { ruw: "ok" }, tag: "voorbeeld", say: "Schrijf elke vraag als volledige zin met vraagteken, geen losse zoekwoorden. Streef naar twintig tot dertig.", lines: ["Niet: 'warmtepomp Amersfoort'", "Wel: 'Welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?'"] },
+        { at: "klant", flow: [{ from: "klant", to: "ruw", tone: "request", count: 3 }], tag: "voorbeeld", say: "Begin bij echte klantvragen: de laatste tien kennismakingsgesprekken, je inbox en het formulier van wie 'AI-assistent' aankruiste. Daar staat de vraag in de woorden van de klant.", lines: ["Gesprek: 'Hoe weet ik of coaching werkt voor een nieuwe teamleider?'", "Inbox: 'Wat kost een traject van zes gesprekken?'", "Formulier: 'Welke coach helpt bij feedback geven aan je oud-collega's?'"] },
+        { at: "brainstorm", flow: [["brainstorm", "ruw", "response"]], tag: "let-op", say: "Laat een assistent extra vragen bedenken om gaten te vinden. Hij kent je klanten niet en bedenkt ook vragen die niemand stelt, dus jij beslist wat blijft.", lines: ["Brainstorm: 'Is online coaching net zo goed als coaching op locatie?'"] },
+        { at: "ruw", state: { ruw: "ok" }, tag: "voorbeeld", say: "Schrijf elke vraag als volledige zin met vraagteken, zoals mensen hem in een assistent typen. Details als plaats en situatie bepalen wie er in het antwoord komt. Streef naar twintig tot dertig.", lines: ["Niet: 'warmtepomp Amersfoort'", "Wel: 'Welke installateur in Amersfoort plaatst warmtepompen in een jaren-80-woning?'"] },
       ],
     },
     {
@@ -126,14 +131,15 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         takeaway: "Twee van de vijf blijven over, en dat is precies de bedoeling.",
       },
       body: [
-        "Commercieel: de vraag wordt gesteld door iemand die gaat kiezen. Vast: je kunt deze vraag over een jaar nog precies zo stellen. Niet gestuurd: geen bedrijfsnaam, ook niet van een concurrent.",
-        "Houd er twaalf tot vijftien over. Kies daaruit de tien die het dichtst bij een opdracht liggen. Een vraag over kosten weegt zwaarder dan een vraag over een detail.",
+        "Drie regels bepalen welke vraag blijft. Commercieel: de vraag wordt gesteld door iemand die gaat kiezen. Vast: je kunt deze vraag over een jaar nog precies zo stellen. Niet gestuurd: geen bedrijfsnaam, ook niet van een concurrent.",
+        "Elke regel beschermt de meting tegen iets anders. Een vraag zonder keuzemoment meet of je over een onderwerp gevonden wordt, niet of klanten bij jou uitkomen. Een vraag over een actie, een seizoen of 'deze maand' kun je volgend jaar niet herhalen, en dan valt de vergelijking weg. En een vraag met een naam stuurt het antwoord: de assistent noemt die naam omdat jij hem noemde.",
+        "Houd er twaalf tot vijftien over. Kies daaruit de tien die het dichtst bij een opdracht liggen. Een vraag over kosten weegt zwaarder dan een vraag over een detail, want wie naar de prijs vraagt, is aan het kiezen.",
       ],
       callout: { title: "Niet gestuurd", body: "'Is Studio Noord goed?' meet herkenning, niet vindbaarheid. 'Wat is een warmtepomp?' valt ook af; 'welke installateur kies ik voor een warmtepomp in een oudere woning?' blijft." },
       story: [
-        { at: "regels", flow: [["ruw", "regels", "data"]], tag: "definitie", say: "Drie regels bepalen welke vraag blijft.", lines: ["Commercieel: gesteld door iemand die gaat kiezen", "Vast: over een jaar kun je hem nog precies zo stellen", "Niet gestuurd: geen bedrijfsnaam, ook niet van een concurrent"] },
-        { at: "regels", state: { regels: "ok" }, tag: "voorbeeld", say: "Van vijf ruwe vragen van Mira vallen er drie af. Dat is precies de bedoeling.", lines: ["'Is Mira Coaching goed?' meet herkenning, niet vindbaarheid", "'Wat is loopbaancoaching?' is niet commercieel: hier kiest niemand", "'Welke coach heeft deze maand nog plek?' is over een jaar zinloos"] },
-        { at: "set", flow: [["regels", "set", "data"]], state: { set: "ok" }, say: "Houd er twaalf tot vijftien over, en kies de tien die het dichtst bij een opdracht liggen. Een vraag over kosten weegt zwaarder dan een detail.", lines: ["Blijft: 'Wat kost een coachingstraject van zes gesprekken voor een startende manager?'"] },
+        { at: "regels", flow: [["ruw", "regels", "data"]], tag: "definitie", say: "Drie regels bepalen welke vraag blijft. Elke regel beschermt je meting tegen een ander soort ruis: geen keuzemoment, geen herhaalbaarheid of een gestuurd antwoord.", lines: ["Commercieel: gesteld door iemand die gaat kiezen", "Vast: over een jaar kun je hem nog precies zo stellen", "Niet gestuurd: geen bedrijfsnaam, ook niet van een concurrent"] },
+        { at: "regels", state: { regels: "ok" }, tag: "voorbeeld", say: "Van vijf ruwe vragen van Mira vallen er drie af. Dat voelt als weggooien, maar het is precies de bedoeling: elke afgevallen vraag had de meting minder zuiver gemaakt.", lines: ["'Is Mira Coaching goed?' meet herkenning, niet vindbaarheid", "'Wat is loopbaancoaching?' is niet commercieel: hier kiest niemand", "'Welke coach heeft deze maand nog plek?' is over een jaar zinloos"] },
+        { at: "set", flow: [["regels", "set", "data"]], state: { set: "ok" }, say: "Houd er twaalf tot vijftien over, en kies de tien die het dichtst bij een opdracht liggen. Een vraag over kosten weegt zwaarder dan een detail: wie naar de prijs vraagt, is aan het kiezen.", lines: ["Blijft: 'Wat kost een coachingstraject van zes gesprekken voor een startende manager?'"] },
       ],
     },
     {
@@ -155,13 +161,14 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         takeaway: "De laatste kolom is een gok vooraf. De meting laat straks zien of die klopt.",
       },
       body: [
-        "Vijf met plaatsnaam of regio, vijf zonder. Elke vraag krijgt drie labels: onderwerp, intentie (kiezen, vergelijken, kosten, geschiktheid of aanpak) en locatie. Minimaal zes verschillende onderwerpen: tien vragen over hetzelfde onderwerp meten één pagina, geen bedrijf.",
-        "Schrijf per vraag op wie je verwacht dat genoemd wordt: de twee of drie bedrijven die je in offertes tegenkomt. Dit is een voorspelling, geen meting.",
+        "Vijf vragen met plaatsnaam of regio, vijf zonder. De lokale vijf laten zien of je in je eigen regio in beeld bent; de landelijke vijf of je meedoet tegen grote platforms en ketens. Het kan zijn dat je lokaal goed scoort en landelijk niet, en dat wil je apart zien.",
+        "Elke vraag krijgt drie labels: onderwerp, intentie (kiezen, vergelijken, kosten, geschiktheid of aanpak) en locatie. Met die labels zie je later op welk type vraag je wint en verliest, bijvoorbeeld wel bij kosten en niet bij vergelijken. Kies minimaal zes verschillende onderwerpen: tien vragen over hetzelfde onderwerp meten één pagina, geen bedrijf.",
+        "Schrijf per vraag op wie je verwacht dat genoemd wordt: de twee of drie bedrijven die je in offertes tegenkomt. Dit is een voorspelling, geen meting. Juist omdat hij vooraf op papier staat, zie je na de nulmeting waar je beeld van de markt niet klopt. Die verrassingen gebruik je in module 10.",
       ],
       story: [
-        { at: "set", highlight: ["set"], tag: "definitie", say: "Vijf vragen met een plaatsnaam of regio, vijf zonder. Elke vraag krijgt drie labels.", lines: ["Onderwerp: waar de vraag over gaat", "Intentie: kiezen, vergelijken, kosten, geschiktheid of aanpak", "Locatie: een plaats, een regio of landelijk"] },
-        { at: "set", tag: "let-op", say: "Kies minstens zes verschillende onderwerpen. Tien vragen over hetzelfde onderwerp meten één pagina, geen bedrijf." },
-        { at: "concurrenten", flow: [{ from: "concurrenten", to: "set", kind: "dependency", tone: "data" }], state: { concurrenten: "ok" }, tag: "voorbeeld", say: "Schrijf per vraag op welke twee of drie bedrijven je verwacht, zoals die je in offertes tegenkomt. Dat is een voorspelling, geen meting.", lines: ["Kiezen, Utrecht: twee lokale coaches", "Kosten, landelijk: een groot coachingsplatform", "Vergelijken, landelijk: twee grote platforms"] },
+        { at: "set", highlight: ["set"], tag: "definitie", say: "Vijf vragen met een plaatsnaam of regio, vijf zonder. Zo zie je apart of je in je eigen regio in beeld bent en of je meedoet tegen landelijke partijen. Elke vraag krijgt drie labels.", lines: ["Onderwerp: waar de vraag over gaat", "Intentie: kiezen, vergelijken, kosten, geschiktheid of aanpak", "Locatie: een plaats, een regio of landelijk"] },
+        { at: "set", tag: "let-op", say: "Kies minstens zes verschillende onderwerpen. Tien vragen over hetzelfde onderwerp meten één pagina, geen bedrijf. Met de labels zie je later op welk type vraag je wint en verliest." },
+        { at: "concurrenten", flow: [{ from: "concurrenten", to: "set", kind: "dependency", tone: "data" }], state: { concurrenten: "ok" }, tag: "voorbeeld", say: "Schrijf per vraag op welke twee of drie bedrijven je verwacht, zoals die je in offertes tegenkomt. Dat is een voorspelling, geen meting. Na de nulmeting zie je waar je beeld van de markt niet klopt.", lines: ["Kiezen, Utrecht: twee lokale coaches", "Kosten, landelijk: een groot coachingsplatform", "Vergelijken, landelijk: twee grote platforms"] },
       ],
     },
     {
@@ -186,10 +193,13 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         highlight: [0, 5],
         takeaway: "De vraag staat er letterlijk, en de datum zegt tot wanneer niemand eraan komt.",
       },
-      body: ["Voeg elke vraag toe bij Je vragen in AI-zichtbaarheid: de vraag letterlijk, het onderwerp, de locatie en de verwachte concurrenten. Zet dezelfde tien ook in het sjabloon, met de datum van vandaag. De set is daarna een jaar bevroren; anders is de trend onleesbaar."],
+      body: [
+        "Voeg elke vraag toe bij Je vragen in AI-zichtbaarheid: de vraag letterlijk, het onderwerp, de locatie en de verwachte concurrenten. Letterlijk betekent woord voor woord. Een assistent kan op 'loopbaancoach' anders reageren dan op 'coach', dus een kleine wijziging is al een andere vraag.",
+        "Zet dezelfde tien ook in het sjabloon, met de datum van vandaag. Dat is je papieren versie, voor als je de set aan een collega of bureau geeft. Daarna is de prompt set een jaar bevroren. Pas je tussendoor een vraag aan, dan weet je niet meer of een verschil komt door je werk of door de nieuwe vraag, en is de trend onleesbaar.",
+      ],
       story: [
-        { at: "tool", flow: [["set", "tool", "data"]], tag: "voorbeeld", say: "Zet elke vraag letterlijk in AI-zichtbaarheid, bij Je vragen, met onderwerp, locatie en verwachte concurrenten.", lines: ["Vraag: Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?", "Onderwerp: eerste leidinggevende functie. Locatie: Utrecht", "Verwachte concurrenten: twee lokale coaches"] },
-        { at: "tool", state: { tool: "ok" }, tag: "let-op", say: "Zet dezelfde tien ook in het sjabloon, met de datum. Daarna is de set een jaar bevroren, anders kun je de trend niet lezen.", lines: ["Vastgelegd: 14 januari 2026 (in dit voorbeeld)", "Bevroren tot: 14 januari 2027"] },
+        { at: "tool", flow: [["set", "tool", "data"]], tag: "voorbeeld", say: "Zet elke vraag letterlijk in AI-zichtbaarheid, bij Je vragen, met onderwerp, locatie en verwachte concurrenten. Letterlijk is woord voor woord: een ander woord kan al een ander antwoord geven.", lines: ["Vraag: Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?", "Onderwerp: eerste leidinggevende functie. Locatie: Utrecht", "Verwachte concurrenten: twee lokale coaches"] },
+        { at: "tool", state: { tool: "ok" }, tag: "let-op", say: "Zet dezelfde tien ook in het sjabloon, met de datum. Daarna is de set een jaar bevroren. Pas je tussendoor een vraag aan, dan weet je niet of een verschil door je werk komt of door de nieuwe vraag.", lines: ["Vastgelegd: 14 januari 2026 (in dit voorbeeld)", "Bevroren tot: 14 januari 2027"] },
       ],
     },
     {
@@ -202,7 +212,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         kind: "doc",
         title: "Vier van Mira's tien vragen",
         at: "set",
-        name: "Vragenset Mira Coaching",
+        name: "Prompt set Mira Coaching",
         lines: [
           "Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie? (kiezen, Utrecht)",
           "Wat kost een coachingstraject van zes gesprekken voor een startende manager? (kosten, landelijk)",
@@ -214,11 +224,14 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
         note: "Nergens haar eigen naam. Twee vragen verliest ze vrijwel zeker aan grote platforms, en die blijven staan.",
         takeaway: "Lokaal en landelijk door elkaar, en genoeg onderwerpen om meer dan één pagina te meten.",
       },
-      body: ["Vier van Mira's tien: 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' (kiezen, Utrecht), 'Wat kost een coachingstraject van zes gesprekken voor een startende manager?' (kosten, landelijk), een vergelijkingsvraag en een vraag over online coaching (beide landelijk)."],
+      body: [
+        "Vier van Mira's tien: 'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' (kiezen, Utrecht), 'Wat kost een coachingstraject van zes gesprekken voor een startende manager?' (kosten, landelijk), 'Hoe kies ik tussen een loopbaancoach en een managementtraining als ik net leidinggevende ben geworden?' (vergelijken, landelijk) en 'Is online loopbaancoaching even goed als in de praktijk?' (geschiktheid, landelijk). Over de hele set zijn het zeven onderwerpen.",
+        "Wat er niet in staat, is net zo belangrijk. Nergens staat haar eigen naam. En twee vragen verliest ze vrijwel zeker aan grote coachingsplatforms. Die laat ze bewust staan: klanten stellen ze, en als ze daar ooit wel genoemd wordt, wil ze dat in de meting terugzien.",
+      ],
       callout: { title: "Mira Coaching", body: "Zeven onderwerpen over de hele set. Geen vraag met haar naam. Twee vragen die ze zeker verliest van grote coachingsplatforms, bewust erin gelaten." },
       story: [
-        { at: "set", highlight: ["set"], tag: "voorbeeld", say: "Vier van Mira's tien vragen, lokaal en landelijk door elkaar.", lines: ["'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' (kiezen, Utrecht)", "'Wat kost een coachingstraject van zes gesprekken voor een startende manager?' (kosten, landelijk)", "Een vergelijkingsvraag en een vraag over online coaching (beide landelijk)", "Zes vragen meer, samen zeven onderwerpen"] },
-        { at: "set", tag: "let-op", say: "Nergens staat haar eigen naam. Twee vragen verliest ze vrijwel zeker aan grote coachingsplatforms, en die laat ze bewust staan." },
+        { at: "set", highlight: ["set"], tag: "voorbeeld", say: "Vier van Mira's tien vragen, lokaal en landelijk door elkaar. Samen met de andere zes beslaan ze zeven onderwerpen, genoeg om meer dan één pagina te meten.", lines: ["'Welke loopbaancoach in Utrecht helpt bij een eerste leidinggevende functie?' (kiezen, Utrecht)", "'Wat kost een coachingstraject van zes gesprekken voor een startende manager?' (kosten, landelijk)", "Een vergelijkingsvraag en een vraag over online coaching (beide landelijk)", "Zes vragen meer, samen zeven onderwerpen"] },
+        { at: "set", tag: "let-op", say: "Nergens staat haar eigen naam. Twee vragen verliest ze vrijwel zeker aan grote coachingsplatforms. Die laat ze bewust staan: klanten stellen ze, en als ze daar ooit wel verschijnt, wil ze dat zien." },
       ],
       metrics: [
         { id: "onderwerpen", label: "Onderwerpen", value: "7" },
@@ -242,7 +255,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
           { text: "Hoe kies ik een loopbaancoach als ik net leidinggevende ben?", note: "Dicht bij een opdracht, nu waarschijnlijk verloren." },
         ],
       },
-      body: ["Bij het kiezen van de laatste tien zie je drie vragen waarvan je denkt dat je ze nu al wint. Neem je ze op?"],
+      body: ["Bij het kiezen van de laatste tien zie je drie vragen waarvan je denkt dat je ze nu al wint, en twee die dicht bij een opdracht liggen maar die je nu waarschijnlijk verliest. De verleiding is groot om de eerste drie te kiezen, zodat de nulmeting er goed uitziet. Welke neem je op?"],
       story: [
         { at: "set", tag: "voorbeeld", say: "Drie vragen denkt Mira nu al te winnen. Twee andere liggen dicht bij een opdracht, maar die verliest ze nu waarschijnlijk.", lines: ["Nu al gewonnen, denkt ze: teamleiders in de zorg, overstap naar het onderwijs, vergoeding via de werkgever", "Nu waarschijnlijk verloren: 'Coach of training: wat werkt beter voor een nieuwe teamleider?'", "Nu waarschijnlijk verloren: 'Hoe kies ik een loopbaancoach als ik net leidinggevende ben?'"] },
       ],
@@ -260,12 +273,12 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
       lead: "De hele route nog één keer, van ruwe vraag tot bevroren set.",
       takeaway: "Tien commerciële, vaste vragen zonder bedrijfsnaam, vastgelegd met datum. Daarmee doe je in de volgende les je nulmeting.",
       badge: "samenvatting",
-      body: ["Tien vragen: commercieel, vast, zonder bedrijfsnaam. Vijf lokaal, vijf generiek. Verzamel breed (gesprekken, inbox, formulier, brainstorm), filter streng. Kies geen vragen die je nu al wint; de set is een instrument, geen rapportcijfer. Vastleggen in AI-zichtbaarheid en in het sjabloon, en een jaar niet aanraken."],
+      body: ["Je prompt set: tien vragen, commercieel, vast en zonder bedrijfsnaam. Vijf lokaal, vijf generiek, over minstens zes onderwerpen. Verzamel breed (gesprekken, inbox, formulier, brainstorm), filter streng. Kies geen vragen omdat je ze nu al wint; de set is een meetinstrument, geen rapportcijfer. Vastleggen in AI-zichtbaarheid en in het sjabloon, en een jaar niet aanraken, zodat elke volgende meting met de eerste te vergelijken is."],
       story: [
         { at: "ruw", flow: "all", state: { ruw: "ok", regels: "ok", set: "ok", concurrenten: "ok", tool: "ok" }, say: "Verzamel breed: gesprekken, inbox, formulier en een brainstorm. Schrijf elke vraag als volledige zin." },
         { at: "regels", tag: "definitie", say: "Filter streng: commercieel, vast en zonder bedrijfsnaam. Vijf vragen lokaal, vijf generiek, over minstens zes onderwerpen." },
         { at: "set", tag: "let-op", say: "Kies geen vragen omdat je ze nu al wint. De set is een meetinstrument, geen rapportcijfer." },
-        { at: "tool", say: "Leg de set vast in AI-zichtbaarheid en in het sjabloon, en raak hem een jaar niet aan. In de volgende les doe je je nulmeting." },
+        { at: "tool", say: "Leg de prompt set vast in AI-zichtbaarheid en in het sjabloon, en raak hem een jaar niet aan. In de volgende les doe je je nulmeting." },
       ],
     },
   ],
@@ -292,7 +305,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
   objects: grid([
     { id: "metingen", kind: "spreadsheet", label: "Zestig metingen", sub: "uit AI-zichtbaarheid", about: "De ruwe uitkomst van je meetronde: tien vragen, steeds opnieuw gesteld, zestig keer genoteerd." },
     { id: "methode", kind: "document", label: "Methode", sub: "herhaalbaar door een ander", about: "Het meetprotocol, zo beschreven dat iemand anders de meting precies kan herhalen." },
-    { id: "set", kind: "chunks", label: "Vragenset", sub: "tien vragen, bevroren", about: "De tien vragen letterlijk overgenomen, met labels en de datum tot wanneer ze vastliggen." },
+    { id: "set", kind: "chunks", label: "Prompt set", sub: "tien vragen, bevroren", about: "Je prompt set: de tien vaste vragen letterlijk overgenomen, met labels en de datum tot wanneer ze vastliggen." },
     { id: "aandeel", kind: "report", label: "Aandelen", sub: "Studio Noord: 12 van 60 (20%)", about: "De twee kerngetallen, vermelding en citatie, altijd als 'x van 60' met het percentage erachter." },
     { id: "concurrenten", kind: "crowd", label: "Concurrenten", sub: "top vijf, met hun vragen", about: "De vijf bedrijven die het vaakst genoemd werden, naast de lijst die je vooraf verwachtte." },
     { id: "bevindingen", kind: "warning", label: "Bevindingen", sub: "hooguit vijf, met module", about: "Wat opviel, hooguit vijf punten, elk met de module waar het werk ligt." },
@@ -313,7 +326,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         numbered: true,
         items: [
           { text: "Methode: hoe er gemeten is" },
-          { text: "Vragenset: de tien vragen, bevroren" },
+          { text: "Prompt set: de tien vaste vragen, bevroren" },
           { text: "Aandelen: vermelding en citatie, x van 60" },
           { text: "Concurrenten: de top vijf" },
           { text: "Bevindingen: hooguit vijf, elk met een module" },
@@ -321,15 +334,18 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         ],
         takeaway: "Twee pagina's met vaste kopjes. De cijfers staan in AI-zichtbaarheid, de uitleg hier.",
       },
-      body: ["Je hebt zestig metingen. Dit project maakt er een vastgelegde nulmeting van: één document van ongeveer twee pagina's dat iemand anders kan lezen, herhalen en over een jaar naast de nieuwe cijfers kan leggen. AI-zichtbaarheid houdt de cijfers bij; dit document is de uitleg eromheen."],
+      body: [
+        "Je hebt zestig metingen: tien vragen, drie keer gesteld aan twee assistenten. AI-zichtbaarheid houdt die cijfers bij. Maar een tabel met getallen vertelt niet hoe je hebt gemeten, wat je opviel en wanneer je opnieuw meet. Over drie maanden weet je dat zelf ook niet meer precies.",
+        "Dit project maakt er een vastgelegde nulmeting van: één document van ongeveer twee pagina's met zes vaste kopjes. De toets: iemand anders kan het lezen, de meting herhalen en over een jaar de nieuwe cijfers ernaast leggen. De tool houdt de cijfers bij; dit document is de uitleg eromheen.",
+      ],
       story: [
-        { at: "metingen", show: ["metingen"], say: "Na je meetronde heb je zestig metingen in AI-zichtbaarheid. De cijfers staan er, maar de uitleg eromheen nog niet." },
-        { at: "methode", show: ["methode", "set", "aandeel"], tag: "definitie", say: "Je nulmeting leg je vast in één document van ongeveer twee pagina's, met zes vaste kopjes. Iemand anders kan het lezen, herhalen en later vergelijken.", lines: ["Methode en vragenset", "Aandelen: vermelding en citatie, als x van 60", "Concurrenten en bevindingen", "Volgende meting: de datum"] },
+        { at: "metingen", show: ["metingen"], say: "Na je meetronde heb je zestig metingen in AI-zichtbaarheid: tien vragen, drie keer gesteld aan twee assistenten. De cijfers staan er, maar niet hoe je hebt gemeten en wat je opviel." },
+        { at: "methode", show: ["methode", "set", "aandeel"], tag: "definitie", say: "Je nulmeting leg je vast in één document van ongeveer twee pagina's, met zes vaste kopjes. De toets: iemand anders kan het lezen, de meting herhalen en later de nieuwe cijfers ernaast leggen.", lines: ["Methode en prompt set", "Aandelen: vermelding en citatie, als x van 60", "Concurrenten en bevindingen", "Volgende meting: de datum"] },
       ],
     },
     {
       id: "methode",
-      title: "Stap 1 en 2: methode en vragenset",
+      title: "Stap 1 en 2: methode en prompt set",
       lead: "Bovenaan staat hoe je hebt gemeten, en welke vragen je stelde.",
       takeaway: "Schrijf de methode zo op dat iemand anders hem precies kan herhalen, en houd de set een jaar gelijk.",
       badge: "techniek",
@@ -350,12 +366,13 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         takeaway: "Ook wat je niet deed staat erin, en de lege regel bewijst over een jaar dat de set gelijk bleef.",
       },
       body: [
-        "Schrijf bovenaan het meetprotocol, precies zoals je het hebt uitgevoerd: welke twee assistenten, niet ingelogd, nieuw gesprek per vraag, geen locatie, de week, en het aantal metingen. Plus één zin over wat je niet hebt gedaan: geen vragen met je eigen naam, geen geautomatiseerde bevraging.",
-        "Neem de tien vragen letterlijk over, met labels en de zin 'Deze set is bevroren tot [datum over een jaar]'. Daaronder een lege regel. Als die over een jaar nog leeg is, heb je het goed gedaan.",
+        "Schrijf bovenaan het meetprotocol, precies zoals je het hebt uitgevoerd: welke twee assistenten, niet ingelogd, nieuw gesprek per vraag, geen locatie, de week, en het aantal metingen. Elk van die keuzes kan het antwoord veranderen. Een ingelogde assistent kan eerdere gesprekken meewegen, en met een locatie krijg je andere lokale namen. Wie de meting herhaalt, moet dus dezelfde keuzes maken.",
+        "Schrijf er één zin bij over wat je niet hebt gedaan: geen vragen met je eigen naam, geen geautomatiseerde bevraging. Dat is geen bescheidenheid. Het maakt de meting vergelijkbaar, ook met die van anderen.",
+        "Neem daaronder je prompt set over, de tien vaste vragen uit de vorige les: letterlijk, met labels en de zin 'Deze set is bevroren tot [datum over een jaar]'. Daaronder een lege regel voor wijzigingen. Als die over een jaar nog leeg is, heb je het goed gedaan.",
       ],
       story: [
-        { at: "methode", flow: [{ from: "methode", to: "aandeel", kind: "dependency", tone: "data" }], state: { methode: "ok" }, tag: "voorbeeld", say: "Schrijf het meetprotocol op zoals je het echt hebt uitgevoerd. Ook wat je niet deed, hoort erbij.", lines: ["Twee assistenten, niet ingelogd, zonder locatie", "Per vraag een nieuw gesprek", "Gemeten in week 11 van 2026: 60 metingen", "Niet gedaan: vragen met onze eigen naam, geautomatiseerde bevraging"] },
-        { at: "set", flow: [{ from: "set", to: "aandeel", kind: "dependency", tone: "data" }], state: { set: "ok" }, tag: "let-op", say: "Neem de tien vragen letterlijk over, met de datum tot wanneer ze vastliggen. Daaronder een lege regel voor wijzigingen.", lines: ["Deze set is bevroren tot maart 2027.", "Wijzigingen in de set: (leeg)", "Is die regel over een jaar nog leeg, dan heb je het goed gedaan."] },
+        { at: "methode", flow: [{ from: "methode", to: "aandeel", kind: "dependency", tone: "data" }], state: { methode: "ok" }, tag: "voorbeeld", say: "Schrijf het meetprotocol op zoals je het echt hebt uitgevoerd. Elke keuze kan het antwoord veranderen, dus wie herhaalt, moet dezelfde keuzes maken. Ook wat je niet deed, hoort erbij.", lines: ["Twee assistenten, niet ingelogd, zonder locatie", "Per vraag een nieuw gesprek", "Gemeten in week 11 van 2026: 60 metingen", "Niet gedaan: vragen met onze eigen naam, geautomatiseerde bevraging"] },
+        { at: "set", flow: [{ from: "set", to: "aandeel", kind: "dependency", tone: "data" }], state: { set: "ok" }, tag: "let-op", say: "Neem je prompt set letterlijk over: de tien vaste vragen uit de vorige les, met de datum tot wanneer ze vastliggen. Daaronder een lege regel voor wijzigingen.", lines: ["Deze set is bevroren tot maart 2027.", "Wijzigingen in de set: (leeg)", "Is die regel over een jaar nog leeg, dan heb je het goed gedaan."] },
       ],
     },
     {
@@ -373,13 +390,14 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         takeaway: "Rechts zie je meteen hoeveel metingen achter het percentage zitten, en er staat geen kleur bij.",
       },
       body: [
-        "Twee getallen voor de hele set: vermelding en citatie, elk als 'x van 60 (y%)'. Daarna een tabel per vraag. Geen kleuren, geen stoplichten, geen 'goed' of 'slecht'. Een nulmeting heeft geen oordeel; hij heeft een getal.",
-        "Schrijf nooit alleen '38%'. Schrijf '23 van 60 (38%)'. 38% over zestig metingen is een nulmeting; 38% over acht metingen is een anekdote.",
+        "Twee getallen voor de hele set. Vermelding: in hoeveel metingen je naam in het antwoord stond. Citatie: in hoeveel metingen je domein of een pagina van je als bron onder het antwoord stond; noem die pagina's erbij. Elk als 'x van 60 (y%)'. Daarna een tabel per vraag, met per vraag 'x van 6'.",
+        "Schrijf nooit alleen '38%'. Schrijf '23 van 60 (38%)'. Antwoorden van assistenten wisselen per keer, dus hoe minder metingen, hoe meer toeval er in een percentage zit. 38% over zestig metingen is een nulmeting; 38% over acht metingen is een anekdote.",
+        "Geen kleuren, geen stoplichten, geen 'goed' of 'slecht'. Bij een eerste meting heb je niets om mee te vergelijken, dus je weet nog niet wat goed is. Een nulmeting heeft geen oordeel; hij heeft een getal. Controleer ten slotte of je totaal klopt met de kaarten Genoemd en Als bron in AI-zichtbaarheid.",
       ],
       story: [
-        { at: "aandeel", flow: [["metingen", "aandeel", "data"]], tag: "definitie", say: "Twee getallen voor de hele set: vermelding en citatie, elk als 'x van 60' met het percentage erachter. Daarna een tabel per vraag." },
-        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Zo ziet de lezer hoeveel metingen achter een percentage zitten. Over zestig metingen is het een nulmeting, over acht een anekdote.", lines: ["Niet: Vermelding 20% (oranje), Citatie 9% (rood, slecht)", "Wel: Vermelding 12 van 60 (20%)", "Wel: Citatie 5 van 60 (9%)"] },
-        { at: "aandeel", highlight: ["aandeel"], tag: "let-op", say: "Geen kleuren, geen stoplichten, geen 'goed' of 'slecht'. Bij een eerste meting weet je nog niet wat goed is." },
+        { at: "aandeel", flow: [["metingen", "aandeel", "data"]], tag: "definitie", say: "Twee getallen voor de hele set. Vermelding: je naam staat in het antwoord. Citatie: je pagina staat als bron onder het antwoord. Elk als 'x van 60' met het percentage erachter." },
+        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Zo ziet de lezer hoeveel metingen achter een percentage zitten. Antwoorden wisselen per keer, dus over zestig metingen is het een nulmeting, over acht een anekdote.", lines: ["Niet: Vermelding 20% (oranje), Citatie 9% (rood, slecht)", "Wel: Vermelding 12 van 60 (20%)", "Wel: Citatie 5 van 60 (9%)"] },
+        { at: "aandeel", highlight: ["aandeel"], tag: "let-op", say: "Geen kleuren, geen stoplichten, geen 'goed' of 'slecht'. Bij een eerste meting heb je nog niets om mee te vergelijken, dus je weet nog niet wat goed is." },
       ],
     },
     {
@@ -401,13 +419,14 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         takeaway: "Met een module erachter is een bevinding geen zorg meer, maar een taak met een adres.",
       },
       body: [
-        "Tel per concurrent in hoeveel van de zestig metingen hij genoemd werd. Zet de top vijf in een lijst en vergelijk met je verwachtingslijst. Wie vaker genoemd wordt op vragen die jij wilt winnen, is een benchmarkkandidaat voor module 10.",
-        "Hooguit vijf bevindingen, elk met één woord erachter: naar welke module het hoort. Onjuiste bewering: module 8. Ontbrekende citatie op je belangrijkste pagina: module 9. Concurrent die overal wint: module 10.",
+        "Tel per concurrent in hoeveel van de zestig metingen hij genoemd werd. Zet de top vijf in een lijst, met per concurrent de vragen waarop hij het vaakst verscheen, en vergelijk met je verwachtingslijst. Wie stond erop en kwam niet voor? Wie kwam voor en stond er niet op? Die verrassingen zijn vaak de nuttigste uitkomst.",
+        "Wie vaker genoemd wordt op vragen die jij wilt winnen, is een kandidaat voor de benchmark in module 10. Daar onderzoek je wat zijn pagina heeft dat de jouwe mist.",
+        "Hooguit vijf bevindingen, elk met één woord erachter: naar welke module het hoort. Onjuiste bewering over je bedrijf: module 8. Ontbrekende citatie op je belangrijkste pagina: module 9. Concurrent die overal wint: module 10. Met de module erbij is een bevinding geen zorg meer, maar een taak met een adres.",
       ],
       story: [
-        { at: "concurrenten", flow: [["metingen", "concurrenten", "data"]], state: { concurrenten: "ok" }, say: "Tel per concurrent in hoeveel van de zestig metingen hij genoemd werd. Zet de top vijf naast de lijst die je vooraf verwachtte." },
-        { at: "concurrenten", tag: "let-op", say: "Wie vaker genoemd wordt op vragen die jij wilt winnen, is een kandidaat voor de benchmark in module 10." },
-        { at: "bevindingen", flow: [{ from: "aandeel", to: "bevindingen", kind: "arrow", tone: "data" }], state: { bevindingen: "warn" }, tag: "voorbeeld", say: "Schrijf hooguit vijf bevindingen op, elk met de module waar het werk ligt.", lines: ["Een assistent noemt de studio een 'architectenbureau': module 8, kanalen", "Bij hergebruik van meubilair nergens genoemd: module 9, content", "Twee landelijke inrichters in 41 van 60 antwoorden: module 10, concurrenten"] },
+        { at: "concurrenten", flow: [["metingen", "concurrenten", "data"]], state: { concurrenten: "ok" }, say: "Tel per concurrent in hoeveel van de zestig metingen hij genoemd werd. Zet de top vijf naast de lijst die je vooraf verwachtte. Een naam die je niet verwachtte, is vaak de nuttigste uitkomst." },
+        { at: "concurrenten", tag: "let-op", say: "Wie vaker genoemd wordt op vragen die jij wilt winnen, is een kandidaat voor de benchmark in module 10. Daar onderzoek je wat zijn pagina heeft dat de jouwe mist." },
+        { at: "bevindingen", flow: [{ from: "aandeel", to: "bevindingen", kind: "arrow", tone: "data" }], state: { bevindingen: "warn" }, tag: "voorbeeld", say: "Schrijf hooguit vijf bevindingen op, elk met de module waar het werk ligt. Zo wordt elke bevinding een taak met een adres.", lines: ["Een assistent noemt de studio een 'architectenbureau': module 8, kanalen", "Bij hergebruik van meubilair nergens genoemd: module 9, content", "Twee landelijke inrichters in 41 van 60 antwoorden: module 10, concurrenten"] },
       ],
     },
     {
@@ -429,10 +448,13 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         highlight: [2],
         takeaway: "De datum staat vast, en de regel die je straks wilt overtreden staat er al bij.",
       },
-      body: ["Zet de datum van de volgende ronde erin, rond dezelfde dag van de maand, en zet erbij wat je tussen nu en dan aan je site en kanalen verandert. En schrijf de regel op die je over een maand gaat overtreden als je niet oppast: 'Eén ronde is geen trend. Conclusies pas na drie rondes.'"],
+      body: [
+        "Zet de datum van de volgende ronde erin, rond dezelfde dag van de maand, en koppel hem aan je maandafspraak. Zet erbij wat je tussen nu en dan aan je site en kanalen verandert. Dan weet je bij de volgende meting waar een beweging vandaan kan komen.",
+        "En schrijf de regel op die je over een maand gaat overtreden als je niet oppast: 'Eén ronde is geen trend. Conclusies pas na drie rondes.' Antwoorden wisselen per keer, en systemen veranderen hun bronkeuze zonder het te melden. Een stijging na één ronde kan toeval zijn, en wie daarop bijstuurt, stuurt op ruis.",
+      ],
       story: [
-        { at: "datum", show: ["datum"], tag: "voorbeeld", say: "Zet de datum van de volgende ronde erin, rond dezelfde dag van de maand, en wat je tot dan verandert.", lines: ["Volgende ronde: 10 juni 2026, zelfde dag van de maand", "Tot dan veranderen we: de pagina over hergebruik, de beschrijving op LinkedIn"] },
-        { at: "datum", flow: [{ from: "datum", to: "methode", kind: "dependency", tone: "event" }], state: { datum: "ok" }, tag: "let-op", say: "Schrijf ook de regel op die je straks wilt overtreden: één ronde is geen trend.", lines: ["Conclusies pas na drie rondes."] },
+        { at: "datum", show: ["datum"], tag: "voorbeeld", say: "Zet de datum van de volgende ronde erin, rond dezelfde dag van de maand, en wat je tot dan verandert. Dan weet je straks waar een verschil vandaan kan komen.", lines: ["Volgende ronde: 10 juni 2026, zelfde dag van de maand", "Tot dan veranderen we: de pagina over hergebruik, de beschrijving op LinkedIn"] },
+        { at: "datum", flow: [{ from: "datum", to: "methode", kind: "dependency", tone: "event" }], state: { datum: "ok" }, tag: "let-op", say: "Schrijf ook de regel op die je straks wilt overtreden: één ronde is geen trend. Antwoorden wisselen per keer, dus een stijging na één ronde kan toeval zijn.", lines: ["Conclusies pas na drie rondes."] },
       ],
     },
     {
@@ -452,12 +474,15 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         ],
         takeaway: "Op de dienst die hen onderscheidt, kwamen ze in geen enkel antwoord voor.",
       },
-      body: ["Vermelding 12 van 60 (20%), citatie 5 van 60 (9%), alle vijf citaties naar de kostenpagina voor kleine kantoren. Twee grote landelijke inrichters in 41 van 60 antwoorden. Op de twee vragen over hergebruik van bestaand meubilair werd Studio Noord nergens genoemd, terwijl dat hun onderscheidende dienst is. Bevinding gelabeld 'module 9'."],
-      callout: { title: "Studio Noord, drie maanden later", body: "Met dezelfde set: 38% en 24%. Het eerste getal was alleen leesbaar omdat het tweede op dezelfde manier was gemeten." },
+      body: [
+        "Vermelding 12 van 60 (20%), citatie 5 van 60 (9%), alle vijf citaties naar de kostenpagina voor kleine kantoren. Twee grote landelijke inrichters in 41 van 60 antwoorden, één Rotterdamse concurrent in 18. Op de twee vragen over hergebruik van bestaand meubilair werd Studio Noord in geen enkel antwoord genoemd, terwijl dat hun onderscheidende dienst is. Er was over hergebruik één artikel, zonder eigen cijfers. Bevinding gelabeld 'module 9'.",
+        "Wat je hieruit leest, is niet of 20% goed of slecht is. Je leest de verdeling. Alle citaties naar één pagina betekent dat de rest van de site als bron nog niet meedoet. En wie ontbreekt op de dienst die hem onderscheidt, weet waar het eerste werk ligt.",
+      ],
+      callout: { title: "Studio Noord, drie maanden later", body: "Met dezelfde set: 38% en 25%. Het eerste getal was alleen leesbaar omdat het tweede op dezelfde manier was gemeten." },
       story: [
-        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Studio Noord wordt in een vijfde van de metingen genoemd. Alle citaties gaan naar één pagina.", lines: ["Vermelding: 12 van 60 (20%)", "Citatie: 5 van 60 (9%), alle vijf naar de kostenpagina voor kleine kantoren", "Twee grote landelijke inrichters: in 41 van 60 antwoorden"] },
-        { at: "bevindingen", state: { bevindingen: "warn" }, highlight: ["bevindingen"], tag: "voorbeeld", say: "Op de vragen over hergebruik van bestaand meubilair wordt Studio Noord nergens genoemd. Juist dat is hun onderscheidende dienst.", lines: ["Vraag: 'Welk bureau in Rotterdam richt een kantoor in met het meubilair dat we al hebben?'", "Antwoord: twee landelijke inrichters. Studio Noord niet genoemd.", "Bevinding, gelabeld: module 9"] },
-        { at: "aandeel", tag: "meting", say: "Drie maanden later, met dezelfde set: 38% en 24%. Dat getal zegt alleen iets omdat het op dezelfde manier is gemeten." },
+        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Studio Noord wordt in een vijfde van de metingen genoemd. Alle citaties gaan naar één pagina, dus de rest van de site doet als bron nog niet mee.", lines: ["Vermelding: 12 van 60 (20%)", "Citatie: 5 van 60 (9%), alle vijf naar de kostenpagina voor kleine kantoren", "Twee grote landelijke inrichters: in 41 van 60 antwoorden"] },
+        { at: "bevindingen", state: { bevindingen: "warn" }, highlight: ["bevindingen"], tag: "voorbeeld", say: "Op de vragen over hergebruik van bestaand meubilair wordt Studio Noord nergens genoemd. Juist dat is hun onderscheidende dienst, en er stond maar één artikel over, zonder eigen cijfers.", lines: ["Vraag: 'Welk bureau in Rotterdam richt een kantoor in met het meubilair dat we al hebben?'", "Antwoord: twee landelijke inrichters. Studio Noord niet genoemd.", "Bevinding, gelabeld: module 9"] },
+        { at: "aandeel", tag: "meting", say: "Drie maanden later, met dezelfde set: 38% en 25%. Dat getal zegt alleen iets omdat het op dezelfde manier is gemeten: dezelfde vragen, dezelfde assistenten, hetzelfde protocol." },
       ],
       metrics: [
         { id: "vermelding", label: "Vermelding", value: "12 van 60 (20%)" },
@@ -474,11 +499,11 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         title: "Het resultatenblok van een eerste versie",
         at: "aandeel",
         name: "Nulmeting, concept · Resultaten",
-        lines: ["Vermelding: 38%, goed", "Citatie: 24%", "Per vraag: zie tabel hieronder"],
+        lines: ["Vermelding: 38%, goed", "Citatie: 25%", "Per vraag: zie tabel hieronder"],
       },
-      body: ["Zo test je het: je geeft het document aan iemand die de cursus niet volgt. Hij moet in dertig seconden de twee kerngetallen kunnen aanwijzen, met steekproef, en zonder uitleg begrijpen waarom er geen 'goed' of 'slecht' bij staat. Welke regel slaagt?"],
+      body: ["Zo test je het: je geeft het document aan iemand die de cursus niet volgt. Kan hij uit de methode afleiden hoe hij de meting zelf zou doen? Kan hij in dertig seconden de twee kerngetallen aanwijzen, met steekproef? En begrijpt hij zonder uitleg waarom er geen 'goed' of 'slecht' bij staat? Drie keer ja betekent dat je nulmeting staat. Welke regel slaagt?"],
       story: [
-        { at: "aandeel", tag: "vraag", say: "Geef het document aan iemand die de cursus niet volgt. Hij moet in dertig seconden de twee kerngetallen vinden, met steekproef.", lines: ["Concept: 'Vermelding: 38%, goed'", "Concept: 'Citatie: 24%'", "Concept: 'Per vraag: zie tabel hieronder'"] },
+        { at: "aandeel", tag: "vraag", say: "Geef het document aan iemand die de cursus niet volgt. Hij moet in dertig seconden de twee kerngetallen vinden, met steekproef.", lines: ["Concept: 'Vermelding: 38%, goed'", "Concept: 'Citatie: 25%'", "Concept: 'Per vraag: zie tabel hieronder'"] },
       ],
       choice: {
         prompt: "Welke regel zet je bij de resultaten?",
@@ -494,10 +519,10 @@ export const mijnAiVisibilityBaselineScene = buildScene({
       lead: "De nulmeting nog één keer, kopje voor kopje.",
       takeaway: "Zes onderdelen, elk percentage met steekproef, geen oordeel, en een volgende datum. Daarna kijk je naar je kanalen buiten je website.",
       badge: "samenvatting",
-      body: ["Zes onderdelen: methode, set, aandelen, concurrenten, bevindingen, volgende datum. Elk percentage met steekproef. Geen oordeel bij een nulmeting. Bevindingen krijgen een module, zodat ze taken worden in plaats van zorgen. Eén ronde is geen trend. Het document is pas af als de volgende datum erin staat."],
+      body: ["Zes onderdelen: methode, prompt set, aandelen, concurrenten, bevindingen, volgende datum. Elk percentage met steekproef, want antwoorden wisselen per keer. Geen oordeel bij een nulmeting. Bevindingen krijgen een module, zodat ze taken worden in plaats van zorgen. Eén ronde is geen trend. Het document is pas af als de volgende datum erin staat."],
       story: [
-        { at: "methode", flow: "all", state: { metingen: "ok", methode: "ok", set: "ok", aandeel: "ok", concurrenten: "ok", bevindingen: "ok", datum: "ok" }, say: "Zes onderdelen: methode, set, aandelen, concurrenten, bevindingen en de volgende datum." },
-        { at: "aandeel", tag: "let-op", say: "Elk percentage met steekproef, en geen oordeel bij een nulmeting." },
+        { at: "methode", flow: "all", state: { metingen: "ok", methode: "ok", set: "ok", aandeel: "ok", concurrenten: "ok", bevindingen: "ok", datum: "ok" }, say: "Zes onderdelen: methode, prompt set, aandelen, concurrenten, bevindingen en de volgende datum. Een ander kan het lezen en de meting herhalen." },
+        { at: "aandeel", tag: "let-op", say: "Elk percentage met steekproef, zodat je ziet hoeveel metingen erachter zitten, en geen oordeel bij een nulmeting." },
         { at: "bevindingen", say: "Elke bevinding krijgt een module. Zo wordt een zorg een taak." },
         { at: "datum", say: "Eén ronde is geen trend. Het document is pas af als de volgende datum erin staat." },
       ],
@@ -551,11 +576,15 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
         ],
         takeaway: "Drie beschrijvingen die voor een systeem op drie verschillende bedrijven kunnen slaan.",
       },
-      body: ["Consistentie klinkt als een detail. Het is de basis van entiteitshelderheid, het criterium dat in de GEO-audit het zwaarst weegt. Een systeem dat op vier kanalen vier beschrijvingen vindt, kiest geen gemiddelde; het kiest een ander bedrijf als bron."],
+      body: [
+        "Consistentie klinkt als een detail. Toch is het de basis van entiteitshelderheid. Een entiteit is voor een AI-systeem een herkenbaar 'ding' met vaste kenmerken, zoals je bedrijf: een naam, diensten, een plaats. Entiteitshelderheid is hoe eenduidig een systeem kan vaststellen wie je bent, wat je doet, voor wie en waar.",
+        "In de GEO-audit van module 11, de controle die je pagina's scoort op zeven dimensies van vindbaarheid tot conversie, weegt entiteitshelderheid het zwaarst. Een systeem dat op vier kanalen vier beschrijvingen vindt, kiest geen gemiddelde. Het kan niet zeker zijn dat het om één bedrijf gaat, en kiest dan eerder een ander bedrijf als bron.",
+        "Het goede nieuws: dit is GEO-werk dat je grotendeels in één middag af hebt, en dat daarna alleen onderhoud vraagt.",
+      ],
       story: [
         { at: "systeem", flow: [["website", "systeem", "data"], ["profiel", "systeem", "data"], ["linkedin", "systeem", "data"]], tag: "voorbeeld", say: "Een AI-systeem legt de kanalen van Van Dijk naast elkaar en vindt drie beschrijvingen.", lines: ["Website: installatiebedrijf voor warmtepompen in Amersfoort", "Bedrijfsprofiel: duurzame verwarmingsoplossingen, regio Utrecht", "LinkedIn: technisch dienstverlener in Midden-Nederland"] },
-        { at: "systeem", state: { systeem: "warn" }, tag: "let-op", say: "Voor een systeem kunnen dat drie verschillende bedrijven zijn. Dan is de kans groter dat het een ander bedrijf als bron kiest." },
-        { at: "systeem", tag: "definitie", say: "Consistentie is de basis van entiteitshelderheid: een systeem weet precies wie je bent. In de GEO-audit van deze cursus weegt dat het zwaarst." },
+        { at: "systeem", state: { systeem: "warn" }, tag: "let-op", say: "Voor een systeem kunnen dat drie verschillende bedrijven zijn. Het kan niet zeker weten dat het om één bedrijf gaat, en dan is de kans groter dat het een ander bedrijf als bron kiest." },
+        { at: "systeem", tag: "definitie", say: "Een entiteit is voor een systeem een herkenbaar ding met vaste kenmerken, zoals je bedrijf. Entiteitshelderheid: het systeem weet wie je bent, wat je doet en waar. In de GEO-audit weegt dat het zwaarst." },
       ],
     },
     {
@@ -577,10 +606,13 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
         ],
         takeaway: "Vijf regels die op elk kanaal letterlijk terugkomen. De rest mag per kanaal anders.",
       },
-      body: ["Naam, beschrijving, diensten, locaties, bewijs. Die vijf moeten op elk kanaal letterlijk overeenkomen. Alles daarbuiten mag per kanaal verschillen in toon en lengte. Ze staan in één document: de bron van waarheid, waaruit je altijd knipt."],
+      body: [
+        "Naam, kernzin, diensten, locaties, bewijs. Die vijf moeten op elk kanaal letterlijk overeenkomen, want juist daarmee bepaalt een systeem of twee beschrijvingen over hetzelfde bedrijf gaan. Alles daarbuiten mag per kanaal verschillen in toon en lengte.",
+        "Ze staan in één document: de bron van waarheid, waaruit je altijd knipt. Wie het uit het hoofd typt, schrijft de ene keer 'Installaties' en de andere keer 'Installatie', of noemt een dienst net anders. Zulke kleine verschillen vallen een mens niet op, maar maken je voor een systeem minder eenduidig.",
+      ],
       story: [
-        { at: "bron", show: ["bron"], state: { systeem: "idle" }, tag: "definitie", say: "Vijf elementen moeten op elk kanaal letterlijk overeenkomen. De rest mag per kanaal verschillen in toon en lengte.", lines: ["Naam: Van Dijk Installatie", "Kernzin: wat je doet en voor wie", "Diensten: warmtepompen, cv-installaties, elektra", "Locaties en bewijs: Amersfoort en omgeving, twee monteurs, drie projecten"] },
-        { at: "bron", state: { bron: "ok" }, highlight: ["bron"], tag: "definitie", say: "Die vijf staan in één document: de bron van waarheid. Daaruit knip je, in plaats van het steeds uit je hoofd te typen." },
+        { at: "bron", show: ["bron"], state: { systeem: "idle" }, tag: "definitie", say: "Vijf elementen moeten op elk kanaal letterlijk overeenkomen. Daarmee bepaalt een systeem of twee beschrijvingen over hetzelfde bedrijf gaan. De rest mag verschillen in toon en lengte.", lines: ["Naam: Van Dijk Installatie", "Kernzin: wat je doet en voor wie", "Diensten: warmtepompen, cv-installaties, elektra", "Locaties en bewijs: Amersfoort en omgeving, twee monteurs, drie projecten"] },
+        { at: "bron", state: { bron: "ok" }, highlight: ["bron"], tag: "definitie", say: "Die vijf staan in één document: de bron van waarheid. Daaruit knip je, in plaats van het steeds uit je hoofd te typen. Uit het hoofd sluipen er kleine verschillen in." },
       ],
     },
     {
@@ -598,13 +630,14 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
         takeaway: "Rechts staat overal dezelfde schrijfwijze en dezelfde woorden voor dezelfde dienst.",
       },
       body: [
-        "Eén schrijfwijze van de naam, ook in de footer en de gestructureerde data. Eén kernzin die zegt wat je doet en voor wie: de zin die een systeem letterlijk zou kunnen overnemen. Eén dienstenlijst, met dezelfde woorden. Eén formulering voor vestigingsadres en werkgebied.",
-        "Als je site 'warmtepompen' zegt, zegt je bedrijfsprofiel niet 'duurzame verwarming'. Dat is voor een mens hetzelfde en voor een systeem twee dingen.",
+        "Eén schrijfwijze van de naam, ook in de footer en de gestructureerde data. 'Van Dijk Installaties BV' en 'Installatiebedrijf Van Dijk' zijn voor een klant hetzelfde bedrijf; een systeem moet raden of dat zo is.",
+        "Eén kernzin die zegt wat je doet en voor wie, zonder bijvoeglijke naamwoorden: de zin die een systeem letterlijk zou kunnen overnemen. Eén dienstenlijst, met steeds dezelfde woorden. Eén formulering voor vestigingsadres en werkgebied. 'Amersfoort en omgeving' op het ene kanaal en 'heel Midden-Nederland' op het andere is een tegenstrijdigheid.",
+        "Als je site 'warmtepompen' zegt, zegt je bedrijfsprofiel niet 'duurzame verwarming'. Dat is voor een mens hetzelfde en voor een systeem misschien twee dingen. Dan lijkt het alsof je op elk kanaal iets anders aanbiedt.",
       ],
       story: [
-        { at: "website", flow: [["bron", "website", "data"]], state: { website: "ok" }, tag: "voorbeeld", say: "Eén schrijfwijze van de naam, ook in de footer. Uit het hoofd getypt sluipen er verschillen in.", lines: ["Voor: 'Van Dijk Installaties BV' in de footer", "Voor: 'Installatiebedrijf Van Dijk' op het bedrijfsprofiel", "Na: overal 'Van Dijk Installatie'"] },
+        { at: "website", flow: [["bron", "website", "data"]], state: { website: "ok" }, tag: "voorbeeld", say: "Eén schrijfwijze van de naam, ook in de footer. Voor een klant zijn de varianten hetzelfde bedrijf, maar een systeem moet raden of dat zo is.", lines: ["Voor: 'Van Dijk Installaties BV' in de footer", "Voor: 'Installatiebedrijf Van Dijk' op het bedrijfsprofiel", "Na: overal 'Van Dijk Installatie'"] },
         { at: "profiel", flow: [["bron", "profiel", "data"]], state: { profiel: "ok" }, tag: "let-op", say: "Zegt je site 'warmtepompen', laat je bedrijfsprofiel dan niet 'duurzame verwarming' zeggen. Een mens ziet hetzelfde, een systeem misschien twee diensten.", lines: ["Voor: diensten op het profiel: duurzame verwarming", "Na: warmtepompen, cv-installaties, elektra"] },
-        { at: "linkedin", flow: [["bron", "linkedin", "data"]], state: { linkedin: "ok" }, say: "Eén kernzin die zegt wat je doet en voor wie, en één formulering voor vestigingsadres en werkgebied. Een systeem kan die zin letterlijk overnemen." },
+        { at: "linkedin", flow: [["bron", "linkedin", "data"]], state: { linkedin: "ok" }, say: "Eén kernzin die zegt wat je doet en voor wie, en één formulering voor vestigingsadres en werkgebied. Een systeem kan die kernzin letterlijk overnemen in een antwoord, dus schrijf hem zo dat dat mag." },
       ],
     },
     {
@@ -626,12 +659,12 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
         takeaway: "Toon en lengte verschillen per kanaal, het project en de mensen niet.",
       },
       body: [
-        "Bewijs (reviews, cases, mensen met naam en rol) hoeft niet overal hetzelfde te zijn, maar moet overal naar hetzelfde verwijzen: dezelfde projecten, dezelfde mensen, geen cijfers die elkaar tegenspreken.",
+        "Bewijs (reviews, cases, mensen met naam en rol) hoeft niet overal hetzelfde te zijn, maar moet overal naar hetzelfde verwijzen: dezelfde projecten, dezelfde mensen, geen cijfers die elkaar tegenspreken. Noemt je site een ander aantal projecten dan LinkedIn, dan weet een systeem niet welk getal klopt. Als de kanalen elkaar bevestigen, versterken ze elkaar.",
         "Wat wél mag verschillen: toon, lengte, welk voorbeeld je kiest, welke foto. LinkedIn mag zakelijker klinken dan je site. Je bedrijfsprofiel mag korter zijn. De feiten blijven gelijk.",
       ],
       story: [
-        { at: "reviews", flow: [["bron", "reviews", "data"]], tag: "definitie", say: "Bewijs zijn reviews, cases en mensen met naam en rol. Het moet overal naar dezelfde projecten en mensen verwijzen, zonder cijfers die elkaar tegenspreken." },
-        { at: "reviews", state: { reviews: "ok" }, tag: "voorbeeld", say: "Eén project van Van Dijk op drie kanalen: de vorm verschilt, de feiten niet.", lines: ["Website: lange case met foto's over een warmtepomp in Leusden", "LinkedIn: kort zakelijk bericht, zelfde project, zelfde monteur", "Reviews: reactie in eigen woorden, zelfde naam en adres"] },
+        { at: "reviews", flow: [["bron", "reviews", "data"]], tag: "definitie", say: "Bewijs zijn reviews, cases en mensen met naam en rol. Het moet overal naar dezelfde projecten en mensen verwijzen. Staat er op twee kanalen een ander aantal projecten, dan weet een systeem niet welk klopt." },
+        { at: "reviews", state: { reviews: "ok" }, tag: "voorbeeld", say: "Eén project van Van Dijk op drie kanalen: de vorm verschilt, de feiten niet. Zo bevestigen de kanalen elkaar in plaats van elkaar tegen te spreken.", lines: ["Website: lange case met foto's over een warmtepomp in Leusden", "LinkedIn: kort zakelijk bericht, zelfde project, zelfde monteur", "Reviews: reactie in eigen woorden, zelfde naam en adres"] },
       ],
     },
     {
@@ -655,11 +688,14 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
         note: "Dezelfde naam als in de footer, letterlijk. Zonder 'B.V.' als de footer dat ook niet zegt.",
         takeaway: "De markup zegt hetzelfde als de pagina waar hij op staat.",
       },
-      body: ["De Organization-markup uit module 5 is voor een systeem een directe bron over je entiteit. Hij moet dezelfde naam, beschrijving en locatie bevatten als de rest."],
+      body: [
+        "De Organization-markup uit module 5 is gestructureerde data: een stukje code op je site met vaste velden als name, description en areaServed. Een bezoeker ziet het niet, een systeem leest het direct als beschrijving van je entiteit.",
+        "Daarom moet hij dezelfde naam, beschrijving en locatie bevatten als de rest. Een verschil tussen footer en markup valt niemand op die de site leest, en blijft dus vaak jaren staan. Controleer het in de broncode of met een testtool voor gestructureerde data, en knip ook de markup uit de bron van waarheid.",
+      ],
       callout: { title: "Studio Noord", body: "Een site waar de footer 'Studio Noord' zegt en de markup 'Studio Noord Interieurarchitecten B.V.' heeft al op de eigen pagina een inconsistentie." },
       story: [
-        { at: "markup", flow: [{ from: "markup", to: "website", kind: "dependency", tone: "data" }, ["markup", "systeem", "data"]], tag: "definitie", say: "De Organization-markup uit module 5 is code op je site die een systeem direct leest als beschrijving van je bedrijf." },
-        { at: "markup", state: { markup: "warn" }, highlight: ["markup"], tag: "voorbeeld", say: "Bij Studio Noord zegt de footer iets anders dan de markup. Dat is al een verschil op de eigen pagina.", lines: ["Footer: 'Studio Noord'", "Markup: 'Studio Noord Interieurarchitecten B.V.'"] },
+        { at: "markup", flow: [{ from: "markup", to: "website", kind: "dependency", tone: "data" }, ["markup", "systeem", "data"]], tag: "definitie", say: "De Organization-markup uit module 5 is code op je site die een systeem direct leest als beschrijving van je bedrijf. Een bezoeker ziet hem niet, een systeem wel." },
+        { at: "markup", state: { markup: "warn" }, highlight: ["markup"], tag: "voorbeeld", say: "Bij Studio Noord zegt de footer iets anders dan de markup. Dat is al een verschil op de eigen pagina, en omdat niemand de markup leest, blijft het vaak lang staan.", lines: ["Footer: 'Studio Noord'", "Markup: 'Studio Noord Interieurarchitecten B.V.'"] },
         { at: "markup", flow: [["bron", "markup", "data"]], tag: "voorbeeld", say: "Knip ook de markup uit de bron van waarheid. Dezelfde naam als in de footer, letterlijk.", lines: ["\"name\": \"Van Dijk Installatie\"", "\"description\": \"Plaatst en onderhoudt warmtepompen, cv-installaties en elektra.\"", "\"areaServed\": \"Amersfoort en omgeving\""] },
       ],
       focus: ["bron", "website", "markup", "systeem"],
@@ -688,12 +724,15 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
         highlight: [1],
         takeaway: "Kort genoeg om in tien minuten te schrijven, vast genoeg om jaren uit te knippen.",
       },
-      body: ["Kernzin: 'Van Dijk Installatie plaatst en onderhoudt warmtepompen, cv-installaties en elektra voor woningen en kleine bedrijven in Amersfoort en omgeving.' Dienstenlijst, werkgebied met vijf plaatsen, twee monteurs met naam en certificering, en drie vaste stukken bewijs."],
+      body: [
+        "Kernzin: 'Van Dijk Installatie plaatst en onderhoudt warmtepompen, cv-installaties en elektra voor woningen en kleine bedrijven in Amersfoort en omgeving.' Wat, voor wie en waar, in één zin, zonder 'kwaliteit' of 'vakmanschap'. Dienstenlijst, werkgebied met vijf plaatsen, twee monteurs met naam en certificering, en drie vaste stukken bewijs.",
+        "De kernzin is het moeilijkste deel. Een goede test: lees hem voor aan iemand buiten je bedrijf en vraag wat je doet. Klopt het antwoord, dan is de zin goed. Zet het document daarna op een plek die je team kent; vanaf nu is het de enige bron waaruit je knipt.",
+      ],
       callout: { title: "Van Dijk Installatie", body: "Acht regels. Het bedrijfsprofiel en LinkedIn zijn daarna in twintig minuten aangepast." },
       story: [
-        { at: "bron", state: { bron: "ok" }, highlight: ["bron"], tag: "voorbeeld", say: "De kernzin van Van Dijk is de zin die een systeem letterlijk zou kunnen overnemen.", lines: ["'Van Dijk Installatie plaatst en onderhoudt warmtepompen, cv-installaties en elektra", "voor woningen en kleine bedrijven in Amersfoort en omgeving.'"] },
+        { at: "bron", state: { bron: "ok" }, highlight: ["bron"], tag: "voorbeeld", say: "De kernzin van Van Dijk zegt wat, voor wie en waar, in één zin en zonder bijvoeglijke naamwoorden. Dat is de zin die een systeem letterlijk zou kunnen overnemen.", lines: ["'Van Dijk Installatie plaatst en onderhoudt warmtepompen, cv-installaties en elektra", "voor woningen en kleine bedrijven in Amersfoort en omgeving.'"] },
         { at: "bron", tag: "voorbeeld", say: "Daaronder diensten, werkgebied, de monteurs met naam en certificering, en drie vaste projecten.", lines: ["Werkgebied: Amersfoort, Leusden, Soest, Baarn, Nijkerk", "Monteur: Kees Brouwer, gecertificeerd voor warmtepompen", "Monteur: Ruud Jansen, gecertificeerd voor elektra", "Bewijs: drie vaste projecten, met plaats en jaar"] },
-        { at: "profiel", flow: [["bron", "profiel", "data"], ["bron", "linkedin", "data"]], state: { markup: "ok", profiel: "ok", linkedin: "ok" }, say: "Met die acht regels waren het bedrijfsprofiel en LinkedIn daarna in twintig minuten aangepast." },
+        { at: "profiel", flow: [["bron", "profiel", "data"], ["bron", "linkedin", "data"]], state: { markup: "ok", profiel: "ok", linkedin: "ok" }, say: "Met die acht regels waren het bedrijfsprofiel en LinkedIn daarna in twintig minuten aangepast: knippen en plakken, geen nieuwe tekst bedenken." },
       ],
     },
     {
@@ -711,7 +750,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
           ["Bedrijfsprofiel", "duurzame verwarmingsoplossingen"],
         ],
       },
-      body: ["Je site zegt 'warmtepompen', je bedrijfsprofiel zegt 'duurzame verwarmingsoplossingen'. Is dat een probleem?"],
+      body: ["Je site zegt 'warmtepompen', je bedrijfsprofiel zegt 'duurzame verwarmingsoplossingen'. Voor een klant die beide leest, is het duidelijk dat het om dezelfde dienst gaat. Is dat voor een systeem ook zo, en is het dus een probleem?"],
       story: [
         { at: "profiel", tag: "vraag", say: "Je site en je bedrijfsprofiel noemen dezelfde dienst anders. Is dat een probleem?", lines: ["Website: warmtepompen", "Bedrijfsprofiel: duurzame verwarmingsoplossingen"] },
       ],
@@ -783,10 +822,13 @@ export const aiPresenceAuditScene = buildScene({
         b: { label: "Bron van waarheid zegt", tone: "strong", lines: ["Kantoorinrichting voor kleine kantoren", "Rotterdam en omgeving"] },
         takeaway: "Zo ga je elk kanaal langs: links wat er staat, rechts wat er moet staan.",
       },
-      body: ["Je hebt een bron van waarheid en een lijst met kanalen. Nu leg je ze op elkaar. Veertig minuten voor een gemiddeld MKB-bedrijf, en het levert een lijst afwijkingen op die je op ernst hebt gesorteerd. De drie ergste repareer je vandaag nog; de rest krijgt een datum."],
+      body: [
+        "Je hebt een bron van waarheid en een lijst met kanalen. Nu leg je ze op elkaar: per kanaal wat er staat, naast wat er volgens de bron moet staan. Reken op veertig minuten voor een gemiddeld klein bedrijf.",
+        "Het levert een lijst afwijkingen op die je op ernst sorteert. De drie ergste repareer je vandaag nog; de rest krijgt een datum. Die volgorde (eerst alles zien, dan kiezen) voorkomt dat je een uur aan een detail besteedt terwijl er ergens nog een oud adres staat. De uitkomst is ook de onderbouwing van de dimensie Entiteitshelderheid in de GEO-audit van module 11.",
+      ],
       story: [
         { at: "kanalen", show: ["kanalen", "bron"], say: "Een kanalencheck legt elk kanaal naast je bron van waarheid, en levert een lijst afwijkingen op. Reken op ongeveer veertig minuten voor een klein bedrijf." },
-        { at: "checklist", show: ["checklist"], tag: "voorbeeld", say: "Zo ga je elk kanaal langs: links wat er staat, rechts wat er moet staan.", lines: ["LinkedIn zegt: interieurontwerp voor bedrijven, Rotterdam en Den Haag", "Bron van waarheid: kantoorinrichting voor kleine kantoren, Rotterdam en omgeving"] },
+        { at: "checklist", show: ["checklist"], tag: "voorbeeld", say: "Zo ga je elk kanaal langs: links wat er staat, rechts wat er volgens de bron moet staan. Bij Studio Noord wijkt LinkedIn af in de dienst én in het werkgebied.", lines: ["LinkedIn zegt: interieurontwerp voor bedrijven, Rotterdam en Den Haag", "Bron van waarheid: kantoorinrichting voor kleine kantoren, Rotterdam en omgeving"] },
       ],
     },
     {
@@ -809,13 +851,14 @@ export const aiPresenceAuditScene = buildScene({
         takeaway: "Met plaatsnaam, oud adres en een oude omschrijving vind je de kanalen die je vergeten was.",
       },
       body: [
-        "Zoek je bedrijfsnaam nog een keer, nu met je plaatsnaam erachter, en met een oude naam of een oud adres. Je eigen site telt mee als kanaal, met footer, 'Over ons' en gestructureerde data als aparte regels.",
-        "Leg de bron van waarheid ernaast. Vanaf nu is dit de meetlat; wijzig hem niet tijdens de check. Klopt hij zelf niet, noteer dat als eerste bevinding en werk door.",
+        "Zoek je bedrijfsnaam nog een keer, nu met je plaatsnaam erachter, en met een oude naam of een oud adres. Vergeten kanalen zijn vaak de lastigste: niemand houdt ze bij, maar een systeem leest ze wel. Noteer per kanaal of je het zelf beheert, wanneer het voor het laatst is bijgewerkt en of klanten het gebruiken.",
+        "Je eigen site telt mee als kanaal, met footer, 'Over ons', contactpagina en gestructureerde data als aparte regels.",
+        "Leg de bron van waarheid ernaast. Vanaf nu is dit de meetlat; wijzig hem niet tijdens de check. Pas je hem onderweg aan, dan schuift de meetlat mee met wat je tegenkomt en vind je minder afwijkingen dan er zijn. Klopt hij zelf niet, noteer dat als eerste bevinding en werk door.",
       ],
       story: [
-        { at: "kanalen", flow: [["kanalen", "checklist", "data"]], state: { kanalen: "ok" }, tag: "voorbeeld", say: "Zoek je bedrijfsnaam nog een keer, met plaatsnaam, oud adres of oude omschrijving. Zo vind je vergeten kanalen.", lines: ["'Studio Noord Rotterdam': site, bedrijfsprofiel, LinkedIn", "Met het oude adres: een interieurplatform", "'Studio Noord architecten': een ledenpagina die 'architectenbureau' zegt"] },
+        { at: "kanalen", flow: [["kanalen", "checklist", "data"]], state: { kanalen: "ok" }, tag: "voorbeeld", say: "Zoek je bedrijfsnaam nog een keer, met plaatsnaam, oud adres of oude omschrijving. Vergeten kanalen houdt niemand bij, maar een systeem leest ze wel.", lines: ["'Studio Noord Rotterdam': site, bedrijfsprofiel, LinkedIn", "Met het oude adres: een interieurplatform", "'Studio Noord architecten': een ledenpagina die 'architectenbureau' zegt"] },
         { at: "kanalen", tag: "let-op", say: "Je eigen site telt ook mee, met vier aparte regels. Geef hem niet meteen een 2: die vier plekken zeggen niet altijd hetzelfde.", lines: ["Footer", "'Over ons'", "Contactpagina", "Gestructureerde data (markup)"] },
-        { at: "bron", flow: [{ from: "bron", to: "checklist", kind: "dependency", tone: "data" }], state: { bron: "ok" }, tag: "let-op", say: "De bron van waarheid is nu de meetlat. Wijzig hem niet tijdens de check. Klopt hij zelf niet, noteer dat als eerste bevinding." },
+        { at: "bron", flow: [{ from: "bron", to: "checklist", kind: "dependency", tone: "data" }], state: { bron: "ok" }, tag: "let-op", say: "De bron van waarheid is nu de meetlat. Wijzig hem niet tijdens de check, anders schuift de meetlat mee. Klopt hij zelf niet, noteer dat als eerste bevinding en werk door." },
       ],
     },
     {
@@ -838,14 +881,15 @@ export const aiPresenceAuditScene = buildScene({
         takeaway: "Elk kanaal drie getallen. Elke 0 of 1 wordt een regel op de afwijkingenlijst.",
       },
       body: [
-        "Consistentie: 2 is letterlijk gelijk, 1 herkenbaar maar met andere woorden, 0 afwijkend of tegenstrijdig. Volledigheid: 2 compleet, 1 half, 0 een kaal profiel. Geloofwaardigheid: 2 bewijs aanwezig en actueel, 1 aanwezig maar oud, 0 afwezig.",
-        "Noteer elke afwijking als één regel: kanaal, wat er staat, wat er zou moeten staan. Niet oplossen tijdens het nalopen; eerst de hele lijst.",
+        "Consistentie: komen naam, kernzin, dienstenlijst en locatie overeen met de bron van waarheid? 2 is letterlijk gelijk, 1 herkenbaar maar met andere woorden, 0 afwijkend of tegenstrijdig. Volledigheid: staat alles erop wat het kanaal toestaat? 2 compleet, 1 half, 0 een kaal profiel. Geloofwaardigheid: is er bewijs zichtbaar, zoals reviews met reacties, een casus of een naam met rol? 2 aanwezig en actueel, 1 aanwezig maar oud, 0 afwezig.",
+        "Drie scores, omdat een kanaal op verschillende manieren kan tekortschieten. Een profiel kan letterlijk kloppen maar half leeg zijn, of compleet zijn met bewijs van jaren terug.",
+        "Noteer elke afwijking als één regel: kanaal, wat er staat, wat er zou moeten staan. Niet oplossen tijdens het nalopen; eerst de hele lijst. Wie onderweg repareert, komt niet aan het eind en ziet niet welke afwijking het ergst is.",
       ],
       callout: { title: "Je eigen website", body: "De meeste bedrijven scoren hun site automatisch een 2 op consistentie. Controleer het echt: footer, 'Over ons', de contactpagina en de Organization-markup. Vier plekken, en bij veel sites zeggen ze niet alle vier hetzelfde." },
       story: [
-        { at: "checklist", state: { checklist: "busy" }, tag: "definitie", say: "Drie scores per kanaal, elk van 0 tot 2.", lines: ["Consistentie: 2 letterlijk gelijk, 1 andere woorden, 0 afwijkend of tegenstrijdig", "Volledigheid: 2 compleet, 1 half, 0 een kaal profiel", "Geloofwaardigheid: 2 bewijs actueel, 1 bewijs oud, 0 geen bewijs"] },
-        { at: "checklist", tag: "voorbeeld", say: "Vier regels uit de checklist van Studio Noord.", lines: ["Site, footer: 2, 2, 2", "LinkedIn: 1, 2, 1", "Interieurplatform: 0, 1, 0", "Pinterest: 0, 0, 0"] },
-        { at: "afwijkingen", flow: [{ from: "checklist", to: "afwijkingen", tone: "data", count: 3 }], state: { afwijkingen: "warn" }, tag: "let-op", say: "Elke 0 of 1 wordt een regel: kanaal, wat er staat, wat er moet staan. Niet oplossen tijdens het nalopen, eerst de hele lijst." },
+        { at: "checklist", state: { checklist: "busy" }, tag: "definitie", say: "Drie scores per kanaal, elk van 0 tot 2. Een kanaal kan letterlijk kloppen maar half leeg zijn, of compleet zijn met oud bewijs. Daarom score je ze apart.", lines: ["Consistentie: 2 letterlijk gelijk, 1 andere woorden, 0 afwijkend of tegenstrijdig", "Volledigheid: 2 compleet, 1 half, 0 een kaal profiel", "Geloofwaardigheid: 2 bewijs actueel, 1 bewijs oud, 0 geen bewijs"] },
+        { at: "checklist", tag: "voorbeeld", say: "Vier regels uit de checklist van Studio Noord. Het interieurplatform en Pinterest vallen op: kanalen die niemand meer bijhield.", lines: ["Site, footer: 2, 2, 2", "LinkedIn: 1, 2, 1", "Interieurplatform: 0, 1, 0", "Pinterest: 0, 0, 0"] },
+        { at: "afwijkingen", flow: [{ from: "checklist", to: "afwijkingen", tone: "data", count: 3 }], state: { afwijkingen: "warn" }, tag: "let-op", say: "Elke 0 of 1 wordt een regel: kanaal, wat er staat, wat er moet staan. Repareer nog niets. Wie onderweg repareert, ziet niet welke afwijking het ergst is." },
       ],
     },
     {
@@ -867,10 +911,14 @@ export const aiPresenceAuditScene = buildScene({
         ],
         takeaway: "Bovenaan staat wat klanten nu verkeerd informeert, niet wat het snelst klaar is.",
       },
-      body: ["Eén: verouderd of onjuist op een kanaal dat klanten of systemen gebruiken. Twee: tegenstrijdig tussen kanalen. Drie: afwijkende formulering, zelfde betekenis met andere woorden. Vier: onvolledig. Sorteer. De bovenste drie regels zijn je taak voor vandaag."],
+      body: [
+        "Eén: verouderd of onjuist op een kanaal dat klanten of systemen gebruiken, zoals een oude dienst, een oud adres of een vertrokken collega als contactpersoon. Twee: tegenstrijdig tussen kanalen, zoals twee werkgebieden of twee namen. Drie: afwijkende formulering, zelfde betekenis met andere woorden. Vier: onvolledig, zoals lege velden of geen bewijs.",
+        "De volgorde volgt de schade. Verouderd informeert klanten nu verkeerd: iemand belt een oud nummer, een assistent geeft een oud adres door. Tegenstrijdig dwingt een systeem te kiezen welke versie klopt. Afwijkend maakt je minder eenduidig, maar stuurt niemand de verkeerde kant op. Onvolledig is het minst erg: wat er staat, klopt.",
+        "Sorteer. De bovenste drie regels zijn je taak voor vandaag, ook als er onderaan snellere klusjes staan.",
+      ],
       story: [
-        { at: "ernst", flow: [["afwijkingen", "ernst", "data"]], state: { checklist: "ok" }, tag: "definitie", say: "Vier niveaus van ernst, van ernstig naar minder ernstig.", lines: ["1. Verouderd of onjuist op een kanaal dat klanten of systemen gebruiken", "2. Tegenstrijdig tussen kanalen", "3. Afwijkend: zelfde betekenis, andere woorden", "4. Onvolledig"] },
-        { at: "ernst", state: { ernst: "ok" }, highlight: ["ernst"], tag: "voorbeeld", say: "Vier afwijkingen van Studio Noord, gesorteerd. De bovenste drie zijn je taak voor vandaag.", lines: ["1: leverancierssite met een oud telefoonnummer", "2: footer 'Studio Noord', markup 'Studio Noord Interieurarchitecten B.V.'", "3: 'Over ons' zegt 'werkplekadvies', de dienstenlijst 'kantoorinrichting'", "4: bedrijfsprofiel zonder foto's en openingstijden"] },
+        { at: "ernst", flow: [["afwijkingen", "ernst", "data"]], state: { checklist: "ok" }, tag: "definitie", say: "Vier niveaus van ernst. De volgorde volgt de schade: bovenaan staat wat klanten of systemen nu verkeerd informeert, onderaan wat alleen nog ontbreekt.", lines: ["1. Verouderd of onjuist op een kanaal dat klanten of systemen gebruiken", "2. Tegenstrijdig tussen kanalen", "3. Afwijkend: zelfde betekenis, andere woorden", "4. Onvolledig"] },
+        { at: "ernst", state: { ernst: "ok" }, highlight: ["ernst"], tag: "voorbeeld", say: "Vier afwijkingen van Studio Noord, gesorteerd. Het oude telefoonnummer staat bovenaan: wie dat belt, komt nergens uit. De bovenste drie zijn je taak voor vandaag.", lines: ["1: leverancierssite met een oud telefoonnummer", "2: footer 'Studio Noord', markup 'Studio Noord Interieurarchitecten B.V.'", "3: 'Over ons' zegt 'werkplekadvies', de dienstenlijst 'kantoorinrichting'", "4: bedrijfsprofiel zonder foto's en openingstijden"] },
       ],
     },
     {
@@ -894,12 +942,15 @@ export const aiPresenceAuditScene = buildScene({
         highlight: [2, 3],
         takeaway: "Kort, met de juiste tekst er letterlijk in, zodat de beheerder alleen hoeft te plakken.",
       },
-      body: ["Werk de drie ernstigste afwijkingen nu bij, letterlijk geknipt uit de bron van waarheid. Voor kanalen van derden: stuur een korte correctiemail met de kernzin erin. Zet de overige afwijkingen met een datum in je 90-dagenplan en plan de kanalencheck over drie maanden opnieuw; de scores van vandaag zijn je nulmeting."],
+      body: [
+        "Werk de drie ernstigste afwijkingen nu bij, letterlijk geknipt uit de bron van waarheid. Typ niets opnieuw, want dan maak je precies de kleine verschillen die je net hebt gevonden. Voor kanalen van derden: stuur een korte, vriendelijke correctiemail met de juiste tekst erin, zodat de beheerder alleen hoeft te plakken.",
+        "Zet de overige afwijkingen met een datum in je 90-dagenplan en plan de kanalencheck over drie maanden opnieuw. De scores van vandaag zijn je nulmeting: dan zie je of de afwijkingen echt weg zijn en of er nieuwe bij kwamen. Noteer ook de datum van elke reparatie. Of een onjuiste bewering uit de AI-antwoorden verdwijnt, zie je pas na weken in je volgende meetronde.",
+      ],
       callout: { title: "Niet impulsief verwijderen", body: "Staan er reviews op, verwijzen er sites naar, komen er klanten via? Zo ja: bijwerken naar het minimum uit de bron van waarheid. Zo nee: verwijderen is prima, maar doe het bewust en noteer het." },
       story: [
-        { at: "reparatie", flow: [["ernst", "reparatie", "data"], ["bron", "reparatie", "data"]], state: { reparatie: "ok" }, say: "Werk de drie ernstigste afwijkingen nu bij, letterlijk geknipt uit de bron van waarheid." },
+        { at: "reparatie", flow: [["ernst", "reparatie", "data"], ["bron", "reparatie", "data"]], state: { reparatie: "ok" }, say: "Werk de drie ernstigste afwijkingen nu bij, letterlijk geknipt uit de bron van waarheid. Typ niets opnieuw: dan maak je precies de verschillen die je net hebt gevonden." },
         { at: "reparatie", tag: "voorbeeld", say: "Bij een kanaal van een ander stuur je een korte correctiemail, met de juiste tekst erin. Dan hoeft de beheerder alleen te plakken.", lines: ["Onderwerp: correctie bedrijfsgegevens Studio Noord", "Ons adres is: [adres uit de bron van waarheid]", "Onze omschrijving: 'Kantoorinrichting voor kleine kantoren in Rotterdam en omgeving.'"] },
-        { at: "plan", flow: [["ernst", "plan", "data"]], state: { plan: "ok" }, say: "Zet de overige afwijkingen met een datum in je 90-dagenplan, en plan de kanalencheck over drie maanden opnieuw. De scores van vandaag zijn je nulmeting." },
+        { at: "plan", flow: [["ernst", "plan", "data"]], state: { plan: "ok" }, say: "Zet de overige afwijkingen met een datum in je 90-dagenplan, en plan de kanalencheck over drie maanden opnieuw. De scores van vandaag zijn je nulmeting. Noteer ook wanneer je iets repareerde." },
         { at: "reparatie", tag: "let-op", say: "Verwijder een kanaal niet impulsief. Staan er reviews op of komen er klanten via, werk het dan bij naar het minimum.", lines: ["Wel gebruikt: bijwerken naar naam, kernzin en link", "Niet gebruikt: verwijderen mag, maar bewust, en noteer het"] },
       ],
     },
@@ -923,10 +974,13 @@ export const aiPresenceAuditScene = buildScene({
         ],
         takeaway: "Drie regels vandaag, de rest met een datum. Niets verwijderd zonder dat bewust te kiezen.",
       },
-      body: ["Drie vergeten kanalen: een interieurplatform met een oud adres, een ledenpagina die de studio als 'architectenbureau' omschreef, en een Pinterest-account zonder bedrijfsinformatie. Ernst 1: het oude adres en 'architectenbureau'. Ernst 2: LinkedIn zei 'Rotterdam en Den Haag', de site 'Rotterdam en omgeving'. Ernst 3: 'interieurontwerp' tegenover 'kantoorinrichting'."],
+      body: [
+        "Studio Noord vond elf kanalen, waarvan drie vergeten: een interieurplatform met een oud adres, een ledenpagina bij een ondernemersvereniging die de studio als 'architectenbureau' omschreef, en een Pinterest-account zonder bedrijfsinformatie. Ernst 1: het oude adres en 'architectenbureau'. Ernst 2: LinkedIn zei 'Rotterdam en Den Haag', de site 'Rotterdam en omgeving'. Ernst 3: het bedrijfsprofiel zei 'interieurontwerp' waar de site 'kantoorinrichting' zegt.",
+        "Let op waar de zwaarste fouten zaten: in de kanalen die niemand meer bijhield. De bekende kanalen hadden kleinere afwijkingen. Wie alleen de bekende kanalen naloopt, mist precies de plekken waar een systeem iets onjuists over je leest.",
+      ],
       callout: { title: "Studio Noord", body: "In veertig minuten gescoord; de drie ergste in een half uur opgelost. Pinterest ging op het minimum: naam, kernzin, link." },
       story: [
-        { at: "afwijkingen", state: { afwijkingen: "warn" }, tag: "voorbeeld", say: "Elf kanalen, waarvan drie vergeten.", lines: ["Een interieurplatform met een oud adres", "Een ledenpagina die de studio 'architectenbureau' noemt", "Een Pinterest-account zonder bedrijfsinformatie"] },
+        { at: "afwijkingen", state: { afwijkingen: "warn" }, tag: "voorbeeld", say: "Elf kanalen, waarvan drie vergeten. Juist in die drie zaten de zwaarste fouten, omdat niemand ze meer bijhield.", lines: ["Een interieurplatform met een oud adres", "Een ledenpagina die de studio 'architectenbureau' noemt", "Een Pinterest-account zonder bedrijfsinformatie"] },
         { at: "reparatie", state: { reparatie: "ok" }, highlight: ["reparatie"], tag: "voorbeeld", say: "In veertig minuten gescoord, de drie ergste in een half uur opgelost.", lines: ["Ernst 1: oud adres en 'architectenbureau', vandaag bijgewerkt", "Ernst 2: LinkedIn 'Rotterdam en Den Haag', vandaag bijgewerkt", "Ernst 3: 'interieurontwerp' tegenover 'kantoorinrichting', met datum gepland", "Ernst 4: Pinterest op het minimum: naam, kernzin, link"] },
       ],
       metrics: [{ id: "kanalen", label: "Kanalen", value: "11, waarvan 3 vergeten" }],
@@ -943,7 +997,7 @@ export const aiPresenceAuditScene = buildScene({
         a: { label: "Interieurplatform", tone: "neutral", lines: ["Adres: het adres van voor de verhuizing"] },
         b: { label: "Bedrijfsprofiel", tone: "neutral", lines: ["Dienst: interieurontwerp", "De site zegt: kantoorinrichting"] },
       },
-      body: ["Twee afwijkingen bij Studio Noord: een oud adres op een interieurplatform, en 'interieurontwerp' op het bedrijfsprofiel waar de site 'kantoorinrichting' zegt. Welke repareer je eerst?"],
+      body: ["Twee afwijkingen bij Studio Noord: een oud adres op een interieurplatform, en 'interieurontwerp' op het bedrijfsprofiel waar de site 'kantoorinrichting' zegt. De dienstomschrijving voelt belangrijker, want die gaat over wat je doet. Welke repareer je eerst?"],
       story: [
         { at: "afwijkingen", tag: "vraag", say: "Twee afwijkingen, maar je hebt tijd voor één. Welke repareer je eerst?", lines: ["Interieurplatform: het adres van voor de verhuizing", "Bedrijfsprofiel: 'interieurontwerp', waar de site 'kantoorinrichting' zegt"] },
       ],
@@ -1016,12 +1070,15 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
         ],
         takeaway: "Een gewone pagina van een klein bedrijf, en toch de bron onder het antwoord.",
       },
-      body: ["We nemen de warmtepomppagina van Van Dijk Installatie uit elkaar. Die pagina trekt twee derde van alle AI-verkeer van het bedrijf, en in de nulmeting was het de enige pagina die geciteerd werd. Het is een gewone pagina van een gewoon installatiebedrijf; dat is precies waarom hij geschikt is."],
+      body: [
+        "We nemen de warmtepomppagina van Van Dijk Installatie uit elkaar. Die pagina trekt twee derde van alle AI-verkeer van het bedrijf, en in de nulmeting was het de enige pagina die geciteerd werd. Het is een gewone pagina van een gewoon installatiebedrijf; dat is precies waarom hij geschikt is.",
+        "Het bedrijf had de cijfers al; ze stonden in een spreadsheet van de monteur die de opleveringen deed. Het verschil met de oude pagina zat dus niet in nieuwe kennis, maar in wat er op de pagina kwam en in welke volgorde. Dat maakt deze les bruikbaar: de meeste bedrijven hebben zulke kennis ook, alleen niet op hun site.",
+      ],
       callout: { title: "Van Dijk Installatie", body: "De pagina heet 'Is een warmtepomp zinvol voor mijn woning uit de jaren 80?' en is herschreven vanuit een pagina die 'Warmtepompen' heette. Het bedrijf had de cijfers al; ze stonden in een spreadsheet van de monteur." },
       story: [
         { at: "nieuw", show: ["nieuw"], tag: "voorbeeld", say: "De warmtepomppagina van Van Dijk Installatie trekt twee derde van het AI-verkeer van het bedrijf. In de nulmeting was het de enige geciteerde pagina." },
         { at: "systeem", flow: [["nieuw", "systeem", "data"]], state: { systeem: "ok" }, tag: "voorbeeld", say: "Een huiseigenaar stelt een vraag. Het antwoord noemt de pagina van Van Dijk als bron.", lines: ["Vraag: 'Is een warmtepomp zinvol voor mijn woning uit de jaren 80?'", "Antwoord: 'Vaak wel, als dak en spouw geïsoleerd zijn.'", "'Een installateur uit Amersfoort publiceert het verbruik van veertig eigen projecten.'"] },
-        { at: "nieuw", tag: "let-op", say: "De cijfers had het bedrijf al. Ze stonden in een spreadsheet van de monteur, niet op de site." },
+        { at: "nieuw", tag: "let-op", say: "De cijfers had het bedrijf al. Ze stonden in een spreadsheet van de monteur, niet op de site. Het verschil zat dus niet in nieuwe kennis, maar in wat er op de pagina kwam." },
       ],
     },
     {
@@ -1045,10 +1102,13 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
         note: "Geen auteur, geen cijfers, geen datum.",
         takeaway: "Elke zin hierop kan elke installateur in het land ook schrijven.",
       },
-      body: ["Kop: 'Warmtepompen'. Eerste alinea over 25 jaar ervaring en vakmanschap. Opsomming van merken. Contactformulier. Geen auteur, geen cijfers, geen datum."],
+      body: [
+        "Kop: 'Warmtepompen'. Eerste alinea over 25 jaar ervaring en vakmanschap. Opsomming van merken. Contactformulier. Geen auteur, geen cijfers, geen datum.",
+        "Er staat niets fout op. Het probleem is dat elke zin uitwisselbaar is. Een systeem dat een vraag beantwoordt, zoekt een passage die die vraag beantwoordt. 'Wij staan voor kwaliteit' beantwoordt geen enkele vraag van een huiseigenaar, en kan net zo goed op de site van elke andere installateur staan.",
+      ],
       story: [
         { at: "oud", show: ["oud"], tag: "voorbeeld", say: "De oude pagina heette 'Warmtepompen'. Algemene tekst over ervaring en merken, en een contactformulier.", lines: ["'Al 25 jaar uw vakman in Amersfoort en omgeving.'", "'Wij staan voor kwaliteit en vakmanschap.'", "'Wij werken met alle bekende merken.'"] },
-        { at: "oud", flow: [["oud", "systeem", "data"]], state: { oud: "warn", systeem: "warn" }, tag: "let-op", say: "Geen auteur, geen cijfers, geen datum. Elke zin hierop kan elke installateur in het land ook schrijven." },
+        { at: "oud", flow: [["oud", "systeem", "data"]], state: { oud: "warn", systeem: "warn" }, tag: "let-op", say: "Geen auteur, geen cijfers, geen datum. Er staat niets fout op, maar elke zin kan elke installateur in het land ook schrijven, en geen zin beantwoordt de vraag van een huiseigenaar." },
       ],
       dim: ["nieuw"],
       metrics: [{ id: "verschil", label: "Verschil", value: "zelfde kennis, andere volgorde" }],
@@ -1068,13 +1128,13 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
         takeaway: "Rechts staat de vraag van de klant als kop, met direct een stellig antwoord, een voorbehoud en een belofte.",
       },
       body: [
-        "De kop is letterlijk een vraag uit de vragenset, in de woorden van de klant. Geen banner, geen slogan, geen 'welkom bij' erboven. Een systeem dat een vraag matcht op een pagina, herkent de vraag.",
-        "Daarna twee zinnen antwoord: stellig, met een voorbehoud dat klopt, en met een belofte van wat volgt. Dit is de alinea die in de nulmeting letterlijk werd geciteerd.",
+        "De kop is letterlijk een vraag uit de prompt set, de vaste vragen waarmee Van Dijk zijn zichtbaarheid meet, in de woorden van de klant. Niet 'Warmtepompen jaren 80' en niet 'Onze warmtepompoplossingen'. Geen banner, geen slogan, geen 'welkom bij' erboven. Een systeem dat een vraag matcht op een pagina, herkent de vraag, en de kop bepaalt wat het als onderwerp van de pagina ziet.",
+        "Daarna twee zinnen antwoord: stellig, met een voorbehoud dat klopt, en met een belofte van wat volgt. Stellig betekent: eerst het antwoord, dan pas de uitleg. Het voorbehoud ('als dak en spouw geïsoleerd zijn') maakt het antwoord eerlijker en daardoor bruikbaarder als bron. Dit is de alinea die in de nulmeting letterlijk werd geciteerd.",
       ],
       story: [
         { at: "nieuw", flow: [{ from: "oud", to: "nieuw", kind: "arrow", tone: "data" }], state: { nieuw: "idle", oud: "idle", systeem: "idle" }, say: "Zelfde bedrijf, zelfde kennis, andere volgorde. Kijk eerst naar de bovenkant van de pagina." },
-        { at: "antwoord", flow: [{ from: "antwoord", to: "nieuw", kind: "dependency", tone: "data" }], tag: "voorbeeld", say: "De kop is letterlijk een vraag uit de vragenset, in de woorden van de klant. Een systeem dat een vraag zoekt, herkent hem zo makkelijker.", lines: ["Oud: 'Warmtepompen'", "Nieuw: 'Is een warmtepomp zinvol voor mijn woning uit de jaren 80?'"] },
-        { at: "antwoord", state: { antwoord: "ok" }, tag: "definitie", say: "Daarna twee zinnen antwoord: stellig, met een voorbehoud dat klopt, en een belofte van wat volgt. Dit heet directheid.", lines: ["'In de meeste gevallen wel, als dak en spouw geïsoleerd zijn.'", "'Hieronder zie je wat veertig woningen na een jaar verbruikten.'", "Deze alinea werd in de nulmeting letterlijk geciteerd."] },
+        { at: "antwoord", flow: [{ from: "antwoord", to: "nieuw", kind: "dependency", tone: "data" }], tag: "voorbeeld", say: "De kop is letterlijk een vraag uit de prompt set, de vaste vragen waarmee Van Dijk zijn zichtbaarheid meet. Een systeem zoekt bij een vraag een passage die erop past, en herkent deze kop direct.", lines: ["Oud: 'Warmtepompen'", "Nieuw: 'Is een warmtepomp zinvol voor mijn woning uit de jaren 80?'"] },
+        { at: "antwoord", state: { antwoord: "ok" }, tag: "definitie", say: "Daarna twee zinnen antwoord: stellig, met een voorbehoud dat klopt, en een belofte van wat volgt. Dit heet directheid: eerst het antwoord, dan de uitleg.", lines: ["'In de meeste gevallen wel, als dak en spouw geïsoleerd zijn.'", "'Hieronder zie je wat veertig woningen na een jaar verbruikten.'", "Deze alinea werd in de nulmeting letterlijk geciteerd."] },
       ],
     },
     {
@@ -1097,12 +1157,13 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
       },
       body: [
         "Veertig projecten, per rij bouwjaar, isolatieniveau, verbruik vooraf berekend en verbruik na een jaar. Geanonimiseerd, maar echt. Deze tabel staat nergens anders op internet. Dit is de reden dat deze pagina de bron is en niet de pagina van de fabrikant.",
-        "Boven de tabel staat één zin methode: eigen opleveringen van 2022 tot en met 2024, verbruikscijfers van de klant na twaalf maanden. Dat maakt de tabel controleerbaar.",
+        "Een fabrikant kan zeggen wat een warmtepomp in theorie verbruikt. Alleen Van Dijk kan laten zien wat veertig woningen na een jaar echt verbruikten, ook waar het tegenviel: de woning uit 1986 met enkel glas verbruikte meer dan berekend. Juist zo'n rij maakt de tabel geloofwaardig.",
+        "Boven de tabel staat één zin methode: eigen opleveringen van 2022 tot en met 2024, verbruikscijfers van de klant na twaalf maanden. Dat maakt de tabel controleerbaar, en vertelt een lezer of systeem dat dit eigen data is, geen overgenomen cijfers.",
       ],
       story: [
         { at: "tabel", flow: [{ from: "tabel", to: "nieuw", kind: "dependency", tone: "data" }], tag: "meting", say: "Een tabel met veertig eigen projecten: bouwjaar, isolatie, verbruik vooraf berekend en verbruik na een jaar.", lines: ["1982, dak en spouw: berekend 3.900 kWh, na een jaar 3.700 kWh", "1986, dak, enkel glas: berekend 4.600 kWh, na een jaar 5.100 kWh", "1979, volledig na-geïsoleerd: berekend 3.400 kWh, na een jaar 3.300 kWh"] },
-        { at: "tabel", state: { tabel: "ok" }, tag: "definitie", say: "Dit is originele bijdrage en bewijs: deze cijfers staan nergens anders. Waarschijnlijk citeert een systeem daarom deze pagina, en niet die van de fabrikant." },
-        { at: "tabel", highlight: ["tabel"], tag: "let-op", say: "Boven de tabel staat één zin over de methode. Daardoor kan een lezer controleren waar de cijfers vandaan komen.", lines: ["Eigen opleveringen van 2022 tot en met 2024", "Verbruikscijfers van de klant na twaalf maanden", "Geanonimiseerd, maar echt"] },
+        { at: "tabel", state: { tabel: "ok" }, tag: "definitie", say: "Dit is originele bijdrage en bewijs: cijfers die nergens anders staan. Een fabrikant weet wat een pomp in theorie verbruikt, alleen Van Dijk wat veertig woningen echt verbruikten." },
+        { at: "tabel", highlight: ["tabel"], tag: "let-op", say: "Boven de tabel staat één zin over de methode, zodat een lezer kan controleren waar de cijfers vandaan komen. En de rij uit 1986, waar het tegenviel, staat er gewoon in.", lines: ["Eigen opleveringen van 2022 tot en met 2024", "Verbruikscijfers van de klant na twaalf maanden", "Geanonimiseerd, maar echt"] },
       ],
     },
     {
@@ -1125,14 +1186,15 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
         takeaway: "Elk onderdeel kort, en alles eindigt in één stap die de lezer kan zetten.",
       },
       body: [
-        "Drie kopjes nuance per woningtype, drie tot vier zinnen elk. Eén regel auteur: naam, rol, reden. Drie veelgestelde vragen die aan de telefoon gesteld worden, geen twaalf.",
-        "Een zichtbare datum 'laatst gecontroleerd', ook als dateModified in de markup. En één knop: 'Plan een beoordeling aan huis'. Een AI-bezoeker komt controleren en wil dan handelen.",
+        "Drie kopjes nuance per woningtype, drie tot vier zinnen elk, over wanneer het wel en niet werkt. Hier vindt een AI-systeem de voorbehouden die het nodig heeft voor een genuanceerd antwoord. Eén regel auteur: naam, rol en reden. Dat ontbrak op de oude pagina helemaal.",
+        "Drie veelgestelde vragen die aan de telefoon gesteld worden, geen twaalf, elk met een antwoord van twee tot drie zinnen. Twaalf verzonnen vragen maken de pagina langer, niet beter.",
+        "Een zichtbare datum 'laatst gecontroleerd', ook als dateModified in de markup: het datumveld in de gestructureerde data. En één knop: 'Plan een beoordeling aan huis'. Geen drie knoppen, geen pop-up. Een AI-bezoeker komt controleren wat hij las en wil dan handelen.",
       ],
       story: [
-        { at: "nieuw", tag: "voorbeeld", say: "Drie kopjes nuance per woningtype, elk drie tot vier zinnen. Daarna drie vragen die aan de telefoon gesteld worden, geen twaalf.", lines: ["Jaren-60-woning", "Jaren-80-woning", "Rijtjeshuis met plat dak"] },
-        { at: "auteur", flow: [{ from: "auteur", to: "nieuw", kind: "dependency", tone: "data" }], state: { auteur: "ok" }, tag: "definitie", say: "Eén regel auteur: naam, rol en de reden dat hij het weet. Dat is expertise.", lines: ["Kees Brouwer, monteur, plaatste 140 warmtepompen"] },
-        { at: "datum", flow: [{ from: "datum", to: "nieuw", kind: "dependency", tone: "data" }], state: { datum: "ok" }, say: "Een zichtbare datum 'laatst gecontroleerd', ook als dateModified in de markup. En één knop: 'Plan een beoordeling aan huis'.", lines: ["Laatst gecontroleerd: 4 maart 2026"] },
-        { at: "systeem", flow: [["nieuw", "systeem", "data"]], state: { nieuw: "ok", systeem: "ok" }, say: "Wie via een AI-antwoord komt, wil vaak controleren wat er stond. Daarna moet er één duidelijke volgende stap zijn." },
+        { at: "nieuw", tag: "voorbeeld", say: "Drie kopjes nuance per woningtype, elk drie tot vier zinnen over wanneer het wel en niet werkt. Daarna drie vragen die echt aan de telefoon gesteld worden, geen twaalf verzonnen.", lines: ["Jaren-60-woning", "Jaren-80-woning", "Rijtjeshuis met plat dak"] },
+        { at: "auteur", flow: [{ from: "auteur", to: "nieuw", kind: "dependency", tone: "data" }], state: { auteur: "ok" }, tag: "definitie", say: "Eén regel auteur: naam, rol en de reden dat hij het weet. Dat is expertise, en op de oude pagina ontbrak het helemaal.", lines: ["Kees Brouwer, monteur, plaatste 140 warmtepompen"] },
+        { at: "datum", flow: [{ from: "datum", to: "nieuw", kind: "dependency", tone: "data" }], state: { datum: "ok" }, say: "Een zichtbare datum 'laatst gecontroleerd', ook als dateModified: het datumveld in de markup. En één knop: 'Plan een beoordeling aan huis'.", lines: ["Laatst gecontroleerd: 4 maart 2026"] },
+        { at: "systeem", flow: [["nieuw", "systeem", "data"]], state: { nieuw: "ok", systeem: "ok" }, say: "Wie via een AI-antwoord komt, wil vaak controleren wat er stond. Daarna moet er één duidelijke volgende stap zijn, geen keuze uit drie knoppen of een pop-up." },
       ],
     },
     {
@@ -1150,12 +1212,13 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
         takeaway: "Een pagina die geciteerd wordt, heeft nog steeds werk te doen.",
       },
       body: [
-        "De tabel staat als afbeelding op de pagina, omdat dat er netter uitzag. Voor een systeem is dat een plaatje zonder inhoud; zet hem als echte HTML-tabel neer. De pagina verwijst nergens naar een bron van buiten. En hij noemt 'Amersfoort en omgeving', maar niet de plaatsnamen uit het werkgebied.",
+        "De tabel staat als afbeelding op de pagina, omdat dat er netter uitzag. Voor een systeem is dat een plaatje zonder inhoud: het sterkste deel van de pagina is dan voor een systeem onleesbaar. Zet hem als echte HTML-tabel neer, met een kop per kolom. Minder mooi, veel bruikbaarder.",
+        "De pagina verwijst nergens naar een bron van buiten, terwijl de uitspraak over isolatie en rendement op een publieke richtlijn rust. Noem die bron met naam en jaar. En de pagina noemt 'Amersfoort en omgeving', maar niet de plaatsnamen uit het werkgebied. Voor de lokale vragen in de prompt set scheelt dat; één zin met de plaatsnamen is genoeg.",
         "'Goed' is niet 'af'. Elke bronpagina heeft zulke punten.",
       ],
       story: [
-        { at: "tabel", state: { tabel: "warn" }, highlight: ["tabel"], tag: "let-op", say: "De tabel staat als afbeelding op de pagina, omdat dat er netter uitzag. Een systeem kan de cijfers daarin lastig of niet lezen.", lines: ["Nu: projecten.png", "Beter: een echte HTML-tabel met veertig rijen tekst"] },
-        { at: "nieuw", state: { nieuw: "warn" }, tag: "let-op", say: "De pagina verwijst nergens naar een bron van buiten, en noemt geen plaatsnamen uit het werkgebied.", lines: ["Nu: 'Amersfoort en omgeving'", "Beter: Amersfoort, Leusden, Soest, Baarn, Nijkerk", "Beter: één verwijzing naar een publieke bron, met naam en jaar"] },
+        { at: "tabel", state: { tabel: "warn" }, highlight: ["tabel"], tag: "let-op", say: "De tabel staat als afbeelding op de pagina, omdat dat er netter uitzag. Een systeem leest cijfers in een plaatje lastig of niet. Zo wordt het sterkste deel van de pagina onzichtbaar.", lines: ["Nu: projecten.png", "Beter: een echte HTML-tabel met veertig rijen tekst"] },
+        { at: "nieuw", state: { nieuw: "warn" }, tag: "let-op", say: "De pagina verwijst nergens naar een bron van buiten, terwijl de uitspraak over isolatie op een publieke richtlijn rust. En hij noemt geen plaatsnamen uit het werkgebied.", lines: ["Nu: 'Amersfoort en omgeving'", "Beter: Amersfoort, Leusden, Soest, Baarn, Nijkerk", "Beter: één verwijzing naar een publieke bron, met naam en jaar"] },
       ],
     },
     {
@@ -1169,7 +1232,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
         at: "nieuw",
         numbered: true,
         items: [
-          { text: "Kop: een vraag uit de vragenset" },
+          { text: "Kop: een vraag uit de prompt set" },
           { text: "Twee zinnen antwoord" },
           { text: "Tabel uit veertig eigen projecten, met één zin methode" },
           { text: "Nuance per woningtype en een auteur met reden" },
@@ -1253,11 +1316,14 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
         highlight: [1, 2, 3],
         takeaway: "Is dit van vorige maand of van drie jaar terug, en welk onderzoek? Lezer en systeem kunnen het niet zien.",
       },
-      body: ["Een pagina zonder datum kan drie jaar oud zijn; een systeem weet dat niet en een klant ook niet. Een pagina die beweert zonder te verwijzen, vraagt om vertrouwen zonder het te verdienen. Beide zijn in een uur te repareren, en beide worden door bijna elk MKB-bedrijf overgeslagen."],
+      body: [
+        "Een pagina zonder datum kan drie jaar oud zijn; een systeem weet dat niet en een klant ook niet. Bij een onderwerp waar regels, prijzen of cijfers veranderen, is dat precies de vraag die een lezer stelt: klopt dit nog?",
+        "Een pagina die beweert zonder te verwijzen, vraagt om vertrouwen zonder het te verdienen. 'Onderzoek toont aan' zonder te zeggen welk onderzoek, kan niemand nagaan. Beide zijn in een uur te repareren, en beide worden door bijna elk klein bedrijf overgeslagen, omdat de pagina er zonder datum en bron precies hetzelfde uitziet.",
+      ],
       story: [
         { at: "pagina", show: ["pagina"], tag: "voorbeeld", say: "Het slot van Mira's artikel over feedback geven, zoals het anderhalf jaar online stond.", lines: ["'Veel startende leidinggevenden vinden feedback geven het lastigst.'", "'Onderzoek toont aan dat feedback vaak te laat komt.'", "Geen datum, geen verwijzing"] },
         { at: "systeem", flow: [["pagina", "systeem", "data"]], state: { systeem: "warn" }, tag: "let-op", say: "Zonder datum kan de pagina drie jaar oud zijn, en een systeem of klant ziet dat niet. Een bewering zonder bron vraagt om vertrouwen zonder het te verdienen." },
-        { at: "pagina", say: "Beide zijn in een uur te repareren, en toch worden ze vaak overgeslagen." },
+        { at: "pagina", say: "Beide zijn in een uur te repareren, en toch worden ze vaak overgeslagen. Niemand mist ze: de pagina ziet er zonder datum en bron precies hetzelfde uit." },
       ],
     },
     {
@@ -1277,10 +1343,13 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
         ],
         takeaway: "Twee losse signalen: het een zegt dat het klopt, het ander waarop het rust.",
       },
-      body: ["Een bron is pas een bron als hij actueel is en op iets rust. Dat zijn twee aparte signalen: versheid (zichtbaar bijgewerkt, met datum) en verwijzingen (rust op bronnen die je noemt)."],
+      body: [
+        "Een bron is pas een bron als hij actueel is en op iets rust. Dat zijn twee aparte signalen. Versheid, in het vak freshness: de pagina laat zien dat hij is bijgewerkt, met een datum. Verwijzingen: de pagina rust op bronnen die hij noemt.",
+        "Ze zijn apart, omdat ze elk een andere vraag beantwoorden. Versheid zegt: dit klopt nog. Verwijzingen zeggen: hier komt het vandaan. Een pagina van vorige week zonder bron is actueel maar niet controleerbaar; een pagina vol bronnen uit 2019 is controleerbaar maar misschien achterhaald.",
+      ],
       story: [
-        { at: "datum", show: ["datum"], state: { systeem: "idle" }, tag: "definitie", say: "Versheid: de pagina laat zien dat hij is bijgewerkt, met een datum.", lines: ["Bij Mira: laatst gecontroleerd, met wat er veranderde"] },
-        { at: "extern", show: ["extern"], tag: "definitie", say: "Verwijzingen: de pagina rust op bronnen die hij noemt.", lines: ["Bij Mira: een publiek rapport, met jaar en link"] },
+        { at: "datum", show: ["datum"], state: { systeem: "idle" }, tag: "definitie", say: "Versheid, in het vak freshness: de pagina laat zien dat hij is bijgewerkt, met een datum. Zo weet een lezer of systeem dat wat er staat nog klopt.", lines: ["Bij Mira: laatst gecontroleerd, met wat er veranderde"] },
+        { at: "extern", show: ["extern"], tag: "definitie", say: "Verwijzingen: de pagina rust op bronnen die hij noemt. Zo kan een lezer of systeem nagaan waar een bewering vandaan komt.", lines: ["Bij Mira: een publiek rapport, met jaar en link"] },
       ],
     },
     {
@@ -1307,7 +1376,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
       ],
       callout: { title: "Niet de datum aanpassen zonder iets te veranderen", body: "Een script dat elke maand de datum ophoogt terwijl de inhoud gelijk blijft, is precies het soort truc dat systemen leren herkennen. Als er niets veranderde, is 'gecontroleerd, nog actueel' ook een eerlijke regel." },
       story: [
-        { at: "datum", flow: [{ from: "datum", to: "pagina", kind: "dependency", tone: "data" }], state: { datum: "ok" }, tag: "voorbeeld", say: "Zet een zichtbare controledatum op de pagina, niet alleen de publicatiedatum. Met één regel over wat er veranderde.", lines: ["Laatst gecontroleerd: 12 maart 2026", "Gewijzigd: cijfers bijgewerkt van 48 naar 60 trajecten."] },
+        { at: "datum", flow: [{ from: "datum", to: "pagina", kind: "dependency", tone: "data" }], state: { datum: "ok" }, tag: "voorbeeld", say: "Zet een zichtbare controledatum op de pagina, niet alleen de publicatiedatum. Met één regel over wat er veranderde, zodat je ziet dat er echt is gekeken.", lines: ["Laatst gecontroleerd: 12 maart 2026", "Gewijzigd: cijfers bijgewerkt van 48 naar 60 trajecten."] },
         { at: "markup", flow: [{ from: "markup", to: "datum", kind: "dependency", tone: "data" }], state: { markup: "ok" }, tag: "definitie", say: "dateModified is het datumveld in de gestructureerde data. Het noemt dezelfde datum als de pagina.", lines: ["\"dateModified\": \"2026-03-12\""] },
         { at: "datum", tag: "let-op", say: "Hoog de datum niet op zonder iets te controleren. Dan zegt de datum niets meer. Veranderde er niets, schrijf dan 'gecontroleerd, nog actueel'." },
       ],
@@ -1328,13 +1397,14 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
       },
       body: [
         "Een bewering met een bron is controleerbaar; een bewering zonder bron is een mening. Citeer publieke instanties, onderzoeksinstellingen, branchenormen, de fabrikant voor specificaties. Niet: pagina's van concurrenten, blogs zonder auteur, of 'onderzoek toont aan' zonder te zeggen welk.",
-        "Citeer in de tekst, met naam en jaar, en waar mogelijk een link naar de precieze pagina.",
+        "Het voelt tegenstrijdig om op je eigen pagina naar anderen te verwijzen. Maar een bewering die een lezer kan nagaan, is sterker dan een die hij moet geloven. En je eigen cijfer wint aan waarde als je laat zien hoe het zich verhoudt tot een publieke bron, ook als ze verschillen.",
+        "Citeer in de tekst, met naam en jaar, en waar mogelijk een link naar de precieze pagina. Geen literatuurlijst onderaan: daar leest niemand hem, en de bewering en de bron horen bij elkaar.",
       ],
       callout: { title: "Mira: eigen cijfer naast een externe bron", body: "'In mijn praktijk kwam 34 van de 60 startende leidinggevenden met feedback geven als eerste vraag.' Daarnaast een rapport met naam en jaar, en eerlijk over het verschil. Eigen bewijs, externe bron, en de grens ertussen." },
       story: [
         { at: "extern", flow: [{ from: "pagina", to: "extern", kind: "arrow", tone: "data" }], tag: "definitie", say: "Een bewering met een bron is controleerbaar. Een bewering zonder bron is een mening.", lines: ["Wel: publieke instanties, onderzoeksinstellingen, branchenormen", "Wel: de fabrikant, voor specificaties", "Niet: concurrenten, blogs zonder auteur, 'onderzoek toont aan' zonder te zeggen welk"] },
-        { at: "eigen", flow: [["eigen", "pagina", "data"]], state: { eigen: "ok" }, tag: "voorbeeld", say: "Mira zet haar eigen cijfer naast een externe bron, en is eerlijk over het verschil.", lines: ["'In mijn praktijk kwam 34 van de 60 startende leidinggevenden met feedback geven als eerste vraag.'", "'Een publiek rapport (naam, jaar, link) ziet hetzelfde bij grote organisaties.'", "'Mijn cijfer gaat over kleine teams.'"] },
-        { at: "extern", state: { extern: "ok" }, tag: "let-op", say: "Citeer in de tekst zelf, met naam en jaar, en waar het kan een link naar de precieze pagina. Geen literatuurlijst onderaan." },
+        { at: "eigen", flow: [["eigen", "pagina", "data"]], state: { eigen: "ok" }, tag: "voorbeeld", say: "Mira zet haar eigen cijfer naast een externe bron, en is eerlijk over het verschil. Eigen bewijs, een externe bron, en de grens ertussen.", lines: ["'In mijn praktijk kwam 34 van de 60 startende leidinggevenden met feedback geven als eerste vraag.'", "'Een publiek rapport (naam, jaar, link) ziet hetzelfde bij grote organisaties.'", "'Mijn cijfer gaat over kleine teams.'"] },
+        { at: "extern", state: { extern: "ok" }, tag: "let-op", say: "Citeer in de tekst zelf, met naam en jaar, en waar het kan een link naar de precieze pagina. Geen literatuurlijst onderaan: de bewering en de bron horen bij elkaar." },
       ],
     },
     {
@@ -1357,10 +1427,13 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
         ],
         takeaway: "Vijf handelingen in een kwartier, en de pagina blijft laten zien dat hij klopt.",
       },
-      body: ["Per bronpagina, bij de meeste bedrijven drie tot vijf: lees hem als een klant, controleer elke externe link, voeg nieuwe eigen cijfers toe, pas de zichtbare datum en dateModified aan met de wijzigingsregel, en noteer de datum in je maandafspraak. Van Dijk voegt elk kwartaal de nieuwe opleveringen aan de tabel toe."],
+      body: [
+        "Per bronpagina, bij de meeste bedrijven drie tot vijf: lees hem als een klant, controleer elke externe link, voeg nieuwe eigen cijfers toe, pas de zichtbare datum en dateModified aan met de wijzigingsregel, en noteer de datum in je maandafspraak.",
+        "Externe links breken ongemerkt: een rapport verhuist, een pagina verdwijnt. Een dode link onder een bewering is erger dan geen link, want hij laat zien dat niemand meer kijkt. Van Dijk voegt elk kwartaal de nieuwe opleveringen aan de tabel toe; zo groeit het bewijs mee en klopt de controledatum ook echt.",
+      ],
       story: [
         { at: "ronde", flow: [{ from: "ronde", to: "pagina", kind: "arrow", tone: "event" }], highlight: ["ronde"], tag: "voorbeeld", say: "Per bronpagina een kwartier per kwartaal. Bij de meeste bedrijven gaat het om drie tot vijf pagina's.", lines: ["1. Lees de pagina als een klant", "2. Klik elke externe link na", "3. Voeg nieuwe eigen cijfers toe", "4. Pas datum en dateModified aan, met wijzigingsregel, en noteer het"] },
-        { at: "pagina", state: { ronde: "ok", pagina: "ok" }, tag: "voorbeeld", say: "Van Dijk zet elk kwartaal de nieuwe opleveringen in de tabel van de warmtepomppagina." },
+        { at: "pagina", state: { ronde: "ok", pagina: "ok" }, tag: "voorbeeld", say: "Van Dijk zet elk kwartaal de nieuwe opleveringen in de tabel van de warmtepomppagina. Zo groeit het bewijs mee, en klopt de controledatum ook echt." },
       ],
     },
     {
@@ -1400,12 +1473,12 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
           "[verder geen datum op de pagina]",
         ],
       },
-      body: ["Een pagina toont 'Gepubliceerd: 2021'. Wat zegt dat over actualiteit?"],
+      body: ["Een pagina toont 'Gepubliceerd: 14 mei 2021', en verder geen datum. Wat zegt dat over hoe actueel hij is, en wat doe je ermee?"],
       story: [
         { at: "pagina", tag: "vraag", say: "Een pagina toont alleen 'Gepubliceerd: 14 mei 2021'. Wat zegt dat over hoe actueel hij is?", lines: ["'Zo geef je feedback in je eerste maanden als leidinggevende'", "Gepubliceerd: 14 mei 2021", "Verder geen datum op de pagina"] },
       ],
       choice: {
-        prompt: "Wat doe je met die pagina?",
+        prompt: "Wat zegt die datum, en wat doe je ermee?",
         options: [
           { id: "controle", label: "Niets: voeg een controledatum met wijzigingsregel toe en houd dateModified gelijk", correct: true, note: "De pagina kan daarna tien keer gecontroleerd zijn, of nooit. De controledatum zegt het, de wijzigingsregel bewijst het, en de markup zegt hetzelfde.", flow: [{ from: "datum", to: "pagina", kind: "dependency", tone: "data" }], state: { datum: "ok", markup: "ok" } },
           { id: "ophogen", label: "Dat hij oud is: zet er de datum van vandaag op", correct: false, note: "De datum aanpassen zonder te controleren is precies het soort truc dat systemen leren herkennen en dat lezers verliest. Pas hem aan als je echt hebt gecontroleerd.", state: { datum: "error", systeem: "warn" } },
@@ -1472,10 +1545,13 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         b: { label: "Drie concurrenten", tone: "strong", lines: ["Alle drie hebben meer pagina's over het onderwerp dan Van Dijk.", "Dat is een patroon."] },
         takeaway: "Pas als dezelfde factor bij meer concurrenten terugkomt, weet je waar je werk ligt.",
       },
-      body: ["Een hypothese over één concurrent kan toeval zijn; dezelfde factor die bij drie concurrenten terugkomt, is een patroon. Deze oefening vult het raster voor drie bedrijven naast jezelf. Veertig minuten, in één zitting: wie het over dagen verspreidt, gaat tussendoor anders kijken."],
+      body: [
+        "Een hypothese over één concurrent kan toeval zijn; dezelfde factor die bij drie concurrenten terugkomt, is een patroon. Deze oefening vult het raster uit de vorige les voor drie bedrijven naast jezelf: vier kolommen, zeven factoren, per cel een waarneming van één zin en een score van 0, 1 of 2.",
+        "Veertig minuten, in één zitting. Wie het over dagen verspreidt, gaat tussendoor anders kijken en scoort de eerste concurrent strenger of milder dan de laatste. Dan vergelijk je je eigen stemming, niet de pagina's.",
+      ],
       story: [
         { at: "concurrenten", show: ["baseline", "concurrenten"], tag: "voorbeeld", say: "Een verschil met één concurrent kan toeval zijn. Komt hetzelfde verschil bij drie concurrenten terug, dan is het een patroon.", lines: ["Eén concurrent: de landelijke keten heeft veertien pagina's over warmtepompen", "Drie concurrenten: alle drie hebben meer pagina's over het onderwerp dan Van Dijk"] },
-        { at: "raster", show: ["raster"], tag: "let-op", say: "Vul het raster in één zitting van ongeveer veertig minuten. Wie het over dagen verspreidt, gaat tussendoor anders kijken." },
+        { at: "raster", show: ["raster"], tag: "let-op", say: "Vul het raster in één zitting van ongeveer veertig minuten. Wie het over dagen verspreidt, gaat tussendoor anders kijken en scoort de eerste concurrent anders dan de laatste." },
       ],
     },
     {
@@ -1498,12 +1574,12 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         takeaway: "De keuze komt uit de antwoorden, niet uit wie je op beurzen tegenkomt.",
       },
       body: [
-        "Kies drie uit je concurrentiebeeld: één die wint op de vraag die jij het liefst zou winnen, één die in de meeste antwoorden voorkomt, en één die je niet verwachtte. Niet op omzet of wie je op beurzen tegenkomt; op wat de antwoorden zeiden.",
-        "Per concurrent de pagina die als bron stond, met URL en datum. Voor jezelf de pagina die diezelfde vraag zou moeten beantwoorden, ook als die slecht is. Vooral als die slecht is.",
+        "Kies drie uit het concurrentiebeeld van je nulmeting: één die wint op de vraag die jij het liefst zou winnen, één die in de meeste antwoorden voorkomt, en één die je niet verwachtte. Niet op omzet, aantal medewerkers of wie je op beurzen tegenkomt; op wat de antwoorden zeiden. Je concurrent in AI-antwoorden is niet altijd je concurrent in offertes.",
+        "Per concurrent de pagina die als bron stond, met URL en datum. Werd hij alleen genoemd en niet geciteerd, kies dan de pagina die de vraag het meest direct beantwoordt. Voor jezelf de pagina die diezelfde vraag zou moeten beantwoorden, ook als die slecht is. Vooral als die slecht is: daar zit het verschil dat je zoekt.",
       ],
       story: [
-        { at: "concurrenten", flow: [["baseline", "concurrenten", "data"]], state: { concurrenten: "ok" }, tag: "voorbeeld", say: "Kies drie bedrijven uit je concurrentiebeeld, op wat de antwoorden zeiden. Niet op omzet of op wie je op beurzen tegenkomt.", lines: ["Wint op de vraag die jij wilt winnen: een regionale installateur", "Staat in de meeste antwoorden: een landelijke keten", "Had je niet verwacht: een eenmansbedrijf"] },
-        { at: "paginas", flow: [{ from: "concurrenten", to: "paginas", kind: "dependency", tone: "data" }], state: { paginas: "ok" }, tag: "let-op", say: "Per concurrent de pagina die als bron stond, met adres en datum. Voor jezelf de pagina die dezelfde vraag zou moeten beantwoorden, ook als die slecht is." },
+        { at: "concurrenten", flow: [["baseline", "concurrenten", "data"]], state: { concurrenten: "ok" }, tag: "voorbeeld", say: "Kies drie bedrijven uit je concurrentiebeeld, op wat de antwoorden zeiden. Niet op omzet of op wie je op beurzen tegenkomt: je concurrent in AI-antwoorden is niet altijd die uit je offertes.", lines: ["Wint op de vraag die jij wilt winnen: een regionale installateur", "Staat in de meeste antwoorden: een landelijke keten", "Had je niet verwacht: een eenmansbedrijf"] },
+        { at: "paginas", flow: [{ from: "concurrenten", to: "paginas", kind: "dependency", tone: "data" }], state: { paginas: "ok" }, tag: "let-op", say: "Per concurrent de pagina die als bron stond, met URL en datum. Voor jezelf de pagina die dezelfde vraag zou moeten beantwoorden, ook als die slecht is. Daar zit het verschil dat je zoekt." },
       ],
     },
     {
@@ -1525,11 +1601,15 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         ],
         takeaway: "Elke score heeft een zin erbij, zodat een ander kan nagaan waarom hij zo is.",
       },
-      body: ["Per pagina, per factor, één zin en een score. Onderwerpdekking: hoeveel pagina's over dit onderwerp, en linken ze naar elkaar? Structuur: koppen als vragen, echte tabellen, veelgestelde vragen, gestructureerde data. Entiteit: wie, wat, voor wie en waar. Bewijs: eigen cijfers, een auteur met reden, een datum, verwijzingen. 0 ontbreekt, 1 aanwezig, 2 sterk."],
+      body: [
+        "Per pagina, per factor, één zin en een score. 0 ontbreekt, 1 aanwezig, 2 sterk; sterk betekent dat je het zou willen overnemen.",
+        "Onderwerpdekking: hoeveel pagina's over dit onderwerp, en linken ze naar elkaar? Dit is wat in het vak topical authority heet: hoe breed en diep een site een onderwerp behandelt. Een site met veel samenhangende pagina's over warmtepompen is voor een systeem eerder een plek waar je over dat onderwerp terechtkunt dan een site met één pagina.",
+        "Structuur: koppen als vragen, echte tabellen (geen afbeeldingen), veelgestelde vragen, gestructureerde data. Entiteit: staat er wie ze zijn, wat ze doen, voor wie en waar? Bewijs: eigen cijfers, een auteur met reden, een zichtbare datum, verwijzingen. Doe jezelf als laatste, met dezelfde strengheid.",
+      ],
       callout: { title: "Je eigen kolom", body: "Je weet dat je veertig projecten hebt gedaan; de pagina noemt er nul. Dan is bewijs een 0. Een systeem leest je pagina, niet je hoofd." },
       story: [
-        { at: "raster", flow: [["paginas", "raster", "data"]], state: { raster: "busy" }, tag: "definitie", say: "Per pagina en per factor schrijf je één zin en een score: 0 ontbreekt, 1 aanwezig, 2 sterk.", lines: ["Onderwerpdekking: hoeveel pagina's over dit onderwerp, en linken ze naar elkaar?", "Structuur: koppen als vragen, echte tabellen, veelgestelde vragen, markup", "Entiteit: wie, wat, voor wie en waar", "Bewijs: eigen cijfers, een auteur met reden, een datum, verwijzingen"] },
-        { at: "raster", tag: "voorbeeld", say: "Zo ziet de eigen kolom van Van Dijk eruit.", lines: ["Onderwerpdekking: één pagina over warmtepompen (1)", "Structuur: kop als vraag, tabel als afbeelding (1)", "Entiteit: wie, wat en waar staan nergens bij elkaar (0)", "Bewijs: veertig projecten, auteur, datum (2)"] },
+        { at: "raster", flow: [["paginas", "raster", "data"]], state: { raster: "busy" }, tag: "definitie", say: "Per pagina en per factor één zin en een score: 0 ontbreekt, 1 aanwezig, 2 sterk. Onderwerpdekking heet in het vak topical authority: hoe breed en diep een site een onderwerp behandelt.", lines: ["Onderwerpdekking: hoeveel pagina's over dit onderwerp, en linken ze naar elkaar?", "Structuur: koppen als vragen, echte tabellen, veelgestelde vragen, markup", "Entiteit: wie, wat, voor wie en waar", "Bewijs: eigen cijfers, een auteur met reden, een datum, verwijzingen"] },
+        { at: "raster", tag: "voorbeeld", say: "Zo ziet de eigen kolom van Van Dijk eruit. Sterk op bewijs, zwak op entiteit: nergens staat bij elkaar wie ze zijn, wat ze doen en waar.", lines: ["Onderwerpdekking: één pagina over warmtepompen (1)", "Structuur: kop als vraag, tabel als afbeelding (1)", "Entiteit: wie, wat en waar staan nergens bij elkaar (0)", "Bewijs: veertig projecten, auteur, datum (2)"] },
         { at: "raster", tag: "let-op", say: "Wees net zo streng voor jezelf. Noemt je pagina je projecten niet, dan is bewijs een 0. Een systeem leest je pagina, niet je hoofd." },
       ],
     },
@@ -1551,12 +1631,12 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         takeaway: "Twee factoren vind je met een zoekopdracht, de derde staat al in je eigen metingen.",
       },
       body: [
-        "Autoriteit: wordt hij genoemd of gelinkt door branchemedia, leveranciers, instanties, lokale pers? Vermeldingen elders: bedrijfsprofiel, reviews, directories, LinkedIn, en zegt elk kanaal hetzelfde? Zoeken op bedrijfsnaam volstaat.",
-        "De zevende factor komt uit je zestig metingen: per concurrent in hoeveel metingen zijn domein als bron stond, als 'x van 60'. Deze rij is het resultaat van alles erboven.",
+        "Twee factoren vind je niet op de pagina. Autoriteit: wordt hij genoemd of gelinkt door anderen, zoals branchemedia, leveranciers, instanties of lokale pers? Vermeldingen elders: bedrijfsprofiel, reviews, directories (bedrijvengidsen en ledenlijsten), LinkedIn, en zegt elk kanaal hetzelfde? Zoeken op bedrijfsnaam volstaat. Voor jezelf geeft je kanalencheck uit module 8 de score al.",
+        "De zevende factor komt uit je zestig metingen: per concurrent in hoeveel metingen zijn domein als bron stond, en welke pagina dat was, als 'x van 60'. Deze rij is het resultaat van alles erboven. De andere zes probeer je te verklaren; deze meet je.",
       ],
       story: [
-        { at: "buiten", flow: [["buiten", "raster", "data"]], state: { buiten: "ok" }, tag: "definitie", say: "Zoek op de bedrijfsnaam. Daarmee vind je twee factoren.", lines: ["Autoriteit: noemen of linken branchemedia, leveranciers, instanties of lokale pers hem?", "Vermeldingen elders: bedrijfsprofiel, reviews, directories, LinkedIn. Zegt elk kanaal hetzelfde?"] },
-        { at: "citaties", flow: [["citaties", "raster", "data"]], state: { citaties: "ok", raster: "ok" }, tag: "meting", say: "De zevende factor komt uit je zestig metingen: hoe vaak stond het domein van elke concurrent als bron? Deze rij is het resultaat van alles erboven.", lines: ["Per concurrent als 'x van 60'"] },
+        { at: "buiten", flow: [["buiten", "raster", "data"]], state: { buiten: "ok" }, tag: "definitie", say: "Zoek op de bedrijfsnaam. Daarmee vind je de twee factoren die niet op de pagina staan: wat anderen over hem zeggen, en hoe hij er op andere kanalen bij staat.", lines: ["Autoriteit: noemen of linken branchemedia, leveranciers, instanties of lokale pers hem?", "Vermeldingen elders: bedrijfsprofiel, reviews, directories, LinkedIn. Zegt elk kanaal hetzelfde?"] },
+        { at: "citaties", flow: [["citaties", "raster", "data"]], state: { citaties: "ok", raster: "ok" }, tag: "meting", say: "De zevende factor komt uit je zestig metingen: hoe vaak stond het domein van elke concurrent als bron? Deze rij is het resultaat; de andere zes probeer je ermee te verklaren.", lines: ["Per concurrent als 'x van 60'"] },
       ],
     },
     {
@@ -1579,11 +1659,14 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         highlight: [3],
         takeaway: "Drie hypotheses, en één factor die vaker terugkomt dan de rest.",
       },
-      body: ["Schrijf onder het raster per concurrent het grootste verschil met jou, als hypothese. En de factor waarop je tegen twee of drie van de drie verliest: dat is geen hypothese meer, dat is het patroon. Scoort een concurrent overal gelijk of lager en wordt hij toch vaker geciteerd, schrijf dan 'onverklaard'."],
+      body: [
+        "Schrijf onder het raster per concurrent het grootste verschil met jou, in één zin, als hypothese. En de factor waarop je tegen twee of drie van de drie verliest: dat is geen hypothese meer, dat is het patroon, en de eerste taak voor je actieplan in module 11.",
+        "Scoort een concurrent overal gelijk of lager en wordt hij toch vaker geciteerd, schrijf dan 'onverklaard'. Niet invullen met een gok. Een verzonnen verklaring stuurt je plan een kant op die je niet kunt controleren; 'onverklaard' houdt de vraag open tot de volgende meetronde. De volgende les gaat daarover.",
+      ],
       story: [
-        { at: "raster", tag: "voorbeeld", say: "Schrijf per concurrent het grootste verschil met jou op, als hypothese.", lines: ["Landelijke keten: onderwerpdekking", "Regionale installateur: vermeldingen elders", "Eenmansbedrijf: onderwerpdekking"] },
-        { at: "patroon", flow: [{ from: "raster", to: "patroon", kind: "arrow", tone: "data" }], state: { patroon: "ok" }, highlight: ["patroon"], tag: "definitie", say: "De factor waarop je van twee of drie van de drie verliest, is geen hypothese meer. Dat is het patroon." },
-        { at: "patroon", tag: "let-op", say: "Scoort een concurrent overal gelijk of lager en wordt hij toch vaker geciteerd? Schrijf dan 'onverklaard', en vul het niet op met een gok." },
+        { at: "raster", tag: "voorbeeld", say: "Schrijf per concurrent het grootste verschil met jou op, in één zin, als hypothese. Eén verschil bij één concurrent kan nog toeval zijn.", lines: ["Landelijke keten: onderwerpdekking", "Regionale installateur: vermeldingen elders", "Eenmansbedrijf: onderwerpdekking"] },
+        { at: "patroon", flow: [{ from: "raster", to: "patroon", kind: "arrow", tone: "data" }], state: { patroon: "ok" }, highlight: ["patroon"], tag: "definitie", say: "De factor waarop je van twee of drie van de drie verliest, is geen hypothese meer. Dat is het patroon, en de eerste taak voor je actieplan in module 11." },
+        { at: "patroon", tag: "let-op", say: "Scoort een concurrent overal gelijk of lager en wordt hij toch vaker geciteerd? Schrijf dan 'onverklaard', en vul het niet op met een gok. Een verzonnen verklaring stuurt je plan de verkeerde kant op." },
       ],
     },
     {
@@ -1600,10 +1683,13 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         b: { label: "Landelijke keten", tone: "strong", lines: ["Veertien pagina's over warmtepompen", "Onderwerpdekking: 2"] },
         takeaway: "Op bewijs staat Van Dijk sterk, op dekking verliest het van alle drie.",
       },
-      body: ["De landelijke keten scoorde 2 op onderwerpdekking (veertien pagina's over warmtepompen) en op autoriteit. De regionale installateur 2 op vermeldingen elders (ruim honderd reviews). Het eenmansbedrijf 2 op bewijs. Van Dijk zelf: 2 op bewijs, 1 op structuur, 0 op entiteit, 1 op onderwerpdekking."],
+      body: [
+        "De landelijke keten scoorde 2 op onderwerpdekking (veertien pagina's over warmtepompen, per woningtype) en op autoriteit. De regionale installateur 2 op vermeldingen elders (ruim honderd reviews, een bedrijfsprofiel met alle diensten). Het eenmansbedrijf 2 op bewijs, met een pagina vol eigen meetgegevens. Van Dijk zelf: 2 op bewijs, 1 op structuur, 0 op entiteit, 1 op onderwerpdekking.",
+        "Elke concurrent was dus ergens sterk, en elk op iets anders. Wie alleen naar de landelijke keten had gekeken, had 'autoriteit' kunnen denken; wie alleen naar de regionale installateur keek, 'reviews'. Pas over alle drie heen kwam één factor steeds terug: onderwerpdekking. Eén sterke pagina tegenover een cluster.",
+      ],
       callout: { title: "Van Dijk Installatie", body: "De factor waarop het tegen alle drie verloor: onderwerpdekking. Eén sterke pagina tegenover een cluster. Dat werd de hoofdlijn van het 90-dagenplan." },
       story: [
-        { at: "raster", tag: "voorbeeld", say: "Elke concurrent scoorde ergens een 2.", lines: ["Landelijke keten: onderwerpdekking (veertien pagina's) en autoriteit", "Regionale installateur: vermeldingen elders (ruim honderd reviews)", "Eenmansbedrijf: bewijs", "Van Dijk: bewijs 2, structuur 1, onderwerpdekking 1, entiteit 0"] },
+        { at: "raster", tag: "voorbeeld", say: "Elke concurrent scoorde ergens een 2, en elk op iets anders. Met één concurrent had Van Dijk een andere conclusie getrokken.", lines: ["Landelijke keten: onderwerpdekking (veertien pagina's) en autoriteit", "Regionale installateur: vermeldingen elders (ruim honderd reviews)", "Eenmansbedrijf: bewijs", "Van Dijk: bewijs 2, structuur 1, onderwerpdekking 1, entiteit 0"] },
         { at: "patroon", state: { patroon: "warn" }, highlight: ["patroon"], tag: "voorbeeld", say: "Van alle drie verloor Van Dijk op onderwerpdekking: één sterke pagina tegenover een cluster. Dat werd de hoofdlijn van het 90-dagenplan." },
       ],
       metrics: [
@@ -1624,7 +1710,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
         lines: ["Wat je weet: veertig projecten gedaan", "Wat de pagina noemt: nul projecten", "Score bewijs: ?"],
         highlight: [2],
       },
-      body: ["Je scoort je eigen kolom. Je weet dat je veertig projecten hebt gedaan, maar je pagina noemt er nul. Wat scoor je op bewijs?"],
+      body: ["Je scoort je eigen kolom. Je weet dat je veertig projecten hebt gedaan, maar je pagina noemt er nul. De verleiding is om te scoren wat je weet in plaats van wat er staat. Wat scoor je op bewijs?"],
       story: [
         { at: "raster", tag: "vraag", say: "Je weet dat je veertig projecten hebt gedaan, maar je pagina noemt er niet één. Wat scoor je op bewijs?", lines: ["Wat je weet: veertig projecten gedaan", "Wat de pagina noemt: nul projecten"] },
       ],
@@ -1642,7 +1728,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
       lead: "De benchmark nog één keer, van keuze tot patroon.",
       takeaway: "Drie concurrenten, zeven factoren, één patroon. In de volgende les zie je wat je hierbij niet kunt weten.",
       badge: "samenvatting",
-      body: ["Drie concurrenten, gekozen op wat de antwoorden zeiden. Per concurrent één pagina. Zeven factoren, 28 cellen, elk een waarneming en een score. Dezelfde strengheid voor jezelf. Het patroon zit in de factor waarop je tegen twee of drie verliest, niet in één concurrent. Onverklaard is een geldige uitkomst. Niet opvullen met een gok."],
+      body: ["Drie concurrenten, gekozen op wat de antwoorden zeiden. Per concurrent één pagina. Zeven factoren, waaronder onderwerpdekking (in het vak topical authority), 28 cellen, elk een waarneming en een score. Dezelfde strengheid voor jezelf. Het patroon zit in de factor waarop je tegen twee of drie verliest, niet in één concurrent. Onverklaard is een geldige uitkomst. Niet opvullen met een gok. Herhaal het raster per kwartaal met dezelfde concurrenten en pagina's."],
       story: [
         { at: "concurrenten", flow: "all", state: { baseline: "ok", concurrenten: "ok", paginas: "ok", raster: "ok", buiten: "ok", citaties: "ok", patroon: "ok" }, say: "Drie concurrenten, gekozen op wat de antwoorden zeiden, met per concurrent één pagina." },
         { at: "raster", say: "Zeven factoren, 28 cellen, elk met een waarneming en een score. Dezelfde strengheid voor jezelf." },
@@ -1666,7 +1752,7 @@ export const watJeNietKuntWetenScene = buildScene({
   },
   objective: "Elke GEO-bewering krijgt een zekerheidsniveau: weten en aannemelijk gaan in je plan, gissen niet, ook niet als iemand het als weten verkoopt.",
   outcomes: [
-    "Welke vier dingen over antwoordmachines je van buiten niet kunt zien, en waarom dat geen reden is om te raden.",
+    "Welke vier dingen over answer engines (AI-diensten die bij een vraag bronnen zoeken en een antwoord met bronnen geven) je van buiten niet kunt zien, en waarom dat geen reden is om te raden.",
     "Drie zekerheidsniveaus voor elke GEO-bewering: weten, aannemelijk, gissen.",
     "Hoe je een onverklaard verschil in je benchmark laat staan zonder het op te vullen met een verhaal.",
   ],
@@ -1696,9 +1782,12 @@ export const watJeNietKuntWetenScene = buildScene({
         highlight: [3],
         takeaway: "Lager op bijna alles en toch vaker de bron. Dat vraagt om een verklaring die je niet hebt.",
       },
-      body: ["Na de benchmark heb je misschien een concurrent die op alle zeven factoren gelijk of lager scoort en toch vaker als bron wordt gekozen. Dat voelt als een gat dat gevuld moet worden, en er is een hele markt die het graag voor je vult. Wie zegt het algoritme te kennen, raadt."],
+      body: [
+        "Na de benchmark heb je misschien een concurrent die op alle zeven factoren gelijk of lager scoort en toch vaker als bron wordt gekozen. Bij Mira is dat een coach met een dunne pagina: geen auteur, geen datum, geen cijfers. Toch acht citaties tegen haar vijf.",
+        "Dat voelt als een gat dat gevuld moet worden, en er is een hele markt die het graag voor je vult: gegarandeerde vermeldingen, geheime rankingfactoren, 'wij weten hoe het algoritme werkt'. Wie zegt het algoritme te kennen, raadt. De boodschap van deze les is kort: werk met wat je kunt zien, benoem wat je niet weet, en koop geen zekerheid die niet bestaat.",
+      ],
       story: [
-        { at: "jij", show: ["jij"], tag: "meting", say: "Een concurrent scoort op zes van zeven factoren lager dan Mira, en wordt toch vaker als bron gekozen.", lines: ["Concurrent: 8 van 60 citaties", "Mira: 5 van 60 citaties", "Verklaring: ?"] },
+        { at: "jij", show: ["jij"], tag: "meting", say: "Een concurrent scoort op zes van zeven factoren lager dan Mira: een dunne pagina, geen auteur, geen datum, geen cijfers. Toch wordt hij vaker als bron gekozen.", lines: ["Concurrent: 8 van 60 citaties", "Mira: 5 van 60 citaties", "Verklaring: ?"] },
         { at: "assistent", flow: [{ from: "jij", to: "assistent", kind: "exchange", tone: "request" }], state: { assistent: "busy" }, tag: "let-op", say: "Dat voelt als een gat, en er zijn partijen die het graag voor je vullen. Maar wie van buitenaf zegt de weging te kennen, raadt." },
       ],
     },
@@ -1721,12 +1810,13 @@ export const watJeNietKuntWetenScene = buildScene({
         takeaway: "Je ziet wat er uitkomt, niet hoe het gewogen is of wat er tussendoor veranderde.",
       },
       body: [
-        "De weging: welke factor hoeveel telt, per systeem en per type vraag. De trainingsdata: wat een model al over je branche wist voor het ging zoeken. De context van de vraagsteller: locatie, eerdere gesprekken, instellingen. De verandering: systemen passen hun bronkeuze aan zonder het te melden.",
+        "AI-assistenten die bij een vraag bronnen op het web zoeken en een antwoord met bronnen geven, heten answer engines; Perplexity is het bekendste voorbeeld. Je ziet wat ze antwoorden, niet hoe ze tot dat antwoord komen. Vier dingen blijven buiten je zicht.",
+        "De weging: welke factor hoeveel telt, per systeem en per type vraag. Niet gepubliceerd, en uit tien metingen niet af te leiden. De trainingsdata: wat een model al over je branche wist voor het ging zoeken; een concurrent die jaren geleden veel is beschreven, kan daar nog van profiteren. De context van de vraagsteller: locatie, eerdere gesprekken, instellingen. Daarom meet je zonder locatie en zonder geschiedenis. De verandering: systemen passen hun bronkeuze aan zonder het te melden. Een daling kan een wijziging bij hen zijn.",
         "Dat is geen tekortkoming van jouw methode. Het is een eigenschap van het systeem waar je naar kijkt.",
       ],
       story: [
-        { at: "assistent", state: { assistent: "warn" }, tag: "voorbeeld", say: "Mira stelt twee dagen achter elkaar dezelfde vraag, en krijgt een ander antwoord.", lines: ["Maandag: twee coaches in Utrecht, onder wie Mira Coaching, en een groot online platform", "Dinsdag: een coach in Utrecht en twee grote online platforms", "Waarom het anders is, zie je niet."] },
-        { at: "assistent", highlight: ["assistent"], tag: "definitie", say: "Vier dingen kun je van buitenaf niet zien.", lines: ["De weging: welke factor hoeveel telt, per systeem en per type vraag", "De trainingsdata: wat een model al wist voordat het ging zoeken", "De context van de vraagsteller: locatie, eerdere gesprekken, instellingen", "De verandering: systemen passen hun bronkeuze aan zonder het te melden"] },
+        { at: "assistent", state: { assistent: "warn" }, tag: "voorbeeld", say: "Mira stelt twee dagen achter elkaar dezelfde vraag, en krijgt een ander antwoord. Assistenten die zo bronnen zoeken en met bronnen antwoorden, heten answer engines.", lines: ["Maandag: twee coaches in Utrecht, onder wie Mira Coaching, en een groot online platform", "Dinsdag: een coach in Utrecht en twee grote online platforms", "Waarom het anders is, zie je niet."] },
+        { at: "assistent", highlight: ["assistent"], tag: "definitie", say: "Vier dingen kun je van buitenaf niet zien. Niet omdat je slecht meet, maar omdat ze van buiten niet te zien zijn.", lines: ["De weging: welke factor hoeveel telt, per systeem en per type vraag", "De trainingsdata: wat een model al wist voordat het ging zoeken", "De context van de vraagsteller: locatie, eerdere gesprekken, instellingen", "De verandering: systemen passen hun bronkeuze aan zonder het te melden"] },
       ],
     },
     {
@@ -1750,10 +1840,14 @@ export const watJeNietKuntWetenScene = buildScene({
         ],
         takeaway: "De eerste vraag bij elke bewering: kan iemand dit controleren?",
       },
-      body: ["Weten: waarneembaar en controleerbaar, zoals of een pagina crawlbaar is, of je beschrijving overal gelijk is, welke pagina in jouw metingen is geciteerd. Aannemelijk: komt bij alle systemen terug, niet bevestigd, zoals gestructureerde data of eigen cijfers. Gissen: hoe een assistent vandaag bronnen weegt, lijstjes met 'de twaalf AI-rankingfactoren', elke garantie op vermelding."],
+      body: [
+        "Weten: waarneembaar en controleerbaar. Of een pagina crawlbaar is (zoekmachines en AI-systemen kunnen hem ophalen en lezen), of je beschrijving overal gelijk is, welke pagina in jouw metingen is geciteerd.",
+        "Aannemelijk: komt bij alle systemen terug, maar geen systeem heeft het als regel bevestigd. Zoals gestructureerde data, eigen cijfers, zichtbaar onderhoud. Je kunt zien dát de markup er staat, maar niet hoe zwaar een systeem hem weegt.",
+        "Gissen: niet waarneembaar en niet controleerbaar. Hoe een assistent vandaag bronnen weegt, waarom het antwoord gisteren anders was, lijstjes met 'de twaalf AI-rankingfactoren', elke garantie op vermelding. De toets is steeds dezelfde vraag: kan iemand dit controleren?",
+      ],
       story: [
-        { at: "weten", show: ["weten"], state: { weten: "ok", assistent: "idle" }, tag: "definitie", say: "Weten: je kunt het zelf waarnemen en controleren.", lines: ["Mijn pagina's zijn crawlbaar", "Mijn beschrijving is op elk kanaal gelijk", "Welke pagina in mijn metingen is geciteerd"] },
-        { at: "aannemelijk", show: ["aannemelijk"], tag: "definitie", say: "Aannemelijk: het komt bij veel systemen terug, maar het is niet bevestigd.", lines: ["Gestructureerde data helpt", "Eigen cijfers maken een pagina sterker als bron"] },
+        { at: "weten", show: ["weten"], state: { weten: "ok", assistent: "idle" }, tag: "definitie", say: "Weten: je kunt het zelf waarnemen en controleren. Crawlbaar betekent dat zoekmachines en AI-systemen de pagina kunnen ophalen en lezen.", lines: ["Mijn pagina's zijn crawlbaar", "Mijn beschrijving is op elk kanaal gelijk", "Welke pagina in mijn metingen is geciteerd"] },
+        { at: "aannemelijk", show: ["aannemelijk"], tag: "definitie", say: "Aannemelijk: het komt bij veel systemen terug, maar geen systeem heeft het als regel bevestigd. Je ziet dat de markup er staat, niet hoe zwaar hij weegt.", lines: ["Gestructureerde data helpt", "Eigen cijfers maken een pagina sterker als bron"] },
         { at: "gissen", show: ["gissen"], state: { gissen: "warn" }, tag: "definitie", say: "Gissen: niemand kan het controleren, ook als het stellig wordt gebracht.", lines: ["Hoe een assistent vandaag bronnen weegt", "'De twaalf AI-rankingfactoren van dit jaar'", "'Wij garanderen een vermelding'"] },
       ],
     },
@@ -1771,11 +1865,15 @@ export const watJeNietKuntWetenScene = buildScene({
         b: { label: "Gaat erin", tone: "strong", lines: ["Beschrijving gelijk op alle kanalen (weten)", "Artikel aanvullen met cijfers uit zestig trajecten (aannemelijk)"] },
         takeaway: "Links klinkt overtuigend maar is niet te controleren, rechts wel of bijna wel.",
       },
-      body: ["Het raster en de audit zitten in de eerste kolom. Bijna alle adviezen in deze cursus zitten in de eerste twee. Aannemelijk doe je omdat het ook voor mensen en Google goed is, maar je verkoopt het niet als garantie. Wat in de derde kolom valt, hoort niet in je 90-dagenplan, hoe overtuigend het ook klinkt."],
+      body: [
+        "Het raster en de audit vallen onder weten: je kijkt naar wat er op pagina's en kanalen staat. Bijna alle adviezen in deze cursus zijn weten of aannemelijk.",
+        "Aannemelijk doe je omdat het ook voor mensen en Google goed is. Een eigen cijfer helpt een lezer, ook als geen assistent het oppikt. Maar je verkoopt het niet als garantie, niet aan jezelf en niet aan een klant.",
+        "Wat bij gissen hoort, gaat niet in je 90-dagenplan, hoe overtuigend het ook klinkt. Werk op basis van gissen kost tijd die je niet aan controleerbaar werk besteedt, en achteraf weet je niet of het iets deed.",
+      ],
       story: [
         { at: "plan", flow: [{ from: "weten", to: "plan", kind: "dependency", tone: "data" }], state: { plan: "ok" }, say: "Het raster en de audit uit deze cursus vallen onder weten. Bijna alle adviezen in deze cursus zijn weten of aannemelijk." },
         { at: "aannemelijk", flow: [{ from: "aannemelijk", to: "plan", kind: "dependency", tone: "data" }], state: { aannemelijk: "ok" }, tag: "let-op", say: "Aannemelijk doe je omdat het ook goed is voor mensen en voor Google. Maar je verkoopt het niet als garantie." },
-        { at: "plan", tag: "voorbeeld", say: "Wat bij gissen hoort, gaat niet in het plan.", lines: ["Eruit: pagina's langer maken, want 'assistenten wegen lengte'", "Eruit: een truc uit een webinar over AI-rankings", "Erin: beschrijving gelijk op alle kanalen (weten)", "Erin: artikel aanvullen met cijfers uit zestig trajecten (aannemelijk)"] },
+        { at: "plan", tag: "voorbeeld", say: "Wat bij gissen hoort, gaat niet in het plan. Het kost tijd die je niet aan controleerbaar werk besteedt, en achteraf weet je niet of het iets deed.", lines: ["Eruit: pagina's langer maken, want 'assistenten wegen lengte'", "Eruit: een truc uit een webinar over AI-rankings", "Erin: beschrijving gelijk op alle kanalen (weten)", "Erin: artikel aanvullen met cijfers uit zestig trajecten (aannemelijk)"] },
       ],
       dim: ["gissen"],
     },
@@ -1800,10 +1898,13 @@ export const watJeNietKuntWetenScene = buildScene({
         highlight: [1, 2, 3, 4],
         takeaway: "Elke zin brengt gissen als weten: een garantie, één geheime factor en geen eigen meting.",
       },
-      body: ["Drie signalen. Een garantie op vermelding of positie: niemand kan die geven, omdat niemand de weging kent en antwoorden per keer variëren. Eén geheime factor die alles verklaart: zichtbaarheid komt uit zeven factoren tegelijk. En een methode zonder meetprotocol: wie je niet laat meten, wil niet dat je meet."],
+      body: [
+        "Drie signalen. Een garantie op vermelding of positie: niemand kan die geven, omdat niemand de weging kent en antwoorden per keer variëren. Eén geheime factor die alles verklaart: zichtbaarheid hangt van meerdere factoren tegelijk af, dat zie je al in je eigen benchmark. En een methode zonder meetprotocol: wie je niet laat meten, wil niet dat je meet.",
+        "De mail aan Mira bevat alle drie. 'U hoeft zelf niets te meten' klinkt als service, maar betekent dat je het resultaat niet kunt nagaan. Een maandrapport van de partij die je betaalt, is geen meting.",
+      ],
       callout: { title: "Wat Human Ahead belooft", body: "Nooit rankings of vermeldingen. Wel een meetlat en een plan." },
       story: [
-        { at: "bureau", flow: [["bureau", "jij", "request"]], state: { bureau: "warn" }, tag: "voorbeeld", say: "Mira krijgt een mail van een bureau.", lines: ["'Wij weten precies hoe AI-assistenten hun bronnen kiezen.'", "'Eén factor verklaart alles, en die passen wij voor u aan.'", "'Garantie: binnen 60 dagen genoemd in AI-antwoorden.'", "'U hoeft zelf niets te meten; wij sturen een maandrapport.'"] },
+        { at: "bureau", flow: [["bureau", "jij", "request"]], state: { bureau: "warn" }, tag: "voorbeeld", say: "Mira krijgt een mail van een bureau. Het klinkt stellig en behulpzaam, en dat is precies waarom het overtuigt.", lines: ["'Wij weten precies hoe AI-assistenten hun bronnen kiezen.'", "'Eén factor verklaart alles, en die passen wij voor u aan.'", "'Garantie: binnen 60 dagen genoemd in AI-antwoorden.'", "'U hoeft zelf niets te meten; wij sturen een maandrapport.'"] },
         { at: "gissen", flow: [{ from: "bureau", to: "gissen", kind: "dependency", tone: "error" }], state: { gissen: "error" }, tag: "let-op", say: "Drie signalen van gissen, verkocht als weten.", lines: ["Een garantie: niemand kent de weging, en antwoorden verschillen per keer", "Eén geheime factor: zichtbaarheid hangt van meerdere factoren tegelijk af", "Geen meetprotocol: je kunt het resultaat niet zelf controleren"] },
       ],
     },
@@ -1825,12 +1926,15 @@ export const watJeNietKuntWetenScene = buildScene({
         ],
         takeaway: "Het verschil verdween vanzelf, en een verzonnen verklaring had haar plan alleen omgegooid.",
       },
-      body: ["In Mira's benchmark stond een coach die op zes van zeven factoren lager scoorde en toch in acht van de zestig antwoorden werd geciteerd, Mira in vijf. Een bureau bood een verklaring aan, met garantie. Mira schreef 'onverklaard, oktober' in de cel en veranderde niets aan haar plan. Twee rondes later stond de concurrent in twee van de zestig antwoorden; niets aan die pagina was veranderd."],
-      callout: { title: "Mira Coaching", body: "In dezelfde periode werd haar eigen artikel met de cijfers uit zestig trajecten voor het eerst geciteerd. Eén ronde is geen trend, en het werk in de eerste kolom wordt uiteindelijk zichtbaar." },
+      body: [
+        "In Mira's benchmark stond een coach die op zes van zeven factoren lager scoorde en toch in acht van de zestig antwoorden werd geciteerd, Mira in vijf. Een bureau bood een verklaring aan, met garantie. Mira schreef 'onverklaard, oktober' in de cel en veranderde niets aan haar plan. Twee rondes later stond de concurrent in twee van de zestig antwoorden; niets aan die pagina was veranderd.",
+        "De les was niet dat de concurrent een truc had. Wat het verschil veroorzaakte, weet ze nog steeds niet. Vaak is het een systeem dat tijdelijk anders koos, en dat kun je van buiten niet zien. Had Mira haar plan op de verklaring van het bureau gebouwd, dan had ze drie maanden aan iets gewerkt dat ze niet kon controleren.",
+      ],
+      callout: { title: "Mira Coaching", body: "In dezelfde periode werd haar eigen artikel met de cijfers uit zestig trajecten voor het eerst geciteerd. Of dat door haar werk kwam, kan ze niet bewijzen. Wel weet ze dat ze aan iets controleerbaars werkte." },
       story: [
-        { at: "jij", state: { jij: "ok", bureau: "idle", plan: "ok" }, highlight: ["jij"], tag: "voorbeeld", say: "Mira schreef 'onverklaard, oktober' in de cel, en veranderde niets aan haar plan. Ook niet toen het bureau belde." },
+        { at: "jij", state: { jij: "ok", bureau: "idle", plan: "ok" }, highlight: ["jij"], tag: "voorbeeld", say: "Mira schreef 'onverklaard, oktober' in de cel, en veranderde niets aan haar plan. Ook niet toen het bureau belde met een verklaring en een garantie." },
         { at: "jij", tag: "meting", say: "Twee rondes later stond de concurrent nog in twee van de zestig antwoorden. Aan zijn pagina was niets veranderd.", lines: ["Concurrent bij de benchmark: 8 van 60", "Twee rondes later: 2 van 60", "In dezelfde periode werd Mira's artikel voor het eerst geciteerd"] },
-        { at: "plan", tag: "let-op", say: "Eén ronde is geen trend. Een verzonnen verklaring had haar plan wel omgegooid." },
+        { at: "plan", tag: "let-op", say: "Eén ronde is geen trend. Het verschil verdween zonder dat iemand iets deed, en een verzonnen verklaring had haar plan wel omgegooid." },
       ],
       metrics: [
         { id: "concurrent", label: "Concurrent", value: "8 van 60, twee rondes later 2" },
@@ -1858,7 +1962,7 @@ export const watJeNietKuntWetenScene = buildScene({
         prompt: "Een onverklaard verschil in je raster.",
         options: [
           { id: "laten", label: "'Onverklaard' met datum, en volgende ronde opnieuw meten", correct: true, note: "Vaak is het verschil over twee rondes verdwenen: een systeem dat anders koos. Blijft het, zoek dan naar waarneembare oorzaken buiten de pagina, zoals oudere beschrijvingen.", state: { jij: "ok", plan: "ok" }, highlight: ["jij"] },
-          { id: "verklaren", label: "Een aannemelijke verklaring kiezen en je plan daarop aanpassen", correct: false, note: "Dan bouw je op gissen. Wat je niet doet: een verhaal verzinnen en daarop bouwen. Gissen hoort niet in je plan.", flow: [{ from: "gissen", to: "plan", kind: "dependency", tone: "error" }], state: { plan: "error", gissen: "error" } },
+          { id: "verklaren", label: "Een aannemelijke verklaring kiezen en je plan daarop aanpassen", correct: false, note: "Dan bouw je op gissen: een verhaal dat je niet kunt controleren, met werk dat daarop volgt. Gissen hoort niet in je plan, ook niet als het aannemelijk klinkt.", flow: [{ from: "gissen", to: "plan", kind: "dependency", tone: "error" }], state: { plan: "error", gissen: "error" } },
         ],
       },
     },
@@ -1868,7 +1972,7 @@ export const watJeNietKuntWetenScene = buildScene({
       lead: "Wat je wel en niet kunt weten, op een rij.",
       takeaway: "Weten en aannemelijk in je plan, gissen eruit. In de volgende module zet je alles om in een complete GEO-audit.",
       badge: "samenvatting",
-      body: ["De weging, de trainingsdata, de context van de vraagsteller en de veranderingen bij systemen blijven buiten zicht. Dat is een eigenschap van het systeem, geen fout in je methode. Elke GEO-bewering krijgt een niveau: weten, aannemelijk, gissen. De eerste twee gaan in je plan; de derde niet. Een onverklaard verschil laat je staan, met datum. Garanties op vermelding zijn gissen, verkocht als weten."],
+      body: ["Bij answer engines blijven de weging, de trainingsdata, de context van de vraagsteller en de veranderingen buiten zicht. Dat is een eigenschap van het systeem, geen fout in je methode. Elke GEO-bewering krijgt een niveau: weten, aannemelijk, gissen. De eerste twee gaan in je plan; de derde niet. Een onverklaard verschil laat je staan, met datum, en je meet de volgende ronde opnieuw. Garanties op vermelding zijn gissen, verkocht als weten."],
       story: [
         { at: "assistent", flow: "all", state: { jij: "ok", assistent: "idle", weten: "ok", aannemelijk: "ok", gissen: "warn", plan: "ok", bureau: "idle" }, say: "Weging, trainingsdata, de context van de vraagsteller en veranderingen blijven buiten zicht. Dat is geen fout in je methode." },
         { at: "weten", tag: "definitie", say: "Elke bewering krijgt een niveau: weten, aannemelijk of gissen. Alleen de eerste twee gaan in je plan." },
@@ -1886,7 +1990,7 @@ export const vanAuditNaarActieplanScene = buildScene({
   opening: {
     about: "Hoe je bevindingen uit je audit en metingen omzet in taken die gerangschikt zijn op impact, met een les, een eigenaar en een datum.",
     why: "In de vorige les deed je de complete GEO-audit. Een audit levert bevindingen op, maar pas een plan zegt wat je wanneer doet.",
-    learn: ["Bevindingen herschrijven als controleerbare taken", "Rangschikken op impact vóór inspanning", "Elke taak een les, een eigenaar en een datum, en schrappen tot het past"],
+    learn: ["Bevindingen herschrijven als controleerbare taken", "Rangschikken op impact vóór inspanning, en wanneer iets echt een quick win is", "Elke taak een les, een eigenaar en een datum, en schrappen tot het past"],
     doing: "Je volgt Studio Noord van 22 bevindingen naar een plan, en kiest zelf welke taak bovenaan komt.",
     takeaway: "Een 90-dagenplan met gedateerde taken. In de volgende les meet je in een paar minuten je eerste AI-verkeer.",
   },
@@ -1895,7 +1999,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     "Vier bronnen, één lijst. Bevindingen worden taken met een controleerbaar resultaat.",
     "Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is.",
     "Elke taak een les, een eigenaar en een datum of blok. Schrappen tot het past.",
-    "Snel en klein in de gaten, niet bovenaan.",
+    "Snelle taken met weinig impact in de gaten, niet bovenaan. Een quick win is alleen een quick win als hij ook iets oplevert.",
   ],
   objects: grid([
     { id: "bronnen", kind: "doc-stack", label: "Vier bronnen", sub: "audit, benchmark, nulmeting", about: "Je GEO-audit, je benchmark, je nulmeting van AI-zichtbaarheid en je kanalencheck." },
@@ -1927,10 +2031,13 @@ export const vanAuditNaarActieplanScene = buildScene({
         ],
         takeaway: "Elke regel zegt wat er mis is. Wat er moet gebeuren, staat er nog niet.",
       },
-      body: ["Bevindingen uit vier bronnen: het Actieplan-blok van de GEO-audit, de factor waarop je in de benchmark verliest, de bevindingen uit je nulmeting van AI-zichtbaarheid en de afwijkingen uit je kanalencheck. Samen al snel twintig of meer. Eén regel per bevinding, nog niets wegstrepen, het aantal bovenaan. Bevindingen zijn geen taken."],
+      body: [
+        "Bevindingen uit vier bronnen. Het Actieplan-blok van de GEO-audit: de controle uit de vorige les, die je drie belangrijkste pagina's scoort op zeven dimensies, van vindbaarheid en entiteitshelderheid tot conversie. De factor waarop je in de benchmark verliest. De bevindingen uit je nulmeting van AI-zichtbaarheid. En de afwijkingen uit je kanalencheck.",
+        "Samen al snel twintig of meer. Eén regel per bevinding, nog niets wegstrepen, het aantal bovenaan. Wie al tijdens het verzamelen gaat kiezen, kiest op wat hij zich het best herinnert, niet op wat het zwaarst weegt. En onthoud: bevindingen zijn nog geen taken.",
+      ],
       story: [
-        { at: "bronnen", show: ["bronnen"], tag: "definitie", say: "Je bevindingen komen uit vier bronnen.", lines: ["Het Actieplan-blok van je GEO-audit", "De factor waarop je in de benchmark verliest", "De bevindingen uit je nulmeting van AI-zichtbaarheid", "De afwijkingen uit je kanalencheck"] },
-        { at: "lijst", flow: [{ from: "bronnen", to: "lijst", tone: "data", count: 4 }], state: { lijst: "warn" }, tag: "voorbeeld", say: "Eén regel per bevinding, nog niets wegstrepen, het aantal bovenaan. Bij Studio Noord werden het er 22.", lines: ["GEO-audit: Organization-schema ontbreekt", "Benchmark: verliest op onderwerpdekking", "Nulmeting: op hergebruik van meubilair nergens genoemd", "Kanalencheck: LinkedIn zegt 'Rotterdam en Den Haag'"] },
+        { at: "bronnen", show: ["bronnen"], tag: "definitie", say: "Je bevindingen komen uit vier bronnen. De GEO-audit is de controle uit de vorige les, die je pagina's scoort op zeven dimensies, van vindbaarheid tot conversie.", lines: ["Het Actieplan-blok van je GEO-audit", "De factor waarop je in de benchmark verliest", "De bevindingen uit je nulmeting van AI-zichtbaarheid", "De afwijkingen uit je kanalencheck"] },
+        { at: "lijst", flow: [{ from: "bronnen", to: "lijst", tone: "data", count: 4 }], state: { lijst: "warn" }, tag: "voorbeeld", say: "Eén regel per bevinding, nog niets wegstrepen, het aantal bovenaan. Wie al kiest tijdens het verzamelen, kiest op geheugen in plaats van gewicht. Bij Studio Noord werden het er 22.", lines: ["GEO-audit: Organization-schema ontbreekt", "Benchmark: verliest op onderwerpdekking", "Nulmeting: op hergebruik van meubilair nergens genoemd", "Kanalencheck: LinkedIn zegt 'Rotterdam en Den Haag'"] },
       ],
     },
     {
@@ -1948,11 +2055,11 @@ export const vanAuditNaarActieplanScene = buildScene({
         takeaway: "De taak zegt wat er straks staat en hoe een ander controleert dat het klaar is.",
       },
       body: [
-        "Een bevinding zegt wat er mis is; een taak zegt wat er straks staat en hoe je dat controleert. 'Organization-schema ontbreekt' wordt: Organization-schema op alle pagina's met naam, adres, telefoon en sameAs-links, gecontroleerd in een testtool voor gestructureerde data.",
-        "De regel: een taak is af als iemand anders kan controleren dat hij af is. Als je dat niet kunt opschrijven, is het nog een bevinding.",
+        "Een bevinding zegt wat er mis is; een taak zegt wat er straks staat en hoe je dat controleert. 'Organization-schema ontbreekt' wordt: Organization-schema op alle pagina's met naam, adres, telefoon en sameAs-links, gecontroleerd in een testtool voor gestructureerde data. sameAs is het veld in die markup dat naar je profielen elders wijst, zoals LinkedIn en je bedrijfsprofiel. Zo ziet een systeem dat het overal om hetzelfde bedrijf gaat.",
+        "De regel: een taak is af als iemand anders kan controleren dat hij af is. Als je dat niet kunt opschrijven, is het nog een bevinding. 'Beschrijving verbeteren' kan eindeloos doorgaan; 'beschrijving letterlijk gelijk op zes kanalen' is op een middag af en in vijf minuten te controleren.",
       ],
       story: [
-        { at: "taken", flow: [["lijst", "taken", "data"]], state: { lijst: "idle" }, tag: "voorbeeld", say: "Herschrijf elke bevinding als resultaat, met hoe je controleert dat het klaar is.", lines: ["Bevinding: 'Organization-schema ontbreekt'", "Taak: Organization-schema op alle pagina's met naam, adres, telefoon en sameAs-links", "Af als: gecontroleerd in een testtool voor gestructureerde data"] },
+        { at: "taken", flow: [["lijst", "taken", "data"]], state: { lijst: "idle" }, tag: "voorbeeld", say: "Herschrijf elke bevinding als resultaat, met hoe je controleert dat het klaar is. sameAs is het veld in de markup dat naar je profielen elders wijst, zoals LinkedIn.", lines: ["Bevinding: 'Organization-schema ontbreekt'", "Taak: Organization-schema op alle pagina's met naam, adres, telefoon en sameAs-links", "Af als: gecontroleerd in een testtool voor gestructureerde data"] },
         { at: "taken", state: { taken: "ok" }, tag: "definitie", say: "De regel: een taak is af als iemand anders kan controleren dat hij af is. Kun je dat niet opschrijven, dan is het nog een bevinding.", lines: ["Bevinding: 'Beschrijving verschilt per kanaal'", "Taak: beschrijving letterlijk gelijk op zes kanalen, uit de bron van waarheid", "Af als: een ander legt de zes naast elkaar en leest één tekst"] },
       ],
     },
@@ -1975,12 +2082,15 @@ export const vanAuditNaarActieplanScene = buildScene({
         ],
         takeaway: "Twee taken kosten een uur, maar maar één ervan verandert wat een systeem over je begrijpt.",
       },
-      body: ["Hoog: raakt je entiteit of vindbaarheid, of de pagina voor de vraag die je het liefst wilt winnen. Medium: verbetert één dimensie op één belangrijke pagina. Laag: netjes, maar verandert niets aan wat een systeem over je begrijpt. Inspanning in drie stappen: een uur, een dag, een week of meer."],
-      callout: { title: "Snel en klein in de gaten", body: "'Entiteit eenduidig maken' kost een dag en gaat vóór 'breadcrumbs toevoegen' dat een uur kost: het eerste bepaalt of een systeem je herkent, het tweede niet." },
+      body: [
+        "Hoog: raakt je entiteit of vindbaarheid, of de pagina voor de vraag die je het liefst wilt winnen. Medium: verbetert één dimensie op één belangrijke pagina. Laag: netjes, maar verandert niets aan wat een systeem over je begrijpt. Inspanning in drie stappen: een uur, een dag, een week of meer.",
+        "Een quick win is een taak die weinig moeite kost en veel oplevert. Organization-schema met sameAs is er een: een uur werk, hoge impact. Breadcrumbs toevoegen (het kruimelpad bovenaan een pagina, zoals Home > Diensten > Kantoorinrichting, en de markup daarvoor) is ook een uur werk, maar levert weinig op. Dat voelt als een quick win, maar het is alleen snel.",
+      ],
+      callout: { title: "Snel is nog geen quick win", body: "'Entiteit eenduidig maken' kost een dag en gaat vóór 'breadcrumbs toevoegen' dat een uur kost: het eerste bepaalt of een systeem je herkent, het tweede niet. Snelle taken met weinig impact horen in de gaten tussen de grote taken." },
       story: [
         { at: "matrix", flow: [["taken", "matrix", "data"]], state: { matrix: "busy" }, tag: "definitie", say: "Impact in drie niveaus, inspanning in drie stappen: een uur, een dag, een week of meer.", lines: ["Hoog: raakt je entiteit, je vindbaarheid of je belangrijkste pagina", "Medium: verbetert één dimensie op één belangrijke pagina", "Laag: netjes, maar verandert niets aan wat een systeem over je begrijpt"] },
-        { at: "matrix", tag: "voorbeeld", say: "Vier taken van Studio Noord, gescoord.", lines: ["Beschrijving gelijk op zes kanalen: hoog, een dag", "Organization-schema met sameAs: hoog, een uur", "Cluster over hergebruik met besparingscijfers: hoog, een week of meer", "Breadcrumbs toevoegen: laag, een uur"] },
-        { at: "matrix", tag: "let-op", say: "Entiteit eenduidig maken kost een dag en gaat toch vóór breadcrumbs, die een uur kosten. Het eerste bepaalt of een systeem je herkent." },
+        { at: "matrix", tag: "voorbeeld", say: "Vier taken van Studio Noord, gescoord. Breadcrumbs zijn het kruimelpad bovenaan een pagina, zoals Home > Diensten. Snel gedaan, maar ze veranderen weinig.", lines: ["Beschrijving gelijk op zes kanalen: hoog, een dag", "Organization-schema met sameAs: hoog, een uur", "Cluster over hergebruik met besparingscijfers: hoog, een week of meer", "Breadcrumbs toevoegen: laag, een uur"] },
+        { at: "matrix", tag: "let-op", say: "Entiteit eenduidig maken kost een dag en gaat toch vóór breadcrumbs, die een uur kosten. Een quick win is weinig moeite met veel effect; breadcrumbs zijn alleen snel." },
       ],
     },
     {
@@ -2000,7 +2110,10 @@ export const vanAuditNaarActieplanScene = buildScene({
         ],
         takeaway: "Met de les erachter kan de webbouwer de taak oppakken zonder eerst de cursus te volgen.",
       },
-      body: ["Entiteit en kanalen naar module 3 en 8, antwoordbaarheid naar module 4, bewijs naar module 3 en 9, schema naar module 5, clusters naar module 3, conversie naar module 6. Dit lijkt administratie. Het is wat het plan uitvoerbaar maakt voor iemand die de cursus niet heeft gevolgd, of voor jezelf over twee maanden."],
+      body: [
+        "Entiteit en kanalen naar module 3 en 8, antwoordbaarheid naar module 4, bewijs naar module 3 en 9, schema naar module 5, clusters naar module 3, conversie naar module 6.",
+        "Dit lijkt administratie. Het is wat het plan uitvoerbaar maakt voor iemand die de cursus niet heeft gevolgd, of voor jezelf over twee maanden. Een taak als 'Organization-schema met sameAs' zegt een webbouwer genoeg om te beginnen; met de les erachter weet hij ook waarom de naam letterlijk gelijk moet zijn aan de footer.",
+      ],
       story: [
         { at: "lessen", flow: [{ from: "lessen", to: "taken", kind: "dependency", tone: "data" }], state: { lessen: "ok" }, tag: "definitie", say: "Koppel elke taak aan de module waar de uitleg staat.", lines: ["Entiteit en kanalen: module 3 en 8", "Antwoordbaarheid: module 4. Schema: module 5", "Bewijs: module 3 en 9. Clusters: module 3", "Conversie: module 6"] },
         { at: "lessen", state: { matrix: "ok" }, tag: "voorbeeld", say: "Het lijkt administratie, maar zo kan de webbouwer van Studio Noord een taak oppakken zonder de cursus te volgen.", lines: ["Organization-schema met sameAs: module 5, gestructureerde data"] },
@@ -2022,11 +2135,11 @@ export const vanAuditNaarActieplanScene = buildScene({
       },
       body: [
         "Sorteer op impact, binnen impact op inspanning. Geef de bovenste drie een datum binnen twee weken en een eigenaar. Geef de rest een blok: dag 1 tot 30, 31 tot 60, 61 tot 90.",
-        "Dan schrappen. Wat niet past, gaat naar 'na dag 90'. Een plan met veertig taken is een lijst; een plan met tien gedateerde taken is een systeem.",
+        "Dan schrappen. Wat niet past, gaat naar 'na dag 90'. Een plan met veertig taken is een lijst; een plan met tien gedateerde taken is een systeem. Taken die half af blijven liggen, leveren niets op en maken het volgende plan zwaarder. Bewust parkeren is beter dan stil laten liggen.",
       ],
       story: [
         { at: "plan", flow: [["matrix", "plan", "data"]], state: { plan: "ok" }, tag: "definitie", say: "Sorteer op impact, en binnen impact op inspanning. De bovenste drie krijgen een datum binnen twee weken en een eigenaar.", lines: ["De rest krijgt een blok:", "Dag 1 tot 30", "Dag 31 tot 60", "Dag 61 tot 90"] },
-        { at: "plan", flow: [["matrix", "later", "data"]], tag: "let-op", say: "Dan schrappen. Wat niet past, gaat naar 'na dag 90'. Een plan met veertig taken is een lijst, met tien gedateerde taken is het een systeem." },
+        { at: "plan", flow: [["matrix", "later", "data"]], tag: "let-op", say: "Dan schrappen. Wat niet past, gaat naar 'na dag 90'. Een plan met veertig taken is een lijst, met tien gedateerde taken is het een systeem. Half werk levert niets op." },
       ],
       dim: ["later"],
     },
@@ -2051,7 +2164,7 @@ export const vanAuditNaarActieplanScene = buildScene({
       body: ["Studio Noord telde 22 bevindingen en maakte er 17 taken van. De top drie, allemaal hoog: de bedrijfsbeschrijving identiek op zes kanalen (een dag, module 8, Sam, dag 5); Organization-schema met sameAs (een uur, module 5, de webbouwer, dag 7); en het cluster hergebruik met de besparingscijfers uit veertig projecten (weken, module 3 en 9, blok 2)."],
       callout: { title: "Studio Noord", body: "Breadcrumbs: laag, een uur, blok 3, in een gat. Vijf taken gingen naar 'na dag 90', waaronder de Engelstalige versie. Twaalf taken, drie blokken, elke taak een les en een datum." },
       story: [
-        { at: "plan", highlight: ["plan"], tag: "voorbeeld", say: "Studio Noord maakte van 22 bevindingen 17 taken. De top drie heeft allemaal hoge impact.", lines: ["Beschrijving gelijk op zes kanalen: een dag, module 8, Sam, dag 5", "Organization-schema met sameAs: een uur, module 5, de webbouwer, dag 7", "Cluster hergebruik met cijfers uit veertig projecten: weken, module 3 en 9, blok 2"] },
+        { at: "plan", highlight: ["plan"], tag: "voorbeeld", say: "Studio Noord maakte van 22 bevindingen 17 taken: sommige bevindingen vielen samen in één taak. De top drie heeft allemaal hoge impact.", lines: ["Beschrijving gelijk op zes kanalen: een dag, module 8, Sam, dag 5", "Organization-schema met sameAs: een uur, module 5, de webbouwer, dag 7", "Cluster hergebruik met cijfers uit veertig projecten: weken, module 3 en 9, blok 2"] },
         { at: "plan", tag: "voorbeeld", say: "Breadcrumbs kregen een gat in blok 3. Vijf taken gingen naar 'na dag 90', waaronder de Engelstalige versie.", lines: ["In het plan: 12 van de 17 taken, in drie blokken", "Elke taak met een les en een datum"] },
       ],
       metrics: [
@@ -2074,15 +2187,15 @@ export const vanAuditNaarActieplanScene = buildScene({
           ["BreadcrumbList toevoegen", "een uur"],
         ],
       },
-      body: ["Twee verbeteringen: 'organisatie-entiteit eenduidig maken' (een dag) en 'BreadcrumbList toevoegen' (een uur). Welke zet je bovenaan?"],
+      body: ["Twee verbeteringen: 'organisatie-entiteit eenduidig maken' (een dag) en 'BreadcrumbList toevoegen' (een uur). BreadcrumbList is de markup voor het kruimelpad bovenaan een pagina. Het tweede voelt als een quick win. Welke zet je bovenaan?"],
       story: [
         { at: "matrix", tag: "vraag", say: "Welke zet je bovenaan: de taak die meer verandert, of de taak die sneller af is?", lines: ["Organisatie-entiteit eenduidig maken: een dag", "BreadcrumbList toevoegen: een uur"] },
       ],
       choice: {
         prompt: "Welke taak eerst?",
         options: [
-          { id: "entiteit", label: "Entiteit: hoge impact gaat vóór lage impact, ook als het meer werk is", correct: true, note: "Een actieplan rangschikt op impact. Entiteit bepaalt of een systeem je herkent; breadcrumbs niet. Snel-maar-klein hoort erbij, maar niet bovenaan.", flow: [["matrix", "plan", "data"]], state: { plan: "ok" }, highlight: ["plan"] },
-          { id: "breadcrumbs", label: "Breadcrumbs: dat is sneller af", correct: false, note: "De verleiding is om de snelle taken bovenaan te zetten, omdat ze zo lekker afgestreept worden. Snel en klein hoort in de gaten tussen de grote taken, niet erboven.", state: { plan: "error" } },
+          { id: "entiteit", label: "Entiteit: hoge impact gaat vóór lage impact, ook als het meer werk is", correct: true, note: "Een actieplan rangschikt op impact. Entiteit bepaalt of een systeem je herkent; breadcrumbs niet. Een snelle taak met weinig impact is geen quick win: hij hoort erbij, maar niet bovenaan.", flow: [["matrix", "plan", "data"]], state: { plan: "ok" }, highlight: ["plan"] },
+          { id: "breadcrumbs", label: "Breadcrumbs: dat is sneller af", correct: false, note: "De verleiding is om de snelle taken bovenaan te zetten, omdat ze zo lekker afgestreept worden. Maar snel is nog geen quick win: een taak met weinig impact hoort in de gaten tussen de grote taken, niet erboven.", state: { plan: "error" } },
         ],
       },
     },
@@ -2092,10 +2205,10 @@ export const vanAuditNaarActieplanScene = buildScene({
       lead: "Van bevinding naar plan, nog één keer.",
       takeaway: "Controleerbare taken, impact eerst, elk met een les, een eigenaar en een datum. In de volgende les meet je je eerste AI-verkeer.",
       badge: "samenvatting",
-      body: ["Vier bronnen, één lijst. Bevindingen worden taken met een controleerbaar resultaat. Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is. Elke taak een les, een eigenaar en een datum of blok. Schrappen tot het past. Snel en klein in de gaten, niet bovenaan."],
+      body: ["Vier bronnen, één lijst: GEO-audit, benchmark, nulmeting en kanalencheck. Bevindingen worden taken met een controleerbaar resultaat. Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is. Een quick win is weinig moeite met veel effect; een taak die alleen snel is, hoort in de gaten. Elke taak een les, een eigenaar en een datum of blok. Schrappen tot het past."],
       story: [
         { at: "lijst", flow: "all", state: { bronnen: "ok", lijst: "ok", taken: "ok", lessen: "ok", matrix: "ok", plan: "ok", later: "idle" }, say: "Vier bronnen, één lijst. Elke bevinding wordt een taak met een resultaat dat een ander kan controleren." },
-        { at: "matrix", tag: "let-op", say: "Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is. Snel en klein in de gaten, niet bovenaan." },
+        { at: "matrix", tag: "let-op", say: "Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is. Een taak die alleen snel is, is geen quick win en hoort in de gaten." },
         { at: "plan", say: "Elke taak een les, een eigenaar en een datum of blok." },
         { at: "later", say: "Schrap tot het past. Wat overblijft, staat bewust na dag 90." },
       ],
@@ -2118,7 +2231,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
   outcomes: [
     "Eén standaardrapport, Sessiebron als dimensie, 90 dagen, vijf zoekopdrachten.",
     "Nul is ook een meting. Schrijf 'minstens' voor elk getal.",
-    "Het getal mist alles zonder klik, zonder verwijzing of via AI Overviews. Daarom meet je zichtbaarheid apart.",
+    "Het getal mist zero-click-antwoorden, bezoek zonder referrer en klikken uit AI Overviews. Daarom meet je zichtbaarheid apart.",
   ],
   objects: grid([
     { id: "assistenten", kind: "assistant", label: "AI-assistenten", sub: "noemen je in een antwoord", about: "AI-assistenten die je bedrijf noemen in een antwoord, soms met een link." },
@@ -2147,10 +2260,13 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
         ],
         takeaway: "Zo'n bezoek staat misschien al in je rapport. Je hebt er alleen nog niet naar gezocht.",
       },
-      body: ["Misschien heb je in module 6 een segment, een verkenning en een dashboard gebouwd. Misschien ook niet; die module is de zwaarste van de cursus. Dit is de versie van vijf minuten. Aan het einde weet je of er nu al iets binnenkomt, en heb je het eerste getal voor je nulmeting van AI-verkeer."],
+      body: [
+        "Iemand vraagt een assistent om een coach, het antwoord noemt Mira Coaching met een link, en hij klikt door. Zo'n bezoek heet in Google Analytics 4 (GA4) een referral: een sessie waarbij de browser meestuurt van welke site de bezoeker kwam. In het rapport staat dan chatgpt.com als bron en referral als medium.",
+        "Misschien heb je in module 6 een segment, een verkenning en een dashboard gebouwd. Misschien ook niet; die module is de zwaarste van de cursus en veel mensen stellen hem uit. Dit is de versie van vijf minuten: één standaardrapport, één zoekvak, vijf bronnen. Aan het einde weet je of er nu al iets binnenkomt, en heb je het eerste getal voor je nulmeting van AI-verkeer.",
+      ],
       story: [
         { at: "bezoeker", flow: [["assistenten", "bezoeker", "response"]], tag: "voorbeeld", say: "Een nieuwe teamleider vraagt een assistent om een coach. Het antwoord noemt Mira Coaching, en hij klikt door.", lines: ["Vraag: 'Welke coach in Utrecht helpt bij je eerste leidinggevende functie?'", "Antwoord: 'Mira Coaching richt zich op startende leidinggevenden.'"] },
-        { at: "rapport", flow: [["bezoeker", "rapport", "event"]], tag: "voorbeeld", say: "In de analysetool verschijnt een nieuwe sessie, met de assistent als bron.", lines: ["Nieuwe sessie op de site, bron: chatgpt.com"] },
+        { at: "rapport", flow: [["bezoeker", "rapport", "event"]], tag: "voorbeeld", say: "In de analysetool verschijnt een nieuwe sessie, met de assistent als bron. Zo'n bezoek heet een referral: de browser stuurt mee van welke site de bezoeker kwam.", lines: ["Nieuwe sessie op de site, bron: chatgpt.com"] },
         { at: "rapport", say: "Heb je in module 6 een segment en dashboard gebouwd, mooi. Zo niet: dit is de versie van vijf minuten, en je hebt daarna je eerste getal." },
       ],
     },
@@ -2174,10 +2290,13 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
         ],
         takeaway: "Een bestaand rapport met twee instellingen. Je hoeft niets te bouwen.",
       },
-      body: ["In Google Analytics 4: Rapporten, Acquisitie, Verkeersacquisitie. Klik op de dimensienaam boven de eerste kolom en kies Sessiebron. Zet het datumbereik op de afgelopen 90 dagen; een maand is te kort, AI-verkeer is bij de meeste MKB-sites nog klein. In Plausible, Matomo of Fathom heet het Bronnen of Referrers."],
+      body: [
+        "In Google Analytics 4: Rapporten, Acquisitie, Verkeersacquisitie. De tabel toont standaard kanaalgroepen, zoals Organic Search en Direct. Klik op de dimensienaam boven de eerste kolom en kies Sessiebron: de site waar een bezoek vandaan kwam, zoals chatgpt.com of google. Pas dan zie je de assistenten los staan.",
+        "Zet het datumbereik op de afgelopen 90 dagen. Een maand is te kort: AI-verkeer is bij de meeste kleine sites nog klein, en een korte periode toont vooral ruis. In Plausible, Matomo of Fathom heet het Bronnen of Referrers. Dezelfde stappen, andere menu's.",
+      ],
       story: [
-        { at: "rapport", highlight: ["rapport"], tag: "voorbeeld", say: "In Google Analytics 4 open je het standaard verkeersrapport, en kies je Sessiebron als dimensie boven de eerste kolom.", lines: ["Rapporten", "Acquisitie", "Verkeersacquisitie", "Dimensie boven de eerste kolom: Sessiebron"] },
-        { at: "rapport", state: { rapport: "ok" }, tag: "let-op", say: "Zet het datumbereik op de afgelopen 90 dagen. Een maand is te kort, want AI-verkeer is bij veel kleine sites nog klein.", lines: ["In andere analysetools heet dit rapport vaak Bronnen of Referrers"] },
+        { at: "rapport", highlight: ["rapport"], tag: "voorbeeld", say: "In Google Analytics 4 open je het standaard verkeersrapport, en kies je Sessiebron als dimensie boven de eerste kolom. Sessiebron is de site waar een bezoek vandaan kwam.", lines: ["Rapporten", "Acquisitie", "Verkeersacquisitie", "Dimensie boven de eerste kolom: Sessiebron"] },
+        { at: "rapport", state: { rapport: "ok" }, tag: "let-op", say: "Zet het datumbereik op de afgelopen 90 dagen. Een maand is te kort: AI-verkeer is bij veel kleine sites nog klein, en een korte periode toont vooral ruis.", lines: ["In andere analysetools heet dit rapport vaak Bronnen of Referrers"] },
       ],
     },
     {
@@ -2200,10 +2319,13 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
         ],
         takeaway: "Drie keer nul is ook een uitkomst, en die schrijf je net zo goed op.",
       },
-      body: ["Typ in het zoekvak boven de tabel achter elkaar chatgpt, perplexity, copilot, gemini en claude, en noteer per keer het aantal sessies. Nul treffers is ook een meting. Zie je een bron met 'ai' of 'chat' in de naam die je niet kent, noteer hem apart; AI-zichtbaarheid herkent er nog meer."],
+      body: [
+        "Typ in het zoekvak boven de tabel achter elkaar chatgpt, perplexity, copilot, gemini en claude, en noteer per keer het aantal sessies. Het zoekvak filtert op 'bevat', dus 'chatgpt' vangt zowel chatgpt.com als chat.openai.com.",
+        "Nul treffers is ook een meting: het is je vertrekpunt, en over drie maanden wil je weten of het nog nul is. Zie je een bron met 'ai' of 'chat' in de naam die je niet kent, noteer hem apart; de lijst groeit. AI-zichtbaarheid herkent ook Le Chat van Mistral, You.com, Meta AI en DuckDuckGo AI Chat als AI-bron.",
+      ],
       story: [
         { at: "zoekvak", flow: [{ from: "rapport", to: "zoekvak", tone: "data", count: 5 }], state: { zoekvak: "busy" }, tag: "meting", say: "Typ in het zoekvak boven de tabel vijf namen achter elkaar, en noteer per naam het aantal sessies. Dit vond Mira.", lines: ["chatgpt: 11", "perplexity: 3", "copilot: 0", "gemini en claude: 0"] },
-        { at: "zoekvak", tag: "let-op", say: "Nul treffers is ook een uitkomst. Zie je een bron met 'ai' of 'chat' in de naam die je niet kent, noteer hem dan apart." },
+        { at: "zoekvak", tag: "let-op", say: "Nul treffers is ook een uitkomst: je vertrekpunt. Zie je een bron met 'ai' of 'chat' in de naam die je niet kent, noteer hem dan apart, want de lijst groeit." },
       ],
     },
     {
@@ -2225,11 +2347,14 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
         highlight: [0],
         takeaway: "Het woord 'minstens' zegt eerlijk dat dit de ondergrens is, niet het hele verhaal.",
       },
-      body: ["Datum van vandaag, periode, per bron het aantal, het totaal, en het woord 'minstens' ervoor. Dus: 'Minstens 41 sessies uit herkenbare AI-bronnen in de 90 dagen tot vandaag: ChatGPT 28, Perplexity 9, Copilot 4, Gemini 0, Claude 0.' Over een maand komt de tweede regel."],
-      callout: { title: "Wat dit getal mist", body: "Assistenten die geen verwijzing meesturen (die bezoeken staan onder direct). Een klant die je naam leest en later je adres intypt. Een vermelding zonder klik. En klikken uit AI Overviews, die binnenkomen als gewoon Google-verkeer." },
+      body: [
+        "Datum van vandaag, periode, per bron het aantal, het totaal, en het woord 'minstens' ervoor. Dus: 'Minstens 41 sessies uit herkenbare AI-bronnen in de 90 dagen tot vandaag: ChatGPT 28, Perplexity 9, Copilot 4, Gemini 0, Claude 0.' Over een maand komt de tweede regel.",
+        "Waarom 'minstens'? Het rapport herkent een AI-bezoek alleen aan de referrer: het adres van de vorige site, dat de browser meestuurt bij een klik. Ontbreekt die, of klikt iemand helemaal niet, dan ziet het rapport geen AI. Het getal is dus een ondergrens, en dat zet je erbij zodat niemand het voor het hele verhaal aanziet.",
+      ],
+      callout: { title: "Wat dit getal mist", body: "Apps en assistenten die geen referrer meesturen: die bezoeken staan onder direct. Een klant die je naam leest en later je adres intypt. Een zero-click-antwoord: de vraagsteller leest je naam in het antwoord en klikt niet door. En klikken uit AI Overviews, de AI-samenvatting die Google boven de zoekresultaten toont: die komen binnen als gewoon Google-verkeer." },
       story: [
         { at: "regel", flow: [["zoekvak", "regel", "data"]], state: { zoekvak: "ok", regel: "ok" }, tag: "meting", say: "Noteer de datum, de periode, per bron het aantal en het totaal, met 'minstens' ervoor.", lines: ["'2 oktober 2026. Minstens 41 sessies uit herkenbare AI-bronnen in de 90 dagen tot vandaag.'", "'ChatGPT 28, Perplexity 9, Copilot 4, Gemini 0, Claude 0.'", "Over een maand komt de tweede regel."] },
-        { at: "mist", flow: [{ from: "mist", to: "regel", kind: "dependency", tone: "error" }], state: { mist: "warn" }, tag: "let-op", say: "Waarom 'minstens'? Een deel van het verkeer uit AI-assistenten ziet het rapport niet als zodanig.", lines: ["Assistenten die geen verwijzing meesturen: die bezoeken staan onder direct", "Een klant die je naam leest en later zelf je adres intypt", "Een vermelding zonder klik", "Klikken uit AI Overviews: die komen binnen als gewoon Google-verkeer"] },
+        { at: "mist", flow: [{ from: "mist", to: "regel", kind: "dependency", tone: "error" }], state: { mist: "warn" }, tag: "let-op", say: "Waarom 'minstens'? Het rapport herkent AI-bezoek alleen aan de referrer: het adres van de vorige site, dat de browser bij een klik meestuurt. Wat zonder referrer of zonder klik komt, ziet het niet.", lines: ["Apps die geen referrer meesturen: die bezoeken staan onder direct", "Een klant die je naam leest en later zelf je adres intypt", "Zero-click: je naam staat in het antwoord, maar niemand klikt door", "AI Overviews, de AI-samenvatting boven Google-resultaten: telt als Google-verkeer"] },
       ],
     },
     {
@@ -2246,11 +2371,14 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
         b: { label: "Kennismakingsgesprekken", tone: "neutral", lines: ["Drie cliënten noemden een AI-assistent", "Hoe ze bij haar kwamen, ziet het rapport grotendeels niet"] },
         takeaway: "Samen zeggen ze meer dan elk apart: een tweede kanaal, groter dan het getal laat zien.",
       },
-      body: ["Mira had module 6 overgeslagen. Verkeersacquisitie, Sessiebron, 90 dagen, vijf zoekopdrachten. Resultaat: chatgpt 11, perplexity 3, de rest 0. Veertien sessies op ruim achthonderd. Ze schreef: 'Minstens 14, derde kwartaal.'"],
+      body: [
+        "Mira had module 6 overgeslagen; één persoon, geen tijd voor verkenningen. Verkeersacquisitie, Sessiebron, 90 dagen, vijf zoekopdrachten. Resultaat: chatgpt 11, perplexity 3, de rest 0. Veertien sessies op ruim achthonderd. Ze schreef: 'Minstens 14, derde kwartaal.'",
+        "Veertien sessies zei op zichzelf weinig. Pas naast wat cliënten zelf vertelden, werd het een beeld: een tweede kanaal, waarvan het rapport het grootste deel niet ziet. Die twee bronnen houd je naast elkaar; je telt ze niet bij elkaar op.",
+      ],
       callout: { title: "Mira Coaching", body: "Twee weken later vulde ze het aan met de drie cliënten die in het kennismakingsgesprek een AI-assistent noemden. Veertien sessies naast drie cliënten zei: tweede kanaal, en het rapport ziet het grootste deel niet." },
       story: [
         { at: "regel", highlight: ["regel"], tag: "meting", say: "Veertien sessies uit AI-assistenten op ruim achthonderd. Mira schreef één regel.", lines: ["chatgpt 11, perplexity 3, de rest 0", "'Minstens 14, derde kwartaal.'"] },
-        { at: "mist", tag: "voorbeeld", say: "Twee weken later telde ze de drie cliënten die in het kennismakingsgesprek een AI-assistent noemden. Het rapport ziet het grootste deel daarvan niet." },
+        { at: "mist", tag: "voorbeeld", say: "Twee weken later telde ze de drie cliënten die in het kennismakingsgesprek een AI-assistent noemden, op een aparte regel. Het rapport ziet het grootste deel daarvan niet." },
       ],
       metrics: [
         { id: "sessies", label: "AI-sessies", value: "minstens 14" },
@@ -2276,8 +2404,8 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
       choice: {
         prompt: "Waarom 'minstens'?",
         options: [
-          { id: "mist", label: "Omdat bezoek zonder verwijzing, zonder klik of via AI Overviews er niet in zit", correct: true, note: "Alle vier zijn groot. Daarom staat er 'minstens' voor het getal, en daarom meet je in module 7 ook zichtbaarheid in de antwoorden zelf.", state: { mist: "warn", regel: "ok" }, highlight: ["mist"] },
-          { id: "bronnen", label: "Omdat je maar vijf bronnen zocht; met alle bronnen erbij is het compleet", correct: false, note: "Meer bronnen tellen helpt, maar wat zonder verwijzing of zonder klik binnenkomt, of via AI Overviews, zie je in verkeersdata nooit.", state: { regel: "error" } },
+          { id: "mist", label: "Omdat bezoek zonder referrer, zero-click-antwoorden en klikken uit AI Overviews er niet in zitten", correct: true, note: "Geen van die drie herkent het rapport als AI. Daarom staat er 'minstens' voor het getal, en daarom meet je in module 7 ook zichtbaarheid in de antwoorden zelf.", state: { mist: "warn", regel: "ok" }, highlight: ["mist"] },
+          { id: "bronnen", label: "Omdat je maar vijf bronnen zocht; met alle bronnen erbij is het compleet", correct: false, note: "Meer bronnen tellen helpt, maar bezoek zonder referrer, zero-click-antwoorden en klikken uit AI Overviews zie je in verkeersdata nooit als AI.", state: { regel: "error" } },
         ],
       },
     },
@@ -2287,10 +2415,10 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
       lead: "De meting van vijf minuten, nog één keer.",
       takeaway: "Eén regel, met datum en 'minstens'. In het eindproject zet je al je metingen bij elkaar.",
       badge: "samenvatting",
-      body: ["Eén standaardrapport, Sessiebron als dimensie, 90 dagen, vijf zoekopdrachten. Zes minuten. Nul is ook een meting. Schrijf 'minstens' voor elk getal. Het getal mist alles zonder klik, zonder verwijzing of via AI Overviews; daarom meet je zichtbaarheid apart. Dit is de eerste regel van je nulmeting van AI-verkeer. De tweede komt over een maand."],
+      body: ["Eén standaardrapport, Sessiebron als dimensie, 90 dagen, vijf zoekopdrachten. Zes minuten. AI-bezoek met een link heet een referral; het rapport herkent het aan de referrer. Nul is ook een meting. Schrijf 'minstens' voor elk getal. Het getal mist zero-click-antwoorden, bezoek zonder referrer en klikken uit AI Overviews; daarom meet je zichtbaarheid apart. Dit is de eerste regel van je nulmeting van AI-verkeer. De tweede komt over een maand."],
       story: [
         { at: "rapport", flow: "all", state: { rapport: "ok", zoekvak: "ok", regel: "ok", mist: "warn" }, say: "Eén standaardrapport, Sessiebron als dimensie, 90 dagen, en vijf zoekopdrachten. Nul is ook een meting." },
-        { at: "mist", tag: "let-op", say: "Het getal mist bezoek zonder klik, zonder verwijzing of via AI Overviews. Daarom schrijf je 'minstens', en meet je zichtbaarheid apart." },
+        { at: "mist", tag: "let-op", say: "Het getal mist zero-click-antwoorden, bezoek zonder referrer en klikken uit AI Overviews. Daarom schrijf je 'minstens', en meet je zichtbaarheid apart." },
         { at: "regel", say: "Dit is de eerste regel van je nulmeting van AI-verkeer. De tweede komt over een maand." },
       ],
     },
@@ -2317,10 +2445,10 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
   ],
   objects: grid([
     { id: "seo", kind: "report", label: "SEO-nulmeting", sub: "Studio Noord: ruim 1.500", about: "Je organische zoekverkeer per maand, het referentiepunt waar de AI-cijfers tegen afsteken." },
-    { id: "referral", kind: "browser", label: "AI-verkeer", sub: "minstens 312", about: "Het aantal bezoeken uit herkenbare AI-bronnen in 90 dagen, altijd met 'minstens'." },
+    { id: "referral", kind: "browser", label: "AI-verkeer", sub: "minstens 312", about: "Het aantal bezoeken uit herkenbare AI-bronnen in 90 dagen (in GA4 een referral met een AI-dienst als bron), altijd met 'minstens'." },
     { id: "visibility", kind: "spreadsheet", label: "Zichtbaarheid", sub: "genoemd 12 van 60", about: "Hoe vaak je in de zestig metingen genoemd en geciteerd werd." },
     { id: "benchmark", kind: "crowd", label: "Benchmark", sub: "verliest op onderwerpdekking", about: "Het raster uit module 10, met de factor waarop je verliest en de cellen die onverklaard bleven." },
-    { id: "audit", kind: "eval", label: "GEO-audit", sub: "68, 54 en 71", about: "De GEO-auditscores van je drie belangrijkste pagina's, met datum." },
+    { id: "audit", kind: "eval", label: "GEO-audit", sub: "68, 54 en 71", about: "De GEO-auditscores van je drie belangrijkste pagina's, met datum: zeven dimensies per pagina, als interne meetlat." },
     { id: "plan", kind: "calendar", label: "90-dagenplan", sub: "drie blokken, dag 91", about: "De taken over drie blokken van dertig dagen, met per blok de meting die zou moeten bewegen." },
     { id: "dashboard", kind: "monitor", label: "Meetdashboard", sub: "één rij per maand", about: "Eén rij per maand met vijf losse getallen, besproken in de maandafspraak." },
   ], 4),
@@ -2351,10 +2479,13 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         highlight: [1],
         takeaway: "Niets nieuws, alleen alles op één plek, met bovenaan wat de cijfers niet beloven.",
       },
-      body: ["Het vindbaarheidsplan is geen nieuw werk; het is alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen. Bovenaan: de datum, de methode in één zin per meting, en 'Alle cijfers zijn ondergrenzen of interne meetlatten; dit document voorspelt geen rankings.'"],
+      body: [
+        "Het vindbaarheidsplan is geen nieuw werk; het is alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen. Losse documenten in losse mappen raken uit elkaar. Eén document met vaste onderdelen dwingt je om elke maand op dezelfde manier te kijken.",
+        "Bovenaan: de datum, de methode in één zin per meting, en 'Alle cijfers zijn ondergrenzen of interne meetlatten; dit document voorspelt geen rankings.' Die zin beschermt je tegen jezelf en tegen wie het document later leest: het verkeersgetal mist een deel, en de auditscore is je eigen meetlat, geen cijfer dat Google of een assistent gebruikt.",
+      ],
       story: [
         { at: "visibility", show: ["seo", "referral", "visibility", "benchmark", "audit"], tag: "definitie", say: "Het vindbaarheidsplan brengt zeven onderdelen bij elkaar in één document.", lines: ["1 tot 3: nulmetingen van SEO, AI-verkeer en AI-zichtbaarheid", "4 en 5: benchmark en GEO-audit", "6 en 7: 90-dagenplan en meetdashboard"] },
-        { at: "visibility", tag: "let-op", say: "Bovenaan staan de datum, de methode in één zin per meting, en wat de cijfers niet beloven.", lines: ["'Alle cijfers zijn ondergrenzen of interne meetlatten;", "dit document voorspelt geen rankings.'"] },
+        { at: "visibility", tag: "let-op", say: "Bovenaan staan de datum, de methode in één zin per meting, en wat de cijfers niet beloven. Het verkeersgetal mist een deel, en de auditscore is je eigen meetlat.", lines: ["'Alle cijfers zijn ondergrenzen of interne meetlatten;", "dit document voorspelt geen rankings.'"] },
       ],
     },
     {
@@ -2376,13 +2507,14 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         takeaway: "Elk getal heeft zijn eigen schrijfwijze, zodat niemand ze door elkaar haalt.",
       },
       body: [
-        "SEO-nulmeting: klikken en vertoningen per maand, de tien sterkste pagina's en zoekopdrachten, en de technische status in vier regels. Het referentiepunt waar de rest tegen afsteekt.",
-        "Nulmeting van AI-verkeer: sessies in 90 dagen, per bron, met 'minstens' voor elk aantal. Nulmeting van AI-zichtbaarheid: het document uit module 7, ongewijzigd, met vermelding en citatie als 'x van 60 (y%)'.",
+        "SEO-nulmeting: klikken en vertoningen uit organisch zoeken per maand, de tien sterkste pagina's en zoekopdrachten, en de technische status in vier regels: crawlbaar, sitemap aanwezig, kernpagina's bereikbaar, laadtijd acceptabel. Het referentiepunt waar de rest tegen afsteekt. Zonder dit getal zie je straks niet of AI-zoeken iets verschuift.",
+        "Nulmeting van AI-verkeer: sessies in 90 dagen, per bron, met 'minstens' voor elk aantal. Dit is bezoek dat GA4 als referral boekt, met een AI-dienst als bron. Nulmeting van AI-zichtbaarheid: het document uit module 7, ongewijzigd, met vermelding en citatie als 'x van 60 (y%)', gemeten met dezelfde prompt set.",
+        "Elk getal houdt zijn eigen schrijfwijze. Zo haalt niemand bezoek en zichtbaarheid door elkaar: 312 sessies en 12 van 60 metingen zijn verschillende dingen.",
       ],
       story: [
         { at: "seo", state: { seo: "ok" }, tag: "meting", say: "De SEO-nulmeting is het referentiepunt waar de AI-cijfers tegen afsteken: klikken en vertoningen per maand.", lines: ["Studio Noord: ruim 1.500 organische sessies per maand", "Plus de tien sterkste pagina's en zoekopdrachten", "Plus de technische status in vier regels"] },
-        { at: "referral", state: { referral: "ok" }, tag: "meting", say: "De nulmeting van AI-verkeer: sessies uit AI-bronnen in 90 dagen, per bron, met 'minstens' ervoor.", lines: ["Studio Noord: minstens 312"] },
-        { at: "visibility", state: { visibility: "ok" }, tag: "meting", say: "De nulmeting van AI-zichtbaarheid is het document uit module 7, ongewijzigd. Vermelding en citatie als 'x van 60'.", lines: ["Studio Noord: genoemd 12 van 60 (20%)"] },
+        { at: "referral", state: { referral: "ok" }, tag: "meting", say: "De nulmeting van AI-verkeer: sessies uit AI-bronnen in 90 dagen, per bron, met 'minstens' ervoor. In GA4 is dat een referral met een AI-dienst als bron.", lines: ["Studio Noord: minstens 312"] },
+        { at: "visibility", state: { visibility: "ok" }, tag: "meting", say: "De nulmeting van AI-zichtbaarheid is het document uit module 7, ongewijzigd, gemeten met je vaste prompt set. Vermelding en citatie als 'x van 60'.", lines: ["Studio Noord: genoemd 12 van 60 (20%)"] },
       ],
     },
     {
@@ -2407,11 +2539,11 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
       },
       body: [
         "Het raster uit module 10, met de cellen 'onverklaard' erin, plus één alinea die het verbindt met de nulmeting van je AI-zichtbaarheid: wie wint op de vraag die jij het liefst wint, en wat heeft zijn geciteerde pagina dat de jouwe niet heeft?",
-        "De GEO-audit voor je drie pagina's, met datum en één interpretatiezin per pagina: 'Op onze checklist van zichtbare factoren slaagt x%.' Geen vergelijking met concurrenten; daar is het raster voor.",
+        "De GEO-audit voor je drie pagina's: de controle die elke pagina scoort op zeven dimensies, van vindbaarheid en entiteitshelderheid tot conversie. Met datum en één interpretatiezin per pagina: 'Op onze checklist van zichtbare factoren slaagt x%.' Die zin voorkomt dat iemand 68 leest als een rapportcijfer of een ranking. Geen vergelijking met concurrenten; daar is het raster voor.",
       ],
       story: [
         { at: "benchmark", flow: [{ from: "benchmark", to: "visibility", kind: "dependency", tone: "data" }], state: { benchmark: "ok" }, tag: "voorbeeld", say: "Neem het raster uit module 10 over, met de onverklaarde cellen. Schrijf er één alinea bij die het verbindt met je nulmeting van AI-zichtbaarheid.", lines: ["Studio Noord verliest op onderwerpdekking. Eén cel blijft 'onverklaard'.", "Wie wint op de vraag over hergebruik, heeft er een cluster over; wij één pagina."] },
-        { at: "audit", state: { audit: "ok" }, tag: "let-op", say: "De GEO-audit van je drie belangrijkste pagina's, met datum en één zin uitleg per pagina. Geen vergelijking met concurrenten: daar is het raster voor.", lines: ["Studio Noord: 68, 54 en 71", "'Op onze checklist van zichtbare factoren slaagt 68% voor de kostenpagina.'"] },
+        { at: "audit", state: { audit: "ok" }, tag: "let-op", say: "De GEO-audit scoort je drie belangrijkste pagina's op zeven dimensies. Zet er een datum en één zin uitleg bij, zodat niemand de score als ranking leest. Vergelijken doe je met het raster.", lines: ["Studio Noord: 68, 54 en 71", "'Op onze checklist van zichtbare factoren slaagt 68% voor de kostenpagina.'"] },
       ],
     },
     {
@@ -2432,10 +2564,13 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         ],
         takeaway: "De verwachting staat er vóór het werk begint, zodat je hem later kunt toetsen.",
       },
-      body: ["Verdeel de actielijst over drie blokken van dertig dagen, per blok met de meting die zou moeten bewegen. Blok 1 meestal entiteit en vindbaarheid: minder onjuiste beweringen. Blok 2 de pagina voor je waardevolste vraag: citatie op die vraag. Blok 3 het cluster en de kanalen: vermelding over de hele set. Schrijf de verwachting op vóór je begint."],
+      body: [
+        "Verdeel de actielijst over drie blokken van dertig dagen, per blok met de meting die zou moeten bewegen. Blok 1 meestal entiteit en vindbaarheid: minder onjuiste beweringen. Blok 2 de pagina voor je waardevolste vraag: citatie op die vraag. Blok 3 het cluster en de kanalen: vermelding over de hele set.",
+        "Schrijf de verwachting op vóór je begint. Achteraf vind je altijd een verhaal dat past bij wat er gebeurde. Met een verwachting op papier kun je eerlijk toetsen: klopte het, of bewoog er iets anders? Een verwachting die niet uitkomt, is ook informatie.",
+      ],
       story: [
         { at: "plan", flow: [{ from: "audit", to: "plan", kind: "dependency", tone: "data" }, { from: "benchmark", to: "plan", kind: "dependency", tone: "data" }], state: { plan: "ok" }, tag: "voorbeeld", say: "Verdeel de actielijst over drie blokken van dertig dagen, elk met de meting die zou moeten bewegen.", lines: ["Dag 1 tot 30: bedrijfsbeschrijving en schema. Minder onjuiste beweringen", "Dag 31 tot 60: drie clusterpagina's. Citatie op de vraag over hergebruik", "Dag 61 tot 90: reviews en branchevermeldingen. Vermelding over de hele set"] },
-        { at: "plan", highlight: ["plan"], tag: "let-op", say: "Schrijf de verwachting op voordat je begint. Achteraf kun je anders altijd een verhaal vinden dat past." },
+        { at: "plan", highlight: ["plan"], tag: "let-op", say: "Schrijf de verwachting op voordat je begint. Achteraf vind je anders altijd een verhaal dat past. Een verwachting die niet uitkomt, is ook informatie." },
       ],
     },
     {
@@ -2458,11 +2593,14 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         ],
         takeaway: "Vijf losse getallen onder elkaar, en nergens een totaalscore.",
       },
-      body: ["Eén rij per maand, vijf kolommen: organisch zoekverkeer, AI-verkeer (minstens), vermelding (x van 60), citatie (x van 60), auditscore per pagina. Vul de eerste rij met de nulmetingen en hang het aan de maandafspraak. Bovenaan: 'Conclusies na drie rijen, niet na één.'"],
+      body: [
+        "Eén rij per maand, vijf kolommen: organisch zoekverkeer, AI-verkeer (minstens), vermelding (x van 60), citatie (x van 60), auditscore per pagina. Vul de eerste rij met de nulmetingen en hang het aan de maandafspraak. Bovenaan: 'Conclusies na drie rijen, niet na één.'",
+        "Vijf losse getallen, omdat ze verschillende dingen meten. AI-verkeer kan dalen terwijl je vaker genoemd wordt, bijvoorbeeld als meer mensen het antwoord lezen zonder door te klikken. Een totaalscore zou dat verschil wegpoetsen, en juist dat verschil vertelt je iets.",
+      ],
       callout: { title: "Vijf losse getallen", body: "Niet optellen, niet middelen, geen 'AI-score van 61'. Verkeer en zichtbaarheid zijn verschillende dingen, en de auditscore is een meetlat voor je pagina's, geen uitkomst." },
       story: [
         { at: "dashboard", flow: [["seo", "dashboard", "data"], ["referral", "dashboard", "data"], ["visibility", "dashboard", "data"], ["audit", "dashboard", "data"]], tag: "meting", say: "Eén rij per maand, vijf kolommen. De eerste rij vul je met je nulmetingen.", lines: ["Organisch zoekverkeer: ruim 1.500", "AI-verkeer: minstens 312", "Vermelding 12 van 60, citatie 5 van 60", "Auditscore per pagina: 68, 54 en 71"] },
-        { at: "dashboard", tag: "let-op", say: "Niet optellen, niet middelen, geen 'AI-score van 61'. Verkeer en zichtbaarheid zijn verschillende dingen." },
+        { at: "dashboard", tag: "let-op", say: "Niet optellen, niet middelen, geen 'AI-score van 61'. Verkeer en zichtbaarheid zijn verschillende dingen: je kunt vaker genoemd worden terwijl er minder mensen doorklikken." },
         { at: "dashboard", flow: [{ from: "plan", to: "dashboard", kind: "dependency", tone: "event" }], state: { dashboard: "ok" }, say: "Hang het dashboard aan je maandafspraak, met bovenaan: 'Conclusies na drie rijen, niet na één.'" },
       ],
     },
@@ -2481,14 +2619,14 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         takeaway: "Niet elke verwachting kwam uit, en omdat die vooraf op papier stond, zie je welke niet.",
       },
       body: ["Eerste rij: organisch ruim 1.500 sessies per maand, AI-verkeer minstens 312, vermelding 12 van 60, citatie 5 van 60, audit 68, 54 en 71. Plan: blok 1 bedrijfsbeschrijving en schema, blok 2 drie clusterpagina's met de besparingscijfers, blok 3 reviews en branchevermeldingen. Her-audit dag 91."],
-      callout: { title: "Studio Noord, drie maanden later", body: "Vermelding 38%, citatie 24%, de clusterpagina's twee keer geciteerd. Niet elke verwachting klopte; de reviews leverden in de metingen niets zichtbaars op. Dat stond ook in het document, en daarom was het bruikbaar." },
+      callout: { title: "Studio Noord, drie maanden later", body: "Vermelding 38%, citatie 25%, de clusterpagina's twee keer geciteerd. Niet elke verwachting klopte; de reviews leverden in de metingen niets zichtbaars op. Dat stond ook in het document, en daarom was het bruikbaar." },
       story: [
-        { at: "dashboard", highlight: ["dashboard"], tag: "meting", say: "Drie maanden later, met dezelfde set vragen, waren vermelding en citatie gestegen. De clusterpagina's werden twee keer geciteerd.", lines: ["Vermelding: van 12 van 60 (20%) naar 38%", "Citatie: van 5 van 60 (9%) naar 24%"] },
+        { at: "dashboard", highlight: ["dashboard"], tag: "meting", say: "Drie maanden later, met dezelfde prompt set, waren vermelding en citatie gestegen. De clusterpagina's werden twee keer geciteerd.", lines: ["Vermelding: van 12 van 60 (20%) naar 38%", "Citatie: van 5 van 60 (9%) naar 25%"] },
         { at: "plan", tag: "let-op", say: "Niet elke verwachting klopte. De reviews leverden in de metingen niets zichtbaars op. Dat stond ook in het document, en daarom was het bruikbaar.", lines: ["Vooraf: blok 3, reviews leveren vermelding op", "Later: niets zichtbaars in de metingen"] },
       ],
       metrics: [
         { id: "vermelding", label: "Vermelding", value: "12 van 60, later 38%" },
-        { id: "citatie", label: "Citatie", value: "5 van 60, later 24%" },
+        { id: "citatie", label: "Citatie", value: "5 van 60, later 25%" },
       ],
     },
     {
@@ -2503,14 +2641,14 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         name: "90-dagenplan · blok 1",
         lines: ["Taak 1: schema verbeteren", "Eigenaar: webbouwer", "Datum: dag 7"],
       },
-      body: ["De overdrachtstest: je geeft het document aan je webbouwer. Hij kan taak 1 van blok 1 niet uitvoeren zonder jou iets te vragen. Wat betekent dat?"],
+      body: ["De overdrachtstest: je geeft het document aan iemand die de cursus niet heeft gevolgd, zoals je webbouwer. Hij kan taak 1 van blok 1 niet uitvoeren zonder jou iets te vragen. Wat betekent dat?"],
       story: [
         { at: "plan", tag: "vraag", say: "Je geeft het document aan je webbouwer. Hij kan taak 1 van blok 1 niet uitvoeren zonder jou iets te vragen. Wat betekent dat?", lines: ["Taak 1: schema verbeteren", "Eigenaar: webbouwer", "Datum: dag 7"] },
       ],
       choice: {
         prompt: "De overdrachtstest slaagt niet.",
         options: [
-          { id: "taak", label: "De taak mist een controleerbaar resultaat of een les", correct: true, note: "Het document is pas af als alle drie de tests slagen: overdracht, maand en bewijs. Maak de taak controleerbaar en zet de les erachter.", state: { plan: "ok" }, highlight: ["plan"] },
+          { id: "taak", label: "De taak mist een controleerbaar resultaat of een les", correct: true, note: "'Schema verbeteren' zegt niet wat er straks staat. Maak de taak controleerbaar en zet de les erachter. Het document is pas af als alle drie de tests slagen: overdracht, maand en bewijs.", state: { plan: "ok" }, highlight: ["plan"] },
           { id: "lezer", label: "De webbouwer moet eerst de cursus volgen", correct: false, note: "Het document is bedoeld voor iemand die de cursus niet heeft gevolgd. Als hij het niet kan uitvoeren, ligt het aan de taak, niet aan de lezer.", state: { plan: "error" } },
         ],
       },
@@ -2521,12 +2659,15 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
       lead: "Het hele systeem, nog één keer.",
       takeaway: "Zeven onderdelen, vijf losse getallen en een plan met verwachtingen vooraf. Op dag 91 doe je de audit opnieuw.",
       badge: "samenvatting",
-      body: ["Zeven onderdelen, één document, één dashboard. Geen nieuw werk; alles op één plek in herhaalbare vorm. Vijf dimensies los van elkaar, elk met steekproef, 'minstens' of datum. Nooit één samengesteld getal. Het plan heeft drie blokken met een verwachte beweging per blok, opgeschreven vóór je begint. Drie tests: overdracht, maand, bewijs. Her-audit op dag 91."],
+      body: [
+        "Zeven onderdelen, één document, één dashboard. Geen nieuw werk; alles op één plek in herhaalbare vorm. Vijf dimensies los van elkaar, elk met steekproef, 'minstens' of datum. Nooit één samengesteld getal. Het plan heeft drie blokken met een verwachte beweging per blok, opgeschreven vóór je begint.",
+        "Drie tests voor het af is. Overdracht: iemand die de cursus niet volgde, kan taak 1 van blok 1 uitvoeren zonder jou iets te vragen. Maand: met alleen het document als uitleg vul je in dertig minuten de tweede rij van het dashboard. Bewijs: elk cijfer en elke bewering kan iemand controleren. Her-audit op dag 91.",
+      ],
       story: [
         { at: "visibility", flow: "all", state: { seo: "ok", referral: "ok", visibility: "ok", benchmark: "ok", audit: "ok", plan: "ok", dashboard: "ok" }, say: "Zeven onderdelen, één document, één dashboard. Geen nieuw werk, maar alles op één plek in een vorm die je kunt herhalen." },
         { at: "dashboard", tag: "let-op", say: "Vijf getallen los van elkaar, elk met steekproef, 'minstens' of datum. Nooit één samengesteld getal." },
         { at: "plan", say: "Drie blokken, met per blok de verwachte beweging, opgeschreven voordat je begint." },
-        { at: "audit", say: "Drie tests voor het af is: overdracht, maand en bewijs. Op dag 91 doe je de audit opnieuw." },
+        { at: "audit", say: "Drie tests voor het af is. Overdracht: een ander kan het uitvoeren. Maand: de tweede rij lukt in dertig minuten. Bewijs: elk cijfer is te controleren. Op dag 91 doe je de audit opnieuw." },
       ],
     },
   ],
