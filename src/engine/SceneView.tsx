@@ -60,6 +60,7 @@ export function SceneView({
   subOverride = null,
   quiet = false,
   railExtra,
+  railWork,
   onSettled,
   replayKey = 0,
   pace = "auto",
@@ -70,7 +71,10 @@ export function SceneView({
   railInset,
   onUserPause,
   onReducedChange,
+  noteOnly = false,
 }: {
+  /** Canvas: rechts staat alleen de vertelkaart (24rem), geen voorbeeldkaart: minder vrije ruimte nodig. */
+  noteOnly?: boolean;
   /** Meldt of het podium zonder beweging speelt (systeeminstelling of de knop "Minder beweging"). */
   onReducedChange?: (reduced: boolean) => void;
   /** Meldt of de leerling zelf op pauze drukte (dan gaat ook een automatisch "Verder" niet door). */
@@ -104,6 +108,8 @@ export function SceneView({
   quiet?: boolean;
   /** Canvas: extra knop in dezelfde rij als de legenda (bijvoorbeeld "Hele model"), zodat ze nooit overlappen. */
   railExtra?: ReactNode;
+  /** Canvas: de knop van het werkstuk, naast de legenda (ook op een telefoon). */
+  railWork?: ReactNode;
   /** Meldt of de stap uitgespeeld is (beweging en kijkwijzer klaar); voor een inzicht dat pas daarna verschijnt. */
   onSettled?: (settled: boolean, step: number) => void;
   /** Verandert deze waarde, dan speelt de stap opnieuw (knop "Bekijk opnieuw" buiten het podium). */
@@ -171,9 +177,12 @@ export function SceneView({
   const [legendOpen, setLegendOpen] = useState(false);
   // Tempo: lezen en kijken gaan samen; wie langzamer leest, zet de beweging lager.
   const [rate, setRate] = useState(1);
+  // De les op eigen tempo: de beweging loopt rustiger (pijlen, data die verstuurd wordt), zodat ze
+  // gelijk opgaat met de kaart van het moment en niet al voorbij is (feedback 29-11-2026).
+  const motion = pace === "user" ? 0.55 : 1;
   const cycleRate = () => {
     const next = TEMPI[(TEMPI.indexOf(rate) + 1) % TEMPI.length] ?? 1;
-    clock.current.setRate(next);
+    clock.current.setRate(next * motion);
     setRate(next);
     try {
       localStorage.setItem(TEMPO_KEY, String(next));
@@ -187,16 +196,17 @@ export function SceneView({
     } catch {}
     if (!TEMPI.includes(saved) || saved === 1) return;
     const t = window.setTimeout(() => {
-      clock.current.setRate(saved);
+      clock.current.setRate(saved * motion);
       setRate(saved);
     }, 0);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [motion]);
   // Regie: welke zin nu staat, hoe lang hij al leesbaar is, en of de lezer zelf pauzeerde.
   const beatsRef = useRef(beats);
   const reserveRef = useRef(cardRight);
   const noteRoomRef = useRef(noteRoom);
   const reserveBRef = useRef(reserveBottom);
+  const noteOnlyRef = useRef(noteOnly);
   const railInsetRef = useRef(railInset);
   const onUserPauseRef = useRef(onUserPause);
   const onReducedRef = useRef(onReducedChange);
@@ -252,6 +262,7 @@ export function SceneView({
     reserveRef.current = cardRight;
     noteRoomRef.current = noteRoom;
     reserveBRef.current = reserveBottom;
+    noteOnlyRef.current = noteOnly;
     railInsetRef.current = railInset;
     onUserPauseRef.current = onUserPause;
     onReducedRef.current = onReducedChange;
@@ -282,11 +293,11 @@ export function SceneView({
     const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1, rail ? RAIL_INSET : dock ? DOCK_INSET : undefined) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
-    camera.current.setLegibility(wrap.clientWidth, 0.8, maxZoom);
+    camera.current.setLegibility(wrap.clientWidth, 0.7, maxZoom);
     wide.current = wrap.clientWidth >= 600;
     const ro = new ResizeObserver(() => {
       camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
-      camera.current?.setLegibility(wrap.clientWidth, 0.8, maxZoom);
+      camera.current?.setLegibility(wrap.clientWidth, 0.7, maxZoom);
       wide.current = wrap.clientWidth >= 600;
     });
     ro.observe(wrap);
@@ -405,7 +416,9 @@ export function SceneView({
         const lg = typeof window !== "undefined" && window.matchMedia("(min-width: 64rem)").matches;
         // Lage laptop (tot 820 px hoog): de oefening ligt dan rechts (practice-ui DOCK), dus ruimte rechts in plaats van onder.
         const short = lg && window.matchMedia("(max-height: 820px)").matches && reserveBRef.current > 0;
-        const cardPx = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? Math.min(416, el.clientWidth * 0.4) + 64 + 16 : 0;
+        // Alleen een vertelkaart (24rem) houdt minder ruimte vrij dan een voorbeeldkaart (26rem): meer model.
+        const noteOnly = noteOnlyRef.current;
+        const cardPx = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? (noteOnly ? Math.min(384, el.clientWidth * 0.38) + 40 : Math.min(416, el.clientWidth * 0.4) + 64 + 16) : 0;
         // Een open kaart én een vertelkaart: ook ruimte voor de vertelkaart tussen model en kaart, zodat
         // de tekst niet over andere objecten valt. Alleen als er dan nog minstens 560 px model overblijft.
         const nr = noteRoomRef.current;
@@ -435,14 +448,37 @@ export function SceneView({
         wrapEl.clientWidth - (Math.min(416, wrapEl.clientWidth * 0.4) + 80) - noteRoomRef.current >= 560;
       if (frameKey && !roomy) {
         const ids = frameKey.split("|").filter((id) => (state.objects[id]?.opacity ?? 0) > 0.01);
-        if (ids.length) return keepLeft(frameFor(scene, state, ids, 1, inset));
+        if (ids.length) return keepLeft(frameFor(scene, state, ids, rail && noteOnlyRef.current ? 0.7 : 1, inset));
       }
       if (!wide.current && !roomy) return state.camera;
       const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
-      return visible.length ? keepLeft(frameFor(scene, state, visible, 1, inset)) : state.camera;
+      return visible.length ? keepLeft(frameFor(scene, state, visible, rail && noteOnlyRef.current ? 0.7 : 1, inset)) : state.camera;
     },
     [scene, dock, rail, frameKey],
   );
+
+  // Het kader van de camera voor de stapwissel staat in een ref: een ander kader (inzoomen op het
+  // werkstuk, "Hele model") mag de stap niet opnieuw laten beginnen.
+  const targetCameraRef = useRef(targetCamera);
+  // Vóór de stapwissel-effecten (volgorde van effecten), zodat die het actuele kader gebruiken.
+  useEffect(() => {
+    targetCameraRef.current = targetCamera;
+  }, [targetCamera]);
+  const frameSeen = useRef(frameKey);
+  // De stap waarvoor de stapwissel al gekaderd heeft; bij een nieuwe stap kadert die zelf.
+  const framedStep = useRef(-1);
+  useEffect(() => {
+    if (frameSeen.current === frameKey) return;
+    frameSeen.current = frameKey;
+    if (framedStep.current !== step) return;
+    const cam = camera.current;
+    if (!cam) return;
+    const v = variantRef.current;
+    const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, stepRef.current, base.current, Number.POSITIVE_INFINITY);
+    const target = targetCamera(final);
+    if (target) cam.request(target, performance.now(), reduced.current ? 0 : 900);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [frameKey, scene, targetCamera]);
 
   // De kaart gaat open of dicht (of verandert van breedte): kader opnieuw, zonder de stap te herstarten.
   useEffect(() => {
@@ -454,7 +490,7 @@ export function SceneView({
     if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
     // Alleen bij een andere ruimte voor de kaart; stap en keuze hebben hun eigen kader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cardRight, noteRoom, reserveBottom]);
+  }, [cardRight, noteRoom, reserveBottom, noteOnly]);
 
   // Het venster passeert de grens van een lage laptop (oefening rechts of onder): opnieuw kaderen.
   useEffect(() => {
@@ -490,7 +526,7 @@ export function SceneView({
     variantRef.current = null;
     base.current = step === 0 ? initialState(scene) : endState(scene, step - 1);
     const final = evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
-    final.camera = targetCamera(final);
+    final.camera = targetCameraRef.current(final);
     const focus = scene.steps[step]?.timeline.find((e) => e.action === "focus");
     const now = performance.now();
     holdUntil.current = null;
@@ -508,20 +544,23 @@ export function SceneView({
     // kader van stap 1 inzoomen. Daarna beweegt de camera mee met elke stapwissel.
     if (final.camera) {
       if (now - mountedAt.current < 600) cam.jump(final.camera);
-      else cam.request(final.camera, now + (focus?.start ?? 0), focus?.duration ?? 650);
+      // Rustig naar het nieuwe kader: iets langer dan een gewone beweging.
+      else cam.request(final.camera, now + (focus?.start ?? 0), Math.max(focus?.duration ?? 0, 950));
     }
-    clock.current.rate = rate;
+    clock.current.rate = rate * motion;
     clock.current.start(0);
     restartBeats();
     setFinished(false);
     setPlaying(true);
-    // `rate` hoort bij de klok, niet bij de stapwissel.
+    frameSeen.current = frameKey;
+    framedStep.current = step;
+    // `rate` hoort bij de klok, niet bij de stapwissel; het kader volgt via targetCameraRef.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene, step, targetCamera]);
+  }, [scene, step]);
 
   useEffect(() => {
-    clock.current.rate = rate;
-  }, [rate]);
+    clock.current.rate = rate * motion;
+  }, [rate, motion]);
 
   useEffect(() => {
     renderer.current?.setSelected(selected);
@@ -834,6 +873,7 @@ export function SceneView({
             {rail ? (
               <>
                 {railExtra}
+                {railWork}
                 {hud && (
                   <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-full bg-bg-elevated px-3 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line hover:text-fg font-medium">
                     ? Legenda
@@ -862,7 +902,8 @@ export function SceneView({
             <button type="button" onClick={() => goStep(step + 1)} disabled={step >= total - 1} className={iconBtn} aria-label="Volgende stap">
               <ChevronRight className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
-            <div className="mx-1 flex min-w-0 flex-1 items-center gap-1.5 pointer-coarse:pointer-events-none" aria-hidden>
+            {/* De les op eigen tempo toont de stappen al bovenaan het podium; hier dan alleen de teller. */}
+            <div className={cn("mx-1 flex min-w-0 flex-1 items-center gap-1.5 pointer-coarse:pointer-events-none", rail && pace === "user" && "invisible")} aria-hidden>
               {scene.steps.map((s, i) => (
                 <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
               ))}

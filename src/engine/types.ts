@@ -420,6 +420,45 @@ export const stepDefSchema = z.object({
 export type StepDef = z.infer<typeof stepDefSchema>;
 export type StoryBeat = NonNullable<StepDef["story"]>[number];
 
+/**
+ * Werkstuk (feedback 29-11-2026): één bestand dat de les stap voor stap opbouwt, zoals een prompt,
+ * een dienstenpagina, een workflow of een plan. Per stap staat de volledige versie na die stap.
+ * Nieuw en gewijzigd zijn gemarkeerd; `**zo**` in een regel zet een kernbegrip vet.
+ * Het werkstuk verschijnt aan het eind van een stap naast het object waar het bij hoort.
+ */
+export const workLineSchema = z.object({
+  text: z.string().min(1),
+  /** new: in deze stap toegevoegd; changed: in deze stap aangepast (`was` = de oude tekst); key: kernonderdeel. */
+  mark: z.enum(["new", "changed", "key"]).optional(),
+  was: z.string().min(1).optional(),
+  /** Een kopje in het document (bijvoorbeeld "Rol", "Context", "Opdracht"). */
+  head: z.boolean().optional(),
+});
+export const workSchema = z.object({
+  /** Wat je opbouwt, concreet: "Prompt voor de offertemail van Studio Noord". */
+  title: z.string().min(1),
+  /** Bestandsnaam of soort, voor de kop: "prompt.txt", "dienstenpagina.md", "workflow". */
+  name: z.string().min(1),
+  kind: z.enum(["prompt", "content", "plan", "workflow", "checklist", "message", "data"]).default("prompt"),
+  versions: z
+    .array(
+      z.object({
+        /** Id van de stap waarna deze versie geldt. */
+        step: z.string().min(1),
+        /** Object op het podium dat het werkstuk in deze stap raakt (wordt uitgelicht). */
+        at: z.string().optional(),
+        /** Wat er veranderde en waarom, in één zin. */
+        say: z.string().min(1).max(200),
+        lines: z.array(workLineSchema).min(1).max(20),
+      }),
+    )
+    .min(1)
+    .max(10),
+});
+export type Work = z.infer<typeof workSchema>;
+export type WorkInput = z.input<typeof workSchema>;
+export type WorkVersion = Work["versions"][number];
+
 export const sceneDefSchema = z
   .object({
     id: z.string().min(1),
@@ -467,6 +506,8 @@ export const sceneDefSchema = z
      * Opening van de les (rework 4.0): een rustige staat op het podium vóór de eerste beweging.
      * Geeft de directe context (niet het kader van de cursus, niet de vraag van stap 1).
      */
+    /** Het werkstuk van de les (zie workSchema); gekoppeld vanuit src/content/work. */
+    work: workSchema.optional(),
     opening: z
       .object({
         /** Waar de les over gaat, in één zin. */

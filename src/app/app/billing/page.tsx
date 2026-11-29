@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckoutForm, CancelForm } from "@/components/learn/BillingForms";
 import { Badge } from "@/components/ui/Badge";
-import { foundingOffer, getPlan, plans, yearlyAsMonthly, yearlySavings, type PlanId } from "@/config/pricing";
+import { foundingOffer, getPlan, plans, yearlyAsMonthly, type PlanId } from "@/config/pricing";
 import { billingConfigured, listPayments, priceFor, type PaidPlan } from "@/lib/billing/mollie";
 import { getEntitlements } from "@/lib/entitlements";
 import { requireSession } from "@/lib/session";

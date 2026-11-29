@@ -163,7 +163,9 @@ test.describe("de visualisatie is de les", () => {
     expect(size).toBeGreaterThanOrEqual(16);
   });
 
-  test("andere lessen in dezelfde vorm: vertelkaart naast het object van het moment", async ({ page }) => {
+  test("andere lessen in dezelfde vorm: vertelkaart op één vaste plek, rechtsboven", async ({ page, isMobile }) => {
+    // Feedback 29-11-2026: de kaart sprong steeds van plek. Nu: één vaste plek, elk moment opnieuw.
+    test.skip(isMobile, "laptopindeling");
     await page.addInitScript(() => {
       document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
     });
@@ -173,16 +175,20 @@ test.describe("de visualisatie is de les", () => {
     const note = page.locator("[data-story-note]");
     await expect(note).toBeVisible({ timeout: 15_000 });
     await expect(note.locator("[data-caption]")).not.toBeEmpty();
-    // Het nummer van het moment staat op zijn object; de kaart staat daar dichtbij.
-    const pin = page.locator('.canvas-pin[data-on="now"]');
-    await expect.poll(async () => {
-      const a = await note.boundingBox();
-      const o = await pin.boundingBox().catch(() => null);
-      if (!a || !o) return 9999;
-      const dx = Math.max(0, Math.max(a.x, o.x) - Math.min(a.x + a.width, o.x + o.width));
-      const dy = Math.max(0, Math.max(a.y, o.y) - Math.min(a.y + a.height, o.y + o.height));
-      return Math.hypot(dx, dy);
-    }, { timeout: 15_000 }).toBeLessThan(200);
+    await page.waitForTimeout(800);
+    const first = await note.boundingBox();
+    const stage = await page.locator("[data-scene]").boundingBox();
+    expect(first && stage).toBeTruthy();
+    // Rechtsboven op het podium, naast de zoomknoppen.
+    expect(stage!.x + stage!.width - (first!.x + first!.width)).toBeLessThan(110);
+    // Volgend moment: zelfde plek.
+    const next = note.locator("[data-story-next]");
+    await expect(next).toBeEnabled({ timeout: 15_000 });
+    await next.click();
+    await page.waitForTimeout(900);
+    const second = await note.boundingBox();
+    expect(Math.abs(second!.x - first!.x)).toBeLessThan(4);
+    expect(Math.abs(second!.y - first!.y)).toBeLessThan(4);
   });
 });
 

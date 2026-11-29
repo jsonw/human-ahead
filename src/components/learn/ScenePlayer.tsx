@@ -285,6 +285,9 @@ export function ScenePlayer({
     </>
   );
 
+  // De les op het podium: de stappen staan als nummers bovenaan het podium, niet in de lesbalk
+  // (feedback 29-11-2026: de kop was te vol, en de stappen stonden er twee keer).
+  const stepsInStage = canvas && scene.walkthrough && scene.pace === "user";
   const pills = (
     <div role="tablist" aria-label="Stappen in deze les" className="scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto">
       {[...scene.steps.map((s) => s.short ?? s.title), ...(inline ? [] : ["Afronden"])].map((titleOf, i) => {
@@ -301,14 +304,19 @@ export function ScenePlayer({
             title={titleOf}
             aria-label={i === last && !inline ? "Afronden" : `${i + 1} · ${titleOf}`}
             className={cn(
-              "flex h-7 shrink-0 items-center gap-1.5 rounded-full text-[12.5px] transition-colors pointer-coarse:h-10 font-medium",
-              on ? "bg-bg-inverse px-2.5 text-fg-inverse" : i === last && !inline ? "px-2.5 text-fg bg-bg-muted" : "w-[29px] justify-center text-fg pointer-coarse:w-10 bg-bg-muted",
+              "flex shrink-0 items-center gap-1.5 rounded-full transition-colors pointer-coarse:h-10 font-medium",
+              stepsInStage ? "h-6 text-[12px]" : "h-7 text-[12.5px]",
+              on ? (stepsInStage ? "w-6 justify-center bg-bg-inverse text-fg-inverse pointer-coarse:w-10" : "bg-bg-inverse px-2.5 text-fg-inverse") : i === last && !inline ? "px-2.5 text-fg bg-bg-muted" : stepsInStage ? "w-6 justify-center text-fg pointer-coarse:w-10 bg-bg-muted" : "w-[29px] justify-center text-fg pointer-coarse:w-10 bg-bg-muted",
             )}
           >
             {on ? (
-              <>
-                {i === last && !inline ? "✓" : i + 1} · <span className="max-w-[16rem] truncate">{titleOf}</span>
-              </>
+              stepsInStage ? (
+                i === last && !inline ? "✓" : i + 1
+              ) : (
+                <>
+                  {i === last && !inline ? "✓" : i + 1} · <span className="max-w-[16rem] truncate">{titleOf}</span>
+                </>
+              )
             ) : done ? (
               <Check className="size-3" strokeWidth={2.4} aria-hidden />
             ) : i === last && !inline ? (
@@ -351,7 +359,7 @@ export function ScenePlayer({
     <section ref={frameRef} className={cn("surface flex scroll-mt-4 flex-col rounded-[14px]", canvas ? "overflow-hidden max-lg:overflow-y-auto max-lg:pb-[76px]" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
       <h1 className="sr-only">{title}</h1>
       <LessonBar courseTitle={courseTitle} courseHref={courseHref} title={title} tree={nav} actions={<FocusToggle focus={focus} onToggle={toggleFocus} />}>
-        {pills}
+        {stepsInStage ? null : pills}
       </LessonBar>
 
       <div
@@ -388,6 +396,7 @@ export function ScenePlayer({
             onPick={stageLed ? setPicked : undefined}
             onFinish={stageLed && !finishOpen ? () => (inline ? setFinishOpen(true) : go(last)) : undefined}
             derivedOpening={derivedOpening}
+            stepNav={stepsInStage ? pills : null}
             onReadMore={stageLed ? togglePanel : undefined}
             hold={sheet}
             onMoment={stageLed ? setMoment : undefined}

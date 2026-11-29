@@ -1,3 +1,4 @@
+import { workByScene } from "../work";
 import { toDiagram } from "@/engine/diagram";
 import type { SceneDef } from "@/engine/types";
 import { aiAssistentScene } from "./ai-assistent";
@@ -51,7 +52,9 @@ const scenes: Record<string, SceneDef> = {};
 // Het podium tekent als diagram: de schuine compositie van elke scène wordt één keer rechtgezet (engine/diagram.ts).
 for (const sc of list.map(toDiagram)) {
   if (scenes[sc.id]) throw new Error(`Dubbele scène-id: ${sc.id}`);
-  scenes[sc.id] = sc;
+  // Het werkstuk van de les staat in src/content/work (per cursus), niet in de scène zelf.
+  const work = workByScene[sc.id];
+  scenes[sc.id] = work ? { ...sc, work } : sc;
 }
 
 export function getScene(id: string | undefined): SceneDef | null {

@@ -95,7 +95,8 @@ test.describe("demo member experience", () => {
       await page.keyboard.press(i % 2 ? "ArrowLeft" : "ArrowRight");
       await page.waitForTimeout(40);
     }
-    await page.waitForTimeout(4000);
+    // De les loopt rustiger (motion 0,55): een reizend deeltje is na ruim zeven seconden zeker aangekomen.
+    await page.waitForTimeout(7500);
     const particlesAfter = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
     expect(particlesAfter).toBe(0);
 
