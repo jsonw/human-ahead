@@ -34,3 +34,20 @@ De koppeling in Claude kan alleen lezen: modellen, tegoed en eerdere generaties.
   `#f3eadd #fcf8f1 #1e1b17 #eae2f6 #f7e3c1 #e0ecf8 #e4f1d7 #f8edc6 #f6dde3 #f4dfcf`
 
 De volledige prompts staan in het gesprek van 29-11-2026.
+
+## Gebouwd (29 november 2026)
+
+Alle vignetten staan in `src/components/marketing/Vignettes.tsx`. Het korrelvlak is de utility `grain` in `globals.css`. Elk vignet beweegt alleen in beeld en staat stil bij minder beweging.
+
+| Vignet | Waar | Wat je ziet |
+|---|---|---|
+| `StageVignette` | homepage, stap 1 "Kijk mee" | mini-les: het object van nu licht op, de vertelkaart wisselt |
+| `PracticeVignette` | homepage, stap 2 "Doe het zelf" | het eigen bedrijf wordt getypt, AI toont drie taken, label "Op jouw bedrijf toegepast" |
+| `ProjectVignette` | homepage, stap 3 "Hou het over" | drie eindprojectkaarten en een stempel "Eindproject klaar" |
+| `AnswerVignette` | homepage, AI Visibility | AI-antwoord met bronvermelding "jouw website" |
+| `TeamVignette` | /teams, hero | afronding per leerroute en een certificaat; geen minuten per les, conform de FAQ |
+| `PhotoFloats` | homepage, "Voor wie" | zwevende kaartjes en stippen over de foto |
+
+Hersteld: bij de randen-sweep (`df2ee7e`) was de rand over foto's in `PhotoSplit` een dekkende vulling geworden, waardoor de foto onzichtbaar was. Die rand is weer een ring.
+
+Nog te doen: portretten maken in Higgsfield (Soul 2.0, daarna een uitsnede met Seedream 5.5) en die op de plek van de stockfoto's zetten.

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Eye, Package, PenLine } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { CampaignHero, SectorTicker } from "@/components/marketing/CampaignHero";
 import { PhotoSplit, photos } from "@/components/marketing/PhotoBlock";
+import { AnswerVignette, PhotoFloats, PracticeVignette, ProjectVignette, StageVignette } from "@/components/marketing/Vignettes";
 import { PricingTeaser } from "@/components/marketing/PricingTeaser";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -23,43 +24,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Zo werkt een les: drie stappen, elk met een klein fragment uit de les zelf. */
+/** Zo werkt een les: drie stappen, elk met een bewegend fragment uit het product. */
 const lessonSteps = [
   {
-    icon: Eye,
-    tone: "bg-tint-sky text-ink-sky",
     title: "Kijk mee",
     body: "Een diagram bouwt zich stap voor stap op. Bij elke stap lees je in één zin wat er gebeurt. Jij bepaalt het tempo.",
-    detail: (
-      <div className="flex items-center gap-1.5" aria-hidden>
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className={i < 3 ? "h-1 flex-1 rounded-full bg-edge" : "h-1 flex-1 rounded-full bg-line"} />
-        ))}
-        <span className="ml-2 font-mono text-label tabular-nums text-fg-muted">3 / 6</span>
-      </div>
-    ),
+    visual: <StageVignette className="h-52" />,
   },
   {
-    icon: PenLine,
-    tone: "bg-tint-peach text-ink-peach",
     title: "Doe het zelf",
     body: "Daarna pas je het toe, met je eigen bedrijf als voorbeeld: een korte opdracht, een template of een check van wat je net zag.",
-    detail: <p className="rounded-field bg-bg px-3 py-2 font-mono text-label text-fg-muted">Mijn bedrijf: installatiebedrijf, 8 mensen</p>,
+    visual: <PracticeVignette className="h-52" />,
   },
   {
-    icon: Package,
-    tone: "bg-tint-mint text-ink-mint",
     title: "Hou het over",
     body: "Elke cursus eindigt in een eindproject dat in je bedrijf blijft staan: een assistent, een workflow, een plan.",
-    detail: (
-      <ul className="flex flex-wrap gap-1.5" aria-label="Voorbeelden van eindprojecten">
-        {["Assistent", "Workflow", "Actieplan"].map((t) => (
-          <li key={t} className="rounded-full bg-bg px-2.5 py-1 font-mono text-label text-fg-muted">
-            {t}
-          </li>
-        ))}
-      </ul>
-    ),
+    visual: <ProjectVignette className="h-52" />,
   },
 ];
 
@@ -94,16 +74,13 @@ export default function HomePage() {
           {lessonSteps.map((s, i) => (
             <li key={s.title} className="h-full">
               <Reveal delay={i * 80} className="h-full">
-                <div className="surface flex h-full flex-col p-6">
-                  <div className="flex items-center justify-between">
-                    <span className={`grid size-10 place-items-center rounded-control ${s.tone}`}>
-                      <s.icon className="size-5" aria-hidden />
-                    </span>
-                    <span className="font-mono text-label tabular-nums text-fg-muted">{String(i + 1).padStart(2, "0")}</span>
+                <div className="surface flex h-full flex-col p-3">
+                  {s.visual}
+                  <div className="px-3 pb-3 pt-5">
+                    <p className="text-[13px] font-medium tabular-nums text-fg-muted">Stap {i + 1}</p>
+                    <h3 className="mt-1 font-display text-h3 font-semibold">{s.title}</h3>
+                    <p className="mt-2 text-copy text-fg-muted">{s.body}</p>
                   </div>
-                  <h3 className="mt-5 font-display text-h3 font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-copy text-fg-muted">{s.body}</p>
-                  <div className="mt-auto pt-6">{s.detail}</div>
                 </div>
               </Reveal>
             </li>
@@ -137,21 +114,24 @@ export default function HomePage() {
           ))}
         </div>
         {/* AI Visibility als één regel: het hoort bij Ahead, het is geen tweede verhaal. */}
-        <p className="surface mt-8 flex flex-col gap-2 px-5 py-4 text-copy text-fg-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>
-            <span className="font-medium text-fg">Ook in Ahead: AI Visibility.</span> Zie of AI-assistenten je bedrijf noemen en welke pagina&apos;s ze als bron gebruiken.
-          </span>
-          <Link href="/membership#visibility" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-medium text-fg underline underline-offset-4 hover:no-underline">
-            Zo werkt AI Visibility
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </p>
+        <div className="surface mt-8 grid items-center gap-6 p-3 sm:grid-cols-[1fr_1.1fr] sm:gap-8">
+          <div className="px-3 py-3 sm:pl-5">
+            <p className="text-[13px] font-medium text-fg-muted">Ook in Ahead</p>
+            <h3 className="mt-1 font-display text-h3 font-semibold">AI Visibility</h3>
+            <p className="mt-2 text-copy text-fg-muted">Zie of AI-assistenten je bedrijf noemen en welke pagina&apos;s ze als bron gebruiken.</p>
+            <Link href="/membership#visibility" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-copy font-medium text-fg underline underline-offset-4 hover:no-underline">
+              Zo werkt AI Visibility
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <AnswerVignette className="h-64" />
+        </div>
       </Section>
 
       {/* ------------------------------------------------------------- voor wie */}
       <Section className="pt-0 sm:pt-0">
         <div className="surface p-5 sm:p-8 lg:p-10">
-          <PhotoSplit photo={photos.desk} eyebrow="Voor wie" title="Voor wie zelf nog alles doet, en dat slimmer wil doen.">
+          <PhotoSplit photo={photos.desk} overlay={<PhotoFloats />} eyebrow="Voor wie" title="Voor wie zelf nog alles doet, en dat slimmer wil doen.">
             <p>Zzp&apos;ers, winkeliers, installateurs, bureaus, consultants en teams tot vijftig mensen. Geen IT-afdeling, wel een inbox die elke ochtend vol staat.</p>
             <p>Je hoeft niet te programmeren. Je leert welke taak je als eerste aanpakt, hoe je een assistent instrueert en waar een mens blijft beslissen.</p>
             <p className="border-t border-line pt-4 text-copy">

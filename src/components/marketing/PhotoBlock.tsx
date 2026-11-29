@@ -11,12 +11,13 @@ import { cn } from "@/lib/utils";
  */
 export type Photo = { src: string; alt: string; width?: number; height?: number };
 
-export function PhotoSplit({ photo, eyebrow, title, children, reverse = false, priority = false, className }: { photo: Photo; eyebrow?: string; title: ReactNode; children?: ReactNode; reverse?: boolean; priority?: boolean; className?: string }) {
+export function PhotoSplit({ photo, eyebrow, title, children, overlay, reverse = false, priority = false, className }: { photo: Photo; eyebrow?: string; title: ReactNode; children?: ReactNode; overlay?: ReactNode; reverse?: boolean; priority?: boolean; className?: string }) {
   return (
     <div className={cn("grid items-center gap-8 lg:grid-cols-2 lg:gap-16", className)}>
       <figure className={cn("relative overflow-hidden rounded-2xl", reverse && "lg:order-2")}>
         <Image src={photo.src} alt={photo.alt} width={photo.width ?? 1800} height={photo.height ?? 1200} sizes="(min-width: 1024px) 50vw, 100vw" priority={priority} className="aspect-[4/3] h-auto w-full object-cover" />
-        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl bg-bg-muted" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-line" />
+        {overlay}
       </figure>
       <div>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}

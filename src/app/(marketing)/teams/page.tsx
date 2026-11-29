@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";
 import { FAQ } from "@/components/marketing/FAQ";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
+import { TeamVignette } from "@/components/marketing/Vignettes";
 import { TeamsContactForm } from "@/components/marketing/TeamsContactForm";
 import { Eyebrow } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -38,6 +39,7 @@ export default function TeamsPage() {
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Voor bedrijven", path: "/for-business" }, { name: "Teams", path: "/teams" }])} />
 
       <Section className="pb-12 pt-14 sm:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
         <Reveal>
           <SectionHeading eyebrow="Human Ahead Teams" title="Alle cursussen voor je hele team, met overzicht." intro="Eén werkruimte, leerroutes per rol, voortgang en certificaten. Eén gesprek van een half uur, daarna een voorstel; geen verkooptraject." as="h1" size="lg" />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -50,6 +52,8 @@ export default function TeamsPage() {
             </Button>
           </div>
         </Reveal>
+        <TeamVignette className="h-[22rem]" />
+        </div>
       </Section>
 
       <Section tone="muted">
