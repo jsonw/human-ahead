@@ -33,11 +33,11 @@ import { cn } from "@/lib/utils";
 
 /** Soort materiaal bij een leermoment: in woorden, met een rustige tint. */
 const STORY_TAG = {
-  voorbeeld: { label: "Voorbeeld", cls: "bg-tint-sky text-fg", soft: "bg-tint-sky/60" },
-  definitie: { label: "Begrip", cls: "bg-tint-lavender text-fg", soft: "bg-tint-lavender/60" },
-  "let-op": { label: "Let op", cls: "bg-warn-soft text-warn-text", soft: "bg-warn-soft/70" },
-  vraag: { label: "Vraag", cls: "bg-tint-mint text-ink-mint", soft: "bg-tint-mint/60" },
-  meting: { label: "Meting", cls: "bg-tint-lemon text-fg", soft: "bg-tint-lemon/70" },
+  voorbeeld: { label: "Voorbeeld", cls: "bg-bg-elevated text-ink-sky" },
+  definitie: { label: "Begrip", cls: "bg-tint-lavender text-fg" },
+  "let-op": { label: "Let op", cls: "bg-warn-soft text-warn-text" },
+  vraag: { label: "Vraag", cls: "bg-tint-mint text-ink-mint" },
+  meting: { label: "Meting", cls: "bg-tint-lemon text-fg" },
 } as const;
 
 /** De les op het podium: de kop staat boven het podium, dus bovenin is minder marge nodig. */
@@ -1078,7 +1078,7 @@ export function CanvasStage({
               {storyBeat.say}
             </p>
             {storyBeat.lines && (
-              <ul className={cn("mt-3 space-y-1.5 rounded-[12px] px-3.5 py-2.5", storyBeat.tag ? STORY_TAG[storyBeat.tag].soft : "bg-bg-elevated")}>
+              <ul className="mt-3 space-y-1.5 rounded-[12px] bg-bg-elevated px-3.5 py-2.5">
                 {storyBeat.lines.map((l) => (
                   <li key={l} className={cn("text-[16px] leading-snug text-fg", storyBeat.lines!.length > 1 && "flex gap-2 before:mt-[0.55em] before:size-1.5 before:shrink-0 before:rounded-full before:bg-fg-subtle")}>
                     {l}

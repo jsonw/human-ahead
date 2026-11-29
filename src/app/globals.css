@@ -197,8 +197,8 @@
   --bg: #f3eadd;
   --bg-elevated: #fffdf9;
   --bg-muted: #ebe1d2;
-  /* Vertelkaart op het podium: periwinkle met donkere tekst (contrast 9,7:1). */
-  --note: #a9c4f3;
+  /* Vertelkaart op het podium: lichte periwinkle met donkere tekst (contrast 11,6:1). */
+  --note: #c3d5f7;
   --bg-inverse: #1e1b17;
   --fg: #1e1b17;
   /* Secundaire tekst donker genoeg om zonder moeite te lezen, ook in kleine mono-kapitalen. */
