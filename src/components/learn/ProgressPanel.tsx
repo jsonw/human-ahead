@@ -58,7 +58,7 @@ export function ProgressPanel({ courseSlug, courseTitle, modules, done, total, n
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>
           )}
-          <Link href={`/app/courses/${courseSlug}`} className="inline-flex h-9 items-center justify-center rounded-[8px] text-[13px] text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-bg-muted hover:text-fg">
+          <Link href={`/app/courses/${courseSlug}`} className="inline-flex h-9 items-center justify-center rounded-[8px] text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted">
             Terug naar cursusoverzicht
           </Link>
         </div>

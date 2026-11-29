@@ -11,7 +11,7 @@ export function WeeklyGoalPicker({ current }: { current: number }) {
   return (
     <div className="flex items-center gap-2">
       <span className="text-xs text-fg-subtle">Doel per week</span>
-      <div role="radiogroup" aria-label="Lessen per week" className="inline-flex rounded-full border border-line p-0.5">
+      <div role="radiogroup" aria-label="Lessen per week" className="inline-flex rounded-full p-0.5 bg-bg-muted">
         {[1, 3, 5, 7].map((n) => (
           <button
             key={n}

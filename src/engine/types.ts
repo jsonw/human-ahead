@@ -457,12 +457,12 @@ export const sceneDefSchema = z
      * gaat zien; daarna de beweging; daarna het inzicht met "Bekijk opnieuw" en "Volgende stap". Het
      * paneel rechts is een verdieping die je zelf opent. Eerst in twee referentielessen.
      */
-    walkthrough: z.boolean().default(false),
+    walkthrough: z.boolean().default(true),
     /**
      * Tempo (masterrework 28-11-2026): "user" laat elk leermoment staan tot de leerling verder gaat;
      * "auto" gaat door na een leestijd. Eerst in de referentieles.
      */
-    pace: z.enum(["auto", "user"]).default("auto"),
+    pace: z.enum(["auto", "user"]).default("user"),
     /**
      * Opening van de les (rework 4.0): een rustige staat op het podium vóór de eerste beweging.
      * Geeft de directe context (niet het kader van de cursus, niet de vraag van stap 1).
@@ -472,12 +472,12 @@ export const sceneDefSchema = z
         /** Waar de les over gaat, in één zin. */
         about: z.string().min(1),
         /** Waarom dit belangrijk is, en waarom deze les nu komt. */
-        why: z.string().min(1),
+        why: z.string().min(1).optional(),
         learn: z.array(z.string().min(1)).min(1).max(4),
         /** Wat de cursist zelf doet. */
-        doing: z.string().min(1),
+        doing: z.string().min(1).optional(),
         /** Wat de cursist meeneemt naar de volgende les. */
-        takeaway: z.string().min(1),
+        takeaway: z.string().min(1).optional(),
       })
       .optional(),
   })

@@ -50,7 +50,7 @@ export default async function GrowthPage() {
           <p className="text-sm text-fg-muted">{measurements.length === 0 ? "Nog geen AI Visibility-meting. Begin met een nulmeting." : "AI Visibility-metingen vastgelegd."}</p>
           <Link href="/app/visibility" className="mt-3 inline-flex items-center gap-1 text-sm text-accent-text underline underline-offset-4">Naar AI Visibility</Link>
         </section>
-        <section className="rounded-xl border border-line bg-bg-inverse p-6 text-fg-inverse">
+        <section className="rounded-xl bg-bg-inverse p-6 text-fg-inverse">
           <p className="inline-flex items-center gap-2 text-label font-medium uppercase opacity-60"><TrendingUp className="size-3.5" aria-hidden />Wat moet ik hierna doen?</p>
           <p className="mt-2 font-display text-xl font-bold">{nextLabel}</p>
           <p className="mt-1 text-sm opacity-75">Eén volgende stap tegelijk. De rest komt daarna.</p>

@@ -12,7 +12,7 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary: "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]",
-  secondary: "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted",
+  secondary: "bg-bg-muted text-fg hover:bg-line",
   ghost: "text-fg-muted hover:bg-bg-muted hover:text-fg",
   // Voor gebruik óp een donker vlak: licht vlak, donkere tekst.
   inverse: "bg-bg text-fg hover:opacity-90",
@@ -22,9 +22,10 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3.5 text-ui gap-1.5",
-  md: "h-11 px-5 text-copy gap-2",
-  lg: "h-13 px-6 text-copy gap-2",
+  // Feedback 28-11-2026: kleinere knoppen; op een touchscherm blijven ze 44 px hoog.
+  sm: "h-9 px-3.5 text-ui gap-1.5 pointer-coarse:h-11",
+  md: "h-10 px-4 text-ui gap-2 pointer-coarse:h-11",
+  lg: "h-11 px-5 text-copy gap-2",
 };
 
 const base =

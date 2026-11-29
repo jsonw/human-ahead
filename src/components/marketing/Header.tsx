@@ -73,7 +73,7 @@ export function Header({ signedIn = false, cta, demo = false }: { signedIn?: boo
         className={cn(
           "mx-auto transition-all duration-300",
           docked
-            ? "max-w-5xl rounded-full border border-line bg-bg-elevated/85 shadow-float backdrop-blur-xl"
+            ? "max-w-5xl rounded-full bg-bg-elevated/85 shadow-float backdrop-blur-xl"
             : "max-w-7xl border-b border-transparent bg-transparent",
         )}
       >

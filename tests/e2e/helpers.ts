@@ -1,0 +1,36 @@
+import { expect, type Page } from "@playwright/test";
+
+/**
+ * De nieuwe lesvorm (28-11-2026): een les begint met een opening, een stap is een reeks momenten
+ * die vanzelf (of met Verder) doorgaan, en de afronding opent via "Rond de les af".
+ */
+
+/** Start de les als de opening er staat (alleen bij stap 1). */
+export async function startLesson(page: Page) {
+  // De opening verschijnt na het laden (alleen bij stap 1); wacht op de opening of op de kop van de stap.
+  await expect(page.locator("[data-lesson-opening], [data-walk-head], [data-practice]").first()).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(300);
+  const start = page.locator("[data-opening-start]");
+  if (await start.isVisible().catch(() => false)) await start.click();
+}
+
+/** Klik door de momenten van de huidige stap tot het inzicht, de controlevraag of de oefening er staat. */
+export async function throughMoments(page: Page) {
+  for (let i = 0; i < 10; i++) {
+    const next = page.locator("[data-story-next]");
+    if (!(await next.count())) return;
+    await next.hover().catch(() => {});
+    await expect(next).toBeEnabled({ timeout: 15_000 }).catch(() => {});
+    if (!(await next.count())) return;
+    await next.click({ timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(150);
+  }
+}
+
+/** Naar de afronding: door de momenten van de laatste stap en dan "Rond de les af". */
+export async function finishLesson(page: Page) {
+  await throughMoments(page);
+  const finish = page.locator("[data-walk-finish]");
+  if (await finish.isVisible().catch(() => false)) await finish.click();
+  await expect(page.locator("[data-finale-body]")).toBeVisible();
+}

@@ -23,7 +23,7 @@ export default function GlossaryPage() {
         </Reveal>
         <nav aria-label="Letters" className="mt-8 flex flex-wrap gap-1.5">
           {letters.map((l) => (
-            <a key={l} href={`#letter-${l}`} className="grid size-9 place-items-center rounded-full border border-line text-sm font-medium hover:border-line-strong">{l}</a>
+            <a key={l} href={`#letter-${l}`} className="grid size-9 place-items-center rounded-full text-sm font-medium bg-bg-muted">{l}</a>
           ))}
         </nav>
       </Section>

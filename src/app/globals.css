@@ -352,20 +352,19 @@
 
 /* ---------------------------------------------------------------- oppervlakken
    Diepte via een haarlijn. Gebruik de lichtste die werkt. */
+/* Feedback 28-11-2026: containers onderscheiden zich door kleur en een zachte schaduw, niet door lijnen. */
 @utility surface {
   background-color: var(--bg-elevated);
-  border: 1px solid var(--line);
   border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgba(30, 27, 23, 0.04);
 }
 @utility surface-raised {
   background-color: var(--bg-elevated);
-  border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-raised);
 }
 @utility surface-outline {
-  background-color: transparent;
-  border: 1px solid var(--line-strong);
+  background-color: var(--bg-muted);
   border-radius: var(--radius-card);
 }
 @utility surface-quiet {
@@ -381,7 +380,6 @@
 /* Gekleurd vlak in het pigment van het onderwerp: platte tint + eigen rand. */
 @utility tile {
   background-color: var(--hue-tint, var(--bg-muted));
-  border: 1px solid var(--hue-line, var(--line));
   border-radius: var(--radius-card);
 }
 
@@ -466,8 +464,9 @@
 @utility field {
   width: 100%;
   border-radius: var(--radius-field);
-  border: 1px solid var(--line-strong);
-  background-color: var(--bg-elevated);
+  /* Gevuld veld: de vulling is de grens; de rand verschijnt pas bij focus of fout. */
+  border: 1px solid transparent;
+  background-color: var(--bg-muted);
   padding: 0.625rem 0.875rem;
   font-size: var(--text-copy);
   line-height: 1.55;
@@ -477,12 +476,13 @@
     color: var(--fg-subtle);
   }
   &:hover:not(:disabled):not(:focus) {
-    border-color: var(--fg-subtle);
+    border-color: var(--line-strong);
   }
   &:focus-visible {
     outline: 2px solid var(--edge);
     outline-offset: 1px;
     border-color: var(--edge);
+    background-color: var(--bg-elevated);
   }
   &:disabled {
     cursor: not-allowed;

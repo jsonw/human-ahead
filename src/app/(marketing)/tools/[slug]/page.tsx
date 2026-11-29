@@ -85,7 +85,7 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
             <Eyebrow>Integraties</Eyebrow>
             <ul className="mt-3 flex flex-wrap gap-2">
               {tool.integrations.map((i) => (
-                <li key={i} className="rounded-full border border-line px-3 py-1.5 text-sm">{i}</li>
+                <li key={i} className="rounded-full px-3 py-1.5 text-sm bg-bg-muted">{i}</li>
               ))}
             </ul>
           </div>
@@ -95,14 +95,14 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {alternatives.map((a) => (
                   <li key={a.slug}>
-                    <Link href={`/tools/${a.slug}`} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-line-strong">{a.name}</Link>
+                    <Link href={`/tools/${a.slug}`} className="rounded-full px-3 py-1.5 text-sm bg-bg-muted">{a.name}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           )}
           {courses.length > 0 && (
-            <aside className="rounded-xl border border-line bg-bg-muted/60 p-7">
+            <aside className="rounded-xl bg-bg-muted/60 p-7">
               <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer het gebruiken</p>
               <ul className="mt-3 space-y-2">
                 {courses.map((c) => (

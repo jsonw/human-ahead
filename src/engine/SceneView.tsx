@@ -68,7 +68,10 @@ export function SceneView({
   hold = false,
   railInset,
   onUserPause,
+  onReducedChange,
 }: {
+  /** Meldt of het podium zonder beweging speelt (systeeminstelling of de knop "Minder beweging"). */
+  onReducedChange?: (reduced: boolean) => void;
   /** Meldt of de leerling zelf op pauze drukte (dan gaat ook een automatisch "Verder" niet door). */
   onUserPause?: (paused: boolean) => void;
   /** Canvas: eigen marges boven en onder het model (de les op het podium heeft haar kop buiten het podium). */
@@ -192,6 +195,7 @@ export function SceneView({
   const reserveBRef = useRef(reserveBottom);
   const railInsetRef = useRef(railInset);
   const onUserPauseRef = useRef(onUserPause);
+  const onReducedRef = useRef(onReducedChange);
   const onBeatRef = useRef(onBeat);
   const beat = useRef({ i: 0, shown: 0, last: 0 });
   const userPaused = useRef(false);
@@ -245,6 +249,7 @@ export function SceneView({
     reserveBRef.current = reserveBottom;
     railInsetRef.current = railInset;
     onUserPauseRef.current = onUserPause;
+    onReducedRef.current = onReducedChange;
     onBeatRef.current = onBeat;
     paceRef.current = pace;
     onBeatWaitRef.current = onBeatWait;
@@ -538,10 +543,21 @@ export function SceneView({
     const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, step, base.current, Number.POSITIVE_INFINITY);
     final.camera = targetCamera(final);
     const focus = (v ?? scene.steps[step]?.timeline ?? []).find((e) => e.action === "focus");
+    holdUntil.current = null;
+    // Minder beweging: opnieuw = meteen de eindtoestand, zonder beweging.
+    if (reduced.current) {
+      if (final.camera) cam.jump(final.camera);
+      clock.current.start(Number.MAX_SAFE_INTEGER);
+      clock.current.pause();
+      settledStep.current = step;
+      restartBeats();
+      setPlaying(false);
+      setFinished(true);
+      return;
+    }
     const start = base.current.camera ?? final.camera;
     if (start) cam.jump(start);
     if (final.camera) cam.request(final.camera, performance.now() + (focus?.start ?? 0), focus?.duration ?? 650);
-    holdUntil.current = null;
     clock.current.start(0);
     restartBeats();
     setFinished(false);
@@ -615,6 +631,7 @@ export function SceneView({
   // Minder beweging op verzoek van de lezer: elke stap toont meteen zijn eindtoestand.
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches || forceReduced;
+    onReducedRef.current?.(reduced.current);
     if (forceReduced) replay();
   }, [forceReduced, replay]);
 

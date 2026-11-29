@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <h1 className="text-3xl font-bold">Inloggen</h1>
       <p className="mt-2.5 text-sm text-fg-muted">Welkom terug. Ga verder waar je gebleven was.</p>
       {!supabaseConfigured && (
-        <p className="mt-6 rounded-md border border-line bg-bg-muted/60 px-4 py-3 text-sm text-fg-muted">
+        <p className="mt-6 rounded-md bg-bg-muted/60 px-4 py-3 text-sm text-fg-muted">
           De database is nog niet gekoppeld. Zie <code className="font-mono text-xs">.env.example</code>.
         </p>
       )}

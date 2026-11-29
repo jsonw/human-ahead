@@ -33,7 +33,7 @@ export function DashboardPreview({ className }: { className?: string }) {
               <p className="mt-0.5 font-display text-lg font-semibold">Waar wil je vandaag mee verder?</p>
             </div>
 
-            <div className="rounded-lg border border-line bg-bg p-4">
+            <div className="rounded-lg bg-bg p-4">
               <div className="flex items-center justify-between">
                 <span className="text-label font-medium uppercase text-fg-subtle">Verdergaan</span>
                 <Badge tone="accent">6 / 9 lessen</Badge>
@@ -49,7 +49,7 @@ export function DashboardPreview({ className }: { className?: string }) {
               </button>
             </div>
 
-            <div className="rounded-lg border border-line bg-bg p-4">
+            <div className="rounded-lg bg-bg p-4">
               <div className="flex items-center justify-between">
                 <span className="text-label font-medium uppercase text-fg-subtle">Nu uitvoeren</span>
                 <span className="font-mono text-xs text-fg-subtle">7 / 10</span>
@@ -65,7 +65,7 @@ export function DashboardPreview({ className }: { className?: string }) {
 
           {/* Right: stats */}
           <div className="space-y-4">
-            <div className="rounded-lg border border-line bg-bg p-4">
+            <div className="rounded-lg bg-bg p-4">
               <div className="flex items-center gap-3">
                 <ProgressRing value={64} size={52} stroke={5} />
                 <div>
@@ -76,13 +76,13 @@ export function DashboardPreview({ className }: { className?: string }) {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-line bg-bg p-3.5">
+              <div className="rounded-lg bg-bg p-3.5">
                 <p className="text-label text-fg-subtle">Streak</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-display text-lg font-bold">
                   <Flame className="size-4 text-error" aria-hidden />5 dagen
                 </p>
               </div>
-              <div className="rounded-lg border border-line bg-bg p-3.5">
+              <div className="rounded-lg bg-bg p-3.5">
                 <p className="text-label text-fg-subtle">XP</p>
                 <p className="mt-1 inline-flex items-center gap-1 font-display text-lg font-bold">
                   <Sparkles className="size-4 text-accent-text" aria-hidden />
@@ -91,7 +91,7 @@ export function DashboardPreview({ className }: { className?: string }) {
               </div>
             </div>
 
-            <div className="rounded-lg border border-line bg-bg-inverse p-4 text-fg-inverse">
+            <div className="rounded-lg bg-bg-inverse p-4 text-fg-inverse">
               <p className="text-label font-medium uppercase opacity-60">AI Visibility</p>
               <p className="mt-1.5 font-display text-2xl font-bold">14 AI-verwijzingen</p>
               <p className="inline-flex items-center gap-1 text-xs text-accent-text">

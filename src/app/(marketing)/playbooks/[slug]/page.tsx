@@ -90,7 +90,7 @@ export default async function PlaybookPage({ params }: PageProps<"/playbooks/[sl
         <p className="mt-8 text-xs text-fg-subtle">Laatst gecontroleerd {formatDate(p.reviewedAt)}</p>
 
         {course && (
-          <aside className="mt-10 rounded-xl border border-line bg-bg-muted/60 p-7">
+          <aside className="mt-10 rounded-xl bg-bg-muted/60 p-7">
             <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Dieper</p>
             <h2 className="mt-2 text-2xl font-bold">Dit playbook komt uit {course.title}</h2>
             <p className="mt-2 text-copy text-fg-muted">Daar leer je het waarom achter elke stap, en bouw je je eigen {course.builds}.</p>

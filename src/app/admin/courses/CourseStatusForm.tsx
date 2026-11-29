@@ -10,7 +10,7 @@ export function CourseStatusForm({ slug, status }: { slug: string; status: strin
       defaultValue={status}
       disabled={pending}
       onChange={(e) => start(async () => { await setCourseStatus(slug, e.target.value); })}
-      className="rounded-md border border-line bg-bg px-2 py-1 text-xs"
+      className="rounded-md bg-bg px-2 py-1 text-xs"
       aria-label={`Status van ${slug}`}
     >
       {["draft", "review", "published", "archived"].map((s) => (

@@ -33,7 +33,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
     total = count ?? 0;
   }
 
-  const input = "rounded-md border border-line bg-bg px-3 py-2 text-sm";
+  const input = "rounded-md bg-bg px-3 py-2 text-sm";
 
   return (
     <div className="space-y-6">

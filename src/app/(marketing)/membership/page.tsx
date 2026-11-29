@@ -184,7 +184,7 @@ export default function MembershipPage() {
           </div>
           <ul className="mt-10 flex flex-wrap gap-2" aria-label="Waar AI over je bedrijf leert">
             {["Website", "Google Business Profile", "LinkedIn", "YouTube", "Reviews", "Directories", "Bronnen van derden"].map((c) => (
-              <li key={c} className="flex items-center gap-2 rounded-full border border-line bg-bg px-3 py-1.5 text-ui"><Globe className="size-3.5 shrink-0 text-info-text" aria-hidden />{c}</li>
+              <li key={c} className="flex items-center gap-2 rounded-full bg-bg px-3 py-1.5 text-ui"><Globe className="size-3.5 shrink-0 text-info-text" aria-hidden />{c}</li>
             ))}
           </ul>
           <p className="mt-3 text-ui text-fg-muted">AI leert niet alleen van je website. Het doel is een consistente aanwezigheid die mensen én systemen begrijpen.</p>
@@ -247,7 +247,7 @@ export default function MembershipPage() {
       {/* Comparison */}
       <Section className="pt-0 sm:pt-0">
         <SectionHeading eyebrow="Waarom Human Ahead" title="Eerlijk vergeleken." intro="Niet elke rij gaat naar ons. Live sessies hebben we nog niet, en gratis is bij ons alleen Explore." />
-        <div className="mt-10 overflow-x-auto rounded-card border border-line bg-bg-elevated">
+        <div className="mt-10 overflow-x-auto rounded-card bg-bg-elevated">
           <table className="w-full min-w-[36rem] border-collapse text-left text-ui">
             <thead><tr className="border-b border-line"><th className="px-4 py-3 font-medium text-fg-muted"><span className="sr-only">Onderdeel</span></th><th className="px-4 py-3 font-medium">YouTube</th><th className="px-4 py-3 font-medium">Cursus</th><th className="px-4 py-3 font-medium">AI-tool</th><th className="px-4 py-3 font-semibold">Human Ahead</th></tr></thead>
             <tbody>

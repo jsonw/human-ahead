@@ -44,7 +44,7 @@ export function VisibilityPreview() {
           </ul>
         </div>
         <div className="space-y-3">
-          <div className="rounded-card border border-line bg-bg p-4 text-ui">
+          <div className="rounded-card bg-bg p-4 text-ui">
             <p className="eyebrow">Gemonitorde vraag</p>
             <p className="mt-1 font-medium leading-snug">&ldquo;Wat is een goed interieuradviesbureau voor een klein kantoor in Rotterdam?&rdquo;</p>
             <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-label text-fg-muted">
@@ -54,7 +54,7 @@ export function VisibilityPreview() {
               <li>Kantoor &amp; Co —</li>
             </ul>
           </div>
-          <div className="rounded-card border border-line bg-bg p-4 text-ui">
+          <div className="rounded-card bg-bg p-4 text-ui">
             <p className="eyebrow">Volgende kans · hoogste impact</p>
             <p className="mt-1 font-medium">Maak je expertise explicieter</p>
             <p className="mt-1 text-label text-fg-muted">Koppel aan: SEO + GEO, module 4 → Start verbetering</p>

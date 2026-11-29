@@ -133,7 +133,7 @@ export function LessonSidebar({
                               <Circle className="mt-0.5 size-3.5 shrink-0 text-fg-subtle opacity-60" strokeWidth={1.6} aria-hidden />
                             )}
                             <span className="min-w-0 flex-1">{l.title}</span>
-                            {locked && <span className="mt-px shrink-0 rounded-full border border-line px-1.5 text-[12.5px] text-fg-muted font-medium">Ahead</span>}
+                            {locked && <span className="mt-px shrink-0 rounded-full px-1.5 text-[12.5px] text-fg-muted font-medium bg-bg-muted">Ahead</span>}
                             <span className="sr-only">{isDone ? " (afgerond)" : locked ? " (hoort bij Ahead)" : active ? " (huidige les)" : ""}</span>
                           </Link>
                         </li>

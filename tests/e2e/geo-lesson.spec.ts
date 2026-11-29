@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { finishLesson, throughMoments } from "./helpers";
 
 /**
  * Referentieles "Wat is GEO en wat verandert er werkelijk?" (audit 27-11-2026). Controleert wat de
@@ -28,7 +29,6 @@ test.describe("GEO-referentieles", () => {
     await open(page);
     await expect(page.getByRole("tab")).toHaveCount(11);
     await expect(page.getByRole("tab", { name: /Afronden/ })).toHaveCount(0);
-    await expect(page.locator("[data-guide] [data-model]")).toHaveText(/Vereenvoudigd model/i);
     // Eerst voorspellen (of overslaan), dan het voorbeeld.
     await page.locator('[data-exhibit="geo-vraag"] [data-predict]').getByRole("button", { name: /Overslaan/ }).click();
     await expect(page.locator('[data-exhibit="geo-vraag"]')).toContainText("warmtepomp");
@@ -79,6 +79,7 @@ test.describe("GEO-referentieles", () => {
 
   test("afsluiting: één vervolgactie, geen venster", async ({ page }) => {
     await open(page, 11);
+    await finishLesson(page);
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     const cta = page.locator("[data-finale-body]").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
     await expect(cta).toBeVisible();
@@ -124,11 +125,11 @@ test.describe("GEO-referentieles", () => {
     await expect(canvas.locator("[data-exhibit]")).toHaveCount(0);
     await page.locator("body").press("ArrowRight");
     await expect(canvas.locator('[data-exhibit="geo-vergelijk"]')).toBeVisible();
-    // Paneel inklappen en weer openen.
-    await page.getByRole("button", { name: /Uitleg inklappen/ }).click();
-    await expect(page.locator('[data-panel="closed"]')).toBeVisible();
-    await page.getByRole("button", { name: "Uitleg tonen" }).click();
-    await expect(page.getByRole("heading", { level: 2, name: /Twee installateurs/ })).toBeVisible();
+    // De volledige uitleg als blad over het podium: openen en met Esc weer sluiten.
+    await page.getByRole("button", { name: "Lees de volledige uitleg" }).click();
+    await expect(page.locator('[data-step-panel][data-sheet="open"]')).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator('[data-step-panel][data-sheet="open"]')).toHaveCount(0);
   });
 
   test("voorspel eerst: kaart pas na een keuze, uitleg met uitkomst; overzicht wisselt naar het hele model", async ({ page }) => {
@@ -180,9 +181,13 @@ test.describe("aandacht en inspectie op het canvas", () => {
     });
     await page.goto("/courses/seo-geo-ai-search/preview/wat-is-geo-en-wat-verandert-er-werkelijk#stap-5");
     const canvas = page.locator("[data-canvas]");
-    await expect(canvas.locator("[data-caption]")).toHaveCount(1);
-    await canvas.getByRole("group", { name: "Zinnen van de kijkwijzer" }).getByRole("button").nth(1).click();
-    await expect(canvas.locator("[data-caption]")).toContainText("context");
+    // Eén zin tegelijk, in de vertelkaart naast het object; verder met Verder (of vanzelf).
+    await expect(canvas.locator("[data-story-note] [data-caption]")).toHaveCount(1);
+    const next = canvas.locator("[data-story-next]");
+    await next.hover();
+    await expect(next).toBeEnabled({ timeout: 15_000 });
+    await next.click();
+    await expect(canvas.locator("[data-story-note] [data-caption]")).toContainText("context");
     // Alleen labels van lijnen in deze stap zijn zichtbaar.
     const labels = () => page.evaluate(() => [...document.querySelectorAll("[data-connection-label]")].filter((t) => Number(t.getAttribute("opacity")) > 0.5).map((t) => t.textContent ?? ""));
     await expect.poll(labels, { timeout: 8000 }).toEqual(expect.arrayContaining(["haalt op", "context"]));

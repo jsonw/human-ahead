@@ -48,7 +48,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ name:
         {paid && (
           <div className="mt-4 flex flex-wrap gap-2">
             {(["pdf", "docx"] as const).map((f) => (
-              <a key={f} href={resourceHref(file, f)} download className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted pointer-coarse:h-11">
+              <a key={f} href={resourceHref(file, f)} download className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium text-fg hover:bg-bg-muted pointer-coarse:h-11 bg-bg-muted">
                 <Download className="size-3.5" strokeWidth={1.8} aria-hidden />
                 Download {f.toUpperCase()}
               </a>

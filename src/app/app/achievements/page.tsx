@@ -59,8 +59,8 @@ export default async function AchievementsPage() {
         <p className="mt-2 max-w-2xl text-lead text-fg-muted">Bewijzen zijn controleerbaar en deelbaar: iedereen met de link kan zien wat je hebt afgerond of getoetst. Mijlpalen houden je op gang, maar zijn geen kwalificatie.</p>
         <p className="mt-4 flex flex-wrap gap-2 text-[13.5px]">
           <span className="rounded-full bg-bg-inverse px-3 py-1 text-fg-inverse">{valid.length} {valid.length === 1 ? "bewijs" : "bewijzen"}</span>
-          <span className="rounded-full px-3 py-1 ring-1 ring-inset ring-line-strong">{earnedBadges.length} mijlpalen</span>
-          <span className="rounded-full px-3 py-1 ring-1 ring-inset ring-line-strong">Niveau {level.current.name}</span>
+          <span className="rounded-full px-3 py-1 bg-bg-muted">{earnedBadges.length} mijlpalen</span>
+          <span className="rounded-full px-3 py-1 bg-bg-muted">Niveau {level.current.name}</span>
         </p>
       </header>
 
@@ -78,7 +78,7 @@ export default async function AchievementsPage() {
                 <BadgeCheck className="size-4" aria-hidden /> Bekijken en delen
               </Button>
               {/* Gewone link: een pdf-route hoort niet vooraf geladen te worden. */}
-              <a href={`/verify/${featured.verificationCode}/certificaat`} className="inline-flex h-11 items-center rounded-[10px] bg-bg-elevated px-5 text-copy font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+              <a href={`/verify/${featured.verificationCode}/certificaat`} className="inline-flex h-11 items-center rounded-[10px] bg-bg-elevated px-5 text-copy font-medium text-fg hover:bg-bg-muted">
                 Certificaat (pdf)
               </a>
             </div>
@@ -94,7 +94,7 @@ export default async function AchievementsPage() {
       )}
 
       {next && (
-        <section className="flex flex-col gap-4 rounded-[14px] border border-line bg-bg-elevated p-5 sm:flex-row sm:items-center" aria-labelledby="next">
+        <section className="flex flex-col gap-4 rounded-[14px] bg-bg-elevated p-5 sm:flex-row sm:items-center" aria-labelledby="next">
           <CredentialBadge kind={next.d.kind} subject={next.d.kind === "path" ? undefined : next.d.subject} state="progress" progress={next.ratio} size={72} />
           <div className="min-w-0 flex-1">
             <p className="eyebrow">Volgende stap</p>
@@ -181,7 +181,7 @@ export default async function AchievementsPage() {
             .map((b) => {
               const at = badgeMap.get(b.slug);
               return (
-                <li key={b.slug} className={cn("flex items-center gap-3 rounded-[12px] border border-line bg-bg-elevated p-3", !at && "opacity-70")}>
+                <li key={b.slug} className={cn("flex items-center gap-3 rounded-[12px] bg-bg-elevated p-3", !at && "opacity-70")}>
                   <BadgeIcon slug={b.slug} earned={Boolean(at)} />
                   <div className="min-w-0">
                     <p className="text-[14px] font-semibold">{b.name}</p>

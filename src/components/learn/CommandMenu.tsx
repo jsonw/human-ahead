@@ -170,7 +170,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
             placeholder="Zoek lessen, cursussen, begrippen, tools…"
             className="h-14 flex-1 bg-transparent text-copy placeholder:text-fg-subtle focus:outline-none"
           />
-          <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-micro text-fg-subtle">Esc</kbd>
+          <kbd className="rounded px-1.5 py-0.5 font-mono text-micro text-fg-subtle bg-bg-muted">Esc</kbd>
         </div>
         <ul ref={listRef} className="scroll-thin min-h-0 flex-1 overflow-y-auto p-2" role="listbox">
           {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-fg-subtle">Niets gevonden.</li>}
@@ -198,7 +198,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                         )}
                       >
                         <span
-                          className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md border border-line bg-bg-elevated"
+                          className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-bg-elevated"
                           style={hit.hue ? { borderColor: `var(--line-${hit.hue})`, backgroundColor: `var(--tint-${hit.hue})`, color: `var(--ink-${hit.hue})` } : undefined}
                           aria-hidden
                         >
@@ -209,7 +209,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                           <span className="line-clamp-1 text-xs text-fg-subtle">{hit.sub}</span>
                         </span>
                         <span className="shrink-0 pt-0.5 text-[12.5px] tabular-nums text-fg-subtle font-medium">{hit.meta ?? hit.kind}</span>
-                        {i === active && <kbd className="shrink-0 rounded border border-line px-1 py-0.5 font-mono text-micro text-fg-subtle">↵</kbd>}
+                        {i === active && <kbd className="shrink-0 rounded px-1 py-0.5 font-mono text-micro text-fg-subtle bg-bg-muted">↵</kbd>}
                       </button>
                     </li>
                   );
@@ -220,7 +220,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
         </ul>
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line px-4 py-2 text-[12.5px] text-fg-subtle font-medium">
           <p>
-            <kbd className="rounded border border-line px-1 py-0.5">↑</kbd> <kbd className="rounded border border-line px-1 py-0.5">↓</kbd> bewegen · <kbd className="rounded border border-line px-1 py-0.5">↵</kbd> openen · <kbd className="rounded border border-line px-1 py-0.5">esc</kbd> sluiten
+            <kbd className="rounded px-1 py-0.5 bg-bg-muted">↑</kbd> <kbd className="rounded px-1 py-0.5 bg-bg-muted">↓</kbd> bewegen · <kbd className="rounded px-1 py-0.5 bg-bg-muted">↵</kbd> openen · <kbd className="rounded px-1 py-0.5 bg-bg-muted">esc</kbd> sluiten
           </p>
           <p className="tabular-nums">
             {totals.lessons} lessen · {totals.steps} stappen · {totals.terms} begrippen

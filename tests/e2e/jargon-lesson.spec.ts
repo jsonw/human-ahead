@@ -14,7 +14,7 @@ test("AI zonder jargon: voorspellen, de regel laten lopen, tools indelen", async
   const predict = canvas.locator("[data-predict]");
   await predict.getByRole("button", { name: /Nee, het woord staat er niet in/ }).click();
   await expect(predict).toContainText("Goed voorspeld");
-  await canvas.getByRole("button", { name: "Laat de regel lopen" }).click();
+  await canvas.getByRole("button", { name: "Laat de regel lopen", exact: true }).click();
   await expect(canvas).toContainText("De regel ziet het niet");
 
   await page.goto(`${URL}#stap-6`);

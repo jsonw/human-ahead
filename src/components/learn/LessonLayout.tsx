@@ -117,7 +117,7 @@ export function FocusToggle({ focus, onToggle }: { focus: boolean; onToggle: () 
       type="button"
       onClick={onToggle}
       aria-pressed={focus}
-      className={cn("hidden h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors lg:inline-flex", focus ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-bg-muted hover:text-fg")}
+      className={cn("hidden h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors lg:inline-flex", focus ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted")}
       title={focus ? "Focusmodus sluiten (Esc)" : "Focusmodus: alleen de les, over het hele scherm"}
     >
       {focus ? <Minimize2 className="size-3.5" strokeWidth={2} aria-hidden /> : <Maximize2 className="size-3.5" strokeWidth={2} aria-hidden />}

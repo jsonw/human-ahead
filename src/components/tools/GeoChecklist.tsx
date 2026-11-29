@@ -93,7 +93,7 @@ export function GeoChecklist() {
               );
             })}
           </div>
-          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} }} className="mt-5 inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm">
+          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {} }} className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-bg-muted">
             <Link2 className="size-4" aria-hidden />{copied ? "Link gekopieerd" : "Deel dit resultaat"}
           </button>
           <p className="mt-4 text-xs text-fg-subtle">Dit is een zelfbeoordeling van waarneembare factoren, geen rankingvoorspelling. Leden laten dezelfde zeven dimensies automatisch meten met de <Link href="/membership#visibility" className="underline underline-offset-4">GEO Readiness Audit</Link>.</p>

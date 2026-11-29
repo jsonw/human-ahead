@@ -44,7 +44,7 @@ const lessonSteps = [
     tone: "bg-tint-peach text-ink-peach",
     title: "Doe het zelf",
     body: "Daarna pas je het toe, met je eigen bedrijf als voorbeeld: een korte opdracht, een template of een check van wat je net zag.",
-    detail: <p className="rounded-field border border-line bg-bg px-3 py-2 font-mono text-label text-fg-muted">Mijn bedrijf: installatiebedrijf, 8 mensen</p>,
+    detail: <p className="rounded-field bg-bg px-3 py-2 font-mono text-label text-fg-muted">Mijn bedrijf: installatiebedrijf, 8 mensen</p>,
   },
   {
     icon: Package,
@@ -54,7 +54,7 @@ const lessonSteps = [
     detail: (
       <ul className="flex flex-wrap gap-1.5" aria-label="Voorbeelden van eindprojecten">
         {["Assistent", "Workflow", "Actieplan"].map((t) => (
-          <li key={t} className="rounded-full border border-line bg-bg px-2.5 py-1 font-mono text-label text-fg-muted">
+          <li key={t} className="rounded-full bg-bg px-2.5 py-1 font-mono text-label text-fg-muted">
             {t}
           </li>
         ))}

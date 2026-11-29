@@ -97,7 +97,7 @@ export function PracticeHead({ task, steps, label }: { task: string; steps: Arra
         <ol className="mt-0.5 flex flex-wrap items-center gap-1.5" aria-label="Onderdelen">
           {steps.map((st, i) => (
             <li key={i} className="flex items-center gap-1.5">
-              <span className={cn("grid size-5 place-items-center rounded-full text-[12.5px] font-medium", st.now ? "bg-bg-inverse text-fg-inverse" : st.done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted ring-1 ring-inset ring-line-strong")} aria-current={st.now ? "step" : undefined}>
+              <span className={cn("grid size-5 place-items-center rounded-full text-[12.5px] font-medium", st.now ? "bg-bg-inverse text-fg-inverse" : st.done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted bg-bg-muted")} aria-current={st.now ? "step" : undefined}>
                 {st.done && !st.now ? <Check className="size-3" aria-label="gedaan" /> : i + 1}
               </span>
               {st.name && <span className={cn("text-[12.5px] font-medium", st.now ? "text-fg" : "text-fg-muted")}>{st.name}</span>}

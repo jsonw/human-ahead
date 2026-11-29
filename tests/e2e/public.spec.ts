@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { finishLesson } from "./helpers";
 
 test.describe("public site", () => {
   test("homepage loads with hero, product showcase and primary CTAs", async ({ page }) => {
@@ -72,6 +73,7 @@ test.describe("public site", () => {
     await expect(stage).toBeVisible();
     // De laatste stap ís de afronding (geen venster); daar staat de vervolgstap: een account maken en verder met les 2.
     await page.getByRole("tab").last().click();
+    await finishLesson(page);
     // Geen afrondvenster (de cookiebanner is wel een dialoog, maar geen <dialog>).
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     const cta = page.locator("[data-finale-body]").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });

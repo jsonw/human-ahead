@@ -163,8 +163,8 @@ export function Skeleton({ className }: { className?: string }) {
 /** Skeleton van een podium: eerst het isometrische raster, daarna komen de objecten (bord 1h, "Loading"). */
 export function StageSkeleton({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("stage relative overflow-hidden rounded-[10px] border border-line", className)}>
-      <span className="eyebrow absolute bottom-3 left-3 rounded-full bg-bg-elevated px-2.5 py-1 ring-1 ring-inset ring-line">Laden</span>
+    <div aria-hidden className={cn("stage relative overflow-hidden rounded-[10px]", className)}>
+      <span className="eyebrow absolute bottom-3 left-3 rounded-full bg-bg-elevated px-2.5 py-1">Laden</span>
     </div>
   );
 }

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 export function ResourceList({ resources, paid, compact = false }: { resources: Resource[]; paid: boolean; compact?: boolean }) {
   return (
-    <ul className={cn("@container divide-y divide-line rounded-[10px] border border-line bg-bg-elevated", compact && "text-[14px]")}>
+    <ul className={cn("@container divide-y divide-line rounded-[10px] bg-bg-elevated", compact && "text-[14px]")}>
       {resources.map((r) => (
         <li key={r.title} className={cn("flex flex-col gap-3 px-4 py-3 @lg:flex-row @lg:items-center", compact ? "" : "@lg:px-5 @lg:py-4")}>
           <div className="min-w-0 flex-1">
@@ -29,12 +29,12 @@ export function ResourceList({ resources, paid, compact = false }: { resources: 
                 f === "copy" ? (
                   <CopyButton key={f} href={resourceMarkdownHref(r.file!)} primary={i === 0} />
                 ) : f === "app" ? (
-                  <Link key={f} href={resourceAppHref(r.file!)} className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium pointer-coarse:h-11", i === 0 ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted")}>
+                  <Link key={f} href={resourceAppHref(r.file!)} className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium pointer-coarse:h-11", i === 0 ? "bg-bg-muted text-fg" : "text-fg hover:bg-bg-muted bg-bg-muted")}>
                     <ListChecks className="size-3.5" strokeWidth={1.8} aria-hidden />
                     {FORMAT_LABEL[f]}
                   </Link>
                 ) : (
-                  <a key={f} href={resourceHref(r.file!, f)} download className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium", i === 0 ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted")}>
+                  <a key={f} href={resourceHref(r.file!, f)} download className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium", i === 0 ? "bg-bg-muted text-fg" : "text-fg hover:bg-bg-muted bg-bg-muted")}>
                     <Download className="size-3.5" strokeWidth={1.8} aria-hidden />
                     {FORMAT_LABEL[f]}
                   </a>
@@ -67,7 +67,7 @@ function CopyButton({ href, primary }: { href: string; primary: boolean }) {
     window.setTimeout(() => setState("idle"), 2500);
   };
   return (
-    <button type="button" onClick={copy} className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium", primary ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted")} aria-live="polite">
+    <button type="button" onClick={copy} className={cn("inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium", primary ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg hover:bg-bg-muted bg-bg-muted")} aria-live="polite">
       {state === "done" ? <Check className="size-3.5" strokeWidth={2.4} aria-hidden /> : <ClipboardCopy className="size-3.5" strokeWidth={1.8} aria-hidden />}
       {state === "done" ? "Gekopieerd" : state === "error" ? "Kopiëren mislukt" : "Kopieer prompts"}
     </button>

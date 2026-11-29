@@ -40,7 +40,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, tree, acti
       {shell ? (
         <>
           {shell.user.isDemo && (
-            <Link href="/register?from=demo" className="hidden h-9 shrink-0 items-center rounded-full px-3.5 text-[13px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted md:inline-flex" title="Je kijkt mee in de demo. Maak een eigen account om je voortgang te bewaren.">
+            <Link href="/register?from=demo" className="hidden h-9 shrink-0 items-center rounded-full px-3.5 text-[13px] font-medium text-fg hover:bg-bg-muted md:inline-flex bg-bg-muted" title="Je kijkt mee in de demo. Maak een eigen account om je voortgang te bewaren.">
               Start gratis
             </Link>
           )}
@@ -50,7 +50,7 @@ export function LessonBar({ courseTitle, courseHref, title, children, tree, acti
           <AccountMenu user={shell.user} compact />
         </>
       ) : (
-        <Link href="/register" className="inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong transition-colors hover:bg-bg-muted">
+        <Link href="/register" className="inline-flex h-9 shrink-0 items-center rounded-full px-4 text-[14px] font-medium text-fg transition-colors hover:bg-bg-muted bg-bg-muted">
           Start gratis
         </Link>
       )}

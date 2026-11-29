@@ -99,7 +99,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
           )}
 
           {course && (
-            <aside className="mt-14 flex flex-col gap-5 rounded-xl border border-line bg-bg-muted/60 p-6 sm:flex-row sm:items-center">
+            <aside className="mt-14 flex flex-col gap-5 rounded-xl bg-bg-muted/60 p-6 sm:flex-row sm:items-center">
               <CourseVisual slug={course.slug} className="size-20 shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer dit toepassen</p>
@@ -135,7 +135,7 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
                 <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Begrippen</p>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {terms.map((t) => (
-                    <li key={t.slug}><Link href={`/glossary/${t.slug}`} className="rounded-full border border-line px-2.5 py-1 text-xs hover:border-line-strong">{t.term}</Link></li>
+                    <li key={t.slug}><Link href={`/glossary/${t.slug}`} className="rounded-full px-2.5 py-1 text-xs bg-bg-muted">{t.term}</Link></li>
                   ))}
                 </ul>
               </div>

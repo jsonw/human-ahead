@@ -16,7 +16,7 @@ const tones: Record<Tone, string> = {
   error: "bg-error-soft text-error-text",
   ok: "bg-ok-soft text-ok-text",
   warn: "bg-warn-soft text-warn-text",
-  outline: "ring-1 ring-inset ring-line-strong text-fg-muted",
+  outline: "text-fg-muted bg-bg-muted",
   solid: "bg-bg-inverse text-fg-inverse",
 };
 

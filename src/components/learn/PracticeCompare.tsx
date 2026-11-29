@@ -253,7 +253,7 @@ export function PracticeCompare({ practice, stage, onState, lessonId, stepId, ne
                   <p className="mt-0.5 text-[14px] leading-snug text-fg">{strong ? practice.result.strong : practice.result.weak}</p>
                 </div>
                 {practice.result.verify && (
-                  <div className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5 ring-1 ring-inset ring-line">
+                  <div className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5">
                     <p className="text-[13px] font-semibold text-fg">Wat weet je nog niet?</p>
                     <p className="mt-0.5 text-[14px] leading-snug text-fg">{practice.result.verify}</p>
                   </div>

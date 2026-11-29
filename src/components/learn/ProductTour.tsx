@@ -84,7 +84,7 @@ export function ProductTour({ stage, target, selected, onDone }: { stage: React.
       role="status"
       aria-live="polite"
       className={cn(
-        "z-[13] w-[min(19rem,calc(100%-24px))] rounded-[14px] bg-bg-elevated p-3.5 text-fg shadow-float ring-1 ring-inset ring-line-strong",
+        "z-[13] w-[min(19rem,calc(100%-24px))] rounded-[14px] bg-bg-elevated p-3.5 text-fg shadow-float",
         // Fase 0 naast het object; daarna rechts op het podium (onderin staat het inzicht van de stap).
         phase === 0 ? "pointer-events-auto absolute left-0 top-0" : "pointer-events-auto absolute right-[64px] top-[110px] max-lg:static max-lg:mx-4 max-lg:mb-3",
       )}
@@ -110,7 +110,7 @@ export function ProductTour({ stage, target, selected, onDone }: { stage: React.
             Begrepen
           </button>
         ) : (
-          <button type="button" onClick={finish} className="inline-flex min-h-10 items-center rounded-[10px] px-3 text-[13.5px] font-medium text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg">
+          <button type="button" onClick={finish} className="inline-flex min-h-10 items-center rounded-[10px] px-3 text-[13.5px] font-medium text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted">
             Overslaan
           </button>
         )}

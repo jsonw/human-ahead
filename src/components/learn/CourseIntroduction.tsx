@@ -91,7 +91,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
         ))}
       </ol>
 
-      <div className="stage mt-6 flex flex-1 flex-col rounded-[18px] p-6 ring-1 ring-inset ring-line lg:p-10" aria-live="polite">
+      <div className="stage mt-6 flex flex-1 flex-col rounded-[18px] p-6 lg:p-10" aria-live="polite">
         <p className="text-[12.5px] text-fg-muted font-medium">
           {i + 1} van 4 · {NAMES[i]}
         </p>
@@ -146,7 +146,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
             {data.forWho && <p className="mt-2 text-[16px] text-fg-muted">Voor {data.forWho.charAt(0).toLowerCase() + data.forWho.slice(1)}</p>}
             <ul className="mt-6 grid gap-3 lg:grid-cols-2">
               {data.learn.map((l, k) => (
-                <li key={l} className="example-in flex items-start gap-3 rounded-[12px] bg-bg-elevated px-4 py-3 ring-1 ring-inset ring-line" style={{ ["--in" as string]: `${k * 220}ms` }}>
+                <li key={l} className="example-in flex items-start gap-3 rounded-[12px] bg-bg-elevated px-4 py-3" style={{ ["--in" as string]: `${k * 220}ms` }}>
                   <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ok-soft text-ok-text ring-1 ring-inset ring-ok">
                     <Check className="size-3.5" aria-hidden />
                   </span>
@@ -165,7 +165,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
             <p className="mt-2 text-[16px] text-fg-muted">
               {data.modules} modules · {data.lessons} lessen · {data.hours}. Elke module brengt je een stap dichter bij je eindproject.
             </p>
-            <div className="mt-4 min-h-[260px] flex-1 overflow-hidden rounded-[14px] ring-1 ring-inset ring-line" data-intro-route>
+            <div className="mt-4 min-h-[260px] flex-1 overflow-hidden rounded-[14px] bg-bg-muted" data-intro-route>
               <SceneView scene={route} step={0} fill frameless controls={false} className="aspect-auto h-full min-h-[260px] sm:aspect-auto" />
             </div>
             <ul className="mt-4 grid gap-2 sm:grid-cols-3" aria-label="Zo werkt een les">
@@ -174,7 +174,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
                 ["Begrijpen", "Na elk moment lees je wat je meeneemt."],
                 ["Zelf doen", data.exercises > 0 ? `${data.exercises} opdrachten voor je eigen bedrijf, en een eindproject.` : "Je maakt keuzes en krijgt uitleg bij elke keuze."],
               ].map(([t, d], k) => (
-                <li key={t} className="example-in rounded-[12px] bg-bg-elevated px-4 py-3 ring-1 ring-inset ring-line" style={{ ["--in" as string]: `${300 + k * 200}ms` }}>
+                <li key={t} className="example-in rounded-[12px] bg-bg-elevated px-4 py-3" style={{ ["--in" as string]: `${300 + k * 200}ms` }}>
                   <p className="text-[15px] font-semibold text-fg">{t}</p>
                   <p className="mt-0.5 text-[14px] leading-snug text-fg-muted">{d}</p>
                 </li>
@@ -195,7 +195,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
                 <span className="font-semibold">{data.builds}</span>
               </p>
             </div>
-            <div className="rounded-[14px] bg-bg-elevated p-5 ring-1 ring-inset ring-line">
+            <div className="rounded-[14px] bg-bg-elevated p-5">
               <p className="text-[12.5px] text-fg-muted font-medium">Wat je oplevert</p>
               <ul className="mt-2 space-y-2">
                 {data.deliverables.map((d, k) => (
@@ -211,7 +211,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           {i > 0 && (
-            <button type="button" onClick={() => setI(i - 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-4 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+            <button type="button" onClick={() => setI(i - 1)} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-bg-muted bg-bg-muted">
               <ArrowLeft className="size-4" aria-hidden />
               Vorige
             </button>
@@ -223,7 +223,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
             </button>
           ) : (
             <div className="ml-auto flex flex-wrap items-center gap-3">
-              <Link href={overviewHref} onClick={markSeen} className="inline-flex min-h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+              <Link href={overviewHref} onClick={markSeen} className="inline-flex min-h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-bg-muted bg-bg-muted">
                 Naar het cursusoverzicht
               </Link>
               <Link href={startHref} onClick={markSeen} className="inline-flex min-h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse hover:opacity-90" data-intro-start>

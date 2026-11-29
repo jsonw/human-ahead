@@ -122,7 +122,7 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
                   {chips.map((chip) => (
                     <li
                       key={chip.label}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-elevated px-2.5 py-1 text-[12.5px] text-fg-muted font-medium"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-bg-elevated px-2.5 py-1 text-[12.5px] text-fg-muted font-medium"
                     >
                       {chip.icon && <chip.icon className="size-3 text-fg-subtle" aria-hidden />}
                       {chip.label}
@@ -147,6 +147,7 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
           scene={scene}
           wide={stageOverflow(scene) > 2}
           title={lesson.title}
+          summary={lesson.summary}
           courseTitle={course.title}
           courseHref={`/app/courses/${course.slug}`}
           position={{ moduleNumber: course.modules.indexOf(courseModule) + 1, moduleTitle: courseModule.title, lessonIndex: courseModule.lessons.findIndex((l) => l.slug === lesson.slug) + 1, lessonTotal: courseModule.lessons.length, minutes: lesson.minutes }}
@@ -218,7 +219,7 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
 }) {
   return (
             <>
-              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-line bg-bg-elevated p-4">
+              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[12px] bg-bg-elevated p-4">
                 <LessonCompleteButton courseSlug={course.slug} lessonSlug={lesson.slug} initial={done} next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null} courseHref={`/app/courses/${course.slug}`} />
                 <BookmarkButton kind="lesson" refId={`${course.slug}/${lesson.slug}`} title={lesson.title} href={`/app/courses/${course.slug}/${lesson.slug}`} initial={bookmarked} />
                 {isLastInModule && quizHref && (
@@ -279,7 +280,7 @@ function LessonFinale({ course, lesson, paid, done, bookmarked, note, isLastInMo
 /** Verdieping onder het scherm: de uitleg als tekst, ingeklapt. */
 function SceneLessonExtra({ Body }: { Body: React.ComponentType | null }) {
   return (
-    <details className="group rounded-[12px] border border-line bg-bg-elevated">
+    <details className="group rounded-[12px] bg-bg-elevated">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden">
         Verdieping: de uitleg als tekst
         <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />

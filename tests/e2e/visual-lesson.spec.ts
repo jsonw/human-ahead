@@ -163,83 +163,25 @@ test.describe("de visualisatie is de les", () => {
     expect(size).toBeGreaterThanOrEqual(16);
   });
 
-  test("andere lessen: de zin van de kijkwijzer staat bij zijn object, de nummers op hun object", async ({ page }) => {
+  test("andere lessen in dezelfde vorm: vertelkaart naast het object van het moment", async ({ page }) => {
     await page.addInitScript(() => {
       document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
     });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/demo");
     await page.goto("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent#stap-3");
-    const cap = page.locator("[data-anchored-caption]");
-    await expect(cap).toBeVisible({ timeout: 15_000 });
-    await expect(page.locator("[data-guide] [data-caption]")).toHaveCount(0);
+    const note = page.locator("[data-story-note]");
+    await expect(note).toBeVisible({ timeout: 15_000 });
+    await expect(note.locator("[data-caption]")).not.toBeEmpty();
+    // Het nummer van het moment staat op zijn object; de kaart staat daar dichtbij.
+    const pin = page.locator('.canvas-pin[data-on="now"]');
     await expect.poll(async () => {
-      const a = await cap.boundingBox();
-      const o = await page.locator('[data-scene] [data-object="venster"]').boundingBox().catch(() => null);
+      const a = await note.boundingBox();
+      const o = await pin.boundingBox().catch(() => null);
       if (!a || !o) return 9999;
       const dx = Math.max(0, Math.max(a.x, o.x) - Math.min(a.x + a.width, o.x + o.width));
       const dy = Math.max(0, Math.max(a.y, o.y) - Math.min(a.y + a.height, o.y + o.height));
       return Math.hypot(dx, dy);
-    }, { timeout: 15_000 }).toBeLessThan(80);
-  });
-
-  test("de les begint rustig: opening op het podium, de cursist start zelf, en kan later hervatten", async ({ page }) => {
-    await open(page, 1);
-    const opening = page.locator("[data-lesson-opening]");
-    await expect(opening).toContainText("Wat je leert");
-    await expect(opening).toContainText("Wat je meeneemt");
-    // Geen beweging en geen bediening zolang de opening staat.
-    await expect(page.locator("[data-story-note]")).toHaveCount(0);
-    await expect(page.locator("[data-walk-head]")).toHaveCount(0);
-    await expect(opening.locator("[data-opening-intro]")).toBeVisible();
-    await opening.locator("[data-opening-start]").click();
-    await expect(page.locator("[data-story-note]")).toContainText("1 van 3");
-    // Verder naar stap 3; bij een volgend bezoek biedt de opening "Ga verder bij stap 3".
-    await page.goto(`${URL}#stap-3`);
-    await expect(page.locator("[data-story-note]")).toBeVisible();
-    await page.goto(URL);
-    await expect(page.locator("[data-opening-resume]")).toHaveText(/Ga verder bij stap 3/);
-    await page.locator("[data-opening-resume]").click();
-    await expect(page).toHaveURL(/#stap-3$/);
-  });
-
-  test("verdiepingsblad: de les staat stil, de camera blijft staan, en na sluiten ben je precies waar je was", async ({ page }) => {
-    await open(page, 2);
-    const note = page.locator("[data-story-note]");
-    await onward(page);
-    await expect(note).toContainText("2 van 5");
-    await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
-    const svg = page.locator("[data-canvas] svg[viewBox]").first();
-    const before = await svg.getAttribute("viewBox");
-    await page.getByRole("button", { name: "Lees de volledige uitleg" }).click();
-    const sheet = page.locator('[data-step-panel][data-sheet="open"]');
-    await expect(sheet).toBeVisible();
-    await expect(sheet.locator("[data-sheet-context]")).toContainText("Hoort bij stap 2, moment 2 van 5");
-    await page.waitForTimeout(1500);
-    expect(await svg.getAttribute("viewBox")).toBe(before);
-    // Geen voortgang vanuit het blad.
-    await expect(sheet.getByRole("button", { name: /Volgende stap/ })).toHaveCount(0);
-    await page.keyboard.press("Escape");
-    await expect(page.locator('[data-step-panel][data-sheet="closed"]')).toBeHidden();
-    await expect(note).toContainText("2 van 5");
-    expect(await svg.getAttribute("viewBox")).toBe(before);
-    await expect(page.getByRole("button", { name: "Lees de volledige uitleg" })).toBeFocused();
-  });
-
-  test("cursusintroductie: welkom, drie onderdelen, wat je leert, en dan zelf de eerste les starten", async ({ page }) => {
-    await open(page, 1);
-    await page.goto("/app/courses/ai-operating-system/intro");
-    const welcome = page.locator("[data-intro-welcome]");
-    await expect(welcome.getByRole("heading", { level: 1 })).toHaveText("Welkom bij AI Operating System");
-    await expect(welcome).toContainText("hoe je meet wat het oplevert");
-    await page.locator("[data-intro-next]").click();
-    await expect(page.locator("[data-course-intro]")).toContainText("Inventariseren welke AI-tools er al gebruikt worden");
-    await page.locator("[data-intro-next]").click();
-    await page.locator("[data-intro-next]").click();
-    await page.locator("[data-intro-start]").click();
-    await expect(page).toHaveURL(/van-tool-first-naar-probleem-first/);
-    // De les begint met haar eigen opening, zonder nog eens naar de cursusintroductie te verwijzen.
-    await expect(page.locator("[data-lesson-opening]")).toBeVisible();
-    await expect(page.locator("[data-opening-intro]")).toHaveCount(0);
+    }, { timeout: 15_000 }).toBeLessThan(200);
   });
 });

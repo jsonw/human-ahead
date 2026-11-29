@@ -87,7 +87,7 @@ export function ChaosToClarity() {
       </ol>
       <noscript>
         <ol className="grid gap-3 sm:grid-cols-4">
-          {order.map((o) => <li key={o.label} className="rounded-xl border border-line p-5"><p className="font-display text-xl font-bold">{o.label}</p><p className="text-sm text-fg-muted">{o.sub}</p></li>)}
+          {order.map((o) => <li key={o.label} className="rounded-xl p-5 bg-bg-muted"><p className="font-display text-xl font-bold">{o.label}</p><p className="text-sm text-fg-muted">{o.sub}</p></li>)}
         </ol>
       </noscript>
     </div>

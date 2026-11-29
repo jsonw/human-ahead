@@ -105,10 +105,10 @@ export default async function VerifyPage({ params }: PageProps<"/verify/[code]">
                 <a href={`/verify/${c.verificationCode}/certificaat`} className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse hover:opacity-90" data-pdf>
                   <Download className="size-4" aria-hidden /> Certificaat (pdf)
                 </a>
-                <a href={linkedIn} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[10px] px-5 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted" data-linkedin-add>
+                <a href={linkedIn} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[10px] px-5 text-[15px] font-medium text-fg hover:bg-bg-muted bg-bg-muted" data-linkedin-add>
                   Toevoegen aan LinkedIn <ExternalLink className="size-3.5" aria-hidden />
                 </a>
-                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[10px] px-5 text-[15px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+                <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-[10px] px-5 text-[15px] font-medium text-fg hover:bg-bg-muted bg-bg-muted">
                   Delen in een bericht <ExternalLink className="size-3.5" aria-hidden />
                 </a>
               </div>

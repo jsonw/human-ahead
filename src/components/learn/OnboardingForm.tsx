@@ -36,7 +36,7 @@ function Submit() {
   return <Button type="submit" size="lg" disabled={pending}>{pending ? "Even geduld…" : "Naar mijn startpunt"}</Button>;
 }
 
-const chip = "cursor-pointer rounded-full border border-line px-4 py-2 text-sm transition-colors has-[:checked]:border-bg-inverse has-[:checked]:bg-bg-inverse has-[:checked]:text-fg-inverse hover:border-line-strong";
+const chip = "cursor-pointer rounded-full px-4 py-2 text-sm transition-colors has-[:checked]:border-bg-inverse has-[:checked]:bg-bg-inverse has-[:checked]:text-fg-inverse bg-bg-muted";
 
 export function OnboardingForm({ plan = "", then = "" }: { plan?: string; /** Een les of cursus waar de deelnemer vandaan kwam: daar gaat hij na de vragen direct heen. */ then?: string }) {
   const [state, action] = useActionState(completeOnboarding, null);

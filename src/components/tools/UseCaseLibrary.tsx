@@ -17,7 +17,7 @@ export function UseCaseLibrary() {
   const [maxRisk, setMaxRisk] = useState<number>(3);
   const [maxComplexity, setMaxComplexity] = useState<number>(3);
   const list = useCases.filter((u) => (industry === "alle" || u.industry.includes("alle") || u.industry.includes(industry as UseCase["industry"][number])) && (!team || u.team.includes(team as UseCase["team"][number])) && (!func || u.func === func) && u.risk <= maxRisk && u.complexity <= maxComplexity);
-  const select = "rounded-md border border-line bg-bg px-3 py-2 text-sm";
+  const select = "rounded-md bg-bg px-3 py-2 text-sm";
 
   return (
     <div>

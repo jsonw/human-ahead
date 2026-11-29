@@ -34,7 +34,7 @@ export default async function VisibilitySetupPage() {
         <p className="mt-1 text-sm text-fg-muted">Eén regel in de &lt;head&gt; van je website. Stuurt alleen bij een bezoek vanuit een herkende AI-bron de bron, de verwijzende host en het landingspad naar Human Ahead. Geen cookies, geen IP-adressen, geen bezoekersprofielen — ook geen toestemming nodig onder de cookieregels.</p>
         {snippet ? (
           <>
-            <pre className="mt-4 overflow-x-auto rounded-md border border-line bg-bg p-4 text-xs"><code>{snippet}</code></pre>
+            <pre className="mt-4 overflow-x-auto rounded-md bg-bg p-4 text-xs"><code>{snippet}</code></pre>
             <ol className="mt-4 list-decimal space-y-1 pl-5 text-sm text-fg-muted">
               <li>Plak de regel in de &lt;head&gt; van elke pagina (of in de sjabloon van je CMS / tag manager).</li>
               <li>Open je site via een link uit ChatGPT of Perplexity om te testen; binnen een minuut verschijnt het bezoek op AI Visibility.</li>
@@ -66,7 +66,7 @@ export default async function VisibilitySetupPage() {
         </table>
       </section>
 
-      <section className="rounded-xl border border-line bg-bg-muted/50 p-5 text-sm">
+      <section className="rounded-xl bg-bg-muted/50 p-5 text-sm">
         <h2 className="font-display text-base font-bold">Wat je niet kunt zien</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-fg-muted">{aiReferrerLimitations.map((l) => <li key={l}>{l}</li>)}</ul>
       </section>

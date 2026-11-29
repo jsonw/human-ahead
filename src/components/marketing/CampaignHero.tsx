@@ -154,7 +154,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
         {/* ------------------------------------------------ kop en actie */}
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-bg-elevated px-3 py-1.5 text-ui font-medium">
+          <p className="inline-flex items-center gap-2 rounded-full bg-bg-elevated px-3 py-1.5 text-ui font-medium">
             <span className="relative flex size-2" aria-hidden>
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:hidden" />
               <span className="relative inline-flex size-2 rounded-full bg-ok" />
@@ -221,7 +221,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div aria-hidden className={cn("absolute -inset-x-3 -inset-y-5 rotate-[2.5deg] rounded-[28px] transition-colors duration-500 sm:-inset-x-5", ex.tint)} />
 
-          <figure className="relative rounded-[20px] border border-line-strong bg-bg-elevated p-5 shadow-float sm:p-6">
+          <figure className="relative rounded-[20px] bg-bg-elevated p-5 shadow-float sm:p-6">
             <figcaption className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2.5 font-display text-copy font-semibold">
                 <span className={cn("grid size-9 place-items-center rounded-control transition-colors duration-500", ex.tint, ex.ink)}>
@@ -233,7 +233,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
 
             <ol className="mt-5 space-y-3">
               {/* 1. Wat er binnenkomt */}
-              <li className="rounded-[12px] border border-line bg-bg p-3.5">
+              <li className="rounded-[12px] bg-bg p-3.5">
                 <p className="font-mono text-micro uppercase text-fg-muted">{ex.inLabel}</p>
                 <p className="mt-1.5 text-ui text-fg">{ex.input}</p>
               </li>
@@ -255,7 +255,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
               </li>
 
               {/* 3. Wat jij beslist */}
-              <li className="flex items-center justify-between gap-3 rounded-[12px] border border-line bg-bg p-3.5">
+              <li className="flex items-center justify-between gap-3 rounded-[12px] bg-bg p-3.5">
                 <span className="text-ui font-medium">{ex.human}</span>
                 <span
                   className={cn(

@@ -40,7 +40,7 @@ const ROLE: Record<string, { cls: string; label?: string }> = {
 
 export function ExampleCard({ example }: { example: StepExample }) {
   return (
-    <section className="rounded-[12px] border border-line bg-bg-elevated p-4" data-example={example.kind}>
+    <section className="rounded-[12px] bg-bg-elevated p-4" data-example={example.kind}>
       <header className="mb-3">
         <h3 className="font-display text-[16px] font-semibold leading-snug text-fg">{example.title}</h3>
       </header>
@@ -98,7 +98,7 @@ function Body({ example: ex }: { example: StepExample }) {
     }
     case "doc":
       return (
-        <div className="overflow-hidden rounded-[10px] bg-bg ring-1 ring-inset ring-line">
+        <div className="overflow-hidden rounded-[10px] bg-bg">
           {ex.name && <p className="border-b border-line px-3 py-1.5 text-[12.5px] text-fg-muted font-medium">{ex.name}</p>}
           <ol className="space-y-0.5 px-3 py-2.5 text-[14px] leading-snug text-fg">
             {ex.lines.map((l, i) => {
@@ -118,7 +118,7 @@ function Body({ example: ex }: { example: StepExample }) {
       return (
         <Tag className="space-y-1.5">
           {ex.items.map((it, i) => (
-            <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-bg px-3 py-2 ring-1 ring-inset ring-line" style={d(i)}>
+            <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-bg px-3 py-2" style={d(i)}>
               {ex.numbered ? (
                 <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-muted text-[12.5px] text-fg font-medium" aria-hidden>
                   {i + 1}
@@ -140,7 +140,7 @@ function Body({ example: ex }: { example: StepExample }) {
     }
     case "table":
       return (
-        <div className="overflow-x-auto rounded-[10px] ring-1 ring-inset ring-line">
+        <div className="overflow-x-auto rounded-[10px] bg-bg-muted">
           <table className="w-full border-collapse text-left text-[13.5px] leading-snug">
             {ex.head && (
               <thead>

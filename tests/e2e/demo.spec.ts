@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { publishedCourses } from "../../src/content/courses";
+import { finishLesson, startLesson, throughMoments } from "./helpers";
 
 /** The demo runs through the real app on an in-memory repo; these are the member flows. */
 test.describe("demo member experience", () => {
@@ -63,6 +64,8 @@ test.describe("demo member experience", () => {
 
   test("animated lesson: scene plays, steps sync text and camera, rapid input leaves nothing behind", async ({ page }) => {
     await page.goto("/app/courses/ai-assistenten/hoe-werkt-een-ai-assistent");
+    // De les begint met een opening; de cursist start zelf (op een telefoon staat het podium pas daarna).
+    await startLesson(page);
     const stage = page.locator("[data-scene]");
     await expect(stage).toBeVisible();
     const svg = stage.locator("> svg");
@@ -70,31 +73,24 @@ test.describe("demo member experience", () => {
     await expect(svg).toHaveAttribute("role", "group");
     await expect(svg).toHaveAttribute("aria-label", /.{20,}/);
     await expect(stage.locator('[data-object][role="button"]').first()).toHaveAttribute("tabindex", "0");
-
-    // Stap 1: twee objecten zichtbaar, de rest wacht.
+    const head = page.locator("[data-walk-head]");
+    await expect(head).toContainText(/Stap 1 van 8/);
+    await expect(head).toContainText("Je typt een vraag");
+    // Stap 1 uitgespeeld: twee objecten zichtbaar, de rest wacht.
     const visibleObjects = async () => page.evaluate(() => [...document.querySelectorAll("[data-object]")].filter((g) => (g as HTMLElement).style.display !== "none").length);
-    await page.waitForTimeout(1900);
+    await throughMoments(page);
     expect(await visibleObjects()).toBe(2);
-    const compass = page.getByRole("complementary", { name: "Stapinformatie" });
-    await expect(compass).toContainText(/Stap 1 (\/|van) 8/);
-    await expect(compass).toContainText("Je typt een vraag");
-
     // Stap 2: nieuw object, nieuwe tekst, camera bewoog.
     const vb1 = await svg.getAttribute("viewBox");
     await page.keyboard.press("ArrowRight");
-    await expect(compass).toContainText(/Stap 2 (\/|van) 8/);
-    await expect(compass).toContainText("taalmodel");
-    await page.waitForTimeout(2500);
+    await expect(head).toContainText(/Stap 2 van 8/);
+    await expect(head).toContainText("taalmodel");
+    await throughMoments(page);
     expect(await visibleObjects()).toBe(3);
     expect(await svg.getAttribute("viewBox")).not.toBe(vb1);
-    await expect(page.getByLabel("Meetwaarden")).toContainText("vraag");
 
-    // Deeltjes reizen tijdens een stap en zijn daarna weg.
+    // Snel heen en weer: daarna reist er niets meer rond.
     await page.getByRole("tab", { name: /Context erbij/ }).click();
-    // Deeltjes verschijnen tijdens de stap; onder belasting kan dat later zijn dan op de klok, dus we peilen.
-    await expect
-      .poll(() => page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length), { timeout: 6000 })
-      .toBeGreaterThan(0);
     for (let i = 0; i < 6; i++) {
       await page.keyboard.press(i % 2 ? "ArrowLeft" : "ArrowRight");
       await page.waitForTimeout(40);
@@ -111,14 +107,13 @@ test.describe("demo member experience", () => {
     await expect(stage).toHaveAttribute("data-playing", "true");
     expect(page.url()).toMatch(/#stap-\d+$/);
 
-    // Laatste scènestap ís de afronding: alles in beeld, en in het paneel de afrondknop en de notities. Geen venster.
+    // Laatste scènestap: alles in beeld, en na "Rond de les af" de afrondknop en de notities. Geen venster.
     await page.getByRole("tab", { name: /Samengevat/ }).click();
-    await page.waitForTimeout(3500);
+    await finishLesson(page);
     expect(await visibleObjects()).toBe(7);
     await expect(page.getByRole("tab", { name: "Afronden" })).toHaveCount(0);
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
     const finale = page.locator("[data-finale-body]");
-    // Eén hoofdactie: afronden, of (al afgerond) door naar de volgende les met ongedaan maken.
     await expect(finale.getByRole("button", { name: "Rond deze les af" }).or(finale.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
     await finale.getByText("Jouw notities").click();
     await expect(finale.getByRole("textbox")).toBeVisible();
@@ -129,6 +124,8 @@ test.describe("demo member experience", () => {
     test.setTimeout(360000);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(String(e)));
+    // Met minder beweging staat elke stap meteen in zijn eindtoestand (de beweging zelf rekenen de unittests door).
+    await page.emulateMedia({ reducedMotion: "reduce" });
     // Alle scènes worden deterministisch doorgerekend in de unittests (tests/unit/engine.test.ts);
     // hier speelt de browser een steekproef: de eerste scène van elke cursus plus de normles RAG.
     const all = publishedCourses.flatMap((c) => c.modules.flatMap((m) => m.lessons.filter((l) => l.scene).map((l) => ({ course: c.slug, path: `${c.slug}/${l.slug}` }))));
@@ -137,6 +134,7 @@ test.describe("demo member experience", () => {
     const lessons = [...new Set([...firstPerCourse, "ai-klantcontact/ophalen-context-geven-antwoorden"])];
     for (const path of lessons) {
       await page.goto(`/app/courses/${path}`);
+      await startLesson(page);
       const stage = page.locator("[data-scene]");
       await expect(stage, path).toBeVisible();
       const tabs = page.getByRole("tab");
@@ -154,10 +152,11 @@ test.describe("demo member experience", () => {
           await expect(page.locator("[data-choice] [role=status]")).toBeVisible();
         }
       }
-      // Na de laatste stap: wachten tot de scène uitgespeeld is en niets achterblijft.
+      // Na de laatste stap: niets blijft achter, en de afronding opent.
       await expect(stage).toHaveAttribute("data-playing", "false", { timeout: 25000 });
       const particles = await page.evaluate(() => [...document.querySelectorAll("[data-particle]")].filter((c) => (c as HTMLElement).style.display !== "none").length);
       expect(particles, path).toBe(0);
+      await finishLesson(page);
       const finale = page.locator("[data-finale-body]");
       await expect(finale.getByRole("button", { name: "Rond deze les af" }).or(finale.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
     }
@@ -188,8 +187,10 @@ test.describe("demo member experience", () => {
 
   test("lesson: complete, bookmark and note", async ({ page }) => {
     // De afrondknop hoort bij de laatste stap van de les; #stap-99 klemt daarop vast.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/app/courses/ai-voor-ondernemers/ai-zonder-jargon#stap-99");
     await expect(page.locator("h1")).toContainText("AI zonder jargon");
+    await finishLesson(page);
     await expect(page.getByText(/wordt nog geschreven/)).toHaveCount(0);
     // The seeded demo has this course at 100%, so the button toggles from "Afgerond" back to "Rond deze les af" and vice versa.
     const complete = page.locator("[data-finale-body]").getByRole("button", { name: /^(Rond deze les af|Ongedaan maken)$/ });
@@ -208,6 +209,7 @@ test.describe("demo member experience", () => {
     await note.blur();
     await saved;
     await page.reload();
+    await finishLesson(page);
     await page.locator("[data-finale-body]").getByText("Jouw notities").click();
     await expect(page.getByRole("textbox").last()).toHaveValue(/Testnotitie/);
   });

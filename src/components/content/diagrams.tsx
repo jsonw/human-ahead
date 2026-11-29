@@ -86,7 +86,7 @@ export function WorkflowMap({ title, nodes }: { title?: string; nodes: Array<{ k
 export function BeforeAfter({ before, after, beforeLabel = "Voor", afterLabel = "Na", metric }: { before: ReactNode; after: ReactNode; beforeLabel?: string; afterLabel?: string; metric?: string }) {
   return (
     <figure data-build className="my-8 grid gap-3 md:grid-cols-[1fr_auto_1fr] md:items-stretch">
-      <div className="rounded-lg border border-line bg-bg-muted/60 p-5">
+      <div className="rounded-lg bg-bg-muted/60 p-5">
         <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{beforeLabel}</p>
         <div className="mt-2 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{before}</div>
       </div>
@@ -182,7 +182,7 @@ const businesses = {
 export function ExampleBusiness({ id, children }: { id: keyof typeof businesses; children?: ReactNode }) {
   const b = businesses[id];
   return (
-    <aside className="my-7 rounded-xl border border-line bg-bg-muted/50 p-5">
+    <aside className="my-7 rounded-xl bg-bg-muted/50 p-5">
       <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">Voorbeeld · {b.name} <span className="normal-case tracking-normal">(fictief)</span></p>
       <p className="mt-1 text-xs text-fg-subtle">{b.what}</p>
       {children && <div className="mt-3 space-y-3 text-copy leading-relaxed text-fg-muted [&>p]:m-0 [&>p]:text-copy">{children}</div>}

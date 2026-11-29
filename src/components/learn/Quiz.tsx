@@ -68,7 +68,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
                           show && !isChosen && !isCorrect && "border-line opacity-60",
                         )}
                       >
-                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line-strong text-[12.5px] font-medium">
+                        <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-[12.5px] font-medium bg-bg-muted">
                           {show && isCorrect ? <Check className="size-3 text-accent-text" aria-hidden /> : show && isChosen ? <X className="size-3 text-error-text" aria-hidden /> : o.id.toUpperCase()}
                         </span>
                         {o.text}
@@ -80,7 +80,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
             )}
 
             {show && (
-              <div className="mt-4 rounded-md border border-line bg-bg-muted/60 p-4 text-sm leading-relaxed text-fg-muted">
+              <div className="mt-4 rounded-md bg-bg-muted/60 p-4 text-sm leading-relaxed text-fg-muted">
                 <p className="font-medium text-fg">{q.kind === "reflection" ? "Toelichting" : chosen === correctId ? "Klopt." : "Niet helemaal."}</p>
                 <p className="mt-1">{q.explanation}</p>
               </div>

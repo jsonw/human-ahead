@@ -16,7 +16,7 @@ export function PhotoSplit({ photo, eyebrow, title, children, reverse = false, p
     <div className={cn("grid items-center gap-8 lg:grid-cols-2 lg:gap-16", className)}>
       <figure className={cn("relative overflow-hidden rounded-2xl", reverse && "lg:order-2")}>
         <Image src={photo.src} alt={photo.alt} width={photo.width ?? 1800} height={photo.height ?? 1200} sizes="(min-width: 1024px) 50vw, 100vw" priority={priority} className="aspect-[4/3] h-auto w-full object-cover" />
-        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-line" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl bg-bg-muted" />
       </figure>
       <div>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}

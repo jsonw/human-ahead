@@ -222,7 +222,7 @@ export function LessonPlayer({
             ref={dialogRef}
             aria-labelledby="finale-title"
             onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
-            className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] border border-line bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
+            className="m-auto max-h-[min(92dvh,56rem)] w-[min(46rem,calc(100vw-1.5rem))] overflow-hidden rounded-[16px] bg-bg p-0 text-fg shadow-float backdrop:bg-edge/45 backdrop:backdrop-blur-[2px] open:flex open:flex-col"
             data-finale
           >
             <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">
@@ -230,13 +230,13 @@ export function LessonPlayer({
                 <p className="eyebrow text-ok-text">Afronden</p>
                 <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Dit neem je mee uit deze les</h2>
               </div>
-              <button type="button" onClick={() => dialogRef.current?.close()} className="grid size-10 shrink-0 place-items-center rounded-[10px] text-fg-muted ring-1 ring-inset ring-line hover:bg-bg-muted hover:text-fg" aria-label="Terug naar de les">
+              <button type="button" onClick={() => dialogRef.current?.close()} className="grid size-10 shrink-0 place-items-center rounded-[10px] text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted" aria-label="Terug naar de les">
                 <X className="size-4" aria-hidden />
               </button>
             </div>
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-6 pb-6 [&>*:first-child]:mt-5 [&>*:first-child]:border-t-0 [&>*:first-child]:pt-0">
               {outcomes.length > 0 && (
-                <ul className="mt-5 space-y-2.5 rounded-[12px] border border-line bg-bg-elevated p-4">
+                <ul className="mt-5 space-y-2.5 rounded-[12px] bg-bg-elevated p-4">
                   {outcomes.map((o) => (
                     <li key={o} className="flex items-start gap-2.5 text-[16px] leading-[1.5]">
                       <span className="mt-1 grid size-4 shrink-0 place-items-center rounded-[4px] bg-ok text-fg-inverse" aria-hidden>

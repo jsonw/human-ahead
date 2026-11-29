@@ -10,7 +10,7 @@ import type { ExhibitId } from "@/components/learn/exhibit-ids";
  * onder het model. Scènes blijven zo data (ze gaan als JSON naar de browser); de kaarten zelf
  * laden pas als een les ze gebruikt. Begonnen in de GEO-referentieles; daarna per les toegevoegd.
  */
-const loading = () => <div aria-hidden className="h-48 animate-pulse rounded-[12px] border border-line bg-bg-elevated motion-reduce:animate-none" />;
+const loading = () => <div aria-hidden className="h-48 animate-pulse rounded-[12px] bg-bg-elevated motion-reduce:animate-none" />;
 
 const geo = (name: string) =>
   dynamic(

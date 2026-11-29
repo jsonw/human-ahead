@@ -55,7 +55,7 @@ export default async function TermPage({ params }: PageProps<"/glossary/[term]">
             <ul className="mt-3 flex flex-wrap gap-2">
               {related.map((r) => (
                 <li key={r.slug}>
-                  <Link href={`/glossary/${r.slug}`} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-line-strong">{r.term}</Link>
+                  <Link href={`/glossary/${r.slug}`} className="rounded-full px-3 py-1.5 text-sm bg-bg-muted">{r.term}</Link>
                 </li>
               ))}
             </ul>
@@ -76,7 +76,7 @@ export default async function TermPage({ params }: PageProps<"/glossary/[term]">
         )}
 
         {courses.length > 0 && (
-          <aside className="mt-10 rounded-xl border border-line bg-bg-muted/60 p-7">
+          <aside className="mt-10 rounded-xl bg-bg-muted/60 p-7">
             <p className="font-mono text-label uppercase tracking-[0.14em] text-accent-text">Leer het toepassen</p>
             <ul className="mt-3 space-y-2">
               {courses.map((c) => (

@@ -20,7 +20,7 @@ export function VideoPlayer({ video, title }: { video: VideoRef; title: string }
   // Nog niet opgenomen: zeg dat eerlijk in plaats van stilzwijgend niets te tonen (de stappen staan uitgeschreven onder de video).
   if (video.provider === "placeholder")
     return (
-      <div className="stage flex aspect-video items-center justify-center rounded-[10px] border border-line p-6 text-center" role="note">
+      <div className="stage flex aspect-video items-center justify-center rounded-[10px] p-6 text-center" role="note">
         <p className="max-w-sm text-[14px] leading-[1.5] text-fg-muted">
           <span className="eyebrow block">Schermopname volgt</span>
           <span className="mt-2 block">De opname voor deze les wordt nog gemaakt. Alle stappen staan hieronder uitgeschreven, zodat je nu al mee kunt bouwen.</span>

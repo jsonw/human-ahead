@@ -36,7 +36,7 @@ export default function AdminContentPage() {
         <h2 className="font-display text-lg font-bold">Begrippen ({glossary.length})</h2>
         <p className="mt-2 text-sm text-fg-muted">{glossary.map((g) => g.term).join(" · ")}</p>
       </section>
-      <p className="rounded-md border border-line bg-bg-muted/60 px-4 py-3 text-xs text-fg-subtle">Teksten (lessen, artikelen, begrippen) worden bewust in de repository beheerd en via een review in productie gezet — dit beheer wijzigt alleen status en controledatum. Een tekst bewerken: pas het bestand in <code>src/content</code> aan, open een pull request en draai na merge <code>npm run seed</code>.</p>
+      <p className="rounded-md bg-bg-muted/60 px-4 py-3 text-xs text-fg-subtle">Teksten (lessen, artikelen, begrippen) worden bewust in de repository beheerd en via een review in productie gezet — dit beheer wijzigt alleen status en controledatum. Een tekst bewerken: pas het bestand in <code>src/content</code> aan, open een pull request en draai na merge <code>npm run seed</code>.</p>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export function ProductShowcase({ className, initial = "learn" }: { className?: 
               <p className="mt-1 font-display text-lg font-semibold">Hoe werkt een AI-assistent?</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
                 {/* Een les is een diagram dat zich opbouwt; hier in het klein. Labels onder het object, nooit erin. */}
-                <div className="stage relative grid aspect-video place-items-center rounded-lg border border-line" aria-hidden>
+                <div className="stage relative grid aspect-video place-items-center rounded-lg" aria-hidden>
                   <div className="flex items-start">
                     {[
                       ["bg-tint-peach", "Vraag"],
@@ -85,7 +85,7 @@ export function ProductShowcase({ className, initial = "learn" }: { className?: 
               <p className="text-label font-medium uppercase text-fg-muted">AI Visibility · Studio Noord</p>
               <div className="mt-3 grid grid-cols-3 gap-3">
                 {[["AI-verwijzingen", "312", "+22%"], ["Mentions", "38%", ""], ["Citations", "24%", ""]].map(([l, v, s]) => (
-                  <div key={l} className="rounded-lg border border-line bg-bg p-3.5"><p className="text-xs text-fg-subtle">{l}</p><p className="mt-1 font-display text-2xl font-bold">{v}</p>{s && <p className="text-xs text-accent-text">{s}</p>}</div>
+                  <div key={l} className="rounded-lg bg-bg p-3.5"><p className="text-xs text-fg-subtle">{l}</p><p className="mt-1 font-display text-2xl font-bold">{v}</p>{s && <p className="text-xs text-accent-text">{s}</p>}</div>
                 ))}
               </div>
               <svg viewBox="0 0 320 64" className="mt-4 h-16 w-full" role="img" aria-label="Trend AI-bezoeken, stijgend">
@@ -103,7 +103,7 @@ export function ProductShowcase({ className, initial = "learn" }: { className?: 
                 <p className="mt-1 font-medium">Maak je expertise explicieter</p>
                 <p className="mt-1 text-sm text-fg-muted">Je site toont sterk portfoliowerk, maar legt nauwelijks uit hoe een project wordt aangepakt.</p>
               </div>
-              <div className="mt-3 flex items-center justify-between rounded-lg border border-line bg-bg p-3.5 text-sm">
+              <div className="mt-3 flex items-center justify-between rounded-lg bg-bg p-3.5 text-sm">
                 <span><span className="text-fg-subtle">Aanbevolen les · </span>SEO + GEO, module 4</span>
                 <span className="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-fg">Start verbetering</span>
               </div>

@@ -40,7 +40,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/registe
         </p>
         {context && <p className="mt-3 rounded-[10px] bg-bg-muted px-4 py-3 text-sm text-fg">{context}</p>}
         {!supabaseConfigured && (
-          <p className="mt-6 rounded-md border border-line bg-bg-muted/60 px-4 py-3 text-sm text-fg-muted">
+          <p className="mt-6 rounded-md bg-bg-muted/60 px-4 py-3 text-sm text-fg-muted">
             Registreren werkt zodra de database is gekoppeld. Zie <code className="font-mono text-xs">.env.example</code>.
           </p>
         )}

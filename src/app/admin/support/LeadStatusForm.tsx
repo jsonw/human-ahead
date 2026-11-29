@@ -8,7 +8,7 @@ export function LeadStatusForm({ leadId, status }: { leadId: string; status: str
   return (
     <form action={action} className="flex items-center gap-2 text-xs">
       <input type="hidden" name="leadId" value={leadId} />
-      <select name="status" defaultValue={status} className="rounded-md border border-line bg-bg px-2 py-1 text-xs" aria-label="Status">
+      <select name="status" defaultValue={status} className="rounded-md bg-bg px-2 py-1 text-xs" aria-label="Status">
         <option value="open">Open</option>
         <option value="in_progress">In behandeling</option>
         <option value="closed">Afgerond</option>

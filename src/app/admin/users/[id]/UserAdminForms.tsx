@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { sendUserPasswordReset, setUserPlan, setUserRole, setUserSuspended, type AdminResult } from "@/app/admin/actions";
 
-const input = "w-full rounded-md border border-line bg-bg px-3 py-2 text-sm";
+const input = "w-full rounded-md bg-bg px-3 py-2 text-sm";
 
 function Submit({ label, danger }: { label: string; danger?: boolean }) {
   const { pending } = useFormStatus();

@@ -4,7 +4,7 @@ import { Hammer } from "lucide-react";
 /** Small in-lesson exercise. */
 export function TryIt({ title, minutes, children }: { title: string; minutes?: number; children: ReactNode }) {
   return (
-    <section className="my-8 rounded-xl border border-line-strong bg-bg-muted/60 p-6 sm:p-7">
+    <section className="my-8 rounded-xl bg-bg-muted/60 p-6 sm:p-7">
       <div className="flex items-center justify-between gap-3">
         <p className="inline-flex items-center gap-2 font-mono text-label uppercase tracking-[0.16em] text-accent-text">
           <Hammer className="size-3.5" aria-hidden />

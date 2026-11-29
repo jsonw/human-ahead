@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { startLesson, throughMoments } from "./helpers";
 
 /**
  * Voorbeeldkaarten en regie (27-11-2026): elke stap heeft een kaart op het podium, de kijkwijzer
@@ -39,6 +40,7 @@ async function open(page: Page, step: number, reduced = true, size = { width: 14
   await expect(page).toHaveURL(/\/app/);
   await page.goto(`${URL}#stap-${step}`);
   await expect(page.locator("[data-scene]")).toBeVisible();
+  await startLesson(page);
 }
 
 test.describe("walkthrough: de les op het podium", () => {
@@ -51,8 +53,10 @@ test.describe("walkthrough: de les op het podium", () => {
     // Het paneel is een verdieping die je zelf opent.
     await expect(page.getByRole("button", { name: "Lees de volledige uitleg" })).toBeVisible();
     await expect(page.locator("[data-step-panel]")).toBeHidden();
-    // Met minder beweging staat de stap meteen in de eindtoestand: het inzicht staat er.
+    // De momenten van de stap, daarna het inzicht.
+    await throughMoments(page);
     const insight = canvas.locator("[data-walk-insight]");
+    await insight.hover();
     await expect(insight).toContainText("Dit neem je mee");
     await expect(canvas.locator('[data-example="table"]')).toHaveCount(0);
     await insight.getByRole("button", { name: "Bekijk het voorbeeld" }).click();
@@ -67,11 +71,12 @@ test.describe("walkthrough: de les op het podium", () => {
     await expect(canvas.locator("[data-inspect]")).toContainText("De basis, nog geen keuze");
     await page.keyboard.press("Escape");
     // Verder via het inzicht.
+    await insight.hover();
     await insight.getByRole("button", { name: "Volgende stap" }).click();
     await expect(head.getByRole("heading", { level: 2 })).toHaveText("Positionering, waardepropositie en boodschap");
     // Verdieping openen kan altijd.
     await page.getByRole("button", { name: "Lees de volledige uitleg" }).click();
-    await expect(page.locator("[data-step-panel]")).toContainText("Verdieping bij deze stap");
+    await expect(page.locator("[data-step-panel]")).toContainText("Volledige uitleg om na te lezen");
   });
 
   test("elke stap: een kop of een oefening op het podium", async ({ page }) => {
@@ -83,23 +88,20 @@ test.describe("walkthrough: de les op het podium", () => {
     }
   });
 
-  test("producttour: één echte handeling, dan de bediening; daarna niet meer", async ({ page }) => {
-    await open(page, 1, true, { width: 1440, height: 900 }, true);
-    const canvas = page.locator("[data-canvas]");
-    const tour = canvas.locator("[data-tour]");
-    await expect(tour).toContainText("Klik op");
-    await canvas.getByRole("button", { name: "Vier antwoorden: bekijken" }).click();
-    await expect(tour).toContainText("Sluit de uitleg met Esc");
-    await page.keyboard.press("Escape");
-    await expect(tour).toContainText("Onderin pauzeer je");
-    await tour.getByRole("button", { name: "Begrepen" }).click();
-    await expect(tour).toHaveCount(0);
-    await page.reload();
-    await expect(canvas.locator("[data-walk-head]")).toBeVisible();
+  test("geen losse producttour meer: de opening legt de bediening uit, de les leert hem door te doen", async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.removeItem("ha-tour-v1");
+        localStorage.removeItem("ha-les-stap-positionering-en-kanaal");
+      } catch {}
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/demo");
+    await page.goto(`${URL}#stap-1`);
+    await expect(page.locator("[data-lesson-opening]")).toContainText("vanzelf verder");
+    await page.locator("[data-opening-start]").click();
+    await expect(page.locator("[data-story-note]")).toBeVisible();
     await expect(page.locator("[data-tour]")).toHaveCount(0);
-    // Opnieuw bekijken via "Zo werkt Human Ahead".
-    await canvas.locator("[data-tour-replay]").click();
-    await expect(page.locator("[data-tour]")).toContainText("Klik op");
   });
 });
 
@@ -215,8 +217,7 @@ test.describe("werkplaats positionering", () => {
     await expect(canvas.locator("[data-exhibit], [data-example-card], [data-caption]")).toHaveCount(0);
     // De slotkaart toont de eigen keuzes.
     for (let i = 0; i < 3; i++) await page.locator("body").press("ArrowRight");
-    // Walkthrough: de slotkaart komt na de beweging, op verzoek.
-    await canvas.locator("[data-walk-insight]").getByRole("button", { name: "Bekijk het voorbeeld" }).click();
+    // De slotkaart is een eigen kaart (exhibit): die staat meteen open.
     const kaart = page.locator('[data-exhibit="pos-kaart"]');
     await expect(kaart).toContainText("Jouw keuzes");
     await expect(kaart).toContainText("huiseigenaren die een warmtepomp overwegen");
@@ -224,21 +225,22 @@ test.describe("werkplaats positionering", () => {
 });
 
 test.describe("regie van de kijkwijzer", () => {
-  test("pauze zet de zinnen stil; tempo blijft bewaard", async ({ page }) => {
+  test("pauze houdt het automatisch verder tegen; tempo blijft bewaard", async ({ page }) => {
     test.slow();
-    // Stap 8 (AI) is een uitlegstap met een kijkwijzer van twee zinnen.
     await open(page, 8, false);
     const canvas = page.locator("[data-canvas]");
-    const dots = canvas.getByRole("group", { name: "Zinnen van de kijkwijzer" }).getByRole("button");
-    await expect(dots).toHaveCount(2);
-    await expect(dots.nth(0)).toHaveAttribute("aria-current", "step");
-    // Meteen pauzeren: na ruim de leestijd van de eerste zin staat die er nog.
+    const note = canvas.locator("[data-story-note]");
+    await expect(note).toContainText("1 van");
+    await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
+    // Pauze: het moment blijft staan, ook na ruim de leestijd.
     await canvas.getByRole("button", { name: /^Pauzeren/ }).click();
-    await page.waitForTimeout(3500);
-    await expect(dots.nth(0)).toHaveAttribute("aria-current", "step");
-    // Verder spelen: de volgende zin komt.
+    await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "stop");
+    await page.waitForTimeout(6000);
+    await expect(note).toContainText("1 van");
+    // Verder spelen: de les gaat vanzelf naar het volgende moment.
     await canvas.getByRole("button", { name: /^Afspelen/ }).click();
-    await expect(dots.nth(1)).toHaveAttribute("aria-current", "step", { timeout: 8000 });
+    await page.mouse.move(5, 5);
+    await expect(note).toContainText("2 van", { timeout: 15_000 });
     // Tempo: wisselen en bewaren.
     await canvas.getByRole("button", { name: /^Tempo 1 keer/ }).click();
     await expect(canvas.getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();

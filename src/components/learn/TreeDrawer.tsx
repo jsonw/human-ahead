@@ -22,7 +22,7 @@ export function TreeDrawer({ children }: { children: ReactNode }) {
   }, [open]);
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong lg:hidden" aria-expanded={open} aria-controls="tree-drawer">
+      <button type="button" onClick={() => setOpen(true)} className="inline-flex h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg lg:hidden bg-bg-muted" aria-expanded={open} aria-controls="tree-drawer">
         <ListTree className="size-4" strokeWidth={1.8} aria-hidden />
         Lessen
       </button>

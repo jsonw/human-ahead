@@ -92,7 +92,7 @@ export function VisibilityQueries({ paid, limit, queries, measurements }: { paid
               )}
 
               {measuring === q.id && (
-                <form action={(fd) => start(async () => { await recordMeasurement(q.id, fd); setMeasuring(null); })} className="mt-4 grid gap-3 rounded-lg border border-line bg-bg p-4 sm:grid-cols-2">
+                <form action={(fd) => start(async () => { await recordMeasurement(q.id, fd); setMeasuring(null); })} className="mt-4 grid gap-3 rounded-lg bg-bg p-4 sm:grid-cols-2">
                   <label className="text-sm sm:col-span-2"><span className="mb-1 block text-xs text-fg-subtle">Gemeten in</span><select name="provider" className={field} defaultValue="chatgpt"><option value="chatgpt">ChatGPT (met zoeken)</option><option value="perplexity">Perplexity</option><option value="copilot">Microsoft Copilot</option><option value="gemini">Google Gemini</option><option value="google-ai-overview">Google AI Overview</option><option value="claude">Claude</option><option value="other">Anders</option></select></label>
                   <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="mentioned" className="size-4 accent-[var(--accent)]" />Merk genoemd</label>
                   <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="cited" className="size-4 accent-[var(--accent)]" />Domein geciteerd</label>

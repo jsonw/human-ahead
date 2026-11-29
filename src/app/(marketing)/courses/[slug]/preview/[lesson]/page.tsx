@@ -93,7 +93,7 @@ export default async function PreviewLessonPage({ params }: PageProps<"/courses/
                 complete: cta,
                 intro: `Je hebt les ${found.flat.index + 1} van ${course.title} gedaan. Zo ga je verder:`,
                 extra: (
-                  <details className="group rounded-[12px] border border-line bg-bg-elevated">
+                  <details className="group rounded-[12px] bg-bg-elevated">
                     <summary className="cursor-pointer list-none px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden">Verdieping: de uitleg als tekst</summary>
                     <div className="measure px-4 pb-4">{Body ? <Body /> : null}</div>
                   </details>

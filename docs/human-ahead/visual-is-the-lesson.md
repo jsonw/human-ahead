@@ -194,3 +194,31 @@ Besluit van de eigenaar, vervangt "geen automatisch doorgaan" uit rework 4.0:
 - **Kleinere knoppen.** Primair en secundair 36 px hoog (44 px op een touchscherm).
 - **Grotere beelden.** Objecten in de referentieles 1,3 keer zo groot; ze dragen hun inhoud zelf (`face`: "15/dag", "≠", "3×", "7 min", "1 week") in plaats van een lijn-icoon, naar het voorbeeld van Algo Lab.
 - **Minder lijnen.** Vertelkaart, inzicht, opening, controlevraag, oefening en objectuitleg zonder rand; scheiding door kleurvlakken en schaduw. Het materiaal in de kaart staat in een tint die past bij de soort (voorbeeld, begrip, let op). Secundaire knoppen zijn een grijs vlak zonder rand.
+
+---
+
+# Uitrol naar alle lessen en de hele site (29 november 2026)
+
+Besluit van de eigenaar: de nieuwe lesvorm en stijl voor alle lessen en de hele site.
+
+## Alle lessen
+
+- **Standaard de nieuwe vorm.** `walkthrough` en `pace: "user"` zijn nu de standaard voor elke scène. Elke les heeft dus: kop gecentreerd boven het model, momenten in een vertelkaart naast hun object, automatisch verder met een vulbalk in de knop, het inzicht na de laatste beweging, de controlevraag op het podium, de volledige uitleg als blad en grotere beelden (camera dichterbij, kleinere marges).
+- **Momenten uit bestaande inhoud.** Lessen zonder geschreven momenten krijgen ze uit de kijkwijzer van elke stap (de zin en het object met het nummer), plus als laatste moment de eerste twee zinnen van de volledige uitleg. Geschreven momenten (`story`) gaan altijd voor. Kwaliteit: de afgeleide zinnen zijn korter en algemener dan geschreven momenten ("Volg de lijn van Jij naar Assistent"); de echte uitleg staat in het laatste moment.
+- **Opening uit de cursusdata.** Elke les begint met een opening: de samenvatting van de les, de leerdoelen van de scène, wat je doet (oefening, controlevraag) en de volgende les. Een geschreven opening (`scene.opening`) gaat voor.
+- **Interactieve kaarten blijven open.** Stappen met een eigen kaart (exhibit, zoals het GEO Content Lab) of een voorspelling tonen die meteen; een gewoon voorbeeld staat op verzoek.
+- **Afronding.** "Rond de les af" op het laatste inzicht opent de afronding (inline) of het afrondvenster (lessen met een venster).
+- **Minder beweging.** De knop "Minder beweging" in de speler en de systeeminstelling werken nu hetzelfde: elk moment staat in zijn eindtoestand, ook na opnieuw afspelen of starten.
+- **Geen losse producttour** meer; de opening legt de bediening uit.
+
+## De hele site
+
+- **Minder lijnen.** De gedeelde stijlen `surface`, `surface-raised`, `surface-outline`, `tile` en `field` hebben geen rand meer: kaarten onderscheiden zich door een lichter vlak en een zachte schaduw, invoervelden door een grijze vulling (rand pas bij aanwijzen, focus of fout). 162 losse randen (`border border-line…`, `ring-1 ring-inset ring-line…`) in 69 bestanden zijn vervangen door een vlak (of weggelaten waar er al een achtergrond was).
+- **Kleinere knoppen.** `Button` md is 40 px (was 44), lg 44 px (was 52); op een touchscherm minimaal 44 px. Secundair is een grijs vlak zonder rand.
+- **Behouden:** scheidingslijnen tussen rijen in lijsten en tabellen, accentranden die iets betekenen (het uitgelichte abonnement, fout- en succesgrenzen), focusringen.
+
+## Nog niet
+
+- Geschreven momenten en openingen voor de andere 171 lessen: de afgeleide versie is bruikbaar, maar inhoudelijk minder rijk dan de referentieles.
+- Objecten met inhoud (`face`) staan alleen in de referentieles.
+- Gebruikerstest van de nieuwe vorm.

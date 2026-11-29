@@ -76,7 +76,7 @@ export function ResourceViewer({ name, src }: { name: string; src: string }) {
   return (
     <div>
       {total > 0 && (
-        <div className="sticky top-2 z-10 mb-6 flex items-center gap-3 rounded-[10px] border border-line bg-bg-elevated px-4 py-2.5">
+        <div className="sticky top-2 z-10 mb-6 flex items-center gap-3 rounded-[10px] bg-bg-elevated px-4 py-2.5">
           <span className="eyebrow">Afgevinkt</span>
           <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} aria-label="Afgevinkt in dit materiaal">
             <div className="h-full rounded-full bg-ok transition-[width] duration-300" style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
@@ -84,7 +84,7 @@ export function ResourceViewer({ name, src }: { name: string; src: string }) {
           <span className="text-[13px] tabular-nums text-fg-muted font-medium">
             {done} / {total}
           </span>
-          <button type="button" onClick={clear} disabled={done === 0} className="inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[12px] text-fg-muted ring-1 ring-inset ring-line-strong hover:bg-bg-muted disabled:opacity-40 pointer-coarse:h-11">
+          <button type="button" onClick={clear} disabled={done === 0} className="inline-flex h-8 items-center gap-1.5 rounded-[8px] px-2.5 text-[12px] text-fg-muted hover:bg-bg-muted disabled:opacity-40 pointer-coarse:h-11 bg-bg-muted">
             <RotateCcw className="size-3.5" aria-hidden />
             Leegmaken
           </button>
@@ -141,10 +141,10 @@ function block(b: ResourceBlock): ReactNode {
         </ol>
       );
     case "code":
-      return <pre className="scroll-thin overflow-x-auto whitespace-pre-wrap rounded-[10px] border border-line bg-bg-elevated p-4 text-[13px] leading-relaxed text-fg font-medium">{b.text}</pre>;
+      return <pre className="scroll-thin overflow-x-auto whitespace-pre-wrap rounded-[10px] bg-bg-elevated p-4 text-[13px] leading-relaxed text-fg font-medium">{b.text}</pre>;
     case "table":
       return (
-        <div className="scroll-thin overflow-x-auto rounded-[10px] border border-line">
+        <div className="scroll-thin overflow-x-auto rounded-[10px] bg-bg-muted">
           <table className="w-full border-collapse text-[14px]">
             <thead>
               <tr>

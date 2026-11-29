@@ -9,7 +9,7 @@ import type { ComponentType } from "react";
  * per lab), en alle Motion-animaties volgen de voorkeur voor minder
  * beweging van de lezer (`reducedMotion="user"`).
  */
-const loading = () => <div aria-hidden className="stage my-8 h-72 animate-pulse rounded-[10px] border border-line motion-reduce:animate-none" />;
+const loading = () => <div aria-hidden className="stage my-8 h-72 animate-pulse rounded-[10px] motion-reduce:animate-none" />;
 
 function wrap<P extends object>(load: () => Promise<ComponentType<P>>): ComponentType<P> {
   // Alleen in de browser: een lab werkt toch pas met JavaScript, en zonder serverrender streamt Next

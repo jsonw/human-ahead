@@ -76,7 +76,7 @@ export function PromptBlock({
             <button
               type="button"
               onClick={onSave}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ring-1 ring-inset ring-line-strong transition-colors hover:bg-bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors hover:bg-bg-muted bg-bg-muted"
             >
               <Bookmark className="size-3.5" aria-hidden />
               Opslaan

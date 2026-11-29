@@ -154,7 +154,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId, ne
     <>
       {/* Kop: de opdracht en waar je bent. Vervangt de kijkwijzer tijdens het oefenen. */}
       <div className="pointer-events-none z-10 px-4 pt-3 lg:absolute lg:left-[14px] lg:top-[14px] lg:p-0" data-practice-head>
-        <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg/90 px-3 py-2 ring-1 ring-inset ring-line lg:max-w-[30rem]">
+        <div className="pointer-events-auto inline-flex max-w-full flex-col gap-1 rounded-[12px] bg-bg/90 px-3 py-2 lg:max-w-[30rem]">
           {/* Een andere modus dan "Kijk mee": hier doe je het zelf. */}
           <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
             <span className="rounded-full bg-tint-mint px-2 py-0.5 text-ink-mint ring-1 ring-inset ring-line-mint">Oefening</span>
@@ -167,7 +167,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId, ne
               const now = phase !== "result" && i === index;
               return (
                 <li key={p.id} className="flex items-center gap-1.5">
-                  <span className={cn("grid size-5 place-items-center rounded-full text-[12.5px] font-medium", now ? "bg-bg-inverse text-fg-inverse" : done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted ring-1 ring-inset ring-line-strong")} aria-current={now ? "step" : undefined}>
+                  <span className={cn("grid size-5 place-items-center rounded-full text-[12.5px] font-medium", now ? "bg-bg-inverse text-fg-inverse" : done ? "bg-ok-soft text-ok-text ring-1 ring-inset ring-ok" : "text-fg-muted bg-bg-muted")} aria-current={now ? "step" : undefined}>
                     {done && !now ? <Check className="size-3" aria-label="gekozen" /> : i + 1}
                   </span>
                   {i < parts.length - 1 && <span className="h-px w-3 bg-line-strong" aria-hidden />}
@@ -237,7 +237,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId, ne
                         {index + 1 < parts.length ? "Volgend onderdeel" : "Bekijk je zin"}
                         <ArrowRight className="size-4" aria-hidden />
                       </button>
-                      <button type="button" onClick={() => setPhase("choose")} className="inline-flex min-h-11 items-center rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+                      <button type="button" onClick={() => setPhase("choose")} className="inline-flex min-h-11 items-center rounded-[10px] px-3 text-[14px] font-medium text-fg hover:bg-bg-muted bg-bg-muted">
                         Andere keuze
                       </button>
                     </div>
@@ -273,7 +273,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId, ne
                   )}
                 </div>
                 {practice.result.verify && (
-                  <div className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5 ring-1 ring-inset ring-line">
+                  <div className="rounded-[10px] bg-bg-elevated px-3.5 py-2.5">
                     <p className="text-[13px] font-semibold text-fg">Wat moet je nog controleren?</p>
                     <p className="mt-0.5 text-[14px] leading-snug text-fg">{practice.result.verify}</p>
                   </div>
@@ -281,7 +281,7 @@ export function PracticeCompose({ practice, stage, onState, lessonId, stepId, ne
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[13px] text-fg-muted">Klik op een deel van de zin om het aan te passen.</span>
-                <button type="button" onClick={restart} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted">
+                <button type="button" onClick={restart} className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg hover:bg-bg-muted bg-bg-muted">
                   <RotateCcw className="size-3.5" aria-hidden />
                   Opnieuw bouwen
                 </button>

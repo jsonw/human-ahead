@@ -64,7 +64,7 @@ export default async function AuditPage() {
               <ol className="mt-2 space-y-3">
                 {latest.findings.length === 0 && <li className="text-sm text-fg-muted">Geen openstaande punten gevonden in de waarneembare checks.</li>}
                 {latest.findings.map((f, i) => (
-                  <li key={i} className={f.impact === "high" ? "rounded-lg border border-accent/40 bg-accent-soft/30 p-4" : "rounded-lg border border-line p-4"}>
+                  <li key={i} className={f.impact === "high" ? "rounded-lg border border-accent/40 bg-accent-soft/30 p-4" : "rounded-lg p-4 bg-bg-muted"}>
                     <p className="font-mono text-label uppercase tracking-[0.14em] text-fg-subtle">{impactLabel[f.impact]}</p>
                     <p className="mt-1 font-medium">{f.title}</p>
                     {f.body && <p className="mt-1 text-sm text-fg-muted">{f.body}</p>}
@@ -110,7 +110,7 @@ export default async function AuditPage() {
         </section>
       )}
 
-      <section className="rounded-xl border border-line bg-bg-muted/50 p-5 text-sm text-fg-muted">
+      <section className="rounded-xl bg-bg-muted/50 p-5 text-sm text-fg-muted">
         <h2 className="font-display text-base font-bold text-fg">Wat deze audit wel en niet is</h2>
         <p className="mt-2">De audit toetst factoren die je op de pagina kunt zien en die bij alle AI-systemen terugkomen als voorwaarde om als bron gekozen te worden. Hij kent geen rankingalgoritme van ChatGPT, Perplexity of Google en voorspelt geen vermeldingen. Een hoge score betekent: je pagina is leesbaar, duidelijk, onderbouwd en vindbaar. Of je genoemd wordt, meet je met je monitorset op <Link href="/app/visibility" className="underline underline-offset-4">AI Visibility</Link>.</p>
         {isDemo && <p className="mt-2 text-xs">In de demo worden audits als demodata opgeslagen en na de sessie gewist.</p>}

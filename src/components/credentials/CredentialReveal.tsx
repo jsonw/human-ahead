@@ -15,7 +15,7 @@ export function CredentialReveal({ items }: { items: Array<{ kind: CredentialKin
   return (
     <ul className="mt-3 space-y-2.5" aria-label="Nieuwe bewijzen">
       {items.map((c) => (
-        <li key={`${c.subject}:${c.kind}`} className="credential-reveal flex items-center gap-3.5 rounded-[12px] border border-line-strong bg-bg-elevated p-3" data-credential={`${c.subject}:${c.kind}`}>
+        <li key={`${c.subject}:${c.kind}`} className="credential-reveal flex items-center gap-3.5 rounded-[12px] bg-bg-elevated p-3" data-credential={`${c.subject}:${c.kind}`}>
           <CredentialBadge kind={c.kind} subject={c.kind === "path" ? undefined : c.subject} size={72} className="credential-reveal-badge" title={`Badge: ${KIND_LABEL[c.kind]}`} />
           <div className="min-w-0">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">Nieuw bewijs · {KIND_LABEL[c.kind]}</p>

@@ -161,7 +161,7 @@ export function AccountMenu({ user, compact = false }: { user: ShellUser; compac
           onClick={() => setOpen((a) => !a)}
           aria-expanded={open}
           aria-haspopup="menu"
-          className="flex h-9 items-center gap-2 rounded-full border border-line bg-bg-elevated pl-1 pr-3 text-copy transition-colors hover:border-line-strong"
+          className="flex h-9 items-center gap-2 rounded-full bg-bg-elevated pl-1 pr-3 text-copy transition-colors"
         >
           <span className="grid size-7 place-items-center rounded-full bg-bg-inverse font-display text-micro font-bold text-fg-inverse" aria-hidden>
             {user.name.trim().charAt(0).toUpperCase() || "?"}
@@ -371,11 +371,11 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
           <button
             type="button"
             onClick={() => setSearch(true)}
-            className="ml-auto hidden h-9 w-64 items-center gap-2.5 rounded-full border border-line bg-bg-elevated px-3.5 text-copy text-fg-subtle transition-colors hover:border-line-strong hover:text-fg-muted lg:flex"
+            className="ml-auto hidden h-9 w-64 items-center gap-2.5 rounded-full bg-bg-elevated px-3.5 text-copy text-fg-subtle transition-colors hover:text-fg-muted lg:flex"
           >
             <Search className="size-4" aria-hidden />
             <span className="flex-1 truncate text-left">Zoeken in lessen en tools</span>
-            <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-micro">⌘K</kbd>
+            <kbd className="rounded px-1.5 py-0.5 font-mono text-micro bg-bg-muted">⌘K</kbd>
           </button>
 
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
@@ -459,7 +459,7 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
       {/* Breed genoeg voor drie zones in een les; gewone pagina's begrenzen zichzelf. */}
       <main id="main" className="flex-1 px-2 py-4 sm:px-6 sm:py-8" style={{ "--shell-offset": isDemo ? "9.5rem" : "7.5rem" } as React.CSSProperties}>
         {/* Gewone pagina's staan op een wit vel op het warme canvas, zodat inhoud en achtergrond duidelijk verschillen; een les brengt zijn eigen kader mee. */}
-        <div className="mx-auto max-w-6xl rounded-[16px] border border-line bg-bg-elevated px-4 py-6 sm:px-8 sm:py-9 lg:px-12 has-[[data-wide]]:max-w-[96rem] has-[[data-wide]]:rounded-none has-[[data-wide]]:border-0 has-[[data-wide]]:bg-transparent has-[[data-wide]]:p-0" data-sheet>
+        <div className="mx-auto max-w-6xl rounded-[16px] bg-bg-elevated px-4 py-6 sm:px-8 sm:py-9 lg:px-12 has-[[data-wide]]:max-w-[96rem] has-[[data-wide]]:rounded-none has-[[data-wide]]:border-0 has-[[data-wide]]:bg-transparent has-[[data-wide]]:p-0" data-sheet>
           {children}
         </div>
       </main>

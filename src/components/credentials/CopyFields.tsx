@@ -16,13 +16,13 @@ export function CopyFields({ fields }: { fields: Array<{ label: string; value: s
     }
   };
   return (
-    <dl className="divide-y divide-line rounded-[12px] border border-line bg-bg-elevated">
+    <dl className="divide-y divide-line rounded-[12px] bg-bg-elevated">
       {fields.map((f) => (
         <div key={f.label} className="px-3.5 py-2.5">
           <dt className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{f.label}</dt>
           <dd className="flex items-center gap-3">
             <span className="min-w-0 flex-1 truncate text-[14px] text-fg" title={f.value}>{f.value}</span>
-          <button type="button" onClick={() => copy(f.label, f.value)} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" aria-label={`${f.label} kopiëren`}>
+          <button type="button" onClick={() => copy(f.label, f.value)} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge bg-bg-muted" aria-label={`${f.label} kopiëren`}>
             {copied === f.label ? <Check className="size-4 text-ok-text" aria-hidden /> : <Copy className="size-4" aria-hidden />}
             {copied === f.label ? "Gekopieerd" : "Kopieer"}
           </button>
