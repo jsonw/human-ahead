@@ -185,3 +185,41 @@ test.describe("de visualisatie is de les", () => {
     }, { timeout: 15_000 }).toBeLessThan(200);
   });
 });
+
+/**
+ * Vertelkaart én voorbeeldkaart tegelijk (GEO-les, stap 5 met een voorspelling): de vertelkaart valt
+ * niet over andere objecten, hun namen of de voorbeeldkaart. Breed: in de vrije strook naast het model;
+ * smal: bovenaan in de kolom van de kaart, die eronder schuift (feedback 29-11-2026).
+ */
+test.describe("vertelkaart naast een open voorbeeldkaart", () => {
+  for (const size of [{ width: 1680, height: 880 }, { width: 1440, height: 900 }, { width: 1280, height: 720 }]) {
+    test(`geen overlap op ${size.width} × ${size.height}`, async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop", "laptopindeling");
+      await page.addInitScript(() => {
+        document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+      });
+      await page.setViewportSize(size);
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/courses/seo-geo-ai-search/preview/wat-is-geo-en-wat-verandert-er-werkelijk#stap-5");
+      const note = page.locator("[data-story-note]");
+      await expect(note).toBeVisible();
+      await expect(page.locator("[data-exhibit]")).toBeVisible();
+      await expect.poll(async () => page.evaluate(() => {
+        const n = document.querySelector("[data-story-note]")!.getBoundingClientRect();
+        const hit = (o: DOMRect) => Math.max(0, Math.min(n.right, o.right) - Math.max(n.left, o.left)) * Math.max(0, Math.min(n.bottom, o.bottom) - Math.max(n.top, o.top));
+        let worst = hit(document.querySelector("[data-exhibit]")!.closest("aside")!.getBoundingClientRect());
+        document.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((o) => {
+          if (o.dataset.object === "passages" || Number(o.getAttribute("opacity") ?? "1") < 0.05) return;
+          worst = Math.max(worst, hit(o.getBoundingClientRect()));
+        });
+        document.querySelectorAll<SVGGElement>("[data-scene] [data-label-for]").forEach((o) => {
+          if (o.getAttribute("data-label-for") === "passages") return;
+          const g = o.closest<SVGGElement>("[data-object]") ?? o;
+          if (Number(g.getAttribute("opacity") ?? "1") < 0.05) return;
+          worst = Math.max(worst, hit(o.getBoundingClientRect()));
+        });
+        return worst;
+      }), { timeout: 8000 }).toBeLessThan(150);
+    });
+  }
+});

@@ -17,7 +17,7 @@ const PROMPT = "Schrijf een korte mail aan een klant die vraagt of we volgende w
 function Prompt({ text = PROMPT }: { text?: string }) {
   return (
     <div className="rounded-[12px] bg-tint-peach/50 px-3.5 py-2.5 ring-1 ring-inset ring-line-peach">
-      <p className="mb-1 flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-peach">
+      <p className="mb-1 flex items-center gap-1.5 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-ink-peach">
         <MessageSquare className="size-3.5" aria-hidden />
         Testopdracht
       </p>
@@ -160,7 +160,7 @@ export function BouwInstructie() {
           {PARTS.map((p) => (
             <li key={p.id}>
               <button type="button" onClick={() => setOpen(p.id)} aria-pressed={open === p.id} className={cn("w-full rounded-[8px] px-3 py-2 text-left ring-1 ring-inset transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge", open === p.id ? "bg-tint-lavender/60 ring-line-lavender" : "bg-bg ring-line hover:bg-bg-muted")}>
-                <span className="block font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{p.t}</span>
+                <span className="block font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">{p.t}</span>
                 <span className="block text-[14px] leading-snug text-fg">&ldquo;{p.text}&rdquo;</span>
               </button>
               {open === p.id && <p className="px-3 pt-1.5 text-[13px] leading-snug text-fg-muted">{p.why}</p>}

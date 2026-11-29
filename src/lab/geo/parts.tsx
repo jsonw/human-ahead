@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 /** Zegt eerlijk wat dit is: een nagespeeld voorbeeld, geen echte uitkomst. */
 export function SimLabel({ children = "Gesimuleerd voorbeeld" }: { children?: ReactNode }) {
-  return <span className="inline-flex items-center rounded-full border border-dashed border-line-strong px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-fg-muted">{children}</span>;
+  return <span className="inline-flex items-center rounded-full border border-dashed border-line-strong px-2 py-0.5 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">{children}</span>;
 }
 
 export function Card({ title, eyebrow, aside, children, className, tone = "plain" }: { title?: ReactNode; eyebrow?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; tone?: "plain" | "ai" | "source" | "warn" | "ok" }) {
@@ -28,7 +28,7 @@ export function Card({ title, eyebrow, aside, children, className, tone = "plain
       {(title || eyebrow || aside) && (
         <header className="mb-2.5 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            {eyebrow && <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-fg-muted">{eyebrow}</p>}
+            {eyebrow && <p className="font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-fg-muted">{eyebrow}</p>}
             {title && <h3 className="font-display text-[16px] font-semibold leading-snug text-fg">{title}</h3>}
           </div>
           {aside}

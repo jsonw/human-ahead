@@ -55,6 +55,7 @@ export function SceneView({
   beats = null,
   onBeat,
   cardRight = false,
+  noteRoom = 0,
   reserveBottom = 0,
   subOverride = null,
   quiet = false,
@@ -93,6 +94,8 @@ export function SceneView({
    *  De breedte volgt uit dezelfde maat als de kaart (min(26rem, 40%) plus marge), zodat de camera
    *  meteen goed kadert en niet na een meting nog eens verschuift. */
   cardRight?: boolean;
+  /** Canvas: naast de kaart rechts ook een vrije strook van zoveel px voor de vertelkaart (alleen als het model dan breed genoeg blijft). */
+  noteRoom?: number;
   /** Canvas: zoveel px onderin ligt een oefening over het podium; het model staat erboven. */
   reserveBottom?: number;
   /** Oefening: de keuze van de leerling als ondertitel onder een object. */
@@ -192,6 +195,7 @@ export function SceneView({
   // Regie: welke zin nu staat, hoe lang hij al leesbaar is, en of de lezer zelf pauzeerde.
   const beatsRef = useRef(beats);
   const reserveRef = useRef(cardRight);
+  const noteRoomRef = useRef(noteRoom);
   const reserveBRef = useRef(reserveBottom);
   const railInsetRef = useRef(railInset);
   const onUserPauseRef = useRef(onUserPause);
@@ -246,6 +250,7 @@ export function SceneView({
     onStepRef.current = onStepChange;
     beatsRef.current = beats;
     reserveRef.current = cardRight;
+    noteRoomRef.current = noteRoom;
     reserveBRef.current = reserveBottom;
     railInsetRef.current = railInset;
     onUserPauseRef.current = onUserPause;
@@ -400,7 +405,11 @@ export function SceneView({
         const lg = typeof window !== "undefined" && window.matchMedia("(min-width: 64rem)").matches;
         // Lage laptop (tot 820 px hoog): de oefening ligt dan rechts (practice-ui DOCK), dus ruimte rechts in plaats van onder.
         const short = lg && window.matchMedia("(max-height: 820px)").matches && reserveBRef.current > 0;
-        const px = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? Math.min(416, el.clientWidth * 0.4) + 64 + 16 : 0;
+        const cardPx = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? Math.min(416, el.clientWidth * 0.4) + 64 + 16 : 0;
+        // Een open kaart én een vertelkaart: ook ruimte voor de vertelkaart tussen model en kaart, zodat
+        // de tekst niet over andere objecten valt. Alleen als er dan nog minstens 560 px model overblijft.
+        const nr = noteRoomRef.current;
+        const px = cardPx && nr && el.clientWidth - cardPx - nr >= 560 ? cardPx + nr : cardPx;
         const pb = lg && !short ? reserveBRef.current : 0;
         if (!px && !pb) return f;
         const frac = Math.min(px / Math.max(el.clientWidth, 1), 0.6);
@@ -410,13 +419,25 @@ export function SceneView({
         const H = f.h / (1 - fracB);
         const W = Math.max(f.w / (1 - frac), H * aspect);
         const Hfit = Math.max(H, W / aspect);
-        return { cx: f.cx + (frac * W) / 2, cy: f.cy + (fracB * Hfit) / 2, w: W, h: Hfit, left: px > 0 };
+        // De zichtbare breedte (ook als de hoogte het kader bepaalt): daarmee staat het model midden in het vrije deel.
+        const Wfit = Hfit * aspect;
+        return { cx: f.cx + (frac * Wfit) / 2, cy: f.cy + (fracB * Hfit) / 2, w: Wfit, h: Hfit, left: px > 0 };
       };
-      if (frameKey) {
+      // Kaart en vertelkaart tegelijk: kader het hele zichtbare model, anders vullen de buren van de
+      // focus de vrijgehouden strook en valt de tekst er alsnog overheen.
+      const wrapEl = wrapRef.current;
+      const roomy =
+        !!wrapEl &&
+        noteRoomRef.current > 0 &&
+        reserveRef.current &&
+        typeof window !== "undefined" &&
+        window.matchMedia("(min-width: 64rem)").matches &&
+        wrapEl.clientWidth - (Math.min(416, wrapEl.clientWidth * 0.4) + 80) - noteRoomRef.current >= 560;
+      if (frameKey && !roomy) {
         const ids = frameKey.split("|").filter((id) => (state.objects[id]?.opacity ?? 0) > 0.01);
         if (ids.length) return keepLeft(frameFor(scene, state, ids, 1, inset));
       }
-      if (!wide.current) return state.camera;
+      if (!wide.current && !roomy) return state.camera;
       const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
       return visible.length ? keepLeft(frameFor(scene, state, visible, 1, inset)) : state.camera;
     },
@@ -433,7 +454,7 @@ export function SceneView({
     if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
     // Alleen bij een andere ruimte voor de kaart; stap en keuze hebben hun eigen kader.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cardRight, reserveBottom]);
+  }, [cardRight, noteRoom, reserveBottom]);
 
   // Het venster passeert de grens van een lage laptop (oefening rechts of onder): opnieuw kaderen.
   useEffect(() => {

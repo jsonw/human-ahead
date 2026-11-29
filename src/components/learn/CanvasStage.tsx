@@ -154,7 +154,7 @@ export function CanvasStage({
   const [localBeat, setLocalBeat] = useState<{ key: string; i: number }>({ key: "", i: 0 });
   const [revealedAt, setRevealedAt] = useState<number | null>(null);
   const note = useRef<HTMLDivElement>(null);
-  const notePos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null>(null);
+  const notePos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "s" | "k" | "f"; moved?: number } | null>(null);
   const stageArea = useRef<HTMLDivElement>(null);
   // Opening van de les (rework 4.0): een rustige staat vóór de eerste beweging; de cursist start zelf.
   // Niet bij een deep link naar een latere stap. Hervatten: de laatst bekeken stap in deze browser.
@@ -205,7 +205,7 @@ export function CanvasStage({
     else setReplayKey((k) => k + 1);
   };
   const capNote = useRef<HTMLDivElement>(null);
-  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null>(null);
+  const capPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "s" | "k" | "f"; moved?: number } | null>(null);
   const [cardAt, setCardAt] = useState<number | null>(null);
   const [replayKey, setReplayKey] = useState(0);
   const takeaway = step.takeaway ?? (example && "takeaway" in example ? example.takeaway : undefined) ?? null;
@@ -323,7 +323,7 @@ export function CanvasStage({
     return { at: [...baseSchedule.at, ...Array.from({ length: extra }, () => null)], hold: [...baseSchedule.hold, ...story!.slice(-extra).map((b) => readTime(b.say))] };
   }, [baseSchedule, story, variant]);
   // Plek van de inspector: één kant kiezen en daarna rustig meebewegen.
-  const inspPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null>(null);
+  const inspPos = useRef<{ key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "s" | "k" | "f"; moved?: number } | null>(null);
 
   // Objectinspector: Esc sluit, en de focus gaat naar de kaart zodra hij opent.
   const selectedDef = selected ? scene.objects.find((o) => o.id === selected) ?? null : null;
@@ -514,7 +514,7 @@ export function CanvasStage({
         // Een object dat nog binnenkomt, wacht: de zin verschijnt als het object er is.
         // Zonder object staat de zin als ondertitel onderin het model.
         const d = (stageArea.current ?? diagram.current)?.getBoundingClientRect();
-        const place = (el: HTMLElement | null, id: string | null, key: string, mem: { current: { key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "f"; moved?: number } | null }, avoid: string[] = [], relocate = false) => {
+        const place = (el: HTMLElement | null, id: string | null, key: string, mem: { current: { key: string; x: number; y: number; side: "r" | "l" | "b" | "a" | "s" | "k" | "f"; moved?: number } | null }, avoid: string[] = [], relocate = false, column = false) => {
           if (!el || !d) return;
           const w = el.offsetWidth;
           const h = el.offsetHeight;
@@ -539,15 +539,64 @@ export function CanvasStage({
           let ty: number;
           // Kant kiezen: rechts, links, eronder of erboven, de eerste die binnen het model valt en geen
           // ander object bedekt. Lukt dat nergens, dan de plek die het minst bedekt.
-          const spot = (sd: "r" | "l" | "b" | "a", q: DOMRect) => {
-            const x = sd === "r" ? q.right - c.left + 14 : sd === "l" ? q.left - c.left - 14 - w : q.left - c.left + q.width / 2 - w / 2;
+          // De vrije strook rechts naast het hele zichtbare model (tussen model en kaart): daar bedekt de
+          // vertelkaart nooit een buur van haar object. Alleen als de kaart er helemaal in past.
+          let modelRight = -Infinity;
+          root.querySelectorAll<SVGGraphicsElement>("[data-scene] [data-object], [data-scene] [data-label-for], [data-scene] [data-connection-label]").forEach((o) => {
+            const g0 = o.closest<SVGGElement>("[data-object]") ?? o;
+            if (Number(g0.getAttribute("opacity") ?? "1") < 0.05) return;
+            const b = o.getBoundingClientRect();
+            if (b.width > 1) modelRight = Math.max(modelRight, b.right);
+          });
+          const stripX = modelRight - c.left + 28;
+          const strip = Number.isFinite(modelRight) && stripX + w <= R - 8;
+          // Geen vrije strook (smal podium) maar wel een kaart rechts: de vertelkaart mag dan bovenaan in de
+          // kolom van de kaart staan, en de kaart schuift eronder. Eén leeskolom, en het model blijft vrij.
+          const cardTop = walk ? 60 : 14;
+          // De kolom begint waar de kaart van zichzelf begint (gemeten tegen haar eigen ouder).
+          const op = card.current?.offsetParent?.getBoundingClientRect();
+          // Niet over de kop van de stap (titel en ondertitel staan gecentreerd en kunnen tot in de kolom lopen).
+          const headText = [...root.querySelectorAll<HTMLElement>("[data-walk-head] h2, [data-walk-head] p")].reduce((b, e) => {
+            const q = e.getBoundingClientRect();
+            return kc && q.right > kc.left && q.width > 1 ? Math.max(b, q.bottom) : b;
+          }, -Infinity);
+          const colTop = Math.max((op ? op.top - c.top : T) + cardTop, Number.isFinite(headText) ? headText - c.top + 10 : -Infinity);
+          const colOk = column && !strip && !!kc && R < d.right - c.left - 1 && colTop + h + 12 + 110 + 84 <= B;
+          const spot = (sd: "r" | "l" | "b" | "a" | "s" | "k", q: DOMRect) => {
+            if (sd === "k") return [kc!.left - c.left, colTop] as const;
+            const x = sd === "s" ? stripX : sd === "r" ? q.right - c.left + 14 : sd === "l" ? q.left - c.left - 14 - w : q.left - c.left + q.width / 2 - w / 2;
             const y = sd === "b" ? q.bottom - c.top + 10 : sd === "a" ? q.top - c.top - 10 - h : q.top - c.top + q.height / 2 - h / 2;
             return [x, y] as const;
           };
           // Kosten per kant: buiten het model is uitgesloten, daarna zo min mogelijk objecten bedekken
           // (het eigen object telt drie keer), en bij gelijke kosten de vaste volgorde r, l, b, a.
           const top = T + (walk ? 12 : 60);
-          const costOf = (sd: "r" | "l" | "b" | "a", q: DOMRect, k: number) => {
+          // Wat de kaart liever niet bedekt, één keer per plaatsing gemeten: de andere kaarten (vier keer),
+          // andere objecten, ook die nog binnenkomen (twee keer), en de namen van objecten en verbindingen
+          // (twee keer; een kaart over een label maakt het model onleesbaar).
+          let measured: Array<{ r: DOMRect; w: number }> | null = null;
+          const measure = () => {
+            const obstacles: Array<{ r: DOMRect; w: number }> = [];
+            root.querySelectorAll<HTMLElement>("[data-story-note], [data-walk-insight], [data-example-card], [data-exhibit], [data-stage-choice], [data-practice], [data-anchored-caption], [data-inspect]").forEach((o) => {
+              if (o === el || o.style.visibility === "hidden") return;
+              const b = o.getBoundingClientRect();
+              if (b.width > 1) obstacles.push({ r: b, w: 4 });
+            });
+            root.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((o) => {
+              if (o.dataset.object === id || (Number(o.getAttribute("opacity") ?? "1") < 0.05 && !avoid.includes(o.dataset.object ?? ""))) return;
+              const b = o.getBoundingClientRect();
+              if (b.width > 1) obstacles.push({ r: b, w: 2 });
+            });
+            root.querySelectorAll<SVGGraphicsElement>("[data-scene] [data-label-for], [data-scene] [data-connection-label]").forEach((o) => {
+              if (o.getAttribute("data-label-for") === id) return;
+              const b = o.getBoundingClientRect();
+              if (b.width > 1 && Number(getComputedStyle(o).opacity) > 0.05) obstacles.push({ r: b, w: 2 });
+            });
+            return obstacles;
+          };
+          const costOf = (sd: "r" | "l" | "b" | "a" | "s" | "k", q: DOMRect, k: number) => {
+            // De kolom bedekt niets, maar staat verder van het object: alleen als naast het object iets bedekt wordt.
+            if (sd === "k") return 2500 + k;
             // Eerst langs de vrije as binnen het podium schuiven (zoals de echte plaatsing doet), dan pas oordelen.
             let [x, y] = spot(sd, q);
             if (sd === "b" || sd === "a") x = Math.max(L + 8, Math.min(x, R - w - 8));
@@ -557,25 +606,18 @@ export function CanvasStage({
             const ay = y + c.top;
             const area = (o: DOMRect) => Math.max(0, Math.min(ax + w, o.right) - Math.max(ax, o.left)) * Math.max(0, Math.min(ay + h, o.bottom) - Math.max(ay, o.top));
             let cover = 3 * area(q);
-            // Ook de andere kaarten op het podium (vertelkaart, inzicht, voorbeeld, oefening, controlevraag):
-            // twee kaarten over elkaar is dezelfde verdeelde aandacht als een kaart over het model.
-            root.querySelectorAll<HTMLElement>("[data-story-note], [data-walk-insight], [data-example-card], [data-exhibit], [data-stage-choice], [data-practice], [data-anchored-caption], [data-inspect]").forEach((o) => {
-              if (o === el || o.style.visibility === "hidden") return;
-              const b = o.getBoundingClientRect();
-              if (b.width > 1) cover += 4 * area(b);
-            });
-            root.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((o) => {
-              // Ook objecten die in deze stap nog binnenkomen: de kaart mag niet op hun plek staan.
-              if (o.dataset.object === id || (Number(o.getAttribute("opacity") ?? "1") < 0.05 && !avoid.includes(o.dataset.object ?? ""))) return;
-              const b = o.getBoundingClientRect();
-              if (b.width > 1) cover += area(b);
-            });
+            measured ??= measure();
+            for (const o of measured) cover += o.w * area(o.r);
             return (out ? 1e7 : 0) + cover + k;
           };
-          const pick = (q: DOMRect): "r" | "l" | "b" | "a" => {
-            let best: "r" | "l" | "b" | "a" = "b";
+          const pick = (q: DOMRect): "r" | "l" | "b" | "a" | "s" | "k" => {
+            let best: "r" | "l" | "b" | "a" | "s" | "k" = "b";
             let bestCost = Infinity;
-            (["r", "l", "b", "a"] as const).forEach((sd, k) => {
+            // De strook gaat voor zodra de plek naast het object iets bedekt (kosten boven de volgorde-toeslag).
+            const sides: Array<"r" | "l" | "b" | "a" | "s" | "k"> = ["r", "l", "b", "a"];
+            if (strip) sides.push("s");
+            if (colOk) sides.push("k");
+            sides.forEach((sd, k) => {
               const cost = costOf(sd, q, k);
               if (cost < bestCost) {
                 bestCost = cost;
@@ -587,9 +629,11 @@ export function CanvasStage({
           // De camera kan nog bewegen als de kant gekozen wordt: wordt de gekozen kant duidelijk slechter
           // dan een andere (bijvoorbeeld omdat de kaart over het object valt), dan wisselt hij één keer.
           if (m && relocate && id && r && ready && m.side !== "f" && (m.moved ?? 0) < 4) {
-            const nowSide = m.side as "r" | "l" | "b" | "a";
+            const nowSide = m.side as "r" | "l" | "b" | "a" | "s" | "k";
             const better = pick(r);
-            if (better !== nowSide && costOf(nowSide, r, 0) > 2 * costOf(better, r, 0) + 4000) {
+            // Uit de kolom (of de strook) terug naast het object zodra daar niets meer bedekt wordt.
+            const freeNow = (nowSide === "k" || nowSide === "s") && better !== "k" && better !== "s" && costOf(better, r, 0) < 400;
+            if (better !== nowSide && (freeNow || costOf(nowSide, r, 0) > 2 * costOf(better, r, 0) + 4000)) {
               m.side = better;
               m.moved = (m.moved ?? 0) + 1;
             }
@@ -603,10 +647,22 @@ export function CanvasStage({
               tx = m!.x;
               ty = m!.y;
             }
+          } else if (side === "k" && colOk) {
+            [tx, ty] = spot("k", r);
           } else {
-            [tx, ty] = spot(side as "r" | "l" | "b" | "a", r);
+            [tx, ty] = spot(side === "k" ? "b" : (side as "r" | "l" | "b" | "a" | "s"), r);
             ty = Math.max(T + (walk ? 12 : 60), Math.min(ty, B - h - 88));
             tx = Math.max(L + 8, Math.min(tx, R - w - 8));
+          }
+          // De kaart schuift onder de vertelkaart (of terug naar boven).
+          if (column && card.current) {
+            const inCol = side === "k" && colOk;
+            const below = colTop + h + 12 - (op ? op.top - c.top : T);
+            const top = inCol ? `${Math.round(below)}px` : "";
+            if (card.current.style.top !== top) {
+              card.current.style.top = top;
+              card.current.style.maxHeight = inCol ? `calc(100% - ${Math.round(below) + 84}px)` : "";
+            }
           }
           if (!m) m = { key, x: tx, y: ty, side };
           else {
@@ -622,8 +678,13 @@ export function CanvasStage({
         if (capNote.current && window.matchMedia("(min-width: 64rem)").matches) place(capNote.current, capTarget, `cap:${beatKey}:${beat}`, capPos, focusIds, true);
         // Vertelkaart van het leermoment: naast zijn object (laptop); op een telefoon onder het model.
         const lg = window.matchMedia("(min-width: 64rem)").matches;
+        // Geen vertelkaart (meer) of telefoon: de kaart staat weer op haar eigen plek.
+        if ((!note.current || !lg) && card.current?.style.top) {
+          card.current.style.top = "";
+          card.current.style.maxHeight = "";
+        }
         if (note.current) {
-          if (lg) place(note.current, marks[curBeat] || null, `${beatKey}:${curBeat}`, notePos, focusIds, true);
+          if (lg) place(note.current, marks[curBeat] || null, `${beatKey}:${curBeat}`, notePos, focusIds, true, true);
           else {
             note.current.style.transform = "";
             note.current.style.visibility = "visible";
@@ -779,6 +840,7 @@ export function CanvasStage({
           controls={!openingOn}
           // De les op het podium: een vaste tekstruimte rechts, zodat de vertelkaart naast het model staat en het niet bedekt.
           cardRight={showCard || (paced && !openingOn)}
+          noteRoom={paced && showCard && !openingOn && !revealed && story?.length ? 444 : 0}
           reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? 380 : paced ? (revealed ? 190 : 60) : walk ? 150 : 0}
           railInset={scene.pace === "user" ? PACED_INSET : undefined}
           onSettled={walk ? onSettled : undefined}
@@ -1233,7 +1295,7 @@ export function CanvasStage({
           >
             <span className="h-1.5 w-12 rounded-full bg-line-strong" aria-hidden />
           </button>
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated/95 px-4 py-2.5 max-lg:top-[22px]">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-bg-elevated px-4 shadow-[0_1px_0_var(--line)] py-2.5 max-lg:top-[22px]">
             <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">Voorbeeld{anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}</p>
             {sheet !== "peek" && (
               <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] px-2.5 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:hidden bg-bg-muted">

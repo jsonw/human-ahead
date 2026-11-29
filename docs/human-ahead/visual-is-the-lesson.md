@@ -239,3 +239,14 @@ Opdracht van de eigenaar: "schrijf de momenten voor alle lessen zoals de referen
 - Twee bronclaims uit de bestaande uitleg zijn niet herhaald in de momenten omdat ze niet te controleren waren: "sinds mei 2026 toont Google de FAQ-weergave niet meer" (vergelijkingstabellen, person/product) en een Search Console-wijziging "sinds 2026". Die verdienen een broncontrole.
 - Objecten met inhoud (`face`) staan alleen in de referentieles.
 - Gebruikerstest van de nieuwe vorm.
+
+# Vertelkaart naast een open voorbeeldkaart (29 november 2026)
+
+Feedback (screenshots GEO-les, stap 1, 2 en 5): met een voorbeeld- of voorspelkaart rechts viel de vertelkaart over andere objecten, hun namen en verbindingslabels. Oorzaak: de camera hield alleen ruimte vrij voor de kaart, en de momenten hebben nu `lines`, dus de vertelkaart is hoger dan voorheen.
+
+- **Breed podium** (er blijft minstens 560 px model over): de camera kadert het hele zichtbare model links en houdt tussen model en kaart een strook vrij; de vertelkaart staat naast haar object, of in die strook als naast het object iets bedekt zou worden.
+- **Smal podium** (gewone weergave, 1440 en 1280): de vertelkaart staat bovenaan in de kolom van de kaart, onder de kop van de stap; de kaart schuift eronder (en scrollt). Eén leeskolom rechts, het model blijft vrij.
+- **Plaatsing** telt nu ook andere objecten (twee keer) en de namen van objecten en verbindingen (twee keer) mee; komt de plek naast het object vrij, dan verhuist de kaart terug uit kolom of strook.
+- **Camera:** bepaalt de hoogte het kader, dan schoof het model maar half zo ver opzij als bedoeld; nu staat het midden in het vrije deel.
+- **Kaartkop** dicht (geen inhoud die zichtbaar onderdoor schuift); kopjes in de voorbeeldkaarten (`src/lab`) in Instrument Sans in plaats van mono.
+- Test: `visual-lesson.spec.ts`, "vertelkaart naast een open voorbeeldkaart" op 1680 × 880, 1440 × 900 en 1280 × 720.

@@ -17,7 +17,7 @@ const QUESTION = "Wie kan in Amersfoort een warmtepomp bij mij installeren?";
 function Bubble({ children }: { children: React.ReactNode }) {
   return (
     <div className="ml-auto max-w-[30rem] rounded-[14px] rounded-br-[4px] bg-tint-peach px-4 py-3 text-[15px] leading-snug text-fg ring-1 ring-inset ring-line-peach">
-      <p className="mb-1 flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-peach">
+      <p className="mb-1 flex items-center gap-1.5 font-sans font-semibold text-[10.5px] uppercase tracking-[0.04em] text-ink-peach">
         <MessageSquare className="size-3.5" aria-hidden />
         Vraag van de klant
       </p>
@@ -256,7 +256,7 @@ export function GeoPassage() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <ol className="flex flex-wrap gap-1.5" aria-label="Wat er gebeurt">
           {labels.map((l, i) => (
-            <li key={l} className={cn("rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em]", phase >= i + 1 ? "bg-bg-inverse text-fg-inverse" : "border border-line-strong text-fg-muted")}>
+            <li key={l} className={cn("rounded-full px-2.5 py-1 font-sans font-semibold text-[11px] uppercase tracking-[0.04em]", phase >= i + 1 ? "bg-bg-inverse text-fg-inverse" : "border border-line-strong text-fg-muted")}>
               {i + 1} {l}
             </li>
           ))}
