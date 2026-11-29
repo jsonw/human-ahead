@@ -21,6 +21,7 @@
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
   --color-bg-muted: var(--bg-muted);
+  --color-note: var(--note);
   --color-bg-inverse: var(--bg-inverse);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
@@ -135,6 +136,7 @@
 [data-theme]:not(:root) {
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
+  --color-note: var(--note);
   --color-bg-muted: var(--bg-muted);
   --color-bg-inverse: var(--bg-inverse);
   --color-fg: var(--fg);
@@ -195,6 +197,8 @@
   --bg: #f3eadd;
   --bg-elevated: #fffdf9;
   --bg-muted: #ebe1d2;
+  /* Vertelkaart op het podium: periwinkle met donkere tekst (contrast 9,7:1). */
+  --note: #a9c4f3;
   --bg-inverse: #1e1b17;
   --fg: #1e1b17;
   /* Secundaire tekst donker genoeg om zonder moeite te lezen, ook in kleine mono-kapitalen. */
@@ -320,6 +324,7 @@
   --bg: #16140f;
   --bg-elevated: #1e1b17;
   --bg-muted: #29251f;
+  --note: #2f3f63;
   --bg-inverse: #f3eadd;
   --fg: #f3eadd;
   --fg-muted: #e2d6c4;

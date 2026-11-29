@@ -1050,8 +1050,7 @@ export function CanvasStage({
           <div
             ref={note}
             key={`${beatKey}:${curBeat}`}
-            data-theme="dark"
-            className={cn("z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-line-strong bg-bg-muted p-5 text-fg shadow-raised transition-opacity duration-200 lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]", (hold || selected) && "lg:pointer-events-none lg:opacity-0")}
+            className={cn("z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-fg/15 bg-note p-5 text-fg shadow-raised transition-opacity duration-200 lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]", (hold || selected) && "lg:pointer-events-none lg:opacity-0")}
             onPointerEnter={() => setNoteHover(true)}
             onPointerLeave={() => setNoteHover(false)}
             onFocus={() => setNoteHover(true)}
@@ -1067,7 +1066,7 @@ export function CanvasStage({
               {/* De stand van de momenten, in de kaart zelf: één plek om te lezen. Een eerder moment opnieuw kan. */}
               <span className="flex items-center gap-1" role="group" aria-label="Momenten in deze stap">
                 {story!.map((b, i) => (
-                  <button key={i} type="button" onClick={() => goBeat(i)} disabled={i > curBeat} aria-label={`Moment ${i + 1} opnieuw: ${b.say}`} aria-current={i === curBeat ? "step" : undefined} className={cn("h-1.5 rounded-full transition-all disabled:cursor-default", i === curBeat ? "w-6 bg-fg" : i < curBeat ? "w-3 bg-fg-subtle hover:bg-fg-muted" : "w-3 bg-line-strong")} />
+                  <button key={i} type="button" onClick={() => goBeat(i)} disabled={i > curBeat} aria-label={`Moment ${i + 1} opnieuw: ${b.say}`} aria-current={i === curBeat ? "step" : undefined} className={cn("h-1.5 rounded-full transition-all disabled:cursor-default", i === curBeat ? "w-6 bg-fg" : i < curBeat ? "w-3 bg-fg/45 hover:bg-fg/70" : "w-3 bg-fg/15")} />
                 ))}
               </span>
               <span className="text-[13px] font-medium tabular-nums text-fg-muted">
@@ -1090,7 +1089,7 @@ export function CanvasStage({
             {storyBeat.tag === "meting" && <p className="mt-2 text-[13px] text-fg-muted">Voorbeeldcijfers, verzonnen voor deze les.</p>}
             <div className="mt-3 flex items-center gap-2">
               {!reduced && (
-                <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-line hover:text-fg pointer-coarse:h-11" data-story-replay>
+                <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-fg/10 hover:text-fg pointer-coarse:h-11" data-story-replay>
                   <RotateCcw className="size-3.5" aria-hidden />
                   Nog eens
                 </button>
