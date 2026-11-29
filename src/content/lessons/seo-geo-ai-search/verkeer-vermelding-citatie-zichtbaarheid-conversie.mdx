@@ -17,7 +17,7 @@ Vijf begrippen, in de volgorde waarin ze in de praktijk ontstaan: een systeem no
 <ConceptDiagram title="Vijf begrippen, twee werelden" steps={[
   { label: "Vermelding", sub: "Je naam staat in het antwoord", accent: true },
   { label: "Citatie", sub: "Je domein of pagina is aangewezen als bron", accent: true },
-  { label: "Zichtbaarheid", sub: "Aandeel vermelding en citatie over je monitorset", accent: true },
+  { label: "Zichtbaarheid", sub: "Aandeel vermelding en citatie over je vragenset", accent: true },
   { label: "Verkeer", sub: "Bezoek met herkenbare AI-bron" },
   { label: "Conversie", sub: "Bellen, offerte, contact, inschrijven" },
 ]} caption="De eerste drie meet je in de antwoorden zelf. De laatste twee meet je in analytics. Ze bewegen niet altijd samen." />
@@ -40,7 +40,7 @@ Je domein of een specifieke pagina wordt in het antwoord aangewezen als bron, al
 | --- | --- | --- | --- |
 | Vermelding | In het antwoord, per meting | Ja/nee per meting, aandeel per periode | Of iemand er iets mee doet |
 | Citatie | In het antwoord, per meting | Ja/nee per meting, aandeel per periode | Of de klik ook komt |
-| Zichtbaarheid | Berekend over de monitorset | Percentage met steekproefgrootte | Alles buiten je tien vragen |
+| Zichtbaarheid | Berekend over de vragenset | Percentage met steekproefgrootte | Alles buiten je tien vragen |
 | Verkeer | Analytics, segment AI-verwijzingen | Sessies per maand | Alles zonder klik of referrer |
 | Conversie | Analytics plus formulier en telefoon | Aantal per type per maand | De klant die eerst nog drie keer terugkomt |
 
@@ -48,14 +48,14 @@ Je domein of een specifieke pagina wordt in het antwoord aangewezen als bron, al
 
 Verkeer en zichtbaarheid meten verschillende momenten. Zichtbaarheid is wat het systeem doet; verkeer is wat de mens daarna doet. Ze kunnen alle vier combinaties aannemen:
 
-- **Hoge zichtbaarheid, laag verkeer.** Je wordt genoemd, niemand klikt. Dat kan prima zijn (zero-click, module 1) of een teken dat je pagina geen reden geeft om te klikken.
+- **Hoge zichtbaarheid, laag verkeer.** Je wordt genoemd, niemand klikt. Dat kan prima zijn (zoeken zonder klik, module 1) of een teken dat je pagina geen reden geeft om te klikken.
 - **Lage zichtbaarheid, hoog verkeer.** Eén pagina wordt bij één niche-vraag geciteerd en trekt veel bezoek, terwijl je op je tien commerciële vragen onzichtbaar bent. Succes op het verkeerde onderwerp.
 - **Beide hoog.** Het doel.
 - **Beide laag.** Het startpunt van de meeste bedrijven, en geen reden tot paniek: het is een nulmeting.
 
 Wie de twee optelt tot één "AI-score" verliest precies dit onderscheid, en daarmee de aanwijzing wat je volgende stap is. Stijgende vermelding bij gelijk verkeer zegt: werk aan conversie en aan redenen om te klikken. Stijgend verkeer bij gelijke vermelding zegt: één pagina doet het werk, verbreed. Eén getal zegt niets.
 
-<MistakeCard mistake="Rapporteren: 'Onze AI-zichtbaarheid is met 40% gestegen', terwijl er bezoek vanuit ChatGPT bedoeld wordt." fix="Noem het wat het is: AI-referral-verkeer steeg met 40%. Zichtbaarheid is een aandeel over je monitorset; als je die niet hebt gemeten, heb je er niets over te zeggen." />
+<MistakeCard mistake="Rapporteren: 'Onze AI-zichtbaarheid is met 40% gestegen', terwijl er bezoek vanuit ChatGPT bedoeld wordt." fix="Noem het wat het is: het verkeer via verwijzingen uit AI steeg met 40%. Zichtbaarheid is een aandeel over je vragenset; als je die niet hebt gemeten, heb je er niets over te zeggen." />
 
 ## Zo werkt het
 
@@ -64,7 +64,7 @@ Zo gebruik je de vijf woorden in de praktijk. Vraagt iemand "hoe doen we het in 
 ## Voorbeeld
 
 <ExampleBusiness id="studio-noord">
-Na drie maanden werken aan dienstenpagina's als directe antwoorden had Studio Noord drie getallen. Vermelding: van 20% naar 38% van de metingen op tien vragen. Citatie: van 9% naar 24%. AI-referral-verkeer: 312 sessies per maand, ongeveer een vijfde van het organische verkeer. Drie getallen, drie conclusies. De vermelding zegt dat systemen het bedrijf kennen. De citatie zegt dat de herschreven pagina's als bron worden gebruikt. Het verkeer zegt dat een deel van die mensen ook komt kijken. Had Sam de Vries de drie opgeteld tot één score, dan wist ze niets van dit alles.
+Na drie maanden werken aan dienstenpagina's als directe antwoorden had Studio Noord drie getallen. Vermelding: van 20% naar 38% van de metingen op tien vragen. Citatie: van 9% naar 24%. Verwijzingen uit AI: 312 sessies per maand, ongeveer een vijfde van het organische verkeer. Drie getallen, drie conclusies. De vermelding zegt dat systemen het bedrijf kennen. De citatie zegt dat de herschreven pagina's als bron worden gebruikt. Het verkeer zegt dat een deel van die mensen ook komt kijken. Had Sam de Vries de drie opgeteld tot één score, dan wist ze niets van dit alles.
 </ExampleBusiness>
 
 ## Human Ahead template
@@ -87,11 +87,11 @@ Na drie maanden werken aan dienstenpagina's als directe antwoorden had Studio No
 
 ## Samengevat
 
-- Vijf begrippen: vermelding en citatie (in het antwoord), zichtbaarheid (aandeel over de monitorset), verkeer en conversie (in analytics).
+- Vijf begrippen: vermelding en citatie (in het antwoord), zichtbaarheid (aandeel over de vragenset), verkeer en conversie (in analytics).
 - Citatie is sterker dan vermelding: je content is gebruikt.
 - Verkeer en zichtbaarheid meten verschillende momenten en kunnen los van elkaar bewegen. Optellen vernietigt de informatie.
 - Antwoord op "hoe doen we het in AI?" altijd met twee getallen.
 
 ## Volgende les
 
-Zichtbaarheid bestaat pas als er een vaste set vragen is. In **Tien commerciële vragen formuleren** stel je die set op: de vragen die klanten echt stellen vóór ze kiezen, met onderwerp, intentie en locatie, vastgelegd in AI Visibility zodat je er elke maand op kunt meten.
+Zichtbaarheid bestaat pas als er een vaste set vragen is. In **Tien commerciële vragen formuleren** stel je die set op: de vragen die klanten echt stellen vóór ze kiezen, met onderwerp, intentie en locatie, vastgelegd in AI-zichtbaarheid zodat je er elke maand op kunt meten.

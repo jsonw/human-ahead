@@ -1,4 +1,4 @@
-# Monitorset: tien commerciële vragen
+# Vragenset: tien commerciële vragen
 
 *Human Ahead · Cursus 3 — SEO + GEO · Module 7, AI-zichtbaarheid meten*
 
@@ -47,7 +47,7 @@ De verwachte concurrenten zijn een voorspelling, geen meting. In de nulmeting zi
 
 Assistent 1: ______________________   Assistent 2: ______________________   Meetweek: ___________
 
-Per meting noteer je vier dingen in AI Visibility en maak je een schermafbeelding met de datum in de bestandsnaam:
+Per meting noteer je vier dingen in AI-zichtbaarheid en maak je een schermafbeelding met de datum in de bestandsnaam:
 
 - **Genoemd:** staat je bedrijfsnaam in het antwoord, op een vraag zonder je naam erin? Ja of nee. Een variant van je naam telt ook, en is een notitie waard.
 - **Geciteerd:** wordt je domein of een specifieke pagina als bron genoemd of gelinkt? Ja of nee. Noteer welke pagina. Lees tot het einde: bronnen staan soms onderaan, als nummers of achter een knop.
@@ -69,7 +69,7 @@ Per meting noteer je vier dingen in AI Visibility en maak je een schermafbeeldin
 
 **Hele set — vermelding:** ___ van 60 (___%)   **Citatie:** ___ van 60 (___%)
 
-Schrijf nooit alleen een percentage; de steekproef hoort bij het getal. 38% over zestig metingen is een baseline, 38% over acht metingen een anekdote.
+Schrijf nooit alleen een percentage; de steekproef hoort bij het getal. 38% over zestig metingen is een nulmeting, 38% over acht metingen een anekdote.
 
 ## Zo gebruik je dit
 

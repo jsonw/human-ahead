@@ -1,6 +1,6 @@
-# Kanaalchecklist AI-ready
+# Kanaalchecklist: klaar voor AI
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 8, Je kanalen AI-ready maken*
+*Human Ahead · Cursus 3 — SEO + GEO · Module 8, Je kanalen klaar maken voor AI*
 
 Per kanaal nalopen of je bedrijf overal hetzelfde verhaal vertelt: consistent, volledig en geloofwaardig. Veertig minuten; de drie ergste afwijkingen repareer je vandaag.
 
@@ -86,5 +86,5 @@ Bewust geminimaliseerd of verwijderd: ______________________
 
 - De scores van vandaag zijn je nulmeting; herhaal de audit over drie maanden met dezelfde kanalen.
 - De scoretabel onderbouwt het criterium Entiteitshelderheid in de GEO-audit van module 11.
-- De controle zit in je volgende meetronde van de monitorset: verdwijnt de onjuiste bewering uit de antwoorden nu de bron is gecorrigeerd? Dat duurt weken, geen dagen; noteer de datum van de reparatie.
+- De controle zit in je volgende meetronde van de vragenset: verdwijnt de onjuiste bewering uit de antwoorden nu de bron is gecorrigeerd? Dat duurt weken, geen dagen; noteer de datum van de reparatie.
 - Minder kanalen, allemaal consistent. Drie kanalen die kloppen slaan tien die afwijken.

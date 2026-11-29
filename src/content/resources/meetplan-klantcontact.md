@@ -75,4 +75,4 @@ Eerstvolgende maandbespreking: ___________   Eerstvolgend kwartaalbesluit: _____
 - [ ] Nulmeting uit module 1 staat ernaast bij elke maandelijkse bespreking
 - [ ] Besluit over een niveau omhoog of omlaag staat per kwartaal in de agenda
 
-Dit meetplan is deliverable vijf van je eindproject.
+Dit meetplan is de vijfde oplevering van je eindproject.

@@ -375,16 +375,16 @@ export const watIsGeoEnWatVerandertErWerkelijkScene = buildScene({
   ],
 });
 
-/** Module 1 · Zero-click en citatiegedrag. */
+/** Module 1 · Zoeken zonder klik en citatiegedrag. */
 export const zeroClickEnCitatiegedragScene = buildScene({
   id: "zero-click-en-citatiegedrag",
-  title: "Zero-click: genoemd zonder bezoek",
+  title: "Zoeken zonder klik: wel genoemd, geen bezoek",
   objective: "Hetzelfde AI-antwoord heeft twee uitkomsten, een klik of een onthouden naam; daarom meet je verkeer en zichtbaarheid apart.",
-  outcomes: ["Wat zero-click precies betekent en waarom het al bestond vóór AI.", "Hoe antwoordmachines bronnen noemen, en waarom dat gedrag per systeem verschilt.", "Waarom je verkeer en zichtbaarheid vanaf nu als twee aparte cijfers behandelt."],
+  outcomes: ["Wat zoeken zonder klik precies betekent en waarom het al bestond vóór AI.", "Hoe antwoordmachines bronnen noemen, en waarom dat gedrag per systeem verschilt.", "Waarom je verkeer en zichtbaarheid vanaf nu als twee aparte cijfers behandelt."],
   opening: {
     about: "Waarom een klant je via een AI-antwoord kan vinden zonder ooit je website te bezoeken.",
     why: "In de vorige les zag je drie soorten AI-zoeken en hoe ze bronnen kiezen. Nu kijk je wat dat betekent voor je cijfers: genoemd worden is iets anders dan bezocht worden.",
-    learn: ["Wat zero-click betekent, en waarom het al bestond vóór AI", "Het verschil tussen een vermelding en een citatie", "Waarom je AI-verkeer en AI-zichtbaarheid apart meet"],
+    learn: ["Wat zoeken zonder klik betekent, en waarom het al bestond vóór AI", "Het verschil tussen een vermelding en een citatie", "Waarom je AI-verkeer en AI-zichtbaarheid apart meet"],
     doing: "Meekijken hoe Van Dijk Installatie zijn bellers telt, en zelf een conceptrapport beoordelen.",
     takeaway: "Twee aparte cijfers: verkeer en zichtbaarheid. In de volgende module begin je bij de basis van SEO: zoekintentie en de indeling van je site.",
   },
@@ -425,7 +425,7 @@ export const zeroClickEnCitatiegedragScene = buildScene({
     },
     {
       id: "zero-click",
-      title: "Zero-click: het antwoord zonder bezoek",
+      title: "Zoeken zonder klik: het antwoord staat er al",
       badge: "idee",
       example: {
         kind: "compare",
@@ -436,13 +436,13 @@ export const zeroClickEnCitatiegedragScene = buildScene({
         takeaway: "Bij de tweede vraag wordt een keuze voorbereid, ook als niemand doorklikt.",
       },
       body: [
-        "Zero-click is een zoekopdracht waarbij de zoeker het antwoord krijgt in de zoekomgeving zelf en niet doorklikt naar een website. Dit is niet nieuw: weerberichten, openingstijden en kennisblokken staan al jaren direct in de resultaten. AI-antwoorden maken dat deel groter, omdat ze ook complexe vragen afhandelen die vroeger wél een klik vereisten.",
+        "Bij zoeken zonder klik krijgt de zoeker het antwoord in de zoekomgeving zelf en klikt hij niet door naar een website. Dit is niet nieuw: weerberichten, openingstijden en kennisblokken staan al jaren direct in de resultaten. AI-antwoorden maken dat deel groter, omdat ze ook complexe vragen afhandelen die vroeger wél een klik vereisten.",
         "Het verschil zit in het soort vraag. \"Hoe laat sluit het gemeentehuis\" zonder klik kost niemand omzet. \"Welke installateur in Amersfoort is goed in warmtepompen voor oudere woningen\" zonder klik is iets anders: hier wordt een keuze voorbereid, en jouw naam staat er wel of niet in.",
       ],
       lead: "Een antwoord zonder bezoek is niet nieuw. Kijk wat AI eraan verandert.",
-      takeaway: "Zero-click doet ertoe bij vragen waarin een keuze wordt voorbereid. Daar staat jouw naam erin, of niet.",
+      takeaway: "Zoeken zonder klik doet ertoe bij vragen waarin een keuze wordt voorbereid. Daar staat jouw naam erin, of niet.",
       story: [
-        { at: "assistent", flow: [["klant", "assistent", "request"], ["assistent", "klant", "response"]], state: { assistent: "ok", website: "idle" }, tag: "definitie", say: "Zero-click: de zoeker krijgt het antwoord in de zoekomgeving zelf, en klikt niet door naar een website." },
+        { at: "assistent", flow: [["klant", "assistent", "request"], ["assistent", "klant", "response"]], state: { assistent: "ok", website: "idle" }, tag: "definitie", say: "Zoeken zonder klik (zero-click): de zoeker krijgt het antwoord in de zoekomgeving zelf, en klikt niet door naar een website." },
         { at: "assistent", tag: "let-op", say: "Dit is niet nieuw. Weerberichten en openingstijden staan al jaren direct in de zoekresultaten. AI-antwoorden maken dat deel groter.", lines: ["AI handelt ook complexe vragen af die vroeger wel een klik vroegen"] },
         { at: "klant", highlight: ["klant"], tag: "voorbeeld", say: "Het verschil zit in het soort vraag. Bij de ene vraag kost geen klik niemand omzet, bij de andere wordt een keuze voorbereid.", lines: ["Geen schade: 'Hoe laat sluit het gemeentehuis?'", "Wel een keuze: 'Welke installateur in Amersfoort is goed in warmtepompen voor oudere woningen?'", "Bij de tweede vraag staat Van Dijk in het antwoord, of niet"] },
       ],
@@ -464,13 +464,13 @@ export const zeroClickEnCitatiegedragScene = buildScene({
         takeaway: "Alleen als je pagina als bron wordt aangewezen, weet je dat je content is gebruikt.",
       },
       body: [
-        "Nummers in de tekst: answer engines zoals Perplexity zetten achter zinnen een bronnummer dat naar een pagina linkt. Een bronnenlijst: AI Overviews tonen gebruikte pagina's als kaarten, soms ingeklapt. Namen zonder link: een LLM-assistent noemt \"Van Dijk Installatie in Amersfoort\" in een zin, zonder link en zonder bronvermelding.",
+        "Nummers in de tekst: AI-zoekmachines zoals Perplexity zetten achter zinnen een bronnummer dat naar een pagina linkt. Een bronnenlijst: AI Overviews tonen gebruikte pagina's als kaarten, soms ingeklapt. Namen zonder link: een LLM-assistent noemt \"Van Dijk Installatie in Amersfoort\" in een zin, zonder link en zonder bronvermelding.",
         "Vermelding: je naam komt voor in het antwoord. Citatie: je domein of een pagina wordt expliciet als bron aangewezen. Citatie is het sterkste signaal dat je content daadwerkelijk is gebruikt.",
       ],
       lead: "Hoe een AI-antwoord laat zien waar zijn informatie vandaan komt.",
       takeaway: "Een citatie is het sterkste signaal dat je content echt is gebruikt. Een naam zonder bron zegt minder.",
       story: [
-        { at: "website", flow: [["website", "assistent", "data"]], state: { website: "ok" }, tag: "voorbeeld", say: "Systemen tonen hun bronnen op verschillende manieren. Answer engines zoals Perplexity zetten een nummer achter een zin.", lines: ["'...ervaring met oudere woningen [2]'", "Nummer 2 linkt naar de warmtepomppagina van Van Dijk"] },
+        { at: "website", flow: [["website", "assistent", "data"]], state: { website: "ok" }, tag: "voorbeeld", say: "Systemen tonen hun bronnen op verschillende manieren. AI-zoekmachines zoals Perplexity zetten een nummer achter een zin.", lines: ["'...ervaring met oudere woningen [2]'", "Nummer 2 linkt naar de warmtepomppagina van Van Dijk"] },
         { at: "assistent", state: { assistent: "ok" }, tag: "voorbeeld", say: "AI Overviews tonen gebruikte pagina's als kaarten, soms ingeklapt. Een AI-assistent noemt soms alleen een naam, zonder link.", lines: ["Bronnenlijst: kaarten onder het antwoord, met de pagina van Van Dijk", "Naam zonder link: 'Van Dijk Installatie in Amersfoort doet dit vaak.'"] },
         { at: "klant", flow: [["assistent", "klant", "response"]], tag: "definitie", say: "Vermelding en citatie zijn twee verschillende signalen.", lines: ["Vermelding: je naam komt voor in het antwoord", "Citatie: je domein of een pagina wordt als bron aangewezen", "Een citatie is het sterkste signaal dat je content is gebruikt"] },
       ],
@@ -602,11 +602,11 @@ export const zeroClickEnCitatiegedragScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Zero-click bestond al; AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid. Systemen citeren verschillend: bronnummers, bronkaarten of alleen een naam zonder link. Vermelding en citatie zijn twee signalen; citatie bewijst dat je content is gebruikt. Verkeer en zichtbaarheid meet je apart."],
-      lead: "Wat je meeneemt over zero-click, bronnen en je twee cijfers.",
+      body: ["Zoeken zonder klik bestond al; AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid. Systemen citeren verschillend: bronnummers, bronkaarten of alleen een naam zonder link. Vermelding en citatie zijn twee signalen; citatie bewijst dat je content is gebruikt. Verkeer en zichtbaarheid meet je apart."],
+      lead: "Wat je meeneemt over zoeken zonder klik, bronnen en je twee cijfers.",
       takeaway: "Genoemd worden en bezocht worden zijn twee uitkomsten. Meet ze allebei, en apart.",
       story: [
-        { at: "assistent", say: "Zero-click bestond al. AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid.", lines: ["Bronnen staan er verschillend bij: een nummer in de tekst, bronkaarten, of alleen een naam zonder link"] },
+        { at: "assistent", say: "Zoeken zonder klik bestond al. AI-antwoorden breiden het uit naar vragen waarbij een keuze wordt voorbereid.", lines: ["Bronnen staan er verschillend bij: een nummer in de tekst, bronkaarten, of alleen een naam zonder link"] },
         { at: "meting", tag: "definitie", say: "Vermelding en citatie zijn twee signalen. Een citatie laat het sterkst zien dat je content is gebruikt." },
         { at: "analytics", tag: "let-op", say: "Verkeer en zichtbaarheid meet je apart: verkeer in analytics, zichtbaarheid met je eigen vragen, en bellers aan de telefoon." },
       ],
@@ -1553,16 +1553,16 @@ export const citeerbareUitsprakenMerkconsistentieEnVersheidScene = buildScene({
   ],
 });
 
-/** Module 3 · Topic authority opbouwen. */
+/** Module 3 · Autoriteit op een onderwerp opbouwen. */
 export const topicAuthorityOpbouwenScene = buildScene({
   id: "topic-authority-opbouwen",
   title: "Eén kernpagina, een handvol deelvragen",
   objective: "Een cluster rond één onderwerp: de kernpagina met oordeel, deelpagina's die elk één klantvraag beantwoorden, en links in beide richtingen.",
-  outcomes: ["Wat topic authority is en waarom het iets anders is dan veel content hebben.", "Hoe je een onderwerpcluster opbouwt: één kernpagina, een handvol deelvragen, en de links ertussen.", "Hoe je kiest welk onderwerp je als eerste claimt, en welke je bewust laat liggen."],
+  outcomes: ["Wat autoriteit op een onderwerp is en waarom dat iets anders is dan veel content hebben.", "Hoe je een onderwerpcluster opbouwt: één kernpagina, een handvol deelvragen, en de links ertussen.", "Hoe je kiest welk onderwerp je als eerste claimt, en welke je bewust laat liggen."],
   opening: {
     about: "Hoe je met één kernpagina en een handvol deelpagina's laat zien dat je een onderwerp echt beheerst.",
     why: "In de vorige lessen maakte je losse pagina's sterker: met bewijs, citeerbare zinnen en zichtbaar onderhoud. Nu verbind je ze tot een geheel rond één onderwerp.",
-    learn: ["Wat topic authority is, en waarom het iets anders is dan veel content", "Een cluster bouwen: kernpagina, deelvragen en de links ertussen", "Kiezen welk onderwerp je eerst claimt, en welke je laat liggen"],
+    learn: ["Wat autoriteit op een onderwerp is, en waarom dat iets anders is dan veel content", "Een cluster bouwen: kernpagina, deelvragen en de links ertussen", "Kiezen welk onderwerp je eerst claimt, en welke je laat liggen"],
     doing: "Meekijken hoe Van Dijk deelvragen verzamelt en Mira 48 artikelen terugbrengt tot één cluster, en zelf een onderwerp beoordelen.",
     takeaway: "Eén onderwerp voor je eerste cluster, met deelvragen van echte klanten. In de volgende module leer je een vraag in de eerste twee zinnen te beantwoorden.",
   },
@@ -1599,7 +1599,7 @@ export const topicAuthorityOpbouwenScene = buildScene({
     },
     {
       id: "cluster",
-      title: "Topic authority: een cluster",
+      title: "Autoriteit op een onderwerp: een cluster",
       badge: "idee",
       example: {
         kind: "doc",
@@ -1616,11 +1616,11 @@ export const topicAuthorityOpbouwenScene = buildScene({
         highlight: [1, 2, 3, 4],
         takeaway: "Eén hoofdvraag bovenaan, en elke deelpagina linkt hiernaar terug.",
       },
-      body: ["Topic authority is de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt. De bouwsteen is een cluster: één kernpagina die de hoofdvraag beantwoordt, met daaromheen een handvol pagina's die elk één deelvraag beantwoorden. Alle deelpagina's linken naar de kernpagina; de kernpagina linkt naar alle deelpagina's."],
-      lead: "De bouwsteen van topic authority is een cluster.",
+      body: ["Autoriteit op een onderwerp is de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt. De bouwsteen is een cluster: één kernpagina die de hoofdvraag beantwoordt, met daaromheen een handvol pagina's die elk één deelvraag beantwoorden. Alle deelpagina's linken naar de kernpagina; de kernpagina linkt naar alle deelpagina's."],
+      lead: "De bouwsteen van autoriteit op een onderwerp is een cluster.",
       takeaway: "Eén kernpagina, een handvol deelpagina's, en links in beide richtingen.",
       story: [
-        { at: "kern", state: { kern: "ok", systeem: "idle" }, tag: "definitie", say: "Topic authority: de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt.", lines: ["Hoofdvraag van Van Dijk: is een warmtepomp verstandig in een woning van vóór 1990?"] },
+        { at: "kern", state: { kern: "ok", systeem: "idle" }, tag: "definitie", say: "Autoriteit op een onderwerp: de mate waarin een site een afgebakend onderwerp volledig en samenhangend behandelt.", lines: ["Hoofdvraag van Van Dijk: is een warmtepomp verstandig in een woning van vóór 1990?"] },
         { at: "kern", flow: [{ from: "kern", to: "isolatie", kind: "dependency", tone: "data" }, { from: "kern", to: "hybride", kind: "dependency", tone: "data" }, { from: "kern", to: "kosten", kind: "dependency", tone: "data" }, { from: "kern", to: "geluid", kind: "dependency", tone: "data" }], tag: "voorbeeld", say: "Om de kernpagina staan pagina's die elk één deelvraag beantwoorden. De kernpagina linkt naar elk ervan, en elk linkt terug.", lines: ["Isolatie: wat is minimaal nodig?", "Hybride of volledig elektrisch?", "Kosten, met en zonder subsidie", "Hoe hard is de buitenunit?"] },
       ],
       dim: ["blog"],
@@ -1775,7 +1775,7 @@ export const topicAuthorityOpbouwenScene = buildScene({
         prompt: "Veel kennis, weinig commerciële waarde. Cluster of niet?",
         options: [
           { id: "een-pagina", label: "Nee: hooguit één goede pagina", correct: true, note: "Een cluster kost onderhoud en hoort bij een onderwerp dat zowel kennis als commerciële waarde heeft.", highlight: ["kern"], state: { kern: "ok" } },
-          { id: "cluster", label: "Ja: hoe meer pagina's, hoe meer topic authority", correct: false, note: "Topic authority is diepte en samenhang op één onderwerp, geen groot aantal pagina's. Breedte zonder diepte leert systemen dat je over alles een beetje schrijft.", state: { blog: "error", systeem: "warn" } },
+          { id: "cluster", label: "Ja: hoe meer pagina's, hoe meer autoriteit", correct: false, note: "Autoriteit op een onderwerp komt van diepte en samenhang, niet van een groot aantal pagina's. Breedte zonder diepte leert systemen dat je over alles een beetje schrijft.", state: { blog: "error", systeem: "warn" } },
         ],
       },
     },
@@ -1783,11 +1783,11 @@ export const topicAuthorityOpbouwenScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Topic authority is aantoonbare diepte op één onderwerp, niet een groot aantal pagina's. Bouwsteen: een cluster met één kernpagina, vijf tot acht deelpagina's en links in beide richtingen. Deelvragen komen uit echte klantgesprekken; het cluster is klaar als die beantwoord zijn. Kies het onderwerp waar kennis en commerciële waarde samenkomen."],
-      lead: "Wat je meeneemt over topic authority.",
+      body: ["Autoriteit op een onderwerp is aantoonbare diepte, niet een groot aantal pagina's. Bouwsteen: een cluster met één kernpagina, vijf tot acht deelpagina's en links in beide richtingen. Deelvragen komen uit echte klantgesprekken; het cluster is klaar als die beantwoord zijn. Kies het onderwerp waar kennis en commerciële waarde samenkomen."],
+      lead: "Wat je meeneemt over autoriteit op een onderwerp.",
       takeaway: "Kies één onderwerp, bouw er een cluster omheen met vragen van echte klanten, en stop als die beantwoord zijn.",
       story: [
-        { at: "kern", tag: "definitie", say: "Topic authority is aantoonbare diepte op één onderwerp, niet een groot aantal pagina's." },
+        { at: "kern", tag: "definitie", say: "Autoriteit op een onderwerp is aantoonbare diepte, niet een groot aantal pagina's." },
         { at: "isolatie", say: "De bouwsteen is een cluster: één kernpagina, vijf tot acht deelpagina's en links in beide richtingen." },
         { at: "systeem", say: "Deelvragen komen uit echte klantgesprekken. Kies het onderwerp waar kennis en commerciële waarde samenkomen." },
       ],
@@ -2680,7 +2680,7 @@ export const aiVerkeerHerkennenInAnalyticsScene = buildScene({
         takeaway: "AI-bezoekers komen binnen op de pagina met het antwoord, Google-bezoekers vooral op de homepage.",
       },
       body: ["Na het filter blijven er bij Van Dijk vier regels over: chatgpt.com twee keer, perplexity.ai en copilot.microsoft.com. In het tabblad Landingspagina's staat de warmtepomppagina bovenaan, met twee derde van alle AI-sessies. De homepage staat op plek vier. Bij Google-verkeer is dat omgekeerd. Dit verschil is het eerste echte inzicht uit het rapport."],
-      callout: { title: "Twee keer chatgpt.com", body: "Eén keer onder medium referral en één keer onder een ander medium, door een parameter die de assistent aan de link toevoegt. Het patroon pakt beide, omdat je op bron filtert en niet op medium." },
+      callout: { title: "Twee keer chatgpt.com", body: "Eén keer als gewone verwijzing en één keer onder een ander medium, door een parameter die de assistent aan de link toevoegt. Het patroon pakt beide, omdat je op bron filtert en niet op medium." },
       lead: "Wat het rapport van Van Dijk laat zien.",
       takeaway: "AI-bezoekers komen binnen op de pagina met het antwoord, Google-bezoekers vaker op de homepage.",
       story: [
@@ -2708,7 +2708,7 @@ export const aiVerkeerHerkennenInAnalyticsScene = buildScene({
         ],
         takeaway: "Drie getallen en een datum, zodat je volgende maand iets hebt om mee te vergelijken.",
       },
-      body: ["Open twee of drie losse sessies uit het segment en kijk of de bron klopt. Een patroon dat te breed is, zie je zo. Noteer dan drie getallen met datum: totaal AI-sessies laatste 90 dagen, aandeel van alle sessies, en de top drie landingspagina's. Zet ze in je definitie-document. In AI Visibility verschijnt het blok Traffic zodra je analytics gekoppeld is; tot die tijd is dit je handmatige logboek."],
+      body: ["Open twee of drie losse sessies uit het segment en kijk of de bron klopt. Een patroon dat te breed is, zie je zo. Noteer dan drie getallen met datum: totaal AI-sessies laatste 90 dagen, aandeel van alle sessies, en de top drie landingspagina's. Zet ze in je definitie-document. In AI-zichtbaarheid verschijnt het blok Bezoek vanuit AI-assistenten zodra de regel code van Human Ahead op je website staat; tot die tijd is dit je handmatige logboek."],
       lead: "Stap 6: controleer je segment en leg de meting vast.",
       takeaway: "Drie getallen en een datum, zodat je volgende maand iets hebt om mee te vergelijken.",
       story: [
@@ -2749,7 +2749,7 @@ export const aiVerkeerHerkennenInAnalyticsScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Een segment op Sessiebron met een patroon van AI-domeinen isoleert het herkenbare AI-verkeer. Drie tabbladen: bronnen, landingspagina's, trend naast organisch. Datumbereik 90 dagen; steekproefcontrole op losse sessies. Drie getallen met datum vastleggen. Dit is je AI-referral-baseline in wording."],
+      body: ["Een segment op Sessiebron met een patroon van AI-domeinen isoleert het herkenbare AI-verkeer. Drie tabbladen: bronnen, landingspagina's, trend naast organisch. Datumbereik 90 dagen; steekproefcontrole op losse sessies. Drie getallen met datum vastleggen. Dit is het begin van je nulmeting van AI-verkeer."],
       lead: "Wat je meeneemt uit deze bouwles.",
       takeaway: "Een segment, drie tabbladen en drie getallen met datum: het begin van je meting van AI-verwijzingen.",
       story: [
@@ -3453,12 +3453,12 @@ export const waaromJeNietAllesKuntMetenScene = buildScene({
   ],
 });
 
-/** Module 6 · Maak je eigen AI Traffic Dashboard (oefening). */
+/** Module 6 · Maak je eigen dashboard voor AI-verkeer (oefening). */
 export const maakJeEigenAiTrafficDashboardScene = buildScene({
   id: "maak-je-eigen-ai-traffic-dashboard",
   title: "Een dashboard dat je volhoudt",
   objective: "Vijf blokken op één pagina, gevuld uit het segment en je formulierantwoorden, met een vaste maandafspraak en drie zinnen notitie.",
-  outcomes: ["Een AI Traffic Dashboard met vijf blokken: bezoeken, bronnen, landingspagina's, conversies en trend.", "Waarom een handmatige spreadsheet voor de meeste bedrijven beter werkt dan een gekoppelde tool.", "Een maandritme van een kwartier, met drie zinnen notitie, zodat je over een jaar nog weet waarom een lijn bewoog."],
+  outcomes: ["Een dashboard voor AI-verkeer met vijf blokken: bezoeken, bronnen, landingspagina's, conversies en trend.", "Waarom een handmatige spreadsheet voor de meeste bedrijven beter werkt dan een gekoppelde tool.", "Een maandritme van een kwartier, met drie zinnen notitie, zodat je over een jaar nog weet waarom een lijn bewoog."],
   opening: {
     about: "Een dashboard van vijf blokken dat je elke maand in een kwartier bijhoudt.",
     why: "Je hebt een segment, een rapport en een conversiemeting gebouwd, en je weet waar de meting lekt. Nu breng je het samen op één pagina die je over zes maanden nog opent.",
@@ -3473,7 +3473,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
     { id: "agenda", kind: "calendar", label: "Maandafspraak", sub: "vaste dag", about: "Een vaste, herhalende afspraak van dertig minuten om het dashboard te vullen.", at: cell(-0.4, -1.1) },
     { id: "notitie", kind: "article", label: "Drie zinnen", sub: "onder elke rij", about: "Drie zinnen onder elke maandrij: wat opviel, wat je veranderde en wat je verwacht.", at: cell(-0.4, 1.1) },
     { id: "trend", kind: "monitor", label: "Trend", sub: "lijnen, geen taart", about: "De lijngrafiek met AI-sessies en organische sessies per maand.", at: cell(0.8, -0.55) },
-    { id: "visibility", kind: "tool", label: "AI Visibility", sub: "blok Traffic", about: "Het blok Traffic in AI Visibility, dat je naast je eigen cijfers legt.", at: cell(0.8, 0.55) },
+    { id: "visibility", kind: "tool", label: "AI-zichtbaarheid", sub: "AI-verkeer", about: "Het blok Bezoek vanuit AI-assistenten in AI-zichtbaarheid, dat je naast je eigen cijfers legt.", at: cell(0.8, 0.55) },
   ],
   steps: [
     {
@@ -3488,7 +3488,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
         b: { label: "Wat je volhoudt", tone: "strong", lines: ["Vijf blokken op één pagina", "Een kwartier per maand"] },
         takeaway: "Het dashboard is de versie die je over zes maanden nog opent.",
       },
-      body: ["Je hebt een segment, een rapport met tabbladen en een conversiemeting gebouwd. Dat is genoeg om te kijken, maar niet om vol te houden. Een dashboard is de versie die je over zes maanden nog opent: vijf blokken, één pagina, een kwartier per maand. Dit dashboard is later de basis voor de AI-referral-baseline en het meetdashboard van het eindproject."],
+      body: ["Je hebt een segment, een rapport met tabbladen en een conversiemeting gebouwd. Dat is genoeg om te kijken, maar niet om vol te houden. Een dashboard is de versie die je over zes maanden nog opent: vijf blokken, één pagina, een kwartier per maand. Dit dashboard is later de basis voor de nulmeting van AI-verkeer en het meetdashboard van het eindproject."],
       lead: "Je hebt genoeg gebouwd om te kijken. Nu iets wat je volhoudt.",
       takeaway: "Het dashboard is de versie die je over zes maanden nog opent.",
       story: [
@@ -3528,7 +3528,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
         kind: "doc",
         title: "Vijf blokken, met de definitie bovenaan",
         at: "dashboard",
-        name: "AI Traffic Dashboard Studio Noord",
+        name: "Dashboard AI-verkeer Studio Noord",
         lines: [
           "Definitie: AI-verkeer is een sessie met een AI-domein als bron (vastgelegd met datum)",
           "Blok 1 Bezoeken: AI-sessies, totaal en aandeel, met 'ondergrens'",
@@ -3564,7 +3564,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
         takeaway: "Alleen de lijn beantwoordt de vraag die ertoe doet: groeit het?",
       },
       body: ["De trend is een grafiek van AI-sessies en organische sessies per maand, over minimaal twaalf maanden zodra je die hebt. Twee lijnen, twee assen als de schaal te veel verschilt."],
-      callout: { title: "Geen taartdiagram", body: "Bij 2% van het verkeer is een taart een onleesbare sliver, en hij suggereert dat AI klein is terwijl de vraag is of het groeit. Een lijn over tijd beantwoordt die vraag; een taart niet." },
+      callout: { title: "Geen taartdiagram", body: "Bij 2% van het verkeer is een taart een onleesbaar dun streepje, en hij suggereert dat AI klein is terwijl de vraag is of het groeit. Een lijn over tijd beantwoordt die vraag; een taart niet." },
       lead: "Hoe je de trend laat zien: lijnen over tijd, geen taart.",
       takeaway: "Alleen een lijn over tijd beantwoordt de vraag die ertoe doet: groeit het?",
       story: [
@@ -3575,7 +3575,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
     },
     {
       id: "ritme",
-      title: "Stap 3 tot 5: vullen, ritme, naast AI Visibility",
+      title: "Stap 3 tot 5: vullen, ritme, naast AI-zichtbaarheid",
       badge: "techniek",
       example: {
         kind: "list",
@@ -3587,20 +3587,20 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
           { text: "Vul de twee maanden ervoor, als je die data hebt" },
           { text: "Zet een herhalende afspraak van dertig minuten, met de links erin" },
           { text: "Schrijf drie zinnen onder de nieuwe rij" },
-          { text: "Leg het blok Traffic uit AI Visibility ernaast" },
+          { text: "Leg de cijfers uit AI-zichtbaarheid ernaast" },
         ],
         takeaway: "Wijken de twee af, dan is dat meestal een verschil in definitie, geen fout.",
       },
       body: [
         "Vul de afgelopen volledige maand, en de twee maanden ervoor als je data hebt. Kies een vaste dag en zet een herhalende afspraak van dertig minuten in je agenda met de links erin. Schrijf elke maand drie zinnen onder de nieuwe rij: wat viel op, wat heb je veranderd op de site, wat verwacht je volgende maand.",
-        "In AI Visibility toont het blok Traffic je AI-referral-verkeer zodra je analytics gekoppeld is. Leg beide in je maandafspraak naast elkaar; afwijkingen zijn meestal definitieverschillen.",
+        "In AI-zichtbaarheid toont het blok Bezoek vanuit AI-assistenten je AI-verkeer zodra de regel code van Human Ahead op je website staat. Leg beide in je maandafspraak naast elkaar; afwijkingen zijn meestal definitieverschillen.",
       ],
       lead: "Stap 3 tot 5: vullen, een vast ritme, en een vergelijking.",
       takeaway: "Een vaste afspraak en drie zinnen per maand maken van een rapport een systeem.",
       story: [
         { at: "agenda", flow: [{ from: "agenda", to: "dashboard", kind: "arrow", tone: "event" }], state: { agenda: "ok" }, tag: "voorbeeld", say: "Vul de afgelopen volledige maand, en de twee maanden ervoor als je die data hebt. Zet een vaste maandafspraak van dertig minuten, met de links erin." },
         { at: "notitie", flow: [{ from: "notitie", to: "dashboard", kind: "dependency", tone: "data" }], state: { notitie: "ok" }, tag: "voorbeeld", say: "Schrijf elke maand drie zinnen onder de nieuwe rij. Zo weet je over een jaar nog waarom een lijn bewoog.", lines: ["Wat viel op?", "Wat heb je veranderd op de site?", "Wat verwacht je volgende maand?"] },
-        { at: "visibility", flow: [{ from: "visibility", to: "dashboard", kind: "dependency", tone: "data" }], state: { visibility: "ok" }, tag: "let-op", say: "Gebruik je AI Visibility, leg het blok Traffic er dan naast. Wijken de cijfers af, dan is dat meestal een verschil in definitie, geen fout." },
+        { at: "visibility", flow: [{ from: "visibility", to: "dashboard", kind: "dependency", tone: "data" }], state: { visibility: "ok" }, tag: "let-op", say: "Gebruik je AI-zichtbaarheid, leg het blok Bezoek vanuit AI-assistenten er dan naast. Wijken de cijfers af, dan is dat meestal een definitieverschil." },
       ],
     },
     {
@@ -3658,7 +3658,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
         prompt: "Welke grafiek?",
         options: [
           { id: "lijn", label: "Een lijn over tijd, naast organisch", correct: true, note: "De vraag is of het groeit. Een lijn over tijd beantwoordt die vraag.", state: { trend: "ok" }, highlight: ["trend"] },
-          { id: "taart", label: "Een taartdiagram van het totale verkeer", correct: false, note: "Bij 2% is dat een onleesbare sliver, en het suggereert dat AI klein is terwijl de vraag is of het groeit.", state: { trend: "error" } },
+          { id: "taart", label: "Een taartdiagram van het totale verkeer", correct: false, note: "Bij 2% is dat een onleesbaar dun streepje, en het suggereert dat AI klein is terwijl de vraag is of het groeit.", state: { trend: "error" } },
         ],
       },
     },
@@ -3667,7 +3667,7 @@ export const maakJeEigenAiTrafficDashboardScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       body: ["Vijf blokken: bezoeken, bronnen, landingspagina's, conversies, trend. Definitie bovenaan. Handmatig in een spreadsheet is voor de meeste bedrijven beter dan gekoppeld, omdat alles op één plek past. Lijnen over tijd, geen taarten. Een vaste maandafspraak met drie zinnen notitie maakt van een rapport een systeem."],
-      lead: "Wat je meeneemt over je AI Traffic Dashboard.",
+      lead: "Wat je meeneemt over je dashboard voor AI-verkeer.",
       takeaway: "Vijf blokken, een vaste afspraak en drie zinnen notitie. Zo hou je het een jaar vol.",
       story: [
         { at: "dashboard", say: "Vijf blokken: bezoeken, bronnen, landingspagina's, conversies en trend, met je definitie bovenaan." },

@@ -29,12 +29,12 @@ Bij parametrische kennis is er geen bron om te noemen: het model "weet" iets omd
 
 ## Zo werkt het
 
-Stap 4 van de animatie zet de drie types naast elkaar: **AI Overviews en AI Mode in Google** (een antwoordlaag op Googles eigen index; de vraag wordt gesplitst in deelvragen, door Google een fan-out-techniek genoemd, dus wat niet geïndexeerd is, komt er niet in), **answer engines zoals Perplexity** (retrieval is de standaard, bronnen staan zichtbaar met nummers in de tekst) en **LLM-assistenten met zoekfunctie** (ChatGPT, Copilot, Gemini, Claude; beginnen bij parametrische kennis en zoeken alleen als het model dat nodig vindt, wat per systeem, vraag en dag verschilt). De kaarten hieronder geven per type de sterke en zwakke kanten.
+Stap 4 van de animatie zet de drie types naast elkaar: **AI Overviews en AI Mode in Google** (een antwoordlaag op Googles eigen index; de vraag wordt gesplitst in deelvragen, door Google een fan-out-techniek genoemd, dus wat niet geïndexeerd is, komt er niet in), **antwoordmachines zoals Perplexity** (retrieval is de standaard, bronnen staan zichtbaar met nummers in de tekst) en **chatbots met zoekfunctie** (ChatGPT, Copilot, Gemini, Claude; beginnen bij parametrische kennis en zoeken alleen als het model dat nodig vindt, wat per systeem, vraag en dag verschilt). De kaarten hieronder geven per type de sterke en zwakke kanten.
 
 <ComparisonCards items={[
   { title: "AI Overviews / AI Mode", sub: "Google", strong: ["Bouwt op de bestaande Google-index", "Beloont pagina's die deelvragen beantwoorden", "Klassieke SEO telt direct mee"], weak: ["Verschijnt niet bij elke zoekopdracht", "Bronvermelding soms ingeklapt", "Google bepaalt wanneer de laag verschijnt"], verdict: "Je SEO-werk is hier het startpunt" },
-  { title: "Answer engines", sub: "Perplexity en vergelijkbaar", strong: ["Zoekt altijd, citeert zichtbaar", "Makkelijkst te meten op citatie", "Kleine bronnen maken een echte kans"], weak: ["Kleiner publiek dan Google", "Eigen crawler die je moet toelaten", "Antwoord verandert per keer"], verdict: "Beste plek om te testen of je content citeerbaar is" },
-  { title: "LLM-assistenten", sub: "ChatGPT, Copilot, Gemini, Claude", strong: ["Grootste gebruik in gesprekken", "Noemt bedrijven ook zonder link", "Zoekt bij lokale en actuele vragen"], weak: ["Schakelt onvoorspelbaar tussen weten en zoeken", "Bronnen niet altijd zichtbaar", "Meeste variatie tussen metingen"], verdict: "Meet herhaald, trek geen conclusie uit één antwoord" },
+  { title: "Antwoordmachines", sub: "Perplexity en vergelijkbaar", strong: ["Zoekt altijd, citeert zichtbaar", "Makkelijkst te meten op citatie", "Kleine bronnen maken een echte kans"], weak: ["Kleiner publiek dan Google", "Eigen crawler die je moet toelaten", "Antwoord verandert per keer"], verdict: "Beste plek om te testen of je content citeerbaar is" },
+  { title: "Chatbots", sub: "ChatGPT, Copilot, Gemini, Claude", strong: ["Grootste gebruik in gesprekken", "Noemt bedrijven ook zonder link", "Zoekt bij lokale en actuele vragen"], weak: ["Schakelt onvoorspelbaar tussen weten en zoeken", "Bronnen niet altijd zichtbaar", "Meeste variatie tussen metingen"], verdict: "Meet herhaald, trek geen conclusie uit één antwoord" },
 ]} />
 
 Wat de drie delen: ze kunnen alleen kiezen uit wat ze kunnen ophalen en begrijpen. Een pagina die niet crawlbaar is, geen duidelijke vraag beantwoordt of over het bedrijf iets anders zegt dan het Google Business Profile, is bij alle drie een zwakke kandidaat. Dat is de gemene deler waar de rest van deze cursus op bouwt.
@@ -64,8 +64,8 @@ Drie systemen, drie uitkomsten. Het ene bruikbare signaal: het blogartikel over 
 <Checklist id="seo-geo-ai-search-answer-engines-ai-overviews-en-llm-antwoorden-1" title="Snelle verkenning in drie systemen" items={[
   "Eén commerciële vraag opgeschreven die een klant zou stellen, zonder je eigen bedrijfsnaam erin",
   "Gesteld in Google (let op of er een AI Overview verschijnt) en genoteerd wie er staat",
-  "Gesteld in een answer engine met zichtbare bronnen en genoteerd welke pagina's geciteerd worden",
-  "Gesteld in een LLM-assistent met zoekfunctie, in een nieuw gesprek zonder geschiedenis",
+  "Gesteld in een antwoordmachine met zichtbare bronnen en genoteerd welke pagina's geciteerd worden",
+  "Gesteld in een chatbot met zoekfunctie, in een nieuw gesprek zonder geschiedenis",
   "Per systeem genoteerd: word ik genoemd, word ik gelinkt, welke pagina, wie nog meer",
   "Opvallend patroon opgeschreven (bijvoorbeeld: alleen mijn blog wordt geciteerd, nooit mijn dienstenpagina)",
 ]} />
@@ -74,17 +74,17 @@ Drie systemen, drie uitkomsten. Het ene bruikbare signaal: het blogartikel over 
 
 1. Wat is het verschil tussen parametrische kennis en retrieval, en waarom doet dat ertoe voor een klein bedrijf?
 2. Waarom is klassieke SEO direct relevant voor AI Overviews?
-3. Waarom levert een answer engine als Perplexity het duidelijkste meetsignaal op?
+3. Waarom levert een antwoordmachine als Perplexity het duidelijkste meetsignaal op?
 
 *Antwoorden: 1 — parametrische kennis zit in het model zelf en bevat vooral wat vaak voorkomt in trainingsdata; retrieval haalt pagina's op bij de vraag. Een klein bedrijf komt bijna alleen via retrieval in een antwoord, dus daar moet het vindbaar en begrijpelijk zijn. 2 — AI Overviews putten uit de gewone Google-index en belonen pagina's die ook op deelvragen goed scoren; wat niet geïndexeerd is, komt er niet in. 3 — het zoekt altijd en toont zijn bronnen zichtbaar, zodat je kunt zien welke pagina geciteerd wordt en wie je concurrenten zijn.*
 
 ## Samengevat
 
-- Drie types AI-zoeken: Googles antwoordlaag, answer engines die altijd zoeken, en LLM-assistenten die schakelen tussen weten en zoeken.
+- Drie types AI-zoeken: Googles antwoordlaag, antwoordmachines die altijd zoeken, en chatbots die schakelen tussen weten en zoeken.
 - Voor het MKB telt de retrieval-stap: alleen pagina's die opgehaald en begrepen kunnen worden, komen in aanmerking.
 - De systemen verschillen in bronkeuze en zichtbaarheid van citaties, maar delen één eis: crawlbaar, duidelijk, consistent.
 - Eén antwoord is geen meting. Herhaal, vergelijk, noteer.
 
 ## Volgende les
 
-Je weet nu hoe de antwoorden tot stand komen. In **Zero-click en citatiegedrag** kijken we naar wat er daarna gebeurt: steeds vaker komt er geen klik. Waarom genoemd worden soms meer waard is dan bezocht worden, en wat dat betekent voor hoe je succes definieert.
+Je weet nu hoe de antwoorden tot stand komen. In **Zoeken zonder klik, en wie er geciteerd wordt** kijken we naar wat er daarna gebeurt: steeds vaker komt er geen klik. Waarom genoemd worden soms meer waard is dan bezocht worden, en wat dat betekent voor hoe je succes definieert.

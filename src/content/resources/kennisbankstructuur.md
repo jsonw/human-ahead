@@ -109,4 +109,4 @@ Een aanpassing door een medewerker is informatie over de kennisbank, niet over d
 - [ ] De controletermijnen staan in de agenda van de eigenaren
 - [ ] De kennisbank staat waar het team hem kan bewerken, niet in een bijlage
 
-Dit is deliverable één van je eindproject. Een eigenaar heeft er een kwartier per week aan; vijf minuten per antwoord bij de controle.
+Dit is de eerste oplevering van je eindproject. Een eigenaar heeft er een kwartier per week aan; vijf minuten per antwoord bij de controle.

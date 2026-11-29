@@ -53,8 +53,19 @@ Uit het aanbod:
 | stappenplannen | playbooks (in lopende tekst) |
 | AI-assistent, e-mail, website | AI assistent, email |
 | eindproject, certificaat, oefening, les, cursus | |
+| nulmeting | baseline |
+| verwijzingen uit AI, AI-verkeer | AI referral traffic |
+| vragenset (de tien vaste vragen) | monitorset |
+| kanalencheck | AI Presence Audit |
+| dashboard voor AI-verkeer | AI Traffic Dashboard |
+| antwoordmachines, chatbots | answer engines, LLM-assistenten |
+| zoeken zonder klik | zero-click (mag één keer als uitleg tussen haakjes) |
+| autoriteit op een onderwerp | topic authority |
+| klaar voor AI | AI-ready |
 
 De merknaam "Human Ahead" blijft, maar alleen als naam.
+
+Schermnamen in lessen volgen de app letterlijk (AI-zichtbaarheid, Je vragen, Vindbaarheidscheck, Automatische check, Wat je kunt verbeteren). Het GA4-medium `referral` blijft als code staan, met uitleg erachter.
 
 Verboden, nergens meer gebruiken:
 - "Blijf mens. Blijf voor."

@@ -22,7 +22,7 @@ export const articles: Article[] = [
   },
   {
     slug: "seo-geo-benchmark-framework",
-    title: "SEO + GEO Benchmark Framework voor Nederlandse bedrijven",
+    title: "SEO + GEO-benchmark: een meetmethode voor Nederlandse bedrijven",
     description: "Hoe je zichtbaarheid in Google én AI-assistenten meet op een manier die vergelijkbaar en herhaalbaar is. De methode, de definities en hoe we toekomstige benchmarkdata gaan verzamelen. Geen verzonnen cijfers.",
     category: "vindbaarheid",
     publishedAt: "2026-10-04",
@@ -31,7 +31,7 @@ export const articles: Article[] = [
     words: 1556,
     relatedCourse: "seo-geo-ai-search",
     relatedTerms: ["seo", "geo", "ai-search", "structured-data"],
-    directAnswer: "Een SEO + GEO benchmark vergelijkt bedrijven op vijf meetbare dimensies: organisch zoekverkeer, AI-referral-verkeer, vermelding in gemonitorde AI-antwoorden, citatie van het domein als bron, en een GEO-auditscore op zeven criteria. Dit framework definieert elke dimensie, de meetmethode en de steekproefregels, zodat metingen tussen bedrijven en over tijd vergelijkbaar zijn. Er bestaat nog geen dataset; die bouwen we op met deze methode.",
+    directAnswer: "Een SEO + GEO benchmark vergelijkt bedrijven op vijf meetbare dimensies: organisch zoekverkeer, verwijzingen uit AI, vermelding in AI-antwoorden op een vaste set vragen, citatie van het domein als bron, en een GEO-auditscore op zeven criteria. Deze methode beschrijft elke dimensie, de meetmethode en de steekproefregels, zodat metingen tussen bedrijven en over tijd vergelijkbaar zijn. Er bestaat nog geen dataset; die bouwen we op met deze methode.",
     status: "published",
     flagship: true,
   },

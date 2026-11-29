@@ -18,7 +18,7 @@
 | 13:30 | Drie tabbladen | Tabblad Bronnen, tabblad Landingspagina's, tabblad Trend met lijngrafiek. Namen geven. |
 | 16:30 | Wat we zien | Landingspagina's: warmtepomppagina bovenaan, homepage op vier. Vergelijking met Organisch. |
 | 18:45 | Controleren | Gebruikersverkenning, twee sessies openen, bron controleren. |
-| 20:00 | Vastleggen | Drie getallen met datum in het definitie-document. Kort AI Visibility tonen: blok Traffic. |
+| 20:00 | Vastleggen | Drie getallen met datum in het definitie-document. Kort AI-zichtbaarheid tonen: blok Bezoek vanuit AI-assistenten. |
 | 21:15 | Outro | Talking head. Wat de volgende les met het landingspagina-tabblad doet. |
 
 ## Script (voice-over, letterlijk)
@@ -51,7 +51,7 @@ Kijk naar het tabblad Landingspagina's. Bij Van Dijk staat de warmtepomppagina b
 Nog één stap die iedereen overslaat: controleren. Gebruikersverkenning, segment aan, een willekeurige sessie openen. Bron: chatgpt.com, landingspagina: de warmtepomppagina. Klopt. Nog een. Als je hier bronnen ziet die niet kloppen, is je patroon te breed. Twee of drie sessies is genoeg.
 
 **[20:00 Vastleggen]**
-Terug naar het definitie-document. Drie getallen met de datum van vandaag: totaal AI-sessies in 90 dagen, aandeel van alle sessies, en de top drie landingspagina's. Dat is je eerste meting. In AI Visibility op het platform zie je het blok Traffic zodra je analytics gekoppeld is; tot die tijd is dit document je logboek.
+Terug naar het definitie-document. Drie getallen met de datum van vandaag: totaal AI-sessies in 90 dagen, aandeel van alle sessies, en de top drie landingspagina's. Dat is je eerste meting. In AI-zichtbaarheid op het platform zie je het blok Bezoek vanuit AI-assistenten zodra je analytics gekoppeld is; tot die tijd is dit document je logboek.
 
 **[21:15 Outro, talking head]**
 Je hebt nu een segment, een rapport en een eerste meting. Het interessantste tabblad is Landingspagina's. In de volgende les lezen we wat die lijst zegt over je content, en wat de pagina's die er níet op staan betekenen.
@@ -71,7 +71,7 @@ Je hebt nu een segment, een rapport en een eerste meting. Het interessantste tab
 11. Tabblad Landingspagina's tonen, segmenten vergelijken.
 12. Gebruikersverkenning openen, twee sessies aanklikken.
 13. Terug naar tekstdocument, drie getallen met datum typen.
-14. Kort /app/visibility tonen, blok Traffic.
+14. Kort /app/visibility tonen, blok Bezoek vanuit AI-assistenten.
 
 ## Overlays en visuals
 
@@ -96,4 +96,4 @@ Je hebt nu een segment, een rapport en een eerste meting. Het interessantste tab
 
 ## Transcriptconcept
 
-Vandaag bouwen we het rapport dat laat zien welk deel van je bezoek uit AI-assistenten komt. Eén waarschuwing vooraf: wat we straks zien is een ondergrens. Een deel van je AI-verkeer komt zonder verwijzing binnen en is niet te herkennen. Dat is geen reden om het niet te meten; het is een reden om het goed op te schrijven. We beginnen in een tekstdocument met de definitie uit de vorige les: chatgpt.com, chat.openai.com, perplexity.ai, copilot.microsoft.com, gemini.google.com en claude.ai, omgezet in één patroon met punt-sterretje aan beide kanten zodat subdomeinen meetellen. In het standaardrapport Verkeersacquisitie zien we chatgpt.com twee keer staan, met verschillende media, door een parameter die ChatGPT soms meestuurt; wij filteren op bron, dus we vangen beide. Dan een nieuwe verkenning in vrije vorm met de dimensies Sessiebron, Sessiebron/medium en Landingspagina, en de statistieken Sessies, Betrokken sessies en conversies. Een filter op Sessiebron met het patroon laat vier regels over; bij jou mogen dat er nul zijn. Datumbereik naar 90 dagen. Vervolgens maken we van het filter een segment, AI-verwijzingen, zodat het overal herbruikbaar is, en zetten Organisch zoeken ernaast. Drie tabbladen: Bronnen, Landingspagina's en Trend. Bij Van Dijk staat de warmtepomppagina bovenaan de AI-lijst en de homepage op vier, bij Google precies andersom, omdat assistenten linken naar de pagina waar het antwoord stond. We controleren twee sessies in de gebruikersverkenning, leggen drie getallen met datum vast in het definitie-document en kijken kort naar het blok Traffic in AI Visibility. In de volgende les lezen we wat de landingspagina-lijst over je content zegt.
+Vandaag bouwen we het rapport dat laat zien welk deel van je bezoek uit AI-assistenten komt. Eén waarschuwing vooraf: wat we straks zien is een ondergrens. Een deel van je AI-verkeer komt zonder verwijzing binnen en is niet te herkennen. Dat is geen reden om het niet te meten; het is een reden om het goed op te schrijven. We beginnen in een tekstdocument met de definitie uit de vorige les: chatgpt.com, chat.openai.com, perplexity.ai, copilot.microsoft.com, gemini.google.com en claude.ai, omgezet in één patroon met punt-sterretje aan beide kanten zodat subdomeinen meetellen. In het standaardrapport Verkeersacquisitie zien we chatgpt.com twee keer staan, met verschillende media, door een parameter die ChatGPT soms meestuurt; wij filteren op bron, dus we vangen beide. Dan een nieuwe verkenning in vrije vorm met de dimensies Sessiebron, Sessiebron/medium en Landingspagina, en de statistieken Sessies, Betrokken sessies en conversies. Een filter op Sessiebron met het patroon laat vier regels over; bij jou mogen dat er nul zijn. Datumbereik naar 90 dagen. Vervolgens maken we van het filter een segment, AI-verwijzingen, zodat het overal herbruikbaar is, en zetten Organisch zoeken ernaast. Drie tabbladen: Bronnen, Landingspagina's en Trend. Bij Van Dijk staat de warmtepomppagina bovenaan de AI-lijst en de homepage op vier, bij Google precies andersom, omdat assistenten linken naar de pagina waar het antwoord stond. We controleren twee sessies in de gebruikersverkenning, leggen drie getallen met datum vast in het definitie-document en kijken kort naar het blok Bezoek vanuit AI-assistenten in AI-zichtbaarheid. In de volgende les lezen we wat de landingspagina-lijst over je content zegt.

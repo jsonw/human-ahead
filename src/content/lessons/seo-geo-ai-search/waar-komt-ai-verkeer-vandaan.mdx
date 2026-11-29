@@ -8,20 +8,20 @@
 
 ## Waarom dit belangrijk is
 
-Je kunt niet verbeteren wat je niet ziet. Veel ondernemers denken dat AI-verkeer onzichtbaar is, of juist dat alles netjes als "ChatGPT" in hun rapport staat. Allebei klopt niet. Een deel is technisch herkenbaar en zit nu waarschijnlijk al in je analytics, verstopt onder "referral" of "direct". Een ander deel is principieel niet te herleiden. Deze les scheidt die twee, zodat je in de volgende les het herkenbare deel kunt isoleren en in module 7 het onzichtbare deel op een andere manier meet.
+Je kunt niet verbeteren wat je niet ziet. Veel ondernemers denken dat AI-verkeer onzichtbaar is, of juist dat alles netjes als "ChatGPT" in hun rapport staat. Allebei klopt niet. Een deel is technisch herkenbaar en zit nu waarschijnlijk al in je analytics, verstopt onder "verwijzend" of "direct". Een ander deel is principieel niet te herleiden. Deze les scheidt die twee, zodat je in de volgende les het herkenbare deel kunt isoleren en in module 7 het onzichtbare deel op een andere manier meet.
 
 ## De kern
 
-Een AI-assistent is voor je website gewoon een verwijzer, net als een nieuwssite die naar je linkt. Klikt iemand in een antwoord op een link naar jouw pagina, dan stuurt de browser meestal een verwijzingsadres mee: het domein waar de bezoeker vandaan kwam. Dat is de referrer. Je analytics ziet dan `chatgpt.com` of `perplexity.ai` als bron en zet het bezoek bij referral-verkeer.
+Een AI-assistent is voor je website gewoon een verwijzer, net als een nieuwssite die naar je linkt. Klikt iemand in een antwoord op een link naar jouw pagina, dan stuurt de browser meestal een verwijzingsadres mee: het domein waar de bezoeker vandaan kwam. Dat is de referrer. Je analytics ziet dan `chatgpt.com` of `perplexity.ai` als bron en zet het bezoek bij verwijzend verkeer.
 
-<Definition term="AI-referral-verkeer">
+<Definition term="Verwijzingen uit AI">
 Bezoeken waarvan de verwijzende bron technisch herkenbaar is als een AI-dienst. Het is het deel van je AI-verkeer dat je in analytics kunt zien. Het is niet het hele AI-verkeer.
 </Definition>
 
 Het probleem: dat verwijzingsadres komt niet altijd mee, en niet elk AI-antwoord leidt tot een klik. Daarom zijn er vier routes, en zie je er maar één goed.
 
 <ConceptDiagram title="Vier routes van AI-antwoord naar je site" steps={[
-  { label: "Klik met referrer", sub: "Zichtbaar als AI-referral", accent: true },
+  { label: "Klik met referrer", sub: "Zichtbaar als verwijzing uit AI", accent: true },
   { label: "Klik zonder referrer", sub: "Belandt bij direct" },
   { label: "AI Overview in Google", sub: "Telt als organisch" },
   { label: "Geen klik, naam onthouden", sub: "Later direct of merkzoekopdracht" },
@@ -29,7 +29,7 @@ Het probleem: dat verwijzingsadres komt niet altijd mee, en niet elk AI-antwoord
 
 De animatie toont de vier routes in stap 1 en 2. **Klik met referrer**: de browser geeft het domein door, soms met een extra parameter zoals een `utm_source`; dit is wat je in de volgende les isoleert. **Klik zonder referrer**: apps en sommige browsers sturen uit privacy-overwegingen geen verwijzingsadres mee, en het bezoek telt als direct.
 
-**AI Overviews in Google**: de verwijzer is gewoon Google, dus analytics zet het bij organisch. Search Console toont sinds 2026 wel apart hoe vaak je in AI Overviews en AI Mode verschijnt, maar niet de klikken. **Geen klik**: de assistent noemt je naam, de klant komt later via je adres (direct) of een merkzoekopdracht (organisch). Dat laatste is zero-click uit module 1, en waarschijnlijk de grootste route van de vier.
+**AI Overviews in Google**: de verwijzer is gewoon Google, dus analytics zet het bij organisch. Search Console toont sinds 2026 wel apart hoe vaak je in AI Overviews en AI Mode verschijnt, maar niet de klikken. **Geen klik**: de assistent noemt je naam, de klant komt later via je adres (direct) of een merkzoekopdracht (organisch). Dat laatste is zoeken zonder klik uit module 1, en waarschijnlijk de grootste route van de vier.
 
 <Callout kind="warning" title="Een ondergrens, geen totaal">
 Wat je in analytics als AI-verkeer labelt, is altijd minder dan wat AI je werkelijk oplevert. Rapporteer het ook zo: "minstens X bezoeken herleidbaar naar een AI-dienst". Wie het als totaal presenteert, onderschat AI structureel en neemt daar beslissingen op.
@@ -41,7 +41,7 @@ Zo kijk je vandaag al, nog voor je een rapport bouwt:
 
 1. **Open je verwijzende bronnen.** In de meeste analytics-tools is er een rapport dat verkeer per bron of per verwijzend domein toont. Sorteer op aantal sessies en scan de lijst op namen van AI-diensten.
 2. **Ken de domeinen.** De bekendste verwijzers zijn `chatgpt.com` (en het oudere `chat.openai.com`), `perplexity.ai`, `copilot.microsoft.com`, `gemini.google.com` en `claude.ai`. Er komen er bij; kijk in je eigen lijst naar namen die je niet kent en zoek op wat het is.
-3. **Let op de parameters.** Staat een naam als `chatgpt.com` in je bronnenlijst onder een ander medium dan referral, dan komt dat door een toegevoegde parameter. Neem beide varianten mee in je definitie.
+3. **Let op de parameters.** Staat een naam als `chatgpt.com` in je bronnenlijst onder een ander medium dan `referral` (verwijzend verkeer), dan komt dat door een toegevoegde parameter. Neem beide varianten mee in je definitie.
 4. **Kijk ook naar direct.** Stijgt direct verkeer zonder dat je iets hebt gedaan, dan kan dat route 2 of 4 zijn. Bewijzen kun je het niet; noteren wel.
 5. **Leg je definitie vast.** Schrijf op welke domeinen en parameters jij als AI-verkeer telt, met datum. Anders is je trend over drie maanden onvergelijkbaar.
 
@@ -74,7 +74,7 @@ Van Dijk Installatie opende voor het eerst het bronnenrapport en vond chatgpt.co
 
 - Een AI-assistent is voor je site een verwijzer; de referrer maakt een klik herkenbaar.
 - Vier routes, waarvan je er één goed ziet. De andere drie zitten verstopt in direct en organisch.
-- AI-referral-verkeer is altijd een ondergrens. Rapporteer het ook zo.
+- Verwijzingen uit AI zijn altijd een ondergrens. Rapporteer het ook zo.
 - Leg je definitie (domeinen, parameters, datum) vast vóór je gaat meten.
 
 ## Volgende les

@@ -4,11 +4,11 @@
 
 Zeven zichtbare factoren, vier kolommen: jij en drie concurrenten die vaker genoemd worden dan jij. Het raster vervangt 'ze zijn groter' door waarnemingen die je kunt controleren en nabouwen.
 
-Vraag uit de monitorset: ______________________   Datum: ___________
+Vraag uit de vragenset: ______________________   Datum: ___________
 
 ## Kies drie concurrenten en één pagina per concurrent
 
-Kies uit het concurrentiebeeld van je AI Visibility Baseline, op wat de antwoorden zeiden, niet op omzet of wie je op beurzen tegenkomt.
+Kies uit het concurrentiebeeld in de nulmeting van je AI-zichtbaarheid, op wat de antwoorden zeiden, niet op omzet of wie je op beurzen tegenkomt.
 
 | Kolom | Wie | Bedrijf | URL van de vergeleken pagina |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Per cel één waarneming van één zin en een score: **0** ontbreekt, **1** aanw
 
 **In de antwoorden** (één factor, vier minuten):
 
-- **Citaties:** in hoeveel van je zestig metingen stond zijn domein of pagina als bron, en welke pagina. Noteer als 'x van 60'. Je eigen cijfer staat al in je baseline.
+- **Citaties:** in hoeveel van je zestig metingen stond zijn domein of pagina als bron, en welke pagina. Noteer als 'x van 60'. Je eigen cijfer staat al in je nulmeting.
 
 Doe je eigen kolom als laatste en met dezelfde strengheid. Score wat er staat, niet wat je weet: veertig projecten in je hoofd en nul op de pagina is een 0 op bewijs. Een systeem leest je pagina, niet je hoofd.
 

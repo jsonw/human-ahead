@@ -1,7 +1,7 @@
-# Meet vandaag je eerste AI referral traffic
+# Meet vandaag je eerste AI-verkeer
 
 - Cursus: SEO + GEO: gevonden worden in Google én AI · Module: GEO-audit en groeisysteem · Les-slug: meet-vandaag-je-eerste-ai-referral-traffic
-- Doel: de kijker haalt in zes minuten uit een standaard analytics-rapport één getal met datum voor AI-referral-verkeer, en weet welke vier dingen dat getal mist.
+- Doel: de kijker haalt in zes minuten uit een standaard analytics-rapport één getal met datum voor verwijzingen uit AI, en weet welke vier dingen dat getal mist.
 - Vorm: schermopname met voice-over; geen talking head
 - Doellengte: 05:48
 
@@ -29,7 +29,7 @@ Links in het menu: Rapporten. Dan Acquisitie, dan Verkeersacquisitie. Je ziet ee
 Klik op de naam van de dimensie boven de eerste kolom. Er opent een lijst. Kies Sessiebron. Nu staat per rij een domein: google, bing, linkedin, en verder naar beneden de kleinere bronnen. Dan rechtsboven het datumbereik. Standaard staat dat op 28 dagen; zet het op de afgelopen 90 dagen. AI-verkeer is bij de meeste MKB-sites nog klein, en in een maand zie je vooral ruis. Negentig dagen is het minimum om iets te kunnen zeggen.
 
 **[02:20 Vijf zoekopdrachten]**
-Boven de tabel staat een zoekvak. Het filtert op 'bevat', dus je hoeft geen volledige domeinnamen te typen. Typ: chatgpt. De tabel krimpt. Bij Mira: één regel, chatgpt.com, elf sessies. Noteer. Wis het zoekvak en typ: perplexity. Drie sessies. Noteer. Copilot: niets. Gemini: niets. Claude: niets. Nul is ook een meting; schrijf het op. Zie je onderweg een bron met 'ai' of 'chat' in de naam die je niet kent, noteer die apart. AI Visibility op het platform herkent naast deze vijf ook Le Chat, You.com, Meta AI en DuckDuckGo AI Chat; als je daar verkeer uit hebt, telt het mee.
+Boven de tabel staat een zoekvak. Het filtert op 'bevat', dus je hoeft geen volledige domeinnamen te typen. Typ: chatgpt. De tabel krimpt. Bij Mira: één regel, chatgpt.com, elf sessies. Noteer. Wis het zoekvak en typ: perplexity. Drie sessies. Noteer. Copilot: niets. Gemini: niets. Claude: niets. Nul is ook een meting; schrijf het op. Zie je onderweg een bron met 'ai' of 'chat' in de naam die je niet kent, noteer die apart. AI-zichtbaarheid op het platform herkent naast deze vijf ook Le Chat, You.com, Meta AI en DuckDuckGo AI Chat; als je daar verkeer uit hebt, telt het mee.
 
 **[04:05 Noteren]**
 Nu de regel. Rechts een spreadsheet, of je definitie-document uit module 6, of een notitie. Datum van vandaag. Periode: 90 dagen. Per bron het aantal. Het totaal. En vóór het totaal het woord 'minstens'. Bij Mira: minstens 14 sessies uit herkenbare AI-bronnen, chatgpt 11, perplexity 3. Dat is je eerste regel. Over een maand doe je dit opnieuw en komt er een tweede onder.
@@ -38,7 +38,7 @@ Nu de regel. Rechts een spreadsheet, of je definitie-document uit module 6, of e
 Waarom 'minstens'? Vier redenen, en ze zijn alle vier groot. Eén: veel assistenten en apps sturen geen verwijzing mee; die bezoeken staan onder direct. Twee: een klant die je naam in een antwoord leest en later je adres intypt, is nooit herleidbaar. Drie: een vermelding zonder klik is in verkeersdata per definitie onzichtbaar. Vier: klikken uit AI Overviews in Google komen binnen als gewoon Google-verkeer, en je kunt ze er niet uit halen. Dit getal is een ondergrens. Daarom meet je in module 7 ook of je in de antwoorden zelf voorkomt.
 
 **[05:25 Outro]**
-Eén regel, met datum, met 'minstens'. Dat is de AI-referral-baseline voor je eindproject, in de kleinste vorm die nog eerlijk is. Mira zette er twee weken later een tweede regel onder: drie nieuwe cliënten die in het kennismakingsgesprek een AI-assistent noemden. Veertien sessies zei weinig. Veertien sessies naast drie cliënten zei: tweede kanaal. In het eindproject komt deze regel naast je andere vier metingen te staan.
+Eén regel, met datum, met 'minstens'. Dat is de nulmeting van je AI-verkeer voor je eindproject, in de kleinste vorm die nog eerlijk is. Mira zette er twee weken later een tweede regel onder: drie nieuwe cliënten die in het kennismakingsgesprek een AI-assistent noemden. Veertien sessies zei weinig. Veertien sessies naast drie cliënten zei: tweede kanaal. In het eindproject komt deze regel naast je andere vier metingen te staan.
 
 ## Schermacties
 
@@ -59,7 +59,7 @@ Eén regel, met datum, met 'minstens'. Dat is de AI-referral-baseline voor je ei
 - 02:30 Vaste lijst rechtsboven met vijf zoektermen; elke term wordt afgevinkt zodra hij is gedaan, met het aantal erachter.
 - 04:20 De regel in de spreadsheet wordt gemarkeerd zodra 'minstens' is getypt.
 - 04:50 Vier regels, één voor één: 'Geen verwijzing meegestuurd: telt als direct', 'Naam onthouden, later ingetypt: nooit herleidbaar', 'Vermelding zonder klik: onzichtbaar', 'AI Overviews: niet te onderscheiden van Google'.
-- 05:30 Onderbalk: 'Eerste regel van je AI-referral-baseline'.
+- 05:30 Onderbalk: 'Eerste regel van de nulmeting van je AI-verkeer'.
 
 ## B-roll
 
@@ -67,9 +67,9 @@ Eén regel, met datum, met 'minstens'. Dat is de AI-referral-baseline voor je ei
 
 ## Downloads bij deze video
 
-- Sjabloon 'Eén regel AI-referral' (spreadsheet met kolommen datum, periode, per bron, totaal, notitie; eerste rij als voorbeeld).
-- Lijst herkende AI-bronnen (de domeinen die AI Visibility herkent, als tekstbestand om in het zoekvak te plakken).
+- Sjabloon 'Eén regel AI-verkeer' (spreadsheet met kolommen datum, periode, per bron, totaal, notitie; eerste rij als voorbeeld).
+- Lijst herkende AI-bronnen (de domeinen die AI-zichtbaarheid herkent, als tekstbestand om in het zoekvak te plakken).
 
 ## Transcriptconcept
 
-Zes minuten, één getal: hoeveel bezoek kwam er in de afgelopen negentig dagen vanuit AI-assistenten op je site. In Google Analytics 4 open je Rapporten, Acquisitie, Verkeersacquisitie. De tabel toont kanaalgroepen; daar zit AI-verkeer verstopt onder verwijzend. Klik op de dimensienaam boven de eerste kolom en kies Sessiebron, zodat je domeinen ziet. Zet het datumbereik op negentig dagen; een maand toont bij de meeste MKB-sites alleen ruis. In het zoekvak boven de tabel typ je achter elkaar chatgpt, perplexity, copilot, gemini en claude, en je noteert per keer het aantal sessies. Nul is ook een meting. Bij Mira Coaching: chatgpt elf, perplexity drie, de rest nul. Schrijf één regel op: datum, periode, per bron, totaal, en het woord 'minstens' ervoor. Minstens veertien. Dat woord staat er om vier redenen: veel assistenten sturen geen verwijzing mee en tellen als direct; wie je naam onthoudt en later je adres intypt, is nooit herleidbaar; een vermelding zonder klik is onzichtbaar in verkeersdata; en klikken uit AI Overviews zijn niet te onderscheiden van gewoon Google-verkeer. Het getal is een ondergrens, en daarom meet je in module 7 ook zichtbaarheid in de antwoorden zelf. Deze regel is de AI-referral-baseline voor je eindproject, in de kleinste vorm die nog eerlijk is. Mira zette er twee weken later drie cliënten naast die een AI-assistent als vindbron noemden; toen was veertien geen klein getal meer, maar een tweede kanaal waarvan het rapport het grootste deel niet ziet.
+Zes minuten, één getal: hoeveel bezoek kwam er in de afgelopen negentig dagen vanuit AI-assistenten op je site. In Google Analytics 4 open je Rapporten, Acquisitie, Verkeersacquisitie. De tabel toont kanaalgroepen; daar zit AI-verkeer verstopt onder verwijzend. Klik op de dimensienaam boven de eerste kolom en kies Sessiebron, zodat je domeinen ziet. Zet het datumbereik op negentig dagen; een maand toont bij de meeste MKB-sites alleen ruis. In het zoekvak boven de tabel typ je achter elkaar chatgpt, perplexity, copilot, gemini en claude, en je noteert per keer het aantal sessies. Nul is ook een meting. Bij Mira Coaching: chatgpt elf, perplexity drie, de rest nul. Schrijf één regel op: datum, periode, per bron, totaal, en het woord 'minstens' ervoor. Minstens veertien. Dat woord staat er om vier redenen: veel assistenten sturen geen verwijzing mee en tellen als direct; wie je naam onthoudt en later je adres intypt, is nooit herleidbaar; een vermelding zonder klik is onzichtbaar in verkeersdata; en klikken uit AI Overviews zijn niet te onderscheiden van gewoon Google-verkeer. Het getal is een ondergrens, en daarom meet je in module 7 ook zichtbaarheid in de antwoorden zelf. Deze regel is de nulmeting van je AI-verkeer voor je eindproject, in de kleinste vorm die nog eerlijk is. Mira zette er twee weken later drie cliënten naast die een AI-assistent als vindbron noemden; toen was veertien geen klein getal meer, maar een tweede kanaal waarvan het rapport het grootste deel niet ziet.

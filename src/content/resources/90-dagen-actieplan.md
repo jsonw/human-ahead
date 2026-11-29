@@ -2,17 +2,17 @@
 
 *Human Ahead · Cursus 3 — SEO + GEO · Module 11, Eindproject Vindbaarheidsplan voor Google en AI*
 
-Het werkboek voor het eindproject: één pagina per deliverable, de actielijst in drie blokken en het meetdashboard. Geen nieuw werk; alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen.
+Het werkboek voor het eindproject: één pagina per oplevering, de actielijst in drie blokken en het meetdashboard. Geen nieuw werk; alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen.
 
 ## Voorblad
 
 Bedrijf: ______________________   Datum: ___________   Versie: ______   Her-audit op dag 91: ___________
 
-Methode in één zin per meting (organisch, AI-referral, zichtbaarheid, audit): ______________________
+Methode in één zin per meting (organisch, verwijzingen uit AI, zichtbaarheid, audit): ______________________
 
 > Alle cijfers zijn ondergrenzen of interne meetlatten; dit document voorspelt geen rankings.
 
-## 1. SEO-baseline
+## 1. SEO-nulmeting
 
 Laatste drie volledige maanden uit Search Console en analytics.
 
@@ -31,7 +31,7 @@ Tien zoekopdrachten met de meeste vertoningen: ______________________
 - [ ] Kernpagina's geven 200
 - [ ] Laadtijd acceptabel
 
-## 2. AI-referral-baseline
+## 2. Nulmeting van AI-verkeer
 
 Definitie van AI-verkeer, met datum: ______________________
 
@@ -45,9 +45,9 @@ Conversies uit het segment: ______   Formulier- en telefoonantwoorden 'via AI-as
 
 Het woord 'minstens' staat voor elk aantal: wat zonder klik of verwijzer binnenkomt, zie je niet.
 
-## 3. AI-visibility-baseline
+## 3. Nulmeting van AI-zichtbaarheid
 
-Uit het sjabloon Monitorset, ongewijzigd. Set bevroren tot: ___________
+Uit het sjabloon Vragenset, ongewijzigd. Set bevroren tot: ___________
 
 Vermelding: ______ van 60 (______%)
 
@@ -59,7 +59,7 @@ Top vijf concurrenten met aantal vermeldingen: ______________________
 
 Bevindingen (maximaal vijf, elk met module): ______________________
 
-Volgende meetdatum: ___________   Klopt het totaalaandeel met AI Visibility? ja / nee
+Volgende meetdatum: ___________   Klopt het totaalaandeel met AI-zichtbaarheid? ja / nee
 
 ## 4. Concurrentiebenchmark
 
@@ -85,7 +85,7 @@ Interpretatie per pagina, in deze vorm: 'Op onze checklist van zichtbare factore
 
 ## 6. Van bevinding naar taak
 
-Vier bronnen, één lijst: het Actieplan-blok van de audit, de factor uit de benchmark, de bevindingen uit de baseline, de afwijkingen uit de Kanaalchecklist. Aantal bevindingen: ______
+Vier bronnen, één lijst: het Actieplan-blok van de audit, de factor uit de benchmark, de bevindingen uit de nulmeting van je AI-zichtbaarheid, de afwijkingen uit de kanaalchecklist. Aantal bevindingen: ______
 
 Een taak zegt wat er straks staat en hoe iemand anders controleert dat hij af is. Niet 'Organization-schema ontbreekt' maar 'Organization-schema op alle pagina's met naam, adres, telefoon en sameAs; gecontroleerd in een testtool'.
 
@@ -130,9 +130,9 @@ Na dag 90: ______________________
 
 Eén rij per maand. Vijf dimensies los van elkaar: niet optellen, niet middelen, geen 'AI-score'.
 
-| Maand | Organisch zoekverkeer | AI-referral (minstens) | Vermelding (x van 60) | Citatie (x van 60) | Audit per pagina | Formulieren | Notitie |
+| Maand | Organisch zoekverkeer | Verwijzingen uit AI (minstens) | Vermelding (x van 60) | Citatie (x van 60) | Audit per pagina | Formulieren | Notitie |
 |---|---|---|---|---|---|---|---|
-| Baseline | | | | | | | |
+| Nulmeting | | | | | | | |
 | | | | | | | | |
 | | | | | | | | |
 | | | | | | | | |

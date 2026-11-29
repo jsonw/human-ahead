@@ -84,4 +84,4 @@ Lees het canvas daarna hardop voor aan iemand die je bedrijf niet van binnen ken
 - Plak het canvas in een nieuw gesprek met de prompt Canvas-criticus uit de les: per vak twee vragen, één aanwijzing waar het te algemeen is, één aanname zonder bewijs. Beantwoord in je eigen woorden.
 - Laat het model in een nieuw gesprek je doelgroep spelen en lees je positioneringszin voor: 'Wat betekent dit voor jou? Geloof je het?' Het speelt de gemiddelde klant; verrassingen zijn hypotheses voor module 2, geen klantonderzoek.
 - Herschrijf zelf. Groeit het canvas naar twee pagina's, dan heb je een notitie, geen strategie.
-- Bewaar het met datum. Na het klantonderzoek pas je vak 3 aan; meestal is dat nodig. Dit is deliverable één van het eindproject.
+- Bewaar het met datum. Na het klantonderzoek pas je vak 3 aan; meestal is dat nodig. Dit is de eerste oplevering van het eindproject.

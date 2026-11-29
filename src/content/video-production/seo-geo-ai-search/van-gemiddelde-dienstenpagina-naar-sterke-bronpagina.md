@@ -1,6 +1,6 @@
 # Van gemiddelde dienstenpagina naar sterke bronpagina
 
-- Cursus: SEO + GEO: gevonden worden in Google én AI · Module: Schrijven voor mensen, search en AI · Les-slug: van-gemiddelde-dienstenpagina-naar-sterke-bronpagina
+- Cursus: SEO + GEO: gevonden worden in Google én AI · Module: Schrijven voor mensen, zoekmachines en AI · Les-slug: van-gemiddelde-dienstenpagina-naar-sterke-bronpagina
 - Doel: de kijker ziet in één doorlopende sessie hoe een gewone MKB-dienstenpagina wordt herschreven tot een pagina die een klantvraag beantwoordt, bewijs levert en citeerbaar is, en doet elke stap mee met zijn eigen pagina.
 - Vorm: schermopname met voice-over; korte talking-head opening en afsluiting
 - Doellengte: 32:00
@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | 00:00 | Wat we gaan doen | Talking head. Daarna split screen: de bestaande pagina "Kantoorinrichting" van Studio Noord links, een leeg document rechts. |
 | 01:30 | Stap 1: de vraag en de diagnose | Aanvraagmails van Studio Noord (geanonimiseerd) naast elkaar; de vraag wordt getypt in het document. Tweeminutentest op de bestaande pagina, drie keer nee aangekruist. |
-| 05:30 | Stap 2: het antwoordblok | Kernpunten getypt. Prompt in de AI-assistent. Output verschijnt. "Al meer dan tien jaar ervaring" wordt gemarkeerd en handmatig verwijderd. |
+| 05:30 | Stap 2: het antwoordblok | Kernpunten getypt. Prompt in de AI-assistent. Het resultaat verschijnt. "Al meer dan tien jaar ervaring" wordt gemarkeerd en handmatig verwijderd. |
 | 11:00 | Stap 3: koppenstructuur | CMS-editor. Vetgedrukte regels worden omgezet in Kop 2. Koppen herschreven als deelvragen. Alleen-koppen-lezen demonstratie. Visie-alinea geknipt en geplakt naar de Over-pagina. |
 | 15:30 | Stap 4: bewijs | Projectoverzicht (spreadsheet, geanonimiseerd) met filter op 2024–2026. Telling 14 van 18. Cijferzin getypt volgens drie regels. Drie projectbeschrijvingen geschreven. |
 | 21:30 | Stap 5: citeerbare zinnen en FAQ | Drie zinnen gekopieerd naar een leeg document, gecontroleerd op de vier eigenschappen. Eén herschreven. FAQ: aanvraagmails open, vier vragen gekozen, zeven oude vragen verwijderd. |
@@ -31,7 +31,7 @@ Nu de tweeminutentest op de bestaande pagina. Welke vraag beantwoordt hij? Ik ka
 **[05:30 – Stap 2]**
 Het antwoordblok. Ik heb drie kernpunten uit het hoofd van Sam en uit zijn projectoverzicht: een prijsindicatie per werkplek voor advies, een bandbreedte als alles nieuw moet, en het cijfer dat in de meeste projecten ongeveer de helft van het meubilair blijft. Die drie typ ik in de prompt die je in de les vindt. Let op de laatste regel: voeg geen bedragen, percentages of beweringen toe.
 
-Hier is de output. Zin één: het antwoord met de voorwaarde. Goed. Zin twee: wanneer het anders ligt. Goed. En dan: "Met al meer dan tien jaar ervaring..." Dat stond niet in mijn kernpunten. Het model heeft het toegevoegd omdat het plausibel klinkt. Ik vraag geen nieuwe versie; ik haal de zin zelf weg. Dit is de regel voor de hele sessie: alles wat je niet hebt aangeleverd, gaat eruit.
+Hier is het resultaat. Zin één: het antwoord met de voorwaarde. Goed. Zin twee: wanneer het anders ligt. Goed. En dan: "Met al meer dan tien jaar ervaring..." Dat stond niet in mijn kernpunten. Het model heeft het toegevoegd omdat het plausibel klinkt. Ik vraag geen nieuwe versie; ik haal de zin zelf weg. Dit is de regel voor de hele sessie: alles wat je niet hebt aangeleverd, gaat eruit.
 
 **[11:00 – Stap 3]**
 Nu de structuur. In het CMS zie je dat de oude koppen eigenlijk vetgedrukte regels zijn. Voor een systeem is dat gewone tekst. Ik maak ze echte koppen, Kop 2, en herformuleer ze als de deelvragen: waar het bedrag van afhangt, wat hergebruik in de praktijk betekent, drie recente projecten, hoe een traject verloopt, veelgestelde vragen. Dan de test: ik lees alleen de koppen. Klopt het verhaal? Ja. Dan pas verhuis ik de bestaande tekst naar de juiste secties. De visie-alinea past nergens. Hij gaat naar de Over-pagina, waar hij thuishoort. Niet weg, wel weg van hier.
@@ -63,7 +63,7 @@ Wat je nu meet: of de pagina geïndexeerd is, in Search Console. Of bezoekers la
 3. Typ de paginavraag in het document.
 4. Voer de tweeminutentest uit: drie vragen typen, drie keer "nee" erachter, datum erbij.
 5. Typ de drie kernpunten; open de AI-assistent; plak de prompt uit de les met de kernpunten ingevuld.
-6. Markeer in de output de zin over ervaring; verwijder handmatig; plak het antwoordblok in het CMS.
+6. Markeer in het resultaat de zin over ervaring; verwijder handmatig; plak het antwoordblok in het CMS.
 7. In het CMS: selecteer elke vetgedrukte regel, zet om naar Kop 2, herschrijf als deelvraag.
 8. Zoom in op alleen de koppen (inhoudsopgave-weergave of handmatig scrollen).
 9. Knip de visie-alinea, open de Over-pagina in een tweede tab, plak.
