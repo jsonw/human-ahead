@@ -130,6 +130,65 @@
   --ease-exit: cubic-bezier(0.5, 0, 0.75, 0);
 }
 
+/* Een eigen thema op één element (bijv. de donkere vertelkaart): de Tailwind-kleuren
+   worden op :root vastgezet, dus hier opnieuw aan de tokens van dat element gekoppeld. */
+[data-theme]:not(:root) {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-muted: var(--bg-muted);
+  --color-bg-inverse: var(--bg-inverse);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-edge: var(--edge);
+  --color-groove: var(--groove);
+  --color-stage: var(--stage);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-info: var(--info);
+  --color-info-text: var(--info-text);
+  --color-info-soft: var(--info-soft);
+  --color-ok: var(--ok);
+  --color-ok-text: var(--ok-text);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-text: var(--warn-text);
+  --color-warn-soft: var(--warn-soft);
+  --color-error: var(--error);
+  --color-error-text: var(--error-text);
+  --color-error-soft: var(--error-soft);
+  --color-coral: var(--error);
+  --color-coral-text: var(--error-text);
+  --color-coral-soft: var(--error-soft);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-mint: var(--tint-mint);
+  --color-tint-lavender: var(--tint-lavender);
+  --color-tint-lemon: var(--tint-lemon);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-clay: var(--tint-clay);
+  --color-ink-sky: var(--ink-sky);
+  --color-ink-peach: var(--ink-peach);
+  --color-ink-mint: var(--ink-mint);
+  --color-ink-lavender: var(--ink-lavender);
+  --color-ink-lemon: var(--ink-lemon);
+  --color-ink-rose: var(--ink-rose);
+  --color-ink-clay: var(--ink-clay);
+  --color-line-sky: var(--line-sky);
+  --color-line-peach: var(--line-peach);
+  --color-line-mint: var(--line-mint);
+  --color-line-lavender: var(--line-lavender);
+  --color-line-lemon: var(--line-lemon);
+  --color-line-rose: var(--line-rose);
+  --color-line-clay: var(--line-clay);
+}
+
+
 :root {
   color-scheme: light;
   /* Neutralen: warm papier en inkt */

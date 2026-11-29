@@ -722,10 +722,13 @@ export function CanvasStage({
               y2 = ocy;
             } else {
               const below = ncy > ocy;
+              // Onder het object staat het label: het lijntje begint onder die naam, niet erdoorheen.
+              const lab = below && id ? root.querySelector<SVGGElement>(`[data-scene] [data-label-for="${CSS.escape(id)}"]`)?.getBoundingClientRect() : null;
+              const bottom = lab && lab.height > 1 && lab.top < ob.bottom + 40 ? Math.max(ob.bottom, lab.bottom) : ob.bottom;
               x1 = Math.min(Math.max(ocx, nb.left + 18), nb.right - 18);
               y1 = below ? nb.top : nb.bottom;
               x2 = ocx;
-              y2 = below ? ob.bottom + 4 : ob.top - 4;
+              y2 = below ? bottom + 4 : ob.top - 4;
             }
             const gap = Math.hypot(x2 - x1, y2 - y1);
             // Alleen een kort lijntje: een lange lijn dwars over het model maakt het beeld onrustig.
@@ -1047,7 +1050,8 @@ export function CanvasStage({
           <div
             ref={note}
             key={`${beatKey}:${curBeat}`}
-            className={cn("z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-line-strong bg-bg-elevated p-5 text-fg shadow-raised transition-opacity duration-200 lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]", (hold || selected) && "lg:pointer-events-none lg:opacity-0")}
+            data-theme="dark"
+            className={cn("z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-line-strong bg-bg-muted p-5 text-fg shadow-raised transition-opacity duration-200 lg:absolute lg:left-0 lg:top-0 lg:m-0 lg:w-[min(26rem,calc(100%-32px))]", (hold || selected) && "lg:pointer-events-none lg:opacity-0")}
             onPointerEnter={() => setNoteHover(true)}
             onPointerLeave={() => setNoteHover(false)}
             onFocus={() => setNoteHover(true)}
@@ -1063,7 +1067,7 @@ export function CanvasStage({
               {/* De stand van de momenten, in de kaart zelf: één plek om te lezen. Een eerder moment opnieuw kan. */}
               <span className="flex items-center gap-1" role="group" aria-label="Momenten in deze stap">
                 {story!.map((b, i) => (
-                  <button key={i} type="button" onClick={() => goBeat(i)} disabled={i > curBeat} aria-label={`Moment ${i + 1} opnieuw: ${b.say}`} aria-current={i === curBeat ? "step" : undefined} className={cn("h-1.5 rounded-full transition-all disabled:cursor-default", i === curBeat ? "w-6 bg-fg" : i < curBeat ? "w-3 bg-fg-subtle hover:bg-fg-muted" : "w-3 bg-bg-muted")} />
+                  <button key={i} type="button" onClick={() => goBeat(i)} disabled={i > curBeat} aria-label={`Moment ${i + 1} opnieuw: ${b.say}`} aria-current={i === curBeat ? "step" : undefined} className={cn("h-1.5 rounded-full transition-all disabled:cursor-default", i === curBeat ? "w-6 bg-fg" : i < curBeat ? "w-3 bg-fg-subtle hover:bg-fg-muted" : "w-3 bg-line-strong")} />
                 ))}
               </span>
               <span className="text-[13px] font-medium tabular-nums text-fg-muted">
@@ -1075,7 +1079,7 @@ export function CanvasStage({
               {storyBeat.say}
             </p>
             {storyBeat.lines && (
-              <ul className={cn("mt-3 space-y-1.5 rounded-[12px] px-3.5 py-2.5", storyBeat.tag ? STORY_TAG[storyBeat.tag].soft : "bg-bg-muted")}>
+              <ul className={cn("mt-3 space-y-1.5 rounded-[12px] px-3.5 py-2.5", storyBeat.tag ? STORY_TAG[storyBeat.tag].soft : "bg-bg-elevated")}>
                 {storyBeat.lines.map((l) => (
                   <li key={l} className={cn("text-[16px] leading-snug text-fg", storyBeat.lines!.length > 1 && "flex gap-2 before:mt-[0.55em] before:size-1.5 before:shrink-0 before:rounded-full before:bg-fg-subtle")}>
                     {l}
@@ -1086,7 +1090,7 @@ export function CanvasStage({
             {storyBeat.tag === "meting" && <p className="mt-2 text-[13px] text-fg-muted">Voorbeeldcijfers, verzonnen voor deze les.</p>}
             <div className="mt-3 flex items-center gap-2">
               {!reduced && (
-                <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-bg-muted hover:text-fg pointer-coarse:h-11" data-story-replay>
+                <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-line hover:text-fg pointer-coarse:h-11" data-story-replay>
                   <RotateCcw className="size-3.5" aria-hidden />
                   Nog eens
                 </button>
