@@ -1,12 +1,12 @@
 ## Wat je leert
 
-- Hoe je de leadflow uit de vorige les vertaalt naar je eigen formulier, CRM en categorieën.
+- Hoe je de leadopvolging uit de vorige les vertaalt naar je eigen formulier, CRM en categorieën.
 - Waar je afwijkt van het voorbeeld en waar je dat beter niet doet.
 - Hoe je stap voor stap test, zodat je aan het eind weet dat het werkt en niet hoopt dat het werkt.
 
 ## Waarom dit belangrijk is
 
-Meekijken is begrijpen. Meebouwen is kunnen. In deze les bouw je dezelfde flow als in de vorige les, maar dan met jouw systemen en jouw aanvragen. Werk stap voor stap en rond elke stap af voor je verdergaat; deze tekst is je checklist tijdens het bouwen. Reken op een uur, langer als een koppeling tegenwerkt. Dat is normaal, en de uitzonderingen die je onderweg tegenkomt zijn precies de dingen die je in productie anders pas zou merken.
+Meekijken is begrijpen. Meebouwen is kunnen. In deze les bouw je dezelfde workflow als in de vorige les, maar dan met jouw systemen en jouw aanvragen. Werk stap voor stap en rond elke stap af voor je verdergaat; deze tekst is je checklist tijdens het bouwen. Reken op een uur, langer als een koppeling tegenwerkt. Dat is normaal, en de uitzonderingen die je onderweg tegenkomt zijn precies de dingen die je in productie anders pas zou merken.
 
 Voordat je begint, leg je drie dingen naast je: de procestekening uit module 1, de testset van twintig berichten uit module 4, en de workflow die je in module 2 begon en in module 4 en 6 hebt uitgebreid. Je bouwt verder op die workflow; je begint niet opnieuw.
 
@@ -23,7 +23,7 @@ Voordat je begint, leg je drie dingen naast je: de procestekening uit module 1, 
 <BuildStep n={1} title="Vertaal de zes blokken naar jouw situatie" minutes={8}>
 Vul op papier in: welk formulier (of welke inbox) is je trigger en welke velden komen er binnen? Welke categorieën passen bij jouw aanvragen (drie tot vijf, plus ONZEKER), en welke velden wil je extraheren? Waar moet de lead terechtkomen: een CRM, of voorlopig een spreadsheet? Wie leest en verstuurt het concept, en in welke mailbox? Wie krijgt de opvolgtaak?
 
-Een spreadsheet als CRM is voor je eerste versie prima. Het gaat erom dat de flow werkt; het systeem waar de lead landt, wissel je later zonder de rest te raken. Dat is het voordeel van denken in blokken.
+Een spreadsheet als CRM is voor je eerste versie prima. Het gaat erom dat de workflow werkt; het systeem waar de lead landt, wissel je later zonder de rest te raken. Dat is het voordeel van denken in blokken.
 </BuildStep>
 
 <BuildStep n={2} title="Trigger, noodstop, ontdubbeling en eerste log" minutes={10}>
@@ -49,7 +49,7 @@ Test met je twintig berichten uit module 4. Noteer de score. Zestien of meer goe
 <BuildStep n={4} title="Routering, CRM en de controle op onvolledige leads" minutes={12}>
 Bouw de vertakking op CATEGORIE. Bepaal per categorie: stop, melding, of door. Alleen de categorieën die een echte aanvraag zijn, gaan door naar het CRM en het concept.
 
-Vóór de CRM-stap: controleer of het e-mailadres geldig is (bevat een apenstaart en een punt erna). Zo niet: melding 'onvolledige lead' met wat er wél is, en stop. Dan de CRM-stap: zoek op e-mail, bestaat het dan notitie toevoegen, anders aanmaken met bron en geëxtraheerde velden. Timeout 20 seconden, drie retries. Faalt het: rij in het tabblad 'wachtrij' en melding naar het storingskanaal.
+Vóór de CRM-stap: controleer of het e-mailadres geldig is (bevat een apenstaart en een punt erna). Zo niet: melding 'onvolledige lead' met wat er wél is, en stop. Dan de CRM-stap: zoek op e-mail, bestaat het dan notitie toevoegen, anders aanmaken met bron en geëxtraheerde velden. Time-out 20 seconden, drie herhaalpogingen. Faalt het: rij in het tabblad 'wachtrij' en melding naar het storingskanaal.
 
 Test: een inzending met een nep-e-mailadres (moet stoppen met melding), een inzending van een bestaand contact (moet een notitie geven, geen dubbel contact), en een inzending terwijl je de CRM-sleutel tijdelijk ongeldig hebt gemaakt (moet in de wachtrij komen).
 </BuildStep>
@@ -67,7 +67,7 @@ Als een concept zo compleet is dat je het blind zou versturen, is dat een reden 
 </WatchPoint>
 
 <BuildStep n={6} title="Samenvatting, stilte-alarm en live" minutes={8}>
-Kopieer de samenvatting-workflow uit module 6 en richt hem op de log van deze flow. Controleer het stilte-alarm. Zet de workflow aan en wissel in je formuliertool van testadres naar productieadres. Stuur één echte testinzending via de live website. Volg hem door de log: ontvangen, label, CRM, concept, melding, taak.
+Kopieer de samenvatting-workflow uit module 6 en richt hem op de log van deze workflow. Controleer het stilte-alarm. Zet de workflow aan en wissel in je formuliertool van testadres naar productieadres. Stuur één echte testinzending via de live website. Volg hem door de log: ontvangen, label, CRM, concept, melding, taak.
 
 Laat hem daarna een week draaien met de goedkeuring erin en kijk elke ochtend naar de vijf regels. Pas daarna is het eindproject aan de beurt.
 </BuildStep>
@@ -78,7 +78,7 @@ Laat hem daarna een week draaien met de goedkeuring erin en kijk elke ochtend na
   "Noodstop en ontdubbeling direct na de trigger, getest met dubbele inzending en met UIT",
   "Kwalificatie scoort zestien of meer op mijn twintig testberichten; fouten zitten in twijfelgevallen",
   "Ongeldig e-mailadres stopt met een melding; bestaand contact krijgt een notitie, geen dubbel",
-  "CRM-stap heeft timeout, retries en een wachtrij; getest met een ongeldige sleutel",
+  "CRM-stap heeft time-out, herhaalpogingen en een wachtrij; getest met een ongeldige sleutel",
   "Concept gaat naar de concepten-map van de verzender, nooit naar de lead; verboden op prijzen en beloftes staan erin",
   "Interne melding en opvolgtaak komen aan met label, velden en links",
   "Dagelijkse samenvatting en stilte-alarm draaien; productieadres staat in het formulier",
@@ -93,4 +93,4 @@ Laat hem daarna een week draaien met de goedkeuring erin en kijk elke ochtend na
 
 ## Volgende les
 
-Je flow draait. In het **Eindproject: Mijn eerste AI-automatisering** maak je er iets van dat een collega kan overnemen: het architectuurcanvas, de afgevinkte betrouwbaarheidschecklist, documentatie op één pagina, en een noodstop die iemand anders durft te gebruiken. Dat is het verschil tussen iets dat werkt en iets dat in productie is.
+Je workflow draait. In het **Eindproject: Mijn eerste AI-automatisering** maak je er iets van dat een collega kan overnemen: het architectuurcanvas, de afgevinkte betrouwbaarheidschecklist, documentatie op één pagina, en een noodstop die iemand anders durft te gebruiken. Dat is het verschil tussen iets dat werkt en iets dat in productie is.

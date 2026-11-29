@@ -2,7 +2,7 @@
 
 *Human Ahead · Cursus 5 — Content maken met AI · Module 3 Merkstemsysteem*
 
-Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of custom assistent, en verbeter het profiel in plaats van de tekst.
+Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of eigen assistent, en verbeter het profiel in plaats van de tekst.
 
 Bedrijf: ______________________   Versie: v____   Datum: ___________   Eigenaar: ______________________
 
@@ -47,7 +47,7 @@ Eigen verboden woorden, uit je correctielogboek:
 4. ______________________
 5. ______________________
 
-Standaard don't-lijst (hoort in elk profiel; dit zijn de patronen die lezers als eerste herkennen als AI):
+Standaardlijst met don'ts (hoort in elk profiel; dit zijn de patronen die lezers als eerste herkennen als AI):
 
 - Geen aanloop vóór de kern; de eerste zin is al inhoud
 - Geen inleidende alinea die het onderwerp aankondigt

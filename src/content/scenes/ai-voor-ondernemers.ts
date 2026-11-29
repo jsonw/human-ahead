@@ -379,7 +379,7 @@ export const drieFasenKlantcontactScene = buildScene({
     why: "Deze module gaat over waar AI waarde oplevert. Je begint bij klantcontact, omdat daar tijd te winnen is en vertrouwen op het spel staat.",
     learn: ["De drie fasen van elk klantcontact: ervoor, het moment, erna", "Waar AI tijd wint zonder dat het contact eronder lijdt", "Wat AI wel en niet doet bij een boze klant"],
     doing: "Je volgt één offertetraject door drie fasen en kiest wat AI doet met een boze mail.",
-    takeaway: "Eén regel voor marketing, sales en service. In de volgende les zie je hetzelfde voor operations, administratie en research.",
+    takeaway: "Eén regel voor marketing, sales en service. In de volgende les zie je hetzelfde voor bedrijfsvoering, administratie en onderzoek.",
   },
   outcomes: ["De drie fasen van elk klantcontact: ervoor, het moment, erna.", "Waar AI tijd wint zonder dat de klant iets merkt dat hij niet wil merken.", "De regel voor marketing, sales en service in één zin."],
   objects: [
@@ -412,8 +412,8 @@ export const drieFasenKlantcontactScene = buildScene({
       badge: "techniek",
       lead: "De fase vóór het contact: hier zit het meeste werk.",
       takeaway: "Alles wat AI vooraf klaarzet, lees jij voordat de klant iets ziet.",
-      example: { kind: "list", title: "Wat AI vóór een verkoopgesprek klaarzet", at: "ai-voor", items: [{ text: "Drie dingen over de prospect, uit hun eigen website" }, { text: "Drie varianten van de onderwerpregel voor je uitnodiging" }, { text: "Een offerteconcept uit jouw sjabloon" }, { text: "De vier bezwaren die je waarschijnlijk hoort" }], takeaway: "Alles op deze lijst lees jij voordat de klant iets ziet." },
-      body: ["Onderzoek naar een prospect, drie varianten van een onderwerpregel, een offerteconcept uit jouw sjabloon, een lijst waarschijnlijke bezwaren. Alles wat hier ontstaat, lees jij voordat iemand anders het ziet."],
+      example: { kind: "list", title: "Wat AI vóór een verkoopgesprek klaarzet", at: "ai-voor", items: [{ text: "Drie dingen over de potentiële klant, uit hun eigen website" }, { text: "Drie varianten van de onderwerpregel voor je uitnodiging" }, { text: "Een offerteconcept uit jouw sjabloon" }, { text: "De vier bezwaren die je waarschijnlijk hoort" }], takeaway: "Alles op deze lijst lees jij voordat de klant iets ziet." },
+      body: ["Onderzoek naar een potentiële klant, drie varianten van een onderwerpregel, een offerteconcept uit jouw sjabloon, een lijst waarschijnlijke bezwaren. Alles wat hier ontstaat, lees jij voordat iemand anders het ziet."],
       story: [
         { at: "ai-voor", state: { "ai-voor": "ok" }, tag: "voorbeeld", say: "Vóór een verkoopgesprek zet AI veel voor je klaar.", lines: ["Drie dingen over de mogelijke klant, uit hun eigen website", "Drie varianten van de onderwerpregel voor je uitnodiging", "Een offerteconcept uit jouw sjabloon", "De vier bezwaren die je waarschijnlijk hoort"] },
         { at: "jij", flow: [["ai-voor", "jij", "response"]], highlight: ["jij"], tag: "let-op", say: "Alles wat hier ontstaat, lees jij voordat iemand anders het ziet. Daarom is het risico hier klein." },
@@ -493,7 +493,7 @@ export const impactInspanningScene = buildScene({
   objects: [
     { id: "kans", kind: "prompt", label: "Een kans", sub: "bijv. offertes voorbereiden", about: "Een concrete taak waar AI misschien tijd wint, zoals offertes voorbereiden." },
     { id: "niet", kind: "guardrail", label: "Niet-lijst", sub: "gaat vóór de matrix", about: "De lijst met wat je nooit aan AI geeft; die toets komt vóór de matrix." },
-    { id: "quick", kind: "trigger", label: "Quick win", sub: "hoge impact, lage inspanning", about: "Hoge impact, lage inspanning: hier begin je, met resultaat binnen een maand." },
+    { id: "quick", kind: "trigger", label: "Snelle winst", sub: "hoge impact, lage inspanning", about: "Hoge impact, lage inspanning: hier begin je, met resultaat binnen een maand." },
     { id: "strategisch", kind: "workflow", label: "Strategisch", sub: "plannen, één tegelijk", about: "Hoge impact, hoge inspanning: de moeite waard, maar gepland en één tegelijk." },
     { id: "experiment", kind: "eval", label: "Experimenteel", sub: "vrijdagmiddag", about: "Lage impact, lage inspanning: iets om op een vrijdagmiddag uit te proberen." },
     { id: "vermijd", kind: "warning", label: "Vermijden", sub: "opschrijven waarom", about: "Lage impact, hoge inspanning: je doet het niet en schrijft op waarom." },
@@ -506,13 +506,13 @@ export const impactInspanningScene = buildScene({
       badge: "idee",
       lead: "Twee vragen zetten elke kans in een vak.",
       takeaway: "Hoge impact en lage inspanning: daar begin je.",
-      example: { kind: "table", title: "Vier kansen, vier vakken", at: "quick", head: ["Kans", "Impact", "Inspanning", "Vak"], rows: [["Offertes voorbereiden", "hoog", "laag", "quick win"], ["Klantenservice met eigen chatbot", "hoog", "hoog", "strategisch"], ["Social posts in drie tonen testen", "laag", "laag", "experimenteel"], ["Eigen model trainen op je archief", "laag", "hoog", "vermijden"]], takeaway: "Dezelfde twee vragen zetten elke kans in een eigen vak." },
+      example: { kind: "table", title: "Vier kansen, vier vakken", at: "quick", head: ["Kans", "Impact", "Inspanning", "Vak"], rows: [["Offertes voorbereiden", "hoog", "laag", "snelle winst"], ["Klantenservice met eigen chatbot", "hoog", "hoog", "strategisch"], ["Socialmediaposts in drie tonen testen", "laag", "laag", "experimenteel"], ["Eigen model trainen op je archief", "laag", "hoog", "vermijden"]], takeaway: "Dezelfde twee vragen zetten elke kans in een eigen vak." },
       body: ["Impact: wat levert het op als het werkt? Inspanning: wat kost het om het werkend te krijgen én te houden? Samen geven ze vier vakken."],
       story: [
         { at: "quick", show: ["quick"], tag: "definitie", say: "Impact: wat levert het op als het werkt? Inspanning: wat kost het om het werkend te krijgen én te houden?" },
-        { at: "quick", tag: "voorbeeld", say: "Quick win: hoge impact, lage inspanning. Hier begin je.", lines: ["Offertes voorbereiden uit je sjabloon"] },
+        { at: "quick", tag: "voorbeeld", say: "Snelle winst: hoge impact, lage inspanning. Hier begin je.", lines: ["Offertes voorbereiden uit je sjabloon"] },
         { at: "strategisch", show: ["strategisch"], tag: "voorbeeld", say: "Strategisch: hoge impact, hoge inspanning. Die plan je, één tegelijk.", lines: ["Klantenservice met een eigen chatbot"] },
-        { at: "experiment", show: ["experiment", "vermijd"], say: "Experimenteel: lage impact, lage inspanning, voor een vrijdagmiddag. Vermijden: lage impact, hoge inspanning. Schrijf op waarom.", lines: ["Experimenteel: social posts in drie tonen testen", "Vermijden: een eigen model trainen op je archief"] },
+        { at: "experiment", show: ["experiment", "vermijd"], say: "Experimenteel: lage impact, lage inspanning, voor een vrijdagmiddag. Vermijden: lage impact, hoge inspanning. Schrijf op waarom.", lines: ["Experimenteel: socialmediaposts in drie tonen testen", "Vermijden: een eigen model trainen op je archief"] },
       ],
     },
     {
@@ -569,8 +569,8 @@ export const impactInspanningScene = buildScene({
       choice: {
         prompt: "Welk vak?",
         options: [
-          { id: "quick", label: "Quick win: hier begin je", correct: true, note: "Resultaat binnen een maand, en daarmee het vertrouwen en de ervaring voor de rest.", state: { quick: "ok" } },
-          { id: "strategisch", label: "Strategisch: eerst goed plannen", correct: false, note: "Strategisch is hoge impact met hoge inspanning. Dit kost weinig: dus quick win, en meteen.", state: { strategisch: "warn" } },
+          { id: "quick", label: "Snelle winst: hier begin je", correct: true, note: "Resultaat binnen een maand, en daarmee het vertrouwen en de ervaring voor de rest.", state: { quick: "ok" } },
+          { id: "strategisch", label: "Strategisch: eerst goed plannen", correct: false, note: "Strategisch is hoge impact met hoge inspanning. Dit kost weinig: dus snelle winst, en meteen.", state: { strategisch: "warn" } },
         ],
       },
     },
@@ -579,11 +579,11 @@ export const impactInspanningScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       lead: "Wat je meeneemt uit deze les.",
-      takeaway: "Eerst de niet-lijst, dan per vak een eigen aanpak. Begin met een quick win.",
-      body: ["Niet-lijst eerst. Dan: quick wins nu, strategisch plannen (één tegelijk), experimenteel op vrijdagmiddag, vermijden met de reden erbij."],
+      takeaway: "Eerst de niet-lijst, dan per vak een eigen aanpak. Begin met een snelle winst.",
+      body: ["Niet-lijst eerst. Dan: snelle winst nu, strategisch plannen (één tegelijk), experimenteel op vrijdagmiddag, vermijden met de reden erbij."],
       story: [
         { at: "niet", tag: "let-op", say: "Eerst de niet-lijst. Wat daarop staat, komt de matrix niet in." },
-        { at: "quick", flow: [{ from: "niet", to: "quick", tone: "ok", kind: "arrow" }, { from: "niet", to: "strategisch", tone: "data", kind: "arrow" }], state: { quick: "ok" }, say: "Quick wins doe je nu. Strategische kansen plan je, één tegelijk." },
+        { at: "quick", flow: [{ from: "niet", to: "quick", tone: "ok", kind: "arrow" }, { from: "niet", to: "strategisch", tone: "data", kind: "arrow" }], state: { quick: "ok" }, say: "Snelle winsten doe je nu. Strategische kansen plan je, één tegelijk." },
         { at: "vermijd", flow: [{ from: "niet", to: "experiment", tone: "event", kind: "arrow" }, { from: "niet", to: "vermijd", tone: "error", kind: "arrow" }], state: { vermijd: "error" }, say: "Experimenteel probeer je op een vrijdagmiddag. Wat je vermijdt, laat je liggen, met de reden erbij." },
       ],
     },

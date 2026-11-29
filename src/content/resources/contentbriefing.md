@@ -4,7 +4,7 @@
 
 Zes vragen die elk contentstuk moet kunnen beantwoorden vóór je iets genereert. Kun je er één niet beantwoorden, maak het stuk niet. De zes antwoorden zijn tegelijk je briefing aan de assistent.
 
-Werktitel: ______________________   Pijler: ______________________   Datum: ___________   Briefschrijver: ______________________
+Werktitel: ______________________   Pijler: ______________________   Datum: ___________   Opgesteld door: ______________________
 
 ## De zes vragen
 
@@ -44,7 +44,7 @@ Wat het model niet kan bedenken en wat het stuk van jou maakt: een situatie uit 
 
 ## De briefing als prompt
 
-Vul in en plak vóór je opdracht. De slotregel "schrijf nog niets" blijft altijd staan: eerst drie vragen, dan een outline, pas na jouw akkoord tekst.
+Vul in en plak vóór je opdracht. De slotregel "schrijf nog niets" blijft altijd staan: eerst drie vragen, dan een opzet, pas na jouw akkoord tekst.
 
 ```
 Doel van dit stuk:
@@ -55,7 +55,7 @@ Waar het gelezen wordt:
 Volgende stap voor de lezer:
 
 Schrijf nog niets. Stel eerst drie vragen over wat je mist om dit goed
-te maken. Daarna maak je een outline, en pas na mijn akkoord tekst.
+te maken. Daarna maak je een opzet, en pas na mijn akkoord tekst.
 
 Materiaal en voorbeelden van onze stijl:
 [eigen materiaal hierboven, plus het stemprofiel]

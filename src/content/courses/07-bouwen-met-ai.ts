@@ -11,30 +11,30 @@ export const bouwenMetAi: Course = {
   outcome: "Na deze cursus begrijp je hoe moderne AI-ondersteunde software in elkaar zit en heb je een werkend prototype.",
   builds: "Werkend AI-prototype",
   description:
-    "Software maken is veranderd. Je beschrijft, een systeem genereert, jij inspecteert en stuurt bij. Deze cursus leert je de principes achter prompt-to-app-tools, de moderne webstack (frontend, backend, database, auth, hosting), wat API's en MCP zijn, hoe een database met Supabase werkt, en de beveiligingsregels die je nooit mag overslaan. Je eindigt met een specificatie en een prototype van je eerste bedrijfsapp met AI.",
+    "Software maken is veranderd. Je beschrijft, een systeem genereert, jij inspecteert en stuurt bij. Deze cursus leert je de principes achter bouwtools die van een beschrijving een app maken, de lagen van een moderne webapp (frontend, backend, database, authenticatie, hosting), wat API's en MCP zijn, hoe een database met Supabase werkt, en de beveiligingsregels die je nooit mag overslaan. Je eindigt met een specificatie en een prototype van je eerste bedrijfsapp met AI.",
   forWho: ["Je hebt een idee voor een eigen tool", "Je bent niet technisch, maar wilt begrijpen wat een ontwikkelaar doet", "Je hebt weleens gedacht: kunnen we dat niet zelf bouwen?"],
   youLearn: [
     "Hoe AI softwarecreatie verandert — en wat de grenzen en risico's zijn",
     "Beschrijf → genereer → inspecteer → itereer → test, los van een specifiek product",
-    "De moderne webstack begrijpen met Next.js, Supabase en Vercel als referentie",
+    "De lagen van een moderne webapp begrijpen, met Next.js, Supabase en Vercel als voorbeeld",
     "API's: endpoint, verzoek, antwoord, authenticatie, JSON",
     "MCP: host, client, server, tools, context, permissies en beveiligingsgrenzen",
     "Databases, relaties, authenticatie en Row Level Security",
     "Beveiliging: omgevingsvariabelen, autorisatie, validatie, least privilege",
   ],
   prerequisites: ["Cursus 2 en bij voorkeur 6", "Geen programmeerervaring nodig"],
-  topics: ["Prompt-to-app", "Lovable", "Webstack", "API's", "MCP", "Supabase", "Beveiliging"],
+  topics: ["Van prompt naar app", "Lovable", "Lagen van een webapp", "API's", "MCP", "Supabase", "Beveiliging"],
   modules: [
     {
       slug: "ai-verandert-softwarecreatie",
       title: "AI verandert hoe software wordt gemaakt",
       promise: "Je snapt wat er kan, wat er niet kan, en wat de rekening is.",
       lessons: [
-        { slug: "van-prompt-naar-app", scene: "prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat prompt-to-app-tools en AI-codeerassistenten doen, in gewone taal." },
+        { slug: "van-prompt-naar-app", scene: "prompt-naar-app", title: "Van prompt naar app", kind: "read", minutes: 12, free: true, summary: "Wat bouwtools en AI-codeerassistenten doen, in gewone taal." },
         { slug: "grenzen-technische-schuld-en-beveiliging", scene: "grenzen-technische-schuld-en-beveiliging", version: 2, title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Waar de kosten later terugkomen." },
       ],
       quiz: [
-        { id: "c7m1q1", kind: "single", prompt: "Een prompt-to-app-tool genereert in een uur een werkende klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht — en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie is geen prototype maar een datalek in wording." },
+        { id: "c7m1q1", kind: "single", prompt: "Een bouwtool genereert in een uur een werkend klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht — en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie is geen prototype maar een datalek in wording." },
       ],
     },
     {
@@ -51,8 +51,8 @@ export const bouwenMetAi: Course = {
     },
     {
       slug: "moderne-webstack",
-      title: "De moderne webstack",
-      promise: "Je kunt een gesprek met een developer volgen.",
+      title: "De lagen van een moderne webapp",
+      promise: "Je kunt een gesprek met een ontwikkelaar volgen.",
       lessons: [
         { slug: "frontend-backend-database-auth-hosting", sources: [{ title: "Supabase, Understanding API keys", url: "https://supabase.com/docs/guides/getting-started/api-keys", accessed: "2026-11-25", note: "publishable vs secret key; secret key omzeilt RLS en hoort nooit in een browser" }, { title: "Next.js, Environment variables", url: "https://nextjs.org/docs/app/guides/environment-variables", accessed: "2026-11-19", note: "alleen NEXT_PUBLIC_-variabelen komen in de browserbundel" }], scene: "vijf-lagen-webapp", title: "Frontend, backend, database, authenticatie, hosting", kind: "explain", minutes: 18, summary: "Vijf lagen, elk met een taak. Met Next.js, Supabase en Vercel als concreet voorbeeld." },
       ],
@@ -69,7 +69,7 @@ export const bouwenMetAi: Course = {
         { slug: "je-eerste-api-aanroep", scene: "je-eerste-api-aanroep", version: 2, title: "Je eerste API-aanroep", kind: "exercise", minutes: 25, summary: "Haal gegevens op uit een openbare API en lees het antwoord. Geen code nodig." },
       ],
       quiz: [
-        { id: "c7m4q1", kind: "single", prompt: "Wat is JSON?", options: [{ id: "a", text: "Een programmeertaal" }, { id: "b", text: "Een leesbaar formaat waarin systemen gegevens uitwisselen", correct: true }, { id: "c", text: "Een database" }], explanation: "JSON is de lingua franca van API's: sleutel-waardeparen die zowel mensen als machines kunnen lezen." },
+        { id: "c7m4q1", kind: "single", prompt: "Wat is JSON?", options: [{ id: "a", text: "Een programmeertaal" }, { id: "b", text: "Een leesbaar formaat waarin systemen gegevens uitwisselen", correct: true }, { id: "c", text: "Een database" }], explanation: "JSON is de gemeenschappelijke taal van API's: sleutel-waardeparen die zowel mensen als machines kunnen lezen." },
       ],
     },
     {
@@ -113,7 +113,7 @@ export const bouwenMetAi: Course = {
   ],
   resources: [
     { title: "App-specificatie (sjabloon)", kind: "template", description: "Doel, gebruikers, gegevens, rechten, AI-stap, risico's.", file: "app-specificatie.md" },
-    { title: "Drie startprojecten", kind: "workbook", description: "Interne kennisassistent, klantportaal light, offertegenerator — met uitgewerkte specs.", file: "startprojecten.md" },
+    { title: "Drie startprojecten", kind: "workbook", description: "Interne kennisassistent, eenvoudig klantportaal, offertegenerator — met uitgewerkte specificaties.", file: "startprojecten.md" },
     { title: "Beveiligingschecklist voor AI-gegenereerde apps", kind: "checklist", description: "Wat je controleert vóór je iets met echte gegevens gebruikt.", file: "beveiligingschecklist.md" },
   ],
   finalProject: {

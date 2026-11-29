@@ -1,6 +1,6 @@
 import { buildScene } from "./patterns";
 
-/** Scènes voor cursus 08 · AI voor klantcontact & KCC (modules zonder eigen scène). */
+/** Scènes voor cursus 08 · AI voor klantcontact (modules zonder eigen scène). */
 
 export const kennisbankDrieEisenScene = buildScene({
   id: "kennisbank-drie-eisen",
@@ -93,7 +93,7 @@ export const kennisbankDrieEisenScene = buildScene({
 
 export const vierSoortenAssistentenScene = buildScene({
   id: "vier-soorten-assistenten",
-  title: "FAQ-bot, retrieval-assistent, transactionele assistent, agent",
+  title: "FAQ-bot, opzoekassistent, transactionele assistent, agent",
   opening: {
     about: "Vier soorten klantcontactsystemen, van een bot met vaste antwoorden tot een agent die zelf handelt.",
     why: "'Wij willen een chatbot' is nog geen keuze. Wie de vier soorten kent, kiest op wat het systeem mag doen, niet op een mooie demo.",
@@ -105,7 +105,7 @@ export const vierSoortenAssistentenScene = buildScene({
   objects: [
     { id: "klant", kind: "caller", label: "Klantvraag", sub: "voorspelbaar of variërend", about: "De vraag die binnenkomt; hoe sterk die varieert, bepaalt welk type je nodig hebt." },
     { id: "faq", kind: "chat", label: "FAQ-bot", sub: "toont een vast antwoord", about: "Een bot die een vraag herkent en het vaste antwoord toont, zonder zelf te formuleren." },
-    { id: "retrieval", kind: "retrieval", label: "Retrieval-assistent", sub: "zoekt en formuleert", about: "Een assistent die bij elke vraag de passende regels opzoekt en daarmee een antwoord schrijft." },
+    { id: "retrieval", kind: "retrieval", label: "Opzoekassistent", sub: "zoekt en formuleert", about: "Een assistent die bij elke vraag de passende regels opzoekt en daarmee een antwoord schrijft." },
     { id: "transact", kind: "tool", label: "Transactionele assistent", sub: "begrensde handelingen", about: "Een assistent die een kleine handeling in je software mag doen, binnen vaste grenzen." },
     { id: "agent", kind: "agent", label: "Agent", sub: "kiest zelf stappen en tools", about: "Een systeem dat een doel krijgt en zelf kiest welke stappen en tools het gebruikt." },
     { id: "kb", kind: "knowledge-base", label: "Kennisbank", sub: "met het veld grens", about: "De goedgekeurde antwoorden, met per onderwerp wat het systeem niet mag toezeggen." },
@@ -113,12 +113,12 @@ export const vierSoortenAssistentenScene = buildScene({
   ],
   perRow: 4,
   steps: [
-    { id: "vier", title: "Vier types, oplopende kracht en oplopend risico", badge: "idee", example: { kind: "table", title: "Wat elk type mag, en wat er dan mis kan gaan", at: "agent", head: ["Type", "Mag", "Ergste fout"], rows: [["FAQ-bot", "een vast antwoord tonen", "vraag niet herkend"], ["Retrieval-assistent", "zoeken en zelf formuleren", "een verkeerd antwoord"], ["Transactioneel", "begrensd iets doen", "een verkeerde handeling"], ["Agent", "zelf stappen en tools kiezen", "een reeks handelingen die niemand voorzag"]], takeaway: "Elk type kan meer dan het vorige, en kan dus ook meer kapotmaken." }, body: ["'Wij willen een chatbot' is geen keuze. Het is een categorie waar vier heel verschillende dingen in zitten. Elk volgende type kan meer en kan meer kapotmaken. De vraag bij elke demo: wat mag dit ding doen, en wat gebeurt er als het dat verkeerd doet?"],
+    { id: "vier", title: "Vier types, oplopende kracht en oplopend risico", badge: "idee", example: { kind: "table", title: "Wat elk type mag, en wat er dan mis kan gaan", at: "agent", head: ["Type", "Mag", "Ergste fout"], rows: [["FAQ-bot", "een vast antwoord tonen", "vraag niet herkend"], ["Opzoekassistent", "zoeken en zelf formuleren", "een verkeerd antwoord"], ["Transactioneel", "begrensd iets doen", "een verkeerde handeling"], ["Agent", "zelf stappen en tools kiezen", "een reeks handelingen die niemand voorzag"]], takeaway: "Elk type kan meer dan het vorige, en kan dus ook meer kapotmaken." }, body: ["'Wij willen een chatbot' is geen keuze. Het is een categorie waar vier heel verschillende dingen in zitten. Elk volgende type kan meer en kan meer kapotmaken. De vraag bij elke demo: wat mag dit ding doen, en wat gebeurt er als het dat verkeerd doet?"],
       lead: "Onder het woord chatbot vallen vier heel verschillende dingen. Kijk wat elk type mag.",
       takeaway: "Elk type kan meer dan het vorige, en kan dus ook meer kapotmaken.",
       story: [
         { at: "faq", show: ["faq"], tag: "definitie", say: "Een FAQ-bot toont een vast antwoord. Het ergste wat kan gebeuren: hij herkent de vraag niet." },
-        { at: "retrieval", show: ["retrieval"], tag: "definitie", say: "Een retrieval-assistent zoekt en formuleert zelf. Het ergste wat kan gebeuren: een verkeerd antwoord." },
+        { at: "retrieval", show: ["retrieval"], tag: "definitie", say: "Een opzoekassistent zoekt en formuleert zelf. Het ergste wat kan gebeuren: een verkeerd antwoord." },
         { at: "transact", show: ["transact"], tag: "definitie", say: "Een transactionele assistent doet iets, binnen vaste grenzen. Het ergste wat kan gebeuren: een verkeerde handeling." },
         { at: "agent", show: ["agent"], tag: "definitie", say: "Een agent kiest zelf stappen en tools. Het ergste wat kan gebeuren: een reeks handelingen die niemand voorzag." },
         { at: "agent", tag: "vraag", say: "De vraag bij elke demo: wat mag dit systeem doen, en wat gebeurt er als het dat verkeerd doet?" },
@@ -133,21 +133,21 @@ export const vierSoortenAssistentenScene = buildScene({
         { at: "faq", tag: "let-op", say: "De tweede vraag staat niet in de lijst. De bot zegt dat eerlijk in plaats van te gokken. Saai, voorspelbaar en veilig." },
       ],
     },
-    { id: "retrieval", title: "Retrieval-assistent: zoekt in je kennisbank", badge: "techniek", example: { kind: "chat", title: "Dezelfde webshop, nu met een retrieval-assistent", at: "retrieval", messages: [{ who: "Klant", role: "customer", text: "Ik heb de verkeerde maat ketting besteld, kan die terug?" }, { who: "Assistent", role: "ai", text: "Ja. Ongebruikte onderdelen kun je binnen 30 dagen retourneren. Bron: retourbeleid, artikel 2.", mark: "ok", note: "Andere woorden dan in de kennisbank, toch gevonden." }], takeaway: "De klant zegt 'kan die terug', de kennisbank zegt 'retour'. De assistent legt het verband en noemt de bron." }, body: ["Zoekt bij elke vraag de relevante regels op en formuleert daar een antwoord mee, in gewone taal, liefst met de bron erbij. Begrijpt vragen die anders zijn geformuleerd dan in je lijst. Kan ook verkeerd ophalen of twee regels onjuist combineren. Voor de meeste kleine bedrijven ligt hier de grens."],
+    { id: "retrieval", title: "Opzoekassistent: zoekt in je kennisbank", badge: "techniek", example: { kind: "chat", title: "Dezelfde webshop, nu met een opzoekassistent", at: "retrieval", messages: [{ who: "Klant", role: "customer", text: "Ik heb de verkeerde maat ketting besteld, kan die terug?" }, { who: "Assistent", role: "ai", text: "Ja. Ongebruikte onderdelen kun je binnen 30 dagen retourneren. Bron: retourbeleid, artikel 2.", mark: "ok", note: "Andere woorden dan in de kennisbank, toch gevonden." }], takeaway: "De klant zegt 'kan die terug', de kennisbank zegt 'retour'. De assistent legt het verband en noemt de bron." }, body: ["Zoekt bij elke vraag de relevante regels op en formuleert daar een antwoord mee, in gewone taal, liefst met de bron erbij. Begrijpt vragen die anders zijn geformuleerd dan in je lijst. Kan ook verkeerd ophalen of twee regels onjuist combineren. Voor de meeste kleine bedrijven ligt hier de grens."],
       lead: "Dezelfde webshop, nu met een assistent die zoekt in de kennisbank.",
-      takeaway: "Een retrieval-assistent begrijpt andere woorden, maar kan ook verkeerd ophalen. Voor veel kleine bedrijven ligt hier de grens.",
+      takeaway: "Een opzoekassistent begrijpt andere woorden, maar kan ook verkeerd ophalen. Voor veel kleine bedrijven ligt hier de grens.",
       story: [
-        { at: "retrieval", flow: [{ from: "klant", to: "retrieval", tone: "request", kind: "exchange" }], tag: "definitie", say: "Een retrieval-assistent zoekt bij elke vraag de passende regels op, en schrijft daarmee zelf een antwoord." },
+        { at: "retrieval", flow: [{ from: "klant", to: "retrieval", tone: "request", kind: "exchange" }], tag: "definitie", say: "Een opzoekassistent zoekt bij elke vraag de passende regels op, en schrijft daarmee zelf een antwoord." },
         { at: "kb", flow: [["retrieval", "kb", "request"], ["kb", "retrieval", "data"]], state: { kb: "ok" }, tag: "voorbeeld", say: "De klant zegt 'kan die terug', de kennisbank zegt 'retour'. De assistent legt het verband en noemt de bron.", lines: ["Klant: 'Ik heb de verkeerde maat ketting besteld, kan die terug?'", "Assistent: 'Ja. Ongebruikte onderdelen kun je binnen 30 dagen retourneren.'", "Bron: retourbeleid, artikel 2"] },
         { at: "retrieval", flow: [{ from: "retrieval", to: "klant", tone: "response", kind: "exchange" }], state: { retrieval: "ok" }, tag: "let-op", say: "Hij kan ook verkeerd ophalen, of twee regels onjuist combineren. Voor veel kleine bedrijven is dit het hoogste type dat ze nodig hebben." },
       ],
     },
-    { id: "handelen", title: "Transactioneel en agent: een nieuwe soort fout", badge: "probleem", example: { kind: "compare", title: "Een verkeerd antwoord tegen een verkeerde handeling", at: "transact", a: { label: "Fout van een retrieval-assistent", tone: "neutral", lines: ["Noemt een verkeerde retourtermijn", "De klant leest het; je kunt het nog rechtzetten"] }, b: { label: "Fout van een transactionele assistent", tone: "weak", lines: ["Zet een retour in gang voor de verkeerde order", "Het is al gebeurd voordat iemand het ziet"] }, takeaway: "Een handeling is al gebeurd voordat iemand meeleest. Daarom eerst bevestigen, daarna loggen." }, body: ["Een transactionele assistent doet iets: een orderstatus nakijken, een afspraak verzetten, een retour in gang zetten. De fout is dan geen verkeerd antwoord maar een verkeerde handeling, die al is gebeurd. Daarom: begrensde rechten, bevestiging vóór de handeling, een logregel erna. Een agent krijgt een doel en kiest zelf stappen en tools: het krachtigste en minst voorspelbare type. In klantcontact wil je dat zelden."],
+    { id: "handelen", title: "Transactioneel en agent: een nieuwe soort fout", badge: "probleem", example: { kind: "compare", title: "Een verkeerd antwoord tegen een verkeerde handeling", at: "transact", a: { label: "Fout van een opzoekassistent", tone: "neutral", lines: ["Noemt een verkeerde retourtermijn", "De klant leest het; je kunt het nog rechtzetten"] }, b: { label: "Fout van een transactionele assistent", tone: "weak", lines: ["Zet een retour in gang voor de verkeerde order", "Het is al gebeurd voordat iemand het ziet"] }, takeaway: "Een handeling is al gebeurd voordat iemand meeleest. Daarom eerst bevestigen, daarna loggen." }, body: ["Een transactionele assistent doet iets: een orderstatus nakijken, een afspraak verzetten, een retour in gang zetten. De fout is dan geen verkeerd antwoord maar een verkeerde handeling, die al is gebeurd. Daarom: begrensde rechten, bevestiging vóór de handeling, een logregel erna. Een agent krijgt een doel en kiest zelf stappen en tools: het krachtigste en minst voorspelbare type. In klantcontact wil je dat zelden."],
       lead: "Twee types die iets doen in je software. Kijk wat er gebeurt als het misgaat.",
       takeaway: "Een handeling is al gebeurd voordat iemand meeleest. Daarom: begrensde rechten, eerst bevestigen, daarna loggen.",
       story: [
         { at: "transact", flow: [["klant", "transact", "request"], ["transact", "systeem", "request"], ["systeem", "transact", "ok"]], tag: "definitie", say: "Een transactionele assistent doet iets in je software: een orderstatus nakijken, een afspraak verzetten, een retour starten." },
-        { at: "transact", state: { transact: "warn" }, tag: "let-op", say: "Een fout is dan geen verkeerd antwoord meer, maar een verkeerde handeling. En die is al gebeurd.", lines: ["Retrieval-assistent: noemt een verkeerde retourtermijn. Je kunt het nog rechtzetten.", "Transactionele assistent: start een retour voor de verkeerde order. Het is al gebeurd."] },
+        { at: "transact", state: { transact: "warn" }, tag: "let-op", say: "Een fout is dan geen verkeerd antwoord meer, maar een verkeerde handeling. En die is al gebeurd.", lines: ["Opzoekassistent: noemt een verkeerde retourtermijn. Je kunt het nog rechtzetten.", "Transactionele assistent: start een retour voor de verkeerde order. Het is al gebeurd."] },
         { at: "systeem", tag: "definitie", say: "Daarom drie afspraken: begrensde rechten, een bevestiging vóór de handeling, en een logregel erna." },
         { at: "agent", flow: [["agent", "systeem", "request"]], state: { agent: "error" }, tag: "let-op", say: "Een agent krijgt een doel en kiest zelf stappen en tools. Het krachtigste en minst voorspelbare type; in klantcontact wil je dat zelden." },
       ],
@@ -163,16 +163,16 @@ export const vierSoortenAssistentenScene = buildScene({
       choice: {
         prompt: "Welk type?",
         options: [
-          { id: "transact", label: "Alleen een transactionele assistent met begrensde rechten, bevestiging en logging; boven de grens naar een mens", correct: true, note: "Geld en wijzigingen zijn transacties. Een afspraak verzetten binnen twee weken: ja. Een terugbetaling boven vijftig euro: nee, naar een mens. De grenzen staan in de kennisbank.", state: { transact: "ok" }, highlight: ["systeem"] },
-          { id: "elke", label: "Elke bot, zolang de kennisbank het retourbeleid kent", correct: false, note: "Geld is een handeling, geen antwoord. Een retrieval-assistent mag informeren over het beleid; hij mag niets toezeggen of uitvoeren.", state: { retrieval: "error" } },
+          { id: "transact", label: "Alleen een transactionele assistent met begrensde rechten, bevestiging en een logboek; boven de grens naar een mens", correct: true, note: "Geld en wijzigingen zijn transacties. Een afspraak verzetten binnen twee weken: ja. Een terugbetaling boven vijftig euro: nee, naar een mens. De grenzen staan in de kennisbank.", state: { transact: "ok" }, highlight: ["systeem"] },
+          { id: "elke", label: "Elke bot, zolang de kennisbank het retourbeleid kent", correct: false, note: "Geld is een handeling, geen antwoord. Een opzoekassistent mag informeren over het beleid; hij mag niets toezeggen of uitvoeren.", state: { retrieval: "error" } },
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["FAQ-bot, retrieval-assistent, transactionele assistent, agent. Twee vragen bepalen de keuze: variëren de vragen sterk, en moet het systeem iets doen? Kies het laagste type dat je vragen afdekt. Omhoog kan altijd; terug is duur. Een formulier is vaak de veiligere versie van een handeling."],
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["FAQ-bot, opzoekassistent, transactionele assistent, agent. Twee vragen bepalen de keuze: variëren de vragen sterk, en moet het systeem iets doen? Kies het laagste type dat je vragen afdekt. Omhoog kan altijd; terug is duur. Een formulier is vaak de veiligere versie van een handeling."],
       lead: "De vier types op een rij, en hoe je kiest.",
       takeaway: "Kies het laagste type dat je vragen afdekt. Omhoog kan altijd; terug is duur.",
       story: [
-        { at: "faq", tag: "definitie", say: "Vier types, van weinig naar veel macht.", lines: ["FAQ-bot: toont vaste antwoorden", "Retrieval-assistent: zoekt en formuleert", "Transactionele assistent: doet iets, binnen grenzen", "Agent: kiest zelf stappen en tools"] },
+        { at: "faq", tag: "definitie", say: "Vier types, van weinig naar veel macht.", lines: ["FAQ-bot: toont vaste antwoorden", "Opzoekassistent: zoekt en formuleert", "Transactionele assistent: doet iets, binnen grenzen", "Agent: kiest zelf stappen en tools"] },
         { at: "klant", tag: "vraag", say: "Twee vragen bepalen de keuze: variëren de vragen sterk, en moet het systeem iets doen?" },
         { at: "retrieval", say: "Kies het laagste type dat je vragen afdekt. Omhoog kan altijd; terug is duur." },
         { at: "systeem", flow: "all", state: { faq: "ok", retrieval: "ok", transact: "ok", agent: "idle" }, tag: "let-op", say: "Moet er toch iets gebeuren? Een formulier is vaak de veiligere versie van een handeling." },

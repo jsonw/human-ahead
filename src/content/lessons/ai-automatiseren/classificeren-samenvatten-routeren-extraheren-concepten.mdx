@@ -8,7 +8,7 @@
 
 ## Waarom dit belangrijk is
 
-Tot nu toe bouwde je workflows met vaste regels: als dit veld leeg is, dan dat. Vaste regels werken zolang de input gestructureerd is. Zodra er mensentaal binnenkomt (een bericht, een mail, een PDF) houden regels op. Daar komt het model. Maar een model in een workflow is iets anders dan een model in een chatvenster: er zit geen mens die het antwoord leest voordat de volgende stap het gebruikt. Daarom hoort bij elke AI-stap een vaste vorm van het antwoord en een controle erna.
+Tot nu toe bouwde je workflows met vaste regels: als dit veld leeg is, dan dat. Vaste regels werken zolang de invoer gestructureerd is. Zodra er mensentaal binnenkomt (een bericht, een mail, een PDF) houden regels op. Daar komt het model. Maar een model in een workflow is iets anders dan een model in een chatvenster: er zit geen mens die het antwoord leest voordat de volgende stap het gebruikt. Daarom hoort bij elke AI-stap een vaste vorm van het antwoord en een controle erna.
 
 ## De kern
 
@@ -20,15 +20,15 @@ Vijf plekken komen in bijna elke zinvolle automatisering terug.
 |---|---|---|---|
 | Classificeren | Bericht indelen in een vaste categorie | Eén label uit een lijst, plus 'onzeker' | Onzeker gaat naar een mens; steekproef wekelijks |
 | Samenvatten | Lange tekst terugbrengen tot de kern | Vast aantal regels, vaste onderdelen | Kop 'concept, controleer'; bron blijft gekoppeld |
-| Routeren | Bepalen wie of wat dit moet oppakken | Naam of kanaal uit een vaste lijst | Fallback-ontvanger; mens kan omleiden |
+| Routeren | Bepalen wie of wat dit moet oppakken | Naam of kanaal uit een vaste lijst | Reserve-ontvanger; mens kan omleiden |
 | Extraheren | Velden uit tekst halen (bedrag, datum, nummer) | Gestructureerde velden, leeg als niet gevonden | Bevestiging door mens of harde controle vóór boeken |
 | Concepten | Een eerste versie schrijven (mail, antwoord) | Tekst in jouw toon, gemarkeerd als concept | Mens leest en verstuurt; nooit automatisch verzenden |
 
-De animatie loopt de vijf plekken langs (stap 2 tot 4). Wat de tabel daaraan toevoegt: classificeren is de plek om te beginnen, want de vraag is klein en een fout is goedkoop zolang 'onzeker' naar een mens gaat; in de volgende les bouw je er een. Samenvatten loont bij input die een mens anders helemaal moet lezen (een transcript, een week aan reviews), met de bron erbij zodat wie twijfelt kan terugkijken. Routeren is classificeren met een ontvanger eraan, en het risico zit in de ontvanger die niet bestaat of met vakantie is.
+De animatie loopt de vijf plekken langs (stap 2 tot 4). Wat de tabel daaraan toevoegt: classificeren is de plek om te beginnen, want de vraag is klein en een fout is goedkoop zolang 'onzeker' naar een mens gaat; in de volgende les bouw je er een. Samenvatten loont bij invoer die een mens anders helemaal moet lezen (een transcript, een week aan reviews), met de bron erbij zodat wie twijfelt kan terugkijken. Routeren is classificeren met een ontvanger eraan, en het risico zit in de ontvanger die niet bestaat of met vakantie is.
 
 Bij extraheren hoort een harde controle (klopt het totaal met de regels, bestaat dit factuurnummer al) vóór er iets wordt geboekt. En een concept komt in de concepten-map of een goedkeuringsstap: een mens vóór elke onomkeerbare actie.
 
-<WorkflowMap title="Vier van de vijf in één leadflow" nodes={[
+<WorkflowMap title="Vier van de vijf in één leadopvolging" nodes={[
   { kind: "trigger", label: "Formulier verstuurd" },
   { kind: "ai", label: "Classificeer: offerte / vraag / spam / onzeker" },
   { kind: "logic", label: "Onzeker? → mens. Spam? → stop" },
@@ -75,7 +75,7 @@ Bericht:
 1. Waarom is vrije tekst als antwoord van een AI-stap een probleem in een workflow?
 2. Wat is het verschil tussen classificeren en routeren?
 
-*Antwoorden: 1 — de volgende node kan het niet betrouwbaar lezen; je wilt een antwoord in een vaste vorm dat je kunt controleren. 2 — classificeren geeft een label; routeren koppelt daar een ontvanger aan, met een fallback voor wie niet beschikbaar is.*
+*Antwoorden: 1 — de volgende node kan het niet betrouwbaar lezen; je wilt een antwoord in een vaste vorm dat je kunt controleren. 2 — classificeren geeft een label; routeren koppelt daar een ontvanger aan, met een terugvaloptie voor wie niet beschikbaar is.*
 
 ## Samengevat
 

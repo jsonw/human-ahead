@@ -11,15 +11,15 @@ export const aiAutomatiseren: Course = {
   outcome: "Na deze cursus heb je één betrouwbare bedrijfsautomatisering die in productie draait.",
   builds: "Werkende automatisering",
   description:
-    "Van losse AI-gesprekken naar processen die vanzelf lopen. Je leert denken in workflows, kiest tussen no-code platforms zonder vendorpraatjes, begrijpt webhooks en API's visueel, voegt AI toe waar het helpt, weet wanneer een agent géén goed idee is, en bouwt met betrouwbaarheid als uitgangspunt: retries, logging, ontdubbeling, menselijke goedkeuring en een noodstop.",
+    "Van losse AI-gesprekken naar processen die vanzelf lopen. Je leert denken in workflows, kiest tussen no-code platforms zonder verkooppraatjes, begrijpt webhooks en API's visueel, voegt AI toe waar het helpt, weet wanneer een agent géén goed idee is, en bouwt met betrouwbaarheid als uitgangspunt: herhaalpogingen, logboek, ontdubbeling, menselijke goedkeuring en een noodstop.",
   forWho: ["Je doet elke week hetzelfde werk met de hand", "Je bent degene die altijd al de Excel-formules bouwde", "Je hebt geen ontwikkelaar in dienst"],
   youLearn: [
-    "Een proces uittekenen als trigger, input, logica, actie, output en uitzondering",
+    "Een proces uittekenen als trigger, invoer, logica, actie, uitvoer en uitzondering",
     "n8n, Make en vergelijkbare platforms begrijpen en kiezen",
     "Webhooks en API's uitleggen aan een collega",
     "AI toevoegen voor classificatie, samenvatting, routering, extractie en concepten",
     "Deterministische workflows onderscheiden van agentische — en kiezen",
-    "Betrouwbaarheid inbouwen: retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten",
+    "Betrouwbaarheid inbouwen: herhaalpogingen, logboek, time-outs, ontdubbeling, goedkeuring, terugvaloptie, kosten",
   ],
   prerequisites: ["Cursus 1 en 2", "Beheerrechten op minstens één systeem dat je wilt koppelen"],
   topics: ["Workflows", "n8n", "Make", "Webhooks", "API's", "Agents", "Betrouwbaarheid"],
@@ -29,13 +29,13 @@ export const aiAutomatiseren: Course = {
       title: "Denk in workflows, niet in tools",
       promise: "Je kunt elk proces uittekenen voordat je het automatiseert.",
       lessons: [
-        { slug: "denk-in-workflows-niet-in-tools", scene: "workflow-zes-blokken", title: "Denk in workflows, niet in tools", kind: "read", minutes: 12, free: true, summary: "Trigger, input, logica, actie, output, uitzondering. Zes blokken waar elke automatisering uit bestaat." },
+        { slug: "denk-in-workflows-niet-in-tools", scene: "workflow-zes-blokken", title: "Denk in workflows, niet in tools", kind: "read", minutes: 12, free: true, summary: "Trigger, invoer, logica, actie, uitvoer, uitzondering. Zes blokken waar elke automatisering uit bestaat." },
         { slug: "het-proces-uittekenen", scene: "het-proces-uittekenen", version: 2, title: "Het proces uittekenen", kind: "exercise", minutes: 30, summary: "Breng een echt proces in kaart tot op de losse handeling. Pas dan zie je waar de tijd weglekt." },
         { slug: "wanneer-je-juist-niet-automatiseert", scene: "wanneer-je-juist-niet-automatiseert", version: 2, title: "Wanneer je juist niet automatiseert", kind: "read", minutes: 10, summary: "Te weinig volume, te veel uitzonderingen, te hoge kosten bij een fout. Drie stopsignalen." },
       ],
       quiz: [
         { id: "c6m1q1", kind: "scenario", prompt: "Een proces komt vier keer per jaar voor en heeft elke keer andere uitzonderingen. Automatiseren?", options: [{ id: "a", text: "Ja, alles kan" }, { id: "b", text: "Nee: te weinig volume en te veel variatie — een checklist is beter", correct: true }, { id: "c", text: "Alleen met AI" }], explanation: "Automatisering loont bij herhaling en voorspelbaarheid. Dit is een geval voor een goede checklist, niet voor een workflow." },
-        { id: "c6m1q2", kind: "single", prompt: "Wat is de 'uitzondering' in een workflow?", options: [{ id: "a", text: "Een fout in de code" }, { id: "b", text: "Wat er moet gebeuren als de input niet is wat je verwachtte", correct: true }, { id: "c", text: "Een handmatige stap" }], explanation: "Het ontbreken van een uitzonderingspad is de meest voorkomende reden dat automatiseringen stilletjes stukgaan." },
+        { id: "c6m1q2", kind: "single", prompt: "Wat is de 'uitzondering' in een workflow?", options: [{ id: "a", text: "Een fout in de code" }, { id: "b", text: "Wat er moet gebeuren als de invoer niet is wat je verwachtte", correct: true }, { id: "c", text: "Een handmatige stap" }], explanation: "Het ontbreken van een uitzonderingspad is de meest voorkomende reden dat automatiseringen stilletjes stukgaan." },
       ],
     },
     {
@@ -47,7 +47,7 @@ export const aiAutomatiseren: Course = {
         { slug: "je-eerste-workflow-in-tien-minuten", scene: "je-eerste-workflow-in-tien-minuten", version: 2, title: "Je eerste workflow in tien minuten", kind: "quick-win", minutes: 6, summary: "Formulierinzending → bericht in je chat. Eén trigger, één actie, en je snapt het principe.", video: { provider: "placeholder", id: "c6-quickwin-first", durationSeconds: 360 } },
       ],
       quiz: [
-        { id: "c6m2q1", kind: "single", prompt: "Je wilt een platform zelf hosten vanwege gevoelige gegevens. Welke eigenschap zoek je?", options: [{ id: "a", text: "De laagste prijs" }, { id: "b", text: "Open source of self-hosted optie", correct: true }, { id: "c", text: "De meeste integraties" }], explanation: "Gegevenslocatie is een eis, geen voorkeur. Sommige platforms bieden self-hosting, andere niet. Dat bepaalt je keuze vóór prijs of gemak." },
+        { id: "c6m2q1", kind: "single", prompt: "Je wilt een platform zelf hosten vanwege gevoelige gegevens. Welke eigenschap zoek je?", options: [{ id: "a", text: "De laagste prijs" }, { id: "b", text: "Open source, of een versie die je zelf kunt hosten", correct: true }, { id: "c", text: "De meeste integraties" }], explanation: "Gegevenslocatie is een eis, geen voorkeur. Sommige platforms kun je zelf hosten, andere niet. Dat bepaalt je keuze vóór prijs of gemak." },
       ],
     },
     {
@@ -81,7 +81,7 @@ export const aiAutomatiseren: Course = {
       lessons: [
         { slug: "deterministisch-versus-agentisch", scene: "deterministisch-versus-agentisch", version: 2, title: "Deterministisch versus agentisch", kind: "explain", minutes: 14, summary: "Een workflow doet elke keer hetzelfde. Een agent beslist zelf de stappen. Wat dat betekent voor voorspelbaarheid en kosten." },
         { slug: "wanneer-wel-en-wanneer-niet-een-agent", scene: "wanneer-wel-en-wanneer-niet-een-agent", version: 2, title: "Wanneer wel, en wanneer niet, een agent", kind: "read", minutes: 12, summary: "Agents voor open, variabele taken met lage foutkosten. Workflows voor alles wat voorspelbaar moet zijn." },
-        { slug: "wat-er-misgaat-in-deze-automation", scene: "wat-er-misgaat-in-deze-automation", version: 2, title: "Wat er misgaat in deze automation", kind: "teardown", minutes: 14, summary: "We ontleden een agent-opzet die er slim uitziet en in productie misgaat — en bouwen hem om naar een workflow.", video: { provider: "placeholder", id: "c6-teardown-agent", durationSeconds: 840 } },
+        { slug: "wat-er-misgaat-in-deze-automation", scene: "wat-er-misgaat-in-deze-automation", version: 2, title: "Wat er misgaat in deze automatisering", kind: "teardown", minutes: 14, summary: "We ontleden een agent-opzet die er slim uitziet en in productie misgaat — en bouwen hem om naar een workflow.", video: { provider: "placeholder", id: "c6-teardown-agent", durationSeconds: 840 } },
       ],
       quiz: [
         { id: "c6m5q1", kind: "scenario", prompt: "Je wilt elke binnenkomende lead naar de juiste collega sturen op basis van drie vaste criteria. Agent of workflow?", options: [{ id: "a", text: "Agent, dat is moderner" }, { id: "b", text: "Workflow: de regels zijn vast, dus je wilt voorspelbaar gedrag", correct: true }, { id: "c", text: "Beide" }], explanation: "Vaste regels vragen om een deterministische workflow. Een agent voegt hier alleen onvoorspelbaarheid en kosten toe." },
@@ -93,8 +93,8 @@ export const aiAutomatiseren: Course = {
       title: "Betrouwbaarheid",
       promise: "Het blijft werken als jij op vakantie bent.",
       lessons: [
-        { slug: "retries-logging-timeouts-en-ontdubbeling", scene: "retries-logging-timeouts-ontdubbeling", version: 2, title: "Retries, logging, timeouts en ontdubbeling", kind: "explain", minutes: 16, summary: "De vier dingen die je toevoegt voordat iets in productie gaat." },
-        { slug: "menselijke-goedkeuring-fallback-en-kosten", scene: "menselijke-goedkeuring-fallback-en-kosten", version: 2, title: "Menselijke goedkeuring, fallback en kosten", kind: "explain", minutes: 14, summary: "Waar de goedkeuringsstap zit, wat er gebeurt als een dienst uitvalt, en hoe je kosten per verwerking begrenst." },
+        { slug: "retries-logging-timeouts-en-ontdubbeling", scene: "retries-logging-timeouts-ontdubbeling", version: 2, title: "Herhaalpogingen, logboek, time-outs en ontdubbeling", kind: "explain", minutes: 16, summary: "De vier dingen die je toevoegt voordat iets in productie gaat." },
+        { slug: "menselijke-goedkeuring-fallback-en-kosten", scene: "menselijke-goedkeuring-fallback-en-kosten", version: 2, title: "Menselijke goedkeuring, terugvaloptie en kosten", kind: "explain", minutes: 14, summary: "Waar de goedkeuringsstap zit, wat er gebeurt als een dienst uitvalt, en hoe je kosten per verwerking begrenst." },
         { slug: "monitoring-en-noodstop", scene: "monitoring-en-noodstop", version: 2, title: "Monitoring en noodstop", kind: "exercise", minutes: 25, summary: "Hoe je merkt dat het misgaat vóór je klant het merkt, en hoe je het stopt met één knop." },
       ],
       quiz: [
@@ -107,7 +107,7 @@ export const aiAutomatiseren: Course = {
       title: "Bouwen",
       promise: "Je hebt aan het eind iets dat echt draait.",
       lessons: [
-        { slug: "van-formulier-naar-automatische-leadflow", scene: "formulier-naar-leadflow", version: 2, title: "Van formulier naar automatische leadflow", kind: "watch-me-build", minutes: 32, summary: "Bouwles: website-lead → kwalificatie → CRM → persoonlijk conceptbericht → interne melding → opvolgtaak. Compleet, met uitzonderingspad.", video: { provider: "placeholder", id: "c6-leadflow", durationSeconds: 1920 } },
+        { slug: "van-formulier-naar-automatische-leadflow", scene: "formulier-naar-leadflow", version: 2, title: "Van formulier naar automatische leadopvolging", kind: "watch-me-build", minutes: 32, summary: "Bouwles: website-lead → kwalificatie → CRM → persoonlijk conceptbericht → interne melding → opvolgtaak. Compleet, met uitzonderingspad.", video: { provider: "placeholder", id: "c6-leadflow", durationSeconds: 1920 } },
         { slug: "bouw-je-eigen-versie", scene: "bouw-je-eigen-versie", version: 2, title: "Bouw je eigen versie", kind: "build-with-me", minutes: 60, summary: "Bouw mee, met je eigen formulier en je eigen CRM. Pauzeer tussen stappen; de checklist loopt mee." },
         { slug: "eindproject-my-first-ai-automation", scene: "eindproject-my-first-ai-automation", version: 2, title: "Eindproject: Mijn eerste AI-automatisering", kind: "project", minutes: 45, summary: "Architectuurcanvas, werkende workflow, documentatie en een noodstop die iedereen kan bedienen." },
       ],
@@ -117,8 +117,8 @@ export const aiAutomatiseren: Course = {
     },
   ],
   resources: [
-    { title: "Architectuurcanvas workflow", kind: "canvas", description: "Trigger, input, logica, actie, output, uitzondering — invulbaar.", file: "architectuurcanvas-workflow.md" },
-    { title: "Betrouwbaarheidschecklist", kind: "checklist", description: "Retries, logging, timeouts, ontdubbeling, goedkeuring, fallback, kosten, noodstop.", file: "betrouwbaarheidschecklist.md" },
+    { title: "Architectuurcanvas workflow", kind: "canvas", description: "Trigger, invoer, logica, actie, uitvoer, uitzondering — invulbaar.", file: "architectuurcanvas-workflow.md" },
+    { title: "Betrouwbaarheidschecklist", kind: "checklist", description: "Herhaalpogingen, logboek, time-outs, ontdubbeling, goedkeuring, terugvaloptie, kosten, noodstop.", file: "betrouwbaarheidschecklist.md" },
     { title: "Beslisboom agent of workflow", kind: "checklist", description: "Vijf vragen die bepalen of een agent zinvol is.", file: "beslisboom-agent-workflow.md" },
     { title: "Kostenrekenblad per verwerking", kind: "template", description: "Reken per verwerking, niet per maand.", file: "kosten-per-verwerking.md" },
   ],

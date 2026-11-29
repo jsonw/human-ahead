@@ -8,7 +8,7 @@ Zonder MCP is een assistent een slimme gesprekspartner die niets van jouw system
 
 Drie rollen, één gesprek.
 
-De **host** is de app waarin je met de assistent praat: Claude Desktop, een IDE, een eigen bedrijfsapp. De host bepaalt welke servers er mogen meedoen.
+De **host** is de app waarin je met de assistent praat: Claude Desktop, een programmeeromgeving, een eigen bedrijfsapp. De host bepaalt welke servers er mogen meedoen.
 
 De **client** zit in de host en voert het gesprek met een server. Je ziet hem niet; hij regelt het verkeer.
 
@@ -18,7 +18,7 @@ Wat de server aanbiedt, heet **tools** (dingen die de assistent kan doen) en **c
 
 ## Waarom dit relevant is voor een klein bedrijf
 
-Tot nu toe was "AI koppelen aan onze systemen" een project voor een developer, per systeem opnieuw. MCP maakt het een standaard: één manier van koppelen, die bij steeds meer tools werkt.
+Tot nu toe was "AI koppelen aan onze systemen" een project voor een programmeur, per systeem opnieuw. MCP maakt het een standaard: één manier van koppelen, die bij steeds meer tools werkt.
 
 Praktisch betekent dat op termijn:
 
@@ -30,7 +30,7 @@ Veel van deze koppelingen bestaan al; MCP maakt ze uitwisselbaar en controleerba
 
 ## De ene regel die je nooit overslaat
 
-**Least privilege: geef alleen de rechten die nodig zijn.**
+**Zo min mogelijk rechten: geef alleen de rechten die nodig zijn.**
 
 Een assistent toegang geven tot je boekhouding "met alle rechten, voor het gemak" is het ontwerp dat je nooit mag kiezen. Een fout, een misverstand of misbruik heeft dan volledige impact.
 
@@ -54,7 +54,7 @@ Drie situaties uit een klein bedrijf, met en zonder MCP.
 
 **Een vraag van een collega over een procedure.** Zonder: zoeken in een gedeelde map, drie versies vinden, de goede raden. Met: de assistent zoekt in de kennisbank via een MCP-server met leesrechten, antwoordt met het citaat en de link naar het document. De bron is altijd zichtbaar.
 
-**Een afspraak inplannen.** Zonder: agenda openen, beschikbaarheid checken, mail typen. Met: de assistent leest de agenda, stelt drie opties voor en zet de afspraak als voorstel klaar — waarbij jij bevestigt. Dat laatste is geen beperking; dat is het ontwerp.
+**Een afspraak inplannen.** Zonder: agenda openen, beschikbaarheid nakijken, mail typen. Met: de assistent leest de agenda, stelt drie opties voor en zet de afspraak als voorstel klaar — waarbij jij bevestigt. Dat laatste is geen beperking; dat is het ontwerp.
 
 <WorkflowMap title="Assistent met twee MCP-servers" nodes={[
   { kind: "input", label: "Vraag van medewerker" },
@@ -73,7 +73,7 @@ Een MCP-server is software die toegang geeft tot je systemen. Dezelfde zorg als 
 2. **Welke tools biedt hij aan?** Lees de lijst. "Lees afspraken" is iets anders dan "beheer agenda". Als de server meer kan dan je nodig hebt, zoek een beperktere of beperk de rechten.
 3. **Welke rechten gebruikt hij?** De server werkt met een account of token. Geef dat account alleen de rechten die de tools nodig hebben — niet jouw eigen beheerdersaccount.
 4. **Waar gaan de gegevens heen?** Blijven ze tussen jouw systeem en jouw assistent, of gaan ze via een derde partij? Dat bepaalt of klantgegevens erdoor mogen.
-5. **Wat zie je achteraf?** Is er logging van wat de assistent heeft opgevraagd en gedaan? Zonder logging kun je niet controleren en niet leren.
+5. **Wat zie je achteraf?** Wordt er bijgehouden wat de assistent heeft opgevraagd en gedaan? Zonder dat logboek kun je niet controleren en niet leren.
 
 <ExampleBusiness id="van-dijk">
 Van Dijk sloot als eerste de planningssoftware aan, alleen lezen: de assistent kan zien welke monteur wanneer waar is. De kantoormedewerker vraagt nu "wie kan donderdag in Leusden?" in plaats van drie schermen te openen. Schrijfrechten komen pas als een kwartaal lezen zonder verrassingen is verlopen — en dan alleen als voorstel dat zij bevestigt.
@@ -106,5 +106,5 @@ Het is een open standaard, oorspronkelijk gepubliceerd door Anthropic, en wordt 
 **Is dit veilig?**
 Zo veilig als de rechten die je geeft en de server die je gebruikt. Een server van een onbekende partij met schrijfrechten op je CRM is niet veilig. Een server van je eigen leverancier met leesrechten op je documentatie wel.
 
-**Heb ik een developer nodig?**
+**Heb ik een programmeur nodig?**
 Voor bestaande servers meestal niet. Voor een server op je eigen systeem meestal wel — maar het is een beperkt, afgebakend stuk werk.

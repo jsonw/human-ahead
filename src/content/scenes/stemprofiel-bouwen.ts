@@ -240,7 +240,7 @@ export const stemprofielBouwenScene = defineScene({
         note: "Twee bijvoeglijke naamwoorden in één zin: die regel moet duidelijker.",
         takeaway: "Begin, getal en slot kloppen. Eén zin laat zien welke regel nog te vaag is.",
       },
-      body: ["Het profiel gaat als instructie in een project of custom assistent: een vaste context die je niet steeds hoeft te plakken. Dan één test: een LinkedIn-post van 120 woorden over het project bij de accountant. De post begint met de lege vergaderzaal, bevat één getal, eindigt met een vraag. Twee bijvoeglijke naamwoorden in één zin: die regel moet dus duidelijker. Dat is de volgende les."],
+      body: ["Het profiel gaat als instructie in een project of eigen assistent: een vaste context die je niet steeds hoeft te plakken. Dan één test: een LinkedIn-post van 120 woorden over het project bij de accountant. De post begint met de lege vergaderzaal, bevat één getal, eindigt met een vraag. Twee bijvoeglijke naamwoorden in één zin: die regel moet dus duidelijker. Dat is de volgende les."],
       changes: ["Project", "Testpost met één zwakke regel"],
       metrics: [{ id: "profiel", label: "Profiel", value: "v1 vast in project · één regel aanscherpen" }],
       alt: "Het profiel reist naar een geheugenblok, het project. Vanuit het project komt een testpost die grotendeels klopt, met een waarschuwing voor één regel.",

@@ -2,7 +2,7 @@
 
 *Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 1: Stop met losse tools*
 
-Eén eerlijke lijst van wat er in je bedrijf met AI gebeurt, inclusief de tools waar niemand toestemming voor heeft gevraagd. Geen audit, geen controle: de grondstof voor je beleid, je privacyvragen, je ROI-case en je roadmap.
+Eén eerlijke lijst van wat er in je bedrijf met AI gebeurt, inclusief de tools waar niemand toestemming voor heeft gevraagd. Geen audit, geen controle: de grondstof voor je beleid, je privacyvragen, je ROI-berekening en je roadmap.
 
 Bedrijf: ______________________   Datum: ___________   Eigenaar van het register: ______________________
 
@@ -69,7 +69,7 @@ Een installatiebedrijf verwachtte twee tools: de zakelijke assistent op kantoor 
 |---|---|
 | AI-beleid (module 3) | De gemarkeerde regels leveren je voorbeelden bij oranje en rood; elke tool krijgt een status |
 | Privacy (module 4) | De kolom Gegevens levert de vragen aan je leveranciers |
-| ROI-case (module 6) | Het totale maandbedrag is je kostenkant |
+| ROI-berekening (module 6) | Het totale maandbedrag is je kostenkant |
 | Roadmap (module 7) | De regels met status *beoordelen* zijn kandidaten |
 | Volwassenheidsmeting (module 2) | Het register is vraag 1; meer dan de helft op *P* wijst op de fase verkennen |
 

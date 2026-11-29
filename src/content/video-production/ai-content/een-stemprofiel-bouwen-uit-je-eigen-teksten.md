@@ -1,26 +1,26 @@
 # Een stemprofiel bouwen uit je eigen teksten
 
-- Cursus: AI Content Engine (05, `ai-content`) · Module: Merkstemsysteem · Les-slug: een-stemprofiel-bouwen-uit-je-eigen-teksten
-- Doel: de kijker ziet hoe vijf eigen teksten in 24 minuten een stemprofiel worden dat in een project of custom assistent staat, inclusief de momenten waarop je de analyse van het model niet overneemt.
-- Vorm: schermopname met voice-over; korte talking-head intro en outro (elk ± 45 seconden)
+- Cursus: Content maken met AI (05, `ai-content`) · Module: Merkstemsysteem · Les-slug: een-stemprofiel-bouwen-uit-je-eigen-teksten
+- Doel: de kijker ziet hoe vijf eigen teksten in 24 minuten een stemprofiel worden dat in een project of eigen assistent staat, inclusief de momenten waarop je de analyse van het model niet overneemt.
+- Vorm: schermopname met voice-over; korte intro en afsluiting met de spreker in beeld (elk ± 45 seconden)
 - Doellengte: 24:00
 
 ## Hoofdstukken
 
 | Tijd | Titel | Wat er op het scherm gebeurt |
 |---|---|---|
-| 00:00 | Waarom een profiel | Talking head. Daarna het correctiedocument uit module 2 op scherm: dezelfde woorden drie keer. |
+| 00:00 | Waarom een profiel | Spreker in beeld. Daarna het correctiedocument uit module 2 op scherm: dezelfde woorden drie keer. |
 | 01:30 | Vijf teksten kiezen | Map met twaalf teksten van Studio Noord. Vijf worden geselecteerd, twee bewust overgeslagen. |
-| 05:00 | De analyse laten maken | Nieuw gesprek. Vijf teksten met labels geplakt, analyseprompt getypt, output verschijnt. |
-| 09:30 | Analyse controleren | Output naast het correctiedocument. Regels doorgestreept, doorgevraagd op 'humor', twee regels toegevoegd. |
+| 05:00 | De analyse laten maken | Nieuw gesprek. Vijf teksten met labels geplakt, analyseprompt getypt, antwoord verschijnt. |
+| 09:30 | Analyse controleren | Antwoord naast het correctiedocument. Regels doorgestreept, doorgevraagd op 'humor', twee regels toegevoegd. |
 | 14:00 | Do's en don'ts schrijven | Leeg document; regels getypt en herschreven tot ze iets uitsluiten. |
 | 17:30 | Het sjabloon invullen | Stemprofiel-sjabloon (negen delen) wordt gevuld; bijlage met vijf teksten eronder. |
-| 20:30 | Vastzetten en testen | Profiel in project geplakt. Testopdracht LinkedIn-post. Output gelezen, één zwakke regel gemarkeerd. |
-| 23:00 | Wat je nu hebt | Talking head. Brug naar de volgende les. |
+| 20:30 | Vastzetten en testen | Profiel in project geplakt. Testopdracht LinkedIn-post. Antwoord gelezen, één zwakke regel gemarkeerd. |
+| 23:00 | Wat je nu hebt | Spreker in beeld. Brug naar de volgende les. |
 
 ## Script (voice-over, letterlijk)
 
-**[00:00 — talking head]**
+**[00:00 — spreker in beeld]**
 Als je in module 2 je correctiedocument hebt bijgehouden, staat daar waarschijnlijk drie keer hetzelfde in. Bij mij stond er drie keer "opening weg" en twee keer "te veel bijvoeglijke naamwoorden". Dat is geen probleem met het model. Dat is een profiel dat ontbreekt. Vandaag bouw ik er een, voor Studio Noord, en je kijkt mee. Niet om het na te doen met hun teksten, maar om straks precies hetzelfde te doen met de jouwe.
 
 **[01:30 — map met teksten]**
@@ -39,7 +39,7 @@ En dan de belangrijkste zin: vermijd algemene typeringen als "professioneel maar
 
 Ik verstuur. Even wachten.
 
-**[07:00 — output verschijnt]**
+**[07:00 — antwoord verschijnt]**
 Kijk mee. Aanspreekvorm: je-vorm, ik-vorm, direct. Klopt. Ritme: korte zinnen, gemiddeld rond de twaalf woorden, afgewisseld met één lange per alinea. Het model wijst een voorbeeld aan uit de offerte. Klopt. Begin: vier van de vijf teksten beginnen met een concrete ruimte of een concreet probleem. "De vergaderzaal die niemand gebruikt." Dat is een echt patroon, en ik had hem zelf nog niet zo benoemd. Einde: een vraag of een voorstel voor een afspraak, nooit een samenvatting.
 
 En dan onderdeel vier en zes. "De toon is warm en professioneel." "Gebruikt af en toe humor." Hier wordt het dun. Daar gaan we nu wat aan doen.
@@ -76,7 +76,7 @@ Eén test. "Schrijf een LinkedIn-post van 120 woorden over het project bij de ac
 
 Lezen. "De vergaderzaal van twaalf personen werd vorig jaar drie keer gebruikt." Goede opening, dat is Sam. Eén getal. Eindigt met een vraag. Maar hier: "een lichte, rustige, flexibele werkruimte". Drie bijvoeglijke naamwoorden in één zin, terwijl de regel zegt maximaal één. Dus de regel is nog niet scherp genoeg, of hij heeft een voorbeeld nodig. Dat noteer ik. Niet de tekst aanpassen; het profiel.
 
-**[23:00 — talking head]**
+**[23:00 — spreker in beeld]**
 Wat je nu hebt gezien: vijf teksten, een analyse die je corrigeert, regels die iets uitsluiten, een sjabloon, en een eerste test die meteen laat zien waar het profiel nog zwak is. Dat laatste is geen mislukking. Dat is de volgende les: drie teksten laten schrijven, markeren wat niet klopt, en het profiel verbeteren in plaats van de tekst. Doe dit nu met je eigen vijf teksten. Een uur, eenmalig.
 
 ## Schermacties
@@ -84,17 +84,17 @@ Wat je nu hebt gezien: vijf teksten, een analyse die je corrigeert, regels die i
 1. Open de map "Teksten Sam" met twaalf bestanden; selecteer vijf, met zichtbare labels in de bestandsnaam.
 2. Open twee overgeslagen teksten kort en sluit ze weer (visueel: deze doen niet mee).
 3. Start een nieuw gesprek in de assistent; plak vijf teksten met labelregels erboven.
-4. Typ de analyseprompt (uit de les); verstuur; wacht zichtbaar op output.
-5. Scroll door de output; markeer met de cursor de observaties bij onderdeel 1, 2, 3 (goed) en 4, 6 (te vaag).
-6. Open het correctiedocument uit module 2 in een gesplitst venster naast de output.
+4. Typ de analyseprompt (uit de les); verstuur; wacht zichtbaar op het antwoord.
+5. Scroll door het antwoord; markeer met de cursor de observaties bij onderdeel 1, 2, 3 (goed) en 4, 6 (te vaag).
+6. Open het correctiedocument uit module 2 in een gesplitst venster naast het antwoord.
 7. Vraag door: "Waar precies gebruik ik humor? Citeer de zinnen." Lees de twee aangewezen zinnen.
 8. Open een leeg document "Stemprofiel Studio Noord v1"; typ do's en don'ts, herschrijf twee regels zichtbaar.
 9. Open het stemprofiel-sjabloon; vul de negen delen in; plak de vijf teksten als bijlage.
 10. Maak een project aan; plak het profiel als instructie.
-11. Geef de testopdracht met drie regels materiaal; lees de output; markeer de zin met drie bijvoeglijke naamwoorden.
+11. Geef de testopdracht met drie regels materiaal; lees het antwoord; markeer de zin met drie bijvoeglijke naamwoorden.
 12. Voeg onderaan het profiel een notitie toe: "v2: regel bijvoeglijk aanscherpen + voorbeeld."
 
-## Overlays en visuals
+## Tekst en beeld in de video
 
 - 01:30: tekstkaart "Kies op: zo klink ik. Niet op: dit deed het goed."
 - 05:00: de zes analyse-onderdelen als lijst in beeld terwijl de prompt wordt getypt.
@@ -105,17 +105,17 @@ Wat je nu hebt gezien: vijf teksten, een analyse die je corrigeert, regels die i
 - 20:30: tekstkaart "Verbeter het profiel, niet de tekst."
 - Doorlopend: hoofdstuktitel linksonder bij elke overgang.
 
-## B-roll
+## Extra beeldmateriaal
 
 - Close-up van een geprinte offerte en een mail op een scherm (voor het kiezen van teksten).
 - Een werkplek met een notitieblok waarop "v1 → v2 → v3" staat.
-- Korte shots van een studio-interieur (vergaderzaal, lege stoelen) als visuele brug bij het Studio Noord-voorbeeld. Geen echte klanten of herkenbare personen.
+- Korte beelden van een studio-interieur (vergaderzaal, lege stoelen) als visuele brug bij het Studio Noord-voorbeeld. Geen echte klanten of herkenbare personen.
 
 ## Downloads bij deze video
 
 - Stemprofiel-sjabloon (`stemprofiel.md`, uit de cursusbronnen)
 - De analyseprompt als tekstbestand
-- De standaard don't-lijst met AI-schrijfpatronen
+- De standaardlijst met don'ts: AI-schrijfpatronen
 - Voorbeeldprofiel Studio Noord v1 (fictief), ter referentie
 
 ## Transcriptconcept
@@ -126,7 +126,7 @@ Dit is een map met twaalf teksten van Sam de Vries. Ik heb er vijf nodig, gekoze
 
 In een nieuw gesprek plak ik de vijf teksten met een label erboven en geef de analyseprompt: analyseer als een redacteur die mijn stijl moet nadoen, per observatie een letterlijk voorbeeld, zes onderdelen, en vermijd algemene typeringen. Zonder die laatste zin krijg je een horoscoop.
 
-De output: je-vorm en ik-vorm, korte zinnen met één lange per alinea, vier van de vijf teksten beginnen met een concrete ruimte of een concreet probleem, en ze eindigen met een vraag of een voorstel, nooit met een samenvatting. Dat zijn echte patronen. Bij onderdeel vier en zes wordt het dun: "warm en professioneel", "af en toe humor".
+Het antwoord: je-vorm en ik-vorm, korte zinnen met één lange per alinea, vier van de vijf teksten beginnen met een concrete ruimte of een concreet probleem, en ze eindigen met een vraag of een voorstel, nooit met een samenvatting. Dat zijn echte patronen. Bij onderdeel vier en zes wordt het dun: "warm en professioneel", "af en toe humor".
 
 Ik leg de analyse naast het correctiedocument. "Warm en professioneel" streep ik door; een regel die niets uitsluit is geen regel. Bij "humor" vraag ik door en krijg twee zinnen; één is echt een droge opmerking. De regel wordt: hooguit één droge opmerking per tekst, nooit als opening. Uit het correctiedocument komen twee don'ts: geen inleidende alinea, maximaal één bijvoeglijk naamwoord per zin. De analyse levert wat er in je teksten zit; het correctiedocument levert wat het model er steeds bij verzint.
 

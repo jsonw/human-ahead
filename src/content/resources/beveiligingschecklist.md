@@ -45,7 +45,7 @@ Alles van buiten is verdacht tot het is gecontroleerd: formuliervelden, URL-para
 - [ ] Bedragen worden berekend door software, niet door het model; beslissingen over mensen blijven bij een mens
 - [ ] Bij een fout van een dienst toont de app een nette melding en verzint hij niets
 
-## Regel 4: least privilege
+## Regel 4: least privilege (minimale rechten)
 
 Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gelekte leessleutel is vervelend; een gelekte sleutel met alle rechten is een incident.
 

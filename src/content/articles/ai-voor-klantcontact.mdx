@@ -14,12 +14,12 @@ Het kan wél werken. Maar niet door een chatbot op je site te zetten. Het werkt 
 ## Drie niveaus, in deze volgorde
 
 <ConceptDiagram title="Van veilig naar zelfstandig" steps={[
-  { label: "Niveau 1 — Triage", sub: "Sorteren en routeren", accent: true },
+  { label: "Niveau 1 — Triage", sub: "Sorteren en doorsturen", accent: true },
   { label: "Niveau 2 — Conceptantwoord", sub: "Mens leest en verstuurt", accent: true },
   { label: "Niveau 3 — Zelfservice", sub: "Direct antwoord, met escalatie" },
 ]} caption="De meeste bedrijven willen bij drie beginnen. Begin bij één." />
 
-**Niveau 1: triage.** Elke binnenkomende vraag wordt geclassificeerd (onderwerp, urgentie, sentiment) en naar de juiste persoon gestuurd. Klanten merken er niets van. Een fout betekent een vraag bij de verkeerde collega.
+**Niveau 1: triage.** Elke binnenkomende vraag wordt ingedeeld (onderwerp, urgentie, toon) en naar de juiste persoon gestuurd. Klanten merken er niets van. Een fout betekent een vraag bij de verkeerde collega.
 
 **Niveau 2: conceptantwoord.** Bij elke vraag krijgt de medewerker een voorgesteld antwoord op basis van de kennisbank, met bron. De medewerker leest, past aan, verstuurt. Klanten merken dat antwoorden sneller komen. Een fout wordt door de medewerker gezien.
 
@@ -46,10 +46,10 @@ Van Dijk begon met dertig vragen in één document: subsidies, onderhoudstermijn
 
 ## Escalatie ontwerp je vooraf
 
-De vraag is niet óf een mens erbij komt, maar wanneer en hoe. Vijf triggers waarbij het systeem altijd overdraagt:
+De vraag is niet óf een mens erbij komt, maar wanneer en hoe. Vijf signalen waarbij het systeem altijd overdraagt:
 
 1. **De klant vraagt erom.** "Ik wil een mens spreken" is een harde stop, geen onderhandeling.
-2. **Negatief sentiment.** Boosheid, teleurstelling, dreiging met opzeggen.
+2. **Negatieve toon.** Boosheid, teleurstelling, dreiging met opzeggen.
 3. **Geen bron gevonden.** Het systeem weet het niet. Dan zegt het dat, en draagt over. Het verzint niet.
 4. **Geld, contract, juridisch.** Alles wat een toezegging zou zijn.
 5. **Tweede poging.** Als het eerste antwoord de vraag niet oploste, geen derde poging.
@@ -71,13 +71,13 @@ AI kan ook hier helpen — met een samenvatting van het dossier vóór het gespr
 3. Bouw niveau 1 of 2 in de tool die je al hebt (veel helpdesktools hebben het ingebouwd) of met een workflow.
 4. Tel wekelijks: hoeveel concepten ongewijzigd verstuurd, hoeveel aangepast, waarom.
 5. Elke aanpassing die twee keer voorkomt → kennisbank bijwerken.
-6. Pas na drie maanden onder de 10% aanpassingen: niveau 3 voor de drie simpelste vragen, met alle vijf escalatietriggers.
+6. Pas na drie maanden onder de 10% aanpassingen: niveau 3 voor de drie simpelste vragen, met alle vijf signalen om door te zetten naar een mens.
 
 ## Wat je meet, per niveau
 
 Klantcontact is een van de weinige plekken waar het effect van AI direct meetbaar is. Per niveau drie cijfers, vóór en na.
 
-**Niveau 1 — triage.** Percentage juist geclassificeerd (steekproef van 50 per week). Tijd tussen binnenkomst en eerste menselijke blik. Aantal vragen dat bij de verkeerde persoon landde.
+**Niveau 1 — triage.** Percentage juist ingedeeld (steekproef van 50 per week). Tijd tussen binnenkomst en eerste menselijke blik. Aantal vragen dat bij de verkeerde persoon landde.
 
 **Niveau 2 — conceptantwoord.** Percentage concepten ongewijzigd verstuurd, licht aangepast, herschreven. Tijd per antwoord (dit halveert bij de meeste teams). Aantal keer dat het concept iets bevatte dat niet in de kennisbank stond — dat is je belangrijkste signaal.
 

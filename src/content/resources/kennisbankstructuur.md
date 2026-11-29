@@ -1,6 +1,6 @@
 # Kennisbankstructuur
 
-*Human Ahead · Cursus 8 — AI voor klantcontact & KCC · Module 2: Kennis komt eerst*
+*Human Ahead · Cursus 8 — AI voor klantcontact · Module 2: Kennis komt eerst*
 
 Eén plek waar per klantvraag één goedgekeurd antwoord staat, met wie ervoor verantwoordelijk is, wanneer het voor het laatst is gecontroleerd en waar het vandaan komt. Geen map met documenten, maar een lijst met antwoorden.
 
@@ -85,7 +85,7 @@ Ook deze krijgen een regel. Het antwoord is: doorverwijzen naar een mens. De gre
 ## Wat er niet in gaat
 
 - Persoonsgegevens van klanten. De kennisbank beschrijft beleid en werkwijze, geen dossiers. "Mevrouw Jansen heeft in maart een uitzondering gekregen" is een casus; die hoort in je klantsysteem, met de toegangsrechten die daarbij horen.
-- Interne taal. "We checken dit in het systeem van de vervoerder" is intern; "je ontvangt een track-and-trace-link zodra het pakket is verstuurd" is voor de klant.
+- Interne taal. "We kijken dit na in het systeem van de vervoerder" is intern; "je ontvangt een track-and-trace-link zodra het pakket is verstuurd" is voor de klant.
 - Alles wat in een half jaar niet is gevraagd. Minder antwoorden betekent minder kans dat het model een verouderd antwoord oppikt.
 
 ## De kringloop

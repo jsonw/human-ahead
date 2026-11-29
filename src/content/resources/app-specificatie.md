@@ -111,4 +111,4 @@ worden gebruikt, en welke toegangsregels gelden.
 - [ ] Bij rechten staat meer dan "iedereen mag alles", of het is echt een app met alleen jouw eigen gegevens
 - [ ] Elke tabel met gegevens van een persoon heeft een verwijzing naar die persoon
 - [ ] De AI-stap levert geen bedrag, datum of beslissing over een persoon zonder mens ertussen
-- [ ] Gelezen door een collega of assistent met de vraag "welke vraag zou een developer hierover nog stellen?", en de antwoorden zijn verwerkt
+- [ ] Gelezen door een collega of assistent met de vraag "welke vraag zou een ontwikkelaar hierover nog stellen?", en de antwoorden zijn verwerkt

@@ -50,7 +50,7 @@ export const KIND_MEANING: Record<CredentialKind, string> = {
   completion: "De houder heeft alle lessen van de cursus afgerond. Dit is een bewijs van deelname, geen toets.",
   assessed: "De houder heeft de cursus afgerond en alle kennistoetsen per module gehaald (minimaal 70% goed). Dit toetst kennis, geen praktijkvaardigheid.",
   path: "De houder heeft alle cursussen van deze leerroute afgerond.",
-  project: "Het eindproject van de houder is door een beoordelaar van Human Ahead getoetst aan een vaste rubric.",
+  project: "Het eindproject van de houder is door een beoordelaar van Human Ahead getoetst aan een vast beoordelingsschema.",
 };
 
 function quizModules(course: Course) {
@@ -90,7 +90,7 @@ function courseCredentials(course: Course): CredentialDef[] {
       subject: course.slug,
       title: course.finalProject.title,
       meaning: KIND_MEANING.project,
-      requirements: ["Cursus afgerond.", `Eindproject ingeleverd: ${course.finalProject.deliverables.slice(0, 2).join("; ")}.`, "Beoordeeld door een mens volgens de rubric van de cursus."],
+      requirements: ["Cursus afgerond.", `Eindproject ingeleverd: ${course.finalProject.deliverables.slice(0, 2).join("; ")}.`, "Beoordeeld door een mens volgens het beoordelingsschema van de cursus."],
       skills,
       available: false,
       version: course.contentVersion,

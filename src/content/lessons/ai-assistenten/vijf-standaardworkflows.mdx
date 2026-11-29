@@ -18,9 +18,9 @@ Als een van de vijf in jouw bedrijf niet voorkomt (je doet geen offertes, of je 
 Elke workflowkaart heeft dezelfde vijf regels:
 
 - **Naam.** Kort, zodat je hem kunt aanroepen: "Workflow Offerte".
-- **Input.** Wat jij aanlevert, als lijst. Zonder deze input begint de assistent niet; hij vraagt ernaar.
+- **Invoer.** Wat jij aanlevert, als lijst. Zonder deze invoer begint de assistent niet; hij vraagt ernaar.
 - **Stappen.** De patronen uit je bibliotheek, in volgorde, elk in één regel. Twee tot vier stappen; meer wordt onbetrouwbaar.
-- **Output.** Precies wat eruit komt, met vorm en lengte.
+- **Resultaat.** Precies wat eruit komt, met vorm en lengte.
 - **Controle.** Waar jij kijkt voordat het verder gaat. Dit is geen formaliteit; het is de stap die bepaalt of je de workflow kunt vertrouwen.
 
 Zo ziet dat eruit voor een offerte bij een installatiebedrijf:
@@ -38,7 +38,7 @@ Zo ziet dat eruit voor een offerte bij een installatiebedrijf:
 <BuildStep n={3} title="Schrijf de vijf kaarten" minutes={18}>
 Gebruik de tabel als startpunt en pas elke regel aan je eigen werk aan. De patronen komen uit je bibliotheek; als je er een gebruikt die je niet hebt uitgewerkt, schrijf dan nu die kaart alsnog.
 
-| Workflow | Input | Stappen (patronen) | Output | Controle |
+| Workflow | Invoer | Stappen (patronen) | Resultaat | Controle |
 |---|---|---|---|---|
 | Marketing | Onderwerp, doel, kanaal, laatste drie posts | Genereren (tien invalshoeken) → jij kiest → herschrijven in toonprofiel → bekritiseren als lezer | Eén post, klaar voor plaatsing, plus twee varianten van de openingszin | Claims en cijfers; past het bij wat we deze maand al zeiden |
 | Offertes | Aantekeningen bezoek, prijsopbouw, sjabloon | Extraheren → transformeren naar sjabloon → genereren begeleidende mail | Ingevulde offerte en mail | Elk bedrag, elke datum, elke belofte |
@@ -54,24 +54,24 @@ Als je bij een workflow geen controlestap kunt bedenken, is dat geen teken dat h
 </WatchPoint>
 
 <BuildStep n={4} title="Test de bovenste" minutes={7}>
-Voer de workflow die bovenaan staat uit op een echte taak van deze week, in je assistent uit de vorige les. Plak de kaart als opdracht, lever de input aan, en kijk of het model de stappen in de juiste volgorde doet en de output levert die op de kaart staat.
+Voer de workflow die bovenaan staat uit op een echte taak van deze week, in je assistent uit de vorige les. Plak de kaart als opdracht, lever de invoer aan, en kijk of het model de stappen in de juiste volgorde doet en het resultaat levert dat op de kaart staat.
 
-Gaat er iets mis, dan is dat meestal één van drie dingen. De input was onvolledig (vul de kaart aan). Een stap was te vaag (gebruik de sterke versie van de patroonkaart). Of het model sloeg de volgorde over (zet "doe deze stappen één voor één en laat per stap het resultaat zien" bovenaan).
+Gaat er iets mis, dan is dat meestal één van drie dingen. De invoer was onvolledig (vul de kaart aan). Een stap was te vaag (gebruik de sterke versie van de patroonkaart). Of het model sloeg de volgorde over (zet "doe deze stappen één voor één en laat per stap het resultaat zien" bovenaan).
 </BuildStep>
 
 <BuildStep n={5} title="Bewaar ze in je assistent" minutes={3}>
-Zet de vijf kaarten in één bestand `workflows.md` en upload het als kennis in je assistent. Voeg aan de systeeminstructie één regel toe: "Als ik een workflow bij naam noem, voer je de stappen uit workflows.md uit in die volgorde en vraag je eerst om de input die ontbreekt."
+Zet de vijf kaarten in één bestand `workflows.md` en upload het als kennis in je assistent. Voeg aan de systeeminstructie één regel toe: "Als ik een workflow bij naam noem, voer je de stappen uit workflows.md uit in die volgorde en vraag je eerst om de invoer die ontbreekt."
 
 Vanaf nu is "Workflow Klantmail, hier is de mail" een complete opdracht.
 </BuildStep>
 
 <ExampleBusiness id="van-dijk">
-Bij Van Dijk staat Offerte bovenaan: vijftien per week. De kaart heeft als input de bezoekaantekeningen van de monteur (vaak een foto van een notitieblok), de prijsopbouw en het sjabloon. De eerste test ging mis omdat de aantekeningen een vraagteken bevatten bij het aantal groepen in de meterkast, en het model vulde "acht" in. Nu staat bovenaan de kaart: "Alles wat in de aantekeningen een vraagteken heeft, komt in de offerte als 'nader te bepalen bij uitvoering' en in een aparte lijst voor de monteur." De controle van de kantoormedewerker gaat sinds die regel alleen nog over bedragen.
+Bij Van Dijk staat Offerte bovenaan: vijftien per week. De kaart heeft als invoer de bezoekaantekeningen van de monteur (vaak een foto van een notitieblok), de prijsopbouw en het sjabloon. De eerste test ging mis omdat de aantekeningen een vraagteken bevatten bij het aantal groepen in de meterkast, en het model vulde "acht" in. Nu staat bovenaan de kaart: "Alles wat in de aantekeningen een vraagteken heeft, komt in de offerte als 'nader te bepalen bij uitvoering' en in een aparte lijst voor de monteur." De controle van de kantoormedewerker gaat sinds die regel alleen nog over bedragen.
 </ExampleBusiness>
 
 <Checklist id="ai-assistenten-vijf-standaardworkflows-1" title="Klaar als" items={[
   "De vijf soorten werk staan in volgorde van tijd die ze me kosten",
-  "Elke kaart heeft naam, input, twee tot vier stappen, output en een controlestap",
+  "Elke kaart heeft naam, invoer, twee tot vier stappen, resultaat en een controlestap",
   "Elke stap verwijst naar een patroon dat ik in mijn bibliotheek heb uitgewerkt",
   "De bovenste workflow is getest op echt werk en de kaart is daarna aangepast",
   "De kaarten staan als workflows.md in de kennis van mijn assistent, met de aanroepregel in de systeeminstructie",
@@ -83,7 +83,7 @@ Het bestand `workflows.md`. Het is het vijfde onderdeel van je eindproject en he
 
 ## Samengevat
 
-- Een standaardworkflow is een vaste opdracht met input, stappen, output en een controlestap. Eén keer schrijven, met één regel aanroepen.
+- Een standaardworkflow is een vaste opdracht met invoer, stappen, resultaat en een controlestap. Eén keer schrijven, met één regel aanroepen.
 - Twee tot vier patronen per workflow. Meer wordt onbetrouwbaar.
 - Geen controlestap kunnen bedenken betekent dat je nog niet weet wat er mis kan gaan.
 - Bouw en test de workflow die het meeste tijd kost als eerste.

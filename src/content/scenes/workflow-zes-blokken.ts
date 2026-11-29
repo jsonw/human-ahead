@@ -19,7 +19,7 @@ export const workflowZesBlokkenScene = defineScene({
     about: "De zes blokken waar elke automatisering uit bestaat, gevolgd aan de hand van één websitelead.",
     why: "Dit is de eerste les van de cursus. Wie eerst het proces opschrijft, kan het in elk platform bouwen; wie met de tool begint, vindt de gaten pas in productie.",
     learn: ["De zes blokken van elke automatisering", "Waarom 'welke tool?' de verkeerde eerste vraag is", "Een proces zo beschrijven dat je het overal kunt bouwen"],
-    doing: "Je kiest wat de flow doet met een onvolledige inzending, en zoekt in welk blok een fout zit.",
+    doing: "Je kiest wat de workflow doet met een onvolledige inzending, en zoekt in welk blok een fout zit.",
     takeaway: "Zes blokken om elk proces op papier te zetten. In de volgende les teken je een echt proces uit.",
   },
   // Diagramindeling [kolom, rij]: te veel blokken voor één rij op een laptop, dus met de hand gevouwen.
@@ -56,7 +56,7 @@ export const workflowZesBlokkenScene = defineScene({
         kind: "compare",
         title: "Twee manieren om aan dezelfde automatisering te beginnen",
         at: "tool",
-        a: { label: "Tool eerst", tone: "weak", lines: ["Make openen en gaan klikken", "In de demo werkt het", "Na een week breekt een inzending zonder e-mail de flow"] },
+        a: { label: "Tool eerst", tone: "weak", lines: ["Make openen en gaan klikken", "In de demo werkt het", "Na een week breekt een inzending zonder e-mail de workflow"] },
         b: { label: "Proces eerst", tone: "strong", lines: ["De zes blokken opschrijven", "Uitzonderingen benoemen vóór je bouwt", "Dan pas de tool kiezen"] },
         takeaway: "Het geval waar niemand aan dacht, vind je op papier sneller dan in productie.",
       },
@@ -68,7 +68,7 @@ export const workflowZesBlokkenScene = defineScene({
       takeaway: "Niet de tool faalt, maar het proces dat nooit is opgeschreven.",
       ...moments([
         { t: 0, at: "formulier", say: "Een bedrijf wil de inzendingen van het contactformulier op de website automatisch laten verwerken." },
-        { t: 800, at: "tool", tag: "voorbeeld", say: "Iemand opent n8n of Make en begint te klikken. In de demo werkt het.", lines: ["Na een week breekt een inzending zonder e-mailadres de flow"] },
+        { t: 800, at: "tool", tag: "voorbeeld", say: "Iemand opent n8n of Make en begint te klikken. In de demo werkt het.", lines: ["Na een week breekt een inzending zonder e-mailadres de workflow"] },
         { t: 1800, at: "tool", tag: "let-op", say: "Niet de tool faalde: het proces was nooit opgeschreven. Daarom eerst het proces, in zes blokken.", lines: ["De zes blokken opschrijven", "Uitzonderingen benoemen voordat je bouwt", "Dan pas de tool kiezen"] },
       ]),
       changes: ["Het contactformulier", "De tool, nog zonder proces"],
@@ -115,7 +115,7 @@ export const workflowZesBlokkenScene = defineScene({
     },
     {
       id: "input",
-      title: "Blok 2 · Input: welke gegevens komen binnen?",
+      title: "Blok 2 · Invoer: welke gegevens komen binnen?",
       badge: "techniek",
       example: {
         kind: "table",
@@ -135,7 +135,7 @@ export const workflowZesBlokkenScene = defineScene({
       lead: "Blok 2: welke gegevens komen er binnen?",
       takeaway: "Elk veld staat vast. Wat hier vaag blijft, gaat verderop stuk.",
       ...moments([
-        { t: 0, at: "input", tag: "definitie", say: "De input: precies welke velden er binnenkomen, en in welk formaat." },
+        { t: 0, at: "input", tag: "definitie", say: "De invoer: precies welke velden er binnenkomen, en in welk formaat." },
         { t: 850, at: "input", tag: "voorbeeld", say: "De velden van het contactformulier, precies beschreven.", lines: ["Naam: tekst, verplicht", "E-mail: een geldig e-mailadres, verplicht", "Bedrijf: tekst, niet verplicht", "Bericht: tekst, hooguit 1000 tekens, verplicht"] },
         { t: 1450, at: "input", tag: "let-op", say: "De pagina waar het formulier stond, komt automatisch mee. Wat hier vaag blijft, gaat verderop stuk." },
       ]),
@@ -231,7 +231,7 @@ export const workflowZesBlokkenScene = defineScene({
     },
     {
       id: "output",
-      title: "Blok 5 · Output: wat is het resultaat, en waar vind je het terug?",
+      title: "Blok 5 · Uitvoer: wat is het resultaat, en waar vind je het terug?",
       badge: "techniek",
       example: {
         kind: "chat",
@@ -247,7 +247,7 @@ export const workflowZesBlokkenScene = defineScene({
       lead: "Blok 5: wat is het resultaat, en waar vind je het terug?",
       takeaway: "Met label, bron en link ziet iedereen later wat er met de lead gebeurde.",
       ...moments([
-        { t: 0, at: "output", tag: "definitie", say: "Output: het resultaat, en de plek waar je het terugvindt. Hier staat de lead in het CRM, met label en bron." },
+        { t: 0, at: "output", tag: "definitie", say: "Uitvoer: het resultaat, en de plek waar je het terugvindt. Hier staat de lead in het CRM, met label en bron." },
         { t: 1650, at: "output", tag: "voorbeeld", say: "Sales ziet in het kanaal een melding met een link.", lines: ["Nieuwe lead: Petra de Boer, De Boer Bouw (zakelijk). Vraag: hulp bij offertes. Bron: pagina Diensten.", "Jeroen: Pak ik op, ik bel haar vanmiddag."] },
         { t: 1700, at: "output", tag: "let-op", say: "Wie later vraagt 'wat is hiermee gebeurd?', moet het antwoord zien zonder de automatisering te openen." },
       ]),
@@ -267,7 +267,7 @@ export const workflowZesBlokkenScene = defineScene({
     },
     {
       id: "uitzondering",
-      title: "Blok 6 · Uitzondering: wat als de input niet is wat je verwachtte?",
+      title: "Blok 6 · Uitzondering: wat als de invoer niet is wat je verwachtte?",
       badge: "voorbeeld",
       example: {
         kind: "doc",
@@ -280,13 +280,13 @@ export const workflowZesBlokkenScene = defineScene({
       },
       body: [
         "Formulier half ingevuld, bijlage te groot, CRM onbereikbaar. Dit blok wordt het vaakst vergeten, en het is de meest voorkomende reden dat automatiseringen stilletjes stukgaan.",
-        "Kies wat de flow doet als het e-mailadres ontbreekt.",
+        "Kies wat de workflow doet als het e-mailadres ontbreekt.",
       ],
-      lead: "Blok 6: wat als de input niet is wat je verwachtte?",
+      lead: "Blok 6: wat als de invoer niet is wat je verwachtte?",
       ...moments([
-        { t: 0, at: "uitzondering", tag: "definitie", say: "De uitzondering: wat doet de flow als de input anders is dan verwacht? Dit blok wordt vaak vergeten.", lines: ["Formulier half ingevuld", "Bijlage te groot", "CRM onbereikbaar"] },
+        { t: 0, at: "uitzondering", tag: "definitie", say: "De uitzondering: wat doet de workflow als de invoer anders is dan verwacht? Dit blok wordt vaak vergeten.", lines: ["Formulier half ingevuld", "Bijlage te groot", "CRM onbereikbaar"] },
         { t: 650, at: "beheerder", say: "Het uitzonderingspad leidt naar een beheerder: de collega die een onvolledige inzending kan herstellen." },
-        { t: 1050, at: "uitzondering", tag: "voorbeeld", say: "Een inzending van vanmiddag. Het e-mailadres ontbreekt. Kies zo wat de flow ermee doet.", lines: ["Naam: Petra", "E-mail: (leeg)", "Bedrijf: De Boer Bouw", "Bericht: Bel me even over de offerte."] },
+        { t: 1050, at: "uitzondering", tag: "voorbeeld", say: "Een inzending van vanmiddag. Het e-mailadres ontbreekt. Kies zo wat de workflow ermee doet.", lines: ["Naam: Petra", "E-mail: (leeg)", "Bedrijf: De Boer Bouw", "Bericht: Bel me even over de offerte."] },
       ]),
       changes: ["Uitzonderingspad", "Beheerder"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "6 van 6" }],
@@ -299,7 +299,7 @@ export const workflowZesBlokkenScene = defineScene({
         { action: "draw", target: "uitzondering-beheerder", start: 650, duration: 400 },
       ],
       choice: {
-        prompt: "Het e-mailadres ontbreekt. Wat doet de flow?",
+        prompt: "Het e-mailadres ontbreekt. Wat doet de workflow?",
         options: [
           {
             id: "toch-crm",
@@ -366,11 +366,11 @@ export const workflowZesBlokkenScene = defineScene({
       id: "samengevat",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Elke automatisering bestaat uit zes blokken: trigger, input, logica, actie, output, uitzondering. Schrijf ze op vóór je bouwt; dan is bouwen een uur in plaats van een week. Tools zijn uitwisselbaar, het proces niet."],
+      body: ["Elke automatisering bestaat uit zes blokken: trigger, invoer, logica, actie, uitvoer, uitzondering. Schrijf ze op vóór je bouwt; dan is bouwen een uur in plaats van een week. Tools zijn uitwisselbaar, het proces niet."],
       lead: "Zes blokken, en het proces komt vóór de tool.",
       takeaway: "Schrijf de zes blokken op voordat je bouwt. Tools zijn uitwisselbaar, het proces niet.",
       ...moments([
-        { t: 0, at: "formulier", tag: "definitie", say: "Elke automatisering bestaat uit zes blokken.", lines: ["Trigger, input, logica", "Actie, output, uitzondering"] },
+        { t: 0, at: "formulier", tag: "definitie", say: "Elke automatisering bestaat uit zes blokken.", lines: ["Trigger, invoer, logica", "Actie, uitvoer, uitzondering"] },
         { t: 1050, at: "logica", say: "Schrijf ze op voordat je bouwt. Dan zie je de gaten vooraf, en gaat het bouwen veel sneller." },
         { t: 1950, at: "output", tag: "let-op", say: "Tools zijn uitwisselbaar, het proces niet. In de volgende les teken je een echt proces uit." },
       ]),

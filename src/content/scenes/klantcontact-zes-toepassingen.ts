@@ -239,7 +239,7 @@ export const klantcontactZesToepassingenScene = defineScene({
           "Dit is nu de derde keer dat ik mail over het wiel dat beschadigd binnenkwam.",
           "Jullie beloofden een nieuw wiel. Er is niets gekomen.",
           "Ik heb het zaterdag nodig voor een toertocht.",
-          "Als ik morgen niets hoor, zet ik dit in een review.",
+          "Als ik morgen niets hoor, zet ik dit in een recensie.",
           "(en nog vier alinea's)",
         ],
         highlight: [1, 4],
@@ -248,7 +248,7 @@ export const klantcontactZesToepassingenScene = defineScene({
       body: ["Een lange klantgeschiedenis of een boze mail van zes alinea's in vijf regels, zodat de medewerker snel weet wat er speelt. Maar bij emotie of klachten lees je de originele mail alsnog. Kies wat de flow doet als er een boze mail binnenkomt."],
       lead: "Een boze mail komt binnen. Wat doet de flow ermee?",
       story: [
-        { at: "mail", t: 1100, tag: "voorbeeld", say: "Om 22:47 komt een boze mail binnen van Erik, zes alinea's lang.", lines: ["Onderwerp: DERDE KEER", "'Jullie beloofden een nieuw wiel. Er is niets gekomen.'", "'Ik heb het zaterdag nodig voor een toertocht.'", "'Als ik morgen niets hoor, zet ik dit in een review.'"] },
+        { at: "mail", t: 1100, tag: "voorbeeld", say: "Om 22:47 komt een boze mail binnen van Erik, zes alinea's lang.", lines: ["Onderwerp: DERDE KEER", "'Jullie beloofden een nieuw wiel. Er is niets gekomen.'", "'Ik heb het zaterdag nodig voor een toertocht.'", "'Als ik morgen niets hoor, zet ik dit in een recensie.'"] },
         { at: "mail", t: 1100, tag: "definitie", say: "Toepassing 4 is samenvatten: AI zet een lange of boze mail om in vijf regels. Hoe boos Erik is, lees je alleen in het origineel." },
       ],
       guide: [

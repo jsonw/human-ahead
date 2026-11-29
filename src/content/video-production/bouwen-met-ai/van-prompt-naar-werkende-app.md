@@ -2,14 +2,14 @@
 
 - Cursus: Bouwen met AI: Lovable, API's, MCP & moderne apps · Module: Apps bouwen in Lovable-stijl · Les-slug: van-prompt-naar-werkende-app
 - Doel: laten zien hoe een interne tool van beschrijving tot werkend prototype gaat, inclusief twee bewuste afkeuringen die alleen door inspecteren zichtbaar worden.
-- Vorm: schermopname met voice-over, korte talking-head intro en afsluiting
+- Vorm: schermopname met voice-over; bij de opening en de afsluiting is de spreker kort in beeld
 - Doellengte: 30:00
 
 ## Hoofdstukken
 
 | Tijd | Titel | Wat er op het scherm gebeurt |
 |---|---|---|
-| 00:00 | Wat we bouwen | Talking head. Daarna een leeg tekstdocument met de casus Van Dijk in vijf regels. |
+| 00:00 | Wat we bouwen | Spreker in beeld. Daarna een leeg tekstdocument met de casus Van Dijk in vijf regels. |
 | 01:30 | De opdracht schrijven | Tekstdocument. De opdracht in drie lagen plus rechten wordt regel voor regel getypt. |
 | 05:00 | Genereren | Opdracht geplakt in de tool. Voortgang van de generatie, eerste schermen verschijnen. |
 | 07:30 | Eerste inspectie | Drie inspectievragen getypt in het chatvenster. Antwoorden gemarkeerd. |
@@ -20,7 +20,7 @@
 | 22:00 | Afkeuring 2: de URL-test | URL kopiëren en plakken als verkeerde rol. Pagina laadt. Opdracht ronde 4. |
 | 25:30 | Opnieuw testen | Dezelfde URL geeft nu 'niet gevonden'. Als kantoor laadt hij wel. |
 | 27:00 | Documentatie en sleutelcontrole | Documentatiepagina. Vraag over sleutels en het antwoord. |
-| 29:00 | Wat je nu hebt en wat nog niet | Talking head. Checklist 'klaar voor nepgegevens' als overlay. |
+| 29:00 | Wat je nu hebt en wat nog niet | Spreker in beeld. Checklist 'klaar voor nepgegevens' over het beeld. |
 
 ## Script (voice-over, letterlijk)
 
@@ -82,7 +82,7 @@ De pagina laadt. Alle gegevens.
 
 Dit is het belangrijkste moment van de video. De lijst filterde netjes. Maar dat deed de app, met een filter. Het detailscherm haalde de aanvraag rechtstreeks op, en de database weigerde niet. De regel bestond, maar werd niet afgedwongen op de manier die telt.
 
-De opdracht beschrijft precies wat ik zag: als monteur kan ik via de URL andermans aanvraag openen. De beperking moet in de database zitten, zodat elke query automatisch alleen toegestane rijen teruggeeft. Controleer of Row Level Security daadwerkelijk is ingeschakeld.
+De opdracht beschrijft precies wat ik zag: als monteur kan ik via de URL andermans aanvraag openen. De beperking moet in de database zitten, zodat elk verzoek automatisch alleen toegestane rijen teruggeeft. Controleer of Row Level Security daadwerkelijk is ingeschakeld.
 
 **25:30 – Opnieuw testen**
 
@@ -109,24 +109,24 @@ Twee afkeuringen in een halfuur. Allebei onzichtbaar door te klikken. Allebei zi
 5. Typ de drie inspectievragen; markeer in het antwoord 'vrij tekstveld'.
 6. Plak opdracht ronde 2; klik daarna formulier en lijst door.
 7. Plak opdracht ronde 3; toon het inlogscherm; maak drie testaccounts met duidelijk verzonnen namen.
-8. Scroll door de getoonde toegangsregels; markeer de leesregel.
+8. Scrol door de getoonde toegangsregels; markeer de leesregel.
 9. Open twee browservensters naast elkaar; log in als A en B; maak als A een aanvraag.
 10. Kopieer de URL van de aanvraag van A; plak in venster B; laat de pagina laden.
 11. Plak opdracht ronde 4; herhaal de URL-test als B en als kantoor.
-12. Vraag om documentatie; scroll erdoor; stel de sleutelvraag en toon het antwoord.
+12. Vraag om documentatie; scrol erdoor; stel de sleutelvraag en toon het antwoord.
 
-## Overlays en visuals
+## Tekst en markeringen in beeld
 
 - 01:30: tekstkaart 'Drie lagen + rechten: gebruikers, taken, data, wie mag wat'.
 - 07:30: de drie inspectievragen als lijst links in beeld, afgevinkt na elk antwoord.
 - 08:40: rode markering om 'vrij tekstveld' in het antwoord van de tool.
 - 10:30: tekstkaart 'Eén wijziging per ronde'.
 - 17:20: markering om de leesregel; tekstkaart 'Een regel die er staat is nog geen regel die werkt'.
-- 22:00: splitscreen-labels 'Monteur A' en 'Monteur B' boven de vensters.
+- 22:00: labels 'Monteur A' en 'Monteur B' boven de twee vensters.
 - 24:05: tekstkaart 'App filtert = omzeilbaar. Database weigert = telt.'
-- 29:00: checklist 'Klaar voor nepgegevens' uit de les, als overlay.
+- 29:00: checklist 'Klaar voor nepgegevens' uit de les, over het beeld.
 
-## B-roll
+## Sfeerbeelden
 
 - Bedrijfsbus met open achterdeur en materiaalrekken (sfeerbeeld voor de casus).
 - Kantoortafel met notitieblok en telefoon met appberichten (het oude proces).
@@ -150,6 +150,6 @@ Eén wijziging, niet vijf: urgentie en status moeten in de database zelf beperkt
 
 Nu pas inloggen, met e-mail en wachtwoord en een rol per gebruiker, en de zin die ertoe doet: dwing de rechten af in de database met Row Level Security, niet alleen in de interface, en laat me de regels zien. Drie verzonnen testaccounts: monteur A, monteur B, kantoor. De getoonde regels zien er technisch uit, maar je controleert één ding: staat er voor de tabel aanvragen een regel die zegt dat lezen alleen mag als de maker de ingelogde gebruiker is of als de rol kantoor is. Die staat er. Maar een regel die er staat is nog geen regel die werkt.
 
-Twee vensters naast elkaar. A maakt een aanvraag, B ziet hem niet in de lijst. Dat lijkt goed. Dan kopieer ik de URL van de aanvraag van A en plak die in het venster van B. De pagina laadt, met alle gegevens. Dit is het belangrijkste moment van de video. De lijst filterde netjes, maar dat deed de app met een filter; het detailscherm haalde de aanvraag rechtstreeks op en de database weigerde niet. De opdracht beschrijft precies wat ik zag en vraagt de beperking in de database te leggen, zodat elke query automatisch alleen toegestane rijen teruggeeft. Dezelfde URL geeft daarna als monteur B 'niet gevonden' en laadt als kantoor wel. Alles wat de app doet kan een gebruiker omzeilen; wat de database doet niet.
+Twee vensters naast elkaar. A maakt een aanvraag, B ziet hem niet in de lijst. Dat lijkt goed. Dan kopieer ik de URL van de aanvraag van A en plak die in het venster van B. De pagina laadt, met alle gegevens. Dit is het belangrijkste moment van de video. De lijst filterde netjes, maar dat deed de app met een filter; het detailscherm haalde de aanvraag rechtstreeks op en de database weigerde niet. De opdracht beschrijft precies wat ik zag en vraagt de beperking in de database te leggen, zodat elk verzoek automatisch alleen toegestane rijen teruggeeft. Dezelfde URL geeft daarna als monteur B 'niet gevonden' en laadt als kantoor wel. Alles wat de app doet kan een gebruiker omzeilen; wat de database doet niet.
 
 Tot slot één pagina documentatie, die we lezen en die klopt met wat we zagen, en de controle die je altijd doet: staat er iets in de code naar de browser dat lijkt op een sleutel. Alleen de publieke databasesleutel, bedoeld voor de browser en alleen werkend samen met de toegangsregels; de geheime beheersleutel staat nergens. Je hebt nu een werkend prototype en nog geen app die live kan. Twee weken naast het notitieblok, de eerste dagen met nepgegevens, dan pas echte klussen. Twee afkeuringen in een halfuur, allebei onzichtbaar door te klikken en zichtbaar door te vragen en te proberen wat niet mag. Dat is de werkwijze.

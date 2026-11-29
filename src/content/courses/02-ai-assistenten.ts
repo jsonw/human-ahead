@@ -22,7 +22,7 @@ export const aiAssistenten: Course = {
     "Betrouwbaarheid bewaken: bronnen, onzekerheid, gevoelige gegevens, menselijke controle",
   ],
   prerequisites: ["Cursus 1 of vergelijkbare basiskennis", "Een betaald account bij minstens één assistent is handig, niet verplicht"],
-  topics: ["Prompting", "Context", "Promptpatronen", "Projecten", "Betrouwbaarheid"],
+  topics: ["Prompts schrijven", "Context", "Promptpatronen", "Projecten", "Betrouwbaarheid"],
   modules: [
     {
       slug: "goede-instructies-geven",
@@ -92,7 +92,7 @@ export const aiAssistenten: Course = {
       promise: "Je hoeft je context nooit meer twee keer te typen.",
       lessons: [
         { slug: "van-chat-naar-systeem", scene: "drie-lagen-assistent", version: 2, title: "Van chat naar systeem", kind: "explain", minutes: 12, summary: "Projecten, custom GPT's, Claude Projects en Gems: wat ze gemeen hebben en hoe je ze inricht." },
-        { slug: "we-bouwen-een-bedrijfsassistent", scene: "we-bouwen-een-bedrijfsassistent", version: 2, title: "We bouwen een bedrijfsassistent", kind: "watch-me-build", minutes: 28, summary: "Bouwles: van lege project naar een assistent met systeeminstructie, bedrijfscontext, toonprofiel en kwaliteitslijst.", video: { provider: "placeholder", id: "c2-build-assistant", durationSeconds: 1680 } },
+        { slug: "we-bouwen-een-bedrijfsassistent", scene: "we-bouwen-een-bedrijfsassistent", version: 2, title: "We bouwen een bedrijfsassistent", kind: "watch-me-build", minutes: 28, summary: "Bouwles: van een leeg project naar een assistent met systeeminstructie, bedrijfscontext, toonprofiel en kwaliteitslijst.", video: { provider: "placeholder", id: "c2-build-assistant", durationSeconds: 1680 } },
         { slug: "vijf-standaardworkflows", scene: "vijf-standaardworkflows", version: 2, title: "Vijf standaardworkflows", kind: "exercise", minutes: 35, summary: "Marketing, offertes, klantmails, onderzoek en vergaderingen: schrijf per workflow de vaste opdracht uit." },
         { slug: "eindproject-mijn-bedrijfs-ai-assistent", scene: "eindproject-mijn-bedrijfs-ai-assistent", version: 2, title: "Eindproject: Mijn bedrijfs-AI-assistent", kind: "project", minutes: 45, summary: "Zet alles bij elkaar in een werkende assistent en test hem op drie echte taken van deze week." },
       ],

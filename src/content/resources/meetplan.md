@@ -8,7 +8,7 @@ Campagne: ______________________   Startdatum: ___________   Dag 30: ___________
 
 ## 1. Doel
 
-Eén telbaar getal over dertig dagen, als uitkomst in de echte wereld: een aanvraag, een gesprek, een bestelling, een afspraak. Likes, bereik en opens zijn signalen onderweg, geen doelen. Durf je het getal niet te kiezen, neem dan het aantal dat de campagne de moeite waard maakt gezien wat hij kost.
+Eén telbaar getal over dertig dagen, als uitkomst in de echte wereld: een aanvraag, een gesprek, een bestelling, een afspraak. Likes, bereik en geopende mails zijn signalen onderweg, geen doelen. Durf je het getal niet te kiezen, neem dan het aantal dat de campagne de moeite waard maakt gezien wat hij kost.
 
 Over dertig dagen: ______ (aantal) ______________________ (uitkomst)
 
@@ -31,7 +31,7 @@ De afgelopen drie maanden, per bron, in getallen. Niet 'we gaan uit van'.
 | Zoeken | | | | |
 | Direct | | | | |
 | Verwijzing | | | | |
-| Social | | | | |
+| Sociale media | | | | |
 | Mail | | | | |
 | Totaal | | | | |
 
@@ -41,7 +41,7 @@ Wat er tijdens de campagne speelt dat het getal kan vertekenen: ________________
 
 ## 4. Zo tellen we
 
-- [ ] De primaire conversie staat als doel in analytics
+- [ ] De primaire conversie staat als doel in je statistiekentool
 - [ ] Elk kanaal heeft een eigen link of code
 - [ ] Het formulier komt in een lijst met datum en bron
 - [ ] Op het formulier of in het eerste gesprek staat de bronvraag: 'Hoe ben je bij ons terechtgekomen?'

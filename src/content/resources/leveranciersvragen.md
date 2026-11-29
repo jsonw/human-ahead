@@ -25,7 +25,7 @@ Wat je invoert, blijft op vier plekken staan: je chatgeschiedenis, uploads en ge
 | 3 | Wordt onze invoer gebruikt voor het trainen of verbeteren van modellen, en kan dat uit? | | |
 | 4 | Hoe lang bewaren jullie gesprekken, uploads en logs, en kunnen wij dat instellen? | | |
 | 5 | Wie bij jullie kan onze invoer inzien, en onder welke voorwaarden? | | |
-| 6 | Welke sub-verwerkers zetten jullie in, en hoe informeren jullie ons bij wijzigingen? | | |
+| 6 | Welke subverwerkers zetten jullie in, en hoe informeren jullie ons bij wijzigingen? | | |
 | 7 | Hoe verwijderen wij gegevens op verzoek, en hoe lang duurt het voor het overal weg is? | | |
 | 8 | Kunnen wij onze gegevens exporteren, in welk formaat? | | |
 | 9 | Welke beveiligingsmaatregelen gelden: encryptie, toegangsbeheer, tweestapsverificatie, certificeringen? | | |
@@ -47,7 +47,7 @@ Wat je invoert, blijft op vier plekken staan: je chatgeschiedenis, uploads en ge
 
 - [ ] Geen verwerkersovereenkomst beschikbaar: dan is dat je antwoord over deze tool voor oranje gegevens
 - [ ] Training kan niet uit: niet geschikt voor oranje gegevens
-- [ ] Minimum vóór je verder praat: verwerkersovereenkomst, gegevenslocatie, gebruik voor training, bewaartermijn en sub-verwerkers zijn beantwoord
+- [ ] Minimum vóór je verder praat: verwerkersovereenkomst, gegevenslocatie, gebruik voor training, bewaartermijn en subverwerkers zijn beantwoord
 - [ ] Elk antwoord staat op papier of in een mail, niet alleen in een gesprek
 
 ## Zo gebruik je dit

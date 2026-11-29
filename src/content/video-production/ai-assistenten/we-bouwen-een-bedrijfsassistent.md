@@ -2,9 +2,9 @@
 
 - Cursus: Werken met ChatGPT, Claude & AI-assistenten (02, `ai-assistenten`) · Module: Projecten en herbruikbare assistenten · Les-slug: `we-bouwen-een-bedrijfsassistent`
 - Doel: de kijker ziet een leeg project in één doorlopende sessie veranderen in een werkende assistent met systeeminstructie, bedrijfscontext, toonprofiel en kwaliteitslijst, en begrijpt waarom er wordt getest vóór de kwaliteitslijst af is.
-- Vorm: schermopname met voice-over; korte talking-head intro en outro (optioneel, 30 s elk)
+- Vorm: schermopname met voice-over; kort begin en slot met de spreker in beeld (optioneel, 30 s elk)
 - Doellengte: 28:00
-- Video-id in cursusbestand: `c2-build-assistant` (placeholder, 1680 s)
+- Video-id in cursusbestand: `c2-build-assistant` (tijdelijk, 1680 s)
 
 ## Hoofdstukken
 
@@ -115,27 +115,27 @@ Wat er staat is één assistent die één soort werk doet, en dat na een half uu
 4. Projectinstellingen, kennis/bestanden. `bedrijfscontext.md` slepen. Bestand openen in de editor rechts, langzaam scrollen door de vier kopjes (10 s). Sluiten. `toonvoorbeelden.md` slepen, openen, de vijf kopjes tonen.
 5. Instructieveld openen. Deel 1 en 2 typen (versneld 2× tijdens typen, normaal tempo bij de alinea over "Aangenomen").
 6. Deel 3 typen. Opslaan. Nieuw gesprek, karige opdracht opnieuw. Antwoord naast de nulmeting in gesplitst scherm.
-7. Inzoomen (zoom-in-overlay) op de zin "We garanderen dat de winkel open kan blijven". Rood kader 4 s.
-8. Terug naar instructieveld. Deel 4 typen, regel voor regel; bij regel 5 kort terug naar het rode kader (picture-in-picture).
+7. Inzoomen op de zin "We garanderen dat de winkel open kan blijven". Rood kader 4 s.
+8. Terug naar instructieveld. Deel 4 typen, regel voor regel; bij regel 5 kort terug naar het rode kader (klein inzetbeeld).
 9. Drie nieuwe gesprekken, elk in een eigen tab. Test 1: resultaat naast nulmeting. Test 2: klantmail plakken, bijlage toevoegen, de vraag van het model markeren, antwoord typen, mail tonen. Test 3: opdracht typen, "We waarderen uw vertrouwen enorm" markeren.
 10. Instructieveld, regel 8 toevoegen. Opslaan.
-11. Statische slide met de vier weglatingen. Dan eindkaart met titel van de volgende les.
+11. Stilstaande dia met de vier weglatingen. Dan eindkaart met titel van de volgende les.
 
-## Overlays en visuals
+## Beeldelementen
 
 - Hoofdstuktitel linksonder bij elk nieuw hoofdstuk (5 s).
-- Drie-lagen-figuur (systeeminstructie, kennis, gesprek) als vaste visual; de actieve laag licht op bij hoofdstuk 3 (kennis) en 4–6 (systeeminstructie).
-- Tekstoverlay bij 09:00: "Aangenomen: … vangt meer fouten dan welke toonregel ook."
+- Drie-lagen-figuur (systeeminstructie, kennis, gesprek) als vast beeld; de actieve laag licht op bij hoofdstuk 3 (kennis) en 4–6 (systeeminstructie).
+- Tekst in beeld bij 09:00: "Aangenomen: … vangt meer fouten dan welke toonregel ook."
 - Gesplitst scherm bij 13:30 en 20:30: nulmeting links, nieuwe versie rechts, met woordentelling onder beide.
 - Rood kader op de garantiezin (15:00) en op de waarderingszin (24:00).
 - Tellerbalk "Kwaliteitslijst: 7 regels" → "8 regels" bij 25:30.
-- Eindslide: vier weglatingen als opsomming, één per keer.
+- Einddia: vier weglatingen als opsomming, één per keer.
 
-## B-roll
+## Aanvullend beeld
 
-- Geen stock. Alleen scherm.
-- Optioneel: talking-head intro en outro (30 s elk), neutrale achtergrond, geen muziek onder gesproken tekst.
-- Korte stille beats (2 s) na elk testresultaat zodat de kijker kan lezen.
+- Geen stockbeelden. Alleen scherm.
+- Optioneel: begin en slot met de spreker in beeld (30 s elk), neutrale achtergrond, geen muziek onder gesproken tekst.
+- Korte stiltes (2 s) na elk testresultaat zodat de kijker kan lezen.
 
 ## Downloads bij deze video
 

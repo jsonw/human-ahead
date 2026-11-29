@@ -10,19 +10,19 @@ De meeste automatiseringen mislukken niet in de tool. Ze mislukken ervoor: ieman
 
 ## De kern
 
-Elke automatisering — van een simpele "mail bij nieuw formulier" tot een leadflow met AI-classificatie — bestaat uit dezelfde zes blokken.
+Elke automatisering — van een simpele "mail bij nieuw formulier" tot een leadopvolging met AI-classificatie — bestaat uit dezelfde zes blokken.
 
 **1. Trigger.** Wat zet het in gang? Een formulier dat wordt ingevuld, een e-mail die binnenkomt, een vast tijdstip, een nieuwe rij in een spreadsheet.
 
-**2. Input.** Welke gegevens komen er binnen? Naam, e-mailadres, bericht, bijlage. Precies welke velden, in welk formaat.
+**2. Invoer.** Welke gegevens komen er binnen? Naam, e-mailadres, bericht, bijlage. Precies welke velden, in welk formaat.
 
 **3. Logica.** Wat moet er beslist worden? Is dit een warme lead of spam? Hoort dit bij afdeling A of B? Is het bedrag hoger dan X?
 
 **4. Actie.** Wat gebeurt er? Rij in het CRM, bericht naar een collega, conceptmail klaarzetten, taak aanmaken.
 
-**5. Output.** Wat is het resultaat, en waar is het terug te vinden? Een log, een melding, een status.
+**5. Uitvoer.** Wat is het resultaat, en waar is het terug te vinden? Een log, een melding, een status.
 
-**6. Uitzondering.** Wat als de input niet is wat je verwachtte? Formulier half ingevuld, bijlage te groot, API die niet antwoordt.
+**6. Uitzondering.** Wat als de invoer niet is wat je verwachtte? Formulier half ingevuld, bijlage te groot, API die niet antwoordt.
 
 Het zesde blok wordt het vaakst vergeten, en is de meest voorkomende reden dat automatiseringen stilletjes stukgaan.
 
@@ -44,10 +44,10 @@ n8n, Make en Zapier bouwen allemaal dezelfde zes blokken. Als je het proces kent
 Zo beschrijf je een proces in zes blokken, vóórdat je iets bouwt:
 
 1. Schrijf de **trigger** op in één zin. "Zodra iemand het contactformulier op de website verstuurt."
-2. Noteer de **input** als lijst. "Naam, e-mail, bedrijf, bericht, pagina waar het formulier stond."
+2. Noteer de **invoer** als lijst. "Naam, e-mail, bedrijf, bericht, pagina waar het formulier stond."
 3. Beschrijf de **logica** als vragen met ja/nee. "Is het e-mailadres zakelijk? Staat er een concrete vraag in het bericht? Is dit adres al bekend?"
 4. Noem de **acties** in volgorde. "Rij in CRM, label toekennen, bericht naar sales-kanaal, conceptmail klaarzetten."
-5. Bepaal de **output**. "Lead zichtbaar in CRM met label en bron; melding met link."
+5. Bepaal de **uitvoer**. "Lead zichtbaar in CRM met label en bron; melding met link."
 6. Loop de **uitzonderingen** na. "Geen e-mail ingevuld → niet in CRM, wel melding 'onvolledig'. CRM onbereikbaar → opnieuw proberen na 5 minuten, daarna melding naar beheerder."
 
 Als je dit op papier hebt, is bouwen nog een uur. Zonder dit is bouwen een week met verrassingen.
@@ -69,9 +69,9 @@ Je hebt het goed gedaan als iemand anders het proces zou kunnen bouwen zonder je
 ## Human Ahead template
 
 <PromptBlock title="Proces ontleden in zes blokken" goal="Laat een assistent een procesbeschrijving omzetten in de zes blokken en de uitzonderingen aanvullen die je zelf vergeet." variables={["procesbeschrijving"]}>
-Hieronder beschrijf ik een proces in mijn bedrijf dat ik wil automatiseren. Zet het om in zes blokken: Trigger, Input (als lijst van velden), Logica (als ja/nee-vragen), Actie (in volgorde), Output, Uitzondering.
+Hieronder beschrijf ik een proces in mijn bedrijf dat ik wil automatiseren. Zet het om in zes blokken: Trigger, Invoer (als lijst van velden), Logica (als ja/nee-vragen), Actie (in volgorde), Uitvoer, Uitzondering.
 
-Bij Uitzondering: noem minstens vijf dingen die mis kunnen gaan — onvolledige input, dubbele triggers, systemen die niet antwoorden, onverwachte waarden, tijdsgebonden problemen — en wat er dan moet gebeuren. Stel aan het eind drie vragen die ik moet beantwoorden voordat ik ga bouwen.
+Bij Uitzondering: noem minstens vijf dingen die mis kunnen gaan — onvolledige invoer, dubbele triggers, systemen die niet antwoorden, onverwachte waarden, tijdsgebonden problemen — en wat er dan moet gebeuren. Stel aan het eind drie vragen die ik moet beantwoorden voordat ik ga bouwen.
 
 Proces:
 \{procesbeschrijving\}
@@ -87,7 +87,7 @@ Proces:
 
 ## Samengevat
 
-- Elke automatisering bestaat uit zes blokken: trigger, input, logica, actie, output, uitzondering.
+- Elke automatisering bestaat uit zes blokken: trigger, invoer, logica, actie, uitvoer, uitzondering.
 - Schrijf de blokken op vóór je bouwt. Dan is bouwen een uur in plaats van een week.
 - Het uitzonderingsblok wordt het vaakst vergeten en veroorzaakt de meeste productiefouten.
 - Tools zijn uitwisselbaar; het proces niet.

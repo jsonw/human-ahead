@@ -4,7 +4,7 @@ Je formulier-naar-chat-workflow uit module 2 behandelt elk bericht hetzelfde. Va
 
 Dezelfde workflow, met een AI-stap die elk bericht indeelt in een vaste lijst categorieën, een controlestap die het antwoord nakijkt, en een routering per categorie. Plus een testlog van twintig berichten waarin je ziet hoe vaak het model goed zat, fout zat, en 'onzeker' koos.
 
-Je hebt nodig: de workflow uit module 2, toegang tot een AI-model via je platform (een AI-node met een sleutel in de credential-opslag), en twintig echte berichten uit je formulier of inbox van de afgelopen maanden.
+Je hebt nodig: de workflow uit module 2, toegang tot een AI-model via je platform (een AI-node met een sleutel in de sleutelopslag), en twintig echte berichten uit je formulier of inbox van de afgelopen maanden.
 
 <BuildStep n={1} title="Verzamel twintig echte berichten en label ze zelf" minutes={8}>
 Pak de laatste twintig berichten die via je formulier of algemene inbox binnenkwamen. Zet ze in een spreadsheet: één rij per bericht, kolom A de tekst, kolom B jouw eigen label. Dit is je antwoordsleutel.
@@ -13,7 +13,7 @@ Bepaal nu pas je categorieën, op basis van wat je ziet. Drie tot vijf is genoeg
 </BuildStep>
 
 <BuildStep n={2} title="Voeg de AI-node toe met een vaste antwoordvorm" minutes={7}>
-Open de workflow en voeg na de trigger een AI-node toe. Verwijs voor de sleutel naar de credential-opslag van je platform, niet naar een geplakte tekst. Als de node een instelling voor creativiteit of temperatuur heeft, zet die zo laag mogelijk.
+Open de workflow en voeg na de trigger een AI-node toe. Verwijs voor de sleutel naar de sleutelopslag van je platform, niet naar een geplakte tekst. Als de node een instelling voor creativiteit of temperatuur heeft, zet die zo laag mogelijk.
 
 Plak als instructie de template hieronder, vul je bedrijf en je categorieën in, en verwijs bij 'bericht' naar het berichtveld uit de trigger. De kern van de instructie is de laatste alinea: precies één woord, in hoofdletters, zonder uitleg. Alles wat je daarna bouwt, leunt op die vorm.
 
@@ -37,7 +37,7 @@ Voeg na de AI-node een logica-node toe die het antwoord nakijkt. Verwijder eerst
 Ja: ga door met dat label. Nee: zet het label op ONZEKER en ga door. Zo kan de rest van je workflow erop vertrouwen dat het label altijd één van je eigen woorden is, wat het model ook teruggaf. Dit ene blokje voorkomt de meest voorkomende storing in AI-workflows: een antwoord als 'Dit lijkt een OFFERTE-aanvraag' dat nergens op past en de workflow laat vastlopen.
 </BuildStep>
 
-<WatchPoint at="de eerste testrun">
+<WatchPoint at="de eerste testronde">
 Kijk niet alleen of het label klopt. Kijk naar de ruwe tekst die het model teruggaf vóór je controle. Als daar regelmatig meer in staat dan één woord, is je instructie niet strak genoeg; scherp hem aan vóór je verder bouwt. Een controlestap is een vangnet, geen excuus voor een slordige instructie.
 </WatchPoint>
 
@@ -48,7 +48,7 @@ Let op wat hier níet gebeurt: geen antwoord naar de inzender, geen rij in een C
 </BuildStep>
 
 <BuildStep n={5} title="Draai de twintig berichten en tel" minutes={10}>
-Stuur de twintig berichten één voor één door het formulier (of gebruik de testfunctie van je platform om een bericht als input te geven). Noteer per bericht in kolom C het label dat de workflow gaf.
+Stuur de twintig berichten één voor één door het formulier (of gebruik de testfunctie van je platform om een bericht als invoer te geven). Noteer per bericht in kolom C het label dat de workflow gaf.
 
 Tel drie getallen: hoe vaak kolom C gelijk is aan kolom B (goed), hoe vaak anders (fout), en hoe vaak ONZEKER. Bekijk elke fout: was het bericht zelf dubbelzinnig, of is je categorieomschrijving onduidelijk? Pas de omschrijvingen aan, niet het model. Draai nog een keer.
 
@@ -61,7 +61,7 @@ Het model is in deze opzet nooit de laatste stap. Er staat een controle achter d
 
 <Checklist id="ai-automatiseren-een-ai-stap-inbouwen-1" title="Klaar als" items={[
   "Twintig echte berichten staan in een spreadsheet met mijn eigen label als antwoordsleutel",
-  "De AI-node gebruikt een sleutel uit de credential-opslag en een lage temperatuur",
+  "De AI-node gebruikt een sleutel uit de sleutelopslag en een lage temperatuur",
   "De instructie dwingt precies één woord uit een vaste lijst af, met ONZEKER als uitweg",
   "Een controle-node zet alles wat niet in de lijst staat om naar ONZEKER",
   "Elke categorie heeft een route; niets gaat naar een klant of een systeem buiten mijn zicht",

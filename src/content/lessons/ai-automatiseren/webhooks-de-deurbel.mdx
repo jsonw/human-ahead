@@ -22,7 +22,7 @@ Drie onderdelen:
 
 **Het adres.** Je workflow stelt een uniek webadres beschikbaar: de webhook-URL. Dat is de bel. Je plakt dat adres in het andere systeem, bij de instelling die meestal 'webhook' of 'notificatie-URL' heet. Vanaf dan weet dat systeem waar het moet aanbellen.
 
-**Het bericht.** Als de gebeurtenis plaatsvindt, stuurt het systeem een bericht naar dat adres. Technisch is dat een HTTP-verzoek, meestal van het type POST, met daarin de gegevens als gestructureerde tekst (JSON). Voor jou ziet dat eruit als een lijst velden: naam, e-mail, bedrag, ordernummer, tijdstip. Dit is je input-blok.
+**Het bericht.** Als de gebeurtenis plaatsvindt, stuurt het systeem een bericht naar dat adres. Technisch is dat een HTTP-verzoek, meestal van het type POST, met daarin de gegevens als gestructureerde tekst (JSON). Voor jou ziet dat eruit als een lijst velden: naam, e-mail, bedrag, ordernummer, tijdstip. Dit is je invoerblok.
 
 **De reactie.** Je workflow ontvangt het bericht en start. Het verzendende systeem krijgt een korte bevestiging terug ('ontvangen') en gaat door met zijn werk. Wat jij vervolgens met de gegevens doet, is aan jou.
 
@@ -83,7 +83,7 @@ Pak een collega die niets met automatisering doet en leg in twee minuten uit wat
 ## Samengevat
 
 - Een webhook is een deurbel: systeem A belt aan bij een adres van jou zodra er iets gebeurt, met de gegevens erbij.
-- Het bericht is je input-blok; bekijk één echt bericht voordat je bouwt.
+- Het bericht is je invoerblok; bekijk één echt bericht voordat je bouwt.
 - Het adres is een sleutel. Twee keer aanbellen is normaal. Weet wat er gebeurt als je niet thuis bent.
 - Duwen (webhook) of halen (API) bepaalt hoe je workflow begint.
 

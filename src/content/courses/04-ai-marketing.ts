@@ -17,7 +17,7 @@ export const aiMarketing: Course = {
     "Een marketingstrategie opbouwen: markt, doelgroep, probleem, aanbod, positionering, kanaal",
     "Klantonderzoek met AI: reviews, interviews, concurrenten, zoekvragen — en de bias die erin sluipt",
     "Positionering en boodschaphiërarchie die niet klinken als iedereen",
-    "Een campagne uitwerken: idee, kanaalplan, landingspagina, e-mail, social, betaald",
+    "Een campagne uitwerken: idee, kanaalplan, landingspagina, e-mail, sociale media, advertenties",
     "Personalisatie die gepast is, met de privacy-implicaties erbij",
     "Doel, nulmeting, conversie, CAC, attributiegrenzen en experimenten",
   ],
@@ -43,7 +43,7 @@ export const aiMarketing: Course = {
       title: "Klantonderzoek",
       promise: "Je weet wat klanten zeggen — en hoe vertekend dat beeld is.",
       lessons: [
-        { slug: "review-mining-en-interviewsynthese", scene: "review-mining", version: 2, title: "Review mining en interviewsynthese", kind: "explain", minutes: 16, summary: "Honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en letterlijke taal." },
+        { slug: "review-mining-en-interviewsynthese", scene: "review-mining", version: 2, title: "Reviews uitpluizen en interviews samenvatten", kind: "explain", minutes: 16, summary: "Honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en letterlijke taal." },
         { slug: "concurrentie-en-zoekvragen", scene: "concurrentie-en-zoekvragen", version: 2, title: "Concurrentie en zoekvragen", kind: "read", minutes: 12, summary: "Wat concurrenten beloven, wat klanten zoeken, en waar het gat zit." },
         { slug: "steekproefbias-en-grenzen", scene: "steekproefbias-en-grenzen", version: 2, title: "Steekproefbias en grenzen", kind: "read", minutes: 10, summary: "Reviews schrijven de boze en de blije. Waarom AI-synthese dat versterkt en hoe je corrigeert." },
         { slug: "onderzoek-je-eigen-klanten", scene: "onderzoek-je-eigen-klanten", version: 2, title: "Onderzoek je eigen klanten", kind: "exercise", minutes: 35, summary: "Verzamel echte klantuitingen en clusters ze tot vijf pijnpunten in de taal van de klant." },
@@ -73,7 +73,7 @@ export const aiMarketing: Course = {
       promise: "Je hebt een campagne over alle kanalen, vanuit één idee.",
       lessons: [
         { slug: "het-grote-idee-en-het-kanaalplan", scene: "grote-idee-kanaalplan", version: 2, title: "Het grote idee en het kanaalplan", kind: "explain", minutes: 14, summary: "Eén idee dat op elk kanaal werkt, en per kanaal wat het moet doen." },
-        { slug: "we-bouwen-een-campagne-van-idee-tot-landingspagina", scene: "we-bouwen-een-campagne-van-idee-tot-landingspagina", version: 2, title: "We bouwen een campagne: van idee tot landingspagina", kind: "watch-me-build", minutes: 30, summary: "Bouwles: landingspagina-concept, e-mailreeks, socialposts en betaalde varianten, allemaal uit dezelfde briefing.", video: { provider: "placeholder", id: "c4-campaign-build", durationSeconds: 1800 } },
+        { slug: "we-bouwen-een-campagne-van-idee-tot-landingspagina", scene: "we-bouwen-een-campagne-van-idee-tot-landingspagina", version: 2, title: "We bouwen een campagne: van idee tot landingspagina", kind: "watch-me-build", minutes: 30, summary: "Bouwles: landingspagina-concept, e-mailreeks, posts voor sociale media en advertentievarianten, allemaal uit dezelfde briefing.", video: { provider: "placeholder", id: "c4-campaign-build", durationSeconds: 1800 } },
         { slug: "varianten-maken-zonder-te-verwateren", scene: "varianten-maken-zonder-te-verwateren", version: 2, title: "Varianten maken zonder te verwateren", kind: "exercise", minutes: 30, summary: "Maak per kanaal drie varianten en kies met een vast criterium, niet op gevoel." },
       ],
       quiz: [
@@ -90,8 +90,8 @@ export const aiMarketing: Course = {
         { slug: "avg-en-personalisatie", scene: "avg-en-personalisatie", version: 2, title: "AVG en personalisatie", kind: "read", minutes: 14, summary: "Grondslag, doelbinding, dataminimalisatie. Wat je mag met wat je hebt — in gewone taal, geen juridisch advies." },
       ],
       quiz: [
-        { id: "c4m5q1", kind: "scenario", prompt: "Je wilt e-mails personaliseren op basis van de gezinssituatie die je uit social media hebt afgeleid. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is openbaar" }, { id: "b", text: "Geen grondslag, geen doelbinding en het voelt voor de klant als surveillance", correct: true }, { id: "c", text: "Alleen als het fout is" }], explanation: "Openbaar betekent niet vrij te gebruiken. Personaliseer op wat de klant jou heeft gegeven en op gedrag binnen jouw kanalen." },
-        { id: "c4m5q2", kind: "reflection", prompt: "Welke personalisatie zou jij zelf als klant waarderen, en welke niet?", explanation: "Die grens is meestal een goede eerste vuistregel — en daarna check je hem tegen de AVG." },
+        { id: "c4m5q1", kind: "scenario", prompt: "Je wilt e-mails personaliseren op basis van de gezinssituatie die je uit sociale media hebt afgeleid. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is openbaar" }, { id: "b", text: "Geen grondslag, geen doelbinding en de klant voelt zich bespied", correct: true }, { id: "c", text: "Alleen als het fout is" }], explanation: "Openbaar betekent niet vrij te gebruiken. Personaliseer op wat de klant jou heeft gegeven en op gedrag binnen jouw kanalen." },
+        { id: "c4m5q2", kind: "reflection", prompt: "Welke personalisatie zou jij zelf als klant waarderen, en welke niet?", explanation: "Die grens is meestal een goede eerste vuistregel — en daarna toets je hem aan de AVG." },
       ],
     },
     {
@@ -111,7 +111,7 @@ export const aiMarketing: Course = {
   ],
   resources: [
     { title: "Strategiecanvas (één pagina)", kind: "canvas", description: "Markt, doelgroep, probleem, aanbod, positionering, kanaal.", file: "strategiecanvas.md" },
-    { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Review mining, interviewsynthese, bezwarenanalyse.", file: "prompts-klantonderzoek.md" },
+    { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Reviews uitpluizen, interviews samenvatten, bezwaren analyseren.", file: "prompts-klantonderzoek.md" },
     { title: "Campagnebriefing", kind: "template", description: "Eén briefing waaruit alle kanaalvarianten voortkomen.", file: "campagnebriefing.md" },
     { title: "Meetplan", kind: "template", description: "Doel, nulmeting, primaire conversie, attributie-aannames.", file: "meetplan.md" },
   ],

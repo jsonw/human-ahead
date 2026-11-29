@@ -2,11 +2,11 @@
 
 *Human Ahead · Cursus 7 — Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
 
-Drie uitgewerkte specificaties om uit te kiezen: interne kennisassistent, klantportaal light, offertegenerator. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt. Welke je ook kiest: kerntaak eerst, geen meldingen, export of dashboard tot het hart werkt en klopt.
+Drie uitgewerkte specificaties om uit te kiezen: interne kennisassistent, eenvoudig klantportaal, offertegenerator. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt. Welke je ook kiest: kerntaak eerst, geen meldingen, export of dashboard tot het hart werkt en klopt.
 
 ## Kiezen
 
-| | Interne kennisassistent | Klantportaal light | Offertegenerator |
+| | Interne kennisassistent | Eenvoudig klantportaal | Offertegenerator |
 |---|---|---|---|
 | Kerntaak | Medewerkers vragen, de app antwoordt met bron | Klanten zien de status van hun eigen zaak | Van intake naar conceptofferte in jouw stijl |
 | Risico | Laagste: meestal geen persoonsgegevens | Gegevens van veel mensen in één tabel: RLS verplicht | Bedragen moet software berekenen, niet het model |
@@ -29,7 +29,7 @@ Mijn keuze: ______________________   Waarom (één zin): _______________________
 
 **Risico's.** Een fout antwoord met bron ziet er betrouwbaar uit: daarom alleen actuele documenten en een beoordelingsknop. Drie versies van één procedure geven drie antwoorden: eerst een dag opschonen, oude versies weg, datum erop. Begin met alleen lezen en test een week met twintig vragen waarvan je het antwoord al weet.
 
-## Startproject B: klantportaal light
+## Startproject B: eenvoudig klantportaal
 
 **Doel.** Klanten zien zelf hoe het met hun zaak staat, zodat "hoe staat het ermee"-mails afnemen. Het werkt bij minder statusvragen en nul klachten over verkeerde informatie.
 

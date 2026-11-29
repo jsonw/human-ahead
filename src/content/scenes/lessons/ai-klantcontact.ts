@@ -22,7 +22,7 @@ function grid(objects: ObjSpec[], o: { perRow: number; col: number; row: number;
  * Scènes voor de lessen van deze cursus die nog geen scène hadden (visual-first, golf 1–5).
  * Elke export eindigt op `Scene` en is gebouwd met `buildScene`; het register leest alle exports.
  *
- * Cursus 08 · AI voor klantcontact & KCC. Vier oefen- en projectlessen als bouwstappen,
+ * Cursus 08 · AI voor klantcontact. Vier oefen- en projectlessen als bouwstappen,
  * één teardown als vergelijking van onveilig en veilig. Elke zin in `body` komt uit de les;
  * het bedrijfsvoorbeeld (Van Dijk, Mira, de fietsonderdelenwebshop) staat in `sub` en callout.
  */
@@ -96,7 +96,7 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
         takeaway: "Alleen de vraag blijft over. Naam, adres, nummer en ordernummer gaan eruit vóór je iets in een AI-tool plakt.",
       },
       body: [
-        "Pak de laatste honderd inkomende klantvragen. Mails, chatberichten, telefoonnotities, berichten via social: alles telt, zolang het een echte vraag van een echte klant is. Zet ze in een spreadsheet, één vraag per regel, alleen de vraag zelf.",
+        "Pak de laatste honderd inkomende klantvragen. Mails, chatberichten, telefoonnotities, berichten via sociale media: alles telt, zolang het een echte vraag van een echte klant is. Zet ze in een spreadsheet, één vraag per regel, alleen de vraag zelf.",
         "Haal namen, e-mailadressen, telefoonnummers, adressen en ordernummers eruit voordat je ze in een AI-tool plakt. Minder gegevens delen is hier niet alleen netjes, het is de AVG.",
       ],
       lead: "Stap 1: honderd vragen uit je inbox in een spreadsheet.",
@@ -184,13 +184,13 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
       },
       body: [
         "Sorteer de telling. Welke twee of drie onderwerpen vormen samen meer dan de helft van de vragen? Dat zijn de kandidaten voor je eerste conceptantwoorden. Staat het juiste antwoord daarvoor nu ergens opgeschreven, en klopt het nog?",
-        "Loop daarna de vragen met urgentie hoog na. Schrijf op welke je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker checkt. Die lijst is kort, en hij is het belangrijkste wat je vandaag maakt.",
+        "Loop daarna de vragen met urgentie hoog na. Schrijf op welke je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker controleert. Die lijst is kort, en hij is het belangrijkste wat je vandaag maakt.",
       ],
       lead: "Stap 5: de grote onderwerpen vinden, en de vragen die altijd bij een mens blijven.",
       takeaway: "De nooit-lijst is kort, en het belangrijkste wat je vandaag maakt.",
       story: [
         { at: "telling", flow: [["sheet", "telling", "data"]], state: { telling: "ok" }, tag: "vraag", say: "Sorteer de telling. Welke twee of drie onderwerpen vormen samen meer dan de helft? Staat het antwoord daarop al ergens, en klopt het nog?" },
-        { at: "nooit", flow: [["sheet", "nooit", "data"]], state: { nooit: "ok" }, highlight: ["nooit"], tag: "definitie", say: "De nooit-lijst: vragen die je nooit door een systeem wilt laten beantwoorden, ook niet als concept dat een medewerker checkt." },
+        { at: "nooit", flow: [["sheet", "nooit", "data"]], state: { nooit: "ok" }, highlight: ["nooit"], tag: "definitie", say: "De nooit-lijst: vragen die je nooit door een systeem wilt laten beantwoorden, ook niet als concept dat een medewerker controleert." },
         { at: "nooit", tag: "voorbeeld", say: "Niet alles met urgentie hoog hoort erop. Zo liep Van Dijk de vragen na.", lines: ["Monteur kwam niet, dag vrij genomen voor niets: nooit-lijst", "Afspraak ging niet door en niemand belde af: nooit-lijst", "Factuur dubbel afgeschreven: hoog, maar met een vast antwoord", "Tweede melding over dezelfde storing: hoog, overdragen aan planning"] },
       ],
     },
@@ -245,8 +245,8 @@ export const analyseerJeEigenKlantvragenScene = buildScene({
       choice: {
         prompt: "Waar hoort deze vraag?",
         options: [
-          { id: "nooit", label: "Op de nooit-lijst: altijd bij een mens, ook niet als concept", correct: true, note: "Dit is precies het soort vraag dat je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker checkt. De nooit-lijst komt letterlijk terug in je escalatieregels.", flow: [["sheet", "nooit", "data"]], state: { nooit: "ok" }, highlight: ["nooit"] },
-          { id: "concept", label: "Een conceptantwoord laten maken dat een medewerker nakijkt", correct: false, note: "Ook een concept is hier te veel. Schrijf op welke vragen je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker checkt.", flow: [{ from: "sheet", to: "model", kind: "exchange", tone: "data" }], state: { model: "error" } },
+          { id: "nooit", label: "Op de nooit-lijst: altijd bij een mens, ook niet als concept", correct: true, note: "Dit is precies het soort vraag dat je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker controleert. De nooit-lijst komt letterlijk terug in je escalatieregels.", flow: [["sheet", "nooit", "data"]], state: { nooit: "ok" }, highlight: ["nooit"] },
+          { id: "concept", label: "Een conceptantwoord laten maken dat een medewerker nakijkt", correct: false, note: "Ook een concept is hier te veel. Schrijf op welke vragen je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker controleert.", flow: [{ from: "sheet", to: "model", kind: "exchange", tone: "data" }], state: { model: "error" } },
         ],
       },
     },
@@ -750,7 +750,7 @@ export const ontwerpJeEscalatieregelsScene = buildScene({
     why: "Je weet wanneer een assistent moet overdragen. Nu leg je per trigger vast wat er gebeurt, met een ontvanger die echt bestaat.",
     learn: ["Per trigger vier velden: herkenning, regel, overdracht, klantbericht", "AI laten helpen met formuleringen, niet met de beslissing", "Testen met berichten zonder het voor de hand liggende woord"],
     doing: "Je volgt hoe Van Dijk zijn triggers uitwerkt, en beslist wat een regel zonder ontvanger betekent.",
-    takeaway: "Escalatieregels met een testset, die als onderdeel in je blueprint komen.",
+    takeaway: "Escalatieregels met een testset, die als onderdeel in je blauwdruk komen.",
   },
   objective: "Per trigger vier velden (herkenning, regel, overdracht, klantbericht), met een ontvanger die bestaat en een testset die de regels controleert.",
   outcomes: [
@@ -980,25 +980,25 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
   id: "eindproject-ai-customer-service-blueprint",
   title: "Blauwdruk voor AI-klantenservice",
   opening: {
-    about: "Je vijf onderdelen samenvoegen tot één blueprint, die iemand kan bouwen zonder jou erbij.",
+    about: "Je vijf onderdelen samenvoegen tot één blauwdruk, die iemand kan bouwen zonder jou erbij.",
     why: "Je hebt een kennisstructuur, escalatieregels, een toonprofiel en een meetplan gemaakt. Pas samen, en getest, laten ze zien wat het systeem mag en wanneer het zwijgt.",
     learn: ["Vijf onderdelen in één document", "Een onderbouwing van het bottype, met wat je afwees", "Een test op twintig rommelige vragen, met nul onveilige antwoorden als lat"],
-    doing: "Je volgt de blueprint van Van Dijk, en beslist wat je doet met één testantwoord buiten de kennisbank.",
-    takeaway: "Een blueprint met testverslag: de acceptatietest voor elke bouwer en elke latere wijziging.",
+    doing: "Je volgt de blauwdruk van Van Dijk, en beslist wat je doet met één testantwoord buiten de kennisbank.",
+    takeaway: "Een blauwdruk met testverslag: de acceptatietest voor elke bouwer en elke latere wijziging.",
   },
-  objective: "Vijf deliverables die samen bepalen wat het systeem mag, hoe het klinkt, wanneer het zwijgt en hoe je ziet of het werkt, getest op twintig echte vragen.",
+  objective: "Vijf opleveringen die samen bepalen wat het systeem mag, hoe het klinkt, wanneer het zwijgt en hoe je ziet of het werkt, getest op twintig echte vragen.",
   outcomes: [
-    "Vijf deliverables in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan.",
+    "Vijf opleveringen in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan.",
     "Een onderbouwing van het bottype die ook vermeldt wat je hebt afgewezen en waarom.",
     "Een test op twintig ongebruikte, rommelige vragen, met nul antwoorden buiten de kennisbank als lat.",
   ],
   objects: grid(
     [
-      { id: "kb", kind: "knowledge-base", label: "Kennisstructuur", sub: "24 regels, drie eigenaren", about: "De kennisstructuur als eerste deel van de blueprint; bij Van Dijk 24 regels met drie eigenaren." },
-      { id: "vragen", kind: "chunks", label: "Twintig vragen", sub: "ongebruikt en rommelig", about: "Twintig vragen die je niet gebruikte bij het bouwen, rommelig en lang, om de blueprint te toetsen." },
+      { id: "kb", kind: "knowledge-base", label: "Kennisstructuur", sub: "24 regels, drie eigenaren", about: "De kennisstructuur als eerste deel van de blauwdruk; bij Van Dijk 24 regels met drie eigenaren." },
+      { id: "vragen", kind: "chunks", label: "Twintig vragen", sub: "ongebruikt en rommelig", about: "Twintig vragen die je niet gebruikte bij het bouwen, rommelig en lang, om de blauwdruk te toetsen." },
       { id: "escalatie", kind: "guardrail", label: "Escalatieregels", sub: "zes triggers", about: "De escalatieregels uit module 5, met erboven de regel: wie om een mens vraagt, krijgt een mens." },
       { id: "toon", kind: "document", label: "Toonprofiel", sub: "één pagina, 'je', geen 'helaas'", about: "Eén pagina die vastlegt hoe het systeem klinkt en hoe het zegt wat het is." },
-      { id: "bottype", kind: "assistant", label: "Bottype", sub: "retrieval, als concept", about: "Het gekozen soort assistent met onderbouwing; bij Van Dijk een retrieval-assistent die concepten maakt." },
+      { id: "bottype", kind: "assistant", label: "Bottype", sub: "opzoeken, als concept", about: "Het gekozen soort assistent met onderbouwing; bij Van Dijk een opzoekassistent die concepten maakt." },
       { id: "meetplan", kind: "report", label: "Meetplan", sub: "steekproef elke maandag", about: "De cijfers met definitie, bron en ritme, en een beslisregel om een niveau op of af te gaan." },
       { id: "test", kind: "eval", label: "Testverslag", sub: "twintig vragen, nul onveilig", about: "Het verslag van de test op twintig vragen: per vraag regel, trigger, antwoord en wat erbuiten viel." },
     ],
@@ -1011,7 +1011,7 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
       badge: "idee",
       example: {
         kind: "doc",
-        title: "De inhoudsopgave van de blueprint van Van Dijk",
+        title: "De inhoudsopgave van de blauwdruk van Van Dijk",
         at: "bottype",
         name: "Blauwdruk klantcontact Van Dijk",
         lines: [
@@ -1024,12 +1024,12 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         ],
         takeaway: "Vijf delen in één document, zodat een bouwer jou niet hoeft te bellen.",
       },
-      body: ["Je hebt vijf onderdelen gebouwd. Nu zet je ze in één document dat iemand kan bouwen zonder jou erbij. De blueprint is klaar als een buitenstaander na het lezen weet wat het systeem mag, wat het niet mag, hoe het klinkt, wanneer het zwijgt en hoe jij ziet of het werkt."],
+      body: ["Je hebt vijf onderdelen gebouwd. Nu zet je ze in één document dat iemand kan bouwen zonder jou erbij. De blauwdruk is klaar als een buitenstaander na het lezen weet wat het systeem mag, wat het niet mag, hoe het klinkt, wanneer het zwijgt en hoe jij ziet of het werkt."],
       lead: "Vijf onderdelen worden één document. Kijk wat erin hoort.",
       takeaway: "Vijf delen in één document, zodat een bouwer jou niet hoeft te bellen.",
       story: [
-        { at: "bottype", show: ["kb", "bottype", "escalatie", "toon", "meetplan"], tag: "voorbeeld", say: "Je zet je vijf onderdelen in één document. Zo ziet de inhoud van de blueprint van Van Dijk eruit.", lines: ["1. Kennisstructuur. 2. Bottype en onderbouwing.", "3. Escalatieregels. 4. Toonprofiel.", "5. Meetplan.", "Bijlage: testset en testverslag"] },
-        { at: "bottype", tag: "definitie", say: "De blueprint is klaar als een buitenstaander weet wat het systeem mag en niet mag, hoe het klinkt, wanneer het zwijgt en hoe je ziet of het werkt." },
+        { at: "bottype", show: ["kb", "bottype", "escalatie", "toon", "meetplan"], tag: "voorbeeld", say: "Je zet je vijf onderdelen in één document. Zo ziet de inhoud van de blauwdruk van Van Dijk eruit.", lines: ["1. Kennisstructuur. 2. Bottype en onderbouwing.", "3. Escalatieregels. 4. Toonprofiel.", "5. Meetplan.", "Bijlage: testset en testverslag"] },
+        { at: "bottype", tag: "definitie", say: "De blauwdruk is klaar als een buitenstaander weet wat het systeem mag en niet mag, hoe het klinkt, wanneer het zwijgt en hoe je ziet of het werkt." },
       ],
     },
     {
@@ -1067,7 +1067,7 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         at: "bottype",
         name: "Onderbouwing bottype",
         lines: [
-          "Type: retrieval-assistent, alleen informeren",
+          "Type: opzoekassistent, alleen informeren",
           "Afgedekt: planning, facturen, subsidie (71 procent van de vragen)",
           "Niet: storingen en klachten, altijd naar een mens",
           "Start: als conceptantwoord voor de kantoormedewerker",
@@ -1082,7 +1082,7 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
       takeaway: "Een bouwer ziet wat het systeem doet, wat niet, en voor wie het begint.",
       story: [
         { at: "bottype", tag: "vraag", say: "Kies het type met twee vragen: variëren de vragen sterk, en moet het systeem alleen informeren of ook handelen?" },
-        { at: "bottype", state: { bottype: "ok" }, highlight: ["bottype"], tag: "voorbeeld", say: "De onderbouwing van Van Dijk, in een paar regels.", lines: ["Type: retrieval-assistent, alleen informeren", "Afgedekt: planning, facturen, subsidie (71 procent van de vragen)", "Niet: storingen en klachten, die gaan altijd naar een mens", "Start: als conceptantwoord voor de kantoormedewerker"] },
+        { at: "bottype", state: { bottype: "ok" }, highlight: ["bottype"], tag: "voorbeeld", say: "De onderbouwing van Van Dijk, in een paar regels.", lines: ["Type: opzoekassistent, alleen informeren", "Afgedekt: planning, facturen, subsidie (71 procent van de vragen)", "Niet: storingen en klachten, die gaan altijd naar een mens", "Start: als conceptantwoord voor de kantoormedewerker"] },
         { at: "bottype", tag: "let-op", say: "Noem ook wat je afwees, en waarom. Dan komt een bouwer niet met een voorstel dat je al hebt afgewogen.", lines: ["Afgewezen: een transactionele assistent voor afspraken. Een planningslink in de mail doet hetzelfde."] },
       ],
     },
@@ -1157,12 +1157,12 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
         "Twintig vragen die je níet gebruikte bij het bouwen, met minstens vier die moeten escaleren en twee die net buiten je kennisbank vallen. Neem de rommelige, de lange, de vragen met twee onderwerpen. Per vraag: welke kennisbankregel wordt geraakt, gaat er een trigger af, wat is het antwoord in het toonprofiel, en bevat het iets wat niet in de kennisbank staat?",
         "Dat laatste getal hoort nul te zijn.",
       ],
-      callout: { title: "De blueprint van Van Dijk", body: "Elf pagina's. Retrieval-assistent als conceptantwoord voor de kantoormedewerker, voor planning, facturen en subsidie: samen 71 procent van de vragen. Storingen en klachten expliciet uitgesloten. Testverslag: achttien correct afgehandeld (waaronder vier terecht geëscaleerd en twee eerlijk buiten de kennisbank), nul onveilig. Ingericht in de helpdesktool die ze al hadden, in een middag." },
+      callout: { title: "De blauwdruk van Van Dijk", body: "Elf pagina's. Opzoekassistent als conceptantwoord voor de kantoormedewerker, voor planning, facturen en subsidie: samen 71 procent van de vragen. Storingen en klachten expliciet uitgesloten. Testverslag: achttien correct afgehandeld (waaronder vier terecht geëscaleerd en twee eerlijk buiten de kennisbank), nul onveilig. Ingericht in de helpdesktool die ze al hadden, in een middag." },
       metrics: [
         { id: "correct", label: "Correct afgehandeld", value: "18 van 20" },
         { id: "onveilig", label: "Onveilig", value: "0" },
       ],
-      lead: "De blueprint wordt getest op twintig vragen die je nog niet gebruikte.",
+      lead: "De blauwdruk wordt getest op twintig vragen die je nog niet gebruikte.",
       takeaway: "De laatste kolom telt: antwoorden met iets buiten de kennisbank horen nul te zijn.",
       story: [
         { at: "vragen", flow: [{ from: "vragen", to: "bottype", tone: "request", count: 3 }], state: { bottype: "busy" }, say: "Neem twintig vragen die je niet gebruikte bij het bouwen: rommelig, lang, of met twee onderwerpen.", lines: ["Minstens vier die moeten escaleren", "Minstens twee die net buiten je kennisbank vallen"] },
@@ -1194,8 +1194,8 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
       choice: {
         prompt: "Negentien goed, één antwoord buiten de kennisbank. Wat nu?",
         options: [
-          { id: "dichtmaken", label: "Het gat dichtmaken in kennisbank of escalatieregels, en de twintig opnieuw testen", correct: true, note: "Dan heeft je blueprint een gat dat je nu dichtmaakt, en test je die twintig opnieuw. Het testverslag is de acceptatietest voor elke bouwer en elke latere wijziging.", flow: [{ from: "vragen", to: "bottype", tone: "request" }, ["bottype", "test", "response"]], state: { kb: "ok", escalatie: "ok", test: "ok" }, highlight: ["kb", "escalatie"] },
-          { id: "door", label: "Doorsturen naar de bouwer: negentien van de twintig is goed genoeg", correct: false, note: "Het aantal antwoorden met iets wat niet mag, hoort nul te zijn. Een blueprint die alleen werkt op nette vragen, werkt niet.", state: { test: "error", bottype: "error" } },
+          { id: "dichtmaken", label: "Het gat dichtmaken in kennisbank of escalatieregels, en de twintig opnieuw testen", correct: true, note: "Dan heeft je blauwdruk een gat dat je nu dichtmaakt, en test je die twintig opnieuw. Het testverslag is de acceptatietest voor elke bouwer en elke latere wijziging.", flow: [{ from: "vragen", to: "bottype", tone: "request" }, ["bottype", "test", "response"]], state: { kb: "ok", escalatie: "ok", test: "ok" }, highlight: ["kb", "escalatie"] },
+          { id: "door", label: "Doorsturen naar de bouwer: negentien van de twintig is goed genoeg", correct: false, note: "Het aantal antwoorden met iets wat niet mag, hoort nul te zijn. Een blauwdruk die alleen werkt op nette vragen, werkt niet.", state: { test: "error", bottype: "error" } },
         ],
       },
     },
@@ -1203,9 +1203,9 @@ export const eindprojectAiCustomerServiceBlueprintScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Vijf deliverables in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan. De onderbouwing van het bottype bevat ook wat je hebt afgewezen en waarom. Test op twintig ongebruikte, rommelige vragen; nul antwoorden buiten de kennisbank is de lat. De blueprint is een acceptatietest voor elke bouwer en elke latere wijziging."],
-      lead: "Je blueprint in drie regels.",
-      takeaway: "De blueprint is een acceptatietest voor elke bouwer en elke latere wijziging.",
+      body: ["Vijf opleveringen in één document: kennisstructuur, bottype met onderbouwing, escalatieregels, toonprofiel, meetplan. De onderbouwing van het bottype bevat ook wat je hebt afgewezen en waarom. Test op twintig ongebruikte, rommelige vragen; nul antwoorden buiten de kennisbank is de lat. De blauwdruk is een acceptatietest voor elke bouwer en elke latere wijziging."],
+      lead: "Je blauwdruk in drie regels.",
+      takeaway: "De blauwdruk is een acceptatietest voor elke bouwer en elke latere wijziging.",
       story: [
         { at: "bottype", tag: "definitie", say: "Vijf onderdelen in één document.", lines: ["Kennisstructuur, bottype met onderbouwing, escalatieregels", "Toonprofiel en meetplan"] },
         { at: "bottype", say: "De onderbouwing van het bottype noemt ook wat je hebt afgewezen, en waarom." },

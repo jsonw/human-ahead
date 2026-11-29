@@ -2,7 +2,7 @@
 
 - Cursus: Automatiseren met AI, n8n & Make (06, `ai-automatiseren`) · Module: No-code automatisering · Les-slug: `je-eerste-workflow-in-tien-minuten`
 - Doel: de kijker ziet in realtime hoe een formulierinzending via één trigger en één actie binnen een paar seconden als bericht in een chatkanaal verschijnt, en herkent daarna elke automatisering in de cursus als een variant op dit principe.
-- Vorm: schermopname met voice-over, geen talking head
+- Vorm: schermopname met voice-over, geen spreker in beeld
 - Doellengte: 06:00
 - Video-id in cursusbestand: `c6-quickwin-first` (placeholder, 360 s)
 
@@ -10,7 +10,7 @@
 
 | Tijd | Titel | Wat er op het scherm gebeurt |
 |---|---|---|
-| 00:00 | Eén trigger, één actie | Titelkaart. Korte uitleg van het principe: A gebeurt, B doet iets. Preview van het eindresultaat (bericht in chatkanaal). |
+| 00:00 | Eén trigger, één actie | Titelkaart. Korte uitleg van het principe: A gebeurt, B doet iets. Vooruitblik op het eindresultaat (bericht in chatkanaal). |
 | 00:35 | De trigger: een formulier | Lege workflow aanmaken, formulier-trigger toevoegen, drie velden definiëren. Testadres openen, invullen. |
 | 02:15 | Terug in de editor | De binnengekomen inzending bekijken als velden. Veldnamen aanwijzen. |
 | 02:45 | De actie: een chatbericht | Testkanaal aanmaken, chat-actie toevoegen, toestemming geven met een beperkt account, berichttekst typen met veldverwijzingen. |
@@ -32,7 +32,7 @@ Drie velden: naam, tekst. E-mail, e-mailveld. Bericht, lange tekst. Opslaan, en 
 
 ### 02:15 — Terug in de editor
 
-Daar is de inzending, binnengekomen als een set velden. Dit is je input. Let op hoe de veldnamen precies heten; dat gebruik je in de volgende stap, en een afwijkende naam is de meest gemaakte fout in deze oefening.
+Daar is de inzending, binnengekomen als een set velden. Dit is je invoer. Let op hoe de veldnamen precies heten; dat gebruik je in de volgende stap, en een afwijkende naam is de meest gemaakte fout in deze oefening.
 
 ### 02:45 — De actie: een chatbericht
 
@@ -56,7 +56,7 @@ Dat webadres waar het formulier naar verstuurt: dat is een webhook. Die actie di
 
 ## Schermacties
 
-1. Titelkaart (5 s). Eindresultaat-preview: chatkanaal met één binnenkomend bericht (statische afbeelding, 5 s).
+1. Titelkaart (5 s). Vooruitblik op het eindresultaat: chatkanaal met één binnenkomend bericht (statische afbeelding, 5 s).
 2. Nieuwe workflow aanmaken. Trigger toevoegen, formulier-trigger kiezen. Drie velden typen: naam, e-mail, bericht. Opslaan.
 3. Testadres kopiëren, nieuw browservenster, formulier invullen met testgegevens, versturen.
 4. Terug naar de editor, de binnengekomen inzending als velden tonen, veldnamen aanwijzen (cursor onderstreept elke naam kort).
@@ -76,11 +76,11 @@ Dat webadres waar het formulier naar verstuurt: dat is een webhook. Die actie di
 - Rood kader kort om "testadres" en "productieadres" bij 04:55, zodat het verschil niet wordt gemist.
 - Eindoverlay: twee labels, "webhook" op de trigger en "API-aanroep" op de actie, die oplichten op het schema uit hoofdstuk 1.
 
-## B-roll
+## Aanvullend beeld
 
-- Geen stock. Alleen scherm.
-- Korte stille beat (2 s) na het testbericht in het kanaal, zodat de kijker kan lezen.
-- Korte stille beat (2 s) na het live bericht aan het einde, voor het natuurlijke "het werkt"-moment.
+- Geen stockbeelden. Alleen scherm.
+- Korte stille pauze (2 s) na het testbericht in het kanaal, zodat de kijker kan lezen.
+- Korte stille pauze (2 s) na het live bericht aan het einde, voor het natuurlijke "het werkt"-moment.
 
 ## Downloads bij deze video
 

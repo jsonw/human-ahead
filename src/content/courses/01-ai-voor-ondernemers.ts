@@ -25,7 +25,7 @@ export const aiVoorOndernemers: Course = {
     "Tien kansen voor je eigen bedrijf vinden en eerlijk rangschikken",
   ],
   prerequisites: ["Geen voorkennis nodig", "Toegang tot één AI-assistent (gratis versie volstaat)"],
-  topics: ["AI-fundamenten", "LLM's", "Agents", "AI, AGI en SI", "Use cases"],
+  topics: ["AI-fundamenten", "LLM's", "Agents", "AI, AGI en SI", "Toepassingen"],
   modules: [
     {
       slug: "wat-ai-eigenlijk-is",
@@ -131,7 +131,7 @@ export const aiVoorOndernemers: Course = {
       promise: "Je kiest op criteria, niet op het laatste nieuwsbericht.",
       lessons: [
         { slug: "het-speelveld-openai-anthropic-google-en-open-modellen", scene: "het-speelveld-openai-anthropic-google-en-open-modellen", version: 2, title: "Het speelveld: OpenAI, Anthropic, Google en open modellen", kind: "read", minutes: 14, summary: "Wie wat maakt, waar ze zich op richten en waarom 'de beste' per taak verschilt." },
-        { slug: "search-first-ai-producten", scene: "search-first-ai-producten", version: 2, title: "Search-first AI-producten", kind: "read", minutes: 10, summary: "Perplexity, AI Overviews en ChatGPT Search: antwoorden mét bronnen, en wat dat betekent voor vindbaarheid." },
+        { slug: "search-first-ai-producten", scene: "search-first-ai-producten", version: 2, title: "AI-zoekmachines", kind: "read", minutes: 10, summary: "Perplexity, AI Overviews en ChatGPT Search: antwoorden mét bronnen, en wat dat betekent voor vindbaarheid." },
         { slug: "acht-criteria-om-een-model-te-kiezen", scene: "acht-criteria-model", version: 2, title: "Acht criteria om een model te kiezen", kind: "explain", minutes: 15, summary: "Redeneren, context, schrijven, onderzoek, multimodaal, integraties, privacy en kosten. Een beslisraster dat blijft werken als de namen veranderen." },
         { slug: "kies-je-eigen-standaardtool", scene: "kies-je-eigen-standaardtool", version: 2, title: "Kies je eigen standaardtool", kind: "exercise", minutes: 25, summary: "Weeg je drie belangrijkste taken tegen de acht criteria en leg je keuze vast — met de datum erbij." },
       ],
@@ -156,7 +156,7 @@ export const aiVoorOndernemers: Course = {
             { id: "b", text: "Privacy: worden je gegevens gebruikt voor training en waar staan ze?", correct: true },
             { id: "c", text: "Snelheid" },
           ],
-          explanation: "Bij persoonsgegevens gaat verwerkingsgrondslag en gegevensverwerking vóór alles. Gratis consumentenaccounts zijn hier vrijwel nooit geschikt; zakelijke abonnementen of API-gebruik met verwerkersovereenkomst wel.",
+          explanation: "Bij persoonsgegevens gaan verwerkingsgrondslag en gegevensverwerking vóór alles. Gratis consumentenaccounts zijn hier vrijwel nooit geschikt; zakelijke abonnementen of API-gebruik met verwerkersovereenkomst wel.",
         },
         {
           id: "m3q3",
@@ -172,8 +172,8 @@ export const aiVoorOndernemers: Course = {
       promise: "Je ziet per bedrijfsfunctie waar de winst zit — en waar het verspilling is.",
       lessons: [
         { slug: "marketing-sales-en-service", scene: "drie-fasen-klantmoment", version: 2, title: "Marketing, sales en service", kind: "read", minutes: 14, summary: "Onderzoek, voorbereiding, concepten en antwoorden: de taken waar AI tijd wint zonder de klant te verliezen." },
-        { slug: "operations-administratie-en-research", scene: "operations-administratie-en-research", version: 2, title: "Operations, administratie en research", kind: "read", minutes: 14, summary: "Classificeren, samenvatten, structureren. En waarom rekenen en afletteren er juist niet bij horen." },
-        { slug: "content-software-en-kenniswerk", scene: "content-software-en-kenniswerk", version: 2, title: "Content, software en kenniswerk", kind: "read", minutes: 14, summary: "Van eerste concept tot werkende prototype: waar een niet-technische ondernemer verrassend ver komt." },
+        { slug: "operations-administratie-en-research", scene: "operations-administratie-en-research", version: 2, title: "Bedrijfsvoering, administratie en onderzoek", kind: "read", minutes: 14, summary: "Classificeren, samenvatten, structureren. En waarom rekenen en afletteren er juist niet bij horen." },
+        { slug: "content-software-en-kenniswerk", scene: "content-software-en-kenniswerk", version: 2, title: "Content, software en kenniswerk", kind: "read", minutes: 14, summary: "Van eerste concept tot werkend prototype: waar een niet-technische ondernemer verrassend ver komt." },
         { slug: "gebruik-hier-geen-ai-voor", scene: "gebruik-hier-geen-ai-voor", version: 2, title: "Gebruik hier geen AI voor", kind: "read", minutes: 10, summary: "Beslissingen over mensen, cijfers die moeten kloppen, en situaties waar vertrouwen het product is." },
       ],
       quiz: [
@@ -209,13 +209,13 @@ export const aiVoorOndernemers: Course = {
     },
     {
       slug: "vind-jouw-eerste-use-cases",
-      title: "Vind jouw eerste use cases",
+      title: "Vind je eerste toepassingen",
       promise: "Je gaat naar huis met een gerangschikte kansenkaart voor je eigen bedrijf.",
       lessons: [
-        { slug: "de-impact-inspanning-matrix", scene: "impact-inspanning-matrix", version: 2, title: "De impact × inspanning-matrix", kind: "explain", minutes: 12, summary: "Vier vakken: quick wins, strategisch, experimenteel en vermijden. Hoe je eerlijk inschat." },
+        { slug: "de-impact-inspanning-matrix", scene: "impact-inspanning-matrix", version: 2, title: "De impact × inspanning-matrix", kind: "explain", minutes: 12, summary: "Vier vakken: snelle winst, strategisch, experimenteel en vermijden. Hoe je eerlijk inschat." },
         { slug: "tien-kansen-voor-je-bedrijf", scene: "tien-kansen-voor-je-bedrijf", version: 2, title: "Tien kansen voor je bedrijf", kind: "exercise", minutes: 35, summary: "Loop je week door en schrijf tien concrete kansen op. Niet 'marketing', maar 'de wekelijkse nieuwsbrief in 20 minuten in plaats van twee uur'." },
         { slug: "rangschikken-en-kiezen", scene: "rangschikken-en-kiezen", version: 2, title: "Rangschikken en kiezen", kind: "exercise", minutes: 25, summary: "Zet de tien kansen in de matrix. Kies er twee om deze maand te doen en één om te laten liggen." },
-        { slug: "eindproject-mijn-ai-opportunity-map", scene: "eindproject-mijn-ai-opportunity-map", version: 2, title: "Eindproject: Mijn AI-kansenkaart", kind: "project", minutes: 40, summary: "Vul het sjabloon in, deel het met één collega of sparringpartner en plan de eerste quick win in je agenda." },
+        { slug: "eindproject-mijn-ai-opportunity-map", scene: "eindproject-mijn-ai-opportunity-map", version: 2, title: "Eindproject: Mijn AI-kansenkaart", kind: "project", minutes: 40, summary: "Vul het sjabloon in, deel het met één collega of sparringpartner en plan de eerste snelle winst in je agenda." },
       ],
       quiz: [
         {
@@ -223,11 +223,11 @@ export const aiVoorOndernemers: Course = {
           kind: "single",
           prompt: "Een kans scoort hoog op impact en hoog op inspanning. In welk vak hoort hij?",
           options: [
-            { id: "a", text: "Quick win" },
+            { id: "a", text: "Snelle winst" },
             { id: "b", text: "Strategisch", correct: true },
             { id: "c", text: "Vermijden" },
           ],
-          explanation: "Hoge impact met veel werk is strategisch: het loont, maar niet deze week. Je plant het na een quick win, zodat je vertrouwen en ervaring hebt opgebouwd.",
+          explanation: "Hoge impact met veel werk is strategisch: het loont, maar niet deze week. Je plant het na een snelle winst, zodat je vertrouwen en ervaring hebt opgebouwd.",
         },
         {
           id: "m5q2",
@@ -243,7 +243,7 @@ export const aiVoorOndernemers: Course = {
         {
           id: "m5q3",
           kind: "reflection",
-          prompt: "Welke quick win ga je deze maand doen, en op welke dag staat hij in je agenda?",
+          prompt: "Welke snelle winst pak je deze maand op, en op welke dag staat die in je agenda?",
           explanation: "Een kansenkaart zonder datum is een wensenlijst. De agenda-afspraak is het verschil tussen leren en doen.",
         },
       ],
@@ -257,8 +257,8 @@ export const aiVoorOndernemers: Course = {
   finalProject: {
     title: "Mijn AI-kansenkaart",
     description:
-      "Een ingevulde kansenkaart voor je eigen bedrijf: tien concrete kansen, gerangschikt op impact en inspanning, met twee gekozen quick wins en één bewuste 'niet doen'.",
-    deliverables: ["Tien concrete kansen in taakvorm", "Ingevulde impact × inspanning-matrix", "Twee quick wins met datum in de agenda", "Eén bewuste 'gebruik hier geen AI voor'"],
+      "Een ingevulde kansenkaart voor je eigen bedrijf: tien concrete kansen, gerangschikt op impact en inspanning, met twee gekozen snelle winsten en één bewuste 'niet doen'.",
+    deliverables: ["Tien concrete kansen in taakvorm", "Ingevulde impact × inspanning-matrix", "Twee snelle winsten met datum in de agenda", "Eén bewuste 'gebruik hier geen AI voor'"],
   },
   status: "published",
   publishedAt: "2026-10-01",

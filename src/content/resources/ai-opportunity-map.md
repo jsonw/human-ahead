@@ -27,14 +27,14 @@ Zet elk nummer in één vak.
 
 |  | **Lage inspanning** | **Hoge inspanning** |
 |---|---|---|
-| **Hoge impact** | Quick wins: ___ ___ ___ | Strategisch: ___ ___ ___ |
+| **Hoge impact** | Snelle winst: ___ ___ ___ | Strategisch: ___ ___ ___ |
 | **Lage impact** | Experimenteel: ___ ___ ___ | Vermijden: ___ ___ ___ |
 
 ## 3. Keuze
 
-**Quick win 1:** ______________________  Datum in agenda: ___________  Eigenaar: ___________
+**Snelle winst 1:** ______________________  Datum in agenda: ___________  Eigenaar: ___________
 
-**Quick win 2:** ______________________  Datum in agenda: ___________  Eigenaar: ___________
+**Snelle winst 2:** ______________________  Datum in agenda: ___________  Eigenaar: ___________
 
 **Bewust NIET met AI:** ______________________  Waarom: ______________________
 
@@ -42,12 +42,12 @@ Zet elk nummer in één vak.
 
 Hoe meet je over zes weken of het iets heeft opgeleverd?
 
-Quick win 1 — meet: ______________________  Nu: ________  Doel: ________
-Quick win 2 — meet: ______________________  Nu: ________  Doel: ________
+Snelle winst 1 — meet: ______________________  Nu: ________  Doel: ________
+Snelle winst 2 — meet: ______________________  Nu: ________  Doel: ________
 
 ## 5. Afspraken
 
 - Welke tool, welk abonnement: ______________________
 - Wat gaat er nooit in: ______________________
-- Wie controleert output vóór verzending: ______________________
+- Wie controleert het resultaat vóór verzending: ______________________
 - Herbeoordeling op: ___________

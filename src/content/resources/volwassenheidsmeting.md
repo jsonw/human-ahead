@@ -53,7 +53,7 @@ Dat laatste is de toets. Kun je het niet laten zien (een document, een meting, e
 | # | Vraag | Score | Bewijs |
 |---|---|---|---|
 | 13 | Heeft iedereen die met AI werkt een basisopleiding gevolgd, en is dat vastgelegd? | | |
-| 14 | Is controle van AI-output een omschreven onderdeel van het werk, met tijd? | | |
+| 14 | Is controle van wat AI maakt een omschreven onderdeel van het werk, met tijd? | | |
 | 15 | Weten we per rol wat iemand met AI moet kunnen? | | |
 | 16 | Is weerstand besproken in plaats van genegeerd of weggedrukt? | | |
 | | **Subtotaal Mensen (max. 8)** | | |
@@ -68,7 +68,7 @@ Dat laatste is de toets. Kun je het niet laten zien (een document, een meting, e
 | 20 | Kijken we per kwartaal naar wat AI oplevert, in meer dan alleen tijd? | | |
 | | **Subtotaal Meten (max. 8)** | | |
 
-Bij vraag 6, 9 en 13 scoren bijna alle bedrijven zichzelf te hoog. Test het: vraag het vandaag aan één collega. Wijkt het antwoord af van wat jij dacht, dan heb je je eerste roadmap-item.
+Bij vraag 6, 9 en 13 scoren bijna alle bedrijven zichzelf te hoog. Test het: vraag het vandaag aan één collega. Wijkt het antwoord af van wat jij dacht, dan heb je het eerste punt voor je roadmap.
 
 ## Uitkomst
 
@@ -77,7 +77,7 @@ Bij vraag 6, 9 en 13 scoren bijna alle bedrijven zichzelf te hoog. Test het: vra
 | Score | Fase | Typisch | Volgende stap |
 |---|---|---|---|
 | 0 tot 10 | **Verkennen** | Individueel gebruik, geen structuur | Register, zakelijke omgeving, één taak meten |
-| 11 tot 20 | **Adopteren** | De basis staat deels | Beleid dat mensen kennen, eerste quick win afronden en meten |
+| 11 tot 20 | **Adopteren** | De basis staat deels | Beleid dat mensen kennen, eerste snelle winst afronden en meten |
 | 21 tot 30 | **Integreren** | AI zit in het werk | Leerplan per rol, controle als werk, tweede en derde taak |
 | 31 tot 40 | **Opschalen** | Meerdere processen, vaste route voor nieuwe toepassingen | Per kwartaal één strategisch project, ROI in vijf soorten lezen |
 
@@ -95,7 +95,7 @@ Score op de grens? Kies de lagere fase. Je fase is de laagste fase die past.
 | Mensen | | | |
 | Meten | | | |
 
-Het domein met de laagste score is belangrijker dan je totaal, want daar breekt het als je verder bouwt. Een bedrijf met 26 punten en 2 op Gegevens is geen integreer-bedrijf; het is een bedrijf met een privacyprobleem dat toevallig goed meet. Verschillen jullie meer dan twee punten op een domein, dan is de waarheid meestal het laagste antwoord.
+Het domein met de laagste score is belangrijker dan je totaal, want daar breekt het als je verder bouwt. Een bedrijf met 26 punten en 2 op Gegevens zit niet echt in de fase integreren; het is een bedrijf met een privacyprobleem dat toevallig goed meet. Verschillen jullie meer dan twee punten op een domein, dan is de waarheid meestal het laagste antwoord.
 
 **Zwakste domein:** ______________________  met ______ punten
 

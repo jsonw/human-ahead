@@ -10,7 +10,7 @@ Drie dingen die vaak door elkaar lopen.
 
 Een **chatbot** of assistent antwoordt. Jij vraagt, hij produceert tekst. Jij beslist wat ermee gebeurt.
 
-Een **workflow** voert vaste stappen uit. Zodra een formulier binnenkomt: classificeer, zet in CRM, stuur melding. Elke keer hetzelfde, in dezelfde volgorde. Deterministisch: dezelfde input geeft dezelfde output.
+Een **workflow** voert vaste stappen uit. Zodra een formulier binnenkomt: deel in, zet in CRM, stuur melding. Elke keer hetzelfde, in dezelfde volgorde. Voorspelbaar: dezelfde invoer geeft hetzelfde resultaat.
 
 Een **agent** krijgt een doel en bepaalt zelf de stappen. "Zorg dat deze lead wordt opgevolgd." De agent bedenkt: eerst opzoeken wie het is, dan een conceptmail, dan een taak voor de accountmanager, dan controleren of de taak is aangemaakt. Volgende keer kiest hij misschien een andere volgorde.
 
@@ -20,7 +20,7 @@ Dat laatste is de kracht en het risico in één. Een workflow die fout gaat, gaa
 
 Dit is de belangrijkste alinea van dit artikel.
 
-Als je proces vaste regels heeft — en de meeste bedrijfsprocessen hebben die — dan wil je een workflow, geen agent. Een lead naar de juiste collega sturen op basis van drie criteria? Workflow. Facturen uit e-mails halen en klaarzetten? Workflow met één AI-stap voor de extractie. Retourverzoeken afhandelen? Workflow.
+Als je proces vaste regels heeft — en de meeste bedrijfsprocessen hebben die — dan wil je een workflow, geen agent. Een lead naar de juiste collega sturen op basis van drie criteria? Workflow. Facturen uit e-mails halen en klaarzetten? Workflow met één AI-stap om de gegevens uit te lezen. Retourverzoeken afhandelen? Workflow.
 
 Een agent voegt daar alleen onvoorspelbaarheid en kosten aan toe. Je betaalt voor denkwerk dat je niet nodig hebt, en je krijgt gedrag dat je niet kunt testen.
 
@@ -36,7 +36,7 @@ Als het antwoord is "de klant" of "de boekhouding", dan hoort er een mens tussen
 
 Een adviesbureau wil dat binnenkomende aanvragen automatisch worden opgevolgd. Een leverancier biedt een "AI-agent" die de aanvraag leest, de klant onderzoekt, een persoonlijk voorstel schrijft en dat verstuurt.
 
-Het bureau ontleedt het proces: lezen (vast), classificeren (vast, één AI-stap), onderzoeken (variabel — hier is een agent nuttig), voorstel schrijven (AI-stap, maar als concept), versturen (onomkeerbaar — hier moet een mens kijken).
+Het bureau ontleedt het proces: lezen (vast), indelen (vast, één AI-stap), onderzoeken (variabel — hier is een agent nuttig), voorstel schrijven (AI-stap, maar als concept), versturen (onomkeerbaar — hier moet een mens kijken).
 
 Ze bouwen een workflow met één agent-stap voor het onderzoek en een goedkeuringsstap vóór verzending. Goedkoper, testbaar, en de klant krijgt nooit een voorstel dat niemand heeft gelezen.
 
@@ -68,10 +68,10 @@ Het verschil tussen een nuttige agent en een gevaarlijke zit niet in het model m
 1. **Lezen.** De agent mag informatie ophalen: agenda, CRM, documentatie. Een fout is een verkeerde samenvatting.
 2. **Voorstellen.** De agent mag een concept klaarzetten: een mail in concepten, een afspraak als voorstel, een taak als suggestie. Een mens bevestigt. Dit is waar de meeste bedrijven zouden moeten blijven.
 3. **Schrijven met goedkeuring per actie.** De agent voert uit, maar elke onomkeerbare actie vraagt een expliciete bevestiging. Niet één keer vooraf, maar per keer.
-4. **Zelfstandig schrijven.** Alleen voor acties die goedkoop terug te draaien zijn en waarvan maanden aan logs laten zien dat ze goed gaan. Verwijderen hoort hier nooit bij.
+4. **Zelfstandig schrijven.** Alleen voor acties die goedkoop terug te draaien zijn en waarvan een logboek van maanden laat zien dat ze goed gaan. Verwijderen hoort hier nooit bij.
 
-<Callout kind="warning" title="Least privilege">
-Dezelfde regel als bij een nieuwe medewerker: je geeft niet op dag één de sleutels van alles. Begin bij lezen. Elke trap omhoog is een bewuste beslissing met een reden — en met logging, zodat je kunt zien wat de agent deed en waarom.
+<Callout kind="warning" title="Zo min mogelijk rechten">
+Dezelfde regel als bij een nieuwe medewerker: je geeft niet op dag één de sleutels van alles. Begin bij lezen. Elke trap omhoog is een bewuste beslissing met een reden — en met een logboek, zodat je kunt zien wat de agent deed en waarom.
 </Callout>
 
 <ExampleBusiness id="studio-noord">
@@ -85,7 +85,7 @@ Studio Noord gebruikt één agent-stap: vóór elk eerste klantgesprek onderzoek
 1. **Welke stappen kiest de agent zelf, en welke staan vast?** Als alles vaststaat, is het een workflow met een duur woord. Prima — maar betaal er dan niet voor als agent.
 2. **Welke acties kan hij uitvoeren in onze systemen?** Lezen, voorstellen, schrijven, verwijderen? Per systeem.
 3. **Waar zit de mens?** Vóór welke acties is een bevestiging nodig, en hoe ziet die eruit?
-4. **Wat zien we achteraf?** Logging van elke stap en elke beslissing, leesbaar voor een niet-technisch persoon.
+4. **Wat zien we achteraf?** Een logboek van elke stap en elke beslissing, leesbaar voor een niet-technisch persoon.
 5. **Wat gebeurt er als hij vastloopt?** Stopt hij en meldt hij dat, of probeert hij iets anders — en wat dan?
 
 Een leverancier die deze vijf helder beantwoordt, verkoopt waarschijnlijk iets goeds. Een leverancier die bij vraag 3 begint over "volledig autonoom" verkoopt een risico.

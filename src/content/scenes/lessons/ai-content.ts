@@ -465,13 +465,13 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
   title: "Een artikel in vijf rondes",
   objective: "Van briefing tot publicatieklaar artikel in veertig minuten, met na elke ronde één controlevraag voor je doorgaat.",
   outcomes: [
-    "De vijf rondes: briefing, outline, concept, redactie en factcheck, publicatieklaar, elk met één controlevraag.",
-    "Waarom je bij een concept dat de verkeerde kant op gaat teruggaat naar de outline, niet naar de tekst.",
-    "Een correctiedocument dat de eerste input voor je stemprofiel wordt.",
+    "De vijf rondes: briefing, opzet, concept, redactie en factcheck, publicatieklaar, elk met één controlevraag.",
+    "Waarom je bij een concept dat de verkeerde kant op gaat teruggaat naar de opzet, niet naar de tekst.",
+    "Een correctiedocument dat de eerste bouwsteen voor je stemprofiel wordt.",
   ],
   objects: [
     { id: "briefing", kind: "prompt", label: "Briefing", sub: "zes regels en een dictaat", about: "Zes antwoorden in zes regels plus vijf minuten ingesproken materiaal: de basis van alles wat volgt." },
-    { id: "outline", kind: "chunks", label: "Outline", sub: "elke kop met materiaal", about: "Vijf tot zeven koppen, elk met een verwijzing naar eigen materiaal; hier is de volgorde nog goedkoop te veranderen." },
+    { id: "outline", kind: "chunks", label: "Opzet", sub: "elke kop met materiaal", about: "Vijf tot zeven koppen, elk met een verwijzing naar eigen materiaal; hier is de volgorde nog goedkoop te veranderen." },
     { id: "concept", kind: "output", label: "Concept", sub: "meldt wat ontbreekt", about: "De eerste versie van het model, alleen uit jouw materiaal, met een melding van wat ontbrak." },
     { id: "redactie", kind: "eval", label: "Redactie", sub: "lezer, jij, controle", about: "Ronde 4: de lezer, jij en de controle achter elkaar, tot er iets in staat dat alleen jij kon schrijven." },
     { id: "artikel", kind: "article", label: "Artikel", sub: "kop, intro, volgende stap", about: "Het publicatieklare stuk van 800 tot 1.200 woorden met een kop, een intro en één volgende stap." },
@@ -481,8 +481,8 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
   perRow: 4,
   opening: {
     about: "Van briefing tot publicatieklaar artikel in ongeveer veertig minuten, in vijf rondes.",
-    why: "Je kent nu briefing, outline, concept en de redactiepas. Hier zet je alles achter elkaar, met een echt onderwerp dat je deze maand wilt plaatsen.",
-    learn: ["De vijf rondes, elk met één controlevraag", "Terug naar de outline als het concept de verkeerde kant op gaat", "Een correctiedocument dat later je stemprofiel wordt"],
+    why: "Je kent nu briefing, opzet, concept en de redactiepas. Hier zet je alles achter elkaar, met een echt onderwerp dat je deze maand wilt plaatsen.",
+    learn: ["De vijf rondes, elk met één controlevraag", "Terug naar de opzet als het concept de verkeerde kant op gaat", "Een correctiedocument dat later je stemprofiel wordt"],
     doing: "Je volgt een installatiebedrijf ronde voor ronde en beslist zelf wat je doet met een concept dat de vraag niet beantwoordt.",
     takeaway: "Een publicatieklaar artikel en een correctiedocument. In de volgende module bouw je daarmee je stemprofiel.",
   },
@@ -500,7 +500,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
         head: ["Ronde", "Minuten", "Controlevraag"],
         rows: [
           ["Briefing", "7", "Staat er een situatie en een mening in?"],
-          ["Outline", "6", "Heeft elke kop eigen materiaal?"],
+          ["Opzet", "6", "Heeft elke kop eigen materiaal?"],
           ["Concept", "5", "Heeft het model gemeld wat het miste?"],
           ["Redactie en factcheck", "15", "Staat er iets in dat alleen jij kon schrijven?"],
           ["Publicatieklaar", "7", "Lees je na de eerste twee zinnen door?"],
@@ -512,7 +512,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
         "Elke ronde eindigt met één controlevraag. Pas als die met ja beantwoord is, ga je door.",
       ],
       story: [
-        { at: "briefing", show: ["briefing", "outline", "concept"], tag: "voorbeeld", say: "Je schrijft één echt artikel, met de klok erbij. Kies een onderwerp waar je deze maand echt iets over wilt plaatsen.", lines: ["Briefing: 7 minuten", "Outline: 6 minuten", "Concept: 5 minuten"] },
+        { at: "briefing", show: ["briefing", "outline", "concept"], tag: "voorbeeld", say: "Je schrijft één echt artikel, met de klok erbij. Kies een onderwerp waar je deze maand echt iets over wilt plaatsen.", lines: ["Briefing: 7 minuten", "Opzet: 6 minuten", "Concept: 5 minuten"] },
         { at: "artikel", show: ["redactie", "artikel"], tag: "voorbeeld", say: "Daarna redactie en publicatieklaar maken. Samen ongeveer veertig minuten, voor een artikel van 800 tot 1.200 woorden.", lines: ["Redactie en factcheck: 15 minuten", "Publicatieklaar: 7 minuten", "Elke ronde eindigt met één controlevraag"] },
       ],
       metrics: [{ id: "tijd", label: "Tijd", value: "40 minuten" }],
@@ -554,13 +554,13 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
     },
     {
       id: "outline",
-      title: "Ronde 2: outline",
+      title: "Ronde 2: opzet",
       badge: "techniek",
-      lead: "Lees de outline als de lezer, en kijk of elke kop materiaal heeft.",
-      takeaway: "In de outline kost een andere volgorde tien seconden. In de tekst kost het veel meer.",
+      lead: "Lees de opzet als de lezer, en kijk of elke kop materiaal heeft.",
+      takeaway: "In de opzet kost een andere volgorde tien seconden. In de tekst kost het veel meer.",
       example: {
         kind: "list",
-        title: "De outline van Van Dijk, gelezen als de lezer",
+        title: "De opzet van Van Dijk, gelezen als de lezer",
         at: "outline",
         numbered: true,
         items: [
@@ -573,7 +573,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
         takeaway: "Kop vier wordt in het concept algemene AI-tekst, tenzij je hem schrapt of aanvult.",
       },
       body: [
-        "Vijf tot zeven koppen, per kop één zin en een verwijzing naar het materiaal. Lees de outline als de lezer. Schrap elke kop met [GEEN MATERIAAL], of voeg in twee zinnen materiaal toe. Verander de volgorde als dat nodig is; dat kost hier tien seconden.",
+        "Vijf tot zeven koppen, per kop één zin en een verwijzing naar het materiaal. Lees de opzet als de lezer. Schrap elke kop met [GEEN MATERIAAL], of voeg in twee zinnen materiaal toe. Verander de volgorde als dat nodig is; dat kost hier tien seconden.",
         "Controle: kun je bij elke kop zeggen welk stuk van je eigen materiaal erin komt? Pas dan akkoord.",
       ],
       story: [
@@ -593,19 +593,19 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
         title: "Het concept vragen, met de harde regel erbij",
         at: "concept",
         messages: [
-          { who: "Eigenaar", role: "user", text: "Schrijf het concept vanuit de goedgekeurde outline. Alleen uit mijn materiaal. Meld wat ontbreekt." },
+          { who: "Eigenaar", role: "user", text: "Schrijf het concept vanuit de goedgekeurde opzet. Alleen uit mijn materiaal. Meld wat ontbreekt." },
           { who: "AI", role: "ai", text: "Concept staat hieronder. Ik mis het bouwjaar van het huis in Leusden en de gasrekening van vóór de ombouw.", mark: "ok" },
           { who: "Eigenaar", role: "user", text: "Bouwjaar 1974. De rekening weet ik niet, die laat je weg." },
         ],
         takeaway: "Het model vult de gaten niet zelf in, maar zegt waar ze zitten.",
       },
       body: [
-        "Vraag om het concept op basis van de goedgekeurde outline, met je stemprofiel of twee eigen teksten als voorbeeld van je toon. En de harde regel: alleen uit het meegegeven materiaal, en melden wat ontbreekt in plaats van invullen. Terwijl het model schrijft, open je een leeg document met de titel \"Correcties\".",
+        "Vraag om het concept op basis van de goedgekeurde opzet, met je stemprofiel of twee eigen teksten als voorbeeld van je toon. En de harde regel: alleen uit het meegegeven materiaal, en melden wat ontbreekt in plaats van invullen. Terwijl het model schrijft, open je een leeg document met de titel \"Correcties\".",
         "Controle: heeft het model gemeld wat het miste? Zo niet, vraag er expliciet naar voordat je verder leest.",
       ],
-      callout: { title: "Lees eerst of het de vraag beantwoordt", body: "Als het antwoord nee is, ga je terug naar de outline, niet naar de tekst. Een concept repareren dat de verkeerde kant op gaat, kost meer dan het opnieuw laten schrijven vanuit een betere outline." },
+      callout: { title: "Lees eerst of het de vraag beantwoordt", body: "Als het antwoord nee is, ga je terug naar de opzet, niet naar de tekst. Een concept repareren dat de verkeerde kant op gaat, kost meer dan het opnieuw laten schrijven vanuit een betere opzet." },
       story: [
-        { at: "concept", flow: [["outline", "concept", "response"]], tag: "voorbeeld", say: "Vraag om het concept vanuit de goedgekeurde outline. Alleen uit je materiaal, en meld wat ontbreekt.", lines: ["AI: 'Ik mis het bouwjaar van het huis in Leusden en de gasrekening van vóór de ombouw.'", "Eigenaar: 'Bouwjaar 1974. De rekening weet ik niet, die laat je weg.'"] },
+        { at: "concept", flow: [["outline", "concept", "response"]], tag: "voorbeeld", say: "Vraag om het concept vanuit de goedgekeurde opzet. Alleen uit je materiaal, en meld wat ontbreekt.", lines: ["AI: 'Ik mis het bouwjaar van het huis in Leusden en de gasrekening van vóór de ombouw.'", "Eigenaar: 'Bouwjaar 1974. De rekening weet ik niet, die laat je weg.'"] },
         { at: "correcties", show: ["correcties"], state: { concept: "ok" }, say: "Terwijl het model schrijft, open je een leeg document met de titel 'Correcties'. Dat vul je in de volgende ronde." },
         { at: "concept", tag: "vraag", say: "Controle: heeft het model gemeld wat het miste? Zo niet, vraag er eerst naar voordat je verder leest." },
       ],
@@ -695,7 +695,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       choice: {
         prompt: "Het concept gaat de verkeerde kant op. Wat nu?",
         options: [
-          { id: "outline", label: "Terug naar de outline, en opnieuw laten schrijven", correct: true, note: "Een concept repareren dat de verkeerde kant op gaat, kost meer dan het opnieuw laten schrijven vanuit een betere outline. In de outline kost een andere volgorde tien seconden.", state: { outline: "busy", concept: "waiting" }, highlight: ["outline"] },
+          { id: "outline", label: "Terug naar de opzet, en opnieuw laten schrijven", correct: true, note: "Een concept repareren dat de verkeerde kant op gaat, kost meer dan het opnieuw laten schrijven vanuit een betere opzet. In de opzet kost een andere volgorde tien seconden.", state: { outline: "busy", concept: "waiting" }, highlight: ["outline"] },
           { id: "repareren", label: "Door naar ronde 4 en de tekst repareren", correct: false, note: "Lees het concept de eerste keer niet om het te verbeteren, maar om te zien of het de vraag beantwoordt. Repareren in de tekst kost meer dan teruggaan.", state: { redactie: "error", concept: "warn" } },
         ],
       },
@@ -705,11 +705,11 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Samengevat",
       badge: "samenvatting",
       lead: "De vijf rondes nog één keer op een rij.",
-      takeaway: "Vijf rondes met elk één controle. Gaat het mis, dan ga je terug naar de outline, en elke correctie gaat in je document.",
-      body: ["Vijf rondes: briefing, outline, concept, redactie en factcheck, publicatieklaar. Elke ronde eindigt met één controlevraag. Gaat het concept de verkeerde kant op, dan ga je terug naar de outline, niet naar de tekst. Ronde 4 kost de meeste tijd en is de ronde waar het stuk van jou wordt. Noteer elke correctie met één woord. Dat document wordt je stemprofiel."],
+      takeaway: "Vijf rondes met elk één controle. Gaat het mis, dan ga je terug naar de opzet, en elke correctie gaat in je document.",
+      body: ["Vijf rondes: briefing, opzet, concept, redactie en factcheck, publicatieklaar. Elke ronde eindigt met één controlevraag. Gaat het concept de verkeerde kant op, dan ga je terug naar de opzet, niet naar de tekst. Ronde 4 kost de meeste tijd en is de ronde waar het stuk van jou wordt. Noteer elke correctie met één woord. Dat document wordt je stemprofiel."],
       story: [
-        { at: "briefing", flow: "all", state: { briefing: "ok", outline: "ok", concept: "ok", redactie: "ok", artikel: "ok", verspreiding: "ok", correcties: "ok" }, tag: "definitie", say: "Vijf rondes: briefing, outline, concept, redactie en factcheck, publicatieklaar. Elke ronde eindigt met één controlevraag." },
-        { at: "outline", tag: "let-op", say: "Gaat het concept de verkeerde kant op? Ga terug naar de outline, niet naar de tekst." },
+        { at: "briefing", flow: "all", state: { briefing: "ok", outline: "ok", concept: "ok", redactie: "ok", artikel: "ok", verspreiding: "ok", correcties: "ok" }, tag: "definitie", say: "Vijf rondes: briefing, opzet, concept, redactie en factcheck, publicatieklaar. Elke ronde eindigt met één controlevraag." },
+        { at: "outline", tag: "let-op", say: "Gaat het concept de verkeerde kant op? Ga terug naar de opzet, niet naar de tekst." },
         { at: "correcties", say: "Ronde 4 kost de meeste tijd; daar wordt het stuk van jou. Elke correctie noteer je met één woord, en dat document wordt je stemprofiel." },
       ],
       metrics: [{ id: "tijd", label: "Tijd", value: "40 minuten" }],
@@ -967,7 +967,7 @@ export const merkconsistentieInBeeldScene = buildScene({
     { id: "regels", kind: "palette", label: "Beeldstijlgids", sub: "Van Dijk: gedempt, koel", about: "Vijf zinnen over kleur, licht, compositie, onderwerp en wat nooit mag." },
     { id: "kop", kind: "prompt", label: "Vaste briefingkop", sub: "alleen het beeld wisselt", about: "De vaste tekst bovenaan elke beeldopdracht, zodat per beeld alleen onderwerp en compositie wisselen." },
     { id: "generator", kind: "ai-model", label: "Beeldgenerator", sub: "maximaal drie rondes", about: "Het programma dat de beelden maakt; per beeld krijgt het maximaal drie rondes." },
-    { id: "beelden", kind: "canvas", label: "Drie beelden", sub: "kopbeeld, quote, nieuwsbrief", about: "De drie gegenereerde beelden voor drie doelen, die samen één stijl moeten hebben." },
+    { id: "beelden", kind: "canvas", label: "Drie beelden", sub: "kopbeeld, citaat, nieuwsbrief", about: "De drie gegenereerde beelden voor drie doelen, die samen één stijl moeten hebben." },
     { id: "lijntest", kind: "eval", label: "Lijntest", sub: "wie wijst ze aan?", about: "Een buitenstaander die in het raster aanwijst welke beelden gegenereerd zijn." },
   ],
   perRow: 4,
@@ -991,16 +991,16 @@ export const merkconsistentieInBeeldScene = buildScene({
         at: "beelden",
         items: [
           { text: "Kopbeeld: warmtepomp in gouden avondlicht", state: "warn" },
-          { text: "Quote-post: felblauwe lucht en een glanzend product", state: "warn" },
+          { text: "Citaatpost: felblauwe lucht en een glanzend product", state: "warn" },
           { text: "Nieuwsbrief: lachende monteur met een gegenereerd gezicht", state: "warn" },
           { text: "Artikel: zwart-wit close-up van een koperen leiding", state: "warn" },
         ],
         takeaway: "Vier beelden, vier sferen: niemand ziet dat ze van hetzelfde bedrijf komen.",
       },
-      body: ["Eén goed beeld is geen probleem. Tien beelden die bij elkaar horen wel. Zonder vaste regels krijgt elk beeld een ander licht, een andere kleur en een andere sfeer, en ziet je feed eruit als een moodboard van tien verschillende bedrijven."],
+      body: ["Eén goed beeld is geen probleem. Tien beelden die bij elkaar horen wel. Zonder vaste regels krijgt elk beeld een ander licht, een andere kleur en een andere sfeer, en lijken je posts van tien verschillende bedrijven te komen."],
       story: [
-        { at: "beelden", flow: [["generator", "beelden", "response"]], state: { beelden: "warn" }, tag: "voorbeeld", say: "Van Dijk liet de generator vier beelden maken, zonder vaste regels.", lines: ["Kopbeeld: warmtepomp in gouden avondlicht", "Quote-post: felblauwe lucht en een glanzend product", "Nieuwsbrief: lachende monteur met een gegenereerd gezicht", "Artikel: zwart-wit close-up van een koperen leiding"] },
-        { at: "beelden", tag: "let-op", say: "Elk beeld krijgt een ander licht, een andere kleur en een andere sfeer. Je feed lijkt dan op een moodboard van tien bedrijven." },
+        { at: "beelden", flow: [["generator", "beelden", "response"]], state: { beelden: "warn" }, tag: "voorbeeld", say: "Van Dijk liet de generator vier beelden maken, zonder vaste regels.", lines: ["Kopbeeld: warmtepomp in gouden avondlicht", "Citaatpost: felblauwe lucht en een glanzend product", "Nieuwsbrief: lachende monteur met een gegenereerd gezicht", "Artikel: zwart-wit close-up van een koperen leiding"] },
+        { at: "beelden", tag: "let-op", say: "Elk beeld krijgt een ander licht, een andere kleur en een andere sfeer. Je posts lijken dan van tien verschillende bedrijven te komen." },
       ],
     },
     {
@@ -1077,17 +1077,17 @@ export const merkconsistentieInBeeldScene = buildScene({
           "Formaat: liggend, ruimte links voor de kop.",
         ],
         highlight: [5, 6],
-        note: "Voor de quote-post en de nieuwsbrief wisselen alleen de laatste twee regels.",
+        note: "Voor de citaatpost en de nieuwsbrief wisselen alleen de laatste twee regels.",
         takeaway: "De eerste vijf regels plak je elke keer; alleen wat eronder staat is nieuw.",
       },
       body: [
         "De vijf regels worden de vaste tekst die je bovenaan elke beeldbriefing plakt. Daaronder komt per beeld alleen nog wat wisselt: onderwerp en compositie voor dit specifieke beeld.",
-        "Kies drie toepassingen: een kopbeeld bij een artikel, een achtergrond voor een quote-post en een beeld voor de nieuwsbrief. Drie doelen, één stijl. Per beeld twee tot drie varianten, dan één onderdeel aanpassen, maximaal drie rondes. Vergelijk met je vorige goedgekeurde beeld; dat is strenger.",
+        "Kies drie toepassingen: een kopbeeld bij een artikel, een achtergrond voor een post met een citaat en een beeld voor de nieuwsbrief. Drie doelen, één stijl. Per beeld twee tot drie varianten, dan één onderdeel aanpassen, maximaal drie rondes. Vergelijk met je vorige goedgekeurde beeld; dat is strenger.",
       ],
       story: [
         { at: "kop", flow: [["regels", "kop", "data"]], state: { kop: "ok" }, tag: "voorbeeld", say: "De vijf regels worden de vaste kop van elke beeldbriefing.", lines: ["Kleur: gedempt en koel. Licht: bewolkt daglicht of een werklamp.", "Compositie: dichtbij op handen en materiaal.", "Onderwerp: een installatie halverwege het werk.", "Nooit: een glanzend product op wit, nooit een gegenereerd gezicht."] },
         { at: "kop", tag: "voorbeeld", say: "Daaronder komt per beeld alleen wat wisselt: het onderwerp en de compositie van dit ene beeld.", lines: ["Dit beeld: handen die een leiding aansluiten in een kruipruimte.", "Formaat: liggend, ruimte links voor de kop."] },
-        { at: "beelden", flow: [["kop", "generator", "request"], { from: "generator", to: "beelden", tone: "response", count: 3 }], state: { beelden: "ok" }, say: "Drie doelen, één stijl: een kopbeeld, een quote-post en de nieuwsbrief. Per beeld maximaal drie rondes.", lines: ["Eerst twee tot drie varianten, dan één onderdeel aanpassen", "Vergelijk met je vorige goedgekeurde beeld; dat is strenger"] },
+        { at: "beelden", flow: [["kop", "generator", "request"], { from: "generator", to: "beelden", tone: "response", count: 3 }], state: { beelden: "ok" }, say: "Drie doelen, één stijl: een kopbeeld, een citaatpost en de nieuwsbrief. Per beeld maximaal drie rondes.", lines: ["Eerst twee tot drie varianten, dan één onderdeel aanpassen", "Vergelijk met je vorige goedgekeurde beeld; dat is strenger"] },
       ],
     },
     {
@@ -1149,14 +1149,14 @@ export const merkconsistentieInBeeldScene = buildScene({
         at: "lijntest",
         items: [
           { text: "Tien eigen foto's van de monteurs" },
-          { text: "Drie gegenereerde beelden: kopbeeld, quote, nieuwsbrief" },
+          { text: "Drie gegenereerde beelden: kopbeeld, citaat, nieuwsbrief" },
           { text: "De buitenstaander wijst binnen tien seconden nummer 4, 9 en 12 aan", state: "warn" },
         ],
       },
       body: ["Een buitenstaander wijst de drie gegenereerde beelden meteen aan in het raster. Wat doe je?"],
       lead: "Een buitenstaander wijst de gegenereerde beelden meteen aan. Wat nu?",
       story: [
-        { at: "lijntest", tag: "voorbeeld", say: "De lijntest bij Van Dijk: dertien beelden in één raster.", lines: ["Tien eigen foto's van de monteurs", "Drie gegenereerde beelden: kopbeeld, quote, nieuwsbrief", "De buitenstaander wijst binnen tien seconden nummer 4, 9 en 12 aan"] },
+        { at: "lijntest", tag: "voorbeeld", say: "De lijntest bij Van Dijk: dertien beelden in één raster.", lines: ["Tien eigen foto's van de monteurs", "Drie gegenereerde beelden: kopbeeld, citaat, nieuwsbrief", "De buitenstaander wijst binnen tien seconden nummer 4, 9 en 12 aan"] },
       ],
       choice: {
         prompt: "De lijntest faalt. Wat nu?",
@@ -1419,7 +1419,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
 export const eindproject30DayContentEngineScene = buildScene({
   id: "eindproject-30-day-content-engine",
   title: "Het contentplan van 30 dagen",
-  objective: "Vijf onderdelen op één plek, met de kalender als middelpunt, getest door de engine een week te laten draaien.",
+  objective: "Vijf onderdelen op één plek, met de kalender als middelpunt, getest door het systeem een week te laten draaien.",
   outcomes: [
     "De vijf onderdelen op één plek: pijlers, stemprofiel met stijlgids, kalender, workflow, sjablonen.",
     "Een kalender van twaalf tot vijftien rijen, met wat er gebeurt als een stap wordt overgeslagen.",
@@ -1430,7 +1430,7 @@ export const eindproject30DayContentEngineScene = buildScene({
     { id: "kalender", kind: "calendar", label: "Kalender", about: "Het middelpunt: twaalf tot vijftien rijen waarin pijlers, stem, workflow en sjablonen samenkomen." },
     { id: "stem", kind: "document", label: "Stemprofiel en stijlgids", sub: "v2, vijf beeldregels", about: "Hoe je klinkt en hoe je eruitziet: het stemprofiel en de vijf beeldregels naast elkaar." },
     { id: "workflow", kind: "workflow", label: "Workflow", sub: "wie, plafond, controle", about: "De zeven stappen met per stap wie, een tijdplafond en een controlevraag, plus de regel voor overslaan." },
-    { id: "testweek", kind: "eval", label: "Testweek", sub: "welke stap schuurt?", about: "De eerste week waarin de engine echt draait en je ziet welke stap wrijving geeft." },
+    { id: "testweek", kind: "eval", label: "Testweek", sub: "welke stap schuurt?", about: "De eerste week waarin het systeem echt draait en je ziet welke stap wrijving geeft." },
     { id: "sjablonen", kind: "doc-stack", label: "Sjablonen", sub: "vaste delen ingevuld", about: "Kopieerbare blokken waarin de vaste delen al zijn ingevuld." },
   ],
   perRow: 3,
@@ -1517,7 +1517,7 @@ export const eindproject30DayContentEngineScene = buildScene({
           ["2 december", "Ruimte", "artikel, kernstuk", "in concept"],
           ["4 december", "Ruimte", "post", "gepland"],
           ["5 december", "Ruimte", "clip", "gepland"],
-          ["9 december", "Kosten", "artikel, kernstuk", "brief klaar"],
+          ["9 december", "Kosten", "artikel, kernstuk", "briefing klaar"],
           ["11 december", "Kosten", "nieuwsbrief", "gepland"],
           ["23 december", "alle", "meetmoment", "lichte week"],
         ],
@@ -1530,7 +1530,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       callout: { title: "De verleiding van een volle kalender", body: "Dertig rijen voelt als een plan. Maar elke rij kost in de workflow minimaal een half uur van iemand, en een kalender die niet gehaald wordt, is in maand twee een kalender die niemand meer opent. Begin met twaalf tot vijftien rijen." },
       story: [
         { at: "kalender", highlight: ["kalender"], tag: "definitie", say: "Elke rij heeft een datum, pijler, kernidee, vorm, kanaal, volgende stap en status. Kun je een rij niet invullen, dan gaat hij eruit." },
-        { at: "kalender", state: { kalender: "ok" }, tag: "voorbeeld", say: "Vul de kalender als een piramide: per kernidee één kernstuk, drie tot vijf afgeleiden en een paar fragmenten.", lines: ["2 december: Ruimte, artikel als kernstuk, in concept", "4 en 5 december: Ruimte, een post en een clip, gepland", "9 december: Kosten, artikel als kernstuk, brief klaar", "23 december: meetmoment, lichte week"] },
+        { at: "kalender", state: { kalender: "ok" }, tag: "voorbeeld", say: "Vul de kalender als een piramide: per kernidee één kernstuk, drie tot vijf afgeleiden en een paar fragmenten.", lines: ["2 december: Ruimte, artikel als kernstuk, in concept", "4 en 5 december: Ruimte, een post en een clip, gepland", "9 december: Kosten, artikel als kernstuk, briefing klaar", "23 december: meetmoment, lichte week"] },
         { at: "kalender", tag: "let-op", say: "Dertig rijen voelt als een plan, maar elke rij kost minstens een half uur. Begin met twaalf tot vijftien rijen." },
       ],
       metrics: [{ id: "tijd", label: "Tijd", value: "15 minuten" }],
@@ -1547,7 +1547,7 @@ export const eindproject30DayContentEngineScene = buildScene({
         at: "workflow",
         name: "Workflow",
         lines: [
-          "1. Brief: Sam, maandag, 20 minuten",
+          "1. Briefing: Sam, maandag, 20 minuten",
           "2. Concept aansturen: collega, dinsdag, 30 minuten",
           "3. Review: Sam, woensdag, 30 minuten. Staat er iets in dat alleen wij weten?",
           "4. Beeld: collega, woensdag, 20 minuten",
@@ -1561,12 +1561,12 @@ export const eindproject30DayContentEngineScene = buildScene({
       },
       body: [
         "De zeven stappen op één pagina, met per stap naam of tijdslot, tijdplafond en controlevraag. Plus één regel: wat er gebeurt als een stap niet gehaald wordt. \"Review niet gedaan: stuk wordt niet gepubliceerd, schuift een week.\" Dat voorkomt dat de controle vervalt zodra het druk wordt.",
-        "Zet de sjablonen als kopieerbare blokken bij elkaar: briefing, outline-prompt, redactiechecklist, beeldbriefing, videoscript en hergebruikmatrix. Vul de vaste delen in, zodat per stuk alleen het wisselende overblijft.",
+        "Zet de sjablonen als kopieerbare blokken bij elkaar: briefing, prompt voor de opzet, redactiechecklist, beeldbriefing, videoscript en hergebruikmatrix. Vul de vaste delen in, zodat per stuk alleen het wisselende overblijft.",
       ],
       story: [
-        { at: "workflow", flow: [{ from: "workflow", to: "kalender", kind: "dependency", tone: "data" }], state: { workflow: "ok" }, tag: "voorbeeld", say: "De zeven stappen op één pagina, met per stap wie, wanneer, een tijdplafond en een controlevraag.", lines: ["1. Brief: Sam, maandag, 20 minuten", "3. Review: Sam, woensdag, 30 minuten. Staat er iets in dat alleen wij weten?", "7. Meten: Sam, laatste vrijdag van de maand"] },
+        { at: "workflow", flow: [{ from: "workflow", to: "kalender", kind: "dependency", tone: "data" }], state: { workflow: "ok" }, tag: "voorbeeld", say: "De zeven stappen op één pagina, met per stap wie, wanneer, een tijdplafond en een controlevraag.", lines: ["1. Briefing: Sam, maandag, 20 minuten", "3. Review: Sam, woensdag, 30 minuten. Staat er iets in dat alleen wij weten?", "7. Meten: Sam, laatste vrijdag van de maand"] },
         { at: "workflow", tag: "definitie", say: "Plus één regel voor overslaan: wat gebeurt er als een stap niet gehaald wordt? Zo vervalt de controle niet als het druk wordt.", lines: ["Review niet gedaan: geen publicatie. Het stuk schuift een week."] },
-        { at: "sjablonen", flow: [{ from: "sjablonen", to: "kalender", kind: "dependency", tone: "data" }], state: { sjablonen: "ok" }, say: "De sjablonen zet je als kopieerbare blokken bij elkaar, met de vaste delen al ingevuld.", lines: ["Briefing, outline-prompt, redactiechecklist", "Beeldbriefing, videoscript, hergebruikmatrix"] },
+        { at: "sjablonen", flow: [{ from: "sjablonen", to: "kalender", kind: "dependency", tone: "data" }], state: { sjablonen: "ok" }, say: "De sjablonen zet je als kopieerbare blokken bij elkaar, met de vaste delen al ingevuld.", lines: ["Briefing, prompt voor de opzet, redactiechecklist", "Beeldbriefing, videoscript, hergebruikmatrix"] },
       ],
       metrics: [{ id: "tijd", label: "Tijd", value: "22 minuten" }],
     },
@@ -1582,7 +1582,7 @@ export const eindproject30DayContentEngineScene = buildScene({
         at: "testweek",
         numbered: true,
         items: [
-          { text: "Dag 1: brief en concept, binnen het plafond", state: "ok" },
+          { text: "Dag 1: briefing en concept, binnen het plafond", state: "ok" },
           { text: "Dag 3: review, binnen het plafond", state: "ok" },
           { text: "Dag 3: beeld, drie extra rondes nodig", state: "warn" },
           { text: "Dag 4: gepubliceerd volgens de kalender", state: "ok" },
@@ -1592,12 +1592,12 @@ export const eindproject30DayContentEngineScene = buildScene({
         takeaway: "Eén stap schuurde, dus alleen die stap verandert voor week twee.",
       },
       body: [
-        "Een systeem test je door het te laten draaien, niet door het na te lezen. Dag 1: brief en concept binnen het tijdplafond. Dag 3: de review, met de tijd erbij. Dag 4 of 5: publiceren volgens de kalender en de eerste twee afgeleiden.",
-        "Einde week 1: welke stap voelde als wrijving? Dat is wat je in de engine aanpast. Niet de hele engine, die ene stap.",
+        "Een systeem test je door het te laten draaien, niet door het na te lezen. Dag 1: briefing en concept binnen het tijdplafond. Dag 3: de review, met de tijd erbij. Dag 4 of 5: publiceren volgens de kalender en de eerste twee afgeleiden.",
+        "Einde week 1: welke stap voelde als wrijving? Dat pas je in het systeem aan. Niet het hele systeem, alleen die ene stap.",
       ],
       story: [
-        { at: "testweek", flow: [["kalender", "testweek", "event"]], state: { testweek: "ok" }, tag: "voorbeeld", say: "Een systeem test je door het te laten draaien, niet door het na te lezen.", lines: ["Dag 1: brief en concept, binnen het plafond", "Dag 3: review, binnen het plafond", "Dag 4: gepubliceerd volgens de kalender", "Dag 5: twee afgeleiden gemaakt"] },
-        { at: "workflow", highlight: ["workflow"], state: { workflow: "warn" }, tag: "let-op", say: "Welke stap voelde als wrijving? Pas alleen die stap aan, niet de hele engine.", lines: ["Dag 3: het beeld had drie extra rondes nodig", "Einde week: alleen de beeldbriefing aanpassen"] },
+        { at: "testweek", flow: [["kalender", "testweek", "event"]], state: { testweek: "ok" }, tag: "voorbeeld", say: "Een systeem test je door het te laten draaien, niet door het na te lezen.", lines: ["Dag 1: briefing en concept, binnen het plafond", "Dag 3: review, binnen het plafond", "Dag 4: gepubliceerd volgens de kalender", "Dag 5: twee afgeleiden gemaakt"] },
+        { at: "workflow", highlight: ["workflow"], state: { workflow: "warn" }, tag: "let-op", say: "Welke stap voelde als wrijving? Pas alleen die stap aan, niet het hele systeem.", lines: ["Dag 3: het beeld had drie extra rondes nodig", "Einde week: alleen de beeldbriefing aanpassen"] },
       ],
     },
     {
@@ -1619,11 +1619,11 @@ export const eindproject30DayContentEngineScene = buildScene({
         takeaway: "De regel voor overslaan nam de beslissing; niemand hoefde te improviseren.",
       },
       body: [
-        "Vier pijlers, drie kernideeën, veertien rijen in de kalender. Sam schrijft de briefs en doet de review; een collega stuurt de concepten aan en publiceert, zodat de review nooit bij de briefschrijver ligt.",
+        "Vier pijlers, drie kernideeën, veertien rijen in de kalender. Sam schrijft de briefings en publiceert; een collega stuurt de concepten aan en doet de review, zodat de review nooit ligt bij wie de briefing schreef.",
         "Eén kernstuk haalde zijn datum niet omdat het interview werd verzet; het schoof een week en de afgeleiden schoven mee. Dat was de regel voor overslaan in werking, en het systeem bleef overeind. Maand twee kreeg vijftien rijen.",
       ],
       story: [
-        { at: "workflow", highlight: ["workflow"], state: { workflow: "ok" }, tag: "voorbeeld", say: "Studio Noord start met vier pijlers, drie kernideeën en veertien rijen. Het werk is verdeeld over twee mensen.", lines: ["Sam: briefs schrijven en de review doen", "Een collega: concepten aansturen en publiceren", "Zo ligt de review nooit bij wie de brief schreef"] },
+        { at: "workflow", highlight: ["workflow"], state: { workflow: "ok" }, tag: "voorbeeld", say: "Studio Noord start met vier pijlers, drie kernideeën en veertien rijen. Het werk is verdeeld over twee mensen.", lines: ["Sam: briefings schrijven en publiceren", "Een collega: concepten aansturen en de review doen", "Zo ligt de review nooit bij wie de briefing schreef"] },
         { at: "kalender", flow: [["kalender", "testweek", "event"]], state: { kalender: "ok" }, tag: "voorbeeld", say: "Eén interview werd verzet. Het kernstuk schoof een week en de afgeleiden schoven mee; de rest bleef staan.", lines: ["Collega: 'Het interview voor 9 december is verzet naar volgende week.'", "Sam: 'Dan schuift het kernstuk een week. De rest blijft staan, zo staat het in de regel.'"] },
         { at: "kalender", say: "Het systeem bleef overeind. Maand twee kreeg vijftien rijen." },
       ],
@@ -1642,7 +1642,7 @@ export const eindproject30DayContentEngineScene = buildScene({
         at: "testweek",
         head: ["Dag", "Stap", "Plafond", "Werkelijk"],
         rows: [
-          ["Maandag", "Brief", "20 minuten", "20 minuten"],
+          ["Maandag", "Briefing", "20 minuten", "20 minuten"],
           ["Dinsdag", "Concept aansturen", "30 minuten", "25 minuten"],
           ["Woensdag", "Review stuk 1", "30 minuten", "70 minuten"],
           ["Donderdag", "Review stuk 2", "30 minuten", "65 minuten"],
@@ -1651,13 +1651,13 @@ export const eindproject30DayContentEngineScene = buildScene({
       body: ["Na de testweek blijkt de review elke keer ruim over zijn tijdplafond te gaan. Wat pas je aan?"],
       lead: "Na de testweek schuurt één stap. Wat pas je aan?",
       story: [
-        { at: "testweek", tag: "meting", say: "Na de testweek leg je de tijden naast de plafonds.", lines: ["Brief: plafond 20 minuten, werkelijk 20", "Concept aansturen: plafond 30 minuten, werkelijk 25", "Review stuk 1: plafond 30 minuten, werkelijk 70", "Review stuk 2: plafond 30 minuten, werkelijk 65"] },
+        { at: "testweek", tag: "meting", say: "Na de testweek leg je de tijden naast de plafonds.", lines: ["Briefing: plafond 20 minuten, werkelijk 20", "Concept aansturen: plafond 30 minuten, werkelijk 25", "Review stuk 1: plafond 30 minuten, werkelijk 70", "Review stuk 2: plafond 30 minuten, werkelijk 65"] },
       ],
       choice: {
         prompt: "Eén stap schuurt. Wat doe je?",
         options: [
-          { id: "een-stap", label: "Alleen die stap: kijk naar de brief en het profiel", correct: true, note: "Meer dan het plafond? Kijk naar de brief en het profiel. Test het systeem door het te laten draaien en pas per maand één stap aan, niet het geheel.", state: { stem: "busy", sjablonen: "busy", workflow: "ok" }, highlight: ["stem", "sjablonen"] },
-          { id: "alles", label: "De hele engine opnieuw opzetten voor maand twee", correct: false, note: "Niet de hele engine, die ene stap. Na elke maand komt er één nieuwe versie, een paar regels rijker; na een half jaar zie je in het verschil wat je hebt geleerd.", state: { kalender: "warn", testweek: "error" } },
+          { id: "een-stap", label: "Alleen die stap: kijk naar de briefing en het profiel", correct: true, note: "Meer dan het plafond? Kijk naar de briefing en het profiel. Test het systeem door het te laten draaien en pas per maand één stap aan, niet het geheel.", state: { stem: "busy", sjablonen: "busy", workflow: "ok" }, highlight: ["stem", "sjablonen"] },
+          { id: "alles", label: "Het hele systeem opnieuw opzetten voor maand twee", correct: false, note: "Niet het hele systeem, alleen die ene stap. Na elke maand komt er één nieuwe versie, een paar regels rijker; na een half jaar zie je in het verschil wat je hebt geleerd.", state: { kalender: "warn", testweek: "error" } },
         ],
       },
     },

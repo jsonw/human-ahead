@@ -1,6 +1,6 @@
 # Escalatieregels (sjabloon)
 
-*Human Ahead · Cursus 8 — AI voor klantcontact & KCC · Module 5: Escalatie*
+*Human Ahead · Cursus 8 — AI voor klantcontact · Module 5: Escalatie*
 
 Per trigger vier velden: herkenning, regel, overdracht en klantbericht. Zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren.
 

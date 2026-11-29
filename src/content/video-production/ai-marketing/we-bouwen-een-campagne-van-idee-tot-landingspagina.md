@@ -1,15 +1,15 @@
 # We bouwen een campagne: van idee tot landingspagina
 
-- Cursus: AI Marketing (04) · Module: Campagneontwikkeling · Les-slug: we-bouwen-een-campagne-van-idee-tot-landingspagina
-- Doel: laten zien hoe uit één briefing in één sessie een landingspagina-concept, drie e-mails, vier socialposts en drie advertentievarianten ontstaan die hoorbaar één campagne zijn, en waar je ingrijpt als het model afdrijft.
-- Vorm: schermopname met voice-over; korte talking-head opening en afsluiting
+- Cursus: Marketing met AI (04) · Module: Campagneontwikkeling · Les-slug: we-bouwen-een-campagne-van-idee-tot-landingspagina
+- Doel: laten zien hoe uit één briefing in één sessie een landingspagina-concept, drie e-mails, vier LinkedIn-posts en drie advertentievarianten ontstaan die hoorbaar één campagne zijn, en waar je ingrijpt als het model afdrijft.
+- Vorm: schermopname met voice-over; korte opening en afsluiting met de spreker in beeld
 - Doellengte: 30:00
 
 ## Hoofdstukken
 
 | Tijd | Titel | Wat er op het scherm gebeurt |
 |---|---|---|
-| 00:00 | Wat we gaan bouwen | Talking head. Daarna de briefing van Studio Noord op het scherm: idee 'Alles inclusief, ook de vloer', kanaalplan in beeld. |
+| 00:00 | Wat we gaan bouwen | Spreker in beeld. Daarna de briefing van Studio Noord op het scherm: idee 'Alles inclusief, ook de vloer', kanaalplan in beeld. |
 | 01:30 | Briefing in een project | Nieuw project aanmaken, zes documenten uploaden, systeeminstructie typen. |
 | 02:40 | Het model vraagt om voorbeelden | Eerste antwoord van het model: vraag welke projecten genoemd mogen worden. Document met twee goedgekeurde projecten toevoegen. |
 | 04:00 | Landingspagina-concept | Prompt 'Landingspagina uit de briefing' plakken. Antwoord blok voor blok doorlopen. |
@@ -17,10 +17,10 @@
 | 10:00 | E-mail 1 en 2 | Korte prompts per mail met de rol uit het kanaalplan. Onderwerpregels naast elkaar zetten. |
 | 14:30 | Het verzonnen cijfer | 'Net als honderden tevreden klanten' in mail 2. Vraag naar de bron; model trekt de zin in. |
 | 16:30 | E-mail 3 | De uitnodiging met de kleinste stap. Alle drie mails naast de pagina. |
-| 18:30 | Vier socialposts | Eén post per projectvoorbeeld, elk één onderbouwing of bezwaar. Naast elkaar leggen. |
+| 18:30 | Vier LinkedIn-posts | Eén post per projectvoorbeeld, elk één onderbouwing of bezwaar. Naast elkaar leggen. |
 | 23:00 | Drie advertentievarianten | Tien tot vijftien woorden, één concreet element per variant. |
 | 26:00 | De koppentest | Alle koppen en onderwerpregels achter elkaar lezen. Post drie afgedreven naar 'creativiteit'; terugsturen. |
-| 28:30 | Wat hierna nog moet | Talking head. Redactie, bronnencontrole, goedkeuring projectklanten. Brug naar de volgende les. |
+| 28:30 | Wat hierna nog moet | Spreker in beeld. Redactie, bronnencontrole, goedkeuring projectklanten. Brug naar de volgende les. |
 
 ## Script (voice-over, letterlijk)
 
@@ -36,7 +36,7 @@ Let op twee dingen in deze sessie. Eén: we schrijven nergens zelf een zin voor 
 
 Nieuw project. De naam doet er niet toe. We zetten er zes documenten in: het strategiecanvas, de vijf pijnpunten, de boodschaphiërarchie met de bezwarentabel, het stemprofiel, het kanaalplan en de campagnebriefing zelf.
 
-Dan de systeeminstructie. Ik typ hem letterlijk: "Alles wat je schrijft komt uit de campagnebriefing. Verzin geen cijfers, cases of beloftes die er niet in staan. Volg het stemprofiel. Vraag als iets ontbreekt."
+Dan de systeeminstructie. Ik typ hem letterlijk: "Alles wat je schrijft komt uit de campagnebriefing. Verzin geen cijfers, klantverhalen of beloftes die er niet in staan. Volg het stemprofiel. Vraag als iets ontbreekt."
 
 Die laatste zin is de belangrijkste. Een model dat niet mag verzinnen en niets mag vragen, verzint toch. Een model dat mag vragen, vraagt.
 
@@ -78,7 +78,7 @@ Ik vraag: "Waar in de briefing staat dit aantal?" Antwoord: het staat er niet, h
 
 Mail drie: de kleinste stap. Geen "plan een afspraak", maar "antwoord met je adres en we bellen om een moment te kiezen." Dat komt uit de bezwarentabel: de drempel voor een inventarisatie op locatie voelt groot. We leggen de drie mails naast de pagina. Zelfde belofte, zelfde actie, drie verschillende stukken van het verhaal.
 
-**18:30 — Vier socialposts**
+**18:30 — Vier LinkedIn-posts**
 
 LinkedIn. Rol uit het kanaalplan: aandacht van kantooreigenaren, leiden naar de pagina. Per post één onderbouwing of één bezwaar. Nooit de hele hiërarchie; dat is wat een post onleesbaar maakt.
 
@@ -121,24 +121,24 @@ De tijdwinst zit niet in het overslaan van die stap. Hij zit erin dat alle twaal
 9. Prompt voor vier posts; toon ze onder elkaar; markeer post drie zonder commentaar (18:30–22:50).
 10. Prompt voor drie advertentievarianten; zet ze in het notitievenster met de letters A, B, C (23:00–25:50).
 11. Lees alle koppen uit het notitievenster hardop; markeer post drie; typ de correctie; toon de nieuwe post (26:00–28:20).
-12. Terug naar talking head; checklist uit de les kort in beeld (28:30–30:00).
+12. Terug naar de spreker in beeld; checklist uit de les kort in beeld (28:30–30:00).
 
-## Overlays en visuals
+## Tekst en beeld in de video
 
 - 00:45: onderbalk met het idee: "Alles inclusief, ook de vloer."
 - 01:50: de zes documenten als tegels naast elkaar, één voor één oplichtend bij uploaden.
 - 02:20: systeeminstructie groot in beeld, laatste zin ("Vraag als iets ontbreekt") geaccentueerd.
 - 04:30: schema van de volgorde uit de les (briefing → landingspagina → mails → posts → advertenties) als kleine inzet rechtsboven, met de actieve stap gemarkeerd; blijft tot 26:00.
 - 07:20: rode markering op 'Ontdek' en 'transformeren'; daarna het stemprofiel kort in beeld met de don'ts.
-- 14:40: rode markering op 'honderden tevreden klanten'; overlay: "Staat niet in de briefing."
+- 14:40: rode markering op 'honderden tevreden klanten'; in beeld: "Staat niet in de briefing."
 - 26:10: alle koppen en onderwerpregels als lijst, één voor één oplichtend bij het voorlezen; post drie krijgt een andere kleur.
-- 29:00: de checklist 'Na de sessie, vóór publicatie' als overlay.
+- 29:00: de checklist 'Na de sessie, vóór publicatie' over het beeld.
 
-## B-roll
+## Extra beeldmateriaal
 
-- Kort shot van een inventarisatielijst op papier met meubels afgevinkt (bij onderbouwing één, 05:30).
+- Kort beeld van een inventarisatielijst op papier met meubels afgevinkt (bij onderbouwing één, 05:30).
 - Offerte en factuur naast elkaar op een bureau, getallen onleesbaar gemaakt (bij 12:00 en 20:00).
-- Talking head aan een gewoon bureau met laptop, geen studio-opzet.
+- Spreker in beeld aan een gewoon bureau met laptop, geen studio-opzet.
 
 ## Downloads bij deze video
 
@@ -151,7 +151,7 @@ De tijdwinst zit niet in het overslaan van die stap. Hij zit erin dat alle twaal
 
 We hebben een briefing. Strategie op één pagina, vijf pijnpunten, een boodschaphiërarchie met bewijs, een bezwarentabel, een stemprofiel en een kanaalplan. Dat is wat Studio Noord de afgelopen drie modules heeft gebouwd. Vandaag maken we daar in een half uur een campagne van: een landingspagina-concept, drie mails, vier posts, drie advertenties, alles uit dezelfde briefing. Het idee is 'alles inclusief, ook de vloer', rechtstreeks uit de reviews, waar elf klanten in bijna dezelfde woorden schreven dat ze halverwege ontdekten dat iets niet in de prijs zat. Elke uiting laat een echt project zien met offerteprijs en eindfactuur naast elkaar en eindigt bij één actie: een gratis inventarisatie op locatie. Let op twee dingen: we schrijven nergens zelf een zin voor het model, en we controleren elk cijfer en elke naam tegen de bron.
 
-We beginnen met een nieuw project en zetten er zes documenten in: canvas, pijnpunten, hiërarchie met bezwaren, stemprofiel, kanaalplan en de briefing. De systeeminstructie luidt: alles wat je schrijft komt uit de campagnebriefing; verzin geen cijfers, cases of beloftes die er niet in staan; volg het stemprofiel; vraag als iets ontbreekt. Die laatste zin is de belangrijkste, want een model dat niet mag verzinnen en niets mag vragen, verzint toch. En inderdaad: het eerste wat het model doet, is vragen welke projecten het mag noemen. Dat staat niet in de briefing. We voegen een document toe met twee projecten waarvoor klanten toestemming gaven. Zonder die vraag had het model er een gemaakt, niet uit kwade wil maar omdat landingspagina's nu eenmaal voorbeelden hebben.
+We beginnen met een nieuw project en zetten er zes documenten in: canvas, pijnpunten, hiërarchie met bezwaren, stemprofiel, kanaalplan en de briefing. De systeeminstructie luidt: alles wat je schrijft komt uit de campagnebriefing; verzin geen cijfers, klantverhalen of beloftes die er niet in staan; volg het stemprofiel; vraag als iets ontbreekt. Die laatste zin is de belangrijkste, want een model dat niet mag verzinnen en niets mag vragen, verzint toch. En inderdaad: het eerste wat het model doet, is vragen welke projecten het mag noemen. Dat staat niet in de briefing. We voegen een document toe met twee projecten waarvoor klanten toestemming gaven. Zonder die vraag had het model er een gemaakt, niet uit kwade wil maar omdat landingspagina's nu eenmaal voorbeelden hebben.
 
 Dan de landingspagina. We vragen geen pagina maar een structuur in blokken, met per blok functie, kop, tekst en welk deel van de hiërarchie of welk bezwaar het draagt. De structuur komt zoals gevraagd. De eerste kop luidt 'Ontdek hoe wij jouw kantoor transformeren', twee woorden die in het stemprofiel als don't staan. We herschrijven de kop niet; we vragen het model het profiel opnieuw te lezen en de hele pagina te controleren. Het vindt de kop en nog drie afwijkingen. De nieuwe kop: 'Je offerte is je eindfactuur. Ook de vloer.'
 

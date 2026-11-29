@@ -17,7 +17,7 @@ Voor een ondernemer is de vraag niet of het indrukwekkend is (dat is het), maar:
   topLeft: { title: "Ja, begin hier", items: ["Intern dashboard op een spreadsheet", "Offertecalculator voor het team", "Projectenoverzicht", "Interne kennisbank met zoeken"] },
   topRight: { title: "Ja, met zorg", items: ["Afsprakenpagina", "Simpel klantportaal met status", "Intakeformulier met logica", "Prijsindicatietool op je site"] },
   bottomLeft: { title: "Alleen met review", items: ["Urenregistratie met personeelsgegevens", "CRM met klantdossiers"] },
-  bottomRight: { title: "Niet zelf", items: ["Betalingen verwerken", "Medische of financiële gegevens", "Alles wat onder strikte compliance valt"] },
+  bottomRight: { title: "Niet zelf", items: ["Betalingen verwerken", "Medische of financiële gegevens", "Alles waarvoor strenge regels gelden"] },
 }} />
 
 Het patroon: hoe minder mensen en hoe minder gevoelig, hoe meer je zelf kunt. Een intern dashboard dat drie collega's gebruiken en dat een spreadsheet vervangt, is vrijwel altijd verantwoord. Een portaal waar klanten hun factuurgegevens zien, vraagt om iemand die de beveiliging controleert.
@@ -34,7 +34,7 @@ De kwaliteit van wat Lovable bouwt hangt bijna volledig af van hoe je het beschr
 
 Een voorbeeld van een opdracht die werkt:
 
-> Een interne tool voor een interieurstudio met vijf mensen. Twee rollen: ontwerper en eigenaar. Ontwerpers zien hun eigen projecten en kunnen de status bijwerken (offerte, ontwerp, uitvoering, afgerond) en uren loggen. De eigenaar ziet alle projecten, de uren per project en een overzicht per maand. Data: projecten (klant, start, status, budget), uren (project, persoon, datum, aantal, omschrijving). Inloggen per persoon. Alleen de eigenaar kan projecten aanmaken.
+> Een interne tool voor een interieurstudio met vijf mensen. Twee rollen: ontwerper en eigenaar. Ontwerpers zien hun eigen projecten en kunnen de status bijwerken (offerte, ontwerp, uitvoering, afgerond) en uren registreren. De eigenaar ziet alle projecten, de uren per project en een overzicht per maand. Data: projecten (klant, start, status, budget), uren (project, persoon, datum, aantal, omschrijving). Inloggen per persoon. Alleen de eigenaar kan projecten aanmaken.
 
 Daarna bouw je in rondes: eerst alleen projecten en status. Werkt dat? Dan uren. Dan het maandoverzicht. Elke ronde test je zelf vóór je verder gaat.
 
@@ -59,8 +59,8 @@ Kun je de vier controles niet zelf uitvoeren of begrijp je de antwoorden niet? D
 
 - **Nadenken over het proces.** Een slecht proces in een mooie app is een slecht proces.
 - **Onderhoud.** De app blijft draaien, maar wie past hem aan als de btw verandert of een collega vertrekt? Leg vast wie eigenaar is.
-- **Schalen.** Voor vijf gebruikers is alles snel genoeg. Voor vijfhonderd niet vanzelf.
-- **Compliance.** Een AVG-register, verwerkersovereenkomsten, bewaartermijnen: dat is jouw werk, ook met een gegenereerde app.
+- **Opschalen.** Voor vijf gebruikers is alles snel genoeg. Voor vijfhonderd niet vanzelf.
+- **Regels naleven.** Een AVG-register, verwerkersovereenkomsten, bewaartermijnen: dat is jouw werk, ook met een gegenereerde app.
 
 <MistakeCard mistake="Een klantportaal met factuurgegevens live zetten omdat 'het werkte in de demo'." fix="Vier controles vóór echte data. Bij twijfel een review door iemand die Supabase en RLS kent. De demo werkte; dat zegt niets over wie wat kan zien." />
 
@@ -100,7 +100,7 @@ Drie opties voor dezelfde interne tool, met de orde van grootte.
 <MistakeCard mistake="Het prototype dat je in een middag maakte, direct als 'de app' aan klanten geven." fix="Het prototype is de beste briefing die een ontwikkelaar ooit kreeg: werkend, concreet, met echte schermen. Gebruik het zo. Wat klanten raakt, laat je beoordelen vóór het live gaat." />
 
 <ExampleBusiness id="mira">
-Mira bouwde in een avond een intake-formulier met logica: afhankelijk van de antwoorden krijgt een aanmelder een andere vervolgvraag en een indicatie of een traject past. Geen inloggen, geen opslag van gevoelige gegevens — de antwoorden komen per mail bij haar. Daardoor viel het in het kwadrant "zelf bouwen". Een versie die dossiers opslaat zou een andere beslissing zijn.
+Mira bouwde in een avond een intakeformulier met logica: afhankelijk van de antwoorden krijgt een aanmelder een andere vervolgvraag en een indicatie of een traject past. Geen inloggen, geen opslag van gevoelige gegevens — de antwoorden komen per mail bij haar. Daardoor viel het in het kwadrant "zelf bouwen". Een versie die dossiers opslaat zou een andere beslissing zijn.
 </ExampleBusiness>
 
 ## Veelgestelde vragen

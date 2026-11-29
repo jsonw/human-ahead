@@ -1,8 +1,8 @@
-# Wat er misgaat in deze automation
+# Wat er misgaat in deze automatisering
 
 - Cursus: Automatiseren met AI, n8n & Make (06, `ai-automatiseren`) · Module: Agents versus workflows · Les-slug: `wat-er-misgaat-in-deze-automation`
 - Doel: de kijker ziet één overtuigende agent-demo in vier dagen stuklopen op vier herkenbare fouten, en begrijpt na de ombouw waarom de oplossing geen ander model is maar een andere plek voor regels, logica en mensen.
-- Vorm: schermopname met voice-over en animatiegrafieken (workflow-kaarten die stap voor stap worden getekend en aangepast); geen talking head
+- Vorm: schermopname met voice-over en animatiegrafieken (workflow-kaarten die stap voor stap worden getekend en aangepast); geen spreker in beeld
 - Doellengte: 14:00
 - Video-id in cursusbestand: `c6-teardown-agent` (placeholder, 840 s)
 
@@ -12,9 +12,9 @@
 |---|---|---|
 | 00:00 | De opzet | Titelkaart. Casus Van Dijk, storingsagent. De demo met drie nette testmails: vlekkeloos. |
 | 01:30 | De opzet getekend | WorkflowMap met één agent-blok en vijf tools wordt opgebouwd, node voor node. Observatie: geen logica, geen mens, geen uitzondering. |
-| 03:00 | Dinsdag: de dubbele afspraak | Twee mails van dezelfde klant naast elkaar, twee agent-runs, twee afspraken bij twee monteurs. MistakeCard verschijnt. |
+| 03:00 | Dinsdag: de dubbele afspraak | Twee mails van dezelfde klant naast elkaar, twee agent-rondes, twee afspraken bij twee monteurs. MistakeCard verschijnt. |
 | 05:00 | Woensdag: de belofte | Klantmail met prijsvraag, agent-antwoord met verkeerd bedrag uit een oude mail. MistakeCard verschijnt. |
-| 07:00 | Donderdag: de lus | Storing in de planningssoftware, teller loopt op tot veertig retries in twintig minuten. MistakeCard verschijnt. |
+| 07:00 | Donderdag: de lus | Storing in de planningssoftware, teller loopt op tot veertig herhaalpogingen in twintig minuten. MistakeCard verschijnt. |
 | 09:30 | Vrijdag: de stilte | Verkeerde roosterdata, monteur die niet komt, niemand die de afspraak heeft gelezen. MistakeCard verschijnt. |
 | 11:00 | De ombouw | BeforeAfter-vergelijking, dan de nieuwe WorkflowMap met logica, AI-stap, mens en uitzonderingspad, node voor node opgebouwd. |
 | 13:00 | Wat je hieruit overneemt | Terugkerende vraag bij elke opzet: wat gebeurt er bij een dubbele mail, een systeem dat niet antwoordt, en wie leest wat er naar de klant gaat. Brug naar volgende les. |
@@ -33,7 +33,7 @@ Zo ziet die opzet eruit als je hem tekent. Mail in de inbox, naar één agent-bl
 
 ### 03:00 — Dinsdag: de dubbele afspraak
 
-Dinsdag. Een klant mailt over een lekkende cv-ketel. Binnen een uur geen antwoord, want de agent is nog bezig met de vorige melding. De klant mailt opnieuw, met "zie onder". Twee mails, twee agent-runs, twee afspraken bij twee verschillende monteurs. De klant krijgt twee bevestigingen en belt verward.
+Dinsdag. Een klant mailt over een lekkende cv-ketel. Binnen een uur geen antwoord, want de agent is nog bezig met de vorige melding. De klant mailt opnieuw, met "zie onder". Twee mails, twee agent-rondes, twee afspraken bij twee verschillende monteurs. De klant krijgt twee bevestigingen en belt verward.
 
 De oorzaak: elke binnenkomende mail wordt behandeld als een nieuwe, losse zaak. Er is geen ontdubbeling op klant plus klacht, geen stap die vraagt "is hier al een afspraak voor?" De oplossing staat vóór de agent: een logica-blok dat kijkt of er voor dit e-mailadres al een open melding is van de afgelopen achtenveertig uur. Ja: toevoegen aan de bestaande zaak. Nee: pas dan iets nieuws aanmaken.
 
@@ -45,9 +45,9 @@ Dit is de tweede vraag uit de beslisboom van de vorige les: een fout die de klan
 
 ### 07:00 — Donderdag: de lus
 
-Donderdag. De planningssoftware is twintig minuten in onderhoud. De tool "maak afspraak" geeft een foutmelding. De agent, die zijn doel nog niet heeft bereikt, probeert het opnieuw. En opnieuw. Veertig keer in twintig minuten, voor dezelfde melding, elke keer met een nieuwe aanroep van het model. De kosten van die ene run waren hoger dan die van de hele week ervoor.
+Donderdag. De planningssoftware is twintig minuten in onderhoud. De tool "maak afspraak" geeft een foutmelding. De agent, die zijn doel nog niet heeft bereikt, probeert het opnieuw. En opnieuw. Veertig keer in twintig minuten, voor dezelfde melding, elke keer met een nieuwe aanroep van het model. De kosten van die ene uitvoering waren hoger dan die van de hele week ervoor.
 
-De oorzaak: geen plafond op het aantal stappen, geen regel voor wat de agent doet als een tool een fout teruggeeft. De oplossing: een plafond van tien stappen per run. Bij een fout van een extern systeem: twee keer opnieuw proberen met een wachttijd, en dan stoppen en een mens waarschuwen. Dat hoort in de workflow om de agent heen, niet in zijn instructie.
+De oorzaak: geen plafond op het aantal stappen, geen regel voor wat de agent doet als een tool een fout teruggeeft. De oplossing: een plafond van tien stappen per uitvoering. Bij een fout van een extern systeem: twee keer opnieuw proberen met een wachttijd, en dan stoppen en een mens waarschuwen. Dat hoort in de workflow om de agent heen, niet in zijn instructie.
 
 ### 09:30 — Vrijdag: de stilte
 
@@ -67,14 +67,14 @@ Wat er van de agent overbleef is het deel dat echt variabel is: op basis van bes
 
 Teken bij elke opzet die je krijgt aangeboden deze workflow-kaart. Staat er geen logica-blok, geen mens en geen uitzondering in, dan is het geen opzet maar een demo. Vraag dan: wat gebeurt er bij een dubbele mail, bij een systeem dat niet antwoordt, en wie leest wat er naar de klant gaat.
 
-Alle vier de incidenten van deze week hadden te maken met betrouwbaarheid, niet met intelligentie. De volgende module begint daar: retries, logging, timeouts en ontdubbeling, de vier dingen die je toevoegt voordat iets in productie gaat, met of zonder AI.
+Alle vier de incidenten van deze week hadden te maken met betrouwbaarheid, niet met intelligentie. De volgende module begint daar: herhaalpogingen, logboek, time-outs en ontdubbeling, de vier dingen die je toevoegt voordat iets in productie gaat, met of zonder AI.
 
 ## Schermacties
 
-1. Titelkaart (5 s). Korte intro-animatie: inbox-icoon met een binnenkomende mail, pijl naar een agent-icoon.
+1. Titelkaart (5 s). Korte openingsanimatie: inbox-icoon met een binnenkomende mail, pijl naar een agent-icoon.
 2. Statische demo-weergave: drie testmails, elk met een groen vinkje, eindigend bij "live op maandag" (kalender-icoon).
 3. WorkflowMap-animatie: trigger-node verschijnt, dan het agent-blok, dan de vijf tool-nodes één voor één onder het agent-blok, elk met een korte naam.
-4. Twee mail-iconen naast elkaar verschijnen (dinsdag), met een klok die oploopt naar "1 uur". Twee aparte agent-run-animaties, elk eindigend bij een eigen afspraak-icoon. MistakeCard-kaart schuift in beeld met tekst en fix.
+4. Twee mail-iconen naast elkaar verschijnen (dinsdag), met een klok die oploopt naar "1 uur". Twee aparte agent-ronde-animaties, elk eindigend bij een eigen afspraak-icoon. MistakeCard-kaart schuift in beeld met tekst en fix.
 5. Eén mailicoon (woensdag) met een prijsvraag-bubbel. Agent-icoon met een "oude mail"-bronicoon ernaast, pijl naar een bevestigingsmail met een fout bedrag gemarkeerd in rood. MistakeCard-kaart.
 6. Teller-animatie (donderdag) die oploopt van 1 naar 40, met een storing-icoon op de achtergrond en een kostenteller die meestijgt. MistakeCard-kaart.
 7. Twee weekkalenders naast elkaar (vrijdag), de ene met de juiste week gemarkeerd, de andere met de verkeerde, pijl naar een leeg afspraakvak en een "niemand gelezen"-icoon. MistakeCard-kaart.
@@ -88,14 +88,14 @@ Alle vier de incidenten van deze week hadden te maken met betrouwbaarheid, niet 
 - Dagaanduiding groot in beeld bij elk incident: "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", telkens 2 s voordat de animatie begint.
 - MistakeCard altijd in twee delen: eerst alleen de fout (rood), na 2 s de fix ernaast (groen).
 - Rood kader op het foute bedrag (05:40) en op de verkeerde week (10:10).
-- Kostenteller rechtsboven tijdens hoofdstuk "Donderdag", oplopend synchroon met de retry-teller.
+- Kostenteller rechtsboven tijdens hoofdstuk "Donderdag", oplopend synchroon met de teller van de pogingen.
 - Tellerbalk "Incidenten deze week: 4" die bij de ombouw naar "0" springt, met "30 s handwerk per melding" als kleine subtekst.
 
-## B-roll
+## Aanvullend beeld
 
-- Geen stock, geen camerabeelden. Volledig animatie en grafieken, geen schermopname van een echt platform (de casus is fictief).
-- Korte stille beats (1 à 2 s) na elke MistakeCard, zodat de kijker kan lezen voordat het volgende incident begint.
-- Rustige overgang (fade, geen harde cut) tussen de vier incidenten, zodat het stapelende karakter voelbaar blijft.
+- Geen stockbeelden, geen camerabeelden. Volledig animatie en grafieken, geen schermopname van een echt platform (de casus is fictief).
+- Korte stille pauzes (1 à 2 s) na elke MistakeCard, zodat de kijker kan lezen voordat het volgende incident begint.
+- Rustige overgang (vloeiend, geen harde knip) tussen de vier incidenten, zodat het stapelende karakter voelbaar blijft.
 
 ## Downloads bij deze video
 
@@ -115,4 +115,4 @@ Van Dijk zet de agent niet weg, maar op de juiste plek. Logica vooraf bepaalt of
 
 Wat overblijft van de agent is precies het deel dat variabel is: een goed tijdstip en een passend concept voorstellen op basis van beschikbaarheid en inhoud. Alles wat een regel kon zijn, werd een regel. Alles wat de klant raakt, kreeg een mens ervoor.
 
-Teken bij elke opzet die je krijgt aangeboden deze workflow-kaart. Zonder logica-blok, mens en uitzondering is het geen opzet maar een demo. Alle vier de incidenten van deze week gingen over betrouwbaarheid, niet over intelligentie, en daar begint de volgende module: retries, logging, timeouts en ontdubbeling.
+Teken bij elke opzet die je krijgt aangeboden deze workflow-kaart. Zonder logica-blok, mens en uitzondering is het geen opzet maar een demo. Alle vier de incidenten van deze week gingen over betrouwbaarheid, niet over intelligentie, en daar begint de volgende module: herhaalpogingen, logboek, time-outs en ontdubbeling.

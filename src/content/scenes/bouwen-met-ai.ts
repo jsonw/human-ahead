@@ -15,7 +15,7 @@ export const beschrijfGenereerInspecteerScene = buildScene({
   outcomes: ["De vijf stappen die bij Lovable, Bolt, v0 en elke volgende tool hetzelfde zijn.", "Waarom beschrijven en inspecteren de kwaliteit bepalen, niet de generatie.", "Eén wijziging per ronde en een testaccount per rol."],
   objects: [
     { id: "opdracht", kind: "prompt", label: "Beschrijving", sub: "gebruikers, taken, data, rechten", about: "Je beschrijving van wie de app gebruikt, wat ze doen, welke gegevens erin zitten en wie wat mag." },
-    { id: "tool", kind: "assistant", label: "Bouwtool", sub: "genereert in minuten", about: "Een prompt-to-app-tool zoals Lovable, Bolt of v0, die uit je beschrijving een app maakt." },
+    { id: "tool", kind: "assistant", label: "Bouwtool", sub: "genereert in minuten", about: "Een bouwtool zoals Lovable, Bolt of v0, die uit je beschrijving een app maakt." },
     { id: "app", kind: "browser", label: "Eerste versie", about: "Wat de tool als eerste oplevert: schermen die werken, met een binnenkant die je nog niet kent." },
     { id: "db", kind: "database", label: "Database", sub: "wie ziet welke rijen?", about: "De tabellen die de tool zelf aanmaakt; hier blijkt of er toegangsregels zijn." },
     { id: "inspectie", kind: "eval", label: "Inspectie", sub: "tabellen, sleutels, toegangsregels", about: "Drie vragen aan de tool over tabellen, sleutels en toegangsregels, zonder code te lezen." },
@@ -466,8 +466,8 @@ export const mcpHostClientServerScene = buildScene({
       choice: {
         prompt: "Wat doe je?",
         options: [
-          { id: "vragen", label: "Nee, eerst de vijf vragen: wie maakte hem, welke tools, welk account, waar gaan de gegevens heen, is er logging", correct: true, note: "Bij een onbekende maker: niet op iets met klantgegevens. Alleen lezen zegt niets over waar de gegevens heen gaan.", highlight: ["server"] },
-          { id: "ja", label: "Ja, het is toch alleen lezen", correct: false, note: "Lezen van klantgegevens via een server die je niet kent, is precies hoe gegevens bij een derde partij belanden. Lees de lijst, controleer het account, vraag naar logging.", state: { server: "error" } },
+          { id: "vragen", label: "Nee, eerst de vijf vragen: wie maakte hem, welke tools, welk account, waar gaan de gegevens heen, is er een logboek", correct: true, note: "Bij een onbekende maker: niet op iets met klantgegevens. Alleen lezen zegt niets over waar de gegevens heen gaan.", highlight: ["server"] },
+          { id: "ja", label: "Ja, het is toch alleen lezen", correct: false, note: "Lezen van klantgegevens via een server die je niet kent, is precies hoe gegevens bij een derde partij belanden. Lees de lijst, controleer het account, vraag naar een logboek.", state: { server: "error" } },
         ],
       },
     },
@@ -477,7 +477,7 @@ export const mcpHostClientServerScene = buildScene({
       story: [
         { at: "server", flow: "all", state: { server: "ok" }, tag: "definitie", say: "De host is waar je praat, de client is het verkeer, de server is de grens. Tools doen iets, context geeft iets te lezen." },
         { at: "account", state: { account: "ok", host: "ok" }, tag: "let-op", say: "Drie controles: de toestemming in de host, de rechten van het account en de lijst met tools." },
-        { at: "host", tag: "vraag", say: "Vóór je een server op bedrijfsgegevens aansluit, stel je vijf vragen.", lines: ["Wie maakte hem, en welke tools biedt hij aan?", "Met welk account werkt hij?", "Waar gaan de gegevens heen, en is er logging?"] },
+        { at: "host", tag: "vraag", say: "Vóór je een server op bedrijfsgegevens aansluit, stel je vijf vragen.", lines: ["Wie maakte hem, en welke tools biedt hij aan?", "Met welk account werkt hij?", "Waar gaan de gegevens heen, en is er een logboek?"] },
       ] },
   ],
 });

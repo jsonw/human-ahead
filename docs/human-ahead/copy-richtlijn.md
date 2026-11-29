@@ -62,10 +62,23 @@ Uit het aanbod:
 | zoeken zonder klik | zero-click (mag één keer als uitleg tussen haakjes) |
 | autoriteit op een onderwerp | topic authority |
 | klaar voor AI | AI-ready |
+| invoer, resultaat | input, output |
+| snelle winst | quick win |
+| toepassing | use case |
+| terugvaloptie | fallback |
+| herhaalpoging, logboek, uitvoering | retry, logging, run |
+| opzoekassistent | retrieval-assistent |
+| hulp voor medewerkers | agent assist |
+| afspraken over AI | governance |
+| blauwdruk, oplevering, kansenkaart | blueprint, deliverable, opportunity map |
+| opzet, hergebruik, korte video's | outline, repurposing, short-form |
+| ontwikkelaar, minimale rechten | developer, least privilege |
 
 De merknaam "Human Ahead" blijft, maar alleen als naam.
 
 Schermnamen in lessen volgen de app letterlijk (AI-zichtbaarheid, Je vragen, Vindbaarheidscheck, Automatische check, Wat je kunt verbeteren). Het GA4-medium `referral` blijft als code staan, met uitleg erachter.
+
+Ingeburgerd Engels dat mag blijven: workflow, agent, briefing, review, roadmap, canvas, prototype, intake, trigger, ROI, dashboard, template, prompt, FAQ, chatbot.
 
 Verboden, nergens meer gebruiken:
 - "Blijf mens. Blijf voor."

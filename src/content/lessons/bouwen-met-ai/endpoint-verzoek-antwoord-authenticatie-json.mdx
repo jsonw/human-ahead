@@ -30,7 +30,7 @@ Een afgesproken manier waarop twee systemen met elkaar praten. Het ene systeem s
 
 **Antwoord.** Wat je terugkrijgt. Altijd met een statuscode: een getal dat zegt hoe het ging. 200 betekent gelukt. 400 betekent dat je verzoek niet klopte. 401 of 403 betekent dat je niet mocht. 404: bestaat niet. 500: fout aan hun kant. Als een koppeling 'het niet doet', is de statuscode het eerste wat je vraagt.
 
-**Authenticatie.** Hoe het andere systeem weet wie jij bent. Meestal via een API-sleutel: een lange reeks tekens die je bij het aanmelden krijgt en bij elk verzoek meestuurt. Soms via een token dat tijdelijk geldig is, of via een inlogflow waarbij jij toestemming geeft (zoals 'inloggen met Google'). Wat alle vormen gemeen hebben: wie de sleutel heeft, is jij. Daarom hoort hij nooit in de frontend.
+**Authenticatie.** Hoe het andere systeem weet wie jij bent. Meestal via een API-sleutel: een lange reeks tekens die je bij het aanmelden krijgt en bij elk verzoek meestuurt. Soms via een token dat tijdelijk geldig is, of via een inlogscherm waarbij jij toestemming geeft (zoals 'inloggen met Google'). Wat alle vormen gemeen hebben: wie de sleutel heeft, is jij. Daarom hoort hij nooit in de frontend.
 
 **JSON.** Het formaat waarin de meeste API's antwoorden. Sleutel-waardeparen tussen accolades, leesbaar voor mensen en machines. Zo ziet een antwoord op 'wat is de temperatuur nu' eruit:
 
@@ -71,7 +71,7 @@ De eerste versie van de tool roept de API rechtstreeks vanuit het scherm aan, me
 
 ## Human Ahead template
 
-<PromptBlock title="Lees deze API-documentatie voor me" goal="Een assistent de documentatie van een API laten samenvatten in de vijf begrippen, zodat je weet wat je aan je bouwtool of developer vraagt." variables={["doel", "documentatie"]}>
+<PromptBlock title="Lees deze API-documentatie voor me" goal="Een assistent de documentatie van een API laten samenvatten in de vijf begrippen, zodat je weet wat je aan je bouwtool of ontwikkelaar vraagt." variables={["doel", "documentatie"]}>
 Ik wil het volgende bereiken met een API: \{doel\}.
 
 Hieronder staat (een deel van) de documentatie. Vat samen in gewone taal, voor iemand zonder programmeerervaring:

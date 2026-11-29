@@ -1,6 +1,6 @@
 # AI-beleid op één A4
 
-*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 3: Governance*
+*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 3: Afspraken over AI*
 
 Een werkafspraak, geen juridisch document: dit mag, zo doen we het, hier kijkt een mens, en bij twijfel vraag je die persoon. Schrijf zoals je praat.
 
@@ -35,7 +35,7 @@ Drie categorieën. De eigen voorbeelden zijn het belangrijkste deel: "oranje: pe
 |---|---|---|---|
 | **Groen** | Openbare informatie en eigen materiaal zonder persoonsgegevens: websiteteksten, productinformatie, geanonimiseerde voorbeelden, procesbeschrijvingen zonder namen | In elke goedgekeurde tool | |
 | **Oranje** | Gewone persoonsgegevens en bedrijfsvertrouwelijke informatie: klantnamen, mails, offertes, interne cijfers, gespreksverslagen | Alleen in de zakelijke omgeving met verwerkersovereenkomst en training uit | |
-| **Rood** | Bijzondere persoonsgegevens (gezondheid, religie, etniciteit, strafrechtelijk verleden), BSN's, wachtwoorden, financiële gegevens van klanten, alles onder beroepsgeheim of onder een NDA die het uitsluit | Nooit in een AI-tool | |
+| **Rood** | Bijzondere persoonsgegevens (gezondheid, religie, etniciteit, strafrechtelijk verleden), BSN's, wachtwoorden, financiële gegevens van klanten, alles onder beroepsgeheim of onder een geheimhoudingsafspraak (NDA) die het uitsluit | Nooit in een AI-tool | |
 
 Haal namen, adressen en nummers uit een tekst tenzij de taak ze echt nodig heeft.
 
@@ -55,7 +55,7 @@ Vijf plekken waar modellen verzinnen en waar je extra kijkt:
 
 **De harde grens:** geen AI als beslisser over mensen. Ondersteunen mag; beslissen is van een mens.
 
-**Transparantie.** Intern hoeft niemand AI-gebruik te verbergen. Praat een klant direct met een AI-systeem, dan zegt het systeem dat. Bij content is vermelden een merkkeuze; onze keuze: ______________________
+**Transparantie.** Intern hoeft niemand AI-gebruik te verbergen. Praat een klant direct met een AI-systeem, dan zegt het systeem dat. Bij teksten en beelden is vermelden een keuze van je merk; onze keuze: ______________________
 
 ## 5. Risiconiveaus
 
@@ -64,7 +64,7 @@ Eén regel voor alles is te streng voor een interne memo en te los voor een antw
 | Niveau | Wat erin valt | Hoeveel controle |
 |---|---|---|
 | **Laag** | Intern, geen persoonsgegevens, niemand buiten het bedrijf ziet het. Brainstormen, structuur voor een notitie, een interne mail herschrijven. | Je controleert je eigen werk. Geen extra stap. |
-| **Midden** | Gaat naar buiten of bevat oranje gegevens. Klantmails, offertes, posts, samenvattingen van gesprekken. | Alleen in de goedgekeurde tool. Een mens leest vóór verzending, met de vijf aandachtspunten. |
+| **Midden** | Gaat naar buiten of bevat oranje gegevens. Klantmails, offertes, berichten op sociale media, samenvattingen van gesprekken. | Alleen in de goedgekeurde tool. Een mens leest vóór verzending, met de vijf aandachtspunten. |
 | **Hoog** | Raakt beslissingen over mensen, rode gegevens, geld dat automatisch beweegt, of iets dat niet terug te draaien is. | Niet, of alleen na overleg met de eigenaar en zo nodig extern advies. |
 
 Onze vijf meest gebruikte toepassingen (uit het register), met één woord waarom:
@@ -100,4 +100,4 @@ Kan een lezer een vraag niet beantwoorden, dan is dat een tekstprobleem. Herschr
 - [ ] De vijf meest gebruikte toepassingen hebben een risiconiveau met één woord waarom
 - [ ] Twee lezers konden de drie testvragen beantwoorden uit de tekst, zonder uitleg
 - [ ] Versie, datum, eigenaar en twee herzieningsdata staan erop
-- [ ] Het staat waar mensen het tegenkomen: het gedeelde kanaal, de onboarding, en ja, de keuken
+- [ ] Het staat waar mensen het tegenkomen: het gedeelde kanaal, het inwerkprogramma, en ja, de keuken

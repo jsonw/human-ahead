@@ -6,7 +6,7 @@ De zes blokken waar elke automatisering uit bestaat, op één pagina. Als dit op
 
 Workflow: ______________________   Platform: ______________________   Versie: v____   Datum: ___________   Eigenaar: ______________________
 
-Vóór je bouwt vul je het canvas in vanuit je procestekening. Ná het bouwen vul je het opnieuw in vanuit de werkende flow, met echte veldnamen en alle gebouwde uitzonderingspaden. De verschillen zijn wat je tijdens het bouwen hebt ontdekt.
+Vóór je bouwt vul je het canvas in vanuit je procestekening. Ná het bouwen vul je het opnieuw in vanuit de werkende workflow, met echte veldnamen en alle gebouwde uitzonderingspaden. De verschillen zijn wat je tijdens het bouwen hebt ontdekt.
 
 ## 1. Trigger
 
@@ -16,7 +16,7 @@ ______________________________________________
 
 Hoe vaak per week: ________   Kan de trigger dubbel vuren? ja / nee
 
-## 2. Input
+## 2. Invoer
 
 Welke gegevens komen binnen, precies welke velden, in welk formaat. Gebruik de echte veldnamen uit het systeem.
 
@@ -45,36 +45,36 @@ Bij een AI-stap: het model vult één stap in, de workflow bepaalt wat er daarna
 - Antwoordvorm (één label uit lijst / vaste velden / vast aantal regels): ______________________
 - Categorie voor twijfel: ONZEKER → gaat naar: ______________________
 - Controle in de volgende node (staat het antwoord in de lijst? is het bedrag een getal?): ______________________
-- Input afgeknipt op ________ tekens
+- Invoer afgeknipt op ________ tekens
 
 ## 4. Actie
 
 Wat gebeurt er, in volgorde, in welk systeem. Markeer elke onomkeerbare actie (verzenden, betalen, publiceren, verwijderen, afspraak maken met een klant): daar zit een mens vóór.
 
-| # | Actie | Systeem | Omkeerbaar? | Mens ervoor? | Timeout | Retries |
+| # | Actie | Systeem | Omkeerbaar? | Mens ervoor? | Time-out | Herhaalpogingen |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
 | 4 | | | | | | |
 
-## 5. Output
+## 5. Uitvoer
 
 Wat is het resultaat en waar is het terug te vinden? Een log, een melding, een status. Bijvoorbeeld: "Lead zichtbaar in CRM met label en bron; melding in het saleskanaal met link."
 
 ______________________________________________
 
-Logregel per run (tijdstip, uniek kenmerk, beslissing, actie, resultaat) staat in: ______________________
+Logregel per uitvoering (tijdstip, uniek kenmerk, beslissing, actie, resultaat) staat in: ______________________
 
 ## 6. Uitzondering
 
-Het blok dat het vaakst wordt vergeten en de meeste productiefouten veroorzaakt. Minstens vijf: onvolledige input, dubbele triggers, systemen die niet antwoorden, onverwachte waarden, tijdsgebonden problemen. Nooit stil doorgaan alsof de stap lukte.
+Het blok dat het vaakst wordt vergeten en de meeste productiefouten veroorzaakt. Minstens vijf: onvolledige invoer, dubbele triggers, systemen die niet antwoorden, onverwachte waarden, tijdsgebonden problemen. Nooit stil doorgaan alsof de stap lukte.
 
 | Wat gaat mis | Hoe merk je het | Wat gebeurt er dan (wachtrij / mens / optioneel doorgaan) | Melding naar |
 |---|---|---|---|
 | Verplicht veld leeg | | niet in CRM, wel melding "onvolledig" | |
 | Trigger vuurt dubbel | uniek kenmerk al gezien | stop, log "dubbel" | |
-| Extern systeem onbereikbaar na 3 retries | | wachtrij, uurlijks opnieuw | |
+| Extern systeem onbereikbaar na 3 herhaalpogingen | | wachtrij, uurlijks opnieuw | |
 | AI-stap antwoordt buiten de lijst | controle-node | label ONZEKER, naar mens | |
 | Noodstop staat op UIT | eerste node na trigger | stop, log "gestopt door noodstop" | |
 | | | | |
@@ -85,7 +85,7 @@ Een webshop in kantoormeubilair bouwde in een middag: retourformulier → mail n
 
 ## Wat ik tijdens het bouwen heb ontdekt
 
-Drie regels verschil tussen het plan en de werkende flow. Dit is het begin van je documentatie voor een collega.
+Drie regels verschil tussen het plan en de werkende workflow. Dit is het begin van je documentatie voor een collega.
 
 1. ______________________________________________
 2. ______________________________________________

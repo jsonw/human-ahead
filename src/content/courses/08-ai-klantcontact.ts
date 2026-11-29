@@ -3,7 +3,7 @@ import type { Course } from "@/content/types";
 export const aiKlantcontact: Course = {
   number: 8,
   slug: "ai-klantcontact",
-  title: "AI voor klantcontact & KCC",
+  title: "AI voor klantcontact",
   subtitle: "Sneller helpen zonder het menselijke contact kwijt te raken.",
   category: "klantcontact",
   level: "intermediate",
@@ -16,7 +16,7 @@ export const aiKlantcontact: Course = {
   youLearn: [
     "Waar AI in klantcontact helpt: triage, zoeken, concepten, samenvatten, classificeren, zelfservice",
     "Een kennisbank opzetten die goed genoeg is om op te bouwen",
-    "FAQ-bot, retrieval-assistent, transactionele assistent en agent onderscheiden",
+    "FAQ-bot, opzoekassistent, transactionele assistent en agent onderscheiden",
     "RAG begrijpen: ophalen, context geven, antwoorden — en de grenzen",
     "Escalatie ontwerpen: wanneer de mens overneemt",
     "Toon, empathie en transparantie bewaken",
@@ -54,11 +54,11 @@ export const aiKlantcontact: Course = {
       title: "Chatbots en assistenten",
       promise: "Je kiest het juiste type voor je situatie.",
       lessons: [
-        { slug: "faq-bot-retrieval-assistent-transactioneel-agent", scene: "vier-soorten-assistenten", version: 2, title: "FAQ-bot, retrieval-assistent, transactionele assistent, agent", kind: "explain", minutes: 16, summary: "Vier types met oplopende kracht en oplopend risico. Welke bij welk bedrijf past." },
+        { slug: "faq-bot-retrieval-assistent-transactioneel-agent", scene: "vier-soorten-assistenten", version: 2, title: "FAQ-bot, opzoekassistent, transactionele assistent, agent", kind: "explain", minutes: 16, summary: "Vier types met oplopende kracht en oplopend risico. Welke bij welk bedrijf past." },
         { slug: "deze-chatbot-klinkt-goed-maar-is-onveilig", scene: "deze-chatbot-klinkt-goed-maar-is-onveilig", version: 2, title: "Deze chatbot klinkt goed, maar is onveilig — waarom?", kind: "teardown", minutes: 14, summary: "We ontleden een bot die vriendelijk antwoordt en ondertussen beloftes doet die het bedrijf niet kan waarmaken.", video: { provider: "placeholder", id: "c8-teardown-bot", durationSeconds: 840 } },
       ],
       quiz: [
-        { id: "c8m3q1", kind: "scenario", prompt: "Een klant vraagt de bot om een retour te regelen en geld terug te storten. Welk type bot mag dat?", options: [{ id: "a", text: "Elke bot" }, { id: "b", text: "Alleen een transactionele assistent met expliciete, begrensde rechten en bevestiging", correct: true }, { id: "c", text: "Een FAQ-bot" }], explanation: "Geld en wijzigingen zijn transacties. Die vragen om een ontwerp met rechten, bevestiging en logging — geen 'slimme' chat." },
+        { id: "c8m3q1", kind: "scenario", prompt: "Een klant vraagt de bot om een retour te regelen en geld terug te storten. Welk type bot mag dat?", options: [{ id: "a", text: "Elke bot" }, { id: "b", text: "Alleen een transactionele assistent met expliciete, begrensde rechten en bevestiging", correct: true }, { id: "c", text: "Een FAQ-bot" }], explanation: "Geld en wijzigingen zijn transacties. Die vragen om een ontwerp met rechten, bevestiging en een logboek — geen 'slimme' chat." },
       ],
     },
     {
@@ -66,7 +66,7 @@ export const aiKlantcontact: Course = {
       title: "RAG, conceptueel",
       promise: "Je snapt hoe een assistent uit jouw kennis antwoordt — en waar het misgaat.",
       lessons: [
-        { slug: "ophalen-context-geven-antwoorden", scene: "rag-ophalen-context-antwoorden", version: 2, sources: [{ title: "Lewis e.a., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)", url: "https://arxiv.org/abs/2005.11401", accessed: "2026-11-19", note: "definitie en doel van RAG" }, { title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "het venster als werkgeheugen; meer context is niet automatisch beter" }, { title: "OpenAI, Why language models hallucinate (september 2025)", url: "https://openai.com/index/why-language-models-hallucinate/", accessed: "2026-11-19", note: "waarom een model liever gokt dan 'weet ik niet' zegt" }], title: "Ophalen, context geven, antwoorden", kind: "explain", minutes: 16, summary: "Retrieval-Augmented Generation in drie stappen, zonder techniek. En de drie plekken waar het alsnog fout kan gaan." },
+        { slug: "ophalen-context-geven-antwoorden", scene: "rag-ophalen-context-antwoorden", version: 2, sources: [{ title: "Lewis e.a., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)", url: "https://arxiv.org/abs/2005.11401", accessed: "2026-11-19", note: "definitie en doel van RAG" }, { title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "het venster als werkgeheugen; meer context is niet automatisch beter" }, { title: "OpenAI, Why language models hallucinate (september 2025)", url: "https://openai.com/index/why-language-models-hallucinate/", accessed: "2026-11-19", note: "waarom een model liever gokt dan 'weet ik niet' zegt" }], title: "Ophalen, context geven, antwoorden", kind: "explain", minutes: 16, summary: "RAG (Retrieval-Augmented Generation: eerst opzoeken, dan antwoorden) in drie stappen, zonder techniek. En de drie plekken waar het alsnog fout kan gaan." },
       ],
       quiz: [
         { id: "c8m4q1", kind: "truefalse", prompt: "Waar of niet waar: met RAG kan een assistent geen onjuiste antwoorden meer geven.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "RAG vermindert verzinsels door bronnen mee te geven. Het model kan nog steeds verkeerd ophalen, verkeerd combineren of een verouderde bron gebruiken. Controle en meting blijven nodig." },

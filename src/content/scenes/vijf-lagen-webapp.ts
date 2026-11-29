@@ -249,7 +249,7 @@ export const vijfLagenWebappScene = defineScene({
             label: "Als omgevingsvariabele bij de hosting, alleen voor de server",
             correct: true,
             note: "De backend heeft de sleutel, de frontend vraagt de backend om iets te doen. De sleutel staat buiten de code, per omgeving anders, en nooit in de browser.",
-            metrics: [{ id: "sleutel", label: "Sleutel", value: "alleen server-side" }],
+            metrics: [{ id: "sleutel", label: "Sleutel", value: "alleen op de server" }],
             timeline: [
               { action: "draw", target: "sleutel-hosting", start: 0, duration: 400 },
               { action: "travel", target: "sleutel-hosting", start: 400, duration: 600, count: 1, tone: "ok" },

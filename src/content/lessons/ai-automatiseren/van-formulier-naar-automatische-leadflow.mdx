@@ -1,14 +1,14 @@
 ## Wat je leert
 
-- Hoe alle onderdelen uit deze cursus samenkomen in één complete, werkende leadflow.
+- Hoe alle onderdelen uit deze cursus samenkomen in één complete, werkende leadopvolging.
 - Waar in de bouw de keuzes zitten die het verschil maken tussen een demo en productie.
 - De letterlijke instructies en instellingen, zodat je ze in de volgende les kunt overnemen.
 
-*In de animatie hierboven zie je de hele leadflow van formulier tot opvolgtaak, met de noodstop vooraan en Sam vlak vóór het verzenden; hieronder de letterlijke instellingen en instructies per bouwstap.*
+*In de animatie hierboven zie je de hele leadopvolging van formulier tot opvolgtaak, met de noodstop vooraan en Sam vlak vóór het verzenden; hieronder de letterlijke instellingen en instructies per bouwstap.*
 
 ## Waarom dit belangrijk is
 
-Je hebt zes modules lang losse onderdelen geleerd: zes blokken, webhooks, AI-stappen, ontdubbeling, goedkeuring, noodstop. In deze bouwles bouwen we ze in dertig minuten aaneen tot de leadflow van Studio Noord: van een formulier op de website tot een opvolgtaak bij de juiste collega, met een concept dat Sam alleen nog hoeft te lezen. Dit is de geschreven versie van de bouwles: elke stap en elke keuze. De schermopname met het klikwerk volgt.
+Je hebt zes modules lang losse onderdelen geleerd: zes blokken, webhooks, AI-stappen, ontdubbeling, goedkeuring, noodstop. In deze bouwles bouwen we ze in dertig minuten aaneen tot de leadopvolging van Studio Noord: van een formulier op de website tot een opvolgtaak bij de juiste collega, met een concept dat Sam alleen nog hoeft te lezen. Dit is de geschreven versie van de bouwles: elke stap en elke keuze. De schermopname met het klikwerk volgt.
 
 <ExampleBusiness id="studio-noord">
 Studio Noord krijgt vijftien tot twintig aanvragen per week via het contactformulier: kantoren, winkels, soms een particulier die een woonkamer wil, en wekelijks een paar leveranciers. Nu beoordeelt Sam elke aanvraag zelf, zet hem in het CRM en schrijft een eerste reactie: tien minuten per lead. Doel: twee minuten per lead, nul leads die kwijtraken, en geen enkel bericht naar een klant dat Sam niet heeft gelezen.
@@ -29,7 +29,7 @@ Studio Noord krijgt vijftien tot twintig aanvragen per week via het contactformu
 <BuildStep n={1} title="Trigger, noodstop en ontdubbeling" minutes={5}>
 De workflow begint met een webhook-trigger. Het productieadres plakken we in de webhook-instelling van het websiteformulier bij de gebeurtenis 'inzending verstuurd'. Eén testinzending laat zien welke velden binnenkomen: naam, e-mail, bedrijf, telefoon (optioneel), bericht, pagina, en een inzending-id.
 
-Direct daarna twee logica-nodes. De eerste haalt de cel 'Leadflow actief' op uit de gedeelde spreadsheet van Studio Noord en stopt bij UIT, met een logregel. De tweede kijkt in het tabblad 'gezien' of het inzending-id al voorkomt; zo ja, log 'dubbel' en stop; zo nee, schrijf het id weg en ga door. Daarna de eerste logregel: ontvangen, id, tijdstip, e-mail.
+Direct daarna twee logica-nodes. De eerste haalt de cel 'Leadopvolging actief' op uit de gedeelde spreadsheet van Studio Noord en stopt bij UIT, met een logregel. De tweede kijkt in het tabblad 'gezien' of het inzending-id al voorkomt; zo ja, log 'dubbel' en stop; zo nee, schrijf het id weg en ga door. Daarna de eerste logregel: ontvangen, id, tijdstip, e-mail.
 </BuildStep>
 
 <WatchPoint at="04:10">
@@ -37,9 +37,9 @@ De ontdubbeling schrijft het id weg vóórdat er verder iets gebeurt. Je ziet wa
 </WatchPoint>
 
 <BuildStep n={2} title="Kwalificatie: één AI-stap, twee vragen" minutes={7}>
-Eén AI-node doet classificeren en extraheren tegelijk, met een strak gedefinieerde antwoordvorm: vijf regels, elk een veld. De sleutel komt uit de credential-opslag, de temperatuur staat zo laag mogelijk, en het bericht wordt afgeknipt op 3.000 tekens voordat het naar het model gaat.
+Eén AI-node doet classificeren en extraheren tegelijk, met een strak gedefinieerde antwoordvorm: vijf regels, elk een veld. De sleutel komt uit de sleutelopslag, de temperatuur staat zo laag mogelijk, en het bericht wordt afgeknipt op 3.000 tekens voordat het naar het model gaat.
 
-<PromptBlock title="Kwalificatie-instructie leadflow" goal="Classificeert de aanvraag en haalt vier velden eruit, in een vaste vorm die de volgende node regel voor regel kan lezen." variables={["naam", "bedrijf", "bericht"]}>
+<PromptBlock title="Kwalificatie-instructie leadopvolging" goal="Classificeert de aanvraag en haalt vier velden eruit, in een vaste vorm die de volgende node regel voor regel kan lezen." variables={["naam", "bedrijf", "bericht"]}>
 Je kwalificeert aanvragen die binnenkomen via het contactformulier van Studio Noord, een interieurontwerpstudio in Rotterdam die kantoren en winkels inricht voor het MKB.
 
 Categorieën:
@@ -67,7 +67,7 @@ De node erna leest de vijf regels uit en controleert of CATEGORIE een van de vij
 <BuildStep n={3} title="Routeren en het CRM bijwerken" minutes={6}>
 Een vertakking op CATEGORIE. LEVERANCIER: log en stop. PARTICULIER: een vriendelijk standaardconcept dat uitlegt dat Studio Noord alleen zakelijk werkt, in de concepten-map; geen CRM. ONZEKER: melding in het teamkanaal met het volledige bericht en de tekst 'niet ingedeeld, lees zelf'; geen CRM, geen concept. OFFERTE en VRAAG gaan door.
 
-De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een timeout van 20 seconden en drie retries met oplopende wachttijd. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
+De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een time-out van 20 seconden en drie herhaalpogingen met oplopende wachttijd. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
 </BuildStep>
 
 <WatchPoint at="15:40">
@@ -88,13 +88,13 @@ Bericht:
 \{bericht\}
 </PromptBlock>
 
-Het concept gaat via de mailkoppeling naar de concepten-map van Sam, als nieuw concept gericht aan het e-mailadres van de lead, met het onderwerp 'Je aanvraag bij Studio Noord'. Faalt de AI-node (timeout of storing): geen concept, wel een melding 'geen concept, zelf schrijven' met de CRM-link. De workflow gaat door.
+Het concept gaat via de mailkoppeling naar de concepten-map van Sam, als nieuw concept gericht aan het e-mailadres van de lead, met het onderwerp 'Je aanvraag bij Studio Noord'. Faalt de AI-node (time-out of storing): geen concept, wel een melding 'geen concept, zelf schrijven' met de CRM-link. De workflow gaat door.
 </BuildStep>
 
 <BuildStep n={5} title="Interne melding en opvolgtaak" minutes={4}>
 Een bericht in het teamkanaal: label, naam, bedrijf, type ruimte, locatie, en twee links: het CRM-contact en het concept. Daarna een taak in het projectsysteem van Studio Noord: 'Opvolgen: aanvraag van [bedrijf]', toegewezen aan Sam bij OFFERTE en aan de officemanager bij VRAAG, deadline de volgende werkdag. De laatste logregel: concept aangemaakt, melding verstuurd, taak-id.
 
-Daarmee is de run klaar. Sam opent 's ochtends zijn concepten-map, leest, past een zin aan en verstuurt. Dat is de goedkeuringsstap: zijn eigen mailprogramma.
+Daarmee is de uitvoering klaar. Sam opent 's ochtends zijn concepten-map, leest, past een zin aan en verstuurt. Dat is de goedkeuringsstap: zijn eigen mailprogramma.
 </BuildStep>
 
 <WatchPoint at="26:30">
@@ -102,7 +102,7 @@ De test met twintig echte aanvragen uit de afgelopen maand. Zeventien keer het j
 </WatchPoint>
 
 <BuildStep n={6} title="Monitoring en live" minutes={4}>
-Het laatste deel bouwt de dagelijkse samenvatting (runs, per label, onzeker, uitzonderingen, wachtrij, dubbel) met het stilte-alarm bij nul runs, en test de noodstop: cel op UIT, inzending, logregel 'gestopt', niets anders. Daarna gaat de workflow aan, wordt het productieadres in het formulier gezet, en komt de eerste echte lead binnen.
+Het laatste deel bouwt de dagelijkse samenvatting (uitvoeringen, per label, onzeker, uitzonderingen, wachtrij, dubbel) met het stilte-alarm bij nul uitvoeringen, en test de noodstop: cel op UIT, inzending, logregel 'gestopt', niets anders. Daarna gaat de workflow aan, wordt het productieadres in het formulier gezet, en komt de eerste echte lead binnen.
 </BuildStep>
 
 <Callout kind="tip" title="Wat je in deze dertig minuten niet zag">
@@ -111,11 +111,11 @@ Het proces uittekenen, de categorieën bepalen op basis van echte aanvragen, het
 
 ## Samengevat
 
-- De complete leadflow is een keten van blokken die je elk apart al kent; de volgorde en de controles maken hem productierijp.
+- De complete leadopvolging is een keten van blokken die je elk apart al kent; de volgorde en de controles maken hem productierijp.
 - Eén AI-node kwalificeert en extraheert in een vaste vorm; een tweede schrijft een concept dat nooit automatisch wordt verstuurd.
-- Noodstop en ontdubbeling staan vooraan, de mens staat vlak vóór het verzenden, en elk extern systeem heeft een timeout, retries en een fallback.
+- Noodstop en ontdubbeling staan vooraan, de mens staat vlak vóór het verzenden, en elk extern systeem heeft een time-out, herhaalpogingen en een terugvaloptie.
 - Twintig echte aanvragen als test, en fouten oplossen in de omschrijving, niet in het model.
 
 ## Volgende les
 
-Nu jij. In **Bouw je eigen versie** bouw je dezelfde flow met je eigen formulier, je eigen CRM en je eigen categorieën. Pauzeer tussen de stappen; de checklist loopt mee, en aan het eind heb je het grootste deel van je eindproject staan.
+Nu jij. In **Bouw je eigen versie** bouw je dezelfde workflow met je eigen formulier, je eigen CRM en je eigen categorieën. Pauzeer tussen de stappen; de checklist loopt mee, en aan het eind heb je het grootste deel van je eindproject staan.

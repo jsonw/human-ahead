@@ -2,11 +2,11 @@
 
 *Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 6: ROI*
 
-Eén use case op één pagina: nulmeting, volledige kosten, opbrengst in vijf soorten en twee varianten, en de aannames eerlijk erbij. Een getal dat je over een kwartaal nog kunt verdedigen.
+Eén toepassing op één pagina: nulmeting, volledige kosten, opbrengst in vijf soorten en twee varianten, en de aannames eerlijk erbij. Een getal dat je over een kwartaal nog kunt verdedigen.
 
-Bedrijf: ______________________   Use case: ______________________   Datum: ___________   Opgesteld door: ______________________
+Bedrijf: ______________________   Toepassing: ______________________   Datum: ___________   Opgesteld door: ______________________
 
-## 1. De use case in drie zinnen
+## 1. De toepassing in drie zinnen
 
 Welke taak, wie doet hem, hoe vaak, met welke tool, en wat precies verandert. Bijvoorbeeld: "De kantoormedewerker schrijft offertes voor warmtepompen, zes per week. Nu: vanaf nul in een sjabloon. Straks: de assistent schrijft het concept vanuit het inspectieformulier en de standaardbriefing; zij leest, corrigeert en verstuurt."
 
@@ -22,7 +22,7 @@ Zin 3 (wat er verandert, met welke tool, wie controleert):
 
 ```
 
-Kun je de verandering niet in drie zinnen beschrijven, dan is de use case nog niet scherp genoeg om door te rekenen.
+Kun je de verandering niet in drie zinnen beschrijven, dan is de toepassing nog niet scherp genoeg om door te rekenen.
 
 ## 2. Nulmeting
 
@@ -40,7 +40,7 @@ Vervangdatum als het een aanname is: ___________
 
 ## 3. Kosten, volledig
 
-Een case met alleen licentiekosten is niet eerlijk. Zes posten, elk met een getal of een eerlijk "nul". Eenmalig en structureel apart: een case die in maand één negatief is en vanaf maand drie positief, is een normale case.
+Een berekening met alleen licentiekosten is niet eerlijk. Zes posten, elk met een getal of een eerlijk "nul". Eenmalig en structureel apart: een berekening die in maand één negatief is en vanaf maand drie positief, is een normale berekening.
 
 | Kostenpost | Wat je telt | Eenmalig | Structureel per maand |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Datum van de volgende meting (in de agenda van de beleidseigenaar): ___________
 
 ## 6. Samenvatting in één zin
 
-In gewone taal, zoals een directie het zonder toelichting begrijpt. Bijvoorbeeld: "Offertes kosten per stuk twee derde minder tijd; die tijd gaat naar het nabellen van openstaande offertes; de case is positief vanaf maand twee, ook conservatief; het omzeteffect meten we in het eerste kwartaal."
+In gewone taal, zoals een directie het zonder toelichting begrijpt. Bijvoorbeeld: "Offertes kosten per stuk twee derde minder tijd; die tijd gaat naar het nabellen van openstaande offertes; de berekening is positief vanaf maand twee, ook conservatief; het omzeteffect meten we in het eerste kwartaal."
 
 > ______________________________________________________________
 
@@ -91,7 +91,7 @@ Positief in de conservatieve kolom na de eenmalige kosten vanaf maand: ______   
 
 ## Zo gebruik je dit
 
-- [ ] De use case staat in drie zinnen, met wie, hoe vaak en wat verandert
+- [ ] De toepassing staat in drie zinnen, met wie, hoe vaak en wat verandert
 - [ ] De nulmeting komt uit een week bijhouden, of staat als aanname met vervangdatum
 - [ ] Alle zes kostenposten hebben een getal of een eerlijk nul; eenmalig en structureel staan apart
 - [ ] Elke opbrengstsoort heeft een conservatieve en een realistische regel; risico staat in woorden
@@ -100,4 +100,4 @@ Positief in de conservatieve kolom na de eenmalige kosten vanaf maand: ______   
 - [ ] De samenvatting past in één zin die een directie zonder toelichting begrijpt
 - [ ] Nergens staat een percentage dat je niet kunt toewijzen
 
-Vermenigvuldig nooit tijdwinst per medewerker met het aantal medewerkers en een uurtarief als jaarbesparing. Alleen gemeten tijd telt, bij taken die echt zijn veranderd, min controletijd, en pas als waarde met een bestemming. Gebruik dit rekenblad opnieuw voor elke volgende use case; de tweede keer kost het een kwartier.
+Vermenigvuldig nooit tijdwinst per medewerker met het aantal medewerkers en een uurtarief als jaarbesparing. Alleen gemeten tijd telt, bij taken die echt zijn veranderd, min controletijd, en pas als waarde met een bestemming. Gebruik dit rekenblad opnieuw voor elke volgende toepassing; de tweede keer kost het een kwartier.

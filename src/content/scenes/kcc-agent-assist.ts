@@ -13,7 +13,7 @@ import { buildScene } from "./patterns";
  */
 export const kccAgentAssistScene = buildScene({
   id: "kcc-agent-assist",
-  title: "Agent-assist: de assistent stelt voor, de medewerker beslist",
+  title: "Hulp voor medewerkers: de assistent stelt voor, de medewerker beslist",
   objective: "Eén telefoongesprek van klant tot CRM, met de medewerker als enige die beslist.",
   opening: {
     about: "Hoe een assistent tijdens een telefoongesprek een antwoord voorstelt, en waarom de medewerker beslist wat de klant hoort.",
@@ -30,10 +30,10 @@ export const kccAgentAssistScene = buildScene({
   objects: [
     { id: "klant", kind: "caller", label: "Klant belt", sub: "wanneer komt de monteur?", about: "De beller met een gewone vraag, die alleen de medewerker te spreken krijgt." },
     { id: "lijn", kind: "phone", label: "Telefoonlijn", sub: "het gesprek loopt", about: "Het lopende telefoongesprek waar de hele keten begint." },
-    { id: "transcript", kind: "voice", label: "Live transcript", sub: "het gesprek als tekst", about: "Wat de klant zegt, meteen als tekst, zodat de rest van de keten ermee kan werken." },
+    { id: "transcript", kind: "voice", label: "Transcriptie", sub: "het gesprek als tekst", about: "Wat de klant zegt, meteen als tekst, zodat de rest van de keten ermee kan werken." },
     { id: "triage", kind: "classifier", label: "Triage", sub: "neutraal, wachtend, teleurgesteld, of escaleren", about: "Leest het klantbericht en kiest één van drie toonstanden, of zegt: escaleren." },
     { id: "kennis", kind: "knowledge-base", label: "Kennisbank", sub: "vaste kern per vraag", about: "Het vaste antwoord per onderwerp, met voorwaarden en grens, dat alleen de eigenaar aanpast." },
-    { id: "assist", kind: "assistant", label: "Agent-assist", sub: "stelt een concept voor", about: "Zet de kern en de passende schil samen tot een concept op het scherm van de medewerker." },
+    { id: "assist", kind: "assistant", label: "Assistent", sub: "stelt een concept voor", about: "Zet de kern en de passende schil samen tot een concept op het scherm van de medewerker." },
     { id: "medewerker", kind: "kcc-agent", label: "KCC-medewerker", sub: "leest, past aan, beslist", about: "De enige die beslist wat de klant hoort, en die het ook zelf zegt." },
     { id: "crm", kind: "crm", label: "CRM", sub: "gesprek plus samenvatting", about: "Bewaart het gesprek met een korte samenvatting, zodat een collega later verder kan." },
   ],
@@ -70,7 +70,7 @@ export const kccAgentAssistScene = buildScene({
     },
     {
       id: "transcript",
-      title: "Live transcript: het gesprek wordt tekst",
+      title: "Transcriptie: het gesprek wordt meteen tekst",
       badge: "techniek",
       example: {
         kind: "chat",
@@ -85,9 +85,9 @@ export const kccAgentAssistScene = buildScene({
       },
       body: ["Wat de klant zegt, wordt meteen tekst. Dat is het klantbericht waar de rest van de keten mee werkt, net als een mail of een chatbericht. Haal er wat niet nodig is uit: de vraag 'wanneer komt de monteur' is genoeg, wie het vroeg doet er voor het systeem niet toe."],
       lead: "Wat de klant zegt, wordt tekst. Kijk welke regel de keten gebruikt.",
-      takeaway: "Het transcript is een klantbericht, net als een mail. Alleen de vraag telt.",
+      takeaway: "De transcriptie is een klantbericht, net als een mail. Alleen de vraag telt.",
       story: [
-        { at: "transcript", flow: [["lijn", "transcript", "data"]], state: { transcript: "busy", medewerker: "idle" }, tag: "definitie", say: "Een live transcript zet het gesprek meteen om in tekst. Dat is het klantbericht waar de rest van de keten mee werkt." },
+        { at: "transcript", flow: [["lijn", "transcript", "data"]], state: { transcript: "busy", medewerker: "idle" }, tag: "definitie", say: "Een transcriptie zet het gesprek meteen om in tekst. Dat is het klantbericht waar de rest van de keten mee werkt." },
         { at: "transcript", tag: "voorbeeld", say: "Van het begin van het gesprek telt één regel: de vraag.", lines: ["Klant: 'Goedemorgen, ik heb vorige week een afspraak gemaakt voor de ketel.'", "Klant: 'Wanneer komt de monteur nou eigenlijk?' Deze regel telt.", "Medewerker: 'Ik kijk het even voor u na.'"] },
         { at: "transcript", tag: "let-op", say: "Haal eruit wat niet nodig is. Wie de vraag stelde, doet er voor het systeem niet toe." },
       ],

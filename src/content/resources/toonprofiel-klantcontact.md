@@ -1,6 +1,6 @@
 # Toonprofiel klantcontact
 
-*Human Ahead · Cursus 8 — AI voor klantcontact & KCC · Module 6: Toon en klantervaring*
+*Human Ahead · Cursus 8 — AI voor klantcontact · Module 6: Toon en klantervaring*
 
 Eén pagina die bepaalt hoe elk antwoord klinkt, van mens of systeem. Gaat als vaste instructie mee bij elk concept en als eerste pagina naar elke nieuwe collega.
 

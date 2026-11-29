@@ -2,7 +2,7 @@
 
 *Human Ahead · Cursus 4 — Marketing met AI · Module 4, Campagneontwikkeling*
 
-Eén briefing waaruit alle uitingen voortkomen: landingspagina, mails, posts, advertenties. De boodschap verandert per kanaal niet; alleen de vorm. Dit is de enige input voor elke tekst die je laat maken.
+Eén briefing waaruit alle uitingen voortkomen: landingspagina, mails, posts, advertenties. De boodschap verandert per kanaal niet; alleen de vorm. Dit is de enige bron voor elke tekst die je laat maken.
 
 Campagne: ______________________   Product of dienst: ______________________   Startdatum: ___________   Looptijd: 30 dagen   Eigenaar: ______________________
 
@@ -108,7 +108,7 @@ Wil je varianten, dan maak je er drie die op precies één as verschillen (welke
 |---|---|---|---|---|---|---|
 | Kop landingspagina | | | | | | |
 | Onderwerp en opening mail 1 | | | | | | |
-| Socialpost | | | | | | |
+| Post voor sociale media | | | | | | |
 | Advertentie | | | | | | |
 
 ## Snelle test

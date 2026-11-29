@@ -5,7 +5,7 @@ Je weet uit de vorige les waar AI in klantcontact helpt. Nu kijk je naar je eige
 Een analyse van honderd klantvragen uit de afgelopen maand: per onderwerp het aantal, de urgentie, en of het antwoord nu al ergens staat. Plus een korte lijst met vragen die je nooit automatisch wilt beantwoorden. Reken op dertig minuten, iets meer als je mailbox rommelig is.
 
 <BuildStep n={1} title="Verzamel honderd vragen" minutes={8}>
-Pak de laatste honderd inkomende klantvragen. Mails, chatberichten, telefoonnotities, berichten via social — alles telt, zolang het een echte vraag van een echte klant is. Zet ze in een spreadsheet, één vraag per regel, alleen de vraag zelf.
+Pak de laatste honderd inkomende klantvragen. Mails, chatberichten, telefoonnotities, berichten via sociale media — alles telt, zolang het een echte vraag van een echte klant is. Zet ze in een spreadsheet, één vraag per regel, alleen de vraag zelf.
 
 Voordat je ze in een AI-tool plakt: haal namen, e-mailadressen, telefoonnummers, adressen en ordernummers eruit. De vraag "waar blijft mijn bestelling" is genoeg; wie het vroeg doet er voor deze analyse niet toe. Minder gegevens delen is hier niet alleen netjes, het is de AVG. Controleer ook of je tool de gegevens niet gebruikt voor training; de voorwaarden van je abonnement vertellen dat.
 </BuildStep>
@@ -24,7 +24,7 @@ Ik geef je klantvragen van mijn bedrijf, één per regel. Deel elke vraag in bij
 
 Geef per vraag ook een urgentie: laag (informatief), normaal (de klant wacht op actie), hoog (klacht, boosheid, geld, juridisch, of de klant meldt iets voor de tweede keer).
 
-Output: eerst een tabel met per vraag het regelnummer, onderwerp en urgentie. Daarna een telling per onderwerp met percentage. Sluit af met de regelnummers van alle vragen met urgentie hoog.
+Geef eerst een tabel met per vraag het regelnummer, onderwerp en urgentie. Daarna een telling per onderwerp met percentage. Sluit af met de regelnummers van alle vragen met urgentie hoog.
 
 Vragen:
 \{vragen\}
@@ -40,7 +40,7 @@ Drie of minder van de twintig: de classificatie is bruikbaar. Meer dan drie: kij
 <BuildStep n={5} title="Vind de twee onderwerpen en de nooit-lijst" minutes={6}>
 Sorteer de telling. Welke twee of drie onderwerpen samen meer dan de helft van de vragen vormen? Dat zijn de kandidaten voor je eerste conceptantwoorden.
 
-Loop daarna de vragen met urgentie hoog na. Schrijf op welke daarvan je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker checkt. Klachten over een monteur die te laat kwam. Een klant die vraagt of hij zijn contract kan opzeggen omdat zijn partner is overleden. Die lijst is kort, en hij is het belangrijkste wat je vandaag maakt.
+Loop daarna de vragen met urgentie hoog na. Schrijf op welke daarvan je nooit door een systeem beantwoord wilt zien, ook niet als concept dat een medewerker controleert. Klachten over een monteur die te laat kwam. Een klant die vraagt of hij zijn contract kan opzeggen omdat zijn partner is overleden. Die lijst is kort, en hij is het belangrijkste wat je vandaag maakt.
 
 Voor je twee grootste onderwerpen beantwoord je tot slot één vraag: staat het juiste antwoord nu ergens opgeschreven, en klopt het nog? Zoek het op. Als je het op drie plekken vindt met drie verschillende versies, heb je je eerste werk voor module 2 gevonden.
 </BuildStep>

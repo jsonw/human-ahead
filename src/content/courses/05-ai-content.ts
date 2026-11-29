@@ -15,14 +15,14 @@ export const aiContent: Course = {
   forWho: ["Je maakt je posts, nieuwsbrieven of artikelen zelf", "Je wilt vaker publiceren, maar hebt er weinig tijd voor", "Je wilt je kennis delen zonder er elke avond aan te zitten"],
   youLearn: [
     "Contentstrategie vóór generatie: doel, doelgroep, onderwerp, vorm, verspreiding, conversie",
-    "Schrijven met AI: briefing, outline, concept, menselijke redactie, factcheck, merkstem",
+    "Schrijven met AI: briefing, opzet, concept, menselijke redactie, factcheck, merkstem",
     "Een herbruikbaar stemprofiel bouwen",
     "Beeld, video en audio met AI: artdirectie en consistentie",
     "Eén expertinterview omzetten in tien contentstukken",
     "Een contentworkflow ontwerpen die blijft draaien",
   ],
   prerequisites: ["Cursus 2", "Minstens vijf eigen teksten die je goed vindt"],
-  topics: ["Contentstrategie", "Merkstem", "Beeld", "Video", "Repurposing", "Workflow"],
+  topics: ["Contentstrategie", "Merkstem", "Beeld", "Video", "Hergebruik", "Workflow"],
   modules: [
     {
       slug: "strategie-voor-generatie",
@@ -42,7 +42,7 @@ export const aiContent: Course = {
       title: "Schrijven met AI",
       promise: "Je werkt in een vaste volgorde die kwaliteit afdwingt.",
       lessons: [
-        { slug: "briefing-outline-concept", scene: "briefing-outline-concept", version: 2, title: "Briefing, outline, concept", kind: "explain", minutes: 14, summary: "Nooit direct 'schrijf een artikel'. Eerst de briefing, dan de structuur, dan pas tekst." },
+        { slug: "briefing-outline-concept", scene: "briefing-outline-concept", version: 2, title: "Briefing, opzet, concept", kind: "explain", minutes: 14, summary: "Nooit direct 'schrijf een artikel'. Eerst de briefing, dan de structuur, dan pas tekst." },
         { slug: "menselijke-redactie-en-factcheck", scene: "menselijke-redactie-en-factcheck", version: 2, title: "Menselijke redactie en factcheck", kind: "read", minutes: 14, summary: "Wat jij toevoegt dat het model niet kan: ervaring, voorbeelden, mening, controle." },
         { slug: "schrijf-een-artikel-in-vijf-rondes", scene: "schrijf-een-artikel-in-vijf-rondes", version: 2, title: "Schrijf een artikel in vijf rondes", kind: "exercise", minutes: 40, summary: "Van briefing tot gepubliceerd stuk, met in elke ronde een vaste controle." },
       ],
@@ -60,8 +60,8 @@ export const aiContent: Course = {
         { slug: "het-profiel-testen-en-bijstellen", scene: "het-profiel-testen-en-bijstellen", version: 2, title: "Het profiel testen en bijstellen", kind: "exercise", minutes: 30, summary: "Laat AI drie teksten schrijven met het profiel. Markeer wat niet klopt en verbeter het profiel, niet de tekst." },
       ],
       quiz: [
-        { id: "c5m3q1", kind: "single", prompt: "AI-output klinkt nog steeds niet als jou, ook met je stemprofiel. Wat verbeter je?", options: [{ id: "a", text: "De tekst, elke keer" }, { id: "b", text: "Het profiel: voeg voorbeelden toe van wat wel en niet klopt", correct: true }, { id: "c", text: "Het model" }], explanation: "Een stemprofiel is een systeem. Elke correctie die je aan de tekst doet in plaats van aan het profiel, moet je volgende keer opnieuw doen." },
-        { id: "c5m3q2", kind: "reflection", prompt: "Noem drie woorden die jij nooit zou gebruiken, en drie die typisch jou zijn.", explanation: "Dit zijn de eerste regels van je don't- en do-lijst." },
+        { id: "c5m3q1", kind: "single", prompt: "Wat AI schrijft, klinkt nog steeds niet als jij, ook met je stemprofiel. Wat verbeter je?", options: [{ id: "a", text: "De tekst, elke keer" }, { id: "b", text: "Het profiel: voeg voorbeelden toe van wat wel en niet klopt", correct: true }, { id: "c", text: "Het model" }], explanation: "Een stemprofiel is een systeem. Elke correctie die je aan de tekst doet in plaats van aan het profiel, moet je volgende keer opnieuw doen." },
+        { id: "c5m3q2", kind: "reflection", prompt: "Noem drie woorden die jij nooit zou gebruiken, en drie die typisch jou zijn.", explanation: "Dit zijn de eerste regels van je lijst met do's en don'ts." },
       ],
     },
     {
@@ -73,7 +73,7 @@ export const aiContent: Course = {
         { slug: "merkconsistentie-in-beeld", scene: "merkconsistentie-in-beeld", version: 2, title: "Merkconsistentie in beeld", kind: "exercise", minutes: 30, summary: "Maak een beeldstijlgids van vijf regels en genereer drie beelden die eraan voldoen." },
       ],
       quiz: [
-        { id: "c5m4q1", kind: "scenario", prompt: "Je genereert een beeld dat sterk lijkt op het werk van een bekende fotograaf. Gebruik je het?", options: [{ id: "a", text: "Ja, het is gegenereerd" }, { id: "b", text: "Nee: herkenbare stijlkopieën zijn een reputatie- en juridisch risico", correct: true }, { id: "c", text: "Alleen op social" }], explanation: "Gegenereerd betekent niet vrij van rechten of van reputatieschade. Werk vanuit je eigen stijlgids, niet vanuit de stijl van een ander." },
+        { id: "c5m4q1", kind: "scenario", prompt: "Je genereert een beeld dat sterk lijkt op het werk van een bekende fotograaf. Gebruik je het?", options: [{ id: "a", text: "Ja, het is gegenereerd" }, { id: "b", text: "Nee: herkenbare stijlkopieën zijn een reputatie- en juridisch risico", correct: true }, { id: "c", text: "Alleen op sociale media" }], explanation: "Gegenereerd betekent niet vrij van rechten of van reputatieschade. Werk vanuit je eigen stijlgids, niet vanuit de stijl van een ander." },
         { id: "c5m4q2", kind: "reflection", prompt: "Welke vijf regels beschrijven jouw beeldstijl?", explanation: "Kleur, licht, compositie, onderwerp, wat nooit. Dat is genoeg voor consistentie." },
       ],
     },
@@ -83,10 +83,10 @@ export const aiContent: Course = {
       promise: "Je maakt korte video en audio zonder studio.",
       lessons: [
         { slug: "scripts-storyboards-en-stem", scene: "script-storyboard-stem", version: 2, title: "Scripts, storyboards en stem", kind: "explain", minutes: 14, summary: "Van tekst naar script naar beeldvolgorde. Waar AI helpt en waar je zelf voor de camera moet." },
-        { slug: "short-form-hergebruik-en-ondertitels", scene: "short-form-hergebruik-en-ondertitels", version: 2, title: "Short-form hergebruik en ondertitels", kind: "read", minutes: 12, summary: "Eén lange opname wordt tien korte. Ondertitels als standaard, niet als extra." },
+        { slug: "short-form-hergebruik-en-ondertitels", scene: "short-form-hergebruik-en-ondertitels", version: 2, title: "Korte video's, hergebruik en ondertitels", kind: "read", minutes: 12, summary: "Eén lange opname wordt tien korte. Ondertitels als standaard, niet als extra." },
       ],
       quiz: [
-        { id: "c5m5q1", kind: "single", prompt: "Wat is de beste bron voor short-form video voor een klein bedrijf?", options: [{ id: "a", text: "Volledig gegenereerde video" }, { id: "b", text: "Een echte, langere opname van jezelf, opgeknipt en ondertiteld", correct: true }, { id: "c", text: "Stockvideo" }], explanation: "Vertrouwen komt van een echt gezicht. AI helpt bij script, knippen en ondertitelen — niet bij het vervangen van jou." },
+        { id: "c5m5q1", kind: "single", prompt: "Wat is de beste bron voor korte video's voor een klein bedrijf?", options: [{ id: "a", text: "Volledig gegenereerde video" }, { id: "b", text: "Een echte, langere opname van jezelf, opgeknipt en ondertiteld", correct: true }, { id: "c", text: "Stockvideo" }], explanation: "Vertrouwen komt van een echt gezicht. AI helpt bij script, knippen en ondertitelen — niet bij het vervangen van jou." },
       ],
     },
     {
@@ -94,7 +94,7 @@ export const aiContent: Course = {
       title: "Hergebruik",
       promise: "Eén interview wordt tien contentstukken.",
       lessons: [
-        { slug: "van-een-expertinterview-naar-tien-stukken", scene: "interview-naar-tien-stukken", version: 2, title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, sales-onepager en twee quotes — uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
+        { slug: "van-een-expertinterview-naar-tien-stukken", scene: "interview-naar-tien-stukken", version: 2, title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, een verkoopblad en twee citaten — uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
       ],
       quiz: [
         { id: "c5m6q1", kind: "single", prompt: "Wat is de beste bron voor hergebruik?", options: [{ id: "a", text: "Een al gegenereerd artikel" }, { id: "b", text: "Een echt gesprek of interview met eigen kennis en voorbeelden", correct: true }, { id: "c", text: "Een persbericht" }], explanation: "Hergebruik vermenigvuldigt wat erin zit. Steek er iets origineels in, dan komen er tien originele stukken uit. Steek er AI-tekst in, dan krijg je tien keer niets." },
@@ -105,7 +105,7 @@ export const aiContent: Course = {
       title: "Contentworkflow",
       promise: "Je hebt een proces dat volgende maand ook nog draait.",
       lessons: [
-        { slug: "idee-brief-concept-review-publiceren-hergebruiken-meten", scene: "contentworkflow-zeven-stappen", version: 2, title: "Idee → brief → concept → review → publiceren → hergebruiken → meten", kind: "explain", minutes: 16, summary: "Zeven stappen, met per stap wie het doet, hoe lang het duurt en wat de controle is." },
+        { slug: "idee-brief-concept-review-publiceren-hergebruiken-meten", scene: "contentworkflow-zeven-stappen", version: 2, title: "Idee → briefing → concept → review → publiceren → hergebruiken → meten", kind: "explain", minutes: 16, summary: "Zeven stappen, met per stap wie het doet, hoe lang het duurt en wat de controle is." },
         { slug: "eindproject-30-day-content-engine", scene: "eindproject-30-day-content-engine", version: 2, title: "Eindproject: Contentplan van 30 dagen", kind: "project", minutes: 60, summary: "Pijlers, kalender, workflow, stemprofiel en sjablonen in één systeem dat je deze maand start." },
       ],
       quiz: [

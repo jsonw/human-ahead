@@ -1202,7 +1202,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
         ],
         takeaway: "Elk thema hangt aan een letterlijk zinsdeel, zodat je het kunt terugzoeken.",
       },
-      body: ["Laat het model eerst acht à tien thema's voorstellen en kort die lijst in tot hij klopt met jouw bedrijf. Draai dan de classificatie: tabel met nummer, thema, lading, letterlijk zinsdeel. Meer dan honderd uitingen? Batches van veertig, met dezelfde themalijst."],
+      body: ["Laat het model eerst acht à tien thema's voorstellen en kort die lijst in tot hij klopt met jouw bedrijf. Draai dan de classificatie: tabel met nummer, thema, lading, letterlijk zinsdeel. Meer dan honderd uitingen? Porties van veertig, met dezelfde themalijst."],
       lead: "Het model geeft elke uiting een thema. Kijk hoe je de themalijst eerst zelf goedkeurt.",
       takeaway: "Elk thema hangt aan een letterlijk zinsdeel, zodat je het kunt terugzoeken.",
       story: [
@@ -1223,7 +1223,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
         b: { label: "Wat in de tabel staat", tone: "weak", lines: ["'De kosten waren onduidelijk.'"] },
         takeaway: "Hetzelfde idee, maar niet de woorden van de klant. Een parafrase is geen citaat.",
       },
-      body: ["Pak vijf willekeurige rijen en zoek het citaat op in je bronbestand. Staat het er woord voor woord? Zo niet, dan herformuleert het model. Zeg het expliciet en draai de batch opnieuw. Een geparafraseerd citaat is geen citaat."],
+      body: ["Pak vijf willekeurige rijen en zoek het citaat op in je bronbestand. Staat het er woord voor woord? Zo niet, dan herformuleert het model. Zeg het expliciet en draai die portie opnieuw. Een geparafraseerd citaat is geen citaat."],
       lead: "Sam controleert of de citaten in de tabel echt zijn wat klanten schreven.",
       takeaway: "Een parafrase is geen citaat. Controleer steekproefsgewijs tegen de bron.",
       story: [
@@ -1775,12 +1775,12 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     takeaway: "Een vaste volgorde en een controle, die je in de volgende les gebruikt om varianten te maken.",
   },
   objective: "Eén briefing in een project, de landingspagina eerst, daarna de kanalen die ernaartoe leiden.",
-  outcomes: ["Hoe je uit één briefing een landingspagina-concept, een e-mailreeks van drie, socialposts en betaalde varianten laat maken.", "Waar een model afdrijft van de briefing, en hoe je dat ziet voordat het in alle kanalen zit.", "De volgorde die werkt: eerst de pagina waar alles naartoe leidt, dan de kanalen."],
+  outcomes: ["Hoe je uit één briefing een landingspagina-concept, een e-mailreeks van drie, posts voor sociale media en betaalde varianten laat maken.", "Waar een model afdrijft van de briefing, en hoe je dat ziet voordat het in alle kanalen zit.", "De volgorde die werkt: eerst de pagina waar alles naartoe leidt, dan de kanalen."],
   objects: [
     { id: "briefing", kind: "folder", label: "Briefing", sub: "Studio Noord, zes documenten", about: "De map met zes documenten waar elke uiting van de campagne uit komt.", at: at(-5.4, 0) },
     { id: "ai", kind: "assistant", label: "Assistent", sub: "niet verzinnen, wel vragen", about: "Eén assistent in een project, met de opdracht niets te verzinnen en wel te vragen.", at: at(-2.4, 0) },
     { id: "mail", kind: "email", label: "E-mailreeks", sub: "drie mails naar de pagina", about: "Drie mails die elk één deel van de boodschap dragen en naar de pagina leiden.", at: at(0.8, -5.4) },
-    { id: "social", kind: "chat", label: "Socialposts", sub: "één onderbouwing per post", about: "Vier posts, elk vanuit een projectvoorbeeld met offerteprijs en eindfactuur.", at: at(0.8, 0) },
+    { id: "social", kind: "chat", label: "Posts", sub: "één onderbouwing per post", about: "Vier posts, elk vanuit een projectvoorbeeld met offerteprijs en eindfactuur.", at: at(0.8, 0) },
     { id: "ads", kind: "image", label: "Advertenties", sub: "hoofdbelofte in tien woorden", about: "Drie advertentievarianten die alleen de hoofdbelofte dragen.", at: at(0.8, 5.4) },
     { id: "pagina", kind: "browser", label: "Landingspagina", sub: "draagt de hele hiërarchie", about: "Het eindpunt van de campagne en de enige uiting die de hele boodschap draagt.", at: at(4, 0) },
     { id: "actie", kind: "calendar", label: "Inventarisatie", sub: "gratis, op locatie", about: "De ene actie waar alles naartoe leidt.", at: at(7, 0) },
@@ -1798,17 +1798,17 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
         rows: [
           ["Landingspagina", "1", "draagt de hele boodschap"],
           ["E-mails", "3", "leiden naar de pagina"],
-          ["Socialposts", "4", "één onderbouwing per post"],
+          ["LinkedIn-posts", "4", "één onderbouwing per post"],
           ["Advertenties", "3", "alleen de hoofdbelofte"],
         ],
         takeaway: "Alles komt uit één briefing en één idee: 'Alles inclusief, ook de vloer.'",
       },
-      body: ["Eén assistent, één project waarin de briefing van Studio Noord staat. Daaruit komen een landingspagina, drie e-mails, vier socialposts en drie advertentievarianten. Per stuk vragen we alleen om de vorm. Het idee: 'Alles inclusief, ook de vloer.'"],
+      body: ["Eén assistent, één project waarin de briefing van Studio Noord staat. Daaruit komen een landingspagina, drie e-mails, vier LinkedIn-posts en drie advertentievarianten. Per stuk vragen we alleen om de vorm. Het idee: 'Alles inclusief, ook de vloer.'"],
       lead: "Kijk wat er uit één briefing voor Studio Noord komt.",
       takeaway: "Alles komt uit één briefing en één idee: 'Alles inclusief, ook de vloer.'",
       story: [
         { at: "briefing", show: ["briefing"], tag: "voorbeeld", say: "Studio Noord heeft één briefing, met één idee.", lines: ["'Alles inclusief, ook de vloer.'"] },
-        { at: "ai", show: ["ai"], tag: "voorbeeld", say: "Eén assistent maakt daaruit alle uitingen. Per stuk vragen we alleen om de vorm.", lines: ["1 landingspagina: draagt de hele boodschap", "3 e-mails: leiden naar de pagina", "4 socialposts: één onderbouwing per post", "3 advertenties: alleen de hoofdbelofte"] },
+        { at: "ai", show: ["ai"], tag: "voorbeeld", say: "Eén assistent maakt daaruit alle uitingen. Per stuk vragen we alleen om de vorm.", lines: ["1 landingspagina: draagt de hele boodschap", "3 e-mails: leiden naar de pagina", "4 LinkedIn-posts: één onderbouwing per post", "3 advertenties: alleen de hoofdbelofte"] },
       ],
     },
     {
@@ -1820,17 +1820,17 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
         title: "De instructie van het project",
         at: "ai",
         name: "Projectinstructie",
-        lines: ["Bronnen: canvas, vijf pijnpunten, boodschaphiërarchie, stemprofiel, kanaalplan, briefing.", "Verzin geen cijfers, cases of beloftes die er niet in staan.", "Volg het stemprofiel.", "Vraag als iets ontbreekt."],
+        lines: ["Bronnen: canvas, vijf pijnpunten, boodschaphiërarchie, stemprofiel, kanaalplan, briefing.", "Verzin geen cijfers, klantverhalen of beloftes die er niet in staan.", "Volg het stemprofiel.", "Vraag als iets ontbreekt."],
         highlight: [1, 3],
         takeaway: "Wie niet mag verzinnen en wel mag vragen, vraagt. Zo kwam de vraag naar voorbeeldprojecten.",
       },
-      body: ["Zes documenten: strategiecanvas, vijf pijnpunten, boodschaphiërarchie met bezwarentabel, stemprofiel, kanaalplan, campagnebriefing. Als instructie: 'Verzin geen cijfers, cases of beloftes die er niet in staan. Volg het stemprofiel. Vraag als iets ontbreekt.' Een model dat niet mag verzinnen en wel mag vragen, vraagt."],
+      body: ["Zes documenten: strategiecanvas, vijf pijnpunten, boodschaphiërarchie met bezwarentabel, stemprofiel, kanaalplan, campagnebriefing. Als instructie: 'Verzin geen cijfers, klantverhalen of beloftes die er niet in staan. Volg het stemprofiel. Vraag als iets ontbreekt.' Een model dat niet mag verzinnen en wel mag vragen, vraagt."],
       callout: { title: "De eerste vraag van het model", body: "Welke projecten mag het als voorbeeld noemen? Dat staat niet in de briefing. Er komt een document bij met twee projecten waarvoor Sam toestemming heeft, met offerteprijs en eindfactuur. Zonder dat document had het model er een verzonnen." },
       lead: "De briefing gaat in een project, met een korte instructie.",
       takeaway: "Verbied het verzinnen en sta vragen toe. Dan zie je wat er in de briefing ontbreekt.",
       story: [
         { at: "briefing", say: "Zes documenten gaan samen in één project.", lines: ["Strategiecanvas en vijf pijnpunten", "Boodschaphiërarchie met bezwarentabel", "Stemprofiel en kanaalplan", "Campagnebriefing"] },
-        { at: "ai", flow: [{ from: "briefing", to: "ai", kind: "exchange", tone: "data" }], state: { ai: "ok", briefing: "ok" }, tag: "voorbeeld", say: "De instructie van het project is kort.", lines: ["'Verzin geen cijfers, cases of beloftes die er niet in staan.'", "'Volg het stemprofiel.'", "'Vraag als iets ontbreekt.'"] },
+        { at: "ai", flow: [{ from: "briefing", to: "ai", kind: "exchange", tone: "data" }], state: { ai: "ok", briefing: "ok" }, tag: "voorbeeld", say: "De instructie van het project is kort.", lines: ["'Verzin geen cijfers, klantverhalen of beloftes die er niet in staan.'", "'Volg het stemprofiel.'", "'Vraag als iets ontbreekt.'"] },
         { at: "ai", tag: "voorbeeld", say: "De eerste vraag van het model: welke projecten mag het als voorbeeld noemen? Dat stond niet in de briefing.", lines: ["Er komt een document bij: twee projecten met toestemming, met offerteprijs en eindfactuur", "Zonder dat document had het model er een kunnen verzinnen"] },
       ],
     },
@@ -2313,7 +2313,7 @@ export const avgEnPersonalisatieScene = buildScene({
         takeaway: "Rechts staat alleen extra risico en extra uitleg.",
       },
       body: ["Voor het segment 'heeft een berekening aangevraagd en is stil' heb je nodig: dat de aanvraag er was en de datum. Geen leeftijd, geen gezinssituatie, geen woonwijk. Minder data is minder risico en minder uitleg."],
-      callout: { title: "Openbaar is niet vrij", body: "Dat iets openbaar op internet staat, betekent niet dat jij het mag verzamelen en gebruiken voor marketing. Het blijven persoonsgegevens. Voor AI-tools die 'leads verrijken' met openbare data geldt dat onverminderd. De tool doet het; jij bent verantwoordelijk." },
+      callout: { title: "Openbaar is niet vrij", body: "Dat iets openbaar op internet staat, betekent niet dat jij het mag verzamelen en gebruiken voor marketing. Het blijven persoonsgegevens. Voor AI-tools die profielen van mogelijke klanten 'verrijken' met openbare data geldt dat onverminderd. De tool doet het; jij bent verantwoordelijk." },
       lead: "De derde vraag: gebruik je niet meer gegevens dan nodig?",
       takeaway: "Minder gegevens is minder risico en minder uitleg.",
       story: [
@@ -2439,7 +2439,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
     { id: "kosten", kind: "spreadsheet", label: "Kosten", sub: "advertenties, tools, eigen uren", about: "Alles wat marketing en verkoop in een periode kosten, ook je eigen uren en tools.", at: at(-4.6, -4.6) },
     { id: "klant", kind: "customer", label: "Nieuwe klant", sub: "advertentie, zoeken, buurman, mail", about: "Een nieuwe klant die via meerdere wegen bij je kwam, in een verhouding die niemand kent.", at: at(-2, 0) },
     { id: "cac", kind: "report", label: "CAC", sub: "naast wat een klant opbrengt", about: "Wat één nieuwe klant je kost, pas zinvol naast wat een klant opbrengt.", at: at(0, -4.6) },
-    { id: "dashboard", kind: "monitor", label: "Dashboard", sub: "rekenregel: laatste klik", about: "Je analytics, die één rekenregel kiest en die als feit presenteert.", at: at(4.8, -4.6) },
+    { id: "dashboard", kind: "monitor", label: "Dashboard", sub: "rekenregel: laatste klik", about: "Je statistiekentool, die één rekenregel kiest en die als feit presenteert.", at: at(4.8, -4.6) },
     { id: "bronvraag", kind: "chat", label: "Bronvraag", sub: "'hoe ben je bij ons gekomen?'", about: "De vraag op je formulier of in het eerste gesprek: hoe kwam je bij ons?", at: at(0, 4.6) },
     { id: "experiment", kind: "eval", label: "Experiment", sub: "één verschil, vooraf vastgelegd", about: "Eén vergelijking per campagne, met vooraf vastgelegd wat 'beter' is.", at: at(4.4, 4.6) },
   ],
@@ -2512,13 +2512,13 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
         ],
         takeaway: "Vijf stappen droegen bij. De tool noemt er één, omdat de rekenregel dat zo wil.",
       },
-      body: ["Een klant ziet je advertentie, zoekt een week later je naam, leest de landingspagina, praat met zijn buurman en vult het formulier in via een link in de mail. Je analytics zegt: de mail. De waarheid: alle vijf, in een verhouding die niemand kent. Elke tool kiest een rekenregel en presenteert die als feit."],
+      body: ["Een klant ziet je advertentie, zoekt een week later je naam, leest de landingspagina, praat met zijn buurman en vult het formulier in via een link in de mail. Je statistiekentool zegt: de mail. De waarheid: alle vijf, in een verhouding die niemand kent. Elke tool kiest een rekenregel en presenteert die als feit."],
       callout: { title: "Wat je wel en niet kunt weten", body: "Totaal, aanvragen vóór en na: betrouwbaar. Per bron, grof: indicatie. Per uiting: gok. Exacte bijdrage van elk kanaal aan elke klant: onkenbaar." },
       lead: "Een klant zet vijf stappen voordat hij het formulier invult. Kijk welke stap het dashboard beloont.",
       takeaway: "Precies toewijzen per kanaal kan niet. Wat je wel kunt weten, is grover.",
       story: [
         { at: "klant", tag: "voorbeeld", say: "Een klant zet vijf stappen voordat hij het formulier invult.", lines: ["Ziet een advertentie, en zoekt een week later de naam op", "Leest de landingspagina", "Praat erover met de buurman", "Vult het formulier in via een link in de mail"] },
-        { at: "dashboard", flow: [{ from: "klant", to: "dashboard", tone: "event" }], state: { dashboard: "warn" }, tag: "definitie", say: "Attributie is bepalen welk kanaal een aanvraag opleverde. Je analytics zegt: de mail, omdat de rekenregel de laatste klik telt." },
+        { at: "dashboard", flow: [{ from: "klant", to: "dashboard", tone: "event" }], state: { dashboard: "warn" }, tag: "definitie", say: "Attributie is bepalen welk kanaal een aanvraag opleverde. Je statistiekentool zegt: de mail, omdat de rekenregel de laatste klik telt." },
         { at: "dashboard", tag: "let-op", say: "In werkelijkheid droegen alle vijf bij, in een verhouding die niemand kent. Elke tool kiest een rekenregel en brengt die als feit." },
         { at: "dashboard", say: "Wat je wel en niet kunt weten.", lines: ["Totaal, aanvragen voor en na: betrouwbaar", "Per bron, grof: een indicatie", "Per uiting: een gok", "Exacte bijdrage van elk kanaal aan elke klant: niet te weten"] },
       ],
@@ -2646,7 +2646,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
   ],
 });
 
-/** Module 6 · Eindproject: Groeicampagne van 30 dagen (project). Patroon: deliverables en hun samenhang. */
+/** Module 6 · Eindproject: Groeicampagne van 30 dagen (project). Patroon: opleveringen en hun samenhang. */
 export const eindproject30DayGrowthCampaignScene = buildScene({
   id: "eindproject-30-day-growth-campaign",
   title: "Groeicampagne van 30 dagen",
@@ -2657,8 +2657,8 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     doing: "Je volgt Sam van Studio Noord, die zijn document laat testen door een assistent in de rol van uitvoerder. Daarna beslis je wat je doet met een tegenstrijdigheid.",
     takeaway: "Een campagnedocument dat je op dag 1 kunt starten. Op dag 30 vergelijk je met de nulmeting en neem je één les mee.",
   },
-  objective: "Zes deliverables in één document die op elkaar steunen, getest door iemand die het zonder jou moet uitvoeren.",
-  outcomes: ["Zes deliverables, één document, één voorblad. Iemand anders moet het kunnen uitvoeren.", "AI leest als criticus en speelt de uitvoerder; het schrijft geen onderdeel.", "Drie tests vóór dag 1: dag-1-test, meettest, afwijkingstest.", "Op dag 30 vergelijk je met de nulmeting en neem je één les mee."],
+  objective: "Zes opleveringen in één document die op elkaar steunen, getest door iemand die het zonder jou moet uitvoeren.",
+  outcomes: ["Zes opleveringen, één document, één voorblad. Iemand anders moet het kunnen uitvoeren.", "AI leest als criticus en speelt de uitvoerder; het schrijft geen onderdeel.", "Drie tests vóór dag 1: dag-1-test, meettest, afwijkingstest.", "Op dag 30 vergelijk je met de nulmeting en neem je één les mee."],
   objects: [
     { id: "strategie", kind: "canvas", label: "Strategie", sub: "één pagina, zes vakken", about: "Het canvas uit module 1, waar elk ander onderdeel op moet steunen.", at: at(-3.6, -5.6) },
     { id: "pijnpunten", kind: "chunks", label: "Pijnpunten", sub: "vijf, in letterlijke klanttaal", about: "Wat klanten letterlijk zeiden, uit je onderzoek in module 2.", at: at(0, -5.6) },
@@ -2671,7 +2671,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
   steps: [
     {
       id: "zes",
-      title: "Zes deliverables, één document",
+      title: "Zes opleveringen, één document",
       badge: "idee",
       example: {
         kind: "doc",
@@ -2849,7 +2849,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Zes deliverables, één document, één voorblad. Iemand anders moet het kunnen uitvoeren. AI leest als criticus en speelt de uitvoerder; het schrijft geen onderdeel. Drie tests vóór dag 1: dag-1-test, meettest, afwijkingstest. Op dag 30 vergelijk je met de nulmeting en neem je één les mee. Dat is het rendement."],
+      body: ["Zes opleveringen, één document, één voorblad. Iemand anders moet het kunnen uitvoeren. AI leest als criticus en speelt de uitvoerder; het schrijft geen onderdeel. Drie tests vóór dag 1: dag-1-test, meettest, afwijkingstest. Op dag 30 vergelijk je met de nulmeting en neem je één les mee. Dat is het rendement."],
       lead: "Wat je meeneemt uit de hele cursus.",
       takeaway: "Een campagne die iemand anders kan uitvoeren, en na dertig dagen één les.",
       story: [

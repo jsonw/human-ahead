@@ -20,7 +20,7 @@ Drie tot vijf pijlers, in de woorden van de klant. Per pijler één kernidee voo
 
 ## 2. Verdeling over de maand
 
-Een werkbare maand voor een klein bedrijf: één of twee kernstukken (artikel of lang interview), vier tot acht posts, één nieuwsbrief, drie tot vijf clips, plus de afgeleiden die direct geld opleveren (onepager, FAQ-update). Kernstukken in week 1 en 2, zodat de afgeleiden erna kunnen volgen. Week 4 lichter: daar zit het meetmoment.
+Een werkbare maand voor een klein bedrijf: één of twee kernstukken (artikel of lang interview), vier tot acht posts, één nieuwsbrief, drie tot vijf clips, plus de afgeleiden die direct geld opleveren (verkoopblad, bijgewerkte FAQ). Kernstukken in week 1 en 2, zodat de afgeleiden erna kunnen volgen. Week 4 lichter: daar zit het meetmoment.
 
 | Vorm | Gepland aantal | Gehaald |
 |---|---|---|
@@ -28,13 +28,13 @@ Een werkbare maand voor een klein bedrijf: één of twee kernstukken (artikel of
 | Post | | |
 | Nieuwsbrief | | |
 | Clip | | |
-| Onepager of FAQ-update | | |
+| Verkoopblad of bijgewerkte FAQ | | |
 
 ## 3. De kalender
 
 Per rij: datum, pijler, kernidee, vorm, kanaal, volgende stap, status. De kolommen "kanaal" en "volgende stap" zijn vraag 5 en 6 van de contentbriefing. Kun je ze niet invullen, dan gaat de rij eruit. Een lege dag is beter dan een stuk zonder reden.
 
-Status: idee → brief → concept → review → gepland → gepubliceerd → gemeten.
+Status: idee → briefing → concept → review → gepland → gepubliceerd → gemeten.
 
 ### Week 1 — kernstuk 1
 
@@ -60,7 +60,7 @@ Status: idee → brief → concept → review → gepland → gepubliceerd → g
 |---|---|---|---|---|---|---|
 | | | | Post | | | |
 | | | | Clip | | | |
-| | | | FAQ of onepager | | | |
+| | | | FAQ of verkoopblad | | | |
 | | | | Post | | | |
 
 ### Week 4 — licht, meetmoment
@@ -69,7 +69,7 @@ Status: idee → brief → concept → review → gepland → gepubliceerd → g
 |---|---|---|---|---|---|---|
 | | | | Clip | | | |
 | | | | Post | | | |
-| | | | Quote | | | |
+| | | | Citaat | | | |
 | | | Meetmoment, 20 min | | | | |
 
 ## 4. Workflow: wie, tijdslot, plafond, controle
@@ -79,8 +79,8 @@ Zeven stappen. "Wie" mag steeds dezelfde naam zijn; dan vul je tijdsloten in en 
 | Stap | Wie of tijdslot | Tijdplafond | Controlevraag (moet ja zijn) |
 |---|---|---|---|
 | 1. Idee | | 20 min per maand | Valt het onder een pijler? Is het een letterlijke klantvraag? |
-| 2. Brief | | 15 min per stuk | Zes vragen beantwoord, eigen materiaal erbij? |
-| 3. Concept | | 10 min per stuk | Outline goedgekeurd vóór tekst? Alleen uit materiaal? |
+| 2. Briefing | | 15 min per stuk | Zes vragen beantwoord, eigen materiaal erbij? |
+| 3. Concept | | 10 min per stuk | Opzet goedgekeurd vóór tekst? Alleen uit materiaal? |
 | 4. Review | | 15–30 min per stuk | Redactiepas gedaan, correcties in het logboek? |
 | 5. Publiceren | | 10 min per stuk | Kop, intro, volgende stap, datum uit de kalender? |
 | 6. Hergebruiken | | 30 min per kernstuk | Eén invalshoek per afgeleide, eigen zes vragen? |
@@ -106,4 +106,4 @@ ______________________________________________
 
 ## Zo gebruik je dit
 
-Vul eerst de pijlers, dan de verdeling, dan de rijen. Laat de testweek draaien: dag 1 idee en brief binnen het plafond, dag 1 of 2 concept, dag 3 review, dag 4 of 5 publiceren plus twee afgeleiden. Noteer welke stap wrijving gaf en pas die ene stap aan, niet de hele engine. Na het meetmoment maak je v2 van deze kalender voor de volgende maand en bewaar je v1.
+Vul eerst de pijlers, dan de verdeling, dan de rijen. Laat de testweek draaien: dag 1 idee en briefing binnen het plafond, dag 1 of 2 concept, dag 3 review, dag 4 of 5 publiceren plus twee afgeleiden. Noteer welke stap wrijving gaf en pas die ene stap aan, niet het hele systeem. Na het meetmoment maak je v2 van deze kalender voor de volgende maand en bewaar je v1.

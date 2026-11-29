@@ -8,7 +8,7 @@ Acht prompts om reviews, interviews en bezwaren te sorteren zonder dat de samenv
 
 - [ ] Namen, mailadressen en bedrijfsnamen van klanten verwijderd; vervangen door 'klant' of 'bedrijf X'
 - [ ] Eén uiting per regel, met bron en datum
-- [ ] Meer dan honderd uitingen: batches van veertig, dezelfde themalijst voor elke batch
+- [ ] Meer dan honderd uitingen: porties van veertig, dezelfde themalijst voor elke portie
 - [ ] Na elke ronde vijf citaten steekproefsgewijs teruggezocht in de bron, woord voor woord
 
 ## 1. Thema's voorstellen
@@ -120,7 +120,7 @@ Pijnpunten: {pijnpunten}
 Afhakers: {afhakers}
 ```
 
-Elke lege bewijscel is een actie vóór de campagne (klant bellen voor een case met naam, cijfer tellen, garantie op papier) of een eerlijk antwoord op je pagina.
+Elke lege bewijscel is een actie vóór de campagne (klant bellen voor een klantverhaal met naam, cijfer tellen, garantie op papier) of een eerlijk antwoord op je pagina.
 
 ## Vaste slotregel
 
@@ -128,4 +128,4 @@ Elke lege bewijscel is een actie vóór de campagne (klant bellen voor een case 
 
 ## Snelle test
 
-Pak vijf willekeurige rijen uit de tabel en zoek het citaat op in je bronbestand. Staat het er niet woord voor woord, dan herformuleert het model; zeg het expliciet en draai de batch opnieuw. Een geparafraseerd citaat is een verzonnen citaat.
+Pak vijf willekeurige rijen uit de tabel en zoek het citaat op in je bronbestand. Staat het er niet woord voor woord, dan herformuleert het model; zeg het expliciet en draai die portie opnieuw. Een geparafraseerd citaat is een verzonnen citaat.

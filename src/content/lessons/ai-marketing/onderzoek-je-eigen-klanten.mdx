@@ -1,8 +1,8 @@
-Je weet hoe review mining werkt en waar het misgaat. Nu doe je het voor je eigen bedrijf. Het eindresultaat is klein en hard: vijf pijnpunten, elk in een zin die een klant letterlijk heeft gezegd, met erbij hoe vaak het voorkwam en wie je nog niet hebt gehoord.
+Je weet hoe je reviews uitpluist en waar het misgaat. Nu doe je het voor je eigen bedrijf. Het eindresultaat is klein en hard: vijf pijnpunten, elk in een zin die een klant letterlijk heeft gezegd, met erbij hoe vaak het voorkwam en wie je nog niet hebt gehoord.
 
 ## Wat je maakt
 
-Een document van één pagina: vijf pijnpunten in klanttaal, elk met een letterlijk citaat, een indicatie van hoe vaak het terugkwam, en een regel over de betrouwbaarheid. Dit is deliverable twee van het eindproject en de grondstof voor je boodschaphiërarchie in module 3.
+Een document van één pagina: vijf pijnpunten in klanttaal, elk met een letterlijk citaat, een indicatie van hoe vaak het terugkwam, en een regel over de betrouwbaarheid. Dit is oplevering twee van het eindproject en de grondstof voor je boodschaphiërarchie in module 3.
 
 <WorkflowMap title="Van losse uitingen naar vijf pijnpunten" nodes={[
   { kind: "input", label: "Reviews, mails, gesprekken, afhakers" },
@@ -29,13 +29,13 @@ Haal namen, mailadressen, bedrijfsnamen van klanten en andere herleidbare detail
 </BuildStep>
 
 <BuildStep n={3} title="Classificeer met de template uit les 1" minutes={8}>
-Gebruik de prompt Review-classificatie uit de les over review mining. Laat het model eerst zelf acht à tien thema's voorstellen op basis van een snelle lezing; kort die lijst in of pas hem aan tot hij klopt met jouw bedrijf. Draai daarna de classificatie: tabel met nummer, thema, lading, letterlijk zinsdeel.
+Gebruik de prompt Review-classificatie uit de les over reviews uitpluizen. Laat het model eerst zelf acht à tien thema's voorstellen op basis van een snelle lezing; kort die lijst in of pas hem aan tot hij klopt met jouw bedrijf. Draai daarna de classificatie: tabel met nummer, thema, lading, letterlijk zinsdeel.
 
-Meer dan honderd uitingen? Doe het in batches van veertig en gebruik dezelfde themalijst voor elke batch.
+Meer dan honderd uitingen? Doe het in porties van veertig en gebruik dezelfde themalijst voor elke portie.
 </BuildStep>
 
 <WatchPoint at="de kolom met citaten">
-Pak vijf willekeurige rijen uit de tabel en zoek het citaat op in je bronbestand. Staat het er woord voor woord? Zo niet, dan herformuleert het model. Zeg het expliciet ("het zinsdeel moet letterlijk uit de uiting komen, kopieer het") en draai de batch opnieuw. Een geparafraseerd citaat is geen citaat.
+Pak vijf willekeurige rijen uit de tabel en zoek het citaat op in je bronbestand. Staat het er woord voor woord? Zo niet, dan herformuleert het model. Zeg het expliciet ("het zinsdeel moet letterlijk uit de uiting komen, kopieer het") en draai die portie opnieuw. Een geparafraseerd citaat is geen citaat.
 </WatchPoint>
 
 <BuildStep n={4} title="Tel en zoek de kleine, felle thema's" minutes={5}>

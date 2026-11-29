@@ -38,8 +38,8 @@ function recommend(g: Goal, s: Size, t: Tech, p: Privacy, b: Budget): Rec[] {
     out.push(assistant);
   }
   if (g === "klantcontact") {
-    out.push({ category: "Je bestaande helpdesk- of mailtool met AI-conceptantwoorden", why: "Begin bij niveau 2: concept voor de medewerker, mens verstuurt. Pas later zelfservice met escalatie.", course: "ai-klantcontact", courseTitle: "AI voor klantcontact & KCC", caution: "Een chatbot zonder kennisbank verzint. Eerst dertig vragen met één antwoord per vraag." });
-    if (s !== "solo") out.push({ category: "Kennisbank met zoekfunctie (RAG)", why: "De bron waaruit de assistent antwoordt. Met eigenaar per onderwerp en datum.", course: "ai-klantcontact", courseTitle: "AI voor klantcontact & KCC" });
+    out.push({ category: "Je bestaande helpdesk- of mailtool met AI-conceptantwoorden", why: "Begin bij niveau 2: concept voor de medewerker, mens verstuurt. Pas later zelfservice met escalatie.", course: "ai-klantcontact", courseTitle: "AI voor klantcontact", caution: "Een chatbot zonder kennisbank verzint. Eerst dertig vragen met één antwoord per vraag." });
+    if (s !== "solo") out.push({ category: "Kennisbank met zoekfunctie (RAG)", why: "De bron waaruit de assistent antwoordt. Met eigenaar per onderwerp en datum.", course: "ai-klantcontact", courseTitle: "AI voor klantcontact" });
   }
   if (g === "bouwen") {
     out.push(t === "hoog" ? { category: "AI-codeerassistent in een editor", why: "Je leest code mee; de assistent schrijft en verklaart. Snelste route als iemand het kan beoordelen.", course: "bouwen-met-ai", courseTitle: "Bouwen met AI" } : { category: "Prompt-to-app-tool (beschrijf, bekijk, pas aan)", why: "Interne tools en prototypes zonder developer. Vier controles vóór echte data.", course: "bouwen-met-ai", courseTitle: "Bouwen met AI", caution: p !== "laag" ? "Met klant- of persoonsgegevens: laat toegangsregels (RLS) controleren vóór livegang." : undefined });

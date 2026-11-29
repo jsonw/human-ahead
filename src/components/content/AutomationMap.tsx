@@ -14,26 +14,26 @@ const areas: Area[] = [
     { task: "Campagnevarianten per kanaal uit één briefing", automation: 2, suitability: 3, risk: 1, oversight: "Mens kiest op criteria" },
     { task: "Advertentiebudget automatisch verdelen", automation: 3, suitability: 2, risk: 2, oversight: "Grenzen en wekelijkse controle" },
   ]},
-  { key: "sales", name: "Sales", tasks: [
-    { task: "Leads classificeren en routeren", automation: 3, suitability: 3, risk: 1, oversight: "Logging; wekelijks foutpercentage" },
+  { key: "sales", name: "Verkoop", tasks: [
+    { task: "Leads indelen en doorsturen", automation: 3, suitability: 3, risk: 1, oversight: "Logboek; wekelijks foutpercentage" },
     { task: "Gespreksvoorbereiding uit openbare bronnen", automation: 2, suitability: 3, risk: 1, oversight: "Mens leest vóór het gesprek" },
     { task: "Offertes opstellen uit een vast skelet", automation: 2, suitability: 2, risk: 2, oversight: "Bedragen handmatig gecontroleerd" },
     { task: "Follow-upmails versturen", automation: 2, suitability: 2, risk: 2, oversight: "Concept, mens verstuurt" },
   ]},
-  { key: "service", name: "Service", tasks: [
-    { task: "Triage van binnenkomende vragen", automation: 3, suitability: 3, risk: 1, oversight: "Foutlabels wekelijks bekeken" },
+  { key: "service", name: "Klantenservice", tasks: [
+    { task: "Binnenkomende vragen sorteren", automation: 3, suitability: 3, risk: 1, oversight: "Foutlabels wekelijks bekeken" },
     { task: "Conceptantwoorden op basis van kennisbank", automation: 2, suitability: 3, risk: 2, oversight: "Medewerker controleert en verstuurt" },
     { task: "Zelfservice-assistent voor klanten", automation: 3, suitability: 2, risk: 3, oversight: "Escalatie naar mens; steekproeven" },
     { task: "Klachten en gevoelige zaken afhandelen", automation: 1, suitability: 1, risk: 3, oversight: "Altijd een mens" },
   ]},
-  { key: "finance", name: "Finance", tasks: [
+  { key: "finance", name: "Financiën", tasks: [
     { task: "Gegevens uit inkoopfacturen halen", automation: 3, suitability: 2, risk: 2, oversight: "Bevestiging vóór boeking" },
     { task: "Managementtoelichting bij cijfers schrijven", automation: 2, suitability: 3, risk: 1, oversight: "Cijfers uit het systeem, tekst door mens gelezen" },
     { task: "Rekenen, afletteren, btw bepalen", automation: 1, suitability: 1, risk: 3, oversight: "Niet met een taalmodel; software rekent" },
     { task: "Betalingsherinneringen plannen", automation: 3, suitability: 2, risk: 2, oversight: "Uitzonderingen naar mens" },
   ]},
-  { key: "operations", name: "Operations", tasks: [
-    { task: "Afspraakbevestigingen en herinneringen", automation: 3, suitability: 3, risk: 1, oversight: "Ontdubbeling; logging" },
+  { key: "operations", name: "Bedrijfsvoering", tasks: [
+    { task: "Afspraakbevestigingen en herinneringen", automation: 3, suitability: 3, risk: 1, oversight: "Ontdubbeling; logboek" },
     { task: "Interne meldingen bij gebeurtenissen", automation: 3, suitability: 3, risk: 1, oversight: "Noodstop" },
     { task: "Processen documenteren uit gesprekken", automation: 2, suitability: 3, risk: 1, oversight: "Eigenaar keurt goed" },
     { task: "Planning en roostering", automation: 2, suitability: 2, risk: 2, oversight: "Mens beslist bij conflicten" },
@@ -52,9 +52,9 @@ const areas: Area[] = [
   ]},
   { key: "it", name: "IT", tasks: [
     { task: "Interne tools en dashboards bouwen", automation: 2, suitability: 2, risk: 2, oversight: "Beveiligingscheck vóór echte data" },
-    { task: "Systemen koppelen via workflows", automation: 3, suitability: 3, risk: 2, oversight: "Retries, logging, noodstop" },
+    { task: "Systemen koppelen via workflows", automation: 3, suitability: 3, risk: 2, oversight: "Opnieuw proberen, logboek, noodstop" },
     { task: "Code uitleggen en kleine aanpassingen", automation: 2, suitability: 2, risk: 2, oversight: "Iemand die het kan beoordelen" },
-    { task: "Toegangsrechten beheren", automation: 1, suitability: 1, risk: 3, oversight: "Mens; least privilege" },
+    { task: "Toegangsrechten beheren", automation: 1, suitability: 1, risk: 3, oversight: "Mens; zo min mogelijk rechten" },
   ]},
 ];
 

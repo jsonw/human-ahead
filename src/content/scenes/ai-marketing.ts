@@ -86,7 +86,7 @@ export const vierVragenScene = buildScene({
 
 export const reviewMiningScene = buildScene({
   id: "review-mining",
-  title: "Review mining: classificeren, tellen, lezen",
+  title: "Reviews uitpluizen: classificeren, tellen, lezen",
   opening: {
     about: "Hoe je honderden reviews en een handvol interviews terugbrengt tot thema's, pijnpunten en letterlijke klanttaal.",
     why: "Het probleem van je doelgroep haal je het best uit wat klanten al zeggen. Maar alleen als je het specifieke bewaart.",
@@ -266,7 +266,7 @@ export const groteIdeeScene = buildScene({
     { id: "landing", kind: "browser", label: "Landingspagina", sub: "rol: overtuigen", about: "De pagina die overtuigt, met de standen van echte huizen en een berekening." },
     { id: "mail", kind: "email", label: "Nieuwsbrief", sub: "rol: herinneren", about: "De nieuwsbrief die herinnert, met elke keer een ander huis uit februari." },
     { id: "social", kind: "image", label: "Advertentie", sub: "rol: aandacht", about: "De advertentie die aandacht trekt met één thermostaat en één datum." },
-    { id: "briefing", kind: "prompt", label: "Eén briefing", sub: "de enige input", about: "Het ene document met idee, boodschap, kanaalplan en stem, waaruit elke uiting komt." },
+    { id: "briefing", kind: "prompt", label: "Eén briefing", sub: "de enige bron", about: "Het ene document met idee, boodschap, kanaalplan en stem, waaruit elke uiting komt." },
   ],
   perRow: 3,
   steps: [
@@ -292,12 +292,12 @@ export const groteIdeeScene = buildScene({
         { at: "landing", flow: [["idee", "landing", "response"]], tag: "voorbeeld", say: "De landingspagina overtuigt, met de standen van echte huizen.", lines: ["Rol: overtuigen", "Boodschap: tien huizen, met bouwjaar en stand", "Actie: berekening aanvragen"] },
         { at: "mail", flow: [["idee", "mail", "response"]], tag: "voorbeeld", say: "De nieuwsbrief herinnert. Samen is het één campagne, geen losse acties.", lines: ["Rol: herinneren", "Boodschap: elke keer één huis uit februari", "Actie: gesprek plannen"] },
       ] },
-    { id: "briefing", title: "Eén briefing voor alle uitingen", badge: "voorbeeld", example: { kind: "doc", title: "Eén briefing als enige input", at: "briefing", name: "Campagnebriefing", lines: ["Idee: wat de thermostaat aangaf in februari", "Belofte: een warm huis, ook in de koudste week", "Onderbouwing: echte standen bij klanten, met bouwjaar", "Kanalen: advertentie trekt aandacht, landingspagina overtuigt, nieuwsbrief herinnert", "Stem: nuchter, getallen in plaats van bijvoeglijke naamwoorden"], highlight: [0], takeaway: "Elke uiting die hieruit komt, deelt hetzelfde idee en klinkt hetzelfde." }, body: ["Het idee, de boodschaphiërarchie, het kanaalplan en het stemprofiel in één briefing. Elke uiting die daaruit komt, is familie van de andere."],
+    { id: "briefing", title: "Eén briefing voor alle uitingen", badge: "voorbeeld", example: { kind: "doc", title: "Eén briefing als enige bron", at: "briefing", name: "Campagnebriefing", lines: ["Idee: wat de thermostaat aangaf in februari", "Belofte: een warm huis, ook in de koudste week", "Onderbouwing: echte standen bij klanten, met bouwjaar", "Kanalen: advertentie trekt aandacht, landingspagina overtuigt, nieuwsbrief herinnert", "Stem: nuchter, getallen in plaats van bijvoeglijke naamwoorden"], highlight: [0], takeaway: "Elke uiting die hieruit komt, deelt hetzelfde idee en klinkt hetzelfde." }, body: ["Het idee, de boodschaphiërarchie, het kanaalplan en het stemprofiel in één briefing. Elke uiting die daaruit komt, is familie van de andere."],
       lead: "Alles wat je bedacht, komt in één document. Kijk wat erin staat.",
       takeaway: "Elke uiting uit dezelfde briefing deelt hetzelfde idee en klinkt hetzelfde.",
       story: [
         { at: "briefing", flow: [["briefing", "idee", "data"]], state: { briefing: "ok" }, tag: "voorbeeld", say: "Idee, boodschap, kanaalplan en stem staan samen in één briefing.", lines: ["Idee: wat de thermostaat aangaf in februari", "Belofte: een warm huis, ook in de koudste week", "Kanalen: advertentie trekt aandacht, landingspagina overtuigt, nieuwsbrief herinnert", "Stem: nuchter, getallen in plaats van bijvoeglijke naamwoorden"] },
-        { at: "landing", state: { landing: "ok", mail: "ok", social: "ok" }, say: "Die briefing is de enige input voor elke uiting. Zo worden alle uitingen familie van elkaar." },
+        { at: "landing", state: { landing: "ok", mail: "ok", social: "ok" }, say: "Die briefing is de enige bron voor elke uiting. Zo worden alle uitingen familie van elkaar." },
       ] },
     {
       id: "check",
@@ -317,13 +317,13 @@ export const groteIdeeScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Eén idee uit je grootste pijnpunt of bezwaar, getoetst op onderzoek, zichtbaarheid en herhaalbaarheid. Elk kanaal een rol; één briefing als input."],
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Eén idee uit je grootste pijnpunt of bezwaar, getoetst op onderzoek, zichtbaarheid en herhaalbaarheid. Elk kanaal een rol; één briefing als bron."],
       lead: "Van bezwaar naar idee, en van idee naar kanalen.",
       takeaway: "Eén idee uit het grootste bezwaar, getoetst, en verdeeld over kanalen die elk een rol hebben.",
       story: [
         { at: "bezwaar", say: "Een idee komt uit het grootste pijnpunt of bezwaar van je klanten." },
         { at: "idee", say: "Toets het: hangt het aan je onderzoek, kun je het laten zien, kun je het dertig dagen herhalen?" },
-        { at: "briefing", say: "Elk kanaal krijgt een rol, en één briefing is de input voor alle uitingen." },
+        { at: "briefing", say: "Elk kanaal krijgt een rol, en één briefing is de bron voor alle uitingen." },
       ],
       flow: "all", state: { idee: "ok" } },
   ],
@@ -374,12 +374,12 @@ export const personalisatieScene = buildScene({
         { at: "bericht", flow: [["regel", "bericht", "response"]], state: { bericht: "ok" }, say: "Elke regel kun je in één zin uitleggen aan de klant zelf. Dat is de toets." },
         { at: "regel", tag: "let-op", say: "AI kan helpen segmenten en regels te bedenken. Laat het niet speculeren over wie je klanten zijn." },
       ] },
-    { id: "grens", title: "De griezeltoets gaat vóór de juridische check", badge: "techniek", example: { kind: "list", title: "Wat er op de niet-lijst staat", at: "niet", items: [{ text: "Leeftijd, ook als je die kunt afleiden", state: "error" }, { text: "Gezinssituatie uit social media", state: "error" }, { text: "Gezondheid of zorgsituatie", state: "error" }, { text: "Wat iemand deelt buiten jouw website", state: "error" }], takeaway: "Je schrijft op wat je bewust laat liggen, zodat niemand het later toch gebruikt." }, body: ["Zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan niet. Leg vast wat je bewust niet gebruikt; die lijst hoort bij je regels."],
+    { id: "grens", title: "De griezeltoets gaat vóór de juridische check", badge: "techniek", example: { kind: "list", title: "Wat er op de niet-lijst staat", at: "niet", items: [{ text: "Leeftijd, ook als je die kunt afleiden", state: "error" }, { text: "Gezinssituatie uit sociale media", state: "error" }, { text: "Gezondheid of zorgsituatie", state: "error" }, { text: "Wat iemand deelt buiten jouw website", state: "error" }], takeaway: "Je schrijft op wat je bewust laat liggen, zodat niemand het later toch gebruikt." }, body: ["Zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan niet. Leg vast wat je bewust niet gebruikt; die lijst hoort bij je regels."],
       lead: "Waar ligt de grens? Kijk naar de griezeltoets en de niet-lijst.",
       takeaway: "Vraag eerst of de klant het prettig zou vinden, en leg vast wat je bewust niet gebruikt.",
       story: [
         { at: "kenmerk", tag: "vraag", say: "De griezeltoets: zou de klant het ongemakkelijk vinden als hij wist waarop je dit baseerde? Dan doe je het niet." },
-        { at: "niet", flow: [{ from: "kenmerk", to: "niet", tone: "data", kind: "dependency" }], state: { niet: "ok", kenmerk: "waiting" }, tag: "definitie", say: "Leg vast wat je bewust niet gebruikt. Die niet-lijst hoort bij je regels.", lines: ["Leeftijd, ook als je die kunt afleiden", "Gezinssituatie uit social media", "Gezondheid of zorgsituatie", "Wat iemand deelt buiten jouw website"] },
+        { at: "niet", flow: [{ from: "kenmerk", to: "niet", tone: "data", kind: "dependency" }], state: { niet: "ok", kenmerk: "waiting" }, tag: "definitie", say: "Leg vast wat je bewust niet gebruikt. Die niet-lijst hoort bij je regels.", lines: ["Leeftijd, ook als je die kunt afleiden", "Gezinssituatie uit sociale media", "Gezondheid of zorgsituatie", "Wat iemand deelt buiten jouw website"] },
         { at: "niet", tag: "let-op", say: "De juridische check blijft nodig. Je doet hem na de griezeltoets, niet in plaats ervan." },
       ] },
     {
@@ -427,18 +427,18 @@ export const nulmetingScene = buildScene({
     { id: "doel", kind: "prompt", label: "Doel", sub: "\"twaalf aanvragen in dertig dagen\"", about: "Een telbare uitkomst met een termijn, waaraan je na afloop de campagne afmeet." },
     { id: "nul", kind: "report", label: "Nulmeting", sub: "hoe staat het nú", about: "Hoeveel aanvragen er per maand binnenkwamen vóór de campagne, en uit welke bron." },
     { id: "campagne", kind: "canvas", label: "Campagne", about: "De actie die je meet; zonder nulmeting weet je niet wat die toevoegde." },
-    { id: "signaal", kind: "csat", label: "Signalen", sub: "likes, bereik, opens", about: "Tekens onderweg die makkelijk een verkeerd beeld geven." },
+    { id: "signaal", kind: "csat", label: "Signalen", sub: "likes, bereik, kliks", about: "Tekens onderweg die makkelijk een verkeerd beeld geven." },
     { id: "conversie", kind: "approval", label: "Primaire conversie", sub: "de ene handeling die telt", about: "De ene handeling die telt als 'het werkte', hier een aanvraag voor een berekening." },
     { id: "oordeel", kind: "decision", label: "Oordeel", sub: "werkte het?", about: "Je conclusie na dertig dagen: werkte het, vergeleken met de nulmeting?" },
   ],
   perRow: 3,
   steps: [
-    { id: "doel", title: "Een doel is een telbare uitkomst", badge: "idee", example: { kind: "compare", title: "Van wens naar telbaar doel", at: "doel", a: { label: "Geen doel", tone: "weak", lines: ["Meer bekendheid in de regio", "Actiever op social media"] }, b: { label: "Telbaar doel", tone: "strong", lines: ["Twaalf aanvragen voor een berekening in dertig dagen"] }, takeaway: "Na dertig dagen kun je het rechterdoel tellen. Het linker niet." }, body: ["Niet \"meer bekendheid\" maar \"twaalf aanvragen voor een berekening\". Een uitkomst in de echte wereld: een aanvraag, een gesprek, een bestelling. Likes, bereik en opens zijn signalen onderweg, en ze liegen makkelijk."],
+    { id: "doel", title: "Een doel is een telbare uitkomst", badge: "idee", example: { kind: "compare", title: "Van wens naar telbaar doel", at: "doel", a: { label: "Geen doel", tone: "weak", lines: ["Meer bekendheid in de regio", "Actiever op sociale media"] }, b: { label: "Telbaar doel", tone: "strong", lines: ["Twaalf aanvragen voor een berekening in dertig dagen"] }, takeaway: "Na dertig dagen kun je het rechterdoel tellen. Het linker niet." }, body: ["Niet \"meer bekendheid\" maar \"twaalf aanvragen voor een berekening\". Een uitkomst in de echte wereld: een aanvraag, een gesprek, een bestelling. Likes, bereik en geopende mails zijn signalen onderweg, en ze liegen makkelijk."],
       lead: "Een campagne heeft een doel nodig dat je kunt tellen. Kijk wat telt en wat niet.",
       takeaway: "Een doel is een telbare uitkomst met een termijn. Likes en bereik zijn signalen onderweg.",
       story: [
-        { at: "doel", show: ["doel"], state: { doel: "ok" }, tag: "voorbeeld", say: "Een doel is een telbare uitkomst in de echte wereld, met een termijn.", lines: ["Geen doel: meer bekendheid in de regio", "Geen doel: actiever op social media", "Telbaar doel: twaalf aanvragen voor een berekening in dertig dagen"] },
-        { at: "signaal", show: ["signaal"], tag: "let-op", say: "Likes, bereik en opens zijn signalen onderweg. Ze geven makkelijk een verkeerd beeld." },
+        { at: "doel", show: ["doel"], state: { doel: "ok" }, tag: "voorbeeld", say: "Een doel is een telbare uitkomst in de echte wereld, met een termijn.", lines: ["Geen doel: meer bekendheid in de regio", "Geen doel: actiever op sociale media", "Telbaar doel: twaalf aanvragen voor een berekening in dertig dagen"] },
+        { at: "signaal", show: ["signaal"], tag: "let-op", say: "Likes, bereik en geopende mails zijn signalen onderweg. Ze geven makkelijk een verkeerd beeld." },
         { at: "conversie", show: ["conversie"], say: "Wat telt, is een handeling in de echte wereld: een aanvraag, een gesprek, een bestelling." },
       ] },
     { id: "nul", title: "Nulmeting: saai, een uur werk, onmisbaar", badge: "techniek", example: { kind: "table", title: "De nulmeting: drie maanden terugkijken", at: "nul", head: ["Maand", "Aanvragen", "Waarvan via de website"], rows: [["Augustus", "5", "3"], ["September", "7", "4"], ["Oktober", "6", "4"]], takeaway: "Zonder campagne ongeveer zes per maand. Pas daartegen zie je wat twaalf betekent." }, body: ["Hoeveel aanvragen kwamen er de afgelopen drie maanden per maand, uit welke bron? Zonder dat kun je achteraf niet zeggen wat de campagne toevoegde."],
