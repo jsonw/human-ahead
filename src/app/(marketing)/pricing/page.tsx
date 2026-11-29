@@ -82,7 +82,7 @@ export default function PricingPage() {
         <div className="surface mx-auto max-w-3xl p-6 sm:p-10">
           <SectionHeading eyebrow="Eerlijk over de prijs" title="Wat krijg je als lid?" />
           <ul className="mt-6 grid gap-x-8 gap-y-2.5 text-copy text-fg-muted sm:grid-cols-2">
-            {[`Alle ${publishedCourses.length} cursussen, ${lessons} lessen`, "Een eindproject per cursus", "Templates, playbooks en werkboeken", `Zien of AI-assistenten je bedrijf noemen (tot ${LIMITS.visibilityQueries.ahead} vragen)`].map((item) => (
+            {[`Alle ${publishedCourses.length} cursussen, ${lessons} lessen`, "Een eindproject per cursus", "Templates, stappenplannen en werkboeken", `Zien of AI-assistenten je bedrijf noemen (tot ${LIMITS.visibilityQueries.ahead} vragen)`].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-edge" />
                 {item}
