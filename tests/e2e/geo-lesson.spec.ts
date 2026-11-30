@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { finishLesson, startLesson } from "./helpers";
+import { finishLesson, openMore, startLesson, throughMoments } from "./helpers";
 
 /**
  * Referentieles "Wat is GEO en wat verandert er werkelijk?" (audit 27-11-2026). Controleert wat de
@@ -38,6 +38,8 @@ test.describe("GEO-referentieles", () => {
     // Pijltjestoetsen bladeren door de stappen.
     await page.locator("body").press("ArrowRight");
     await expect(page).toHaveURL(/#stap-2$/);
+    // Eén paneel tegelijk (30-11-2026): het voorbeeld komt na de momenten.
+    await throughMoments(page);
     await expect(page.locator('[data-exhibit="geo-definitie"]')).toBeVisible();
   });
 
@@ -126,6 +128,7 @@ test.describe("GEO-referentieles", () => {
     await canvas.getByRole("button", { name: /Voorbeeld verbergen/ }).click();
     await expect(canvas.locator("[data-exhibit]")).toHaveCount(0);
     await page.locator("body").press("ArrowRight");
+    await throughMoments(page);
     await expect(canvas.locator('[data-exhibit="geo-vergelijk"]')).toBeVisible();
     // De volledige uitleg als blad over het podium: openen en met Esc weer sluiten.
     await page.getByRole("button", { name: "Lees de volledige uitleg" }).click();
@@ -146,7 +149,9 @@ test.describe("GEO-referentieles", () => {
     await expect(predict).toContainText("Anders dan je dacht");
     await expect(canvas.getByText("Nog in beeld:")).toBeVisible();
     // Overzicht: het hele model, en weer terug.
-    const mini = canvas.locator("[data-minimap]");
+    await openMore(page);
+    // Het menu "Meer" opent in een portaal, boven de kaarten: zoek op de pagina.
+    const mini = page.locator("[data-minimap]");
     await expect(mini).toHaveAttribute("aria-pressed", "false");
     await mini.click();
     await expect(mini).toHaveAttribute("aria-pressed", "true");
@@ -161,6 +166,7 @@ test.describe("GEO-referentieles", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     // Stap 6 heeft een keuze: het blad begint ingeklapt, zodat de knoppen in het paneel bereikbaar zijn.
     await open(page, 6);
+    await throughMoments(page);
     const sheet = page.locator("[data-exhibit]");
     await expect(sheet).toHaveAttribute("data-sheet", "peek");
     await sheet.getByRole("button", { name: "Voorbeeld groter" }).click();
@@ -171,6 +177,7 @@ test.describe("GEO-referentieles", () => {
     await expect(sheet).toHaveAttribute("data-sheet", "peek");
     // Een nieuwe stap zonder keuze begint half open.
     await page.locator("body").press("ArrowRight");
+    await throughMoments(page);
     await expect(page.locator("[data-exhibit]")).toHaveAttribute("data-sheet", "half");
   });
 });
@@ -183,6 +190,10 @@ test.describe("aandacht en inspectie op het canvas", () => {
     });
     await page.goto("/courses/seo-geo-ai-search/preview/wat-is-geo-en-wat-verandert-er-werkelijk#stap-5");
     const canvas = page.locator("[data-canvas]");
+    // Voorspel eerst (30-11-2026): de momenten wachten tot de voorspelling gedaan of overgeslagen is.
+    await expect(canvas.locator("[data-story-note]")).toHaveCount(0);
+    await canvas.locator("[data-predict]").getByRole("button", { name: /Overslaan/ }).click();
+    await canvas.locator("[data-panel-back]").click();
     // Eén zin tegelijk, in de vertelkaart naast het object; verder met Verder (of vanzelf).
     await expect(canvas.locator("[data-story-note] [data-caption]")).toHaveCount(1);
     const next = canvas.locator("[data-story-next]");

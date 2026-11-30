@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { showBar, startLesson, throughMoments } from "./helpers";
+import { openMore, showBar, startLesson, throughMoments } from "./helpers";
 
 /**
  * Voorbeeldkaarten en regie (27-11-2026): elke stap heeft een kaart op het podium, de kijkwijzer
@@ -212,7 +212,8 @@ test.describe("werkplaats positionering", () => {
     await expect(canvas.locator("[data-exhibit], [data-example-card], [data-caption]")).toHaveCount(0);
     // De slotkaart toont de eigen keuzes.
     for (let i = 0; i < 3; i++) await page.locator("body").press("ArrowRight");
-    // De slotkaart is een eigen kaart (exhibit): die staat meteen open.
+    // De slotkaart is een eigen kaart (exhibit): die opent na de momenten (één paneel tegelijk, 30-11-2026).
+    await throughMoments(page);
     const kaart = page.locator('[data-exhibit="pos-kaart"]');
     await expect(kaart).toContainText("Jouw keuzes");
     await expect(kaart).toContainText("huiseigenaren die een warmtepomp overwegen");
@@ -238,11 +239,12 @@ test.describe("regie van de kijkwijzer", () => {
     await page.mouse.move(5, 5);
     await expect(note).toContainText("2 van", { timeout: 15_000 });
     // Tempo: wisselen en bewaren.
-    await showBar(page);
-    await canvas.getByRole("button", { name: /^Tempo 1 keer/ }).click();
-    await expect(canvas.getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();
+    await openMore(page);
+    await page.getByRole("button", { name: /^Tempo 1 keer/ }).click();
+    await expect(page.getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();
     await page.reload();
-    await expect(page.locator("[data-canvas]").getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();
+    await openMore(page);
+    await expect(page.getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();
   });
 });
 

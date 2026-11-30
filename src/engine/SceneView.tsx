@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Scan, ZoomIn, ZoomOut, MoreHorizontal, Gauge } from "lucide-react";
+import { createPortal } from "react-dom";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
 import { toDiagram } from "./diagram";
@@ -177,13 +178,28 @@ export function SceneView({
   const variantRef = useRef<TimelineEvent[] | null>(null);
 
   const [playing, setPlaying] = useState(true);
-  const [legendOpen, setLegendOpen] = useState(false);
+  // Canvas: het menu "Meer" in de balk (tempo, minder beweging, hele model, volledig scherm).
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuBox = useRef<HTMLDivElement>(null);
+  const menuPop = useRef<HTMLDivElement>(null);
+  const [menuAt, setMenuAt] = useState<{ right: number; bottom: number } | null>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const btn = menuBox.current?.getBoundingClientRect();
+    if (btn) setMenuAt({ right: Math.max(8, window.innerWidth - btn.right), bottom: window.innerHeight - btn.top + 12 });
+    const close = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (!menuBox.current?.contains(t) && !menuPop.current?.contains(t)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [menuOpen]);
   // Canvas: de bedieningsbalk komt in beeld zodra je beweegt, tikt of een toets gebruikt, en gaat na
   // een paar seconden rust weer weg (feedback 30-11-2026). Met de muis op de balk of de focus erin blijft hij staan,
   // zodat hij met muis, toetsenbord en schermlezer bruikbaar blijft (WCAG 1.4.13, 2.4.7).
   const [barShown, setBarShown] = useState(true);
   const legendRef = useRef(false);
-  legendRef.current = legendOpen;
+  legendRef.current = menuOpen;
   const barTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const barHold = useRef(false);
   const hideBarSoon = useCallback((ms = 2600) => {
@@ -324,11 +340,11 @@ export function SceneView({
     const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1, rail ? RAIL_INSET : dock ? DOCK_INSET : undefined) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
-    camera.current.setLegibility(wrap.clientWidth, 0.7, maxZoom);
+    camera.current.setLegibility(wrap.clientWidth, rail ? 0.9 : 0.7, maxZoom);
     wide.current = wrap.clientWidth >= 600;
     const ro = new ResizeObserver(() => {
       camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
-      camera.current?.setLegibility(wrap.clientWidth, 0.7, maxZoom);
+      camera.current?.setLegibility(wrap.clientWidth, rail ? 0.9 : 0.7, maxZoom);
       wide.current = wrap.clientWidth >= 600;
     });
     ro.observe(wrap);
@@ -824,6 +840,7 @@ export function SceneView({
   // 38 px op het bord; op een aanraakscherm 44 px (WCAG 2.5.5), het icoon blijft even groot.
   // Canvas: een compacte balk (32 px, ruim boven de 24 px van WCAG 2.5.8); aanraken houdt 44 px.
   const iconBtn = cn("grid place-items-center rounded-[8px] text-fg transition-colors disabled:opacity-35 disabled:hover:bg-transparent pointer-coarse:size-11", rail ? "size-8 hover:bg-bg-elevated" : "size-[38px] hover:bg-bg-muted");
+  const menuItem = "flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted";
   const zoomBtn = "grid size-[38px] place-items-center rounded-[8px] border border-line-strong bg-bg-elevated text-fg transition-colors hover:bg-bg-muted pointer-coarse:size-11";
   const status = forceReduced ? "Minder beweging" : playing ? "Speelt" : finished ? "Stap klaar" : "Pauze";
 
@@ -908,8 +925,8 @@ export function SceneView({
               {status}
             </span>
             {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line font-medium">Sleep om te verschuiven</span>}
-            {/* Canvas: overzicht, werkstuk en legenda staan in de balk onderin (feedback 30-11-2026). */}
-            {!rail && hud}
+            {/* De legenda staat altijd linksonder bij het model (feedback 30-11-2026). */}
+            {rail && hud ? <div className="rounded-[8px] bg-bg-elevated/90 px-2.5 py-1 max-lg:hidden" data-stage-legend>{hud}</div> : hud}
           </div>
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stappen, teller, tempo, opnieuw, minder beweging
@@ -961,64 +978,91 @@ export function SceneView({
                 </span>
               </>
             )}
-            {rail && (
-              <button type="button" onClick={cycleRate} className="hidden h-8 min-w-8 shrink-0 items-center justify-center rounded-[8px] bg-bg-elevated px-2 text-[12.5px] tabular-nums text-fg hover:bg-bg-muted sm:inline-flex font-medium" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
-                {String(rate).replace(".", ",")}×
-              </button>
+            {!rail && (
+              <>
+                <button type="button" onClick={replay} className={iconBtn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
+                  <RotateCcw className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setForceReduced((v) => !v)}
+                  aria-pressed={forceReduced}
+                  className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 text-[12.5px] transition-colors sm:inline-flex font-medium", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg hover:bg-bg-muted")}
+                  title="Minder beweging: toon elke stap meteen in de eindtoestand"
+                >
+                  Minder beweging {forceReduced ? "aan" : "uit"}
+                </button>
+              </>
             )}
-            <button type="button" onClick={replay} className={iconBtn} aria-label="Stap opnieuw afspelen (R)" title="Opnieuw (R)">
-              <RotateCcw className="size-[18px]" strokeWidth={1.8} aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => setForceReduced((v) => !v)}
-              aria-pressed={forceReduced}
-              className={cn(
-                "hidden shrink-0 items-center rounded-[8px] text-[12.5px] transition-colors sm:inline-flex font-medium",
-                rail ? "h-8 px-2.5" : "h-8 border px-2.5",
-                forceReduced ? (rail ? "bg-bg-inverse text-fg-inverse" : "border-edge bg-bg-inverse text-fg-inverse") : rail ? "bg-bg-elevated text-fg hover:bg-bg-muted" : "border-line-strong text-fg hover:bg-bg-muted",
-              )}
-              title="Minder beweging: toon elke stap meteen in de eindtoestand"
-            >
-              {rail ? "Minder beweging" : `Minder beweging ${forceReduced ? "aan" : "uit"}`}
-            </button>
-            {rail && (railExtra || railWork || hud) && (
-              <div className="relative ml-1 flex shrink-0 items-center gap-1" role="group" aria-label="Weergave">
-                {railExtra}
+            {rail && (
+              <>
+                <button type="button" onClick={replay} className={iconBtn} aria-label="Stap opnieuw afspelen (R)" title="Stap opnieuw afspelen (R)">
+                  <RotateCcw className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                </button>
                 {railWork}
-                {hud && (
+                <div className="hidden shrink-0 items-center gap-0.5 lg:flex" role="group" aria-label="Zoom">
+                  <button type="button" onClick={() => zoom(1 / 1.2)} className={iconBtn} aria-label="Uitzoomen (−)" title="Uitzoomen (−)">
+                    <ZoomOut className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                  </button>
+                  <button type="button" onClick={() => zoom(1.2)} className={iconBtn} aria-label="Inzoomen (+)" title="Inzoomen (+)">
+                    <ZoomIn className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                  </button>
+                  {zoomed && (
+                    <button type="button" onClick={fit} className={iconBtn} aria-label="Passend maken (0)" title="Passend maken (0)">
+                      <Scan className="size-4" strokeWidth={1.8} aria-hidden />
+                    </button>
+                  )}
+                </div>
+                {/* Wat je zelden nodig hebt, zit achter "Meer" (feedback 30-11-2026: minder om op te letten). */}
+                <div ref={menuBox} className="relative shrink-0">
                   <button
                     type="button"
-                    onClick={() => setLegendOpen((v) => !v)}
-                    aria-expanded={legendOpen}
-                    aria-label="Legenda"
-                    title="Legenda"
-                    className={cn("inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded-[8px] px-2 text-[12.5px] font-medium pointer-coarse:h-11 pointer-coarse:min-w-11", legendOpen ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
+                    onClick={() => setMenuOpen((v) => !v)}
+                    aria-expanded={menuOpen}
+                    aria-controls={`${scene.id}-meer`}
+                    aria-label="Meer opties"
+                    title="Meer opties"
+                    className={cn(iconBtn, menuOpen && "bg-bg-elevated")}
                   >
-                    ?<span className="hidden 2xl:inline">Legenda</span>
+                    <MoreHorizontal className="size-[18px]" strokeWidth={1.8} aria-hidden />
                   </button>
-                )}
-                {/* De legenda opent boven de balk; de balk blijft staan zolang ze open is. */}
-                {legendOpen && hud && <div className="absolute bottom-[calc(100%+12px)] right-0 w-max max-w-[min(32rem,80vw)] rounded-[10px] bg-bg-elevated px-3 py-2 shadow-raised">{hud}</div>}
-              </div>
-            )}
-            {rail && (
-              <div className="ml-1 hidden shrink-0 items-center gap-0.5 lg:flex" role="group" aria-label="Zoom">
-                <button type="button" onClick={() => zoom(1 / 1.2)} className={iconBtn} aria-label="Uitzoomen (−)" title="Uitzoomen (−)">
-                  <ZoomOut className="size-[18px]" strokeWidth={1.8} aria-hidden />
-                </button>
-                <button type="button" onClick={() => zoom(1.2)} className={iconBtn} aria-label="Inzoomen (+)" title="Inzoomen (+)">
-                  <ZoomIn className="size-[18px]" strokeWidth={1.8} aria-hidden />
-                </button>
-                {zoomed && (
-                  <button type="button" onClick={fit} className={iconBtn} aria-label="Passend maken (0)" title="Passend maken (0)">
-                    <Scan className="size-4" strokeWidth={1.8} aria-hidden />
-                  </button>
-                )}
-                <button type="button" onClick={() => void toggleFullscreen()} className={iconBtn} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"} title={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
-                  {fullscreen ? <Minimize2 className="size-4" strokeWidth={1.8} aria-hidden /> : <Maximize2 className="size-4" strokeWidth={1.8} aria-hidden />}
-                </button>
-              </div>
+                  {menuOpen && menuAt && createPortal(
+                    <div
+                      ref={menuPop}
+                      id={`${scene.id}-meer`}
+                      role="group"
+                      aria-label="Meer opties"
+                      // In een portaal: boven kaarten en panelen, die buiten het podium liggen.
+                      className="fixed z-[80] w-64 space-y-0.5 rounded-[12px] bg-bg-elevated p-1.5 shadow-raised"
+                      style={{ right: menuAt.right, bottom: menuAt.bottom }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          e.stopPropagation();
+                          setMenuOpen(false);
+                          menuBox.current?.querySelector("button")?.focus();
+                        }
+                      }}
+                    >
+                      <button type="button" onClick={cycleRate} className={menuItem} aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`}>
+                        <Gauge className="size-4" aria-hidden />
+                        Tempo
+                        <span className="ml-auto tabular-nums text-fg-muted">{String(rate).replace(".", ",")}×</span>
+                      </button>
+                      <button type="button" onClick={() => setForceReduced((v) => !v)} aria-pressed={forceReduced} className={menuItem} title="Toon elke stap meteen in de eindtoestand">
+                        <Pause className="size-4" aria-hidden />
+                        Minder beweging
+                        <span className="ml-auto text-fg-muted">{forceReduced ? "aan" : "uit"}</span>
+                      </button>
+                      {railExtra}
+                      <button type="button" onClick={() => void toggleFullscreen()} className={menuItem} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
+                        {fullscreen ? <Minimize2 className="size-4" aria-hidden /> : <Maximize2 className="size-4" aria-hidden />}
+                        {fullscreen ? "Volledig scherm sluiten" : "Volledig scherm"}
+                      </button>
+                    </div>,
+                    document.body,
+                  )}
+                </div>
+              </>
             )}
           </div>
         </>

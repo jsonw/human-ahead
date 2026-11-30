@@ -50,3 +50,10 @@ export async function showBar(page: Page) {
   }
   await expect(bar).toHaveAttribute("data-shown", "true");
 }
+
+/** Tempo, minder beweging, hele model en volledig scherm zitten achter "Meer opties" in de balk (30-11-2026). */
+export async function openMore(page: Page) {
+  await showBar(page);
+  const more = page.locator("[data-stage-bar]").first().getByRole("button", { name: "Meer opties" });
+  if ((await more.getAttribute("aria-expanded")) !== "true") await more.click();
+}

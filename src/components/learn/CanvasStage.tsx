@@ -288,6 +288,8 @@ export function CanvasStage({
   }, []);
   // Voorspellingen per stap; blijven staan als je terugbladert.
   const [predicted, setPredicted] = useState<Record<number, string>>({});
+  // Voorspelling gelezen: de leerling koos "Verder met de les"; dan wijkt de kaart voor de momenten.
+  const [predictAck, setPredictAck] = useState<Record<number, boolean>>({});
   const mini = useRef<SVGSVGElement>(null);
   const miniRects = useRef(new Map<string, SVGRectElement>());
   const miniView = useRef<SVGRectElement>(null);
@@ -399,7 +401,26 @@ export function CanvasStage({
     document.addEventListener("visibilitychange", on);
     return () => document.removeEventListener("visibilitychange", on);
   }, []);
-  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected && !docHidden;
+  // Eén paneel rechts tegelijk (feedback 30-11-2026: kaarten op elkaar gestapeld was te druk).
+  // Tijdens de leermomenten staat alleen de vertelkaart rechts. Een voorbeeld of interactieve kaart
+  // (exhibit) komt na de momenten, bij het inzicht, of eerder als de leerling erom vraagt. Een voorspelling
+  // gaat vóór: eerst kiezen en de uitleg lezen, dan met "Verder met de les" naar de momenten.
+  // Wat de leerling zelf opent ("Wat je bouwt", "Voorbeeld bekijken") neemt de plek van de vertelkaart in
+  // en de momenten wachten tot het weer dicht is.
+  const momentsOn = Boolean(paced && storyBeat && !revealed && !openingOn);
+  const predictOpen = Boolean(step.predict) && !predictAck[sceneStep];
+  const showCard =
+    workShow ||
+    (walk
+      ? Boolean(hasCard && (cardAt === sceneStep || ((exhibit || step.predict) && hiddenAt !== sceneStep && (!momentsOn || predictOpen))))
+      : Boolean(hasCard && hiddenAt !== sceneStep));
+  const noteYields = momentsOn && showCard;
+  const closePanel = () => {
+    if (workShow) setWorkOpen({ step: sceneStep, on: false });
+    else if (cardAt === sceneStep) setCardAt(null);
+    else if (step.predict) setPredictAck((p) => ({ ...p, [sceneStep]: true }));
+  };
+  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected && !docHidden && !noteYields;
   const sayNow = storyBeat?.say ?? "";
   useEffect(() => {
     if (onMoment && story) onMoment({ step: sceneStep, i: curBeat, n: story.length, say: sayNow });
@@ -446,7 +467,6 @@ export function CanvasStage({
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
   const anchor = practice ? null : workShow ? (workAt ?? focusIds[0] ?? null) : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
   // Een interactieve kaart (exhibit) of een voorspelling ís de opdracht van de stap: die staat meteen open.
-  const showCard = workShow || (walk ? Boolean(hasCard && (cardAt === sceneStep || ((exhibit || step.predict) && hiddenAt !== sceneStep))) : Boolean(hasCard && hiddenAt !== sceneStep));
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
   // In de oefening: alleen de objecten van de oefening scherp.
@@ -959,7 +979,7 @@ export function CanvasStage({
           controls={!openingOn}
           // De les op het podium: een vaste tekstruimte rechts, zodat de vertelkaart naast het model staat en het niet bedekt.
           cardRight={showCard || (paced && !openingOn)}
-          noteRoom={paced && showCard && !openingOn && !revealed && story?.length ? 444 : 0}
+          noteRoom={paced && showCard && !openingOn && !revealed && !noteYields && story?.length ? 444 : 0}
           noteOnly={Boolean(paced && !showCard && !openingOn && !revealed && story?.length)}
           reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? (choiceOn && choiceH ? choiceH + 116 + 20 : 420) : paced ? (revealed ? 228 : 60) : walk ? 150 : 0}
           railInset={scene.pace === "user" ? (showCard ? CARD_INSET : PACED_INSET) : undefined}
@@ -978,11 +998,11 @@ export function CanvasStage({
                 aria-pressed={overview}
                 aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
                 title={overview ? "Terug naar de stap" : "Hele model tonen"}
-                className="pointer-events-auto hidden h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[8px] bg-bg-elevated px-2 text-[12.5px] text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge lg:inline-flex font-medium"
+                className="pointer-events-auto flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge"
                 data-minimap
               >
-                {overview ? <Target className="size-3.5" aria-hidden /> : <Maximize className="size-3.5" aria-hidden />}
-                <span className="hidden 2xl:inline">{overview ? "Terug naar de stap" : "Hele model"}</span>
+                {overview ? <Target className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />}
+                {overview ? "Terug naar de stap" : "Hele model tonen"}
               </button>
             )
           }
@@ -994,14 +1014,12 @@ export function CanvasStage({
                 type="button"
                 onClick={() => setWorkOpen({ step: sceneStep, on: !workShow })}
                 aria-pressed={workShow}
-                aria-label={`Werkstuk, versie ${workVersions.length}`}
-                title="Werkstuk"
-                className={cn("pointer-events-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[12.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11", workShow ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
+                title="Het bestand dat je in deze les stap voor stap opbouwt"
+                className={cn("pointer-events-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11", workShow ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
                 data-work-toggle
               >
                 <FileText className="size-3.5" aria-hidden />
-                <span className="hidden 2xl:inline">Werkstuk</span>
-                <span className="tabular-nums opacity-70">v{workVersions.length}</span>
+                Wat je bouwt
               </button>
             ) : null
           }
@@ -1180,7 +1198,7 @@ export function CanvasStage({
         )}
 
         {/* Vertelkaart: het leermoment van nu, naast zijn object. Blijft staan tot de leerling verder gaat. */}
-        {paced && storyBeat && !revealed && !openingOn && (
+        {paced && storyBeat && !revealed && !openingOn && !noteYields && (
           <div
             ref={note}
             key={`${beatKey}:${curBeat}`}
@@ -1226,6 +1244,13 @@ export function CanvasStage({
                 <button type="button" onClick={() => goBeat(curBeat)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-fg/10 hover:text-fg pointer-coarse:h-11" data-story-replay>
                   <RotateCcw className="size-3.5" aria-hidden />
                   Nog eens
+                </button>
+              )}
+              {/* Het voorbeeld van deze stap komt na de momenten; wie het nu al wil zien, opent het hier. */}
+              {hasCard && !step.predict && (
+                <button type="button" onClick={() => setCardAt(sceneStep)} className="inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[13.5px] font-medium text-fg-muted hover:bg-fg/10 hover:text-fg pointer-coarse:h-11" data-story-example>
+                  <PanelRightOpen className="size-3.5" aria-hidden />
+                  Voorbeeld
                 </button>
               )}
               <button
@@ -1399,7 +1424,7 @@ export function CanvasStage({
           data-work-card={workShow ? "" : undefined}
           style={paced && headH ? ({ ["--card-top" as string]: `${headH + 8}px` } as React.CSSProperties) : undefined}
           data-sheet={sheet}
-          aria-label={workShow ? "Werkstuk van deze les" : "Voorbeeld bij deze stap"}
+          aria-label={workShow ? "Wat je bouwt in deze les" : "Voorbeeld bij deze stap"}
         >
           {/* Greep: tikken wisselt de stand, vegen omhoog of omlaag ook. */}
           <button
@@ -1424,13 +1449,13 @@ export function CanvasStage({
             <span className="h-1.5 w-12 rounded-full bg-line-strong" aria-hidden />
           </button>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated px-4 py-2.5 max-lg:top-[22px]">
-            <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">{workShow ? "Werkstuk" : "Voorbeeld"}{anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}</p>
+            <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">{workShow ? "Wat je bouwt" : `Voorbeeld${anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}`}</p>
             {sheet !== "peek" && (
               <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] px-2.5 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:hidden bg-bg-muted">
                 Inklappen
               </button>
             )}
-            <button type="button" onClick={workShow ? () => setWorkOpen({ step: sceneStep, on: false }) : toggleCard} className="hidden h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:inline-flex bg-bg-muted" aria-label={workShow ? "Werkstuk verbergen, model groter" : "Voorbeeld verbergen, model groter"}>
+            <button type="button" onClick={workShow ? () => setWorkOpen({ step: sceneStep, on: false }) : toggleCard} className="hidden h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:inline-flex bg-bg-muted" aria-label={workShow ? "Sluiten, terug naar de les" : "Voorbeeld verbergen, model groter"}>
               <PanelRightClose className="size-4" aria-hidden />
               Verberg
             </button>
@@ -1446,6 +1471,18 @@ export function CanvasStage({
               />
             )}
             {!workShow && (!step.predict || predicted[sceneStep] !== undefined) && (exhibit ? <ExhibitSlot key={exhibit} id={exhibit} /> : example ? <ExampleCard key={`${sceneStep}:${example.title}`} example={example} /> : null)}
+            {/* Deze kaart staat op de plek van de vertelkaart: één knop terug naar de les. */}
+            {noteYields && !(step.predict && !workShow && cardAt !== sceneStep && predicted[sceneStep] === undefined) && (
+              <button
+                type="button"
+                onClick={closePanel}
+                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-[10px] bg-bg-inverse px-4 text-[14px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11"
+                data-panel-back
+              >
+                Verder met de les
+                <ArrowRight className="size-4" aria-hidden />
+              </button>
+            )}
           </div>
         </aside>
       )}

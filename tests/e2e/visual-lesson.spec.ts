@@ -193,13 +193,13 @@ test.describe("de visualisatie is de les", () => {
 });
 
 /**
- * Vertelkaart én voorbeeldkaart tegelijk (GEO-les, stap 5 met een voorspelling): de vertelkaart valt
- * niet over andere objecten, hun namen of de voorbeeldkaart. Breed: in de vrije strook naast het model;
- * smal: bovenaan in de kolom van de kaart, die eronder schuift (feedback 29-11-2026).
+ * Eén paneel tegelijk (feedback 30-11-2026, vervangt "vertelkaart naast een open voorbeeldkaart"):
+ * in de GEO-les, stap 5, staat eerst alleen de voorspelling. Na de keuze en "Verder met de les" staat
+ * alleen de vertelkaart, op haar vaste plek, zonder andere objecten of hun namen af te dekken.
  */
-test.describe("vertelkaart naast een open voorbeeldkaart", () => {
+test.describe("één paneel tegelijk: voorspelling, dan vertelkaart", () => {
   for (const size of [{ width: 1680, height: 880 }, { width: 1440, height: 900 }, { width: 1280, height: 720 }]) {
-    test(`geen overlap op ${size.width} × ${size.height}`, async ({ page }, info) => {
+    test(`geen stapeling en geen overlap op ${size.width} × ${size.height}`, async ({ page }, info) => {
       test.skip(info.project.name !== "desktop", "laptopindeling");
       await page.addInitScript(() => {
         document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
@@ -208,20 +208,28 @@ test.describe("vertelkaart naast een open voorbeeldkaart", () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto("/courses/seo-geo-ai-search/preview/wat-is-geo-en-wat-verandert-er-werkelijk#stap-5");
       const note = page.locator("[data-story-note]");
+      // Eerst de voorspelling, zonder vertelkaart ernaast.
+      await expect(page.locator("[data-predict]")).toBeVisible();
+      await expect(note).toHaveCount(0);
+      await page.locator("[data-predict]").getByRole("button", { name: /Overslaan/ }).click();
+      await page.locator("[data-panel-back]").click();
+      // Dan alleen de vertelkaart.
       await expect(note).toBeVisible();
-      await expect(page.locator("[data-exhibit]")).toBeVisible();
+      await expect(page.locator("[data-exhibit]")).toHaveCount(0);
       await expect.poll(async () => page.evaluate(() => {
         const n = document.querySelector("[data-story-note]")!.getBoundingClientRect();
         const hit = (o: DOMRect) => Math.max(0, Math.min(n.right, o.right) - Math.max(n.left, o.left)) * Math.max(0, Math.min(n.bottom, o.bottom) - Math.max(n.top, o.top));
-        let worst = hit(document.querySelector("[data-exhibit]")!.closest("aside")!.getBoundingClientRect());
+        let worst = 0;
+        // Alleen wat in deze stap aan de beurt is: gedimde context (buiten de focus) mag eronder vallen.
+        const faint = (el: Element) => Number(el.getAttribute("opacity") ?? "1") < 0.05 || /opacity\(0?\.[0-4]/.test(getComputedStyle(el).filter);
         document.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((o) => {
-          if (o.dataset.object === "passages" || Number(o.getAttribute("opacity") ?? "1") < 0.05) return;
+          if (o.dataset.object === "passages" || faint(o)) return;
           worst = Math.max(worst, hit(o.getBoundingClientRect()));
         });
         document.querySelectorAll<SVGGElement>("[data-scene] [data-label-for]").forEach((o) => {
           if (o.getAttribute("data-label-for") === "passages") return;
           const g = o.closest<SVGGElement>("[data-object]") ?? o;
-          if (Number(g.getAttribute("opacity") ?? "1") < 0.05) return;
+          if (faint(g) || faint(o)) return;
           worst = Math.max(worst, hit(o.getBoundingClientRect()));
         });
         return worst;

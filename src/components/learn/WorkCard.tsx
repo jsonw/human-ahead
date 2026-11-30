@@ -50,7 +50,7 @@ export function WorkCard({ scene, work, stepIndex }: { scene: SceneDef; work: Wo
   let early = 0;
 
   return (
-    <section className="space-y-3" data-work={work.kind} aria-label={`Werkstuk: ${work.title}, versie ${i + 1} van ${versions.length}`}>
+    <section className="space-y-3" data-work={work.kind} aria-label={`Wat je bouwt: ${work.title}, versie ${i + 1} van ${versions.length}`}>
       <div>
         <p className="text-[12.5px] font-medium text-fg-muted">
           {work.title}
@@ -65,7 +65,7 @@ export function WorkCard({ scene, work, stepIndex }: { scene: SceneDef; work: Wo
           <FileText className="size-4 shrink-0 text-fg-muted" aria-hidden />
           <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-fg">{work.name}</span>
           <span className="shrink-0 text-[12px] tabular-nums text-fg-muted">
-            versie {i + 1} · na stap {stepNo}
+            na stap {stepNo}
           </span>
         </div>
         <ol className="space-y-1 px-3 py-3" data-work-lines>
@@ -111,7 +111,7 @@ export function WorkCard({ scene, work, stepIndex }: { scene: SceneDef; work: Wo
           </p>
         )}
         {versions.length > 1 && (
-          <span className="ml-auto flex items-center gap-1" role="group" aria-label="Versies van het werkstuk">
+          <span className="ml-auto flex items-center gap-1" role="group" aria-label="Eerdere versies">
             <button type="button" onClick={() => setPick(Math.max(0, i - 1))} disabled={i === 0} className="grid size-8 place-items-center rounded-[8px] bg-bg-muted text-fg-muted hover:text-fg disabled:opacity-40" aria-label="Vorige versie">
               <ChevronLeft className="size-4" aria-hidden />
             </button>
