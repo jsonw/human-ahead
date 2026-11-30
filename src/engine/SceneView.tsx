@@ -182,12 +182,14 @@ export function SceneView({
   // een paar seconden rust weer weg (feedback 30-11-2026). Met de muis op de balk of de focus erin blijft hij staan,
   // zodat hij met muis, toetsenbord en schermlezer bruikbaar blijft (WCAG 1.4.13, 2.4.7).
   const [barShown, setBarShown] = useState(true);
+  const legendRef = useRef(false);
+  legendRef.current = legendOpen;
   const barTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const barHold = useRef(false);
   const hideBarSoon = useCallback((ms = 2600) => {
     if (barTimer.current) clearTimeout(barTimer.current);
     barTimer.current = setTimeout(() => {
-      if (!barHold.current) setBarShown(false);
+      if (!barHold.current && !legendRef.current) setBarShown(false);
     }, ms);
   }, []);
   const wakeBar = useCallback(() => {
@@ -906,20 +908,8 @@ export function SceneView({
               {status}
             </span>
             {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line font-medium">Sleep om te verschuiven</span>}
-            {rail ? (
-              <>
-                {railExtra}
-                {railWork}
-                {hud && (
-                  <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="pointer-events-auto inline-flex h-8 items-center gap-1 rounded-full bg-bg-elevated px-3 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line hover:text-fg font-medium">
-                    ? Legenda
-                  </button>
-                )}
-                {legendOpen && <div className="pointer-events-auto rounded-[10px] bg-bg-elevated px-3 py-2 ring-1 ring-inset ring-line">{hud}</div>}
-              </>
-            ) : (
-              hud
-            )}
+            {/* Canvas: overzicht, werkstuk en legenda staan in de balk onderin (feedback 30-11-2026). */}
+            {!rail && hud}
           </div>
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stappen, teller, tempo, opnieuw, minder beweging
@@ -936,9 +926,9 @@ export function SceneView({
             rail
               ? cn(
                   // Zonder rand: een grijs vlak op het witte podium, met een zachte schaduw. Verdwijnt met een korte fade.
-                  "absolute bottom-[14px] left-1/2 z-[12] h-11 -translate-x-1/2 gap-1 rounded-[12px] bg-toolbar px-1.5 shadow-raised transition-[opacity,translate] duration-200 motion-reduce:transition-none focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100 pointer-coarse:h-[52px]",
+                  "absolute inset-x-0 bottom-[14px] z-[12] mx-auto h-11 gap-1 rounded-[12px] bg-toolbar px-1.5 shadow-raised transition-[opacity,translate] duration-200 motion-reduce:transition-none focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100 pointer-coarse:h-[52px]",
                   !barShown && "pointer-events-none translate-y-1.5 opacity-0",
-                  railSteps ? "w-[min(640px,calc(100%-36px))] lg:w-auto lg:max-w-[calc(100%-36px)]" : "w-[min(640px,calc(100%-36px))]",
+                  railSteps ? "w-[min(640px,calc(100%-36px))] lg:w-fit lg:max-w-[calc(100%-36px)]" : "w-[min(640px,calc(100%-36px))]",
                 )
               : "surface-raised h-[60px] gap-3 rounded-[12px] p-2", !rail && (dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3"),
             )}
@@ -966,7 +956,7 @@ export function SceneView({
                     <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
                   ))}
                 </div>
-                <span className={cn("shrink-0 text-[13px] tabular-nums text-fg-muted font-medium", railSteps && "lg:hidden")}>
+                <span className={cn("shrink-0 text-[13px] tabular-nums text-fg-muted font-medium", railSteps && "max-sm:hidden lg:hidden")}>
                   {step + 1} / {total}
                 </span>
               </>
@@ -992,6 +982,26 @@ export function SceneView({
             >
               {rail ? "Minder beweging" : `Minder beweging ${forceReduced ? "aan" : "uit"}`}
             </button>
+            {rail && (railExtra || railWork || hud) && (
+              <div className="relative ml-1 flex shrink-0 items-center gap-1" role="group" aria-label="Weergave">
+                {railExtra}
+                {railWork}
+                {hud && (
+                  <button
+                    type="button"
+                    onClick={() => setLegendOpen((v) => !v)}
+                    aria-expanded={legendOpen}
+                    aria-label="Legenda"
+                    title="Legenda"
+                    className={cn("inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded-[8px] px-2 text-[12.5px] font-medium pointer-coarse:h-11 pointer-coarse:min-w-11", legendOpen ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
+                  >
+                    ?<span className="hidden 2xl:inline">Legenda</span>
+                  </button>
+                )}
+                {/* De legenda opent boven de balk; de balk blijft staan zolang ze open is. */}
+                {legendOpen && hud && <div className="absolute bottom-[calc(100%+12px)] right-0 w-max max-w-[min(32rem,80vw)] rounded-[10px] bg-bg-elevated px-3 py-2 shadow-raised">{hud}</div>}
+              </div>
+            )}
             {rail && (
               <div className="ml-1 hidden shrink-0 items-center gap-0.5 lg:flex" role="group" aria-label="Zoom">
                 <button type="button" onClick={() => zoom(1 / 1.2)} className={iconBtn} aria-label="Uitzoomen (−)" title="Uitzoomen (−)">

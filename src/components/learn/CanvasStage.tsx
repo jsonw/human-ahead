@@ -977,11 +977,12 @@ export function CanvasStage({
                 onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
                 aria-pressed={overview}
                 aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
-                className="pointer-events-auto hidden h-8 items-center gap-1.5 rounded-full bg-bg-elevated px-3 text-[12.5px] text-fg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge lg:inline-flex font-medium"
+                title={overview ? "Terug naar de stap" : "Hele model tonen"}
+                className="pointer-events-auto hidden h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[8px] bg-bg-elevated px-2 text-[12.5px] text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge lg:inline-flex font-medium"
                 data-minimap
               >
                 {overview ? <Target className="size-3.5" aria-hidden /> : <Maximize className="size-3.5" aria-hidden />}
-                {overview ? "Terug naar de stap" : "Hele model"}
+                <span className="hidden 2xl:inline">{overview ? "Terug naar de stap" : "Hele model"}</span>
               </button>
             )
           }
@@ -993,11 +994,13 @@ export function CanvasStage({
                 type="button"
                 onClick={() => setWorkOpen({ step: sceneStep, on: !workShow })}
                 aria-pressed={workShow}
-                className={cn("pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge", workShow ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg-muted hover:text-fg")}
+                aria-label={`Werkstuk, versie ${workVersions.length}`}
+                title="Werkstuk"
+                className={cn("pointer-events-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[12.5px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11", workShow ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
                 data-work-toggle
               >
                 <FileText className="size-3.5" aria-hidden />
-                Werkstuk
+                <span className="hidden 2xl:inline">Werkstuk</span>
                 <span className="tabular-nums opacity-70">v{workVersions.length}</span>
               </button>
             ) : null
