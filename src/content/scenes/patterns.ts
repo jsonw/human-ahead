@@ -61,6 +61,8 @@ export type StepSpec = ActionSpec & {
   practice?: Practice;
   insights?: Array<{ label: string; text: string }>;
   lead?: string;
+  /** Openingsdia van de stap: één tot drie alinea's die de lezer leest vóór het model begint. */
+  intro?: string[];
   takeaway?: string;
   anchor?: string;
   marks?: string[];
@@ -105,14 +107,19 @@ export type SceneSpec = {
   opening?: { about: string; why: string; learn: string[]; doing: string; takeaway: string };
 };
 
-const ENTER = 620;
-const STAGGER = 90;
-const DRAW = 420;
-const DRAW_PER_UNIT = 22;
-const MS_PER_UNIT = 1000 / 2.3;
+// Rustiger en na elkaar (feedback 30-11-2026: "pijlen en relaties gaan veel te snel en lopen door
+// elkaar"). Eerst verschijnt een object, dan een korte rust, dan trekt de lijn, dan pas het volgende.
+const ENTER = 720;
+const STAGGER = 260;
+/** Rust tussen een nieuw object en de eerste lijn ernaartoe, en tussen twee lijnen. */
+const SETTLE = 320;
+const GAP = 260;
+const DRAW = 620;
+const DRAW_PER_UNIT = 30;
+const MS_PER_UNIT = 1000 / 2;
 /** Bovengrenzen per lijn en per pakketje, zodat een stap met lange routes niet blijft hangen. */
-const DRAW_MAX = 600;
-const TRAVEL_MAX = 1600;
+const DRAW_MAX = 1000;
+const TRAVEL_MAX = 2000;
 const STATE = 260;
 
 function norm(f: FlowSpec): { from: string; to: string; tone: Tone; dashed: boolean; count: number; kind: ConnKind; label?: string; shape?: "straight" | "arc" | "route" } {
@@ -267,7 +274,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
     });
     if (entering.length) {
       altParts.push(`Verschijnt: ${entering.map((id) => label.get(id)).join(", ")}.`);
-      t += (entering.length - 1) * STAGGER + Math.round(ENTER * 0.55);
+      t += (entering.length - 1) * STAGGER + ENTER + SETTLE;
     } else t += 120;
     const focusOn = a.focus ?? Array.from(visible);
     if (focusOn.length) events.push({ action: "focus", target: "camera", start: 0, duration: 900, easing: "easeInOutCubic", on: focusOn, padding: 1 });
@@ -280,8 +287,8 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
         const dur = Math.min(DRAW_MAX, DRAW + Math.round(DRAW_PER_UNIT * d));
         events.push({ action: "draw", target: id, start: t, duration: dur, easing: "easeInOutCubic" });
         drawn.add(id);
-        // In de samenvatting tekenen nieuwe lijnen vrijwel tegelijk; anders na elkaar.
-        t += a.flow === "all" ? 120 : dur;
+        // In de samenvatting tekenen nieuwe lijnen vrijwel tegelijk; anders na elkaar, met rust ertussen.
+        t += a.flow === "all" ? 120 : dur + GAP;
       }
       // Richting en "hoort bij" dragen niets over: de lijn tekent, er reist geen pakketje (motion-semantics.md).
       const kind = conns.get(id)?.kind ?? f.kind;
@@ -294,7 +301,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       const travel = Math.min(TRAVEL_MAX, Math.max(600, Math.round(MS_PER_UNIT * d)));
       events.push({ action: "travel", target: id, start: t, duration: travel, easing: "easeInOutSine", count: f.count, stagger: 140, direction: "forward", tone: f.tone });
       // In de samenvatting ("all") lopen de stromen elkaar op de hielen; anders na elkaar.
-      t += a.flow === "all" ? 260 : travel + (f.count - 1) * 140 + 80;
+      t += a.flow === "all" ? 260 : travel + (f.count - 1) * 140 + GAP;
       changes.push(`${label.get(f.from)} → ${label.get(f.to)}`);
       altParts.push(`Een ${toneWord(f.tone)} reist van ${label.get(f.from)} naar ${label.get(f.to)}.`);
     });
@@ -385,6 +392,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       practice: st.practice,
       insights: st.insights,
       lead: st.lead,
+      intro: st.intro,
       takeaway: st.takeaway,
       anchor: st.anchor,
       marks: st.marks ?? st.story?.map((b) => b.at ?? ""),

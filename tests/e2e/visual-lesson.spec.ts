@@ -144,6 +144,8 @@ test.describe("de visualisatie is de les", () => {
   test("minder beweging: dezelfde momenten, één tegelijk, zonder animatie", async ({ page }) => {
     await open(page, 1, { reduced: true });
     await page.locator("[data-opening-start]").click();
+    // Eerst de openingsdia van stap 1 (30-11-2026).
+    await page.locator("[data-step-intro-go]").click();
     const note = page.locator("[data-story-note]");
     await expect(note).toContainText("1 van 3");
     await onward(page);

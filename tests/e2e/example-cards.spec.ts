@@ -95,6 +95,8 @@ test.describe("walkthrough: de les op het podium", () => {
     await page.goto(`${URL}#stap-1`);
     await expect(page.locator("[data-lesson-opening]")).toContainText("vanzelf verder");
     await page.locator("[data-opening-start]").click();
+    // Eerst de openingsdia van stap 1 (30-11-2026), dan het model met de vertelkaart.
+    await page.locator("[data-step-intro-go]").click();
     await expect(page.locator("[data-story-note]")).toBeVisible();
     await expect(page.locator("[data-tour]")).toHaveCount(0);
   });

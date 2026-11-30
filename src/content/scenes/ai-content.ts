@@ -7,13 +7,13 @@ export const zesVragenVoorGeneratieScene = buildScene({
   title: "Zes vragen vóór elk stuk",
   outcomes: ["De zes vragen die elk contentstuk moet kunnen beantwoorden.", "Waarom meer content zonder deze zes vooral meer ruis is.", "Hoe de zes antwoorden tegelijk je briefing aan de assistent zijn."],
   objects: [
-    { id: "assistent", kind: "assistant", label: "AI-assistent", about: "De AI-assistent die schrijft wat je vraagt, ook als het stuk geen reden heeft om te bestaan." },
-    { id: "fabriek", kind: "warning", label: "Contentfabriek", sub: "ruis op schaal", about: "Veel stukken zonder doel: makkelijk te maken, duur voor de aandacht van je lezer." },
-    { id: "vragen", kind: "document", label: "Zes vragen", sub: "zes regels per stuk", about: "De zes regels die je per stuk invult voordat je de assistent opent." },
-    { id: "lezer", kind: "customer", label: "Lezer", sub: "een persoon in een situatie", about: "Eén persoon in een concrete situatie, met een vraag die hij letterlijk zou stellen." },
-    { id: "stuk", kind: "article", label: "Contentstuk", about: "Het ene contentstuk dat je maakt als alle zes de vragen een antwoord hebben." },
-    { id: "kanaal", kind: "email", label: "Verspreiding", sub: "LinkedIn, nieuwsbrief, zoekmachine", about: "De weg waarlangs het stuk bij de lezer komt." },
-    { id: "stap", kind: "approval", label: "Volgende stap", sub: "pagina, gesprek, inschrijving", about: "Wat je de lezer daarna aanbiedt, zoals een gesprek of een inschrijving." },
+    { id: "assistent", kind: "assistant", label: "AI-assistent", sub: "schrijft wat je vraagt", about: "De AI-assistent die schrijft wat je vraagt, ook als het stuk geen reden heeft om te bestaan." },
+    { id: "fabriek", kind: "warning", label: "Contentfabriek", sub: "veel stukken, geen doel", about: "Veel stukken zonder doel: makkelijk te maken, duur voor de aandacht van je lezer." },
+    { id: "vragen", kind: "document", label: "Zes vragen", sub: "zes regels vóór je schrijft", about: "De zes regels die je per stuk invult voordat je de assistent opent." },
+    { id: "lezer", kind: "customer", label: "Lezer", sub: "één persoon met één vraag", about: "Eén persoon in een concrete situatie, met een vraag die hij letterlijk zou stellen." },
+    { id: "stuk", kind: "article", label: "Contentstuk", sub: "het ene stuk dat je maakt", about: "Het ene contentstuk dat je maakt als alle zes de vragen een antwoord hebben." },
+    { id: "kanaal", kind: "email", label: "Verspreiding", sub: "hoe het de lezer bereikt", about: "De weg waarlangs het stuk bij de lezer komt." },
+    { id: "stap", kind: "approval", label: "Volgende stap", sub: "wat de lezer daarna doet", about: "Wat je de lezer daarna aanbiedt, zoals een gesprek of een inschrijving." },
   ],
   perRow: 4,
   walkthrough: true,
@@ -25,7 +25,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
     takeaway: "Zes regels die je vóór elk stuk invult. In de volgende les kies je de onderwerpen waar je stukken onder vallen: je contentpijlers.",
   },
   steps: [
-    { id: "fabriek", title: "Meer content is precies het probleem", badge: "probleem", lead: "Bekijk wat er gebeurt als een bedrijf met AI veel berichten maakt, zonder eerst te bepalen voor wie en waarvoor.", takeaway: "Begin bij je lezer en je doel. Pas daarna weet je welke content je nodig hebt.",
+    { id: "fabriek", title: "Meer content is precies het probleem", badge: "probleem", lead: "Bekijk wat er gebeurt als een bedrijf met AI veel berichten maakt, zonder eerst te bepalen voor wie en waarvoor.", intro: ["Met een AI-assistent schrijf je in een middag wat vroeger een maand kostte. Dat lijkt winst, maar het verschuift het probleem. Vroeger was het maken de bottleneck. Nu is dat de aandacht van je lezer, en die groeit niet mee met wat jij publiceert.", "Een taalmodel, het systeem achter assistenten als ChatGPT en Claude, schrijft het meest waarschijnlijke antwoord op jouw opdracht. Vraag je om \"posts over belasting\", dan krijg je wat over belasting het vaakst geschreven is: correct en vlot, maar over niemand in het bijzonder.", "In deze stap zie je wat dat oplevert bij een accountantskantoor: een volle week aan posts, en geen enkele lezer die er iets mee doet."], takeaway: "Begin bij je lezer en je doel. Pas daarna weet je welke content je nodig hebt.",
       example: {
         kind: "list",
         title: "Een week posts van het accountantskantoor",
@@ -49,7 +49,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         { at: "lezer", flow: [["stuk", "lezer", "data"]], state: { lezer: "warn" }, tag: "let-op", say: "Elk stuk is prima geschreven. Maar geen enkel stuk is voor een bepaalde lezer, en geen stuk biedt een volgende stap. Het model schreef wat over belasting het vaakst geschreven wordt." },
         { at: "fabriek", show: ["fabriek"], state: { fabriek: "error" }, tag: "definitie", say: "Zo ontstaat een contentfabriek: veel stukken zonder doel. Maken kost bijna niets meer, maar de aandacht van je lezer groeit niet mee.", lines: ["Het model schrijft prima.", "Wat ontbreekt, is een reden om te bestaan.", "Likes van vakgenoten zeggen niets over klanten."] },
       ] },
-    { id: "vragen", title: "Zes vragen, per stuk", badge: "idee", lead: "Zie hoe zes korte vragen bepalen of een stuk een reden heeft om te bestaan.", takeaway: "Zes regels in twee minuten. Kun je er één niet beantwoorden, dan maak je het stuk niet.",
+    { id: "vragen", title: "Zes vragen, per stuk", badge: "idee", lead: "Zie hoe zes korte vragen bepalen of een stuk een reden heeft om te bestaan.", intro: ["De oplossing is geen slimmere prompt, maar een betere vraag vóór je begint. Per stuk beantwoord je zes korte vragen: doel, doelgroep, onderwerp, vorm, verspreiding en conversie. Eén regel per vraag, samen ongeveer twee minuten werk.", "Elke vraag dekt een gat af dat het model anders zelf invult. Zonder doelgroep schrijft het voor iedereen. Zonder conversie, in het vak de call-to-action of CTA, eindigt het stuk met een vriendelijke groet in plaats van met een volgende stap."], takeaway: "Zes regels in twee minuten. Kun je er één niet beantwoorden, dan maak je het stuk niet.",
       example: {
         kind: "doc",
         title: "Zes regels voor één post van het accountantskantoor",
@@ -75,7 +75,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         { at: "vragen", tag: "voorbeeld", say: "Zo ziet dat eruit voor één post van het accountantskantoor. De CTA is één stap: een gratis kwartier, geen keuzemenu.", lines: ["Doel: aanvragen voor de jaarafsluiting. Doelgroep: zzp'er met het eerste jaar achter de rug.", "Onderwerp: 'Rijd ik mijn auto zakelijk of privé?'", "Vorm: LinkedIn-post van 200 woorden, via LinkedIn en de nieuwsbrief.", "Conversie: plan een gratis kwartier."] },
         { at: "fabriek", state: { fabriek: "idle" }, tag: "let-op", say: "Kun je één vraag niet beantwoorden, dan maak je het stuk niet. Zo houden twee minuten werk de contentfabriek tegen, nog voordat er een woord geschreven is." },
       ] },
-    { id: "lezer", title: "Doelgroep en onderwerp: de lezer", badge: "techniek", lead: "Kijk hoe \"ondernemers\" verandert in één lezer met één vraag.", takeaway: "Hoe scherper de lezer en zijn vraag, hoe beter het stuk en hoe beter de assistent je helpt.",
+    { id: "lezer", title: "Doelgroep en onderwerp: de lezer", badge: "techniek", lead: "Kijk hoe \"ondernemers\" verandert in één lezer met één vraag.", intro: ["De doelgroep is de vraag die het vaakst te breed wordt beantwoord. \"Ondernemers\" of \"het mkb\" is een markt, geen lezer. Een model dat voor een markt schrijft, maakt een overzicht dat voor iedereen een beetje klopt en voor niemand echt.", "Een scherpe doelgroep is één persoon in een concrete situatie, met iets waar hij nu over twijfelt. Het onderwerp is dan de vraag die die persoon letterlijk zou stellen. In deze stap zie je hoe dat verschil eruitziet."], takeaway: "Hoe scherper de lezer en zijn vraag, hoe beter het stuk en hoe beter de assistent je helpt.",
       example: {
         kind: "compare",
         title: "Doelgroep en onderwerp, breed of scherp",
@@ -93,7 +93,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         { at: "lezer", tag: "voorbeeld", say: "'Ondernemers' is geen doelgroep. Je schrijft voor één persoon in een concrete situatie, met iets waar hij op dit moment over twijfelt.", lines: ["Te breed: ondernemers, over klantenservice", "Scherp: de eigenaar van een webshop die twijfelt of hij zijn klantenservice uitbesteedt", "Ook te breed: 'mkb, 30 tot 50 jaar, retail'. Dat is een profiel, geen situatie."] },
         { at: "lezer", flow: [{ from: "vragen", to: "lezer", tone: "data", kind: "dependency" }], state: { lezer: "ok" }, tag: "definitie", say: "Het onderwerp is de vraag die deze lezer letterlijk zou stellen. Op een vraag kan het model antwoorden; bij een thema schrijft het een overzicht.", lines: ["'Wat kost het als ik mijn klantenservice uitbesteed?'", "Lukt het niet om de vraag letterlijk op te schrijven? Dan is het onderwerp nog niet scherp."] },
       ] },
-    { id: "verspreiding", title: "Verspreiding en conversie", badge: "techniek", lead: "Volg de weg van een stuk: hoe komt het bij de lezer, en wat doet die daarna?", takeaway: "Zonder weg naar de lezer en zonder volgende stap is een stuk een doodlopende straat.",
+    { id: "verspreiding", title: "Verspreiding en conversie", badge: "techniek", lead: "Volg de weg van een stuk: hoe komt het bij de lezer, en wat doet die daarna?", intro: ["Een stuk bestaat niet los van de weg waarlangs het de lezer bereikt. Wie via een zoekmachine komt, heeft een vraag en wil het antwoord meteen. Wie je nieuwsbrief opent, kent je al. Op LinkedIn scrolt iemand langs en beslist in één regel of hij stopt.", "Daarna komt de vraag wat de lezer moet doen. Een stuk zonder volgende stap is een doodlopende straat, hoe goed het ook geschreven is."], takeaway: "Zonder weg naar de lezer en zonder volgende stap is een stuk een doodlopende straat.",
       example: {
         kind: "table",
         title: "Drie stukken, hun weg naar de lezer en de volgende stap",
@@ -116,7 +116,7 @@ export const zesVragenVoorGeneratieScene = buildScene({
         { at: "stap", flow: [["lezer", "stap", "ok"]], state: { stap: "ok" }, tag: "vraag", say: "Vraag zes: welke stap bied je de lezer daarna aan? Kies een stap die past bij hoe ver hij is. Na een eerste vraag is een gratis kwartier kleiner dan een offerte.", lines: ["Post over de auto van de zaak: via LinkedIn, naar een gratis kwartier", "Artikel over de jaarafsluiting: via zoekmachine en nieuwsbrief, naar een offerte"] },
         { at: "stap", tag: "let-op", say: "Zonder volgende stap is een stuk een doodlopende straat. Lukt vraag zes niet, dan is er geen reden om het te maken.", lines: ["Post 'fijn weekend': via LinkedIn, volgende stap: geen"] },
       ] },
-    { id: "briefing", title: "De zes regels zijn je briefing", badge: "voorbeeld", lead: "Zie hoe de zes antwoorden de briefing worden die je de assistent meegeeft.", takeaway: "Het model schrijft niet beter door een slimmere prompt, maar doordat er eindelijk iets te schrijven valt.",
+    { id: "briefing", title: "De zes regels zijn je briefing", badge: "voorbeeld", lead: "Zie hoe de zes antwoorden de briefing worden die je de assistent meegeeft.", intro: ["Wie de zes vragen heeft beantwoord, heeft meer dan een plan: hij heeft een briefing. Een briefing is in het vak de opdracht die je aan een schrijver, bureau of model geeft voordat er iets gemaakt wordt.", "Het model gebruikt alles wat in de briefing staat als houvast. Wat er niet in staat, vult het aan met het gemiddelde. In deze stap zie je hoe de zes regels van het accountantskantoor een concept opleveren dat wel over iemand gaat."], takeaway: "Het model schrijft niet beter door een slimmere prompt, maar doordat er eindelijk iets te schrijven valt.",
       example: {
         kind: "chat",
         title: "De zes regels als briefing aan de assistent",

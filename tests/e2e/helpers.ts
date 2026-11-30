@@ -8,14 +8,25 @@ import { expect, type Page } from "@playwright/test";
 /** Start de les als de opening er staat (alleen bij stap 1). */
 export async function startLesson(page: Page) {
   // De opening verschijnt na het laden (alleen bij stap 1); wacht op de opening of op de kop van de stap.
-  await expect(page.locator("[data-lesson-opening], [data-walk-head], [data-practice]").first()).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator("[data-lesson-opening], [data-walk-head], [data-practice], [data-step-intro]").first()).toBeVisible({ timeout: 15_000 });
   await page.waitForTimeout(300);
   const start = page.locator("[data-opening-start]");
   if (await start.isVisible().catch(() => false)) await start.click();
+  await passIntro(page);
+}
+
+/**
+ * Openingsdia van een stap (30-11-2026): eerst de tekst, dan "Bekijk het in het model". Een gebruiker
+ * klikt erop; de test ook.
+ */
+export async function passIntro(page: Page) {
+  const go = page.locator("[data-step-intro-go]");
+  if (await go.isVisible({ timeout: 800 }).catch(() => false)) await go.click();
 }
 
 /** Klik door de momenten van de huidige stap tot het inzicht, de controlevraag of de oefening er staat. */
 export async function throughMoments(page: Page) {
+  await passIntro(page);
   for (let i = 0; i < 10; i++) {
     const next = page.locator("[data-story-next]");
     if (!(await next.count())) return;

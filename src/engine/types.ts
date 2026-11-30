@@ -374,6 +374,12 @@ export const stepDefSchema = z.object({
   practice: practiceSchema.optional(),
   /** Walkthrough: wat je in deze stap gaat zien, in één zin (bovenaan het podium, onder de titel). */
   lead: z.string().optional(),
+  /**
+   * Openingsdia van de stap (feedback 30-11-2026: "begin met het probleem, goed uitgelegd"): één tot drie
+   * alinea's lopende tekst die de lezer leest vóór het model begint. Bij de eerste stap valt de speler
+   * terug op de eerste alinea's van `body`.
+   */
+  intro: z.array(z.string().min(1)).max(3).optional(),
   /** Walkthrough: wat je meeneemt, in één zin; verschijnt pas als de stap uitgespeeld is. */
   takeaway: z.string().optional(),
   /** Paneel tijdens een oefening: korte inzichten ("Het inzicht", "Let op") in plaats van de hele uitleg. */

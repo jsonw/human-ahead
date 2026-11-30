@@ -226,7 +226,8 @@ export function SceneView({
   const [rate, setRate] = useState(1);
   // De les op eigen tempo: de beweging loopt rustiger (pijlen, data die verstuurd wordt), zodat ze
   // gelijk opgaat met de kaart van het moment en niet al voorbij is (feedback 29-11-2026).
-  const motion = pace === "user" ? 0.55 : 1;
+  // 30-11-2026: de bouwer zelf is rustiger en sequentieel geworden; de extra vertraging is daarom kleiner.
+  const motion = pace === "user" ? 0.7 : 1;
   const cycleRate = () => {
     const next = TEMPI[(TEMPI.indexOf(rate) + 1) % TEMPI.length] ?? 1;
     clock.current.setRate(next * motion);
@@ -926,7 +927,7 @@ export function SceneView({
             </span>
             {zoomed && <span className="inline-flex h-6 items-center rounded-full bg-bg-elevated px-2.5 text-[12.5px] text-fg-muted ring-1 ring-inset ring-line font-medium">Sleep om te verschuiven</span>}
             {/* De legenda staat altijd linksonder bij het model (feedback 30-11-2026). */}
-            {rail && hud ? <div className="rounded-[8px] bg-bg-elevated/90 px-2.5 py-1 max-lg:hidden" data-stage-legend>{hud}</div> : hud}
+            {rail && hud ? <div className={cn("opacity-70 transition-opacity hover:opacity-100 max-lg:hidden", hold && "invisible")} data-stage-legend>{hud}</div> : hud}
           </div>
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stappen, teller, tempo, opnieuw, minder beweging

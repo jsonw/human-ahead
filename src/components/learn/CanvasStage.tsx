@@ -33,6 +33,17 @@ import { cn } from "@/lib/utils";
 
 
 /** Soort materiaal bij een leermoment: in woorden, met een rustige tint. */
+/** Het bestand dat een les opbouwt, genoemd naar wat het is: op de knop en boven de kaart. */
+const WORK_NOUN: Record<string, { button: string; header: string }> = {
+  prompt: { button: "De prompt", header: "De prompt die in deze les ontstaat" },
+  content: { button: "De tekst", header: "De tekst die in deze les ontstaat" },
+  plan: { button: "Het plan", header: "Het plan dat in deze les ontstaat" },
+  workflow: { button: "De workflow", header: "De workflow die in deze les ontstaat" },
+  checklist: { button: "De checklist", header: "De checklist die in deze les ontstaat" },
+  message: { button: "Het bericht", header: "Het bericht dat in deze les ontstaat" },
+  data: { button: "De tabel", header: "De tabel die in deze les ontstaat" },
+};
+
 const STORY_TAG = {
   voorbeeld: { label: "Voorbeeld", cls: "bg-bg-elevated text-ink-sky" },
   definitie: { label: "Begrip", cls: "bg-tint-lavender text-fg" },
@@ -330,6 +341,8 @@ export function CanvasStage({
   // nieuwe versie opent het vanzelf naast het object waar het bij hoort; het object licht op en de
   // camera zoomt erop in. Daarbuiten opent de leerling het zelf ("Werkstuk").
   const work = scene.work ?? null;
+  // Wat het werkstuk écht is, in gewone woorden (feedback 30-11-2026: "werkstuk" en "Wat je bouwt" zeiden niets).
+  const workNoun = WORK_NOUN[work?.kind ?? "content"] ?? WORK_NOUN.content;
   const workVersions = useMemo(() => (work ? workVersionsUpTo(scene, work, sceneStep) : []), [scene, work, sceneStep]);
   const workNow = workVersions[workVersions.length - 1] ?? null;
   const workFresh = workNow && workNow.step === step.id ? workNow : null;
@@ -352,6 +365,8 @@ export function CanvasStage({
     } else setRevealedAt(sceneStep);
   };
   const canOnward = paced && !revealed && (curBeat < lastBeat ? beatWaiting : done);
+  // De vertelkaart wacht op de beweging van haar moment; bij minder beweging en na de stap meteen.
+  const noteReady = !paced || reduced || canOnward;
   // Automatisch verder (feedback 28-11-2026: te veel klikken): de knop vult zich in de leestijd en gaat
   // dan zelf verder. Stopt zolang je de kaart aanwijst of erin werkt, op pauze drukt, of de uitleg opent.
   const [noteHover, setNoteHover] = useState(false);
@@ -407,20 +422,26 @@ export function CanvasStage({
   // gaat vóór: eerst kiezen en de uitleg lezen, dan met "Verder met de les" naar de momenten.
   // Wat de leerling zelf opent ("Wat je bouwt", "Voorbeeld bekijken") neemt de plek van de vertelkaart in
   // en de momenten wachten tot het weer dicht is.
-  const momentsOn = Boolean(paced && storyBeat && !revealed && !openingOn);
+  // Openingsdia van de stap (feedback 30-11-2026): eerst de vraag of het probleem in lopende tekst, dan het
+  // model. Eigen tekst (`intro`), of bij de eerste stap de eerste alinea's van de uitleg. Eén keer per stap.
+  const introText = paced && !practice ? (step.intro ?? (sceneStep === 0 && step.body?.length ? step.body.slice(0, 2) : null)) : null;
+  const [introSeen, setIntroSeen] = useState<Record<string, true>>({});
+  const introOn = Boolean(introText && !openingOn && !introSeen[`${scene.id}:${sceneStep}`]);
+  const closeIntro = () => setIntroSeen((v) => ({ ...v, [`${scene.id}:${sceneStep}`]: true }));
+  const momentsOn = Boolean(paced && storyBeat && !revealed && !openingOn && !introOn);
   const predictOpen = Boolean(step.predict) && !predictAck[sceneStep];
   const showCard =
     workShow ||
     (walk
       ? Boolean(hasCard && (cardAt === sceneStep || ((exhibit || step.predict) && hiddenAt !== sceneStep && (!momentsOn || predictOpen))))
       : Boolean(hasCard && hiddenAt !== sceneStep));
-  const noteYields = momentsOn && showCard;
+  const noteYields = (momentsOn && showCard) || introOn;
   const closePanel = () => {
     if (workShow) setWorkOpen({ step: sceneStep, on: false });
     else if (cardAt === sceneStep) setCardAt(null);
     else if (step.predict) setPredictAck((p) => ({ ...p, [sceneStep]: true }));
   };
-  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected && !docHidden && !noteYields;
+  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected && !docHidden && !noteYields && !introOn;
   const sayNow = storyBeat?.say ?? "";
   useEffect(() => {
     if (onMoment && story) onMoment({ step: sceneStep, i: curBeat, n: story.length, say: sayNow });
@@ -903,7 +924,7 @@ export function CanvasStage({
 
       {/* Het model, over de volle hoogte. Op een telefoon blijft het bovenin staan terwijl de kaart eronder scrolt. */}
       <div ref={diagram} className={cn("relative min-h-0 min-w-0 max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1", walk ? (paced ? "flex flex-col max-lg:h-auto" : "flex flex-col max-lg:h-[min(76vh,40rem)]") : "max-lg:h-[min(58vh,32rem)]")}>
-        {walk && !openingOn && (
+        {walk && !openingOn && !introOn && (
           /* Bovenaan het podium: waar je bent, wat je gaat zien, en (rustig) de zin van nu. */
           <header ref={walkHead} className={cn("relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6", paced && "lg:text-center")} data-walk-head>
             <div className={cn("flex items-center gap-3 pr-12", paced ? "justify-between lg:justify-center lg:pr-0" : "justify-between")}>
@@ -973,7 +994,7 @@ export function CanvasStage({
           advanceKey={advanceKey}
           beatJump={beatJump}
           onBeatWait={paced ? onBeatWait : undefined}
-          hold={hold || openingOn}
+          hold={hold || openingOn || introOn}
           onUserPause={setUserPausedNow}
           onReducedChange={setReduced}
           controls={!openingOn}
@@ -1019,7 +1040,7 @@ export function CanvasStage({
                 data-work-toggle
               >
                 <FileText className="size-3.5" aria-hidden />
-                Wat je bouwt
+                {workNoun.button}
               </button>
             ) : null
           }
@@ -1113,6 +1134,30 @@ export function CanvasStage({
           </div>
         )}
 
+        {/* Openingsdia van de stap: het probleem of de vraag, goed uitgelegd, vóór het model begint. */}
+        {introOn && introText && (
+          <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:bg-bg-elevated/70 lg:p-8" data-step-intro>
+            <div className="example-in max-h-full w-full max-w-[38rem] overflow-y-auto rounded-[20px] border border-line-strong bg-bg-elevated p-6 shadow-float lg:p-9">
+              <p className="text-[13px] font-medium text-fg-muted">
+                Stap {sceneStep + 1} van {scene.steps.length}
+                {badgeLabel ? ` · ${badgeLabel}` : ""}
+              </p>
+              <h2 tabIndex={-1} className="mt-1.5 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-fg outline-none lg:text-[30px]" data-step-intro-title>
+                {step.title}
+              </h2>
+              <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg">
+                {introText.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
+              <button type="button" onClick={closeIntro} className="mt-6 inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-bg-inverse px-5 text-[15px] font-medium text-fg-inverse hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-step-intro-go>
+                Bekijk het in het model
+                <ArrowRight className="size-4" aria-hidden />
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Opening van de les: rustig, zonder beweging; de cursist start de les zelf. */}
         {openingOn && opening && (
           <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:p-8" data-lesson-opening>
@@ -1202,7 +1247,14 @@ export function CanvasStage({
           <div
             ref={note}
             key={`${beatKey}:${curBeat}`}
-            className={cn("z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-fg/15 bg-note p-5 text-fg shadow-raised story-note lg:absolute lg:left-0 lg:top-0 lg:m-0", showCard ? "lg:w-[min(26rem,calc(100%-32px))]" : "lg:w-[min(24rem,calc(100%-32px))]", (hold || selected) && "lg:pointer-events-none lg:opacity-0")}
+            className={cn(
+              "z-[13] mx-4 mb-3 shrink-0 rounded-[16px] border border-fg/15 bg-note p-5 text-fg shadow-raised story-note transition-opacity duration-300 lg:absolute lg:left-0 lg:top-0 lg:m-0 motion-reduce:transition-none",
+              showCard ? "lg:w-[min(26rem,calc(100%-32px))]" : "lg:w-[min(24rem,calc(100%-32px))]",
+              (hold || selected) && "lg:pointer-events-none lg:opacity-0",
+              // Eerst kijken, dan lezen (feedback 30-11-2026): de kaart komt pas als de beweging van dit moment klaar is.
+              !noteReady && "pointer-events-none opacity-0",
+            )}
+            data-ready={noteReady ? "true" : "false"}
             onPointerEnter={() => setNoteHover(true)}
             onPointerLeave={() => setNoteHover(false)}
             onFocus={() => setNoteHover(true)}
@@ -1424,7 +1476,7 @@ export function CanvasStage({
           data-work-card={workShow ? "" : undefined}
           style={paced && headH ? ({ ["--card-top" as string]: `${headH + 8}px` } as React.CSSProperties) : undefined}
           data-sheet={sheet}
-          aria-label={workShow ? "Wat je bouwt in deze les" : "Voorbeeld bij deze stap"}
+          aria-label={workShow ? workNoun.header : "Voorbeeld bij deze stap"}
         >
           {/* Greep: tikken wisselt de stand, vegen omhoog of omlaag ook. */}
           <button
@@ -1449,7 +1501,7 @@ export function CanvasStage({
             <span className="h-1.5 w-12 rounded-full bg-line-strong" aria-hidden />
           </button>
           <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated px-4 py-2.5 max-lg:top-[22px]">
-            <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">{workShow ? "Wat je bouwt" : `Voorbeeld${anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}`}</p>
+            <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">{workShow ? workNoun.header : `Voorbeeld${anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}`}</p>
             {sheet !== "peek" && (
               <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] px-2.5 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:hidden bg-bg-muted">
                 Inklappen
