@@ -26,12 +26,12 @@ export const vijfLagenWebappScene = defineScene({
   objects: [
     { id: "sam", kind: "owner", label: "Sam", sub: "eigenaar Studio Noord", about: "Gebruikt de projectenapp van Studio Noord als eigenaar en mag alle projecten zien.", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
     { id: "frontend", kind: "browser", label: "Frontend", sub: "draait in de browser", about: "De schermen in de browser van de gebruiker, die hij kan lezen en veranderen.", at: { x: -3.6, y: 3.6, z: 0 }, visible: true },
-    { id: "auth", kind: "guardrail", label: "Authenticatie", sub: "wie ben je", about: "Controleert e-mail en wachtwoord en geeft een token met naam en rol terug.", at: { x: 1.2, y: 8.4, z: 0 } },
-    { id: "backend", kind: "api", label: "Backend", sub: "logica op de server", about: "De logica op de server die bij elk verzoek controleert of iemand dit mag.", at: { x: 0, y: 0, z: 0 } },
-    { id: "db", kind: "database", label: "Database", sub: "policies per tabel", about: "Bewaart de projecten en geeft alleen rijen terug die bij de policy passen.", at: { x: 3.6, y: -3.6, z: 0 } },
-    { id: "hosting", kind: "server", label: "Hosting", sub: "omgevingsvariabelen", about: "Zet de app op internet en bewaart sleutels en instellingen buiten de code.", at: { x: 4.8, y: 4.8, z: 0 } },
-    { id: "sleutel", kind: "document", label: "Geheime sleutel", sub: "secret key", about: "De secret key, die alle policies omzeilt en daarom alleen op de server hoort.", at: { x: 8.4, y: 2.4, z: 0 }, hue: "rose" },
-    { id: "project", kind: "output", label: "Project", sub: "van Sam", about: "Het project dat Sam opent, pas in beeld nadat elke laag het heeft goedgekeurd.", at: { x: -12, y: 0, z: 0 } },
+    { id: "auth", kind: "guardrail", label: "Authenticatie", sub: "controleert wie je bent", about: "Controleert e-mail en wachtwoord en geeft een token met naam en rol terug.", at: { x: 1.2, y: 8.4, z: 0 } },
+    { id: "backend", kind: "api", label: "Backend", sub: "controleert elk verzoek", about: "De logica op de server die bij elk verzoek controleert of iemand dit mag.", at: { x: 0, y: 0, z: 0 } },
+    { id: "db", kind: "database", label: "Database", sub: "geeft alleen toegestane rijen", about: "Bewaart de projecten en geeft alleen rijen terug die bij de policy passen.", at: { x: 3.6, y: -3.6, z: 0 } },
+    { id: "hosting", kind: "server", label: "Hosting", sub: "app online, sleutels bewaard", about: "Zet de app op internet en bewaart sleutels en instellingen buiten de code.", at: { x: 4.8, y: 4.8, z: 0 } },
+    { id: "sleutel", kind: "document", label: "Geheime sleutel", sub: "omzeilt alle policies", about: "De secret key, die alle policies omzeilt en daarom alleen op de server hoort.", at: { x: 8.4, y: 2.4, z: 0 }, hue: "rose" },
+    { id: "project", kind: "output", label: "Project", sub: "wat Sam te zien krijgt", about: "Het project dat Sam opent, pas in beeld nadat elke laag het heeft goedgekeurd.", at: { x: -12, y: 0, z: 0 } },
   ],
   connections: [
     { id: "sam-frontend", from: "sam", to: "frontend" },
@@ -62,6 +62,10 @@ export const vijfLagenWebappScene = defineScene({
       },
       body: ["Als je een app laat genereren, krijg je alle lagen tegelijk. De beslissingen die ertoe doen, wie mag wat, waar staan de gegevens, waar staan de sleutels, spelen zich af in lagen die je niet ziet. Wie de lagen kent, weet waar hij moet kijken, en welke vraag hij aan de tool of aan een ontwikkelaar stelt. In deze les volg je één klik van Sam door alle vijf, met Next.js, Supabase en Vercel als voorbeeld. Je bekijkt de lagen daarom in de volgorde waarin die klik ze raakt: eerst de frontend, dan de authenticatie (Sam logt in), dan backend en database, en als laatste de hosting waar alles op draait."],
       lead: "Sam opent de projectenapp van Studio Noord. Kijk wat hij ziet, en wat niet.",
+      intro: [
+        "Als je een app gebruikt, zie je schermen: een lijst, knoppen, formulieren. Het is verleidelijk om te denken dat dat de app is. Maar de beslissingen die ertoe doen, zoals wie welk project mag zien en waar de sleutels staan, vallen in lagen die je niet ziet.",
+        "Een bouwtool levert al die lagen tegelijk. In deze les volg je één klik van Sam, eigenaar van Studio Noord, door de vijf lagen van een moderne webapp: frontend, authenticatie, backend, database en hosting. Als voorbeeld dienen Next.js, Supabase en Vercel.",
+      ],
       takeaway: "Het scherm is één laag. De beslissingen die ertoe doen, zitten in de lagen eronder.",
       ...moments([
         { t: 0, at: "sam", say: "Sam is eigenaar van Studio Noord en opent de projectenapp. Hij ziet een projectenlijst, knoppen en formulieren." },
@@ -93,6 +97,10 @@ export const vijfLagenWebappScene = defineScene({
         "In een Next.js-app is de frontend de code die naar de browser wordt gestuurd. Met de ontwikkelaarstools van de browser (DevTools, meestal F12) kan iedereen die code lezen en elk verzoek zien dat de pagina verstuurt. Wat je daar niet wilt laten zien, hoort niet in de frontend.",
       ],
       lead: "Eerst de frontend, waar Sam klikt. Kijk wie er allemaal bij kan.",
+      intro: [
+        "De frontend is alles wat in de browser van de gebruiker draait: schermen, knoppen en formulieren. In een Next.js-app is dat de code die naar de browser wordt gestuurd.",
+        "Omdat die code op de computer van de gebruiker staat, kan hij haar lezen en veranderen. Daarmee is de frontend de enige laag waar je niets geheim kunt houden en niets kunt afdwingen.",
+      ],
       takeaway: "Alles in de frontend staat op de computer van de gebruiker, dus binnen zijn bereik.",
       ...moments([
         { t: 0, at: "frontend", tag: "definitie", say: "De frontend is alles wat in de browser draait: schermen, knoppen, formulieren. Het staat op de computer van de gebruiker. In Next.js is dat de code die naar de browser gaat." },
@@ -126,6 +134,10 @@ export const vijfLagenWebappScene = defineScene({
         "Inloggen is het makkelijke deel; bijna elke tool regelt het goed. Het token zegt alleen wie er vraagt. Wat Sam daarna mag zien en doen, heet autorisatie, en daar gaat het vaker mis.",
       ],
       lead: "Dan logt Sam in: authenticatie. Kijk hoe hij laat zien wie hij is.",
+      intro: [
+        "Voordat Sam iets ziet, moet de app weten wie hij is. Authenticatie is die controle: horen dit e-mailadres en dit wachtwoord bij elkaar?",
+        "Na het inloggen krijgt de browser een token: een digitaal bewijs dat je bent ingelogd, met je gebruikers-id en een vervaltijd. Bij Supabase is dat een JWT (JSON Web Token). De browser stuurt het voortaan bij elk verzoek mee.",
+      ],
       takeaway: "Het token zegt wie je bent. Wat je mag, beslist een andere laag.",
       ...moments([
         { t: 0, at: "auth", tag: "definitie", say: "Authenticatie controleert wie je bent. Sam typt zijn e-mailadres en wachtwoord." },
@@ -168,10 +180,14 @@ export const vijfLagenWebappScene = defineScene({
       ],
       callout: { title: "Niet omdat de knop zichtbaar was", body: "Zet je de controle alleen in de frontend, dan kan een ontwerper met wat kennis van URL's alsnog elk project opvragen. De frontend is zijn computer." },
       lead: "Dan gaat Sams verzoek naar backend en database. Kijk waar de controle plaatsvindt.",
+      intro: [
+        "Sam klikt op een project. Nu vraagt de browser de gegevens op bij de backend: de code op de server die verzoeken afhandelt. De database is de plek waar de gegevens blijvend bewaard worden, in tabellen.",
+        "Hier hoort de controle 'mag deze gebruiker dit zien?'. Niet in de frontend, want daar kan de gebruiker bij, maar op de server en in de database zelf. Supabase doet dat met policies, onderdeel van Row Level Security.",
+      ],
       takeaway: "De controle zit op de server en in de database, waar de gebruiker niet bij kan.",
       ...moments([
-        { t: 0, at: "backend", tag: "definitie", say: "Sam klikt op een project. De browser vraagt de gegevens op bij de backend, met het token erbij." },
-        { t: 1700, at: "backend", tag: "definitie", say: "Op de server controleert de backend of Sam dit project mag zien.", lines: ["Eigenaren zien alle projecten", "Ontwerpers zien alleen hun eigen projecten"] },
+        { t: 0, at: "backend", tag: "definitie", say: "De backend is de code op de server die verzoeken afhandelt. Sam klikt op een project, en de browser vraagt de gegevens op bij de backend, met het token erbij." },
+        { t: 1700, at: "backend", tag: "definitie", say: "Op de server controleert de backend of Sam dit project mag zien. Die controle heet autorisatie.", lines: ["Eigenaren zien alle projecten", "Ontwerpers zien alleen hun eigen projecten"] },
         { t: 2350, at: "db", tag: "voorbeeld", say: "De database geeft alleen rijen terug die bij die regel passen. In Supabase heet zo'n regel een policy, onderdeel van Row Level Security.", lines: ["Sam, eigenaar: alle projecten", "Noor, ontwerper: alleen haar eigen projecten", "Noor, met een aangepaste URL: nog steeds alleen haar eigen projecten"] },
         { t: 3700, at: "project", tag: "let-op", say: "Maken frontend en backend allebei een fout, dan is de database de laatste verdediging. Pas daarna ziet Sam het project." },
       ]),
@@ -215,13 +231,17 @@ export const vijfLagenWebappScene = defineScene({
       },
       body: [
         "De hostingdienst, bij deze stack Vercel, zet de app op internet en bewaart de omgevingsvariabelen (environment variables): instellingen en sleutels die de backend nodig heeft, buiten de code. Ze kunnen per omgeving verschillen, bijvoorbeeld een testversie en de live versie.",
-        "Supabase heeft een publieke sleutel (publishable key) die binnen de policies werkt, en een geheime sleutel (secret key, voorheen service role key) die ze allemaal omzeilt. De eerste mag in de browser staan, omdat de policies bepalen wat hij kan. De tweede is bedoeld voor taken op de server, zoals een overzicht over alle gebruikers.",
+        "Supabase heeft een publieke sleutel (publishable key) die binnen de policies werkt, en een geheime sleutel (secret key; de oudere variant heet service role key) die ze allemaal omzeilt. De eerste mag in de browser staan, omdat de policies bepalen wat hij kan. De tweede is bedoeld voor taken op de server, zoals een overzicht over alle gebruikers.",
         "Waar zet je die tweede sleutel?",
       ],
       lead: "Als laatste de hosting, waar alles op draait. En waar laat je de geheime sleutel?",
+      intro: [
+        "Als laatste de laag waar alles op draait. Hosting zet je app op internet; bij deze stack doet Vercel dat. De hostingdienst bewaart ook de omgevingsvariabelen (environment variables): instellingen en sleutels die buiten de code staan en die alleen de server leest.",
+        "Supabase geeft je twee soorten sleutels. De publishable key mag in de browser, omdat de policies bepalen wat hij kan. De secret key omzeilt alle policies. Waar hoort die tweede?",
+      ],
       ...moments([
         { t: 0, at: "hosting", tag: "definitie", say: "De hosting, bij deze stack Vercel, zet de app op internet en bewaart de omgevingsvariabelen (environment variables): instellingen en sleutels, buiten de code." },
-        { t: 500, at: "sleutel", tag: "voorbeeld", say: "Supabase heeft twee sleutels met een heel ander bereik.", lines: ["Publieke sleutel (publishable key): werkt binnen de policies", "Geheime sleutel (secret key, voorheen service role key): omzeilt alle policies"] },
+        { t: 500, at: "sleutel", tag: "voorbeeld", say: "Supabase heeft twee sleutels met een heel ander bereik.", lines: ["Publieke sleutel (publishable key): werkt binnen de policies", "Geheime sleutel (secret key; ouder: service role key): omzeilt alle policies"] },
         { t: 920, at: "sleutel", tag: "vraag", say: "Waar zet je die geheime sleutel?" },
       ]),
       changes: ["Hosting", "Geheime sleutel"],

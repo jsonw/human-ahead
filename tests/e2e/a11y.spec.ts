@@ -11,6 +11,9 @@ for (const path of pages) {
     await page.goto(path);
     // Let reveal/blur-in animations settle so contrast is measured on the final colours.
     await page.waitForTimeout(2500);
+    // De vertelkaart komt pas als de beweging klaar is (30-11-2026) en vaagt dan in: meet op de eindkleur.
+    await page.locator('[data-story-note][data-ready="false"]').first().waitFor({ state: "detached", timeout: 15_000 }).catch(() => {});
+    await page.waitForTimeout(500);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);

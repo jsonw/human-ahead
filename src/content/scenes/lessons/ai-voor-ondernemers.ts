@@ -39,12 +39,12 @@ export const chatbotsEnAiAssistantsScene = buildScene({
   ],
   objects: [
     { id: "klant", kind: "caller", label: "Klantvraag", sub: "warmtepomp in jaren-30-woning?", about: "De vraag die klanten van Van Dijk via de website stellen; dezelfde vraag gaat langs alle drie de generaties.", at: g(-1.3, 1.25) },
-    { id: "faq", kind: "workflow", label: "FAQ-bot", sub: "beslisboom, vaste antwoorden", about: "De huidige websitechatbot van Van Dijk: hij kent alleen de antwoorden die iemand vooraf heeft ingetypt.", at: g(-1.95, 0) },
+    { id: "faq", kind: "workflow", label: "FAQ-bot", sub: "kent alleen vaste antwoorden", about: "De huidige websitechatbot van Van Dijk: hij kent alleen de antwoorden die iemand vooraf heeft ingetypt.", at: g(-1.95, 0) },
     { id: "chat", kind: "ai-model", label: "Chat-assistent", sub: "weet niets van jouw bedrijf", about: "Een taalmodel dat vloeiend antwoordt, maar alleen kent wat in de training zat en wat jij typt.", at: g(-0.65, 0) },
     { id: "assistent", kind: "assistant", label: "Assistent met context", sub: "leest jouw materiaal mee", about: "Hetzelfde soort model, nu met toegang tot het materiaal van Van Dijk.", at: g(0.65, 0) },
     { id: "map", kind: "folder", label: "Projectmap", sub: "prijslijst, vragen, offertes", about: "De map die de kantoormedewerker vult met de prijslijst, twintig klantvragen en drie standaardoffertes.", at: g(1.3, 1.25) },
-    { id: "concept", kind: "output", label: "Conceptantwoord", sub: "op een klantmail", about: "Het antwoord dat de assistent klaarzet; de medewerker leest het na voordat het naar de klant gaat.", at: g(0.0, 1.25) },
-    { id: "geheugen", kind: "memory", label: "Geheugen", sub: "wat bewaart hij over je?", about: "Wat de assistent na het gesprek over jou en je bedrijf bewaart; dat stel je zelf in.", at: g(1.95, 0) },
+    { id: "concept", kind: "output", label: "Conceptantwoord", sub: "voorstel voor een klantmail", about: "Het antwoord dat de assistent klaarzet; de medewerker leest het na voordat het naar de klant gaat.", at: g(0.0, 1.25) },
+    { id: "geheugen", kind: "memory", label: "Geheugen", sub: "wat hij na het gesprek bewaart", about: "Wat de assistent na het gesprek over jou en je bedrijf bewaart; dat stel je zelf in.", at: g(1.95, 0) },
   ],
   steps: [
     {
@@ -59,8 +59,9 @@ export const chatbotsEnAiAssistantsScene = buildScene({
         rows: [["FAQ-bot", "trefwoorden in een beslisboom", "'Ik heb u niet begrepen.'"], ["Chat-assistent", "alleen de vraag", "een net, algemeen verhaal over isolatie"], ["Assistent met context", "prijslijst, klantvragen, offertes", "wat Van Dijk zelf zou antwoorden"]],
         takeaway: "Alle drie heten 'chatbot', maar ze geven een totaal ander soort antwoord.",
       },
-      body: ["'Chatbot' en 'AI-assistent' worden door elkaar gebruikt, maar het zijn verschillende generaties technologie met totaal verschillende mogelijkheden. Er zijn drie generaties, en ze bestaan alle drie nog naast elkaar. Wie ze verwart, verwacht óf te veel van de klikbot op een website, óf te weinig van de assistent die hij al in zijn abonnement heeft zitten."],
+      body: ["'Chatbot' en 'AI-assistent' worden door elkaar gebruikt, maar het zijn verschillende generaties technologie met totaal verschillende mogelijkheden. Er zijn drie generaties, en ze bestaan alle drie nog naast elkaar. Wie ze verwart, verwacht óf te veel van de klikbot op een website, óf te weinig van de assistent die hij al in zijn abonnement heeft zitten.", "De valkuil zit in het woord zelf. Omdat alle drie 'chatbot' heten, vergelijken mensen ze alsof het steeds hetzelfde product is in een betere versie. Maar een FAQ-bot, een chat-assistent en een assistent met context verschillen vooral in wat ze te lezen krijgen, niet in hoe slim ze zijn."],
       lead: "Drie soorten gespreksvensters heten allemaal 'chatbot'. Kijk hoe verschillend ze dezelfde vraag beantwoorden.",
+      intro: ["Op de website van Van Dijk Installatie staat een chatbot waarop klanten met een gewone vraag vastlopen. De eigenaar wil 'een betere AI-chatbot', maar weet niet goed wat hij dan koopt. Dat is begrijpelijk: 'chatbot' en 'AI-assistent' worden voor heel verschillende dingen gebruikt.", "Er zijn drie generaties gespreksvensters, en ze bestaan alle drie nog naast elkaar: de FAQ-bot, de chat-assistent en de assistent met context. In deze stap stel je ze alle drie dezelfde klantvraag, en zie je hoe verschillend de antwoorden zijn."],
       takeaway: "Wie de generaties verwart, verwacht te veel van een klikbot of te weinig van de assistent die hij al heeft.",
       story: [
         { at: "faq", show: ["faq"], tag: "voorbeeld", say: "Eén klantvraag van Van Dijk Installatie, drie soorten vensters. De eerste is de FAQ-bot: een beslisboom met vaste antwoorden.", lines: ["Vraag: 'Doen jullie warmtepompen in een jaren-30-woning?'", "FAQ-bot: 'Ik heb u niet begrepen.'"] },
@@ -79,9 +80,10 @@ export const chatbotsEnAiAssistantsScene = buildScene({
         messages: [{ who: "Klant", role: "customer", text: "Doen jullie ook warmtepompen in een jaren-30-woning?" }, { who: "FAQ-bot", role: "system", text: "Ik heb u niet begrepen. Kies een onderwerp: Storing, Onderhoud, Offerte.", mark: "error" }, { who: "Klant", role: "customer", text: "Warmtepomp" }, { who: "FAQ-bot", role: "system", text: "Voor een offerte kunt u het contactformulier invullen.", mark: "warn", note: "Het juiste trefwoord, maar nog steeds geen antwoord." }],
         takeaway: "De bot verzint niets, maar hij snapt de vraag ook niet.",
       },
-      body: ["Een beslisboom met een gesprekslaagje erover. Hij herkent trefwoorden en geeft het antwoord dat iemand ervoor heeft ingetypt. Hij verzint niets, maar hij begrijpt ook niets. Stel een vraag die niet in de boom zit en je krijgt 'Dat heb ik niet begrepen.'"],
+      body: ["Een beslisboom met een gesprekslaagje erover. Hij herkent trefwoorden en geeft het antwoord dat iemand ervoor heeft ingetypt. Hij verzint niets, maar hij begrijpt ook niets. Stel een vraag die niet in de boom zit en je krijgt 'Dat heb ik niet begrepen.'", "Voor een klant voelt dat als een gesloten deur. Toch heeft zo'n bot een voordeel dat je bij de volgende generaties kwijtraakt: hij zegt nooit iets wat niemand heeft goedgekeurd. Wie hem vervangt door een taalmodel, wint begrip, maar moet er een controle voor terugzetten."],
       callout: { title: "Van Dijk Installatie", body: "Klanten vragen de websitechatbot: 'doen jullie ook warmtepompen in een jaren-30-woning?' en krijgen 'Ik heb u niet begrepen. Kies een onderwerp.' Generatie één. De eigenaar vindt het gênant en wil 'een betere AI-chatbot'." },
       lead: "Een klant stelt de websitechatbot van Van Dijk een gewone vraag. Kijk wat er terugkomt.",
+      intro: ["De eerste generatie is de FAQ-bot: een beslisboom met een gesprekslaagje erover. Hij herkent trefwoorden en geeft het antwoord dat iemand vooraf heeft ingetypt. Technisch hoort hij bij de laag regels uit de eerste les; er zit geen taalmodel in.", "Zo'n bot verzint niets, maar hij begrijpt ook niets. Een klant die zijn vraag in gewone woorden stelt, komt in een menu terecht."],
       takeaway: "Een FAQ-bot verzint niets, maar kan alleen antwoorden geven die iemand vooraf heeft ingetypt.",
       story: [
         { at: "klant", flow: [["klant", "faq", "request"]], tag: "voorbeeld", say: "Een klant stelt de websitechatbot van Van Dijk Installatie een gewone vraag.", lines: ["Klant: 'Doen jullie ook warmtepompen in een jaren-30-woning?'", "FAQ-bot: 'Ik heb u niet begrepen. Kies een onderwerp: Storing, Onderhoud, Offerte.'", "Klant: 'Warmtepomp'", "FAQ-bot: 'Voor een offerte kunt u het contactformulier invullen.'"] },
@@ -99,8 +101,9 @@ export const chatbotsEnAiAssistantsScene = buildScene({
         messages: [{ who: "Medewerker", role: "user", text: "Schrijf een antwoord aan een klant die vraagt of we warmtepompen doen in een jaren-30-woning." }, { who: "Chat-assistent", role: "ai", text: "Beste klant, dat kan zeker, mits de woning goed geïsoleerd is. Neem contact op met een installateur bij u in de buurt.", mark: "warn", note: "Vloeiend en klopt in het algemeen, maar niets over Van Dijk." }],
         takeaway: "Het model antwoordt keurig, maar verwijst de klant door naar 'een installateur'.",
       },
-      body: ["Een taalmodel achter een gesprekvenster. Het antwoordt op vrijwel elke vraag in vloeiende taal, over elk onderwerp. Maar het model kent alleen wat het tijdens de training heeft gezien, plus wat jij in het gesprek typt. Over jouw bedrijf weet het niets."],
+      body: ["Een taalmodel achter een gesprekvenster. Het antwoordt op vrijwel elke vraag in vloeiende taal, over elk onderwerp. Maar het model kent alleen wat het tijdens de training heeft gezien, plus wat jij in het gesprek typt. Over jouw bedrijf weet het niets.", "Wat er dan gebeurt, is voorspelbaar. Het model vult de gaten met wat in het algemeen klopt: een net verhaal over isolatie en een verwijzing naar 'een installateur bij u in de buurt'. Het antwoord is niet fout, maar het helpt Van Dijk niet, en de klant kan er zelfs een concurrent mee gaan zoeken."],
       lead: "De kantoormedewerker vraagt een losse chat-assistent om een antwoord. Kijk wat hij over Van Dijk weet.",
+      intro: ["De tweede generatie is een taalmodel achter een gespreksvenster, zoals een losse chat met ChatGPT, Claude of Gemini. Het antwoordt in vloeiende taal op vrijwel elke vraag.", "Maar het model kent alleen wat het in de training zag, plus wat jij in het gesprek typt. Over jouw bedrijf, je prijzen en je werkwijze weet het niets, tenzij je het vertelt."],
       takeaway: "Een chat-assistent schrijft vloeiend, maar kent jouw bedrijf alleen als jij het vertelt.",
       story: [
         { at: "chat", tag: "definitie", say: "Generatie twee: een taalmodel achter een gespreksvenster. Het antwoordt in vloeiende taal op vrijwel elke vraag." },
@@ -121,11 +124,12 @@ export const chatbotsEnAiAssistantsScene = buildScene({
         b: { label: "Assistent met projectmap", tone: "strong", lines: ["Ja, dat doen we vaak. In een jaren-30-woning beginnen we met een isolatiecheck aan huis.", "Een hybride warmtepomp staat in onze prijslijst vanaf € 4.850."] },
         takeaway: "Hetzelfde soort model. Het verschil komt uit de prijslijst en de offertes die erbij liggen.",
       },
-      body: ["Hetzelfde taalmodel, maar nu met toegang tot materiaal: documenten die je uploadt, een projectmap met je huisstijl en prijslijst, een zoekfunctie voor actuele informatie. Het verschil met generatie twee is niet het model. Het verschil is wat het model te lezen krijgt.", "Het principe erachter heet RAG, retrieval-augmented generation. Bij elke vraag zoekt het systeem eerst de stukken uit jouw materiaal op die erbij passen, en geeft die aan het model mee. Het model antwoordt dan op basis van die stukken in plaats van uit zijn algemene kennis. Een assistent die zo werkt, heet een RAG-assistent.", "De zwakke plek: wat niet in de map staat, of niet gevonden wordt, vult het model alsnog zelf in. Daarom hoort er een instructie bij zoals 'prijzen alleen uit de prijslijst', en leest een mens het concept na."],
+      body: ["Hetzelfde taalmodel, maar nu met toegang tot materiaal: documenten die je uploadt, een projectmap met je huisstijl en prijslijst, een zoekfunctie voor actuele informatie. Het verschil met generatie twee is niet het model. Het verschil is wat het model te lezen krijgt.", "Het principe erachter heet RAG, retrieval-augmented generation. Bij elke vraag zoekt het systeem eerst de stukken uit jouw materiaal op die erbij passen, en geeft die aan het model mee. Het model antwoordt dan op basis van die stukken in plaats van uit zijn algemene kennis. Bij een kleine projectmap leest het model soms gewoon alles; Claude schakelt in projecten bijvoorbeeld pas over op RAG als de projectkennis te groot wordt voor het contextvenster.", "De zwakke plek: wat niet in de map staat, of niet gevonden wordt, vult het model alsnog zelf in. Daarom hoort er een instructie bij zoals 'prijzen alleen uit de prijslijst', en leest een mens het concept na."],
       lead: "Hetzelfde soort model, nu met de projectmap van Van Dijk erbij. Kijk wat er verandert.",
+      intro: ["De derde generatie is hetzelfde soort model, maar nu met toegang tot jouw materiaal: documenten die je uploadt, een projectmap met je prijslijst, of een zoekfunctie. Het verschil met generatie twee zit niet in het model, maar in wat het te lezen krijgt.", "Bij veel materiaal werkt dat met RAG, retrieval-augmented generation: het systeem zoekt bij elke vraag eerst de passende stukken op en geeft die aan het model mee. Het model antwoordt dan op basis van die stukken, in plaats van uit zijn algemene kennis."],
       takeaway: "Het verschil met generatie twee zit niet in het model, maar in wat het model te lezen krijgt.",
       story: [
-        { at: "map", flow: [["map", "assistent", "data"]], tag: "definitie", say: "Generatie drie: hetzelfde soort model, nu met toegang tot jouw materiaal. Het principe heet RAG: het systeem zoekt eerst de passende stukken in je documenten op en geeft die aan het model mee." },
+        { at: "map", flow: [["map", "assistent", "data"]], tag: "definitie", say: "Generatie drie: hetzelfde soort model, nu met toegang tot jouw materiaal. Bij veel materiaal heet het principe RAG: het systeem zoekt eerst de passende stukken in je documenten op en geeft die aan het model mee." },
         { at: "concept", flow: [["assistent", "concept", "response"]], state: { assistent: "ok", concept: "ok" }, tag: "voorbeeld", say: "Dezelfde klantvraag, zonder en met de projectmap.", lines: ["Zonder: 'Neem contact op met een installateur bij u in de buurt.'", "Met: 'Ja, dat doen we vaak. In een jaren-30-woning beginnen we met een isolatiecheck aan huis.'", "Met: 'Een hybride warmtepomp staat in onze prijslijst vanaf € 4.850.'"] },
       ],
       dim: ["chat"],
@@ -147,6 +151,7 @@ export const chatbotsEnAiAssistantsScene = buildScene({
         "Wat onthoudt hij? Niets na dit gesprek, een projectmap die je zelf vult, of een geheugen dat zelf bijhoudt wat je vertelt. Dat laatste bepaalt ook wat er over je bedrijf wordt opgeslagen: controleer de instellingen. Wat mag hij doen? Zodra het antwoord 'doen' is, ben je bij agents.",
       ],
       lead: "Drie korte vragen vertellen je wat je van een gespreksvenster mag verwachten.",
+      intro: ["Welke generatie je voor je hebt, zie je niet aan de buitenkant: het venster ziet er steeds hetzelfde uit. Drie korte vragen maken het verschil zichtbaar: wat leest hij mee, wat onthoudt hij, en wat mag hij doen?", "De tweede vraag gaat ook over privacy. Een geheugen dat zelf bijhoudt wat je vertelt, bewaart ook wat je over klanten zegt. Bij ChatGPT zet je dat geheugen bijvoorbeeld in de instellingen aan of uit."],
       takeaway: "Wat leest hij mee, wat onthoudt hij, wat mag hij doen: daarmee plaats je elk venster.",
       story: [
         { at: "map", highlight: ["map"], tag: "vraag", say: "Vraag 1: wat leest hij mee? Alleen je vraag geeft algemene antwoorden. Je eigen documenten geven specifieke antwoorden.", lines: ["Losse chat-assistent: alleen de vraag", "Assistent met projectmap: prijslijst, klantvragen, offertes"] },
@@ -173,6 +178,7 @@ export const chatbotsEnAiAssistantsScene = buildScene({
       ],
       callout: { title: "De praktische conclusie", body: "Een assistent zonder jouw materiaal is een goede generalist. Een assistent mét jouw materiaal is een collega die de dossiers heeft gelezen. Het verschil zit in tien minuten werk van jou." },
       lead: "Voordat de eigenaar een nieuwe chatbot koopt, stelt hij de drie vragen aan wat hij al heeft.",
+      intro: ["De eigenaar van Van Dijk wilde een nieuwe chatbot kopen. Voordat hij dat doet, stelt hij de drie vragen aan wat hij al heeft: het betaalde account van de kantoormedewerker.", "Kijk wat er verandert als zij in tien minuten een projectmap vult met de prijslijst, de twintig meest gestelde klantvragen en drie standaardoffertes."],
       takeaway: "Een assistent met jouw materiaal is een collega die de dossiers heeft gelezen. Dat kost je ongeveer tien minuten werk.",
       story: [
         { at: "assistent", highlight: ["assistent"], tag: "voorbeeld", say: "De kantoormedewerker heeft al een betaald account. Wat leest dat mee? Alles wat zij erin zet." },
@@ -237,12 +243,12 @@ export const reasoningModellenScene = buildScene({
     "Waarom 'altijd het sterkste model' een dure gewoonte is.",
   ],
   objects: [
-    { id: "regels", kind: "guardrail", label: "Randvoorwaarden", sub: "geen donderdag, zwaar verspreid", about: "De eisen waar Mira's programma aan moet voldoen; ze moeten allemaal tegelijk kloppen.", at: g(-2.4, 0.5) },
+    { id: "regels", kind: "guardrail", label: "Randvoorwaarden", sub: "eisen die tegelijk gelden", about: "De eisen waar Mira's programma aan moet voldoen; ze moeten allemaal tegelijk kloppen.", at: g(-2.4, 0.5) },
     { id: "taak", kind: "prompt", label: "Opgave", sub: "Mira: traject van zes weken", about: "Mira's opdracht: zes sessies voor nieuwe teamleiders die op elkaar bouwen.", at: g(-1, 0.5) },
-    { id: "standaard", kind: "ai-model", label: "Standaardmodel", sub: "antwoordt direct", about: "Het snelle model dat woord voor woord meteen het antwoord schrijft.", at: g(0.4, 0) },
-    { id: "antwoord", kind: "output", label: "Programma", sub: "voldoet, of voldoet niet", about: "Het programma van zes weken dat uit het model komt; je kunt per voorwaarde nagaan of het klopt.", at: g(1.8, 0.5) },
+    { id: "standaard", kind: "ai-model", label: "Standaardmodel", sub: "schrijft meteen het antwoord", about: "Het snelle model dat woord voor woord meteen het antwoord schrijft.", at: g(0.4, 0) },
+    { id: "antwoord", kind: "output", label: "Programma", sub: "het programma van zes weken", about: "Het programma van zes weken dat uit het model komt; je kunt per voorwaarde nagaan of het klopt.", at: g(1.8, 0.5) },
     { id: "reasoning", kind: "decision", label: "Reasoning-model", sub: "denkt eerst, antwoordt dan", about: "Het model dat eerst tussenstappen schrijft en pas daarna het programma.", at: g(0.4, 1) },
-    { id: "stappen", kind: "summary", label: "Tussenstappen", sub: "ook voorspelde tekst", about: "Het denkwerk van het reasoning-model: het helpt bij puzzels, maar voegt geen kennis toe.", at: g(0.4, 2) },
+    { id: "stappen", kind: "summary", label: "Tussenstappen", sub: "denkwerk, ook voorspelde tekst", about: "Het denkwerk van het reasoning-model: het helpt bij puzzels, maar voegt geen kennis toe.", at: g(0.4, 2) },
   ],
   steps: [
     {
@@ -257,8 +263,9 @@ export const reasoningModellenScene = buildScene({
         b: { label: "Altijd het snelste", tone: "weak", lines: ["Een planning van zes weken met het standaardmodel", "De donderdag staat er toch weer in"] },
         takeaway: "Twee keer het verkeerde model voor de taak, in tegengestelde richting.",
       },
-      body: ["De meeste assistenten bieden tegenwoordig een keuze: een snel standaardmodel of een model dat 'nadenkt' voordat het antwoordt. Veel mensen kiezen uit voorzichtigheid altijd het zwaarste. Andersom komt ook voor: iemand laat een standaardmodel een lastige planning maken en krijgt tegenstrijdigheden. In beide gevallen is niet het model het probleem, maar de keuze ervoor."],
+      body: ["De meeste assistenten bieden tegenwoordig een keuze: een snel standaardmodel of een model dat 'nadenkt' voordat het antwoordt. Veel mensen kiezen uit voorzichtigheid altijd het zwaarste. Andersom komt ook voor: iemand laat een standaardmodel een lastige planning maken en krijgt tegenstrijdigheden. In beide gevallen is niet het model het probleem, maar de keuze ervoor.", "Beide gewoontes hebben een prijs. Altijd het zwaarste model kost wachttijd en, bij betaald gebruik per hoeveelheid tekst, meer geld, omdat de tussenstappen ook als tekst worden geproduceerd en meetellen. Altijd het snelste model kost fouten, juist bij de taken waar je ze het minst kunt gebruiken."],
       lead: "Snel antwoorden of eerst nadenken? Kijk naar twee gewoontes van Mira.",
+      intro: ["Coach Mira gebruikt een assistent die haar laat kiezen: een snel standaardmodel, of een model dat eerst 'nadenkt' voordat het antwoordt. Ze weet niet goed wanneer ze welk model kiest. Soms wacht ze een minuut op een tekst die in twintig seconden klaar had kunnen zijn, soms klopt een planning niet.", "Een reasoning-model is een taalmodel dat eerst tussenstappen uitwerkt en pas daarna het antwoord geeft. Dat kost meer tijd en meer rekenkracht. In deze les zie je wanneer die extra stap het antwoord beter maakt, en wanneer niet."],
       takeaway: "In beide gewoontes is niet het model het probleem, maar de keuze ervoor.",
       story: [
         { at: "standaard", show: ["taak", "standaard", "reasoning"], say: "Mira's assistent biedt twee modellen: een snel standaardmodel en een model dat eerst 'nadenkt' voordat het antwoordt." },
@@ -276,8 +283,9 @@ export const reasoningModellenScene = buildScene({
         messages: [{ who: "Mira", role: "user", text: "Maak dit warmer: 'Het traject start op 3 maart. Aanmelden kan tot 20 februari.'" }, { who: "Standaardmodel", role: "ai", text: "Op 3 maart beginnen we samen! Meld je aan vóór 20 februari, dan houd ik een plek voor je vrij.", mark: "ok" }],
         takeaway: "Toon en stijl: direct een bruikbaar antwoord, zonder tussenstappen.",
       },
-      body: ["Een standaardmodel voorspelt direct het antwoord, woord voor woord. Snel, goedkoper, uitstekend in toon, stijl, herschrijven en samenvatten. Maar het verliest de draad bij veel voorwaarden tegelijk, en het checkt zichzelf niet."],
+      body: ["Een standaardmodel voorspelt direct het antwoord, woord voor woord. Snel, goedkoper, uitstekend in toon, stijl, herschrijven en samenvatten. Maar het verliest de draad bij veel voorwaarden tegelijk, en het checkt zichzelf niet.", "Dat is geen gebrek aan intelligentie, maar een gevolg van hoe het werkt. Het model schrijft het antwoord in één keer, van begin tot eind, zonder eerst een plan te maken of achteraf na te gaan of elke voorwaarde wordt gehaald. Bij één voorwaarde gaat dat goed, bij vijf tegelijk vaker niet."],
       lead: "Eerst het standaardmodel. Kijk wat het goed doet, en waar het de draad verliest.",
+      intro: ["Een standaardmodel voorspelt het antwoord direct, token voor token, zonder eerst iets uit te werken. Dat maakt het snel en goedkoper, en voor veel werk is dat precies goed: toon, stijl, herschrijven en samenvatten.", "De zwakte zie je bij een opgave met veel voorwaarden tegelijk. Het model schrijft door, en controleert niet of alles nog klopt."],
       takeaway: "Een standaardmodel is snel en sterk in toon en stijl, maar houdt veel voorwaarden tegelijk minder goed vast.",
       story: [
         { at: "standaard", flow: [["taak", "standaard", "request"]], tag: "definitie", say: "Een standaardmodel voorspelt het antwoord direct, woord voor woord. Snel, goedkoper, en sterk in toon, stijl, herschrijven en samenvatten." },
@@ -298,12 +306,13 @@ export const reasoningModellenScene = buildScene({
         highlight: [3, 4],
         takeaway: "Het model legt de puzzel eerst uit elkaar en controleert zichzelf voordat het antwoordt.",
       },
-      body: ["Een reasoning-model doet iets ertussen: het produceert eerst een reeks tussenstappen (het probleem uiteenleggen, opties afwegen, zichzelf corrigeren) en schrijft pas daarna het antwoord. Soms krijg je die tussenstappen te zien, soms alleen een samenvatting ervan.", "In het vak heet zo'n keten van tussenstappen chain of thought. Het werkt omdat elke tussenstap als houvast dient voor de volgende: een voorwaarde die op papier staat, raakt het model minder snel kwijt. Daarom helpt het bij puzzels met veel voorwaarden.", "Het kost wel tijd en rekenkracht. Het model schrijft eerst een lange tekst die jij meestal niet nodig hebt, en pas dan het antwoord. Bij een planning is dat de moeite waard, bij een warmere toon niet."],
+      body: ["Een reasoning-model doet iets ertussen: het produceert eerst een reeks tussenstappen (het probleem uiteenleggen, opties afwegen, zichzelf corrigeren) en schrijft pas daarna het antwoord. Meestal zie je van die tussenstappen hooguit een samenvatting, en soms helemaal niets.", "In het vak heet zo'n keten van tussenstappen chain of thought. Het werkt omdat elke tussenstap als houvast dient voor de volgende: een voorwaarde die is uitgeschreven, raakt het model minder snel kwijt. Daarom helpt het bij puzzels met veel voorwaarden.", "Het kost wel tijd en rekenkracht. Het model schrijft eerst een lange tekst die jij meestal niet nodig hebt, en pas dan het antwoord. Bij een planning is dat de moeite waard, bij een warmere toon niet."],
       lead: "Nu het reasoning-model. Kijk wat het doet voordat het antwoordt.",
+      intro: ["Een reasoning-model werkt eerst een reeks tussenstappen uit: het probleem uiteenleggen, opties afwegen, zichzelf corrigeren. Zo'n keten van tussenstappen heet in het vak chain of thought. Pas daarna komt het antwoord.", "Het werkt omdat elke tussenstap houvast geeft voor de volgende: een voorwaarde die is uitgeschreven, raakt het model minder snel kwijt. Die tussenstappen kosten wel tijd en rekenkracht, en je ziet er meestal hooguit een samenvatting van."],
       takeaway: "Een reasoning-model legt een probleem eerst uit elkaar en controleert zichzelf, en antwoordt pas daarna.",
       story: [
         { at: "reasoning", flow: [["taak", "reasoning", "request"]], state: { reasoning: "busy" }, tag: "definitie", say: "Een reasoning-model schrijft eerst tussenstappen: het probleem uiteenleggen, opties afwegen, zichzelf corrigeren. Die keten van tussenstappen heet chain of thought." },
-        { at: "stappen", flow: [{ from: "reasoning", to: "stappen", tone: "response", kind: "exchange" }], tag: "voorbeeld", say: "Zo ziet dat eruit bij Mira's traject. Soms zie je de tussenstappen, soms alleen een samenvatting ervan.", lines: ["Twee deelnemers kunnen niet op donderdag: alles op dinsdag.", "Zware thema's niet in week één en niet achter elkaar.", "Feedback in week 2, conflicten in week 4. Week 3 krijgt een lichter thema.", "Controle: elke voorwaarde nog een keer langs. Klopt."] },
+        { at: "stappen", flow: [{ from: "reasoning", to: "stappen", tone: "response", kind: "exchange" }], tag: "voorbeeld", say: "Zo ziet dat eruit bij Mira's traject, samengevat. De volledige tussenstappen krijg je meestal niet te zien; hooguit een samenvatting ervan.", lines: ["Twee deelnemers kunnen niet op donderdag: alles op dinsdag.", "Zware thema's niet in week één en niet achter elkaar.", "Feedback in week 2, conflicten in week 4. Week 3 krijgt een lichter thema.", "Controle: elke voorwaarde nog een keer langs. Klopt."] },
         { at: "antwoord", flow: [["reasoning", "antwoord", "response"]], say: "Pas daarna schrijft het model het programma. Dat duurt langer en kost meer rekenkracht. Daarom is nadenken niet de standaard voor elke vraag." },
       ],
       dim: ["standaard"],
@@ -324,6 +333,7 @@ export const reasoningModellenScene = buildScene({
         "Bij een feit dat het model niet heeft, helpt nadenken niets. Dan verzint het alleen uitgebreider.",
       ],
       lead: "Nadenken klinkt als slimmer worden. Kijk wat er gebeurt bij een vraag over een feit.",
+      intro: ["Nadenken klinkt als slimmer worden, maar dat is het niet. De tussenstappen zijn ook voorspelde tekst. Het model krijgt er geen nieuwe kennis door; het geeft zichzelf alleen meer ruimte om een probleem in delen op te lossen.", "Bij een feit dat het model niet heeft, helpt dat niets. Dan verzint het alleen uitgebreider, met een redenering die overtuigend klinkt."],
       takeaway: "Tussenstappen helpen bij een puzzel, niet bij een feit dat het model niet heeft.",
       story: [
         { at: "stappen", state: { reasoning: "idle", stappen: "warn" }, highlight: ["stappen"], tag: "let-op", say: "De tussenstappen zijn ook voorspelde tekst. Het model weet daarna niets wat het eerder niet wist.", lines: ["Helpt: een probleem dat uit delen bestaat", "Helpt niet: een feit dat het model niet heeft"] },
@@ -348,6 +358,7 @@ export const reasoningModellenScene = buildScene({
       ],
       callout: { title: "De collega-test", body: "Zou je deze taak aan een collega geven met de woorden 'typ dat even uit' of met 'denk daar eens rustig over na'? Het eerste is een standaardmodel. Het tweede een reasoning-model." },
       lead: "Drie kenmerken van een taak vertellen je of nadenken loont.",
+      intro: ["Of nadenken loont, hangt af van de taak. Drie kenmerken geven de doorslag: meerdere stappen die van elkaar afhangen, voorwaarden die tegelijk moeten gelden, en een antwoord dat je kunt controleren.", "Heeft een taak er twee of meer, dan kies je het reasoning-model. Heeft ze er geen, zoals een tekst in een warmere toon, dan is het standaardmodel sneller en even goed."],
       takeaway: "Twee of meer kenmerken: laat het model nadenken. Geen: het standaardmodel is sneller en even goed.",
       story: [
         { at: "regels", flow: [{ from: "regels", to: "taak", kind: "dependency" }], state: { regels: "ok", stappen: "idle" }, highlight: ["regels"], tag: "definitie", say: "Drie kenmerken. Heeft je taak er twee of meer, kies dan het reasoning-model.", lines: ["Meerdere stappen die van elkaar afhangen", "Randvoorwaarden die tegelijk moeten gelden", "Een antwoord dat je kunt controleren"] },
@@ -373,6 +384,7 @@ export const reasoningModellenScene = buildScene({
       ],
       callout: { title: "Diezelfde week", body: "Mira laat haar nieuwsbrief herschrijven in een warmere toon. Standaardmodel, twintig seconden, klaar." },
       lead: "Mira plant een groepstraject met beide modellen. Kijk welk programma alle voorwaarden haalt.",
+      intro: ["Mira ontwerpt een groepstraject van zes weken voor nieuwe teamleiders, met vier voorwaarden die tegelijk moeten kloppen. Dat is precies het soort taak waarbij tussenstappen helpen.", "Ze geeft dezelfde opdracht aan beide modellen. Kijk welk programma alle voorwaarden haalt."],
       takeaway: "Bij veel voorwaarden tegelijk haalt het model dat eerst nadenkt ze vaker allemaal. Voor een warmere toon is het standaardmodel genoeg.",
       story: [
         { at: "taak", tag: "voorbeeld", say: "Mira ontwerpt een traject van zes weken voor nieuwe teamleiders, met vier voorwaarden.", lines: ["Zes sessies die op elkaar bouwen", "Twee deelnemers kunnen niet op donderdag", "Zware thema's niet in week één en niet achter elkaar", "Elke week huiswerk van maximaal een half uur"] },
@@ -437,12 +449,12 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
     "Wat je als ondernemer wél kunt doen met onzekerheid over de toekomst.",
   ],
   objects: [
-    { id: "collega", kind: "employee", label: "Collega", sub: "eisen in een kwartier", about: "De collega van Sam die met een assistent een programma van eisen uit een klantgesprek haalt.", at: g(-1.95, 0) },
-    { id: "test", kind: "eval", label: "Eigen test", sub: "Studio Noord: een uur", about: "Een uur zelf proberen op eigen werk van Studio Noord; het bewijs dat telt.", at: g(-0.65, 0) },
+    { id: "collega", kind: "employee", label: "Collega", sub: "haalt eisen uit een gesprek", about: "De collega van Sam die met een assistent een programma van eisen uit een klantgesprek haalt.", at: g(-1.95, 0) },
+    { id: "test", kind: "eval", label: "Eigen test", sub: "een uur proberen op eigen werk", about: "Een uur zelf proberen op eigen werk van Studio Noord; het bewijs dat telt.", at: g(-0.65, 0) },
     { id: "demo", kind: "video", label: "Demo", sub: "interieur uit een plattegrond", about: "Een aangekondigde functie die complete interieurs maakt; je ziet alleen de beste voorbeelden.", at: g(0.65, 0) },
     { id: "podcast", kind: "voice", label: "Podcast", sub: "'binnen vijf jaar overbodig'", about: "Een bekende stem die voorspelt wat er over vijf jaar met het vak gebeurt.", at: g(1.95, 0) },
     { id: "speculatie", kind: "warning", label: "Speculatie", sub: "meningen over de toekomst", about: "Bakje drie: uitspraken over de toekomst waar geen feit onder ligt.", at: g(1.3, 1.25) },
-    { id: "ontwikkeling", kind: "monitor", label: "In ontwikkeling", sub: "demo's, onderzoek, omstreden", about: "Bakje twee: wat bestaat als demo of onderzoek, maar nog niet in jouw werk.", at: g(0.0, 1.25) },
+    { id: "ontwikkeling", kind: "monitor", label: "In ontwikkeling", sub: "demo's en aankondigingen", about: "Bakje twee: wat bestaat als demo of onderzoek, maar nog niet in jouw werk.", at: g(0.0, 1.25) },
     { id: "aangetoond", kind: "approval", label: "Aangetoond", sub: "werkt nu, zelf te testen", about: "Bakje één: wat je vandaag op een eigen taak kunt testen. Hier beslis je op.", at: g(-1.3, 1.25) },
   ],
   steps: [
@@ -458,15 +470,13 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
         rows: [["AI", "krachtige maar begrensde systemen", "ja, en vandaag testen"], ["AGI", "een doelstelling zonder vaste definitie", "nee"], ["Superintelligentie", "speculatie over wat na AGI zou komen", "nee"]],
         takeaway: "Alleen de eerste rij gaat over iets wat Studio Noord kan aanschaffen en uitproberen.",
       },
-      body: [
-        "AI is de verzamelnaam. Wat je vandaag kunt kopen, zijn krachtige maar begrensde systemen. Taalmodellen zijn breed inzetbaar, in de AI-verordening heten ze 'AI-modellen voor algemene doeleinden', maar ze maken fouten die een mens niet zou maken en hebben geen betrouwbaar begrip van de wereld. Dit is wat je koopt, test en inzet.",
-        "AGI is een hypothetisch systeem dat vrijwel elke intellectuele taak minstens zo goed kan als een mens. Er is geen algemeen aanvaarde definitie; het is een doelstelling, geen product. Superintelligentie is speculatie over wat er na AGI zou kunnen komen. Er is niets om te kopen, te testen of in te plannen.",
-      ],
+      body: ["AI is de verzamelnaam. Wat je vandaag kunt kopen, zijn krachtige maar begrensde systemen. Taalmodellen zijn breed inzetbaar, in de AI-verordening heten ze 'AI-modellen voor algemene doeleinden', maar ze maken fouten die een mens niet zou maken en hebben geen betrouwbaar begrip van de wereld. Dit is wat je koopt, test en inzet.", "AGI is een hypothetisch systeem dat vrijwel elke intellectuele taak minstens zo goed kan als een mens. Er bestaan veel uiteenlopende definities, en er is er niet één die iedereen gebruikt; onderzoekers van Google DeepMind stelden daarom een indeling in niveaus voor. Het is een doelstelling, geen product. Superintelligentie is speculatie over wat er na AGI zou kunnen komen. Er is niets om te kopen, te testen of in te plannen.", "Let op het woord 'algemeen'. Dat een model voor algemene doeleinden veel verschillende taken aankan, betekent niet dat het AGI is. Breed inzetbaar is iets anders dan alles kunnen wat een mens kan."],
       lead: "Drie woorden die vaak door elkaar lopen. Kijk welke iets beschrijft wat je kunt kopen.",
+      intro: ["Sam van interieurstudio Studio Noord hoort in één week drie woorden door elkaar: AI, AGI en superintelligentie. Een podcast, een verkoper en een collega gebruiken ze, maar bedoelen er iets anders mee. Wie ze niet uit elkaar houdt, kan een verkooppraatje niet van een product onderscheiden.", "AI is de verzamelnaam voor de systemen die je vandaag kunt gebruiken. AGI, algemene kunstmatige intelligentie, is een denkbeeldig systeem dat vrijwel elke denktaak minstens zo goed kan als een mens. Superintelligentie is speculatie over wat daarna zou komen. Alleen het eerste kun je kopen."],
       takeaway: "Alleen de eerste, de AI van vandaag, kun je kopen, testen en inzetten. De andere twee zijn een doel en een speculatie.",
       story: [
         { at: "aangetoond", show: ["aangetoond"], state: { aangetoond: "ok" }, tag: "definitie", say: "AI is de verzamelnaam. Wat je vandaag kunt kopen, is krachtig maar begrensd. Taalmodellen zijn breed inzetbaar, de AI-verordening noemt ze 'AI-modellen voor algemene doeleinden', maar ze hebben geen betrouwbaar begrip van de wereld." },
-        { at: "speculatie", show: ["speculatie"], tag: "definitie", say: "AGI is een denkbeeldig systeem dat vrijwel elke denktaak minstens zo goed kan als een mens. Er is geen vaste definitie: het is een doel, geen product." },
+        { at: "speculatie", show: ["speculatie"], tag: "definitie", say: "AGI is een denkbeeldig systeem dat vrijwel elke denktaak minstens zo goed kan als een mens. Er bestaan veel definities en niet één die iedereen gebruikt: het is een doel, geen product." },
         { at: "speculatie", state: { speculatie: "warn" }, tag: "definitie", say: "Superintelligentie is speculatie over wat er na AGI zou kunnen komen. Er is niets om te kopen, te testen of in te plannen." },
       ],
     },
@@ -481,9 +491,10 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
         items: [{ text: "Een aankondiging: complete interieurs uit een plattegrond", state: "todo" }, { text: "Een podcast: 'interieurontwerpers zijn binnen vijf jaar overbodig'", state: "todo" }, { text: "Een collega: programma van eisen uit een rommelig klantgesprek, in een kwartier", state: "todo" }],
         takeaway: "Drie beweringen van een heel ander soort, die wel allemaal 'AI' heten.",
       },
-      body: ["Deze termen lopen in gesprekken door elkaar. Een nieuw model dat beter scoort op een test wordt 'een stap naar AGI' genoemd. Een gebrekkige chatbot wordt gebruikt als bewijs dat 'AI overschat is'. Beide redeneringen springen van bakje naar bakje. Daarom sorteer je elke bewering in drie bakjes: aangetoond, in ontwikkeling, speculatie."],
+      body: ["Deze termen lopen in gesprekken door elkaar. Een nieuw model dat beter scoort op een test wordt 'een stap naar AGI' genoemd. Een gebrekkige chatbot wordt gebruikt als bewijs dat 'AI overschat is'. Beide redeneringen springen van bakje naar bakje. Daarom sorteer je elke bewering in drie bakjes: aangetoond, in ontwikkeling, speculatie.", "Wie zo'n bewering niet eerst sorteert, laat zich in twee richtingen meeslepen: hij koopt iets op basis van een demo, of hij wacht af omdat een podcast zegt dat alles over vijf jaar anders is. Beide zijn beslissingen op het verkeerde bakje."],
       callout: { title: "Studio Noord", body: "Sam krijgt in één week drie dingen te zien: een aangekondigde functie die complete interieurs genereert, een podcast waarin iemand stelt dat interieurontwerpers binnen vijf jaar overbodig zijn, en een collega die met een assistent in een kwartier een programma van eisen uit een rommelig klantgesprek haalt." },
       lead: "Sam van interieurstudio Studio Noord ziet in één week drie beweringen over AI. Kijk hoe verschillend ze zijn.",
+      intro: ["In gesprekken over AI springen beweringen makkelijk van het ene soort naar het andere. Een model dat beter scoort op een test heet 'een stap naar AGI'. Een chatbot die faalt, is 'het bewijs dat AI overschat is'. Beide redeneringen halen feiten en verwachtingen door elkaar.", "Daarom sorteer je elke bewering eerst in een van drie bakjes: aangetoond, in ontwikkeling of speculatie. In deze stap zie je de drie beweringen die Sam deze week voorbij zag komen."],
       takeaway: "Sorteer elke bewering eerst in een bakje: aangetoond, in ontwikkeling of speculatie.",
       story: [
         { at: "demo", show: ["demo"], state: { aangetoond: "idle", speculatie: "idle" }, tag: "voorbeeld", say: "Sam ziet een aankondiging: een functie die complete interieurs maakt uit een plattegrond. De voorbeelden zien er strak uit, maar zijn gekozen door de maker." },
@@ -508,6 +519,7 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
         "Het programma van eisen uit het klantgesprek is aangetoond: Sam probeert het dezelfde dag en het werkt.",
       ],
       lead: "Bakje één: wat je vandaag zelf kunt uitproberen.",
+      intro: ["Bakje één is aangetoond: iets wat je vandaag zelf kunt uitproberen op een eigen taak. Dan is de enige relevante vraag of het voor jóuw werk goed genoeg is, en dat weet je na ongeveer een uur testen.", "Sams collega haalde met een assistent in een kwartier een programma van eisen uit een rommelig klantgesprek: de lijst met ruimtes, wensen, budget en open vragen waarop een ontwerp gebaseerd wordt. Sam probeert het dezelfde middag zelf."],
       takeaway: "Kun je het vandaag op een eigen taak testen, dan is het aangetoond. Of het voor jóuw taak werkt, weet je na een uur.",
       story: [
         { at: "test", flow: [["collega", "test", "request"]], tag: "definitie", say: "Kun je het vandaag zelf uitproberen op een eigen taak? Dan is het aangetoond. Testen kost ongeveer een uur." },
@@ -531,6 +543,7 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
         "De aangekondigde functie is in ontwikkeling: de voorbeelden zijn demo's. Sam vraagt een proefperiode aan en oordeelt op haar eigen plattegronden.",
       ],
       lead: "Bakje twee: wat bestaat als demo of aankondiging, maar nog niet in jouw werk.",
+      intro: ["Bakje twee is in ontwikkeling: iets wat bestaat als demo, onderzoeksresultaat of aankondiging, maar wat je nog niet zelf in je werk kunt gebruiken. Interessant om te volgen, niet om op te plannen.", "Een demo laat het beste geval zien, uitgekozen door de maker. Wat het voor jou doet, weet je pas na een proef op je eigen materiaal."],
       takeaway: "Een demo laat het beste geval zien. Pas een proef op je eigen werk zegt wat het voor jou doet.",
       story: [
         { at: "ontwikkeling", flow: [{ from: "demo", to: "ontwikkeling", kind: "dependency" }], state: { demo: "warn" }, tag: "definitie", say: "Bestaat het als demo, onderzoek of aankondiging, maar kun je het nog niet zelf gebruiken? Dan is het in ontwikkeling: volgen, niet op plannen." },
@@ -555,6 +568,7 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
         "Twee woorden die bijna altijd op bakje drie wijzen: 'onvermijdelijk' en 'nooit'. De podcast krijgt geen plek in de planning, wel in een goed gesprek met het team over wat hun vak onderscheidt.",
       ],
       lead: "Bakje drie: uitspraken over wat AI over een paar jaar zal kunnen.",
+      intro: ["Bakje drie is speculatie: uitspraken over wat AI 'binnen een paar jaar' zal kunnen, of over wat het voor de wereld betekent. Ook als ze van een bekende naam komen, ligt er geen feit onder dat je kunt controleren.", "Experts verschillen hier sterk van mening, en dat is op zich een signaal. Woorden als 'onvermijdelijk' en 'nooit' wijzen bijna altijd op dit bakje, ook in de geruststellende tegenstem."],
       takeaway: "Een voorspelling over de toekomst is speculatie, ook van een bekende naam. Hij krijgt geen plek in je planning.",
       story: [
         { at: "speculatie", flow: [{ from: "podcast", to: "speculatie", kind: "dependency" }], state: { podcast: "warn", speculatie: "warn" }, tag: "definitie", say: "Gaat het over wat AI 'binnen een paar jaar' kan, of wat het voor de wereld betekent? Speculatie, ook als het van een bekende naam komt." },
@@ -579,6 +593,7 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
       ],
       callout: { title: "Wat wél een feit is", body: "Dat modellen de afgelopen jaren snel beter zijn geworden, is aangetoond. Dat die ontwikkeling in hetzelfde tempo doorgaat, is een verwachting. Dat ze ergens uitkomt wat we AGI zouden noemen, is speculatie." },
       lead: "Drie bakjes, drie manieren om ermee om te gaan. Kijk wat Studio Noord besluit.",
+      intro: ["Drie bakjes vragen om drie verschillende reacties. Op bakje één beslis je. Bakje twee volg je. Bakje drie is interessant voor een gesprek, maar geen basis voor een investering.", "Je hoeft niet te weten waar AI over tien jaar staat om te weten wat je er volgende maand mee doet. Kijk wat Studio Noord besluit."],
       takeaway: "Je hoeft niet te weten waar AI over tien jaar staat om te weten wat je er volgende maand mee doet.",
       story: [
         { at: "aangetoond", state: { aangetoond: "ok", test: "ok" }, highlight: ["aangetoond"], tag: "voorbeeld", say: "Je beslist op bakje één en je volgt bakje twee. Bakje drie is geen basis voor een investering.", lines: ["Aangetoond: programma van eisen met de assistent, vanaf deze week", "In ontwikkeling: proefperiode van de interieurfunctie, oordeel op eigen plattegronden", "Speculatie: een teamgesprek over wat hun vak onderscheidt"] },
@@ -615,11 +630,11 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["AI bestaat en is smal; AGI is een hypothetisch doel zonder aanvaarde definitie; superintelligentie is speculatie over wat daarna zou komen. Sorteer elke bewering in drie bakjes: aangetoond (zelf te testen), in ontwikkeling (demo's), speculatie (meningen). Beslis op bakje één, volg bakje twee, laat bakje drie buiten je planning. Omgaan met onzekerheid: criteria boven namen, geen lock-in, vaste herbeoordelingsdatum, eigen tests."],
+      body: ["AI bestaat en is begrensd; AGI is een hypothetisch doel zonder vaste definitie; superintelligentie is speculatie over wat daarna zou komen. Sorteer elke bewering in drie bakjes: aangetoond (zelf te testen), in ontwikkeling (demo's), speculatie (meningen). Beslis op bakje één, volg bakje twee, laat bakje drie buiten je planning. Omgaan met onzekerheid: criteria boven namen, geen lock-in, vaste herbeoordelingsdatum, eigen tests."],
       lead: "Drie termen, drie bakjes, en waar je op beslist.",
       takeaway: "Beslis op wat je zelf kunt testen. De rest volg je, of laat je buiten je planning.",
       story: [
-        { at: "aangetoond", flow: "all", state: { collega: "idle", demo: "idle", podcast: "idle", test: "ok", aangetoond: "ok", ontwikkeling: "idle", speculatie: "idle" }, tag: "definitie", say: "AI bestaat en is smal. AGI is een doel zonder vaste definitie. Superintelligentie is speculatie over wat daarna zou komen." },
+        { at: "aangetoond", flow: "all", state: { collega: "idle", demo: "idle", podcast: "idle", test: "ok", aangetoond: "ok", ontwikkeling: "idle", speculatie: "idle" }, tag: "definitie", say: "AI bestaat en is begrensd. AGI is een doel zonder vaste definitie. Superintelligentie is speculatie over wat daarna zou komen." },
         { at: "ontwikkeling", say: "Sorteer elke bewering in drie bakjes.", lines: ["Aangetoond: zelf te testen", "In ontwikkeling: demo's en onderzoek", "Speculatie: meningen over de toekomst"] },
         { at: "test", say: "Beslis op bakje één, volg bakje twee, en laat bakje drie buiten je planning. Een eigen test zegt meer dan tien artikelen." },
       ],
@@ -648,10 +663,10 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
     { id: "openai", kind: "ai-model", label: "OpenAI", sub: "ChatGPT: breedste allrounder", about: "Een van de vier groepen; hun modellen zitten in een eigen app en via Copilot in Microsoft-software.", at: g(-1.5, 0) },
     { id: "anthropic", kind: "ai-model", label: "Anthropic", sub: "Claude: tekst en documenten", about: "Een van de vier groepen, in deze les genoemd voor wie veel met tekst en documenten werkt.", at: g(-0.5, 0) },
     { id: "google", kind: "ai-model", label: "Google", sub: "Gemini: verweven met Workspace", about: "De groep waarvan het model in Gmail en Docs zit, de software waar Studio Noord al in werkt.", at: g(0.5, 0) },
-    { id: "open", kind: "server", label: "Open modellen", sub: "via een leverancier", about: "Modellen die je zelf of via een leverancier laat draaien; lees wel de licentie.", at: g(1.5, 0) },
-    { id: "kanaal", kind: "tool", label: "Kanaal", sub: "Gemini in Gmail, Copilot", about: "De plek in je dagelijkse software waar AI verschijnt, vaak zonder dat je ervoor kiest.", at: g(1, 1) },
-    { id: "team", kind: "team", label: "Team", sub: "Studio Noord: Workspace", about: "Het ontwerpteam van Studio Noord; wat zij elke dag openen, bepaalt wat AI oplevert.", at: g(0, 2) },
-    { id: "product", kind: "chat", label: "Product", sub: "de app eromheen", about: "De app om een model heen: projecten, geheugen, bijlagen en delen met collega's.", at: g(-1, 1) },
+    { id: "open", kind: "server", label: "Open modellen", sub: "draait via een leverancier", about: "Modellen die je zelf of via een leverancier laat draaien; lees wel de licentie.", at: g(1.5, 0) },
+    { id: "kanaal", kind: "tool", label: "Kanaal", sub: "waar AI in je software zit", about: "De plek in je dagelijkse software waar AI verschijnt, vaak zonder dat je ervoor kiest.", at: g(1, 1) },
+    { id: "team", kind: "team", label: "Team", sub: "werkt in Gmail en Docs", about: "Het ontwerpteam van Studio Noord; wat zij elke dag openen, bepaalt wat AI oplevert.", at: g(0, 2) },
+    { id: "product", kind: "chat", label: "Product", sub: "de app rond het model", about: "De app om een model heen: projecten, geheugen, bijlagen en delen met collega's.", at: g(-1, 1) },
   ],
   steps: [
     {
@@ -671,6 +686,7 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
         "Lees dit als een momentopname; de details verschuiven, de indeling blijft.",
       ],
       lead: "Vier groepen maken de modellen die voor een klein bedrijf ertoe doen. Kijk waar elke groep zich op richt.",
+      intro: ["Bijna elke week verschijnt er een bericht over een nieuw model dat 'het beste' zou zijn. Voor Studio Noord, een interieurstudio die in Google Workspace werkt, is de vraag dan steeds: moeten we iets veranderen? Zonder overzicht leidt elk bericht tot twijfel.", "Het overzicht begint bij de makers. Op het moment van schrijven doen vier groepen ertoe voor een klein bedrijf: OpenAI, Anthropic, Google en de makers van open modellen. Een open model is een model waarvan de maker de modelbestanden vrijgeeft, zodat je het zelf of via een leverancier kunt laten draaien."],
       takeaway: "Elke groep heeft een eigen zwaartepunt. Welke past, hangt af van hoe jij werkt.",
       story: [
         { at: "anthropic", show: ["openai", "anthropic"], tag: "voorbeeld", say: "Op het moment van schrijven doen vier groepen ertoe voor een klein bedrijf.", lines: ["OpenAI: de breedste allrounder, makkelijk om mee te beginnen", "Anthropic: sterk voor wie veel met tekst en documenten werkt"] },
@@ -694,6 +710,7 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
         "'Open' betekent niet altijd vrij te gebruiken: lees de licentie.",
       ],
       lead: "Een model zit altijd in een app. Kijk wat die app toevoegt.",
+      intro: ["Een model zit nooit los in je werk. Het model is de motor: hoe goed het redeneert, schrijft en leest. Het product is de app eromheen, met projecten, geheugen, bijlagen, een zoekfunctie en de mogelijkheid om met collega's te delen.", "Wat je team elke dag merkt, zit vaak in het product en niet in het model. Hetzelfde model kan bovendien in meerdere producten zitten."],
       takeaway: "Hetzelfde model kan in meerdere producten zitten. Je kiest meestal op het product.",
       story: [
         { at: "product", flow: [["openai", "product", "response"], ["anthropic", "product", "response"], ["google", "product", "response"], ["open", "product", "response"]], tag: "definitie", say: "Het model is de motor: hoe goed het redeneert, schrijft en leest. Het product is de app eromheen." },
@@ -713,8 +730,9 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
         rows: [["Gmail en Google Docs", "Gemini, in de zijbalk en bij het schrijven"], ["Word en Outlook", "Copilot, als knop in het lint"], ["Teams", "Copilot, met een samenvatting van het overleg"]],
         takeaway: "Veel kantoren kiezen geen AI-tool: hij staat er op een dag gewoon in.",
       },
-      body: ["Het kanaal is waar het in je dagelijkse software opduikt. Microsoft Copilot is geen eigen modelmaker in deze zin, maar het kanaal waarmee modellen van OpenAI (en andere) in Word, Outlook, Teams en Windows terechtkomen. Voor veel kantoren is dat de plek waar ze AI voor het eerst tegenkomen, zonder er bewust voor te kiezen."],
+      body: ["Het kanaal is waar AI in je dagelijkse software opduikt. Microsoft Copilot is geen eigen modelmaker in deze zin, maar het kanaal waarmee modellen in Word, Outlook, Teams en Windows terechtkomen. Microsoft 365 Copilot draait op modellen van OpenAI, en sinds september 2025 kunnen zakelijke klanten in sommige onderdelen ook modellen van Anthropic kiezen.", "Voor veel kantoren is het kanaal de plek waar ze AI voor het eerst tegenkomen, zonder er bewust voor te kiezen. Dat is handig, want het team hoeft niets nieuws te openen. Maar het betekent ook dat je de instellingen en voorwaarden van die software moet kennen, net als bij een tool die je zelf uitkiest."],
       lead: "De derde laag: waar AI in je dagelijkse software opduikt.",
+      intro: ["De derde laag is het kanaal: de plek in je dagelijkse software waar AI verschijnt. Gemini zit in Gmail en Google Docs, Copilot in Word, Outlook en Teams.", "Microsoft Copilot is in deze indeling geen modelmaker, maar een kanaal. Het draait op modellen van OpenAI, en sinds september 2025 kunnen zakelijke klanten in sommige onderdelen ook modellen van Anthropic kiezen."],
       takeaway: "Veel kantoren kiezen geen AI-tool: hij verschijnt op een dag in software die ze al gebruiken.",
       story: [
         { at: "kanaal", flow: [["openai", "kanaal", "response"], ["google", "kanaal", "response"]], state: { kanaal: "ok" }, tag: "definitie", say: "Het kanaal is de plek in je dagelijkse software waar AI verschijnt.", lines: ["Gmail en Google Docs: Gemini, in de zijbalk en bij het schrijven", "Word en Outlook: Copilot, als knop in het lint", "Teams: Copilot, met een samenvatting van het overleg"] },
@@ -733,9 +751,10 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
         b: { label: "Prima model, in Gmail", tone: "strong", lines: ["Concept staat direct onder de klantmail", "Het hele team gebruikt het, elke dag"] },
         takeaway: "Het verschil in modelkwaliteit valt weg tegen het verschil in gebruik.",
       },
-      body: ["Een 'beter model' in een slechter product levert je minder op dan andersom. En een prima model in een kanaal dat je team al gebruikt, wint het vaak van een beter model in een losse app die niemand opent."],
+      body: ["Een 'beter model' in een slechter product levert je minder op dan andersom. En een prima model in een kanaal dat je team al gebruikt, wint het vaak van een beter model in een losse app die niemand opent.", "De valkuil is dat je modellen vergelijkt zoals je ze in het nieuws ziet: los, op een test. In je bedrijf werkt een model nooit los. Het zit in een product, op een plek in je software, en het wordt wel of niet gebruikt. Dat laatste bepaalt wat het oplevert."],
       callout: { title: "Over ranglijsten en benchmarks", body: "Benchmarks meten prestaties op gestandaardiseerde tests, niet jouw offertes, jouw klantmails of jouw privacy-eisen. Een paar procent verschil op een test merk je in de praktijk niet. Het verschil tussen een product dat je team wél en níet gebruikt, merk je elke dag." },
       lead: "Een beter model, of een app die je team al opent? Kijk wat er bij Studio Noord gebeurt.",
+      intro: ["Een beter model levert niet vanzelf beter werk op. Zit het in een losse app, dan moet je team voor elke klantmail kopiëren, plakken en terugplakken. Na een paar weken opent bijna niemand die app nog.", "Daar staat een prima model tegenover dat direct onder de klantmail in Gmail verschijnt. Kijk wat dat verschil doet bij Studio Noord."],
       takeaway: "Een prima model in software die je team al gebruikt, levert vaak meer op dan een beter model in een losse app.",
       story: [
         { at: "team", flow: [{ from: "product", to: "team", tone: "response", kind: "exchange" }], state: { product: "warn" }, tag: "voorbeeld", say: "Beter model, losse app: voor elke klantmail kopiëren en plakken.", lines: ["Mail kopiëren naar een andere app", "Antwoord terug plakken in Gmail", "Na twee weken opent bijna niemand de app nog"] },
@@ -760,6 +779,7 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
         "Wat verandert er voor mijn drie belangrijkste taken? Niets? Dan is het nieuws, geen reden om te wisselen. En schrijf de datum erbij: alles wat je over het speelveld opschrijft is een momentopname.",
       ],
       lead: "Een nieuw bericht over AI? Zet het eerst op de kaart.",
+      intro: ["Met drie lagen kun je elk bericht over AI snel wegen. Je vraagt: over welke laag gaat het, een nieuw model, een nieuwe functie of een nieuwe plek waar het verschijnt? En wat verandert er voor je drie belangrijkste taken?", "Berichten over de modellaag zijn het minst vaak relevant voor je dagelijkse keuze. Berichten over product en kanaal veranderen vaker iets aan het werk van morgen."],
       takeaway: "Meestal veranderen alleen berichten over product en kanaal iets aan je werk van morgen.",
       story: [
         { at: "product", state: { product: "idle" }, highlight: ["product", "kanaal"], tag: "vraag", say: "Over welke laag gaat het bericht: een nieuw model, een nieuwe functie, of een nieuwe plek waar het verschijnt?" },
@@ -778,9 +798,10 @@ export const hetSpeelveldOpenaiAnthropicGoogleEnOpenModellenScene = buildScene({
         messages: [{ who: "Jesse", role: "team", text: "Ik las dat een ander model beter schrijft. Zullen we overstappen?" }, { who: "Sam", role: "user", text: "Gaat het om het model, de app of waar het verschijnt?" }, { who: "Jesse", role: "team", text: "Om het model. Het zit in een losse app." }, { who: "Sam", role: "user", text: "Twee van onze drie taken doen we in Gmail en Docs. Test jij het een maand voor de lange voorstellen?", mark: "ok" }],
         takeaway: "Sam zet het bericht eerst op de kaart, en beslist dan per taak in plaats van voor het hele team.",
       },
-      body: ["Studio Noord werkt volledig in Google Workspace. Een ontwerper leest dat een ander model 'beter schrijft' en wil overstappen. Sam legt het op de kaart: het nieuws gaat over de modellaag. Twee van hun drie belangrijkste taken gebeuren in Google-software. Een beter model in een losse app betekent kopiëren en plakken, elke dag."],
+      body: ["Studio Noord werkt volledig in Google Workspace. Een ontwerper leest dat een ander model 'beter schrijft' en wil overstappen. Sam legt het op de kaart: het nieuws gaat over de modellaag. Twee van hun drie belangrijkste taken gebeuren in Google-software. Een beter model in een losse app betekent kopiëren en plakken, elke dag.", "Sams besluit is daarom geen nee, maar een proef: één ontwerper test een maand het andere product voor de langere voorstellen. Zo beslist ze per taak, op eigen werk, met een datum erbij."],
       callout: { title: "Besluit, met de datum erbij", body: "Gemini in Workspace blijft de standaard voor het team. Voor de langere ontwerpvoorstellen test één ontwerper een maand het andere product. Als het verschil groot genoeg is om het kopiëren waard te maken, horen ze het dan." },
       lead: "Een ontwerper wil overstappen naar een ander model. Kijk hoe Sam het bericht weegt.",
+      intro: ["Ontwerper Jesse van Studio Noord leest dat een ander model beter schrijft, en wil overstappen. Sam weegt het bericht met de drie lagen voordat ze beslist.", "Let op hoe ze beslist: niet voor het hele team in één keer, maar per taak."],
       takeaway: "Sam zet het bericht eerst op de kaart en beslist dan per taak, niet voor het hele team.",
       story: [
         { at: "team", tag: "voorbeeld", say: "Studio Noord werkt in Google Workspace. Ontwerper Jesse leest dat een ander model beter schrijft.", lines: ["Jesse: 'Zullen we overstappen?'", "Sam: 'Gaat het om het model, de app of waar het verschijnt?'", "Jesse: 'Om het model. Het zit in een losse app.'"] },
@@ -846,13 +867,13 @@ export const searchFirstAiProductenScene = buildScene({
     "Wat het voor je vindbaarheid betekent dat klanten een antwoord krijgen in plaats van tien links.",
   ],
   objects: [
-    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "Van Dijk: subsidieregeling", about: "De eigenaar van Van Dijk Installatie, die de voorwaarden van een subsidieregeling wil weten.", at: g(-1.5, 0) },
+    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "zoekt een subsidieregeling", about: "De eigenaar van Van Dijk Installatie, die de voorwaarden van een subsidieregeling wil weten.", at: g(-1.5, 0) },
     { id: "zoeken", kind: "retrieval", label: "Zoeken", sub: "zoekopdrachten op het web", about: "De stap waarin het product jouw vraag omzet in zoekopdrachten op het web.", at: g(-0.5, 0) },
     { id: "bronnen", kind: "doc-stack", label: "Gekozen bronnen", sub: "drie officieel, één oude blog", about: "De handvol pagina's die het product leest; hun kwaliteit bepaalt het antwoord.", at: g(0.5, 0) },
-    { id: "antwoord", kind: "summary", label: "Antwoord met citaties", sub: "dezelfde zelfverzekerde toon", about: "De samenvatting met verwijzingen; even zeker van toon, of de bron nu klopt of niet.", at: g(1.5, 0) },
+    { id: "antwoord", kind: "summary", label: "Antwoord met citaties", sub: "samenvatting met verwijzingen", about: "De samenvatting met verwijzingen; even zeker van toon, of de bron nu klopt of niet.", at: g(1.5, 0) },
     { id: "officieel", kind: "document", label: "Officiële bron", sub: "zelf geopend en gelezen", about: "De pagina van de uitvoerende instantie die de eigenaar zelf opent om de bedragen te controleren.", at: g(-0.5, 1) },
     { id: "concurrent", kind: "browser", label: "Pagina concurrent", sub: "beantwoordt precies die vraag", about: "Een pagina van een andere installateur die de vraag van de klant letterlijk beantwoordt.", at: g(0.5, -1) },
-    { id: "website", kind: "browser", label: "Jouw website", sub: "niet genoemd", about: "De site van Van Dijk, die niet tussen de bronnen staat als een klant de vraag stelt.", at: g(-0.5, -1) },
+    { id: "website", kind: "browser", label: "Jouw website", sub: "komt niet in het antwoord", about: "De site van Van Dijk, die niet tussen de bronnen staat als een klant de vraag stelt.", at: g(-0.5, -1) },
   ],
   steps: [
     {
@@ -869,6 +890,7 @@ export const searchFirstAiProductenScene = buildScene({
       },
       body: ["Een taalmodel voorspelt en zoekt niet op. AI-zoekmachines laten het model eerst zoeken en daarna antwoorden op basis van wat het vond. Perplexity, Google AI Overviews en ChatGPT Search werken zo; ook Gemini en Copilot kunnen zoeken. Het principe is overal hetzelfde.", "In het vak heet zo'n product een answer engine: een AI-dienst die bij elke vraag het web doorzoekt en een antwoord met bronnen geeft, in plaats van een lijst met links. Je komt de term tegen in artikelen over zoeken en vindbaarheid."],
       lead: "Een gewone assistent voorspelt een antwoord. Kijk wat een AI-zoekmachine eerst doet.",
+      intro: ["De eigenaar van Van Dijk Installatie wil weten wat de voorwaarden zijn van een subsidieregeling voor warmtepompen. Een gewone assistent geeft een vlot antwoord, maar zonder bronnen en mogelijk op basis van oude informatie. Bij een regeling die elk jaar kan veranderen, is dat een probleem.", "Een AI-zoekmachine pakt het anders aan: die zoekt bij elke vraag eerst op het web en antwoordt dan, met verwijzingen naar de pagina's die hij gebruikte. In het vak heet zo'n dienst een answer engine. Perplexity, Google AI Overviews en ChatGPT Search werken zo."],
       takeaway: "Een antwoord van een AI-zoekmachine is gebouwd op pagina's die je zelf kunt openen.",
       story: [
         { at: "ondernemer", show: ["ondernemer"], tag: "voorbeeld", say: "De eigenaar van Van Dijk Installatie wil de voorwaarden weten van een subsidieregeling voor warmtepompen." },
@@ -890,6 +912,7 @@ export const searchFirstAiProductenScene = buildScene({
       },
       body: ["Jouw vraag in gewone taal wordt een reeks zoekopdrachten op het web. Het product leest een handvol pagina's en schrijft een samenvatting met verwijzingen. De derde stap bepaalt alles: welke pagina's het model te lezen krijgt, bepaalt wat het antwoordt.", "Het is hetzelfde principe als een assistent met je eigen documenten (RAG), alleen is de bron nu het open web. Dat maakt het actueler, maar ook rommeliger: tussen de gekozen pagina's kan een verouderde blog of een reclamepagina zitten, en het model weegt die niet vanzelf lager."],
       lead: "Volg de vraag van Van Dijk door het product. Eén stap bepaalt wat er in het antwoord komt.",
+      intro: ["Een AI-zoekmachine werkt in vier stappen. Jouw vraag wordt een paar zoekopdrachten, het product kiest een handvol pagina's, het model leest die, en het schrijft een samenvatting met verwijzingen.", "De derde stap bepaalt alles: welke pagina's het model te lezen krijgt, bepaalt wat het antwoordt. Het is hetzelfde principe als RAG met je eigen documenten, alleen is de bron nu het open web."],
       takeaway: "Welke pagina's het model te lezen krijgt, bepaalt wat het antwoordt.",
       story: [
         { at: "zoeken", flow: [["ondernemer", "zoeken", "request"]], tag: "voorbeeld", say: "De vraag in gewone taal wordt een paar zoekopdrachten op het web.", lines: ["Vraag: 'Wat zijn de voorwaarden van de subsidie op warmtepompen?'", "Zoekopdrachten: 'subsidie warmtepomp voorwaarden', 'subsidie hybride warmtepomp bedrag'"] },
@@ -916,6 +939,7 @@ export const searchFirstAiProductenScene = buildScene({
         "Als de gekozen bronnen fout, verouderd of commercieel gekleurd zijn, is de samenvatting dat ook, in dezelfde zelfverzekerde toon. En samenvatten is zelf een stap waarin nuance verloren gaat.",
       ],
       lead: "Zoeken lost een probleem op, maar niet alles. Kijk naar het antwoord dat Van Dijk krijgt.",
+      intro: ["Zoeken lost een echt probleem op: het model hoeft een regeling niet meer te raden, het kan haar opzoeken. Maar het antwoord blijft een samenvatting van wat het model vond.", "Zijn de gekozen bronnen oud of commercieel gekleurd, dan is de samenvatting dat ook, in dezelfde zekere toon. Kijk naar het antwoord dat Van Dijk krijgt, en vooral naar de lijst met bronnen eronder."],
       takeaway: "De toon zegt niets over de bron. Dat zie je alleen in de lijst met bronnen.",
       story: [
         { at: "antwoord", tag: "definitie", say: "Wat zoeken oplost: het model hoeft een regeling of telefoonnummer niet te raden. Het kan er een opzoeken." },
@@ -941,6 +965,7 @@ export const searchFirstAiProductenScene = buildScene({
       ],
       callout: { title: "De regel die blijft", body: "Een antwoord van een AI-zoekmachine is een goed startpunt voor een feitvraag en een slecht eindpunt. Bij alles wat ertoe doet (geld, recht, gezondheid, een klant) klik je door en lees je de bron zelf." },
       lead: "Wanneer kies je een AI-zoekmachine, en wat doe je er altijd bij?",
+      intro: ["Een AI-zoekmachine is niet voor elke vraag het juiste gereedschap. Bij een feitvraag waarvan het antwoord ergens vastligt of actueel moet zijn, helpt zoeken. Bij herschrijven of ordenen voegt het alleen ruis toe.", "En bij elk antwoord dat ertoe doet, kijk je wélke bronnen zijn gebruikt. Een overheidspagina, een vakblad en de blog van een leverancier wegen niet hetzelfde."],
       takeaway: "Een goed startpunt voor een feitvraag, een slecht eindpunt. Bij geld, recht, gezondheid of een klant lees je de bron zelf.",
       story: [
         { at: "ondernemer", tag: "definitie", say: "Een feitvraag, actueel of ergens vastgelegd? Kies een AI-zoekmachine. Herschrijven of ordenen? Een gewone assistent; zoeken voegt dan ruis toe.", lines: ["Voorwaarden van de subsidieregeling: AI-zoekmachine, en de bron openen", "Nieuw adres van de groothandel: AI-zoekmachine", "Notities omzetten in een werkbon: gewone assistent"] },
@@ -965,6 +990,7 @@ export const searchFirstAiProductenScene = buildScene({
       ],
       callout: { title: "Met en zonder AI-zoekmachine", body: "Zonder AI-zoekmachine had hij de bron zelf moeten vinden; mét AI-zoekmachine had hij hem bijna niet gelezen." },
       lead: "De eigenaar van Van Dijk controleert het antwoord. Het kost hem vijf minuten.",
+      intro: ["De eigenaar van Van Dijk krijgt een helder overzicht met vier bronnen. Drie zijn pagina's van de uitvoerende instantie, één is een blog van een fabrikant van twee jaar oud. Het antwoord combineert ze zonder onderscheid.", "Kijk wat hij in vijf minuten controleert, en wat hij daarbij ontdekt."],
       takeaway: "Het antwoord was een goed startpunt. Pas de officiële bron maakte het betrouwbaar.",
       story: [
         { at: "bronnen", flow: [["ondernemer", "zoeken", "request"], ["zoeken", "bronnen", "request"], ["bronnen", "antwoord", "data"]], state: { antwoord: "warn" }, tag: "voorbeeld", say: "Hij krijgt een helder overzicht met vier bronnen. Het antwoord combineert ze zonder onderscheid.", lines: ["Drie pagina's van de uitvoerende instantie", "Eén blog van een fabrikant, twee jaar oud"] },
@@ -988,6 +1014,7 @@ export const searchFirstAiProductenScene = buildScene({
       ],
       callout: { title: "Zeker, plausibel, hypothese", body: "Zeker: AI-zoekmachines baseren zich op bestaande webpagina's. Plausibel: gestructureerde, goed leesbare pagina's met echte antwoorden maken het makkelijker om geciteerd te worden. Hypothese: elke bewering van het type 'doe X en ChatGPT noemt je bedrijf'." },
       lead: "Nu de andere kant: wat ziet een klant die een installateur zoekt?",
+      intro: ["Nu de andere kant. Wie vroeger 'warmtepomp Amersfoort' zocht, kreeg tien links en koos zelf. Wie dezelfde vraag aan een AI-zoekmachine stelt, krijgt een antwoord met een paar namen. Een zoekopdracht waarbij de klant zijn antwoord krijgt zonder door te klikken, heet een zero-click-zoekopdracht.", "Voor een bedrijf betekent dat: sta je niet tussen de bronnen, dan kom je op dat moment niet in beeld. Google zegt zelf dat er voor AI Overviews geen speciale optimalisatie nodig is: een pagina moet geïndexeerd zijn en gewoon goed vindbaar. Wat daarnaast helpt, is grotendeels nog onzeker."],
       takeaway: "Klanten krijgen steeds vaker een antwoord in plaats van tien links. Wie niet tussen de bronnen staat, komt op dat moment niet in beeld.",
       story: [
         { at: "concurrent", flow: [["concurrent", "bronnen", "data"]], state: { concurrent: "ok", bronnen: "idle", antwoord: "idle" }, tag: "voorbeeld", say: "Een huiseigenaar vraagt welke installateur in Amersfoort warmtepompen plaatst in oudere woningen.", lines: ["'Twee bedrijven springen eruit: Installatiebedrijf De Wit [1] en Klimaatwerk Amersfoort [2].'", "Beide hebben een pagina die precies die vraag beantwoordt."] },
@@ -1057,7 +1084,7 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
     { id: "taken", kind: "chunks", label: "Drie taken", sub: "terugkerend en concreet", about: "Drie taken die je elke week doet en zelf kunt beoordelen; het vertrekpunt van de keuze.", at: g(0.0, 1.3) },
     { id: "raster", kind: "spreadsheet", label: "Beslisraster", sub: "twee criteria, scores 1 tot 3", about: "Een tabel met per taak twee criteria en per product een score van 1 tot 3.", at: g(0.65, 0) },
     { id: "poort", kind: "guardrail", label: "Poortwachters", sub: "privacy, integraties, kosten", about: "Drie ja-of-nee-vragen per product en per taak; wie er niet door komt, valt af voor die taak.", at: g(-0.65, 0) },
-    { id: "kandidaten", kind: "assistant", label: "Kandidaat-producten", sub: "twee of drie", about: "De twee of drie producten die je overweegt, nog voordat je ze toetst.", at: g(-1.95, 0) },
+    { id: "kandidaten", kind: "assistant", label: "Kandidaat-producten", sub: "twee of drie die je overweegt", about: "De twee of drie producten die je overweegt, nog voordat je ze toetst.", at: g(-1.95, 0) },
     { id: "agenda", kind: "calendar", label: "Herbeoordeling", sub: "over zes maanden in de agenda", about: "De afspraak met jezelf om de keuze over zes maanden opnieuw te bekijken.", at: g(2.6, 1.3) },
     { id: "keuze", kind: "document", label: "Keuze met datum", sub: "één zin, voor het team", about: "De ene zin met product, taken en datum die je team kan terugvinden.", at: g(1.3, 1.3) },
     { id: "proef", kind: "eval", label: "Proef", sub: "één echte taak, twee producten", about: "Dezelfde echte taak met de twee beste producten; weegt zwaarder dan de scores.", at: g(1.95, 0) },
@@ -1075,8 +1102,9 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
         b: { label: "Weet wat het doet", tone: "strong", lines: ["Eén standaardproduct voor drie taken", "Klantgegevens alleen via het zakelijke account", "Herbeoordeling staat in de agenda"] },
         takeaway: "Het verschil is geen ander product, maar één zin die iedereen kan terugvinden.",
       },
-      body: ["Je kent de acht criteria. Nu pas je ze toe op je eigen werk. Deze oefening eindigt met één zin op papier: welk product je standaard gebruikt, voor welke taken, sinds welke datum, en wanneer je het opnieuw bekijkt. Dat is het verschil tussen 'we gebruiken wel eens AI' en een bedrijf dat weet wat het doet."],
+      body: ["Je kent de acht criteria. Nu pas je ze toe op je eigen werk. Deze oefening eindigt met één zin op papier: welk product je standaard gebruikt, voor welke taken, sinds welke datum, en wanneer je het opnieuw bekijkt. Dat is het verschil tussen 'we gebruiken wel eens AI' en een bedrijf dat weet wat het doet.", "Zonder zo'n zin ontstaat vanzelf een lappendeken. Iedereen gebruikt wat hij zelf vond, klantgegevens belanden in een gratis account, en niemand weet wanneer de keuze opnieuw bekeken wordt. De zin lost dat niet op door een beter product te kiezen, maar door een afspraak te maken die iedereen kan terugvinden."],
       lead: "Deze oefening eindigt met één zin op papier. Kijk wat die zin verandert.",
+      intro: ["In veel kleine bedrijven gebruikt iedereen de AI-tool die hij zelf vond. De een werkt met een gratis account, de ander met een betaald abonnement, en niemand weet of er klantgegevens in terechtkomen. De Autoriteit Persoonsgegevens kreeg in 2024 meerdere meldingen van datalekken doordat medewerkers persoonsgegevens in een AI-chatbot invoerden.", "Deze oefening eindigt daarom met één zin op papier: welk product je standaard gebruikt, voor welke taken, sinds welke datum, en wanneer je het opnieuw bekijkt. Je komt er in vijf stappen, met de criteria uit de vorige les."],
       takeaway: "Het verschil zit niet in een ander product, maar in één afspraak die iedereen kan terugvinden.",
       story: [
         { at: "keuze", show: ["keuze"], tag: "definitie", say: "Het doel is één zin: welk product je standaard gebruikt, voor welke taken, sinds wanneer, en wanneer je het opnieuw bekijkt.", lines: ["Nu vaak: iedereen gebruikt wat hij zelf vond", "Klantgegevens belanden in een gratis account", "Niemand weet wanneer het opnieuw bekeken wordt"] },
@@ -1095,9 +1123,10 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
         b: { label: "Terugkerend, concreet, zelf te beoordelen", tone: "strong", lines: ["Wekelijkse klantupdate uit de projectnotities (Outlook)", "Offerte opstellen uit het intakeformulier (Google Docs)", "Gespreksverslag na een klantafspraak (telefoon)"] },
         takeaway: "Achter elke goede taak staat ook waar hij gebeurt. Dat heb je straks nodig bij de poortwachters.",
       },
-      body: ["Schrijf drie taken op die je wekelijks doet en waar je AI voor wilt inzetten. Toets elke taak aan drie eisen: hij komt terug, hij is concreet, en je kunt zelf beoordelen of het resultaat goed is. Zet achter elke taak waar hij nu gebeurt: in Outlook, in Google Docs, op de telefoon, in het CRM."],
+      body: ["Schrijf drie taken op die je wekelijks doet en waar je AI voor wilt inzetten. Toets elke taak aan drie eisen: hij komt terug, hij is concreet, en je kunt zelf beoordelen of het resultaat goed is. Zet achter elke taak waar hij nu gebeurt: in Outlook, in Google Docs, op de telefoon, in het CRM.", "De valkuil is een taak die te groot of te vaag is. 'Marketing' kun je niet testen, en 'uitzoeken wat de concurrent doet' kun je niet zelf beoordelen zonder de bron. Hoe concreter de taak, hoe beter je straks producten kunt vergelijken."],
       callout: { title: "Goed en niet goed", body: "Goed: 'de wekelijkse update aan klanten schrijven op basis van de projectnotities'. Niet goed: 'marketing'. Niet goed: 'uitzoeken wat de concurrent doet', want dat kun je niet zelf beoordelen zonder de bron." },
       lead: "Stap 1 begint niet bij een product, maar bij drie taken die je echt doet.",
+      intro: ["Je begint niet bij een productnaam, maar bij drie taken die je echt doet. Een goede taak komt elke week terug, is concreet, en je kunt zelf beoordelen of het resultaat goed is.", "Zet achter elke taak waar hij nu gebeurt: in Outlook, in Google Docs, op je telefoon. Dat heb je in de volgende stap nodig, als je kijkt of een product in die software past."],
       takeaway: "Achter elke goede taak staat ook waar hij nu gebeurt. Dat heb je nodig bij de poortwachters.",
       story: [
         { at: "taken", highlight: ["taken"], tag: "definitie", say: "Schrijf drie taken op die je wekelijks doet. Elke taak komt terug, is concreet, en je kunt zelf beoordelen of het resultaat goed is." },
@@ -1122,6 +1151,7 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
         "Een product dat een poort niet haalt, streep je door voor die taak. Niet voor alle taken.",
       ],
       lead: "Stap 2: drie ja-of-nee-vragen per product en per taak.",
+      intro: ["Nu kies je twee of drie producten die je overweegt, en zet je ze per taak langs de drie poortwachters: privacy, integraties en kosten. Een poortwachter is een vraag waarop alleen ja of nee mogelijk is.", "Een product dat een poort niet haalt, valt af voor die taak, niet voor alle taken. Een product zonder zakelijke privacyvoorwaarden kan prima zijn voor een nieuwsbrief, en ongeschikt voor een gespreksverslag met klantgegevens."],
       takeaway: "Een product dat een poort niet haalt, valt af voor die taak, niet voor alle taken.",
       story: [
         { at: "kandidaten", show: ["kandidaten"], say: "Noteer twee of drie producten die je overweegt. Begin bij wat je al hebt, zoals de assistent in je mail- of documentensoftware." },
@@ -1141,9 +1171,10 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
         rows: [["Schrijven", "3", "1"], ["Context: leest de projectnotities", "2", "3"], ["Totaal", "5", "4"]],
         takeaway: "Eén punt verschil in het totaal is ruis. Hier beslist de proef.",
       },
-      body: ["Kies per taak de twee kwaliteitscriteria die het zwaarst wegen: redeneren, context, schrijven, onderzoek of multimodaal. Scoor de overgebleven producten met 1 (zwak), 2 (voldoende) of 3 (sterk). Verschillen van één punt zijn ruis. Alleen een verschil van twee of meer zegt iets."],
+      body: ["Kies per taak de twee kwaliteitscriteria die het zwaarst wegen: redeneren, context, schrijven, onderzoek of multimodaal. Scoor de overgebleven producten met 1 (zwak), 2 (voldoende) of 3 (sterk). Verschillen van één punt zijn ruis. Alleen een verschil van twee of meer zegt iets.", "Scores zijn gebaseerd op wat je van een product weet of in tien minuten kunt uitproberen. Ze helpen om de keuze kleiner te maken, niet om haar te maken. Daarom volgt na het scoren altijd een proef."],
       callout: { title: "Let op bij het scoren", body: "Als alle producten overal 2 scoren, ben je te voorzichtig. Dwing jezelf per criterium tot minstens één 1 en één 3. Lukt dat niet, dan weet je te weinig over het product en beslist de proef." },
       lead: "Stap 3: scoor de overgebleven producten op de twee criteria die per taak het zwaarst wegen.",
+      intro: ["De producten die overblijven, scoor je per taak op de twee kwaliteiten die het zwaarst wegen, bijvoorbeeld schrijven en context bij een klantupdate. Je geeft 1 (zwak), 2 (voldoende) of 3 (sterk).", "Zulke scores zijn inschattingen. Een verschil van één punt zegt daarom weinig; pas bij twee punten of meer is er iets aan de hand."],
       takeaway: "Eén punt verschil is ruis. Pas bij twee punten of meer zegt een score iets.",
       story: [
         { at: "raster", flow: [["poort", "raster", "data"], { from: "taken", to: "raster", kind: "dependency" }], state: { poort: "ok" }, tag: "definitie", say: "Kies per taak twee criteria: redeneren, context, schrijven, onderzoek of multimodaal. Scoor met 1 (zwak), 2 (voldoende) of 3 (sterk)." },
@@ -1163,8 +1194,9 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
         rows: [["Hoeveel aanpassen?", "twee zinnen", "de halve tekst"], ["Tijd tot bruikbaar", "8 minuten", "20 minuten"], ["Zonder gêne versturen?", "ja", "pas na herschrijven"]],
         takeaway: "Hetzelfde materiaal, dezelfde instructie, en toch een duidelijk verschil in het echte werk.",
       },
-      body: ["Kies de taak met de hoogste frequentie. Voer hem uit met de twee best scorende producten, met hetzelfde materiaal en dezelfde instructie. Beoordeel drie dingen: hoeveel moest je nog aanpassen, hoe lang duurde het tot bruikbaar, en zou je het resultaat zonder gêne versturen?"],
+      body: ["Kies de taak met de hoogste frequentie. Voer hem uit met de twee best scorende producten, met hetzelfde materiaal en dezelfde instructie. Beoordeel drie dingen: hoeveel moest je nog aanpassen, hoe lang duurde het tot bruikbaar, en zou je het resultaat zonder gêne versturen?", "Gebruik precies hetzelfde materiaal en dezelfde instructie voor beide producten. Verander je onderweg je opdracht, dan vergelijk je niet meer de producten, maar je eigen prompts. Wijst de proef een andere winnaar aan dan de scores, dan wint de proef."],
       lead: "Stap 4: dezelfde echte taak, met de twee beste producten.",
+      intro: ["Scores helpen kiezen, maar een proef laat zien wat een product met je echte werk doet. Je neemt de taak die je het vaakst doet, en voert hem uit met de twee best scorende producten.", "Daarna beoordeel je drie dingen: hoeveel je nog moest aanpassen, hoe lang het duurde tot het bruikbaar was, en of je het resultaat zonder gêne zou versturen."],
       takeaway: "Een proef op echt werk weegt zwaarder dan de scores.",
       story: [
         { at: "proef", flow: [{ from: "raster", to: "proef", kind: "arrow" }], tag: "definitie", say: "Kies de taak die je het vaakst doet. Voer hem uit met de twee beste producten, met hetzelfde materiaal en dezelfde instructie." },
@@ -1184,9 +1216,10 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
         highlight: [3],
         takeaway: "Product, taken, datum en herbeoordeling: wie de map opent, weet wat de afspraak is.",
       },
-      body: ["Schrijf één zin op en bewaar hem waar je team hem kan vinden: 'Voor taak 1, 2 en 3 gebruiken we standaard dit product, sinds deze datum. Voor de taak met klantgegevens alleen via het zakelijke account. Herbeoordeling over zes maanden.' Zet die herbeoordeling in je agenda."],
+      body: ["Schrijf één zin op en bewaar hem waar je team hem kan vinden: 'Voor taak 1, 2 en 3 gebruiken we standaard dit product, sinds deze datum. Voor de taak met klantgegevens alleen via het zakelijke account. Herbeoordeling over zes maanden.' Zet die herbeoordeling in je agenda.", "Zet die herbeoordeling echt in je agenda. Privacyvoorwaarden en prijzen veranderen in een half jaar vaak merkbaar, en een nieuwe functie kan een product ineens geschikt maken voor een taak waarvoor het eerst afviel."],
       callout: { title: "Als twee producten even goed uitkomen", body: "Kies het product dat in je dagelijkse software zit. Een tool die niemand opent, levert nul op. Twijfel je nog steeds: kies en zet de herbeoordeling op drie maanden in plaats van zes." },
       lead: "Stap 5: schrijf de keuze op, met een datum, en plan de herbeoordeling.",
+      intro: ["Een keuze die alleen in je hoofd zit, verdwijnt bij de eerste drukke week. Daarom schrijf je haar op in één zin, op een plek waar je team haar kan vinden.", "Zet er een datum bij en plan een herbeoordeling over zes maanden. Modellen, prijzen en voorwaarden veranderen; met een vaste datum toets je de keuze opnieuw aan dezelfde drie taken, en niet aan het laatste nieuws."],
       takeaway: "Product, taken, datum en herbeoordeling: wie de map opent, weet wat de afspraak is.",
       story: [
         { at: "keuze", flow: [["proef", "keuze", "data"]], state: { keuze: "ok" }, tag: "voorbeeld", say: "Schrijf één zin op en bewaar hem waar je team hem kan vinden.", lines: ["Sinds 4 december 2026: klantupdate, offerte en gespreksverslag standaard met Product A.", "Gespreksverslag met klantgegevens: alleen via het zakelijke account.", "Herbeoordeling: 4 juni 2027."] },
@@ -1251,12 +1284,12 @@ export const operationsAdministratieEnResearchScene = buildScene({
     "Hoe je een administratieve taak zó inricht dat je in een minuut kunt controleren of het klopt.",
   ],
   objects: [
-    { id: "inbox", kind: "email", label: "Inbox", sub: "Van Dijk: tachtig mails", about: "De tachtig mails die elke ochtend bij Van Dijk binnenkomen.", at: g(-1.65, 0) },
+    { id: "inbox", kind: "email", label: "Inbox", sub: "tachtig mails per ochtend", about: "De tachtig mails die elke ochtend bij Van Dijk binnenkomen.", at: g(-1.65, 0) },
     { id: "assistent", kind: "assistant", label: "Assistent", sub: "indelen, samenvatten, ordenen", about: "Doet het taalwerk: mails labelen, samenvatten en spraakberichten omzetten naar werkbonnen.", at: g(-0.55, 0) },
     { id: "resultaat", kind: "output", label: "Output", sub: "labels en werkbonnen", about: "Wat de assistent oplevert, zo opgezet dat je het in een minuut kunt nalezen.", at: g(0.55, 0) },
     { id: "medewerker", kind: "employee", label: "Kantoormedewerker", sub: "controleert door te lezen", about: "De kantoormedewerker van Van Dijk, die met steekproeven nakijkt wat de assistent deed.", at: g(1.65, 0) },
-    { id: "facturen", kind: "document", label: "Facturen en bank", sub: "bijna gelijk bedrag", about: "Inkoopfacturen en bankregels die exact aan elkaar gekoppeld moeten worden.", at: g(1.1, 1.35) },
-    { id: "pakket", kind: "spreadsheet", label: "Boekhoudpakket", sub: "vergelijkt exact", about: "Software die bedragen exact vergelijkt; hier hoort het rekenwerk thuis.", at: g(0, 1.35) },
+    { id: "facturen", kind: "document", label: "Facturen en bank", sub: "moeten exact gekoppeld", about: "Inkoopfacturen en bankregels die exact aan elkaar gekoppeld moeten worden.", at: g(1.1, 1.35) },
+    { id: "pakket", kind: "spreadsheet", label: "Boekhoudpakket", sub: "rekent en vergelijkt exact", about: "Software die bedragen exact vergelijkt; hier hoort het rekenwerk thuis.", at: g(0, 1.35) },
     { id: "notities", kind: "voice", label: "Ingesproken berichten", sub: "monteurs melden een klus af", about: "Spraakberichten van monteurs na een klus, de grondstof voor de werkbon.", at: g(-1.1, 1.35) },
   ],
   steps: [
@@ -1272,8 +1305,9 @@ export const operationsAdministratieEnResearchScene = buildScene({
         rows: [["Mail labelen op onderwerp", "lezen", "assistent"], ["Werkbon uit een spraakbericht", "lezen", "assistent"], ["Factuur koppelen aan een betaling", "narekenen", "boekhoudpakket"], ["Btw over een offerte", "narekenen", "boekhoudpakket"]],
         takeaway: "Hoe je het controleert, bepaalt wie het werk doet.",
       },
-      body: ["Een model is sterk in taken waar je de output, wat het model teruggeeft, kunt beoordelen door te lezen, en zwak in taken waar je het alleen kunt beoordelen door na te rekenen. Administratie is de plek waar de meeste kleine bedrijven de meeste uren verliezen, en precies daar gaat het vaak mis."],
+      body: ["Een model is sterk in taken waar je de output, wat het model teruggeeft, kunt beoordelen door te lezen, en zwak in taken waar je het alleen kunt beoordelen door na te rekenen. Administratie is de plek waar de meeste kleine bedrijven de meeste uren verliezen, en precies daar gaat het vaak mis.", "De valkuil is dat beide soorten taken er hetzelfde uitzien. Een label en een bedrag staan allebei netjes in een tabel. Maar een verkeerd label zie je als je leest, en een verkeerd bedrag niet. Die ene vraag, lezen of narekenen, scheidt de taken voor de assistent van de taken voor software."],
       lead: "Eén vraag bepaalt wie een administratieve taak doet. Kijk welke.",
+      intro: ["Op het kantoor van Van Dijk Installatie komen elke ochtend tachtig mails binnen, spreken monteurs na elke klus een bericht in, en moeten aan het eind van het kwartaal alle facturen aan betalingen gekoppeld zijn. Administratie kost een klein bedrijf veel uren, en juist daar kan AI ongemerkt fouten maken.", "Eén vraag bepaalt of een taak bij een assistent hoort: controleer je de output, wat het model teruggeeft, door te lezen of door na te rekenen? Een taalmodel is sterk in het eerste en zwak in het tweede."],
       takeaway: "Hoe je de output controleert, bepaalt wie het werk doet.",
       story: [
         { at: "assistent", show: ["assistent"], tag: "definitie", say: "Een taalmodel is sterk in taken waarvan je de output, wat het teruggeeft, controleert door te lezen. Indelen, samenvatten en ordenen horen daarbij." },
@@ -1293,9 +1327,10 @@ export const operationsAdministratieEnResearchScene = buildScene({
         rows: [["'Geen warm water sinds gisteren'", "storing", "hoog"], ["'Graag een offerte voor een warmtepomp'", "offerteaanvraag", "normaal"], ["'Levering radiatoren schuift een week op'", "leverancier", "normaal"], ["'Kan de monteur ook om 8 uur komen?'", "planning", "laag"], ["'Vraagje over mijn factuur, of eigenlijk iets anders'", "onduidelijk", "nakijken"]],
         takeaway: "Het twijfelgeval krijgt geen stellig label, maar komt in het bakje 'onduidelijk'.",
       },
-      body: ["Inkomende mail naar onderwerp en urgentie, bonnetjes naar kostensoort, aanvragen naar afdeling of type. Sterk, mits je steekproeven doet en een bakje 'weet ik niet' toestaat. Zonder dat bakje krijgt elk twijfelgeval een stellig, soms verkeerd label."],
+      body: ["Inkomende mail naar onderwerp en urgentie, bonnetjes naar kostensoort, aanvragen naar afdeling of type. Sterk, mits je steekproeven doet en een bakje 'weet ik niet' toestaat. Zonder dat bakje krijgt elk twijfelgeval een stellig, soms verkeerd label.", "Het bakje 'onduidelijk' voelt als falen, maar het is het belangrijkste onderdeel. Een taalmodel kiest altijd het label dat het waarschijnlijkst lijkt, ook bij een mail die nergens goed past. Geef je het die uitweg niet, dan zie je de twijfel nooit."],
       callout: { title: "Van Dijk: de inbox", body: "Elke ochtend tachtig mails: storingen, offerteaanvragen, leveranciers, planning, overig. De assistent labelt ze op onderwerp en urgentie, met een bakje 'onduidelijk'. De kantoormedewerker kijkt elke week tien willekeurige labels na. Scheelt haar een half uur per dag." },
       lead: "Elke ochtend tachtig mails. Kijk hoe de assistent ze indeelt.",
+      intro: ["Classificeren betekent: iets in het juiste bakje leggen. Een mail labelen op onderwerp en urgentie, een bonnetje op kostensoort, een aanvraag op afdeling. Dat is taalwerk met een duidelijke controle: je ziet in één oogopslag of een label klopt.", "Twee dingen maken het betrouwbaar: een bakje 'weet ik niet' voor twijfelgevallen, en een steekproef. Zonder dat bakje krijgt elk twijfelgeval een stellig label, ook als het verkeerd is."],
       takeaway: "Classificeren werkt goed met steekproeven en een bakje 'weet ik niet'.",
       story: [
         { at: "inbox", flow: [["inbox", "assistent", "data"]], tag: "definitie", say: "Classificeren: in welk bakje hoort dit? Bijvoorbeeld mail naar onderwerp en urgentie, of bonnetjes naar kostensoort." },
@@ -1321,6 +1356,7 @@ export const operationsAdministratieEnResearchScene = buildScene({
         "Bij Van Dijk worden de ingesproken berichten van de monteurs omgezet in het vaste werkbon-format, met typenummers en aantallen gemarkeerd als 'controleer'. Ontbrekende velden blijven leeg.",
       ],
       lead: "Een monteur spreekt na een klus een bericht in. Kijk hoe daar een werkbon van wordt.",
+      intro: ["Samenvatten maakt van een lange mailwisseling of een gesprek een kort overzicht. Structureren zet losse tekst in een vaste vorm, zoals een ingesproken bericht in een werkbon. Beide zijn taalwerk dat je door te lezen kunt controleren.", "Er hoort één regel bij: wat ontbreekt, blijft leeg. Anders vult een taalmodel een leeg veld met iets wat waarschijnlijk klinkt, zoals een typenummer dat de monteur nooit noemde."],
       takeaway: "Typenummers en aantallen gemarkeerd, en wat ontbreekt blijft leeg.",
       story: [
         { at: "notities", flow: [["notities", "assistent", "data"]], state: { notities: "ok" }, tag: "definitie", say: "Samenvatten geeft overzicht van lange mails en gesprekken. Structureren zet losse tekst in een vaste vorm, zoals een werkbon." },
@@ -1340,9 +1376,10 @@ export const operationsAdministratieEnResearchScene = buildScene({
         rows: [["Groothandel Brink, € 1.248,50", "Groothandel Brink, € 1.248,50", "ja"], ["Sanitair Oost, € 612,00", "Sanitair Oost, € 612,00", "ja"], ["Groothandel Brink, € 845,20", "Technoparts, € 845,25", "nee"]],
         takeaway: "De foute koppeling ziet er net zo netjes uit als de goede.",
       },
-      body: ["Btw berekenen, een offerte optellen, bankafschriften koppelen aan facturen. Dit lijkt op structureren, maar het resultaat is alleen juist als elk cijfer exact klopt, en dat kun je niet zien door te lezen. Een model voorspelt een bedrag dat eruitziet als de juiste som. Meestal klopt het. 'Meestal' is in een boekhouding niet goed genoeg."],
+      body: ["Btw berekenen, een offerte optellen, bankafschriften koppelen aan facturen. Dat koppelen heet in de boekhouding afletteren. Het lijkt op structureren, maar het resultaat is alleen juist als elk cijfer exact klopt, en dat kun je niet zien door te lezen.", "Een taalmodel voorspelt een bedrag dat eruitziet als de juiste som. Meestal klopt het. 'Meestal' is in een boekhouding niet goed genoeg, en de fout valt niet op: een verkeerde koppeling ziet er net zo netjes uit als een goede."],
       callout: { title: "Van Dijk haalde het er weer vanaf", body: "Inkoopfacturen koppelen aan bankafschriften ging negen van de tien keer goed. De tiende keer koppelde het een factuur aan een betaling met een bijna gelijk bedrag van een andere leverancier. Dat zag ze pas bij de kwartaalafsluiting." },
       lead: "Facturen koppelen aan betalingen lijkt op structureren. Kijk waar het misgaat.",
+      intro: ["Facturen koppelen aan betalingen lijkt op structureren: twee lijsten, en bij elke factuur de juiste betaling zoeken. In de boekhouding heet dat afletteren. Maar het resultaat is alleen goed als elk bedrag exact klopt.", "Een taalmodel rekent niet; het voorspelt een bedrag dat eruitziet als het juiste. Meestal klopt dat. Kijk wat er bij Van Dijk gebeurde toen het een keer niet klopte."],
       takeaway: "Een fout bedrag ziet er net zo netjes uit als een goed bedrag. 'Meestal goed' is in een boekhouding niet genoeg.",
       story: [
         { at: "facturen", show: ["facturen"], tag: "voorbeeld", say: "Van Dijk liet de assistent inkoopfacturen koppelen aan betalingen op de bankafschriften. Dat ging meestal goed.", lines: ["Brink € 1.248,50 aan Brink € 1.248,50: klopt", "Sanitair Oost € 612,00 aan Sanitair Oost € 612,00: klopt", "Brink € 845,20 aan Technoparts € 845,25: klopt niet"] },
@@ -1364,8 +1401,9 @@ export const operationsAdministratieEnResearchScene = buildScene({
         note: "De aantallen komen uit het pakket. De assistent schrijft alleen de tekst eromheen.",
         takeaway: "Software levert de cijfers, AI maakt er een leesbare mail van.",
       },
-      body: ["Rekenen, optellen, afletteren, btw bepalen: dit doet software die rekent, geen model dat voorspelt. Bij Van Dijk doet het boekhoudpakket het koppelen nu, dat exact vergelijkt. Wat AI daarna wél mag doen: de toelichting schrijven bij het resultaat, de afwijkingen samenvatten, de mail aan de boekhouder opstellen. Dat is weer een taalpatroon."],
+      body: ["Rekenen, optellen, afletteren, btw bepalen: dit doet software die rekent, geen model dat voorspelt. Bij Van Dijk doet het boekhoudpakket het koppelen nu, dat exact vergelijkt. Wat AI daarna wél mag doen: de toelichting schrijven bij het resultaat, de afwijkingen samenvatten, de mail aan de boekhouder opstellen. Dat is weer een taalpatroon.", "De verdeling is dus niet 'AI of geen AI', maar per stap het juiste gereedschap. Software levert de cijfers die exact moeten kloppen; de assistent maakt er een tekst van die een mens snel leest."],
       lead: "Nu koppelt het boekhoudpakket. Kijk wat de assistent nog wel doet.",
+      intro: ["Rekenwerk hoort bij software die rekent. Een boekhoudpakket vergelijkt bedragen exact en geeft hetzelfde antwoord, hoe vaak je het ook vraagt. Daar is geen taalmodel voor nodig.", "Dat betekent niet dat AI hier niets doet. Na het rekenwerk schrijft de assistent de tekst eromheen, zoals een mail aan de boekhouder over de facturen die nog openstaan. Dat is weer taalwerk."],
       takeaway: "Software levert de cijfers, AI maakt er een leesbare tekst van.",
       story: [
         { at: "pakket", flow: [["facturen", "pakket", "data"]], state: { facturen: "ok", pakket: "ok" }, tag: "definitie", say: "Rekenen en afletteren doet software. Afletteren is een betaling aan de juiste factuur koppelen. Het boekhoudpakket vergelijkt de bedragen exact." },
@@ -1389,6 +1427,7 @@ export const operationsAdministratieEnResearchScene = buildScene({
         "Onderzoek valt in het midden: AI versnelt het vinden en het eerste begrip. Het vervangt het lezen van de bron niet.",
       ],
       lead: "Drie vragen helpen je bij elke administratieve taak kiezen.",
+      intro: ["Niet elke taak is zo duidelijk als labelen of afletteren. Drie vragen helpen je kiezen: is het een patroon, is er een brondocument, en kun je het in een minuut controleren?", "Drie keer ja: een taak voor de assistent. Valt er één om, dan hoort de taak bij software, of lees je de bron zelf."],
       takeaway: "Drie keer ja: een taak voor de assistent. Valt er één om, dan software of zelf lezen.",
       story: [
         { at: "medewerker", flow: [["resultaat", "medewerker", "response"]], state: { medewerker: "ok" }, highlight: ["medewerker"], tag: "vraag", say: "Stel per taak drie vragen.", lines: ["Is het een patroon, zoals indelen of samenvatten? Rekenen en koppelen zijn dat niet.", "Is er een brondocument? Zonder bron moet het model de inhoud zelf invullen.", "Kan ik het in een minuut controleren, door te lezen of met een steekproef?"] },
@@ -1454,9 +1493,9 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
   ],
   objects: [
     { id: "materiaal", kind: "doc-stack", label: "Wat er al is", sub: "eerdere stukken, werkwijze", about: "Mira's eerdere nieuwsbrieven, werkwijze en notities; zonder dit krijg je het gemiddelde van het internet.", at: g(-1.5, 0) },
-    { id: "assistent", kind: "assistant", label: "Assistent", sub: "maakt trede één", about: "Maakt de eerste versie, van een tekst of van een formulier, op basis van het materiaal.", at: g(-0.5, 0) },
+    { id: "assistent", kind: "assistant", label: "Assistent", sub: "maakt de eerste versie", about: "Maakt de eerste versie, van een tekst of van een formulier, op basis van het materiaal.", at: g(-0.5, 0) },
     { id: "concept", kind: "wireframe", label: "Concept", sub: "trede 1: eerste versie", about: "Trede één: een eerste versie om op te reageren, nog niet om te gebruiken.", at: g(-1, 1) },
-    { id: "jij", kind: "owner", label: "Ondernemer", sub: "Mira: standpunt, voorbeeld", about: "Mira, die haar standpunt en verhalen uit haar praktijk toevoegt; dat deel schrijft AI niet.", at: g(-0.5, 2) },
+    { id: "jij", kind: "owner", label: "Ondernemer", sub: "voegt standpunt en praktijk toe", about: "Mira, die haar standpunt en verhalen uit haar praktijk toevoegt; dat deel schrijft AI niet.", at: g(-0.5, 2) },
     { id: "prototype", kind: "tool", label: "Intern prototype", sub: "trede 2: met testgegevens", about: "Trede twee: iets wat Mira intern gebruikt, met testgegevens of zonder risico.", at: g(0, 1) },
     { id: "beslissing", kind: "approval", label: "Beslissing", sub: "wie is verantwoordelijk?", about: "Het moment waarop vastligt wie verantwoordelijk is als het misgaat.", at: g(1, 1) },
     { id: "productie", kind: "platform", label: "Productie", sub: "trede 3: echte gegevens", about: "Trede drie: echte cliënten, echte gegevens en iemand die het onderhoudt.", at: g(2, 1) },
@@ -1474,8 +1513,9 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
         rows: [["1 Concept", "outline uit haar notities", "eerste versie met acht vragen"], ["2 Intern prototype", "voorlezen aan een collega", "twee cliënten vullen het in als proef"], ["3 Productie", "naar alle lezers", "echte cliënten, echte antwoorden"]],
         takeaway: "Bij tekst en bij software zijn het dezelfde treden, en pas de derde vraagt om een beslissing.",
       },
-      body: ["Voor content, software en kenniswerk geldt dezelfde ladder met drie treden: concept, intern prototype, productie. Trede één en twee haal je zelf. Op trede drie verandert de vraag van 'kan het?' naar 'wie is er verantwoordelijk als het misgaat?'"],
+      body: ["Voor content, software en kenniswerk geldt dezelfde ladder met drie treden: concept, intern prototype, productie. Trede één en twee haal je zelf. Op trede drie verandert de vraag van 'kan het?' naar 'wie is er verantwoordelijk als het misgaat?'", "De ladder werkt voor tekst en voor software op dezelfde manier. Een nieuwsbrief gaat van outline naar voorlezen aan een collega naar versturen aan alle lezers. Een formulier gaat van eerste versie naar een proef met twee cliënten naar echte cliënten. Pas op de derde trede raakt een fout iemand anders dan jijzelf."],
       lead: "Voor teksten, software en kenniswerk geldt dezelfde ladder. Kijk naar de drie treden.",
+      intro: ["Met een assistent maakt coach Mira in een uur een nieuwsbrief of zelfs een werkend intakeformulier. Dat is een echte winst. Het risico zit ergens anders: een proefversie die zo goed werkt dat ze zonder beslissing in gebruik blijft, met echte gegevens van cliënten erin.", "Daarom gebruik je voor teksten, kleine software en kenniswerk dezelfde ladder met drie treden: concept, intern prototype en productie. Een prototype is een werkende eerste versie om mee te testen. De eerste twee treden haal je zelf; op de derde wordt de vraag wie verantwoordelijk is."],
       takeaway: "Trede één en twee haal je zelf. Op trede drie wordt de vraag: wie is verantwoordelijk als het misgaat?",
       story: [
         { at: "concept", show: ["concept"], tag: "definitie", say: "Trede één: een concept. Een eerste versie om op te reageren, nog niet om te gebruiken. Bij een tekst is dat vaak een outline: de opbouw in kopjes en kernpunten.", lines: ["Nieuwsbrief: een outline uit Mira's notities", "Intakeformulier: een eerste versie met acht vragen"] },
@@ -1501,6 +1541,7 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
         "Vraag om trede één, niet om het eindproduct. 'Maak een outline met drie mogelijke invalshoeken' levert meer op dan 'schrijf het artikel'.",
       ],
       lead: "Hoe begin je aan trede één? Kijk naar twee manieren om Mira's nieuwsbrief te starten.",
+      intro: ["Wie een assistent vraagt om een nieuwsbrief over nieuwe teamleiders, krijgt het gemiddelde van wat daarover geschreven is: correct, algemeen en niet herkenbaar als van Mira. Het model heeft niets anders om op te bouwen.", "Begin daarom met wat er al is: eerdere nieuwsbrieven, je werkwijze, je notities. En vraag om trede één, niet om het eindproduct. Een outline, de opbouw in kopjes en kernpunten, is makkelijker te beoordelen dan een af artikel dat net niet klopt."],
       takeaway: "Met eigen materiaal en een kleinere vraag krijg je iets om op te reageren, in plaats van het gemiddelde.",
       story: [
         { at: "materiaal", flow: [["materiaal", "assistent", "data"]], tag: "definitie", say: "Begin met wat er al is: eerdere artikelen, je werkwijze op papier, de spreadsheet die je nu gebruikt. Zonder materiaal krijg je vaak iets algemeens." },
@@ -1521,8 +1562,9 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
         note: "Regel 3 en 4 schreef Mira zelf, met toestemming van de cliënt.",
         takeaway: "Zonder de twee gemarkeerde regels kan iedere coach deze nieuwsbrief versturen.",
       },
-      body: ["Een artikel dat alleen correcte, algemene informatie bevat, bestaat al duizend keer. Wat een lezer bij jou komt halen, is wat jíj ervan vindt, wat jij hebt gezien bij klanten. AI schrijft de eerste versie; het standpunt en de voorbeelden uit je eigen praktijk zijn van jou. Zonder die twee is het stuk sneller gemaakt en nutteloos."],
+      body: ["Een artikel dat alleen correcte, algemene informatie bevat, bestaat al duizend keer. Wat een lezer bij jou komt halen, is wat jíj ervan vindt, wat jij hebt gezien bij klanten. AI schrijft de eerste versie; het standpunt en de voorbeelden uit je eigen praktijk zijn van jou. Zonder die twee is het stuk sneller gemaakt en nutteloos.", "De valkuil is dat het concept al af lijkt. Het leest vlot, het klopt, en het is sneller verstuurd dan aangevuld. Maar zonder je standpunt en een voorbeeld uit je praktijk had iedere collega het kunnen versturen. Vraag bij een citaat van een cliënt altijd eerst toestemming."],
       lead: "AI schrijft de eerste versie. Kijk wat Mira er zelf aan toevoegt.",
+      intro: ["Ook met goed materiaal blijft één deel van jou. Algemene, correcte informatie over een onderwerp bestaat al vaak. Een lezer komt voor wat jij ervan vindt en wat jij bij klanten hebt gezien.", "In deze stap voegt Mira twee regels toe aan het concept: een uitspraak van een cliënt, met toestemming, en haar eigen standpunt. Kijk wat die twee regels met de nieuwsbrief doen."],
       takeaway: "Je standpunt en voorbeelden uit je eigen praktijk maken een stuk de moeite waard om te lezen.",
       story: [
         { at: "jij", flow: [["jij", "concept", "request"]], state: { jij: "ok" }, highlight: ["jij"], tag: "let-op", say: "Algemene, correcte informatie over een onderwerp bestaat al vaak. Een lezer komt voor wat jíj ervan vindt en wat jij bij klanten zag." },
@@ -1545,6 +1587,7 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
         "Test intern met echt werk, zonder echt risico. Lees het artikel voor aan een collega. Laat twee monteurs het formulier een week gebruiken met testklussen.",
       ],
       lead: "Trede twee: een formulier dat werkt, intern getest. Kijk hoe Mira het test.",
+      intro: ["Ook zonder te programmeren kun je in gewone taal beschrijven wat je wilt en een werkende eerste versie krijgen, zoals een formulier. Trede twee is zo'n versie die je intern gebruikt, met testgegevens of met gegevens die geen schade kunnen doen.", "Het doel is testen met echt werk, zonder echt risico. Als er iets misgaat, raakt het niemand."],
       takeaway: "Test intern met echt werk, zonder echt risico: als het misgaat, raakt het niemand.",
       story: [
         { at: "prototype", flow: [{ from: "concept", to: "prototype", kind: "arrow" }], tag: "definitie", say: "Je kunt in gewone taal beschrijven wat je wilt en een werkende eerste versie krijgen, zonder te programmeren." },
@@ -1568,6 +1611,7 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
       ],
       callout: { title: "Het prototype dat per ongeluk productie werd", body: "Het vaakst voorkomende probleem is een geslaagd prototype dat zonder beslissing in gebruik blijft. Spreek vooraf af wat trede drie is voor dit project, en wie dan beslist." },
       lead: "Zodra echte klanten het gebruiken, komen er vragen die AI niet voor je beantwoordt.",
+      intro: ["Zodra cliënten het formulier invullen, verandert de vraag. Niet meer 'werkt het?', maar 'wie is verantwoordelijk als het misgaat?' Waar staan de antwoorden, wie kan erbij, en wie houdt het bij als Mira twee weken weg is?", "Die vragen beantwoordt een assistent niet voor je. Ze gaan over afspraken, toegang en de AVG, de Europese privacywet. Daarom is trede drie het moment om iemand erbij te halen die dat vak verstaat."],
       takeaway: "Trede drie gaat niet over of het werkt, maar over wie verantwoordelijk is.",
       story: [
         { at: "beslissing", flow: [{ from: "prototype", to: "beslissing", kind: "arrow" }], state: { beslissing: "warn" }, tag: "let-op", say: "Komen er echte klantgegevens in, of leunt je bedrijf erop? Dan heb je antwoorden nodig die AI niet voor je geeft.", lines: ["Waar staan de antwoorden van cliënten?", "Wie kan erbij?", "Wat gebeurt er als een antwoord kwijtraakt of bij de verkeerde komt?", "Wie houdt het bij als Mira twee weken weg is?"] },
@@ -1593,6 +1637,7 @@ export const contentSoftwareEnKenniswerkScene = buildScene({
       ],
       callout: { title: "Haar nieuwsbrief", body: "AI maakt de outline uit haar notities. Mira voegt het verhaal van een cliënt toe (geanonimiseerd, met toestemming) en haar eigen oordeel. Zonder die twee alinea's was het een nieuwsbrief van iedereen." },
       lead: "Zo liep Mira's intakeformulier de drie treden op.",
+      intro: ["Mira zet haar intakeformulier stap voor stap de ladder op. De eerste twee treden doet ze zelf.", "Voor de derde trede kiest ze een platform met een verwerkersovereenkomst: een contract dat vastlegt wat een dienst met de persoonsgegevens van je cliënten mag doen. Verwerkt een ander bedrijf persoonsgegevens voor jou, dan ben je volgens de AVG verplicht zo'n overeenkomst te sluiten."],
       takeaway: "De eerste twee treden deed Mira zelf. Voor de derde haalde ze iemand erbij.",
       story: [
         { at: "prototype", tag: "voorbeeld", say: "Trede één en twee deed Mira zelf.", lines: ["Trede 1: acht vragen beschreven, binnen een uur een werkende versie", "Trede 2: twee cliënten vulden het in, drie vragen herschreven"] },
@@ -1664,7 +1709,7 @@ export const gebruikHierGeenAiVoorScene = buildScene({
     { id: "vertrouwen", kind: "email", label: "Vertrouwen", sub: "rouw, excuus, slecht nieuws", about: "De derde vraag: is de relatie belangrijker dan de tijdwinst?", at: g(0.5, 0) },
     { id: "kandidaat", kind: "assistant", label: "Kandidaat", sub: "met de controles uit module 1", about: "Een taak die langs alle drie de vragen komt en dus geschikt is voor AI.", at: g(1.5, 0) },
     { id: "mens", kind: "user", label: "Mens beslist", sub: "de recruiter leest alles", about: "De recruiter die elke samenvatting leest en zelf beslist wie verder gaat.", at: g(1, 1.3) },
-    { id: "nietlijst", kind: "document", label: "Niet-lijst", sub: "Mira: drie regels", about: "De lijst met taken waar je bewust geen AI voor gebruikt, met de reden erbij.", at: g(-1, 1.3) },
+    { id: "nietlijst", kind: "document", label: "Niet-lijst", sub: "drie regels, met de reden", about: "De lijst met taken waar je bewust geen AI voor gebruikt, met de reden erbij.", at: g(-1, 1.3) },
   ],
   steps: [
     {
@@ -1679,8 +1724,9 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         rows: [["Cv's rangschikken voor de vacature servicemonteur", "beslissing over mensen"], ["Marge berekenen op een groot project", "exacte cijfers"], ["Excuusmail na een lekkage door een fout van ons", "vertrouwen"], ["Vacaturetekst opfrissen", "geen van drie"]],
         takeaway: "Drie van de vier vallen af, en dat zegt niets over hoe goed AI is.",
       },
-      body: ["Een cursus over AI die niet zegt waar je het níet moet gebruiken, is een verkooppraatje. Drie categorieën: beslissingen over mensen, cijfers die moeten kloppen, en situaties waar vertrouwen het product is. Niet omdat AI er slecht in is, maar omdat de kosten van een fout te hoog zijn of omdat het de verkeerde oplossing is."],
+      body: ["Een cursus over AI die niet zegt waar je het níet moet gebruiken, is een verkooppraatje. Drie categorieën: beslissingen over mensen, cijfers die moeten kloppen, en situaties waar vertrouwen het product is. Niet omdat AI er slecht in is, maar omdat de kosten van een fout te hoog zijn of omdat het de verkeerde oplossing is.", "Deze drie plekken zijn geen ranglijst van wat AI wel of niet kan. Een model kan prima een cv samenvatten of een excuus formuleren. De vraag is wat er gebeurt als het misgaat, en wat de ander van jou verwacht. Daarom is 'gebruik hier geen AI voor' een volwaardige conclusie, en geen gebrek aan durf."],
       lead: "Drie plekken waar AI niet beslist. Kijk waarom.",
+      intro: ["Wie eenmaal met AI werkt, ziet het overal passen. Een bedrijf met vijftig medewerkers wil sollicitaties sneller verwerken en denkt meteen aan AI die de cv's rangschikt. Dat klinkt efficiënt, maar het is precies het soort taak waarbij een fout het meeste kost.", "Er zijn drie plekken waar AI niet beslist: beslissingen over mensen, cijfers die exact moeten kloppen, en situaties waar vertrouwen het product is. Niet omdat AI daar slecht in is, maar omdat een fout te duur is of omdat AI de verkeerde oplossing is."],
       takeaway: "Het gaat niet om hoe goed AI is, maar om wat een fout kost of wat de klant van je verwacht.",
       story: [
         { at: "mensen", show: ["mensen"], tag: "definitie", say: "Eén: beslissingen over mensen. Wie je aanneemt, wie een krediet krijgt, wiens klacht als eerste wordt behandeld." },
@@ -1700,15 +1746,13 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         b: { label: "Ondersteuning", tone: "strong", lines: ["De vacaturetekst duidelijker maken", "Een sollicitatie samenvatten voor de recruiter"] },
         takeaway: "Links kiest de AI wie verder gaat. Rechts helpt hij iemand die zelf kiest.",
       },
-      body: [
-        "Wie je aanneemt, wie een krediet krijgt, wiens klacht als eerste wordt behandeld. Hier is modelbias een reëel, aantoonbaar risico, en voor werving en krediet gelden ook strengere wettelijke regels. Dan niet, of alleen als ondersteuning met een mens die beslist en dat kan uitleggen.",
-        "Wervingsteksten verbeteren mag. Kandidaten rangschikken laat je bij mensen. Hetzelfde geldt voor voorrang: mail sorteren op urgentie is een voorstel dat jij ziet en kunt omgooien. Bepalen wie als eerste geholpen wordt, zonder dat iemand kijkt, is een beslissing over mensen.",
-      ],
+      body: ["Wie je aanneemt, wie een krediet krijgt, wiens klacht als eerste wordt behandeld. Hier is bias, een scheefheid in het model die bepaalde groepen benadeelt, een reëel en aantoonbaar risico. Dan niet, of alleen als ondersteuning met een mens die beslist en dat kan uitleggen.", "Voor werving en krediet gelden bovendien strengere regels. De Europese AI-verordening noemt AI-systemen die sollicitaties filteren of kandidaten beoordelen, en systemen die de kredietwaardigheid van personen bepalen, hoogrisicotoepassingen. En volgens de AVG mag een besluit met grote gevolgen voor iemand in principe niet volledig automatisch worden genomen.", "Wervingsteksten verbeteren mag. Kandidaten rangschikken laat je bij mensen. Hetzelfde geldt voor voorrang: mail sorteren op urgentie is een voorstel dat jij ziet en kunt omgooien. Bepalen wie als eerste geholpen wordt, zonder dat iemand kijkt, is een beslissing over mensen."],
       lead: "Vraag één: raakt het een beslissing over een persoon?",
+      intro: ["De eerste vraag is: raakt het een beslissing over een persoon? Wie je aanneemt, wie een krediet krijgt, wiens klacht als eerste wordt behandeld. Hier is bias, een scheefheid in het model die bepaalde groepen benadeelt, een reëel risico.", "Voor werving en kredietbeoordeling gelden bovendien strengere regels. De Europese AI-verordening rekent AI-systemen die sollicitaties filteren of kandidaten beoordelen, en systemen die de kredietwaardigheid van personen bepalen, tot de hoogrisicotoepassingen."],
       takeaway: "Wervingsteksten verbeteren mag. Kandidaten rangschikken laat je bij mensen.",
       story: [
         { at: "taak", flow: [{ from: "taak", to: "mensen", kind: "arrow" }], tag: "voorbeeld", say: "Een bedrijf wil sollicitaties sneller verwerken. Die taak gaat eerst langs vraag één: raakt het een beslissing over een persoon?" },
-        { at: "mensen", state: { mensen: "warn" }, tag: "let-op", say: "Bij werving, krediet en voorrang is vooroordeel in het model (bias) een reëel risico. Voor werving en krediet gelden ook strengere wettelijke regels." },
+        { at: "mensen", state: { mensen: "warn" }, tag: "let-op", say: "Bij werving, krediet en voorrang is bias, een scheefheid in het model die groepen benadeelt, een reëel risico. Werving en kredietbeoordeling zijn in de AI-verordening bovendien hoogrisicotoepassingen." },
         { at: "mensen", tag: "voorbeeld", say: "Dan niet, of alleen als ondersteuning, met een mens die beslist en dat kan uitleggen.", lines: ["Beslissing: kandidaten rangschikken, bepalen wie op gesprek mag", "Ondersteuning: de vacaturetekst verbeteren, een sollicitatie samenvatten"] },
       ],
     },
@@ -1729,6 +1773,7 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         "Is de relatie belangrijker dan de snelheid? Een rouwkaart, een excuusmail na een ernstige fout, een klant die al drie keer heeft gemaild. De tijdwinst is niets waard als de klant merkt dat hij een gegenereerde tekst kreeg. Dan schrijf je het zelf.",
       ],
       lead: "Vraag twee en drie: moet het exact kloppen, en gaat de relatie voor?",
+      intro: ["De tweede vraag is: moet het exact kloppen? Btw, marges, het koppelen van betalingen. Een taalmodel voorspelt een getal; of het klopt, zie je niet door te lezen. Daar hoort software die rekent.", "De derde vraag is: gaat de relatie voor? Een excuus na een ernstige fout, of een rouwkaart. De tijdwinst is niets waard als de klant merkt dat hij een gegenereerde tekst kreeg."],
       takeaway: "Software rekent. En wie een relatie herstelt, schrijft zelf.",
       story: [
         { at: "cijfers", flow: [{ from: "mensen", to: "cijfers", kind: "arrow" }], state: { cijfers: "warn" }, tag: "let-op", say: "Moet het exact kloppen? Een taalmodel voorspelt een getal; of het klopt, zie je niet door te lezen. Software rekent, AI licht daarna toe." },
@@ -1747,8 +1792,9 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         rows: [["Over mensen", "een sollicitatie samenvatten", "beslist wie op gesprek komt"], ["Exacte cijfers", "de toelichting bij de marge schrijven", "laat software de marge rekenen"], ["Vertrouwen", "eerdere mails van de klant samenvatten", "schrijft het excuus zelf"]],
         takeaway: "Het is geen alles-of-niets: de mens houdt het deel dat ertoe doet.",
       },
-      body: ["Geen van drie? Dan is het waarschijnlijk een goede kandidaat, en gelden de controles uit module 1. En in elk van de drie kan AI vaak wél ondersteunen, zolang een mens beslist, rekent of schrijft."],
+      body: ["Geen van drie? Dan is het waarschijnlijk een goede kandidaat, en gelden de controles uit module 1. En in elk van de drie kan AI vaak wél ondersteunen, zolang een mens beslist, rekent of schrijft.", "Kijk dus niet naar de taak als geheel, maar naar de stappen erin. Bij een sollicitatie is samenvatten een andere stap dan beslissen, en bij een marge is de toelichting schrijven iets anders dan rekenen. Vaak kan AI de ene stap doen en blijft de andere bij een mens of bij software."],
       lead: "Komt een taak langs alle drie de vragen? Dan is hij een kandidaat.",
+      intro: ["Komt een taak langs alle drie de vragen, dan is hij waarschijnlijk een goede kandidaat voor AI, met de controles uit module 1.", "En ook binnen de drie plekken is het zelden alles of niets. AI kan vaak ondersteunen, zolang een mens beslist, rekent of zelf schrijft."],
       takeaway: "Het is geen alles-of-niets: AI ondersteunt, de mens houdt het deel dat ertoe doet.",
       story: [
         { at: "kandidaat", flow: [{ from: "vertrouwen", to: "kandidaat", kind: "arrow" }], state: { kandidaat: "ok" }, tag: "definitie", say: "Geen van drie? Dan is het waarschijnlijk een goede kandidaat, met de controles uit module 1." },
@@ -1773,6 +1819,7 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         "Wat wél kan: AI herschrijft de vacaturetekst, vat elke sollicitatie samen in drie regels en schrijft het concept van de afwijzingsmail. De recruiter leest ze allemaal en beslist. Minder tijdwinst dan rangschikken. Wél verdedigbaar, wél eerlijk tegenover kandidaten.",
       ],
       lead: "Terug naar de sollicitaties. Kijk wat AI wel en niet doet.",
+      intro: ["Terug naar het bedrijf met vijftig medewerkers. Cv's laten rangschikken raakt een beslissing over een persoon, dus dat valt af. Wat blijft er dan over?", "Kijk hoe AI hier wel helpt: met de vacaturetekst, samenvattingen en conceptmails. De keuze wie verder gaat, blijft bij de recruiter."],
       takeaway: "Minder tijdwinst dan rangschikken, maar verdedigbaar en eerlijk tegenover kandidaten.",
       story: [
         { at: "taak", tag: "voorbeeld", say: "Een bedrijf met vijftig medewerkers wil dat AI de cv's rangschikt. Dat raakt een beslissing over een persoon, dus niet." },
@@ -1791,9 +1838,10 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         lines: ["Cv's rangschikken of selecteren. Reden: persoon.", "Marges en btw op offertes. Reden: cijfers.", "Mails aan klanten die al drie keer mailden. Reden: vertrouwen."],
         takeaway: "Drie regels met een reden: zo weet het team waarom, en niet alleen dat het niet mag.",
       },
-      body: ["Schrijf drie taken of situaties in je bedrijf op waar je bewust géén AI inzet, met per taak de reden: persoon, cijfers, vertrouwen. Kijk naar klantcontact en personeel; daar zitten ze bijna altijd. De lijst wordt een vast onderdeel van je AI-kansenkaart, en later van je AI-beleid."],
+      body: ["Schrijf drie taken of situaties in je bedrijf op waar je bewust géén AI inzet, met per taak de reden: persoon, cijfers, vertrouwen. Kijk naar klantcontact en personeel; daar zitten ze bijna altijd. De lijst wordt een vast onderdeel van je AI-kansenkaart, en later van je AI-beleid.", "Wie weet dat 'cv's rangschikken' op de lijst staat vanwege 'persoon', begrijpt meteen dat ook 'bepalen wie een opleiding krijgt' er niet bij hoort. Een lijst zonder redenen moet je voor elke nieuwe situatie uitbreiden; een lijst met redenen kan je team zelf toepassen."],
       callout: { title: "Mira's niet-lijst", body: "Geen AI in het eerste contact met een cliënt in crisis, geen AI die iets zegt over diagnoses of uitkomsten, en geen AI in de mail waarin ze een traject beëindigt. Planning, nieuwsbrief en verslagstructuur wel. De lijst staat in haar systeeminstructie." },
       lead: "Leg vast waar je bewust geen AI inzet, zodat je team het weet.",
+      intro: ["Een niet-lijst in je hoofd helpt alleen jou. Je team kent hem niet, en een nieuwe collega ook niet. Daarom schrijf je hem op: drie taken waar je bewust geen AI voor gebruikt, met de reden erbij.", "De reden maakt het verschil. Wie weet waarom iets op de lijst staat, kan dat ook toepassen op een situatie die er niet op staat."],
       takeaway: "Drie regels met een reden: zo weet het team waarom, en niet alleen dat het niet mag.",
       story: [
         { at: "nietlijst", flow: [{ from: "mensen", to: "nietlijst", kind: "dependency" }, { from: "cijfers", to: "nietlijst", kind: "dependency" }, { from: "vertrouwen", to: "nietlijst", kind: "dependency" }], state: { nietlijst: "ok" }, tag: "voorbeeld", say: "Schrijf drie taken op waar je bewust geen AI inzet, met de reden erbij. Kijk vooral naar klantcontact en personeel.", lines: ["Cv's rangschikken of selecteren. Reden: persoon.", "Marges en btw op offertes. Reden: cijfers.", "Mails aan klanten die al drie keer mailden. Reden: vertrouwen."] },
@@ -1878,8 +1926,9 @@ export const tienKansenVoorJeBedrijfScene = buildScene({
         b: { label: "Taak met tijdwinst en frequentie", tone: "strong", lines: ["Intakesamenvatting in tien minuten in plaats van veertig, twee keer per week"] },
         takeaway: "Alleen de rechterkant kun je inschatten, plannen en later meten.",
       },
-      body: ["Een kansenkaart begint niet met AI. Hij begint met je eigen werkweek. Je schrijft tien plekken op waar een terugkerende taak sneller of beter kan, in taakvorm, niet in afdelingen. 'De wekelijkse nieuwsbrief in twintig minuten in plaats van twee uur' kun je inschatten, plannen en meten. 'AI voor marketing' niet."],
+      body: ["Een kansenkaart begint niet met AI. Hij begint met je eigen werkweek. Je schrijft tien plekken op waar een terugkerende taak sneller of beter kan, in taakvorm, niet in afdelingen. 'De wekelijkse nieuwsbrief in twintig minuten in plaats van twee uur' kun je inschatten, plannen en meten. 'AI voor marketing' niet.", "De valkuil is beginnen bij wat AI kan. Dan vind je kansen die indrukwekkend klinken, maar niet aansluiten bij je week. Wie begint bij zijn eigen agenda, vindt kleinere kansen die wel elke week terugkomen, en juist daar zit de tijdwinst."],
       lead: "Een kansenkaart begint niet met AI, maar met je eigen werkweek.",
+      intro: ["Vraag een ondernemer waar AI kan helpen, en je hoort vaak 'marketing' of 'iets met klantenservice'. Dat zijn afdelingen of wensen, geen kansen. Je kunt ze niet inschatten, niet plannen en later ook niet meten.", "Een kans is in deze cursus een taak met een tijdwinst en een frequentie, zoals 'de intakesamenvatting in tien minuten in plaats van veertig, twee keer per week'. In het vak heet zo'n kans een use case. Je vindt ze niet door aan AI te denken, maar door naar je eigen werkweek te kijken."],
       takeaway: "Een kans in taakvorm kun je inschatten, plannen en later meten.",
       story: [
         { at: "agenda", show: ["agenda"], say: "Je zoekt tien plekken waar een terugkerende taak sneller of beter kan. Je begint bij je werkweek, niet bij AI. In het vak heet zo'n kans een use case." },
@@ -1903,6 +1952,7 @@ export const tienKansenVoorJeBedrijfScene = buildScene({
         "Vraag het ook aan één collega. De grootste tijdvreters zitten vaak bij degene die er het minst over klaagt.",
       ],
       lead: "Stap 1: loop je agenda door, dag voor dag.",
+      intro: ["Je zoekt in je agenda, niet in je hoofd. Open de agenda van de afgelopen twee weken en schrijf per dag op wat meer dan een kwartier kostte of vaker terugkwam.", "Kijk vooral naar wat tussen de afspraken gebeurt: het verslag na een gesprek, de mails, de samenvatting van een intake. Dat werk staat meestal niet als blok in je agenda, en juist daar zitten vaak de grootste tijdvreters."],
       takeaway: "De grootste tijdvreters staan vaak niet als blok in je agenda.",
       story: [
         { at: "agenda", tag: "definitie", say: "Open je agenda van de afgelopen twee weken. Schrijf per dag op wat meer dan een kwartier kostte of vaker terugkwam." },
@@ -1928,6 +1978,7 @@ export const tienKansenVoorJeBedrijfScene = buildScene({
       ],
       callout: { title: "Zo ziet een kans eruit", body: "Het gespreksverslag na een klantafspraak in tien minuten in plaats van een half uur, drie keer per week." },
       lead: "Stap 2: herschrijf elke taak in dezelfde vorm.",
+      intro: ["Een ruwe takenlijst bevat woorden als 'verslagen' of 'mails'. Daar kun je nog niets mee vergelijken. Daarom herschrijf je elke taak in een vaste vorm: [taak] in [tijd met AI] in plaats van [tijd nu], [hoe vaak].", "De tijd met AI is een schatting, en dat is prima. Zonder getal kun je in de volgende les niet scoren."],
       takeaway: "Pas met tijd nu, tijd met AI en hoe vaak kun je kansen met elkaar vergelijken.",
       story: [
         { at: "vorm", flow: [["taken", "vorm", "data"]], tag: "definitie", say: "De vaste vorm: [taak] in [tijd met AI] in plaats van [tijd nu], [hoe vaak]. De tijd met AI is een schatting; schrijf toch een getal op." },
@@ -1953,6 +2004,7 @@ export const tienKansenVoorJeBedrijfScene = buildScene({
       ],
       callout: { title: "Minder dan zeven over?", body: "Dan heb je bij stap 1 te snel gewerkt. Kijk naar de taken ná een afspraak (vastleggen, opvolgen, doorgeven) en vóór een afspraak (voorbereiden, opzoeken, concepten)." },
       lead: "Stap 3: elke kans gaat door drie filters en langs je niet-lijst.",
+      intro: ["Niet elke taak op je lijst is een kans voor AI. Drie filters halen eruit wat niet past: is het een patroon of een feit, is er materiaal, en kun je het in een minuut controleren?", "Daarna gaat elke kans langs je niet-lijst uit de vorige module. Wat daarop staat, zoals beslissen wie voorgaat op een wachtlijst, komt niet op de kansenkaart, hoe aantrekkelijk het ook lijkt."],
       takeaway: "Ontbrekend materiaal is een eerste stap, geen reden om te schrappen.",
       story: [
         { at: "filters", flow: [["vorm", "filters", "data"]], state: { filters: "busy" }, tag: "definitie", say: "Drie filters per kans.", lines: ["Patroon of feit? Vorm, toon, indelen en samenvatten blijven. Opzoeken, berekenen of beslissen gaan eruit.", "Is er materiaal? Zo nee, dan is verzamelen de eerste stap.", "Kan ik het in een minuut controleren? Nee? Dan eruit."] },
@@ -1976,6 +2028,7 @@ export const tienKansenVoorJeBedrijfScene = buildScene({
         "Je mag je assistent als sparringpartner gebruiken. Hij kent je werkweek niet, dus hij kan alleen suggesties doen op basis van wat jij beschrijft. Jij beslist wat erop komt.",
       ],
       lead: "Stap 4: vul aan tot tien, eventueel met een sparringpartner.",
+      intro: ["Na de filters heb je meestal minder dan tien kansen over. Je vult aan door de bedrijfsfuncties langs te lopen: marketing, sales, service, bedrijfsvoering, administratie, onderzoek, content en kenniswerk.", "Een assistent kan daarbij meedenken, maar hij kent je werkweek niet. Hij doet voorstellen op basis van wat jij beschrijft; jij beslist wat op de lijst komt."],
       takeaway: "De assistent doet voorstellen op basis van wat jij vertelt. Jij beslist wat op de lijst komt.",
       story: [
         { at: "kansen", flow: [["filters", "kansen", "data"]], state: { filters: "ok" }, tag: "vraag", say: "Loop de functies langs en zoek per functie één taak die je nog niet noemde. De drie taken van je standaardtool horen er zeker bij.", lines: ["Marketing, sales, service, bedrijfsvoering", "Administratie, onderzoek, content, kenniswerk"] },
@@ -1994,8 +2047,9 @@ export const tienKansenVoorJeBedrijfScene = buildScene({
         b: { label: "Herschreven", tone: "strong", lines: ["4. LinkedIn-post uit een terugkerende vraag in twintig minuten in plaats van een uur, elke week", "7. Afspraak-verzetmails in vijf minuten in plaats van vijftien, vier keer per week"] },
         takeaway: "Links staat een wens en een tool. Rechts ziet een collega meteen de taak, de winst en hoe vaak.",
       },
-      body: ["Lees je tien kansen alsof een collega ze aan je voorlegt. Kun je zien wat de taak is, hoeveel het scheelt en hoe vaak? Zou je kunnen uitleggen hoe je controleert of het goed ging? Staat er nergens een afdeling, een wens of een tool in plaats van een taak? Herschrijf wat niet door die toets komt en nummer de kansen van 1 tot 10."],
+      body: ["Lees je tien kansen alsof een collega ze aan je voorlegt. Kun je zien wat de taak is, hoeveel het scheelt en hoe vaak? Zou je kunnen uitleggen hoe je controleert of het goed ging? Staat er nergens een afdeling, een wens of een tool in plaats van een taak? Herschrijf wat niet door die toets komt en nummer de kansen van 1 tot 10.", "Nummer de kansen daarna van 1 tot 10. Dat lijkt een detail, maar in de volgende les verwijs je op nummer naar ze in de matrix. Een lijst met tien heldere regels is het begin van je kansenkaart."],
       lead: "Stap 5: lees je lijst alsof een collega hem aan je voorlegt.",
+      intro: ["Wie zijn eigen lijst leest, vult in gedachten aan wat er niet staat. Daarom lees je hem als een buitenstaander, alsof een collega hem aan je voorlegt.", "Zie je per kans wat de taak is, hoeveel het scheelt en hoe vaak? Staat er nergens een afdeling, een wens of een tool in plaats van een taak? Wat die toets niet haalt, herschrijf je."],
       takeaway: "Een collega moet direct zien wat de taak is, wat hij scheelt en hoe vaak.",
       story: [
         { at: "kansen", state: { kansen: "ok" }, highlight: ["kansen"], tag: "vraag", say: "Zie je per kans wat de taak is, hoeveel het scheelt en hoe vaak? Kun je uitleggen hoe je controleert of het goed ging?" },
@@ -2062,12 +2116,12 @@ export const rangschikkenEnKiezenScene = buildScene({
   ],
   objects: [
     { id: "impact", kind: "report", label: "Impact", sub: "uren per maand, wie het merkt", about: "Score van 1 tot 3: hoeveel uur per maand het scheelt en wie het merkt.", at: g(-0.5, 0) },
-    { id: "kansen", kind: "doc-stack", label: "Tien kansen", sub: "uit de vorige les", about: "Mira's tien kansen in taakvorm, gemaakt in de vorige les.", at: g(-1.5, 0.7) },
+    { id: "kansen", kind: "doc-stack", label: "Tien kansen", sub: "Mira's lijst uit de vorige les", about: "Mira's tien kansen in taakvorm, gemaakt in de vorige les.", at: g(-1.5, 0.7) },
     { id: "inspanning", kind: "eval", label: "Inspanning", sub: "vier delen, scores 1 tot 3", about: "Score van 1 tot 3 op leren, inrichten, controleren en onderhouden.", at: g(-0.5, 1.4) },
-    { id: "agenda", kind: "calendar", label: "Agenda", sub: "een uur, deze maand", about: "Een vaste dag en een uur deze maand voor elke gekozen quick win.", at: g(0.6, -0.9) },
+    { id: "agenda", kind: "calendar", label: "Agenda", sub: "een vast uur, deze maand", about: "Een vaste dag en een uur deze maand voor elke gekozen quick win.", at: g(0.6, -0.9) },
     { id: "quickwins", kind: "trigger", label: "Twee quick wins", sub: "Mira: verslag en intake", about: "De twee kansen met hoge impact en lage inspanning die Mira nu echt gaat doen.", at: g(1.5, 0) },
-    { id: "matrix", kind: "canvas", label: "Matrix", sub: "vier vakken", about: "Vier vakken waarin elke kans door zijn twee scores een plek krijgt.", at: g(0.5, 0.7) },
-    { id: "laten", kind: "guardrail", label: "Bewust laten liggen", sub: "Mira: het slotbericht", about: "De kans die Mira bewust niet doet, terwijl het wel zou kunnen.", at: g(1.5, 1.4) },
+    { id: "matrix", kind: "canvas", label: "Matrix", sub: "vier vakken op twee scores", about: "Vier vakken waarin elke kans door zijn twee scores een plek krijgt.", at: g(0.5, 0.7) },
+    { id: "laten", kind: "guardrail", label: "Bewust laten liggen", sub: "kan wel, gebeurt niet", about: "De kans die Mira bewust niet doet, terwijl het wel zou kunnen.", at: g(1.5, 1.4) },
   ],
   steps: [
     {
@@ -2082,8 +2136,9 @@ export const rangschikkenEnKiezenScene = buildScene({
         b: { label: "Kansenkaart", tone: "strong", lines: ["Twee kansen deze maand, met een dag in de agenda", "Eén kans bewust laten liggen, met reden"] },
         takeaway: "Een keuze bestaat ook uit wat je niet doet.",
       },
-      body: ["Tien kansen op een lijst zijn nog geen keuze. Je scoort ze, zet ze in de matrix en kiest: twee die je deze maand doet, één die je bewust laat liggen. Dat laatste is net zo belangrijk als het eerste. Een kansenkaart waar alles op 'doen' staat, is een wensenlijst."],
+      body: ["Tien kansen op een lijst zijn nog geen keuze. Je scoort ze, zet ze in de matrix en kiest: twee die je deze maand doet, één die je bewust laat liggen. Dat laatste is net zo belangrijk als het eerste. Een kansenkaart waar alles op 'doen' staat, is een wensenlijst.", "Kiezen voelt als verliezen: je laat acht kansen voorlopig liggen. Maar twee quick wins die je echt uitvoert, leveren meer op dan tien die je allemaal een beetje probeert. En de ervaring van die twee maakt je inschattingen voor de rest beter."],
       lead: "Tien kansen op een lijst zijn nog geen keuze. Kijk wat er nog moet gebeuren.",
+      intro: ["Coach Mira heeft tien kansen op papier. Ze zijn allemaal redelijk, en ze zou ze allemaal wel willen doen. Dat is precies het probleem: een lijst waarop alles 'doen' is, is een wensenlijst, en een wensenlijst voer je naast je gewone werk niet uit.", "In deze les maak je van de lijst een keuze. Je scoort elke kans op impact en inspanning, zet ze in de matrix, kiest er twee voor deze maand en laat er één bewust liggen."],
       takeaway: "Een keuze bestaat ook uit wat je niet doet.",
       story: [
         { at: "matrix", show: ["kansen", "matrix"], say: "Je scoort de tien kansen op impact en inspanning, en zet ze in de matrix. Pas dan zie je welke kansen echt naar voren komen." },
@@ -2102,8 +2157,9 @@ export const rangschikkenEnKiezenScene = buildScene({
         rows: [["Verslag na coachgesprek", "ruim 4", "Mira", "3"], ["Intakesamenvatting", "ruim 4", "de cliënt", "3"], ["Opvolgmail na kennismaking", "1", "de cliënt", "3"], ["Facturen klaarzetten", "een half uur", "Mira", "1"]],
         takeaway: "De opvolgmail scheelt weinig tijd, maar de cliënt merkt het. De hoogste score telt.",
       },
-      body: ["Geef elke kans een impactscore van 1, 2 of 3. Hoeveel uur per maand scheelt het? Minder dan een uur: 1. Een tot vier uur: 2. Meer dan vier uur: 3. Wie merkt het? Alleen jij: 1. Je team: 2. Ook de klant: 3. Neem de hoogste van de twee."],
+      body: ["Geef elke kans een impactscore van 1, 2 of 3. Hoeveel uur per maand scheelt het? Minder dan een uur: 1. Een tot vier uur: 2. Meer dan vier uur: 3. Wie merkt het? Alleen jij: 1. Je team: 2. Ook de klant: 3. Neem de hoogste van de twee.", "Waarom de hoogste score en geen gemiddelde? Omdat een kans op twee manieren waardevol kan zijn: door veel tijd te besparen, of doordat een klant het merkt. Een gemiddelde zou de opvolgmail onterecht laag zetten, terwijl een cliënt juist daar ziet dat je zorgvuldig werkt."],
       lead: "Stap 1: geef elke kans een impactscore.",
+      intro: ["Impact is wat een kans oplevert als hij werkt. Je scoort het op twee vragen: hoeveel uur per maand scheelt het, en wie merkt het verschil? Je neemt de hoogste van de twee scores.", "Die tweede vraag is er niet voor niets. Een opvolgmail na een kennismaking scheelt Mira weinig tijd, maar de cliënt merkt het meteen."],
       takeaway: "Neem de hoogste van twee scores: uren per maand, en wie het merkt.",
       story: [
         { at: "impact", flow: [["kansen", "impact", "data"]], tag: "definitie", say: "Impact scoor je op twee vragen, en je neemt de hoogste score.", lines: ["Uren per maand: minder dan een uur 1, een tot vier uur 2, meer dan vier uur 3", "Wie merkt het: alleen jij 1, je team 2, ook de klant 3"] },
@@ -2122,9 +2178,10 @@ export const rangschikkenEnKiezenScene = buildScene({
         rows: [["Leren", "ja", "ja"], ["Inrichten", "ja", "nee, geen materiaal"], ["Controleren in een minuut", "ja", "nee, nalezen kost tien minuten"], ["Onderhouden", "ja", "nee, elke keer een ander thema"], ["Inspanning", "1", "3"]],
         takeaway: "De nieuwsbrief voelt makkelijk, maar strandt op controle en onderhoud.",
       },
-      body: ["Loop per kans vier delen na. Leren: weet ik al hoe ik dit doe met mijn standaardtool? Inrichten: heb ik het materiaal, en zit het in de software die ik al gebruik? Controleren: kan ik het elke keer in een minuut controleren? Onderhouden: blijft dit werken zonder elke maand te sleutelen? Vier keer ja: 1. Twee of drie keer ja: 2. Eén keer of nooit: 3."],
+      body: ["Loop per kans vier delen na. Leren: weet ik al hoe ik dit doe met mijn standaardtool? Inrichten: heb ik het materiaal, en zit het in de software die ik al gebruik? Controleren: kan ik het elke keer in een minuut controleren? Onderhouden: blijft dit werken zonder elke maand te sleutelen? Vier keer ja: 1. Twee of drie keer ja: 2. Eén keer of nooit: 3.", "Wees vooral eerlijk bij controleren en onderhouden. Leren en inrichten doe je één keer; controleren doe je elke keer, en onderhouden elke maand. Een taak die makkelijk voelt maar steeds tien minuten nalezen vraagt, is geen lichte taak."],
       callout: { title: "Zeven quick wins?", body: "Dan is er iets mis met de inspanningsscores. Vrijwel altijd is het controleren of onderhouden te licht ingeschat. Een taak die je dagelijks doet met een controle van vijf minuten, kost je per maand bijna twee uur aan controle." },
       lead: "Stap 2: scoor inspanning op vier delen.",
+      intro: ["Inspanning is wat het kost om een kans werkend te krijgen én te houden. Je loopt vier delen na: leren, inrichten, controleren en onderhouden. Hoe vaker je 'ja, dat is geregeld' kunt zeggen, hoe lager de inspanning.", "Controleren en onderhouden worden het vaakst te licht ingeschat. Een controle van vijf minuten lijkt niets, maar bij een dagelijkse taak telt die op tot bijna twee uur per maand."],
       takeaway: "Wat makkelijk voelt, kan stranden op controleren en onderhouden.",
       story: [
         { at: "inspanning", flow: [["kansen", "inspanning", "data"]], tag: "definitie", say: "Loop per kans vier delen na. Vier keer ja: inspanning 1. Twee of drie keer: 2. Eén keer of nooit: 3.", lines: ["Leren: weet ik hoe ik dit doe met mijn standaardtool?", "Inrichten: heb ik het materiaal, in software die ik al gebruik?", "Controleren: kan ik het elke keer in een minuut controleren?", "Onderhouden: blijft het werken zonder elke maand te sleutelen?"] },
@@ -2149,6 +2206,7 @@ export const rangschikkenEnKiezenScene = buildScene({
         "Een gezonde kaart heeft twee tot vier quick wins, een paar strategische, en in elk geval iets in experimenteel en vermijden. Is een vak leeg, vraag je dan af of je scores te vriendelijk waren.",
       ],
       lead: "Stap 3: de twee scores geven elke kans een plek in een van vier vakken.",
+      intro: ["Met twee scores krijgt elke kans een plek in een van vier vakken: quick win, strategisch, experimenteel of vermijden. Een quick win heeft hoge impact en lage inspanning: snel resultaat met weinig werk.", "Kijk daarna naar de hele kaart. Een gezonde kaart heeft iets in elk vak. Is een vak leeg, dan waren je scores misschien te vriendelijk."],
       takeaway: "Een gezonde kaart heeft iets in elk vak. Is een vak leeg, dan waren je scores misschien te vriendelijk.",
       story: [
         { at: "matrix", flow: [["impact", "matrix", "data"], ["inspanning", "matrix", "data"]], tag: "definitie", say: "Vier vakken. Een quick win is een kans met hoge impact en lage inspanning: snel resultaat met weinig werk. Een score van 2 plaats je op basis van de andere as.", lines: ["Impact 3, inspanning 1: quick win", "Impact 3, inspanning 3: strategisch", "Impact 1, inspanning 1: experimenteel", "Impact 1, inspanning 3: vermijden"] },
@@ -2168,9 +2226,10 @@ export const rangschikkenEnKiezenScene = buildScene({
         highlight: [2],
         takeaway: "Met een dag en een uur in de agenda is het geen goed idee meer, maar een afspraak.",
       },
-      body: ["Uit het vak quick wins kies je er twee. Niet drie, niet één. Kies op frequentie: de taak die je het vaakst doet, levert het snelst ervaring en zichtbare winst op. Schrijf per quick win het materiaal, de controle en de dag op. Een quick win zonder agenda-afspraak is een goed idee dat niemand uitvoert."],
+      body: ["Uit het vak quick wins kies je er twee. Niet drie, niet één. Kies op frequentie: de taak die je het vaakst doet, levert het snelst ervaring en zichtbare winst op. Schrijf per quick win het materiaal, de controle en de dag op. Een quick win zonder agenda-afspraak is een goed idee dat niemand uitvoert.", "De valkuil is kiezen op wat je het leukst vindt. Mira wil het liefst met de nieuwsbrief beginnen, maar die staat in het vak strategisch. Een quick win met een hoge frequentie levert binnen een paar weken ervaring op die ze daarna bij de nieuwsbrief goed kan gebruiken."],
       callout: { title: "Mira's kaart", body: "Drie quick wins, twee strategisch, drie experimenteel en twee in vermijden. Ze kiest de twee met de hoogste frequentie: de verslagen (drie per week) en de intakesamenvatting (twee per week). De nieuwsbrief wacht, hoe graag ze die ook wil." },
       lead: "Stap 4: kies twee quick wins en zet ze in je agenda.",
+      intro: ["Uit de quick wins kies je er twee. Niet één, want dan leer je te weinig, en niet drie, want dan krijg je ze naast je gewone werk niet af.", "Je kiest op frequentie: de taak die je het vaakst doet, levert het snelst ervaring en zichtbare winst op. En je geeft elke quick win een dag en een uur in je agenda."],
       takeaway: "Met een dag en een uur in de agenda wordt een goed idee een afspraak.",
       story: [
         { at: "quickwins", flow: [{ from: "matrix", to: "quickwins", kind: "arrow" }], state: { quickwins: "ok" }, tag: "definitie", say: "Kies er twee, niet drie en niet één. Kies op frequentie: wat je het vaakst doet, levert het snelst ervaring en zichtbare winst op." },
@@ -2192,9 +2251,10 @@ export const rangschikkenEnKiezenScene = buildScene({
         highlight: [2],
         takeaway: "Niet 'het kan niet', maar 'het kan wel en ik doe het niet', met de reden erbij.",
       },
-      body: ["Kies één kans die je niet gaat doen, het liefst een die aantrekkelijk klinkt. Uit het vak vermijden, of van je niet-lijst: iets dat je best zou kunnen automatiseren, maar waar je het niet doet. Dat is de sterkste vorm: niet 'het kan niet', maar 'het kan wel en ik doe het niet'. Formuleer het in één zin, met de reden erbij."],
+      body: ["Kies één kans die je niet gaat doen, het liefst een die aantrekkelijk klinkt. Uit het vak vermijden, of van je niet-lijst: iets dat je best zou kunnen automatiseren, maar waar je het niet doet. Dat is de sterkste vorm: niet 'het kan niet', maar 'het kan wel en ik doe het niet'. Formuleer het in één zin, met de reden erbij.", "Waarom zou je iets laten liggen wat kan? Omdat sommige taken waarde hebben juist doordat jij ze doet. Een slotbericht dat in twee minuten gegenereerd is, verliest precies wat het waardevol maakt. Met de reden erbij weet je team ook later nog waarom."],
       callout: { title: "Mira laat liggen", body: "Geen AI in het bericht waarmee ze een traject beëindigt. 'Dat kan in twee minuten gegenereerd worden en dat is precies waarom ik het zelf schrijf.'" },
       lead: "Stap 5: kies één kans die je bewust laat liggen.",
+      intro: ["Een keuze bestaat ook uit wat je niet doet. Daarom kies je één kans die je bewust laat liggen, het liefst een die aantrekkelijk klinkt.", "De sterkste vorm is niet 'het kan niet', maar 'het kan wel en ik doe het niet'. Kijk welke kans Mira laat liggen, en waarom."],
       takeaway: "De sterkste vorm is niet 'het kan niet', maar 'het kan wel en ik doe het niet', met de reden erbij.",
       story: [
         { at: "laten", flow: [{ from: "matrix", to: "laten", kind: "arrow" }], tag: "definitie", say: "Kies een kans die je niet doet, het liefst een die aantrekkelijk klinkt. Uit het vak vermijden, of van je niet-lijst." },
@@ -2265,7 +2325,7 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
     { id: "nietdoen", kind: "guardrail", label: "Bewuste niet-doen", sub: "met reden en wat wél mag", about: "Eén taak waar je geen AI voor gebruikt, met de reden en wat wél mag.", at: g(1.5, 0) },
     { id: "meting", kind: "eval", label: "Nulmeting", sub: "tijd nu tegen gemeten tijd", about: "Hoe lang de taak nu kost, naast de gemeten tijd bij de eerste uitvoering.", at: g(1.3, 1.2) },
     { id: "map", kind: "report", label: "Kansenkaart", sub: "één canvas, voor het team", about: "Het ene canvas met alle vier onderdelen, op een plek waar het team het ziet.", at: g(0, 1.2) },
-    { id: "collega", kind: "employee", label: "Sparringpartner", sub: "welke kans mis ik?", about: "Iemand die je werk kent en je inschattingen durft tegen te spreken.", at: g(-1.3, 1.2) },
+    { id: "collega", kind: "employee", label: "Sparringpartner", sub: "spreekt je inschattingen tegen", about: "Iemand die je werk kent en je inschattingen durft tegen te spreken.", at: g(-1.3, 1.2) },
   ],
   steps: [
     {
@@ -2279,8 +2339,9 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
         items: [{ text: "Tien kansen in taakvorm", state: "ok" }, { text: "Matrix met alle tien geplaatst", state: "ok" }, { text: "Twee quick wins, nog zonder instructie en datum", state: "todo" }, { text: "Bewuste niet-doen, nog zonder 'wat wél mag'", state: "todo" }, { text: "Gedeeld met: nog niemand", state: "todo" }],
         takeaway: "De onderdelen zijn er. Afmaken, delen en uitvoeren nog niet.",
       },
-      body: ["Je hebt de onderdelen al: tien kansen, een matrix, twee quick wins en één bewuste niet-doen. In dit eindproject maak je ze af, leg je ze naast elkaar in één overzicht, laat je iemand anders ernaar kijken en voer je de eerste quick win uit. Een kansenkaart die niemand heeft gezien en waar niets van is gedaan, is een oefening gebleven."],
+      body: ["Je hebt de onderdelen al: tien kansen, een matrix, twee quick wins en één bewuste niet-doen. In dit eindproject maak je ze af, leg je ze naast elkaar in één overzicht, laat je iemand anders ernaar kijken en voer je de eerste quick win uit. Een kansenkaart die niemand heeft gezien en waar niets van is gedaan, is een oefening gebleven.", "Het verschil tussen een oefening en een plan zit in drie dingen: alles staat op één plek, iemand anders heeft ernaar gekeken, en je hebt de eerste quick win echt gedaan. Die drie maak je in dit project af."],
       lead: "Je hebt de onderdelen al. Kijk wat er nog ontbreekt.",
+      intro: ["Mira heeft in de vorige lessen alle onderdelen gemaakt: tien kansen, een matrix, twee quick wins en één bewuste niet-doen. Toch is er in haar week nog niets veranderd. Een kansenkaart die niemand heeft gezien en waar niets mee is gedaan, blijft een oefening.", "In dit eindproject maak je de onderdelen af, zet je ze op één canvas, laat je één persoon meekijken en voer je de eerste quick win uit. Pas dan weet je of je inschattingen kloppen."],
       takeaway: "De onderdelen zijn er. Afmaken, delen en uitvoeren nog niet.",
       story: [
         { at: "quickwins", show: ["kansen", "matrix", "quickwins", "nietdoen"], say: "Je hebt tien kansen, een matrix, twee quick wins (kansen met hoge impact en lage inspanning) en één bewuste niet-doen. In dit eindproject maak je ze af." },
@@ -2305,6 +2366,7 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
         "Plaats de tien op nummer in de matrix en kijk naar het patroon. Zitten de quick wins allemaal in dezelfde functie? Hangen de strategische kansen af van hetzelfde ontbrekende ding? Schrijf onder de matrix één zin: wat valt op?",
       ],
       lead: "Stap 1 en 2: elke kans op één regel, en de matrix met één zin eronder.",
+      intro: ["Elke kans komt op één regel: taak, tijd met AI, tijd nu, hoe vaak, materiaal, impact en inspanning. Lees de tien alsof je ze aan een nieuwe medewerker uitlegt, en herschrijf wat toelichting nodig heeft.", "Daarna plaats je ze in de matrix en zoek je het patroon. Zitten de quick wins allemaal in dezelfde functie? Schrijf onder de matrix één zin over wat opvalt."],
       takeaway: "Elke regel is zonder uitleg te lezen, en de zin onder de matrix wijst een patroon aan.",
       story: [
         { at: "kansen", flow: [{ from: "kansen", to: "matrix", kind: "dependency" }, { from: "kansen", to: "map", kind: "dependency" }], state: { kansen: "ok" }, tag: "voorbeeld", say: "Schrijf elke kans op één regel. Lees ze alsof je ze aan een nieuwe medewerker uitlegt, en herschrijf wat toelichting nodig heeft.", lines: ["1. Verslag na coachgesprek | 10 min, nu 30 | 3x per week | aantekeningen en format | impact 3 | inspanning 1"] },
@@ -2324,8 +2386,9 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
         highlight: [2, 5],
         takeaway: "Vijf regels plus een nulmeting: iemand anders zou dit ook kunnen uitvoeren.",
       },
-      body: ["Per quick win vijf regels: de taak, het materiaal dat je meegeeft, de instructie die je uitschrijft (verzin niets, laat ontbrekende velden leeg, markeer wat je niet zeker weet), de controle in maximaal een minuut, en de eerste keer: de dag en het uur in je agenda. Noteer ook hoe lang de taak nu kost. Dat is je nulmeting."],
+      body: ["Per quick win vijf regels: de taak, het materiaal dat je meegeeft, de instructie die je uitschrijft (verzin niets, laat ontbrekende velden leeg, markeer wat je niet zeker weet), de controle in maximaal een minuut, en de eerste keer: de dag en het uur in je agenda. Noteer ook hoe lang de taak nu kost. Dat is je nulmeting.", "De instructie verdient extra aandacht. 'Verzin niets, laat ontbrekende velden leeg, markeer wat onzeker is' voorkomt dat het model gaten vult met iets wat waarschijnlijk klinkt. Zonder die zin moet je bij elke controle zoeken naar wat er is bijverzonnen."],
       lead: "Stap 3: schrijf elke quick win zo uit dat iemand anders die kan uitvoeren.",
+      intro: ["Een quick win op een lijst is nog een idee. Het wordt een plan als je vijf dingen opschrijft: de taak, het materiaal, de instructie, de controle en de eerste keer in je agenda.", "Noteer daarnaast hoe lang de taak nu kost. Dat heet een nulmeting: de uitgangssituatie waarmee je straks de eerste uitvoering vergelijkt."],
       takeaway: "Vijf regels plus een nulmeting: dan is een quick win een plan.",
       story: [
         { at: "quickwins", flow: [{ from: "quickwins", to: "map", kind: "dependency" }], state: { quickwins: "ok" }, tag: "voorbeeld", say: "Per quick win vijf regels: taak, materiaal, instructie, controle en de eerste keer in je agenda.", lines: ["Materiaal: mijn aantekeningen en het ingevulde intakeformulier", "Instructie: verzin niets, laat ontbrekende velden leeg, markeer wat onzeker is", "Controle: één minuut, naast mijn aantekeningen", "Eerste keer: donderdag 10 december, 14:00"] },
@@ -2344,9 +2407,10 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
         b: { label: "Afspraak", tone: "strong", lines: ["Wij gebruiken geen AI voor het slotbericht van een traject, omdat dat het laatste persoonlijke woord is.", "Wat wél mag: de assistent zet de hoogtepunten van het traject op een rij als geheugensteun."] },
         takeaway: "Het tweede deel maakt er iets van waar je mee kunt werken, in plaats van iets om te omzeilen.",
       },
-      body: ["Maak de zin af: 'Wij gebruiken geen AI voor deze taak, omdat ... Wat wél mag: ...' Het tweede deel is belangrijk. Zo wordt de niet-doen een afspraak waar je team mee kan werken, geen verbod dat omzeild wordt. Een sterke niet-doen gaat over iets dat wél kan. Zet de zin prominent op het canvas."],
+      body: ["Maak de zin af: 'Wij gebruiken geen AI voor deze taak, omdat ... Wat wél mag: ...' Het tweede deel is belangrijk. Zo wordt de niet-doen een afspraak waar je team mee kan werken, geen verbod dat omzeild wordt. Een sterke niet-doen gaat over iets dat wél kan. Zet de zin prominent op het canvas.", "Een verbod zonder alternatief nodigt uit tot omzeilen: wie haast heeft, gebruikt de assistent toch, maar dan zonder het te zeggen. Met 'wat wél mag' geef je een route die past bij de reden. Bij Mira helpt de assistent met de hoogtepunten, maar schrijft zij het slotbericht zelf."],
       callout: { title: "Een voorbeeld uit de les", body: "Geen AI bij klachten van klanten die al meerdere keren hebben gemaild; wel: de eerdere mails samenvatten voor degene die belt." },
       lead: "Stap 4: maak van je niet-doen een afspraak waar het team mee kan werken.",
+      intro: ["Een niet-doen als 'geen AI in het slotbericht' is een verbod. Een verbod wordt omzeild, zeker als niemand meer weet waarom het er staat.", "Daarom maak je er een afspraak van met twee delen: waarom je het niet doet, en wat wél mag. Daar kan je team mee werken."],
       takeaway: "Met 'wat wél mag' wordt een verbod een afspraak die niemand hoeft te omzeilen.",
       story: [
         { at: "nietdoen", flow: [{ from: "nietdoen", to: "map", kind: "dependency" }], state: { nietdoen: "ok" }, tag: "definitie", say: "Maak de zin af: 'Wij gebruiken geen AI voor deze taak, omdat ... Wat wél mag: ...' Zet hem prominent op het canvas." },
@@ -2369,6 +2433,7 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
         "Luister vooral naar de tweede vraag. Pas het canvas aan waar je overtuigd bent en noteer de rest als verschil van inzicht.",
       ],
       lead: "Stap 5: laat één persoon naar je canvas kijken.",
+      intro: ["Over je eigen werk ben je zelden een goede beoordelaar. Je weet hoe lang iets zou moeten duren, en vergeet hoe lang het echt duurt.", "Laat het canvas daarom zien aan één collega, compagnon of sparringpartner, met drie vragen. Vooral de vraag welke inschatting niet klopt, levert vaak het meest op."],
       takeaway: "Een ander ziet vaak wat je over je eigen werk te mooi inschat.",
       story: [
         { at: "collega", flow: [{ from: "map", to: "collega", tone: "data", kind: "exchange" }], state: { collega: "ok", map: "ok" }, tag: "vraag", say: "Laat het canvas zien aan een collega, compagnon of sparringpartner, en stel drie vragen.", lines: ["Welke kans mis ik die jij elke week ziet?", "Welke inschatting klopt volgens jou niet?", "Zou jij dezelfde twee quick wins kiezen?"] },
@@ -2387,9 +2452,10 @@ export const eindprojectMijnAiOpportunityMapScene = buildScene({
         rows: [["Tijd tot bruikbaar, met controle", "10 minuten", "16 minuten"], ["Nulmeting zonder AI", "30 minuten", "30 minuten"], ["Aanpassen", "weinig", "twee zinnen over vervolgafspraken"], ["Zonder gêne gebruiken?", "ja", "ja"]],
         takeaway: "Trager dan geschat, maar nog steeds de helft van de tijd. Dat staat nu op het canvas.",
       },
-      body: ["Op de dag in je agenda doe je de taak één keer met de assistent, precies zoals je het hebt opgeschreven. Meet de tijd van begin tot bruikbaar resultaat, inclusief je controle. Noteer op het canvas: de gemeten tijd, wat je moest aanpassen, en of je het resultaat zonder gêne zou gebruiken."],
+      body: ["Op de dag in je agenda doe je de taak één keer met de assistent, precies zoals je het hebt opgeschreven. Meet de tijd van begin tot bruikbaar resultaat, inclusief je controle. Noteer op het canvas: de gemeten tijd, wat je moest aanpassen, en of je het resultaat zonder gêne zou gebruiken.", "De valkuil is alleen de tijd van het model meten. Een samenvatting staat er in een halve minuut, maar wat telt is de tijd tot bruikbaar, inclusief nalezen en aanpassen. Alleen die tijd kun je eerlijk vergelijken met je nulmeting."],
       callout: { title: "Waar het canvas komt te hangen", body: "Zet het waar je team het ziet: in de gedeelde map, op de muur, in het overleg. En zet een herbeoordeling in de agenda over zes maanden." },
       lead: "Stap 6: voer de eerste quick win uit op de geplande dag, en meet.",
+      intro: ["De laatste stap is de eerste uitvoering. Op de geplande dag doe je de taak één keer met de assistent, precies zoals je hem opschreef, en meet je de tijd van begin tot bruikbaar resultaat, inclusief je controle.", "Die meting zet je naast je nulmeting. Trager dan geschat is geen mislukking: het vertelt je hoe goed je inschatting was, en waar je die moet bijstellen."],
       takeaway: "Trager dan geschat kan nog steeds winst zijn. De gemeten tijd komt op het canvas.",
       story: [
         { at: "meting", flow: [["quickwins", "meting", "data"]], tag: "definitie", say: "Doe de taak één keer met de assistent, precies zoals je hem opschreef. Meet van begin tot bruikbaar resultaat, inclusief je controle." },

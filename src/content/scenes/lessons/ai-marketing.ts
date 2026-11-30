@@ -32,16 +32,16 @@ export const positioneringEnKanaalScene = buildScene({
     "Een hoofdkanaal kiezen, en weten hoe klanten via zoeken en verwijzingen op je website komen.",
   ],
   objects: [
-    { id: "antwoorden", kind: "doc-stack", label: "Vier antwoorden", sub: "markt tot aanbod", about: "De vier antwoorden uit de vorige les: markt, doelgroep, probleem en aanbod. De basis, nog geen keuze." },
-    { id: "klant", kind: "customer", label: "Doelgroep", sub: "voor wie", about: "Huiseigenaren die een warmtepomp overwegen. Het eerste deel van de positionering: voor wie je er bent." },
+    { id: "antwoorden", kind: "doc-stack", label: "Vier antwoorden", sub: "de basis uit de vorige les", about: "De vier antwoorden uit de vorige les: markt, doelgroep, probleem en aanbod. De basis, nog geen keuze." },
+    { id: "klant", kind: "customer", label: "Doelgroep", sub: "voor wie je er bent", about: "Huiseigenaren die een warmtepomp overwegen. Het eerste deel van de positionering: voor wie je er bent." },
     { id: "werkwijze", kind: "approval", label: "Werkwijze", sub: "wat je anders doet", about: "Hoe Van Dijk werkt: opname op locatie, vaste prijs, vaste einddatum. Het tweede deel, en tegelijk de toets of je het kunt waarmaken." },
-    { id: "bewijs", kind: "csat", label: "Klantmails en reviews", sub: "waarom het waardevol is", about: "Wat klanten zelf schrijven. Het derde deel van de positionering komt hieruit, in hun woorden." },
-    { id: "concurrent", kind: "org", label: "Concurrenten", sub: "drie in Amersfoort", about: "De bedrijven waar je klant ook uit kan kiezen. Wat zij op hun site beloven, is de toets voor jouw zin." },
-    { id: "positionering", kind: "prompt", label: "Positionering", sub: "één zin, drie keuzes", about: "De plek die je in het hoofd van de klant wilt innemen: voor wie, wat je anders doet, en waarom dat beter is." },
+    { id: "bewijs", kind: "csat", label: "Klantmails en reviews", sub: "wat klanten zelf schrijven", about: "Wat klanten zelf schrijven. Het derde deel van de positionering komt hieruit, in hun woorden." },
+    { id: "concurrent", kind: "org", label: "Concurrenten", sub: "wat anderen beloven", about: "De bedrijven waar je klant ook uit kan kiezen. Wat zij op hun site beloven, is de toets voor jouw zin." },
+    { id: "positionering", kind: "prompt", label: "Positionering", sub: "waarom de klant jou kiest", about: "De plek die je in het hoofd van de klant wilt innemen: voor wie, wat je anders doet, en waarom dat beter is." },
     { id: "website", kind: "browser", label: "Eigen website", sub: "waar klanten uitkomen", about: "De plek waar de belofte staat en waar klanten een opname aanvragen. Geen strategie op zich: ze moeten er wel komen." },
-    { id: "zoek", kind: "retrieval", label: "Zoeken", sub: "hoofdkanaal", about: "Zoekmachines en het local pack: het kaartblok met drie bedrijven in Google. Hier is de klant als de ketel uitvalt: met een vraag, en haast." },
-    { id: "kaart", kind: "document", label: "Referentiekaart", sub: "ondersteunend kanaal", about: "Een kaartje dat de monteur na de klus achterlaat, met het adres van de projectpagina. Klanten geven het door aan buren." },
-    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "kiest en tekent", about: "De eigenaar van Van Dijk. Kiest de positionering en het kanaal, en staat voor de belofte." },
+    { id: "zoek", kind: "retrieval", label: "Zoeken", sub: "hoofdkanaal: vraag met haast", about: "Zoekmachines en het local pack: het kaartblok met drie bedrijven in Google. Hier is de klant als de ketel uitvalt: met een vraag, en haast." },
+    { id: "kaart", kind: "document", label: "Referentiekaart", sub: "buren geven het door", about: "Een kaartje dat de monteur na de klus achterlaat, met het adres van de projectpagina. Klanten geven het door aan buren." },
+    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "kiest en staat ervoor in", about: "De eigenaar van Van Dijk. Kiest de positionering en het kanaal, en staat voor de belofte." },
     { id: "ai", kind: "assistant", label: "AI", sub: "geeft opties, beslist niet", about: "Bedenkt alternatieven, speelt concurrent en klant. Een voorstel van AI is een idee om te toetsen, geen bewijs." },
   ],
   // De drie delen van de zin hangen vast aan de positionering; de oefening in stap 3 tekent ze.
@@ -67,7 +67,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "twee-keuzes",
       short: "Twee open vragen",
       title: "Van vier antwoorden naar twee keuzes",
-      badge: "probleem",
+      badge: "probleem", intro: ["Van Dijk Installatie plaatst warmtepompen rond Amersfoort. Op de site staat 'vakmanschap en betrouwbaarheid', net als bij de andere installateurs in de regio. Dat is waar, maar het geeft een huiseigenaar geen enkele reden om juist Van Dijk te bellen.", "De vier antwoorden uit de vorige les zeggen voor wie je werkt en wat je oplost. Twee vragen staan nog open: waarom kiest de klant jou, en waar is hij op het moment dat het probleem speelt? Die twee beantwoord je in deze les."],
       lead: "Bekijk wat de vier antwoorden uit de vorige les al zeggen, en welke twee vragen nog open staan.",
       takeaway: "Wat je doet en voor wie weet je al. Waarom de klant jou kiest en waar hij je vindt, nog niet.",
       goal: "Zien welke twee vragen je vier antwoorden nog niet beantwoorden.",
@@ -99,7 +99,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "begrip",
       short: "Begrip",
       title: "Positionering, waardepropositie en boodschap",
-      badge: "idee",
+      badge: "idee", intro: ["Positionering, waardepropositie en boodschap worden vaak door elkaar gebruikt. Dat lijkt een woordkwestie, maar het gevolg is dat je bij elke nieuwe advertentie opnieuw gaat twijfelen waar je voor staat.", "Elk van de drie woorden hoort bij een ander besluit. In deze stap zie je ze naast elkaar, met het voorbeeld van Van Dijk."],
       lead: "Zie het verschil tussen drie woorden die vaak door elkaar lopen.",
       takeaway: "De positionering kies je één keer. De boodschap schrijf je per kanaal opnieuw.",
       goal: "Drie begrippen uit elkaar houden die vaak door elkaar lopen.",
@@ -411,7 +411,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "ai",
       short: "AI toetsen",
       title: "AI biedt opties, jij kiest en controleert",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je hebt de positionering zelf gebouwd, getoetst en onderbouwd. Waar past AI in dat werk? Een assistent bedenkt in seconden alternatieven en kan de concurrent of de klant spelen.", "Maar een taalmodel schrijft wat aannemelijk klinkt, ook als het nergens op gebaseerd is. Het kan een 'feit' over je klanten noemen dat het niet kan onderbouwen. In deze stap zie je hoe je zo'n voorstel toetst."],
       lead: "Kijk hoe de ondernemer AI om opties vraagt, en een voorstel toetst.",
       takeaway: "Een voorstel van AI is een idee om te toetsen. Je eigen mails en reviews beslissen.",
       goal: "Een voorstel van AI toetsen aan je eigen klantwoorden.",
@@ -428,7 +428,7 @@ export const positioneringEnKanaalScene = buildScene({
         takeaway: "Een voorstel van AI is een idee om te toetsen. Je eigen mails en reviews beslissen.",
       },
       roles: { ai: "Bedenkt opties en speelt tegenspeler; noemt soms een 'feit' zonder bron.", ondernemer: "Vraagt door, toetst aan eigen klantwoorden en kiest." },
-      body: ["AI kan alternatieven opsommen, de concurrent spelen, de klant spelen en kanalen koppelen aan situaties. Wat AI niet doet: de knoop doorhakken. En AI noemt soms een 'feit' over klanten dat nergens op gebaseerd is. Vraag dan: waar staat dat? Toets elk voorstel aan je eigen mails, reviews en gesprekken."],
+      body: ["AI kan alternatieven opsommen, de concurrent spelen, de klant spelen en kanalen koppelen aan situaties. Wat AI niet doet: de knoop doorhakken. En AI noemt soms een 'feit' over klanten dat nergens op gebaseerd is. Vraag dan: waar staat dat? Toets elk voorstel aan je eigen mails, reviews en gesprekken.", "De valkuil is een voorstel overnemen omdat het overtuigend klinkt. Een taalmodel kan zinnen als 'klanten vinden duurzaamheid het belangrijkst' net zo stellig opschrijven als een feit dat het uit jouw reviews haalde. Het verschil zie je pas als je vraagt waar het staat. Kan het model geen bron in jouw materiaal aanwijzen, dan is het een hypothese die je nog moet toetsen."],
       story: [
         { at: "ai", flow: [{ from: "ondernemer", to: "ai", kind: "exchange", tone: "request", label: "vraagt opties" }], tag: "voorbeeld", say: "De ondernemer vraagt AI om opties voor een positionering.", lines: ["'Bedenk drie positioneringen voor een installateur van warmtepompen in Amersfoort.'"] },
         { at: "ai", state: { ai: "warn" }, tag: "let-op", say: "AI geeft drie opties. De eerste noemt een voorkeur van klanten, maar zonder bron.", lines: ["1. 'Klanten vinden duurzaamheid het belangrijkst': de groenste installateur", "2. Vaste prijs en einddatum", "3. Snel ter plaatse"] },
@@ -500,18 +500,18 @@ export const jeStrategieOpEenPaginaScene = buildScene({
   objective: "Jij vult zes vakken in, de assistent valt ze aan: als vragensteller, criticus en klant, nooit als auteur.",
   outcomes: ["Een ingevuld strategiecanvas: markt, doelgroep, probleem, aanbod, positionering, kanaal.", "Jij vult in; AI stelt vragen, bekritiseert en speelt de klant.", "'Weet ik niet, uitzoeken' is een beter antwoord dan een verzonnen antwoord.", "De test is navertelbaarheid."],
   objects: [
-    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "Mira, schrijft elk vak zelf", about: "Jij, als schrijver van het canvas: elk vak komt eerst uit je eigen hoofd." },
-    { id: "canvas", kind: "canvas", label: "Strategiecanvas", sub: "zes vakken, één pagina", about: "Eén pagina met markt, doelgroep, probleem, aanbod, positionering en kanaal." },
-    { id: "assistent", kind: "assistant", label: "Assistent", sub: "vragensteller, criticus, klant", about: "Stelt vragen, bekritiseert en speelt de klant, maar schrijft geen enkel vak." },
-    { id: "open", kind: "document", label: "Open vragen", sub: "uitzoeken bij klanten", about: "De lijst met aannames die je nog bij echte klanten moet toetsen." },
-    { id: "luisteraar", kind: "user", label: "Buitenstaander", sub: "kan het navertellen", about: "Iemand die je bedrijf niet kent en het canvas na één keer horen moet kunnen navertellen." },
+    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "schrijft elk vak zelf", about: "Jij, als schrijver van het canvas: elk vak komt eerst uit je eigen hoofd." },
+    { id: "canvas", kind: "canvas", label: "Strategiecanvas", sub: "zes keuzes op één pagina", about: "Eén pagina met markt, doelgroep, probleem, aanbod, positionering en kanaal." },
+    { id: "assistent", kind: "assistant", label: "Assistent", sub: "vraagt, bekritiseert, speelt", about: "Stelt vragen, bekritiseert en speelt de klant, maar schrijft geen enkel vak." },
+    { id: "open", kind: "document", label: "Open vragen", sub: "aannames om te toetsen", about: "De lijst met aannames die je nog bij echte klanten moet toetsen." },
+    { id: "luisteraar", kind: "user", label: "Buitenstaander", sub: "moet het kunnen navertellen", about: "Iemand die je bedrijf niet kent en het canvas na één keer horen moet kunnen navertellen." },
   ],
   perRow: 3,
   steps: [
     {
       id: "een-pagina",
       title: "Eén pagina, zes vakken",
-      badge: "idee",
+      badge: "idee", intro: ["Mira is coach. Bij de start van haar praktijk schreef ze een strategiedocument van veertien pagina's. Het ligt sindsdien in een map, en als ze een post of mail schrijft, kijkt ze er niet meer in. Een strategie die je niet terugleest, stuurt niets.", "Een strategiecanvas zet je zes keuzes op één pagina: markt, doelgroep, probleem, aanbod, positionering en kanaal. In deze les vul je het in met AI erbij, maar in een duidelijke rol: als sparringpartner, niet als auteur."],
       lead: "Mira's strategie stond in veertien pagina's. Kijk wat er verandert als die op één pagina moet.",
       takeaway: "Wat op één pagina past, lees je terug voordat je iets maakt.",
       example: {
@@ -535,7 +535,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
     {
       id: "zelf",
       title: "Stap 1: vul het canvas zelf in",
-      badge: "techniek",
+      badge: "techniek", intro: ["De verleiding is groot om de assistent het canvas te laten invullen. Dan krijg je zes nette vakken, maar geen keuzes van jou: het model vult de gaten met wat bij een gemiddelde coach past.", "Daarom schrijf je eerst zelf, ook de vakken waarover je twijfelt. Een gok met een vraagteken is bruikbaar materiaal voor de volgende stap; een leeg vak niet."],
       lead: "Kijk hoe Mira alle zes vakken zelf invult, ook de vakken waarover ze twijfelt.",
       takeaway: "Een gok met een vraagteken kan de assistent aanvallen. Een leeg vak niet.",
       example: {
@@ -565,7 +565,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
     {
       id: "vragen",
       title: "Stap 2: laat de assistent vragen stellen",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je canvas staat er, met een paar vraagtekens. Nu komt de assistent erbij, in zijn eerste rol: vragensteller. Hij leest wat je schreef en zoekt waar het nog vaag of onbeantwoord is.", "Het verschil met 'verbeter mijn canvas' is groot. Een model dat herschrijft, vult aan met aannemelijke tekst. Een model dat vragen stelt, laat zien wat jij nog niet weet."],
       lead: "Mira laat de assistent vragen stellen over haar canvas. Herschrijven mag hij niet.",
       takeaway: "Wat je niet weet, wordt een open vraag in plaats van een verzonnen antwoord.",
       example: {
@@ -594,7 +594,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
     {
       id: "klant",
       title: "Stap 3: laat de assistent je klant spelen",
-      badge: "techniek",
+      badge: "techniek", intro: ["Een positioneringszin kan op papier helder lijken en voor een klant toch vaag zijn. Een snelle eerste toets is de assistent laten reageren als je klant: begrijpt hij de zin, en gelooft hij hem?", "Zo'n rollenspel heeft een duidelijke grens. Het model kent jouw klanten niet en speelt een gemiddelde klant op basis van zijn trainingsdata. Je test er begrijpelijkheid mee, niet wat klanten echt nodig hebben."],
       lead: "De assistent speelt Mira's klant. Kijk wat zo'n rollenspel wel en niet laat zien.",
       takeaway: "Een rollenspel test of je zin begrijpelijk is. Het vervangt geen gesprek met echte klanten.",
       example: {
@@ -608,7 +608,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
         ],
         takeaway: "Het bezwaar is een vermoeden van een gemiddelde klant. Pas je eigen klanten maken er een bevinding van.",
       },
-      body: ["Geef het model alleen je doelgroepomschrijving en lees je positioneringszin voor: 'Wat betekent dit voor jou? Geloof je het?' Een model dat je klant speelt, speelt de gemiddelde klant uit zijn trainingsdata. Een goede test op begrijpelijkheid; geen klantonderzoek."],
+      body: ["Geef het model alleen je doelgroepomschrijving en lees je positioneringszin voor: 'Wat betekent dit voor jou? Geloof je het?' Een model dat je klant speelt, speelt de gemiddelde klant uit zijn trainingsdata. Een goede test op begrijpelijkheid; geen klantonderzoek.", "Waarom is dat geen klantonderzoek? Een model reageert met wat in zijn trainingsdata vaak voorkomt bij zo'n soort persoon. Het kan je dus vertellen dat een zin onduidelijk is, of dat een gemiddelde lezer een bezwaar heeft. Het kan je niet vertellen wat jouw klanten echt vinden. Daarom noteert Mira het bezwaar als open vraag, en toetst ze het later bij echte klanten."],
       callout: { title: "Let op bij het rollenspel", body: "Als het 'klantbezwaar' je verrast, noteer het als hypothese die je in module 2 toetst aan echte klanten." },
       story: [
         { at: "assistent", flow: [{ from: "ondernemer", to: "assistent", kind: "exchange", tone: "request" }], tag: "voorbeeld", say: "Mira geeft het model alleen haar doelgroep, en leest haar positioneringszin voor.", lines: ["'Je bent net leidinggevende. Ik help nieuwe leidinggevenden loslaten wat hen als specialist goed maakte.'", "'Wat betekent dit voor jou? Geloof je het?'"] },
@@ -620,7 +620,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
     {
       id: "herschrijf",
       title: "Stap 4: herschrijf, zelf",
-      badge: "techniek",
+      badge: "techniek", intro: ["Na de vragen en het rollenspel weet je waar je canvas zwak is. De volgende stap lijkt voor de hand te liggen: laat de assistent het herschrijven. Juist dat doe je niet.", "Wat je zelf herschrijft, blijft jouw keuze en jouw taal. Per vak doe je twee tests: zou een klant dit zo zeggen, en kan een concurrent het ook beweren?"],
       lead: "Mira herschrijft haar canvas zelf. Kijk welke twee tests ze per vak doet.",
       takeaway: "Elke zin die je aanpast, schrijf je zelf, in woorden die je klant zou gebruiken.",
       example: {
@@ -631,7 +631,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
         b: { label: "Zou een klant zo zeggen", tone: "strong", lines: ["Dertigers die net leidinggevende zijn en merken dat hun vakkennis nu in de weg zit"] },
         takeaway: "De linkerzin past op de site van elke coach. In de rechter herkent Mira's klant zichzelf.",
       },
-      body: ["Elke zin die je aanpast, schrijf je zelf. Twee tests per vak: zou een klant dit zo zeggen, of klinkt het als een brochure? Kan een concurrent dit ook beweren? Als het canvas naar twee pagina's groeit, heb je geen strategie maar een notitie."],
+      body: ["Elke zin die je aanpast, schrijf je zelf. Twee tests per vak: zou een klant dit zo zeggen, of klinkt het als een brochure? Kan een concurrent dit ook beweren? Als het canvas naar twee pagina's groeit, heb je geen strategie maar een notitie.", "Waarom niet door het model laten herschrijven? Een model maakt een zin vloeiender, en vloeiend betekent vaak: meer zoals andere teksten in die branche. Juist dan verdwijnt wat jouw canvas onderscheidend maakte. Bovendien wordt een zin die je niet zelf schreef, ook niet echt jouw keuze, en dan houd je er minder makkelijk aan vast."],
       story: [
         { at: "canvas", flow: [{ from: "ondernemer", to: "canvas", tone: "request" }], state: { assistent: "idle" }, dim: ["assistent"], tag: "vraag", say: "Elke zin die je aanpast, schrijf je zelf. Per vak doe je twee tests.", lines: ["Zou een klant dit zo zeggen, of klinkt het als een brochure?", "Kan een concurrent dit ook beweren?"] },
         { at: "canvas", state: { canvas: "ok" }, tag: "voorbeeld", say: "Het vak doelgroep, voor en na. De eerste zin past op de site van elke coach. In de tweede herkent Mira's klant zichzelf.", lines: ["Voor: 'Ambitieuze dertigers die het maximale uit hun carrière willen halen'", "Na: 'Dertigers die net leidinggevende zijn en merken dat hun vakkennis nu in de weg zit'"] },
@@ -641,7 +641,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
     {
       id: "navertellen",
       title: "Stap 5: lees het aan iemand voor",
-      badge: "techniek",
+      badge: "techniek", intro: ["Of een strategie helder is, kun je zelf slecht beoordelen: jij weet wat je bedoelt. Een buitenstaander niet, en dat maakt hem een goede toets.", "In deze stap lees je het canvas voor aan iemand die je bedrijf niet kent. Wat hij kan navertellen, is helder. Wat hij niet kan navertellen, schrijf je opnieuw."],
       lead: "Mira leest haar canvas voor aan iemand die haar bedrijf niet kent.",
       takeaway: "Het vak dat een buitenstaander niet kan navertellen, is het vak dat je opnieuw schrijft.",
       example: {
@@ -724,19 +724,19 @@ export const concurrentieEnZoekvragenScene = buildScene({
   objective: "Wat concurrenten beloven naast wat klanten zoeken: het gat tussen die twee is je boodschap.",
   outcomes: ["Hoe je in een uur in kaart brengt wat concurrenten beloven en wat ze allemaal hetzelfde zeggen.", "Hoe zoekvragen je vertellen wat klanten willen weten vóór ze iemand bellen.", "Waar het gat zit tussen die twee, en waarom dat gat jouw boodschap is."],
   objects: [
-    { id: "concurrenten", kind: "org", label: "Concurrenten", sub: "vier installateurs uit de regio", about: "De bedrijven waar je klant ook tussen kiest, en wier websites je naast elkaar legt.", at: at(-7.5, -3.6) },
+    { id: "concurrenten", kind: "org", label: "Concurrenten", sub: "waar de klant ook uit kiest", about: "De bedrijven waar je klant ook tussen kiest, en wier websites je naast elkaar legt.", at: at(-7.5, -3.6) },
     { id: "teksten", kind: "doc-stack", label: "Teksten", sub: "homepage en dienstenpagina", about: "Wat je kopieert: de homepage en de belangrijkste dienstenpagina van elke concurrent.", at: at(-4, -3.6) },
-    { id: "ai", kind: "assistant", label: "Assistent", sub: "maakt de tabel", about: "Zet de geplakte teksten om in één vergelijkingstabel; trekt zelf geen conclusie.", at: at(-0.8, -3.6) },
-    { id: "tabel", kind: "spreadsheet", label: "Tabel", sub: "wat zeggen ze allemaal?", about: "Per concurrent de hoofdbelofte, onderbouwingen, bewijs en toon, met één extra regel onderaan.", at: at(2.6, -3.6) },
-    { id: "zoekmachine", kind: "retrieval", label: "Zoekmachine", sub: "suggesties, 'mensen vragen ook'", about: "Waar je ziet wat mensen typen: de zoeksuggesties en de blokken 'mensen vragen ook'.", at: at(-2.4, 3.6) },
-    { id: "vragen", kind: "chunks", label: "Zoekvragen", sub: "'warmtepomp geluid buren'", about: "De twijfels van klanten in hun eigen woorden, zoals ze die intypen.", at: at(1.4, 3.6) },
-    { id: "gat", kind: "caller", label: "Het gat", sub: "vier vragen, nul antwoorden", about: "De klantvragen waar geen enkele concurrent antwoord op geeft. Daar zit je boodschap.", at: at(5.8, 0) },
+    { id: "ai", kind: "assistant", label: "Assistent", sub: "zet teksten in één tabel", about: "Zet de geplakte teksten om in één vergelijkingstabel; trekt zelf geen conclusie.", at: at(-0.8, -3.6) },
+    { id: "tabel", kind: "spreadsheet", label: "Tabel", sub: "beloftes naast elkaar", about: "Per concurrent de hoofdbelofte, onderbouwingen, bewijs en toon, met één extra regel onderaan.", at: at(2.6, -3.6) },
+    { id: "zoekmachine", kind: "retrieval", label: "Zoekmachine", sub: "laat zien wat mensen typen", about: "Waar je ziet wat mensen typen: de zoeksuggesties en de blokken 'mensen vragen ook'.", at: at(-2.4, 3.6) },
+    { id: "vragen", kind: "chunks", label: "Zoekvragen", sub: "twijfels in klantwoorden", about: "De twijfels van klanten in hun eigen woorden, zoals ze die intypen.", at: at(1.4, 3.6) },
+    { id: "gat", kind: "caller", label: "Het gat", sub: "vragen die niemand beantwoordt", about: "De klantvragen waar geen enkele concurrent antwoord op geeft. Daar zit je boodschap.", at: at(5.8, 0) },
   ],
   steps: [
     {
       id: "twee-bronnen",
       title: "Twee bronnen naast elkaar",
-      badge: "idee",
+      badge: "idee", intro: ["Van Dijk weet uit eigen mails en reviews wat klanten waarderen. Maar een klant kiest niet in het luchtledige: hij vergelijkt Van Dijk met andere installateurs, en hij zoekt eerst zelf antwoord op zijn twijfels. Wie alleen naar de eigen klanten kijkt, mist allebei.", "Daarom leg je twee bronnen naast je eigen onderzoek. De websites van concurrenten laten zien wat er al beloofd wordt. Zoekvragen laten zien wat klanten willen weten voordat ze iemand bellen."],
       example: {
         kind: "table",
         title: "Drie bronnen, drie soorten antwoorden",
@@ -749,7 +749,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
         ],
         takeaway: "Je eigen klanten vertellen je niets over wat de rest van de markt belooft of mist.",
       },
-      body: ["Je eigen klanten vertellen je wat ze van jou vinden, niet wat de markt verder zegt. Dat doen twee andere bronnen: de websites van concurrenten (wat wordt er beloofd) en zoekvragen (wat willen mensen weten)."],
+      body: ["Je eigen klanten vertellen je wat ze van jou vinden, niet wat de markt verder zegt. Dat doen twee andere bronnen: de websites van concurrenten (wat wordt er beloofd) en zoekvragen (wat willen mensen weten).", "Elke bron vertelt iets anders. Je eigen klanten vertellen waarom ze voor jou kozen. Concurrenten vertellen wat er in de markt al beloofd wordt, en dus wat geen onderscheid meer is. Zoekvragen vertellen wat mensen willen weten voordat ze contact opnemen. Pas als je alle drie naast elkaar legt, zie je waar je boodschap kan zitten."],
       lead: "Je eigen klanten zijn één bron. Kijk welke twee bronnen je ernaast legt.",
       takeaway: "Concurrenten vertellen wat er beloofd wordt, zoekvragen wat klanten willen weten.",
       story: [
@@ -760,7 +760,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
     {
       id: "tabel",
       title: "Wat belooft iedereen?",
-      badge: "techniek",
+      badge: "techniek", intro: ["Concurrentieonderzoek eindigt makkelijk in een rapport dat niemand leest. Een assistent kan het werk versnellen, maar alleen als je om een vaste vorm vraagt in plaats van om een samenvatting.", "In deze stap zet Van Dijk de teksten van vier concurrenten in één tabel met vaste kolommen. De assistent ordent; de conclusie trek je zelf."],
       example: {
         kind: "doc",
         title: "De vraag die Van Dijk aan de assistent stelt",
@@ -785,7 +785,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
     {
       id: "allemaal",
       title: "De belangrijkste regel: wat zeggen ze allemaal?",
-      badge: "probleem",
+      badge: "probleem", intro: ["Je zou verwachten dat een tabel met vier concurrenten vooral verschillen laat zien. Vaak is het omgekeerde waar: ze zeggen bijna hetzelfde, in iets andere woorden.", "Eén extra regel in de tabel maakt dat zichtbaar: wat zeggen ze allemaal? Wat daar staat, is waar, maar het kan voor niemand meer een onderscheid zijn."],
       example: {
         kind: "list",
         title: "De extra regel: wat zeggen ze allemaal?",
@@ -813,7 +813,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
     {
       id: "zoekvragen",
       title: "Zoekvragen: de twijfels vóór de koop",
-      badge: "techniek",
+      badge: "techniek", intro: ["In een zoekmachine stellen mensen vragen die ze aan een installateur niet hardop stellen, zoals of de buren de warmtepomp zullen horen. Die vragen zijn hun twijfels, in hun eigen woorden.", "Volgens Google zijn de zoeksuggesties onder de zoekbalk gebaseerd op echte zoekopdrachten. Samen met het blok 'mensen vragen ook' zijn ze een gratis bron van klanttaal. Hoe vaak er op iets gezocht wordt, lees je er niet uit af."],
       example: {
         kind: "doc",
         title: "Wat mensen typen na 'warmtepomp'",
@@ -841,7 +841,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
     {
       id: "gat",
       title: "Het gat",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je hebt nu twee lijsten: wat concurrenten beloven en wat klanten vragen. Los van elkaar zijn ze nuttig. Naast elkaar laten ze zien waar je boodschap kan zitten.", "In zoekmarketing heet een vraag die zoekers stellen en die geen pagina goed beantwoordt een content gap. In deze stap zoek je de vragen waar geen enkele concurrent antwoord op geeft."],
       example: {
         kind: "compare",
         title: "Wat concurrenten beantwoorden, en wat klanten vragen",
@@ -865,7 +865,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
     {
       id: "van-dijk",
       title: "Van Dijk: vier vragen, nul antwoorden",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Zo zag dat er bij Van Dijk Installatie uit: vier installateurs in de regio, vier keer dezelfde woorden, en vier vragen van klanten die niemand beantwoordde.", "Let op waarom die vragen bleven liggen: ze zijn ongemakkelijk. Wie eerlijk antwoordt op 'horen de buren hem?', moet ook zeggen wat je buiten hoort."],
       example: {
         kind: "table",
         title: "Van Dijk: vier zoekvragen op de pagina",
@@ -954,19 +954,19 @@ export const steekproefbiasEnGrenzenScene = buildScene({
   objective: "Reviews komen van de uitersten; AI-synthese maakt dat erger, tenzij je de stille groep zelf opzoekt.",
   outcomes: ["Wie reviews schrijft en wie niet, en wat dat betekent voor wat je eruit kunt halen.", "Waarom AI-synthese een vertekende steekproef nog vertekender maakt.", "Drie correcties die je toepast voordat je op het onderzoek gaat bouwen."],
   objects: [
-    { id: "tevreden", kind: "customer", label: "Zeer tevreden", sub: "schrijft reviews, zegt ja op interviews", about: "De fans: ze schrijven reviews en zeggen graag ja op een interview.", at: at(-6.5, -4.6) },
-    { id: "midden", kind: "crowd", label: "Middengroep", sub: "prima, verder geen mening", about: "De grootste groep, die het prima vond en daarom niets schrijft.", at: at(1.5, -4.6) },
-    { id: "ontevreden", kind: "customer", label: "Zeer ontevreden", sub: "schrijft reviews, fel", about: "De klagers: met weinig, maar fel en goed zichtbaar in je reviews.", at: at(-3, -4.6) },
+    { id: "tevreden", kind: "customer", label: "Zeer tevreden", sub: "schrijft graag een review", about: "De fans: ze schrijven reviews en zeggen graag ja op een interview.", at: at(-6.5, -4.6) },
+    { id: "midden", kind: "crowd", label: "Middengroep", sub: "vond het prima, zwijgt", about: "De grootste groep, die het prima vond en daarom niets schrijft.", at: at(1.5, -4.6) },
+    { id: "ontevreden", kind: "customer", label: "Zeer ontevreden", sub: "schrijft fel en zichtbaar", about: "De klagers: met weinig, maar fel en goed zichtbaar in je reviews.", at: at(-3, -4.6) },
     { id: "afhakers", kind: "user", label: "Afhakers", sub: "in geen enkele bron", about: "Mensen die een gesprek of offerte kregen en daarna stil werden.", at: at(6.2, -4.6) },
-    { id: "reviews", kind: "doc-stack", label: "Reviews", sub: "de uitersten, in sterke woorden", about: "Wat er wel geschreven wordt: vooral de uitersten, in sterke woorden.", at: at(-4.5, 2.4) },
-    { id: "ai", kind: "assistant", label: "AI-synthese", sub: "clustert, klinkt zeker", about: "Het model dat de reviews clustert en er een zeker klinkende samenvatting van maakt.", at: at(-0.5, 2.4) },
-    { id: "synthese", kind: "output", label: "Synthese", sub: "bron, aantal, periode, wie ontbreekt", about: "De samenvatting die je gebruikt, met bovenaan bron, aantal, periode en wie ontbreekt.", at: at(3.8, 2.4) },
+    { id: "reviews", kind: "doc-stack", label: "Reviews", sub: "vooral de uitersten", about: "Wat er wel geschreven wordt: vooral de uitersten, in sterke woorden.", at: at(-4.5, 2.4) },
+    { id: "ai", kind: "assistant", label: "AI-synthese", sub: "zoekt patronen, klinkt zeker", about: "Het model dat de reviews clustert en er een zeker klinkende samenvatting van maakt.", at: at(-0.5, 2.4) },
+    { id: "synthese", kind: "output", label: "Synthese", sub: "met bron en wie ontbreekt", about: "De samenvatting die je gebruikt, met bovenaan bron, aantal, periode en wie ontbreekt.", at: at(3.8, 2.4) },
   ],
   steps: [
     {
       id: "wie",
       title: "Wie reviews schrijft, en wie niet",
-      badge: "probleem",
+      badge: "probleem", intro: ["Mira heeft tientallen reviews, en bijna allemaal zijn ze lyrisch. Het ligt voor de hand om daar je campagne op te bouwen: dit is wat klanten vinden. Maar reviews zeggen vooral iets over wie een review schrijft.", "Onderzoek naar online reviews laat steeds hetzelfde patroon zien: vooral zeer tevreden en zeer ontevreden klanten schrijven er een. De klant die het prima vond, zwijgt meestal, en wie afhaakte, staat nergens. In deze stap zie je wie er in je data ontbreekt."],
       example: {
         kind: "table",
         title: "Wie er in Mira's reviews staat, en wie niet",
@@ -996,7 +996,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
     {
       id: "versterkt",
       title: "Waarom AI dit versterkt",
-      badge: "probleem",
+      badge: "probleem", intro: ["Een taalmodel maakt van honderden reviews in seconden een overzicht dat klinkt als een onderzoeksrapport. Dat lost het probleem uit de vorige stap niet op, het versterkt het.", "Een model dat clustert, zoekt duidelijke patronen. Felle uitingen zijn duidelijke patronen; genuanceerde reacties belanden in een restgroep. En het model meldt niet uit zichzelf dat de bron scheef was."],
       example: {
         kind: "compare",
         title: "Drie reviews, en wat de synthese ervan maakt",
@@ -1022,7 +1022,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
     {
       id: "taal",
       title: "Correctie 1: taal en pijnpunten, geen cijfers",
-      badge: "techniek",
+      badge: "techniek", intro: ["Selectiebias betekent niet dat reviews waardeloos zijn. Het betekent dat je moet weten waarvoor je ze gebruikt.", "Reviews zijn een goede bron voor de woorden en de pijnpunten van klanten. Ze zijn een slechte bron voor cijfers over al je klanten. In deze stap zie je die grens."],
       example: {
         kind: "list",
         title: "Wat je wel en niet uit reviews haalt",
@@ -1050,7 +1050,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
     {
       id: "stil",
       title: "Correctie 2: zoek de stille groep en de afhakers op",
-      badge: "techniek",
+      badge: "techniek", intro: ["De groepen die in je reviews ontbreken, kun je wel bereiken, alleen niet vanzelf. Je moet ze zelf opzoeken: de klant die het prima vond, en de persoon die na een gesprek of offerte stil werd.", "Afhakers zijn de mensen die interesse hadden en toch niet kozen. Hun reden om nee te zeggen is precies wat je campagne moet beantwoorden."],
       example: {
         kind: "doc",
         title: "Mira mailt iemand die na het kennismakingsgesprek stil werd",
@@ -1075,7 +1075,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
     {
       id: "benoem",
       title: "Correctie 3: laat het model de bias benoemen",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je kunt een model niet dwingen om representatief te zijn, maar wel om eerlijk te zijn over de grenzen van zijn bron. Dat doet het meestal pas als je erom vraagt.", "In deze stap voeg je aan elke vraag om een synthese één opdracht toe: benoem wie er waarschijnlijk ontbreekt, en welke conclusies daardoor niet getrokken kunnen worden."],
       example: {
         kind: "chat",
         title: "Mira vraagt het model naar de bias",
@@ -1100,7 +1100,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
     {
       id: "mira",
       title: "Mira: wat in geen enkele review stond",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Wat levert het op als je de stille groep echt opzoekt? Mira probeerde het bij de mensen die na een kennismakingsgesprek niet voor een traject kozen.", "Het antwoord dat ze kreeg, stond in geen enkele review, en het werd het eerste bezwaar dat haar boodschap beantwoordt."],
       example: {
         kind: "compare",
         title: "Wat de reviews zeiden, en wat de afhakers zeiden",
@@ -1109,7 +1109,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
         b: { label: "In de drie antwoorden van afhakers", tone: "strong", lines: ["'Ik wist niet of mijn probleem groot genoeg was voor een coach.'", "Werd het eerste bezwaar in haar boodschaphiërarchie"] },
         takeaway: "Het belangrijkste bezwaar stond in geen enkele review, alleen bij wie afhaakte.",
       },
-      body: ["Mira's reviews waren bijna allemaal lyrisch. Daar kun je geen campagne op bouwen. Ze mailde acht mensen die na een kennismakingsgesprek stil werden. Drie antwoordden, alle drie met een variant van: 'ik wist niet of mijn probleem groot genoeg was voor een coach.' Het werd het eerste bezwaar in haar boodschaphiërarchie."],
+      body: ["Mira's reviews waren bijna allemaal lyrisch. Daar kun je geen campagne op bouwen. Ze mailde acht mensen die na een kennismakingsgesprek stil werden. Drie antwoordden, alle drie met een variant van: 'ik wist niet of mijn probleem groot genoeg was voor een coach.' Het werd het eerste bezwaar in haar boodschaphiërarchie.", "Let op de aantallen: drie antwoorden van acht gemailde afhakers zijn geen representatief onderzoek. Ze zijn een sterke aanwijzing, een hypothese. Mira toetst die daarna, bijvoorbeeld door in haar volgende kennismakingsgesprekken te letten op dezelfde twijfel, en door de vraag aan meer afhakers te stellen."],
       lead: "Mira's reviews waren bijna allemaal lyrisch. Kijk wat de afhakers zeiden.",
       takeaway: "Het belangrijkste bezwaar stond in geen enkele review, alleen bij wie afhaakte.",
       story: [
@@ -1180,18 +1180,18 @@ export const onderzoekJeEigenKlantenScene = buildScene({
   objective: "Van losse uitingen naar vijf pijnpunten in klanttaal: verzamelen, anonimiseren, classificeren, tellen, controleren.",
   outcomes: ["Vijf pijnpunten in klanttaal, met aantal en bron.", "Anonimiseer vóór je plakt; classificeer vóór je samenvat; controleer citaten tegen de bron.", "Kleine, felle thema's en stemmen van afhakers verdienen een eigen plek.", "Noteer wie je niet hebt gehoord."],
   objects: [
-    { id: "bronnen", kind: "doc-stack", label: "Bronnen", sub: "reviews, mails, gesprekken, afhakers", about: "Alles wat klanten ooit over je zeiden: reviews, mails, gespreksnotities en antwoorden van afhakers.", at: at(-7.4, -3.6) },
+    { id: "bronnen", kind: "doc-stack", label: "Bronnen", sub: "alles wat klanten zeiden", about: "Alles wat klanten ooit over je zeiden: reviews, mails, gespreksnotities en antwoorden van afhakers.", at: at(-7.4, -3.6) },
     { id: "bestand", kind: "document", label: "Eén bestand", sub: "één uiting per regel", about: "Het tekstbestand waarin elke uiting een eigen regel krijgt, met bron en datum, zonder namen.", at: at(-2.6, -3.6) },
-    { id: "classificeer", kind: "classifier", label: "Classificeren", sub: "thema, sentiment, zinsdeel", about: "De stap waarin het model elke uiting een thema, een sentiment (positief, negatief of gemengd) en een letterlijk zinsdeel geeft.", at: at(2.2, -3.6) },
-    { id: "tellen", kind: "report", label: "Tellen", sub: "op grootte en op aandeel negatief", about: "Het overzicht per thema: hoe vaak, hoe negatief, en drie citaten.", at: at(6.8, -3.6) },
-    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "Sam, controleert de citaten", about: "Sam van Studio Noord, die steekproefsgewijs elk citaat terugzoekt in de bron.", at: at(4.4, 5.4) },
-    { id: "pijnpunten", kind: "document", label: "Vijf pijnpunten", sub: "'ik wist niet wat het zou kosten'", about: "Het eindresultaat: vijf zinnen in klanttaal, met aantal, bron en wie je niet hebt gehoord.", at: at(8.8, 5.4) },
+    { id: "classificeer", kind: "classifier", label: "Classificeren", sub: "geeft elke uiting labels", about: "De stap waarin het model elke uiting een thema, een sentiment (positief, negatief of gemengd) en een letterlijk zinsdeel geeft.", at: at(2.2, -3.6) },
+    { id: "tellen", kind: "report", label: "Tellen", sub: "toont hoe vaak, hoe negatief", about: "Het overzicht per thema: hoe vaak, hoe negatief, en drie citaten.", at: at(6.8, -3.6) },
+    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "controleert de citaten", about: "Sam van Studio Noord, die steekproefsgewijs elk citaat terugzoekt in de bron.", at: at(4.4, 5.4) },
+    { id: "pijnpunten", kind: "document", label: "Vijf pijnpunten", sub: "vijf zinnen in klanttaal", about: "Het eindresultaat: vijf zinnen in klanttaal, met aantal, bron en wie je niet hebt gehoord.", at: at(8.8, 5.4) },
   ],
   steps: [
     {
       id: "klein-en-hard",
       title: "Klein en hard",
-      badge: "idee",
+      badge: "idee", intro: ["Sam van Studio Noord, een studio voor kantoorinrichting, heeft genoeg klantuitingen: reviews, mails, gespreksnotities. Maar ze liggen verspreid, en als hij een campagne schrijft, gebruikt hij toch zijn eigen woorden. Het onderzoek bestaat, maar werkt nergens door.", "In deze les maak je van losse uitingen één pagina met vijf pijnpunten. Een pijnpunt is een probleem of twijfel van de klant, en je schrijft het op in de letterlijke woorden van de klant: voice of customer."],
       example: {
         kind: "compare",
         title: "Wat Sam aan het eind in handen wil hebben",
@@ -1215,7 +1215,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
     {
       id: "verzamel",
       title: "Stap 1 en 2: verzamel en anonimiseer",
-      badge: "techniek",
+      badge: "techniek", intro: ["Wie klantuitingen verspreid laat over mailbox, reviewsites en notitieboekjes, kan ze niet tellen. De eerste stap is daarom saai: alles in één bestand, één uiting per regel.", "Voordat dat bestand in een AI-tool gaat, haal je eruit wie het zei. Namen en mailadressen heb je voor dit onderzoek niet nodig, en de Autoriteit Persoonsgegevens waarschuwde in 2024 voor datalekken doordat persoonsgegevens in AI-chatbots werden ingevoerd."],
       example: {
         kind: "doc",
         title: "Het bestand van Studio Noord, één uiting per regel",
@@ -1237,7 +1237,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
     {
       id: "classificeer",
       title: "Stap 3: classificeer",
-      badge: "techniek",
+      badge: "techniek", intro: ["Met een bestand van tientallen uitingen begint het eigenlijke werk: review mining, het systematisch uitpluizen van uitingen op terugkerende thema's. Het model doet het sorteerwerk.", "De valkuil is het model zelf thema's laten kiezen en daarna gewoon doorgaan. Dan verschuiven de thema's per keer, en kun je straks niet meer tellen. Daarom keur je de themalijst eerst zelf goed."],
       example: {
         kind: "table",
         title: "De classificatie: vier rijen uit de tabel",
@@ -1266,7 +1266,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
     {
       id: "citaten",
       title: "Controleer de kolom met citaten",
-      badge: "probleem",
+      badge: "probleem", intro: ["De tabel van het model ziet er netjes uit, met per uiting een citaat. Maar een taalmodel herformuleert graag: het geeft het idee terug in eigen woorden, en dan is de klanttaal weg.", "Een parafrase is geen citaat. Voor je boodschap heb je de letterlijke woorden nodig, dus je controleert ze tegen de bron voordat je verdergaat."],
       example: {
         kind: "compare",
         title: "Sam zoekt rij 2 op in het bronbestand",
@@ -1287,7 +1287,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
     {
       id: "tellen",
       title: "Stap 4: tel, en zoek de kleine felle thema's",
-      badge: "techniek",
+      badge: "techniek", intro: ["Met gecontroleerde labels kun je tellen. De verleiding is dan om het grootste thema als belangrijkste pijnpunt te zien.", "Maar een groot thema kan vooral uit complimenten bestaan. In deze stap sorteer je op twee manieren: op grootte en op het aandeel negatieve uitingen. Zo valt ook een klein, fel thema op."],
       example: {
         kind: "table",
         title: "Per thema geteld en gesorteerd",
@@ -1316,7 +1316,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
     {
       id: "vijf",
       title: "Stap 5: vijf pijnpunten in klanttaal",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Aan het eind van het onderzoek staat één pagina met vijf pijnpunten, elk in een zin die een klant letterlijk zei, met hoe vaak het voorkwam en uit welke bron.", "In deze stap zie je de pagina van Sam, en waarom één van zijn vijf pijnpunten er alleen staat omdat hij de mensen opzocht die afhaakten."],
       example: {
         kind: "doc",
         title: "Studio Noord: de pagina met pijnpunten",
@@ -1326,7 +1326,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
         highlight: [4],
         takeaway: "Nummer vier staat er alleen omdat Sam de afhakers heeft gemaild.",
       },
-      body: ["Kies vijf thema's die een probleem of twijfel beschrijven; complimenten tellen niet. Per pijnpunt: één zin in klanttaal, hoe vaak, uit welke bronnen, en één regel betrouwbaarheid. Bovenaan: totaal, bronnen, periode, en wie je niet hebt gehoord."],
+      body: ["Kies vijf thema's die een probleem of twijfel beschrijven; complimenten tellen niet. Per pijnpunt: één zin in klanttaal, hoe vaak, uit welke bronnen, en één regel betrouwbaarheid. Bovenaan: totaal, bronnen, periode, en wie je niet hebt gehoord.", "Bovenaan de pagina staat ook wie je niet hebt gehoord. Dat is geen formaliteit: wie de pagina later gebruikt, weet dan hoe ver de conclusies reiken. Klanten die nooit iets schreven en niet gebeld zijn, zitten niet in dit onderzoek, en dat moet erbij staan."],
       callout: { title: "Studio Noord", body: "Sams nummer één, uit elf uitingen: 'ik wist niet wat het uiteindelijk zou kosten, inclusief de dingen die niet in het ontwerp stonden.' Nummer vier, uit drie uitingen van afhakers: 'ik dacht dat een studio alleen voor grote kantoren was.' Dat stond op zijn lijst omdat hij vijf mensen had gemaild die na de offerte stil werden." },
       lead: "Sam zet vijf pijnpunten op één pagina, in de woorden van zijn klanten.",
       takeaway: "Nummer vier staat er alleen omdat Sam de afhakers heeft gemaild.",
@@ -1396,19 +1396,19 @@ export const bezwarenEnBewijsScene = buildScene({
   objective: "AI verzamelt de bezwaren, je onderzoek sorteert ze, en per bezwaar zoek je bewijs dat de klant kan controleren.",
   outcomes: ["Waarom bezwaren het deel van je boodschap zijn dat je het liefst overslaat, en waarom dat precies verkeerd is.", "Hoe je AI je klant laat spelen om alle bezwaren te verzamelen, en hoe je die lijst corrigeert met je onderzoek.", "Hoe je per bezwaar het bewijs vindt, of eerlijk concludeert dat je het niet hebt."],
   objects: [
-    { id: "klant", kind: "customer", label: "Klant", sub: "zegt nee zonder het hardop te zeggen", about: "De huiseigenaar die twijfelt en afhaakt zonder te zeggen waarom.", at: at(-5.6, 0) },
-    { id: "bezwaren", kind: "reranker", label: "Bezwaren", sub: "risico bovenaan, niet prijs", about: "De gesorteerde lijst redenen om nee te zeggen, met wat echt speelt bovenaan.", at: at(-1.8, 0) },
-    { id: "ai", kind: "assistant", label: "AI als klant", sub: "vijftien bezwaren", about: "Het model dat de klant speelt en zonder beleefdheid alle bezwaren opsomt.", at: at(-2.6, -4.6) },
-    { id: "onderzoek", kind: "doc-stack", label: "Je onderzoek", sub: "pijnpunten, zoekvragen, afhakers", about: "Wat je al weet uit module 2, gebruikt om de lijst van het model te sorteren.", at: at(1.2, -4.6) },
-    { id: "bewijs", kind: "document", label: "Bewijs", sub: "berekening per woning, garantie", about: "Wat de klant zelf kan controleren: een berekening, een garantie, een klant met naam.", at: at(2, 0) },
-    { id: "geen", kind: "warning", label: "Geen bewijs", sub: "'geen lawaai voor de buren'", about: "Een bezwaar waar je nu niets controleerbaars tegenover kunt zetten.", at: at(0.2, 6.6) },
-    { id: "pagina", kind: "browser", label: "Landingspagina", sub: "huiseigenaar met naam en bouwjaar", about: "De pagina waar de bezwaren met hun bewijs uiteindelijk staan.", at: at(5.8, 0) },
+    { id: "klant", kind: "customer", label: "Klant", sub: "twijfelt, zegt niet waarom", about: "De huiseigenaar die twijfelt en afhaakt zonder te zeggen waarom.", at: at(-5.6, 0) },
+    { id: "bezwaren", kind: "reranker", label: "Bezwaren", sub: "redenen om nee te zeggen", about: "De gesorteerde lijst redenen om nee te zeggen, met wat echt speelt bovenaan.", at: at(-1.8, 0) },
+    { id: "ai", kind: "assistant", label: "AI als klant", sub: "speelt de klant, kritisch", about: "Het model dat de klant speelt en zonder beleefdheid alle bezwaren opsomt.", at: at(-2.6, -4.6) },
+    { id: "onderzoek", kind: "doc-stack", label: "Je onderzoek", sub: "sorteert met echte data", about: "Wat je al weet uit module 2, gebruikt om de lijst van het model te sorteren.", at: at(1.2, -4.6) },
+    { id: "bewijs", kind: "document", label: "Bewijs", sub: "wat de klant kan nagaan", about: "Wat de klant zelf kan controleren: een berekening, een garantie, een klant met naam.", at: at(2, 0) },
+    { id: "geen", kind: "warning", label: "Geen bewijs", sub: "bezwaar zonder bewijs", about: "Een bezwaar waar je nu niets controleerbaars tegenover kunt zetten.", at: at(0.2, 6.6) },
+    { id: "pagina", kind: "browser", label: "Landingspagina", sub: "waar bezwaar en bewijs staan", about: "De pagina waar de bezwaren met hun bewijs uiteindelijk staan.", at: at(5.8, 0) },
   ],
   steps: [
     {
       id: "nee",
       title: "Redenen om nee te zeggen",
-      badge: "probleem",
+      badge: "probleem", intro: ["Een huiseigenaar leest de pagina van Van Dijk, vraagt misschien een offerte aan, en laat daarna niets meer van zich horen. Hij had redenen om nee te zeggen, maar die heeft hij nooit uitgesproken.", "Een bezwaar is zo'n reden om nee te zeggen. Wie bezwaren niet benoemt, verliest juist de klanten die twijfelen. In deze les maak je ze zichtbaar, en zoek je per bezwaar bewijs dat de klant zelf kan controleren."],
       example: {
         kind: "list",
         title: "Wat de huiseigenaar denkt, maar niet zegt",
@@ -1436,7 +1436,7 @@ export const bezwarenEnBewijsScene = buildScene({
     {
       id: "soorten",
       title: "Vijf soorten, elk een ander bewijs",
-      badge: "idee",
+      badge: "idee", intro: ["Niet elk bezwaar is hetzelfde, en daarom werkt één antwoord niet voor alles. Een korting helpt niet tegen de angst dat het misgaat.", "In deze stap deel je bezwaren in vijf soorten in: prijs, risico, timing, geloofwaardigheid en zelftwijfel. Bij elke soort hoort een ander soort bewijs."],
       example: {
         kind: "table",
         title: "Vijf soorten bezwaar bij een warmtepomp",
@@ -1463,7 +1463,7 @@ export const bezwarenEnBewijsScene = buildScene({
     {
       id: "ai",
       title: "AI speelt de klant",
-      badge: "techniek",
+      badge: "techniek", intro: ["Klanten vertellen je hun bezwaren zelden, en je eigen lijst blijft beperkt tot wat je zelf kunt bedenken. Een taalmodel kan helpen om niets te vergeten.", "Je laat het model de klant spelen, zonder beleefdheid. Het kent veel teksten waarin mensen over een aankoop twijfelen en somt dus snel veel bezwaren op. Welke bij jouw klanten echt spelen, weet het niet."],
       example: {
         kind: "doc",
         title: "Van Dijk laat het model de klant spelen",
@@ -1489,7 +1489,7 @@ export const bezwarenEnBewijsScene = buildScene({
     {
       id: "sorteer",
       title: "Je onderzoek sorteert",
-      badge: "techniek",
+      badge: "techniek", intro: ["Het model levert een lange lijst. Die lijst is een startpunt, geen uitkomst: sommige bezwaren spelen bij jouw klanten, andere zijn alleen aannemelijk.", "In deze stap leg je je eigen onderzoek naast de lijst. Wat ook in je pijnpunten, zoekvragen of antwoorden van afhakers voorkomt, gaat omhoog. Wat alleen het model noemt, zakt."],
       example: {
         kind: "list",
         title: "De lijst van het model, gesorteerd met het onderzoek",
@@ -1515,7 +1515,7 @@ export const bezwarenEnBewijsScene = buildScene({
     {
       id: "bewijs",
       title: "Per bezwaar: bewijs dat de klant kan controleren",
-      badge: "techniek",
+      badge: "techniek", intro: ["Een bezwaar beantwoord je niet met een mooiere belofte. 'Bij ons geen verrassingen' kan iedereen zeggen. Wat overtuigt, is iets wat de klant zelf kan nagaan.", "Daarom maak je een tabel met per bezwaar drie kolommen: het bezwaar, je antwoord in één zin, en het bewijs. Soms blijft die laatste kolom leeg, en ook dat is een uitkomst."],
       example: {
         kind: "table",
         title: "De bezwarentabel van Van Dijk",
@@ -1543,7 +1543,7 @@ export const bezwarenEnBewijsScene = buildScene({
     {
       id: "van-dijk",
       title: "Van Dijk: risico, niet prijs",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Zo werkte dit bij Van Dijk Installatie. Het model noemde vijftien bezwaren, en het eigen onderzoek sorteerde ze.", "Het belangrijkste bezwaar bleek niet de prijs, maar het risico dat het huis in de winter niet warm genoeg wordt. In deze stap zie je welk bewijs daarvoor ontbrak, en hoe Van Dijk het alsnog verzamelde."],
       example: {
         kind: "doc",
         title: "Het blok bezwaren op de landingspagina",
@@ -1625,18 +1625,18 @@ export const jeStemVastleggenScene = buildScene({
   objective: "Uit vijf eigen teksten en controleerbare regels een stemprofiel bouwen, en elke afwijking in de test vertalen naar een nieuwe regel.",
   outcomes: ["Een stemprofiel: vijf eigen teksten plus controleerbare regels over woorden, ritme, aanspreekvorm, begin en einde.", "De voorbeeldteksten doen het meeste werk; de don'ts doen de rest.", "Test met een echte tekst en vertaal elke correctie naar een regel.", "Verbeter het profiel, niet de tekst."],
   objects: [
-    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "Van Dijk: 'wij zijn monteurs'", about: "De eigenaar van Van Dijk, die beslist welke zinnen echt klinken zoals het bedrijf.", at: at(-2, -5) },
-    { id: "teksten", kind: "doc-stack", label: "Vijf teksten", sub: "vijf mails van de eigenaar", about: "Vijf eigen teksten waarvan de eigenaar zegt: zo klink ik.", at: at(-4, 0) },
+    { id: "ondernemer", kind: "owner", label: "Ondernemer", sub: "beslist wat echt klinkt", about: "De eigenaar van Van Dijk, die beslist welke zinnen echt klinken zoals het bedrijf.", at: at(-2, -5) },
+    { id: "teksten", kind: "doc-stack", label: "Vijf teksten", sub: "eigen teksten als voorbeeld", about: "Vijf eigen teksten waarvan de eigenaar zegt: zo klink ik.", at: at(-4, 0) },
     { id: "analyse", kind: "assistant", label: "Stemanalyse", sub: "beschrijft, schrijft niet", about: "Het model dat beschrijft hoe die teksten klinken, zonder zelf iets te schrijven.", at: at(0, 0) },
-    { id: "donts", kind: "guardrail", label: "Don'ts", sub: "minstens tien, controleerbaar", about: "De lijst met dingen die je nooit schrijft, zo concreet dat je ze kunt aanwijzen.", at: at(2, 5) },
-    { id: "profiel", kind: "document", label: "Stemprofiel", sub: "één pagina, datum en versie", about: "Het document dat je in elke prompt meegeeft, zodat een model in jouw stem schrijft.", at: at(-2, 5) },
-    { id: "test", kind: "output", label: "Testtekst", sub: "'uw comfort staat voorop'", about: "Een korte tekst die het model met het profiel schrijft, om te zien welke regel nog mist.", at: at(4, 0) },
+    { id: "donts", kind: "guardrail", label: "Don'ts", sub: "wat je nooit schrijft", about: "De lijst met dingen die je nooit schrijft, zo concreet dat je ze kunt aanwijzen.", at: at(2, 5) },
+    { id: "profiel", kind: "document", label: "Stemprofiel", sub: "je stem op één pagina", about: "Het document dat je in elke prompt meegeeft, zodat een model in jouw stem schrijft.", at: at(-2, 5) },
+    { id: "test", kind: "output", label: "Testtekst", sub: "toont welke regel mist", about: "Een korte tekst die het model met het profiel schrijft, om te zien welke regel nog mist.", at: at(4, 0) },
   ],
   steps: [
     {
       id: "klank",
       title: "Inhoud heb je; nu hoe het klinkt",
-      badge: "idee",
+      badge: "idee", intro: ["Van Dijk heeft een boodschap met bewijs. Laat je een AI-assistent daar een tekst van maken, dan komt er iets uit als 'bij ons staat uw comfort centraal'. Het klopt, maar het klinkt als elk installatiebedrijf, en niet als Van Dijk.", "Zonder aanwijzing schrijft een taalmodel in de stem die het vaakst voorkomt in vergelijkbare teksten. Een stemprofiel legt je tone of voice vast, hoe je bedrijf klinkt, zodat het model die kan volgen."],
       example: {
         kind: "compare",
         title: "Dezelfde boodschap, met en zonder stem",
@@ -1660,7 +1660,7 @@ export const jeStemVastleggenScene = buildScene({
     {
       id: "vijf",
       title: "Stap 1: vijf teksten waarvan je denkt: zo klink ik",
-      badge: "techniek",
+      badge: "techniek", intro: ["Een stem kun je slecht beschrijven door erover na te denken. 'Nuchter en toegankelijk' zegt een model weinig. Voorbeelden zeggen meer, omdat het model daaruit patronen kan afleiden.", "Daarom begin je met vijf teksten die je zelf schreef en waarvan je denkt: zo klink ik. In deze stap zie je welke de eigenaar van Van Dijk koos, en waarom variatie in vorm helpt."],
       example: {
         kind: "list",
         title: "De vijf teksten die de eigenaar van Van Dijk koos",
@@ -1686,7 +1686,7 @@ export const jeStemVastleggenScene = buildScene({
     {
       id: "analyse",
       title: "Stap 2: laat een model het patroon beschrijven",
-      badge: "techniek",
+      badge: "techniek", intro: ["Met vijf teksten op tafel is de volgende vraag: wat hebben ze gemeen? Dat zie je zelf moeilijk, omdat je je eigen gewoontes niet opmerkt.", "Een model kan het patroon beschrijven: zinslengte, aanspreekvorm, typische woorden, hoe je begint en eindigt. Het beschrijft alleen en schrijft niets. Jij beoordeelt wat klopt en wat toeval is."],
       example: {
         kind: "chat",
         title: "Het model beschrijft, de eigenaar corrigeert",
@@ -1710,7 +1710,7 @@ export const jeStemVastleggenScene = buildScene({
     {
       id: "donts",
       title: "Stap 3: schrijf de don'ts",
-      badge: "techniek",
+      badge: "techniek", intro: ["Voorbeelden laten zien wat je wel doet. Ze laten minder goed zien wat je nooit doet, en juist daar gaat een model vaak in de fout, met aanloopzinnen, grote woorden en uitroeptekens.", "Don'ts zijn regels voor wat je nooit schrijft. Dit deel schrijf je zelf, en elke regel moet zo concreet zijn dat je bij elke zin kunt zeggen of hij de regel volgt."],
       example: {
         kind: "compare",
         title: "Wat wel en geen regel is",
@@ -1732,7 +1732,7 @@ export const jeStemVastleggenScene = buildScene({
     {
       id: "profiel",
       title: "Stap 4: zet het profiel in elkaar",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je hebt nu voorbeeldteksten, een beschrijving van het patroon en een lijst don'ts. Losse notities helpen een model niet; het heeft één document nodig dat het elke keer meekrijgt.", "In deze stap zet je alles op één pagina in een vaste volgorde, met een datum en een versienummer. Zo weet je later met welke versie een tekst is gemaakt."],
       example: {
         kind: "table",
         title: "Het stemprofiel van Van Dijk, versie 1",
@@ -1748,7 +1748,7 @@ export const jeStemVastleggenScene = buildScene({
         ],
         takeaway: "Elke regel is te controleren. De vijf teksten in de bijlage doen de rest.",
       },
-      body: ["Eén pagina, in deze volgorde: wie spreekt en voor wie; aanspreekvorm; ritme; woorden die van jou zijn; woorden die je nooit gebruikt; hoe je begint; hoe je eindigt; structuurregels. Daaronder als bijlage de vijf teksten. Bovenaan een datum en een versienummer."],
+      body: ["Eén pagina, in deze volgorde: wie spreekt en voor wie; aanspreekvorm; ritme; woorden die van jou zijn; woorden die je nooit gebruikt; hoe je begint; hoe je eindigt; structuurregels. Daaronder als bijlage de vijf teksten. Bovenaan een datum en een versienummer.", "Waarom een datum en een versienummer? Je past het profiel aan na elke test. Klinkt een tekst van vorige maand anders dan een tekst van nu, dan kun je nagaan of dat aan het profiel lag of aan de opdracht. Zonder versie weet je dat niet meer, en weet je ook niet welke regel het verschil maakte."],
       lead: "Alles komt samen op één pagina: het stemprofiel.",
       takeaway: "Elke regel is te controleren. De vijf teksten in de bijlage doen de rest.",
       story: [
@@ -1760,7 +1760,7 @@ export const jeStemVastleggenScene = buildScene({
     {
       id: "test",
       title: "Stap 5: test het",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Een stemprofiel is pas af als het werkt in een echte opdracht. Dat zie je niet door het profiel te herlezen, wel door er een tekst mee te laten schrijven.", "In deze stap test de eigenaar van Van Dijk zijn profiel met drie zinnen voor de homepage. Elke zin die niet van hem is, wijst naar een regel die nog ontbreekt."],
       example: {
         kind: "chat",
         title: "De eerste test, en de regel die erbij kwam",
@@ -1773,7 +1773,7 @@ export const jeStemVastleggenScene = buildScene({
         ],
         takeaway: "De correctie gaat in het profiel, dus de volgende tekst heeft hem al.",
       },
-      body: ["Plak het profiel en je boodschaphiërarchie in een nieuw gesprek en vraag om een korte tekst. Lees als redacteur en markeer elke zin die niet van jou is. Vraag je af welke regel ontbrak, voeg die toe, en draai de test opnieuw. Twee of drie rondes zijn normaal."],
+      body: ["Plak het profiel en je boodschaphiërarchie in een nieuw gesprek en vraag om een korte tekst. Lees als redacteur en markeer elke zin die niet van jou is. Vraag je af welke regel ontbrak, voeg die toe, en draai de test opnieuw. Twee of drie rondes zijn normaal.", "De valkuil is de tekst zelf verbeteren en doorgaan. Dan is deze ene tekst goed, maar maakt het model de volgende keer dezelfde fout. Een correctie hoort in het profiel, zodat elke volgende tekst er profijt van heeft."],
       callout: { title: "Van Dijk", body: "'Korte zinnen. Zeg wat iets kost en wat het oplevert. Geen duurzame toekomst, wel lagere energierekening.' De eerste test leverde 'uw comfort staat bij ons voorop' op. Weggehaald, en er kwam een regel bij: geen zinnen over wat bij ons vooropstaat; zeg wat we doen." },
       lead: "De eigenaar test het profiel met een echte tekst.",
       takeaway: "De correctie gaat in het profiel, dus de volgende tekst heeft hem al.",
@@ -1841,19 +1841,19 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
   objective: "Eén briefing in een project, de landingspagina eerst, daarna de kanalen die ernaartoe leiden.",
   outcomes: ["Hoe je uit één briefing een landingspagina-concept, een e-mailreeks van drie, posts voor sociale media en betaalde varianten laat maken.", "Waar een model afdrijft van de briefing, en hoe je dat ziet voordat het in alle kanalen zit.", "De volgorde die werkt: eerst de pagina waar alles naartoe leidt, dan de kanalen."],
   objects: [
-    { id: "briefing", kind: "folder", label: "Briefing", sub: "Studio Noord, zes documenten", about: "De map met zes documenten waar elke uiting van de campagne uit komt.", at: at(-5.4, 0) },
+    { id: "briefing", kind: "folder", label: "Briefing", sub: "zes documenten, één bron", about: "De map met zes documenten waar elke uiting van de campagne uit komt.", at: at(-5.4, 0) },
     { id: "ai", kind: "assistant", label: "Assistent", sub: "niet verzinnen, wel vragen", about: "Eén assistent in een project, met de opdracht niets te verzinnen en wel te vragen.", at: at(-2.4, 0) },
     { id: "mail", kind: "email", label: "E-mailreeks", sub: "drie mails naar de pagina", about: "Drie mails die elk één deel van de boodschap dragen en naar de pagina leiden.", at: at(0.8, -5.4) },
     { id: "social", kind: "chat", label: "Posts", sub: "één onderbouwing per post", about: "Vier posts, elk vanuit een projectvoorbeeld met offerteprijs en eindfactuur.", at: at(0.8, 0) },
     { id: "ads", kind: "image", label: "Advertenties", sub: "hoofdbelofte in tien woorden", about: "Drie advertentievarianten die alleen de hoofdbelofte dragen.", at: at(0.8, 5.4) },
-    { id: "pagina", kind: "browser", label: "Landingspagina", sub: "draagt de hele hiërarchie", about: "Het eindpunt van de campagne en de enige uiting die de hele boodschap draagt.", at: at(4, 0) },
-    { id: "actie", kind: "calendar", label: "Inventarisatie", sub: "gratis, op locatie", about: "De ene actie waar alles naartoe leidt.", at: at(7, 0) },
+    { id: "pagina", kind: "browser", label: "Landingspagina", sub: "draagt de hele boodschap", about: "Het eindpunt van de campagne en de enige uiting die de hele boodschap draagt.", at: at(4, 0) },
+    { id: "actie", kind: "calendar", label: "Inventarisatie", sub: "de ene actie: inventarisatie", about: "De ene actie waar alles naartoe leidt.", at: at(7, 0) },
   ],
   steps: [
     {
       id: "een-briefing",
       title: "Eén briefing, alle kanalen",
-      badge: "idee",
+      badge: "idee", intro: ["Studio Noord wil een campagne over vier kanalen: een landingspagina, drie mails, vier LinkedIn-posts en drie advertenties. Met een AI-assistent is dat in een middag gemaakt. Het risico is dat elk stuk een eigen verhaal vertelt, omdat je per stuk een nieuwe opdracht geeft.", "Daarom komt alles uit één briefing met één campagne-idee: 'Alles inclusief, ook de vloer.' In deze les zie je in welke volgorde je de uitingen maakt, en wat je controleert voordat iets naar buiten gaat."],
       example: {
         kind: "table",
         title: "Wat er uit de briefing van Studio Noord komt",
@@ -1881,7 +1881,7 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     {
       id: "project",
       title: "De briefing in een project",
-      badge: "techniek",
+      badge: "techniek", intro: ["Een assistent die een nieuw gesprek begint, weet niets van je vorige gesprekken. Je zou de briefing dus steeds opnieuw moeten plakken, en vroeg of laat vergeet je een deel.", "Veel assistenten hebben daarom projecten: een vaste werkruimte met documenten en een instructie die in elk gesprek meegaan. In deze stap zet Studio Noord de briefing in zo'n project, met een korte instructie erbij."],
       example: {
         kind: "doc",
         title: "De instructie van het project",
@@ -1904,7 +1904,7 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     {
       id: "pagina",
       title: "Eerst de landingspagina",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je kunt bij elk kanaal beginnen, maar de volgorde maakt uit. De landingspagina is het eindpunt waar alle andere uitingen naartoe leiden, en de enige die de hele boodschap draagt.", "Daarom maak je hem als eerste. Je vraagt het model niet om 'een landingspagina', maar om een structuur in blokken, met per blok één taak."],
       example: {
         kind: "table",
         title: "De landingspagina in blokken",
@@ -1936,7 +1936,7 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     {
       id: "mail",
       title: "E-mailreeks van drie",
-      badge: "probleem",
+      badge: "probleem", intro: ["Een e-mailreeks lijkt eenvoudig: drie mails over hetzelfde aanbod. Het probleem is dat een model in elke mail de hele boodschap probeert te vertellen, en gaten opvult met wat aannemelijk klinkt.", "In deze stap zie je beide: hoe je elke mail één taak geeft, en hoe er in mail 2 een cijfer opdook dat nergens in de briefing stond."],
       example: {
         kind: "list",
         title: "De e-mailreeks van Studio Noord",
@@ -1965,7 +1965,7 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     {
       id: "social-ads",
       title: "Vier posts en drie advertenties",
-      badge: "techniek",
+      badge: "techniek", intro: ["Posts en advertenties hebben weinig ruimte. Wie er de hele boodschap in probeert te stoppen, zegt uiteindelijk niets.", "Daarom draagt elke post één onderbouwing of één bezwaar, en elke advertentie alleen de hoofdbelofte. Van de advertenties maak je varianten die op één punt verschillen, zodat een test later kan uitwijzen welke beter werkt."],
       example: {
         kind: "table",
         title: "Drie advertenties, één verschil",
@@ -1990,7 +1990,7 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     {
       id: "koppentest",
       title: "Alles naast elkaar: de koppentest",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Elf uitingen, door hetzelfde model gemaakt uit dezelfde briefing. Toch kan er onderweg één afdrijven, en dat zie je niet als je ze één voor één leest.", "De koppentest maakt het zichtbaar: je leest alleen de koppen en onderwerpregels, achter elkaar. Hoor je één campagne, of elf losse stukken?"],
       example: {
         kind: "list",
         title: "Alleen de koppen, achter elkaar gelezen",
@@ -2072,20 +2072,20 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
   objective: "Drie varianten die op één as verschillen, gekozen met een criterium dat je vooraf vastlegt; nummer twee bewaar je.",
   outcomes: ["Een variant verschilt op één as en is verder gelijk.", "Kiezen met een criterium dat je vooraf opschrijft: klanttaal, controleerbaar, rol.", "Nummer twee bewaren als testvariant.", "Alle winnaars achter elkaar lezen; verwatering ontstaat in kleine redelijke stappen."],
   objects: [
-    { id: "vast", kind: "guardrail", label: "Wat vast blijft", sub: "hoofdbelofte, idee, stem", about: "Wat in elke variant gelijk blijft, zodat je weet waar een verschil vandaan komt." },
+    { id: "vast", kind: "guardrail", label: "Wat vast blijft", sub: "blijft in elke variant gelijk", about: "Wat in elke variant gelijk blijft, zodat je weet waar een verschil vandaan komt." },
     { id: "ai", kind: "assistant", label: "Assistent", sub: "drie varianten op één as", about: "Maakt drie varianten op de ene as die je vooraf hebt gekozen." },
-    { id: "a", kind: "output", label: "Variant A", sub: "'Niet eerst vastlopen.'", about: "De variant met een zin die bijna letterlijk van een afhaker kwam." },
-    { id: "b", kind: "output", label: "Variant B", sub: "'Zes gesprekken, geen jaar.'", about: "De variant met iets wat de klant kan natrekken." },
-    { id: "c", kind: "output", label: "Variant C", sub: "'Nieuwe leidinggevenden.'", about: "De variant die de doelgroep bij naam noemt." },
-    { id: "criterium", kind: "eval", label: "Criterium", sub: "klanttaal, controleerbaar, rol", about: "De drie toetsen die je opschrijft voordat je de varianten leest." },
-    { id: "keuzeblad", kind: "document", label: "Keuzeblad", sub: "A gekozen, B bewaard", about: "Het blad waarop staat welke variant won, waarom, en welke je bewaart." },
+    { id: "a", kind: "output", label: "Variant A", sub: "kop uit afhakerswoorden", about: "De variant met een zin die bijna letterlijk van een afhaker kwam." },
+    { id: "b", kind: "output", label: "Variant B", sub: "kop met iets natrekbaars", about: "De variant met iets wat de klant kan natrekken." },
+    { id: "c", kind: "output", label: "Variant C", sub: "kop die de doelgroep noemt", about: "De variant die de doelgroep bij naam noemt." },
+    { id: "criterium", kind: "eval", label: "Criterium", sub: "de toets, vooraf vastgelegd", about: "De drie toetsen die je opschrijft voordat je de varianten leest." },
+    { id: "keuzeblad", kind: "document", label: "Keuzeblad", sub: "winnaar, reden, reservekop", about: "Het blad waarop staat welke variant won, waarom, en welke je bewaart." },
   ],
   perRow: 4,
   steps: [
     {
       id: "keus",
       title: "Drie keer zoveel keus",
-      badge: "probleem",
+      badge: "probleem", intro: ["Mira laat een assistent drie varianten maken van een advertentiekop. Dat kost een minuut. Ze kiest de kop die het best klinkt, laat daar weer drie varianten van maken, en kiest opnieuw. Na drie rondes is haar campagne-idee verdwenen.", "Dat heet verwatering: de boodschap drijft in kleine, redelijke stappen weg van het idee. Met AI gaat dat sneller, omdat je zoveel meer keus hebt. In deze les zie je hoe je varianten maakt die bij het idee blijven."],
       example: {
         kind: "list",
         title: "Drie rondes kiezen op gevoel",
@@ -2113,7 +2113,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
     {
       id: "as",
       title: "Stap 1: kies per kanaal één as",
-      badge: "techniek",
+      badge: "techniek", intro: ["Varianten zijn alleen nuttig als je weet waarin ze verschillen. Drie koppen die op toon, lengte én belofte verschillen, kun je niet vergelijken: als er één beter werkt, weet je niet waarom.", "Daarom kies je vooraf één as: het ene punt waarop de varianten verschillen. Bij testen heet dat de variabele. Al het andere houd je gelijk."],
       example: {
         kind: "compare",
         title: "Drie campagnes of drie varianten?",
@@ -2138,7 +2138,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
     {
       id: "maken",
       title: "Stap 2: laat de varianten maken, met de as expliciet",
-      badge: "techniek",
+      badge: "techniek", intro: ["Een model houdt zich niet vanzelf aan een as. Vraag je om drie varianten, dan verandert het van alles tegelijk, en voegt het soms een nieuwe belofte toe.", "Daarom zet je de as en wat vast blijft letterlijk in de prompt. Dan kun je elke variant daaraan toetsen en zie je meteen welke is afgedreven."],
       example: {
         kind: "doc",
         title: "Mira's prompt voor de advertentiekoppen",
@@ -2160,7 +2160,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
     {
       id: "criterium",
       title: "Stap 3: leg je criterium vast vóór je kiest",
-      badge: "techniek",
+      badge: "techniek", intro: ["Met drie varianten voor je neus kies je makkelijk op gevoel. Dan wint de zin met het beste ritme, en zo begint verwatering.", "Een criterium is de toets waarmee je kiest. Je schrijft het op voordat je de varianten leest, zodat je keuze niet achteraf naar de mooiste zin toe redeneert."],
       example: {
         kind: "list",
         title: "Mira's criterium, opgeschreven voordat ze leest",
@@ -2174,7 +2174,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
         ],
         takeaway: "Omdat de toets vooraf vaststaat, wint niet vanzelf het mooiste ritme.",
       },
-      body: ["Drie criteria, in deze volgorde. Klanttaal: welke variant gebruikt de woorden uit je pijnpunten? Controleerbaar: welke bevat iets dat de klant kan natrekken? Rol: welke doet wat het kanaalplan dit kanaal opdraagt, en niets meer? 'Klinkt het beste' staat er niet bij."],
+      body: ["Drie criteria, in deze volgorde. Klanttaal: welke variant gebruikt de woorden uit je pijnpunten? Controleerbaar: welke bevat iets dat de klant kan natrekken? Rol: welke doet wat het kanaalplan dit kanaal opdraagt, en niets meer? 'Klinkt het beste' staat er niet bij.", "Waarom vooraf? Wie eerst leest en dan kiest, zoekt er vaak een reden bij die de favoriete zin steunt. Een criterium dat al op papier staat, kun je niet stilletjes aanpassen. Het maakt je keuze ook makkelijker uit te leggen aan een collega, of aan jezelf over een maand."],
       lead: "Mira schrijft op hoe ze kiest, voordat ze de varianten leest.",
       takeaway: "Omdat de toets vooraf vaststaat, wint niet vanzelf het mooiste ritme.",
       story: [
@@ -2185,7 +2185,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
     {
       id: "kies",
       title: "Stap 4: kies, en bewaar de verliezers",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Mira legt haar drie koppen naast de drie criteria. Geen enkele kop wint op alles, en dat is normaal.", "In deze stap zie je hoe ze kiest, en waarom ze de verliezer niet weggooit: nummer twee is precies de variant die je later in een test tegen de winnaar zet."],
       example: {
         kind: "table",
         title: "Mira's keuzeblad",
@@ -2215,7 +2215,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
     {
       id: "een-campagne",
       title: "Stap 5: herlees de winnaars als één campagne",
-      badge: "techniek",
+      badge: "techniek", intro: ["Per kanaal heb je nu een winnaar. Elke keuze was te verdedigen, maar verwatering ontstaat juist in kleine, redelijke stappen, en die zie je niet per kanaal.", "Daarom lees je alle winnaars achter elkaar, als één campagne. Hoor je één idee, en eindigt alles bij dezelfde actie?"],
       example: {
         kind: "doc",
         title: "De winnaars van alle kanalen achter elkaar",
@@ -2225,7 +2225,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
         highlight: [4],
         takeaway: "Hetzelfde probleem komt overal terug en alles eindigt bij dezelfde actie. Zo klinkt één campagne.",
       },
-      body: ["Lees de gekozen varianten van alle kanalen achter elkaar. Hoor je één idee? Zit in elke uiting de hoofdbelofte? Eindigt alles bij dezelfde actie? Verwatering ontstaat zelden in één stap, maar in drie kleine keuzes die elk redelijk waren."],
+      body: ["Lees de gekozen varianten van alle kanalen achter elkaar. Hoor je één idee? Zit in elke uiting de hoofdbelofte? Eindigt alles bij dezelfde actie? Verwatering ontstaat zelden in één stap, maar in drie kleine keuzes die elk redelijk waren.", "Tussen twee bewaarde varianten kies je het eerlijkst met een A/B-test. Advertentieplatforms zoals Meta verdelen het publiek dan over de versies, zodat niemand beide ziet en de groepen vergelijkbaar zijn. Bij weinig volume blijft de uitkomst een aanwijzing, geen bewijs."],
       callout: { title: "Mira, een maand later", body: "B bleek beter te converteren. Haar onderzoek had het bezwaar goed; de volgorde waarin klanten het wilden horen niet. Dat leer je alleen door te kiezen met een criterium en te bewaren wat je niet koos." },
       lead: "Mira leest de winnaars van alle kanalen achter elkaar.",
       takeaway: "Verwatering ontstaat zelden in één stap. Daarom lees je alle winnaars samen.",
@@ -2294,19 +2294,19 @@ export const avgEnPersonalisatieScene = buildScene({
   objective: "Elke personalisatieregel langs drie vragen: grondslag, doelbinding, dataminimalisatie. Eén nee is genoeg.",
   outcomes: ["Drie begrippen uit de AVG die bepalen wat je met klantgegevens mag doen: grondslag, doelbinding, dataminimalisatie.", "Hoe je je personalisatieregels daaraan toetst, in gewone taal.", "Wat er verandert als je AI-tools inzet op klantgegevens, en waar je de verantwoordelijkheid houdt."],
   objects: [
-    { id: "regel", kind: "trigger", label: "Regel", sub: "wie een berekening aanvroeg, krijgt mail 2", about: "Een personalisatieregel die je wilt toetsen, zoals een opvolgmail na een aanvraag.", at: at(-6.4, -4.6) },
+    { id: "regel", kind: "trigger", label: "Regel", sub: "bepaalt wie welke mail krijgt", about: "Een personalisatieregel die je wilt toetsen, zoals een opvolgmail na een aanvraag.", at: at(-6.4, -4.6) },
     { id: "grondslag", kind: "approval", label: "Grondslag", sub: "waarom mag ik dit verwerken?", about: "De eerste toets: toestemming, of een belang dat de klant redelijkerwijs kon verwachten.", at: at(-2.2, -4.6) },
     { id: "doel", kind: "vault", label: "Doelbinding", sub: "is dit waarvoor ik het kreeg?", about: "De tweede toets: gebruik je de gegevens voor het doel waarvoor je ze kreeg?", at: at(2, -4.6) },
     { id: "minimaal", kind: "guardrail", label: "Minimalisatie", sub: "heb ik dit echt nodig?", about: "De derde toets: gebruik je niet meer gegevens dan de regel nodig heeft?", at: at(6.2, -4.6) },
-    { id: "gegevens", kind: "database", label: "Gegevens", sub: "aanvraagdatum, e-mailadres", about: "Wat je echt nodig hebt voor de regel, en niets meer.", at: at(2, 4.6) },
-    { id: "klant", kind: "customer", label: "Klant", sub: "kon dit redelijkerwijs verwachten?", about: "De persoon van wie de gegevens zijn, en wiens verwachting meeweegt.", at: at(-2.2, 4.6) },
-    { id: "tool", kind: "assistant", label: "AI-tool", sub: "verwerker; jij blijft verantwoordelijk", about: "Een externe AI-tool die klantgegevens verwerkt, terwijl jij verantwoordelijk blijft.", at: at(6.2, 4.6) },
+    { id: "gegevens", kind: "database", label: "Gegevens", sub: "wat de regel echt nodig heeft", about: "Wat je echt nodig hebt voor de regel, en niets meer.", at: at(2, 4.6) },
+    { id: "klant", kind: "customer", label: "Klant", sub: "van wie de gegevens zijn", about: "De persoon van wie de gegevens zijn, en wiens verwachting meeweegt.", at: at(-2.2, 4.6) },
+    { id: "tool", kind: "assistant", label: "AI-tool", sub: "verwerkt gegevens voor jou", about: "Een externe AI-tool die klantgegevens verwerkt, terwijl jij verantwoordelijk blijft.", at: at(6.2, 4.6) },
   ],
   steps: [
     {
       id: "drie-vragen",
       title: "Drie vragen per gegevensgebruik",
-      badge: "idee",
+      badge: "idee", intro: ["Van Dijk Installatie wil zijn mails afstemmen op wat klanten deden: wie een berekening aanvroeg, krijgt een opvolgmail, wie al klant is, een onderhoudsmail. Dat voelt vanzelfsprekend, want het bedrijf verzamelde de gegevens zelf. Maar dat je gegevens hebt, zegt nog niet waarvoor je ze mag gebruiken.", "De AVG (Algemene verordening gegevensbescherming) is de Europese privacywet. Ze bepaalt wanneer je persoonsgegevens mag gebruiken: gegevens die iets zeggen over een herkenbaar persoon, zoals een naam of mailadres. In deze les toets je elke personalisatieregel aan drie begrippen uit die wet. Dit is geen juridisch advies."],
       example: {
         kind: "list",
         title: "Elke regel langs drie vragen",
@@ -2324,7 +2324,7 @@ export const avgEnPersonalisatieScene = buildScene({
         "Dit is geen juridisch advies; bij twijfel vraag je een specialist of raadpleeg je de Autoriteit Persoonsgegevens. De meeste marketingvragen rond de AVG zijn niet ingewikkeld, wel ongemakkelijk: het eerlijke antwoord is vaak dat het niet mag met wat je hebt.",
         "Elke personalisatieregel moet drie vragen doorstaan: grondslag, doelbinding, dataminimalisatie. Eén nee is genoeg om de regel te schrappen of anders in te richten.",
         "Personalisatie draait meestal op first-party data: gegevens die de klant zelf via jouw eigen kanalen gaf, zoals het offerteformulier van Van Dijk of een mail. Dat voelt veilig, want je hebt ze zelf verzameld. Maar ook first-party data zijn persoonsgegevens. Dat je ze hebt, zegt nog niets over waarvoor je ze mag gebruiken.",
-        "Naast de AVG geldt bij reclamemail en bij het volgen van websitegedrag ook de Telecommunicatiewet. Reclamemail mag alleen met toestemming, of aan bestaande klanten over vergelijkbare producten, met een afmeldlink. Gedrag volgen met cookies of pixels vraagt toestemming via je cookiebanner.",
+        "Naast de AVG geldt bij reclamemail en bij het volgen van websitegedrag ook de Telecommunicatiewet. Reclamemail mag alleen met toestemming, of aan bestaande klanten over vergelijkbare producten, met een afmeldlink. Gedrag volgen met cookies of pixels vraagt toestemming via je cookiebanner; alleen beperkt analytische cookies met weinig gevolgen voor de privacy zijn daarvan uitgezonderd.",
       ],
       lead: "Elke personalisatieregel gaat langs drie vragen. Kijk welke.",
       takeaway: "Een regel moet drie keer ja krijgen. Eén nee is genoeg om hem te stoppen.",
@@ -2339,7 +2339,7 @@ export const avgEnPersonalisatieScene = buildScene({
     {
       id: "grondslag",
       title: "Grondslag: toestemming of gerechtvaardigd belang",
-      badge: "techniek",
+      badge: "techniek", intro: ["De eerste vraag is waarom je de gegevens überhaupt mag gebruiken. De AVG noemt zes wettelijke redenen, grondslagen genoemd. Voor marketing doen er in de praktijk twee ertoe.", "Bij de ene vraag je de klant om ja te zeggen, bij de andere weeg je jouw belang af tegen zijn privacy. In beide gevallen telt mee wat de klant redelijkerwijs kon verwachten."],
       example: {
         kind: "compare",
         title: "Wat een klant van Van Dijk kan verwachten",
@@ -2348,7 +2348,7 @@ export const avgEnPersonalisatieScene = buildScene({
         b: { label: "Kon hij niet verwachten", tone: "weak", lines: ["Mail op basis van wat je op zijn LinkedIn zag", "Aanbieding omdat zijn buurman klant werd"] },
         takeaway: "Wat de klant redelijkerwijs kon verwachten, bepaalt of jouw belang zwaarder weegt.",
       },
-      body: ["Toestemming: de klant zei actief ja tegen precies dit gebruik, en kan dat even makkelijk intrekken. Gerechtvaardigd belang: jouw redelijke belang weegt op tegen de privacy, en de klant kon dit redelijkerwijs verwachten. Een klant mailen over een onderhoudsbeurt: verwachtbaar. Op basis van wat je op zijn LinkedIn zag: niet.", "Waar het misgaat bij toestemming: een vinkje dat al aangevinkt staat, of één vinkje voor alles ('ik ga akkoord met de voorwaarden en de nieuwsbrief'). Toestemming moet een actieve en losse keuze zijn. Bij gerechtvaardigd belang gaat het mis als je alleen naar je eigen belang kijkt. De toets is de klant: zou hij verrast zijn als hij deze mail kreeg? Dan weegt jouw belang waarschijnlijk niet zwaarder."],
+      body: ["Toestemming: de klant zei actief ja tegen precies dit gebruik, en kan dat even makkelijk intrekken. Gerechtvaardigd belang: jouw redelijke belang weegt op tegen de privacy, en de klant kon dit redelijkerwijs verwachten. Een klant mailen over een onderhoudsbeurt: verwachtbaar. Op basis van wat je op zijn LinkedIn zag: niet.", "Waar het misgaat bij toestemming: een vinkje dat al aangevinkt staat, of één vinkje voor alles ('ik ga akkoord met de voorwaarden en de nieuwsbrief'). Toestemming moet een actieve en losse keuze zijn. Bij gerechtvaardigd belang gaat het mis als je alleen naar je eigen belang kijkt. De toets is de klant: zou hij verrast zijn als hij deze mail kreeg? Dan weegt jouw belang waarschijnlijk niet zwaarder.", "De AVG zegt in overweging 47 dat direct marketing een gerechtvaardigd belang kán zijn. Dat is geen vrijbrief: je moet nog steeds afwegen, en de klant mag altijd bezwaar maken tegen het gebruik van zijn gegevens voor direct marketing. Doet hij dat, dan stop je ermee. Voor reclame per e-mail stelt de Telecommunicatiewet bovendien eigen eisen; die zie je in het voorbeeld van Van Dijk."],
       lead: "De eerste vraag: waarom mag je deze gegevens gebruiken?",
       takeaway: "Wat de klant redelijkerwijs kon verwachten, bepaalt of jouw belang zwaarder weegt.",
       story: [
@@ -2361,7 +2361,7 @@ export const avgEnPersonalisatieScene = buildScene({
     {
       id: "doel",
       title: "Doelbinding: waarvoor je het kreeg",
-      badge: "probleem",
+      badge: "probleem", intro: ["Een mailadres dat je voor een offerte kreeg, staat in je systeem. Het is verleidelijk om het later ook voor de nieuwsbrief te gebruiken. Hier lopen veel personalisatie-ideeën vast.", "Doelbinding is het AVG-principe dat je vooraf vastlegt waarvoor je gegevens verzamelt, en ze daarna niet zomaar voor iets anders gebruikt. In deze stap zie je wat dat betekent voor het offerteformulier van Van Dijk."],
       example: {
         kind: "doc",
         title: "Waarvoor Van Dijk het mailadres krijgt",
@@ -2384,7 +2384,7 @@ export const avgEnPersonalisatieScene = buildScene({
     {
       id: "minimaal",
       title: "Dataminimalisatie: alleen wat nodig is",
-      badge: "techniek",
+      badge: "techniek", intro: ["Met AI-tools kost extra gegevens verzamelen bijna niets. Een tool kan een klantprofiel aanvullen met leeftijd, woonwijk of wat iemand online deelt, en meer gegevens voelt als betere personalisatie.", "Dataminimalisatie is het AVG-principe dat je niet meer gegevens gebruikt dan voor je doel nodig is. In deze stap zie je hoe weinig een regel meestal nodig heeft."],
       example: {
         kind: "compare",
         title: "Wat de regel 'berekening aangevraagd en stil' nodig heeft",
@@ -2394,7 +2394,7 @@ export const avgEnPersonalisatieScene = buildScene({
         takeaway: "Rechts staat alleen extra risico en extra uitleg.",
       },
       body: ["Voor het segment 'heeft een berekening aangevraagd en is stil' heb je nodig: dat de aanvraag er was en de datum. Geen leeftijd, geen gezinssituatie, geen woonwijk. Minder data is minder risico en minder uitleg.", "Waarom de verleiding groot is: met AI-tools kost extra gegevens verzamelen bijna niets, en meer gegevens voelt als betere personalisatie. Maar elk extra gegeven moet je beveiligen, uitleggen en op verzoek kunnen laten zien of wissen. En de regel 'berekening aangevraagd en stil' wordt er niet beter van: mail 2 gaat over de berekening, niet over iemands gezin."],
-      callout: { title: "Openbaar is niet vrij", body: "Dat iets openbaar op internet staat, betekent niet dat jij het mag verzamelen en gebruiken voor marketing. Het blijven persoonsgegevens. Voor AI-tools die profielen van mogelijke klanten 'verrijken' met openbare data geldt dat onverminderd. De tool doet het; jij bent verantwoordelijk." },
+      callout: { title: "Openbaar is niet vrij", body: "Dat iets openbaar op internet staat, betekent niet dat jij het mag verzamelen en gebruiken voor marketing. Het blijven persoonsgegevens. De Autoriteit Persoonsgegevens schrijft in haar handreiking over scraping dat je ook voor openbaar toegankelijke informatie een grondslag nodig hebt. Voor AI-tools die profielen van mogelijke klanten 'verrijken' met openbare data geldt dat onverminderd. De tool doet het; jij bent verantwoordelijk." },
       lead: "De derde vraag: gebruik je niet meer gegevens dan nodig?",
       takeaway: "Minder gegevens is minder risico en minder uitleg.",
       story: [
@@ -2406,7 +2406,7 @@ export const avgEnPersonalisatieScene = buildScene({
     {
       id: "ai-tools",
       title: "Wat AI-tools eraan veranderen",
-      badge: "probleem",
+      badge: "probleem", intro: ["Klantgegevens in een AI-tool plakken is in een paar seconden gedaan, bijvoorbeeld om mails te laten schrijven of reacties te laten sorteren. Daarmee geef je die gegevens aan een ander bedrijf: de leverancier van de tool.", "De AVG maakt onderscheid tussen de verwerkingsverantwoordelijke, dat ben jij, en een verwerker die gegevens alleen in jouw opdracht verwerkt. Gebruikt de leverancier je invoer ook voor eigen doelen, zoals het trainen van zijn model, dan is hij geen verwerker meer."],
       example: {
         kind: "list",
         title: "Voordat Van Dijk klantgegevens in een AI-tool plakt",
@@ -2420,21 +2420,22 @@ export const avgEnPersonalisatieScene = buildScene({
         takeaway: "De tool verwerkt de gegevens, maar de vragen beantwoord jij.",
       },
       body: [
-        "Zodra je klantgegevens in een externe AI-tool plakt, is die tool een verwerker. Dan moet je weten wat de leverancier ermee doet, en heb je in de regel een verwerkersovereenkomst nodig. Controleer de actuele voorwaarden van je tool; die veranderen.",
+        "Zodra je klantgegevens in een externe AI-tool plakt, verwerkt een ander bedrijf ze. Doet de leverancier dat alleen in jouw opdracht, dan is hij een verwerker en sluit je een verwerkersovereenkomst (artikel 28 AVG). Gebruikt hij je invoer ook voor eigen doelen, zoals het trainen van zijn model, dan is hij zelf verantwoordelijke en lost een overeenkomst dat niet op. Controleer daarom de actuele voorwaarden en instellingen van je tool; die veranderen.",
         "Voor klantonderzoek is anonimiseren bijna altijd haalbaar. Voor personalisatie per definitie niet; daar is de persoon het punt. Dus daar gelden de drie vragen volledig.",
+        "De Autoriteit Persoonsgegevens waarschuwde in 2024 dat medewerkers die persoonsgegevens in AI-chatbots invoeren, datalekken kunnen veroorzaken. Spreek daarom vooraf af met welke tools klantgegevens verwerkt mogen worden, en met welke niet.",
       ],
       lead: "Kijk wat er verandert als je klantgegevens in een AI-tool plakt.",
       takeaway: "De tool verwerkt de gegevens, maar de vragen beantwoord jij.",
       story: [
-        { at: "tool", flow: [{ from: "gegevens", to: "tool", tone: "data" }], state: { tool: "warn" }, tag: "definitie", say: "Plak je klantgegevens in een externe AI-tool, dan is de leverancier meestal een verwerker: hij verwerkt gegevens voor jou.", lines: ["Jij blijft verantwoordelijk."] },
-        { at: "tool", tag: "let-op", say: "Weet wat de leverancier met de gegevens doet. In de regel heb je een verwerkersovereenkomst nodig.", lines: ["Lees de actuele voorwaarden van je tool: die veranderen."] },
+        { at: "tool", flow: [{ from: "gegevens", to: "tool", tone: "data" }], state: { tool: "warn" }, tag: "definitie", say: "Plak je klantgegevens in een externe AI-tool, dan is de leverancier een verwerker zolang hij ze alleen in jouw opdracht verwerkt. Jij blijft de verantwoordelijke.", lines: ["Gebruikt hij je invoer ook voor eigen doelen, zoals training? Dan is hij geen verwerker meer."] },
+        { at: "tool", tag: "let-op", say: "Weet wat de leverancier met de gegevens doet. Is hij verwerker, dan sluit je een verwerkersovereenkomst: afspraken over beveiliging, bewaartermijn en wat hij er wel en niet mee mag.", lines: ["Lees de actuele voorwaarden van je tool: die veranderen."] },
         { at: "tool", say: "Voor klantonderzoek kan het bijna altijd zonder namen. Bij personalisatie niet: daar gaat het om de persoon, dus gelden de drie vragen volledig." },
       ],
     },
     {
       id: "van-dijk",
       title: "Van Dijk toetst drie regels",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Van Dijk legt drie van zijn eigen regels langs de drie vragen. Twee blijven staan, één wordt geschrapt.", "Voor mail geldt naast de AVG ook de Telecommunicatiewet. Reclame per e-mail mag alleen met toestemming vooraf, of aan bestaande klanten over eigen, vergelijkbare producten, met een afmeldmogelijkheid in elke mail. Iemand die alleen een offerte opvroeg, is volgens de toezichthouder nog geen klant."],
       example: {
         kind: "table",
         title: "Van Dijk toetst drie regels",
@@ -2447,13 +2448,13 @@ export const avgEnPersonalisatieScene = buildScene({
         ],
         takeaway: "De derde regel kwam terug als een apart, niet-aangevinkt vinkje.",
       },
-      body: ["Regel 1: wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2. Opvolging is wat de klant verwacht; binnen het doel. Regel 2: de onderhoudsmail bij een installatie ouder dan twee jaar, mits over hún installatie. Regel 3: offerteaanvragers na een jaar in de nieuwsbrief. Ander doel, geen toestemming: geschrapt. Oplossing: een apart, niet-aangevinkt vinkje."],
+      body: ["Regel 1: wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2. Opvolging is wat de klant verwacht; binnen het doel. Regel 2: de onderhoudsmail bij een installatie ouder dan twee jaar, mits over hún installatie. Regel 3: offerteaanvragers na een jaar in de nieuwsbrief. Ander doel, geen toestemming: geschrapt. Oplossing: een apart, niet-aangevinkt vinkje.", "Regel 2 en 3 raken ook aan de Telecommunicatiewet, die regelt wanneer je reclame per e-mail mag sturen. Toestemming vooraf is de hoofdregel. De uitzondering geldt alleen voor klanten die bij jou iets kochten, voor eigen vergelijkbare producten, en alleen als ze zich bij het verzamelen van het adres en in elke mail kunnen afmelden. Een offerteaanvraag is geen aankoop, dus ook daarom is voor regel 3 het vinkje nodig. En mail 2 uit regel 1 houd je bij de aanvraag zelf: wordt hij reclame voor ander aanbod, dan heb je toestemming nodig."],
       lead: "Van Dijk legt drie van zijn eigen regels langs de drie vragen.",
       takeaway: "Twee regels blijven. De derde kwam terug als een apart, niet-aangevinkt vinkje.",
       story: [
-        { at: "grondslag", flow: [{ from: "regel", to: "grondslag", kind: "arrow", tone: "data" }], state: { grondslag: "ok", tool: "idle" }, tag: "voorbeeld", say: "Regel 1: wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2. Die blijft: opvolging is wat de klant verwacht." },
-        { at: "doel", flow: [{ from: "grondslag", to: "doel", kind: "arrow", tone: "data" }, { from: "doel", to: "minimaal", kind: "arrow", tone: "data" }], state: { doel: "ok", minimaal: "ok" }, tag: "voorbeeld", say: "Regel 2: een onderhoudsmail bij een installatie ouder dan twee jaar. Die blijft, als de mail over hún installatie gaat." },
-        { at: "regel", tag: "voorbeeld", say: "Regel 3: offerteaanvragers na een jaar in de nieuwsbrief. Ander doel, geen toestemming: geschrapt.", lines: ["Oplossing: een apart vinkje op het formulier, dat niet vooraf is aangevinkt"] },
+        { at: "grondslag", flow: [{ from: "regel", to: "grondslag", kind: "arrow", tone: "data" }], state: { grondslag: "ok", tool: "idle" }, tag: "voorbeeld", say: "Regel 1: wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2. Die blijft: opvolging is wat de klant verwacht.", lines: ["Voorwaarde: mail 2 gaat over zijn eigen aanvraag, niet over ander aanbod"] },
+        { at: "doel", flow: [{ from: "grondslag", to: "doel", kind: "arrow", tone: "data" }, { from: "doel", to: "minimaal", kind: "arrow", tone: "data" }], state: { doel: "ok", minimaal: "ok" }, tag: "voorbeeld", say: "Regel 2: een onderhoudsmail bij een installatie ouder dan twee jaar. Die blijft, als de mail over hún installatie gaat.", lines: ["Reclame aan een bestaande klant: met een afmeldlink in elke mail"] },
+        { at: "regel", tag: "voorbeeld", say: "Regel 3: offerteaanvragers na een jaar in de nieuwsbrief. Ander doel, geen toestemming: geschrapt. Wie alleen een offerte vroeg, is ook voor de Telecommunicatiewet nog geen klant.", lines: ["Oplossing: een apart vinkje op het formulier, dat niet vooraf is aangevinkt"] },
       ],
       metrics: [
         { id: "blijven", label: "Regels die blijven", value: "1 en 2" },
@@ -2488,14 +2489,14 @@ export const avgEnPersonalisatieScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["Drie vragen per gegevensgebruik: grondslag, doelbinding, dataminimalisatie. Eén nee is genoeg. 'We hebben die data toch al' en 'het staat openbaar' zijn geen grondslag. Een AI-tool die klantgegevens verwerkt is een verwerker; jij blijft verantwoordelijk. Controleer de voorwaarden. Voor reclamemail en cookies geldt daarnaast de Telecommunicatiewet. Dit is geen juridisch advies: bij twijfel vraag je het, in plaats van het weg te redeneren."],
+      body: ["Drie vragen per gegevensgebruik: grondslag, doelbinding, dataminimalisatie. Eén nee is genoeg. 'We hebben die data toch al' en 'het staat openbaar' zijn geen grondslag. Verwerkt een AI-tool klantgegevens, dan blijf jij verantwoordelijk: controleer of de leverancier ze alleen voor jou gebruikt, en sluit een verwerkersovereenkomst. Voor reclamemail en cookies geldt daarnaast de Telecommunicatiewet. Dit is geen juridisch advies: bij twijfel vraag je het, in plaats van het weg te redeneren."],
       lead: "Drie vragen, en wie verantwoordelijk blijft.",
       takeaway: "Eén nee is genoeg. Bij twijfel vraag je het na, in plaats van het weg te redeneren.",
       story: [
         { at: "regel", say: "Drie vragen per gegevensgebruik: grondslag, doelbinding, dataminimalisatie. Eén nee is genoeg." },
         { at: "doel", tag: "let-op", say: "'We hebben die data toch al' en 'het staat openbaar' zijn geen grondslag." },
-        { at: "tool", say: "Verwerkt een AI-tool klantgegevens, dan is de leverancier meestal een verwerker. Jij blijft verantwoordelijk: controleer de voorwaarden." },
-        { at: "klant", tag: "let-op", say: "Voor reclamemail en cookies geldt naast de AVG ook de Telecommunicatiewet. Dit is geen juridisch advies: bij twijfel vraag je een specialist, in plaats van het weg te redeneren." },
+        { at: "tool", say: "Verwerkt een AI-tool klantgegevens, dan blijf jij verantwoordelijk. Controleer of de leverancier ze alleen voor jou gebruikt, en sluit dan een verwerkersovereenkomst." },
+        { at: "klant", tag: "let-op", say: "Voor reclamemail en cookies geldt naast de AVG ook de Telecommunicatiewet: reclame per mail alleen met toestemming of aan echte klanten. Dit is geen juridisch advies: bij twijfel vraag je een specialist." },
       ],
       flow: "all",
       state: { grondslag: "ok", doel: "ok", minimaal: "ok", regel: "ok", tool: "idle" },
@@ -2517,18 +2518,18 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
   objective: "Wat een klant kost, waarom geen tool precies weet welk kanaal hem opleverde, en hoe één experiment je toch iets leert.",
   outcomes: ["Wat een klant je kost (CAC), hoe je het grof maar eerlijk berekent, en waarom het getal er alleen toe doet naast wat je aan een klant overhoudt.", "Waarom je nooit precies weet welk kanaal een aanvraag opleverde, en wat je in plaats daarvan kunt weten.", "Hoe je per campagne één experiment opzet dat je echt iets leert."],
   objects: [
-    { id: "kosten", kind: "spreadsheet", label: "Kosten", sub: "advertenties, tools, eigen uren", about: "Alles wat marketing en verkoop in een periode kosten, ook je eigen uren en tools.", at: at(-4.6, -4.6) },
-    { id: "klant", kind: "customer", label: "Nieuwe klant", sub: "advertentie, zoeken, buurman, mail", about: "Een nieuwe klant die via meerdere wegen bij je kwam, in een verhouding die niemand kent.", at: at(-2, 0) },
-    { id: "cac", kind: "report", label: "CAC", sub: "naast je marge per klant", about: "Wat één nieuwe klant je kost, pas zinvol naast wat je aan een klant overhoudt.", at: at(0, -4.6) },
-    { id: "dashboard", kind: "monitor", label: "Dashboard", sub: "attributie: last-click", about: "Je analysetool, zoals Google Analytics, die de eer met één attributiemodel verdeelt, bijvoorbeeld data-driven of last-click, en de uitkomst als feit toont.", at: at(4.8, -4.6) },
-    { id: "bronvraag", kind: "chat", label: "Bronvraag", sub: "'hoe ben je bij ons gekomen?'", about: "De vraag op je formulier of in het eerste gesprek: hoe kwam je bij ons?", at: at(0, 4.6) },
-    { id: "experiment", kind: "eval", label: "Experiment", sub: "één verschil, vooraf vastgelegd", about: "Eén vergelijking per campagne, met vooraf vastgelegd wat 'beter' is.", at: at(4.4, 4.6) },
+    { id: "kosten", kind: "spreadsheet", label: "Kosten", sub: "alles wat werven kost", about: "Alles wat marketing en verkoop in een periode kosten, ook je eigen uren en tools.", at: at(-4.6, -4.6) },
+    { id: "klant", kind: "customer", label: "Nieuwe klant", sub: "kwam via meerdere wegen", about: "Een nieuwe klant die via meerdere wegen bij je kwam, in een verhouding die niemand kent.", at: at(-2, 0) },
+    { id: "cac", kind: "report", label: "CAC", sub: "kosten per nieuwe klant", about: "Wat één nieuwe klant je kost, pas zinvol naast wat je aan een klant overhoudt.", at: at(0, -4.6) },
+    { id: "dashboard", kind: "monitor", label: "Dashboard", sub: "verdeelt de eer per kanaal", about: "Je analysetool, zoals Google Analytics, die de eer met één attributiemodel verdeelt, bijvoorbeeld data-driven of last-click, en de uitkomst als feit toont.", at: at(4.8, -4.6) },
+    { id: "bronvraag", kind: "chat", label: "Bronvraag", sub: "de klant zegt hoe hij kwam", about: "De vraag op je formulier of in het eerste gesprek: hoe kwam je bij ons?", at: at(0, 4.6) },
+    { id: "experiment", kind: "eval", label: "Experiment", sub: "vergelijkt op één verschil", about: "Eén vergelijking per campagne, met vooraf vastgelegd wat 'beter' is.", at: at(4.4, 4.6) },
   ],
   steps: [
     {
       id: "concluderen",
       title: "Wat je wel en niet mag concluderen",
-      badge: "idee",
+      badge: "idee", intro: ["Een dashboard over oktober laat negen aanvragen zien, waarvan zes via LinkedIn. De conclusie lijkt duidelijk: meer LinkedIn. Maar dat getal is geen meting van wat er gebeurde; het is de uitkomst van een rekenregel die de tool toepast.", "In deze les leer je drie dingen: wat een nieuwe klant je kost, waarom geen tool precies weet welk kanaal hem opleverde, en hoe je met eenvoudige experimenten toch leert wat werkt."],
       example: {
         kind: "doc",
         title: "Wat het dashboard over oktober zegt",
@@ -2554,7 +2555,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
     {
       id: "cac",
       title: "CAC: grof en eerlijk",
-      badge: "techniek",
+      badge: "techniek", intro: ["Voordat je vraagt welk kanaal werkt, moet je weten wat een nieuwe klant je kost. Zonder dat getal kun je niet zeggen of een campagne zich terugverdient.", "CAC, customer acquisition cost, is wat het je gemiddeld kost om één nieuwe klant te winnen. Het is een grof getal, en dat is prima, zolang je eerlijk telt: ook je eigen uren en je tools."],
       example: {
         kind: "table",
         title: "Dezelfde CAC, twee bedrijven",
@@ -2582,7 +2583,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
     {
       id: "attributie",
       title: "Attributie: welk kanaal krijgt de aanvraag?",
-      badge: "probleem",
+      badge: "probleem", intro: ["Een klant zet vaak meerdere stappen voordat hij een formulier invult: een advertentie, een zoekopdracht, een gesprek met de buurman, een mail. Je dashboard moet kiezen welke stap de aanvraag krijgt.", "Attributie is die toewijzing: bepalen welk kanaal een aanvraag opleverde. De regel waarmee een tool dat doet, heet het attributiemodel. Google Analytics 4 biedt er nog twee, last click en data-driven, en die geven bij dezelfde klant een ander antwoord."],
       example: {
         kind: "list",
         title: "De weg van één klant naar het formulier",
@@ -2607,14 +2608,14 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
       story: [
         { at: "klant", tag: "voorbeeld", say: "Een klant zet vijf stappen voordat hij het formulier invult.", lines: ["Ziet een advertentie, en zoekt een week later de naam op", "Leest de landingspagina", "Praat erover met de buurman", "Vult het formulier in via een link in de mail"] },
         { at: "dashboard", flow: [{ from: "klant", to: "dashboard", tone: "event" }], state: { dashboard: "warn" }, tag: "definitie", say: "Attributie is bepalen welk kanaal een aanvraag opleverde. Je analysetool zegt: de mail. Het attributiemodel is last-click: alle eer gaat naar de laatste klik vóór de aanvraag." },
-        { at: "dashboard", tag: "let-op", say: "In werkelijkheid droegen alle vijf bij, in een verhouding die niemand kent. Een ander attributiemodel geeft een ander antwoord, en het gesprek met de buurman ziet geen enkel model." },
+        { at: "dashboard", tag: "let-op", say: "In werkelijkheid droegen alle vijf bij, in een verhouding die niemand kent. Een ander attributiemodel geeft een ander antwoord, en het gesprek met de buurman ziet geen enkel model.", lines: ["Data-driven attributie verdeelt de eer over de online stappen, maar ziet het gesprek ook niet"] },
         { at: "dashboard", say: "Wat je wel en niet kunt weten.", lines: ["Totaal, aanvragen voor en na: betrouwbaar", "Per bron, grof: een indicatie", "Per uiting: een gok", "Exacte bijdrage van elk kanaal aan elke klant: niet te weten"] },
       ],
     },
     {
       id: "vraag",
       title: "Vraag het gewoon",
-      badge: "techniek",
+      badge: "techniek", intro: ["Je dashboard ziet alleen wat online te volgen is: kliks, bezoeken, formulieren. Een aanbeveling van een collega of een kaartje van de buurman ziet het niet.", "Er is een eenvoudige aanvulling: vraag het de klant. Eén vraag op het formulier of in het eerste gesprek vult je analysetool aan op precies de plek waar die blind is."],
       example: {
         kind: "chat",
         title: "De bronvraag in Mira's eerste gesprek",
@@ -2637,7 +2638,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
     {
       id: "experiment",
       title: "Experiment: drie regels",
-      badge: "techniek",
+      badge: "techniek", intro: ["Als je niet precies kunt toewijzen welk kanaal werkte, kun je wel vergelijken. Een experiment laat twee versies naast elkaar lopen die op één punt verschillen, en meet welke beter werkt.", "Advertentieplatforms als Google Ads en Meta hebben zulke tests ingebouwd. Voor een klein bedrijf is het vaak eenvoudiger: twee versies van een pagina of mail, met drie regels die vooraf vaststaan."],
       example: {
         kind: "list",
         title: "Mira's experiment in drie regels",
@@ -2663,7 +2664,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
     {
       id: "mira",
       title: "Mira: de doorslag kwam van een oud-cliënt",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Mira dacht dat bijna al haar cliënten via LinkedIn kwamen. Dat zei haar dashboard, en ze had geen reden om eraan te twijfelen.", "In deze stap zie je wat er gebeurde toen ze één vraag aan haar formulier toevoegde, en welk experiment daaruit volgde."],
       example: {
         kind: "compare",
         title: "Wat Mira dacht, en wat de bronvraag liet zien",
@@ -2672,7 +2673,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
         b: { label: "Na dertig dagen met de bronvraag", tone: "strong", lines: ["De helft: 'iemand uit mijn team heeft je genoemd'", "Volgend experiment: wel of geen mail aan oud-cliënten"] },
         takeaway: "Geen dashboard had dit gezien. Eén vraag op het formulier wel.",
       },
-      body: ["Mira's CAC was ongeveer 180 euro per nieuwe cliënt, vooral eigen uren. Haar formulier had geen bronvraag, dus ze dacht dat alles via LinkedIn kwam. Na dertig dagen met de vraag zei de helft: 'iemand uit mijn team heeft je genoemd.' Haar volgende experiment: wel of niet een mail aan oud-cliënten, gemeten tegen de nulmeting.", "Waarom dit zo leerzaam is: zonder bronvraag zag Mira alleen wat online te volgen was, en dat was vooral LinkedIn. Dat iemand uit het team de doorslag gaf, gebeurde in een gesprek, buiten elke tool. De bronvraag levert geen bewijs, wel een nieuwe hypothese: aanbevelingen werken. Haar experiment met de mail aan oud-cliënten toetst precies die aanname."],
+      body: ["Mira's CAC was ongeveer 180 euro per nieuwe cliënt, vooral eigen uren. Haar formulier had geen bronvraag, dus ze dacht dat alles via LinkedIn kwam. Na dertig dagen met de vraag zei de helft: 'iemand uit mijn team heeft je genoemd.' Haar volgende experiment: wel of niet een mail aan oud-cliënten, gemeten tegen de nulmeting.", "Waarom dit zo leerzaam is: zonder bronvraag zag Mira alleen wat online te volgen was, en dat was vooral LinkedIn. Dat iemand uit het team de doorslag gaf, gebeurde in een gesprek, buiten elke tool. De bronvraag levert geen bewijs, wel een nieuwe hypothese: aanbevelingen werken. Haar experiment met de mail aan oud-cliënten toetst precies die aanname.", "Een vergelijking met de nulmeting is wel zwakker dan een echt experiment: ook het seizoen of een drukke maand kan het verschil maken. Wie het netter wil doen, mailt de helft van de oud-cliënten en vergelijkt met de andere helft. Die andere helft heet een controlegroep. Advertentieplatforms werken met hetzelfde idee wanneer ze meten wat advertenties toevoegen ten opzichte van mensen die ze niet zagen."],
       lead: "Mira dacht dat bijna alles via LinkedIn kwam. Kijk wat de bronvraag liet zien.",
       takeaway: "Geen dashboard had dit gezien. Eén vraag op het formulier wel.",
       story: [
@@ -2748,19 +2749,19 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
   objective: "Zes opleveringen in één document die op elkaar steunen, getest door iemand die het zonder jou moet uitvoeren.",
   outcomes: ["Zes opleveringen, één document, één voorblad. Iemand anders moet het kunnen uitvoeren.", "AI leest als criticus en speelt de uitvoerder; het schrijft geen onderdeel.", "Drie tests vóór dag 1: dag-1-test, meettest, afwijkingstest.", "Op dag 30 vergelijk je met de nulmeting en neem je één les mee."],
   objects: [
-    { id: "strategie", kind: "canvas", label: "Strategie", sub: "één pagina, zes vakken", about: "Het canvas uit module 1, waar elk ander onderdeel op moet steunen.", at: at(-3.6, -5.6) },
-    { id: "pijnpunten", kind: "chunks", label: "Pijnpunten", sub: "vijf, in letterlijke klanttaal", about: "Wat klanten letterlijk zeiden, uit je onderzoek in module 2.", at: at(0, -5.6) },
-    { id: "boodschap", kind: "layers", label: "Boodschap", sub: "belofte, onderbouwingen, bewijs", about: "De boodschaphiërarchie met bezwarentabel uit module 3.", at: at(3.6, -5.6) },
-    { id: "kanaalplan", kind: "calendar", label: "Kanaalplan", sub: "noemt een nieuwsbrief", about: "Welke uiting wanneer en waar verschijnt, en hoe elke uiting bij de ene conversie eindigt.", at: at(0, 0) },
-    { id: "personalisatie", kind: "guardrail", label: "Personalisatie", sub: "AVG-tabel met drie keer ja", about: "De regels voor wie welke mail krijgt, getoetst aan de drie AVG-vragen.", at: at(3.6, 0) },
-    { id: "meetplan", kind: "report", label: "Meetplan", sub: "nulmeting, één experiment", about: "De nulmeting, de ene conversie en het ene experiment van deze campagne.", at: at(-3.6, 0) },
+    { id: "strategie", kind: "canvas", label: "Strategie", sub: "het canvas uit module 1", about: "Het canvas uit module 1, waar elk ander onderdeel op moet steunen.", at: at(-3.6, -5.6) },
+    { id: "pijnpunten", kind: "chunks", label: "Pijnpunten", sub: "wat klanten letterlijk zeiden", about: "Wat klanten letterlijk zeiden, uit je onderzoek in module 2.", at: at(0, -5.6) },
+    { id: "boodschap", kind: "layers", label: "Boodschap", sub: "belofte, redenen en bewijs", about: "De boodschaphiërarchie met bezwarentabel uit module 3.", at: at(3.6, -5.6) },
+    { id: "kanaalplan", kind: "calendar", label: "Kanaalplan", sub: "wat wanneer waar verschijnt", about: "Welke uiting wanneer en waar verschijnt, en hoe elke uiting bij de ene conversie eindigt.", at: at(0, 0) },
+    { id: "personalisatie", kind: "guardrail", label: "Personalisatie", sub: "wie welke mail krijgt", about: "De regels voor wie welke mail krijgt, getoetst aan de drie AVG-vragen.", at: at(3.6, 0) },
+    { id: "meetplan", kind: "report", label: "Meetplan", sub: "hoe je weet of het werkte", about: "De nulmeting, de ene conversie en het ene experiment van deze campagne.", at: at(-3.6, 0) },
     { id: "uitvoerder", kind: "assistant", label: "Uitvoerder", sub: "kent je bedrijf niet", about: "Het model in de rol van een freelancer die je campagne zonder jou moet draaien.", at: at(1.8, 5.2) },
   ],
   steps: [
     {
       id: "zes",
       title: "Zes opleveringen, één document",
-      badge: "idee",
+      badge: "idee", intro: ["Na vijf modules heeft Sam van Studio Noord losse documenten: een canvas, pijnpunten, een boodschap, een kanaalplan, personalisatieregels en een meetplan. Los zijn ze bruikbaar, maar een campagne loopt pas als iemand anders ze samen kan uitvoeren zonder Sam te bellen.", "In dit eindproject breng je de zes onderdelen samen in één document met een kort voorblad. AI helpt als criticus en als proefuitvoerder, maar schrijft geen onderdeel."],
       example: {
         kind: "doc",
         title: "Het voorblad van Studio Noord",
@@ -2783,7 +2784,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     {
       id: "fundament",
       title: "Strategie, pijnpunten, boodschap",
-      badge: "techniek",
+      badge: "techniek", intro: ["De eerste drie onderdelen zijn het fundament: strategie, pijnpunten en boodschap. Staat daar een zin in die nergens op steunt, dan neemt elke uiting die fout over.", "In deze stap lees je het fundament met je onderzoek ernaast. Elke regel moet je kunnen terugvoeren op iets wat een klant zei of zelf kan controleren."],
       example: {
         kind: "compare",
         title: "Een onderbouwing die wel en niet steunt",
@@ -2792,7 +2793,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
         b: { label: "Steunt op het onderzoek", tone: "strong", lines: ["Pijnpunt: 'Ik wist niet wat het uiteindelijk zou kosten', uit elf uitingen", "Belofte: alles inclusief, ook de vloer", "Bewijs: offerte en eindfactuur van twee projecten"] },
         takeaway: "Rechts kun je elke regel terugvoeren op wat een klant zei of kan controleren.",
       },
-      body: ["Lees het canvas met je onderzoek ernaast: klopt het probleem nog met de pijnpunten? Elk pijnpunt staat in een zin die een klant letterlijk zei. De boodschaphiërarchie steunt daarop: geen bewering zonder iets dat de klant kan controleren, geen onderbouwing die een concurrent ook kan zeggen."],
+      body: ["Lees het canvas met je onderzoek ernaast: klopt het probleem nog met de pijnpunten? Elk pijnpunt staat in een zin die een klant letterlijk zei. De boodschaphiërarchie steunt daarop: geen bewering zonder iets dat de klant kan controleren, geen onderbouwing die een concurrent ook kan zeggen.", "De meest voorkomende fout is een zin die tijdens het schrijven is binnengeslopen: een belofte die mooi klonk, maar uit geen enkel onderzoek komt. Lees daarom elke zin met de vraag waar hij vandaan komt. Kun je dat niet aanwijzen, dan schrap je hem of zoek je eerst het bewijs."],
       lead: "Lees het fundament met je onderzoek ernaast.",
       takeaway: "Elke regel kun je terugvoeren op wat een klant zei of kan controleren.",
       story: [
@@ -2804,7 +2805,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     {
       id: "uitvoering",
       title: "Kanaalplan, personalisatie, meetplan",
-      badge: "techniek",
+      badge: "techniek", intro: ["De andere drie onderdelen gaan over de uitvoering: wat er wanneer verschijnt, wie welk bericht krijgt, en hoe je meet of het werkte. Ze leunen op het fundament, en op elkaar.", "In deze stap zie je hoe ze in elkaar grijpen. De personalisatieregels zijn getoetst aan de drie AVG-vragen, en het meetplan telt de ene conversie waar het kanaalplan naartoe leidt."],
       example: {
         kind: "list",
         title: "Hoe de drie uitvoeringsdelen op elkaar steunen",
@@ -2830,7 +2831,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     {
       id: "uitvoerder",
       title: "De uitvoerbaarheidstest",
-      badge: "techniek",
+      badge: "techniek", intro: ["Jij kent je campagne te goed om te zien wat er ontbreekt. Wat voor jou vanzelf spreekt, staat vaak nergens op papier.", "Daarom laat je een assistent een freelancer spelen die je bedrijf niet kent en jou dertig dagen niet kan bereiken. Hij verbetert niets, hij stelt alleen vragen. Elke vraag die het document niet beantwoordt, is een gat."],
       example: {
         kind: "chat",
         title: "Sam laat de assistent de uitvoerder spelen",
@@ -2842,7 +2843,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
         ],
         takeaway: "Elke vraag die het document niet beantwoordt, is een gat dat Sam nu nog kan dichten.",
       },
-      body: ["Zet het hele document in een nieuw gesprek. De assistent speelt een freelance marketeer die de campagne vanaf morgen uitvoert, je bedrijf niet kent en je dertig dagen niet kan bereiken. Elke vraag die het document niet beantwoordt, is een gat: vul het, of noteer het bewust als beslissing. Verbeter niets; vraag en wijs aan."],
+      body: ["Zet het hele document in een nieuw gesprek. De assistent speelt een freelance marketeer die de campagne vanaf morgen uitvoert, je bedrijf niet kent en je dertig dagen niet kan bereiken. Elke vraag die het document niet beantwoordt, is een gat: vul het, of noteer het bewust als beslissing. Verbeter niets; vraag en wijs aan.", "Waarom een model en geen collega? Een collega kent je bedrijf en vult gaten onbewust zelf in. Een model dat de rol van buitenstaander krijgt, heeft alleen het document. Het vervangt geen echte uitvoerder, maar het is een snelle eerste toets."],
       lead: "Sam laat een assistent de freelancer spelen die zijn campagne moet uitvoeren.",
       takeaway: "Elke vraag die het document niet beantwoordt, is een gat dat je nu nog kunt dichten.",
       story: [
@@ -2854,7 +2855,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     {
       id: "studio-noord",
       title: "Studio Noord: zeven vragen in een half uur",
-      badge: "voorbeeld",
+      badge: "voorbeeld", intro: ["Zo werkte de uitvoerbaarheidstest bij Studio Noord. Sam gaf het hele document aan een assistent in de rol van freelancer, en las een half uur mee.", "De vragen die terugkwamen, waren van twee soorten: gaten die Sam zelf kon invullen, en tegenstrijdigheden tussen onderdelen die terugwezen naar de strategie of de boodschap."],
       example: {
         kind: "table",
         title: "Wat de uitvoerder vond, en wat Sam ermee doet",
@@ -2886,7 +2887,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     {
       id: "drie-tests",
       title: "Drie tests vóór dag 1",
-      badge: "techniek",
+      badge: "techniek", intro: ["Een document kan helder lijken en toch vastlopen op de eerste dag. Dat zie je pas als je doet alsof de campagne al loopt.", "In deze stap doe je drie korte tests: voer dag 1 uit, controleer of de meting werkt, en laat één nieuwe uiting maken. Zo vind je fouten voordat een klant ze ziet."],
       example: {
         kind: "list",
         title: "De drie tests van Studio Noord vóór dag 1",

@@ -17,13 +17,13 @@ export const contentpijlersKiezenScene = buildScene({
     "Het pijlerdocument als bovenste laag van je contentsysteem, elk kwartaal herzien.",
   ],
   objects: [
-    { id: "inbox", kind: "email", label: "Inbox en offertes", sub: "hoe, wat kost, kunnen jullie", about: "Waar de klantvragen al liggen: mails, offerteaanvragen en notities van gesprekken." },
+    { id: "inbox", kind: "email", label: "Inbox en offertes", sub: "waar klantvragen al liggen", about: "Waar de klantvragen al liggen: mails, offerteaanvragen en notities van gesprekken." },
     { id: "vragen", kind: "chunks", label: "Twintig klantvragen", sub: "zoals de klant ze stelde", about: "De grondstof van de oefening: twintig vragen letterlijk overgenomen, nog niet geordend." },
-    { id: "clusters", kind: "folder", label: "Clusters", sub: "zes tot acht werknamen", about: "Groepjes vragen die over hetzelfde gaan, elk met een voorlopige naam." },
-    { id: "toets", kind: "eval", label: "Drie toetsen", sub: "vraag, verkoop, eigen materiaal", about: "Drie ja-of-nee-vragen die bepalen of een cluster een pijler wordt, geparkeerd of geschrapt." },
-    { id: "geschrapt", kind: "archive-box", label: "Geparkeerd", sub: "Studio Noord: kleurtrends", about: "Clusters die de toets niet halen: je mag erover schrijven, maar ze komen niet elke maand terug." },
-    { id: "pijlers", kind: "document", label: "Pijlerdocument", sub: "vier regels per pijler", about: "Eén A4 met drie tot vijf pijlers van vier regels: de bovenste laag van je contentsysteem." },
-    { id: "assistent", kind: "assistant", label: "Assistent", sub: "vult aan, jij herkent", about: "Vult je lijst aan als je te weinig vragen hebt; jij houdt alleen wat je uit je praktijk herkent." },
+    { id: "clusters", kind: "folder", label: "Clusters", sub: "vragen over hetzelfde bijeen", about: "Groepjes vragen die over hetzelfde gaan, elk met een voorlopige naam." },
+    { id: "toets", kind: "eval", label: "Drie toetsen", sub: "drie ja-of-nee-vragen", about: "Drie ja-of-nee-vragen die bepalen of een cluster een pijler wordt, geparkeerd of geschrapt." },
+    { id: "geschrapt", kind: "archive-box", label: "Geparkeerd", sub: "mag af en toe, niet vast", about: "Clusters die de toets niet halen: je mag erover schrijven, maar ze komen niet elke maand terug." },
+    { id: "pijlers", kind: "document", label: "Pijlerdocument", sub: "je vaste onderwerpen op A4", about: "Eén A4 met drie tot vijf pijlers van vier regels: de bovenste laag van je contentsysteem." },
+    { id: "assistent", kind: "assistant", label: "Assistent", sub: "vult je lijst met vragen aan", about: "Vult je lijst aan als je te weinig vragen hebt; jij houdt alleen wat je uit je praktijk herkent." },
   ],
   perRow: 4,
   opening: {
@@ -39,6 +39,7 @@ export const contentpijlersKiezenScene = buildScene({
       title: "Waar een pijler vandaan komt",
       badge: "idee",
       lead: "Zie waar een goede pijler vandaan komt, en waarom één keer ja niet genoeg is.",
+      intro: ["Met de zes vragen beslis je per stuk of het een reden heeft om te bestaan. Maar waar komen de onderwerpen vandaan? Wie dat elke week opnieuw bedenkt, schrijft over wat toevallig opkomt: een trend, een vraag van gisteren, iets wat een concurrent postte. Na een paar maanden is je content een losse verzameling tips zonder herkenbaar verhaal.", "Een AI-assistent maakt dat erger, niet beter. Een model schrijft over elk onderwerp even vlot, dus het remt je nergens af. De grens van waar je over schrijft moet daarom van jou komen.", "Die grens heet een contentpijler: een vast onderwerp waar je over wilt gaan en waar klanten je al over bevragen. In deze les volg je een interieurstudio, Studio Noord, die haar pijlers kiest. Eerst zie je waar een goede pijler vandaan komt."],
       takeaway: "Een pijler zit waar klantvragen, je aanbod en je eigen materiaal elkaar raken.",
       example: {
         kind: "table",
@@ -69,6 +70,7 @@ export const contentpijlersKiezenScene = buildScene({
       title: "Stap 1: twintig echte klantvragen",
       badge: "techniek",
       lead: "Zie hoe je twintig vragen verzamelt, precies zoals de klant ze stelde.",
+      intro: ["Pijlers bedenk je niet achter je bureau. Je haalt ze uit wat klanten al vragen: in mails, offerteaanvragen en gesprekken. Daar staan de onderwerpen in de woorden van de klant, en dat zijn de woorden waarmee hij later ook zoekt.", "In deze stap verzamel je twintig van die vragen. De regel is streng: je schrijft elke vraag letterlijk op, en je ordent nog niets."],
       takeaway: "Een letterlijke vraag zegt wat de klant wil weten. Een trefwoord zegt alleen waar het over gaat.",
       example: {
         kind: "compare",
@@ -95,6 +97,7 @@ export const contentpijlersKiezenScene = buildScene({
       title: "Stap 2: cluster tot thema's",
       badge: "techniek",
       lead: "Kijk hoe twintig losse vragen groepjes worden.",
+      intro: ["Twintig losse vragen zijn nog geen onderwerpen. Je ziet pas waar klanten mee zitten als je vragen die over hetzelfde gaan bij elkaar zet. Zo'n groepje heet een cluster.", "De vraag is wel: wat is \"hetzelfde\"? Voor jou gaan twee vragen misschien over verschillende vakgebieden, terwijl ze voor de klant over dezelfde zorg gaan. In deze stap zie je hoe Studio Noord clustert op het probleem van de klant."],
       takeaway: "Zes tot acht clusters is normaal, en te veel voor pijlers. Dat los je in de volgende stap op.",
       example: {
         kind: "list",
@@ -126,6 +129,7 @@ export const contentpijlersKiezenScene = buildScene({
       title: "Stap 3: toets elk cluster op drie vragen",
       badge: "techniek",
       lead: "Zie welke clusters de drie toetsen halen, en welke niet.",
+      intro: ["Zes tot acht clusters is te veel om elke maand over te schrijven. Je hebt een manier nodig om te kiezen die niet afhangt van wat jij het leukst vindt. Daarvoor gebruik je drie toetsen, elk een ja-of-nee-vraag.", "Elke toets vangt een andere valkuil: onderwerpen die alleen bestaande klanten interesseren, onderwerpen die nergens naartoe leiden, en onderwerpen waar je niets eigens over te zeggen hebt. In deze stap zie je welke clusters van Studio Noord het halen."],
       takeaway: "Drie keer ja is een pijler. Twee keer ja klinkt bijna goed, en gaat toch naar de parkeerplaats.",
       example: {
         kind: "table",
@@ -158,6 +162,7 @@ export const contentpijlersKiezenScene = buildScene({
       title: "Stap 4: schrijf de pijlers uit",
       badge: "techniek",
       lead: "Zie hoe één pijler in vier regels op papier komt.",
+      intro: ["Een pijler die alleen in je hoofd bestaat, verdwijnt zodra het druk wordt. Daarom schrijf je hem uit, kort genoeg om op één A4 te passen en concreet genoeg om er morgen een stuk mee te beginnen.", "Per pijler zijn dat vier regels: een naam, drie vragen, waarom jij en waar het naartoe leidt. Elke regel krijgt later een vaste functie in je briefing. In deze stap zie je hoe dat eruitziet voor één pijler van Studio Noord."],
       takeaway: "Vier regels per pijler, drie tot vijf pijlers: één A4.",
       example: {
         kind: "doc",
@@ -189,6 +194,7 @@ export const contentpijlersKiezenScene = buildScene({
       title: "Studio Noord: vier pijlers, één geparkeerd",
       badge: "voorbeeld",
       lead: "Zie wat er bij de interieurstudio bleef, en wat geparkeerd werd.",
+      intro: ["Nu het hele proces gedaan is, kijk je naar de uitkomst. Studio Noord hield vier pijlers over. Het interessantste is niet wat bleef, maar wat werd geparkeerd: een onderwerp met evenveel vragen als een pijler.", "Dat laat zien waar het bij een pijler echt om draait. Het aantal vragen is niet genoeg. Het gaat erom wie de vraag stelt, en wat die persoon daarna doet."],
       takeaway: "Het aantal vragen is niet genoeg: de vraag moet komen van mensen die daarna iets kopen.",
       example: {
         kind: "compare",
@@ -269,12 +275,12 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
   ],
   objects: [
     { id: "concept", kind: "output", label: "AI-concept", sub: "netjes, en het gemiddelde", about: "De tekst die het model schreef: verzorgd en logisch, maar zonder iets dat alleen jij weet." },
-    { id: "jij", kind: "owner", label: "Jij", sub: "ervaring, voorbeeld, mening", about: "De redacteur die ervaring, een echt voorbeeld, een mening en controle toevoegt." },
-    { id: "stuk", kind: "article", label: "Jouw stuk", sub: "jouw naam erboven", about: "Wat na de redactie overblijft en onder jouw naam verschijnt." },
-    { id: "controle", kind: "eval", label: "Controle", sub: "bronnen, cijfers, citaten", about: "De ronde waarin je elk cijfer, elke naam en elke bron opzoekt of schrapt." },
-    { id: "bron", kind: "document", label: "Bron", sub: "zelf geopend", about: "Het onderzoek of document dat je zelf opent om te zien of een bewering klopt." },
-    { id: "stemprofiel", kind: "document", label: "Stemprofiel", sub: "terugkerende correcties", about: "Waar correcties naartoe gaan die je vaker dan één keer maakt, zodat het model ze zelf toepast." },
-    { id: "verzonnen", kind: "warning", label: "Verzonnen cijfer", sub: "Mira: '60% van de managers'", about: "Een cijfer dat het model toevoegde omdat het goed paste, zonder dat er een bron voor is." },
+    { id: "jij", kind: "owner", label: "Jij", sub: "voegt toe wat alleen jij weet", about: "De redacteur die ervaring, een echt voorbeeld, een mening en controle toevoegt." },
+    { id: "stuk", kind: "article", label: "Jouw stuk", sub: "verschijnt onder jouw naam", about: "Wat na de redactie overblijft en onder jouw naam verschijnt." },
+    { id: "controle", kind: "eval", label: "Controle", sub: "checkt cijfers en bronnen", about: "De ronde waarin je elk cijfer, elke naam en elke bron opzoekt of schrapt." },
+    { id: "bron", kind: "document", label: "Bron", sub: "door jou zelf geopend", about: "Het onderzoek of document dat je zelf opent om te zien of een bewering klopt." },
+    { id: "stemprofiel", kind: "document", label: "Stemprofiel", sub: "bewaart vaste correcties", about: "Waar correcties naartoe gaan die je vaker dan één keer maakt, zodat het model ze zelf toepast." },
+    { id: "verzonnen", kind: "warning", label: "Verzonnen cijfer", sub: "klinkt echt, heeft geen bron", about: "Een cijfer dat het model toevoegde omdat het goed paste, zonder dat er een bron voor is." },
   ],
   perRow: 4,
   opening: {
@@ -290,6 +296,7 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
       title: "Een concept dat niets fout doet",
       badge: "probleem",
       lead: "Kijk naar een AI-concept dat niets fout doet.",
+      intro: ["In de vorige les liet je het model een concept schrijven uit jouw eigen materiaal. Wat eruit komt, ziet er af uit: goed gespeld, logisch opgebouwd, in redelijk Nederlands. Juist daardoor is de verleiding groot om het na één snelle blik te publiceren.", "Het probleem zit niet in wat er fout staat, maar in wat er ontbreekt. Een taalmodel kiest bij elke zin de formulering die het meest waarschijnlijk is, en de meest waarschijnlijke zin over een onderwerp heeft iedereen al eens gelezen. In deze stap zie je dat bij Mira, die nieuwe leidinggevenden begeleidt."],
       takeaway: "Zonder redactie publiceer je het gemiddelde, met jouw naam erboven.",
       example: {
         kind: "doc",
@@ -319,6 +326,7 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
       title: "Ervaring, voorbeelden, mening",
       badge: "techniek",
       lead: "Zie wat jij toevoegt dat het model niet heeft.",
+      intro: ["Redactie is bij AI-content iets anders dan spelfouten verbeteren. Het concept is meestal al foutloos. Wat jij toevoegt, is wat het model niet kan hebben: wat jij zelf hebt gezien, een echte situatie en een oordeel.", "Dat laatste is minder vanzelfsprekend dan het lijkt. Assistenten zijn getraind om behulpzaam en evenwichtig te antwoorden, en kiezen daardoor vaak de veilige middenweg. In deze stap zie je hoe Mira twee zinnen uit haar concept van zichzelf maakt."],
       takeaway: "Een echte situatie en een duidelijke mening maken het concept van jou.",
       example: {
         kind: "compare",
@@ -343,6 +351,7 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
       title: "Controle: alles buiten je materiaal is verdacht",
       badge: "probleem",
       lead: "Zie waar een model vaak iets verzint, en hoe je dat vindt.",
+      intro: ["Een concept kan ook iets bevatten dat niet klopt, terwijl het precies zo klinkt als de rest. Een taalmodel voorspelt welke woorden waarschijnlijk volgen. Het controleert niet of iets waar is.", "Zo'n verzonnen detail heet een hallucinatie. Het duikt voorspelbaar op bij bronnen, cijfers, wetsartikelen, citaten en lokale details, en het past altijd mooi in je betoog. In deze stap zie je waar je moet zoeken, en waarom je de bron altijd zelf opent."],
       takeaway: "Wat niet uit je materiaal kwam, controleer je. Vind je geen bron, dan gaat het eruit.",
       example: {
         kind: "list",
@@ -374,6 +383,7 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
       title: "Een redactiepas in drie rondes",
       badge: "techniek",
       lead: "Zie hoe je een concept drie keer leest, elke keer met één vraag.",
+      intro: ["Wie een concept één keer leest en alles tegelijk wil zien, ziet vooral spelfouten en zinnen die mooier kunnen. De kern die te laat komt of het cijfer zonder bron glipt er dan doorheen.", "Daarom lees je in drie rondes, met één vraag per ronde: eerst als lezer, dan als expert, dan als controleur. In deze stap zie je die drie vragen, en wat je doet met een correctie die steeds terugkomt."],
       takeaway: "Drie rondes, drie vragen. Een correctie die terugkomt, hoort in je stemprofiel.",
       example: {
         kind: "doc",
@@ -406,6 +416,7 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
       title: "Mira: drie rondes op één concept",
       badge: "voorbeeld",
       lead: "Volg Mira door drie rondes op één concept.",
+      intro: ["Tot nu toe zag je de rondes los van elkaar. Nu volg je Mira door één heel concept, over waarom een eerste leidinggevende rol zwaarder voelt dan hij is.", "Let op hoe elke ronde iets anders vindt, en hoe ze in de laatste ronde een cijfer vervangt door een zin die ze zelf kan onderbouwen."],
       takeaway: "Elke ronde heeft één vraag, en daardoor vindt elke ronde iets anders.",
       example: {
         kind: "table",
@@ -491,9 +502,9 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
     { id: "briefing", kind: "prompt", label: "Briefing", sub: "zes regels en een dictaat", about: "Zes antwoorden in zes regels plus vijf minuten ingesproken materiaal: de basis van alles wat volgt." },
     { id: "outline", kind: "chunks", label: "Outline", sub: "elke kop met materiaal", about: "De outline: vijf tot zeven koppen, elk met een verwijzing naar eigen materiaal; hier is de volgorde nog goedkoop te veranderen." },
     { id: "concept", kind: "output", label: "Concept", sub: "meldt wat ontbreekt", about: "De eerste versie van het model, alleen uit jouw materiaal, met een melding van wat ontbrak." },
-    { id: "redactie", kind: "eval", label: "Redactie", sub: "lezer, jij, controle", about: "Ronde 4: de lezer, jij en de controle achter elkaar, tot er iets in staat dat alleen jij kon schrijven." },
-    { id: "artikel", kind: "article", label: "Artikel", sub: "kop, intro, volgende stap", about: "Het publicatieklare stuk van 800 tot 1.200 woorden met een kop, een intro en één volgende stap." },
-    { id: "verspreiding", kind: "calendar", label: "Verspreiding", sub: "twee afgeleiden deze week", about: "Waar en wanneer het stuk verschijnt, en welke twee afgeleiden je er deze week van maakt." },
+    { id: "redactie", kind: "eval", label: "Redactie", sub: "drie keer lezen, één vraag", about: "Ronde 4: de lezer, jij en de controle achter elkaar, tot er iets in staat dat alleen jij kon schrijven." },
+    { id: "artikel", kind: "article", label: "Artikel", sub: "het stuk dat je publiceert", about: "Het publicatieklare stuk van 800 tot 1.200 woorden met een kop, een intro en één volgende stap." },
+    { id: "verspreiding", kind: "calendar", label: "Verspreiding", sub: "waar en wanneer het verschijnt", about: "Waar en wanneer het stuk verschijnt, en welke twee afgeleiden je er deze week van maakt." },
     { id: "correcties", kind: "doc-stack", label: "Correcties", sub: "elke aanpassing in één woord", about: "Een document dat zich vult met elke aanpassing in één woord en later je stemprofiel wordt." },
   ],
   perRow: 4,
@@ -510,6 +521,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Vijf rondes, veertig minuten",
       badge: "idee",
       lead: "Zie de vijf rondes en de tijd die elke ronde krijgt.",
+      intro: ["Je kent nu de losse onderdelen: de briefing, de outline, het concept en de redactiepas. Los van elkaar werken ze. Het gaat mis op de overgangen. Een briefing zonder eigen materiaal valt pas op als het concept leeg klinkt, en een kop zonder materiaal pas als je in de redactie een hele alinea moet herschrijven.", "Hoe later je een fout ontdekt, hoe duurder hij is. Daarom zet je in deze les alles achter elkaar in vijf rondes, elk met één controlevraag die met ja beantwoord moet zijn voordat je doorgaat. Je volgt installatiebedrijf Van Dijk bij één artikel over een warmtepomp in een huis uit 1975."],
       takeaway: "Je gaat pas naar de volgende ronde als de controlevraag met ja is beantwoord.",
       example: {
         kind: "table",
@@ -541,6 +553,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Ronde 1: briefing",
       badge: "techniek",
       lead: "Zie wat er in de briefing moet staan voordat je verdergaat.",
+      intro: ["De eerste ronde bepaalt waar het artikel op kan draaien. In de briefing staan de zes vragen, en daarnaast je eigen materiaal, ingesproken in vijf minuten.", "Eén ding moet er zeker in: een concrete situatie en een mening. Feiten over warmtepompen kent het model zelf. Wat het niet kent, is het huis in Leusden en wat jij vindt dat eerst moet. In deze stap zie je de briefing van Van Dijk."],
       takeaway: "Zonder concrete situatie en mening in je dictaat heeft het artikel niets om op te draaien.",
       example: {
         kind: "doc",
@@ -577,6 +590,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Ronde 2: outline",
       badge: "techniek",
       lead: "Lees de outline als de lezer, en kijk of elke kop materiaal heeft.",
+      intro: ["Voordat er tekst is, vraag je om een outline: het skelet van het artikel, met per kop één zin en een verwijzing naar je materiaal. Hier is veranderen nog goedkoop. Een kop verplaatsen kost een regel, geen herschrijving.", "De belangrijkste controle in deze ronde is de vraag of elke kop eigen materiaal heeft. Een kop zonder materiaal wordt in het concept bijna altijd algemene tekst, met kans op een verzonnen detail. In deze stap zie je hoe je die kop vindt."],
       takeaway: "In de outline kost een andere volgorde tien seconden. In de tekst kost het veel meer.",
       example: {
         kind: "list",
@@ -608,6 +622,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Ronde 3: concept",
       badge: "techniek",
       lead: "Vraag om het concept, met de harde regel erbij.",
+      intro: ["Pas in de derde ronde schrijft het model tekst. Dat gaat snel: een paar minuten. Wat het verschil maakt, is wat je meegeeft: de goedgekeurde outline, voorbeelden van je toon en één harde regel.", "Die regel luidt: schrijf alleen uit mijn materiaal, en meld wat ontbreekt in plaats van het in te vullen. Zo worden de gaten zichtbaar, en kun jij beslissen of je ze vult of weglaat."],
       takeaway: "Het model vult de gaten niet zelf in, maar zegt waar ze zitten.",
       example: {
         kind: "chat",
@@ -627,7 +642,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       ],
       callout: { title: "Lees eerst of het de vraag beantwoordt", body: "Als het antwoord nee is, ga je terug naar de outline, niet naar de tekst. Een concept repareren dat de verkeerde kant op gaat, kost meer dan het opnieuw laten schrijven vanuit een betere outline." },
       story: [
-        { at: "concept", flow: [["outline", "concept", "response"]], tag: "voorbeeld", say: "Vraag om het concept vanuit de goedgekeurde outline. Alleen uit je materiaal, en meld wat ontbreekt.", lines: ["AI: 'Ik mis het bouwjaar van het huis in Leusden en de gasrekening van vóór de ombouw.'", "Eigenaar: 'Bouwjaar 1974. De rekening weet ik niet, die laat je weg.'"] },
+        { at: "concept", flow: [["outline", "concept", "response"]], tag: "voorbeeld", say: "Vraag om het concept vanuit de goedgekeurde outline, met twee eigen teksten als voorbeeld van je toon. Voorbeelden meegeven heet few-shot prompting. De harde regel: alleen uit je materiaal, en meld wat ontbreekt.", lines: ["AI: 'Ik mis het bouwjaar van het huis in Leusden en de gasrekening van vóór de ombouw.'", "Eigenaar: 'Bouwjaar 1974. De rekening weet ik niet, die laat je weg.'"] },
         { at: "correcties", show: ["correcties"], state: { concept: "ok" }, say: "Terwijl het model schrijft, open je een leeg document met de titel 'Correcties'. Dat vul je in de volgende ronde; na een paar artikelen zie je erin wat het model steeds verkeerd doet." },
         { at: "concept", tag: "vraag", say: "Controle: heeft het model gemeld wat het miste? Zo niet, vraag er eerst naar voordat je verder leest." },
       ],
@@ -638,6 +653,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Ronde 4: redactie en factcheck",
       badge: "techniek",
       lead: "Zie hoe de redactiepas uit de vorige les een correctiedocument oplevert.",
+      intro: ["In ronde vier wordt het concept van jou. Je doet de redactiepas uit de vorige les: eerst als lezer, dan als expert, dan als controleur van elk cijfer, elke bron en elke naam.", "Er komt één gewoonte bij: elke aanpassing noteer je met één woord in een correctiedocument. Na een paar artikelen zie je daarin wat het model steeds verkeerd doet. Dat wordt de basis van je stemprofiel."],
       takeaway: "Eén woord per aanpassing is genoeg om na een paar artikelen te zien wat steeds terugkomt.",
       example: {
         kind: "doc",
@@ -674,6 +690,7 @@ export const schrijfEenArtikelInVijfRondesScene = buildScene({
       title: "Ronde 5: publicatieklaar",
       badge: "techniek",
       lead: "Zie hoe kop, intro en slot het artikel klaarmaken voor de lezer.",
+      intro: ["Een goed artikel dat niemand opent, doet niets. In de laatste ronde maak je het klaar voor de lezer: de kop, de eerste twee zinnen en het slot.", "De kop is de vraag die de lezer zelf zou intypen, en de intro laat in twee zinnen zien dat het over zijn situatie gaat. Daarna leg je vast waar en wanneer het verschijnt. In deze stap zie je het verschil tussen de kop uit het concept en de kop die Van Dijk publiceert."],
       takeaway: "De kop is de vraag van de lezer, en de intro zegt meteen dat het over zijn situatie gaat.",
       example: {
         kind: "compare",
@@ -752,12 +769,12 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
     "Wat twee keer voorkomt wordt een regel die iets uitsluit; de rest gaat in het logboek.",
   ],
   objects: [
-    { id: "profiel", kind: "document", label: "Stemprofiel", sub: "v1 is een hypothese", about: "Het document met regels over hoe jij klinkt; v1 is een gok die je hier op de proef stelt." },
-    { id: "opdrachten", kind: "chunks", label: "Drie opdrachten", sub: "post, klantmail, intro", about: "Drie echte schrijfopdrachten in verschillende vormen, elk met een paar regels eigen materiaal." },
-    { id: "assistent", kind: "assistant", label: "Assistent", sub: "schrijft, zonder bijsturen", about: "Het project waarin het profiel staat; het schrijft de opdrachten zonder extra aanwijzingen." },
-    { id: "teksten", kind: "output", label: "Drie teksten", sub: "onder elkaar in één document", about: "De drie uitkomsten onder elkaar, zodat je ze in één keer kunt markeren." },
-    { id: "markeringen", kind: "eval", label: "Markeringen", sub: "woord, ritme, structuur, toon", about: "Elke plek die niet klinkt als jij, met één woord erachter: woord, ritme, structuur of toon." },
-    { id: "logboek", kind: "archive", label: "Logboek", sub: "wat één keer voorkwam", about: "Markeringen die één keer voorkwamen; komen ze terug, dan worden ze alsnog een regel." },
+    { id: "profiel", kind: "document", label: "Stemprofiel", sub: "regels voor hoe jij klinkt", about: "Het document met regels over hoe jij klinkt; v1 is een gok die je hier op de proef stelt." },
+    { id: "opdrachten", kind: "chunks", label: "Drie opdrachten", sub: "drie echte schrijfklussen", about: "Drie echte schrijfopdrachten in verschillende vormen, elk met een paar regels eigen materiaal." },
+    { id: "assistent", kind: "assistant", label: "Assistent", sub: "schrijft met het profiel", about: "Het project waarin het profiel staat; het schrijft de opdrachten zonder extra aanwijzingen." },
+    { id: "teksten", kind: "output", label: "Drie teksten", sub: "wat het model ervan maakte", about: "De drie uitkomsten onder elkaar, zodat je ze in één keer kunt markeren." },
+    { id: "markeringen", kind: "eval", label: "Markeringen", sub: "wat niet klinkt als jij", about: "Elke plek die niet klinkt als jij, met één woord erachter: woord, ritme, structuur of toon." },
+    { id: "logboek", kind: "archive", label: "Logboek", sub: "bewaart losse markeringen", about: "Markeringen die één keer voorkwamen; komen ze terug, dan worden ze alsnog een regel." },
   ],
   perRow: 4,
   opening: {
@@ -773,6 +790,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
       title: "Een profiel is een hypothese",
       badge: "idee",
       lead: "Zie waarom een eerste stemprofiel nog een gok is.",
+      intro: ["In de vorige les bouwde je een stemprofiel: een document met regels over hoe jij klinkt, zodat een model in jouw toon kan schrijven. Op papier ziet zo'n profiel er snel goed uit. Regels als \"kort en direct\" of \"vriendelijk en deskundig\" klinken helder.", "Maar een model leest die regels niet zoals jij. Wat voor jou nuchter en behulpzaam betekent, kan bij het model uitkomen op uitroeptekens en beloftes. Een eerste profiel is daarom een hypothese: een gok over hoe je klinkt, die je pas kunt beoordelen als het model ermee schrijft. In deze les test installatiebedrijf Van Dijk die gok."],
       takeaway: "Je test het profiel, niet de tekst. Daarom verbeter je in deze oefening geen enkele zin.",
       example: {
         kind: "doc",
@@ -802,6 +820,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
       title: "Stap 1: drie opdrachten in drie vormen",
       badge: "techniek",
       lead: "Kies drie opdrachten in drie verschillende vormen.",
+      intro: ["Een test zegt alleen iets als hij lijkt op het echte werk. Je kiest daarom drie opdrachten die je deze maand werkelijk zou geven, elk met een paar regels eigen materiaal.", "De drie opdrachten hebben elk een andere vorm. Een post, een mail aan een twijfelende klant en een FAQ-antwoord vragen elk iets anders van je stem. Zo zie je of het profiel overal werkt, of alleen bij de vorm waarvoor je het bedacht."],
       takeaway: "Drie vormen laten zien of het profiel ook bij een mail werkt, en niet alleen bij een post.",
       example: {
         kind: "table",
@@ -829,6 +848,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
       title: "Stap 2: laten schrijven, zonder bijsturen",
       badge: "techniek",
       lead: "Laat het model de drie opdrachten schrijven, en stuur niet bij.",
+      intro: ["Nu laat je het model de drie opdrachten schrijven, in het project waar je profiel staat. Een project is in assistenten als ChatGPT en Claude een vaste werkruimte met eigen instructies, die bij elk gesprek automatisch meegaan.", "De regel in deze stap is lastig: je stuurt niet bij. Ook als een tekst duidelijk mis is, zeg je niet \"maak het rustiger\". Je wilt weten wat het profiel doet, niet wat jij er in het gesprek nog aan kunt redden."],
       takeaway: "Je test het profiel, niet je vaardigheid om bij te sturen.",
       example: {
         kind: "chat",
@@ -856,6 +876,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
       title: "Stap 3: markeren, niet verbeteren",
       badge: "probleem",
       lead: "Markeer wat niet klinkt als jij, en verbeter niets.",
+      intro: ["De teksten liggen er, en sommige zinnen klinken duidelijk niet als jij. De reflex is om ze even snel te herschrijven. Dat voelt productief, maar het lost alleen deze ene tekst op. Volgende maand maakt het model dezelfde fout, en herschrijf je opnieuw.", "Daarom markeer je in deze stap alleen. Bij elke plek die niet klopt, schrijf je één woord: woord, ritme, structuur of toon. Die markeringen zijn de informatie waarmee je het profiel verbetert."],
       takeaway: "Elke zin blijft staan zoals hij was. Alleen het woord erachter is nieuw.",
       example: {
         kind: "doc",
@@ -888,6 +909,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
       title: "Stap 4: markeringen worden regels",
       badge: "techniek",
       lead: "Zie welke markeringen een regel worden, en welke in het logboek blijven.",
+      intro: ["Een lijst met markeringen is nog geen beter profiel. In deze stap vertaal je ze naar regels. De vuistregel: wat twee keer of vaker voorkomt, wordt een regel; wat één keer voorkwam, gaat in een logboek.", "Een goede regel sluit iets uit, en laat waar het kan met een voorbeeld zien wat fout en goed is. Voorbeelden meegeven heet few-shot prompting: je laat het model zien wat je bedoelt, in plaats van het te omschrijven."],
       takeaway: "Wat twee keer voorkomt, wordt een regel die iets uitsluit. De rest wacht in het logboek.",
       example: {
         kind: "table",
@@ -907,7 +929,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
         "Groepeer de markeringen per categorie. Alles wat twee keer of vaker voorkomt, wordt een regel. Een regel moet iets uitsluiten en, waar het kan, een voorbeeld hebben van goed en fout.",
         "Markeringen die één keer voorkomen, laat je staan in het logboek. Komt dezelfde markering bij het volgende concept terug, dan is het alsnog een regel. Werk de regels in het profiel en verhoog het versienummer.",
         "Waarom een voorbeeld van fout en goed: een model volgt een voorbeeld in de prompt vaak beter dan een omschrijving. Dat heet few-shot prompting: je laat zien wat je bedoelt in plaats van het uit te leggen. \"Geen zinnen over hoe wij ons voelen\" is een regel; \"Fout: we zijn enorm trots. Goed: de vergaderzaal wordt nu vier dagen per week gebruikt\" laat het model zien welke kant het op moet.",
-        "Waarom pas bij twee keer: één markering kan toeval zijn, of een gevolg van die ene opdracht. Elke losse markering meteen een regel maken, levert een profiel met tientallen regels op dat het model niet meer allemaal tegelijk volgt. Een kort profiel met regels die echt terugkomen, werkt beter.",
+        "Waarom pas bij twee keer: één markering kan toeval zijn, of een gevolg van die ene opdracht. Elke losse markering meteen een regel maken, levert een profiel met tientallen regels op, en hoe meer regels er tegelijk gelden, hoe vaker een model er een paar over het hoofd ziet. Een kort profiel met regels die echt terugkomen, werkt beter.",
       ],
       callout: { title: "Van markering naar regel", body: "Drie keer \"toon: te enthousiast\" wordt: geen uitroeptekens, geen zinnen over hoe wij ons voelen over een project. Fout: 'We zijn enorm trots op het resultaat.' Goed: 'De vergaderzaal wordt nu vier dagen per week gebruikt.'" },
       story: [
@@ -921,6 +943,7 @@ export const hetProfielTestenEnBijstellenScene = buildScene({
       title: "Stap 5: opnieuw, en tellen",
       badge: "voorbeeld",
       lead: "Geef dezelfde opdrachten opnieuw, met v2, en tel de markeringen.",
+      intro: ["Of versie twee beter is, weet je pas als je opnieuw test. Je geeft dezelfde drie opdrachten, nu met het bijgestelde profiel, en je telt de markeringen.", "Bij Van Dijk zie je wat er veranderde tussen v1 en v2, en waarom één positieve regel net zo belangrijk was als vijftien verboden woorden."],
       takeaway: "v1 beschrijft hoe je wilt klinken. v2 zegt wat het model wel en niet mag doen.",
       example: {
         kind: "compare",
@@ -1001,12 +1024,12 @@ export const merkconsistentieInBeeldScene = buildScene({
     "De lijntest: een buitenstaander mag de gegenereerde beelden niet zomaar kunnen aanwijzen.",
   ],
   objects: [
-    { id: "referenties", kind: "image", label: "Referenties", sub: "tien goede, vijf foute", about: "Beelden die je al gebruikt: tien die bij je passen en vijf die dat eigenlijk niet doen." },
-    { id: "regels", kind: "palette", label: "Beeldstijlgids", sub: "Van Dijk: gedempt, koel", about: "Vijf zinnen over kleur, licht, compositie, onderwerp en wat nooit mag." },
-    { id: "kop", kind: "prompt", label: "Vaste briefingkop", sub: "alleen het beeld wisselt", about: "De vaste tekst bovenaan elke beeldopdracht, zodat per beeld alleen onderwerp en compositie wisselen." },
-    { id: "generator", kind: "ai-model", label: "Beeldgenerator", sub: "maximaal drie rondes", about: "Het programma dat de beelden maakt; per beeld krijgt het maximaal drie rondes." },
-    { id: "beelden", kind: "canvas", label: "Drie beelden", sub: "kopbeeld, citaat, nieuwsbrief", about: "De drie gegenereerde beelden voor drie doelen, die samen één stijl moeten hebben." },
-    { id: "lijntest", kind: "eval", label: "Lijntest", sub: "wie wijst ze aan?", about: "Een buitenstaander die in het raster aanwijst welke beelden gegenereerd zijn." },
+    { id: "referenties", kind: "image", label: "Referenties", sub: "beelden die je al hebt", about: "Beelden die je al gebruikt: tien die bij je passen en vijf die dat eigenlijk niet doen." },
+    { id: "regels", kind: "palette", label: "Beeldstijlgids", sub: "vijf regels voor je beeld", about: "Vijf zinnen over kleur, licht, compositie, onderwerp en wat nooit mag." },
+    { id: "kop", kind: "prompt", label: "Vaste briefingkop", sub: "vaste kop van elke opdracht", about: "De vaste tekst bovenaan elke beeldopdracht, zodat per beeld alleen onderwerp en compositie wisselen." },
+    { id: "generator", kind: "ai-model", label: "Beeldgenerator", sub: "maakt beeld uit je briefing", about: "Het programma dat de beelden maakt; per beeld krijgt het maximaal drie rondes." },
+    { id: "beelden", kind: "canvas", label: "Drie beelden", sub: "drie doelen, één stijl", about: "De drie gegenereerde beelden voor drie doelen, die samen één stijl moeten hebben." },
+    { id: "lijntest", kind: "eval", label: "Lijntest", sub: "herkent iemand de AI-beelden?", about: "Een buitenstaander die in het raster aanwijst welke beelden gegenereerd zijn." },
   ],
   perRow: 4,
   opening: {
@@ -1022,6 +1045,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       title: "Tien beelden die bij elkaar horen",
       badge: "probleem",
       lead: "Kijk wat er gebeurt als elk beeld zonder vaste regels wordt gemaakt.",
+      intro: ["In de vorige les leerde je één beeld briefen in vier onderdelen. Dat levert een goed beeld op. Maar content bestaat uit tientallen beelden per maand, en die moeten bij elkaar horen.", "Zonder vaste regels kiest de generator bij elk beeld opnieuw het licht, de kleur en de sfeer. Het ene beeld is warm en goudkleurig, het volgende koel en strak. Wie je posts achter elkaar ziet, herkent geen bedrijf meer. Merkconsistentie betekent dat iemand je beelden herkent voordat hij je naam leest. In deze les volg je installatiebedrijf Van Dijk van losse beelden naar een vaste beeldstijl."],
       takeaway: "Eén goed beeld is makkelijk. Tien beelden die bij elkaar horen, vragen om vaste regels.",
       example: {
         kind: "list",
@@ -1037,12 +1061,12 @@ export const merkconsistentieInBeeldScene = buildScene({
       },
       body: [
         "Eén goed beeld is geen probleem. Tien beelden die bij elkaar horen wel. Zonder vaste regels krijgt elk beeld een ander licht, een andere kleur en een andere sfeer, en lijken je posts van tien verschillende bedrijven te komen.",
-        "Dat komt doordat een beeldgenerator bij elke opdracht opnieuw begint. Hij onthoudt niet wat hij vorige week voor je maakte. Wat je niet vastlegt, kiest hij elke keer opnieuw, en elke keer anders. Bij Van Dijk werd het gouden avondlicht, dan een felblauwe lucht, dan zwart-wit.",
+        "Dat komt doordat een beeldgenerator bij elke opdracht in principe opnieuw begint. Tenzij je zelf een stijl of referentiebeeld meegeeft, weet hij niet wat hij vorige week voor je maakte. Wat je niet vastlegt, kiest hij elke keer opnieuw, en elke keer anders. Bij Van Dijk werd het gouden avondlicht, dan een felblauwe lucht, dan zwart-wit.",
         "Merkconsistentie betekent dat iemand je beelden herkent voordat hij je naam leest. Dat bouw je niet op met één mooi beeld, maar met herhaling: hetzelfde licht, dezelfde kleuren, hetzelfde soort onderwerp. In een huisstijl heet dit de beeldstijl, en in deze les leg je hem vast in vijf regels.",
       ],
       story: [
         { at: "beelden", flow: [["generator", "beelden", "response"]], state: { beelden: "warn" }, tag: "voorbeeld", say: "Van Dijk liet de generator vier beelden maken, zonder vaste regels.", lines: ["Kopbeeld: warmtepomp in gouden avondlicht", "Citaatpost: felblauwe lucht en een glanzend product", "Nieuwsbrief: lachende monteur met een gegenereerd gezicht", "Artikel: zwart-wit close-up van een koperen leiding"] },
-        { at: "beelden", tag: "let-op", say: "Een beeldgenerator begint bij elke opdracht opnieuw en onthoudt niets van vorige week. Wat je niet vastlegt, kiest hij elke keer anders. Je posts lijken dan van tien verschillende bedrijven te komen." },
+        { at: "beelden", tag: "let-op", say: "Een beeldgenerator begint bij elke opdracht in principe opnieuw. Wat jij niet vastlegt, kiest hij elke keer anders, met wat het vaakst voorkwam in zijn trainingsbeelden. Je posts lijken dan van tien verschillende bedrijven te komen." },
       ],
     },
     {
@@ -1050,6 +1074,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       title: "Stap 1: verzamel wat je al hebt",
       badge: "techniek",
       lead: "Begin bij beelden die je al hebt, goede en foute.",
+      intro: ["Een beeldstijl bedenk je niet uit het niets. Je haalt hem uit beelden die je al hebt: foto's die je goed vindt en die passen bij wat je in het echt laat zien.", "Je verzamelt ze in één raster, in het vak een moodboard. Daarnaast leg je een paar beelden die je wel gebruikte maar die eigenlijk niet bij je passen. Juist het verschil tussen die twee groepen vertelt je wat je stijl is."],
       takeaway: "Wat de foute beelden gemeen hebben, is het begin van je nooit-regel.",
       example: {
         kind: "compare",
@@ -1074,6 +1099,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       title: "Stap 2: vijf regels die iets uitsluiten",
       badge: "techniek",
       lead: "Schrijf vijf regels en test ze tegen je eigen goede beelden.",
+      intro: ["Uit het moodboard schrijf je vijf regels: kleur, licht, compositie, onderwerp en wat nooit mag. Eén zin per regel.", "Een regel is pas bruikbaar als hij iets uitsluit. \"Warm en professioneel\" klinkt goed, maar de generator denkt dat al te doen. Daarom test je elke regel tegen je eigen goede beelden: breekt een regel veel van je beste foto's, dan beschrijft hij niet hoe jij eruitziet."],
       takeaway: "Een regel die meerdere goede beelden breekt, beschrijft niet hoe jij eruitziet.",
       example: {
         kind: "table",
@@ -1105,6 +1131,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       title: "Stap 3 en 4: vaste kop, drie doelen",
       badge: "techniek",
       lead: "Zie hoe de regels een vaste kop worden, en per beeld alleen het onderwerp wisselt.",
+      intro: ["Regels in een document helpen pas als ze bij elke opdracht meegaan. Daarom worden de vijf regels de vaste kop van elke beeldbriefing. Zo'n vaste prompt met open plekken heet een prompttemplate.", "Onder de kop schrijf je per beeld alleen wat wisselt: het onderwerp en de compositie. In deze stap maak je zo drie beelden voor drie doelen, die samen één stijl moeten hebben."],
       takeaway: "De vaste regels plak je elke keer; alleen wat eronder staat is nieuw.",
       example: {
         kind: "doc",
@@ -1139,6 +1166,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       title: "Stap 5: de lijntest",
       badge: "techniek",
       lead: "Laat een buitenstaander aanwijzen welke beelden gegenereerd zijn.",
+      intro: ["Jij kent je beelden te goed om ze eerlijk te beoordelen. Je ziet wat je wilt zien. Daarom laat je iemand anders kijken, iemand die je merk niet kent.", "Die buitenstaander krijgt een raster van echte en gegenereerde beelden en wijst aan welke gegenereerd zijn. Het gaat niet om misleiden, maar om de vraag of de stijl klopt. Wat hem opvalt, is een regel die nog niet in je stijlgids staat."],
       takeaway: "Wat de buitenstaander opvalt, is precies de regel die nog niet op papier stond.",
       example: {
         kind: "chat",
@@ -1167,6 +1195,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       title: "Van Dijk: geen glanzend product meer",
       badge: "voorbeeld",
       lead: "Zie hoe de beelden van Van Dijk veranderden met de stijlgids.",
+      intro: ["Nu zie je het resultaat bij Van Dijk. Eerst gebruikte het bedrijf beelden uit de catalogus van de fabrikant. Na de stijlgids passen de gegenereerde beelden naast de telefoonfoto's van de monteurs.", "Twee dingen veranderen daarbij niet: wat iets moet bewijzen blijft een echte foto, en bij gegenereerd beeld vermeld je dat het met AI gemaakt is."],
       takeaway: "De gegenereerde beelden vallen niet meer op, omdat ze dezelfde regels volgen als de echte foto's.",
       example: {
         kind: "compare",
@@ -1178,12 +1207,14 @@ export const merkconsistentieInBeeldScene = buildScene({
       },
       body: [
         "Van Dijk gebruikte beeld uit de catalogus van de fabrikant: glanzende warmtepompen tegen een witte muur. De stijlgids werd: kleur gedempt en koel, licht bewolkt daglicht of een werklamp, dichtbij op handen en materiaal, een installatie halverwege het werk, nooit een glanzend product op een witte achtergrond en nooit een gegenereerd gezicht.",
-        "Drie gegenereerde beelden voor artikelkoppen passen nu naast de eigen telefoonfoto's van de monteurs. De echte foto's blijven het bewijs.",
+        "Drie gegenereerde beelden voor artikelkoppen passen nu naast de eigen telefoonfoto's van de monteurs. De echte foto's blijven het bewijs: wat laat zien dat Van Dijk iets echt gedaan heeft, is nooit gegenereerd.",
+        "Juist omdat de gegenereerde beelden niet meer opvallen, zet je erbij dat ze met AI gemaakt zijn. De AI-verordening verplicht sinds 2 augustus 2026 wie een deepfake publiceert om te vermelden dat het beeld kunstmatig is. Een deepfake is gegenereerd beeld dat lijkt op bestaande personen, plaatsen of gebeurtenissen en ten onrechte voor echt kan doorgaan. Of een realistisch kopbeeld daaronder valt, hangt van het beeld af; een korte vermelding als \"beeld gemaakt met AI\" is eenvoudig en voorkomt dat een klant zich bedrogen voelt.",
+        "Twee dingen om te weten over rechten. In de EU geldt als uitgangspunt dat auteursrecht een eigen intellectuele schepping van een mens vereist. Een beeld dat puur uit een prompt komt, is daardoor waarschijnlijk niet beschermd, en een ander mag het dan in principe overnemen. En wat jij met een gegenereerd beeld mag doen, staat in de gebruiksvoorwaarden van je generator. Lees die voordat je beelden commercieel gebruikt.",
       ],
       callout: { title: "Echte foto's volgen dezelfde regels", body: "Geef de stijlgids aan wie bij jullie foto's maakt met de telefoon: dezelfde vijf regels, dezelfde lijntest. Dan hoort alles bij elkaar, en zie je het verschil tussen echt en gegenereerd alleen nog aan wat erop staat." },
       story: [
         { at: "regels", highlight: ["regels"], state: { regels: "ok" }, tag: "voorbeeld", say: "Van Dijk gebruikte beeld uit de catalogus van de fabrikant. De stijlgids maakte daar een einde aan.", lines: ["Voorheen: glanzende warmtepomp tegen een witte muur", "Nu: gedempt en koel, bewolkt daglicht, dichtbij op handen en materiaal", "Nooit: een glanzend product op wit, of een gegenereerd gezicht"] },
-        { at: "beelden", flow: [["referenties", "lijntest", "data"], ["beelden", "lijntest", "data"]], state: { beelden: "ok", lijntest: "ok" }, say: "Drie gegenereerde kopbeelden passen nu naast de telefoonfoto's van de monteurs. De echte foto's blijven het bewijs." },
+        { at: "beelden", flow: [["referenties", "lijntest", "data"], ["beelden", "lijntest", "data"]], state: { beelden: "ok", lijntest: "ok" }, say: "Drie gegenereerde kopbeelden passen nu naast de telefoonfoto's van de monteurs. De echte foto's blijven het bewijs. Omdat de gegenereerde niet meer opvallen, staat erbij dat ze met AI gemaakt zijn." },
         { at: "referenties", say: "Geef de stijlgids ook aan wie bij jullie foto's maakt met de telefoon. Dan hoort alles bij elkaar, gegenereerd en echt." },
       ],
     },
@@ -1220,7 +1251,7 @@ export const merkconsistentieInBeeldScene = buildScene({
       badge: "samenvatting",
       lead: "Merkconsistentie in beeld, nog één keer op een rij.",
       takeaway: "Vijf regels uit je eigen beelden, een vaste kop, en de lijntest als controle.",
-      body: ["Een beeldgenerator onthoudt niets tussen opdrachten, dus consistentie komt uit vijf regels die iets uitsluiten: kleur, licht, compositie, onderwerp, nooit. Leid de regels af uit een moodboard van beelden die je al goed vindt, en test ze ertegen. De regels worden een vaste briefingkop, een prompttemplate; per beeld wisselen alleen onderwerp en compositie. De lijntest is een blinde test: een buitenstaander mag de gegenereerde beelden niet zomaar kunnen aanwijzen, en wat hem opvalt, wordt je volgende regel."],
+      body: ["Een beeldgenerator begint bij elke opdracht in principe opnieuw, dus consistentie komt uit vijf regels die iets uitsluiten: kleur, licht, compositie, onderwerp, nooit. Leid de regels af uit een moodboard van beelden die je al goed vindt, en test ze ertegen. De regels worden een vaste briefingkop, een prompttemplate; per beeld wisselen alleen onderwerp en compositie. De lijntest is een blinde test: een buitenstaander mag de gegenereerde beelden niet zomaar kunnen aanwijzen, en wat hem opvalt, wordt je volgende regel."],
       story: [
         { at: "regels", flow: "all", state: { referenties: "ok", regels: "ok", kop: "ok", generator: "idle", beelden: "ok", lijntest: "ok" }, tag: "definitie", say: "Consistentie komt uit vijf regels die iets uitsluiten: kleur, licht, compositie, onderwerp en nooit." },
         { at: "kop", say: "Leid de regels af uit beelden die je al goed vindt, en maak er een vaste briefingkop van. Per beeld wisselen alleen onderwerp en compositie." },
@@ -1241,13 +1272,13 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
     "Waarom ondertitels standaard zijn en wat je er altijd zelf in controleert.",
   ],
   objects: [
-    { id: "opname", kind: "video", label: "Lange opname", sub: "twintig minuten gesprek", about: "Een gesprek van twintig minuten waarin iemand jou vragen stelt: de bron van alle clips." },
-    { id: "transcript", kind: "voice", label: "Transcript", sub: "met tijdstempels", about: "De uitgeschreven tekst van de opname, met tijdstempels om op de seconde te knippen." },
-    { id: "assistent", kind: "assistant", label: "Assistent", sub: "vijftien kandidaten", about: "Zoekt in het transcript naar afgeronde stukjes en levert vijftien kandidaten met een reden." },
-    { id: "momenten", kind: "reranker", label: "Momenten", sub: "jij kiest er tien", about: "De kandidaten waaruit jij de tien kiest die voor je klanten tellen." },
+    { id: "opname", kind: "video", label: "Lange opname", sub: "de bron van alle clips", about: "Een gesprek van twintig minuten waarin iemand jou vragen stelt: de bron van alle clips." },
+    { id: "transcript", kind: "voice", label: "Transcript", sub: "uitgeschreven, met tijden", about: "De uitgeschreven tekst van de opname, met tijdstempels om op de seconde te knippen." },
+    { id: "assistent", kind: "assistant", label: "Assistent", sub: "zoekt korte, losse stukjes", about: "Zoekt in het transcript naar afgeronde stukjes en levert vijftien kandidaten met een reden." },
+    { id: "momenten", kind: "reranker", label: "Momenten", sub: "kandidaten, jij kiest tien", about: "De kandidaten waaruit jij de tien kiest die voor je klanten tellen." },
     { id: "clip", kind: "video", label: "Clip", sub: "begint midden in de kern", about: "Een fragment van dertig tot negentig seconden dat op zichzelf staat." },
-    { id: "ondertitels", kind: "eval", label: "Ondertitels", sub: "namen, cijfers, vaktermen", about: "De automatische tekst onder de clip, die je altijd nakijkt op namen, cijfers en vaktermen." },
-    { id: "reeks", kind: "calendar", label: "Plaatsen", sub: "één per keer, als reeks", about: "Het schema waarin de tien clips één voor één verschijnen, verspreid over weken." },
+    { id: "ondertitels", kind: "eval", label: "Ondertitels", sub: "tekst onder beeld, nagekeken", about: "De automatische tekst onder de clip, die je altijd nakijkt op namen, cijfers en vaktermen." },
+    { id: "reeks", kind: "calendar", label: "Plaatsen", sub: "clips gespreid over weken", about: "Het schema waarin de tien clips één voor één verschijnen, verspreid over weken." },
   ],
   perRow: 4,
   opening: {
@@ -1263,6 +1294,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
       title: "Eén opname, tien clips",
       badge: "idee",
       lead: "Vergelijk tien keer opnemen met één gesprek.",
+      intro: ["In de vorige les maakte je één korte video: script, storyboard, opname. Dat werkt, maar het kost elke keer voorbereiding. Wie zo tien video's per maand wil maken, staat tien keer voor de camera en zegt tien keer \"nog één take\". Bij de meeste ondernemers stopt het daar na een paar weken.", "Er is een snellere route. Korte video's van dertig tot negentig seconden heten in het vak short-form video: het formaat van Instagram Reels, YouTube Shorts en TikTok. Die hoef je niet los op te nemen. Je kunt ze knippen uit één langer gesprek. In deze les volg je installatiebedrijf Van Dijk van één opname naar tien clips."],
       takeaway: "Het werk zit in één opname; de clips zijn daarna knipwerk.",
       example: {
         kind: "compare",
@@ -1287,6 +1319,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
       title: "Een gesprek, geen monoloog",
       badge: "techniek",
       lead: "Zie waarom een gesprek betere clips oplevert dan een monoloog.",
+      intro: ["De kwaliteit van de clips hangt af van de opname. Een monoloog die je zelf begint, wordt al snel een presentatie: lange zinnen, een aanloop, een samenvatting aan het eind. Dat knipt slecht.", "Een gesprek werkt anders. Op een vraag geef je een kort antwoord, in de woorden die je ook tegen een klant zou gebruiken. Elk antwoord kan al een clip zijn. In deze stap zie je hoe je zo'n gesprek opzet, en waarom je de vragen voorbereidt maar de antwoorden niet."],
       takeaway: "Antwoorden op vragen zijn kort en spontaan, en elk antwoord kan al een clip zijn.",
       example: {
         kind: "chat",
@@ -1315,6 +1348,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
       title: "Momenten: het model vindt, jij kiest",
       badge: "techniek",
       lead: "Laat het model momenten vinden, en kies er zelf tien.",
+      intro: ["Twintig minuten opname bevat misschien tien goede clips, maar die moet je eerst vinden. Alles terugkijken kost een middag. Hier helpt het model: het leest het transcript, de uitgeschreven tekst met tijdstempels, en zoekt stukjes die op zichzelf staan.", "Het model vindt vlot afgeronde stukjes van de juiste lengte. Wat het niet weet, is welke daarvan voor jouw klanten tellen. Daarom laat je het kandidaten voorstellen, en kies je zelf."],
       takeaway: "Het model vindt afgeronde stukjes. Jij weet welke voor je klanten tellen.",
       example: {
         kind: "table",
@@ -1347,6 +1381,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
       title: "Knippen: begin midden in de kern",
       badge: "techniek",
       lead: "Zie waar een clip moet beginnen.",
+      intro: ["Een goed moment kan toch een slechte clip worden, als hij op de verkeerde plek begint. Wie door een tijdlijn scrolt, beslist in een paar seconden of hij blijft kijken.", "Daarom knip je niet bij de vraag of bij de aanloop, maar bij de zin die het antwoord is. In deze stap zie je waar de clip van Van Dijk over afraden begint."],
       takeaway: "De eerste zin is het antwoord, dus wie even kijkt, weet meteen waar het over gaat.",
       example: {
         kind: "compare",
@@ -1357,7 +1392,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
         takeaway: "De eerste zin is het antwoord, dus wie twee seconden kijkt, weet waar het over gaat.",
       },
       body: [
-        "Knip zo dat de clip begint midden in de kern. Niet bij de vraag, niet bij \"nou, dat is een goede vraag\", maar bij de zin die het antwoord is. De eerste twee seconden bepalen of iemand blijft. Die openingszin heet in het vak de hook: de zin die de kijker laat stoppen met scrollen.",
+        "Knip zo dat de clip begint midden in de kern. Niet bij de vraag, niet bij \"nou, dat is een goede vraag\", maar bij de zin die het antwoord is. De eerste seconden bepalen vaak of iemand blijft. Die openingszin heet in het vak de hook: de zin die de kijker laat stoppen met scrollen.",
         "Elke clip moet op zichzelf staan: wie hem ziet, heeft de rest van de opname niet gezien en gaat hem ook niet zoeken.",
       ],
       story: [
@@ -1370,6 +1405,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
       title: "Ondertitels: standaard, en altijd gecontroleerd",
       badge: "probleem",
       lead: "Zie waarom ondertitels standaard zijn, en waar ze misgaan.",
+      intro: ["Ondertitels horen op elke clip. Veel mensen kijken zonder geluid, en voor wie doof of slechthorend is, zijn ze de enige manier om te volgen wat je zegt. Gelukkig maken de meeste tools ze automatisch, met spraakherkenning.", "Juist daar zit het probleem. Spraakherkenning kiest bij elk geluid het woord dat het meest waarschijnlijk is, en dat gaat voorspelbaar mis bij namen, bedragen en vaktermen. In deze stap zie je twee fouten in één clip van Van Dijk, die er allebei in de naam van het bedrijf hadden gestaan."],
       takeaway: "Automatische ondertitels zijn een goede basis. Namen, cijfers en vaktermen kijk je altijd zelf na.",
       example: {
         kind: "doc",
@@ -1387,13 +1423,13 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
         takeaway: "Een vakterm en een bedrag: precies de plekken waar automatische ondertitels misgaan.",
       },
       body: [
-        "Ondertitels staan op elke clip. Veel mensen kijken zonder geluid, en voor wie slecht hoort zijn ze de enige toegang. Automatische ondertiteling is goed genoeg als basis en nooit goed genoeg zonder controle.",
+        "Ondertitels staan op elke clip. Veel mensen kijken zonder geluid, bijvoorbeeld onderweg of op het werk, en voor wie doof of slechthorend is, zijn ze de enige toegang tot wat je zegt. Automatische ondertiteling is goed genoeg als basis en nooit goed genoeg zonder controle. Ook het W3C, dat de webrichtlijnen voor toegankelijkheid opstelt, schrijft dat automatische ondertitels meestal flink nagekeken moeten worden.",
         "Ze gaan voorspelbaar mis op dezelfde plekken: namen, cijfers en bedragen, vaktermen en merknamen, en alles wat je half uitspreekt. Een verkeerd bedrag in een ondertitel staat er in jouw naam.",
         "Waarom juist daar: spraakherkenning kiest bij elk geluid het woord dat het meest waarschijnlijk is. \"Kopwaarde\" is een gewoner woord dan \"COP-waarde\", dus wint het. Bij bedragen klinken \"achttienhonderd\" en \"dertienhonderd\" dicht bij elkaar. Geef je tool, als dat kan, een lijst met je vaktermen en merknamen; controleer daarna toch elke clip.",
       ],
       callout: { title: "Van Dijk: twee fouten in één clip", body: "De automatische ondertitels hadden \"COP-waarde\" veranderd in \"kopwaarde\" en een bedrag van 1.800 euro in 1.300. Twee minuten controle per clip; beide gevonden." },
       story: [
-        { at: "ondertitels", flow: [["clip", "ondertitels", "data"]], say: "Ondertitels zet je op elke clip. Veel mensen kijken zonder geluid, en voor wie slecht hoort zijn ze de enige toegang." },
+        { at: "ondertitels", flow: [["clip", "ondertitels", "data"]], say: "Ondertitels zet je op elke clip. Veel mensen kijken zonder geluid, bijvoorbeeld onderweg. En voor wie doof of slechthorend is, zijn ze de enige toegang tot wat je zegt." },
         { at: "ondertitels", state: { ondertitels: "warn" }, tag: "voorbeeld", say: "Spraakherkenning kiest bij elk geluid het meest waarschijnlijke woord. 'Kopwaarde' is gewoner dan 'COP-waarde', dus wint het. In clip 3 van Van Dijk ging het twee keer mis.", lines: ["Ondertitel: 'Kijk eerst naar de kopwaarde.' Gezegd: 'COP-waarde'", "Ondertitel: 'ongeveer 1.300 euro extra'. Gezegd: '1.800 euro'"] },
         { at: "ondertitels", tag: "let-op", say: "Kijk namen, cijfers, bedragen, vaktermen en merknamen altijd na. Een verkeerd bedrag in een ondertitel staat er in jouw naam." },
       ],
@@ -1403,6 +1439,7 @@ export const shortFormHergebruikEnOndertitelsScene = buildScene({
       title: "Plaatsen: een reeks, geen stortvloed",
       badge: "techniek",
       lead: "Zie hoe tien clips een reeks worden in plaats van een stortvloed.",
+      intro: ["Tien clips liggen klaar. De verleiding is om ze in één week online te zetten. Dan zie je ze bij je volgers vooral langs elkaar heen schieten, en verdwijnt elke clip tussen de andere.", "Een reeks werkt beter: één clip per keer, verspreid over weken, elk met een eigen volgende stap. In deze stap zie je hoe Van Dijk tien clips over vijf weken plaatst."],
       takeaway: "Twee clips per week, elk met een eigen volgende stap: zo wordt het een reeks.",
       example: {
         kind: "table",
@@ -1482,12 +1519,12 @@ export const eindproject30DayContentEngineScene = buildScene({
     "Het systeem testen door het te laten draaien, en per maand één stap aanpassen.",
   ],
   objects: [
-    { id: "pijlers", kind: "document", label: "Pijlers", sub: "één kernidee per pijler", about: "De onderwerpen van je contentsysteem, deze maand elk met één letterlijke klantvraag als kernidee." },
-    { id: "kalender", kind: "calendar", label: "Kalender", about: "Het middelpunt: twaalf tot vijftien rijen waarin pijlers, stem, workflow en sjablonen samenkomen." },
-    { id: "stem", kind: "document", label: "Stemprofiel en stijlgids", sub: "v2, vijf beeldregels", about: "Hoe je klinkt en hoe je eruitziet: het stemprofiel en de vijf beeldregels naast elkaar." },
-    { id: "workflow", kind: "workflow", label: "Workflow", sub: "wie, plafond, controle", about: "De zeven stappen met per stap wie, een tijdplafond en een controlevraag, plus de regel voor overslaan." },
-    { id: "testweek", kind: "eval", label: "Testweek", sub: "welke stap schuurt?", about: "De eerste week waarin het systeem echt draait en je ziet welke stap wrijving geeft." },
-    { id: "sjablonen", kind: "doc-stack", label: "Sjablonen", sub: "vaste delen ingevuld", about: "Kopieerbare blokken waarin de vaste delen al zijn ingevuld." },
+    { id: "pijlers", kind: "document", label: "Pijlers", sub: "je vaste onderwerpen", about: "De onderwerpen van je contentsysteem, deze maand elk met één letterlijke klantvraag als kernidee." },
+    { id: "kalender", kind: "calendar", label: "Kalender", sub: "wat wanneer verschijnt", about: "Het middelpunt: twaalf tot vijftien rijen waarin pijlers, stem, workflow en sjablonen samenkomen." },
+    { id: "stem", kind: "document", label: "Stemprofiel en stijlgids", sub: "hoe je klinkt en eruitziet", about: "Hoe je klinkt en hoe je eruitziet: het stemprofiel en de vijf beeldregels naast elkaar." },
+    { id: "workflow", kind: "workflow", label: "Workflow", sub: "zeven vaste stappen per stuk", about: "De zeven stappen met per stap wie, een tijdplafond en een controlevraag, plus de regel voor overslaan." },
+    { id: "testweek", kind: "eval", label: "Testweek", sub: "het systeem een week draaien", about: "De eerste week waarin het systeem echt draait en je ziet welke stap wrijving geeft." },
+    { id: "sjablonen", kind: "doc-stack", label: "Sjablonen", sub: "kopieerbare vaste blokken", about: "Kopieerbare blokken waarin de vaste delen al zijn ingevuld." },
   ],
   perRow: 3,
   opening: {
@@ -1503,6 +1540,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       title: "Vijf onderdelen, één plek, start deze maand",
       badge: "idee",
       lead: "Zie de vijf onderdelen die samen je contentsysteem vormen.",
+      intro: ["In deze cursus heb je alle onderdelen van een contentsysteem één keer gemaakt: pijlers, een stemprofiel, een beeldstijlgids, een workflow en sjablonen. Los van elkaar zijn het goede documenten. Maar losse documenten raken uit elkaar. Het stemprofiel staat in een oude chat, de pijlers in een notitie, de planning in je hoofd. Dan draait het alleen zolang jij er tijd voor hebt.", "In dit eindproject zet je alles bij elkaar in één contentplan van 30 dagen, met de kalender als middelpunt. Er is één eis: het start deze maand. Je volgt interieurstudio Studio Noord door de eerste maand."],
       takeaway: "Alles in één map, met een versienummer: wie morgen instapt, kan meteen verder.",
       example: {
         kind: "doc",
@@ -1534,6 +1572,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       title: "Stap 1 en 2: pijlers en stem vastzetten",
       badge: "techniek",
       lead: "Zet je pijlers en je stem vast voor deze maand.",
+      intro: ["De eerste twee onderdelen bepalen waarover je schrijft en hoe je klinkt. Ze bestaan al, maar je kijkt ze opnieuw na: een pijler waar je in zes weken geen eigen materiaal voor vond, hoort er niet meer in.", "Per pijler kies je één kernidee voor deze maand: de ene klantvraag waar je het kernstuk over maakt. Daarnaast leg je het stemprofiel en de beeldstijlgids, zodat elk stuk dezelfde stem en dezelfde stijl krijgt."],
       takeaway: "Drie pijlers met elk één kernidee vullen een maand.",
       example: {
         kind: "table",
@@ -1565,6 +1604,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       title: "Stap 3: de kalender is het middelpunt",
       badge: "techniek",
       lead: "Vul de kalender, het middelpunt van het systeem.",
+      intro: ["De kalender is het middelpunt van het systeem. Elke rij is één stuk, en in elke rij komen de andere onderdelen samen: een pijler, je stem, de workflow en een sjabloon.", "De grootste valkuil is een te volle kalender. Dertig rijen voelt als een plan, maar elke rij kost werk, en een kalender die niet gehaald wordt, opent in maand twee niemand meer. In deze stap zie je hoe je hem vult als een contentpiramide, met de grote stukken vooraan."],
       takeaway: "Kernstukken vooraan in de maand, afgeleiden erachter, en de laatste week is licht.",
       example: {
         kind: "table",
@@ -1599,6 +1639,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       title: "Stap 4 en 5: workflow en sjablonen",
       badge: "techniek",
       lead: "Leg de workflow vast, ook wat er gebeurt als een stap niet lukt.",
+      intro: ["Een kalender zegt wat er moet verschijnen. De workflow zegt hoe het gemaakt wordt: zeven stappen met per stap wie, hoeveel tijd en één controlevraag. Daarbij hoort één regel die je nu al vastlegt: wat er gebeurt als een stap niet lukt.", "Die regel is belangrijker dan hij lijkt. Als het druk wordt, sneuvelt bijna altijd de controle. Een afspraak die je in een rustig moment maakte, beslist dan voor je. Daarna zet je de sjablonen klaar, zodat per stuk alleen het wisselende overblijft."],
       takeaway: "De regel voor overslaan zorgt dat de review blijft staan als het druk wordt.",
       example: {
         kind: "doc",
@@ -1635,6 +1676,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       title: "Testen door het te laten draaien",
       badge: "techniek",
       lead: "Test het systeem door het een week te laten draaien.",
+      intro: ["Een systeem op papier ziet er altijd logisch uit. Of het werkt, merk je pas als het draait: als de review een uur kost in plaats van een half uur, of als het beeld drie extra rondes nodig heeft.", "Daarom test je het systeem door het een week echt te gebruiken. Aan het eind kijk je welke stap schuurde, en je past alleen die stap aan."],
       takeaway: "Eén stap schuurde, dus alleen die stap verandert voor week twee.",
       example: {
         kind: "list",
@@ -1666,6 +1708,7 @@ export const eindproject30DayContentEngineScene = buildScene({
       title: "Studio Noord: maand één",
       badge: "voorbeeld",
       lead: "Volg de eerste maand van de interieurstudio.",
+      intro: ["Tot slot zie je hoe de eerste maand van Studio Noord verliep. Het systeem werd meteen op de proef gesteld: een interview voor een kernstuk werd verzet.", "Let op wat er toen gebeurde. Niemand hoefde te improviseren, omdat de regel voor overslaan het besluit al had genomen."],
       takeaway: "De regel voor overslaan nam de beslissing; niemand hoefde te improviseren.",
       example: {
         kind: "chat",

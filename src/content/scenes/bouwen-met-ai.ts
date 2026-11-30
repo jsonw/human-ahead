@@ -14,12 +14,12 @@ export const beschrijfGenereerInspecteerScene = buildScene({
   },
   outcomes: ["De vijf stappen die bij Lovable, Bolt, v0 en elke volgende tool hetzelfde zijn.", "Waarom beschrijven en inspecteren de kwaliteit bepalen, niet de generatie.", "Eén wijziging per ronde en een testaccount per rol."],
   objects: [
-    { id: "opdracht", kind: "prompt", label: "Beschrijving", sub: "gebruikers, taken, data, rechten", about: "Je beschrijving van wie de app gebruikt, wat ze doen, welke gegevens erin zitten en wie wat mag." },
-    { id: "tool", kind: "assistant", label: "Bouwtool", sub: "genereert in minuten", about: "Een bouwtool zoals Lovable, Bolt of v0, die uit je beschrijving een app maakt." },
-    { id: "app", kind: "browser", label: "Eerste versie", about: "Wat de tool als eerste oplevert: schermen die werken, met een binnenkant die je nog niet kent." },
-    { id: "db", kind: "database", label: "Database", sub: "wie ziet welke rijen?", about: "De tabellen die de tool zelf aanmaakt; hier blijkt of er autorisatie is, met policies per tabel." },
-    { id: "inspectie", kind: "eval", label: "Inspectie", sub: "tabellen, sleutels, policies", about: "Drie vragen aan de tool over tabellen, sleutels en policies, zonder code te lezen." },
-    { id: "test", kind: "team", label: "Testaccounts", sub: "één per rol", about: "Een account per rol om te proberen wat die rol niet mag, ook via de URL." },
+    { id: "opdracht", kind: "prompt", label: "Beschrijving", sub: "wie, wat, gegevens en rechten", about: "Je beschrijving van wie de app gebruikt, wat ze doen, welke gegevens erin zitten en wie wat mag." },
+    { id: "tool", kind: "assistant", label: "Bouwtool", sub: "maakt de app uit je tekst", about: "Een bouwtool zoals Lovable, Bolt of v0, die uit je beschrijving een app maakt." },
+    { id: "app", kind: "browser", label: "Eerste versie", sub: "werkt, binnenkant onbekend", about: "Wat de tool als eerste oplevert: schermen die werken, met een binnenkant die je nog niet kent." },
+    { id: "db", kind: "database", label: "Database", sub: "tabellen die de tool maakt", about: "De tabellen die de tool zelf aanmaakt; hier blijkt of er autorisatie is, met policies per tabel." },
+    { id: "inspectie", kind: "eval", label: "Inspectie", sub: "vragen wat er gebouwd is", about: "Drie vragen aan de tool over tabellen, sleutels en policies, zonder code te lezen." },
+    { id: "test", kind: "team", label: "Testaccounts", sub: "één account per rol", about: "Een account per rol om te proberen wat die rol niet mag, ook via de URL." },
   ],
   perRow: 3,
   steps: [
@@ -39,10 +39,14 @@ export const beschrijfGenereerInspecteerScene = buildScene({
         takeaway: "Bij genereren doe jij niets. In de andere vier zit het werk.",
       },
       body: [
-        "Beschrijf, genereer, inspecteer, itereer, test. De tools veranderen elk kwartaal; de werkwijze niet. Twee van de vijf stappen bepalen of je straks iets hebt dat je kunt vertrouwen, en dat zijn precies de minst spectaculaire.",
+        "Beschrijf, genereer, inspecteer, itereer, test. De tools veranderen snel; de werkwijze niet. Twee van de vijf stappen bepalen of je straks iets hebt dat je kunt vertrouwen, en dat zijn precies de minst spectaculaire.",
         "Beschrijven bepaalt wat de tool moet raden: alles wat je weglaat, vult hij in met de snelste oplossing. Inspecteren laat zien wat hij heeft geraden. Genereren is het enige moment waarop jij niets doet, en daarom het minst bepalend voor de kwaliteit.",
       ],
       lead: "Vijf stappen die bij elke bouwtool hetzelfde zijn.",
+      intro: [
+        "Bouwtools zoals Lovable, Bolt en v0 veranderen snel: er komen steeds functies bij en de schermen schuiven. De werkwijze waarmee je er goed mee bouwt, verandert veel minder. Die bestaat uit vijf stappen: beschrijf, genereer, inspecteer, itereer en test.",
+        "In deze les volg je Studio Noord, een ontwerpbureau met een eigenaar en een paar ontwerpers, dat een projecten-app laat bouwen. Je ziet steeds waar het werk zit: niet in het genereren, maar in de stappen ervoor en erna.",
+      ],
       takeaway: "De tools veranderen snel; de werkwijze niet. In het genereren zit het minste werk.",
       story: [
         { at: "tool", show: ["opdracht", "tool", "app"], tag: "definitie", say: "Beschrijf, genereer, inspecteer, itereer, test. De tools veranderen snel; deze werkwijze niet.", lines: ["Beschrijf: gebruikers, taken, gegevens en rechten opschrijven", "Genereer: op de knop drukken en wachten", "Inspecteer: drie vragen stellen over wat er gebouwd is", "Itereer en test: één wijziging per ronde, en inloggen als elke rol"] },
@@ -58,10 +62,14 @@ export const beschrijfGenereerInspecteerScene = buildScene({
         takeaway: "Uit de rechter beschrijving volgen de schermen vanzelf. De linker levert alleen knoppen.",
       },
       body: [
-        "Wie gebruikt het en in welke rol, wat moeten ze kunnen doen, welke gegevens zitten erin en hoe hangen die samen. Plus de regel die bijna iedereen vergeet: wie mag wat zien en doen. Schermen en knoppen volgen hieruit. Begin je bij knoppen, dan krijg je knoppen.",
+        "Wie gebruikt het en in welke rol, wat moeten ze kunnen doen, welke gegevens zitten erin en hoe hangen die samen. Plus de regel die vaak ontbreekt: wie mag wat zien en doen. Schermen en knoppen volgen hieruit. Begin je bij knoppen, dan krijg je knoppen.",
         "Je beschrijving is de prompt voor de bouwtool. Schrijf de rechten er als gewone zinnen in: 'een ontwerper ziet alleen eigen projecten'. Hoe concreter die zin, hoe kleiner de kans dat de tool zelf kiest, en dan kiest hij meestal voor 'iedereen ziet alles'.",
       ],
       lead: "Beschrijven begint bij mensen en gegevens, niet bij knoppen.",
+      intro: [
+        "Je beschrijving is de prompt voor de bouwtool: de opdracht waaruit hij alles afleidt. Wat je weglaat, moet de tool raden, en hij raadt wat het snelst werkt.",
+        "Een goede beschrijving begint daarom niet bij schermen en knoppen, maar bij drie lagen: wie gebruikt de app, wat moeten ze kunnen, en welke gegevens horen erbij. Daarbovenop komt één regel die vaak ontbreekt: wie mag wat zien en doen.",
+      ],
       takeaway: "Uit een goede beschrijving volgen de schermen vanzelf. Begin je bij knoppen, dan krijg je knoppen.",
       story: [
         { at: "opdracht", tag: "definitie", say: "Beschrijf in drie lagen: wie gebruikt het, wat moeten ze kunnen, en welke gegevens horen erbij. Plus de regel die vaak ontbreekt: wie mag wat?" },
@@ -79,6 +87,10 @@ export const beschrijfGenereerInspecteerScene = buildScene({
       },
       body: ["De tool bouwt een eerste versie, met tabellen en al. Het duurt minuten en vraagt niets van jou. Precies daarom voelt het als het belangrijkste moment. Dat is het niet: een app die werkt en onveilig is, ziet er precies hetzelfde uit als een app die werkt en veilig is. Een eerste versie is daarom een concept. Wat je echt hebt, weet je pas na de volgende stap."],
       lead: "Genereren voelt als het belangrijkste moment. Kijk waarom het dat niet is.",
+      intro: [
+        "Dan druk je op de knop. Binnen een paar minuten staat er een eerste versie met schermen, tabellen en een inlogscherm. Het is de stap waarin jij niets doet, en toch voelt hij als het belangrijkste moment.",
+        "Het probleem: aan de schermen zie je niet of de app veilig is. Een app die werkt en onveilig is, ziet er precies zo uit als een app die werkt en veilig is.",
+      ],
       takeaway: "Aan de schermen zie je geen verschil tussen veilig en onveilig. Het verschil zit in de database.",
       story: [
         { at: "app", flow: [["tool", "app", "response"]], state: { app: "ok" }, say: "De tool bouwt in minuten een eerste versie. Dat vraagt niets van jou, en daarom voelt het als het belangrijkste moment." },
@@ -100,8 +112,13 @@ export const beschrijfGenereerInspecteerScene = buildScene({
       body: [
         "Niet alleen of de schermen werken, maar: welke tabellen zijn aangemaakt, welke externe diensten worden gebruikt, waar staan sleutels, en is er per tabel autorisatie geregeld. Autorisatie is de controle wat een ingelogde gebruiker mag zien en doen. In een database als Supabase gebeurt dat met regels per tabel, die policies heten.",
         "Je leest geen code. Je stelt de tool drie vragen en beoordeelt of de antwoorden concreet zijn: namen van tabellen, de plek van een sleutel, een policy die je als zin kunt lezen. Vaag antwoord, zoals 'de beveiliging is geregeld'? Dat is een open punt, geen detail.",
+        "Lovable zet volgens zijn eigen documentatie zelf basisregels op de database, maar raadt aan die vroeg te controleren en bij te stellen, zolang er nog geen echte gegevens in staan. Een ingebouwde controle vervangt jouw inspectie dus niet.",
       ],
       lead: "Inspecteren: vragen wat er gebouwd is, zonder code te lezen.",
+      intro: [
+        "Inspecteren is de stap die het makkelijkst wordt overgeslagen. Testen vraagt of de app werkt; inspecteren vraagt wat er gebouwd is.",
+        "Je hoeft daarvoor geen code te lezen. Je stelt de tool gerichte vragen over tabellen, sleutels en policies, en beoordeelt of de antwoorden concreet zijn. Een policy is een regel per tabel die bepaalt wie welke rijen mag zien of wijzigen.",
+      ],
       takeaway: "Een vaag antwoord is een open punt, geen detail.",
       story: [
         { at: "inspectie", flow: [["app", "inspectie", "data"]], tag: "definitie", say: "Inspecteren is vragen wat er gebouwd is, niet alleen of de schermen werken. Je leest geen code; je stelt de tool vragen.", lines: ["Welke tabellen zijn aangemaakt?", "Welke externe diensten worden gebruikt, en waar staan de sleutels?", "Zijn er per tabel policies: regels over wie welke rijen mag zien?"] },
@@ -122,6 +139,10 @@ export const beschrijfGenereerInspecteerScene = buildScene({
         "Daarna een testaccount per rol: log in als elke rol en probeer wat die rol niet mag, ook door de URL aan te passen. Pas als dat goed gaat met nepgegevens, denk je over echte gegevens na.",
       ],
       lead: "Eén wijziging per ronde, en dan testen als elke rol.",
+      intro: [
+        "Itereren is bijsturen in rondes. Het is verleidelijk om drie wensen tegelijk te vragen, maar dan weet je niet meer welke wijziging iets heeft gebroken.",
+        "Daarna test je niet als jezelf, maar als elke rol die de app kent. Met een testaccount per rol probeer je bewust wat die rol niet mag.",
+      ],
       takeaway: "Breekt er iets na een ronde met één wijziging, dan weet je meteen waardoor.",
       story: [
         { at: "tool", flow: [["inspectie", "tool", "request"], ["tool", "db", "data"]], state: { db: "ok" }, tag: "voorbeeld", say: "Eén aanpassing per ronde. Daarna loop je opnieuw door de schermen die de wijziging raakt, want een aanpassing hier breekt soms iets daar. Dat heet een regressie.", lines: ["Drie tegelijk: 'Voeg een urenexport toe, maak de lijst sorteerbaar en zet de policies aan.'", "Eén per ronde: 'Voeg een policy toe op projecten. Verander verder niets.'"] },
@@ -179,12 +200,12 @@ export const apiVerzoekEnAntwoordScene = buildScene({
   },
   outcomes: ["De vijf begrippen die in elke API-uitleg terugkomen, in gewone taal.", "Waarom de sleutel aan de serverkant hoort en nooit in de browser.", "Wat een webhook is en welke controle erbij hoort."],
   objects: [
-    { id: "app", kind: "browser", label: "Jouw app", sub: "de frontend", about: "Het scherm dat je gebruiker ziet; alles wat hier staat, kan iedereen lezen." },
-    { id: "server", kind: "server", label: "Jouw server", sub: "houdt de sleutel", about: "Jouw eigen server, die met de sleutel de API aanroept namens de app." },
+    { id: "app", kind: "browser", label: "Jouw app", sub: "het scherm van je gebruiker", about: "Het scherm dat je gebruiker ziet; alles wat hier staat, kan iedereen lezen." },
+    { id: "server", kind: "server", label: "Jouw server", sub: "roept de API aan, met sleutel", about: "Jouw eigen server, die met de sleutel de API aanroept namens de app." },
     { id: "endpoint", kind: "api", label: "Endpoint", sub: "het adres van het loket", about: "Het adres waar een andere dienst gegevens teruggeeft, zoals de prijzen van een leverancier." },
-    { id: "sleutel", kind: "api-key", label: "API-sleutel", sub: "omgevingsvariabele", about: "Het geheim dat zegt wie jij bent; wie hem heeft, gebruikt de dienst op jouw rekening." },
-    { id: "antwoord", kind: "package", label: "JSON-antwoord", sub: "met statuscode", about: "Wat terugkomt: een statuscode en de gegevens in JSON." },
-    { id: "webhook", kind: "trigger", label: "Webhook", sub: "de API andersom", about: "Een bericht dat de andere dienst zelf stuurt zodra er iets gebeurt." },
+    { id: "sleutel", kind: "api-key", label: "API-sleutel", sub: "bewijst wie er vraagt", about: "Het geheim dat zegt wie jij bent; wie hem heeft, gebruikt de dienst op jouw rekening." },
+    { id: "antwoord", kind: "package", label: "JSON-antwoord", sub: "statuscode plus gegevens", about: "Wat terugkomt: een statuscode en de gegevens in JSON." },
+    { id: "webhook", kind: "trigger", label: "Webhook", sub: "de dienst meldt zich bij jou", about: "Een bericht dat de andere dienst zelf stuurt zodra er iets gebeurt." },
   ],
   perRow: 3,
   steps: [
@@ -208,10 +229,14 @@ export const apiVerzoekEnAntwoordScene = buildScene({
         "In documentatie en in je bouwtool zie je ze in het Engels: endpoint, request (het verzoek), response (het antwoord), authentication en JSON. In deze les gebruiken we vaak verzoek en antwoord, maar onthoud de Engelse woorden: daarop zoek je straks.",
       ],
       lead: "Een API is een loket voor software. Kijk hoe de app van Studio Noord een prijs opvraagt.",
+      intro: [
+        "De app van Studio Noord moet de prijs en levertijd van een stoel kunnen tonen. Die gegevens staan niet bij Studio Noord, maar bij de meubelleverancier. Hoe vraagt de ene software iets aan de andere?",
+        "Het antwoord is een API, voluit application programming interface: een afgesproken manier waarop software met software praat. Denk aan een loket. Je weet waar het is, wat je meeneemt en wat je terugkrijgt, en vijf begrippen beschrijven elk bezoek.",
+      ],
       takeaway: "Vijf woorden zijn genoeg om elk gesprek over een koppeling te voeren.",
       story: [
         { at: "endpoint", show: ["app", "endpoint"], tag: "definitie", say: "Een API (application programming interface) is een loket voor software. Het ene systeem vraagt in een vast formaat, het andere antwoordt in een vast formaat." },
-        { at: "app", tag: "voorbeeld", say: "Studio Noord wil in zijn app de prijs van een stoel opvragen bij de meubelleverancier. Daar horen vijf begrippen bij.", lines: ["Endpoint: het adres van de prijzenlijst van de leverancier", "Verzoek: GET, geef de prijs van stoel 4012", "Authenticatie: de sleutel van Studio Noord", "Antwoord: statuscode 200, met prijs en levertijd in JSON"] },
+        { at: "app", tag: "voorbeeld", say: "Studio Noord wil in zijn app de prijs van een stoel opvragen bij de meubelleverancier. Daar horen vijf begrippen bij.", lines: ["Endpoint: het adres van de prijzenlijst van de leverancier", "Verzoek: GET, geef de prijs van stoel 4012", "Authenticatie: de sleutel van Studio Noord", "Antwoord: statuscode 200, met prijs en levertijd in JSON, een tekstformaat"] },
       ] },
     { id: "verzoek", title: "Verzoek naar het endpoint", badge: "techniek",
       example: {
@@ -232,6 +257,10 @@ export const apiVerzoekEnAntwoordScene = buildScene({
         "De frontend vraagt jouw server; jouw server roept de API aan. Die tussenstap is geen omweg. Alleen de server kan de sleutel geheimhouden, en hij kan het antwoord controleren voordat de gebruiker het ziet.",
       ],
       lead: "Het verzoek gaat naar het endpoint, maar niet rechtstreeks vanuit de app.",
+      intro: [
+        "Een endpoint is het adres van het loket: een URL waar je geen pagina voor mensen terugkrijgt, maar gegevens voor software. Wat je naar dat adres stuurt, is het verzoek, in documentatie de request.",
+        "Een verzoek heeft een methode, een werkwoord dat zegt wat je wilt: ophalen, aanmaken, wijzigen of verwijderen. Bij Studio Noord gaat het verzoek niet rechtstreeks vanuit de app naar de leverancier, maar via de eigen server.",
+      ],
       takeaway: "De app praat niet zelf met de leverancier. Daar zit jouw server tussen.",
       story: [
         { at: "endpoint", tag: "definitie", say: "Het endpoint is een URL. Maar in plaats van een pagina voor mensen krijg je gegevens voor systemen terug. Wat je naar dat adres stuurt, heet in documentatie een request." },
@@ -252,6 +281,10 @@ export const apiVerzoekEnAntwoordScene = buildScene({
         "Daarom hoort hij aan de serverkant, in een omgevingsvariabele (environment variable): een instelling buiten de code, die alleen de server kan lezen. Nooit in code die naar de browser gaat, want die code kan elke bezoeker lezen.",
       ],
       lead: "Authenticatie: de leverancier wil weten wie er vraagt.",
+      intro: [
+        "De leverancier geeft zijn prijzen niet aan iedereen; hij wil weten wie er vraagt. Dat heet authenticatie. Bij een API gaat dat meestal met een API-sleutel: een lange geheime code die je bij elk verzoek meestuurt.",
+        "Wie de sleutel heeft, is voor de dienst jij. Daarom draait deze stap niet om hoe de sleutel werkt, maar om waar hij staat.",
+      ],
       takeaway: "De sleutel hoort op de server, in een omgevingsvariabele, nooit in code die naar de browser gaat.",
       story: [
         { at: "sleutel", show: ["sleutel"], tag: "definitie", say: "Meestal stuur je bij elk verzoek een API-sleutel (API key) mee, in een header: een extra regel bij het verzoek. Wie de sleutel heeft, is voor de dienst jij." },
@@ -276,13 +309,17 @@ export const apiVerzoekEnAntwoordScene = buildScene({
       },
       body: [
         "200 gelukt, 400 je verzoek klopte niet, 401 niet ingelogd of geen geldige sleutel, 403 bekend maar niet toegestaan, 404 bestaat niet, 500 fout aan hun kant. Als een koppeling het niet doet, is de statuscode het eerste wat je vraagt: een code in de 400-reeks wijst naar jouw kant, een code in de 500-reeks naar de andere dienst. Bij 429 deed je te veel verzoeken in korte tijd en zit je aan de rate limit van de dienst.",
-        "Het antwoord (response) is meestal JSON: namen met waarden, key-value-paren, die je moet kunnen lezen, niet schrijven. Een plek, een tijdstip, een temperatuur van 14,2.",
+        "Het antwoord (response) is meestal JSON: namen met waarden, key-value-paren, die je moet kunnen lezen, niet schrijven. In { \"prijs\": 289, \"levertijd_weken\": 6 } is prijs de naam en 289 de waarde. De codes zelf zijn een vaste afspraak op het web: het eerste cijfer zegt de soort, 2 voor gelukt, 4 voor een fout aan jouw kant, 5 voor een fout aan hun kant.",
       ],
       lead: "Het antwoord komt terug met een statuscode en gegevens in JSON.",
+      intro: [
+        "Elk verzoek krijgt een antwoord, in documentatie de response. Dat bestaat uit twee delen: een statuscode, een getal dat zegt hoe het ging, en de gegevens zelf.",
+        "De gegevens staan meestal in JSON (JavaScript Object Notation): een tekstformaat met namen en waarden, dat mensen en software allebei kunnen lezen. Je hoeft JSON niet te schrijven; lezen is genoeg.",
+      ],
       takeaway: "Bij een kapotte koppeling vraag je eerst de statuscode. Die wijst de richting.",
       story: [
         { at: "antwoord", flow: [["endpoint", "antwoord", "response"]], state: { antwoord: "ok" }, tag: "definitie", say: "Elk antwoord heeft een statuscode: een getal dat zegt hoe het ging. Werkt een koppeling niet, dan vraag je eerst die code.", lines: ["200: gelukt", "400: je verzoek klopte niet. 401: niet ingelogd of geen geldige sleutel. 403: bekend, maar niet toegestaan.", "404: bestaat niet", "500: fout aan hun kant"] },
-        { at: "antwoord", tag: "definitie", say: "De gegevens staan meestal in JSON: namen met waarden. Je moet het kunnen lezen, niet schrijven.", lines: ["{ \"prijs\": 289, \"levertijd_weken\": 6 }"] },
+        { at: "antwoord", tag: "definitie", say: "De gegevens staan meestal in JSON (JavaScript Object Notation): namen met waarden, tussen accolades. Je moet het kunnen lezen, niet schrijven.", lines: ["{ \"prijs\": 289, \"levertijd_weken\": 6 }", "prijs is de naam, 289 de waarde"] },
         { at: "app", flow: [["antwoord", "server", "data"], ["server", "app", "response"]], state: { app: "ok" }, say: "Jouw server geeft de prijs door aan de app. De gebruiker ziet alleen het resultaat, of bij een fout de fallback: het plan B, zoals 'prijs tijdelijk niet beschikbaar'." },
       ] },
     { id: "webhook", title: "Webhook: de API andersom", badge: "voorbeeld",
@@ -303,9 +340,13 @@ export const apiVerzoekEnAntwoordScene = buildScene({
       },
       body: [
         "Bij een webhook roept het andere systeem jouw app aan zodra er iets gebeurt: een betaling is gelukt, een formulier is ingevuld. Je hoeft dus niet steeds zelf te vragen of er iets nieuws is.",
-        "Dat is wel een open deur: iedereen die het adres van je webhook kent, kan er een bericht naartoe sturen, ook een nep-bericht 'betaling gelukt'. Serieuze diensten ondertekenen daarom elk bericht met een geheim dat alleen jullie twee kennen, een signature. Jouw server controleert die handtekening voordat hij iets doet.",
+        "Dat is wel een open deur: iedereen die het adres van je webhook kent, kan er een bericht naartoe sturen, ook een nep-bericht 'betaling gelukt'. Serieuze diensten ondertekenen daarom elk bericht met een geheim dat alleen jullie twee kennen, een signature. Jouw server controleert die handtekening voordat hij iets doet. Betaaldienst Stripe waarschuwt in zijn documentatie dat iemand zonder die controle nepberichten kan sturen om bijvoorbeeld een bestelling als betaald te laten markeren.",
       ],
       lead: "Een webhook is de API andersom: de andere dienst meldt zich bij jou.",
+      intro: [
+        "Tot nu toe vroeg jouw app steeds zelf om gegevens. Bij een webhook is het andersom: de andere dienst stuurt jouw server een bericht zodra er iets gebeurt, zoals een gelukte betaling.",
+        "Dat is handig, maar het adres van je webhook is een open deur. Daarom ondertekenen serieuze diensten elk bericht met een handtekening (signature), die jouw server controleert voordat hij iets doet.",
+      ],
       takeaway: "Zonder controle van de handtekening kan iedereen zo'n bericht sturen.",
       story: [
         { at: "webhook", flow: [["webhook", "server", "event"]], tag: "definitie", say: "Bij een webhook roept de andere dienst jouw app aan zodra er iets gebeurt, zoals een gelukte betaling.", lines: ["Van: de betaaldienst", "Gebeurtenis: betaling gelukt", "Bestelling: 2026-118, € 1.240"] },
@@ -358,12 +399,12 @@ export const mcpHostClientServerScene = buildScene({
   },
   outcomes: ["De vijf onderdelen van MCP en wat elk doet, in gewone woorden.", "Waar in de keten de drie controles zitten.", "Vijf vragen die je stelt vóór je een MCP-server aansluit op bedrijfsgegevens."],
   objects: [
-    { id: "medewerker", kind: "employee", label: "Medewerker", sub: "wie kan donderdag in Leusden?", about: "De planner op kantoor die wil weten welke monteur donderdag in Leusden kan." },
-    { id: "host", kind: "assistant", label: "Host", sub: "waar je praat; de ja/nee-knop", about: "De app waarin de medewerker met de assistent praat en toestemming geeft." },
-    { id: "client", kind: "gateway", label: "Client", sub: "het verkeer, onzichtbaar", about: "Het onzichtbare deel dat de vraag doorgeeft aan precies één server." },
-    { id: "server", kind: "mcp-hub", label: "MCP-server", sub: "de grens: wat hij aanbiedt", about: "De MCP-server voor de planning; wat hij niet aanbiedt, kan de assistent niet." },
-    { id: "planning", kind: "calendar", label: "Planning", sub: "jouw systeem", about: "De planningssoftware met de klussen en de monteurs van de week." },
-    { id: "account", kind: "api-key", label: "Leesaccount", sub: "alleen lezen", about: "Het account waarmee de server inlogt in de planning, met alleen leesrechten." },
+    { id: "medewerker", kind: "employee", label: "Medewerker", sub: "de planner met een vraag", about: "De planner op kantoor die wil weten welke monteur donderdag in Leusden kan." },
+    { id: "host", kind: "assistant", label: "Host", sub: "de AI-app waarin je praat", about: "De app waarin de medewerker met de assistent praat en toestemming geeft." },
+    { id: "client", kind: "gateway", label: "Client", sub: "verbindt met één server", about: "Het onzichtbare deel dat de vraag doorgeeft aan precies één server." },
+    { id: "server", kind: "mcp-hub", label: "MCP-server", sub: "biedt tools en gegevens aan", about: "De MCP-server voor de planning; wat hij niet aanbiedt, kan de assistent niet." },
+    { id: "planning", kind: "calendar", label: "Planning", sub: "klussen en monteurs", about: "De planningssoftware met de klussen en de monteurs van de week." },
+    { id: "account", kind: "api-key", label: "Leesaccount", sub: "logt in, mag alleen lezen", about: "Het account waarmee de server inlogt in de planning, met alleen leesrechten." },
   ],
   perRow: 3,
   steps: [
@@ -384,13 +425,18 @@ export const mcpHostClientServerScene = buildScene({
       },
       body: [
         "MCP (Model Context Protocol) is een open standaard voor het koppelen van een AI-assistent aan systemen. Een server die één keer is gebouwd, werkt in elke host die MCP ondersteunt, zoals Claude, ChatGPT of een code-editor.",
-        "Host: de app waarin je met de assistent praat. Client: het onzichtbare deel in de host dat met één server praat; per server is er een client. Server: maakt één systeem beschikbaar. Tools doen iets, resources geven iets te lezen, en prompts zijn vaste opdrachten die de server meelevert. De server is de grens: wat hij niet aanbiedt, bestaat voor de assistent niet. Een MCP-server is geen AI; hij denkt niet, hij biedt aan.",
+        "Host: de AI-app waarin je met de assistent praat. Client: het onzichtbare onderdeel dat de host per aangesloten server maakt, en dat de verbinding met precies die ene server onderhoudt. Server: een programma dat één systeem beschikbaar maakt. De server biedt drie soorten dingen aan. Tools zijn acties die het model zelf kiest en aanroept. Resources zijn gegevens om te lezen, die de app aan het gesprek toevoegt. Prompts zijn vaste opdrachten die jij als gebruiker bewust kiest.",
+        "De server is de grens: wat hij niet aanbiedt, bestaat voor de assistent niet. Een MCP-server is geen AI; hij denkt niet, hij biedt aan. De berichten tussen client en server hebben een vast formaat, gebaseerd op JSON, zodat elke host met elke server kan praten.",
       ],
       lead: "Vijf onderdelen, en één ervan is de grens.",
+      intro: [
+        "Een AI-assistent weet alleen wat in het gesprek staat. Wil je dat hij in je planning kijkt of een document opzoekt, dan heeft hij een koppeling met dat systeem nodig. Zonder standaard bouwt elke app die koppeling op zijn eigen manier.",
+        "MCP, voluit Model Context Protocol, is een open standaard voor zulke koppelingen. Een server die één keer is gebouwd, werkt in elke app die MCP ondersteunt. In deze les volg je één planningsvraag door de vijf onderdelen: host, client, server, tools en resources.",
+      ],
       takeaway: "Alleen de server bepaalt wat er kan. De rest geeft door.",
       story: [
-        { at: "host", show: ["host", "client"], tag: "definitie", say: "De host is de app waarin je met de assistent praat, zoals Claude of ChatGPT. De client zit in de host en praat met precies één server; per server is er een client." },
-        { at: "server", show: ["server", "planning"], tag: "definitie", say: "De server maakt één systeem beschikbaar, met tools die iets doen en resources die iets te lezen geven. Soms ook prompts: vaste opdrachten.", lines: ["Server: biedt 'lees planning' aan, verder niets", "Tool: lees planning, met een dag en een regio", "Resource: de lijst monteurs en hun regio's"] },
+        { at: "host", show: ["host", "client"], tag: "definitie", say: "De host is de AI-app waarin je praat, zoals Claude of ChatGPT. Per aangesloten server maakt de host een client: het onderdeel dat de verbinding met precies die ene server onderhoudt." },
+        { at: "server", show: ["server", "planning"], tag: "definitie", say: "De server is een programma dat één systeem beschikbaar maakt. Hij biedt drie soorten dingen aan.", lines: ["Tools: acties die het model kiest, zoals 'lees planning' met een dag en een regio", "Resources: gegevens om te lezen, zoals de lijst monteurs en hun regio's", "Prompts: vaste opdrachten die jij als gebruiker kiest", "Deze server biedt alleen 'lees planning' aan, verder niets"] },
         { at: "server", tag: "let-op", say: "De server is de grens: wat hij niet aanbiedt, bestaat voor de assistent niet. En hij is geen AI: hij denkt niet, hij biedt aan." },
       ] },
     { id: "host", title: "De vraag komt binnen bij de host", badge: "techniek",
@@ -408,6 +454,10 @@ export const mcpHostClientServerScene = buildScene({
       },
       body: ["De assistent ziet welke servers zijn aangesloten en welke tools die aanbieden, met per tool een korte beschrijving. Op basis daarvan kiest hij de tool 'lees planning' en vult de velden in: donderdag, regio Leusden. Zo'n aanroep heet een tool call. Veel hosts tonen wat de assistent wil doen en vragen toestemming, per keer of vooraf voor lezen. Dat is controle één. Het protocol raadt die menselijke controle aan, maar verplicht hem niet: controleer of het bij jouw host aan staat. Met 'altijd toestaan' valt deze controle weg."],
       lead: "Een planner vraagt welke monteur donderdag in Leusden kan.",
+      intro: [
+        "De planner typt een gewone vraag: wie kan donderdag een klus in Leusden doen? De assistent kan dat niet uit zijn hoofd weten. Hij moet in de planning kijken, en dat kan alleen via een tool die een aangesloten server aanbiedt.",
+        "Een tool call is het moment waarop de assistent een tool kiest en de velden invult. Veel hosts laten je die eerst zien en vragen toestemming. De MCP-specificatie raadt aan dat er altijd een mens is die een tool-aanroep kan weigeren, maar verplicht het niet.",
+      ],
       takeaway: "Je ziet welke tool en welke velden, voordat er iets gebeurt.",
       story: [
         { at: "medewerker", flow: [["medewerker", "host", "request"]], state: { host: "busy" }, tag: "voorbeeld", say: "De planner typt een vraag in de host.", lines: ["Medewerker: 'Wie kan donderdag een klus in Leusden doen?'"] },
@@ -431,6 +481,10 @@ export const mcpHostClientServerScene = buildScene({
       },
       body: ["De client stuurt de tool call door naar de server, in het vaste berichtformaat van MCP. De server vraagt met zijn eigen account de planningssoftware om de gegevens. Dat account kan alleen lezen. De assistent erft de rechten van dat account: controle twee. Het model zelf komt nooit in de planningssoftware; het ziet alleen wat de server teruggeeft."],
       lead: "De vraag gaat via de client naar de server, met het account van de server.",
+      intro: [
+        "Na jouw toestemming gaat de tool call van de host via de client naar de server. Die berichten hebben een vast formaat, zodat elke host met elke server kan praten.",
+        "Dan doet de server het eigenlijke werk: hij logt met zijn eigen account in op de planningssoftware en haalt de gegevens op. Het model zelf komt nooit in dat systeem. Wat dat account mag, is daarom de tweede controle.",
+      ],
       takeaway: "De assistent kan nooit meer dan het account van de server mag.",
       story: [
         { at: "server", flow: [["host", "client", "request"], ["client", "server", "request"]], say: "De client stuurt de tool call door naar de server, in het vaste berichtformaat van MCP. Het model zelf komt nooit in de planningssoftware." },
@@ -451,6 +505,10 @@ export const mcpHostClientServerScene = buildScene({
       },
       body: ["Twee monteurs zijn donderdag in de buurt, één heeft een gat van twee uur. Vraagt de medewerker daarna om de klus in de agenda te zetten, dan gebeurt er niets: de server biedt geen schrijftool aan. De assistent meldt dat en verzint niet dat het gelukt is. De lijst met tools is controle drie."],
       lead: "Het antwoord gaat terug. Dan vraagt de planner iets wat niet kan.",
+      intro: [
+        "Het antwoord reist terug naar de planner. Daarna stelt hij een vervolgvraag die verder gaat dan lezen: zet de klus in de agenda.",
+        "In deze stap zie je wat er gebeurt als de assistent iets moet doen wat de server niet aanbiedt. De lijst met tools is de derde controle: wat er niet op staat, kan de assistent niet doen.",
+      ],
       takeaway: "Wat de server niet aanbiedt, gebeurt niet. De lijst met tools is controle drie.",
       story: [
         { at: "medewerker", flow: [["server", "client", "response"], ["client", "host", "response"], ["host", "medewerker", "response"]], state: { host: "ok", medewerker: "ok" }, tag: "voorbeeld", say: "Het antwoord komt terug bij de planner.", lines: ["Assistent: 'Donderdag zijn twee monteurs in de buurt. Eén heeft een gat van 10.00 tot 12.00.'"] },
@@ -471,6 +529,10 @@ export const mcpHostClientServerScene = buildScene({
         "Geef elke server een apart account, een serviceaccount: een account voor een systeem in plaats van een persoon. Met alleen de rechten die de aangeboden tools nodig hebben. Dat principe heet least privilege: de minste rechten waarmee het werk nog kan. Schrijven komt pas na een kwartaal lezen zonder verrassingen, en dan als voorstel dat een mens bevestigt.",
       ],
       lead: "Snel aansluiten met je eigen beheerdersaccount. Kijk waarom je dat niet doet.",
+      intro: [
+        "Wie een server snel wil aansluiten, gebruikt het account dat hij al heeft: zijn eigen beheerdersaccount. Dat werkt meteen, en precies daarom is het verleidelijk.",
+        "Maar dan erft de assistent alles wat jij mag. Een vergissing, een misleidend document of een fout in de server heeft dan dezelfde reikwijdte als jij. OWASP, een open organisatie voor softwarebeveiliging, noemt dit excessive agency: een AI-systeem met meer functies, rechten of zelfstandigheid dan zijn taak vraagt.",
+      ],
       takeaway: "Een apart account per server, met alleen de rechten die de tools nodig hebben.",
       story: [
         { at: "account", state: { account: "warn" }, highlight: ["account"], tag: "let-op", say: "De server aansluiten met je eigen beheerdersaccount werkt het snelst. Maar dan kan een fout of misbruik ook alles.", lines: ["Met het beheerdersaccount: lezen, plannen, wijzigen en verwijderen"] },
@@ -529,11 +591,11 @@ export const tabellenRelatiesAuthenticatieScene = buildScene({
   outcomes: ["Waarom een spreadsheet herhaalt en een database verwijst.", "Wat een relatie is en wat de _id-kolommen betekenen.", "Het verschil tussen wie je bent (authenticatie) en wat je mag (autorisatie)."],
   objects: [
     { id: "sheet", kind: "spreadsheet", label: "Spreadsheet", sub: "herhaalt namen in elke rij", about: "De urenspreadsheet waarin klantnaam, project en tarief in elke rij terugkomen." },
-    { id: "gebruikers", kind: "database", label: "gebruikers", sub: "id, naam, rol", about: "De tabel met één rij per medewerker: id, naam en rol." },
-    { id: "projecten", kind: "database", label: "projecten", sub: "id, klantnaam, eigenaar_id", about: "De tabel met één rij per project, die via eigenaar_id naar een gebruiker wijst." },
-    { id: "uren", kind: "database", label: "uren", sub: "project_id, gebruiker_id", about: "De tabel met urenregels, die verwijst met project_id en gebruiker_id in plaats van te herhalen." },
-    { id: "auth", kind: "approval", label: "Authenticatie", sub: "wie ben je", about: "De dienst die bij het inloggen controleert wie je bent en een token teruggeeft." },
-    { id: "regel", kind: "guardrail", label: "Autorisatie", sub: "wat mag je", about: "De regel in de database die bepaalt welke rijen je met dat token mag zien." },
+    { id: "gebruikers", kind: "database", label: "gebruikers", sub: "één rij per medewerker", about: "De tabel met één rij per medewerker: id, naam en rol." },
+    { id: "projecten", kind: "database", label: "projecten", sub: "één rij per project", about: "De tabel met één rij per project, die via eigenaar_id naar een gebruiker wijst." },
+    { id: "uren", kind: "database", label: "uren", sub: "urenregels die verwijzen", about: "De tabel met urenregels, die verwijst met project_id en gebruiker_id in plaats van te herhalen." },
+    { id: "auth", kind: "approval", label: "Authenticatie", sub: "controleert wie je bent", about: "De dienst die bij het inloggen controleert wie je bent en een token teruggeeft." },
+    { id: "regel", kind: "guardrail", label: "Autorisatie", sub: "bepaalt wat je mag zien", about: "De regel in de database die bepaalt welke rijen je met dat token mag zien." },
   ],
   perRow: 3,
   steps: [
@@ -551,10 +613,14 @@ export const tabellenRelatiesAuthenticatieScene = buildScene({
         takeaway: "Voor de spreadsheet zijn dit drie klanten. Voor jou is het er één.",
       },
       body: [
-        "Werkblad wordt tabel, rij wordt record, kolom wordt veld met een vast type. Het verschil zit in de laatste stap: een spreadsheet herhaalt de klantnaam in elke rij; een database verwijst. Eén grote tabel uren met klantnaam, projectnaam en tarief in elke rij is de fout die je het vaakst ziet in snel gegenereerde apps.",
+        "Werkblad wordt tabel, rij wordt record, kolom wordt veld met een vast type. Het verschil zit in de laatste stap: een spreadsheet herhaalt de klantnaam in elke rij; een database verwijst. Eén grote tabel uren met klantnaam, projectnaam en tarief in elke rij is een fout die je geregeld ziet in snel gegenereerde apps.",
         "Herhalen lijkt onschuldig, tot iemand een naam net anders typt. Dan telt de database drie klanten waar jij er één ziet, en kloppen je totalen per klant niet meer. Wijzigt de klant zijn naam, dan moet je elke rij aanpassen, en vergeet je er altijd een.",
       ],
       lead: "Een urenspreadsheet, en waarom die vroeg of laat gaat schuiven.",
+      intro: [
+        "Veel kleine bedrijven houden hun uren bij in een spreadsheet. Dat werkt, tot iemand een klantnaam net anders typt. Dan telt de spreadsheet drie klanten waar jij er één ziet, en kloppen je totalen niet meer.",
+        "Een database is een systeem dat gegevens gestructureerd bewaart, in tabellen met vaste regels. Het belangrijkste verschil met een spreadsheet: een spreadsheet herhaalt, een database verwijst. In deze les zie je wat dat betekent, en hoe een app daarna weet wie je bent en wat je mag.",
+      ],
       takeaway: "Een spreadsheet herhaalt; een database verwijst.",
       story: [
         { at: "sheet", show: ["sheet"], tag: "definitie", say: "Van spreadsheet naar database: werkblad wordt tabel, rij wordt record, kolom wordt veld met een vast type." },
@@ -576,6 +642,10 @@ export const tabellenRelatiesAuthenticatieScene = buildScene({
       },
       body: ["Gebruikers, projecten, uren. Elke rij heeft een unieke sleutel die de database zelf uitdeelt en die nooit verandert, ook niet als de klant van naam verandert. Die sleutel heet de primary key, meestal een kolom id. Elke kolom heeft een vast type: in een datumkolom kun je geen 'volgende week' typen. Dat is geen beperking maar een belofte: wie later met de gegevens rekent, kan erop vertrouwen."],
       lead: "Een tabel per soort ding.",
+      intro: [
+        "De eerste regel van een database: een tabel per soort ding. Medewerkers, projecten en urenregels zijn drie soorten dingen, dus drie tabellen, met een rij per ding.",
+        "Elke rij krijgt een unieke sleutel die de database zelf uitdeelt, de primary key. En elke kolom krijgt een vast type, zoals datum of getal. Dat lijkt streng, maar het is een belofte aan iedereen die later met de gegevens rekent.",
+      ],
       takeaway: "Het type is een belofte: in de datumkolom staat altijd een datum.",
       story: [
         { at: "projecten", show: ["gebruikers", "projecten", "uren"], say: "Drie soorten dingen, drie tabellen: gebruikers, projecten en uren. Een rij per ding." },
@@ -594,9 +664,13 @@ export const tabellenRelatiesAuthenticatieScene = buildScene({
       },
       body: [
         "Een urenregel bevat niet de naam van het project, maar project_id. Wil je de naam weten, dan kijkt de database in de projectentabel. Zo staat elke naam één keer en gebeurt een wijziging op één plek. Eén project heeft veel urenregels; elke urenregel hoort bij precies één project.",
-        "Zo'n _id-kolom heet een foreign key: een kolom die wijst naar de primary key van een andere tabel. De database kan dan zelf bewaken dat project 7 echt bestaat, zodat er geen uren op een project komen dat er niet is.",
+        "Zo'n _id-kolom heet een foreign key: een kolom die wijst naar de primary key van een andere tabel. De database kan dan zelf bewaken dat project 7 echt bestaat, zodat er geen uren op een project komen dat er niet is. In PostgreSQL heet dat referentiële integriteit: verwijzingen tussen tabellen blijven kloppen.",
       ],
       lead: "Relaties: hoe tabellen naar elkaar verwijzen.",
+      intro: [
+        "Als de projectnaam niet meer in elke urenregel staat, hoe weet de database dan bij welk project de uren horen? Door te verwijzen: de urenregel bevat niet de naam, maar het nummer van het project.",
+        "Zo'n verwijzing heet een relatie. De kolom met het nummer, zoals project_id, heet een foreign key: een kolom die wijst naar de primary key van een andere tabel.",
+      ],
       takeaway: "De naam staat één keer. Verandert hij, dan pas je één rij aan.",
       story: [
         { at: "uren", flow: [{ from: "uren", to: "projecten", tone: "data", kind: "dependency" }], state: { uren: "ok", projecten: "ok" }, tag: "definitie", say: "Een urenregel bevat niet de naam van het project, maar project_id. Zo'n verwijzing heet een relatie; de kolom project_id heet een foreign key.", lines: ["Spreadsheet: 3 nov | Bakkerij Smit | Winkel verbouwing | 4 uur", "Database, uren: 3 nov | project_id 7 | 4 uur", "Database, projecten: id 7 | Winkel verbouwing | Bakkerij Smit"] },
@@ -618,6 +692,10 @@ export const tabellenRelatiesAuthenticatieScene = buildScene({
         "Je browser stuurt het token bij elk verzoek mee, zodat je niet steeds opnieuw hoeft in te loggen. Dit is het makkelijke deel; bijna elke tool regelt het goed. De vervaltijd is er omdat een gestolen token anders voor altijd zou werken.",
       ],
       lead: "Authenticatie: hoe de app weet wie je bent.",
+      intro: [
+        "Een app met gegevens van meerdere mensen moet weten wie er vraagt. Authenticatie is die controle: wie ben je? Dat gaat met e-mail en wachtwoord, met een inloglink in je mail (een magic link) of met een account bij een andere dienst, zoals Google.",
+        "Na het inloggen krijg je een token: een digitaal bewijs met je gebruikers-id en een vervaltijd. Supabase gebruikt daarvoor een JWT (JSON Web Token). Het token zegt wie je bent, maar nog niet wat je mag.",
+      ],
       takeaway: "Het token zegt wie je bent. Nog niet wat je mag.",
       story: [
         { at: "auth", flow: [["auth", "gebruikers", "request"], ["gebruikers", "auth", "ok"]], state: { auth: "ok" }, tag: "definitie", say: "Authenticatie controleert wie je bent: met e-mail en wachtwoord, een link in je mail, of een account bij een andere dienst." },
@@ -642,6 +720,10 @@ export const tabellenRelatiesAuthenticatieScene = buildScene({
         "Die regel hoort in de database zelf, zodat hij geldt voor elke manier waarop de app gegevens ophaalt. In Supabase schrijf je hem als policy, met Row Level Security; dat zie je in de volgende les. Als jij niet zegt wie wat mag, kiest de tool voor 'het werkt'.",
       ],
       lead: "Autorisatie: wat je met dat bewijs mag zien.",
+      intro: [
+        "Autorisatie is de tweede vraag: wat mag je, nu duidelijk is wie je bent? Hier zit het risico in snel gebouwde apps, omdat inloggen al werkt en het dus lijkt alsof alles geregeld is.",
+        "De oplossing gebruikt precies de _id-kolommen uit de vorige stappen. De regel koppelt jouw id uit het token aan een kolom in de tabel, bijvoorbeeld: je ziet een urenregel als gebruiker_id gelijk is aan jouw id.",
+      ],
       takeaway: "De regel koppelt jouw id aan een kolom in de tabel, en hoort in de database zelf.",
       story: [
         { at: "regel", flow: [["auth", "regel", "data"]], state: { regel: "ok" }, tag: "definitie", say: "Autorisatie bepaalt wat je mag. Met het token weet de database wie vraagt; dan komt de regel.", lines: ["Je ziet een urenregel als gebruiker_id gelijk is aan jouw id, of als jouw rol eigenaar is"] },
@@ -699,12 +781,12 @@ export const vierBeveiligingsregelsScene = buildScene({
   outcomes: ["De vier regels die je bij elke app controleert, ongeacht wie hem bouwde.", "Waarom AI-tools juist hier de fout in gaan.", "Hoe je elke regel zonder code controleert vóór echte gegevens."],
   objects: [
     { id: "browser", kind: "browser", label: "Browser", sub: "alles hier is openbaar", about: "Alles wat in de browser draait; een gebruiker kan het lezen en veranderen." },
-    { id: "server", kind: "server", label: "Server", sub: "controleert vóór hij iets doet", about: "Jouw server, waar sleutels, rechten en de controle van input horen." },
+    { id: "server", kind: "server", label: "Server", sub: "controleert elk verzoek", about: "Jouw server, waar sleutels, rechten en de controle van input horen." },
     { id: "env", kind: "vault", label: "Omgevingsvariabelen", sub: "sleutels buiten de code", about: "De plek bij je hostingdienst waar sleutels staan, buiten de code." },
-    { id: "rls", kind: "guardrail", label: "Autorisatie", sub: "RLS en servercontrole", about: "Rechten in de database en op de server, niet alleen een verborgen knop." },
-    { id: "validatie", kind: "classifier", label: "Validatie", sub: "vertrouw geen input", about: "De controle op de server of input het juiste type, bereik en formaat heeft." },
+    { id: "rls", kind: "guardrail", label: "Autorisatie", sub: "wie wat mag, op de server", about: "Rechten in de database en op de server, niet alleen een verborgen knop." },
+    { id: "validatie", kind: "classifier", label: "Validatie", sub: "controleert alle input", about: "De controle op de server of input het juiste type, bereik en formaat heeft." },
     { id: "rechten", kind: "api-key", label: "Least privilege", sub: "alleen de nodige rechten", about: "Per dienst en per taak een eigen sleutel met zo min mogelijk rechten." },
-    { id: "ai", kind: "ai-model", label: "AI-dienst", sub: "ook input", about: "Een externe AI-dienst; zijn antwoord is ook input die je controleert." },
+    { id: "ai", kind: "ai-model", label: "AI-dienst", sub: "antwoord is ook input", about: "Een externe AI-dienst; zijn antwoord is ook input die je controleert." },
   ],
   perRow: 4,
   steps: [
@@ -724,6 +806,10 @@ export const vierBeveiligingsregelsScene = buildScene({
       },
       body: ["Omgevingsvariabelen, autorisatie, validatie, least privilege. Niet nieuw en niet ingewikkeld. Ze worden overgeslagen omdat een app zonder deze regels precies hetzelfde werkt als een app met deze regels, tot het moment dat iemand hem test die niet jouw collega is. Een AI-tool kiest standaard wat het snelst werkt; hij weet niet wie jouw app straks probeert te misbruiken."],
       lead: "Vier regels die een app in de demo niet nodig lijkt te hebben.",
+      intro: [
+        "Een app die je met AI hebt gebouwd, kan in de demo perfect werken en toch openstaan voor iedereen die even zoekt. Vaak komt dat niet door ingewikkelde aanvallen, maar doordat een paar eenvoudige regels zijn overgeslagen.",
+        "Het gaat om vier regels: omgevingsvariabelen, autorisatie, validatie en least privilege. Ze zijn niet nieuw en niet ingewikkeld. Ze worden overgeslagen omdat een app zonder deze regels er precies zo uitziet als een app mét.",
+      ],
       takeaway: "Beide versies werken in de demo. Alleen de juiste houdt stand bij iemand die zoekt.",
       story: [
         { at: "server", show: ["browser", "server"], flow: [["browser", "server", "request"]], say: "Vier regels: omgevingsvariabelen, autorisatie, validatie en least privilege. Niet nieuw, en niet ingewikkeld." },
@@ -747,14 +833,19 @@ export const vierBeveiligingsregelsScene = buildScene({
       },
       body: [
         "Een omgevingsvariabele (environment variable) staat buiten de code en wordt bij het starten ingelezen. In de code staat alleen de naam; de waarde staat bij je hostingdienst, aan de serverkant. Op je eigen computer staan ze in een .env-bestand, dat nooit mee mag in de repository, de plek waar je code wordt bewaard.",
-        "Alleen de publieke sleutel van de database (in Supabase de publishable key) mag het voorvoegsel NEXT_PUBLIC_ hebben. Next.js zet alles met dat voorvoegsel bij het bouwen in de code die naar de browser gaat. De snelste manier om het te laten werken is de sleutel in het scherm zetten, en dat kiest de tool als jij niet anders vraagt.",
+        "Alleen de publieke sleutel van de database (in Supabase de publishable key) mag het voorvoegsel NEXT_PUBLIC_ hebben. Next.js zet alles met dat voorvoegsel bij het bouwen in de code die naar de browser gaat. De snelste manier om het te laten werken is de sleutel in het scherm zetten, en een tool kan daarvoor kiezen als jij niet anders vraagt.",
+        "Lovable is daar in zijn eigen documentatie duidelijk over: een geheim dat in de frontend-code staat, is zichtbaar voor gebruikers en moet je als gelekt beschouwen. Geheimen horen in de geheimenopslag van je project en worden alleen door servercode gelezen.",
       ],
       lead: "Regel 1: sleutels nooit in de code.",
+      intro: [
+        "Een app die externe diensten gebruikt, heeft sleutels nodig: voor de database, voor een AI-dienst, voor een betaaldienst. De snelste manier om het te laten werken, is de sleutel in de code zetten. Dat is ook de gevaarlijkste.",
+        "Een omgevingsvariabele (environment variable) is een instelling die buiten de code staat en pas bij het starten wordt ingelezen. In de code staat alleen de naam van de sleutel; de waarde staat bij je hostingdienst.",
+      ],
       takeaway: "In de code staat alleen de naam van een sleutel. De waarde staat op de server.",
       story: [
         { at: "env", flow: [["env", "server", "data"]], state: { env: "ok" }, tag: "definitie", say: "Een omgevingsvariabele (environment variable) staat buiten de code en wordt bij het starten ingelezen. In de code staat alleen de naam, nooit de waarde.", lines: ["DATABASE_SECRET_KEY = … (alleen server)", "AI_API_KEY = … (alleen server)", "NEXT_PUBLIC_DATABASE_KEY = … (publiek, werkt alleen binnen de policies)"] },
         { at: "env", tag: "let-op", say: "In een Next.js-app gaat alles met het voorvoegsel NEXT_PUBLIC_ bij het bouwen mee naar de browser. Geef dat alleen aan de publishable key van de database." },
-        { at: "browser", tag: "let-op", say: "De snelste manier om het te laten werken, is de sleutel in het scherm zetten. Dat kiest een tool vaak, als jij niet anders vraagt." },
+        { at: "browser", tag: "let-op", say: "De snelste manier om het te laten werken, is de sleutel in het scherm zetten. Een tool kan daarvoor kiezen als jij niet anders vraagt. Lovable zegt het zelf: zo'n sleutel moet je als gelekt beschouwen." },
       ] },
     { id: "autorisatie", title: "Regel 2: rechten aan de serverkant", badge: "techniek",
       example: {
@@ -770,6 +861,10 @@ export const vierBeveiligingsregelsScene = buildScene({
         "Rechten horen in de backend en de database: RLS-policies voor gegevens, een servercontrole vóór elke actie die geld, verzending of verwijdering raakt. Een knop verbergen is één regel code; een regel in de database is een ontwerpbeslissing.",
       ],
       lead: "Regel 2: rechten horen op de server en in de database.",
+      intro: [
+        "Autorisatie is de controle wat een ingelogde gebruiker mag. De verleiding is om die in het scherm te regelen: de knop 'verwijderen' verbergen voor wie hem niet mag gebruiken.",
+        "Maar alles in de browser kan de gebruiker lezen en veranderen. Een controle die alleen daar staat, is een suggestie. De echte controle hoort op de server en in de database.",
+      ],
       takeaway: "Een verborgen knop houdt alleen tegen wie netjes klikt.",
       story: [
         { at: "browser", tag: "let-op", say: "Alles in de browser kan een gebruiker lezen en veranderen. Een controle die alleen daar staat, is een suggestie.", lines: ["De knop 'verwijderen' is verborgen voor monteurs", "Wie het verzoek zelf stuurt, verwijdert toch"] },
@@ -794,6 +889,10 @@ export const vierBeveiligingsregelsScene = buildScene({
         "De controle gebeurt op de server: is dit een getal waar een getal hoort, een keuze uit de vaste lijst, een bericht met de juiste signature? Validatie in het formulier is er voor het gemak van de gebruiker; validatie op de server is er voor de veiligheid. De eerste is zichtbaar en voelt af, de tweede wordt vergeten.",
       ],
       lead: "Regel 3: vertrouw geen input, ook niet van een AI-model.",
+      intro: [
+        "Validatie is controleren of input klopt voordat je er iets mee doet: het juiste type, een waarde binnen het bereik, een keuze uit de vaste lijst. Input is alles wat van buiten komt, van formuliervelden tot webhookberichten.",
+        "Dat geldt ook voor het antwoord van een AI-model. Voor je app is dat input zoals elke andere, en het kan net zo goed fout zijn. OWASP noemt het onvoldoende controleren van modeloutput als apart risico: improper output handling.",
+      ],
       takeaway: "Ook het antwoord van een AI-model is input. De server controleert alles opnieuw.",
       story: [
         { at: "validatie", flow: [["browser", "validatie", "data"]], tag: "definitie", say: "Validatie is controleren of input klopt: het juiste type, bereik en formaat. Input is alles wat van buiten komt. Die controle gebeurt op de server.", lines: ["Formulierveld aantal: een getal tussen 1 en 100", "URL-parameter id: bestaat en hoort bij deze gebruiker", "Webhookbericht: de handtekening klopt"] },
@@ -818,6 +917,10 @@ export const vierBeveiligingsregelsScene = buildScene({
         "De reden: je gaat ervan uit dat er ooit iets lekt, en je beperkt vooraf wat er dan kan gebeuren. Een gelekte leessleutel is vervelend. Een gelekte sleutel met alle rechten is een incident. Een herkenbare naam helpt ook bij het opruimen: je ziet meteen welke sleutel je moet intrekken.",
       ],
       lead: "Regel 4: alles krijgt de minste rechten waarmee het werk nog kan.",
+      intro: [
+        "Ga ervan uit dat er ooit een sleutel lekt of een account in verkeerde handen valt. De vraag is dan niet óf het gebeurt, maar wat er kan gebeuren als het gebeurt.",
+        "Least privilege beperkt dat vooraf. Alles en iedereen krijgt de minste rechten waarmee het werk nog kan: per dienst en per taak een eigen sleutel, met een herkenbare naam.",
+      ],
       takeaway: "Een gelekte leessleutel is vervelend. Een gelekte sleutel met alle rechten is een incident.",
       story: [
         { at: "rechten", flow: [{ from: "rechten", to: "server", tone: "data", kind: "dependency" }], state: { rechten: "ok" }, tag: "definitie", say: "Least privilege: de minste rechten waarmee het werk nog kan. Per dienst en per taak een eigen sleutel, met een herkenbare naam.", lines: ["ai-offerteteksten: alleen tekst maken, maandlimiet € 50", "leverancier-prijzen: alleen prijzen lezen", "mcp-planning: leesaccount voor de planning"] },

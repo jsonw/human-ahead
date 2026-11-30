@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openMore, showBar, startLesson, throughMoments } from "./helpers";
+import { openMore, passIntro, showBar, startLesson, throughMoments } from "./helpers";
 
 /**
  * Voorbeeldkaarten en regie (27-11-2026): elke stap heeft een kaart op het podium, de kijkwijzer
@@ -96,7 +96,7 @@ test.describe("walkthrough: de les op het podium", () => {
     await expect(page.locator("[data-lesson-opening]")).toContainText("vanzelf verder");
     await page.locator("[data-opening-start]").click();
     // Eerst de openingsdia van stap 1 (30-11-2026), dan het model met de vertelkaart.
-    await page.locator("[data-step-intro-go]").click();
+    await passIntro(page);
     await expect(page.locator("[data-story-note]")).toBeVisible();
     await expect(page.locator("[data-tour]")).toHaveCount(0);
   });

@@ -26,15 +26,15 @@ export const workflowZesBlokkenScene = defineScene({
   layout: { allowOverlap: [], grid: { formulier: [0, 0], input: [1, 0], logica: [2, 0], crm: [3, 0], output: [4, 0], tool: [0, 1], uitzondering: [2, 1], melding: [3, 1], beheerder: [2, 2] } },
   outcomes: ["De zes blokken waar elke automatisering uit bestaat: trigger, input, logica, actie, output en uitzondering.", "Waarom \"welke tool?\" de verkeerde eerste vraag is.", "Hoe je een proces zó beschrijft dat je het daarna in elk platform kunt bouwen."],
   objects: [
-    { id: "formulier", kind: "browser", label: "Contactformulier", sub: "1 · trigger", about: "Het contactformulier op de website; versturen is het moment dat de workflow start.", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
-    { id: "tool", kind: "tool", label: "Make / n8n / Zapier", sub: "de tool", about: "Het platform waarin je bouwt, zoals n8n, Make of Zapier. Pas aan de beurt als het proces op papier staat: de tool bouwt alleen wat jij hebt bedacht.", at: { x: -12, y: 0, z: 0 }, hue: "lavender" },
-    { id: "input", kind: "document", label: "Input", sub: "2 · naam, e-mail, bericht", about: "Blok 2, de input: de velden die met elke inzending binnenkomen, elk in een vast formaat. In het diagram heet dit blok Invoer.", at: { x: -3.6, y: 3.6, z: 0 } },
-    { id: "logica", kind: "decision", label: "Logica", sub: "3 · ja/nee-vragen", about: "Blok 3: de ja/nee-vragen die bepalen welke acties volgen. Elke vraag beantwoord je met een veld uit de input.", at: { x: 0, y: 0, z: 0 } },
-    { id: "crm", kind: "database", label: "CRM", sub: "4 · rij + label", about: "Waar de lead als rij met een label terechtkomt.", at: { x: 3.6, y: -3.6, z: 0 } },
-    { id: "melding", kind: "chat", label: "Melding sales", sub: "4 · bericht", about: "Het bericht in het saleskanaal dat zegt dat er een nieuwe lead is.", at: { x: 7.68, y: 2.88, z: 0 } },
-    { id: "output", kind: "output", label: "Lead zichtbaar", sub: "5 · met bron", about: "Blok 5, de output: wat de workflow oplevert, op een plek waar iedereen het terugvindt zonder de automatisering te openen.", at: { x: 7.2, y: -7.2, z: 0 } },
-    { id: "uitzondering", kind: "workflow", label: "Uitzondering", sub: "6 · geen e-mail", about: "Het pad voor inzendingen die niet zijn wat je verwachtte, zoals een ontbrekend e-mailadres.", at: { x: 4.8, y: 4.8, z: 0 }, hue: "rose" },
-    { id: "beheerder", kind: "employee", label: "Beheerder", sub: "melding 'onvolledig'", about: "De collega die de melding 'onvolledig' krijgt en de inzending herstelt.", at: { x: 4.8, y: 9.6, z: 0 } },
+    { id: "formulier", kind: "browser", label: "Contactformulier", sub: "1 · start de workflow", about: "Het contactformulier op de website; versturen is het moment dat de workflow start.", at: { x: -7.2, y: 7.2, z: 0 }, visible: true },
+    { id: "tool", kind: "tool", label: "Make / n8n / Zapier", sub: "bouwt wat jij bedacht", about: "Het platform waarin je bouwt, zoals n8n, Make of Zapier. Pas aan de beurt als het proces op papier staat: de tool bouwt alleen wat jij hebt bedacht.", at: { x: -12, y: 0, z: 0 }, hue: "lavender" },
+    { id: "input", kind: "document", label: "Input", sub: "2 · de velden", about: "Blok 2, de input: de velden die met elke inzending binnenkomen, elk in een vast formaat. In het diagram heet dit blok Invoer.", at: { x: -3.6, y: 3.6, z: 0 } },
+    { id: "logica", kind: "decision", label: "Logica", sub: "3 · beslist ja of nee", about: "Blok 3: de ja/nee-vragen die bepalen welke acties volgen. Elke vraag beantwoord je met een veld uit de input.", at: { x: 0, y: 0, z: 0 } },
+    { id: "crm", kind: "database", label: "CRM", sub: "4 · bewaart de lead", about: "Waar de lead als rij met een label terechtkomt.", at: { x: 3.6, y: -3.6, z: 0 } },
+    { id: "melding", kind: "chat", label: "Melding sales", sub: "4 · seint sales in", about: "Het bericht in het saleskanaal dat zegt dat er een nieuwe lead is.", at: { x: 7.68, y: 2.88, z: 0 } },
+    { id: "output", kind: "output", label: "Lead zichtbaar", sub: "5 · wat je terugziet", about: "Blok 5, de output: wat de workflow oplevert, op een plek waar iedereen het terugvindt zonder de automatisering te openen.", at: { x: 7.2, y: -7.2, z: 0 } },
+    { id: "uitzondering", kind: "workflow", label: "Uitzondering", sub: "6 · als iets niet klopt", about: "Het pad voor inzendingen die niet zijn wat je verwachtte, zoals een ontbrekend e-mailadres.", at: { x: 4.8, y: 4.8, z: 0 }, hue: "rose" },
+    { id: "beheerder", kind: "employee", label: "Beheerder", sub: "herstelt wat niet klopt", about: "De collega die de melding 'onvolledig' krijgt en de inzending herstelt.", at: { x: 4.8, y: 9.6, z: 0 } },
   ],
   connections: [
     { id: "formulier-input", from: "formulier", to: "input" },
@@ -51,7 +51,7 @@ export const workflowZesBlokkenScene = defineScene({
     {
       id: "tool-first",
       title: "De meeste automatiseringen mislukken vóór de tool",
-      badge: "probleem",
+      badge: "probleem", intro: ["Een bedrijf wil dat elke inzending van het contactformulier op de website vanzelf in het CRM komt, en dat sales er direct bericht van krijgt. Een CRM is het klantsysteem waarin je contacten en aanvragen bijhoudt. De voor de hand liggende eerste stap lijkt: een automatiseringstool openen en gaan klikken.","Juist daar gaat het vaak mis. In de demo werkt alles, omdat de bouwer test met een nette inzending die hij zelf invulde. Pas in productie, met echte klanten, komen de gevallen binnen waar niemand aan dacht, zoals een formulier zonder e-mailadres.","Een workflow is een vaste reeks stappen die een systeem uitvoert zonder dat iemand ze met de hand zet. In deze les schrijf je zo'n reeks eerst op, in zes blokken, en kies je pas daarna de tool."],
       example: {
         kind: "compare",
         title: "Twee manieren om aan dezelfde automatisering te beginnen",
@@ -84,7 +84,7 @@ export const workflowZesBlokkenScene = defineScene({
     {
       id: "trigger",
       title: "Blok 1 · Trigger: wat zet het in gang?",
-      badge: "techniek",
+      badge: "techniek", intro: ["Elke automatisering begint met de vraag wanneer hij moet starten. Dat moment heet de trigger: de gebeurtenis of het vaste tijdstip dat de workflow in gang zet.","Hoe preciezer je de trigger opschrijft, hoe minder er later misgaat. Een vage trigger als \"als er een nieuwe lead is\" laat open uit welk systeem die lead komt, en mist dus alles wat via een andere weg binnenkomt."],
       example: {
         kind: "list",
         title: "Vier soorten triggers, en de trigger van deze workflow",
@@ -121,7 +121,7 @@ export const workflowZesBlokkenScene = defineScene({
     {
       id: "input",
       title: "Blok 2 · Input: welke gegevens komen binnen?",
-      badge: "techniek",
+      badge: "techniek", intro: ["Zodra de trigger afgaat, komen er gegevens mee. Dat is de input: wat een stap binnenkrijgt om mee te werken. Bij het contactformulier zijn dat de velden van één inzending.","Elke volgende stap leest die velden bij naam. Daarom leg je per veld vast hoe het heet, in welk formaat het binnenkomt en of het verplicht is. Wat je hier openlaat, komt later terug als een stap die vastloopt."],
       example: {
         kind: "table",
         title: "De velden van het contactformulier, precies beschreven",
@@ -163,7 +163,7 @@ export const workflowZesBlokkenScene = defineScene({
     {
       id: "logica",
       title: "Blok 3 · Logica: wat moet er beslist worden?",
-      badge: "techniek",
+      badge: "techniek", intro: ["Niet elke inzending moet op dezelfde manier behandeld worden. Een zakelijke aanvraag met een concrete vraag hoort bij sales, een algemene vraag misschien niet. Die keuzes vormen samen de logica van de workflow.","Een workflow kan alleen beslissen wat je hem in regels meegeeft. Daarom schrijf je elke beslissing op als een ja/nee-vraag die je met de input kunt beantwoorden, met aan elke uitgang een actie."],
       example: {
         kind: "doc",
         title: "Blok 3, opgeschreven als ja/nee-vragen",
@@ -204,7 +204,7 @@ export const workflowZesBlokkenScene = defineScene({
     {
       id: "actie",
       title: "Blok 4 · Actie: wat gebeurt er?",
-      badge: "techniek",
+      badge: "techniek", intro: ["Na de beslissingen komt het werk zelf: de acties. Een actie is één concrete handeling in één systeem, zoals een rij aanmaken in het CRM of een bericht plaatsen in het saleskanaal.","De volgorde van de acties ligt niet vrij. Een stap die verwijst naar iets uit een eerdere stap, zoals een link naar de rij in het CRM, kan pas draaien als die eerdere stap klaar is."],
       example: {
         kind: "list",
         title: "De acties voor één zakelijke lead, in volgorde",
@@ -249,7 +249,7 @@ export const workflowZesBlokkenScene = defineScene({
     {
       id: "output",
       title: "Blok 5 · Output: wat levert de workflow op, en waar vind je het terug?",
-      badge: "techniek",
+      badge: "techniek", intro: ["Als de acties klaar zijn, wil iemand kunnen zien wat er is gebeurd. De output is wat de workflow oplevert, en de plek waar je dat terugvindt.","Tussen de stappen werkt de output als een estafettestokje: wat de ene stap oplevert, is de input van de volgende. Aan het eind moet de output zo zichtbaar zijn dat een collega hem vindt zonder de automatisering te openen."],
       example: {
         kind: "chat",
         title: "Wat sales ziet in het kanaal",

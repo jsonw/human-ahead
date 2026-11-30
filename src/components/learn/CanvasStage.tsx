@@ -424,7 +424,22 @@ export function CanvasStage({
   // en de momenten wachten tot het weer dicht is.
   // Openingsdia van de stap (feedback 30-11-2026): eerst de vraag of het probleem in lopende tekst, dan het
   // model. Eigen tekst (`intro`), of bij de eerste stap de eerste alinea's van de uitleg. Eén keer per stap.
-  const introText = paced && !practice ? (step.intro ?? (sceneStep === 0 && step.body?.length ? step.body.slice(0, 2) : null)) : null;
+  // De leerling kan de dia's uitzetten (Meer > Openingsdia's); bewaard in deze browser.
+  const [introsOff, setIntrosOff] = useState(false);
+  useEffect(() => {
+    try {
+      setIntrosOff(window.localStorage.getItem("ha-step-intros") === "off");
+    } catch {}
+  }, []);
+  const toggleIntros = () => {
+    setIntrosOff((v) => {
+      try {
+        window.localStorage.setItem("ha-step-intros", v ? "on" : "off");
+      } catch {}
+      return !v;
+    });
+  };
+  const introText = paced && !practice && !introsOff ? (step.intro ?? (sceneStep === 0 && step.body?.length ? step.body.slice(0, 2) : null)) : null;
   const [introSeen, setIntroSeen] = useState<Record<string, true>>({});
   const introOn = Boolean(introText && !openingOn && !introSeen[`${scene.id}:${sceneStep}`]);
   const closeIntro = () => setIntroSeen((v) => ({ ...v, [`${scene.id}:${sceneStep}`]: true }));
@@ -1009,9 +1024,17 @@ export function CanvasStage({
           subOverride={ps?.subs ?? null}
           quiet={Boolean(practice)}
           railExtra={
-            // Overzicht: één kleine knop naast de legenda, die wisselt tussen de stap en het hele model.
-            // Alleen als er iets buiten de focus valt (de frame-lus zet hem aan of uit); niet tijdens het oefenen.
+            // In het menu "Meer": het hele model (alleen als er iets buiten de focus valt; de frame-lus zet
+            // hem aan of uit) en de openingsdia's per stap aan of uit. Niet tijdens het oefenen.
             !practice && (
+              <>
+              {paced && (
+                <button type="button" onClick={toggleIntros} aria-pressed={!introsOff} className="flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-intro-toggle>
+                  <FileText className="size-4" aria-hidden />
+                  Openingsdia's
+                  <span className="ml-auto text-fg-muted">{introsOff ? "uit" : "aan"}</span>
+                </button>
+              )}
               <button
                 ref={miniBtn}
                 type="button"
@@ -1025,6 +1048,7 @@ export function CanvasStage({
                 {overview ? <Target className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />}
                 {overview ? "Terug naar de stap" : "Hele model tonen"}
               </button>
+              </>
             )
           }
           railSteps={stepNav && paced ? stepNav : undefined}

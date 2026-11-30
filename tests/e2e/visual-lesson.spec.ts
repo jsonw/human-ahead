@@ -1,3 +1,4 @@
+import { passIntro } from "./helpers";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -145,7 +146,7 @@ test.describe("de visualisatie is de les", () => {
     await open(page, 1, { reduced: true });
     await page.locator("[data-opening-start]").click();
     // Eerst de openingsdia van stap 1 (30-11-2026).
-    await page.locator("[data-step-intro-go]").click();
+    await passIntro(page);
     const note = page.locator("[data-story-note]");
     await expect(note).toContainText("1 van 3");
     await onward(page);

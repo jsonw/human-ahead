@@ -36,14 +36,14 @@ export const ragScene = defineScene({
   ],
   objects: [
     { id: "klant", kind: "customer", label: "Klant", sub: "subsidie in januari?", about: "Een klant die wil weten of hij nog subsidie krijgt als de warmtepomp in januari komt.", at: { x: -8.64, y: 8.64, z: 0 }, visible: true },
-    { id: "vraag", kind: "email", label: "Klantvraag", about: "De letterlijke vraag van de klant, het startpunt van de hele keten.", at: { x: -4.32, y: 4.32, z: 0 }, visible: true },
+    { id: "vraag", kind: "email", label: "Klantvraag", sub: "letterlijke vraag", about: "De letterlijke vraag van de klant, het startpunt van de hele keten.", at: { x: -4.32, y: 4.32, z: 0 }, visible: true },
     { id: "zoeker", kind: "retrieval", label: "Ophalen", sub: "zoekt op betekenis", about: "Zoekt in de kennisbank de regels die qua betekenis het meest op de vraag lijken.", at: { x: 0, y: 0, z: 0 } },
     { id: "venster", kind: "context-window", label: "Context", sub: "instructie + regels + vraag", about: "Het ene pakket dat het model ziet: jouw instructie, de gevonden regels en de vraag.", at: { x: 4.32, y: -4.32, z: 0 } },
-    { id: "model", kind: "ai-model", label: "Taalmodel", sub: "formuleert", about: "Formuleert het antwoord, en leunt daarbij alleen op wat in het pakket zit.", at: { x: 8.64, y: -8.64, z: 0 } },
-    { id: "concept", kind: "document", label: "Conceptantwoord", sub: "met bron", about: "Het voorgestelde antwoord, met het nummer van de gebruikte regel eronder.", at: { x: 15.12, y: -2.16, z: 0 } },
+    { id: "model", kind: "ai-model", label: "Taalmodel", sub: "schrijft", about: "Formuleert het antwoord, en leunt daarbij alleen op wat in het pakket zit.", at: { x: 8.64, y: -8.64, z: 0 } },
+    { id: "concept", kind: "document", label: "Conceptantwoord", sub: "met regelnummer", about: "Het voorgestelde antwoord, met het nummer van de gebruikte regel eronder.", at: { x: 15.12, y: -2.16, z: 0 } },
     { id: "medewerker", kind: "kcc-agent", label: "Medewerker", sub: "ziet antwoord én bron", about: "Legt het antwoord naast de bron en beslist of het zo naar de klant gaat.", at: { x: 23.04, y: 5.76, z: 0 } },
     { id: "antwoord", kind: "output", label: "Antwoord", sub: "naar de klant", about: "Wat de klant terugkrijgt: zonder kennisbank ongecontroleerd, met kennisbank nagekeken.", at: { x: 18.72, y: 10.08, z: 0 } },
-    { id: "kennis", kind: "knowledge-base", label: "Kennisbank", sub: "eigenaar en datum", about: "Jouw vaste antwoorden als genummerde regels, elk met een eigenaar en een controledatum.", at: { x: -2.16, y: 15.12, z: 0 } },
+    { id: "kennis", kind: "knowledge-base", label: "Kennisbank", sub: "vaste antwoorden", about: "Jouw vaste antwoorden als genummerde regels, elk met een eigenaar en een controledatum.", at: { x: -2.16, y: 15.12, z: 0 } },
     { id: "garantie", kind: "document", label: "Garantie", sub: "regel 4", about: "Regel 4, die op een retourvraag lijkt en daardoor soms ten onrechte wordt opgehaald.", at: { x: 2.16, y: 10.8, z: 0 } },
     { id: "levertijd", kind: "document", label: "Levertijd", sub: "regel 9", about: "Regel 9 over levertijden, die vaak samen met de subsidieregel wordt opgehaald.", at: { x: 6.48, y: 6.48, z: 0 } },
     { id: "subsidie", kind: "document", label: "Subsidie", sub: "regel 12", about: "Regel 12, het antwoord op de vraag van de klant, zolang de regel actueel is.", at: { x: 10.8, y: 2.16, z: 0 } },
@@ -84,6 +84,7 @@ export const ragScene = defineScene({
         "In de vorige les zag je precies dit misgaan. Het mechanisme dat het moet voorkomen heet RAG (retrieval-augmented generation), en vrijwel elke serieuze klantcontacttool gebruikt het.",
       ],
       lead: "Een klant stelt een vraag over subsidie. Kijk wat er gebeurt zonder kennisbank.",
+      intro: ["Een klant van een installateur van warmtepompen mailt: 'Krijg ik nog subsidie als ik de warmtepomp pas in januari laat plaatsen?' Een AI-assistent geeft daar in een paar seconden een vriendelijk, stellig antwoord op. Maar waar haalt hij dat antwoord vandaan?", "Zonder eigen bron antwoordt een taalmodel uit algemene kennis uit zijn training. Bij subsidies, die van jaar tot jaar kunnen veranderen, is dat riskant. En omdat er geen bron bij staat, kan niemand het antwoord controleren voordat de klant het leest."],
       takeaway: "Een antwoord zonder bron klinkt even zeker, maar je kunt het nergens tegen controleren.",
       ...moments([
         { t: 0, at: "klant", tag: "voorbeeld", say: "Een klant van een installateur van warmtepompen stelt een vraag.", lines: ["'Krijg ik nog subsidie als ik de warmtepomp pas in januari laat plaatsen?'"] },
@@ -133,6 +134,7 @@ export const ragScene = defineScene({
       ],
       callout: { title: "Waar de metafoor stopt", body: "Een medewerker zegt uit zichzelf \"dat weet ik niet\". Een model doet dat niet vanzelf; dat moet in de instructie én in het ontwerp staan. Daarover gaat stap 8." },
       lead: "Hoe laat je een nieuwe medewerker antwoorden? Precies zo werkt RAG.",
+      intro: ["Een nieuwe medewerker laat je ook niet alles uit zijn hoofd beantwoorden. Je geeft hem een map met vaste antwoorden: zoek het op, lees voor wat er staat, en kom naar mij als het er niet in staat.", "Hetzelfde principe voor een model heet RAG, retrieval-augmented generation: eerst ophalen uit je eigen kennisbank, dan antwoorden. De kennisbank is hier een verzameling vaste antwoorden als genummerde regels, elk met een eigenaar en een controledatum."],
       takeaway: "Met RAG antwoordt het model uit jouw kennisbank in plaats van uit zijn hoofd.",
       ...moments([
         { t: 300, at: "kennis", tag: "voorbeeld", say: "Een nieuwe medewerker hoeft niet alles uit zijn hoofd te weten. Je geeft hem de map met antwoorden.", lines: ["Hier is de map met antwoorden.", "Zoek de vraag op, en lees voor wat er staat.", "Staat het er niet in? Kom dan naar mij."] },
@@ -178,6 +180,7 @@ export const ragScene = defineScene({
         "Waar het misgaat: zoeken op betekenis vindt wat lijkt, niet per se wat klopt. Twee regels die op elkaar lijken, zoals garantie en retour, kunnen elkaars plaats innemen. Korte regels met één onderwerp per regel maken het zoeken nauwkeuriger.",
       ],
       lead: "Stap 1: de klantvraag gaat naar de zoekstap. Kijk wat die vindt.",
+      intro: ["De eerste stap is ophalen (retrieval). Het systeem zoekt in de kennisbank naar de regels die het meest op de vraag van de klant lijken. Het zoekt op betekenis en niet alleen op losse woorden; dat heet semantisch zoeken.", "Zo vinden ook vragen in andere woorden de juiste regel. Maar zoeken op betekenis vindt wat lijkt, niet per se wat klopt. Hoe je de regels schrijft, bepaalt dus mee wat er gevonden wordt."],
       takeaway: "De zoekstap zoekt op betekenis en haalt een handvol regels op die op de vraag lijken.",
       ...moments([
         { t: 0, at: "zoeker", tag: "definitie", say: "Ophalen (retrieval): het systeem zoekt in je kennisbank naar de regels die het meest op de vraag lijken. Op betekenis, niet alleen op trefwoord. Dat heet semantisch zoeken." },
@@ -229,6 +232,7 @@ export const ragScene = defineScene({
         "Meer meegeven is niet automatisch beter. Stop je tien regels in het pakket terwijl er twee nodig zijn, dan wordt de kans groter dat het model een regel gebruikt die er niet bij hoort. Een paar goede regels werken beter dan veel twijfelachtige.",
       ],
       lead: "Stap 2: de gevonden regels gaan samen met de vraag in één pakket naar het model.",
+      intro: ["De tweede stap is context geven. De gevonden regels gaan samen met de vraag en jouw instructie in één pakket naar het model. Dat pakket is alles wat het model bij deze vraag te zien krijgt: zijn contextvenster.", "De instructie in het pakket doet veel werk. Ze zegt dat het model alleen uit deze regels mag antwoorden, de regel moet noemen die het gebruikt, en moet zeggen wanneer het antwoord er niet in staat."],
       takeaway: "Het model ziet alleen dit pakket: niet je hele kennisbank, niet het vorige gesprek.",
       ...moments([
         { t: 0, at: "venster", tag: "definitie", say: "Context geven: de gevonden regels, de klantvraag en jouw instructie gaan als één pakket naar het model. Dat pakket is de prompt die het model bij deze vraag krijgt." },
@@ -277,6 +281,7 @@ export const ragScene = defineScene({
         "Let op wat 'als alles goed gaat' betekent. Het model herschrijft, en bij herschrijven kan een detail verschuiven: 'na de plaatsing' wordt 'voor de plaatsing'. Daarom kijkt de medewerker niet alleen of het antwoord prettig leest, maar of het nog zegt wat de regel zegt.",
       ],
       lead: "Stap 3: het model formuleert een antwoord. Kijk wat de medewerker te zien krijgt.",
+      intro: ["De derde stap is antwoorden. Het model herschrijft de gevonden regel naar de vraag van de klant, in de toon van het bedrijf, en zet het nummer van de regel eronder.", "Dat nummer is belangrijk. De medewerker die het concept nakijkt, ziet het antwoord én de bron, en kan in één blik nagaan of het antwoord nog zegt wat de regel zegt."],
       takeaway: "Het antwoord is jouw regel, herschreven naar de vraag, met het nummer eronder.",
       ...moments([
         { t: 800, at: "model", tag: "definitie", say: "Het model leest het pakket en formuleert. Gaat alles goed, dan is het antwoord jouw regel, herschreven naar de vraag." },

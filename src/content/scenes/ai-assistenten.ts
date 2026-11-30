@@ -18,7 +18,7 @@ export const drieManierenContextScene = buildScene({
     { id: "project", kind: "knowledge-base", label: "Projectkennis", sub: "geldt altijd", about: "Vaste kennis die in elk gesprek van het project klaarstaat, zoals je toonprofiel." },
     { id: "status", kind: "summary", label: "Gespreksstatus", sub: "geldt vanaf nu", about: "Een korte stand van zaken uit een lang gesprek, om mee te nemen naar een nieuw gesprek." },
     { id: "venster", kind: "context-window", label: "Contextvenster", sub: "wat het model ziet", about: "Alles wat het model op dit moment kan zien; wat er niet in staat, bestaat voor het model niet." },
-    { id: "model", kind: "ai-model", label: "Taalmodel", about: "Het taalmodel dat antwoordt op basis van wat in het venster staat." },
+    { id: "model", kind: "ai-model", label: "Taalmodel", sub: "antwoordt uit het venster", about: "Het taalmodel dat antwoordt op basis van wat in het venster staat." },
   ],
   perRow: 3,
   steps: [
@@ -27,6 +27,7 @@ export const drieManierenContextScene = buildScene({
       title: "Alles moet in het venster",
       badge: "idee",
       lead: "Het model ziet alleen wat in het contextvenster staat. Kijk op welke drie manieren context daar terechtkomt.",
+      intro: ["In de vorige les zag je dat het model alleen werkt met wat in het contextvenster staat. In de praktijk betekent dat: steeds dezelfde uitleg plakken, of iets vergeten. En wie alles in één lang gesprek houdt, merkt dat het na een tijd vaag wordt.", "Er zijn drie manieren om context in het venster te krijgen: als bijlage, als projectkennis of als gespreksstatus. Ze verschillen in één ding: hoe lang wat je meegeeft geldt."],
       takeaway: "Hoe lang iets geldt, bepaalt hoe je het in het venster zet.",
       example: { kind: "table", title: "Drie stukken context, drie manieren", at: "venster", head: ["Wat", "Hoe het in het venster komt", "Hoe lang"], rows: [["De klachtmail van vandaag", "bijlage", "deze taak"], ["Het toonprofiel van het bedrijf", "projectkennis", "altijd"], ["Wat jullie gisteren besloten", "gespreksstatus", "vanaf nu"]], takeaway: "Hoe lang iets geldt, bepaalt hoe het in het venster komt." },
       body: [
@@ -45,6 +46,7 @@ export const drieManierenContextScene = buildScene({
       title: "Bijlage: geldt voor de taak",
       badge: "techniek",
       lead: "De eerste manier: materiaal voor één taak, zoals de mail van vandaag.",
+      intro: ["Een bijlage is materiaal dat je in één gesprek plakt of uploadt: de mail die beantwoord moet worden, het rapport dat je wilt laten samenvatten. Het geldt voor deze taak en is in een nieuw gesprek weg.", "Dat klinkt als een nadeel, maar meestal is het precies wat je wilt. Materiaal dat bij één klant hoort, moet niet opduiken bij een andere."],
       takeaway: "Een bijlage geldt voor deze taak. Twijfel je waar iets hoort, kies dan een bijlage.",
       example: { kind: "chat", title: "De mail van vandaag gaat als bijlage mee", at: "bijlage", messages: [{ who: "Jij", role: "user", text: "In de bijlage de klachtmail van mevrouw De Boer. Schrijf een antwoord van hooguit 120 woorden." }, { who: "Assistent", role: "ai", text: "Beste mevrouw De Boer, dank voor uw mail over de late levering. U heeft gelijk dat we u eerder hadden moeten bellen." }], takeaway: "De mail is nodig voor deze ene taak. Morgen hoeft het model hem niet meer te kennen." },
       body: [
@@ -63,10 +65,11 @@ export const drieManierenContextScene = buildScene({
       title: "Projectkennis: geldt altijd",
       badge: "techniek",
       lead: "De tweede manier: kennis die in elk gesprek van het project klaarstaat.",
+      intro: ["Projectkennis is materiaal dat je één keer klaarzet in een project, zoals Projects in ChatGPT en Claude. Elk nieuw gesprek binnen dat project kan erbij, zonder dat je iets opnieuw plakt.", "Daar hoort in wat altijd geldt en zelden verandert, zoals je toonprofiel of je bedrijfscontext. Wat er niet in hoort, is minstens zo belangrijk: archieven en klantgegevens."],
       takeaway: "Wat altijd geldt, zet je één keer in projectkennis.",
       example: { kind: "doc", title: "Eén keer geschreven, in elk gesprek geldig", at: "project", name: "Projectkennis: toonprofiel.md", lines: ["We schrijven met u, behalve op social media", "Korte zinnen, geen vakjargon", "We beloven nooit een datum die de planning niet bevestigde", "Afsluiting: met vriendelijke groet, en de naam van wie schrijft"], takeaway: "Geen archief en geen klantgegevens: alleen wat je bewust voor elk gesprek klaarzet." },
       body: [
-        "Projectkennis is materiaal dat je één keer klaarzet in een project, zoals Projects in ChatGPT en Claude. Elk nieuw gesprek binnen dat project kan erbij: kleine bestanden staan meteen in het venster, bij grotere zoekt de tool het passende stuk op. Je hoeft het dus niet meer te plakken.",
+        "Projectkennis is materiaal dat je één keer klaarzet in een project, zoals Projects in ChatGPT en Claude. Elk nieuw gesprek binnen dat project kan erbij: kleine bestanden staan meteen in het venster, bij grotere zoekt de tool het passende stuk op. Je hoeft het dus niet meer te plakken. In Gemini doe je hetzelfde met een Gem, bij een persoonlijk account sinds november 2026 een skill.",
         "Wat erin hoort: bedrijfscontext, toonvoorbeelden, sjablonen. Dingen die voor elk gesprek gelden en zelden veranderen. Het toonprofiel is het schoolvoorbeeld: of je nu een klachtmail, een offerte of een nieuwsbrief schrijft, de regels over u-vorm en korte zinnen gelden altijd.",
         "De valkuil is er een archief van maken. Wie er jaren aan mails in zet, geeft het model ruis en oude afspraken die niet meer kloppen. En klantgegevens horen er niet in: die staan dan klaar in elk gesprek, ook als het over iets heel anders gaat.",
       ],
@@ -81,6 +84,7 @@ export const drieManierenContextScene = buildScene({
       title: "Gespreksstatus: geldt vanaf nu",
       badge: "techniek",
       lead: "De derde manier: een korte stand van zaken om een lang gesprek over te dragen.",
+      intro: ["Een lang gesprek wordt na een tijd vaag. Dat heeft een technische oorzaak: het venster is begrensd, dus het begin schuift eruit of wordt ingekort, en ook wat erin staat krijgt niet overal evenveel aandacht.", "De oplossing is een gespreksstatus: een korte stand van zaken die je het model laat maken en meeneemt naar een nieuw gesprek. Zo begin je opnieuw zonder te verliezen wat je al besloot."],
       takeaway: "Met een gespreksstatus begin je een nieuw gesprek zonder te verliezen wat je al besloot.",
       example: { kind: "doc", title: "De status van een lang gesprek over de nieuwsbrief", at: "status", name: "Gespreksstatus", lines: ["Besloten: de nieuwsbrief verschijnt elke eerste dinsdag van de maand", "Open: wie het voorwoord schrijft", "Afgekeurd: een winactie, te veel werk voor wat het oplevert", "Volgende stap: concept van nummer 1 vóór vrijdag"], highlight: [2], takeaway: "Door het kopje Afgekeurd stelt het nieuwe gesprek de winactie niet opnieuw voor." },
       body: [
@@ -145,11 +149,11 @@ export const promptpatronenScene = buildScene({
   },
   outcomes: ["Wat een patroon is: een terugkerende opdracht met een vaste set informatie.", "Per patroon de ene vraag die een zwakke opdracht sterk maakt.", "Kies het patroon op wat je met het resultaat gaat doen."],
   objects: [
-    { id: "tekst", kind: "document", label: "Brontekst", sub: "wat erin gaat", about: "De tekst waar je mee begint: een mail, verslag of contract dat bewerkt moet worden." },
-    { id: "herschrijven", kind: "assistant", label: "Herschrijven", sub: "wat blijft behouden?", about: "Het patroon waarin een tekst een andere vorm krijgt en vaste delen letterlijk blijven." },
-    { id: "samenvatten", kind: "summary", label: "Samenvatten", sub: "welke beslissing volgt?", about: "Het patroon dat een lange tekst inkort voor iemand die er iets mee moet beslissen." },
-    { id: "analyseren", kind: "classifier", label: "Analyseren", sub: "met welk kader?", about: "Het patroon dat een tekst toetst aan een kader dat jij meegeeft." },
-    { id: "resultaat", kind: "output", label: "Output", sub: "controleerbaar met een getal", about: "Wat het model teruggeeft; met een getal in de vorm kun je het snel nakijken." },
+    { id: "tekst", kind: "document", label: "Brontekst", sub: "de tekst waar je mee begint", about: "De tekst waar je mee begint: een mail, verslag of contract dat bewerkt moet worden." },
+    { id: "herschrijven", kind: "assistant", label: "Herschrijven", sub: "geeft tekst een nieuwe vorm", about: "Het patroon waarin een tekst een andere vorm krijgt en vaste delen letterlijk blijven." },
+    { id: "samenvatten", kind: "summary", label: "Samenvatten", sub: "kort in voor een beslissing", about: "Het patroon dat een lange tekst inkort voor iemand die er iets mee moet beslissen." },
+    { id: "analyseren", kind: "classifier", label: "Analyseren", sub: "toetst aan jouw kader", about: "Het patroon dat een tekst toetst aan een kader dat jij meegeeft." },
+    { id: "resultaat", kind: "output", label: "Output", sub: "wat het model teruggeeft", about: "Wat het model teruggeeft; met een getal in de vorm kun je het snel nakijken." },
   ],
   perRow: 5,
   steps: [
@@ -158,6 +162,7 @@ export const promptpatronenScene = buildScene({
       title: "Een patroon is een vaste set informatie",
       badge: "idee",
       lead: "Veel opdrachten komen steeds terug. Kijk wat ze gemeen hebben.",
+      intro: ["Veel opdrachten aan een assistent komen steeds terug: een mail korter maken, een verslag samenvatten, een contract nalopen. Toch typ je ze elke keer opnieuw, en elke keer vergeet je iets anders. Het resultaat wisselt daardoor ook.", "Een promptpatroon (prompt pattern) is zo'n terugkerende opdracht, met een vaste set informatie die erbij hoort. Wie het patroon kent, weet welk stuk informatie hij niet mag vergeten. In deze les zie je de drie die je bijna dagelijks gebruikt."],
       takeaway: "Ken je het patroon, dan weet je welke informatie je niet mag vergeten.",
       example: { kind: "table", title: "Drie patronen, elk met een vaste set informatie", at: "herschrijven", head: ["Patroon", "Vaste informatie"], rows: [["Herschrijven", "brontekst, doel, wat behouden blijft"], ["Samenvatten", "brontekst, lezer, de beslissing die volgt"], ["Analyseren", "brontekst, kader, vorm van de uitkomst"]], takeaway: "Ken je het patroon, dan weet je welke informatie je niet mag vergeten." },
       body: [
@@ -175,6 +180,7 @@ export const promptpatronenScene = buildScene({
       title: "Herschrijven: zeg wat behouden blijft",
       badge: "techniek",
       lead: "Herschrijven: dezelfde opdracht, eerst zwak en dan sterk.",
+      intro: ["Herschrijven betekent een bestaande tekst een andere vorm geven: korter, formeler, voor een andere lezer. Het model weet daarbij niet wat voor jou vaststaat, zoals een afgesproken prijs of een datum.", "Daarom hoort bij herschrijven altijd één vraag: wat moet behouden blijven? Juist dat laten mensen vaak weg, omdat het voor henzelf vanzelf spreekt."],
       takeaway: "Zeg wat niet mag veranderen. Juist dat laten mensen vaak weg.",
       example: { kind: "compare", title: "Dezelfde herschrijfopdracht, zwak en sterk", at: "herschrijven", a: { label: "Zwak", tone: "weak", lines: ["Maak deze mail aan de klant korter."] }, b: { label: "Sterk", tone: "strong", lines: ["Maak deze mail korter, hooguit 80 woorden.", "De prijsafspraak van € 1.250 en de datum 12 december blijven letterlijk staan."] }, takeaway: "De sterke versie zegt wat niet mag veranderen. Juist dat laten mensen weg." },
       body: [
@@ -193,6 +199,7 @@ export const promptpatronenScene = buildScene({
       title: "Samenvatten: zeg welke beslissing eruit volgt",
       badge: "techniek",
       lead: "Samenvatten: wie leest het, en wat moet die persoon beslissen?",
+      intro: ["Samenvatten betekent een lange tekst inkorten tot wat ertoe doet. Maar wat ertoe doet, hangt af van wie het leest en wat die persoon ermee moet doen.", "Zonder die informatie geeft het model van alles een beetje. Daarom zeg je bij samenvatten wie het leest en welke beslissing eruit volgt."],
       takeaway: "Zeg welke beslissing uit de samenvatting volgt. Dat geeft het model richting.",
       example: { kind: "doc", title: "Een samenvatting met een kompas", at: "samenvatten", name: "Prompt", lines: ["Vat dit verslag van het kennismakingsgesprek samen.", "Lezer: de eigenaar, die morgen beslist of we dit project aannemen.", "Vorm: hooguit vijf regels, met de risico's apart.", "Sluit af met wat de eigenaar nog moet weten voordat hij beslist."], highlight: [1], takeaway: "De tweede regel zegt welke beslissing volgt. Daardoor weet het model wat erin moet." },
       body: [
@@ -211,6 +218,7 @@ export const promptpatronenScene = buildScene({
       title: "Analyseren: zeg met welk kader je kijkt",
       badge: "techniek",
       lead: "Analyseren: met welk kader kijk je naar de tekst?",
+      intro: ["Analyseren betekent een tekst toetsen aan vaste punten: staat erin wat er moet staan, en wat ontbreekt? Vraag je alleen 'wat vind je hiervan?', dan kiest het model zelf waar het op let.", "Een kader lost dat op. Een kader is de lijst punten waarop het model moet letten, met een vaste vorm voor het antwoord. Zo krijg je een analyse die je kunt nakijken in plaats van een mening."],
       takeaway: "Een kader maakt van een mening een analyse die je kunt nakijken.",
       example: { kind: "chat", title: "Analyseren met een kader van drie punten", at: "analyseren", messages: [{ who: "Jij", role: "user", text: "Beoordeel dit huurcontract op betaaltermijn, aansprakelijkheid en opzegging. Citeer per punt de zin." }, { who: "Assistent", role: "ai", text: "Betaaltermijn: 'binnen 14 dagen na factuurdatum'. Aansprakelijkheid: geen maximum genoemd. Opzegging: 'drie maanden voor einde looptijd'.", mark: "warn", note: "Het kader laat ook zien wat ontbreekt." }], takeaway: "Elk punt uit het kader krijgt een antwoord met een citaat. Dat kun je nakijken." },
       body: [
@@ -274,12 +282,12 @@ export const vierRondesScene = buildScene({
   },
   outcomes: ["Waarom het eerste antwoord een concept is, ook bij een goede briefing.", "De vier rondes en wat elke ronde van jou vraagt.", "Wanneer je stopt, en wanneer je opnieuw begint."],
   objects: [
-    { id: "briefing", kind: "prompt", label: "Briefing", about: "Jouw opdracht aan het model: doel, lezer, materiaal en vorm." },
-    { id: "model", kind: "ai-model", label: "Model", about: "Het taalmodel dat het concept schrijft en het daarna gericht verbetert." },
-    { id: "concept", kind: "output", label: "Concept", sub: "een zeven is de bedoeling", about: "De eerste versie, bedoeld als grondstof om op door te werken." },
-    { id: "jij", kind: "owner", label: "Jij", sub: "lezer één", about: "De eerste lezer: jij zegt wat je zou veranderen voordat het verstuurd wordt." },
-    { id: "kritiek", kind: "classifier", label: "Kritiek", sub: "lezer twee: het model", about: "De tweede lezer: het model, dat vanuit één perspectief drie punten noemt zonder complimenten." },
-    { id: "eind", kind: "approval", label: "Eindversie", sub: "gecontroleerd", about: "De versie die na de controle op cijfers, namen en beloftes naar buiten mag." },
+    { id: "briefing", kind: "prompt", label: "Briefing", sub: "jouw opdracht", about: "Jouw opdracht aan het model: doel, lezer, materiaal en vorm." },
+    { id: "model", kind: "ai-model", label: "Model", sub: "schrijft en verbetert", about: "Het taalmodel dat het concept schrijft en het daarna gericht verbetert." },
+    { id: "concept", kind: "output", label: "Concept", sub: "de eerste versie, een zeven", about: "De eerste versie, bedoeld als grondstof om op door te werken." },
+    { id: "jij", kind: "owner", label: "Jij", sub: "leest als eerste", about: "De eerste lezer: jij zegt wat je zou veranderen voordat het verstuurd wordt." },
+    { id: "kritiek", kind: "classifier", label: "Kritiek", sub: "het model als tweede lezer", about: "De tweede lezer: het model, dat vanuit één perspectief drie punten noemt zonder complimenten." },
+    { id: "eind", kind: "approval", label: "Eindversie", sub: "mag naar de klant", about: "De versie die na de controle op cijfers, namen en beloftes naar buiten mag." },
   ],
   perRow: 3,
   steps: [
@@ -288,6 +296,7 @@ export const vierRondesScene = buildScene({
       title: "Ronde 1: het concept",
       badge: "idee",
       lead: "Ronde 1: je briefing gaat naar het model en er komt een eerste versie terug.",
+      intro: ["Ook met een goede briefing is het eerste antwoord zelden meteen goed genoeg om te versturen. Wie dan opnieuw begint of het concept helemaal zelf herschrijft, laat de assistent het grootste deel van het werk niet doen.", "Een betere werkwijze bestaat uit vier vaste rondes: concept, kritiek, gericht verbeteren en controleren. Je volgt een mail aan meneer Bakker, wiens keuken later geleverd wordt. Ronde 1 is het concept: grondstof, geen eindproduct."],
       takeaway: "Het eerste antwoord is grondstof. Een zeven is de bedoeling.",
       example: { kind: "doc", title: "Het eerste concept van een mail over vertraging", at: "concept", name: "Concept 1", lines: ["Beste meneer Bakker,", "Helaas moeten wij u meedelen dat de levering van uw keuken vertraging heeft opgelopen.", "Dit komt door omstandigheden bij onze leverancier.", "Wij doen er alles aan om dit zo snel mogelijk op te lossen.", "Met vriendelijke groet,"], takeaway: "Netjes en bruikbaar, maar nog vaag. Precies wat je van ronde één mag verwachten." },
       body: [
@@ -305,6 +314,7 @@ export const vierRondesScene = buildScene({
       title: "Ronde 2: kritiek, van twee lezers",
       badge: "techniek",
       lead: "Ronde 2: twee lezers bekijken het concept, eerst jij en dan het model.",
+      intro: ["In ronde 2 lezen twee lezers het concept, eerst jij en dan het model. Jij leest eerst, zodat je eigen bezwaren niet verdwijnen achter de lijst van het model.", "Het model leest met het kritiekpatroon: één perspectief, drie punten, geen complimenten en per punt een citaat. Zonder die vaste vorm krijg je beleefde kritiek, omdat assistenten getraind zijn om behulpzaam en prettig te zijn."],
       takeaway: "Een perspectief en een vaste vorm maken kritiek bruikbaar in plaats van beleefd.",
       example: { kind: "chat", title: "De kritiekronde van het model", at: "kritiek", messages: [{ who: "Jij", role: "user", text: "Lees dit als de klant die al twee weken wacht. Drie punten, geen complimenten, citeer de zin." }, { who: "Model", role: "ai", text: "1. 'vertraging opgelopen': er staat geen nieuwe datum. 2. 'omstandigheden': klinkt als een uitvlucht. 3. Er staat nergens sorry." }], takeaway: "Een perspectief en een vaste vorm maken de kritiek bruikbaar in plaats van beleefd." },
       body: [
@@ -323,10 +333,11 @@ export const vierRondesScene = buildScene({
       title: "Ronde 3: gericht verbeteren",
       badge: "techniek",
       lead: "Ronde 3: leg beide lijsten naast elkaar en verbeter gericht.",
+      intro: ["In ronde 3 leg je de twee lijsten naast elkaar en beslis jij wat er verandert. Wat jullie allebei zien, gaat eruit. Wat maar één van jullie ziet, weeg jij af, want jij kent de klant.", "Je verbetert in hetzelfde gesprek, met een korte vervolgvraag. Het concept en de kritiek staan nog in het venster, dus het model weet waar het over gaat."],
       takeaway: "Wat jullie allebei zien, gaat eruit. Wat maar één van jullie ziet, weeg jij af.",
       example: { kind: "table", title: "Beide lijsten naast elkaar", at: "concept", head: ["Punt", "Jij", "Model", "Wat je doet"], rows: [["Geen nieuwe datum", "ja", "ja", "aanpassen"], ["'omstandigheden' is vaag", "ja", "ja", "aanpassen"], ["Geen excuus", "nee", "ja", "jij beoordeelt"], ["Te formeel voor deze klant", "ja", "nee", "aanpassen"]], takeaway: "Wat jullie allebei zien, gaat eruit. Wat alleen het model ziet, weeg jij." },
       body: [
-        "Leg beide lijsten naast elkaar. Wat jullie allebei zien, moet anders: als twee lezers los van elkaar hetzelfde punt vinden, zit er bijna altijd iets. Wat alleen het model ziet, beoordeel jij, want het model kent meneer Bakker niet. Wat alleen jij ziet, pas je aan, want jij kent de klant.",
+        "Leg beide lijsten naast elkaar. Wat jullie allebei zien, moet anders: als twee lezers los van elkaar hetzelfde punt vinden, zit er vrijwel zeker iets. Wat alleen het model ziet, beoordeel jij, want het model kent meneer Bakker niet. Wat alleen jij ziet, pas je aan, want jij kent de klant.",
         "Verbeter in hetzelfde gesprek. Het concept, de kritiek en je briefing staan nog in het venster, dus een korte vervolgvraag is genoeg: 'Pas punt 1, 2 en 4 aan. Houd de rest gelijk.' Die laatste zin is belangrijk. Anders herschrijft het model ook wat al goed was.",
         "Begin alleen opnieuw als het concept het verkeerde probleem oplost. Dan zit de fout in de briefing, en helpt polijsten niet.",
       ],
@@ -341,6 +352,7 @@ export const vierRondesScene = buildScene({
       title: "Ronde 4: controleren",
       badge: "techniek",
       lead: "Ronde 4: de laatste blik voordat de mail weggaat.",
+      intro: ["Ronde 4 is de laatste blik voordat de mail weggaat. Na drie rondes ken je de tekst zo goed dat je over fouten heen leest. Daarom controleer je met een vaste lijst in plaats van alles nog eens te lezen.", "Daarna stop je. Na twee lussen van kritiek en verbeteren wordt een tekst meestal niet beter meer, alleen anders."],
       takeaway: "Een vaste lijst vangt wat je op gevoel had laten staan. Daarna stop je.",
       example: { kind: "list", title: "De laatste blik voordat de mail weggaat", at: "eind", items: [{ text: "Cijfers: nieuwe leverdatum 14 januari, klopt met de planning", state: "ok" }, { text: "Namen: meneer Bakker, goed gespeld", state: "ok" }, { text: "Beloftes: er staat 'gegarandeerd', kunnen we dat waarmaken?", state: "warn" }, { text: "Niet-lijst: geen schuld bij de leverancier gelegd", state: "ok" }], takeaway: "Een vaste lijst vangt de belofte die je op gevoel had laten staan." },
       body: [
@@ -397,17 +409,17 @@ export const drieLagenAssistentScene = buildScene({
   opening: {
     about: "Hoe je van losse chats naar een herbruikbare assistent gaat, met drie lagen.",
     why: "Tot nu toe begon je elk gesprek met dezelfde uitleg. In deze module bouw je een assistent die die uitleg vasthoudt, en dit is de indeling die je daarvoor nodig hebt.",
-    learn: ["Wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben", "De drie lagen van een herbruikbare assistent", "Eén assistent per soort werk, en begin met één"],
+    learn: ["Wat projecten in ChatGPT en Claude en Gems in Gemini gemeen hebben", "De drie lagen van een herbruikbare assistent", "Eén assistent per soort werk, en begin met één"],
     doing: "Je volgt een offerte-assistent voor een schildersbedrijf en kiest in welke laag een voorbeeldofferte hoort.",
     takeaway: "Een indeling in drie lagen. In de volgende les bouw je er een bedrijfsassistent mee.",
   },
-  outcomes: ["Wat projecten, custom GPT's, Claude Projects en Gems gemeen hebben.", "De drie lagen van een herbruikbare assistent en wat waar hoort.", "Eén assistent per soort werk; begin met één."],
+  outcomes: ["Wat projecten in ChatGPT en Claude en Gems (bij persoonlijke accounts nu skills) gemeen hebben.", "De drie lagen van een herbruikbare assistent en wat waar hoort.", "Eén assistent per soort werk; begin met één."],
   objects: [
     { id: "instructie", kind: "prompt", label: "Systeeminstructie", sub: "altijd, verandert zelden", about: "De vaste tekst die bij elk gesprek onzichtbaar vooraan staat: rol, toon en grenzen." },
-    { id: "kennis", kind: "knowledge-base", label: "Kennis", sub: "raadplegen", about: "De bestanden die de assistent kan raadplegen, zoals prijsblad en sjablonen." },
+    { id: "kennis", kind: "knowledge-base", label: "Kennis", sub: "bestanden om op te zoeken", about: "De bestanden die de assistent kan raadplegen, zoals prijsblad en sjablonen." },
     { id: "gesprek", kind: "chat", label: "Gesprek", sub: "de taak van vandaag", about: "De vraag en het materiaal van vandaag; verdwijnt als het gesprek klaar is." },
-    { id: "assistent", kind: "assistant", label: "Bedrijfsassistent", about: "De herbruikbare assistent voor één soort werk, hier het schrijven van offertes." },
-    { id: "fout", kind: "warning", label: "Terugkerende fout", sub: "wordt één regel", about: "Een fout die steeds terugkomt; die los je één keer op met een regel in de instructie." },
+    { id: "assistent", kind: "assistant", label: "Bedrijfsassistent", sub: "voor één soort werk", about: "De herbruikbare assistent voor één soort werk, hier het schrijven van offertes." },
+    { id: "fout", kind: "warning", label: "Terugkerende fout", sub: "komt steeds terug", about: "Een fout die steeds terugkomt; die los je één keer op met een regel in de instructie." },
   ],
   perRow: 3,
   steps: [
@@ -416,16 +428,17 @@ export const drieLagenAssistentScene = buildScene({
       title: "Een losse chat heeft één laag",
       badge: "probleem",
       lead: "Een losse chat voor offertes. Kijk wat er de volgende dag gebeurt.",
+      intro: ["Stel dat je Schildersbedrijf Mulder hebt en een assistent offertes laat schrijven. Elke ochtend begin je een nieuwe chat en typ je dezelfde uitleg: wie jullie zijn, dat jullie met u schrijven, hier zijn de prijzen. Elke keer net iets anders, dus de offertes klinken ook steeds iets anders.", "Een herbruikbare assistent houdt die uitleg vast. In ChatGPT en Claude heet dat een project, in Gemini een Gem of, bij een persoonlijk account, een skill. De namen verschillen, de indeling is vergelijkbaar: drie lagen."],
       takeaway: "In een losse chat staat alles in het gesprek. Morgen begin je weer bij nul.",
       example: { kind: "chat", title: "Elke ochtend dezelfde uitleg", at: "gesprek", messages: [{ who: "Jij", role: "user", text: "Je schrijft offertes voor ons schildersbedrijf. We schrijven met u. Hieronder de prijzen." }, { who: "Assistent", role: "ai", text: "Begrepen. Voor welke klus schrijf ik vandaag een offerte?" }, { who: "Jij", role: "user", text: "Je schrijft offertes voor ons schildersbedrijf. We schrijven met u. Hieronder de prijzen.", note: "De volgende dag, in een nieuwe chat." }], takeaway: "In een losse chat staat alles in het gesprek. Morgen begin je weer bij nul." },
       body: [
         "In een losse chat staat alles wat het model moet weten in het gesprek zelf: jouw uitleg over het bedrijf, de prijzen, de toon. Als het gesprek klaar is, is dat weg. Morgen typ je het opnieuw, en elke keer net iets anders, waardoor de offertes ook steeds iets anders klinken.",
-        "Een herbruikbare assistent legt die uitleg vast in drie lagen. De namen verschillen per tool: een custom GPT in ChatGPT, een Project in ChatGPT of Claude, een Gem in Gemini. De indeling is vergelijkbaar: een vaste instructie, bestanden om te raadplegen, en het gesprek van vandaag.",
+        "Een herbruikbare assistent legt die uitleg vast in drie lagen. De namen verschillen per tool: een project in ChatGPT of Claude, een Gem in Gemini (bij persoonlijke Google-accounts sinds november 2026 omgezet in skills). Custom GPT's in ChatGPT werken vergelijkbaar, maar OpenAI bouwt ze af: ze zijn gepland om op 11 december 2026 te verdwijnen. De indeling is overal vergelijkbaar: een vaste instructie, bestanden om te raadplegen, en het gesprek van vandaag.",
       ],
       story: [
         { at: "gesprek", show: ["gesprek"], tag: "voorbeeld", say: "Elke ochtend typ je dezelfde uitleg in een nieuwe chat.", lines: ["Jij: 'Je schrijft offertes voor ons schildersbedrijf. We schrijven met u. Hieronder de prijzen.'", "Assistent: 'Begrepen. Voor welke klus schrijf ik vandaag een offerte?'", "De volgende dag, in een nieuwe chat: dezelfde uitleg opnieuw"] },
         { at: "assistent", flow: [["gesprek", "assistent"]], tag: "let-op", say: "In een losse chat staat alles wat het model moet weten in het gesprek. Een nieuwe chat begint zonder die uitleg, en jij typt hem elke keer net iets anders." },
-        { at: "assistent", tag: "definitie", say: "Een herbruikbare assistent heeft drie lagen. De namen verschillen per tool (custom GPT, Project, Gem), de indeling is vergelijkbaar.", lines: ["Systeeminstructie: geldt altijd", "Kennis: bestanden om te raadplegen", "Gesprek: de taak van vandaag"] },
+        { at: "assistent", tag: "definitie", say: "Een herbruikbare assistent heeft drie lagen. De namen verschillen per tool (project in ChatGPT en Claude, Gem of skill in Gemini), de indeling is vergelijkbaar.", lines: ["Systeeminstructie: geldt altijd", "Kennis: bestanden om te raadplegen", "Gesprek: de taak van vandaag"] },
       ],
     },
     {
@@ -433,10 +446,11 @@ export const drieLagenAssistentScene = buildScene({
       title: "Laag 1: de systeeminstructie",
       badge: "techniek",
       lead: "Laag 1: de tekst die bij elk gesprek vooraan staat.",
+      intro: ["De eerste laag is de systeeminstructie, in het vak de system prompt: tekst die bij elk gesprek onzichtbaar vooraan in het venster staat, nog vóór je eerste bericht. In de tools vul je hem in bij de instructies van je project.", "Omdat hij in elk gesprek meetelt, hoort er alleen in wat altijd geldt: wie de assistent is, hoe hij klinkt, wat hij nooit doet en waarop hij zichzelf controleert."],
       takeaway: "De systeeminstructie staat bij elk gesprek klaar, zonder dat jij hem opnieuw typt.",
       example: { kind: "doc", title: "De systeeminstructie van de offerte-assistent", at: "instructie", name: "Systeeminstructie", lines: ["Identiteit: je schrijft offertes voor Schildersbedrijf Mulder.", "Werkwijze: vraag eerst naar oppervlak, ondergrond en gewenste planning.", "Bedrijfscontext: particulieren en VvE's in Utrecht en omgeving.", "Toon: u-vorm, korte zinnen, geen vakjargon.", "Kwaliteitslijst: controleer elk bedrag tegen het prijsblad."], takeaway: "Vier delen die bij elk gesprek vooraan staan, zonder dat jij ze opnieuw typt." },
       body: [
-        "Laag 1 is de systeeminstructie. In het vak heet dat de system prompt: tekst die bij elk gesprek onzichtbaar vooraan in het venster staat, nog vóór jouw eerste bericht. In de tools vul je hem in bij de instructies van je GPT, Project of Gem.",
+        "Laag 1 is de systeeminstructie. In het vak heet dat de system prompt: tekst die bij elk gesprek onzichtbaar vooraan in het venster staat, nog vóór jouw eerste bericht. In de tools vul je hem in bij de instructies van je project, Gem of skill.",
         "Wat erin hoort: wie het model is in deze rol, voor wie het werkt, hoe het klinkt, wat het nooit doet en waarop het zichzelf controleert. Bij de offerte-assistent van Schildersbedrijf Mulder zijn dat vier delen: identiteit en werkwijze, bedrijfscontext, toon en een kwaliteitslijst.",
         "Houd hem kort en stabiel. Alles wat erin staat, telt in elk gesprek mee. Zet er dus geen prijzen of klantgegevens in die vaak veranderen; die horen in de kennislaag of in het gesprek.",
       ],
@@ -450,6 +464,7 @@ export const drieLagenAssistentScene = buildScene({
       title: "Laag 2: kennis",
       badge: "techniek",
       lead: "Laag 2: bestanden die de assistent kan raadplegen.",
+      intro: ["De tweede laag is kennis: bestanden die de assistent kan raadplegen, zoals een prijsblad en een offertesjabloon. Anders dan de instructie staat kennis niet altijd in zijn geheel in het venster.", "Bij meer of grotere bestanden zoekt de tool bij elke vraag de stukken op die lijken te passen. Die techniek heet RAG, retrieval-augmented generation: eerst opzoeken, dan antwoorden. Hoe je de bestanden inricht, bepaalt dus wat de tool vindt."],
       takeaway: "Korte bestanden met een duidelijke naam werken meestal beter dan één groot archief.",
       example: { kind: "list", title: "Wat er in de kennislaag staat", at: "kennis", items: [{ text: "prijsblad-2026.pdf", note: "Eén pagina: prijzen per m² en per uur." }, { text: "offertesjabloon.docx" }, { text: "toonvoorbeelden.md", note: "Drie offertes die goed vielen bij klanten." }, { text: "bedrijf.md", note: "Wie we zijn, werkgebied, garanties." }], takeaway: "Vier korte bestanden met een duidelijke naam, geen map met tien jaar offertes." },
       body: [
@@ -468,6 +483,7 @@ export const drieLagenAssistentScene = buildScene({
       title: "Elke terugkerende fout wordt één regel",
       badge: "voorbeeld",
       lead: "Een fout die steeds terugkomt. Kijk hoe je hem één keer aanpakt.",
+      intro: ["Ook een goed ingerichte assistent maakt fouten, en sommige komen steeds terug. Bij Mulder noemt het concept weer een prijs die niet in het prijsblad staat.", "Je kunt zo'n fout elke keer in het gesprek corrigeren, maar in een nieuw gesprek is die correctie weg. In deze stap zie je hoe je hem één keer oplost, op de plek waar hij voor elk gesprek geldt."],
       takeaway: "Eén regel in de instructie vervangt de meeste volgende correcties.",
       example: { kind: "compare", title: "Een verzonnen prijs, twee manieren om ermee om te gaan", at: "fout", a: { label: "Elke keer corrigeren", tone: "weak", lines: ["Concept: 'Houtrot herstellen: € 65 per meter'", "Jij: 'Die prijs bestaat niet, haal hem weg.'", "Volgende week: dezelfde fout"] }, b: { label: "Eén regel erbij", tone: "strong", lines: ["Kwaliteitslijst: Noem alleen prijzen uit het prijsblad; anders: op aanvraag.", "Concept: 'Houtrot herstellen: op aanvraag'"] }, takeaway: "Eén regel in de instructie vervangt elke volgende correctie." },
       body: [
@@ -532,11 +548,11 @@ export const controleDriePlekkenScene = buildScene({
   outcomes: ["De drie plekken in een workflow waar controle kan zitten.", "Twee vragen die bepalen hoeveel controle een taak verdient.", "Vier middelen tegen automation bias: goedkeuren zonder echt te kijken."],
   objects: [
     { id: "invoer", kind: "document", label: "Input", sub: "briefing en materiaal", about: "Wat het model krijgt: je briefing en het materiaal waar het mee werkt." },
-    { id: "vooraf", kind: "guardrail", label: "Vooraf", sub: "goedkoopste controle", about: "De controle op de invoer voordat het model begint; vangt fouten het goedkoopst." },
-    { id: "model", kind: "ai-model", label: "Model", about: "Het taalmodel dat van de invoer een concept maakt." },
-    { id: "tussen", kind: "employee", label: "Tussen", sub: "de kritiekronde", about: "Het moment waarop jij het concept leest en de inhoudelijke keuzes maakt." },
-    { id: "achteraf", kind: "approval", label: "Achteraf", sub: "slijt het snelst", about: "De laatste controle voordat iets naar buiten gaat, en die het snelst een stempel wordt." },
-    { id: "uit", kind: "email", label: "Naar buiten", about: "Wat je bedrijf verlaat: de mail, offerte of post die de klant ziet." },
+    { id: "vooraf", kind: "guardrail", label: "Vooraf", sub: "controle vóór het model", about: "De controle op de invoer voordat het model begint; vangt fouten het goedkoopst." },
+    { id: "model", kind: "ai-model", label: "Model", sub: "maakt het concept", about: "Het taalmodel dat van de invoer een concept maakt." },
+    { id: "tussen", kind: "employee", label: "Tussen", sub: "jij leest het concept", about: "Het moment waarop jij het concept leest en de inhoudelijke keuzes maakt." },
+    { id: "achteraf", kind: "approval", label: "Achteraf", sub: "laatste blik vóór verzending", about: "De laatste controle voordat iets naar buiten gaat, en die het snelst een stempel wordt." },
+    { id: "uit", kind: "email", label: "Naar buiten", sub: "wat de klant ziet", about: "Wat je bedrijf verlaat: de mail, offerte of post die de klant ziet." },
   ],
   perRow: 3,
   steps: [
@@ -545,6 +561,7 @@ export const controleDriePlekkenScene = buildScene({
       title: "Controle kan op drie plekken zitten",
       badge: "idee",
       lead: "Een offertemail gaat van invoer naar de klant. Kijk waar je kunt controleren.",
+      intro: ["Wie een assistent laat meeschrijven aan mails en offertes, controleert meestal aan het eind: even doorlezen en versturen. Dat voelt veilig, maar juist die ene blik slijt het snelst, en sommige fouten zie je aan het eind niet meer.", "Human-in-the-loop betekent dat er op een vast punt in je werkwijze een mens beslist voordat het werk verder gaat. Bij een offertemail kan dat op drie plekken: vooraf, tussen en achteraf. Elke plek vangt een ander soort fout."],
       takeaway: "Elke plek vangt een ander soort fout. Niet elke taak heeft alle drie nodig.",
       example: { kind: "table", title: "Drie plekken voor controle in één offertemail", at: "tussen", head: ["Plek", "Wat je controleert", "Bij een offertemail"], rows: [["Vooraf", "wat erin gaat", "het juiste prijsblad, geen privégegevens"], ["Tussen", "het concept", "beantwoordt het de vraag van de klant?"], ["Achteraf", "wat naar buiten gaat", "bedrag, naam en datum"]], takeaway: "Elke plek vangt een ander soort fout." },
       body: [
@@ -564,6 +581,7 @@ export const controleDriePlekkenScene = buildScene({
       title: "Vooraf: de goedkoopste controle",
       badge: "techniek",
       lead: "Vooraf: de controle voordat het model begint.",
+      intro: ["Vooraf controleer je wat er naar het model gaat: de briefing, het materiaal en of er gevoelige gegevens in staan. Het is de goedkoopste controle, omdat een fout in de input zich vermenigvuldigt.", "Een model geeft geen signaal als het met verkeerd materiaal werkt. Het rekent net zo zelfverzekerd met het prijsblad van vorig jaar als met dat van dit jaar."],
       takeaway: "Een fout die vooraf wordt gevangen, hoeft nergens anders meer gevangen te worden.",
       example: { kind: "list", title: "De controle voordat het model begint", at: "vooraf", items: [{ text: "Briefing compleet: klant, klus, gewenste datum", state: "ok" }, { text: "Materiaal juist: het prijsblad van dit jaar, niet van vorig jaar", state: "warn", note: "Hier zat de fout." }, { text: "Gevoelige gegevens weggelaten: geen BSN of bankgegevens", state: "ok" }], takeaway: "Het oude prijsblad wordt hier gevangen, voordat het in tien offertes terechtkomt." },
       body: [
@@ -582,6 +600,7 @@ export const controleDriePlekkenScene = buildScene({
       title: "Tussen: de inhoudelijke keuzes",
       badge: "techniek",
       lead: "Tussen: je leest het concept voordat er verbeterd wordt.",
+      intro: ["Tussen lees je het concept voordat er verbeterd wordt. Hier gaat het niet om komma's, maar om de inhoud: beantwoordt de mail de vraag van de klant, en staat het belangrijkste voorop?", "Die keuze kun je achteraf moeilijk nog maken, omdat je dan een nette mail leest en vooral op details let."],
       takeaway: "Hier beslis jij waar de tekst over gaat, niet waar de komma's staan.",
       example: { kind: "chat", title: "Een inhoudelijke keuze in het concept", at: "tussen", messages: [{ who: "Jij", role: "user", text: "Het concept gaat over de prijs, maar de klant vroeg vooral naar de planning. Begin met de datum." }, { who: "Model", role: "ai", text: "Aangepast: de eerste alinea noemt nu de startdatum van 3 februari. De prijs volgt daarna." }], takeaway: "Hier beslis jij waar de mail over gaat, niet waar de komma's staan." },
       body: [
@@ -599,10 +618,11 @@ export const controleDriePlekkenScene = buildScene({
       title: "Achteraf: de blik die slijt",
       badge: "probleem",
       lead: "Achteraf: de laatste blik, en waarom die het snelst slijt.",
+      intro: ["Achteraf controleer je wat naar buiten gaat: cijfers, namen, beloftes. Dat is de controle die iedereen kent, en die het snelst een stempel wordt. Na twintig goede mails ga je ervan uit dat de volgende ook goed is.", "Die neiging heet automation bias: de output van een systeem vertrouwen zonder echt te kijken. De Europese AI-verordening noemt dit risico met zoveel woorden bij het menselijk toezicht op AI-systemen met een hoog risico."],
       takeaway: "Geef je blik iets om op te letten, dan slijt hij minder snel.",
       example: { kind: "compare", title: "Controle achteraf: een stempel of een echte blik", at: "achteraf", a: { label: "Op gevoel", tone: "weak", lines: ["Even doorlezen, ziet er goed uit", "Versturen"] }, b: { label: "Met vier middelen", tone: "strong", lines: ["Een lijst: bedrag, naam, datum, belofte", "Het model wijst de zinnen met cijfers aan", "Elke tiende mail lees je helemaal", "Je controleert na de lunch, niet direct na het maken"] }, takeaway: "Elk middel geeft je blik iets om op te letten, zodat hij niet slijt." },
       body: [
-        "Achteraf controleer je cijfers, namen, beloftes en de niet-lijst. Dat is de controle die iedereen kent, en die het snelst slijt. Na twintig goede mails ga je ervan uit dat de volgende ook goed is. In het vak heet dat automation bias: de neiging om de output van een systeem te vertrouwen zonder echt te kijken. Je controle wordt dan een stempel.",
+        "Achteraf controleer je cijfers, namen, beloftes en de niet-lijst. Dat is de controle die iedereen kent, en die het snelst slijt. Na twintig goede mails ga je ervan uit dat de volgende ook goed is. In het vak heet dat automation bias: de neiging om de output van een systeem te vertrouwen zonder echt te kijken. Je controle wordt dan een stempel. De Europese AI-verordening (artikel 14) vraagt bij AI-systemen met een hoog risico uitdrukkelijk dat wie toezicht houdt, zich bewust blijft van die neiging.",
         "Vier middelen houden je blik scherp. Een lijst in plaats van gevoel: bedrag, naam, datum, belofte. Het model laten aanwijzen waar je moet kijken, bijvoorbeeld alle zinnen met een cijfer. Een vaste steekproef: elke tiende mail lees je helemaal. En afstand tussen maken en controleren, zodat je niet leest wat je verwacht.",
         "Elk middel geeft je blik iets concreets om op te letten. Dat werkt beter dan het voornemen om goed op te letten.",
       ],

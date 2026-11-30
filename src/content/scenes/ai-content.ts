@@ -180,12 +180,12 @@ export const briefingOutlineConceptScene = buildScene({
   title: "Briefing, outline, concept",
   outcomes: ["Waarom \"schrijf een artikel over X\" de duurste opdracht is die je kunt geven.", "De drie stappen vóór er tekst is: briefing, outline en concept, met per stap één akkoordmoment.", "Hoe zes vragen, pijler en dictaat samen de briefing vormen, en waarom grounding in je eigen materiaal het verschil maakt."],
   objects: [
-    { id: "jij", kind: "owner", label: "Jij", sub: "akkoord per stap", about: "De ondernemer die na elke stap akkoord geeft voordat het model verder gaat." },
-    { id: "model", kind: "ai-model", label: "Model", about: "Het taalmodel dat outline en concept schrijft, alleen uit wat jij meegeeft." },
-    { id: "vragen", kind: "document", label: "Zes vragen", about: "De zes antwoorden uit module 1: doel, lezer, vraag, vorm, kanaal en volgende stap." },
+    { id: "jij", kind: "owner", label: "Jij", sub: "geeft akkoord na elke stap", about: "De ondernemer die na elke stap akkoord geeft voordat het model verder gaat." },
+    { id: "model", kind: "ai-model", label: "Model", sub: "schrijft uit wat jij geeft", about: "Het taalmodel dat outline en concept schrijft, alleen uit wat jij meegeeft." },
+    { id: "vragen", kind: "document", label: "Zes vragen", sub: "voor wie en waarvoor", about: "De zes antwoorden uit module 1: doel, lezer, vraag, vorm, kanaal en volgende stap." },
     { id: "dictaat", kind: "voice", label: "Dictaat", sub: "jouw eigen materiaal", about: "Vijf minuten ingesproken eigen kennis en voorbeelden; rommelig mag." },
-    { id: "briefing", kind: "prompt", label: "Briefing", sub: "vragen + pijler + materiaal", about: "Het pakket dat het model krijgt: zes vragen, de pijler en het dictaat." },
-    { id: "outline", kind: "chunks", label: "Outline", sub: "koppen, één zin per kop", about: "De outline: vijf tot zeven koppen, met per kop één zin en een verwijzing naar het materiaal." },
+    { id: "briefing", kind: "prompt", label: "Briefing", sub: "vragen, pijler en materiaal", about: "Het pakket dat het model krijgt: zes vragen, de pijler en het dictaat." },
+    { id: "outline", kind: "chunks", label: "Outline", sub: "het skelet: koppen en zinnen", about: "De outline: vijf tot zeven koppen, met per kop één zin en een verwijzing naar het materiaal." },
     { id: "concept", kind: "output", label: "Concept", sub: "alleen uit het materiaal", about: "De eerste tekst, geschreven uit de goedgekeurde outline en het materiaal." },
   ],
   perRow: 4,
@@ -197,7 +197,7 @@ export const briefingOutlineConceptScene = buildScene({
     takeaway: "Een vaste volgorde voor elk stuk dat je met AI schrijft. In de volgende les zie je wat jij daarna nog aan het concept toevoegt.",
   },
   steps: [
-    { id: "direct", title: "\"Schrijf een artikel over X\"", badge: "probleem", lead: "Kijk wat er gebeurt als je het model direct om een heel artikel vraagt.", takeaway: "Wat je niet meegeeft, vult het model aan met het gemiddelde. Herschrijven kost daarna meer dan vooraf briefen.",
+    { id: "direct", title: "\"Schrijf een artikel over X\"", badge: "probleem", lead: "Kijk wat er gebeurt als je het model direct om een heel artikel vraagt.", intro: ["Installatiebedrijf Van Dijk wil een artikel over warmtepompen op de website. De snelste weg lijkt één opdracht aan het model: schrijf een artikel over warmtepompen. Binnen een minuut staat er een net stuk, met tussenkoppen en een afsluiting.", "Het probleem is wat er niet in staat. Een taalmodel voorspelt bij elke zin wat het meest waarschijnlijk volgt. Met alleen een onderwerp als houvast is dat de zin die in duizend andere artikelen ook staat.", "In deze stap zie je wat dat oplevert, en waarom herschrijven daarna meer tijd kost dan vooraf briefen."], takeaway: "Wat je niet meegeeft, vult het model aan met het gemiddelde. Herschrijven kost daarna meer dan vooraf briefen.",
       example: {
         kind: "doc",
         title: "Wat je krijgt op 'schrijf een artikel over warmtepompen'",
@@ -218,11 +218,11 @@ export const briefingOutlineConceptScene = buildScene({
         "Daarom is het de duurste opdracht: het schrijven kost niets, het herschrijven alles. Je moet achteraf zoeken wat er weg moet, wat er mist en wat niet klopt. Vooraf vertellen wat je wilt is korter dan achteraf repareren wat je niet wilde.",
       ],
       story: [
-        { at: "model", flow: [["jij", "model"]], tag: "voorbeeld", say: "Een installatiebedrijf vraagt het model: schrijf een artikel over warmtepompen. Meer geeft het niet mee. Geen lezer, geen vraag, geen eigen ervaring." },
+        { at: "model", flow: [["jij", "model"]], tag: "voorbeeld", say: "Van Dijk vraagt het model: schrijf een artikel over warmtepompen. Meer geeft het niet mee. Geen lezer, geen vraag, geen eigen ervaring. Het model moet dus alles zelf invullen." },
         { at: "concept", flow: [["model", "concept", "response"]], state: { concept: "warn" }, tag: "voorbeeld", say: "Er komt een net artikel uit. Het leest soepel, en elke installateur had het kunnen plaatsen.", lines: ["Warmtepompen: de toekomst van verwarmen", "'Steeds meer huiseigenaren kiezen voor een warmtepomp. Maar wat is het eigenlijk?'", "'Kortom: een warmtepomp is een slimme investering voor de toekomst.'"] },
         { at: "concept", tag: "let-op", say: "Een model voorspelt bij elke zin wat het meest waarschijnlijk volgt. Met alleen 'warmtepompen' als houvast is dat de zin die overal al staat. Herschrijven kost daarna veel tijd." },
       ] },
-    { id: "briefing", title: "Stap 1: de briefing", badge: "techniek", lead: "Zie welke drie dingen in de briefing gaan, en welk deel alleen jij hebt.", takeaway: "Een briefing is zes vragen, een pijler en je eigen materiaal. Dat materiaal heeft geen ander bedrijf.",
+    { id: "briefing", title: "Stap 1: de briefing", badge: "techniek", lead: "Zie welke drie dingen in de briefing gaan, en welk deel alleen jij hebt.", intro: ["De eerste stap is de briefing: alles wat het model moet weten voordat het één zin schrijft. Twee delen heb je al uit module 1: de zes vragen en de pijler waar het stuk onder valt.", "Het derde deel is het belangrijkste, en het enige dat geen ander bedrijf heeft: je eigen materiaal. Wat je weet, wat je hebt meegemaakt en wat je ervan vindt. In deze stap zie je hoe Van Dijk dat in vijf minuten inspreekt."], takeaway: "Een briefing is zes vragen, een pijler en je eigen materiaal. Dat materiaal heeft geen ander bedrijf.",
       example: {
         kind: "doc",
         title: "De briefing van Van Dijk voor één artikel",
@@ -247,7 +247,7 @@ export const briefingOutlineConceptScene = buildScene({
         { at: "dictaat", flow: [["dictaat", "briefing", "data"]], state: { briefing: "ok" }, tag: "voorbeeld", say: "Je materiaal praat je in. Pratend vertel je zoals tegen een klant, met het huis en de winter erbij. Typend ga je formuleren en schrap je die details.", lines: ["'Bij een slecht geïsoleerd huis zeg ik nee. Vorige winter twee keer gedaan.'", "'Mensen schrikken van de buitenunit. Ik laat altijd eerst een foto zien.'"] },
         { at: "dictaat", tag: "let-op", say: "Het dictaat is het deel dat geen ander bedrijf heeft. Zorg voor minstens één situatie en één mening. Feiten over warmtepompen kan het model zelf ook bedenken." },
       ] },
-    { id: "outline", title: "Stap 2: de outline, geen tekst", badge: "techniek", lead: "Vraag eerst om koppen, niet om tekst. Kijk wat je dan in twee minuten ziet.", takeaway: "De outline is het goedkoopste moment om in te grijpen: een kop zonder materiaal schrap je hier.",
+    { id: "outline", title: "Stap 2: de outline, geen tekst", badge: "techniek", lead: "Vraag eerst om koppen, niet om tekst. Kijk wat je dan in twee minuten ziet.", intro: ["Na de briefing vraag je nog geen tekst, maar een outline: het skelet van het stuk, met koppen en onder elke kop één zin. Dat voelt als een omweg, maar het is het goedkoopste moment om in te grijpen.", "Een kop schuiven of schrappen kost hier één regel. In een concept van duizend woorden zit dezelfde keuze verspreid over elke alinea. In deze stap zie je welke kop van Van Dijk er niet in hoort."], takeaway: "De outline is het goedkoopste moment om in te grijpen: een kop zonder materiaal schrap je hier.",
       example: {
         kind: "list",
         title: "De outline, met per kop het materiaal",
@@ -272,7 +272,7 @@ export const briefingOutlineConceptScene = buildScene({
         { at: "outline", tag: "let-op", say: "Kop vier heeft geen eigen materiaal. Daar schrijft het model de definitie die overal al staat. Schrap hem of zoek materiaal.", lines: ["4. Wat de COP-waarde zegt. (geen materiaal)"] },
         { at: "jij", flow: [["outline", "jij", "response"]], state: { outline: "ok" }, say: "Jij controleert in twee minuten of de outline de vraag van de lezer beantwoordt. Een kop schuiven kost hier één regel, in het concept een herschrijving. Pas na jouw akkoord gaat het model verder." },
       ] },
-    { id: "concept", title: "Stap 3: pas nu het concept", badge: "techniek", lead: "Pas nu komt er tekst. Kijk welke harde regel het verschil maakt.", takeaway: "Het concept put alleen uit jouw materiaal. Wat ontbreekt, meldt het model in plaats van het in te vullen.",
+    { id: "concept", title: "Stap 3: pas nu het concept", badge: "techniek", lead: "Pas nu komt er tekst. Kijk welke harde regel het verschil maakt.", intro: ["Pas als de outline is goedgekeurd, laat je het model schrijven. Ook dan vult het elk gat dat je openlaat met wat waarschijnlijk klinkt, zoals 'volgens experts bespaar je flink'. Dat is geen kwade wil: het model weet niet dat het iets niet weet.", "Daarom krijgt het concept één harde regel mee: schrijf alleen uit het materiaal dat je krijgt, en zeg wat je mist. In het vak heet dat grounding. In deze stap zie je wat die regel verandert, en wat hij niet oplost."], takeaway: "Het concept put alleen uit jouw materiaal. Wat ontbreekt, meldt het model in plaats van het in te vullen.",
       example: {
         kind: "compare",
         title: "Hetzelfde stuk, met en zonder de harde regel",
@@ -291,7 +291,7 @@ export const briefingOutlineConceptScene = buildScene({
         { at: "concept", flow: [["model", "concept", "response"]], state: { concept: "ok" }, tag: "voorbeeld", say: "Zonder die regel vult het model elk gat met wat waarschijnlijk klinkt. Met de regel zegt het wat het mist, en dat gat kun jij vullen.", lines: ["Zonder: 'Volgens experts bespaar je flink op je energierekening.'", "Met: 'Bij een slecht geïsoleerd huis zeggen wij nee. Vorige winter twee keer.'", "Met: 'Ontbreekt in het materiaal: hoe hard klinkt de buitenunit? Graag aanvullen.'"] },
         { at: "concept", tag: "let-op", say: "Grounding verkleint de kans op verzonnen details, maar haalt hem niet weg. Ook met deze regel kan een model iets toevoegen. Daarom lees je het concept daarna altijd na." },
       ] },
-    { id: "vragen", title: "Laat het model eerst vragen stellen", badge: "voorbeeld", lead: "Laat het model eerst vragen stellen, voordat het iets schrijft.", takeaway: "Een vraag van het model kost je één zin. Een verzonnen alinea kost een herschrijving.",
+    { id: "vragen", title: "Laat het model eerst vragen stellen", badge: "voorbeeld", lead: "Laat het model eerst vragen stellen, voordat het iets schrijft.", intro: ["Een model is gebouwd om antwoord te geven. Krijgt het een opdracht met gaten, dan vult het die zelf in, zonder te melden dat het iets mist. Die gaten kun je ook vooraf zichtbaar maken.", "Dat kost één extra zin onder je briefing: schrijf nog niets, stel eerst drie vragen over wat je mist. In deze stap zie je wat Van Dijk daarop terugkrijgt, en welke kop daardoor verdwijnt."], takeaway: "Een vraag van het model kost je één zin. Een verzonnen alinea kost een herschrijving.",
       example: {
         kind: "chat",
         title: "Eerst drie vragen, dan pas tekst",
@@ -355,9 +355,9 @@ export const artdirectieVierElementenScene = buildScene({
     { id: "compositie", kind: "wireframe", label: "Compositie", sub: "afstand, hoek, kader", about: "Waar de camera staat en hoe het beeld is ingedeeld, zoals je het een fotograaf vertelt." },
     { id: "licht", kind: "palette", label: "Licht en stijl", sub: "lichtbron, kleur, sfeer", about: "Lichtbron, kleuren en afwerking: wat van een beeld een beeld van jullie maakt." },
     { id: "referentie", kind: "knowledge-base", label: "Referentie", sub: "je eigen stijlgids", about: "Je eigen stijlgids in woorden, in plaats van de naam van een fotograaf of merk." },
-    { id: "generator", kind: "ai-model", label: "Beeldgenerator", about: "Het model dat uit de briefing een beeld maakt en zelf invult wat ontbreekt." },
+    { id: "generator", kind: "ai-model", label: "Beeldgenerator", sub: "maakt beeld uit je briefing", about: "Het model dat uit de briefing een beeld maakt en zelf invult wat ontbreekt." },
     { id: "beeld", kind: "image", label: "Gegenereerd beeld", sub: "legt uit of zet sfeer", about: "Een gegenereerd beeld dat iets uitlegt of een sfeer zet." },
-    { id: "foto", kind: "phone", label: "Eigen foto", sub: "bewijst", about: "Een echte foto van jullie werk of mensen, voor alles wat iets moet bewijzen." },
+    { id: "foto", kind: "phone", label: "Eigen foto", sub: "bewijst dat het echt is", about: "Een echte foto van jullie werk of mensen, voor alles wat iets moet bewijzen." },
   ],
   perRow: 4,
   opening: {
@@ -368,7 +368,7 @@ export const artdirectieVierElementenScene = buildScene({
     takeaway: "Een beeldbriefing in vier onderdelen. In de volgende les maak je er een vaste stijlgids van, zodat al je beelden bij elkaar horen.",
   },
   steps: [
-    { id: "gemiddelde", title: "\"Modern kantoor\"", badge: "probleem", lead: "Kijk wat een beeldgenerator maakt van een briefing van één regel.", takeaway: "Geef je alleen een onderwerp, dan is het model de artdirecteur en krijg je het gemiddelde.",
+    { id: "gemiddelde", title: "\"Modern kantoor\"", badge: "probleem", lead: "Kijk wat een beeldgenerator maakt van een briefing van één regel.", intro: ["Interieurstudio Studio Noord wil een beeld bij een blog over vergaderruimtes. Een beeldgenerator, een AI-model dat uit een tekstopdracht een afbeelding maakt, levert dat in een paar seconden. Dus typen ze één regel: modern kantoor.", "Het resultaat ziet er verzorgd uit, en lijkt op duizenden andere beelden. Alles wat je niet vastlegt, vult het model in met wat het vaakst voorkwam in de beelden waarop het getraind is.", "In deze stap zie je wat het model dan zelf kiest, en waarom kijkers dat vaak meteen als stock of als AI herkennen."], takeaway: "Geef je alleen een onderwerp, dan is het model de artdirecteur en krijg je het gemiddelde.",
       example: {
         kind: "doc",
         title: "Een beeldbriefing van één regel",
@@ -388,7 +388,7 @@ export const artdirectieVierElementenScene = buildScene({
         { at: "beeld", flow: [["generator", "beeld", "response"]], state: { beeld: "warn" }, tag: "voorbeeld", say: "Het model vult de rest zelf in. Je krijgt het gemiddelde van alle moderne kantoren, en veel mensen zien snel dat het AI is.", lines: ["Veel glas en een plant", "Warm zonlicht van links", "Niemand aan het werk"] },
         { at: "generator", tag: "let-op", say: "Zo is het model de artdirecteur. De keuzes die een fotograaf aan jou zou vragen, maakt het nu zelf: met wat het vaakst voorkwam in de beelden waarop het getraind is." },
       ] },
-    { id: "compositie", title: "Compositie en licht", badge: "techniek", lead: "Zie wat een artdirecteur aan een fotograaf vertelt. Precies dat vertel je nu aan het model.", takeaway: "Compositie, licht en stijl maken van een beeld een beeld van jullie.",
+    { id: "compositie", title: "Compositie en licht", badge: "techniek", lead: "Zie wat een artdirecteur aan een fotograaf vertelt. Precies dat vertel je nu aan het model.", intro: ["Een artdirecteur die een fotograaf inhuurt, zegt meer dan 'een vergaderhoek'. Hij zegt waar de camera staat, wat het beeld vult, waar ruimte blijft voor tekst en welk licht hij wil. Die keuzes maken van een beeld een beeld van jullie.", "Compositie is de indeling van het beeld: afstand, hoek en wat waar staat. Licht en stijl zijn de lichtbron, de kleuren en de afwerking. In deze stap zie je hoe Studio Noord beide in de beeldbriefing zet."], takeaway: "Compositie, licht en stijl maken van een beeld een beeld van jullie.",
       example: {
         kind: "doc",
         title: "De beeldbriefing van Studio Noord, met compositie en licht",
@@ -414,7 +414,7 @@ export const artdirectieVierElementenScene = buildScene({
         { at: "licht", flow: [["licht", "generator", "data"]], state: { licht: "ok" }, tag: "definitie", say: "Licht en stijl: de lichtbron, de kleuren en de afwerking.", lines: ["Licht: bewolkt daglicht van links.", "Stijl: gedempte kleuren, lichte korrel, fotografisch."] },
         { at: "beeld", state: { beeld: "ok" }, say: "Dit vertelt een artdirecteur aan een fotograaf, en bijna niemand aan een model. Gebruik die vaktaal: ooghoogte, close-up, tegenlicht sturen preciezer dan 'mooi' of 'professioneel'." },
       ] },
-    { id: "referentie", title: "Referentie: je eigen stijlgids, geen fotograaf", badge: "techniek", lead: "Kijk waarom de naam van een fotograaf een slechte referentie is, en wat je ervoor in de plaats zet.", takeaway: "Beschrijf in eigen woorden wat je aantrekt. Dat wordt de eerste pagina van je stijlgids.",
+    { id: "referentie", title: "Referentie: je eigen stijlgids, geen fotograaf", badge: "techniek", lead: "Kijk waarom de naam van een fotograaf een slechte referentie is, en wat je ervoor in de plaats zet.", intro: ["Het vierde onderdeel is de referentie: waar moet het beeld op lijken? De snelste referentie is een naam, 'in de stijl van' een bekende fotograaf of merk. Dat werkt vaak verrassend goed, en juist daardoor is het riskant.", "Een herkenbare kopie kan je reputatie schaden en kan juridisch een probleem worden. Bovendien neemt een naam alles van die fotograaf mee, ook wat je niet wilde. In deze stap zie je wat je ervoor in de plaats zet: je eigen woorden."], takeaway: "Beschrijf in eigen woorden wat je aantrekt. Dat wordt de eerste pagina van je stijlgids.",
       example: {
         kind: "compare",
         title: "Een naam als referentie, of je eigen woorden",
@@ -427,12 +427,13 @@ export const artdirectieVierElementenScene = buildScene({
         "\"In de stijl van\" een bekende fotograaf of merk werkt verrassend goed, en dat is het probleem: een herkenbare kopie is een reputatierisico en mogelijk een juridisch probleem, ook al is het gegenereerd. Beschrijf wat je aantrekt in eigen woorden. Dat wordt de basis van je stijlgids.",
         "Een naam is ook een slechte referentie omdat hij te veel tegelijk meeneemt. Je wilde misschien alleen het rustige licht, maar je krijgt ook de onderwerpen, de kadrering en de kleuren van die fotograaf. Woorden laten je kiezen wat je wel en niet overneemt.",
         "Een praktische manier: leg drie beelden neer die je mooi vindt en schrijf bij elk op wat je precies aantrekt. \"Veel lege wand\", \"materiaal van dichtbij\". Die zinnen zijn herbruikbaar in elke beeldbriefing, en ze zijn van jou.",
+        "Twee juridische punten om te kennen. Wat je met een gegenereerd beeld mag, staat in de gebruiksvoorwaarden van de tool; lees die voor zakelijk gebruik. En een beeld dat je alleen met een prompt maakt, is in de EU waarschijnlijk niet door auteursrecht beschermd, omdat auteursrecht creatieve keuzes van een mens vraagt. Ook een ander kan dan een vrijwel gelijk beeld maken en gebruiken. Wat jou onderscheidt, is dus je stijlgids, niet het losse beeld.",
       ],
       story: [
         { at: "referentie", tag: "let-op", say: "'In de stijl van' een bekende fotograaf of merk werkt vaak verrassend goed. Juist dat is het probleem.", lines: ["Gevolg: een herkenbare kopie", "Dat is een risico voor je reputatie, en mogelijk een juridisch probleem"] },
         { at: "referentie", flow: [["referentie", "generator", "data"]], state: { referentie: "ok" }, tag: "voorbeeld", say: "Beschrijf in eigen woorden wat je aantrekt. Dat is je referentie, en de basis van je stijlgids.", lines: ["Rustige interieurs met veel lege wand", "Materiaal van dichtbij: hout, wol, linnen", "Mensen alleen van achteren of onscherp"] },
       ] },
-    { id: "itereren", title: "Eén onderdeel per ronde, stop na drie", badge: "techniek", lead: "Volg drie rondes voor hetzelfde beeld, met telkens één verandering.", takeaway: "Verander per ronde één onderdeel en stop na drie. Dan weet je wat elk woord deed.",
+    { id: "itereren", title: "Eén onderdeel per ronde, stop na drie", badge: "techniek", lead: "Volg drie rondes voor hetzelfde beeld, met telkens één verandering.", intro: ["Ook met een goede briefing is het eerste beeld zelden meteen goed. Een beeldgenerator heeft toeval in het proces: dezelfde briefing geeft elke keer een ander beeld. Eén beeld zegt dus weinig over je briefing.", "Wie dan alles tegelijk aanpast, weet daarna niet wat hielp. In deze stap zie je hoe Studio Noord in drie rondes werkt, met telkens één verandering, en waarom ze daarna stoppen."], takeaway: "Verander per ronde één onderdeel en stop na drie. Dan weet je wat elk woord deed.",
       example: {
         kind: "list",
         title: "Drie rondes voor het beeld van de vergaderhoek",
@@ -456,7 +457,7 @@ export const artdirectieVierElementenScene = buildScene({
         { at: "licht", highlight: ["licht"], tag: "voorbeeld", say: "Verander daarna één onderdeel per ronde, bijvoorbeeld alleen het licht. Zo leer je wat welk woord doet.", lines: ["Ronde 2: alleen het licht veranderd. Klopt nu, de kleuren zijn te fel.", "Ronde 3: alleen de stijl veranderd. Goed genoeg, stoppen."] },
         { at: "beeld", state: { beeld: "ok" }, say: "Na drie rondes stop je: daarna word je meestal niet beter, alleen kritischer. Bewaar de briefing bij het beeld, zodat je hem opnieuw kunt gebruiken." },
       ] },
-    { id: "bewijs", title: "Wat bewijst, is echt", badge: "voorbeeld", lead: "Zie welke beelden gegenereerd mogen worden en welke echt moeten zijn.", takeaway: "Wat uitlegt of sfeer zet, mag gegenereerd. Wat moet bewijzen dat het echt gebeurd is, is een eigen foto.",
+    { id: "bewijs", title: "Wat bewijst, is echt", badge: "voorbeeld", lead: "Zie welke beelden gegenereerd mogen worden en welke echt moeten zijn.", intro: ["Een gegenereerd beeld kan er net zo echt uitzien als een foto. Daarmee komt een vraag die je bij stockfoto's minder snel stelde: wat belooft dit beeld de kijker?", "Een uitlegbeeld belooft niets over jullie. Een projectfoto zegt 'dit hebben wij gemaakt'. In deze stap zie je welke beelden gegenereerd mogen worden, en welke echt moeten zijn."], takeaway: "Wat uitlegt of sfeer zet, mag gegenereerd. Wat moet bewijzen dat het echt gebeurd is, is een eigen foto.",
       example: {
         kind: "table",
         title: "Welke beelden mogen gegenereerd worden",
@@ -475,10 +476,11 @@ export const artdirectieVierElementenScene = buildScene({
         "Een opgeleverd kantoor, een geplaatste warmtepomp, Mira in gesprek: eigen foto, met de telefoon of een fotograaf. Alles wat iets uitlegt of een sfeer zet, mag gegenereerd. Een gegenereerd team op je over-ons-pagina is het eerste wat een klant doorziet.",
         "De vraag die je stelt: moet dit beeld bewijzen dat iets echt bestaat of echt gebeurd is? Een projectfoto zegt \"dit hebben wij gemaakt\". Is die gegenereerd, dan is het een bewering die niet klopt, ook als niemand het merkt. En merkt iemand het wel, dan twijfelt hij aan al je andere beelden.",
         "Een uitlegbeeld of sfeerbeeld belooft niets over jullie. Daar is gegenereerd beeld een prima alternatief voor stockfoto's, mits het je stijlgids volgt.",
+        "Er is ook een wettelijke kant. De Europese AI-verordening noemt gegenereerd beeld dat lijkt op echte personen, plekken of gebeurtenissen en ten onrechte echt lijkt een deepfake. Wie zo'n beeld publiceert, moet sinds 2 augustus 2026 vermelden dat het kunstmatig gemaakt is (artikel 50). Een gegenereerde projectfoto die echt lijkt, kan daaronder vallen. Met dat label erbij bewijst hij niets meer, en zonder label misleid je.",
       ],
       story: [
         { at: "beeld", tag: "voorbeeld", say: "Een beeld dat iets uitlegt of een sfeer zet, mag gegenereerd worden.", lines: ["Uitleg hoe een warmtepomp werkt", "Sfeerbeeld bij een blog over thuiswerken"] },
-        { at: "foto", highlight: ["foto"], state: { foto: "ok" }, tag: "voorbeeld", say: "Een beeld dat moet laten zien dat iets echt gebeurd is, is een eigen foto. Een gegenereerde projectfoto is een bewering die niet klopt, ook als niemand het merkt.", lines: ["Een geplaatste warmtepomp bij een klant", "Mira in gesprek", "Een opgeleverd kantoor van Studio Noord"] },
+        { at: "foto", highlight: ["foto"], state: { foto: "ok" }, tag: "voorbeeld", say: "Een beeld dat moet laten zien dat iets echt gebeurd is, is een eigen foto. Een gegenereerde projectfoto is een bewering die niet klopt, ook als niemand het merkt.", lines: ["Een geplaatste warmtepomp bij een klant", "Mira in gesprek", "Een opgeleverd kantoor van Studio Noord", "AI-verordening: beeld dat ten onrechte echt lijkt, vermeld je als gemaakt met AI."] },
       ] },
     {
       id: "check",
@@ -523,12 +525,12 @@ export const scriptStoryboardStemScene = buildScene({
   outcomes: ["De drie lagen van een korte video en in welke volgorde je ze maakt.", "Waar AI de meeste tijd scheelt en waar jij zelf voor de camera moet.", "Hoe een kernstuk een script wordt dat klinkt als spreken, niet als voorlezen."],
   objects: [
     { id: "kernstuk", kind: "article", label: "Kernstuk", sub: "artikel of lange opname", about: "Het artikel of de lange opname waaruit elk script één inzicht haalt." },
-    { id: "model", kind: "assistant", label: "AI-assistent", about: "De assistent die script en storyboard opzet uit je kernstuk." },
+    { id: "model", kind: "assistant", label: "AI-assistent", sub: "zet script en beeld op", about: "De assistent die script en storyboard opzet uit je kernstuk." },
     { id: "script", kind: "document", label: "Script", sub: "spreektaal, één inzicht", about: "Wat je zegt: spreektaal, één inzicht, de conclusie in de eerste zin." },
-    { id: "storyboard", kind: "canvas", label: "Storyboard", sub: "wat je ziet, per zin", about: "Per zin van het script wat de kijker op dat moment ziet." },
-    { id: "jij", kind: "owner", label: "Jij", sub: "voor de camera", about: "De ondernemer die zelf voor de camera staat en het script hardop toetst." },
+    { id: "storyboard", kind: "canvas", label: "Storyboard", sub: "per zin wat de kijker ziet", about: "Per zin van het script wat de kijker op dat moment ziet." },
+    { id: "jij", kind: "owner", label: "Jij", sub: "staat zelf voor de camera", about: "De ondernemer die zelf voor de camera staat en het script hardop toetst." },
     { id: "opname", kind: "video", label: "Opname", sub: "telefoon, daglicht, 3 opnames", about: "De video zelf: met de telefoon, bij daglicht, de beste van drie opnames." },
-    { id: "avatar", kind: "warning", label: "Gegenereerde jij", about: "Een gegenereerde versie van jou, die precies het vertrouwen weghaalt." },
+    { id: "avatar", kind: "warning", label: "Gegenereerde jij", sub: "nagemaakte versie van jou", about: "Een gegenereerde versie van jou, die precies het vertrouwen weghaalt." },
   ],
   perRow: 4,
   opening: {
@@ -539,7 +541,7 @@ export const scriptStoryboardStemScene = buildScene({
     takeaway: "Een vaste volgorde voor korte video. In de volgende les maak je van één lange opname tien korte clips.",
   },
   steps: [
-    { id: "lagen", title: "Drie lagen, in deze volgorde", badge: "idee", lead: "Zie de drie lagen van een korte video, en wie welke laag maakt.", takeaway: "Script en storyboard kan AI opzetten. De stem is van jou.",
+    { id: "lagen", title: "Drie lagen, in deze volgorde", badge: "idee", lead: "Zie de drie lagen van een korte video, en wie welke laag maakt.", intro: ["Een installatiebedrijf heeft een goed artikel over warmtepompen, maar nog geen enkele video. De reden is zelden de camera. Het is het lege scherm ervoor: wat zeg je, wat laat je zien, en hoe begin je?", "Een korte video bestaat uit drie lagen. Het script is wat je zegt, het storyboard is wat de kijker ziet, en de stem is wie het zegt. Twee daarvan kan AI voor je opzetten; de derde niet.", "In deze stap zie je de drie lagen, en waarom je ze in deze volgorde maakt."], takeaway: "Script en storyboard kan AI opzetten. De stem is van jou.",
       example: {
         kind: "list",
         title: "Drie lagen van één korte video, in volgorde",
@@ -559,9 +561,9 @@ export const scriptStoryboardStemScene = buildScene({
       ],
       story: [
         { at: "script", show: ["script", "storyboard"], tag: "definitie", say: "Een korte video heeft drie lagen. Je maakt ze in deze volgorde.", lines: ["Script: wat je zegt", "Storyboard: wat je ziet", "Stem: wie het zegt"] },
-        { at: "model", flow: [["kernstuk", "model", "data"]], say: "Wat ondernemers vaak tegenhoudt, is niet de camera maar het lege scherm ervoor. Dat kan AI opzetten, uit één inzicht uit je kernstuk." },
+        { at: "model", flow: [["kernstuk", "model", "data"]], say: "Wat ondernemers vaak tegenhoudt, is niet de camera maar het lege scherm ervoor. Dat kan AI opzetten, uit één inzicht uit je kernstuk: het artikel waar je al over nadacht. Zo erft het script jouw ervaring, niet het gemiddelde." },
       ] },
-    { id: "script", title: "Script: één inzicht, conclusie vooraan", badge: "techniek", lead: "Kijk hoe een tekst een script wordt dat klinkt als praten, niet als voorlezen.", takeaway: "Eén inzicht per video, de conclusie in de eerste zin, en hardop getoetst.",
+    { id: "script", title: "Script: één inzicht, conclusie vooraan", badge: "techniek", lead: "Kijk hoe een tekst een script wordt dat klinkt als praten, niet als voorlezen.", intro: ["Een artikel dat je voor de camera voorleest, klinkt als voorlezen. Geschreven zinnen zijn langer, met bijzinnen en woorden die niemand hardop gebruikt. Kijkers horen dat meteen.", "Een script is daarom geen ingekort artikel, maar wat je zou zeggen als een klant het aan de keukentafel vroeg. In deze stap zie je hoe één inzicht uit het artikel spreektaal wordt, met de conclusie in de eerste zin."], takeaway: "Eén inzicht per video, de conclusie in de eerste zin, en hardop getoetst.",
       example: {
         kind: "compare",
         title: "Een voorgelezen artikel tegen een script in spreektaal",
@@ -580,7 +582,7 @@ export const scriptStoryboardStemScene = buildScene({
         { at: "script", tag: "definitie", say: "Een goed script heeft één inzicht en zet de conclusie in de eerste zin. Die eerste zin heet de hook: hij bepaalt of iemand blijft kijken.", lines: ["Ongeveer 200 woorden voor anderhalve minuut", "Korte zinnen, geen inleiding", "Hook: 'Je huis moet eerst goed geïsoleerd zijn.'", "Geen hook: 'Vandaag wil ik het hebben over...'"] },
         { at: "jij", flow: [["script", "jij", "response"]], state: { script: "ok" }, say: "Lees het script hardop en streep alles door wat je nooit zo zou zeggen. Dat is je redactieronde." },
       ] },
-    { id: "storyboard", title: "Storyboard: per zin wat de kijker ziet", badge: "techniek", lead: "Zie hoe je per zin bepaalt wat de kijker ziet.", takeaway: "Het storyboard voorkomt minutenlang een pratend hoofd en is je boodschappenlijst voor de opname.",
+    { id: "storyboard", title: "Storyboard: per zin wat de kijker ziet", badge: "techniek", lead: "Zie hoe je per zin bepaalt wat de kijker ziet.", intro: ["Anderhalve minuut alleen een pratend gezicht is lang. Toch worden veel eerste video's precies dat, omdat niemand vooraf bedacht wat er nog meer in beeld kon.", "Een storyboard is de beeldvolgorde: per zin van het script wat de kijker op dat moment ziet. In deze stap zie je hoe het tegelijk je boodschappenlijst voor de opname wordt."], takeaway: "Het storyboard voorkomt minutenlang een pratend hoofd en is je boodschappenlijst voor de opname.",
       example: {
         kind: "table",
         title: "Het storyboard, zin voor zin",
@@ -603,7 +605,7 @@ export const scriptStoryboardStemScene = buildScene({
         { at: "storyboard", flow: [["script", "model", "data"], ["model", "storyboard", "response"]], tag: "voorbeeld", say: "Het storyboard zet naast elke zin van het script wat de kijker op dat moment ziet. Jouw gezicht voor de hook, daarna b-roll: beelden van waar je het over hebt.", lines: ["'Je huis moet eerst goed geïsoleerd zijn.' Jouw gezicht, recht in de camera", "'Anders verkoop ik je een dure kachel.' Foto van een buitenunit bij een klant", "'Drie dingen om te checken.' Het getal 3 in beeld", "'Eén: voel aan je kozijnen.' Je handen bij een kozijn"] },
         { at: "storyboard", state: { storyboard: "ok" }, tag: "let-op", say: "Zet er alleen in wat je echt hebt of kunt filmen. 'Drone-opname van de wijk' is een wens, geen plan. Dan is het storyboard meteen je boodschappenlijst voor de opname." },
       ] },
-    { id: "opname", title: "Stem en opname: van jou", badge: "techniek", lead: "Kijk wat er op het opnamebriefje staat, en waarom de stem van jou blijft.", takeaway: "Een echt gezicht en een echte stem, opgenomen met wat je al hebt.",
+    { id: "opname", title: "Stem en opname: van jou", badge: "techniek", lead: "Kijk wat er op het opnamebriefje staat, en waarom de stem van jou blijft.", intro: ["Bij een klein bedrijf is een video vaak een kennismaking: dit is wie er straks voor de deur staat. Vertrouwen komt dan van een echt gezicht en een echte stem, niet van een perfecte productie.", "In deze stap zie je wat je voor de opname nodig hebt, en welke regels gelden als je AI je stem laat nabootsen."], takeaway: "Een echt gezicht en een echte stem, opgenomen met wat je al hebt.",
       example: {
         kind: "doc",
         title: "Het opnamebriefje",
@@ -622,13 +624,14 @@ export const scriptStoryboardStemScene = buildScene({
         "Bij een klein bedrijf is vertrouwen bijna altijd het punt, en vertrouwen komt van een echt gezicht en een echte stem. Telefoon, daglicht, script naast de lens, drie opnames, kies de beste. Perfectie is hier een nadeel.",
         "Waarom het script naast de lens: als je opzij kijkt om te lezen, ziet de kijker dat. Naast de lens blijft je blik bijna recht in de camera. Lees het script niet woord voor woord voor; gebruik het als spiekbrief. Een verspreking die je laat staan, klinkt menselijker dan een vlekkeloze tekst.",
         "AI kan ook een stem nabootsen. Dat heet voice cloning: een model leert uit opnames hoe iemand klinkt en spreekt daarna elke tekst in die stem uit. Gebruik het alleen met je eigen stem, leg je toestemming vast en vermeld dat de stem gemaakt is. Een gekloonde stem van iemand anders is misleiding, ook als het technisch kan.",
+        "Dat vermelden is niet alleen netjes. De Europese AI-verordening noemt gegenereerde audio of video die op een bestaand persoon lijkt en ten onrechte echt overkomt een deepfake. Wie die publiceert, moet sinds 2 augustus 2026 vermelden dat de inhoud kunstmatig is gemaakt (artikel 50). Een gekloonde stem die tekst uitspreekt die je nooit hebt ingesproken, valt daar waarschijnlijk onder.",
       ],
       story: [
         { at: "jij", flow: [["storyboard", "jij", "data"]], state: { jij: "ok" }, say: "Bij een klein bedrijf draait het bijna altijd om vertrouwen. Dat komt van een echt gezicht en een echte stem. Een verspreking die blijft staan, klinkt menselijker dan een vlekkeloze tekst." },
         { at: "opname", flow: [["jij", "opname", "data"]], state: { opname: "ok" }, tag: "voorbeeld", say: "Voor de opname heb je geen nieuwe spullen nodig. Het script staat naast de lens, zodat je blik bijna recht in de camera blijft.", lines: ["Telefoon op ooghoogte, bij het raam", "Script naast de lens, als spiekbrief, niet om voor te lezen", "Drie opnames. Kies de beste, niet de perfecte."] },
-        { at: "opname", tag: "let-op", say: "Voice cloning: een model leert hoe iemand klinkt en spreekt daarna elke tekst in die stem uit. Alleen met je eigen stem, met vastgelegde toestemming, en vermeld dat de stem gemaakt is." },
+        { at: "opname", tag: "let-op", say: "Voice cloning: een model leert uit opnames hoe iemand klinkt en spreekt daarna elke tekst in die stem uit. Gebruik het alleen met je eigen stem, met vastgelegde toestemming.", lines: ["Vermeld dat de stem gemaakt is.", "De AI-verordening vraagt dat bij audio die ten onrechte echt overkomt (art. 50)."] },
       ] },
-    { id: "avatar", title: "Geen gegenereerde versie van jou", badge: "probleem", lead: "Kijk wat een gegenereerde versie van jou doet met het vertrouwen van de kijker.", takeaway: "Gebruik AI voor script, storyboard, ondertitels en knippen. Voor de camera sta je zelf.",
+    { id: "avatar", title: "Geen gegenereerde versie van jou", badge: "probleem", lead: "Kijk wat een gegenereerde versie van jou doet met het vertrouwen van de kijker.", intro: ["AI kan meer dan een script schrijven. Uit een korte opname maakt een model een digitale versie van jou die elke tekst uitspreekt. Dat heet een AI-avatar, en het lijkt je de opname helemaal te besparen.", "Juist daar zit het probleem. In deze stap zie je wat zo'n gegenereerde versie doet met de vraag die de kijker eigenlijk stelt: kan ik deze persoon vertrouwen?"], takeaway: "Gebruik AI voor script, storyboard, ondertitels en knippen. Voor de camera sta je zelf.",
       example: {
         kind: "compare",
         title: "Een gegenereerde jij tegen een echte opname",
@@ -640,7 +643,7 @@ export const scriptStoryboardStemScene = buildScene({
       body: [
         "Een avatar of volledig gegenereerde video is technisch mogelijk en haalt precies weg wat de kijker zoekt: of hij jou vertrouwt. Gebruik AI voor script, storyboard, ondertitels en knippen. Een iets onhandige echte opname wint het van een gladde gegenereerde.",
         "Een AI-avatar is een digitale versie van jou: een model maakt uit een korte opname een video waarin \"jij\" elke tekst uitspreekt. Het resultaat is vaak net niet echt: de mond loopt iets achter, de ogen knipperen te regelmatig. Kijkers merken dat, ook als ze niet kunnen zeggen wat er mis is.",
-        "Voor een installateur, een coach of een interieurstudio is de video juist een kennismaking: dit is wie er straks voor de deur staat. Een avatar beantwoordt die vraag met een nep-antwoord. Bespaar tijd op de lagen eromheen, niet op jezelf.",
+        "Voor een installateur, een coach of een interieurstudio is de video juist een kennismaking: dit is wie er straks voor de deur staat. Een avatar beantwoordt die vraag met een nep-antwoord. En omdat een avatar die echt lijkt onder de deepfake-regels van de AI-verordening kan vallen, moet je hem bovendien als gemaakt vermelden. Bespaar tijd op de lagen eromheen, niet op jezelf.",
       ],
       story: [
         { at: "avatar", flow: [["model", "avatar", "error"]], state: { avatar: "error" }, tag: "let-op", say: "Een avatar of volledig gegenereerde video kan technisch. Maar het haalt weg wat de kijker zoekt: kan ik deze persoon vertrouwen?", lines: ["Vlekkeloos uitgesproken", "Gezicht en stem net niet echt", "De kijker vraagt zich af: is hij dit wel?"] },
@@ -689,13 +692,13 @@ export const interviewNaarTienStukkenScene = buildScene({
   title: "Van één interview naar tien stukken",
   outcomes: ["Hoe één interview van twintig minuten tien contentstukken wordt.", "Waarom de inzichtenlijst waardevoller is dan de tien stukken zelf.", "Waar het origineel bewaakt wordt, zodat er niet tien keer niets uitkomt."],
   objects: [
-    { id: "opname", kind: "voice", label: "Opname + transcript", sub: "het origineel", about: "Twintig minuten echt gesprek met de eigenaar, plus het letterlijke transcript." },
-    { id: "model", kind: "assistant", label: "AI-assistent", about: "De assistent die alleen haalt, ordent en omzet wat er gezegd is." },
+    { id: "opname", kind: "voice", label: "Opname + transcript", sub: "het echte gesprek, letterlijk", about: "Twintig minuten echt gesprek met de eigenaar, plus het letterlijke transcript." },
+    { id: "model", kind: "assistant", label: "AI-assistent", sub: "haalt op, ordent, zet om", about: "De assistent die alleen haalt, ordent en omzet wat er gezegd is." },
     { id: "inzichten", kind: "chunks", label: "Inzichtenlijst", sub: "letterlijk, met tijdstempel", about: "De lijst met letterlijke zinnen, cijfers en vragen, elk met tijdstempel." },
-    { id: "artikel", kind: "article", label: "Kernstuk", sub: "stuk één", about: "Het eerste stuk, geschreven uit de inzichtenlijst en gecontroleerd tegen het transcript." },
+    { id: "artikel", kind: "article", label: "Kernstuk", sub: "het grote stuk uit de bron", about: "Het eerste stuk, geschreven uit de inzichtenlijst en gecontroleerd tegen het transcript." },
     { id: "afgeleiden", kind: "doc-stack", label: "Afgeleiden", sub: "post, nieuwsbrief, FAQ, A4", about: "Kortere stukken met elk één invalshoek uit de lijst, zoals een verkoopblad op één A4." },
     { id: "clips", kind: "video", label: "Fragmenten", sub: "3 clips, 2 citaten", about: "Korte videofragmenten en letterlijke citaten uit de opname." },
-    { id: "spreker", kind: "coach", label: "De spreker", sub: "leest mee", about: "De geïnterviewde eigenaar, die elk citaat leest voordat het naar buiten gaat." },
+    { id: "spreker", kind: "coach", label: "De spreker", sub: "leest elk citaat vooraf", about: "De geïnterviewde eigenaar, die elk citaat leest voordat het naar buiten gaat." },
   ],
   perRow: 4,
   opening: {
@@ -706,7 +709,7 @@ export const interviewNaarTienStukkenScene = buildScene({
     takeaway: "Een werkwijze van één opname naar tien stukken. In de volgende les zet je alle stappen in één contentworkflow.",
   },
   steps: [
-    { id: "bron", title: "Repurposing vermenigvuldigt wat erin zit", badge: "idee", lead: "Kijk wat er gebeurt als je dezelfde repurposing op twee soorten bron toepast.", takeaway: "Repurposing vermenigvuldigt de bron. Het maakt hem niet beter.",
+    { id: "bron", title: "Repurposing vermenigvuldigt wat erin zit", badge: "idee", lead: "Kijk wat er gebeurt als je dezelfde repurposing op twee soorten bron toepast.", intro: ["Een installatiebedrijf heeft een interview van twintig minuten met de eigenaar opgenomen. Met AI kun je daar in een middag tien stukken van maken: een artikel, posts, een nieuwsbrief, clips. Dat heet repurposing: één bron omzetten in veel vormen.", "Repurposing klinkt als meer maken met minder werk. Maar het model voegt niets toe wat niet in de bron zat; het zet alleen om. In deze stap zie je wat er gebeurt als je hetzelfde proces op twee soorten bron loslaat."], takeaway: "Repurposing vermenigvuldigt de bron. Het maakt hem niet beter.",
       example: {
         kind: "compare",
         title: "Wat erin gaat, komt er tien keer uit",
@@ -725,7 +728,7 @@ export const interviewNaarTienStukkenScene = buildScene({
         { at: "model", tag: "let-op", say: "Stop er een gegenereerd artikel in, dan krijg je tien keer het gemiddelde. Het model kan een bron omzetten, maar niet beter maken dan hij is.", lines: ["'Isolatie is belangrijk voor een warmtepomp.'"] },
         { at: "opname", say: "Alles stroomt van het transcript naar beneden. Een afgezwakte zin in de eerste stap komt in alle tien de stukken terug. Daarom bewaak je het origineel." },
       ] },
-    { id: "inzichten", title: "Stap 1: de inzichtenlijst", badge: "techniek", lead: "De eerste opdracht is niet 'schrijf een artikel'. Zie wat je eerst uit het gesprek haalt.", takeaway: "Alles letterlijk en met tijdstempel, zodat je elke regel kunt terugluisteren.",
+    { id: "inzichten", title: "Stap 1: de inzichtenlijst", badge: "techniek", lead: "De eerste opdracht is niet 'schrijf een artikel'. Zie wat je eerst uit het gesprek haalt.", intro: ["Wie een transcript aan een model geeft met 'schrijf hier een artikel van', krijgt een samenvatting. En een samenvatting schuift op naar het gemiddelde: de stellige zin van de eigenaar wordt een voorzichtig advies.", "Daarom is de eerste opdracht niet schrijven maar ophalen: wat is er letterlijk gezegd, en wanneer? In deze stap zie je de inzichtenlijst die daaruit komt, het waardevolste document van de hele sessie."], takeaway: "Alles letterlijk en met tijdstempel, zodat je elke regel kunt terugluisteren.",
       example: {
         kind: "doc",
         title: "De inzichtenlijst uit het interview",
@@ -746,11 +749,11 @@ export const interviewNaarTienStukkenScene = buildScene({
         "De tijdstempel maakt de lijst controleerbaar. Twijfel je over een zin, dan luister je die tien seconden terug in plaats van het hele gesprek. En voor de clips weet je meteen waar je moet knippen.",
       ],
       story: [
-        { at: "model", flow: [["opname", "model", "data"]], tag: "definitie", say: "Eerst laat je het model ophalen wat er echt gezegd is. Niets uit algemene kennis.", lines: ["Inzichten", "Concrete cijfers en situaties", "Vragen die klanten stellen", "Zinnen die je kunt citeren"] },
+        { at: "model", flow: [["opname", "model", "data"]], tag: "definitie", say: "Eerst laat je het model ophalen wat er echt gezegd is: letterlijke zinnen, geen parafrase, niets uit algemene kennis. Een letterlijk citaat kun je controleren; een samenvatting niet.", lines: ["Inzichten", "Concrete cijfers en situaties", "Vragen die klanten stellen", "Zinnen die je kunt citeren"] },
         { at: "inzichten", flow: [["model", "inzichten", "response"]], state: { inzichten: "ok" }, tag: "voorbeeld", say: "Zo ontstaat de inzichtenlijst: letterlijk, en elke regel met een tijdstempel.", lines: ["04:12  Inzicht: 'Bij een slecht geïsoleerd huis zeg ik nee.'", "06:40  Cijfer: 'Vorige winter twee keer nee gezegd.'", "09:05  Vraag van klanten: 'Hoor ik de buitenunit in de slaapkamer?'", "13:30  Citaat: 'Ik laat altijd eerst een foto zien.'"] },
         { at: "inzichten", tag: "let-op", say: "Lees de lijst met het transcript ernaast. Een model vat graag samen, en dan wordt 'ik zeg nee' al snel 'wij raden af'. Zet de letterlijke zin terug." },
       ] },
-    { id: "artikel", title: "Stap 2: het kernstuk", badge: "techniek", lead: "Zie hoe het eerste stuk ontstaat uit de inzichtenlijst, met de werkwijze uit module 2.", takeaway: "Elke ingreep in de redactie brengt het stuk dichter bij wat er echt gezegd is.",
+    { id: "artikel", title: "Stap 2: het kernstuk", badge: "techniek", lead: "Zie hoe het eerste stuk ontstaat uit de inzichtenlijst, met de werkwijze uit module 2.", intro: ["Met de inzichtenlijst als materiaal maak je het eerste stuk: het kernstuk, meestal een artikel. Je gebruikt daarvoor de werkwijze uit module 2: zes vragen, outline, en een concept in je stemprofiel.", "Het verschil met een gewoon artikel is dat je de bron al hebt, met tijdstempels. In deze stap zie je wat de redactie daarmee terugzet, en waar je het scherpst op let: afzwakken."], takeaway: "Elke ingreep in de redactie brengt het stuk dichter bij wat er echt gezegd is.",
       example: {
         kind: "list",
         title: "De redactie van het kernstuk",
@@ -769,10 +772,10 @@ export const interviewNaarTienStukkenScene = buildScene({
         "Let vooral op afzwakken. Modellen maken stellige uitspraken graag voorzichtiger. Dat lijkt netjes, maar het haalt precies weg wat de eigenaar onderscheidt van de concurrent.",
       ],
       story: [
-        { at: "artikel", flow: [["inzichten", "model", "data"], ["model", "artikel", "response"]], say: "Het kernstuk heet in het vak pillar content: het grote stuk waar de kleinere uit voortkomen. Je maakt het met de werkwijze uit module 2, met de inzichtenlijst als materiaal.", lines: ["Zes vragen, dan de outline", "Eén kop zonder eigen materiaal geschrapt", "Het concept in je stemprofiel"] },
+        { at: "artikel", flow: [["inzichten", "model", "data"], ["model", "artikel", "response"]], tag: "definitie", say: "Het kernstuk heet in het vak pillar content: het grote stuk waar de kleinere uit voortkomen. Je maakt het met de werkwijze uit module 2, met de inzichtenlijst als materiaal.", lines: ["Zes vragen, dan de outline", "Eén kop zonder eigen materiaal geschrapt", "Het concept in je stemprofiel"] },
         { at: "artikel", state: { artikel: "ok" }, tag: "voorbeeld", say: "In de redactie haal je weg wat niet gezegd is, en zet je terug wat wel gezegd is. Let vooral op afzwakken: modellen maken stellige uitspraken graag voorzichtiger.", lines: ["Twee bedachte overgangszinnen eruit", "Afgezwakt standpunt terug: 'zeg ik nee' in plaats van 'raden wij af'", "Drie cijfers gecontroleerd tegen het transcript"] },
       ] },
-    { id: "afgeleiden", title: "Stap 3 tot 6: afgeleiden en fragmenten", badge: "techniek", lead: "Kijk hoe elke afgeleide één invalshoek en een eigen plek in het gesprek krijgt.", takeaway: "Elk stuk heeft één invalshoek en een plek in het gesprek die je kunt aanwijzen.",
+    { id: "afgeleiden", title: "Stap 3 tot 6: afgeleiden en fragmenten", badge: "techniek", lead: "Kijk hoe elke afgeleide één invalshoek en een eigen plek in het gesprek krijgt.", intro: ["Uit het kernstuk en de inzichtenlijst komen de kleinere stukken: een post, een nieuwsbrief, een FAQ, clips en citaten. Die heten afgeleiden. De verleiding is om het model te vragen: maak hier een post van.", "Dan krijg je een samenvatting van het artikel in een andere maat, geen nieuw stuk. In deze stap zie je hoe elke afgeleide een eigen invalshoek krijgt, en een plek in het gesprek die je kunt aanwijzen."], takeaway: "Elk stuk heeft één invalshoek en een plek in het gesprek die je kunt aanwijzen.",
       example: {
         kind: "table",
         title: "Afgeleiden met elk één invalshoek",
@@ -795,7 +798,7 @@ export const interviewNaarTienStukkenScene = buildScene({
         { at: "afgeleiden", flow: [["inzichten", "afgeleiden", "data"]], state: { afgeleiden: "ok" }, tag: "voorbeeld", say: "Elke afgeleide krijgt één invalshoek en eigen zes vragen. Vraag je om 'een post van dit artikel', dan krijg je een samenvatting, geen nieuw stuk.", lines: ["LinkedIn-post: alleen inzicht 4, eerst een foto (13:30)", "Nieuwsbrief: waarom dit nu speelt (04:12 en 06:40)", "FAQ: alleen vragen die in het transcript staan (09:05)"] },
         { at: "clips", flow: [["inzichten", "clips", "data"]], state: { clips: "ok" }, tag: "voorbeeld", say: "Kies drie clips op wat klanten raakt, niet op wat het meest afgerond klinkt. Daarnaast twee citaten, letterlijk.", lines: ["Clip 1: 'Bij een slecht geïsoleerd huis zeg ik nee.' (04:10 tot 04:40)"] },
       ] },
-    { id: "spreker", title: "De spreker leest mee", badge: "voorbeeld", lead: "Zie waarom de spreker alles leest wat in zijn naam naar buiten gaat.", takeaway: "Vijf minuten meelezen, en het citaat klinkt weer als hem.",
+    { id: "spreker", title: "De spreker leest mee", badge: "voorbeeld", lead: "Zie waarom de spreker alles leest wat in zijn naam naar buiten gaat.", intro: ["Tussen opname en publicatie verandert er iets wat je zelf nauwelijks ziet: spreektaal wordt schrijftaal. Zinnen worden netter, en daarmee minder van de spreker.", "Een citaat is een uitspraak op naam. In deze stap zie je waarom de eigenaar alles leest wat in zijn naam naar buiten gaat, en wat hij in vijf minuten terugzet."], takeaway: "Vijf minuten meelezen, en het citaat klinkt weer als hem.",
       example: {
         kind: "chat",
         title: "De eigenaar leest de citaten mee",
@@ -814,7 +817,7 @@ export const interviewNaarTienStukkenScene = buildScene({
         "Meelezen is ook een kwestie van fatsoen. Een citaat is een uitspraak op naam. Ook als het je eigen bedrijf is: wie in de clip staat, mag weten wat er straks van hem online staat.",
       ],
       story: [
-        { at: "spreker", flow: [["clips", "spreker", "response"]], tag: "let-op", say: "Een interview is spreektaal. Een citaat wordt geschreven tekst, en onderweg kan de toon veranderen." },
+        { at: "spreker", flow: [["clips", "spreker", "response"]], tag: "let-op", say: "Een interview is spreektaal. Een citaat wordt geschreven tekst, en onderweg maakt het model zinnen graag netter. Grammaticaal beter, maar de spreker praat zo niet, en klanten die hem kennen horen dat." },
         { at: "spreker", flow: [["spreker", "clips", "ok"]], state: { spreker: "ok" }, tag: "voorbeeld", say: "Daarom leest de eigenaar elk citaat voordat het naar buiten gaat.", lines: ["Voorstel: 'Bij een slecht geïsoleerd huis adviseren wij geen warmtepomp.'", "Eigenaar: 'Zo praat ik niet. Ik zei: dan zeg ik nee. Zet dat erin.'", "Over clip 2: 'Ja, die is goed.'"] },
         { at: "spreker", say: "Moet een citaat herschreven worden om te werken? Dan is het geen citaat meer." },
       ] },
@@ -856,12 +859,12 @@ export const contentworkflowZevenStappenScene = buildScene({
   title: "De contentworkflow in zeven stappen",
   outcomes: ["De zeven stappen en wat er bij elke stap gecontroleerd wordt.", "Waarom review en meten de stappen zijn waardoor content beter wordt.", "Per stap wie, hoe lang en één controlevraag, ook als wie alleen jij bent."],
   objects: [
-    { id: "idee", kind: "trigger", label: "1. Idee", sub: "uit een pijler", about: "Een onderwerp uit een vaste pijler, dat een klant letterlijk vroeg." },
-    { id: "brief", kind: "prompt", label: "2. Briefing", sub: "zes vragen + materiaal", about: "De zes vragen plus je ingesproken materiaal, voor één stuk." },
-    { id: "concept", kind: "assistant", label: "3. Concept", sub: "opzet, dan tekst", about: "De assistent schrijft eerst de outline, en pas na akkoord de tekst." },
-    { id: "review", kind: "employee", label: "4. Review", sub: "iemand anders, of een dag later", about: "Iemand anders leest het concept, of jij een dag later." },
-    { id: "publiceren", kind: "browser", label: "5. Publiceren", about: "Het stuk online zetten met kop, intro, CTA en de juiste datum." },
-    { id: "hergebruiken", kind: "doc-stack", label: "6. Repurposing", about: "Repurposing: afgeleiden maken met de hergebruikmatrix, één invalshoek per stuk." },
+    { id: "idee", kind: "trigger", label: "1. Idee", sub: "onderwerp uit een pijler", about: "Een onderwerp uit een vaste pijler, dat een klant letterlijk vroeg." },
+    { id: "brief", kind: "prompt", label: "2. Briefing", sub: "zes vragen en je materiaal", about: "De zes vragen plus je ingesproken materiaal, voor één stuk." },
+    { id: "concept", kind: "assistant", label: "3. Concept", sub: "eerst outline, dan tekst", about: "De assistent schrijft eerst de outline, en pas na akkoord de tekst." },
+    { id: "review", kind: "employee", label: "4. Review", sub: "tweede lezer, of een dag later", about: "Iemand anders leest het concept, of jij een dag later." },
+    { id: "publiceren", kind: "browser", label: "5. Publiceren", sub: "online, met kop en CTA", about: "Het stuk online zetten met kop, intro, CTA en de juiste datum." },
+    { id: "hergebruiken", kind: "doc-stack", label: "6. Repurposing", sub: "afgeleiden uit het kernstuk", about: "Repurposing: afgeleiden maken met de hergebruikmatrix, één invalshoek per stuk." },
     { id: "meten", kind: "report", label: "7. Meten", sub: "drie signalen, geen bereik", about: "Eén moment per maand drie signalen bekijken en één zin opschrijven." },
   ],
   perRow: 4,
@@ -873,7 +876,7 @@ export const contentworkflowZevenStappenScene = buildScene({
     takeaway: "Een workflow op één pagina. In het eindproject zet je hem met je pijlers, stem, kalender en sjablonen in één systeem.",
   },
   steps: [
-    { id: "zeven", title: "Zeven stappen, per stap wie, hoe lang, één controle", badge: "idee", lead: "Zie de zeven stappen van een contentworkflow, elk met één controlevraag.", takeaway: "Per stap een eigenaar, een tijdplafond en één vraag die met ja beantwoord moet zijn.",
+    { id: "zeven", title: "Zeven stappen, per stap wie, hoe lang, één controle", badge: "idee", lead: "Zie de zeven stappen van een contentworkflow, elk met één controlevraag.", intro: ["Alles uit de vorige modules werkt, één keer. Een goede briefing, een stemprofiel, een interview dat tien stukken wordt. Maar in een drukke maand valt het als eerste weg, en dan publiceer je weer wat er toevallig af is.", "Een contentworkflow is de vaste volgorde van idee tot meting, met per stap wie het doet, hoe lang het mag duren en wanneer het af is. In deze stap zie je de zeven stappen van een installatiebedrijf, elk met één controlevraag."], takeaway: "Per stap een eigenaar, een tijdplafond en één vraag die met ja beantwoord moet zijn.",
       example: {
         kind: "doc",
         title: "Zeven stappen, zeven ja-vragen",
@@ -900,7 +903,7 @@ export const contentworkflowZevenStappenScene = buildScene({
         { at: "meten", show: ["publiceren", "hergebruiken", "meten"], say: "Daarna nog drie stappen. Pas als de vraag met ja beantwoord is, ga je door. Zo schuift er geen half af stuk door naar een stap waar repareren meer kost.", lines: ["5 Publiceren: staat de call-to-action (CTA) erin?", "6 Hergebruiken (repurposing): één invalshoek per afgeleide?", "7 Meten: welke zin bepaalt volgende maand?"] },
         { at: "idee", tag: "definitie", say: "Per stap leg je vast wie het doet en hoe lang het mag duren. Dat tijdplafond heet een timebox. Zo draait de workflow ook als je er geen zin in hebt." },
       ] },
-    { id: "jouw", title: "Idee, briefing, concept", badge: "techniek", lead: "Kijk hoeveel tijd de eerste drie stappen mogen kosten.", takeaway: "Met een tijdplafond per stap kosten briefing en concept samen 25 minuten per stuk.",
+    { id: "jouw", title: "Idee, briefing, concept", badge: "techniek", lead: "Kijk hoeveel tijd de eerste drie stappen mogen kosten.", intro: ["De eerste drie stappen bepalen wat er gemaakt wordt. Wie ze afraffelt, betaalt later: een dunne briefing kost je in de review een uur aan repareren.", "Daarom krijgt elke stap een timebox, een vast tijdplafond. In deze stap zie je hoe die tijd verdeeld is, en waarom de briefing meer tijd krijgt dan het concept."], takeaway: "Met een tijdplafond per stap kosten briefing en concept samen 25 minuten per stuk.",
       example: {
         kind: "table",
         title: "Idee, briefing en concept met een tijdplafond",
@@ -922,7 +925,7 @@ export const contentworkflowZevenStappenScene = buildScene({
         { at: "brief", flow: [["idee", "brief", "event"]], state: { idee: "ok", brief: "ok" }, tag: "voorbeeld", say: "Idee en briefing hebben elk een timebox en een controle. Ideeën doe je per maand in één keer, zodat je niet per stuk bij nul begint.", lines: ["Idee: 20 minuten per maand. Onder een pijler, en een letterlijke klantvraag?", "Briefing: 15 minuten per stuk. Zes vragen beantwoord, materiaal ingesproken?"] },
         { at: "concept", flow: [["brief", "concept", "data"]], tag: "voorbeeld", say: "Concept: tien minuten per stuk. De briefing krijgt bewust meer tijd: het model schrijft snel, bedenken wat erin moet kost de tijd.", lines: ["Eerst de outline goedkeuren, dan de tekst, alleen uit je materiaal", "Briefing en concept samen: 25 minuten per stuk"] },
       ] },
-    { id: "review", title: "Review: waar het stuk van jou wordt", badge: "techniek", lead: "Zie waarom de review het moment is waarop het stuk van jou wordt.", takeaway: "Een review verbetert dit stuk, en via het correctiedocument ook het volgende.",
+    { id: "review", title: "Review: waar het stuk van jou wordt", badge: "techniek", lead: "Zie waarom de review het moment is waarop het stuk van jou wordt.", intro: ["Een concept van een model leest vlot, en daardoor lees je eroverheen. Zeker als je de briefing zelf schreef: dan lees je wat je bedoelde, niet wat er staat.", "De review is het moment waarop een tweede lezer, of jij na een nacht slapen, het stuk leest zoals een klant het leest. In deze stap zie je hoe één correctie ook het volgende stuk beter maakt."], takeaway: "Een review verbetert dit stuk, en via het correctiedocument ook het volgende.",
       example: {
         kind: "chat",
         title: "Een review die het volgende stuk ook beter maakt",
@@ -943,7 +946,7 @@ export const contentworkflowZevenStappenScene = buildScene({
         { at: "review", flow: [["concept", "review", "response"]], tag: "definitie", say: "De review doet iemand anders dan de briefschrijver: wie de briefing schreef, leest wat hij bedoelde, niet wat er staat. Werk je alleen, lees het dan een dag later." },
         { at: "review", state: { review: "ok" }, tag: "voorbeeld", say: "Correcties gaan naar het correctiedocument dat je stemprofiel voedt. Zo maakt de review ook het volgende concept beter.", lines: ["Collega: 'Alinea twee klinkt als een brochure. Zou je dit zo tegen een klant zeggen?'", "Jij: 'Nee. Ik maak ervan: Bij een slecht geïsoleerd huis zeg ik nee.'", "Correctiedocument: geen brochurezinnen, zeg wat je doet."] },
       ] },
-    { id: "publiceren", title: "Publiceren en hergebruiken", badge: "techniek", lead: "Kijk wat er nog overblijft als de stappen ervoor goed gedaan zijn.", takeaway: "Publiceren is afvinken. Het denkwerk zat in de stappen ervoor.",
+    { id: "publiceren", title: "Publiceren en hergebruiken", badge: "techniek", lead: "Kijk wat er nog overblijft als de stappen ervoor goed gedaan zijn.", intro: ["Als de stappen ervoor goed gedaan zijn, is publiceren bijna administratie. Kop, intro, call-to-action en datum liggen al klaar.", "Direct daarna komt hergebruiken: de afgeleiden van het kernstuk inplannen. In deze stap zie je wat je afvinkt, en waarom je de afgeleiden meteen inplant in plaats van later."], takeaway: "Publiceren is afvinken. Het denkwerk zat in de stappen ervoor.",
       example: {
         kind: "list",
         title: "Vóór je op publiceren drukt",
@@ -966,7 +969,7 @@ export const contentworkflowZevenStappenScene = buildScene({
         { at: "publiceren", flow: [["review", "publiceren", "ok"]], state: { publiceren: "ok" }, tag: "voorbeeld", say: "Publiceren is logistiek. Je vinkt af wat er al ligt. Moet je hier nog nadenken over de kop of de CTA, dan is er eerder iets overgeslagen.", lines: ["Kop: de vraag van de lezer", "Intro: de conclusie in de eerste zin", "CTA: plan een huisbezoek", "Datum: dinsdag 1 december, uit de kalender"] },
         { at: "hergebruiken", flow: [["publiceren", "hergebruiken", "data"]], state: { hergebruiken: "ok" }, say: "Hergebruiken heet in het vak repurposing. Het kost ongeveer dertig minuten per kernstuk, met de hergebruikmatrix. Elke afgeleide krijgt één invalshoek en eigen zes vragen." },
       ] },
-    { id: "meten", title: "De twee stappen die iedereen overslaat", badge: "probleem", lead: "Zie welke twee stappen het vaakst sneuvelen, en wat meten oplevert.", takeaway: "Drie signalen leveren één zin op, en die zin is het idee van volgende maand.",
+    { id: "meten", title: "De twee stappen die iedereen overslaat", badge: "probleem", lead: "Zie welke twee stappen het vaakst sneuvelen, en wat meten oplevert.", intro: ["In de praktijk sneuvelen vaak twee stappen: review en meten. Beide leveren niets op dat je vandaag kunt plaatsen. Het gevolg zie je pas na maanden: je content wordt niet beter, omdat je niet weet wat werkte.", "Meten is hier geen dashboard vol cijfers, maar één vast moment per maand met drie signalen dicht bij de klant. In deze stap zie je wat het installatiebedrijf in november mat, en welke zin daaruit voortkwam."], takeaway: "Drie signalen leveren één zin op, en die zin is het idee van volgende maand.",
       example: {
         kind: "doc",
         title: "Het meetmoment van november",
@@ -983,7 +986,7 @@ export const contentworkflowZevenStappenScene = buildScene({
         takeaway: "Drie signalen leveren één zin op, en die zin is het idee van volgende maand.",
       },
       body: [
-        "Vraag ondernemers welke stap ze overslaan, en het antwoord is meestal review of meten. Beide leveren niet direct iets op dat je kunt plaatsen. Overslaan heeft wel een gevolg: zonder review en meten is content na een jaar nog even goed als in maand één. Meten: één vast moment per maand, drie signalen (reacties met inhoud, klikken naar het kernstuk, gesprekken), geen bereik. De uitkomst is één zin die stap 1 van volgende maand bepaalt.",
+        "In de praktijk sneuvelen vaak review of meten. Beide leveren niet direct iets op dat je kunt plaatsen. Overslaan heeft wel een gevolg: zonder review en meten is content na een jaar nog even goed als in maand één. Meten: één vast moment per maand, drie signalen (reacties met inhoud, klikken naar het kernstuk, gesprekken), geen bereik. De uitkomst is één zin die stap 1 van volgende maand bepaalt.",
         "Bereik, views en likes heten in het vak vanity metrics: cijfers die goed voelen maar weinig zeggen over wat een stuk oplevert. Een post kan veel bereik hebben bij vakgenoten en nul gesprekken opleveren. De drie signalen hier zitten dichter bij de klant: iemand reageert inhoudelijk, klikt door, of plant een gesprek.",
         "Meet op één vast moment, niet elke dag. Dagelijks kijken leidt tot bijsturen op toeval. Eén keer per maand zie je een patroon, zoals twee reacties over de buitenunit, en dat patroon wordt het idee voor de volgende maand.",
       ],

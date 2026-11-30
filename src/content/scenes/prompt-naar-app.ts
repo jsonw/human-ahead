@@ -23,13 +23,13 @@ export const promptNaarAppScene = defineScene({
   outcomes: ["Wat bouwtools en AI-codeerassistenten doen, in gewone taal.", "Wat er realistisch mee te bouwen is voor een klein bedrijf, en wat niet.", "De drie vragen die je stelt vóór je iets met echte gegevens gebruikt."],
   objects: [
     { id: "jij", kind: "owner", label: "Jij", sub: "beschrijft in gewone taal", about: "De eigenaar van het schoonmaakbedrijf, die de app in gewone taal beschrijft.", at: { x: -11.23, y: 3.12, z: 0 }, visible: true },
-    { id: "tool", kind: "tool", label: "Bouwtool", sub: "genereert de app", about: "Zet jouw beschrijving om in een complete webapp met schermen, database en inlog.", at: { x: -4.99, y: 0.62, z: 0 }, hue: "lavender" },
-    { id: "app", kind: "browser", label: "Urenregistratie-app", sub: "werkt in een middag", about: "De urenregistratie die de tool maakte: hij werkt, maar regelt niet wie wat ziet.", at: { x: 1.87, y: -1.87, z: 0 } },
-    { id: "data", kind: "database", label: "Echte gegevens", sub: "uren en klanten", about: "De uren en klantgegevens van twaalf medewerkers, zodra de app echt in gebruik is.", at: { x: 7.49, y: -4.99, z: 0 } },
-    { id: "tarieven", kind: "spreadsheet", label: "Klanttarieven", about: "Wat elke klant per uur betaalt: informatie die medewerkers niet hoeven te zien.", at: { x: 11.86, y: 1.25, z: 0 }, hue: "rose" },
-    { id: "collega", kind: "employee", label: "Medewerker", sub: "logt in", about: "Een van de twaalf medewerkers, die inlogt om haar eigen uren in te voeren.", at: { x: 4.37, y: 6.86, z: 0 }, hue: "sky" },
-    { id: "regels", kind: "guardrail", label: "Toegangsregels", sub: "wie ziet wat", about: "Regels op de database, policies, die afdwingen dat iemand alleen zijn eigen rijen ziet.", at: { x: 8.74, y: 4.99, z: 0 } },
-    { id: "dev", kind: "coach", label: "Ontwikkelaar", sub: "twee uur", about: "Een ontwikkelaar die in twee uur de policies aan de database toevoegt.", at: { x: 18.1, y: 8.74, z: 0 }, hue: "mint" },
+    { id: "tool", kind: "tool", label: "Bouwtool", sub: "maakt de app uit je tekst", about: "Zet jouw beschrijving om in een complete webapp met schermen, database en inlog.", at: { x: -4.99, y: 0.62, z: 0 }, hue: "lavender" },
+    { id: "app", kind: "browser", label: "Urenregistratie-app", sub: "draait na een uur", about: "De urenregistratie die de tool maakte: hij werkt, maar regelt niet wie wat ziet.", at: { x: 1.87, y: -1.87, z: 0 } },
+    { id: "data", kind: "database", label: "Echte gegevens", sub: "uren van twaalf medewerkers", about: "De uren en klantgegevens van twaalf medewerkers, zodra de app echt in gebruik is.", at: { x: 7.49, y: -4.99, z: 0 } },
+    { id: "tarieven", kind: "spreadsheet", label: "Klanttarieven", sub: "uurprijs per klant", about: "Wat elke klant per uur betaalt: informatie die medewerkers niet hoeven te zien.", at: { x: 11.86, y: 1.25, z: 0 }, hue: "rose" },
+    { id: "collega", kind: "employee", label: "Medewerker", sub: "voert eigen uren in", about: "Een van de twaalf medewerkers, die inlogt om haar eigen uren in te voeren.", at: { x: 4.37, y: 6.86, z: 0 }, hue: "sky" },
+    { id: "regels", kind: "guardrail", label: "Toegangsregels", sub: "bepalen wie welke rij ziet", about: "Regels op de database, policies, die afdwingen dat iemand alleen zijn eigen rijen ziet.", at: { x: 8.74, y: 4.99, z: 0 } },
+    { id: "dev", kind: "coach", label: "Ontwikkelaar", sub: "zet de regels in twee uur", about: "Een ontwikkelaar die in twee uur de policies aan de database toevoegt.", at: { x: 18.1, y: 8.74, z: 0 }, hue: "mint" },
   ],
   connections: [
     { id: "jij-tool", from: "jij", to: "tool" },
@@ -47,12 +47,16 @@ export const promptNaarAppScene = defineScene({
       title: "Een werkende app beschrijven in gewone taal, en hem binnen een uur zien draaien",
       badge: "probleem",
       lead: "Een schoonmaakbedrijf beschrijft een app in gewone taal. Kijk wat er gebeurt.",
+      intro: [
+        "Tot kort geleden betekende een eigen app laten maken: een offerte, een ontwikkelaar en een paar maanden wachten. Nu typ je in gewone taal wat je wilt, en een bouwtool zet binnen een uur een werkende webapp online, met schermen, een database en een inlogscherm.",
+        "Dat is echte vooruitgang voor een klein bedrijf, maar er zit een addertje onder het gras. De tool bouwt wat je beschrijft en vult de rest zelf in. In deze les volg je een schoonmaakbedrijf met twaalf medewerkers dat zo een urenregistratie liet maken, en zie je wat er ontbrak toen er echte gegevens in gingen.",
+      ],
       takeaway: "Je beschrijft wat je wilt hebben. Wie wat mag zien, staat er niet vanzelf in.",
       ...moments([
         { t: 0, at: "tool", tag: "definitie", say: "Een bouwtool, in het vak een AI app builder zoals Lovable, Bolt of v0, maakt van een beschrijving in gewone taal een complete webapp: schermen, database en inloggen." },
         { t: 780, at: "jij", tag: "voorbeeld", say: "De eigenaar van een schoonmaakbedrijf typt een beschrijving.", lines: ["Maak een app voor ons schoonmaakbedrijf.", "Twaalf medewerkers voeren per klant hun uren in.", "Ik wil per week een overzicht per klant en per medewerker.", "Inloggen met e-mail."] },
-        { t: 2000, at: "app", say: "Een uur later draait er een werkende app. De tool schrijft de code, maakt de tabellen en zet de app online. Tot kort geleden was dat een project van maanden, met een offerte en een ontwikkelaar." },
-        { t: 2500, at: "app", tag: "let-op", say: "Wie wat mag zien, stond niet in de beschrijving. De tool vult dat zelf in met wat het snelst werkt, en dat is vaak: iedereen die inlogt, ziet alles." },
+        { t: 2000, at: "app", say: "Een uur later draait er een werkende app. De tool schreef de code, maakte de tabellen in een database (de plek waar de gegevens bewaard worden) en zette de app online." },
+        { t: 2500, at: "app", tag: "let-op", say: "Wie wat mag zien, stond niet in de beschrijving. Wat je niet noemt, vult de tool zelf in met wat het snelst werkt. Bij deze app betekende dat: iedereen die inlogt, ziet alles." },
       ]),
       example: {
         kind: "doc",
@@ -70,7 +74,8 @@ export const promptNaarAppScene = defineScene({
       },
       body: [
         "Tot kort geleden was software laten maken een project: offerte, ontwikkelaar, maanden. Nu beschrijf je een intern dashboard en een bouwtool genereert een complete webapp: schermen, database, inlogsysteem. In het vak heet zo'n tool een AI app builder. Bouwen door te beschrijven in plaats van code te schrijven heet ook wel vibe coding.",
-        "De tool bouwt wat je beschrijft, en vult de rest zelf in. Wat je niet noemt, kiest hij zo dat de app in elk geval werkt. Bij een urenregistratie kan dat betekenen: iedereen die inlogt, ziet alles. Dat opent deuren, en een valkuil die veel ondernemers pas zien als er al echte gegevens in staan.",
+        "De tool bouwt wat je beschrijft, en vult de rest zelf in. Wat je niet noemt, kiest hij zo dat de app in elk geval werkt. Bij een urenregistratie kan dat betekenen: iedereen die inlogt, ziet alles. Dat opent deuren, en het is een valkuil die je pas ziet als er al echte gegevens in staan.",
+        "De valkuil zit dus niet in de tool, maar in de beschrijving. Een beschrijving die alleen zegt wat de app moet doen, laat de vraag wie wat mag zien open. Die vraag stel je in deze les steeds opnieuw.",
       ],
       changes: ["Jij, de tool, de gegenereerde app"],
       alt: "Jij staat links. Een pakketje met je beschrijving gaat naar de bouwtool; rechts ervan verschijnt een werkende app.",
@@ -92,7 +97,11 @@ export const promptNaarAppScene = defineScene({
       title: "Twee soorten tools, twee verschillende dingen",
       badge: "idee",
       lead: "Er zijn twee soorten AI-tools om software te maken.",
-      takeaway: "Zonder technische achtergrond is een bouwtool je ingang.",
+      intro: [
+        "Er zijn grofweg twee soorten AI-tools om software te maken, en ze vragen iets anders van jou. Een bouwtool (AI app builder), zoals Lovable, Bolt of v0, maakt een complete app uit een beschrijving. Een AI-codeerassistent, zoals Cursor, GitHub Copilot of Claude Code, werkt in code die al bestaat.",
+        "Welke soort bij je past, hangt af van wat je kunt en wilt lezen. In deze stap zie je het verschil, en wat je met elk realistisch kunt bouwen.",
+      ],
+      takeaway: "Zonder technische achtergrond begin je met een bouwtool. Een codeerassistent vraagt dat je durft te lezen wat hij verandert.",
       ...moments([
         { t: 300, at: "tool", tag: "definitie", say: "Een bouwtool maakt de hele app uit jouw beschrijving, inclusief database en hosting. Je zegt in de chat wat anders moet, en de tool past de code aan zonder dat je die ziet." },
         { t: 650, at: "tool", tag: "definitie", say: "Een AI-codeerassistent, zoals Cursor, GitHub Copilot of Claude Code, werkt in code die er al is. Je hoeft geen code te schrijven, maar je moet wel durven lezen wat hij verandert." },
@@ -109,6 +118,7 @@ export const promptNaarAppScene = defineScene({
       body: [
         "Bouwtools nemen een beschrijving en genereren een complete app; je zegt wat anders moet en de tool past het aan. Je ziet de code niet, en dat is tegelijk het gemak en het risico. AI-codeerassistenten zoals Cursor, GitHub Copilot of Claude Code werken in bestaande code: je moet code durven zien, niet zelf kunnen schrijven.",
         "Voor een ondernemer zonder technische achtergrond is de eerste soort de ingang. De tweede wordt interessant zodra een ontwikkelaar de app overneemt, of als je wilt kunnen nalezen wat er per wijziging precies is veranderd.",
+        "Een bouwtool regelt ook de onderdelen achter de schermen. Lovable zet bijvoorbeeld de database, het inloggen en de serverfuncties op met Supabase, of met een eigen ingebouwde backend die op Supabase is gebaseerd. Daarom kom je Supabase in deze cursus steeds tegen.",
       ],
       callout: { title: "Wat realistisch is", body: "Een prototype in een middag. Een interne tool in een paar dagen, met controle. Een klantportaal is mogelijk, maar daar begint het risico: nu zijn er gegevens van anderen in het spel." },
       changes: ["Nadruk op de tool"],
@@ -125,6 +135,10 @@ export const promptNaarAppScene = defineScene({
       title: "Het schoonmaakbedrijf: iedereen ziet alles",
       badge: "voorbeeld",
       lead: "De app gaat in gebruik, met echte gegevens. Twee weken later komt er een bericht.",
+      intro: [
+        "De urenregistratie gaat in gebruik. Twaalf medewerkers voeren per klant hun uren in, en de eigenaar ziet elke week een overzicht. Alles werkt zoals beschreven.",
+        "Hier komen twee begrippen samen die vaak worden verward. Authenticatie is controleren wie je bent, meestal met inloggen. Autorisatie is bepalen wat je daarna mag zien en doen. De app had het eerste wel, en het tweede niet.",
+      ],
       takeaway: "De app werkte. Alleen had niemand gevraagd wie wat mag zien.",
       ...moments([
         { t: 0, at: "data", say: "Twaalf medewerkers voeren per klant hun uren in. Nu staan er echte gegevens in de app." },
@@ -167,7 +181,11 @@ export const promptNaarAppScene = defineScene({
       title: "Twee uur ontwikkelaarswerk: autorisatie in de database",
       badge: "techniek",
       lead: "Een ontwikkelaar lost het in twee uur op. Kijk waar de oplossing zit.",
-      takeaway: "Stel de vraag 'wie ziet wat?' voordat er echte gegevens in gaan.",
+      intro: [
+        "Een ontwikkelaar lost het probleem in twee uur op. Interessant is niet hoe snel, maar waar de oplossing zit: niet in de schermen van de app, maar in de database zelf.",
+        "Row Level Security (RLS) is een functie van de database PostgreSQL, die onder meer achter Supabase zit. Je legt per tabel regels vast, policies, die bepalen welke rijen een ingelogde gebruiker mag zien of wijzigen. In module 6 komt RLS uitgebreid terug.",
+      ],
+      takeaway: "Stel de vraag 'wie ziet wat?' voordat er echte gegevens in gaan, en zet het antwoord in de database, niet alleen in de schermen.",
       ...moments([
         { t: 0, at: "dev", say: "De app was niet slecht. De vraag 'wie kan wat zien?' was alleen niet gesteld. Een ontwikkelaar lost het in twee uur op." },
         { t: 850, at: "regels", tag: "definitie", say: "De oplossing is autorisatie in de database zelf. In PostgreSQL heet dat Row Level Security (RLS): per tabel regels, policies, die bepalen welke rijen iemand mag zien.", lines: ["Medewerker: ziet alleen de eigen uren, geen tarieven", "Eigenaar: ziet alle uren en de tarieven"] },
