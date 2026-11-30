@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { publishedCourses } from "../../src/content/courses";
-import { finishLesson, startLesson, throughMoments } from "./helpers";
+import { finishLesson, showBar, startLesson, throughMoments } from "./helpers";
 
 /** The demo runs through the real app on an in-memory repo; these are the member flows. */
 test.describe("demo member experience", () => {
@@ -90,6 +90,7 @@ test.describe("demo member experience", () => {
     expect(await svg.getAttribute("viewBox")).not.toBe(vb1);
 
     // Snel heen en weer: daarna reist er niets meer rond.
+    await showBar(page);
     await page.getByRole("tab", { name: /Context erbij/ }).click();
     for (let i = 0; i < 6; i++) {
       await page.keyboard.press(i % 2 ? "ArrowLeft" : "ArrowRight");
@@ -109,6 +110,7 @@ test.describe("demo member experience", () => {
     expect(page.url()).toMatch(/#stap-\d+$/);
 
     // Laatste scènestap: alles in beeld, en na "Rond de les af" de afrondknop en de notities. Geen venster.
+    await showBar(page);
     await page.getByRole("tab", { name: /Samengevat/ }).click();
     await finishLesson(page);
     expect(await visibleObjects()).toBe(7);

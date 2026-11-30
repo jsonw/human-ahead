@@ -178,6 +178,32 @@ export function SceneView({
 
   const [playing, setPlaying] = useState(true);
   const [legendOpen, setLegendOpen] = useState(false);
+  // Canvas: de bedieningsbalk komt in beeld zodra je beweegt, tikt of een toets gebruikt, en gaat na
+  // een paar seconden rust weer weg (feedback 30-11-2026). Met de muis op de balk of de focus erin blijft hij staan,
+  // zodat hij met muis, toetsenbord en schermlezer bruikbaar blijft (WCAG 1.4.13, 2.4.7).
+  const [barShown, setBarShown] = useState(true);
+  const barTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const barHold = useRef(false);
+  const hideBarSoon = useCallback((ms = 2600) => {
+    if (barTimer.current) clearTimeout(barTimer.current);
+    barTimer.current = setTimeout(() => {
+      if (!barHold.current) setBarShown(false);
+    }, ms);
+  }, []);
+  const wakeBar = useCallback(() => {
+    if (!rail) return;
+    setBarShown(true);
+    hideBarSoon();
+  }, [rail, hideBarSoon]);
+  useEffect(() => {
+    if (!rail || !controls) return;
+    // Bij de start (en na de opening) even zichtbaar, zodat je ziet waar de bediening zit.
+    setBarShown(true);
+    hideBarSoon(4000);
+    return () => {
+      if (barTimer.current) clearTimeout(barTimer.current);
+    };
+  }, [rail, controls, hideBarSoon]);
   // Tempo: lezen en kijken gaan samen; wie langzamer leest, zet de beweging lager.
   const [rate, setRate] = useState(1);
   // De les op eigen tempo: de beweging loopt rustiger (pijlen, data die verstuurd wordt), zodat ze
@@ -794,7 +820,8 @@ export function SceneView({
   const total = scene.steps.length;
   const goStep = (i: number) => onStepChange?.(Math.min(Math.max(i, 0), total - 1));
   // 38 px op het bord; op een aanraakscherm 44 px (WCAG 2.5.5), het icoon blijft even groot.
-  const iconBtn = "grid size-[38px] place-items-center rounded-[8px] text-fg transition-colors hover:bg-bg-muted disabled:opacity-35 disabled:hover:bg-transparent pointer-coarse:size-11";
+  // Canvas: een compacte balk (32 px, ruim boven de 24 px van WCAG 2.5.8); aanraken houdt 44 px.
+  const iconBtn = cn("grid place-items-center rounded-[8px] text-fg transition-colors hover:bg-bg-muted disabled:opacity-35 disabled:hover:bg-transparent pointer-coarse:size-11", rail ? "size-8" : "size-[38px]");
   const zoomBtn = "grid size-[38px] place-items-center rounded-[8px] border border-line-strong bg-bg-elevated text-fg transition-colors hover:bg-bg-muted pointer-coarse:size-11";
   const status = forceReduced ? "Minder beweging" : playing ? "Speelt" : finished ? "Stap klaar" : "Pauze";
 
@@ -820,7 +847,13 @@ export function SceneView({
       data-step={step}
       data-playing={playing ? "true" : "false"}
       tabIndex={0}
-      onKeyDown={onKeyDown}
+      onKeyDown={(e) => {
+        wakeBar();
+        onKeyDown(e);
+      }}
+      onPointerMove={rail ? wakeBar : undefined}
+      onPointerDown={rail ? wakeBar : undefined}
+      onPointerLeave={rail ? () => hideBarSoon(900) : undefined}
       className={cn(
         "scene relative isolate select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-edge",
         frameless ? "stage" : "stage rounded-[10px] border border-line",
@@ -857,7 +890,7 @@ export function SceneView({
           </div>
 
           {/* Toestand van het podium linksonder, boven de balk (bord 1h, podiumtoestanden). */}
-          <div className={cn("pointer-events-none z-10 flex flex-wrap items-center gap-3", rail ? "absolute bottom-[84px] left-[18px]" : dock ? "relative shrink-0 px-[18px] pb-2" : frameless ? "absolute bottom-[90px] left-[18px]" : "absolute bottom-[4.25rem] left-3")}>
+          <div className={cn("pointer-events-none z-10 flex flex-wrap items-center gap-3", rail ? "absolute bottom-[70px] left-[18px]" : dock ? "relative shrink-0 px-[18px] pb-2" : frameless ? "absolute bottom-[90px] left-[18px]" : "absolute bottom-[4.25rem] left-3")}>
             <span
               data-status={status}
               className={cn(
@@ -891,14 +924,32 @@ export function SceneView({
 
           {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stappen, teller, tempo, opnieuw, minder beweging
               en (canvas) zoom. Eén bedieningsplek (feedback 30-11-2026): stappen en zoom staan niet meer los op het podium. */}
-          <div data-stage-bar className={cn("surface-raised flex items-center gap-3 rounded-[12px] p-2", rail ? cn("absolute bottom-[16px] left-1/2 h-[56px] -translate-x-1/2", railSteps ? "w-[min(640px,calc(100%-36px))] lg:w-[min(980px,calc(100%-36px))] lg:gap-2" : "w-[min(640px,calc(100%-36px))] lg:w-[min(780px,calc(100%-36px))]") : "h-[60px]", !rail && (dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3"))}>
+          <div
+            data-stage-bar
+            data-shown={rail ? (barShown ? "true" : "false") : undefined}
+            onPointerEnter={rail ? () => { barHold.current = true; setBarShown(true); } : undefined}
+            onPointerLeave={rail ? () => { barHold.current = false; hideBarSoon(); } : undefined}
+            onFocus={rail ? () => { barHold.current = true; setBarShown(true); } : undefined}
+            onBlur={rail ? (e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) { barHold.current = false; hideBarSoon(); } } : undefined}
+            className={cn(
+            "flex items-center",
+            rail
+              ? cn(
+                  // Zonder rand: wit op het grijze podium, met een zachte schaduw. Verdwijnt met een korte fade.
+                  "absolute bottom-[14px] left-1/2 z-[12] h-11 -translate-x-1/2 gap-1 rounded-[12px] bg-bg-elevated px-1.5 shadow-raised transition-[opacity,translate] duration-200 motion-reduce:transition-none focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100 pointer-coarse:h-[52px]",
+                  !barShown && "pointer-events-none translate-y-1.5 opacity-0",
+                  railSteps ? "w-[min(640px,calc(100%-36px))] lg:w-auto lg:max-w-[calc(100%-36px)]" : "w-[min(640px,calc(100%-36px))]",
+                )
+              : "surface-raised h-[60px] gap-3 rounded-[12px] p-2", !rail && (dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3"),
+            )}
+          >
             <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
               <ChevronLeft className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
             <button
               type="button"
               onClick={togglePlay}
-              className={cn("grid size-[42px] shrink-0 place-items-center rounded-full transition-colors pointer-coarse:size-11", pace === "user" ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "bg-bg-inverse text-fg-inverse hover:opacity-85")}
+              className={cn("grid shrink-0 place-items-center rounded-full transition-colors pointer-coarse:size-11", rail ? "size-9" : "size-[42px]", pace === "user" ? "bg-bg-muted text-fg ring-1 ring-inset ring-line hover:ring-line-strong" : "bg-bg-inverse text-fg-inverse hover:opacity-85")}
               aria-label={playing ? "Pauzeren (spatie)" : "Afspelen (spatie)"}
             >
               {playing ? <Pause className="size-[18px]" aria-hidden /> : <Play className="size-[18px] translate-x-px" aria-hidden />}
@@ -907,7 +958,7 @@ export function SceneView({
               <ChevronRight className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
             {/* De les op eigen tempo (laptop): de stapnummers zelf. Op een telefoon staan ze bovenaan het podium. */}
-            {railSteps && <div className="mx-1 hidden min-w-0 flex-1 items-center justify-center border-x border-line px-3 lg:flex">{railSteps}</div>}
+            {railSteps && <div className="mx-1.5 hidden min-w-0 flex-1 items-center justify-center lg:flex">{railSteps}</div>}
             {(
               <>
                 <div className={cn("mx-1 flex min-w-0 flex-1 items-center gap-1.5 pointer-coarse:pointer-events-none", rail && pace === "user" && "invisible", railSteps && "lg:hidden")} aria-hidden>
@@ -921,7 +972,7 @@ export function SceneView({
               </>
             )}
             {rail && (
-              <button type="button" onClick={cycleRate} className="hidden h-8 shrink-0 items-center rounded-[8px] border border-line-strong px-2.5 text-[12.5px] tabular-nums text-fg hover:bg-bg-muted sm:inline-flex font-medium" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
+              <button type="button" onClick={cycleRate} className="hidden h-8 min-w-8 shrink-0 items-center justify-center rounded-[8px] bg-bg-muted px-2 text-[12.5px] tabular-nums text-fg hover:bg-line sm:inline-flex font-medium" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
                 {String(rate).replace(".", ",")}×
               </button>
             )}
@@ -932,13 +983,17 @@ export function SceneView({
               type="button"
               onClick={() => setForceReduced((v) => !v)}
               aria-pressed={forceReduced}
-              className={cn("hidden h-8 shrink-0 items-center rounded-[8px] border px-2.5 text-[12.5px] transition-colors sm:inline-flex font-medium", forceReduced ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong text-fg hover:bg-bg-muted")}
+              className={cn(
+                "hidden shrink-0 items-center rounded-[8px] text-[12.5px] transition-colors sm:inline-flex font-medium",
+                rail ? "h-8 px-2.5" : "h-8 border px-2.5",
+                forceReduced ? (rail ? "bg-bg-inverse text-fg-inverse" : "border-edge bg-bg-inverse text-fg-inverse") : rail ? "bg-bg-muted text-fg hover:bg-line" : "border-line-strong text-fg hover:bg-bg-muted",
+              )}
               title="Minder beweging: toon elke stap meteen in de eindtoestand"
             >
-              Minder beweging {forceReduced ? "aan" : "uit"}
+              {rail ? "Minder beweging" : `Minder beweging ${forceReduced ? "aan" : "uit"}`}
             </button>
             {rail && (
-              <div className="hidden shrink-0 items-center gap-0.5 border-l border-line pl-2 lg:flex" role="group" aria-label="Zoom">
+              <div className="ml-1 hidden shrink-0 items-center gap-0.5 lg:flex" role="group" aria-label="Zoom">
                 <button type="button" onClick={() => zoom(1 / 1.2)} className={iconBtn} aria-label="Uitzoomen (−)" title="Uitzoomen (−)">
                   <ZoomOut className="size-[18px]" strokeWidth={1.8} aria-hidden />
                 </button>

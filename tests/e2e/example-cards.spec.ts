@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { startLesson, throughMoments } from "./helpers";
+import { showBar, startLesson, throughMoments } from "./helpers";
 
 /**
  * Voorbeeldkaarten en regie (27-11-2026): elke stap heeft een kaart op het podium, de kijkwijzer
@@ -228,6 +228,7 @@ test.describe("regie van de kijkwijzer", () => {
     await expect(note).toContainText("1 van");
     await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
     // Pauze: het moment blijft staan, ook na ruim de leestijd.
+    await showBar(page);
     await canvas.getByRole("button", { name: /^Pauzeren/ }).click();
     await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "stop");
     await page.waitForTimeout(6000);
@@ -237,6 +238,7 @@ test.describe("regie van de kijkwijzer", () => {
     await page.mouse.move(5, 5);
     await expect(note).toContainText("2 van", { timeout: 15_000 });
     // Tempo: wisselen en bewaren.
+    await showBar(page);
     await canvas.getByRole("button", { name: /^Tempo 1 keer/ }).click();
     await expect(canvas.getByRole("button", { name: /^Tempo 0,75 keer/ })).toBeVisible();
     await page.reload();

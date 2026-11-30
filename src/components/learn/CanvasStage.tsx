@@ -882,7 +882,7 @@ export function CanvasStage({
       {dimCss && <style>{dimCss}</style>}
 
       {/* Het model, over de volle hoogte. Op een telefoon blijft het bovenin staan terwijl de kaart eronder scrolt. */}
-      <div ref={diagram} className={cn("relative min-h-0 min-w-0 max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1", walk ? (paced ? "flex flex-col max-lg:h-auto" : "flex flex-col max-lg:h-[min(76vh,40rem)]") : "max-lg:h-[min(58vh,32rem)]")}>
+      <div ref={diagram} className={cn("relative min-h-0 min-w-0 bg-stage max-lg:shrink-0 lg:flex-1", walk ? (paced ? "flex flex-col max-lg:h-auto" : "flex flex-col max-lg:h-[min(76vh,40rem)]") : "max-lg:h-[min(58vh,32rem)]")}>
         {walk && !openingOn && (
           /* Bovenaan het podium: waar je bent, wat je gaat zien, en (rustig) de zin van nu. */
           <header ref={walkHead} className={cn("relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6", paced && "lg:text-center")} data-walk-head>

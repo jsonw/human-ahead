@@ -34,3 +34,19 @@ export async function finishLesson(page: Page) {
   if (await finish.isVisible().catch(() => false)) await finish.click();
   await expect(page.locator("[data-finale-body]")).toBeVisible();
 }
+
+/**
+ * De bedieningsbalk van het podium verdwijnt in rust (30-11-2026). Een gebruiker beweegt eerst de muis;
+ * de test doet dat ook: over de balk heen, zodat hij verschijnt en blijft staan.
+ */
+export async function showBar(page: Page) {
+  // Telefoon: de stappen staan bovenaan het podium, niet in de balk.
+  if ((page.viewportSize()?.width ?? 1280) < 1024) return;
+  const bar = page.locator("[data-stage-bar]").first();
+  const b = await bar.boundingBox();
+  if (b) {
+    await page.mouse.move(b.x + 8, b.y + b.height / 2);
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  }
+  await expect(bar).toHaveAttribute("data-shown", "true");
+}

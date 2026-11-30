@@ -209,8 +209,9 @@
   --line-strong: #bfae95;
   --edge: #1e1b17;
   --groove: #ece3d5;
-  /* Podium en lesinhoud: wit papier op het warme canvas. */
-  --stage: #fffdf9;
+  /* Podium: een warm lichtgrijs vlak, zodat het model zich zonder rand onderscheidt van het witte
+     lespapier en de beige navigatie (feedback 30-11-2026). Labels krijgen dezelfde kleur als halo. */
+  --stage: #e9e6e0;
 
   /* Eén actiekleur: inkt. Primaire knop, actieve stap, focus. */
   --accent: #1e1b17;
@@ -334,7 +335,7 @@
   --line-strong: #4a443b;
   --edge: #0b0a08;
   --groove: #2e2a24;
-  --stage: #1e1b17;
+  --stage: #262420;
   --accent: #f3eadd;
   --accent-fg: #1e1b17;
   --accent-text: #f3eadd;
@@ -461,7 +462,7 @@
   background-color: var(--wash, var(--bg));
 }
 
-/* Podium: wit tekenpapier met een stippenraster op de maat van het diagram (24 px). */
+/* Podium: grijs tekenvlak met een stippenraster op de maat van het diagram (24 px). */
 @utility stage {
   background-color: var(--stage);
   background-image: radial-gradient(circle, color-mix(in oklab, var(--edge) 16%, transparent) 1px, transparent 1.3px);
