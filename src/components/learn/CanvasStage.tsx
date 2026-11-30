@@ -443,13 +443,23 @@ export function CanvasStage({
   const [introSeen, setIntroSeen] = useState<Record<string, true>>({});
   const introOn = Boolean(introText && !openingOn && !introSeen[`${scene.id}:${sceneStep}`]);
   const closeIntro = () => setIntroSeen((v) => ({ ...v, [`${scene.id}:${sceneStep}`]: true }));
+  // Focus naar de dia (toetsenbord en schermlezer beginnen bij de tekst), en de dia in beeld.
+  const introTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!introOn) return;
+    const t = window.setTimeout(() => {
+      introTitle.current?.focus({ preventScroll: true });
+      introTitle.current?.closest("[data-step-intro]")?.firstElementChild?.scrollIntoView({ block: "nearest" });
+    }, 60);
+    return () => window.clearTimeout(t);
+  }, [introOn, sceneStep]);
   const momentsOn = Boolean(paced && storyBeat && !revealed && !openingOn && !introOn);
   const predictOpen = Boolean(step.predict) && !predictAck[sceneStep];
-  const showCard =
+  const showCard = !introOn && (
     workShow ||
     (walk
       ? Boolean(hasCard && (cardAt === sceneStep || ((exhibit || step.predict) && hiddenAt !== sceneStep && (!momentsOn || predictOpen))))
-      : Boolean(hasCard && hiddenAt !== sceneStep));
+      : Boolean(hasCard && hiddenAt !== sceneStep)));
   const noteYields = (momentsOn && showCard) || introOn;
   const closePanel = () => {
     if (workShow) setWorkOpen({ step: sceneStep, on: false });
@@ -1166,7 +1176,7 @@ export function CanvasStage({
                 Stap {sceneStep + 1} van {scene.steps.length}
                 {badgeLabel ? ` · ${badgeLabel}` : ""}
               </p>
-              <h2 tabIndex={-1} className="mt-1.5 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-fg outline-none lg:text-[30px]" data-step-intro-title>
+              <h2 ref={introTitle} tabIndex={-1} className="mt-1.5 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-fg outline-none lg:text-[30px]" data-step-intro-title>
                 {step.title}
               </h2>
               <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg">
