@@ -459,7 +459,7 @@ export function ScenePlayer({
 
         {/* Canvas: het paneel ingeklapt tot een smalle balk (alleen op brede schermen). */}
         {canvas && (!showPanel || stageLed) && (
-          <div className="hidden min-h-0 flex-col items-center gap-2 bg-bg-elevated py-3 xl:flex" data-panel={showPanel ? "open" : "closed"}>
+          <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel={showPanel ? "open" : "closed"}>
             <button type="button" onClick={sheet ? closeSheet : togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted" aria-label={sheet ? "Volledige uitleg sluiten" : walk ? "Lees de volledige uitleg" : "Uitleg tonen"} title={walk ? "De volledige uitleg om na te lezen, met achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={showPanel}>
               <PanelRightOpen className="size-[18px]" aria-hidden />
             </button>
