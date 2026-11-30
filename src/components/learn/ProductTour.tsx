@@ -86,7 +86,7 @@ export function ProductTour({ stage, target, selected, onDone }: { stage: React.
       className={cn(
         "z-[13] w-[min(19rem,calc(100%-24px))] rounded-[14px] border border-line-strong bg-bg-elevated p-3.5 text-fg shadow-raised",
         // Fase 0 naast het object; daarna rechts op het podium (onderin staat het inzicht van de stap).
-        phase === 0 ? "pointer-events-auto absolute left-0 top-0" : "pointer-events-auto absolute right-[64px] top-[110px] max-lg:static max-lg:mx-4 max-lg:mb-3",
+        phase === 0 ? "pointer-events-auto absolute left-0 top-0" : "pointer-events-auto absolute right-[18px] top-[110px] max-lg:static max-lg:mx-4 max-lg:mb-3",
       )}
       style={phase === 0 ? { visibility: "hidden" } : { transform: "none", visibility: "visible" }}
       data-tour={phase}

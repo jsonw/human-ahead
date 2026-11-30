@@ -61,6 +61,7 @@ export function SceneView({
   quiet = false,
   railExtra,
   railWork,
+  railSteps,
   onSettled,
   replayKey = 0,
   pace = "auto",
@@ -110,6 +111,8 @@ export function SceneView({
   railExtra?: ReactNode;
   /** Canvas: de knop van het werkstuk, naast de legenda (ook op een telefoon). */
   railWork?: ReactNode;
+  /** Canvas: de stapnummers van de les, in de bedieningsbalk (één bedieningsplek, feedback 30-11-2026). */
+  railSteps?: ReactNode;
   /** Meldt of de stap uitgespeeld is (beweging en kijkwijzer klaar); voor een inzicht dat pas daarna verschijnt. */
   onSettled?: (settled: boolean, step: number) => void;
   /** Verandert deze waarde, dan speelt de stap opnieuw (knop "Bekijk opnieuw" buiten het podium). */
@@ -835,8 +838,8 @@ export function SceneView({
 
       {controls && (
         <>
-          {/* Zoom, verticaal rechtsboven: 38 px, hoekradius 8, op de verhoogde laag. */}
-          <div className={cn("absolute flex flex-col gap-1.5", frameless ? "right-[18px] top-[18px]" : "right-3 top-3")}>
+          {/* Zoom, verticaal rechtsboven: 38 px, hoekradius 8, op de verhoogde laag. Op het canvas (laptop) zit zoom in de balk onderin. */}
+          <div className={cn("absolute flex flex-col gap-1.5", frameless ? "right-[18px] top-[18px]" : "right-3 top-3", rail && "lg:hidden")}>
             <button type="button" onClick={() => zoom(1.2)} className={zoomBtn} aria-label="Inzoomen (+)">
               <ZoomIn className="size-[18px]" strokeWidth={1.8} aria-hidden />
             </button>
@@ -886,8 +889,9 @@ export function SceneView({
             )}
           </div>
 
-          {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stapsegmenten, teller, opnieuw, minder beweging. */}
-          <div className={cn("surface-raised flex items-center gap-3 rounded-[12px] p-2", rail ? "absolute bottom-[16px] left-1/2 h-[56px] w-[min(640px,calc(100%-36px))] -translate-x-1/2" : "h-[60px]", !rail && (dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3"))}>
+          {/* Zwevende bedieningsbalk onderin: vorige, afspelen, volgende, stappen, teller, tempo, opnieuw, minder beweging
+              en (canvas) zoom. Eén bedieningsplek (feedback 30-11-2026): stappen en zoom staan niet meer los op het podium. */}
+          <div data-stage-bar className={cn("surface-raised flex items-center gap-3 rounded-[12px] p-2", rail ? cn("absolute bottom-[16px] left-1/2 h-[56px] -translate-x-1/2", railSteps ? "w-[min(640px,calc(100%-36px))] lg:w-[min(980px,calc(100%-36px))] lg:gap-2" : "w-[min(640px,calc(100%-36px))] lg:w-[min(780px,calc(100%-36px))]") : "h-[60px]", !rail && (dock ? "relative mx-[18px] mb-[14px] shrink-0" : frameless ? "absolute inset-x-[18px] bottom-[18px]" : "absolute inset-x-3 bottom-3"))}>
             <button type="button" onClick={() => goStep(step - 1)} disabled={step === 0} className={iconBtn} aria-label="Vorige stap">
               <ChevronLeft className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
@@ -902,15 +906,20 @@ export function SceneView({
             <button type="button" onClick={() => goStep(step + 1)} disabled={step >= total - 1} className={iconBtn} aria-label="Volgende stap">
               <ChevronRight className="size-5" strokeWidth={1.8} aria-hidden />
             </button>
-            {/* De les op eigen tempo toont de stappen al bovenaan het podium; hier dan alleen de teller. */}
-            <div className={cn("mx-1 flex min-w-0 flex-1 items-center gap-1.5 pointer-coarse:pointer-events-none", rail && pace === "user" && "invisible")} aria-hidden>
-              {scene.steps.map((s, i) => (
-                <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
-              ))}
-            </div>
-            <span className="shrink-0 text-[13px] tabular-nums text-fg-muted font-medium">
-              {step + 1} / {total}
-            </span>
+            {/* De les op eigen tempo (laptop): de stapnummers zelf. Op een telefoon staan ze bovenaan het podium. */}
+            {railSteps && <div className="mx-1 hidden min-w-0 flex-1 items-center justify-center border-x border-line px-3 lg:flex">{railSteps}</div>}
+            {(
+              <>
+                <div className={cn("mx-1 flex min-w-0 flex-1 items-center gap-1.5 pointer-coarse:pointer-events-none", rail && pace === "user" && "invisible", railSteps && "lg:hidden")} aria-hidden>
+                  {scene.steps.map((s, i) => (
+                    <button key={s.id} type="button" tabIndex={-1} onClick={() => goStep(i)} title={s.title} className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-colors", i <= step ? "bg-edge" : "bg-line-strong hover:bg-fg-subtle")} />
+                  ))}
+                </div>
+                <span className={cn("shrink-0 text-[13px] tabular-nums text-fg-muted font-medium", railSteps && "lg:hidden")}>
+                  {step + 1} / {total}
+                </span>
+              </>
+            )}
             {rail && (
               <button type="button" onClick={cycleRate} className="hidden h-8 shrink-0 items-center rounded-[8px] border border-line-strong px-2.5 text-[12.5px] tabular-nums text-fg hover:bg-bg-muted sm:inline-flex font-medium" aria-label={`Tempo ${String(rate).replace(".", ",")} keer; klik om te wisselen`} title="Tempo">
                 {String(rate).replace(".", ",")}×
@@ -928,6 +937,24 @@ export function SceneView({
             >
               Minder beweging {forceReduced ? "aan" : "uit"}
             </button>
+            {rail && (
+              <div className="hidden shrink-0 items-center gap-0.5 border-l border-line pl-2 lg:flex" role="group" aria-label="Zoom">
+                <button type="button" onClick={() => zoom(1 / 1.2)} className={iconBtn} aria-label="Uitzoomen (−)" title="Uitzoomen (−)">
+                  <ZoomOut className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                </button>
+                <button type="button" onClick={() => zoom(1.2)} className={iconBtn} aria-label="Inzoomen (+)" title="Inzoomen (+)">
+                  <ZoomIn className="size-[18px]" strokeWidth={1.8} aria-hidden />
+                </button>
+                {zoomed && (
+                  <button type="button" onClick={fit} className={iconBtn} aria-label="Passend maken (0)" title="Passend maken (0)">
+                    <Scan className="size-4" strokeWidth={1.8} aria-hidden />
+                  </button>
+                )}
+                <button type="button" onClick={() => void toggleFullscreen()} className={iconBtn} aria-label={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"} title={fullscreen ? "Volledig scherm sluiten (F)" : "Volledig scherm (F)"}>
+                  {fullscreen ? <Minimize2 className="size-4" strokeWidth={1.8} aria-hidden /> : <Maximize2 className="size-4" strokeWidth={1.8} aria-hidden />}
+                </button>
+              </div>
+            )}
           </div>
         </>
       )}

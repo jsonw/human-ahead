@@ -790,7 +790,7 @@ export function CanvasStage({
           const sa = stageArea.current?.getBoundingClientRect();
           if (lg && sa && !showCard) {
             const nw = note.current.offsetWidth;
-            note.current.style.transform = `translate(${(sa.right - c.left - nw - 64).toFixed(1)}px, ${(sa.top - c.top + 12).toFixed(1)}px)`;
+            note.current.style.transform = `translate(${(sa.right - c.left - nw - 18).toFixed(1)}px, ${(sa.top - c.top + 12).toFixed(1)}px)`;
             if (note.current.style.visibility === "visible") note.current.dataset.shown = "1";
             note.current.style.visibility = "visible";
           } else if (lg) place(note.current, marks[curBeat] || null, `${beatKey}:${curBeat}`, notePos, focusIds, true, true);
@@ -888,13 +888,15 @@ export function CanvasStage({
           <header ref={walkHead} className={cn("relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6", paced && "lg:text-center")} data-walk-head>
             <div className={cn("flex items-center gap-3 pr-12", paced ? "justify-between lg:justify-center lg:pr-0" : "justify-between")}>
               {stepNav && paced ? (
+                // Laptop: de stapnummers staan in de bedieningsbalk onderin (feedback 30-11-2026); hier alleen het
+                // soort stap. Telefoon: de nummers blijven hier, de balk is daar te smal.
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span className="sr-only">
                     Stap {sceneStep + 1} van {scene.steps.length}
                     {badgeLabel ? ` · ${badgeLabel}` : ""}
                   </span>
-                  {stepNav}
-                  {badgeLabel && <span className="hidden shrink-0 text-[12.5px] font-medium text-fg-muted sm:inline">{badgeLabel}</span>}
+                  <div className="min-w-0 lg:hidden">{stepNav}</div>
+                  {badgeLabel && <span className="hidden shrink-0 text-[12.5px] font-medium text-fg-muted sm:inline" aria-hidden>{badgeLabel}</span>}
                 </div>
               ) : (
                 <p className="text-[12.5px] text-fg-muted font-medium">
@@ -983,6 +985,7 @@ export function CanvasStage({
               </button>
             )
           }
+          railSteps={stepNav && paced ? stepNav : undefined}
           railWork={
             // Het werkstuk is er vanaf de eerste versie: één knop opent of sluit het, op elk moment.
             !practice && workNow && !openingOn ? (
@@ -1380,8 +1383,8 @@ export function CanvasStage({
         <aside
           ref={card}
           className={cn(
-            // Laptop: een kaart op het podium, rechts naast de zoomknoppen; het model blijft de achtergrond.
-            "stage relative min-w-0 lg:absolute lg:right-[64px] lg:z-[11]", walk ? (paced && headH ? "lg:max-h-[calc(100%-var(--card-top)-90px)] lg:top-[var(--card-top)]" : "lg:top-[60px] lg:max-h-[calc(100%-150px)]") : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:border lg:border-line-strong lg:bg-bg-elevated lg:shadow-raised lg:transition-opacity lg:duration-200",
+            // Laptop: een kaart op het podium, rechts (zoom zit in de balk onderin); het model blijft de achtergrond.
+            "stage relative min-w-0 lg:absolute lg:right-[18px] lg:z-[11]", walk ? (paced && headH ? "lg:max-h-[calc(100%-var(--card-top)-90px)] lg:top-[var(--card-top)]" : "lg:top-[60px] lg:max-h-[calc(100%-150px)]") : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:border lg:border-line-strong lg:bg-bg-elevated lg:shadow-raised lg:transition-opacity lg:duration-200",
             hold && "lg:pointer-events-none lg:opacity-0",
             // Telefoon: onderblad over de pagina, met drie standen.
             "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:border-t max-lg:border-line-strong max-lg:shadow-float max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",
@@ -1444,7 +1447,7 @@ export function CanvasStage({
         </aside>
       )}
       {hasCard && !showCard && !walk && (
-        <button type="button" onClick={toggleCard} className="absolute right-[64px] top-[14px] z-10 hidden h-9 items-center gap-1.5 rounded-[10px] border border-line-strong bg-bg-elevated px-3 text-[13px] font-medium text-fg hover:bg-bg-muted lg:inline-flex">
+        <button type="button" onClick={toggleCard} className="absolute right-[18px] top-[14px] z-10 hidden h-9 items-center gap-1.5 rounded-[10px] border border-line-strong bg-bg-elevated px-3 text-[13px] font-medium text-fg hover:bg-bg-muted lg:inline-flex">
           <PanelRightOpen className="size-4" aria-hidden />
           Toon voorbeeld
         </button>
