@@ -34,20 +34,20 @@ Alles in de browser kan de gebruiker lezen en veranderen; een knop verbergen is 
 
 Tabellen met gegevens van meer dan één persoon: ______________________________________________
 
-## Regel 3: vertrouw geen invoer
+## Regel 3: vertrouw geen input
 
 Alles van buiten is verdacht tot het is gecontroleerd: formuliervelden, URL-parameters, bestanden, webhooks, antwoorden van externe API's, en ook antwoorden van het AI-model.
 
-- [ ] Elke invoer wordt op de server gecontroleerd op type, bereik en vaste opties
+- [ ] Alle input wordt op de server gecontroleerd op type, bereik en vaste opties
 - [ ] Velden met vaste opties (status, urgentie, type) zijn ook in de database beperkt tot die opties, niet alleen in het formulier
 - [ ] Webhooks worden op handtekening gecontroleerd
 - [ ] AI-antwoorden worden gecontroleerd op lengte en inhoud vóór ze worden getoond of opgeslagen
 - [ ] Bedragen worden berekend door software, niet door het model; beslissingen over mensen blijven bij een mens
 - [ ] Bij een fout van een dienst toont de app een nette melding en verzint hij niets
 
-## Regel 4: least privilege (minimale rechten)
+## Regel 4: least privilege
 
-Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gelekte leessleutel is vervelend; een gelekte sleutel met alle rechten is een incident.
+Least privilege betekent: alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gelekte leessleutel is vervelend; een gelekte sleutel met alle rechten is een incident.
 
 - [ ] Per externe dienst en per taak een eigen sleutel met alleen de rechten die die taak nodig heeft, met een herkenbare naam
 - [ ] De sleutel voor de AI-dienst heeft een maandlimiet bij de leverancier

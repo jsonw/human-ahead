@@ -940,10 +940,10 @@ export const concurrentieEnZoekvragenScene = buildScene({
   ],
 });
 
-/** Module 2 · Steekproefbias en grenzen (read). Patroon: vergelijking wie je ziet en wie je mist. */
+/** Module 2 · Selectiebias en grenzen (read). Patroon: vergelijking wie je ziet en wie je mist. */
 export const steekproefbiasEnGrenzenScene = buildScene({
   id: "steekproefbias-en-grenzen",
-  title: "Steekproefbias en grenzen",
+  title: "Selectiebias en grenzen",
   opening: {
     about: "Waarom reviews vooral de uitersten laten zien, waarom een AI-samenvatting dat versterkt, en hoe je dat corrigeert.",
     why: "In de vorige les las je concurrentieteksten en zoekvragen. Voordat je op klantonderzoek bouwt, moet je weten wie er in je bronnen ontbreekt.",
@@ -990,7 +990,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
         { at: "reviews", flow: [{ from: "tevreden", to: "reviews", tone: "request" }, { from: "ontevreden", to: "reviews", tone: "request" }], state: { reviews: "warn" }, tag: "voorbeeld", say: "Reviews komen vooral van twee groepen: de zeer tevreden en de zeer ontevreden klanten.", lines: ["Zeer tevreden: 'Ze stelde precies de goede vragen. Aanrader!'", "Zeer ontevreden: 'Zonde van mijn geld.'"] },
         { at: "midden", show: ["midden"], dim: ["midden"], tag: "let-op", say: "De klant die het prima vond, schrijft meestal niets. Die middengroep is vaak de grootste, en je ziet hem niet in je data." },
         { at: "afhakers", show: ["afhakers"], dim: ["afhakers"], tag: "let-op", say: "Wie afhaakt, staat in geen enkele bron. Denk aan de klant die een offerte kreeg en nooit meer reageerde." },
-        { at: "reviews", tag: "definitie", say: "Dit heet steekproefbias: de mensen in je bron zijn geen goede afspiegeling van al je klanten.", lines: ["Het geldt ook voor wie je spreekt: vaak fans en klagers", "En voor wat mensen typen en wat concurrenten schrijven"] },
+        { at: "reviews", tag: "definitie", say: "Dit heet selectiebias: je bron bevat alleen een bepaalde groep, geen afspiegeling van al je klanten. Bij reviews heet het zelfselectie: mensen kiezen zelf of ze schrijven.", lines: ["Het geldt ook voor wie je spreekt: vaak fans en klagers", "En voor wat mensen typen en wat concurrenten schrijven"] },
       ],
     },
     {
@@ -2509,16 +2509,16 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
   opening: {
     about: "Wat een nieuwe klant je kost, waarom geen tool precies weet welk kanaal hem opleverde, en hoe je met één experiment toch iets leert.",
     why: "Je campagne loopt, en je wilt weten wat werkt. Juist hier geven dashboards vaak meer zekerheid dan ze hebben.",
-    learn: ["Wat een klant kost (CAC) grof maar eerlijk berekenen, naast wat hij opbrengt", "Weten wat attributie wel en niet kan zeggen", "Per campagne één experiment opzetten dat je iets leert"],
+    learn: ["Wat een klant kost (CAC) grof maar eerlijk berekenen, naast wat je aan hem overhoudt", "Weten wat attributie wel en niet kan zeggen", "Per campagne één experiment opzetten dat je iets leert"],
     doing: "Je volgt Mira, die haar klantkosten berekent, een bronvraag toevoegt en haar volgende experiment kiest. Daarna beoordeel je een maand met vijf veranderingen.",
     takeaway: "Een bronvraag op je formulier en één experiment, die je in het eindproject gebruikt.",
   },
   objective: "Wat een klant kost, waarom geen tool precies weet welk kanaal hem opleverde, en hoe één experiment je toch iets leert.",
-  outcomes: ["Wat een klant je kost (CAC), hoe je het grof maar eerlijk berekent, en waarom het getal er alleen toe doet naast wat een klant opbrengt.", "Waarom je nooit precies weet welk kanaal een aanvraag opleverde, en wat je in plaats daarvan kunt weten.", "Hoe je per campagne één experiment opzet dat je echt iets leert."],
+  outcomes: ["Wat een klant je kost (CAC), hoe je het grof maar eerlijk berekent, en waarom het getal er alleen toe doet naast wat je aan een klant overhoudt.", "Waarom je nooit precies weet welk kanaal een aanvraag opleverde, en wat je in plaats daarvan kunt weten.", "Hoe je per campagne één experiment opzet dat je echt iets leert."],
   objects: [
     { id: "kosten", kind: "spreadsheet", label: "Kosten", sub: "advertenties, tools, eigen uren", about: "Alles wat marketing en verkoop in een periode kosten, ook je eigen uren en tools.", at: at(-4.6, -4.6) },
     { id: "klant", kind: "customer", label: "Nieuwe klant", sub: "advertentie, zoeken, buurman, mail", about: "Een nieuwe klant die via meerdere wegen bij je kwam, in een verhouding die niemand kent.", at: at(-2, 0) },
-    { id: "cac", kind: "report", label: "CAC", sub: "naast wat een klant opbrengt", about: "Wat één nieuwe klant je kost, pas zinvol naast wat een klant opbrengt.", at: at(0, -4.6) },
+    { id: "cac", kind: "report", label: "CAC", sub: "naast je marge per klant", about: "Wat één nieuwe klant je kost, pas zinvol naast wat je aan een klant overhoudt.", at: at(0, -4.6) },
     { id: "dashboard", kind: "monitor", label: "Dashboard", sub: "attributie: last-click", about: "Je analysetool, zoals Google Analytics, die één attributiemodel kiest en de uitkomst als feit presenteert.", at: at(4.8, -4.6) },
     { id: "bronvraag", kind: "chat", label: "Bronvraag", sub: "'hoe ben je bij ons gekomen?'", about: "De vraag op je formulier of in het eerste gesprek: hoe kwam je bij ons?", at: at(0, 4.6) },
     { id: "experiment", kind: "eval", label: "Experiment", sub: "één verschil, vooraf vastgelegd", about: "Eén vergelijking per campagne, met vooraf vastgelegd wat 'beter' is.", at: at(4.4, 4.6) },
@@ -2561,21 +2561,21 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
         head: ["Bedrijf", "Eenmalige bestelling", "Warmtepomp met onderhoud"],
         rows: [
           ["CAC", "400 euro", "400 euro"],
-          ["Opbrengst per klant", "150 euro", "installatie plus tien jaar onderhoud"],
-          ["Oordeel", "te hoog", "spotgoedkoop"],
+          ["Wat je per klant overhoudt", "een deel van 150 euro", "marge op installatie plus tien jaar onderhoud"],
+          ["Oordeel", "te hoog", "goedkoop als die marge ruim boven 400 euro ligt"],
         ],
-        takeaway: "Hetzelfde getal is te duur of spotgoedkoop. Het hangt af van wat een klant opbrengt.",
+        takeaway: "Hetzelfde getal is te duur of goedkoop. Het hangt af van wat je per klant overhoudt, niet van de omzet.",
       },
       body: [
         "Alle marketing- en verkoopkosten in een periode, inclusief je eigen uren en tools, gedeeld door het aantal nieuwe klanten in die periode.",
-        "Het getal betekent pas iets naast wat een klant opbrengt over de hele relatie. Een CAC van 400 euro is te hoog voor een eenmalige bestelling van 150 euro en spotgoedkoop voor een warmtepomp met tien jaar onderhoud.",
-        "Wat een klant over de hele relatie opbrengt, heet in het vak de customer lifetime value (CLV). Waar het misgaat: je eigen uren weglaten. Dan lijkt een kanaal dat veel tijd kost goedkoop, en een betaald kanaal duur. Grof is goed genoeg: je wilt weten of je in de buurt van te duur zit, niet op de euro nauwkeurig.",
+        "Het getal betekent pas iets naast wat je per klant echt overhoudt: je marge of brutowinst, dus de omzet min wat de bestelling of klus zelf kost (inkoop, materiaal, uren). Daarom vergelijk je CAC niet met omzet. Wat je per klant overhoudt, moet hoger zijn dan wat de klant kost. Op een eenmalige bestelling van 150 euro houd je minder dan 150 euro over, dus een CAC van 400 euro is te hoog: je verliest op elke nieuwe klant. Bij een warmtepomp met tien jaar onderhoud kan dezelfde 400 euro goedkoop zijn, als je marge over die hele relatie ruim boven 400 euro ligt.",
+        "Wat je over de hele relatie aan een klant verdient, heet in het vak de customer lifetime value (CLV). Reken die met je marge, niet met de omzet. Waar het misgaat: je eigen uren weglaten. Dan lijkt een kanaal dat veel tijd kost goedkoop, en een betaald kanaal duur. Grof is goed genoeg: je wilt weten of je in de buurt van te duur zit, niet op de euro nauwkeurig.",
       ],
       lead: "CAC is wat één nieuwe klant je kost. Kijk hoe je het grof maar eerlijk berekent.",
-      takeaway: "Hetzelfde getal is te duur of spotgoedkoop. Het hangt af van wat een klant opbrengt.",
+      takeaway: "Hetzelfde getal is te duur of goedkoop. Het hangt af van wat je per klant overhoudt, niet van de omzet.",
       story: [
         { at: "kosten", tag: "definitie", say: "CAC staat voor customer acquisition cost: wat het je gemiddeld kost om één nieuwe klant te winnen.", lines: ["Alle marketing- en verkoopkosten in een periode, ook je eigen uren en tools", "Gedeeld door het aantal nieuwe klanten in die periode"] },
-        { at: "cac", flow: [{ from: "kosten", to: "cac", tone: "data" }, { from: "klant", to: "cac", tone: "data" }], state: { cac: "ok" }, tag: "meting", say: "Het getal betekent pas iets naast wat een klant opbrengt over de hele relatie. Dat heet de customer lifetime value (CLV).", lines: ["CAC 400 euro, eenmalige bestelling van 150 euro: te hoog", "CAC 400 euro, warmtepomp met tien jaar onderhoud: spotgoedkoop"] },
+        { at: "cac", flow: [{ from: "kosten", to: "cac", tone: "data" }, { from: "klant", to: "cac", tone: "data" }], state: { cac: "ok" }, tag: "meting", say: "Leg het getal naast wat je per klant echt overhoudt: je marge, niet de omzet. Wat je over de hele relatie aan een klant verdient, heet de customer lifetime value (CLV).", lines: ["Wat je per klant overhoudt, moet hoger zijn dan wat de klant kost", "Bestelling van 150 euro: je houdt minder dan 150 euro over, dus CAC 400 euro is te hoog", "Warmtepomp met tien jaar onderhoud: goedkoop als je marge ruim boven 400 euro ligt"] },
       ],
     },
     {
@@ -2718,11 +2718,11 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
       id: "samen",
       title: "Samengevat",
       badge: "samenvatting",
-      body: ["CAC is grof en nuttig: alle kosten inclusief eigen uren, gedeeld door nieuwe klanten, naast wat een klant opbrengt. Exacte attributie bestaat niet. Totalen zijn betrouwbaar, bronnen een indicatie, per uiting een gok. Vraag klanten gewoon hoe ze bij je kwamen. Eén experiment per campagne: één verschil, vooraf gedefinieerd, genoeg volume."],
+      body: ["CAC is grof en nuttig: alle kosten inclusief eigen uren, gedeeld door nieuwe klanten, naast wat je per klant overhoudt. Exacte attributie bestaat niet. Totalen zijn betrouwbaar, bronnen een indicatie, per uiting een gok. Vraag klanten gewoon hoe ze bij je kwamen. Eén experiment per campagne: één verschil, vooraf gedefinieerd, genoeg volume."],
       lead: "Wat je over kosten, kanalen en experimenten weet.",
       takeaway: "Reken grof en eerlijk, vraag klanten hoe ze kwamen, en test één verschil tegelijk.",
       story: [
-        { at: "cac", say: "CAC is grof en nuttig: alle kosten, ook je eigen uren, gedeeld door nieuwe klanten. Lees het naast wat een klant opbrengt." },
+        { at: "cac", say: "CAC is grof en nuttig: alle kosten, ook je eigen uren, gedeeld door nieuwe klanten. Lees het naast wat je per klant overhoudt, niet naast de omzet." },
         { at: "dashboard", tag: "let-op", say: "Exacte attributie bestaat niet. Totalen zijn betrouwbaar, bronnen een indicatie, per uiting een gok." },
         { at: "bronvraag", say: "Vraag klanten gewoon hoe ze bij je kwamen." },
         { at: "experiment", say: "Eén experiment per campagne: één verschil, vooraf vastgelegd, genoeg volume." },

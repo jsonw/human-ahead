@@ -141,11 +141,11 @@ Zet de datum van de volgende ronde erin, rond dezelfde dag van de maand, en zet 
 
 **Uitleg**
 
-Vermelding 12 van 60 (20%), citatie 5 van 60 (9%), alle vijf citaties naar de kostenpagina voor kleine kantoren. Twee grote landelijke inrichters in 41 van 60 antwoorden. Op de twee vragen over hergebruik van bestaand meubilair werd Studio Noord nergens genoemd, terwijl dat hun onderscheidende dienst is. Bevinding gelabeld 'module 9'.
+Vermelding 12 van 60 (20%), citatie 5 van 60 (8%), alle vijf citaties naar de kostenpagina voor kleine kantoren. Twee grote landelijke inrichters in 41 van 60 antwoorden. Op de twee vragen over hergebruik van bestaand meubilair werd Studio Noord nergens genoemd, terwijl dat hun onderscheidende dienst is. Bevinding gelabeld 'module 9'.
 
-> **Studio Noord, drie maanden later.** Met dezelfde set: 38% en 24%. Het eerste getal was alleen leesbaar omdat het tweede op dezelfde manier was gemeten.
+> **Studio Noord, drie maanden later.** Met dezelfde set: 38% en 25%. Het eerste getal was alleen leesbaar omdat het tweede op dezelfde manier was gemeten.
 
-**Meetwaarden:** Vermelding = 12 van 60 (20%) · Citatie = 5 van 60 (9%)
+**Meetwaarden:** Vermelding = 12 van 60 (20%) · Citatie = 5 van 60 (8%)
 
 **Choreografie**
 

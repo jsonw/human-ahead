@@ -1,27 +1,28 @@
 # Betrouwbaarheidschecklist
 
-*Human Ahead · Cursus 6 — Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
+*Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
 
 Acht onderwerpen die je toevoegt voordat een workflow in productie gaat. Elk punt krijgt niet alleen een vinkje maar één regel bewijs: waar het zit, hoe je het hebt getest, wanneer. Een punt dat je niet kunt onderbouwen, is niet afgevinkt; dat is je takenlijst voor volgende week.
 
 Workflow: ______________________   Datum: ___________   Ingevuld door: ______________________
 
-Drie soorten storingen: tijdelijk geen antwoord (retries), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). Het logboek vertelt achteraf welke. De andere vier zijn ontwerp: goedkeuring, fallback, kosten, noodstop.
+Drie soorten storingen: tijdelijk geen antwoord (retries), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). De logs vertellen achteraf welke. De andere vier zijn ontwerp: goedkeuring, fallback, kosten, noodstop.
 
 ## 1. Retries
 
 - [ ] Alleen bij tijdelijke fouten: 500, 429 en time-outs
-- [ ] Geen retry bij 401 (sleutel klopt niet) en 404 (bestaat niet); die gaan direct naar het uitzonderingspad
-- [ ] Oplopende wachttijd, bijvoorbeeld 10, 30, 90 seconden
-- [ ] Maximaal drie pogingen, daarna uitzonderingspad
+- [ ] 401 (sleutel klopt niet) en 404 (bestaat niet) eindigen in het uitzonderingspad; in een eigen lus krijgen ze geen retry
+- [ ] Maximaal drie pogingen, met een wachttijd ertussen, daarna uitzonderingspad
+- [ ] Ingebouwd in n8n: Retry On Fail met Max Tries 3 en Wait Between Tries 5000 ms (maximaal 5 pogingen en 5000 ms, elke keer even lang)
+- [ ] Steeds langer wachten nodig (backoff, bijvoorbeeld 10, 30, 90 seconden)? Zelf gebouwd: On Error op Continue (using error output), daarna een controle op foutcode en teller, een Wait-node en terug naar de stap
 - [ ] Alleen ingeschakeld op nodes die met externe systemen praten
 - [ ] Een retry herhaalt nooit de AI-stap, alleen de externe actie die faalde
 
-Bewijs (voorbeeld: "CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober"): ______________________________________________
+Bewijs (voorbeeld: "CRM-node, Max Tries 3, 5000 ms, getest met ongeldige sleutel op 3 oktober"): ______________________________________________
 
 ## 2. Logboek
 
-- [ ] Eén logregel per uitvoering: tijdstip, uniek kenmerk, wat kwam binnen (samengevat), beslissing, actie, resultaat, duur
+- [ ] Eén logregel per run: tijdstip, uniek kenmerk, wat kwam binnen (samengevat), beslissing, actie, resultaat, duur
 - [ ] Gelogd op drie plekken: direct na ontvangst, na elke beslissing, na elke externe actie
 - [ ] Eigen log (spreadsheet of tabel) naast het uitvoeringslog van het platform, leesbaar voor een collega
 - [ ] Niet meer persoonsgegevens dan nodig om storingen te vinden en klantvragen te beantwoorden
@@ -61,7 +62,7 @@ Bewijs: ______________________________________________
 
 ## 6. Fallback
 
-- [ ] Per externe actie bepaald wat er gebeurt na drie mislukte retries: wachtrij, mens of optioneel doorgaan
+- [ ] Per externe actie bepaald wat er gebeurt na drie mislukte pogingen: wachtrij, mens of optioneel doorgaan
 - [ ] Wachtrij wordt automatisch opnieuw geprobeerd (bijvoorbeeld elk uur) en is zichtbaar voor een collega
 - [ ] Wat niet kan wachten (storingsmelding, deadline) gaat ongewijzigd naar een mens met label "handmatig"
 - [ ] Alleen echt optionele stappen gaan door zonder de stap, met melding ("geen concept, schrijf zelf")
@@ -74,7 +75,7 @@ Bewijs: ______________________________________________
 
 - [ ] Per verwerking doorgerekend in drie scenario's: normaal, lange invoer, piekvolume (zie het kostenrekenblad)
 - [ ] Invoer naar AI-stappen afgeknipt op een vast aantal tekens
-- [ ] Plafond per uitvoering (bij agent-stappen: maximaal tien stappen) en per dag; daarboven wachtrij en melding
+- [ ] Plafond per run (bij agent-stappen: maximaal tien stappen) en per dag; daarboven wachtrij en melding
 - [ ] Budgetmelding bij de AI-leverancier op het dubbele van het normale scenario
 
 Bewijs: ______________________________________________
@@ -86,7 +87,7 @@ Bewijs: ______________________________________________
 - [ ] Wordt als eerste node na de trigger gecontroleerd, vóór de ontdubbeling; op UIT: log "gestopt door noodstop" en stop
 - [ ] Foutmeldingen bevatten workflow, uniek kenmerk, node, letterlijke fout, tijdstip, link en wat de ontvanger kan doen
 - [ ] Storingsmeldingen gaan naar een apart kanaal dat minstens twee mensen volgen
-- [ ] Dagelijkse samenvatting van vijf regels op een vast tijdstip; nul uitvoeringen op een werkdag geeft een apart stilte-alarm
+- [ ] Dagelijkse samenvatting van vijf regels op een vast tijdstip; nul runs op een werkdag geeft een apart stilte-alarm
 - [ ] Een tweede persoon heeft de noodstop zelf bediend en weet wat te doen bij een klacht over dubbele mails
 
 Bewijs (naam tweede persoon en oefendatum): ______________________________________________
@@ -101,8 +102,8 @@ Zes uitzonderingen, zes schermafbeeldingen van de logregel. Dit is je regressiet
 | Noodstop op UIT | gestopt door noodstop | | |
 | Verplicht veld leeg | melding onvolledig | | |
 | Bericht dat in geen categorie past | ONZEKER, naar mens, geen concept | | |
-| Sleutel CRM tijdelijk ongeldig (401) | geen retry, uitzonderingspad | | |
-| CRM onbereikbaar (time-out) | drie retries, dan wachtrij plus melding | | |
+| Sleutel CRM tijdelijk ongeldig (401) | uitzonderingspad (in een eigen lus zonder retry) | | |
+| CRM onbereikbaar (time-out) | drie pogingen, dan wachtrij plus melding | | |
 
 ## Zo gebruik je dit
 

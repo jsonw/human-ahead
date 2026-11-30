@@ -14,10 +14,10 @@ De vorige les ging over storingen in systemen. Deze gaat over de drie dingen die
 
 De regel uit cursus 1 blijft staan: een mens vóór elke onomkeerbare actie. Verzenden, betalen, publiceren, verwijderen, en in de praktijk ook: een afspraak maken met een klant. Alles ervoor mag automatisch. Alles erna ook.
 
-Het misverstand is dat goedkeuring betekent 'iemand kijkt elke uitvoering na'. Dat houdt niemand vol, en na twee weken klikt iedereen blind op ja. Een goede goedkeuringsstap is anders ontworpen:
+Het misverstand is dat goedkeuring betekent 'iemand kijkt elke run na'. Dat houdt niemand vol, en na twee weken klikt iedereen blind op ja. Een goede goedkeuringsstap is anders ontworpen:
 
 - **Hij zit op precies één plek.** Vlak vóór de onomkeerbare actie, niet eerder. Alles ervoor is al gedaan: opgezocht, geclassificeerd, concept geschreven. De mens ziet het eindresultaat en beslist.
-- **Hij toont wat nodig is om te beslissen.** De klantnaam, het concept, het label dat de AI-stap gaf, en een link naar de bron. Niet de hele uitvoering.
+- **Hij toont wat nodig is om te beslissen.** De klantnaam, het concept, het label dat de AI-stap gaf, en een link naar de bron. Niet de hele run.
 - **Hij heeft twee knoppen, hooguit drie.** Goedkeuren, afwijzen, en eventueel 'aanpassen'. Goedkeuren voert de actie uit. Afwijzen logt waarom.
 - **Hij verloopt.** Als er na een afgesproken tijd (een werkdag) niet is beslist, gaat er een herinnering, en na twee dagen wordt het een uitzondering. Een goedkeuring die oneindig open blijft, is een inzending die kwijt is.
 
@@ -50,7 +50,7 @@ Wat nooit het antwoord is: stil doorgaan alsof de stap wel lukte. Dat was de fou
 
 ### Kosten: reken per verwerking
 
-Een platform-abonnement is een vast bedrag. Wat varieert zijn de verwerkingen (operaties, uitvoeringen) en de AI-stappen, die per hoeveelheid tekst worden afgerekend. Reken per verwerking, en reken drie scenario's door.
+Een platform-abonnement is een vast bedrag. Wat varieert zijn de verwerkingen (operaties, runs) en de AI-stappen, die per hoeveelheid tekst worden afgerekend. Reken per verwerking, en reken drie scenario's door.
 
 Neem de leadopvolging uit module 4: één classificatie van een kort bericht, één extractie, één concept van 150 woorden. Per lead stuur je enkele honderden tot een paar duizend tekens naar het model. Bij de prijzen die op het moment van schrijven gangbaar zijn voor kleine modellen, komt dat per lead op een fractie van een cent tot een paar cent. Bij 200 leads per maand is het totaal een paar euro. Dat is het normale scenario.
 
@@ -60,23 +60,23 @@ Daarom begrens je, niet in het abonnement maar in de workflow:
 
 - **Knip de invoer af.** Stuur nooit meer dan een vast aantal tekens naar een AI-stap. De eerste 3.000 tekens van een bericht zijn genoeg om te classificeren.
 - **Herhaal AI-stappen niet bij een retry.** Bewaar het antwoord van de AI-stap en herhaal alleen de externe actie die faalde.
-- **Zet een plafond per uitvoering en per dag.** Maximaal aantal stappen per uitvoering (bij agent-stappen: tien). Maximaal aantal uitvoeringen per dag; daarboven gaat alles in de wachtrij en krijg jij een melding. Een campagne mag drukte geven; hij mag geen onbegrensde rekening geven.
+- **Zet een plafond per run en per dag.** Maximaal aantal stappen per run (bij agent-stappen: tien). Maximaal aantal runs per dag; daarboven gaat alles in de wachtrij en krijg jij een melding. Een campagne mag drukte geven; hij mag geen onbegrensde rekening geven.
 - **Zet een budgetmelding bij de AI-leverancier.** De meeste bieden een maandlimiet of een waarschuwing bij een drempel. Zet hem op het dubbele van je verwachte normale scenario.
 
 Prijzen van modellen en platforms veranderen vaak. Controleer de actuele tarieven en vul je eigen getallen in; het rekenblad bij de downloads van deze cursus is daarvoor bedoeld.
 
-<MistakeCard mistake="Kosten inschatten op het maandabonnement van het platform en de AI-kosten 'ongeveer' noemen." fix="Per verwerking rekenen in drie scenario's: normaal, lange invoer, piekvolume. Daarna begrenzen in de workflow: invoer afknippen, geen dubbele AI-stappen, plafond per uitvoering en per dag, budgetmelding bij de leverancier." />
+<MistakeCard mistake="Kosten inschatten op het maandabonnement van het platform en de AI-kosten 'ongeveer' noemen." fix="Per verwerking rekenen in drie scenario's: normaal, lange invoer, piekvolume. Daarna begrenzen in de workflow: invoer afknippen, geen dubbele AI-stappen, plafond per run en per dag, budgetmelding bij de leverancier." />
 
 ## Zo werkt het
 
 1. **Markeer de onomkeerbare acties** op je workflow-kaart. Zet vlak vóór elk ervan de goedkeuringsstap, met wat de mens moet zien en een verlooptijd.
 2. **Bepaal per externe actie de fallback.** Wachtrij, mens of optioneel. Schrijf het als één zin bij de node.
 3. **Reken drie scenario's door** op het rekenblad: normaal, lange invoer, piek. Noteer het bedrag per verwerking en per maand.
-4. **Bouw de begrenzingen in.** Afknippen, geen dubbele AI-stappen, plafond per uitvoering en per dag, budgetmelding.
+4. **Bouw de begrenzingen in.** Afknippen, geen dubbele AI-stappen, plafond per run en per dag, budgetmelding.
 5. **Test de fallback door hem te veroorzaken.** Zet de sleutel van het CRM tijdelijk uit en kijk of de inzending in de wachtrij komt en de wachtrij later leegloopt.
 
 <ExampleBusiness id="mira">
-Mira's goedkeuringsstap is haar eigen concepten-map: elk conceptantwoord staat daar klaar, zij leest en verstuurt. Fallback bij een storing van de AI-dienst: de aanmelding komt zonder concept in haar inbox met het label 'zelf schrijven'. Kosten: ze rekende haar drie scenario's door en kwam op enkele euro's per maand in het normale geval. Het piekscenario (een LinkedIn-post die viraal gaat en 300 aanmeldingen in een dag geeft) zou nog steeds beperkt zijn, maar ze zette een plafond van vijftig uitvoeringen per dag; alles daarboven komt in de wachtrij en zij krijgt één bericht. Het geld was daarbij het kleinste argument; ze kan simpelweg geen vijftig concepten op een dag lezen.
+Mira's goedkeuringsstap is haar eigen concepten-map: elk conceptantwoord staat daar klaar, zij leest en verstuurt. Fallback bij een storing van de AI-dienst: de aanmelding komt zonder concept in haar inbox met het label 'zelf schrijven'. Kosten: ze rekende haar drie scenario's door en kwam op enkele euro's per maand in het normale geval. Het piekscenario (een LinkedIn-post die viraal gaat en 300 aanmeldingen in een dag geeft) zou nog steeds beperkt zijn, maar ze zette een plafond van vijftig runs per dag; alles daarboven komt in de wachtrij en zij krijgt één bericht. Het geld was daarbij het kleinste argument; ze kan simpelweg geen vijftig concepten op een dag lezen.
 </ExampleBusiness>
 
 ## Human Ahead template
@@ -89,7 +89,7 @@ Mira's goedkeuringsstap is haar eigen concepten-map: elk conceptantwoord staat d
   "Kosten per verwerking zijn doorgerekend in drie scenario's: normaal, lange invoer, piek",
   "Invoer naar AI-stappen wordt afgeknipt op een vast aantal tekens",
   "Een retry herhaalt nooit de AI-stap, alleen de actie die faalde",
-  "Plafond per uitvoering en per dag staat in de workflow; budgetmelding staat bij de AI-leverancier",
+  "Plafond per run en per dag staat in de workflow; budgetmelding staat bij de AI-leverancier",
 ]} />
 
 ## Controleer jezelf

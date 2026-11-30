@@ -4,7 +4,7 @@
 - Per regel: wat het betekent, waarom AI-tools er juist hier de fout in gaan, en hoe je het zonder code controleert.
 - Een reviewprompt en een checklist die je vóór elke echte ingebruikname doorloopt.
 
-*In de animatie hierboven zie je de vier regels en waar elk in de app zit, van omgevingsvariabele tot minimale rechten; hieronder per regel de uitleg, het voorbeeld, de reviewprompt en de checklist.*
+*In de animatie hierboven zie je de vier regels en waar elk in de app zit, van omgevingsvariabele tot least privilege; hieronder per regel de uitleg, het voorbeeld, de reviewprompt en de checklist.*
 
 ## Waarom dit belangrijk is
 
@@ -15,8 +15,8 @@ Alles uit deze cursus komt hier samen. De lagen uit module 3, de sleutels uit mo
 <ConceptDiagram title="Vier regels die je nooit overslaat" steps={[
   { label: "Omgevingsvariabelen", sub: "Sleutels nooit in code" },
   { label: "Autorisatie", sub: "Rechten aan de serverkant", accent: true },
-  { label: "Validatie", sub: "Vertrouw geen invoer" },
-  { label: "Least privilege", sub: "Minimale rechten, voor alles" },
+  { label: "Validatie", sub: "Vertrouw geen input" },
+  { label: "Least privilege", sub: "Alleen de nodige rechten, voor alles" },
 ]} caption="Elke regel beantwoordt één vraag: waar staan de sleutels, wie mag wat, wat komt er binnen, hoeveel kan er mis." />
 
 ### Regel 1: sleutels nooit in code
@@ -42,17 +42,17 @@ Alles wat in de browser gebeurt, kan de gebruiker lezen en veranderen. Een contr
 
 Waarom AI-tools hier de fout in gaan: een knop verbergen is één regel code; een regel in de database is een ontwerpbeslissing. De tool kiest het eerste als jij het tweede niet vraagt.
 
-### Regel 3: vertrouw geen invoer
+### Regel 3: vertrouw geen input
 
-Alles wat van buiten komt, is verdacht tot het is gecontroleerd. Formuliervelden, URL-parameters, bestanden, berichten van een webhook, antwoorden van een externe API. De controle gebeurt aan de serverkant: is dit een getal waar een getal hoort, een datum die bestaat, een keuze uit de vaste lijst, een bestand van het verwachte type en formaat? Bij een webhook komt daar de handtekeningcontrole bij: is dit bericht echt van de afzender die het beweert te zijn?
+Input is alles wat van buiten komt, en het is verdacht tot het is gecontroleerd. Formuliervelden, URL-parameters, bestanden, berichten van een webhook, antwoorden van een externe API. De controle gebeurt aan de serverkant: is dit een getal waar een getal hoort, een datum die bestaat, een keuze uit de vaste lijst, een bestand van het verwachte type en formaat? Bij een webhook komt daar de handtekeningcontrole bij: is dit bericht echt van de afzender die het beweert te zijn?
 
-Ook antwoorden van een AI-model zijn invoer. Een model dat een bedrag, een status of een e-mailadres teruggeeft, kan zich vergissen. Een app die dat ongecontroleerd opslaat of verstuurt, heeft een gat.
+Ook antwoorden van een AI-model zijn input. Een model dat een bedrag, een status of een e-mailadres teruggeeft, kan zich vergissen. Een app die dat ongecontroleerd opslaat of verstuurt, heeft een gat.
 
 Waarom AI-tools hier de fout in gaan: validatie in het formulier is zichtbaar en voelt af. Validatie op de server is onzichtbaar en wordt vergeten.
 
-### Regel 4: least privilege (minimale rechten)
+### Regel 4: least privilege
 
-Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gebruiker ziet alleen zijn eigen rijen. Een server-functie die e-mails verstuurt, kan niets verwijderen. Een API-sleutel voor het lezen van prijzen kan geen bestellingen plaatsen. Een MCP-server werkt met een leesaccount. Een collega die alleen rapportages bekijkt, is geen beheerder.
+Least privilege betekent: alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gebruiker ziet alleen zijn eigen rijen. Een server-functie die e-mails verstuurt, kan niets verwijderen. Een API-sleutel voor het lezen van prijzen kan geen bestellingen plaatsen. Een MCP-server werkt met een leesaccount. Een collega die alleen rapportages bekijkt, is geen beheerder.
 
 Het principe is simpel en de uitwerking is werk: per onderdeel vragen wat het minimaal nodig heeft, en dát geven. De winst zit in het moment dat iets misgaat. Een gelekte leessleutel is vervelend. Een gelekte sleutel met alle rechten is een incident.
 
@@ -81,7 +81,7 @@ Doe een beveiligingsreview van deze app op vier regels en rapporteer in gewone t
 
 1. Omgevingsvariabelen: noem elke sleutel, elk wachtwoord en elk token dat de app gebruikt, bij naam (nooit de waarde). Zeg per stuk of het zichtbaar is in de browser.
 2. Autorisatie: noem per tabel of Row Level Security is ingeschakeld en welke regels gelden. Noem per actie die geld, verzending of verwijdering raakt waar de controle aan de serverkant staat.
-3. Validatie: noem per invoerpunt (formulieren, URL-parameters, webhooks, API-antwoorden, AI-antwoorden) welke controle aan de serverkant gebeurt.
+3. Validatie: noem per plek waar input binnenkomt (formulieren, URL-parameters, webhooks, API-antwoorden, AI-antwoorden) welke controle aan de serverkant gebeurt.
 4. Least privilege: noem per sleutel, gebruiker en gekoppelde dienst welke rechten het heeft en welke daarvan niet nodig zijn.
 
 Sluit af met een lijst van wat je zou aanpassen, gesorteerd op ernst, en met per punt één zin die uitlegt wat er mis kan gaan als ik het niet doe.
@@ -91,7 +91,7 @@ Sluit af met een lijst van wat je zou aanpassen, gesorteerd op ernst, en met per
   "Alle sleutels staan in omgevingsvariabelen aan de serverkant; alleen de publieke databasesleutel is zichtbaar in de browser",
   "Het bestand met omgevingsvariabelen staat niet in versiebeheer of een gedeelde map",
   "Rechten voor gegevens zijn afgedwongen met RLS per tabel; rechten voor acties worden op de server gecontroleerd",
-  "Elke invoer wordt op de server gecontroleerd op type, bereik en vaste opties; webhooks op handtekening; AI-antwoorden op inhoud",
+  "Alle input wordt op de server gecontroleerd op type, bereik en vaste opties; webhooks op handtekening; AI-antwoorden op inhoud",
   "Elke sleutel, gebruiker en gekoppelde dienst heeft alleen de rechten die nodig zijn, met een herkenbare naam",
   "Ik heb onzin ingevuld en dubbel geklikt, en de app gaf nette foutmeldingen",
   "De documentatie noemt alle koppelingen, sleutelnamen en regels",
@@ -103,11 +103,11 @@ Sluit af met een lijst van wat je zou aanpassen, gesorteerd op ernst, en met per
 1. Welke omgevingsvariabele uit het voorbeeldbestand mag in de browser, en waarom alleen die?
 2. Wat verandert least privilege aan de gevolgen van een gelekte sleutel?
 
-*Antwoorden: 1 — alleen de publieke databasesleutel met het voorvoegsel NEXT_PUBLIC_: hij werkt alleen binnen de RLS-regels, dus hij geeft op zichzelf geen toegang. 2 — een sleutel met minimale rechten kan bij een lek alleen doen wat die ene taak mocht; een sleutel met alle rechten kan alles.*
+*Antwoorden: 1 — alleen de publieke databasesleutel met het voorvoegsel NEXT_PUBLIC_: hij werkt alleen binnen de RLS-regels, dus hij geeft op zichzelf geen toegang. 2 — een sleutel met alleen de nodige rechten kan bij een lek alleen doen wat die ene taak mocht; een sleutel met alle rechten kan alles.*
 
 ## Samengevat
 
-- Vier regels: sleutels in omgevingsvariabelen, rechten aan de serverkant, geen invoer vertrouwen, minimale rechten voor alles.
+- Vier regels: sleutels in omgevingsvariabelen, rechten aan de serverkant, geen input vertrouwen, least privilege voor alles.
 - AI-tools optimaliseren voor 'het werkt'. Veilig wordt het alleen als jij het vraagt en controleert.
 - Review vóór echte gegevens: sleutels opvragen, regels lezen, onzin invullen, rechten aflopen, documentatie nalezen.
 - Kun je het niet beoordelen, dan is een review van een paar uur de goedkoopste optie die er is.

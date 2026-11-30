@@ -6,14 +6,14 @@ Vijf dingen, en ze horen bij elkaar.
 
 1. **Architectuurcanvas**: de zes blokken van jouw automatisering, ingevuld, op één pagina.
 2. **Werkende workflow met uitzonderingspad**: de workflow uit de vorige les, aantoonbaar getest op de uitzonderingen.
-3. **Betrouwbaarheidschecklist afgevinkt**: retries, logboek, time-outs, ontdubbeling, goedkeuring, fallback, kosten, noodstop; elk punt met bewijs.
+3. **Betrouwbaarheidschecklist afgevinkt**: retries, logs, time-outs, ontdubbeling, goedkeuring, fallback, kosten, noodstop; elk punt met bewijs.
 4. **Documentatie voor een collega**: één pagina waarmee iemand anders de workflow begrijpt, bewaakt en stopt.
 5. **Noodstop**: op een plek zonder platformtoegang, getest, met een tweede persoon die hem durft te gebruiken.
 
 Het canvas, de checklist en het kostenrekenblad staan als invulbare bestanden bij de downloads van deze cursus.
 
 <BuildStep n={1} title="Architectuurcanvas" minutes={8}>
-Vul het canvas in vanuit je werkende workflow, niet vanuit je plan van module 1. Wat is de trigger precies (welk systeem, welke gebeurtenis, welk adres)? Welke velden komen binnen, met hun echte veldnamen? Welke beslissingen worden genomen, door regels of door een AI-stap, en in welke categorieën? Welke acties, in volgorde, in welke systemen? Wat is de uitvoer en waar is die terug te vinden? En de uitzonderingen: alle paden die je hebt gebouwd, met wat er dan gebeurt.
+Vul het canvas in vanuit je werkende workflow, niet vanuit je plan van module 1. Wat is de trigger precies (welk systeem, welke gebeurtenis, welk adres)? Welke velden komen binnen, met hun echte veldnamen? Welke beslissingen worden genomen, door regels of door een AI-stap, en in welke categorieën? Welke acties, in volgorde, in welke systemen? Wat is de output en waar is die terug te vinden? En de uitzonderingen: alle paden die je hebt gebouwd, met wat er dan gebeurt.
 
 Leg het naast je tekening uit module 1. De verschillen zijn interessant: dat zijn de dingen die je tijdens het bouwen hebt ontdekt. Noteer ze onderaan in drie regels; het is het begin van je documentatie.
 </BuildStep>
@@ -25,7 +25,7 @@ Zet de zes schermafbeeldingen bij je canvas. Dit is geen bureaucratie: wie over 
 </BuildStep>
 
 <BuildStep n={3} title="Betrouwbaarheidschecklist met bewijs" minutes={8}>
-Loop de acht punten van de checklist af en zet bij elk punt niet alleen een vinkje maar één regel bewijs: waar het zit en hoe je het hebt getest. 'Retries: CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober.' 'Kosten: normaal scenario 200 leads, lange invoer, piek 2.000, doorgerekend op het rekenblad; plafond 100 uitvoeringen per dag; budgetmelding bij de leverancier op het dubbele.'
+Loop de acht punten van de checklist af en zet bij elk punt niet alleen een vinkje maar één regel bewijs: waar het zit en hoe je het hebt getest. 'Retries: CRM-node, Max Tries 3, 5000 ms, getest met ongeldige sleutel op 3 oktober.' 'Kosten: normaal scenario 200 leads, lange invoer, piek 2.000, doorgerekend op het rekenblad; plafond 100 runs per dag; budgetmelding bij de leverancier op het dubbele.'
 
 Een punt dat je niet kunt onderbouwen, is niet afgevinkt. Dat is geen falen; het is je takenlijst voor volgende week.
 </BuildStep>
@@ -96,4 +96,4 @@ Bewaar canvas, checklist, documentatie, de zes schermafbeeldingen en de testset 
 
 ## Volgende les
 
-Je hebt nu één betrouwbare automatisering in productie, met alles wat erbij hoort, en je kent de blokken om er meer te bouwen. De logische volgende stap is cursus 7, **Bouwen met AI: Lovable, API's, MCP & moderne apps**. Daar ga je van processen koppelen naar zelf dingen maken: een interne tool uit een beschrijving, API's die je zelf aanroept, en MCP als de standaard waarmee assistenten en agents aan je systemen hangen. De zes blokken, de goedkeuringsstap en minimale rechten neem je mee.
+Je hebt nu één betrouwbare automatisering in productie, met alles wat erbij hoort, en je kent de blokken om er meer te bouwen. De logische volgende stap is cursus 7, **Bouwen met AI: Lovable, API's, MCP & moderne apps**. Daar ga je van processen koppelen naar zelf dingen maken: een interne tool uit een beschrijving, API's die je zelf aanroept, en MCP als de standaard waarmee assistenten en agents aan je systemen hangen. De zes blokken, de goedkeuringsstap en least privilege (elke sleutel alleen de rechten die hij nodig heeft) neem je mee.

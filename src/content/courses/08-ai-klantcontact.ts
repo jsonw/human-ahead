@@ -8,7 +8,7 @@ export const aiKlantcontact: Course = {
   category: "klantcontact",
   level: "intermediate",
   hours: "6–7 uur",
-  outcome: "Na deze cursus heb je een veilige, AI-ondersteunde klantservice ontworpen — met de mens op de juiste plek.",
+  outcome: "Na deze cursus heb je een veilige, AI-ondersteunde klantservice ontworpen, met de mens op de juiste plek.",
   builds: "Blauwdruk voor AI-klantenservice",
   description:
     "Klantcontact is waar AI het snelst tijd wint en het snelst vertrouwen verliest. Deze cursus leert je waar AI helpt (triage, zoeken, concepten, samenvatten, zelfservice), waarom kennis vóór de bot komt, het verschil tussen een FAQ-bot en een agent, hoe RAG werkt zonder valse zekerheden, wanneer AI moet overdragen aan een mens, hoe je toon bewaakt, en wat je meet.",
@@ -17,7 +17,7 @@ export const aiKlantcontact: Course = {
     "Waar AI in klantcontact helpt: triage, zoeken, concepten (agent assist), samenvatten, classificeren, zelfservice",
     "Een kennisbank opzetten die goed genoeg is om op te bouwen",
     "FAQ-bot, RAG-assistent, transactionele assistent en agent onderscheiden",
-    "RAG begrijpen: ophalen, context geven, antwoorden — en de grenzen",
+    "RAG begrijpen: ophalen, context geven, antwoorden, en waar de grenzen liggen",
     "Escalatie ontwerpen: wanneer de mens overneemt",
     "Toon, empathie en transparantie bewaken",
     "Meten: oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige antwoorden",
@@ -55,7 +55,7 @@ export const aiKlantcontact: Course = {
       promise: "Je kiest het juiste type voor je situatie.",
       lessons: [
         { slug: "faq-bot-retrieval-assistent-transactioneel-agent", scene: "vier-soorten-assistenten", version: 2, title: "FAQ-bot, RAG-assistent, transactionele assistent, agent", kind: "explain", minutes: 16, summary: "Vier types met oplopende kracht en oplopend risico, van vaste antwoorden tot een agent die zelf handelt. Welk type bij welk bedrijf past, en waarom je het laagste kiest dat je vragen afdekt." },
-        { slug: "deze-chatbot-klinkt-goed-maar-is-onveilig", scene: "deze-chatbot-klinkt-goed-maar-is-onveilig", version: 2, title: "Deze chatbot klinkt goed, maar is onveilig — waarom?", kind: "teardown", minutes: 14, summary: "We ontleden een bot die vriendelijk antwoordt en ondertussen beloftes doet die het bedrijf niet kan waarmaken.", video: { provider: "placeholder", id: "c8-teardown-bot", durationSeconds: 840 } },
+        { slug: "deze-chatbot-klinkt-goed-maar-is-onveilig", scene: "deze-chatbot-klinkt-goed-maar-is-onveilig", version: 2, title: "Deze chatbot klinkt goed, maar is onveilig. Waarom?", kind: "teardown", minutes: 14, summary: "We ontleden een bot die vriendelijk antwoordt en ondertussen beloftes doet die het bedrijf niet kan waarmaken.", video: { provider: "placeholder", id: "c8-teardown-bot", durationSeconds: 840 } },
       ],
       quiz: [
         { id: "c8m3q1", kind: "scenario", prompt: "Een klant vraagt de bot om een retour te regelen en geld terug te storten. Welk type bot mag dat?", options: [{ id: "a", text: "Elke bot" }, { id: "b", text: "Alleen een transactionele assistent met expliciete, begrensde rechten en bevestiging", correct: true }, { id: "c", text: "Een FAQ-bot" }], explanation: "Geld en wijzigingen zijn transacties. Die vragen om een ontwerp met begrensde rechten (least privilege), een bevestiging vooraf en een log achteraf, geen 'slimme' chat." },
@@ -64,7 +64,7 @@ export const aiKlantcontact: Course = {
     {
       slug: "rag-conceptueel",
       title: "RAG, conceptueel",
-      promise: "Je snapt hoe een assistent uit jouw kennis antwoordt — en waar het misgaat.",
+      promise: "Je snapt hoe een assistent uit jouw kennis antwoordt, en waar het misgaat.",
       lessons: [
         { slug: "ophalen-context-geven-antwoorden", scene: "rag-ophalen-context-antwoorden", version: 2, sources: [{ title: "Lewis e.a., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (NeurIPS 2020)", url: "https://arxiv.org/abs/2005.11401", accessed: "2026-11-19", note: "definitie en doel van RAG" }, { title: "Anthropic, Context windows", url: "https://platform.claude.com/docs/en/build-with-claude/context-windows", accessed: "2026-11-19", note: "het venster als werkgeheugen; meer context is niet automatisch beter" }, { title: "OpenAI, Why language models hallucinate (september 2025)", url: "https://openai.com/index/why-language-models-hallucinate/", accessed: "2026-11-19", note: "waarom een model liever gokt dan 'weet ik niet' zegt" }], title: "Ophalen, context geven, antwoorden", kind: "explain", minutes: 16, summary: "RAG (retrieval-augmented generation: eerst ophalen, dan antwoorden) in drie stappen, zonder techniek. De drie plekken waar het alsnog fout kan gaan, en waarom je een fallback ontwerpt voor als er geen passende regel is." },
       ],
@@ -99,7 +99,7 @@ export const aiKlantcontact: Course = {
     {
       slug: "meting",
       title: "Meting",
-      promise: "Je weet of het beter wordt — en waar het onveilig is.",
+      promise: "Je weet of het beter wordt, en waar het onveilig is.",
       lessons: [
         { slug: "oplossingsgraad-escalatie-tevredenheid-reactietijd-correcties", scene: "vijf-klantcontact-metingen", version: 2, title: "Oplossingsgraad, escalatie, tevredenheid, reactietijd, correcties, onveilige antwoorden", kind: "explain", minutes: 14, summary: "Zes cijfers die samen het verhaal vertellen. En waarom 'onveilige antwoorden' het belangrijkste is." },
         { slug: "eindproject-ai-customer-service-blueprint", scene: "eindproject-ai-customer-service-blueprint", version: 2, title: "Eindproject: Blauwdruk voor AI-klantenservice", kind: "project", minutes: 60, summary: "Kennisstructuur, bottype, escalatieregels, toonprofiel en meetplan in één ontwerp dat je kunt laten bouwen." },

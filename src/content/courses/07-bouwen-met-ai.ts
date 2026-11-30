@@ -14,7 +14,7 @@ export const bouwenMetAi: Course = {
     "Software maken is veranderd. Je beschrijft, een systeem genereert, jij inspecteert en stuurt bij. Deze cursus leert je de principes achter bouwtools die van een beschrijving een app maken, de lagen van een moderne webapp (frontend, backend, database, authenticatie, hosting), wat API's en MCP zijn, hoe een database met Supabase werkt, en de beveiligingsregels die je nooit mag overslaan. Je eindigt met een specificatie en een prototype van je eerste bedrijfsapp met AI.",
   forWho: ["Je hebt een idee voor een eigen tool", "Je bent niet technisch, maar wilt begrijpen wat een ontwikkelaar doet", "Je hebt weleens gedacht: kunnen we dat niet zelf bouwen?"],
   youLearn: [
-    "Hoe AI softwarecreatie verandert — en wat de grenzen en risico's zijn",
+    "Hoe AI softwarecreatie verandert, en wat de grenzen en risico's zijn",
     "Beschrijf → genereer → inspecteer → itereer → test, los van een specifiek product",
     "De lagen van een moderne webapp begrijpen, met Next.js, Supabase en Vercel als voorbeeld",
     "API's: endpoint, verzoek, antwoord, authenticatie, JSON",
@@ -34,7 +34,7 @@ export const bouwenMetAi: Course = {
         { slug: "grenzen-technische-schuld-en-beveiliging", scene: "grenzen-technische-schuld-en-beveiliging", version: 2, title: "Grenzen, technische schuld en beveiliging", kind: "read", minutes: 14, summary: "Snel gebouwd is niet hetzelfde als goed gebouwd. Wat technical debt is, en waar de kosten later terugkomen." },
       ],
       quiz: [
-        { id: "c7m1q1", kind: "single", prompt: "Een bouwtool genereert in een uur een werkend klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht — en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie, de controle wie wat mag zien, is geen prototype maar een datalek in wording." },
+        { id: "c7m1q1", kind: "single", prompt: "Een bouwtool genereert in een uur een werkend klantportaal. Wat is het grootste risico?", options: [{ id: "a", text: "Dat het te lelijk is" }, { id: "b", text: "Dat beveiliging, datatoegang en onderhoud niet zijn doordacht, en dat je dat pas merkt als het misgaat", correct: true }, { id: "c", text: "Dat het te duur is" }], explanation: "Snelheid verbergt wat ontbreekt. Een portaal met klantgegevens zonder goede autorisatie, de controle wie wat mag zien, is geen prototype maar een datalek in wording." },
       ],
     },
     {
@@ -83,7 +83,7 @@ export const bouwenMetAi: Course = {
       ],
       quiz: [
         { id: "c7m5q1", kind: "single", prompt: "Wat doet een MCP-server?", options: [{ id: "a", text: "Het is een AI-model" }, { id: "b", text: "Het stelt tools en context van een systeem beschikbaar aan een AI-assistent, binnen afgesproken grenzen", correct: true }, { id: "c", text: "Het host je website" }], explanation: "De server is de bemiddelaar tussen jouw systeem en de assistent. Welke tools hij aanbiedt en met welke rechten, bepaal jij." },
-        { id: "c7m5q2", kind: "scenario", prompt: "Je geeft een assistent via MCP toegang tot je boekhouding met alle rechten, 'voor het gemak'. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is handig" }, { id: "b", text: "Least privilege: geef alleen lezen, en alleen wat nodig is — een fout of misbruik heeft anders volledige impact", correct: true }, { id: "c", text: "Het is te traag" }], explanation: "Rechten zijn een ontwerpbeslissing. Begin met lezen, en voeg schrijven pas toe met een goedkeuringsstap waarin een mens bevestigt (human-in-the-loop)." },
+        { id: "c7m5q2", kind: "scenario", prompt: "Je geeft een assistent via MCP toegang tot je boekhouding met alle rechten, 'voor het gemak'. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is handig" }, { id: "b", text: "Least privilege: geef alleen lezen en alleen wat nodig is, want anders heeft een fout of misbruik volledige impact", correct: true }, { id: "c", text: "Het is te traag" }], explanation: "Rechten zijn een ontwerpbeslissing. Begin met lezen, en voeg schrijven pas toe met een goedkeuringsstap waarin een mens bevestigt (human-in-the-loop)." },
       ],
     },
     {
@@ -103,7 +103,7 @@ export const bouwenMetAi: Course = {
       title: "Beveiliging",
       promise: "Je kent de regels die je nooit overslaat.",
       lessons: [
-        { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen input, en least privilege: geef minimale rechten." },
+        { slug: "omgevingsvariabelen-autorisatie-validatie-least-privilege", scene: "vier-beveiligingsregels", version: 2, title: "Omgevingsvariabelen, autorisatie, validatie, least privilege", kind: "explain", minutes: 16, summary: "Vier regels. Sleutels nooit in code, controleer rechten aan de serverkant, vertrouw geen input, en least privilege: geef alleen de rechten die een taak echt nodig heeft." },
         { slug: "eindproject-mijn-eerste-ai-enabled-business-app", scene: "eindproject-mijn-eerste-ai-enabled-business-app", version: 2, title: "Eindproject: Mijn eerste bedrijfsapp met AI", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
       ],
       quiz: [
@@ -113,7 +113,7 @@ export const bouwenMetAi: Course = {
   ],
   resources: [
     { title: "App-specificatie (sjabloon)", kind: "template", description: "Doel, gebruikers, gegevens, rechten, AI-stap, risico's.", file: "app-specificatie.md" },
-    { title: "Drie startprojecten", kind: "workbook", description: "Interne kennisassistent, eenvoudig klantportaal, offertegenerator — met uitgewerkte specificaties.", file: "startprojecten.md" },
+    { title: "Drie startprojecten", kind: "workbook", description: "Interne kennisassistent, eenvoudig klantportaal, offertegenerator. Elk met een uitgewerkte specificatie.", file: "startprojecten.md" },
     { title: "Beveiligingschecklist voor AI-gegenereerde apps", kind: "checklist", description: "Wat je controleert vóór je iets met echte gegevens gebruikt.", file: "beveiligingschecklist.md" },
   ],
   finalProject: {

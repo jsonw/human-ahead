@@ -28,7 +28,7 @@ Een afgesproken manier waarop twee systemen met elkaar praten. Het ene systeem s
 
 **Verzoek.** Wat je naar het endpoint stuurt. Een verzoek heeft een werkwoord (de methode) en vaak parameters. De vier methodes die je overal ziet: GET haalt op, POST maakt aan, PUT of PATCH wijzigt, DELETE verwijdert. Een GET-verzoek kun je in je browser doen; de rest heeft een stukje software nodig.
 
-**Antwoord.** Wat je terugkrijgt. Altijd met een statuscode: een getal dat zegt hoe het ging. 200 betekent gelukt. 400 betekent dat je verzoek niet klopte. 401 of 403 betekent dat je niet mocht. 404: bestaat niet. 500: fout aan hun kant. Als een koppeling 'het niet doet', is de statuscode het eerste wat je vraagt.
+**Antwoord.** Wat je terugkrijgt. Altijd met een statuscode: een getal dat zegt hoe het ging. 200 betekent gelukt. 400 betekent dat je verzoek niet klopte. 401 betekent dat je niet bent ingelogd of geen geldige sleutel meestuurt. 403 betekent dat het systeem je kent, maar dat je dit niet mag. 404: bestaat niet. 500: fout aan hun kant. Als een koppeling 'het niet doet', is de statuscode het eerste wat je vraagt.
 
 **Authenticatie.** Hoe het andere systeem weet wie jij bent. Meestal via een API-sleutel: een lange reeks tekens die je bij het aanmelden krijgt en bij elk verzoek meestuurt. Soms via een token dat tijdelijk geldig is, of via een inlogscherm waarbij jij toestemming geeft (zoals 'inloggen met Google'). Wat alle vormen gemeen hebben: wie de sleutel heeft, is jij. Daarom hoort hij nooit in de frontend.
 

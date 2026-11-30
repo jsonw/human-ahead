@@ -8,7 +8,7 @@ export const aiAssistenten: Course = {
   category: "basis",
   level: "beginner",
   hours: "5–6 uur",
-  outcome: "Na deze cursus heb je herhaalbare AI-workflows in plaats van losse prompts — en een assistent die jouw bedrijf begrijpt.",
+  outcome: "Na deze cursus heb je herhaalbare AI-workflows in plaats van losse prompts, en een assistent die jouw bedrijf begrijpt.",
   builds: "Bedrijfs-AI-assistent",
   description:
     "De meeste mensen gebruiken een AI-assistent als een betere zoekmachine. Deze cursus maakt er een collega van: je leert instructies geven die werken, context meegeven in plaats van trucjes, de tien patronen die vrijwel al het werk afdekken, en hoe je dat vastlegt in herbruikbare assistenten voor marketing, offertes, klantmails, onderzoek en vergaderingen.",
@@ -29,8 +29,8 @@ export const aiAssistenten: Course = {
       title: "Goede instructies geven",
       promise: "Je krijgt bruikbaar werk terug in plaats van gebabbel.",
       lessons: [
-        { slug: "hoe-werkt-een-ai-assistent", title: "Hoe werkt een AI-assistent?", kind: "explain", minutes: 10, free: true, scene: "ai-assistent", summary: "Wat er gebeurt tussen jouw vraag en het antwoord — stap voor stap in beeld. Eén regel om te onthouden: het antwoord is nooit slimmer dan het venster." },
-        { slug: "waarom-context-belangrijker-is-dan-de-perfecte-prompt", scene: "trucje-of-briefing", title: "Waarom context belangrijker is dan de perfecte prompt", kind: "read", minutes: 12, free: true, summary: "Er bestaat geen magische formule. Er bestaat wel een briefing die werkt — dezelfde die je een nieuwe collega geeft." },
+        { slug: "hoe-werkt-een-ai-assistent", title: "Hoe werkt een AI-assistent?", kind: "explain", minutes: 10, free: true, scene: "ai-assistent", summary: "Wat er gebeurt tussen jouw vraag en het antwoord, stap voor stap in beeld. Eén regel om te onthouden: het antwoord is nooit slimmer dan het venster." },
+        { slug: "waarom-context-belangrijker-is-dan-de-perfecte-prompt", scene: "trucje-of-briefing", title: "Waarom context belangrijker is dan de perfecte prompt", kind: "read", minutes: 12, free: true, summary: "Er bestaat geen magische formule. Er bestaat wel een briefing die werkt: dezelfde die je een nieuwe collega geeft." },
         { slug: "de-zes-onderdelen-van-een-briefing", scene: "de-zes-onderdelen-van-een-briefing", version: 2, title: "De zes onderdelen van een briefing", kind: "explain", minutes: 15, summary: "Doel, context, grenzen, bronmateriaal, vorm en kwaliteitscriteria. Met één voorbeeld dat je meteen kunt kopiëren." },
         { slug: "bouw-je-eerste-briefing", scene: "bouw-je-eerste-briefing", version: 2, title: "Bouw je eerste briefing", kind: "exercise", minutes: 25, summary: "Neem een taak van deze week en schrijf de briefing uit. Vergelijk het resultaat met je eerdere losse prompt." },
       ],
@@ -50,7 +50,7 @@ export const aiAssistenten: Course = {
         { slug: "een-gestructureerde-briefing-schrijven", scene: "een-gestructureerde-briefing-schrijven", version: 2, title: "Een gestructureerde briefing schrijven", kind: "exercise", minutes: 25, summary: "Zet je bedrijfscontext één keer goed op papier: wie je bent, voor wie, hoe je klinkt, wat je nooit zegt." },
       ],
       quiz: [
-        { id: "c2m2q1", kind: "single", prompt: "Je hebt gisteren een lang gesprek gevoerd en begint vandaag een nieuw gesprek. Wat weet het model nog?", options: [{ id: "a", text: "Alles van gisteren" }, { id: "b", text: "Niets, tenzij je het opnieuw meegeeft of de tool het expliciet bewaart", correct: true }, { id: "c", text: "De hoofdlijnen" }], explanation: "Elk gesprek begint blanco. Projectkennis of een bewaard bedrijfsprofiel lossen dit op — losse chats niet." },
+        { id: "c2m2q1", kind: "single", prompt: "Je hebt gisteren een lang gesprek gevoerd en begint vandaag een nieuw gesprek. Wat weet het model nog?", options: [{ id: "a", text: "Alles van gisteren" }, { id: "b", text: "Niets, tenzij je het opnieuw meegeeft of de tool het expliciet bewaart", correct: true }, { id: "c", text: "De hoofdlijnen" }], explanation: "Elk gesprek begint blanco. Projectkennis of een bewaard bedrijfsprofiel lossen dit op. Losse chats niet." },
         { id: "c2m2q2", kind: "scenario", prompt: "Je plakt een rapport van 80 pagina's in een gesprek en vraagt om een samenvatting van pagina 3. Het antwoord klopt niet. Wat is de waarschijnlijkste oorzaak?", options: [{ id: "a", text: "Het model is slecht in samenvatten" }, { id: "b", text: "Het begin van de tekst is uit het contextvenster gevallen of krijgt minder aandacht", correct: true }, { id: "c", text: "Pagina 3 was leeg" }], explanation: "Een lange input wordt niet gelijkmatig 'gelezen': wat in het midden staat, raakt vaker kwijt (lost in the middle). Deel op, vraag per sectie, of geef alleen de relevante pagina's mee." },
         { id: "c2m2q3", kind: "reflection", prompt: "Welke drie dingen moet een assistent over jouw bedrijf weten voordat hij iets bruikbaars kan maken?", explanation: "Dit worden de eerste regels van je bedrijfscontext in module 5." },
       ],
@@ -105,7 +105,7 @@ export const aiAssistenten: Course = {
     {
       slug: "betrouwbaarheid",
       title: "Betrouwbaarheid",
-      promise: "Je weet wanneer je het antwoord kunt vertrouwen — en wanneer niet.",
+      promise: "Je weet wanneer je het antwoord kunt vertrouwen, en wanneer niet.",
       lessons: [
         { slug: "bronnen-onzekerheid-en-citaties", scene: "bronnen-onzekerheid-en-citaties", version: 2, title: "Bronnen, onzekerheid en citaties", kind: "read", minutes: 14, summary: "Hoe je bronnen afdwingt, onzekerheid laat benoemen en citaten controleert." },
         { slug: "gevoelige-gegevens", scene: "gevoelige-gegevens", version: 2, title: "Gevoelige gegevens", kind: "read", minutes: 14, summary: "Persoonsgegevens, bedrijfsgeheimen en klantdata: wat nooit in een gratis account hoort en wat het alternatief is." },

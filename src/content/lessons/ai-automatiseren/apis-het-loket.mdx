@@ -20,9 +20,9 @@ Bij een gemeenteloket weet je: voor een paspoort ga je naar balie 3, je neemt je
 
 **Verzoek.** Wat je aan de balie zegt. Het verzoek heeft een type (meestal GET om iets op te halen, POST om iets aan te maken), eventueel parameters (welke klant, welke periode) en bij het aanmaken een inhoud (de velden van de nieuwe taak).
 
-**Antwoord.** Wat je terugkrijgt. Gestructureerde tekst (JSON) met velden, plus een statuscode: 200 betekent gelukt, 401 betekent dat je bewijs niet klopt, 404 betekent dat het gevraagde niet bestaat, 429 betekent dat je te vaak hebt gevraagd, en alles vanaf 500 betekent dat het systeem zelf een probleem heeft.
+**Antwoord.** Wat je terugkrijgt. Gestructureerde tekst (JSON) met velden, plus een statuscode: 200 betekent gelukt, 401 (Unauthorized) betekent dat je bewijs ontbreekt of niet klopt, 403 (Forbidden) betekent dat je bewijs klopt maar dat deze sleutel dit niet mag, 404 (Not Found) betekent dat het adres of het gevraagde niet bestaat, 429 betekent dat je te vaak hebt gevraagd, en alles vanaf 500 betekent dat het systeem zelf een probleem heeft.
 
-**Sleutel.** Je bewijs dat je dit mag vragen. Een API-sleutel of token dat je in het systeem aanmaakt en bij elk verzoek meestuurt. De sleutel bepaalt wat je mag: alleen lezen, ook schrijven, ook verwijderen. Hier komt het principe van minimale rechten terug uit cursus 1: maak een sleutel die alleen mag wat de workflow nodig heeft, nooit je eigen beheerdersaccount.
+**Sleutel.** Je bewijs dat je dit mag vragen. Een API-sleutel of token dat je in het systeem aanmaakt en bij elk verzoek meestuurt. De sleutel bepaalt wat je mag: alleen lezen, ook schrijven, ook verwijderen. Hier komt *least privilege* terug uit cursus 1: een sleutel of account krijgt alleen de rechten die nodig zijn voor deze ene taak. Maak dus een sleutel die alleen mag wat de workflow nodig heeft, nooit je eigen beheerdersaccount.
 
 <ConceptDiagram title="Het loket" steps={[
   { label: "Verzoek", sub: "GET klanten?email=… + sleutel" },
@@ -46,11 +46,11 @@ Dit is wat je workflow doet in een HTTP-node: hetzelfde verzoek, maar dan automa
 Zo bouw je een API-koppeling als er geen kant-en-klaar blokje is:
 
 1. **Zoek de API-documentatie van het systeem.** Zoek op de naam van het systeem plus 'API documentation' of 'developer'. Zoek daarin het endpoint dat jouw vraag beantwoordt.
-2. **Maak een sleutel met minimale rechten.** In het systeem zelf, meestal onder instellingen, ontwikkelaars of integraties. Alleen lezen als je alleen hoeft te lezen. Noteer waar de sleutel staat, niet de sleutel zelf.
-3. **Bewaar de sleutel in de sleutelopslag van je platform.** Elk serieus platform heeft een aparte, versleutelde plek voor sleutels. Gebruik die, en verwijs ernaar vanuit de HTTP-node. Nooit de sleutel als platte tekst in een veld plakken.
+2. **Maak een sleutel met least privilege.** In het systeem zelf, meestal onder instellingen, ontwikkelaars of integraties. Alleen lezen als je alleen hoeft te lezen. Noteer waar de sleutel staat, niet de sleutel zelf.
+3. **Bewaar de sleutel als credential in je platform.** Elk serieus platform heeft een aparte, versleutelde plek voor sleutels: in n8n en Make heet die *credentials*. Gebruik die, en verwijs ernaar vanuit de HTTP-node. Nooit de sleutel als platte tekst in een veld plakken.
 4. **Bouw het verzoek in een HTTP-node.** Type (GET of POST), het endpoint, de parameters, en bij POST de inhoud met de velden uit eerdere nodes.
 5. **Voer één keer uit en lees het antwoord.** Kijk naar de statuscode en de velden. Dit antwoord is de invoer voor de rest van je workflow.
-6. **Ontwerp wat er gebeurt bij een ander antwoord dan 200.** Bij 401: stop en meld (sleutel verlopen). Bij 429 of 500: wacht en probeer opnieuw, beperkt aantal keren. Dit is je uitzonderingsblok, en module 6 werkt het uit.
+6. **Ontwerp wat er gebeurt bij een ander antwoord dan 200.** Bij 401: stop en meld (sleutel verlopen of fout). Bij 403: stop en meld (de sleutel mist rechten). Bij 404: uitzonderingspad, want opnieuw proberen helpt niet. Bij 429 of 500: wacht en probeer opnieuw, beperkt aantal keren. Dit is je uitzonderingsblok, en module 6 werkt het uit.
 
 <Callout kind="warning" title="Limieten">
 Bijna elke API heeft een limiet op het aantal verzoeken per minuut of per dag. Een workflow die per lead drie keer het CRM bevraagt en in een drukke campagne 300 leads per uur verwerkt, loopt daar tegenaan en krijgt 429 terug. Lees de limiet in de documentatie, en bouw je workflow zo dat hij netjes wacht in plaats van blijft hameren.
@@ -69,7 +69,7 @@ De planningssoftware van Van Dijk had geen koppeling in hun platform, wel een AP
 <PromptBlock title="API-documentatie vertalen naar mijn vraag" goal="Laat een assistent de documentatie van een systeem lezen en vertalen naar het endpoint, verzoek en antwoord dat jij nodig hebt, met de rechten die de sleutel moet hebben." variables={["systeem", "wat ik wil doen", "link of tekst van de documentatie"]}>
 Ik wil in een no-code automatiseringsplatform een HTTP-aanroep bouwen naar \{systeem\}. Wat ik wil doen: \{wat ik wil doen\}.
 
-Lees de documentatie hieronder en geef me: (1) het endpoint dat ik nodig heb, (2) het type verzoek (GET of POST) en de parameters of inhoud, (3) hoe het antwoord eruitziet en welke velden ik nodig heb, (4) welke minimale rechten de API-sleutel nodig heeft, (5) welke statuscodes ik moet afvangen en wat ik dan doe, (6) de limiet op het aantal verzoeken. Zeg het als iets niet in de documentatie staat; verzin geen endpoints.
+Lees de documentatie hieronder en geef me: (1) het endpoint dat ik nodig heb, (2) het type verzoek (GET of POST) en de parameters of inhoud, (3) hoe het antwoord eruitziet en welke velden ik nodig heb, (4) welke rechten de API-sleutel minimaal nodig heeft (least privilege), (5) welke statuscodes ik moet afvangen en wat ik dan doe, (6) de limiet op het aantal verzoeken. Zeg het als iets niet in de documentatie staat; verzin geen endpoints.
 
 Documentatie:
 \{link of tekst van de documentatie\}
@@ -79,15 +79,15 @@ Documentatie:
 
 1. Wat is het verschil tussen een endpoint en een API?
 2. Je krijgt statuscode 401 terug. Wat is er aan de hand en wat doe je?
-3. Waarom bewaar je een API-sleutel in de sleutelopslag en niet in een veld van de node?
+3. Waarom bewaar je een API-sleutel als credential en niet in een veld van de node?
 
-*Antwoorden: 1 — de API is het hele loket; een endpoint is één balie die één soort vraag beantwoordt. 2 — je sleutel klopt niet of is verlopen; stop de workflow en meld het, opnieuw proberen helpt niet. 3 — de sleutelopslag is versleuteld en gescheiden van de workflow; een sleutel in platte tekst komt in exports, logs en schermafbeeldingen terecht.*
+*Antwoorden: 1 — de API is het hele loket; een endpoint is één balie die één soort vraag beantwoordt. 2 — je sleutel klopt niet of is verlopen; stop de workflow en meld het, opnieuw proberen helpt niet. 3 — de credentials-opslag is versleuteld en gescheiden van de workflow; een sleutel in platte tekst komt in exports, logs en schermafbeeldingen terecht.*
 
 ## Samengevat
 
 - Een API is het loket van een systeem voor software: endpoint (de balie), verzoek (je vraag), antwoord (JSON plus statuscode), sleutel (je bewijs).
 - Een browser kan GET-verzoeken doen; probeer een openbare API om te zien hoe een antwoord eruitziet.
-- Sleutels met minimale rechten, in de sleutelopslag, één per workflow.
+- Sleutels met least privilege, als credential, één per workflow.
 - Ontwerp wat je doet bij elk ander antwoord dan 200, en respecteer de limieten.
 
 ## Volgende les

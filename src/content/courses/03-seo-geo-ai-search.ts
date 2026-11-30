@@ -16,7 +16,7 @@ export const seoGeoAiSearch: Course = {
   youLearn: [
     "Hoe zoekgedrag verschuift van zoeken naar vragen, en wat dat voor jou betekent",
     "Welke SEO-fundamenten blijven en welke niet meer werken",
-    "Wat Generative Engine Optimization is — zonder valse zekerheden",
+    "Wat Generative Engine Optimization is, zonder valse zekerheden",
     "Schrijven voor mensen, zoekmachines én AI tegelijk",
     "Gestructureerde data begrijpen en toepassen",
     "AI-verkeer herkennen in analytics en AI-zichtbaarheid meten",
@@ -30,7 +30,7 @@ export const seoGeoAiSearch: Course = {
     {
       slug: "search-verandert",
       title: "Zoeken verandert",
-      promise: "Je snapt wat er écht verandert — en wat verkoopverhaal is.",
+      promise: "Je snapt wat er écht verandert, en wat verkoopverhaal is.",
       lessons: [
         { slug: "wat-is-geo-en-wat-verandert-er-werkelijk", scene: "wat-is-geo-en-wat-verandert-er-werkelijk", version: 3, sources: [
           { title: "Google Search Central, AI features and your website", url: "https://developers.google.com/search/docs/appearance/ai-features", accessed: "2026-11-27", note: "geen extra eisen voor AI Overviews en AI Mode; pagina geïndexeerd en fragment toegestaan; links naar bronnen; query fan-out; verkeer onder zoektype Web" },
@@ -67,7 +67,7 @@ export const seoGeoAiSearch: Course = {
     {
       slug: "geo",
       title: "GEO: Generative Engine Optimization",
-      promise: "Je kent de tien principes die bij elke answer engine terugkomen.",
+      promise: "Je kent de GEO-principes die bij elke answer engine terugkomen, van entiteitshelderheid en bewijs tot citeerbaarheid en topical authority.",
       lessons: [
         { slug: "entiteitshelderheid-en-antwoordbaarheid", scene: "entiteit-vijf-plekken", version: 2, title: "Entiteitshelderheid en antwoordbaarheid", kind: "explain", minutes: 16, summary: "Weet een systeem wie je bent, wat je doet en voor wie? En beantwoorden je pagina's een duidelijke vraag?" },
         { slug: "bronkwaliteit-bewijs-en-originele-data", scene: "bronkwaliteit-bewijs-en-originele-data", version: 2, title: "Bronkwaliteit, bewijs en originele data", kind: "read", minutes: 14, summary: "Waarom eigen cijfers, voorbeelden en expertise zwaarder wegen dan samenvattingen van anderen." },
@@ -76,7 +76,7 @@ export const seoGeoAiSearch: Course = {
       ],
       quiz: [
         { id: "c3m3q1", kind: "single", prompt: "Je 'Over ons', footer en gestructureerde data beschrijven je bedrijf alle drie anders. Wat is het risico?", options: [{ id: "a", text: "Geen, variatie is goed" }, { id: "b", text: "Het systeem kan je entiteit niet eenduidig vaststellen en kiest een ander als bron", correct: true }, { id: "c", text: "Google straft dubbele content" }], explanation: "Entiteitshelderheid is de basis van GEO: één naam, één beschrijving, één set diensten en locaties, overal hetzelfde." },
-        { id: "c3m3q2", kind: "scenario", prompt: "Je schrijft een artikel dat vijf andere artikelen samenvat. Hoe citeerbaar is dat?", options: [{ id: "a", text: "Zeer: het is compleet" }, { id: "b", text: "Beperkt: zonder eigen bijdrage is er geen reden om jou te citeren in plaats van de bronnen", correct: true }, { id: "c", text: "Dat hangt af van de lengte" }], explanation: "Originele waarde — eigen data, voorbeelden, raamwerken, ervaring — is waar citaties vandaan komen. Samenvatten is geen bijdrage." },
+        { id: "c3m3q2", kind: "scenario", prompt: "Je schrijft een artikel dat vijf andere artikelen samenvat. Hoe citeerbaar is dat?", options: [{ id: "a", text: "Zeer: het is compleet" }, { id: "b", text: "Beperkt: zonder eigen bijdrage is er geen reden om jou te citeren in plaats van de bronnen", correct: true }, { id: "c", text: "Dat hangt af van de lengte" }], explanation: "Originele waarde (eigen data, voorbeelden, raamwerken, ervaring) is waar citaties vandaan komen. Samenvatten is geen bijdrage." },
         { id: "c3m3q3", kind: "reflection", prompt: "Formuleer één uitspraak over je vakgebied die op zichzelf staat en die je zou willen dat een AI citeert.", explanation: "Een citeerbare uitspraak is kort, stellig, onderbouwd en zonder context begrijpelijk. Deze oefening is lastiger dan hij lijkt." },
       ],
     },
@@ -98,7 +98,7 @@ export const seoGeoAiSearch: Course = {
     {
       slug: "structured-data",
       title: "Gestructureerde data",
-      promise: "Je begrijpt wat schema.org doet — en wat het niet doet.",
+      promise: "Je begrijpt wat schema.org doet, en wat het niet doet.",
       lessons: [
         { slug: "wat-gestructureerde-data-is-en-waarom-het-helpt", scene: "gestructureerde-data", version: 2, title: "Wat gestructureerde data is en waarom het helpt", kind: "explain", minutes: 14, summary: "Een leesbare laag voor machines over wie je bent en wat een pagina is. Geen rankingmagie." },
         { slug: "organization-article-course-en-breadcrumb", scene: "schema-types-in-de-praktijk", version: 2, title: "Organization, Article, Course en BreadcrumbList", kind: "read", minutes: 16, summary: "De vier types die bijna elk bedrijf nodig heeft, met voorbeelden." },
@@ -107,13 +107,13 @@ export const seoGeoAiSearch: Course = {
       quiz: [
         { id: "c3m5q1", kind: "truefalse", prompt: "Waar of niet waar: gestructureerde data toevoegen zorgt automatisch voor hogere rankings.", options: [{ id: "a", text: "Waar" }, { id: "b", text: "Niet waar", correct: true }], explanation: "Schema maakt je pagina begrijpelijker voor machines en kan rich results mogelijk maken. Het is een verduidelijking, geen rankingfactor op zichzelf." },
         { id: "c3m5q2", kind: "scenario", prompt: "Je markeert je dienstenpagina als 'Product' met een prijs die niet op de pagina staat. Wat is het probleem?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Misleidende markup: wat niet zichtbaar is mag je niet markeren, en het kan tegen je werken", correct: true }, { id: "c", text: "Product bestaat niet in schema.org" }], explanation: "Richtlijnen eisen dat markup overeenkomt met zichtbare inhoud. Eerlijkheid is hier geen deugd maar een vereiste." },
-        { id: "c3m5q3", kind: "reflection", prompt: "Welke vier schema-types ga je als eerste toevoegen, en op welke pagina's?", explanation: "Organization op elke pagina, BreadcrumbList op alles met een pad, Article op artikelen en Course op cursuspagina's — als je die hebt." },
+        { id: "c3m5q3", kind: "reflection", prompt: "Welke vier schema-types ga je als eerste toevoegen, en op welke pagina's?", explanation: "Organization op elke pagina, BreadcrumbList op alles met een pad, Article op artikelen en Course op cursuspagina's, als je die hebt." },
       ],
     },
     {
       slug: "ai-traffic-meten",
       title: "AI-verkeer meten",
-      promise: "Je ziet welk verkeer uit AI-assistenten komt — en begrijpt wat je niet ziet.",
+      promise: "Je ziet welk verkeer uit AI-assistenten komt, en je begrijpt wat je niet ziet.",
       lessons: [
         { slug: "waar-komt-ai-verkeer-vandaan", scene: "ai-verkeer-vier-routes", version: 2, title: "Waar komt AI-verkeer vandaan?", kind: "explain", minutes: 12, summary: "ChatGPT, Perplexity, Copilot en Gemini als verwijzende bronnen. Wat technisch herkenbaar is." },
         { slug: "ai-verkeer-herkennen-in-analytics", scene: "ai-verkeer-herkennen-in-analytics", version: 2, title: "AI-verkeer herkennen in analytics", kind: "watch-me-build", minutes: 22, summary: "Bouwles: we bouwen een segment en een rapport voor AI-verwijzingen in een analytics-omgeving.", video: { provider: "placeholder", id: "c3-analytics-ai", durationSeconds: 1320 } },
@@ -123,7 +123,7 @@ export const seoGeoAiSearch: Course = {
         { slug: "maak-je-eigen-ai-traffic-dashboard", scene: "maak-je-eigen-ai-traffic-dashboard", version: 2, title: "Maak je eigen dashboard voor AI-verkeer", kind: "exercise", minutes: 30, summary: "Bezoeken, bronnen, landingspagina's, conversies en trend in één overzicht." },
       ],
       quiz: [
-        { id: "c3m6q1", kind: "single", prompt: "Een klant hoort over je bedrijf in een AI-antwoord, onthoudt de naam en typt later je URL in. Hoe verschijnt dat in analytics?", options: [{ id: "a", text: "Als AI-verwijzing" }, { id: "b", text: "Als direct verkeer: de AI-interactie is niet meetbaar als verwijzing", correct: true }, { id: "c", text: "Als organisch" }], explanation: "Dit is de kern van de attributiegrens. Daarom meet je naast verkeer ook zichtbaarheid — anders onderschat je structureel wat AI oplevert." },
+        { id: "c3m6q1", kind: "single", prompt: "Een klant hoort over je bedrijf in een AI-antwoord, onthoudt de naam en typt later je URL in. Hoe verschijnt dat in analytics?", options: [{ id: "a", text: "Als AI-verwijzing" }, { id: "b", text: "Als direct verkeer: de AI-interactie is niet meetbaar als verwijzing", correct: true }, { id: "c", text: "Als organisch" }], explanation: "Dit is de kern van de attributiegrens. Daarom meet je naast verkeer ook zichtbaarheid. Anders onderschat je structureel wat AI oplevert." },
         { id: "c3m6q2", kind: "scenario", prompt: "Je rapport toont 312 AI-bezoeken. Wat is de juiste claim?", options: [{ id: "a", text: "312 mensen hebben ons via AI gevonden" }, { id: "b", text: "Minstens 312 bezoeken zijn technisch herleidbaar naar een AI-dienst; het werkelijke aantal is hoger", correct: true }, { id: "c", text: "AI levert 312 klanten op" }], explanation: "Precies formuleren is onderdeel van betrouwbaar meten. Een ondergrens is bruikbaar, een overschatting niet." },
         { id: "c3m6q3", kind: "reflection", prompt: "Welke conversie ga je als eerste meten voor AI-verkeer?", explanation: "Kies de actie die het dichtst bij omzet ligt: offerteaanvraag of telefoongesprek, niet 'tijd op pagina'." },
       ],
@@ -139,7 +139,7 @@ export const seoGeoAiSearch: Course = {
         { slug: "mijn-ai-visibility-baseline", scene: "mijn-ai-visibility-baseline", version: 2, title: "Mijn nulmeting van AI-zichtbaarheid", kind: "project", minutes: 30, summary: "Zet je metingen om in één document met je nulmeting, dat je elke maand opnieuw kunt doen." },
       ],
       quiz: [
-        { id: "c3m7q1", kind: "single", prompt: "Wat is het verschil tussen een vermelding en een citatie?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Bij een vermelding wordt je naam genoemd; bij een citatie wordt je domein of pagina als bron aangewezen", correct: true }, { id: "c", text: "Een citatie is langer" }], explanation: "Beide tellen, maar anders. Citatie betekent dat je content als bron is gebruikt — dat is het sterkste signaal dat GEO werkt." },
+        { id: "c3m7q1", kind: "single", prompt: "Wat is het verschil tussen een vermelding en een citatie?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Bij een vermelding wordt je naam genoemd; bij een citatie wordt je domein of pagina als bron aangewezen", correct: true }, { id: "c", text: "Een citatie is langer" }], explanation: "Beide tellen, maar anders. Citatie betekent dat je content als bron is gebruikt: dat is het sterkste signaal dat GEO werkt." },
         { id: "c3m7q2", kind: "scenario", prompt: "Je stelt dezelfde vraag drie keer en krijgt drie verschillende antwoorden. Wat betekent dat voor je meting?", options: [{ id: "a", text: "De meting is waardeloos" }, { id: "b", text: "Antwoorden variëren; meet herhaald en rapporteer als aandeel, niet als ja/nee", correct: true }, { id: "c", text: "Je moet een ander model gebruiken" }], explanation: "Variatie is inherent. Een eerlijke zichtbaarheidsscore is een aandeel over meerdere metingen, met vermelding van de steekproef." },
         { id: "c3m7q3", kind: "reflection", prompt: "Welke van je tien vragen is het meest waard om te winnen?", explanation: "Die vraag bepaalt welke pagina je als eerste verbetert in module 10." },
       ],
@@ -191,7 +191,7 @@ export const seoGeoAiSearch: Course = {
     {
       slug: "geo-audit-en-groeisysteem",
       title: "GEO-audit en groeisysteem",
-      promise: "Je hebt een compleet, meetbaar systeem — niet alleen een score.",
+      promise: "Je hebt een compleet, meetbaar systeem, niet alleen een score.",
       lessons: [
         { slug: "de-complete-geo-audit", scene: "geo-audit-zeven-dimensies", version: 2, title: "De complete GEO-audit", kind: "explain", minutes: 18, summary: "Vindbaarheid, entiteit, antwoordbaarheid, bewijs, structuur, onderwerpdekking en conversie. De checklist en hoe je scoort." },
         { slug: "van-audit-naar-actieplan", scene: "van-audit-naar-actieplan", version: 2, title: "Van audit naar actieplan", kind: "exercise", minutes: 30, summary: "Zet bevindingen om in taken met impact, en koppel elke taak aan een les." },

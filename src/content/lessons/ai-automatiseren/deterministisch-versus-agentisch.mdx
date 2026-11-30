@@ -13,7 +13,7 @@
 ## De kern
 
 <Definition term="Deterministische workflow">
-Een vaste reeks stappen in een vaste volgorde. Dezelfde invoer leidt elke keer tot dezelfde stappen en dezelfde uitvoer. Een AI-stap erin verandert dat niet: het model vult één stap in, de workflow bepaalt wat er daarna gebeurt.
+Een vaste reeks stappen in een vaste volgorde. Dezelfde invoer leidt elke keer tot dezelfde stappen en dezelfde output. Een AI-stap erin verandert dat niet: het model vult één stap in, de workflow bepaalt wat er daarna gebeurt.
 </Definition>
 
 <Definition term="Agent">
@@ -26,7 +26,7 @@ Het verschil is dus niet of er AI in zit. Beide gebruiken een model. Het verschi
   {
     title: "Workflow",
     sub: "Jij bepaalt de stappen vooraf",
-    strong: ["Voorspelbaar: dezelfde invoer, dezelfde route", "Testbaar: twintig gevallen, twintig verwachte uitkomsten", "Kosten per uitvoering bekend en constant", "Een fout gaat elke keer op dezelfde manier fout, dus je vindt hem"],
+    strong: ["Voorspelbaar: dezelfde invoer, dezelfde route", "Testbaar: twintig gevallen, twintig verwachte uitkomsten", "Kosten per run bekend en constant", "Een fout gaat elke keer op dezelfde manier fout, dus je vindt hem"],
     weak: ["Elke nieuwe situatie is een nieuwe vertakking die jij bouwt", "Kan niet improviseren bij een onverwachte invoer", "Bij heel variabele taken wordt de boom onhoudbaar"],
     verdict: "Voor alles met vaste regels, en dat zijn de meeste bedrijfsprocessen.",
   },
@@ -34,7 +34,7 @@ Het verschil is dus niet of er AI in zit. Beide gebruiken een model. Het verschi
     title: "Agent",
     sub: "Het model bepaalt de stappen tijdens het draaien",
     strong: ["Kan omgaan met open, variabele taken", "Kan tussentijds bijsturen op wat hij vindt", "Minder vooraf uit te tekenen"],
-    weak: ["Onvoorspelbaar: dezelfde invoer, mogelijk een andere route", "Moeilijk te testen; een fout gaat elke keer anders fout", "Kosten per uitvoering variëren, soms sterk (lussen, herhaalde pogingen)", "Elke tool die hij mag gebruiken, is een actie die hij kan nemen"],
+    weak: ["Onvoorspelbaar: dezelfde invoer, mogelijk een andere route", "Moeilijk te testen; een fout gaat elke keer anders fout", "Kosten per run variëren, soms sterk (lussen, herhaalde pogingen)", "Elke tool die hij mag gebruiken, is een actie die hij kan nemen"],
     verdict: "Voor open taken met lage foutkosten waar een mens het resultaat leest.",
   },
 ]} />
@@ -43,7 +43,7 @@ Het verschil is dus niet of er AI in zit. Beide gebruiken een model. Het verschi
 
 Stap 3 en 4 van de animatie laten het zien: het model leest de toollijst, kiest een tool, krijgt het resultaat terug en kiest opnieuw, en de toollijst bepaalt daarmee de schade. Tools zijn afgebakende acties met een naam en een omschrijving ('zoek klant op e-mailadres', 'maak taak aan', 'verstuur mail').
 
-Steeds vaker worden ze aangeboden via MCP, het Model Context Protocol: een open standaard waarbij een MCP-server tools van een systeem beschikbaar maakt (je agenda, je CRM, je kennisbank) en de agent ze gebruikt binnen de rechten die jij hebt gegeven. Het principe is hetzelfde als in de vorige module: de server biedt alleen aan wat hij aanbiedt, en de rechten van de sleutel bepalen wat er kan. Minimale rechten: lezen eerst, voorstellen daarna, schrijven alleen met bevestiging per actie, verwijderen niet.
+Steeds vaker worden ze aangeboden via MCP, het Model Context Protocol: een open standaard waarbij een MCP-server tools van een systeem beschikbaar maakt (je agenda, je CRM, je kennisbank) en de agent ze gebruikt binnen de rechten die jij hebt gegeven. Het principe is hetzelfde als in de vorige module: de server biedt alleen aan wat hij aanbiedt, en de rechten van de sleutel bepalen wat er kan. Dat heet *least privilege*: een agent krijgt alleen de rechten die hij voor deze ene taak nodig heeft. Dus lezen eerst, voorstellen daarna, schrijven alleen met bevestiging per actie, verwijderen niet.
 
 <ConceptDiagram title="Een agent-ronde" steps={[
   { label: "Doel", sub: "Zorg dat deze lead is opgevolgd" },
@@ -53,12 +53,12 @@ Steeds vaker worden ze aangeboden via MCP, het Model Context Protocol: een open 
 ]} caption="Elke ronde kiest het model; het aantal rondes staat niet vast. Dat is de kracht en de kostenpost." />
 
 <Callout kind="warning" title="Waarom kosten bij agents anders werken">
-Een workflow van zes stappen kost elke uitvoering ongeveer hetzelfde. Een agent kan in drie rondes klaar zijn of in dertig, bijvoorbeeld omdat hij een tool herhaaldelijk probeert die een foutmelding geeft. In module 6 bouw je daarom een maximum per uitvoering in: aantal stappen, aantal tokens, euro's. Zonder plafond is een agent een rekening met een onbekend bedrag.
+Een workflow van zes stappen kost elke run ongeveer hetzelfde. Een agent kan in drie rondes klaar zijn of in dertig, bijvoorbeeld omdat hij een tool herhaaldelijk probeert die een foutmelding geeft. In module 6 bouw je daarom een maximum per run in: aantal stappen, aantal tokens, euro's. Zonder plafond is een agent een rekening met een onbekend bedrag.
 </Callout>
 
 ## Zo werkt het
 
-Zo herken je wat je voor je hebt, in een demo of in je eigen bouw: staan de stappen vast vóór hij draait (dan is het een workflow, ook met AI erin), kun je twintig testgevallen met een verwachte uitkomst maken (dan bouw je een workflow, en test je die ook), welke tools heeft hij en welke daarvan zijn onomkeerbaar (verstuur, betaal, publiceer, verwijder: elk vraagt een mens ervoor of hoort niet in de lijst), wat kost een slechte uitvoering (het maximum, niet het gemiddelde), en wat zie je achteraf (stap 5 van de animatie: plafond en log). De checklist onderaan zet de vijf vragen op een rij.
+Zo herken je wat je voor je hebt, in een demo of in je eigen bouw: staan de stappen vast vóór hij draait (dan is het een workflow, ook met AI erin), kun je twintig testgevallen met een verwachte uitkomst maken (dan bouw je een workflow, en test je die ook), welke tools heeft hij en welke daarvan zijn onomkeerbaar (verstuur, betaal, publiceer, verwijder: elk vraagt een mens ervoor of hoort niet in de lijst), wat kost een slechte run (het maximum, niet het gemiddelde), en wat zie je achteraf (stap 5 van de animatie: plafond en log). De checklist onderaan zet de vijf vragen op een rij.
 
 <MistakeCard mistake="Een workflow met één AI-stap een 'agent' noemen, of omgekeerd: een agent inzetten voor een proces dat drie vaste regels heeft." fix="Benoem het naar wie de volgorde bepaalt. Vaste regels: bouw een workflow, eventueel met een AI-stap. Open taak met lage foutkosten: overweeg een agent-stap binnen een workflow, met alleen leesrechten om te beginnen." />
 
@@ -74,7 +74,7 @@ Studio Noord heeft één agent-stap in gebruik, binnen een gewone workflow. Trig
   "Staan de stappen vast vóór het draait? Dan is het een workflow, hoe het ook heet",
   "Kan ik twintig testgevallen met verwachte uitkomst maken? Dan bouw ik een workflow en test ik die",
   "Welke tools heeft de agent, en welke daarvan zijn onomkeerbaar (verstuur, betaal, publiceer, verwijder)?",
-  "Wat kost de slechtste uitvoering, en zit er een plafond op stappen en tokens?",
+  "Wat kost de slechtste run, en zit er een plafond op stappen en tokens?",
   "Wordt elke tool-aanroep en keuze gelogd, leesbaar voor een niet-technisch persoon?",
 ]} />
 

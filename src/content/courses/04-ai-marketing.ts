@@ -4,18 +4,18 @@ export const aiMarketing: Course = {
   number: 4,
   slug: "ai-marketing",
   title: "Marketing met AI",
-  subtitle: "Van onderzoek tot campagne — sneller, maar niet generieker.",
+  subtitle: "Van onderzoek tot campagne: sneller, maar niet generieker.",
   category: "marketing",
   level: "intermediate",
   hours: "6–7 uur",
   outcome: "Na deze cursus heb je een complete, AI-ondersteunde campagne van klantinzicht tot meting.",
   builds: "Groeicampagne van 30 dagen",
   description:
-    "AI maakt marketing sneller. Het maakt marketing ook gemakkelijk generiek. Deze cursus leert je het eerste zonder het tweede: klantonderzoek met AI zonder de valkuilen, positionering en boodschap die van jou zijn, campagneontwikkeling over kanalen heen, verstandige personalisatie binnen de AVG, en meten wat je kunt meten — eerlijk over wat je niet kunt.",
+    "AI maakt marketing sneller. Het maakt marketing ook gemakkelijk generiek. Deze cursus leert je het eerste zonder het tweede: klantonderzoek met AI zonder de valkuilen, positionering en boodschap die van jou zijn, campagneontwikkeling over kanalen heen, verstandige personalisatie binnen de AVG, en meten wat je kunt meten, eerlijk over wat je niet kunt.",
   forWho: ["Je doet je marketing zelf", "Je hebt weinig tijd voor marketing en wilt die goed besteden", "Je wilt AI gebruiken zonder dat je marketing generiek wordt"],
   youLearn: [
     "Een marketingstrategie opbouwen: markt, doelgroep, probleem, aanbod, positionering, kanaal",
-    "Klantonderzoek met AI: reviews, interviews, concurrenten, zoekvragen — en de bias die erin sluipt",
+    "Klantonderzoek met AI (reviews, interviews, concurrenten, zoekvragen) en de bias die erin sluipt",
     "Positionering en boodschaphiërarchie die niet klinken als iedereen",
     "Een campagne uitwerken: idee, kanaalplan, landingspagina, e-mail, sociale media, advertenties",
     "Personalisatie die gepast is, met de privacy-implicaties erbij",
@@ -34,18 +34,18 @@ export const aiMarketing: Course = {
         { slug: "je-strategie-op-een-pagina", scene: "je-strategie-op-een-pagina", version: 2, title: "Je strategie op één pagina", kind: "exercise", minutes: 25, summary: "Vul het strategiecanvas in met AI als sparringpartner, niet als auteur." },
       ],
       quiz: [
-        { id: "c4m1q1", kind: "single", prompt: "Wat is de juiste rol van AI bij het bepalen van je positionering?", options: [{ id: "a", text: "AI bepaalt de positionering" }, { id: "b", text: "AI stelt vragen, biedt opties en bekritiseert — jij kiest", correct: true }, { id: "c", text: "Geen rol" }], explanation: "Positionering is een keuze die voortkomt uit wat jij weet van je klanten en je bedrijf. AI is een goede sparringpartner en een slechte beslisser." },
+        { id: "c4m1q1", kind: "single", prompt: "Wat is de juiste rol van AI bij het bepalen van je positionering?", options: [{ id: "a", text: "AI bepaalt de positionering" }, { id: "b", text: "AI stelt vragen, biedt opties en bekritiseert. Jij kiest.", correct: true }, { id: "c", text: "Geen rol" }], explanation: "Positionering is een keuze die voortkomt uit wat jij weet van je klanten en je bedrijf. AI is een goede sparringpartner en een slechte beslisser." },
         { id: "c4m1q2", kind: "reflection", prompt: "Welk probleem lost jouw aanbod op, in één zin die een klant zou kunnen zeggen?", explanation: "Als je dit niet in klanttaal kunt formuleren, kan geen campagne het voor je doen." },
       ],
     },
     {
       slug: "klantonderzoek",
       title: "Klantonderzoek",
-      promise: "Je weet wat klanten zeggen — en hoe vertekend dat beeld is.",
+      promise: "Je weet wat klanten zeggen, en hoe vertekend dat beeld is.",
       lessons: [
         { slug: "review-mining-en-interviewsynthese", scene: "review-mining", version: 2, title: "Review mining en interviews samenvatten", kind: "explain", minutes: 16, summary: "Met review mining honderden reviews en tien interviews terugbrengen tot thema's, pijnpunten en de letterlijke woorden van klanten (voice of customer)." },
         { slug: "concurrentie-en-zoekvragen", scene: "concurrentie-en-zoekvragen", version: 2, title: "Concurrentie en zoekvragen", kind: "read", minutes: 12, summary: "Wat concurrenten beloven, wat klanten zoeken, en waar het gat zit." },
-        { slug: "steekproefbias-en-grenzen", scene: "steekproefbias-en-grenzen", version: 2, title: "Steekproefbias en grenzen", kind: "read", minutes: 10, summary: "Reviews schrijven de boze en de blije. Waarom AI-synthese dat versterkt en hoe je corrigeert." },
+        { slug: "steekproefbias-en-grenzen", scene: "steekproefbias-en-grenzen", version: 2, title: "Selectiebias en grenzen", kind: "read", minutes: 10, summary: "Reviews schrijven de boze en de blije. Waarom AI-synthese dat versterkt en hoe je corrigeert." },
         { slug: "onderzoek-je-eigen-klanten", scene: "onderzoek-je-eigen-klanten", version: 2, title: "Onderzoek je eigen klanten", kind: "exercise", minutes: 35, summary: "Verzamel echte klantuitingen en clusters ze tot vijf pijnpunten in de taal van de klant." },
       ],
       quiz: [
@@ -64,7 +64,7 @@ export const aiMarketing: Course = {
       ],
       quiz: [
         { id: "c4m3q1", kind: "single", prompt: "Je laat AI twintig waardeproposities genereren. Wat is de volgende stap?", options: [{ id: "a", text: "De mooiste kiezen" }, { id: "b", text: "Elke variant toetsen aan je klantonderzoek: welke gebruikt de taal en het pijnpunt van de klant?", correct: true }, { id: "c", text: "Ze allemaal gebruiken" }], explanation: "Genereren is makkelijk. Kiezen op basis van onderzoek is het werk. Zonder die toets kies je op smaak en klink je als iedereen." },
-        { id: "c4m3q2", kind: "reflection", prompt: "Wat is het grootste bezwaar dat klanten tegen jouw aanbod hebben, en welk bewijs heb je daarvoor?", explanation: "Als het bewijs ontbreekt, is dát je eerste marketingtaak — geen campagne." },
+        { id: "c4m3q2", kind: "reflection", prompt: "Wat is het grootste bezwaar dat klanten tegen jouw aanbod hebben, en welk bewijs heb je daarvoor?", explanation: "Als het bewijs ontbreekt, is dát je eerste marketingtaak, niet een campagne." },
       ],
     },
     {
@@ -87,11 +87,11 @@ export const aiMarketing: Course = {
       promise: "Je personaliseert waar het helpt en laat het waar het eng wordt.",
       lessons: [
         { slug: "gepaste-personalisatie", scene: "gepaste-personalisatie", version: 2, title: "Gepaste personalisatie", kind: "explain", minutes: 14, summary: "Segmenteren op gedrag en context (first-party data) in plaats van op persoonskenmerken. Waar de grens ligt." },
-        { slug: "avg-en-personalisatie", scene: "avg-en-personalisatie", version: 2, title: "AVG en personalisatie", kind: "read", minutes: 14, summary: "Grondslag, doelbinding, dataminimalisatie. Wat je mag met wat je hebt — in gewone taal, geen juridisch advies." },
+        { slug: "avg-en-personalisatie", scene: "avg-en-personalisatie", version: 2, title: "AVG en personalisatie", kind: "read", minutes: 14, summary: "Grondslag, doelbinding, dataminimalisatie. Wat je mag met wat je hebt, in gewone taal (geen juridisch advies)." },
       ],
       quiz: [
         { id: "c4m5q1", kind: "scenario", prompt: "Je wilt e-mails personaliseren op basis van de gezinssituatie die je uit sociale media hebt afgeleid. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is openbaar" }, { id: "b", text: "Geen grondslag, geen doelbinding en de klant voelt zich bespied", correct: true }, { id: "c", text: "Alleen als het fout is" }], explanation: "Openbaar betekent niet vrij te gebruiken. Personaliseer op wat de klant jou heeft gegeven en op gedrag binnen jouw kanalen." },
-        { id: "c4m5q2", kind: "reflection", prompt: "Welke personalisatie zou jij zelf als klant waarderen, en welke niet?", explanation: "Die grens is meestal een goede eerste vuistregel — en daarna toets je hem aan de AVG." },
+        { id: "c4m5q2", kind: "reflection", prompt: "Welke personalisatie zou jij zelf als klant waarderen, en welke niet?", explanation: "Die grens is meestal een goede eerste vuistregel. Daarna toets je hem aan de AVG." },
       ],
     },
     {
@@ -101,17 +101,17 @@ export const aiMarketing: Course = {
       lessons: [
         { slug: "doel-nulmeting-en-conversie", scene: "doel-nulmeting-conversie", version: 2, title: "Doel, nulmeting en conversie", kind: "explain", minutes: 14, summary: "Zonder nulmeting is elke stijging een gevoel. Hoe je vóór de campagne meet, en waarom likes vanity metrics zijn." },
         { slug: "cac-attributiegrenzen-en-experimenten", scene: "cac-attributiegrenzen-en-experimenten", version: 2, title: "CAC, attributiegrenzen en experimenten", kind: "read", minutes: 14, summary: "Wat een nieuwe klant je kost (CAC), waarom geen attributiemodel precies zegt welk kanaal hem opleverde, en hoe je met experimenten toch leert." },
-        { slug: "eindproject-30-day-growth-campaign", scene: "eindproject-30-day-growth-campaign", version: 2, title: "Eindproject: Groeicampagne van 30 dagen", kind: "project", minutes: 60, summary: "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document — klaar om morgen te starten." },
+        { slug: "eindproject-30-day-growth-campaign", scene: "eindproject-30-day-growth-campaign", version: 2, title: "Eindproject: Groeicampagne van 30 dagen", kind: "project", minutes: 60, summary: "Strategie, onderzoek, boodschap, campagne, personalisatieregels en meetplan in één document, klaar om morgen te starten." },
       ],
       quiz: [
-        { id: "c4m6q1", kind: "single", prompt: "Je campagne start en de omzet stijgt 20%. Wat kun je concluderen?", options: [{ id: "a", text: "De campagne werkte" }, { id: "b", text: "Pas na vergelijking met de nulmeting en uitsluiting van andere oorzaken kun je iets zeggen", correct: true }, { id: "c", text: "Niets" }], explanation: "Seizoen, een concurrent die wegvalt, een eerder gestarte actie — correlatie is geen bewijs. Daarom meet je vooraf en vergelijk je waar mogelijk met een controlegroep." },
+        { id: "c4m6q1", kind: "single", prompt: "Je campagne start en de omzet stijgt 20%. Wat kun je concluderen?", options: [{ id: "a", text: "De campagne werkte" }, { id: "b", text: "Pas na vergelijking met de nulmeting en uitsluiting van andere oorzaken kun je iets zeggen", correct: true }, { id: "c", text: "Niets" }], explanation: "Het kan ook komen door het seizoen, een concurrent die wegvalt of een eerder gestarte actie. Correlatie is geen bewijs. Daarom meet je vooraf en vergelijk je waar mogelijk met een controlegroep." },
         { id: "c4m6q2", kind: "reflection", prompt: "Wat is de ene conversie waar je deze campagne op beoordeelt?", explanation: "Eén primaire conversie. Likes, bereik en kliks zijn context: vanity metrics en micro-conversies, geen bewijs dat het werkte." },
       ],
     },
   ],
   resources: [
     { title: "Strategiecanvas (één pagina)", kind: "canvas", description: "Markt, doelgroep, probleem, aanbod, positionering, kanaal.", file: "strategiecanvas.md" },
-    { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Reviews uitpluizen, interviews samenvatten, bezwaren analyseren.", file: "prompts-klantonderzoek.md" },
+    { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Review mining, interviews samenvatten, bezwaren analyseren.", file: "prompts-klantonderzoek.md" },
     { title: "Campagnebriefing", kind: "template", description: "Eén briefing waaruit alle kanaalvarianten voortkomen.", file: "campagnebriefing.md" },
     { title: "Meetplan", kind: "template", description: "Doel, nulmeting, primaire conversie, attributie-aannames.", file: "meetplan.md" },
   ],

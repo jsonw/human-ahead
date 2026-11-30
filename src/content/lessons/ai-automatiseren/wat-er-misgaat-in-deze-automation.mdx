@@ -35,9 +35,9 @@ Wat opvalt aan deze tekening: er is geen logica-blok, geen mens, geen uitzonderi
 
 <MistakeCard mistake="De tool 'verstuur mail naar klant' in de lijst van een agent zetten." fix="De agent schrijft een concept dat in de concepten-map komt. De kantoormedewerker leest, past aan en verstuurt. Prijzen staan nooit in een concept; de instructie verbiedt het expliciet." />
 
-**Donderdag: de lus.** De planningssoftware is twintig minuten in onderhoud. De tool 'maak afspraak' geeft een foutmelding terug. De agent, die zijn doel nog niet heeft bereikt, probeert het opnieuw. En opnieuw. Veertig keer in twintig minuten, voor dezelfde melding, elk met een nieuwe aanroep van het model. De kosten van die ene uitvoering waren hoger dan die van de hele week ervoor. Geen plafond op stappen, geen time-out, geen onderscheid tussen 'even wachten' en 'stoppen en melden'.
+**Donderdag: de lus.** De planningssoftware is twintig minuten in onderhoud. De tool 'maak afspraak' geeft een foutmelding terug. De agent, die zijn doel nog niet heeft bereikt, probeert het opnieuw. En opnieuw. Veertig keer in twintig minuten, voor dezelfde melding, elk met een nieuwe aanroep van het model. De kosten van die ene run waren hoger dan die van de hele week ervoor. Geen plafond op stappen, geen time-out, geen onderscheid tussen 'even wachten' en 'stoppen en melden'.
 
-<MistakeCard mistake="Een agent zonder maximum aantal stappen en zonder regel voor wat hij doet als een tool een fout geeft." fix="Plafond van tien stappen per uitvoering. Bij een fout van een systeem: twee keer opnieuw met wachttijd, daarna stoppen en een mens waarschuwen. Dat hoort in de workflow om de agent heen, niet in de instructie van de agent." />
+<MistakeCard mistake="Een agent zonder maximum aantal stappen en zonder regel voor wat hij doet als een tool een fout geeft." fix="Plafond van tien stappen per run. Bij een fout van een systeem: twee keer opnieuw met wachttijd, daarna stoppen en een mens waarschuwen. Dat hoort in de workflow om de agent heen, niet in de instructie van de agent." />
 
 **Vrijdag: de stilte.** De monteur die vrijdag ingepland stond voor een afspraak die de agent woensdag maakte, bleek die dag vrij te hebben. De beschikbaarheidstool gaf de roosterdata van de verkeerde week terug; een fout in hoe de datum werd meegestuurd. Niemand had het gezien, omdat niemand de afspraken las die de agent maakte. De klant wachtte een ochtend op een monteur die niet kwam.
 
@@ -47,7 +47,7 @@ Wat opvalt aan deze tekening: er is geen logica-blok, geen mens, geen uitzonderi
 
 Van Dijk zette de agent niet weg; ze zetten hem op de juiste plek. De vraag was niet 'agent of niet' maar: welke stappen hebben vaste regels, welke zijn variabel, en welke raken de klant.
 
-<BeforeAfter beforeLabel="Agent-opzet" afterLabel="Workflow met AI-stap en mens" before={<p>Eén agent met vijf tools, inclusief afspraak aanmaken en mail versturen. Geen ontdubbeling, geen plafond, geen mens. Vier incidenten in de eerste week, kosten onvoorspelbaar, kantoormedewerker besteedt haar tijd aan herstellen.</p>} after={<p>Logica vooraf: bestaande zaak of nieuw. AI-stap classificeert urgentie en type. Vaste regels kiezen de monteur op regio en specialisme. Een agent-stap met alleen leestools stelt een tijdstip voor en schrijft een concept. De kantoormedewerker bevestigt afspraak en mail met één klik. Plafond, retries en melding bij storing.</p>} metric="Van vier incidenten per week naar nul, bij dertig seconden handwerk per melding" />
+<BeforeAfter beforeLabel="Agent-opzet" afterLabel="Workflow met AI-stap en mens" before={<p>Eén agent met vijf tools, inclusief afspraak aanmaken en mail versturen. Geen ontdubbeling, geen plafond, geen mens. Vier incidenten in de eerste week, kosten onvoorspelbaar, kantoormedewerker besteedt haar tijd aan herstellen.</p>} after={<p>Logica vooraf: bestaande zaak of nieuw. AI-stap classificeert urgentie en type. Vaste regels kiezen de monteur op regio en specialisme. Een agent-stap met alleen leestools stelt een tijdstip voor en schrijft een concept. De kantoormedewerker bevestigt afspraak en mail met één klik. Plafond, retries en melding bij storing.</p>} metric="De vier incidenten uit de eerste week hebben elk een eigen controle gekregen, voor dertig seconden handwerk per melding" />
 
 <WorkflowMap title="De ombouw" nodes={[
   { kind: "trigger", label: "Mail in storingen-inbox" },
@@ -67,7 +67,7 @@ Teken bij elke opzet die je krijgt aangeboden de workflow-kaart. Als er geen log
 
 ## Controleer jezelf
 
-1. Welke van de vier incidenten had ontdubbeling voorkomen, en op welk kenmerk?
+1. Welk van de vier incidenten had ontdubbeling voorkomen, en op welk kenmerk?
 2. Waarom hoort het plafond op stappen in de workflow om de agent heen, en niet in de instructie van de agent?
 3. Wat bleef er over van de agent na de ombouw, en waarom juist dat deel?
 
@@ -82,4 +82,4 @@ Teken bij elke opzet die je krijgt aangeboden de workflow-kaart. Als er geen log
 
 ## Volgende les
 
-Alle vier de incidenten hadden te maken met betrouwbaarheid, niet met intelligentie. Module 6 begint daar: **Retries, logboek, time-outs en ontdubbeling** zijn de vier dingen die je toevoegt voordat iets in productie gaat, ongeacht of er AI in zit.
+Alle vier de incidenten hadden te maken met betrouwbaarheid, niet met intelligentie. Module 6 begint daar: **Retries, logging, time-outs en ontdubbeling** zijn de vier dingen die je toevoegt voordat iets in productie gaat, ongeacht of er AI in zit.

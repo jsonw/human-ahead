@@ -2,13 +2,13 @@
 
 *Human Ahead · Cursus 3 — SEO + GEO · Module 7, AI-zichtbaarheid meten*
 
-De tien vragen waarop je een jaar lang elke maand meet of AI-assistenten je noemen en citeren. Vul ze één keer zorgvuldig in en raak ze daarna niet aan.
+Een **prompt set** is de vaste lijst vragen (prompts) die je steeds opnieuw aan AI-assistenten stelt. Met deze tien vragen meet je een jaar lang elke maand of AI-assistenten je noemen en citeren. Vul ze één keer zorgvuldig in en raak ze daarna niet aan.
 
 Bedrijf: ______________________   Datum vastgelegd: ___________   Bevroren tot: ___________
 
 ## De drie regels
 
-Elke vraag in de set voldoet aan alle drie. Streep weg wat niet voldoet.
+Elke vraag in de prompt set voldoet aan alle drie. Streep weg wat niet voldoet.
 
 - [ ] **Commercieel.** Gesteld door iemand die gaat kiezen. 'Wat is een warmtepomp?' valt af; 'welke installateur kies ik voor een warmtepomp in een oudere woning?' blijft.
 - [ ] **Vast.** Over een jaar nog precies zo te stellen. Geen acties, seizoenen of actuele regelingen.
@@ -22,7 +22,7 @@ Elke vraag in de set voldoet aan alle drie. Streep weg wat niet voldoet.
 4. Verdeel: vijf met plaatsnaam of regio, vijf zonder. Minimaal zes verschillende onderwerpen, anders meet je één pagina in plaats van een bedrijf.
 5. Kies geen vragen die je nu al wint. De set is een meetinstrument, geen rapportcijfer.
 
-## De set
+## Je prompt set
 
 Intentie is altijd commercieel; het label zegt welk type: **kiezen, vergelijken, kosten, geschiktheid** of **aanpak**. Locatie is de plaatsnaam of 'landelijk'.
 

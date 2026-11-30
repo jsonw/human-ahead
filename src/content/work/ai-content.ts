@@ -222,7 +222,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "studio-noord",
         at: "geschrapt",
-        say: "Studio Noord houdt vier pijlers over. Kleurtrends gaat eruit: veel vragen, maar van mensen die nooit iets kopen.",
+        say: "Studio Noord houdt vier pijlers over. Kleurtrends wordt geparkeerd: drie vragen, maar van mensen die nooit iets kopen.",
         lines: [
           h("Spelregels"),
           l("Drie tot vijf pijlers. Drie keer ja op de toets: pijler."),
@@ -236,7 +236,7 @@ export const work: Record<string, WorkInput> = {
           l("Waarom wij: begroting en eindafrekening van elk project."),
           l("Leidt naar: een ruimtescan van een uur op locatie."),
           hn("Geparkeerd"),
-          n("Kleurtrends: veel vragen, maar van mensen die **nooit iets lieten ontwerpen**."),
+          n("Kleurtrends: drie vragen, net zoveel als meubilair, maar van mensen die **nooit iets lieten ontwerpen**."),
           n("Wordt een onderwerp voor af en toe, geen pijler."),
         ],
       },

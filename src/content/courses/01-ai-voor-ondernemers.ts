@@ -8,7 +8,7 @@ export const aiVoorOndernemers: Course = {
   category: "basis",
   level: "beginner",
   hours: "4–5 uur",
-  outcome: "Na deze cursus weet je waar AI in jouw bedrijf werkelijk waarde kan opleveren — en waar niet.",
+  outcome: "Na deze cursus weet je waar AI in jouw bedrijf werkelijk waarde kan opleveren, en waar niet.",
   builds: "AI-kansenkaart",
   description:
     "De basis voor iedereen die een bedrijf runt. Je leert wat AI wel en niet is, hoe de belangrijkste modellen zich tot elkaar verhouden, waar de waarde zit en hoe je je eerste kansen kiest. Geen techniek om de techniek: elke module eindigt met iets dat je voor je eigen bedrijf hebt gemaakt.",
@@ -58,7 +58,7 @@ export const aiVoorOndernemers: Course = {
             { id: "b", text: "Nee: offertes bevatten bedragen en die kunnen veranderen" },
             { id: "c", text: "Alleen als je de offerte eerst anonimiseert" },
           ],
-          explanation: "Herschrijven is de veiligste use case: er kan niets bij verzonnen worden wat er niet al stond, en jij beoordeelt het resultaat. Controleer na afloop wel of bedragen ongewijzigd zijn — dat is de controlestap, geen reden om het niet te doen.",
+          explanation: "Herschrijven is de veiligste use case: er kan niets bij verzonnen worden wat er niet al stond, en jij beoordeelt het resultaat. Controleer na afloop wel of bedragen ongewijzigd zijn. Dat is de controlestap, geen reden om het niet te doen.",
         },
         {
           id: "m1q3",
@@ -75,20 +75,20 @@ export const aiVoorOndernemers: Course = {
           id: "m1q4",
           kind: "reflection",
           prompt: "Noem één taak uit je eigen werkweek die in de stapel 'ik kan zelf beoordelen of het goed is' valt, en één die in de stapel 'ik zou het moeten geloven' valt.",
-          explanation: "De eerste stapel is waar je begint. De tweede stapel is waar het risico zit — en waar je in module 3 van 'AI-assistenten' leert hoe je bronnen koppelt en controleert.",
+          explanation: "De eerste stapel is waar je begint. De tweede stapel is waar het risico zit. In module 3 van 'AI-assistenten' leer je hoe je bronnen koppelt en controleert.",
         },
       ],
     },
     {
       slug: "het-nieuwe-ai-landschap",
       title: "Het nieuwe AI-landschap",
-      promise: "Je herkent wat je ziet, van chatbot tot agent — en weet wat speculatie is.",
+      promise: "Je herkent wat je ziet, van chatbot tot agent, en weet wat speculatie is.",
       lessons: [
         { slug: "chatbots-en-ai-assistants", scene: "chatbots-en-ai-assistants", version: 2, title: "Chatbots en AI-assistenten", kind: "read", minutes: 10, summary: "Van de FAQ-bot van tien jaar geleden naar een assistent die jouw documenten meeleest." },
         { slug: "multimodale-ai", scene: "multimodaal-vier-ingangen", version: 2, title: "Multimodale AI", kind: "read", minutes: 10, summary: "Tekst, beeld, audio en video in één model. Wat dat praktisch mogelijk maakt voor een klein bedrijf." },
         { slug: "reasoning-modellen", scene: "reasoning-modellen", version: 2, title: "Reasoning-modellen", kind: "read", minutes: 12, summary: "Modellen die eerst 'nadenken' voordat ze antwoorden: wanneer dat loont en wanneer het geldverspilling is." },
         { slug: "ai-agents", scene: "assistent-of-agent", version: 2, title: "AI-agents", kind: "explain", minutes: 14, summary: "Een agent voert stappen uit in plaats van alleen te antwoorden. Wat dat betekent, en waarom je er voorlopig voorzichtig mee bent." },
-        { slug: "ai-agi-en-superintelligence", scene: "ai-agi-en-superintelligence", version: 2, title: "AI, AGI en superintelligentie", kind: "read", minutes: 12, summary: "Wat deze termen betekenen, wat er nu kan en wat speculatie is — neutraal, zonder doemdenken en zonder evangelie." },
+        { slug: "ai-agi-en-superintelligence", scene: "ai-agi-en-superintelligence", version: 2, title: "AI, AGI en superintelligentie", kind: "read", minutes: 12, summary: "Wat deze termen betekenen, wat er nu kan en wat speculatie is. Neutraal, zonder doemdenken en zonder evangelie." },
       ],
       quiz: [
         {
@@ -133,7 +133,7 @@ export const aiVoorOndernemers: Course = {
         { slug: "het-speelveld-openai-anthropic-google-en-open-modellen", scene: "het-speelveld-openai-anthropic-google-en-open-modellen", version: 2, title: "Het speelveld: OpenAI, Anthropic, Google en open modellen", kind: "read", minutes: 14, summary: "Wie wat maakt, waar ze zich op richten en waarom 'de beste' per taak verschilt." },
         { slug: "search-first-ai-producten", scene: "search-first-ai-producten", version: 2, title: "AI-zoekmachines", kind: "read", minutes: 10, summary: "Perplexity, AI Overviews en ChatGPT Search als answer engines: antwoorden mét bronnen, en wat zero-click-zoeken betekent voor je vindbaarheid." },
         { slug: "acht-criteria-om-een-model-te-kiezen", scene: "acht-criteria-model", version: 2, title: "Acht criteria om een model te kiezen", kind: "explain", minutes: 15, summary: "Redeneren, context, schrijven, onderzoek, multimodaal, integraties, privacy en kosten. Een beslisraster dat blijft werken als de namen veranderen." },
-        { slug: "kies-je-eigen-standaardtool", scene: "kies-je-eigen-standaardtool", version: 2, title: "Kies je eigen standaardtool", kind: "exercise", minutes: 25, summary: "Weeg je drie belangrijkste taken tegen de acht criteria en leg je keuze vast — met de datum erbij." },
+        { slug: "kies-je-eigen-standaardtool", scene: "kies-je-eigen-standaardtool", version: 2, title: "Kies je eigen standaardtool", kind: "exercise", minutes: 25, summary: "Weeg je drie belangrijkste taken tegen de acht criteria en leg je keuze vast, met de datum erbij." },
       ],
       quiz: [
         {
@@ -142,7 +142,7 @@ export const aiVoorOndernemers: Course = {
           prompt: "Waarom is 'welk model is het beste?' een onbruikbare vraag?",
           options: [
             { id: "a", text: "Omdat alle modellen even goed zijn" },
-            { id: "b", text: "Omdat 'beste' afhangt van de taak, je privacy-eisen en je budget — en de ranglijst elke maand verschuift", correct: true },
+            { id: "b", text: "Omdat 'beste' afhangt van de taak, je privacy-eisen en je budget, en omdat de ranglijst elke maand verschuift", correct: true },
             { id: "c", text: "Omdat alleen experts dat kunnen beoordelen" },
           ],
           explanation: "Een beslisraster met vaste criteria overleeft de productnamen. Dat is waarom de cursus criteria leert in plaats van een advies dat volgende maand achterhaald is.",
@@ -169,7 +169,7 @@ export const aiVoorOndernemers: Course = {
     {
       slug: "waar-ai-waarde-oplevert",
       title: "Waar AI waarde oplevert",
-      promise: "Je ziet per bedrijfsfunctie waar de winst zit — en waar het verspilling is.",
+      promise: "Je ziet per bedrijfsfunctie waar de winst zit, en waar het verspilling is.",
       lessons: [
         { slug: "marketing-sales-en-service", scene: "drie-fasen-klantmoment", version: 2, title: "Marketing, sales en service", kind: "read", minutes: 14, summary: "Onderzoek, voorbereiding, concepten en antwoorden: de taken waar AI tijd wint zonder de klant te verliezen." },
         { slug: "operations-administratie-en-research", scene: "operations-administratie-en-research", version: 2, title: "Bedrijfsvoering, administratie en onderzoek", kind: "read", minutes: 14, summary: "Classificeren, samenvatten, structureren. En waarom rekenen en afletteren er juist niet bij horen." },
@@ -197,7 +197,7 @@ export const aiVoorOndernemers: Course = {
             { id: "b", text: "Binnenkomende e-mails classificeren naar onderwerp en urgentie", correct: true },
             { id: "c", text: "Bankafschriften afletteren" },
           ],
-          explanation: "Classificeren is een taalpatroontaak met een duidelijke controle. Rekenen en afletteren vragen exactheid — daar gebruik je software die rekent, geen model dat voorspelt.",
+          explanation: "Classificeren is een taalpatroontaak met een duidelijke controle. Rekenen en afletteren vragen exactheid. Daar gebruik je software die rekent, geen model dat voorspelt.",
         },
         {
           id: "m4q3",
@@ -235,7 +235,7 @@ export const aiVoorOndernemers: Course = {
           prompt: "'AI inzetten voor marketing' staat op je lijst. Wat is er mis met deze formulering?",
           options: [
             { id: "a", text: "Niets, marketing is een goede plek om te beginnen" },
-            { id: "b", text: "Het is geen taak maar een afdeling — je kunt het niet inschatten of uitvoeren", correct: true },
+            { id: "b", text: "Het is geen taak maar een afdeling: je kunt het niet inschatten of uitvoeren", correct: true },
             { id: "c", text: "Marketing is te risicovol voor AI" },
           ],
           explanation: "Een bruikbare kans is een concrete, herhalende taak met een duidelijk resultaat. 'De wekelijkse nieuwsbrief in 20 minuten' kun je inschatten, plannen en meten. 'Marketing' niet.",

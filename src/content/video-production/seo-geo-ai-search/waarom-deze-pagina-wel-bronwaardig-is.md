@@ -36,7 +36,7 @@ Dan de eerste alinea, twee zinnen. 'Een warmtepomp is in een goed geïsoleerde w
 Nu het belangrijkste onderdeel. Een tabel met veertig rijen: bouwjaar, isolatieniveau, berekend verbruik, werkelijk verbruik na een jaar. Geanonimiseerd, maar echt. Deze tabel staat nergens anders op internet, omdat alleen Van Dijk deze veertig woningen heeft opgeleverd. Dat is bewijs, en het is originele bijdrage. Dit is de reden dat deze pagina de bron is, en niet de pagina van de fabrikant die veel groter is. En lees de zin erboven: 'Dit zijn onze eigen opleveringen van 2022 tot en met 2024; de verbruikscijfers komen van de klant na twaalf maanden.' Eén zin methode. Hij maakt de tabel controleerbaar en vertelt een systeem dat dit primaire data is.
 
 **[06:30 De nuance]**
-Onder de tabel drie kopjes: woningen met spouwmuurisolatie, zonder, en met vloerverwarming. Per kopje drie, vier zinnen: wanneer wel, wanneer niet. Dit is waar een klassieke SEO-pagina diepte zoekt, en het is ook waar een AI-systeem de voorbehouden vindt die het nodig heeft om een genuanceerd antwoord te geven. Bewijs en expertise.
+Onder de tabel drie kopjes per woningtype: jaren-60-woning, jaren-80-woning en rijtjeshuis met plat dak. Per kopje drie, vier zinnen: wanneer wel, wanneer niet. Dit is waar een klassieke SEO-pagina diepte zoekt, en het is ook waar een AI-systeem de voorbehouden vindt die het nodig heeft om een genuanceerd antwoord te geven. Bewijs en expertise.
 
 **[08:15 De auteur]**
 'Geschreven door Kees Brouwer, monteur bij Van Dijk, 140 warmtepompen geplaatst sinds 2019. Gecontroleerd door Sam van Dijk, eigenaar.' Naam, rol, reden. Eén regel. Op de oude pagina stond dit niet. Het kost tien minuten en het is de meest overgeslagen stap van allemaal. Expertise.
@@ -54,7 +54,7 @@ Eén knop. 'Plan een beoordeling aan huis.' Geen drie knoppen, geen pop-up, geen
 Nu het eerlijke deel. Drie dingen. Eén: als ik de tabel inspecteer in de browser, zie je dat het een afbeelding is. Een plaatje. Een systeem leest daar niets uit. Dit is de eerste taak voor Van Dijk: de tabel als echte HTML-tabel, met kolomkoppen. Twee: de pagina verwijst nergens naar een bron van buiten, terwijl de uitspraak over isolatie en rendement op een publieke richtlijn rust. Noem die, met naam en jaar. Drie: de pagina zegt 'Amersfoort en omgeving' maar noemt de vijf plaatsnamen uit de bron van waarheid niet. Voor de lokale vragen in de prompt set scheelt dat één zin.
 
 **[13:20 Outro, talking head]**
-Wat neem je over? Niet de tekst. De volgorde: kop als klantvraag, antwoord in twee zinnen, eigen cijfers in een echte tabel met één zin methode, nuance per situatie, auteur met naam en reden, drie echte vragen, zichtbare datum, één volgende stap. Zeven dingen. In de volgende les kijken we naar twee van de drie zwakke punten: hoe je onderhoud zichtbaar maakt, en waarom verwijzen naar anderen je sterker maakt.
+Wat neem je over? Niet de tekst. De volgorde: kop als klantvraag, antwoord in twee zinnen, eigen cijfers in een echte tabel met één zin methode, nuance per woningtype, auteur met naam en reden, drie echte vragen, zichtbare datum, één volgende stap. Zeven dingen. In de volgende les kijken we naar twee van de drie zwakke punten: hoe je onderhoud zichtbaar maakt, en waarom verwijzen naar anderen je sterker maakt.
 
 ## Schermacties
 

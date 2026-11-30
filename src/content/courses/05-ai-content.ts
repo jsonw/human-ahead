@@ -8,7 +8,7 @@ export const aiContent: Course = {
   category: "content",
   level: "intermediate",
   hours: "6–8 uur",
-  outcome: "Na deze cursus heb je een herhaalbaar contentsysteem dat elke maand draait — in jouw stem.",
+  outcome: "Na deze cursus heb je een herhaalbaar contentsysteem dat elke maand draait, in jouw stem.",
   builds: "Contentplan van 30 dagen",
   description:
     "Meer content maken is met AI niet het probleem. Content maken die van jou is, dat is het werk. Deze cursus begint bij strategie, bouwt een stemprofiel dat AI kan volgen, behandelt tekst, beeld, video en audio, en eindigt bij een werkend productieproces: van idee tot publicatie tot hergebruik tot meting.",
@@ -94,7 +94,7 @@ export const aiContent: Course = {
       title: "Repurposing",
       promise: "Eén interview wordt tien contentstukken.",
       lessons: [
-        { slug: "van-een-expertinterview-naar-tien-stukken", scene: "interview-naar-tien-stukken", version: 2, title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, een verkoopblad en twee citaten — uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
+        { slug: "van-een-expertinterview-naar-tien-stukken", scene: "interview-naar-tien-stukken", version: 2, title: "Van één expertinterview naar tien stukken", kind: "build-with-me", minutes: 35, summary: "Bouw mee: artikel, LinkedIn-post, nieuwsbrief, FAQ, drie videoclips, een verkoopblad en twee citaten, allemaal uit één opname.", video: { provider: "placeholder", id: "c5-repurpose", durationSeconds: 2100 } },
       ],
       quiz: [
         { id: "c5m6q1", kind: "single", prompt: "Wat is de beste bron voor repurposing?", options: [{ id: "a", text: "Een al gegenereerd artikel" }, { id: "b", text: "Een echt gesprek of interview met eigen kennis en voorbeelden", correct: true }, { id: "c", text: "Een persbericht" }], explanation: "Repurposing, één bron omzetten in veel vormen, vermenigvuldigt wat erin zit. Steek er iets origineels in, dan komen er tien originele stukken uit. Steek er AI-tekst in, dan krijg je tien keer niets." },

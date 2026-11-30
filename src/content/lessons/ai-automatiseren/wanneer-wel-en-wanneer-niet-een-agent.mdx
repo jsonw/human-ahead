@@ -28,7 +28,7 @@ Een agent is zinvol bij open, variabele taken met lage foutkosten, waar een mens
 
 **4. Kan de agent zijn werk doen met alleen leestools?** Zoeken, lezen, samenvatten. Als het antwoord ja is, begin je daar, en blijf je daar tot maanden aan logs laten zien dat het goed gaat. Als het antwoord nee is ('hij moet ook kunnen aanmaken'), bouw je eerst de leesversie en voeg je schrijven toe als voorstel met bevestiging.
 
-**5. Heb je een logboek en een kostenplafond?** Elke tool-aanroep en elke keuze zichtbaar, en een maximum aan stappen en kosten per uitvoering. Zonder die twee is het antwoord 'nog niet', ongeacht hoe geschikt de taak is. Module 6 bouwt ze.
+**5. Heb je een logboek en een kostenplafond?** Elke tool-aanroep en elke keuze zichtbaar, en een maximum aan stappen en kosten per run. Zonder die twee is het antwoord 'nog niet', ongeacht hoe geschikt de taak is. Module 6 bouwt ze.
 
 <Callout kind="note" title="Nog niet is een volwaardig antwoord">
 De meeste processen in een klein bedrijf eindigen bij vraag 1 (workflow) of vraag 5 (nog niet). Dat is geen gebrek aan ambitie. Het betekent dat je weet wat je bouwt, en dat je de agent bewaart voor de plek waar hij echt iets toevoegt.
@@ -45,7 +45,7 @@ Drie soorten taken komen steeds terug als zinvolle agent-stap, allemaal binnen e
 ## Voorbeeld
 
 <ExampleBusiness id="mira">
-Mira overwoog een agent die elk intakegesprek voorbereidt: LinkedIn-profiel bekijken, het bedrijf opzoeken, de aanmeldtekst lezen en een gespreksopzet maken. Door de vijf vragen: 1, de stappen variëren per cliënt, dus niet in regels te vangen; 2, een fout is een scheve voorbereiding die zij leest, geen klantcontact; 3, ja, ze leest het vóór elk gesprek; 4, ja, alleen zoeken en lezen; 5, haar platform logt elke tool-aanroep en ze zette een plafond van tien stappen per uitvoering. Antwoord: ja, als agent-stap met alleen leestools. Wat ze bewust niet doet: de agent de bevestigingsmail laten sturen. Dat is vraag 2, en bij haar werk is dat eerste bericht het product.
+Mira overwoog een agent die elk intakegesprek voorbereidt: LinkedIn-profiel bekijken, het bedrijf opzoeken, de aanmeldtekst lezen en een gespreksopzet maken. Door de vijf vragen: 1, de stappen variëren per cliënt, dus niet in regels te vangen; 2, een fout is een scheve voorbereiding die zij leest, geen klantcontact; 3, ja, ze leest het vóór elk gesprek; 4, ja, alleen zoeken en lezen; 5, haar platform logt elke tool-aanroep en ze zette een plafond van tien stappen per run. Antwoord: ja, als agent-stap met alleen leestools. Wat ze bewust niet doet: de agent de bevestigingsmail laten sturen. Dat is vraag 2, en bij haar werk is dat eerste bericht het product.
 </ExampleBusiness>
 
 Het andere voorbeeld is net zo belangrijk. Van Dijk overwoog een agent die storingsmeldingen volledig afhandelt: lezen, monteur kiezen, inplannen, klant mailen. Vraag 1: de regels voor monteurkeuze zijn opschrijfbaar (regio, specialisme, beschikbaarheid). Vraag 2: inplannen en mailen raken de klant. Antwoord: workflow met een AI-stap voor classificatie, en de kantoormedewerker bevestigt de afspraak. De volgende les ontleedt wat er gebeurt als je die keuze andersom maakt.
@@ -62,7 +62,7 @@ Als je bij vraag 5 uitkomt met 'nog niet': dat is het huiswerk voor module 6.
 2. Wat is het verschil tussen 'nee' en 'nog niet' in deze beslisboom?
 3. Waarom begin je een agent met alleen leestools, ook als hij uiteindelijk moet kunnen aanmaken?
 
-*Antwoorden: 1 — alleen als agent-stap die onderzoekt of voorstelt, met een mens vóór de actie die de klant raakt; nooit als laatste stap. 2 — nee komt uit de taak zelf (vaste regels, of niemand leest het resultaat); nog niet komt uit wat jij nog niet hebt gebouwd (logboek, plafond) en kan later ja worden. 3 — een fout met leestools is een verkeerde samenvatting; met schrijftools een verkeerde actie. Je wilt eerst maanden logs zien voordat je dat risico toevoegt.*
+*Antwoorden: 1 — alleen als agent-stap die onderzoekt of voorstelt, met een mens vóór de actie die de klant raakt; nooit als laatste stap. 2 — nee komt uit de taak zelf (vaste regels, of niemand leest het resultaat); nog niet komt uit wat jij nog niet hebt gebouwd (logs, plafond) en kan later ja worden. 3 — een fout met leestools is een verkeerde samenvatting; met schrijftools een verkeerde actie. Je wilt eerst maanden logs zien voordat je dat risico toevoegt.*
 
 ## Samengevat
 

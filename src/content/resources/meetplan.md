@@ -73,9 +73,9 @@ Wat 'beter' betekent, vooraf: welke conversie ______________________, hoeveel ve
 
 ## 7. Wat kost een klant
 
-Grof en eerlijk: alle marketing- en verkoopkosten in een kwartaal, inclusief eigen uren tegen een redelijk uurtarief en tools, gedeeld door het aantal nieuwe klanten. Het getal betekent alleen iets naast wat een klant opbrengt over de hele relatie.
+Grof en eerlijk: alle marketing- en verkoopkosten in een kwartaal, inclusief eigen uren tegen een redelijk uurtarief en tools, gedeeld door het aantal nieuwe klanten. Het getal betekent alleen iets naast wat je per klant overhoudt over de hele relatie: je marge, niet je omzet. Wat je per klant overhoudt, moet hoger zijn dan wat een klant kost.
 
-Kosten per kwartaal: € ______   Nieuwe klanten: ______   CAC: € ______   Wat een klant gemiddeld opbrengt in het eerste jaar: € ______
+Kosten per kwartaal: € ______   Nieuwe klanten: ______   CAC: € ______   Marge per klant in het eerste jaar: € ______
 
 ## 8. Dag 10, 20 en 30
 

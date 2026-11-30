@@ -4,7 +4,7 @@
 - Waarom ze bij elkaar horen: ze vangen samen de storingen op die altijd komen.
 - Waar in de workflow elk van de vier zit, zodat je ze kunt tekenen vóór je bouwt.
 
-*In de animatie hierboven zie je waar ontdubbeling, retries, time-outs en het logboek in de workflow zitten en welke storing elk opvangt; hieronder de regels per onderdeel, het voorbeeld en de checklist.*
+*In de animatie hierboven zie je waar ontdubbeling, retries, time-outs en de logs in de workflow zitten en welke storing elk opvangt; hieronder de regels per onderdeel, het voorbeeld en de checklist.*
 
 ## Waarom dit belangrijk is
 
@@ -12,30 +12,32 @@ Een workflow die in de editor werkt, werkt onder ideale omstandigheden: één in
 
 ## De kern
 
-Elke storing in een workflow valt in een van drie soorten: iets antwoordt tijdelijk niet, iets antwoordt nooit, of iets komt twee keer binnen. Retries vangen de eerste op, time-outs de tweede, ontdubbeling de derde. Het logboek zorgt dat je achteraf weet welke van de drie het was.
+Elke storing in een workflow valt in een van drie soorten: iets antwoordt tijdelijk niet, iets antwoordt nooit, of iets komt twee keer binnen. Retries vangen de eerste op, time-outs de tweede, ontdubbeling de derde. De logs zorgen dat je achteraf weet welke van de drie het was.
 
 <WorkflowMap title="Waar de vier zitten" nodes={[
   { kind: "trigger", label: "Webhook: formulier" },
   { kind: "logic", label: "Ontdubbeling: inzending-id al gezien? → stop" },
   { kind: "action", label: "Log: ontvangen, id, tijdstip" },
-  { kind: "action", label: "CRM-aanroep met time-out 15 s en 3 retries" },
+  { kind: "action", label: "CRM-aanroep met time-out 15 s en maximaal 3 pogingen" },
   { kind: "action", label: "Log: resultaat, duur, status" },
-  { kind: "exception", label: "Na 3 retries → melding beheerder, in wachtrij" },
+  { kind: "exception", label: "Na 3 pogingen → melding beheerder, in wachtrij" },
 ]} />
 
 ### Retries: tijdelijk niet bereikbaar
 
-Een API die nu een 500 of 429 teruggeeft, werkt over tien seconden vaak weer. Een retry is simpelweg opnieuw proberen. Drie regels maken het verstandig:
+Een API die nu een 500 of 429 teruggeeft, werkt over een paar seconden vaak weer. Een retry is simpelweg opnieuw proberen. Drie regels maken het verstandig:
 
 - **Alleen bij tijdelijke fouten.** Een 500 (systeemfout) of 429 (te veel verzoeken) verdient een retry. Een 401 (sleutel klopt niet) of 404 (bestaat niet) niet; opnieuw proberen verandert daar niets aan en vervuilt je logs.
-- **Met oplopende wachttijd.** Eerst 10 seconden, dan 30, dan 90. Direct achter elkaar proberen bij een overbelast systeem maakt het erger.
-- **Beperkt aantal.** Drie is een goed getal. Daarna is het geen tijdelijke storing meer en gaat het naar het uitzonderingspad.
+- **Met een wachttijd ertussen.** Direct achter elkaar proberen bij een overbelast systeem maakt het erger.
+- **Beperkt aantal.** Drie pogingen is een goed getal. Daarna is het geen korte storing meer en gaat het naar het uitzonderingspad.
 
-De meeste platforms hebben per node een instelling voor retries en wachttijd. Gebruik die, en zet hem alleen aan op nodes die met externe systemen praten.
+De meeste platforms hebben per node een instelling voor retries. In n8n heet die **Retry On Fail**, in de instellingen van de node. Je kiest **Max Tries**: het aantal pogingen, maximaal 5. En **Wait Between Tries**: de wachttijd in milliseconden, maximaal 5000 (vijf seconden). Voor de CRM-aanroep: Max Tries 3, Wait Between Tries 5000. Zet de instelling alleen aan op nodes die met externe systemen praten.
+
+Twee dingen doet die ingebouwde retry niet. Hij wacht elke keer even lang, en hij probeert het bij elke fout opnieuw, ook bij een 401. Voor een korte hapering is dat genoeg. Duurt een storing langer, of geeft een dienst steeds 429, dan helpt steeds langer wachten, bijvoorbeeld 10, 30 en 90 seconden. In documentatie heet dat **backoff**: een overbelast systeem krijgt zo tijd om te herstellen. Backoff bouw je zelf. Zet **On Error** van de node op *Continue (using error output)*. Op de foutuitgang zet je een IF-node die de foutcode en een teller controleert: is het een 500, 429 of time-out en is de teller nog geen drie, dan gaat de run via een **Wait-node** (10, 30 of 90 seconden, afhankelijk van de teller) terug naar dezelfde stap. Anders, en bij 401 of 404 meteen, gaat hij naar het uitzonderingspad.
 
 ### Time-outs: nooit antwoord
 
-Zonder time-out wacht een node op een systeem dat niet antwoordt. Oneindig, of tot het platform ingrijpt. Ondertussen stapelen nieuwe inzendingen zich op en kost een uitvoering die niets doet wel geld. Een time-out is de afspraak: na zoveel seconden beschouwen we dit als mislukt.
+Zonder time-out wacht een node op een systeem dat niet antwoordt. Oneindig, of tot het platform ingrijpt. Ondertussen stapelen nieuwe inzendingen zich op en kost een run die niets doet wel geld. Een time-out is de afspraak: na zoveel seconden beschouwen we dit als mislukt.
 
 Een redelijke waarde hangt af van het systeem. Een CRM-aanroep: 15 tot 30 seconden. Een AI-stap die een lange tekst samenvat: 60 tot 120 seconden. Een time-out telt als tijdelijke fout en mag dus een retry krijgen.
 
@@ -43,13 +45,13 @@ Een redelijke waarde hangt af van het systeem. Een CRM-aanroep: 15 tot 30 second
 
 De meest voorkomende productiefout, en hij zit in module 3 al aangekondigd: webhooks vuren soms dubbel, formulieren worden twee keer verstuurd, een mail komt via twee routes binnen. Zonder ontdubbeling stuur je twee bevestigingen, maak je twee CRM-kaarten of plan je twee afspraken.
 
-De oplossing is in elke tool hetzelfde en staat in stap 2 van de animatie: een logica-blok direct na de trigger dat een uniek kenmerk kiest (inzending-id, ordernummer, bericht-id, of anders e-mailadres plus afgerond tijdstip plus de eerste vijftig tekens), bewaart wat het heeft gezien (een tabel met één kolom gezien-id's en een tijdstip volstaat) en controleert vóór het iets doet. Staat het kenmerk er al in: stop en log 'dubbel'. Het wegschrijven doe je vóór de acties, niet erna; anders zijn twee uitvoeringen vlak na elkaar allebei 'nieuw'.
+De oplossing is in elke tool hetzelfde en staat in stap 2 van de animatie: een logica-blok direct na de trigger dat een uniek kenmerk kiest (inzending-id, ordernummer, bericht-id, of anders e-mailadres plus afgerond tijdstip plus de eerste vijftig tekens), bewaart wat het heeft gezien (een tabel met één kolom gezien-id's en een tijdstip volstaat) en controleert vóór het iets doet. Staat het kenmerk er al in: stop en log 'dubbel'. Het wegschrijven doe je vóór de acties, niet erna; anders zijn twee runs vlak na elkaar allebei 'nieuw'.
 
 <MistakeCard mistake="Ontdubbelen op e-mailadres alleen, waardoor een klant die twee verschillende vragen stelt de tweede nooit beantwoord ziet." fix="Ontdubbel op wat de gebeurtenis uniek maakt: het inzending-id, of e-mailadres plus tijdvenster plus inhoud. En log wat je als dubbel afwijst, zodat je kunt controleren of de regel te streng is." />
 
 ### Logboek: weten wat er gebeurde
 
-Een log is een regel per uitvoering met: wanneer, welk uniek kenmerk, wat kwam binnen (samengevat), wat werd besloten, wat werd gedaan, en of het lukte. Niet de hele inhoud van elk bericht; wel genoeg om een vraag van een klant ('ik heb vorige week gemaild en nooit iets gehoord') in twee minuten te beantwoorden.
+Een log is een regel per run met: wanneer, welk uniek kenmerk, wat kwam binnen (samengevat), wat werd besloten, wat werd gedaan, en of het lukte. Niet de hele inhoud van elk bericht; wel genoeg om een vraag van een klant ('ik heb vorige week gemaild en nooit iets gehoord') in twee minuten te beantwoorden.
 
 Drie plekken waar je logt: direct na ontvangst (zodat je weet dat het binnenkwam, ook als de rest faalt), na elke beslissing (welk label gaf de AI-stap, welke route), en na elke actie richting een extern systeem (gelukt, mislukt, hoe lang duurde het). De eenvoudigste vorm is een rij in een spreadsheet; later kan dat een tabel in een database worden. Het ingebouwde uitvoeringslog van je platform helpt bij foutzoeken, maar is meestal na een paar dagen of weken weg en niet leesbaar voor een collega. Je eigen log blijft.
 
@@ -59,12 +61,12 @@ Een log met e-mailadressen en berichtinhoud is een verwerking van persoonsgegeve
 
 ## Zo werkt het
 
-Zo voeg je de vier toe aan een bestaande workflow, in de volgorde van de animatie: teken eerst (een O direct na de trigger, een T en een R bij elke node die met een extern systeem praat, een L na de trigger, na elke beslissing en na elke externe actie), bouw dan de ontdubbeling omdat die alles erachter beschermt, zet time-outs en retries op de externe nodes, bouw de log met één rij per uitvoering, en bouw als laatste het uitzonderingspad uit stap 5: melding met het unieke kenmerk en de laatste foutmelding, en de inzending in een wachtrij.
+Zo voeg je de vier toe aan een bestaande workflow, in de volgorde van de animatie: teken eerst (een O direct na de trigger, een T en een R bij elke node die met een extern systeem praat, een L na de trigger, na elke beslissing en na elke externe actie), bouw dan de ontdubbeling omdat die alles erachter beschermt, zet time-outs en retries op de externe nodes, bouw de log met één rij per run, en bouw als laatste het uitzonderingspad uit stap 5: melding met het unieke kenmerk en de laatste foutmelding, en de inzending in een wachtrij.
 
-Test elk onderdeel door de storing te veroorzaken: hetzelfde formulier twee keer versturen, een sleutel tijdelijk ongeldig maken (401: géén retry), een onbestaand adres gebruiken (time-out, retry, dan uitzondering). Na tien testrondes moet je uit de log alleen kunnen zeggen wat er met elke inzending is gebeurd.
+Test elk onderdeel door de storing te veroorzaken: hetzelfde formulier twee keer versturen, een sleutel tijdelijk ongeldig maken (401: in je eigen lus géén retry; met de ingebouwde retry eerst drie pogingen, dan het uitzonderingspad), een onbestaand adres gebruiken (time-out, retry, dan uitzondering). Na tien testrondes moet je uit de log alleen kunnen zeggen wat er met elke inzending is gebeurd.
 
 <ExampleBusiness id="studio-noord">
-De leadopvolging van Studio Noord kreeg deze vier er pas na een maand bij, na een avond waarin het CRM in onderhoud was. Zeven leads kwamen binnen, zeven CRM-aanroepen faalden, en de workflow ging gewoon door met de volgende stap: een melding in het teamkanaal met een lege CRM-link. Niemand merkte dat de leads nergens stonden tot een klant navroeg. Sinds de ombouw: ontdubbeling op inzending-id, drie retries met oplopende wachttijd op de CRM-node, een log-tabblad met één rij per lead, en een wachtrij voor wat na drie pogingen faalt. De eerste week vingen ze twee dubbele inzendingen en één CRM-storing op zonder dat iemand ernaar hoefde te kijken.
+De leadopvolging van Studio Noord kreeg deze vier er pas na een maand bij, na een avond waarin het CRM in onderhoud was. Zeven leads kwamen binnen, zeven CRM-aanroepen faalden, en de workflow ging gewoon door met de volgende stap: een melding in het teamkanaal met een lege CRM-link. Niemand merkte dat de leads nergens stonden tot een klant navroeg. Sinds de ombouw: ontdubbeling op inzending-id, maximaal drie pogingen met vijf seconden ertussen op de CRM-node, een log-tabblad met één rij per lead, en een wachtrij voor wat na drie pogingen faalt. De eerste week vingen ze twee dubbele inzendingen en één CRM-storing op zonder dat iemand ernaar hoefde te kijken.
 </ExampleBusiness>
 
 ## Human Ahead template
@@ -72,11 +74,11 @@ De leadopvolging van Studio Noord kreeg deze vier er pas na een maand bij, na ee
 <Checklist id="ai-automatiseren-retries-logging-timeouts-en-ontdubbeling-1" title="Vier dingen vóór productie" items={[
   "Ontdubbeling direct na de trigger, op een uniek kenmerk van de gebeurtenis, met de gezien-lijst weggeschreven vóór de acties",
   "Elke node die met een extern systeem praat heeft een time-out",
-  "Retries alleen bij tijdelijke fouten (500, 429, time-out), met oplopende wachttijd, maximaal drie",
-  "Geen retry bij 401 en 404; die gaan direct naar het uitzonderingspad",
-  "Eén logregel per uitvoering: tijdstip, uniek kenmerk, beslissing, actie, resultaat",
+  "Retries alleen bij tijdelijke fouten (500, 429, time-out), maximaal drie pogingen, met een wachttijd ertussen (ingebouwd vast, of oplopend met een Wait-node in een lus)",
+  "401 en 404 eindigen in het uitzonderingspad; bouw je een eigen lus, dan krijgen ze geen retry",
+  "Eén logregel per run: tijdstip, uniek kenmerk, beslissing, actie, resultaat",
   "Log bevat niet meer persoonsgegevens dan nodig en heeft een bewaartermijn",
-  "Wat na drie retries faalt, geeft een melding en komt in een wachtrij, niet in het niets",
+  "Wat na drie pogingen faalt, geeft een melding en komt in een wachtrij, niet in het niets",
   "Alle vier getest door ze te veroorzaken: dubbele inzending, ongeldige sleutel, onbereikbaar adres",
 ]} />
 
@@ -85,15 +87,15 @@ De leadopvolging van Studio Noord kreeg deze vier er pas na een maand bij, na ee
 1. Je workflow stuurt per lead een e-mail. Door een storing wordt de trigger drie keer afgevuurd. Wat had dit voorkomen?
 2. Waarom schrijf je het unieke kenmerk weg vóór de acties en niet erna?
 
-*Antwoorden: 1 — ontdubbeling op een uniek kenmerk van de lead, direct na de trigger. 2 — als twee uitvoeringen vlak na elkaar binnenkomen, zijn ze anders beide 'nieuw' en doen ze beide de acties.*
+*Antwoorden: 1 — ontdubbeling op een uniek kenmerk van de lead, direct na de trigger. 2 — als twee runs vlak na elkaar binnenkomen, zijn ze anders beide 'nieuw' en doen ze beide de acties.*
 
 ## Samengevat
 
-- Drie soorten storingen: tijdelijk niet bereikbaar (retries), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). Het logboek vertelt je achteraf welke.
-- Retries alleen bij tijdelijke fouten, met oplopende wachttijd, maximaal drie.
+- Drie soorten storingen: tijdelijk niet bereikbaar (retries), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). De logs vertellen je achteraf welke.
+- Retries alleen bij tijdelijke fouten, maximaal drie pogingen. De ingebouwde retry wacht steeds even lang; oplopend wachten (backoff) bouw je met een Wait-node in een lus.
 - Ontdubbeling is een logica-blok direct na de trigger op een uniek kenmerk; schrijf weg vóór je handelt.
-- Eén logregel per uitvoering, niet meer persoonsgegevens dan nodig, met bewaartermijn.
+- Eén logregel per run, niet meer persoonsgegevens dan nodig, met bewaartermijn.
 
 ## Volgende les
 
-Deze vier maken een workflow bestand tegen storingen in systemen. In **Menselijke goedkeuring, fallback en kosten** gaat het over de andere kant: waar een mens in de keten hoort, wat er gebeurt als een dienst langdurig uitvalt, en hoe je voorkomt dat één uitvoering een rekening zonder plafond wordt.
+Deze vier maken een workflow bestand tegen storingen in systemen. In **Menselijke goedkeuring, fallback en kosten** gaat het over de andere kant: waar een mens in de keten hoort, wat er gebeurt als een dienst langdurig uitvalt, en hoe je voorkomt dat één run een rekening zonder plafond wordt.

@@ -1,4 +1,4 @@
-# Deze chatbot klinkt goed, maar is onveilig — waarom?
+# Deze chatbot klinkt goed, maar is onveilig. Waarom?
 
 - Cursus: AI voor klantcontact · Module: Chatbots en assistenten · Les-slug: deze-chatbot-klinkt-goed-maar-is-onveilig
 - Doel: de kijker leert in één gesprek vijf onveilige patronen herkennen die een vriendelijke toon verbergt, en kan daarna elke bot of demo in drie minuten testen.

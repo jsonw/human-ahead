@@ -20,7 +20,7 @@ Dat betekent twee dingen. Je zes blokken uit module 1 passen in elk van deze too
   {
     title: "n8n",
     sub: "Node-editor, zelf te hosten of als cloud-dienst",
-    strong: ["Broncode openbaar; je kunt het op je eigen server draaien", "Veel vrijheid: eigen HTTP-aanroepen, code-stappen, complexe vertakkingen", "Cloud-variant rekent per workflow-uitvoering, niet per stap"],
+    strong: ["Broncode openbaar; je kunt het op je eigen server draaien", "Veel vrijheid: eigen HTTP-aanroepen, code-stappen, complexe vertakkingen", "Cloud-variant rekent per workflow-run, niet per stap"],
     weak: ["Zelf hosten betekent zelf updaten, back-uppen en beveiligen", "Steilere leercurve dan de twee andere", "Minder kant-en-klare koppelingen voor nicheprogramma's"],
     verdict: "Kies dit als gegevenslocatie een eis is of als je veel logica nodig hebt.",
   },
@@ -46,7 +46,7 @@ Prijzen en limieten veranderen regelmatig. Controleer de actuele voorwaarden van
 
 **Hosting.** Waar draait de workflow en waar staan de gegevens die erdoorheen gaan? Bij een cloud-platform staan ze bij de leverancier, meestal versleuteld, maar buiten je eigen beheer. Als je klantgegevens, personeelsgegevens of medische informatie verwerkt, is dit geen voorkeur maar een eis uit de AVG: je moet kunnen verantwoorden waar het staat en wie erbij kan. Een platform dat je zelf kunt hosten geeft die controle, tegen de prijs van beheer.
 
-**Prijsmodel.** Drie modellen kom je tegen: per taak of operatie (elke stap die draait telt), per uitvoering (elke keer dat de workflow start telt, hoeveel stappen er ook in zitten), en vast per maand of per server (zelf hosten). Het verschil wordt zichtbaar bij lange workflows en hoog volume. Een workflow van twaalf stappen die 500 keer per maand draait, is 6.000 operaties of 500 uitvoeringen. Reken per verwerking, niet per maand; in module 6 doen we dat precies.
+**Prijsmodel.** Drie modellen kom je tegen: per taak of operatie (elke stap die draait telt), per run (elke keer dat de workflow start telt, hoeveel stappen er ook in zitten), en vast per maand of per server (zelf hosten). Het verschil wordt zichtbaar bij lange workflows en hoog volume. Een workflow van twaalf stappen die 500 keer per maand draait, is 6.000 operaties of 500 runs. Reken per verwerking, niet per maand; in module 6 doen we dat precies.
 
 **Flexibiliteit.** Hoe ver kom je zonder dat een ontwikkelaar nodig is? Elke tool heeft een lijst kant-en-klare koppelingen. Zodra je systeem er niet bij staat, heb je een generieke HTTP-stap nodig die met de API van dat systeem praat (module 3). Sommige tools maken dat makkelijk, andere verstoppen het. Hetzelfde geldt voor code-stappen voor het geval dat je een berekening of bewerking nodig hebt die niet in een blokje past.
 
@@ -70,7 +70,7 @@ Van Dijk verwerkt storingsmeldingen met adressen, telefoonnummers en soms foto's
 
 <Checklist id="ai-automatiseren-n8n-make-en-zapier-achtige-platforms-1" title="Platformkeuze in zeven vinkjes" items={[
   "Welke gegevens gaan door de workflow, en mogen die buiten eigen beheer? (eis, geen voorkeur)",
-  "Hoeveel verwerkingen per maand, met hoeveel stappen? Doorgerekend in per taak, per uitvoering en vast",
+  "Hoeveel verwerkingen per maand, met hoeveel stappen? Doorgerekend in per taak, per run en vast",
   "Mijn drie tot vijf systemen: kant-en-klaar gekoppeld, of via API?",
   "Is er een generieke HTTP-stap en een code-stap voor als het blokje er niet is?",
   "Wat kost een drukke maand (dubbel volume) in dit prijsmodel?",
@@ -80,15 +80,15 @@ Van Dijk verwerkt storingsmeldingen met adressen, telefoonnummers en soms foto's
 
 ## Controleer jezelf
 
-1. Een workflow van tien stappen draait 800 keer per maand. Wat is het verschil tussen per operatie en per uitvoering rekenen?
+1. Een workflow van tien stappen draait 800 keer per maand. Wat is het verschil tussen per operatie en per run rekenen?
 2. Waarom is 'het aantal koppelingen' een slechte keuzebasis?
 
-*Antwoorden: 1 — per operatie tel je 8.000 operaties, per uitvoering 800; bij lange workflows en hoog volume loopt dat uiteen. 2 — je gebruikt er maar een handvol; het gaat erom of jouw systemen erbij zitten en of de rest via een HTTP-stap bereikbaar is.*
+*Antwoorden: 1 — per operatie tel je 8.000 operaties, per run 800; bij lange workflows en hoog volume loopt dat uiteen. 2 — je gebruikt er maar een handvol; het gaat erom of jouw systemen erbij zitten en of de rest via een HTTP-stap bereikbaar is.*
 
 ## Samengevat
 
 - Alle platforms bouwen dezelfde keten van trigger en acties; je zes blokken passen overal in.
-- Ze verschillen op drie assen: hosting (waar staan je gegevens), prijsmodel (per taak, per uitvoering, vast) en flexibiliteit (HTTP- en code-stappen).
+- Ze verschillen op drie assen: hosting (waar staan je gegevens), prijsmodel (per taak, per run, vast) en flexibiliteit (HTTP- en code-stappen).
 - Gegevenslocatie is een eis die vóór prijs en gemak komt.
 - Bouw hetzelfde proefje in twee tools, kies, en blijf minstens een jaar.
 

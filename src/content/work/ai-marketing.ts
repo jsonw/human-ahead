@@ -545,7 +545,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Zeer ontevreden: ja, fel" },
           { text: "Middengroep: nee, terwijl het vaak de grootste groep is" },
           { text: "Afhakers: in geen enkele bron" },
-          { text: "Dit heet **steekproefbias**: de bron is geen afspiegeling van al je klanten." },
+          { text: "Dit heet **selectiebias**, bij reviews ook zelfselectie: wie zelf kiest om te schrijven, is geen afspiegeling van al je klanten." },
         ],
       },
       {
@@ -1622,14 +1622,14 @@ export const work: Record<string, WorkInput> = {
       {
         step: "cac",
         at: "cac",
-        say: "CAC is grof en eerlijk, en betekent pas iets naast wat een klant opbrengt.",
+        say: "CAC is grof en eerlijk, en betekent pas iets naast wat je per klant overhoudt.",
         lines: [
           { text: "Dashboard oktober", head: true },
           { text: "9 aanvragen; LinkedIn 6, Google 2, direct 1, volgens last-click." },
           { text: "CAC", head: true, mark: "new" },
           { text: "Alle marketing- en verkoopkosten in een periode, **ook eigen uren** en tools", mark: "new" },
           { text: "Gedeeld door het aantal nieuwe klanten in die periode", mark: "new" },
-          { text: "Lezen naast de customer lifetime value: wat een klant over de hele relatie opbrengt", mark: "new" },
+          { text: "Lezen naast wat ik per klant overhoud: de **marge** over de hele relatie (CLV), niet de omzet", mark: "new" },
         ],
       },
       {
@@ -1640,7 +1640,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Dashboard oktober", head: true },
           { text: "9 aanvragen; LinkedIn 6, Google 2, direct 1, volgens last-click." },
           { text: "CAC", head: true },
-          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast opbrengst." },
+          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast marge per klant." },
           { text: "Hoe zeker is het?", head: true, mark: "new" },
           { text: "Totaal, aanvragen voor en na: **betrouwbaar**", mark: "new" },
           { text: "Per bron, grof: een indicatie", mark: "new" },
@@ -1654,7 +1654,7 @@ export const work: Record<string, WorkInput> = {
         say: "Mira vraagt het gewoon, in het eerste gesprek. Het antwoord is subjectief, maar zegt wat de klant overtuigde.",
         lines: [
           { text: "CAC", head: true },
-          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast opbrengst." },
+          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast marge per klant." },
           { text: "Hoe zeker is het?", head: true },
           { text: "Totaal betrouwbaar, per bron een indicatie, per uiting een gok." },
           { text: "Bronvraag", head: true, mark: "new" },
@@ -1668,7 +1668,7 @@ export const work: Record<string, WorkInput> = {
         say: "Een experiment in drie regels, en nooit twee tegelijk.",
         lines: [
           { text: "CAC", head: true },
-          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast opbrengst." },
+          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast marge per klant." },
           { text: "Hoe zeker is het?", head: true },
           { text: "Totaal betrouwbaar, per bron een indicatie, per uiting een gok." },
           { text: "Bronvraag", head: true },
@@ -1703,7 +1703,7 @@ export const work: Record<string, WorkInput> = {
         say: "De regels zijn compleet: grof maar eerlijk meten, de klant zelf vragen, en één experiment tegelijk.",
         lines: [
           { text: "CAC", head: true },
-          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast opbrengst.", mark: "key" },
+          { text: "Alle kosten, ook eigen uren, gedeeld door nieuwe klanten. Lezen naast marge per klant.", mark: "key" },
           { text: "Hoe zeker is het?", head: true },
           { text: "Totaal betrouwbaar, per bron een indicatie, per uiting een gok.", mark: "key" },
           { text: "Bronvraag", head: true },

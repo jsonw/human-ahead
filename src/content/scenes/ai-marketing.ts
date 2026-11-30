@@ -86,7 +86,7 @@ export const vierVragenScene = buildScene({
 
 export const reviewMiningScene = buildScene({
   id: "review-mining",
-  title: "Reviews uitpluizen: classificeren, tellen, lezen",
+  title: "Review mining en interviews samenvatten",
   opening: {
     about: "Hoe je met review mining honderden reviews en een handvol interviews terugbrengt tot thema's, pijnpunten en letterlijke klanttaal.",
     why: "Het probleem van je doelgroep haal je het best uit wat klanten al zeggen. Maar alleen als je het specifieke bewaart.",

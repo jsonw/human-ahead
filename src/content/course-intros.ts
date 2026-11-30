@@ -89,7 +89,7 @@ export const courseIntros: Record<string, CourseIntro> = {
       "Inventariseren welke AI-tools er al gebruikt worden, ook onofficieel",
       "Bepalen hoe ver je bedrijf is met AI, met een volwassenheidsmeting",
       "Afspraken maken over tools, gegevens en controle, ook voor privacy",
-      "De waarde van een toepassing doorrekenen, met nulmeting en aannames",
+      "Je eerste use case doorrekenen, met nulmeting en aannames",
       "Een roadmap voor 90 dagen maken: Nu, Volgende, Later",
     ],
     title: "Losse AI-tools zijn nog geen aanpak",

@@ -385,8 +385,8 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         kind: "compare",
         title: "De resultaten van Studio Noord, twee keer opgeschreven",
         at: "aandeel",
-        a: { label: "Met oordeel, zonder steekproef", tone: "weak", lines: ["Vermelding: 20% (oranje)", "Citatie: 9% (rood, slecht)"] },
-        b: { label: "Met steekproef, zonder oordeel", tone: "strong", lines: ["Vermelding: 12 van 60 (20%)", "Citatie: 5 van 60 (9%)"] },
+        a: { label: "Met oordeel, zonder steekproef", tone: "weak", lines: ["Vermelding: 20% (oranje)", "Citatie: 8% (rood, slecht)"] },
+        b: { label: "Met steekproef, zonder oordeel", tone: "strong", lines: ["Vermelding: 12 van 60 (20%)", "Citatie: 5 van 60 (8%)"] },
         takeaway: "Rechts zie je meteen hoeveel metingen achter het percentage zitten, en er staat geen kleur bij.",
       },
       body: [
@@ -396,7 +396,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
       ],
       story: [
         { at: "aandeel", flow: [["metingen", "aandeel", "data"]], tag: "definitie", say: "Twee getallen voor de hele set. Vermelding: je naam staat in het antwoord. Citatie: je pagina staat als bron onder het antwoord. Elk als 'x van 60' met het percentage erachter." },
-        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Zo ziet de lezer hoeveel metingen achter een percentage zitten. Antwoorden wisselen per keer, dus over zestig metingen is het een nulmeting, over acht een anekdote.", lines: ["Niet: Vermelding 20% (oranje), Citatie 9% (rood, slecht)", "Wel: Vermelding 12 van 60 (20%)", "Wel: Citatie 5 van 60 (9%)"] },
+        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Zo ziet de lezer hoeveel metingen achter een percentage zitten. Antwoorden wisselen per keer, dus over zestig metingen is het een nulmeting, over acht een anekdote.", lines: ["Niet: Vermelding 20% (oranje), Citatie 8% (rood, slecht)", "Wel: Vermelding 12 van 60 (20%)", "Wel: Citatie 5 van 60 (8%)"] },
         { at: "aandeel", highlight: ["aandeel"], tag: "let-op", say: "Geen kleuren, geen stoplichten, geen 'goed' of 'slecht'. Bij een eerste meting heb je nog niets om mee te vergelijken, dus je weet nog niet wat goed is." },
       ],
     },
@@ -475,18 +475,18 @@ export const mijnAiVisibilityBaselineScene = buildScene({
         takeaway: "Op de dienst die hen onderscheidt, kwamen ze in geen enkel antwoord voor.",
       },
       body: [
-        "Vermelding 12 van 60 (20%), citatie 5 van 60 (9%), alle vijf citaties naar de kostenpagina voor kleine kantoren. Twee grote landelijke inrichters in 41 van 60 antwoorden, één Rotterdamse concurrent in 18. Op de twee vragen over hergebruik van bestaand meubilair werd Studio Noord in geen enkel antwoord genoemd, terwijl dat hun onderscheidende dienst is. Er was over hergebruik één artikel, zonder eigen cijfers. Bevinding gelabeld 'module 9'.",
+        "Vermelding 12 van 60 (20%), citatie 5 van 60 (8%), alle vijf citaties naar de kostenpagina voor kleine kantoren. Twee grote landelijke inrichters in 41 van 60 antwoorden, één Rotterdamse concurrent in 18. Op de twee vragen over hergebruik van bestaand meubilair werd Studio Noord in geen enkel antwoord genoemd, terwijl dat hun onderscheidende dienst is. Er was over hergebruik één artikel, zonder eigen cijfers. Bevinding gelabeld 'module 9'.",
         "Wat je hieruit leest, is niet of 20% goed of slecht is. Je leest de verdeling. Alle citaties naar één pagina betekent dat de rest van de site als bron nog niet meedoet. En wie ontbreekt op de dienst die hem onderscheidt, weet waar het eerste werk ligt.",
       ],
       callout: { title: "Studio Noord, drie maanden later", body: "Met dezelfde set: 38% en 25%. Het eerste getal was alleen leesbaar omdat het tweede op dezelfde manier was gemeten." },
       story: [
-        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Studio Noord wordt in een vijfde van de metingen genoemd. Alle citaties gaan naar één pagina, dus de rest van de site doet als bron nog niet mee.", lines: ["Vermelding: 12 van 60 (20%)", "Citatie: 5 van 60 (9%), alle vijf naar de kostenpagina voor kleine kantoren", "Twee grote landelijke inrichters: in 41 van 60 antwoorden"] },
+        { at: "aandeel", state: { aandeel: "ok" }, tag: "meting", say: "Studio Noord wordt in een vijfde van de metingen genoemd. Alle citaties gaan naar één pagina, dus de rest van de site doet als bron nog niet mee.", lines: ["Vermelding: 12 van 60 (20%)", "Citatie: 5 van 60 (8%), alle vijf naar de kostenpagina voor kleine kantoren", "Twee grote landelijke inrichters: in 41 van 60 antwoorden"] },
         { at: "bevindingen", state: { bevindingen: "warn" }, highlight: ["bevindingen"], tag: "voorbeeld", say: "Op de vragen over hergebruik van bestaand meubilair wordt Studio Noord nergens genoemd. Juist dat is hun onderscheidende dienst, en er stond maar één artikel over, zonder eigen cijfers.", lines: ["Vraag: 'Welk bureau in Rotterdam richt een kantoor in met het meubilair dat we al hebben?'", "Antwoord: twee landelijke inrichters. Studio Noord niet genoemd.", "Bevinding, gelabeld: module 9"] },
         { at: "aandeel", tag: "meting", say: "Drie maanden later, met dezelfde set: 38% en 25%. Dat getal zegt alleen iets omdat het op dezelfde manier is gemeten: dezelfde vragen, dezelfde assistenten, hetzelfde protocol." },
       ],
       metrics: [
         { id: "vermelding", label: "Vermelding", value: "12 van 60 (20%)" },
-        { id: "citatie", label: "Citatie", value: "5 van 60 (9%)" },
+        { id: "citatie", label: "Citatie", value: "5 van 60 (8%)" },
       ],
     },
     {
@@ -1778,7 +1778,7 @@ export const watJeNietKuntWetenScene = buildScene({
         title: "De rij in Mira's raster die niet klopt",
         at: "jij",
         name: "Benchmark Mira Coaching · één concurrent",
-        lines: ["Concurrent: lager op zes van zeven factoren", "Citaties: 8 van 60", "Mira: 5 van 60", "Verklaring: ?"],
+        lines: ["Concurrent: op alle zeven factoren gelijk of lager", "Citaties: 8 van 60", "Mira: 5 van 60", "Verklaring: ?"],
         highlight: [3],
         takeaway: "Lager op bijna alles en toch vaker de bron. Dat vraagt om een verklaring die je niet hebt.",
       },
@@ -1787,7 +1787,7 @@ export const watJeNietKuntWetenScene = buildScene({
         "Dat voelt als een gat dat gevuld moet worden, en er is een hele markt die het graag voor je vult: gegarandeerde vermeldingen, geheime rankingfactoren, 'wij weten hoe het algoritme werkt'. Wie zegt het algoritme te kennen, raadt. De boodschap van deze les is kort: werk met wat je kunt zien, benoem wat je niet weet, en koop geen zekerheid die niet bestaat.",
       ],
       story: [
-        { at: "jij", show: ["jij"], tag: "meting", say: "Een concurrent scoort op zes van zeven factoren lager dan Mira: een dunne pagina, geen auteur, geen datum, geen cijfers. Toch wordt hij vaker als bron gekozen.", lines: ["Concurrent: 8 van 60 citaties", "Mira: 5 van 60 citaties", "Verklaring: ?"] },
+        { at: "jij", show: ["jij"], tag: "meting", say: "Een concurrent scoort op alle zeven factoren gelijk of lager dan Mira: een dunne pagina, geen auteur, geen datum, geen cijfers. Toch wordt hij vaker als bron gekozen.", lines: ["Concurrent: 8 van 60 citaties", "Mira: 5 van 60 citaties", "Verklaring: ?"] },
         { at: "assistent", flow: [{ from: "jij", to: "assistent", kind: "exchange", tone: "request" }], state: { assistent: "busy" }, tag: "let-op", say: "Dat voelt als een gat, en er zijn partijen die het graag voor je vullen. Maar wie van buitenaf zegt de weging te kennen, raadt." },
       ],
     },
@@ -1920,14 +1920,14 @@ export const watJeNietKuntWetenScene = buildScene({
         at: "jij",
         head: ["Moment", "De concurrent", "Wat Mira deed"],
         rows: [
-          ["Benchmark", "8 van 60, lager op zes van zeven factoren", "schreef 'onverklaard, oktober' in de cel"],
+          ["Benchmark", "8 van 60, op alle zeven factoren gelijk of lager", "schreef 'onverklaard, oktober' in de cel"],
           ["Het bureau belt", "verklaring met garantie", "plan niet aangepast"],
           ["Twee rondes later", "2 van 60, pagina niet veranderd", "eigen artikel voor het eerst geciteerd"],
         ],
         takeaway: "Het verschil verdween vanzelf, en een verzonnen verklaring had haar plan alleen omgegooid.",
       },
       body: [
-        "In Mira's benchmark stond een coach die op zes van zeven factoren lager scoorde en toch in acht van de zestig antwoorden werd geciteerd, Mira in vijf. Een bureau bood een verklaring aan, met garantie. Mira schreef 'onverklaard, oktober' in de cel en veranderde niets aan haar plan. Twee rondes later stond de concurrent in twee van de zestig antwoorden; niets aan die pagina was veranderd.",
+        "In Mira's benchmark stond een coach die op alle zeven factoren gelijk of lager scoorde en toch in acht van de zestig antwoorden werd geciteerd, Mira in vijf. Een bureau bood een verklaring aan, met garantie. Mira schreef 'onverklaard, oktober' in de cel en veranderde niets aan haar plan. Twee rondes later stond de concurrent in twee van de zestig antwoorden; niets aan die pagina was veranderd.",
         "De les was niet dat de concurrent een truc had. Wat het verschil veroorzaakte, weet ze nog steeds niet. Vaak is het een systeem dat tijdelijk anders koos, en dat kun je van buiten niet zien. Had Mira haar plan op de verklaring van het bureau gebouwd, dan had ze drie maanden aan iets gewerkt dat ze niet kon controleren.",
       ],
       callout: { title: "Mira Coaching", body: "In dezelfde periode werd haar eigen artikel met de cijfers uit zestig trajecten voor het eerst geciteerd. Of dat door haar werk kwam, kan ze niet bewijzen. Wel weet ze dat ze aan iets controleerbaars werkte." },
@@ -1954,7 +1954,7 @@ export const watJeNietKuntWetenScene = buildScene({
         lines: ["Scores: op alle zeven factoren gelijk of lager dan jij", "Citaties: vaker dan jij", "Notitie: [nog leeg]"],
         highlight: [2],
       },
-      body: ["Een concurrent scoort lager op alle zeven factoren en wordt toch vaker geciteerd. Wat schrijf je op, en wat doe je?"],
+      body: ["Een concurrent scoort op alle zeven factoren gelijk of lager en wordt toch vaker geciteerd. Wat schrijf je op, en wat doe je?"],
       story: [
         { at: "jij", tag: "vraag", say: "Een concurrent scoort op alle zeven factoren gelijk of lager dan jij, en wordt toch vaker geciteerd. Wat schrijf je op?", lines: ["Scores: op alle zeven factoren gelijk of lager", "Citaties: vaker dan jij", "Notitie: nog leeg"] },
       ],
@@ -2157,14 +2157,14 @@ export const vanAuditNaarActieplanScene = buildScene({
         rows: [
           ["Bedrijfsbeschrijving identiek op zes kanalen", "een dag", "module 8", "Sam, dag 5"],
           ["Organization-schema met sameAs", "een uur", "module 5", "de webbouwer, dag 7"],
-          ["Cluster hergebruik met cijfers uit veertig projecten", "weken", "module 3 en 9", "blok 2"],
+          ["Cluster hergebruik met besparingscijfers", "weken", "module 3 en 9", "blok 2"],
         ],
         takeaway: "Alle drie hoge impact, en elk met een les en een eigenaar of blok.",
       },
-      body: ["Studio Noord telde 22 bevindingen en maakte er 17 taken van. De top drie, allemaal hoog: de bedrijfsbeschrijving identiek op zes kanalen (een dag, module 8, Sam, dag 5); Organization-schema met sameAs (een uur, module 5, de webbouwer, dag 7); en het cluster hergebruik met de besparingscijfers uit veertig projecten (weken, module 3 en 9, blok 2)."],
+      body: ["Studio Noord telde 22 bevindingen en maakte er 17 taken van. De top drie, allemaal hoog: de bedrijfsbeschrijving identiek op zes kanalen (een dag, module 8, Sam, dag 5); Organization-schema met sameAs (een uur, module 5, de webbouwer, dag 7); en het cluster hergebruik met de besparingscijfers uit eigen projecten (weken, module 3 en 9, blok 2)."],
       callout: { title: "Studio Noord", body: "Breadcrumbs: laag, een uur, blok 3, in een gat. Vijf taken gingen naar 'na dag 90', waaronder de Engelstalige versie. Twaalf taken, drie blokken, elke taak een les en een datum." },
       story: [
-        { at: "plan", highlight: ["plan"], tag: "voorbeeld", say: "Studio Noord maakte van 22 bevindingen 17 taken: sommige bevindingen vielen samen in één taak. De top drie heeft allemaal hoge impact.", lines: ["Beschrijving gelijk op zes kanalen: een dag, module 8, Sam, dag 5", "Organization-schema met sameAs: een uur, module 5, de webbouwer, dag 7", "Cluster hergebruik met cijfers uit veertig projecten: weken, module 3 en 9, blok 2"] },
+        { at: "plan", highlight: ["plan"], tag: "voorbeeld", say: "Studio Noord maakte van 22 bevindingen 17 taken: sommige bevindingen vielen samen in één taak. De top drie heeft allemaal hoge impact.", lines: ["Beschrijving gelijk op zes kanalen: een dag, module 8, Sam, dag 5", "Organization-schema met sameAs: een uur, module 5, de webbouwer, dag 7", "Cluster hergebruik met besparingscijfers: weken, module 3 en 9, blok 2"] },
         { at: "plan", tag: "voorbeeld", say: "Breadcrumbs kregen een gat in blok 3. Vijf taken gingen naar 'na dag 90', waaronder de Engelstalige versie.", lines: ["In het plan: 12 van de 17 taken, in drie blokken", "Elke taak met een les en een datum"] },
       ],
       metrics: [
@@ -2444,7 +2444,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     "Drie tests: overdracht, maand, bewijs. Her-audit op dag 91.",
   ],
   objects: grid([
-    { id: "seo", kind: "report", label: "SEO-nulmeting", sub: "Studio Noord: ruim 1.500", about: "Je organische zoekverkeer per maand, het referentiepunt waar de AI-cijfers tegen afsteken." },
+    { id: "seo", kind: "report", label: "SEO-nulmeting", sub: "Studio Noord: ruim 1.500", about: "Je organische sessies per maand uit analytics, het referentiepunt waar de AI-cijfers tegen afsteken." },
     { id: "referral", kind: "browser", label: "AI-verkeer", sub: "minstens 312", about: "Het aantal bezoeken uit herkenbare AI-bronnen in 90 dagen (in GA4 een referral met een AI-dienst als bron), altijd met 'minstens'." },
     { id: "visibility", kind: "spreadsheet", label: "Zichtbaarheid", sub: "genoemd 12 van 60", about: "Hoe vaak je in de zestig metingen genoemd en geciteerd werd." },
     { id: "benchmark", kind: "crowd", label: "Benchmark", sub: "verliest op onderwerpdekking", about: "Het raster uit module 10, met de factor waarop je verliest en de cellen die onverklaard bleven." },
@@ -2500,19 +2500,19 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         at: "referral",
         head: ["Nulmeting", "Studio Noord", "Zo opgeschreven"],
         rows: [
-          ["SEO", "ruim 1.500 organische sessies per maand", "klikken en vertoningen per maand"],
+          ["SEO", "ruim 1.500 organische sessies per maand", "organische sessies per maand, uit analytics"],
           ["AI-verkeer", "minstens 312", "per bron, 90 dagen, 'minstens'"],
           ["AI-zichtbaarheid", "genoemd 12 van 60 (20%)", "x van 60 (y%), document ongewijzigd"],
         ],
         takeaway: "Elk getal heeft zijn eigen schrijfwijze, zodat niemand ze door elkaar haalt.",
       },
       body: [
-        "SEO-nulmeting: klikken en vertoningen uit organisch zoeken per maand, de tien sterkste pagina's en zoekopdrachten, en de technische status in vier regels: crawlbaar, sitemap aanwezig, kernpagina's bereikbaar, laadtijd acceptabel. Het referentiepunt waar de rest tegen afsteekt. Zonder dit getal zie je straks niet of AI-zoeken iets verschuift.",
+        "SEO-nulmeting: organische sessies per maand uit analytics, want die zet je straks naast je AI-sessies. Uit Search Console komen klikken en vertoningen erbij, met de tien sterkste pagina's en zoekopdrachten. En de technische status in vier regels: crawlbaar, sitemap aanwezig, kernpagina's bereikbaar, laadtijd acceptabel. Het referentiepunt waar de rest tegen afsteekt. Zonder dit getal zie je straks niet of AI-zoeken iets verschuift.",
         "Nulmeting van AI-verkeer: sessies in 90 dagen, per bron, met 'minstens' voor elk aantal. Dit is bezoek dat GA4 als referral boekt, met een AI-dienst als bron. Nulmeting van AI-zichtbaarheid: het document uit module 7, ongewijzigd, met vermelding en citatie als 'x van 60 (y%)', gemeten met dezelfde prompt set.",
         "Elk getal houdt zijn eigen schrijfwijze. Zo haalt niemand bezoek en zichtbaarheid door elkaar: 312 sessies en 12 van 60 metingen zijn verschillende dingen.",
       ],
       story: [
-        { at: "seo", state: { seo: "ok" }, tag: "meting", say: "De SEO-nulmeting is het referentiepunt waar de AI-cijfers tegen afsteken: klikken en vertoningen per maand.", lines: ["Studio Noord: ruim 1.500 organische sessies per maand", "Plus de tien sterkste pagina's en zoekopdrachten", "Plus de technische status in vier regels"] },
+        { at: "seo", state: { seo: "ok" }, tag: "meting", say: "De SEO-nulmeting is het referentiepunt waar de AI-cijfers tegen afsteken: organische sessies per maand, uit analytics.", lines: ["Studio Noord: ruim 1.500 organische sessies per maand", "Plus uit Search Console: de tien sterkste pagina's en zoekopdrachten", "Plus de technische status in vier regels"] },
         { at: "referral", state: { referral: "ok" }, tag: "meting", say: "De nulmeting van AI-verkeer: sessies uit AI-bronnen in 90 dagen, per bron, met 'minstens' ervoor. In GA4 is dat een referral met een AI-dienst als bron.", lines: ["Studio Noord: minstens 312"] },
         { at: "visibility", state: { visibility: "ok" }, tag: "meting", say: "De nulmeting van AI-zichtbaarheid is het document uit module 7, ongewijzigd, gemeten met je vaste prompt set. Vermelding en citatie als 'x van 60'.", lines: ["Studio Noord: genoemd 12 van 60 (20%)"] },
       ],
@@ -2585,7 +2585,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         at: "dashboard",
         head: ["Kolom", "Maart"],
         rows: [
-          ["Organisch zoekverkeer", "ruim 1.500"],
+          ["Organische sessies", "ruim 1.500"],
           ["AI-verkeer", "minstens 312"],
           ["Vermelding", "12 van 60"],
           ["Citatie", "5 van 60"],
@@ -2594,12 +2594,12 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         takeaway: "Vijf losse getallen onder elkaar, en nergens een totaalscore.",
       },
       body: [
-        "Eén rij per maand, vijf kolommen: organisch zoekverkeer, AI-verkeer (minstens), vermelding (x van 60), citatie (x van 60), auditscore per pagina. Vul de eerste rij met de nulmetingen en hang het aan de maandafspraak. Bovenaan: 'Conclusies na drie rijen, niet na één.'",
+        "Eén rij per maand, vijf kolommen: organische sessies, AI-verkeer (minstens), vermelding (x van 60), citatie (x van 60), auditscore per pagina. Vul de eerste rij met de nulmetingen en hang het aan de maandafspraak. Bovenaan: 'Conclusies na drie rijen, niet na één.'",
         "Vijf losse getallen, omdat ze verschillende dingen meten. AI-verkeer kan dalen terwijl je vaker genoemd wordt, bijvoorbeeld als meer mensen het antwoord lezen zonder door te klikken. Een totaalscore zou dat verschil wegpoetsen, en juist dat verschil vertelt je iets.",
       ],
       callout: { title: "Vijf losse getallen", body: "Niet optellen, niet middelen, geen 'AI-score van 61'. Verkeer en zichtbaarheid zijn verschillende dingen, en de auditscore is een meetlat voor je pagina's, geen uitkomst." },
       story: [
-        { at: "dashboard", flow: [["seo", "dashboard", "data"], ["referral", "dashboard", "data"], ["visibility", "dashboard", "data"], ["audit", "dashboard", "data"]], tag: "meting", say: "Eén rij per maand, vijf kolommen. De eerste rij vul je met je nulmetingen.", lines: ["Organisch zoekverkeer: ruim 1.500", "AI-verkeer: minstens 312", "Vermelding 12 van 60, citatie 5 van 60", "Auditscore per pagina: 68, 54 en 71"] },
+        { at: "dashboard", flow: [["seo", "dashboard", "data"], ["referral", "dashboard", "data"], ["visibility", "dashboard", "data"], ["audit", "dashboard", "data"]], tag: "meting", say: "Eén rij per maand, vijf kolommen. De eerste rij vul je met je nulmetingen.", lines: ["Organische sessies: ruim 1.500", "AI-verkeer: minstens 312", "Vermelding 12 van 60, citatie 5 van 60", "Auditscore per pagina: 68, 54 en 71"] },
         { at: "dashboard", tag: "let-op", say: "Niet optellen, niet middelen, geen 'AI-score van 61'. Verkeer en zichtbaarheid zijn verschillende dingen: je kunt vaker genoemd worden terwijl er minder mensen doorklikken." },
         { at: "dashboard", flow: [{ from: "plan", to: "dashboard", kind: "dependency", tone: "event" }], state: { dashboard: "ok" }, say: "Hang het dashboard aan je maandafspraak, met bovenaan: 'Conclusies na drie rijen, niet na één.'" },
       ],
@@ -2621,7 +2621,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
       body: ["Eerste rij: organisch ruim 1.500 sessies per maand, AI-verkeer minstens 312, vermelding 12 van 60, citatie 5 van 60, audit 68, 54 en 71. Plan: blok 1 bedrijfsbeschrijving en schema, blok 2 drie clusterpagina's met de besparingscijfers, blok 3 reviews en branchevermeldingen. Her-audit dag 91."],
       callout: { title: "Studio Noord, drie maanden later", body: "Vermelding 38%, citatie 25%, de clusterpagina's twee keer geciteerd. Niet elke verwachting klopte; de reviews leverden in de metingen niets zichtbaars op. Dat stond ook in het document, en daarom was het bruikbaar." },
       story: [
-        { at: "dashboard", highlight: ["dashboard"], tag: "meting", say: "Drie maanden later, met dezelfde prompt set, waren vermelding en citatie gestegen. De clusterpagina's werden twee keer geciteerd.", lines: ["Vermelding: van 12 van 60 (20%) naar 38%", "Citatie: van 5 van 60 (9%) naar 25%"] },
+        { at: "dashboard", highlight: ["dashboard"], tag: "meting", say: "Drie maanden later, met dezelfde prompt set, waren vermelding en citatie gestegen. De clusterpagina's werden twee keer geciteerd.", lines: ["Vermelding: van 12 van 60 (20%) naar 38%", "Citatie: van 5 van 60 (8%) naar 25%"] },
         { at: "plan", tag: "let-op", say: "Niet elke verwachting klopte. De reviews leverden in de metingen niets zichtbaars op. Dat stond ook in het document, en daarom was het bruikbaar.", lines: ["Vooraf: blok 3, reviews leveren vermelding op", "Later: niets zichtbaars in de metingen"] },
       ],
       metrics: [

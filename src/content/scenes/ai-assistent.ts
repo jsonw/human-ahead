@@ -206,7 +206,7 @@ export const aiAssistentScene = defineScene({
     },
     {
       id: "antwoord",
-      title: "Het antwoord komt terug — op basis van wat er in het venster zat",
+      title: "Het antwoord komt terug, op basis van wat er in het venster zat",
       badge: "voorbeeld",
       lead: "Het antwoord komt terug. Kijk waar elk deel vandaan komt.",
       takeaway: "Het antwoord is niet slimmer dan wat er in het venster zat.",

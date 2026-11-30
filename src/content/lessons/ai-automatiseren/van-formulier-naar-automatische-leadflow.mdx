@@ -37,7 +37,7 @@ De ontdubbeling schrijft het id weg vóórdat er verder iets gebeurt. Je ziet wa
 </WatchPoint>
 
 <BuildStep n={2} title="Kwalificatie: één AI-stap, twee vragen" minutes={7}>
-Eén AI-node doet classificeren en extraheren tegelijk, met een strak gedefinieerde antwoordvorm: vijf regels, elk een veld. De sleutel komt uit de sleutelopslag, de temperatuur staat zo laag mogelijk, en het bericht wordt afgeknipt op 3.000 tekens voordat het naar het model gaat.
+Eén AI-node doet classificeren en extraheren tegelijk, met een strak gedefinieerde antwoordvorm: vijf regels, elk een veld. De sleutel komt uit de credentials, de temperatuur staat zo laag mogelijk, en het bericht wordt afgeknipt op 3.000 tekens voordat het naar het model gaat.
 
 <PromptBlock title="Kwalificatie-instructie leadopvolging" goal="Classificeert de aanvraag en haalt vier velden eruit, in een vaste vorm die de volgende node regel voor regel kan lezen." variables={["naam", "bedrijf", "bericht"]}>
 Je kwalificeert aanvragen die binnenkomen via het contactformulier van Studio Noord, een interieurontwerpstudio in Rotterdam die kantoren en winkels inricht voor het MKB.
@@ -67,7 +67,7 @@ De node erna leest de vijf regels uit en controleert of CATEGORIE een van de vij
 <BuildStep n={3} title="Routeren en het CRM bijwerken" minutes={6}>
 Een vertakking op CATEGORIE. LEVERANCIER: log en stop. PARTICULIER: een vriendelijk standaardconcept dat uitlegt dat Studio Noord alleen zakelijk werkt, in de concepten-map; geen CRM. ONZEKER: melding in het teamkanaal met het volledige bericht en de tekst 'niet ingedeeld, lees zelf'; geen CRM, geen concept. OFFERTE en VRAAG gaan door.
 
-De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een time-out van 20 seconden en drie retries met oplopende wachttijd. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
+De CRM-stap zoekt eerst op e-mailadres. Bestaat het contact: voeg een notitie toe met de aanvraag en het label. Bestaat het niet: maak het aan met naam, bedrijf, e-mail, telefoon, bron 'website' en de geëxtraheerde velden als eigenschappen. Op deze node staan een time-out van 20 seconden en Retry On Fail met Max Tries 3 en Wait Between Tries 5000: drie pogingen, vijf seconden ertussen. Faalt het alsnog: de inzending gaat naar het tabblad 'wachtrij' en er gaat een melding naar het storingskanaal.
 </BuildStep>
 
 <WatchPoint at="15:40">
@@ -94,7 +94,7 @@ Het concept gaat via de mailkoppeling naar de concepten-map van Sam, als nieuw c
 <BuildStep n={5} title="Interne melding en opvolgtaak" minutes={4}>
 Een bericht in het teamkanaal: label, naam, bedrijf, type ruimte, locatie, en twee links: het CRM-contact en het concept. Daarna een taak in het projectsysteem van Studio Noord: 'Opvolgen: aanvraag van [bedrijf]', toegewezen aan Sam bij OFFERTE en aan de officemanager bij VRAAG, deadline de volgende werkdag. De laatste logregel: concept aangemaakt, melding verstuurd, taak-id.
 
-Daarmee is de uitvoering klaar. Sam opent 's ochtends zijn concepten-map, leest, past een zin aan en verstuurt. Dat is de goedkeuringsstap: zijn eigen mailprogramma.
+Daarmee is de run klaar. Sam opent 's ochtends zijn concepten-map, leest, past een zin aan en verstuurt. Dat is de goedkeuringsstap: zijn eigen mailprogramma.
 </BuildStep>
 
 <WatchPoint at="26:30">
@@ -102,7 +102,7 @@ De test met twintig echte aanvragen uit de afgelopen maand. Zeventien keer het j
 </WatchPoint>
 
 <BuildStep n={6} title="Monitoring en live" minutes={4}>
-Het laatste deel bouwt de dagelijkse samenvatting (uitvoeringen, per label, onzeker, uitzonderingen, wachtrij, dubbel) met het stilte-alarm bij nul uitvoeringen, en test de noodstop: cel op UIT, inzending, logregel 'gestopt', niets anders. Daarna gaat de workflow aan, wordt het productieadres in het formulier gezet, en komt de eerste echte lead binnen.
+Het laatste deel bouwt de dagelijkse samenvatting (runs, per label, onzeker, uitzonderingen, wachtrij, dubbel) met het stilte-alarm bij nul runs, en test de noodstop: cel op UIT, inzending, logregel 'gestopt', niets anders. Daarna gaat de workflow aan, wordt het productieadres in het formulier gezet, en komt de eerste echte lead binnen.
 </BuildStep>
 
 <Callout kind="tip" title="Wat je in deze dertig minuten niet zag">

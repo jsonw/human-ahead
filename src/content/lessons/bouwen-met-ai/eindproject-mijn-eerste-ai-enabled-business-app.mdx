@@ -28,7 +28,7 @@ Gebruik het sjabloon App-specificatie bij deze cursus. Zes kopjes, elk met een a
 - **Gebruikers:** welke rollen, hoeveel mensen per rol, en wat elke rol moet kunnen.
 - **Gegevens:** welke soorten dingen (tabellen) zitten erin, en hoe hangen ze samen. Nog geen kolommen; dat komt in stap 2.
 - **Rechten:** per rol en per soort gegeven: lezen, toevoegen, wijzigen, verwijderen. Schrijf het als zinnen: 'Een klant ziet alleen zijn eigen dossier.'
-- **AI-stap:** wat doet het model precies, met welke invoer, en wat gebeurt er met de uitkomst vóór een mens hem ziet? Welke beslissing blijft bij een mens?
+- **AI-stap:** wat doet het model precies, met welke input, en wat gebeurt er met de output vóór een mens hem ziet? Welke beslissing blijft bij een mens?
 - **Risico's:** wat kan er misgaan met gegevens, met geld, met vertrouwen? En wat doe je om het te voorkomen of te beperken?
 
 Laat de specificatie lezen door een collega of een assistent met de vraag: 'Welke vraag zou een ontwikkelaar hierover nog stellen?' Verwerk de antwoorden.
@@ -39,7 +39,7 @@ Als je bij rechten alleen 'iedereen mag alles' kunt opschrijven, is dat ofwel ec
 </WatchPoint>
 
 <BuildStep n={2} title="Werk het datamodel met rechten uit" minutes={45}>
-Gebruik de prompt 'Ontwerp mijn datamodel' uit module 6 met je specificatie als invoer. Je krijgt tabellen met kolommen en verwijzingen. Controleer drie dingen:
+Gebruik de prompt 'Ontwerp mijn datamodel' uit module 6 met je specificatie als input. Je krijgt tabellen met kolommen en verwijzingen. Controleer drie dingen:
 
 - Elke tabel met gegevens van een persoon heeft een kolom die naar die persoon verwijst.
 - Namen en adressen staan één keer, in een eigen tabel, met verwijzingen ernaar.

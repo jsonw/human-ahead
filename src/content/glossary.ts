@@ -127,7 +127,7 @@ export const glossary: GlossaryTerm[] = [
     slug: "automation",
     term: "Automatisering",
     short: "Werk laten uitvoeren door systemen in plaats van door mensen, meestal via workflows die systemen koppelen.",
-    long: "Loont bij herhalend, voorspelbaar werk met voldoende volume. Loont niet bij zeldzaam werk met veel uitzonderingen. Betrouwbaarheid (opnieuw proberen bij een fout, een logboek, ontdubbelen, goedkeuring, een noodstop) is het verschil tussen een demo en iets dat elke dag blijft werken.",
+    long: "Loont bij herhalend, voorspelbaar werk met voldoende volume. Loont niet bij zeldzaam werk met veel uitzonderingen. Betrouwbaarheid (een retry bij een fout, logs van elke run, ontdubbelen, goedkeuring, een noodstop) is het verschil tussen een demo en iets dat elke dag blijft werken.",
     example: "Facturen uit e-mail halen en in de boekhouding zetten — met een controlestap.",
     related: ["workflow", "n8n", "make"],
     courses: ["ai-automatiseren"],

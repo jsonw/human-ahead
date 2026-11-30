@@ -396,7 +396,7 @@ export function GeoVergelijk() {
 /* ------------------------------------------------------------------ 7. wat kun je verbeteren */
 const IMPROVEMENTS = [
   { id: "dienst", t: "Zeg wat je precies doet", add: "Wij installeren hybride en volledig elektrische warmtepompen, inclusief warmteverliesberekening.", why: "Een klant en een systeem weten nu welke dienst dit is." },
-  { id: "gebied", t: "Noem je werkgebied", add: "Werkgebied: Amersfoort, Leusden, Soest en Baarn.", why: "Bij een vraag met een plaatsnaam is dit relevant." },
+  { id: "gebied", t: "Noem je werkgebied", add: "Werkgebied: Amersfoort, Leusden, Soest, Baarn en Nijkerk.", why: "Bij een vraag met een plaatsnaam is dit relevant." },
   { id: "bewijs", t: "Onderbouw wat je belooft", add: "Erkend installateur, certificaat op deze pagina. 40 warmtepompen geplaatst in 2025.", why: "Controleerbaar in plaats van een eigen oordeel. (Verzonnen cijfer.)" },
   { id: "antwoord", t: "Beantwoord een echte klantvraag", add: "Woning uit 1975–1990? Een hybride warmtepomp is vaak een goede eerste stap.", why: "Een passage die los gelezen een vraag beantwoordt." },
   { id: "gegevens", t: "Houd bedrijfsgegevens gelijk", add: "Klimaatwerk Eemland · Amersfoort · zelfde naam en adres als in het Google-bedrijfsprofiel.", why: "Tegenstrijdige gegevens maken onduidelijk wie je bent." },
