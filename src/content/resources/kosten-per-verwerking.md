@@ -1,6 +1,6 @@
 # Kostenrekenblad per verwerking
 
-*Human Ahead · Cursus 6 — Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
+*Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
 
 Reken per verwerking, niet per maand. Het platform-abonnement is een vast bedrag; wat varieert zijn de verwerkingen (operaties, uitvoeringen) en de AI-stappen, die per hoeveelheid tekst worden afgerekend. Drie scenario's, daarna begrenzen in de workflow.
 

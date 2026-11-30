@@ -2,7 +2,7 @@
 
 *In de animatie hierboven zie je wat een agent onderscheidt van een assistent: handelen in plaats van antwoorden; hieronder de definitie, het voorbeeld en wat je meeneemt.*
 
-- Wat een agent onderscheidt van een chatbot — en waarom dat niet intelligentie is.
+- Wat een agent onderscheidt van een chatbot, en waarom dat niet intelligentie is.
 - Wanneer een agent zinvol is en wanneer een workflow beter is.
 - De vraag die je stelt vóór je een agent iets laat doen.
 
@@ -14,9 +14,9 @@
 
 Een **assistent** antwoordt. Jij vraagt, hij geeft tekst terug. Jij beslist wat ermee gebeurt.
 
-Een **agent** handelt. Je geeft hem een doel — "zorg dat deze lead wordt opgevolgd" — en hij bepaalt zelf de stappen: opzoeken wie het is, een conceptmail schrijven, die in het CRM zetten, een taak aanmaken, controleren of het gelukt is, en zo nodig een andere route proberen.
+Een **agent** handelt. Je geeft hem een doel ("zorg dat deze lead wordt opgevolgd") en hij bepaalt zelf de stappen: opzoeken wie het is, een conceptmail schrijven, die in het CRM zetten, een taak aanmaken, controleren of het gelukt is, en zo nodig een andere route proberen.
 
-Het verschil zit dus niet in slimheid. Hetzelfde model kan beide zijn. Het verschil is of het mag handelen in andere systemen — en dat verandert alles aan de risico's, zoals stap 3 van de animatie laat zien: een agent die een fout maakt, heeft al gemaild, geboekt of gewijzigd voordat jij het ziet.
+Het verschil zit dus niet in slimheid. Hetzelfde model kan beide zijn. Het verschil is of het mag handelen in andere systemen. En dat verandert alles aan de risico's, zoals stap 3 van de animatie laat zien: een agent die een fout maakt, heeft al gemaild, geboekt of gewijzigd voordat jij het ziet.
 
 <WorkflowMap title="Zo ziet het ontwerp uit het voorbeeld eruit" nodes={[
   { kind: "trigger", label: "Aanvraag komt binnen" },
@@ -28,7 +28,7 @@ Het verschil zit dus niet in slimheid. Hetzelfde model kan beide zijn. Het versc
 ]} />
 
 <Callout kind="warning" title="Workflow of agent?">
-Een **workflow** doet elke keer hetzelfde, in dezelfde volgorde. Een **agent** kiest zelf de stappen, en kiest volgende keer misschien anders. Voor processen met vaste regels — en dat zijn de meeste — wil je een workflow. Een agent voegt daar alleen onvoorspelbaarheid en kosten aan toe.
+Een **workflow** doet elke keer hetzelfde, in dezelfde volgorde. Een **agent** kiest zelf de stappen, en kiest volgende keer misschien anders. Voor processen met vaste regels (en dat zijn de meeste) wil je een workflow. Een agent voegt daar alleen onvoorspelbaarheid en kosten aan toe.
 </Callout>
 
 ## Zo werkt het
@@ -39,14 +39,14 @@ De keuze uit de animatie (stap 4) in vier vragen: is de taak open en variabel (o
 
 Een adviesbureau krijgt een aanbod voor een "AI-agent die aanvragen volledig opvolgt": lezen, klant onderzoeken, voorstel schrijven, versturen.
 
-Ze ontleden het. Lezen en classificeren: vaste stappen, één AI-stap. Klant onderzoeken: variabel — hier helpt een agent. Voorstel schrijven: AI-stap, maar als concept. Versturen: onomkeerbaar en klantgericht — hier moet een mens kijken.
+Ze ontleden het. Lezen en classificeren: vaste stappen, één AI-stap. Klant onderzoeken: variabel, dus hier helpt een agent. Voorstel schrijven: AI-stap, maar als concept. Versturen: onomkeerbaar en klantgericht, dus hier moet een mens kijken.
 
 Ze bouwen een workflow met één agent-stap voor het onderzoek en een goedkeuringsstap vóór verzending. Goedkoper dan het aanbod, testbaar, en geen klant krijgt ooit een voorstel dat niemand heeft gelezen.
 
 <TryIt title="Ontleed één proces" minutes={12}>
 Pak een proces dat je zou willen automatiseren en schrijf de stappen op. Zet per stap: **vast** (altijd hetzelfde) of **variabel** (hangt af van de situatie). Markeer elke stap die niet terug te draaien is.
 
-Vaste stappen: workflow. Variabele stappen met lage foutkosten: eventueel een agent. Elke onomkeerbare stap: een mens ervoor. Je hebt nu een ontwerp — nog geen tool.
+Vaste stappen: workflow. Variabele stappen met lage foutkosten: eventueel een agent. Elke onomkeerbare stap: een mens ervoor. Je hebt nu een ontwerp, nog geen tool.
 </TryIt>
 
 ## Human Ahead template
@@ -65,7 +65,7 @@ Proces:
 1. Wat onderscheidt een agent van een assistent?
 2. Waar in een proces hoort een menselijke goedkeuring?
 
-*Antwoorden: 1 — handelen: een agent voert zelfstandig stappen uit in andere systemen; intelligentie is niet het verschil. 2 — vóór elke onomkeerbare of klantgerichte actie: verzenden, betalen, publiceren, verwijderen.*
+*Antwoorden: 1. Handelen: een agent voert zelfstandig stappen uit in andere systemen; intelligentie is niet het verschil. 2. Vóór elke onomkeerbare of klantgerichte actie: verzenden, betalen, publiceren, verwijderen.*
 
 ## Samengevat
 
@@ -76,4 +76,4 @@ Proces:
 
 ## Volgende les
 
-Agents zijn het nieuwste laagje op wat er nu kan. In **AI, AGI en superintelligentie** kijken we naar de termen die daar bovenuit steken — en scheiden we wat vandaag bestaat van wat speculatie is, zodat je krantenkoppen en verkoopverhalen op waarde kunt schatten.
+Agents zijn het nieuwste laagje op wat er nu kan. In **AI, AGI en superintelligentie** kijken we naar de termen die daar bovenuit steken, en scheiden we wat vandaag bestaat van wat speculatie is, zodat je krantenkoppen en verkoopverhalen op waarde kunt schatten.

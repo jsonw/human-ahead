@@ -1,6 +1,6 @@
 # Volwassenheidsmeting (20 vragen)
 
-*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 2: AI-volwassenheid*
+*Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 2: AI-volwassenheid*
 
 Twintig vragen in vijf domeinen die het gevoel "we zijn al best ver" vervangen door een fase, een zwakste domein en één volgende stap. Geen rapportcijfer; een aanwijzing waar je volgende stap zit.
 

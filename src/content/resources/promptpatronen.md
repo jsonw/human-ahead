@@ -1,6 +1,6 @@
 # Tien promptpatronen met voorbeelden
 
-*Human Ahead · Cursus 2 — Werken met AI-assistenten · Module 3*
+*Human Ahead · Cursus 2: Werken met AI-assistenten · Module 3*
 
 Alle tien patronen op één plek, elk met de zwakke versie die iedereen typt, de sterke versie, en het ene stuk informatie dat mensen weglaten. Kopieer de sterke versie, vul de variabelen tussen rechte haken in.
 
@@ -10,7 +10,7 @@ Kies niet op het werkwoord in je hoofd, maar op wat je met het resultaat gaat do
 
 Drie regels gelden bij alle tien: benoem wat je ermee gaat doen, vul het ontbrekende stuk in, en geef een vorm met een getal erin (maximaal 120 woorden, tien regels, precies drie punten). Een getal maakt het resultaat controleerbaar.
 
-## 1. Herschrijven — zeg wat behouden moet blijven
+## 1. Herschrijven: zeg wat behouden moet blijven
 
 Zwak: "Herschrijf deze mail zodat hij professioneler klinkt."
 
@@ -21,7 +21,7 @@ Mail:
 [tekst]
 ```
 
-## 2. Samenvatten — zeg welke beslissing eruit volgt
+## 2. Samenvatten: zeg welke beslissing eruit volgt
 
 Zwak: "Vat dit rapport samen."
 
@@ -34,7 +34,7 @@ Document:
 [document]
 ```
 
-## 3. Analyseren — zeg met welk kader je kijkt
+## 3. Analyseren: zeg met welk kader je kijkt
 
 Zwak: "Analyseer deze klacht van een klant."
 
@@ -45,7 +45,7 @@ Tekst:
 [tekst]
 ```
 
-## 4. Vergelijken — jij bepaalt de criteria
+## 4. Vergelijken: jij bepaalt de criteria
 
 Zwak: "Wat is beter, A of B?"
 
@@ -56,7 +56,7 @@ Opties:
 [opties]
 ```
 
-## 5. Genereren — vraag te veel en kies zelf
+## 5. Genereren: vraag te veel en kies zelf
 
 Zwak: "Geef drie koppen voor deze post."
 
@@ -64,7 +64,7 @@ Zwak: "Geef drie koppen voor deze post."
 Geef [aantal, bijvoorbeeld 20] [soort: koppen, openingszinnen, invalshoeken] voor [onderwerp]. Laat ze bewust van elkaar verschillen op [as: emotie, perspectief, lengte]; geen twee mogen op hetzelfde idee rusten. Nummer ze. Geen toelichting, geen favoriet.
 ```
 
-## 6. Bekritiseren — laat het model lezen in plaats van schrijven
+## 6. Bekritiseren: laat het model lezen in plaats van schrijven
 
 Zwak: "Wat vind je van deze offertetoelichting?"
 
@@ -80,7 +80,7 @@ Tekst:
 [tekst]
 ```
 
-## 7. Extraheren — noem de velden
+## 7. Extraheren: noem de velden
 
 Zwak: "Haal de belangrijkste informatie uit deze mail."
 
@@ -97,7 +97,7 @@ Teksten:
 [bronteksten]
 ```
 
-## 8. Transformeren — laat één voorbeeld zien
+## 8. Transformeren: laat één voorbeeld zien
 
 Zwak: "Maak van deze notulen actiepunten."
 
@@ -108,7 +108,7 @@ Tekst:
 [tekst]
 ```
 
-## 9. Classificeren — geef de categorieën en een vluchtroute
+## 9. Classificeren: geef de categorieën en een vluchtroute
 
 Zwak: "Hier zijn 200 klantreacties. Vat samen wat klanten vinden."
 
@@ -121,7 +121,7 @@ Items:
 
 Gebruik elke keer letterlijk dezelfde categorieën; alleen dan kun je week op week vergelijken.
 
-## 10. Plannen — geef de randvoorwaarden
+## 10. Plannen: geef de randvoorwaarden
 
 Zwak: "Maak een plan voor de lancering van onze nieuwe dienst."
 

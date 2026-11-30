@@ -2,11 +2,11 @@
 
 - Hoe machine learning, generatieve AI en een LLM zich tot elkaar verhouden.
 - Wat een taalmodel letterlijk doet als je iets vraagt.
-- Waarom "het model weet dat" een misverstand is — en wat je daarvoor in de plaats moet denken.
+- Waarom "het model weet dat" een misverstand is, en wat je daarvoor in de plaats moet denken.
 
 ## Waarom dit belangrijk is
 
-Je hoeft geen techniek te begrijpen om AI te gebruiken. Je moet wél één mechanisme begrijpen, want daar komt alles uit voort: waarom een assistent zo goed herschrijft en zo slecht rekent, waarom hij overtuigend onzin kan vertellen, waarom context zoveel uitmaakt. Wie dit ene mechanisme snapt, hoeft de rest niet te onthouden — die kan het afleiden.
+Je hoeft geen techniek te begrijpen om AI te gebruiken. Je moet wél één mechanisme begrijpen, want daar komt alles uit voort: waarom een assistent zo goed herschrijft en zo slecht rekent, waarom hij overtuigend onzin kan vertellen, waarom context zoveel uitmaakt. Wie dit ene mechanisme snapt, hoeft de rest niet te onthouden: die kan het afleiden.
 
 ## De kern
 
@@ -16,7 +16,7 @@ Je hoeft geen techniek te begrijpen om AI te gebruiken. Je moet wél één mecha
 
 <TokenizerLab />
 
-**Een LLM** — Large Language Model — is generatieve AI voor taal. Het heeft een onvoorstelbare hoeveelheid tekst gezien en daaruit geleerd welke woorden meestal op welke woorden volgen. Als je iets vraagt, doet het één ding, steeds opnieuw: *wat is hier het waarschijnlijkste volgende stukje tekst?* Het schrijft woord voor woord, en elk woord wordt gekozen omdat het past bij alles ervoor.
+**Een LLM** (Large Language Model) is generatieve AI voor taal. Het heeft een onvoorstelbare hoeveelheid tekst gezien en daaruit geleerd welke woorden meestal op welke woorden volgen. Als je iets vraagt, doet het één ding, steeds opnieuw: *wat is hier het waarschijnlijkste volgende stukje tekst?* Het schrijft woord voor woord, en elk woord wordt gekozen omdat het past bij alles ervoor.
 
 Dat is alles. Er is geen kast met feiten. Er is geen controle op waarheid. Er is een heel goed gevoel voor wat erbij hoort.
 
@@ -40,7 +40,7 @@ Stel je voert in: *"Schrijf een vriendelijke herinnering voor een klant die zijn
 1. Het model leest alles wat je hebt gegeven: je vraag, eerdere berichten, eventuele bijlagen. Dit is zijn hele wereld op dat moment.
 2. Het voorspelt het eerste woord dat het beste past. Waarschijnlijk "Beste".
 3. Het voegt dat woord toe aan de tekst en voorspelt het volgende. En het volgende. Honderden keren.
-4. Elk woord wordt gekozen op basis van patronen uit miljoenen herinneringsmails die het ooit heeft gezien — plus alles wat jij erbij hebt gezet.
+4. Elk woord wordt gekozen op basis van patronen uit miljoenen herinneringsmails die het ooit heeft gezien, plus alles wat jij erbij hebt gezet.
 
 <NextTokenLab />
 
@@ -60,12 +60,12 @@ Een adviesbureau gebruikt een assistent om offertes te schrijven. Twee ervaringe
 
 Zelfde tool, zelfde week. Het verschil: de eerste taak was een patroon met het materiaal erbij; de tweede was een feit dat het model niet had.
 
-<MistakeCard mistake="'Wat is ons uurtarief voor projectmanagement?' — een feitvraag zonder bron. Het model antwoordt met een plausibel bedrag dat niet bestaat." fix="Geef het tarievenoverzicht mee en vraag: 'Schrijf de toelichting bij dit tarief in onze toon.' Nu is het een patroontaak met het feit erbij." />
+<MistakeCard mistake="'Wat is ons uurtarief voor projectmanagement?' Dat is een feitvraag zonder bron. Het model antwoordt met een plausibel bedrag dat niet bestaat." fix="Geef het tarievenoverzicht mee en vraag: 'Schrijf de toelichting bij dit tarief in onze toon.' Nu is het een patroontaak met het feit erbij." />
 
 <TryIt title="Patroon of feit?" minutes={10}>
 Schrijf vijf dingen op die je deze week aan een assistent zou willen vragen. Zet er achter: **patroon** (vorm, toon, structuur, variatie) of **feit** (een getal, een naam, een datum, iets uit jouw administratie).
 
-Alles in de patroon-kolom kun je morgen doen. Alles in de feit-kolom vraagt om bronmateriaal erbij — of om het niet te doen. Bewaar de lijst; in module 5 wordt dit je kansenkaart.
+Alles in de patroon-kolom kun je morgen doen. Alles in de feit-kolom vraagt om bronmateriaal erbij, of om het niet te doen. Bewaar de lijst; in module 5 wordt dit je kansenkaart.
 </TryIt>
 
 ## Human Ahead template
@@ -86,7 +86,7 @@ Materiaal:
 2. Waarom is "herschrijf deze offerte formeler" een veilige vraag en "wat is ons uurtarief" niet?
 3. Wat is de rol van bronmateriaal in een opdracht?
 
-*Antwoorden: 1 — het voorspelt het waarschijnlijkste volgende stukje tekst op basis van alles ervoor. 2 — herschrijven is een patroon met het materiaal erbij; het tarief is een feit dat het model niet heeft en dus verzint. 3 — bronmateriaal maakt van een feitvraag een patroontaak: het model hoeft niets te weten, alleen te verwerken wat er staat.*
+*Antwoorden: 1. Het voorspelt het waarschijnlijkste volgende stukje tekst op basis van alles ervoor. 2. Herschrijven is een patroon met het materiaal erbij; het tarief is een feit dat het model niet heeft en dus verzint. 3. Bronmateriaal maakt van een feitvraag een patroontaak: het model hoeft niets te weten, alleen te verwerken wat er staat.*
 
 ## Samengevat
 
@@ -97,4 +97,4 @@ Materiaal:
 
 ## Volgende les
 
-Als een model feiten voorspelt in plaats van kent, wat betekent dat dan als je het gebruikt om iets op te zoeken? In **Waarom AI geen database of zoekmachine is** maken we dat onderscheid scherp — en zie je waarom het de eerste vraag is die je stelt vóór je een tool kiest.
+Als een model feiten voorspelt in plaats van kent, wat betekent dat dan als je het gebruikt om iets op te zoeken? In **Waarom AI geen database of zoekmachine is** maken we dat onderscheid scherp, en zie je waarom het de eerste vraag is die je stelt vóór je een tool kiest.

@@ -1,6 +1,6 @@
 # Beveiligingschecklist voor AI-gegenereerde apps
 
-*Human Ahead · Cursus 7 — Bouwen met AI · Module 7 Beveiliging*
+*Human Ahead · Cursus 7: Bouwen met AI · Module 7 Beveiliging*
 
 Wat je controleert vóór je iets met echte gegevens gebruikt. Een app zonder deze regels werkt precies hetzelfde als een app met deze regels, tot iemand ze test die niet jouw collega is. AI-tools optimaliseren voor "het werkt"; veilig wordt het alleen als jij het vraagt en controleert.
 

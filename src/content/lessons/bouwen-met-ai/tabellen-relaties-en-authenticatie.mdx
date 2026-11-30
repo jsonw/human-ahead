@@ -35,7 +35,7 @@ Zo ziet het datamodel van de projectentool van Studio Noord eruit, in drie tabel
 
 | Tabel | Belangrijkste kolommen | Verwijst naar |
 |---|---|---|
-| gebruikers | id, naam, e-mail, rol (ontwerper of eigenaar) | — |
+| gebruikers | id, naam, e-mail, rol (ontwerper of eigenaar) | geen |
 | projecten | id, klantnaam, start, status, budget, eigenaar_id | gebruikers |
 | uren | id, project_id, gebruiker_id, datum, aantal, omschrijving | projecten, gebruikers |
 
@@ -78,7 +78,7 @@ Stel een datamodel voor in gewone taal, als lijst van tabellen met per tabel de 
 2. Wat is het verschil tussen authenticatie en autorisatie, in één zin elk?
 3. Welke kolom in de tabel aanvragen van Van Dijk maakt 'alleen je eigen aanvragen zien' mogelijk?
 
-*Antwoorden: 1 — een verwijzing: de naam staat één keer in de projectentabel, dus hernoemen gebeurt op één plek en optellen per project klopt. 2 — authenticatie: wie ben je (inloggen, toegangsbewijs); autorisatie: wat mag je (regels per rij). 3 — monteur_id, de verwijzing naar de gebruiker die de aanvraag maakte.*
+*Antwoorden: 1. Een verwijzing: de naam staat één keer in de projectentabel, dus hernoemen gebeurt op één plek en optellen per project klopt. 2. Authenticatie: wie ben je (inloggen, toegangsbewijs); autorisatie: wat mag je (regels per rij). 3. De kolom monteur_id, de verwijzing naar de gebruiker die de aanvraag maakte.*
 
 ## Samengevat
 

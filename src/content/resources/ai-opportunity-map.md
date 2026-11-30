@@ -1,6 +1,6 @@
 # AI-kansenkaart
 
-*Human Ahead · Cursus 1 — AI voor ondernemers · Eindproject*
+*Human Ahead · Cursus 1: AI voor ondernemers · Eindproject*
 
 Bedrijf: ______________________   Datum: ___________   Ingevuld door: ______________________
 
@@ -42,8 +42,8 @@ Zet elk nummer in één vak.
 
 Hoe meet je over zes weken of het iets heeft opgeleverd?
 
-Quick win 1 — meet: ______________________  Nu: ________  Doel: ________
-Quick win 2 — meet: ______________________  Nu: ________  Doel: ________
+Quick win 1, meet: ______________________  Nu: ________  Doel: ________
+Quick win 2, meet: ______________________  Nu: ________  Doel: ________
 
 ## 5. Afspraken
 

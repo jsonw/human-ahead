@@ -1,6 +1,6 @@
 ## Wat Lovable is, in één alinea
 
-Lovable is een tool waarmee je een werkende webapplicatie beschrijft in gewone taal, en die vervolgens de code genereert, toont en laat aanpassen — inclusief database en inloggen als je dat wilt. Het hoort in de categorie die "vibe coding" is gaan heten: bouwen door te beschrijven in plaats van te programmeren. Bolt, v0 en Replit doen vergelijkbare dingen; de principes hieronder gelden voor allemaal.
+Lovable is een tool waarmee je een werkende webapplicatie beschrijft in gewone taal, en die vervolgens de code genereert, toont en laat aanpassen, inclusief database en inloggen als je dat wilt. Het hoort in de categorie die "vibe coding" is gaan heten: bouwen door te beschrijven in plaats van te programmeren. Bolt, v0 en Replit doen vergelijkbare dingen; de principes hieronder gelden voor allemaal.
 
 Voor een ondernemer is de vraag niet of het indrukwekkend is (dat is het), maar: wat kun je er verantwoord mee bouwen, en wat niet?
 
@@ -39,12 +39,12 @@ Een voorbeeld van een opdracht die werkt:
 Daarna bouw je in rondes: eerst alleen projecten en status. Werkt dat? Dan uren. Dan het maandoverzicht. Elke ronde test je zelf vóór je verder gaat.
 
 <ExampleBusiness id="studio-noord">
-Studio Noord hield uren bij in een gedeelde spreadsheet die elke maand kapot ging. Met de opdracht hierboven stond in een middag een werkende versie. De eerste week gebruikten ze hem naast de spreadsheet; na twee weken alleen de tool. Het grootste voordeel was niet de tijd maar het overzicht per project — iets wat de spreadsheet nooit gaf.
+Studio Noord hield uren bij in een gedeelde spreadsheet die elke maand kapot ging. Met de opdracht hierboven stond in een middag een werkende versie. De eerste week gebruikten ze hem naast de spreadsheet; na twee weken alleen de tool. Het grootste voordeel was niet de tijd maar het overzicht per project, iets wat de spreadsheet nooit gaf.
 </ExampleBusiness>
 
 ## Beveiliging: wat je zelf moet controleren
 
-Dit is het deel dat de demo's overslaan. Een gegenereerde app ziet er goed uit en werkt — en kan tegelijkertijd alle data aan iedereen tonen die weet waar hij moet kijken. Vóór echte gegevens erin gaan, vier controles:
+Dit is het deel dat de demo's overslaan. Een gegenereerde app ziet er goed uit en werkt. Maar hij kan tegelijkertijd alle data aan iedereen tonen die weet waar hij moet kijken. Vóór echte gegevens erin gaan, vier controles:
 
 1. **Wie mag wat zien?** Log in als ontwerper. Probeer het project van een collega te openen via de URL. Lukt het? Dan is de toegang niet afgedwongen in de database, alleen verstopt in de interface.
 2. **Waar staat de data?** Lovable gebruikt vaak Supabase. Controleer dat Row Level Security aan staat op elke tabel. Vraag het de tool letterlijk: "Is RLS ingeschakeld op alle tabellen, en welke policies gelden er?"
@@ -52,7 +52,7 @@ Dit is het deel dat de demo's overslaan. Een gegenereerde app ziet er goed uit e
 4. **Wat gebeurt er bij fouten?** Verkeerde invoer, dubbel klikken, netwerkonderbreking. Probeer het stuk te krijgen vóór je collega's dat per ongeluk doen.
 
 <Callout kind="warning" title="De regel voor echte data">
-Kun je de vier controles niet zelf uitvoeren of begrijp je de antwoorden niet? Dan is dat het moment om iemand erbij te halen die het wel kan — niet nadat er klantgegevens in staan. Een uur van een ontwikkelaar kost minder dan een datalek.
+Kun je de vier controles niet zelf uitvoeren of begrijp je de antwoorden niet? Dan is dat het moment om iemand erbij te halen die het wel kan, niet nadat er klantgegevens in staan. Een uur van een ontwikkelaar kost minder dan een datalek.
 </Callout>
 
 ## Wat Lovable niet voor je doet
@@ -77,15 +77,15 @@ Kun je de vier controles niet zelf uitvoeren of begrijp je de antwoorden niet? D
 
 Een realistisch tijdpad voor een interne tool, zodat je weet wat je kunt verwachten.
 
-**Uur 1 — Opdracht en eerste versie.** Schrijf de opdracht in drie lagen (gebruikers, taken, data). Laat de eerste versie genereren met alleen de kerntaak. Klik door elk scherm. Noteer wat niet klopt — niet in de tool, op papier.
+**Uur 1: opdracht en eerste versie.** Schrijf de opdracht in drie lagen (gebruikers, taken, data). Laat de eerste versie genereren met alleen de kerntaak. Klik door elk scherm. Noteer wat niet klopt: niet in de tool, op papier.
 
-**Uur 2 — Rondes.** Eén aanpassing per ronde: "De status moet een keuzelijst zijn, niet een tekstveld." "Alleen de eigenaar mag projecten aanmaken." Na elke ronde opnieuw doorklikken. Vijf tot acht rondes is normaal.
+**Uur 2: rondes.** Eén aanpassing per ronde: "De status moet een keuzelijst zijn, niet een tekstveld." "Alleen de eigenaar mag projecten aanmaken." Na elke ronde opnieuw doorklikken. Vijf tot acht rondes is normaal.
 
-**Uur 3 — Inloggen en rollen.** Voeg inloggen toe en de twee rollen. Maak twee testaccounts. Log in als beide. Probeer als de ene rol te doen wat alleen de andere mag.
+**Uur 3: inloggen en rollen.** Voeg inloggen toe en de twee rollen. Maak twee testaccounts. Log in als beide. Probeer als de ene rol te doen wat alleen de andere mag.
 
-**Uur 4 — De vier controles.** URL's van andermans gegevens proberen. Vragen naar RLS en policies. Zoeken naar sleutels in de code. Dingen stuk proberen te maken. Pas als alle vier goed zijn: nepgegevens erin, twee weken gebruiken naast het oude systeem.
+**Uur 4: de vier controles.** URL's van andermans gegevens proberen. Vragen naar RLS en policies. Zoeken naar sleutels in de code. Dingen stuk proberen te maken. Pas als alle vier goed zijn: nepgegevens erin, twee weken gebruiken naast het oude systeem.
 
-Lukt de vierde stap niet in een uur, dan is dat het moment om hulp te vragen — niet het moment om toch maar echte data erin te zetten.
+Lukt de vierde stap niet in een uur, dan is dat het moment om hulp te vragen, niet het moment om toch maar echte data erin te zetten.
 
 ## Wat het kost ten opzichte van de alternatieven
 
@@ -95,12 +95,12 @@ Drie opties voor dezelfde interne tool, met de orde van grootte.
 
 **Zelf bouwen met Lovable of vergelijkbaar.** Enkele tientallen euro's per maand voor de tool, database gratis tot een ruime grens. Een dag eigen tijd om te bouwen, een uur per maand om te onderhouden. Geschikt voor interne tools met weinig gevoelige data; bij meer een review van een uur of twee door een ontwikkelaar.
 
-**Laten bouwen.** Vanaf enkele duizenden euro's voor een eenvoudige interne tool, plus onderhoud. De juiste keuze voor klantportalen met gevoelige gegevens, betalingen of veel gebruikers — en dan vaak mét een gegenereerd prototype als briefing, wat de bouwtijd aanzienlijk verkort.
+**Laten bouwen.** Vanaf enkele duizenden euro's voor een eenvoudige interne tool, plus onderhoud. De juiste keuze voor klantportalen met gevoelige gegevens, betalingen of veel gebruikers, en dan vaak mét een gegenereerd prototype als briefing, wat de bouwtijd aanzienlijk verkort.
 
 <MistakeCard mistake="Het prototype dat je in een middag maakte, direct als 'de app' aan klanten geven." fix="Het prototype is de beste briefing die een ontwikkelaar ooit kreeg: werkend, concreet, met echte schermen. Gebruik het zo. Wat klanten raakt, laat je beoordelen vóór het live gaat." />
 
 <ExampleBusiness id="mira">
-Mira bouwde in een avond een intakeformulier met logica: afhankelijk van de antwoorden krijgt een aanmelder een andere vervolgvraag en een indicatie of een traject past. Geen inloggen, geen opslag van gevoelige gegevens — de antwoorden komen per mail bij haar. Daardoor viel het in het kwadrant "zelf bouwen". Een versie die dossiers opslaat zou een andere beslissing zijn.
+Mira bouwde in een avond een intakeformulier met logica: afhankelijk van de antwoorden krijgt een aanmelder een andere vervolgvraag en een indicatie of een traject past. Geen inloggen, geen opslag van gevoelige gegevens: de antwoorden komen per mail bij haar. Daardoor viel het in het kwadrant "zelf bouwen". Een versie die dossiers opslaat zou een andere beslissing zijn.
 </ExampleBusiness>
 
 ## Veelgestelde vragen

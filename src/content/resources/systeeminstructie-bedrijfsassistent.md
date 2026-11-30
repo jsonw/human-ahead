@@ -1,6 +1,6 @@
 # Systeeminstructie bedrijfsassistent
 
-*Human Ahead · Cursus 2 — Werken met AI-assistenten · Module 6*
+*Human Ahead · Cursus 2: Werken met AI-assistenten · Module 6*
 
 Het skelet van het vaste deel van je assistent, in vier delen: identiteit en werkwijze, bedrijfscontext, toonprofiel, kwaliteitslijst. Vul in, plak in de instructies van je project (custom GPT, Claude Project, Gem); zonder betaald abonnement plak je dit als eerste bericht met je kennisbestanden eronder.
 

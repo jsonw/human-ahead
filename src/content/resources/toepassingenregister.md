@@ -1,6 +1,6 @@
 # Toepassingenregister
 
-*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 1: Stop met losse tools*
+*Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 1: Stop met losse tools*
 
 Eén eerlijke lijst van wat er in je bedrijf met AI gebeurt, inclusief de tools waar niemand toestemming voor heeft gevraagd. Geen audit, geen controle: de grondstof voor je beleid, je privacyvragen, je ROI-berekening en je roadmap.
 

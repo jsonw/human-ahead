@@ -1,6 +1,6 @@
 # Contentkalender (30 dagen)
 
-*Human Ahead · Cursus 5 — Content maken met AI · Eindproject Contentplan van 30 dagen*
+*Human Ahead · Cursus 5: Content maken met AI · Eindproject Contentplan van 30 dagen*
 
 Het middelpunt van je contentsysteem: elke rij verwijst naar een pijler, gebruikt het stemprofiel, loopt door de workflow en wordt gemaakt met een sjabloon. Begin met twaalf tot vijftien rijen; een kalender die gehaald wordt, wordt in maand twee groter.
 
@@ -36,7 +36,7 @@ Per rij: datum, pijler, kernidee, vorm, kanaal, volgende stap, status. De kolomm
 
 Status: idee → briefing → concept → review → gepland → gepubliceerd → gemeten.
 
-### Week 1 — kernstuk 1
+### Week 1: kernstuk 1
 
 | Datum | Pijler | Kernidee | Vorm | Kanaal | Volgende stap voor de lezer | Status |
 |---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Status: idee → briefing → concept → review → gepland → gepubliceerd �
 | | | | Post | | | |
 | | | | | | | |
 
-### Week 2 — kernstuk 2 en eerste afgeleiden
+### Week 2: kernstuk 2 en eerste afgeleiden
 
 | Datum | Pijler | Kernidee | Vorm | Kanaal | Volgende stap voor de lezer | Status |
 |---|---|---|---|---|---|---|
@@ -54,7 +54,7 @@ Status: idee → briefing → concept → review → gepland → gepubliceerd �
 | | | | Clip | | | |
 | | | | Nieuwsbrief | | | |
 
-### Week 3 — afgeleiden uit de hergebruikmatrix
+### Week 3: afgeleiden uit de hergebruikmatrix
 
 | Datum | Pijler | Kernidee | Vorm | Kanaal | Volgende stap voor de lezer | Status |
 |---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@ Status: idee → briefing → concept → review → gepland → gepubliceerd �
 | | | | FAQ of verkoopblad | | | |
 | | | | Post | | | |
 
-### Week 4 — licht, meetmoment
+### Week 4: licht, meetmoment
 
 | Datum | Pijler | Kernidee | Vorm | Kanaal | Volgende stap voor de lezer | Status |
 |---|---|---|---|---|---|---|

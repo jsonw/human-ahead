@@ -1,6 +1,6 @@
 # Kennisbankstructuur
 
-*Human Ahead · Cursus 8 — AI voor klantcontact · Module 2: Kennis komt eerst*
+*Human Ahead · Cursus 8: AI voor klantcontact · Module 2: Kennis komt eerst*
 
 Eén plek waar per klantvraag één goedgekeurd antwoord staat, met wie ervoor verantwoordelijk is, wanneer het voor het laatst is gecontroleerd en waar het vandaan komt. Geen map met documenten, maar een lijst met antwoorden.
 

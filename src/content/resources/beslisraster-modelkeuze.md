@@ -1,6 +1,6 @@
 # Beslisraster modelkeuze
 
-*Human Ahead · Cursus 1 — AI voor ondernemers · Module 3*
+*Human Ahead · Cursus 1: AI voor ondernemers · Module 3*
 
 Datum beoordeling: ___________   Herbeoordelen op: ___________
 

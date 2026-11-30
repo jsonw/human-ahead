@@ -1,6 +1,6 @@
 # Beslisboom agent of workflow
 
-*Human Ahead · Cursus 6 — Automatiseren met AI, n8n & Make · Module 5 Agents versus workflows*
+*Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 5 Agents versus workflows*
 
 Vijf vragen in vaste volgorde die bepalen of een agent in jouw proces zinvol is. Elke vraag kan de boom afsluiten; alleen wie alle vijf passeert, bouwt een agent-stap. De meeste processen in een klein bedrijf eindigen bij vraag 1 of vraag 5, en dat is een goed resultaat.
 

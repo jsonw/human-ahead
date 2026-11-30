@@ -1,6 +1,6 @@
 # GEO-auditchecklist
 
-*Human Ahead · Cursus 3 — SEO + GEO · Zeven dimensies*
+*Human Ahead · Cursus 3: SEO + GEO · Zeven dimensies*
 
 URL: ______________________   Datum: ___________   Score per dimensie 0–100 (eerlijk).
 
@@ -12,7 +12,7 @@ URL: ______________________   Datum: ___________   Score per dimensie 0–100 (e
 - [ ] Laadt binnen 2,5 seconde op mobiel
 
 ## 2. Entiteitshelderheid  ___ /100
-- [ ] Wie, wat, voor wie, waar — staat op of direct bij de pagina
+- [ ] Wie, wat, voor wie, waar: staat op of direct bij de pagina
 - [ ] Komt overeen met 'Over ons', footer en Google Business Profile
 - [ ] Organization-schema aanwezig en consistent
 - [ ] Bedrijfsnaam, diensten en locaties overal identiek gespeld

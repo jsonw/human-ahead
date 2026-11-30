@@ -61,7 +61,7 @@ export const articles: Article[] = [
     words: 1277,
     relatedCourse: "ai-voor-ondernemers",
     relatedTerms: ["generatieve-ai", "llm", "hallucinatie"],
-    directAnswer: "Generatieve AI is software die nieuwe inhoud maakt — tekst, beeld, audio, video of code — op basis van patronen die het heeft geleerd uit grote hoeveelheden voorbeelden. Voor ondernemers is het vooral bruikbaar voor herschrijven, samenvatten, structureren en bedenken; het is onbetrouwbaar voor feiten zonder bron en voor rekenwerk.",
+    directAnswer: "Generatieve AI is software die nieuwe inhoud maakt (tekst, beeld, audio, video of code) op basis van patronen die het heeft geleerd uit grote hoeveelheden voorbeelden. Voor ondernemers is het vooral bruikbaar voor herschrijven, samenvatten, structureren en bedenken; het is onbetrouwbaar voor feiten zonder bron en voor rekenwerk.",
     status: "published",
   },
   {
@@ -75,7 +75,7 @@ export const articles: Article[] = [
     words: 1313,
     relatedCourse: "ai-voor-ondernemers",
     relatedTerms: ["model", "reasoning-model", "context-window"],
-    directAnswer: "Er is geen beste AI-assistent, alleen een beste voor jouw situatie. Kies op acht criteria — redeneren, context, schrijven, onderzoek, multimodaal, integraties, privacy en kosten — waarbij integraties en privacy bij de meeste kleine bedrijven de doorslag geven, niet de ruwe kwaliteit.",
+    directAnswer: "Er is geen beste AI-assistent, alleen een beste voor jouw situatie. Kies op acht criteria: redeneren, context, schrijven, onderzoek, multimodaal, integraties, privacy en kosten. Integraties en privacy geven bij de meeste kleine bedrijven de doorslag, niet de ruwe kwaliteit.",
     status: "published",
   },
   {
@@ -165,7 +165,7 @@ export const articles: Article[] = [
   {
     slug: "ai-zonder-je-merkstem-kwijt-te-raken",
     title: "Hoe gebruik je AI zonder je merkstem kwijt te raken?",
-    description: "AI-content klinkt als iedereen omdat niemand het model vertelt hoe jij klinkt. Een stemprofiel lost dat op — zo bouw je er een.",
+    description: "AI-content klinkt als iedereen omdat niemand het model vertelt hoe jij klinkt. Een stemprofiel lost dat op. Zo bouw je er een.",
     category: "content",
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
@@ -235,7 +235,7 @@ export const articles: Article[] = [
   {
     slug: "van-een-idee-naar-een-maand-content",
     title: "Van één idee naar een maand content met AI",
-    description: "Eén opname, één stemprofiel, één hergebruikmatrix. Zo wordt een kwartier praten een maand publiceren — zonder dat het klinkt als een machine.",
+    description: "Eén opname, één stemprofiel, één hergebruikmatrix. Zo wordt een kwartier praten een maand publiceren, zonder dat het klinkt als een machine.",
     category: "content",
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",

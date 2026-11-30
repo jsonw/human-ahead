@@ -1,6 +1,6 @@
 # Kanaalchecklist: klaar voor AI
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 8, Je kanalen klaar maken voor AI*
+*Human Ahead · Cursus 3: SEO + GEO · Module 8, Je kanalen klaar maken voor AI*
 
 Per kanaal nalopen of je bedrijf overal hetzelfde verhaal vertelt: consistent, volledig en geloofwaardig. Veertig minuten; de drie ergste afwijkingen repareer je vandaag.
 

@@ -1,6 +1,6 @@
 # Drie startprojecten
 
-*Human Ahead · Cursus 7 — Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
+*Human Ahead · Cursus 7: Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
 
 Drie uitgewerkte specificaties om uit te kiezen: interne kennisassistent, eenvoudig klantportaal, offertegenerator. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt. Welke je ook kiest: kerntaak eerst, geen meldingen, export of dashboard tot het hart werkt en klopt.
 

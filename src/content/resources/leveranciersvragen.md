@@ -1,6 +1,6 @@
 # Twaalf leveranciersvragen
 
-*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 4: Privacy en beveiliging*
+*Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 4: Privacy en beveiliging*
 
 Wat je een AI-leverancier vraagt vóór je tekent, en opnieuw als je overstapt op een ander abonnement. "Wij zijn AVG-compliant" is een claim over de leverancier, geen garantie voor jouw verwerking.
 

@@ -1,6 +1,6 @@
 # Checklist gevoelige gegevens
 
-*Human Ahead · Cursus 2 — Werken met AI-assistenten · Module 6*
+*Human Ahead · Cursus 2: Werken met AI-assistenten · Module 6*
 
 Wat wel, wat niet, en wat na anonimiseren in een AI-assistent mag. Print hem en hang hem op de plek waar het team werkt; dit is de les die het vaakst door een goedbedoelende collega wordt overgeslagen.
 

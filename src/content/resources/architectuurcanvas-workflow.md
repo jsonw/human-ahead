@@ -1,6 +1,6 @@
 # Architectuurcanvas workflow
 
-*Human Ahead · Cursus 6 — Automatiseren met AI, n8n & Make · Module 1 Denk in workflows*
+*Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 1 Denk in workflows*
 
 De zes blokken waar elke automatisering uit bestaat, op één pagina. Als dit op papier staat, is bouwen een uur; zonder dit is bouwen een week met verrassingen. Tools zijn uitwisselbaar, het proces niet.
 

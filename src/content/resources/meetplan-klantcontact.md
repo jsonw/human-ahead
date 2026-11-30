@@ -1,6 +1,6 @@
 # Meetplan klantcontact
 
-*Human Ahead · Cursus 8 — AI voor klantcontact · Module 7: Meting*
+*Human Ahead · Cursus 8: AI voor klantcontact · Module 7: Meting*
 
 Zes cijfers die samen vertellen of je AI-ondersteunde klantcontact beter wordt, en waar het onveilig is. Geen van de zes zegt iets op zichzelf.
 

@@ -1,6 +1,6 @@
 # Strategiecanvas (één pagina)
 
-*Human Ahead · Cursus 4 — Marketing met AI · Module 1, AI-marketingstrategie*
+*Human Ahead · Cursus 4: Marketing met AI · Module 1, AI-marketingstrategie*
 
 Zes vakken, één pagina, voor één product of dienst. Een strategie die niet op één pagina past, wordt niet gebruikt terwijl de campagne wordt gemaakt.
 

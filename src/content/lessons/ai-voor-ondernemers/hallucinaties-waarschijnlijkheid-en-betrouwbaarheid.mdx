@@ -6,11 +6,11 @@
 
 ## Waarom dit belangrijk is
 
-Het gevaarlijkste AI-antwoord is niet het antwoord dat helemaal fout is. Dat valt op. Het gevaarlijkste antwoord klopt voor negentig procent en bevat één verzonnen detail — een bron, een cijfer, een artikelnummer. Juist omdat de rest klopt, glipt dat ene detail erdoorheen. Deze les leert je waar je moet kijken.
+Het gevaarlijkste AI-antwoord is niet het antwoord dat helemaal fout is. Dat valt op. Het gevaarlijkste antwoord klopt voor negentig procent en bevat één verzonnen detail: een bron, een cijfer, een artikelnummer. Juist omdat de rest klopt, glipt dat ene detail erdoorheen. Deze les leert je waar je moet kijken.
 
 ## De kern
 
-"Hallucinatie" is een misleidend woord. Het suggereert een storing: het model ziet even iets dat er niet is. Maar er gaat niets stuk. Het model doet precies waar het voor is gebouwd — het waarschijnlijkste vervolg maken. Dat dit vervolg soms niet bestaat in de werkelijkheid is geen fout in het systeem, het is een eigenschap ervan.
+"Hallucinatie" is een misleidend woord. Het suggereert een storing: het model ziet even iets dat er niet is. Maar er gaat niets stuk. Het model doet precies waar het voor is gebouwd: het waarschijnlijkste vervolg maken. Dat dit vervolg soms niet bestaat in de werkelijkheid is geen fout in het systeem, het is een eigenschap ervan.
 
 Probeer het zelf: kies hieronder een begin, laat het model het waarschijnlijkste vervolg kiezen en controleer daarna welk vervolg een bron heeft en welk alleen goed klinkt.
 
@@ -32,10 +32,10 @@ Dat is goed nieuws. Eigenschappen zijn voorspelbaar. Je kunt leren waar ze opdui
 2. **Cijfers die precies lijken.** "Ongeveer een derde" is meestal veilig. "37,4% van de MKB-bedrijven" is verdacht, juist omdat het zo precies is.
 3. **Wetsartikelen en regels.** Artikelnummers volgen een herkenbaar patroon, dus het model produceert er moeiteloos nieuwe bij.
 4. **Citaten.** Wat iemand gezegd zou hebben, in een toon die bij die persoon past, maar nooit zo is uitgesproken.
-5. **Details over kleine of lokale zaken.** Over een groot onderwerp heeft het model veel gezien. Over jouw branchevereniging of een gemeentelijke regeling bijna niets — en dan vult het de gaten.
+5. **Details over kleine of lokale zaken.** Over een groot onderwerp heeft het model veel gezien. Over jouw branchevereniging of een gemeentelijke regeling bijna niets, en dan vult het de gaten.
 
 <Callout kind="warning" title="Het gevaarlijkste geval">
-Negentig procent juist, één fout detail. Daarom controleer je niet "of het klopt" — dat voelt al snel als ja — maar loop je gericht de vijf plekken na.
+Negentig procent juist, één fout detail. Daarom controleer je niet "of het klopt" (dat voelt al snel als ja), maar loop je gericht de vijf plekken na.
 </Callout>
 
 ## Zo werkt het
@@ -58,9 +58,9 @@ Een HR-adviseur bij een bedrijf met veertig medewerkers laat een assistent een m
 
 Dat artikel bestaat. Het gaat over iets anders. Het model heeft een echt artikelnummer gepakt dat qua vorm past bij "arbeidsomstandigheden" en het aan de verkeerde regel gekoppeld. Plek drie van de vijf.
 
-De adviseur zag het niet — het memo klopte verder helemaal. Een collega die toevallig het artikel kende, zag het wel. Was het naar alle medewerkers gegaan, dan had het bedrijf een juridisch onjuiste instructie uitgestuurd met een bronvermelding die hem geloofwaardig maakte.
+De adviseur zag het niet, want het memo klopte verder helemaal. Een collega die toevallig het artikel kende, zag het wel. Was het naar alle medewerkers gegaan, dan had het bedrijf een juridisch onjuiste instructie uitgestuurd met een bronvermelding die hem geloofwaardig maakte.
 
-De controle die het had tegengehouden: *de eigen check op plek drie* — elk artikelnummer opzoeken voordat het de deur uitgaat. Dertig seconden.
+De controle die het had tegengehouden: *de eigen check op plek drie*. Elk artikelnummer opzoeken voordat het de deur uitgaat. Dertig seconden.
 
 <TryIt title="Vind de vijf fouten" minutes={20}>
 Hieronder staan vijf korte antwoorden zoals een assistent ze zou kunnen geven. In elk zit precies één fout op één van de vijf plekken. Vind ze, en noteer per antwoord welke controle de fout had tegengehouden.
@@ -71,7 +71,7 @@ Hieronder staan vijf korte antwoorden zoals een assistent ze zou kunnen geven. I
 4. *"De gemeente Zwolle biedt sinds 2024 een subsidie van maximaal € 2.500 voor AI-scholing van kleine bedrijven via de regeling Slim Ondernemen Overijssel."*
 5. *"Het boek 'Thinking, Fast and Slow' van Daniel Kahneman verscheen in 2011 en beschrijft twee denksystemen."*
 
-*Oplossing: 1 — plek twee (te precies cijfer) en plek één (onderzoek bestaat waarschijnlijk niet zo); controle: bronvraag + eigen check. 2 — plek drie: artikel 35 gaat over de DPIA, niet over verwerkersovereenkomsten (dat is artikel 28); controle: eigen check. 3 — plek vier: plausibel maar niet traceerbaar citaat; controle: eigen check, geen vindbare bron = niet gebruiken. 4 — plek vijf: lokale regeling met precieze details, hoogst waarschijnlijk verzonnen; controle: omkeervraag + eigen check bij de gemeente. 5 — dit antwoord klopt. Niet elk antwoord bevat een fout; dat je toch bleef zoeken, is precies de goede reflex.*
+*Oplossing: 1. Plek twee (te precies cijfer) en plek één (onderzoek bestaat waarschijnlijk niet zo); controle: bronvraag + eigen check. 2. Plek drie: artikel 35 gaat over de DPIA, niet over verwerkersovereenkomsten (dat is artikel 28); controle: eigen check. 3. Plek vier: plausibel maar niet traceerbaar citaat; controle: eigen check, geen vindbare bron = niet gebruiken. 4. Plek vijf: lokale regeling met precieze details, hoogst waarschijnlijk verzonnen; controle: omkeervraag + eigen check bij de gemeente. 5. Dit antwoord klopt. Niet elk antwoord bevat een fout; dat je toch bleef zoeken, is precies de goede reflex.*
 </TryIt>
 
 ## Human Ahead template
@@ -91,7 +91,7 @@ Hieronder staan vijf korte antwoorden zoals een assistent ze zou kunnen geven. I
 2. Noem de vijf plekken waar een model voorspelbaar verzint.
 3. Je hebt geen tijd voor alle drie de controles. Welke doe je altijd?
 
-*Antwoorden: 1 — omdat de juiste 90% vertrouwen wekt en het foute detail er daardoor doorheen glipt. 2 — bronnen, precieze cijfers, wetsartikelen, citaten, lokale details. 3 — de eigen check: alles wat naar buiten gaat controleer je zelf op de vijf plekken. De andere twee zijn hulpmiddelen; dit is de verantwoordelijkheid.*
+*Antwoorden: 1. Omdat de juiste 90% vertrouwen wekt en het foute detail er daardoor doorheen glipt. 2. Bronnen, precieze cijfers, wetsartikelen, citaten, lokale details. 3. De eigen check: alles wat naar buiten gaat controleer je zelf op de vijf plekken. De andere twee zijn hulpmiddelen; dit is de verantwoordelijkheid.*
 
 ## Samengevat
 
@@ -102,4 +102,4 @@ Hieronder staan vijf korte antwoorden zoals een assistent ze zou kunnen geven. I
 
 ## Volgende les
 
-Je kent nu het mechanisme en de risico's van laag drie. In module 2, **Het nieuwe AI-landschap**, kijken we naar wat er bovenop is gebouwd: assistenten die zoeken, modellen die nadenken, agents die handelen — en wat daarvan vandaag echt is en wat nog verhaal.
+Je kent nu het mechanisme en de risico's van laag drie. In module 2, **Het nieuwe AI-landschap**, kijken we naar wat er bovenop is gebouwd: assistenten die zoeken, modellen die nadenken, agents die handelen, en wat daarvan vandaag echt is en wat nog verhaal.

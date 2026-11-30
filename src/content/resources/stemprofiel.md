@@ -1,6 +1,6 @@
 # Stemprofiel-sjabloon
 
-*Human Ahead · Cursus 5 — Content maken met AI · Module 3 Merkstemsysteem*
+*Human Ahead · Cursus 5: Content maken met AI · Module 3 Merkstemsysteem*
 
 Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of eigen assistent, en verbeter het profiel in plaats van de tekst.
 
@@ -96,15 +96,15 @@ Elke regel die uit het logboek komt, krijgt waar het kan een voorbeeld.
 Volledig, met label (mail, offerte, post, website, nieuwsbrief). Gekozen op "zo klink ik", niet op prestaties. De voorbeelden doen het meeste werk; de regels de rest. Controleer dat de voorbeelden je eigen regels naleven: een regel die je eigen teksten tegenspreekt, verliest het van de voorbeelden.
 
 ```
-[TEKST 1 — label: ]
+[TEKST 1, label: ]
 
-[TEKST 2 — label: ]
+[TEKST 2, label: ]
 
-[TEKST 3 — label: ]
+[TEKST 3, label: ]
 
-[TEKST 4 — label: ]
+[TEKST 4, label: ]
 
-[TEKST 5 — label: ]
+[TEKST 5, label: ]
 ```
 
 ## Logboek van correcties

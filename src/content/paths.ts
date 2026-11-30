@@ -18,7 +18,7 @@ export const learningPaths: LearningPath[] = [
   {
     slug: "automatiseren",
     title: "Automatiseren",
-    description: "Van losse gesprekken naar workflows die vanzelf lopen — en begrijpen hoe de techniek eronder werkt.",
+    description: "Van losse gesprekken naar workflows die vanzelf lopen, en begrijpen hoe de techniek eronder werkt.",
     courses: ["ai-voor-ondernemers", "ai-assistenten", "ai-automatiseren", "bouwen-met-ai"],
     forWho: "Je doet elke week hetzelfde werk met de hand",
   },

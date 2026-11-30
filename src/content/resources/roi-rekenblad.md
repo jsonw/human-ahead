@@ -1,6 +1,6 @@
 # ROI-rekenblad
 
-*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 6: ROI*
+*Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 6: ROI*
 
 Eén toepassing op één pagina: nulmeting, volledige kosten, opbrengst in vijf soorten en twee varianten, en de aannames eerlijk erbij. Een getal dat je over een kwartaal nog kunt verdedigen.
 

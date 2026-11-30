@@ -6,7 +6,7 @@
 
 ## Waarom dit belangrijk is
 
-Klantcontact is waar AI het snelst tijd wint — en het snelst vertrouwen verliest. Een verkeerd antwoord aan een klant kost meer dan tien goede antwoorden opleveren. Daarom begin je niet bij "een chatbot die alles beantwoordt", maar bij de plekken waar AI de medewerker helpt en de medewerker de klant. Deze les zet ze op een rij.
+Klantcontact is waar AI het snelst tijd wint, maar ook het snelst vertrouwen verliest. Een verkeerd antwoord aan een klant kost meer dan tien goede antwoorden opleveren. Daarom begin je niet bij "een chatbot die alles beantwoordt", maar bij de plekken waar AI de medewerker helpt en de medewerker de klant. Deze les zet ze op een rij.
 
 ## De kern
 
@@ -16,7 +16,7 @@ Zes toepassingen, van veilig naar gevoelig.
   { label: "Triage" }, { label: "Zoeken" }, { label: "Concepten", sub: "Begin hier", accent: true }, { label: "Samenvatten" }, { label: "Classificeren" }, { label: "Zelfservice", sub: "Pas als 1–5 werken" },
 ]} />
 
-**1. Triage.** Binnenkomende vragen indelen op onderwerp en urgentie, en naar de juiste collega sturen. AI classificeert; een mens beantwoordt. Fout? Dan komt een vraag bij de verkeerde collega — vervelend, niet schadelijk.
+**1. Triage.** Binnenkomende vragen indelen op onderwerp en urgentie, en naar de juiste collega sturen. AI classificeert; een mens beantwoordt. Fout? Dan komt een vraag bij de verkeerde collega. Vervelend, niet schadelijk.
 
 **2. Zoeken.** De medewerker typt de klantvraag en krijgt de relevante passages uit jullie handleidingen, voorwaarden en eerdere antwoorden. AI vindt; de medewerker formuleert. Veilig, mits de kennisbank klopt.
 
@@ -29,7 +29,7 @@ Zes toepassingen, van veilig naar gevoelig.
 **6. Zelfservice.** Een assistent die klanten zelf antwoord geeft, op basis van jullie kennisbank. Het meest zichtbaar, het meest risicovol: hier is geen mens meer tussen. Alleen als 1 tot 5 goed werken, en alleen met escalatie naar een mens ingebouwd.
 
 <Callout kind="tip" title="De veiligste start">
-Begin bij 3: conceptantwoorden die een medewerker controleert en verstuurt. De klant merkt alleen dat het antwoord sneller komt. De medewerker houdt de controle. En je leert in de praktijk wat je kennisbank mist — voordat een chatbot dat aan klanten laat merken.
+Begin bij 3: conceptantwoorden die een medewerker controleert en verstuurt. De klant merkt alleen dat het antwoord sneller komt. De medewerker houdt de controle. En je leert in de praktijk wat je kennisbank mist, voordat een chatbot dat aan klanten laat merken.
 </Callout>
 
 ## Zo werkt het
@@ -48,7 +48,7 @@ Een webshop in fietsonderdelen krijgt dagelijks veertig mails. De eigenaar wil e
 
 Ze beginnen met classificeren: 60% van de vragen gaat over levertijd en retourneren. Het retourbeleid blijkt op drie plekken op de site anders te staan. Eerst dat opgelost. Dan conceptantwoorden voor levertijd en retour, verstuurd door de medewerker. Na zes weken: antwoordtijd van een dag naar een uur, correcties op concepten bijna nul.
 
-Pas toen zetten ze zelfservice aan — alleen voor die twee onderwerpen, met een knop "ik wil een mens spreken" bovenaan. De chatbot kwam er. Maar hij kwam er goed.
+Pas toen zetten ze zelfservice aan: alleen voor die twee onderwerpen, met een knop "ik wil een mens spreken" bovenaan. De chatbot kwam er. Maar hij kwam er goed.
 
 <WorkflowMap title="Conceptantwoord met mens als verzender" nodes={[
   { kind: "trigger", label: "Klantmail komt binnen" },
@@ -70,7 +70,7 @@ Dat zijn je eerste twee conceptantwoorden. Niet meer. Begin klein, meet, breid u
 <PromptBlock title="Klantvragen classificeren" goal="Honderd vragen indelen op onderwerp en urgentie, zodat je weet waar je begint." variables={["vragen"]}>
 Hieronder staan klantvragen, één per regel. Deel ze in op onderwerp (maak zelf 5 tot 8 onderwerpen) en op urgentie (laag / normaal / hoog, waarbij hoog = klacht, emotie, geld of juridisch). Geef een tabel met per onderwerp: aantal, percentage, en één typerend voorbeeld.
 
-Sluit af met: welke twee onderwerpen samen het grootste deel dekken, en welke vragen je nooit automatisch zou willen beantwoorden — en waarom.
+Sluit af met: welke twee onderwerpen samen het grootste deel dekken, en welke vragen je nooit automatisch zou willen beantwoorden, en waarom.
 
 Vragen:
 \{vragen\}
@@ -82,15 +82,15 @@ Vragen:
 2. Wat is het verschil tussen triage en zelfservice qua risico?
 3. Wat doe je als de kennisbank voor je belangrijkste onderwerp niet klopt?
 
-*Antwoorden: 1 — de mens blijft verzender, de klant merkt alleen snelheid, en je ontdekt wat je kennisbank mist zonder dat klanten dat merken. 2 — bij triage komt een fout bij de verkeerde collega; bij zelfservice komt een fout bij de klant. 3 — eerst de kennis repareren; een bot op slechte kennis geeft slechte antwoorden met zelfvertrouwen.*
+*Antwoorden: 1. De mens blijft verzender, de klant merkt alleen snelheid, en je ontdekt wat je kennisbank mist zonder dat klanten dat merken. 2. Bij triage komt een fout bij de verkeerde collega; bij zelfservice komt een fout bij de klant. 3. Eerst de kennis repareren; een bot op slechte kennis geeft slechte antwoorden met zelfvertrouwen.*
 
 ## Samengevat
 
-- Zes toepassingen: triage, zoeken, concepten, samenvatten, classificeren, zelfservice — van veilig naar gevoelig.
+- Zes toepassingen, van veilig naar gevoelig: triage, zoeken, concepten, samenvatten, classificeren, zelfservice.
 - Begin bij concepten die een medewerker controleert en verstuurt.
 - Classificeer eerst honderd echte vragen; begin bij de twee grootste onderwerpen.
-- Zelfservice pas als concepten maandenlang bijna zonder correctie gaan — en altijd met een mens bereikbaar.
+- Zelfservice pas als concepten maandenlang bijna zonder correctie gaan, en altijd met een mens bereikbaar.
 
 ## Volgende les
 
-Je weet nu waar je begint. In **Analyseer je eigen klantvragen** doe je de classificatie op je eigen inbox — en ontdek je waarschijnlijk dat je kennisbank het eerste werk is. Daarover gaat module 2.
+Je weet nu waar je begint. In **Analyseer je eigen klantvragen** doe je de classificatie op je eigen inbox, en ontdek je waarschijnlijk dat je kennisbank het eerste werk is. Daarover gaat module 2.

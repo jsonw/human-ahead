@@ -1,6 +1,6 @@
 # Contentbriefing
 
-*Human Ahead · Cursus 5 — Content maken met AI · Module 1 Strategie vóór generatie*
+*Human Ahead · Cursus 5: Content maken met AI · Module 1 Strategie vóór generatie*
 
 Zes vragen die elk contentstuk moet kunnen beantwoorden vóór je iets genereert. Kun je er één niet beantwoorden, maak het stuk niet. De zes antwoorden zijn tegelijk je briefing aan de assistent.
 

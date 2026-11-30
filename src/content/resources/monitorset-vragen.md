@@ -1,6 +1,6 @@
 # Prompt set: tien commerciële vragen
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 7, AI-zichtbaarheid meten*
+*Human Ahead · Cursus 3: SEO + GEO · Module 7, AI-zichtbaarheid meten*
 
 Een **prompt set** is de vaste lijst vragen (prompts) die je steeds opnieuw aan AI-assistenten stelt. Met deze tien vragen meet je een jaar lang elke maand of AI-assistenten je noemen en citeren. Vul ze één keer zorgvuldig in en raak ze daarna niet aan.
 
@@ -67,7 +67,7 @@ Per meting noteer je vier dingen in AI-zichtbaarheid en maak je een schermafbeel
 | 9 | | | | |
 | 10 | | | | |
 
-**Hele set — vermelding:** ___ van 60 (___%)   **Citatie:** ___ van 60 (___%)
+**Hele set, vermelding:** ___ van 60 (___%)   **Citatie:** ___ van 60 (___%)
 
 Schrijf nooit alleen een percentage; de steekproef hoort bij het getal. 38% over zestig metingen is een nulmeting, 38% over acht metingen een anekdote.
 

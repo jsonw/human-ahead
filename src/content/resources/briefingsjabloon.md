@@ -1,6 +1,6 @@
 # Briefingsjabloon (zes onderdelen)
 
-*Human Ahead · Cursus 2 — Werken met AI-assistenten*
+*Human Ahead · Cursus 2: Werken met AI-assistenten*
 
 Dezelfde zes dingen die je een nieuwe collega vertelt. Vul in wat van toepassing is; laat weg wat niet telt.
 

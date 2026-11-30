@@ -6,16 +6,16 @@ Loop de vijf plekken na waar een model voorspelbaar verzint.
 
 ## De vijf plekken
 
-- [ ] **Bronnen en verwijzingen** — elke titel, auteur, link zelf geopend en gelezen
-- [ ] **Precieze cijfers** — elk getal en percentage gecontroleerd tegen een bron, of verwijderd
-- [ ] **Wetsartikelen en regels** — elk artikelnummer opgezocht
-- [ ] **Citaten** — teruggevonden bij de oorspronkelijke spreker, anders geschrapt
-- [ ] **Lokale of branchespecifieke details** — geverifieerd bij de instantie zelf
+- [ ] **Bronnen en verwijzingen**: elke titel, auteur, link zelf geopend en gelezen
+- [ ] **Precieze cijfers**: elk getal en percentage gecontroleerd tegen een bron, of verwijderd
+- [ ] **Wetsartikelen en regels**: elk artikelnummer opgezocht
+- [ ] **Citaten**: teruggevonden bij de oorspronkelijke spreker, anders geschrapt
+- [ ] **Lokale of branchespecifieke details**: geverifieerd bij de instantie zelf
 
 ## De drie controles
 
-- [ ] **Bronvraag** gesteld: "Waar komt dit vandaan, hoe zeker ben je?" — ging het model slingeren?
-- [ ] **Omkeervraag** gedaan: zelfde vraag, nieuw gesprek, anders geformuleerd — zelfde antwoord?
+- [ ] **Bronvraag** gesteld: "Waar komt dit vandaan, hoe zeker ben je?" Ging het model slingeren?
+- [ ] **Omkeervraag** gedaan: zelfde vraag, nieuw gesprek, anders geformuleerd. Zelfde antwoord?
 - [ ] **Eigen check** gedaan op alles wat naar buiten gaat
 
 ## De ene regel

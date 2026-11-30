@@ -1,6 +1,6 @@
 # Benchmarkraster concurrenten
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 10, Concurrenten analyseren*
+*Human Ahead · Cursus 3: SEO + GEO · Module 10, Concurrenten analyseren*
 
 Zeven zichtbare factoren, vier kolommen: jij en drie concurrenten die vaker genoemd worden dan jij. Het raster vervangt 'ze zijn groter' door waarnemingen die je kunt controleren en nabouwen.
 

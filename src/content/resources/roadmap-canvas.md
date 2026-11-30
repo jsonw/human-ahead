@@ -1,6 +1,6 @@
 # Roadmap Nu/Volgende/Later
 
-*Human Ahead · Cursus 9 — AI organiseren in je bedrijf · Module 7: AI-roadmap · Eindproject*
+*Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 7: AI-roadmap · Eindproject*
 
 Drie horizonten die dwingen tot kiezen: wat gebeurt nu, wat volgt pas als het eerste werkt, en wat laat je bewust liggen. Nu is een verplichting. Volgende is een voornemen. Later is een parkeerplaats.
 
@@ -19,7 +19,7 @@ Verzamel alles op één lijst en zet het eerst in Later. Daarna moet elk item be
 | Register: alles met status beoordelen | |
 | Overig (wensen, tools waar iemand enthousiast over is) | |
 
-## Nu — komende 30 dagen
+## Nu: komende 30 dagen
 
 Maximaal drie items. Elk item kan maandag starten zonder dat er eerst iets anders moet gebeuren. Vier keer ja: maandag starten, een naam, binnen dertig dagen klaar, zichtbaar resultaat.
 
@@ -31,7 +31,7 @@ Maximaal drie items. Elk item kan maandag starten zonder dat er eerst iets ander
 
 Typisch na deze cursus: de conclusiezin van de volwassenheidsmeting, de invoering van het A4-beleid, de basis uit het leerplan voor iedereen, de meting van de eerste toepassing. Dat zijn er al vier; kies. "Breder uitrollen" is geen item; "offertes meten door de kantoormedewerker, klaar 30 november, resultaat: ingevuld rekenblad" wel.
 
-## Volgende — dag 30 tot 90
+## Volgende: dag 30 tot 90
 
 Vijf tot zeven items. Geen harde datums; wel een venster en per item één voorwaarde die aan Nu is gekoppeld: "zodra de eerste toepassing conservatief positief is", "zodra iedereen de basis heeft afgerond".
 
@@ -47,7 +47,7 @@ Vijf tot zeven items. Geen harde datums; wel een venster en per item één voorw
 
 Typisch: de tweede en derde toepassing, de verdieping per rol uit het leerplan, de twaalf leveranciersvragen aan de tweede leverancier, de eerste workflow als er een proces op papier staat.
 
-## Later — na 90 dagen of nooit
+## Later: na 90 dagen of nooit
 
 Geen datums, geen eigenaren, geen volgorde. Later is er om te kunnen zeggen "ja, dat staat op de roadmap" zonder te liegen, en om de druk van Nu te halen. Lees deze lijst hardop als wat je bewust laat liggen.
 
