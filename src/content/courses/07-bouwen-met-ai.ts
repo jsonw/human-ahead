@@ -77,12 +77,12 @@ export const bouwenMetAi: Course = {
       title: "MCP: Model Context Protocol",
       promise: "Je kunt MCP in gewone woorden uitleggen, en je weet waar de risico's zitten.",
       lessons: [
-        { slug: "host-client-server-tools-en-context", scene: "mcp-host-client-server", version: 2, title: "Host, client, server, tools en context", kind: "explain", minutes: 18, summary: "Hoe een AI-assistent via MCP veilig bij jouw systemen en gegevens kan. De onderdelen en wie wat mag." },
+        { slug: "host-client-server-tools-en-context", scene: "mcp-host-client-server", version: 2, title: "Host, client, server, tools en resources", kind: "explain", minutes: 18, summary: "Hoe een AI-assistent via MCP veilig bij jouw systemen en gegevens kan. De onderdelen en wie wat mag." },
         { slug: "permissies-en-beveiligingsgrenzen", scene: "permissies-en-beveiligingsgrenzen", version: 2, title: "Permissies en beveiligingsgrenzen", kind: "read", minutes: 14, summary: "Wat een MCP-server mag, wie dat bepaalt, en waarom 'de AI kan overal bij' nooit het ontwerp mag zijn." },
         { slug: "praktische-scenarios-voor-een-klein-bedrijf", scene: "praktische-scenarios-voor-een-klein-bedrijf", version: 2, title: "Praktische scenario's voor een klein bedrijf", kind: "read", minutes: 12, summary: "Assistent leest je agenda, je CRM, je documentatie. Wat dat oplevert en wat je eerst regelt." },
       ],
       quiz: [
-        { id: "c7m5q1", kind: "single", prompt: "Wat doet een MCP-server?", options: [{ id: "a", text: "Het is een AI-model" }, { id: "b", text: "Het stelt tools en context van een systeem beschikbaar aan een AI-assistent, binnen afgesproken grenzen", correct: true }, { id: "c", text: "Het host je website" }], explanation: "De server is de bemiddelaar tussen jouw systeem en de assistent. Welke tools hij aanbiedt en met welke rechten, bepaal jij." },
+        { id: "c7m5q1", kind: "single", prompt: "Wat doet een MCP-server?", options: [{ id: "a", text: "Het is een AI-model" }, { id: "b", text: "Het stelt tools en gegevens (resources) van een systeem beschikbaar aan een AI-assistent, binnen afgesproken grenzen", correct: true }, { id: "c", text: "Het host je website" }], explanation: "De server is de bemiddelaar tussen jouw systeem en de assistent. Welke tools hij aanbiedt en met welke rechten, bepaal jij." },
         { id: "c7m5q2", kind: "scenario", prompt: "Je geeft een assistent via MCP toegang tot je boekhouding met alle rechten, 'voor het gemak'. Wat is het probleem?", options: [{ id: "a", text: "Geen, het is handig" }, { id: "b", text: "Least privilege: geef alleen lezen en alleen wat nodig is, want anders heeft een fout of misbruik volledige impact", correct: true }, { id: "c", text: "Het is te traag" }], explanation: "Rechten zijn een ontwerpbeslissing. Begin met lezen, en voeg schrijven pas toe met een goedkeuringsstap waarin een mens bevestigt (human-in-the-loop)." },
       ],
     },
@@ -107,7 +107,7 @@ export const bouwenMetAi: Course = {
         { slug: "eindproject-mijn-eerste-ai-enabled-business-app", scene: "eindproject-mijn-eerste-ai-enabled-business-app", version: 2, title: "Eindproject: Mijn eerste bedrijfsapp met AI", kind: "project", minutes: 60, summary: "Kies uit drie startprojecten, schrijf de specificatie (doel, gebruikers, gegevens, rechten, AI-stap, risico's) en bouw een prototype." },
       ],
       quiz: [
-        { id: "c7m7q1", kind: "scenario", prompt: "Je AI-codeertool zet je API-sleutel direct in de frontend-code 'zodat het werkt'. Wat doe je?", options: [{ id: "a", text: "Laten staan, het werkt" }, { id: "b", text: "Verwijderen en via een omgevingsvariabele aan de serverkant laten lopen", correct: true }, { id: "c", text: "De sleutel hernoemen" }], explanation: "Alles in de frontend is openbaar. Een sleutel daar is een sleutel voor iedereen. Dit is de meest voorkomende fout in AI-gegenereerde apps." },
+        { id: "c7m7q1", kind: "scenario", prompt: "Je AI-codeertool zet je API-sleutel direct in de frontend-code 'zodat het werkt'. Wat doe je?", options: [{ id: "a", text: "Laten staan, het werkt" }, { id: "b", text: "Verwijderen en via een omgevingsvariabele aan de serverkant laten lopen", correct: true }, { id: "c", text: "De sleutel hernoemen" }], explanation: "Alles in de frontend is openbaar. Een sleutel daar is een sleutel voor iedereen. Dit is een bekende fout in AI-gegenereerde apps." },
       ],
     },
   ],

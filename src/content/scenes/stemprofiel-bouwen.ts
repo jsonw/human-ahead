@@ -199,7 +199,7 @@ export const stemprofielBouwenScene = defineScene({
       ...moments([
         { t: 0, at: "analyse", tag: "definitie", say: "Een regel werkt pas als hij concreet is en iets uitsluit. Een model denkt bij 'warm' al te schrijven zoals jij. Deze regels sluiten dus niets uit:", lines: ["'Schrijf warm en professioneel'", "'Gebruik af en toe humor'", "'Vermijd clichés'"] },
         { t: 800, at: "profiel", tag: "voorbeeld", say: "De gecontroleerde observaties worden do's en don'ts die wel iets uitsluiten.", lines: ["Do: begin met een concrete ruimte of vraag van een klant", "Don't: geen 'inspirerende werkplek', 'maatwerk' of 'passie'", "Don't: geen uitroeptekens, geen inleidende alinea", "Hooguit één droge opmerking per tekst, nooit als opening"] },
-        { t: 2100, at: "profiel", say: "Het profiel: negen delen, met de vijf teksten als bijlage. Die bijlage doet het meeste werk: voorbeelden meegeven heet few-shot prompting, en een model leert meer van voorbeelden dan van regels." },
+        { t: 2100, at: "profiel", say: "Het profiel: negen delen, met de vijf teksten als bijlage. Die bijlage doet het meeste werk: voorbeelden meegeven heet few-shot prompting, en een model volgt voorbeelden in de prompt vaak beter dan regels." },
       ]),
       example: {
         kind: "compare",
@@ -211,7 +211,7 @@ export const stemprofielBouwenScene = defineScene({
       },
       body: [
         "Regels werken als ze concreet zijn en iets uitsluiten. Do: begin met een concrete ruimte of vraag van een klant. Don't: geen 'inspirerende werkplek', 'maatwerk', 'passie'; geen uitroeptekens; geen inleidende alinea. Het sjabloon heeft negen delen plus de vijf teksten als bijlage. Anderhalve pagina. Bovenaan: versie en datum.",
-        "Waarom de vijf teksten als bijlage: voorbeelden meegeven heet few-shot prompting. Een model leert meer van zien hoe het moet dan van een beschrijving. De regels sturen bij waar de voorbeelden niet duidelijk genoeg zijn, zoals bij de uitroeptekens die het model anders toch toevoegt. Daarom doen de voorbeelden het meeste werk en de regels de rest.",
+        "Waarom de vijf teksten als bijlage: voorbeelden meegeven heet few-shot prompting. Een model volgt voorbeelden in de prompt vaak beter dan een beschrijving; het leert er niet van, het past zijn antwoord erop aan. De regels sturen bij waar de voorbeelden niet duidelijk genoeg zijn, zoals bij de uitroeptekens die het model anders toch toevoegt. Daarom doen de voorbeelden het meeste werk en de regels de rest.",
         "Waarom anderhalve pagina en niet meer: een lang profiel met tientallen regels volgt een model minder goed dan een kort profiel met regels die ertoe doen. En met versie en datum bovenaan weet je later welke versie een tekst schreef.",
       ],
       changes: ["Stemprofiel v1"],

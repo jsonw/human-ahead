@@ -701,7 +701,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Endpoint: https://api.open-meteo.com/v1/forecast" },
           { text: "Parameters: latitude=51.92, longitude=4.48, current=temperature_2m,wind_speed_10m" },
           { text: "Pad naar de temperatuur: current, dan temperature_2m." },
-          { text: "Zonder latitude: **statuscode in de 400-reeks**, met JSON die de fout uitlegt.", mark: "changed", was: "Foutmelding uitlokken:" },
+          { text: "Zonder latitude: **statuscode in de 400-reeks**, met JSON en een technische foutmelding.", mark: "changed", was: "Foutmelding uitlokken:" },
           { text: "Statuscode gevonden in de DevTools van de browser (F12), tab Netwerk.", mark: "new" },
           { text: "Wat mijn app dan moet doen", head: true, mark: "new" },
           { text: "Een **fallback** met een nette melding: 'Het weer is nu niet beschikbaar'. Niets verzinnen.", mark: "new" },
@@ -834,7 +834,7 @@ export const work: Record<string, WorkInput> = {
         say: "De complete kaart: wat de server aanbiedt, met welk account, de drie controles, en de vragen vóór je aansluit.",
         lines: [
           { text: "Server", head: true },
-          { text: "Planningssoftware. Tool: lees planning. Context: monteurs en regio's." },
+          { text: "Planningssoftware. Tool: lees planning. Resource: monteurs en regio's." },
           { text: "Account", head: true },
           { text: "mcp-planning-lezen: alleen lezen. Eén account per server.", mark: "key" },
           { text: "Controles", head: true },
@@ -918,7 +918,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "misleid",
         at: "tekst",
-        say: "Een opdracht kan ook in een mail staan die de assistent leest. Met alleen leesrechten kan hij daar niets mee.",
+        say: "Een opdracht kan ook in een mail staan die de assistent leest. Met alleen leesrechten verandert hij niets, maar weglekken kan nog.",
         lines: [
           { text: "Laag 1 · Lijst met tools", head: true },
           { text: "Lezen, boeken en verwijderen. Zo sterk als de maker." },
@@ -928,7 +928,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Lees server, tool en velden voor je toestaat." },
           { text: "Risico: prompt injection", head: true, mark: "new" },
           { text: "Een mail kan een opdracht aan de assistent bevatten.", mark: "new" },
-          { text: "Daarom **geen schrijf- of verzendrechten**: dan blijft zo'n opdracht onschadelijk.", mark: "new" },
+          { text: "Daarom **geen schrijf- of verzendrechten**, ook niet via een andere server in dezelfde host.", mark: "new" },
         ],
       },
       {
@@ -962,7 +962,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Rechtenladder", head: true },
           { text: "Lezen, dan voorstellen, dan schrijven met bevestiging.", mark: "key" },
           { text: "Niet geven: verwijderen, betalen, versturen naar klanten.", mark: "key" },
-          { text: "Met leesrechten kan **prompt injection** hooguit een antwoord verstoren, niet je systeem.", mark: "key" },
+          { text: "Met leesrechten verandert **prompt injection** je systeem niet; combineer lezen niet met versturen.", mark: "key" },
         ],
       },
     ],

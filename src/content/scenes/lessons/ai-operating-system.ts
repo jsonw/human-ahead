@@ -1561,7 +1561,7 @@ export const eindprojectHumanAheadAiRoadmapScene = buildScene({
   title: "Mijn AI-roadmap",
   opening: {
     about: "Je meting, beleid, leerplan en ROI-berekening samenvoegen tot één roadmap, met een samenvatting van twee pagina's.",
-    why: "Je hebt in deze cursus vijf onderdelen gemaakt. Pas als ze samen één verhaal vertellen, kun je ermee naar je team, je managementteam of je bank.",
+    why: "Je hebt in deze cursus vier onderdelen gemaakt. Met de roadmap als vijfde moeten ze samen één verhaal vertellen; pas dan kun je ermee naar je team, je managementteam of je bank.",
     learn: ["Elk item op de roadmap terugleiden naar een van je onderdelen", "Een samenvatting van twee pagina's die een buitenstaander begrijpt", "Drie tests: maandag beginnen, laten lezen, opnieuw meten"],
     doing: "Je volgt Studio Noord van vijf losse onderdelen naar één roadmap, en beslist wat je doet als Nu te vol raakt.",
     takeaway: "Een AI-roadmap voor je eigen bedrijf, met een eerste stap die je maandag zet. Over een kwartaal meet je opnieuw.",

@@ -92,7 +92,7 @@ export const seoGeoAiSearch: Course = {
       quiz: [
         { id: "c3m4q1", kind: "single", prompt: "Waar hoort het directe antwoord op de hoofdvraag van een pagina te staan?", options: [{ id: "a", text: "In de conclusie" }, { id: "b", text: "Bovenaan, binnen de eerste twee zinnen", correct: true }, { id: "c", text: "In de FAQ" }], explanation: "Mensen scannen, zoekmachines nemen fragmenten over, answer engines citeren. Alle drie belonen een antwoord dat vooraan staat." },
         { id: "c3m4q2", kind: "scenario", prompt: "Je voegt een FAQ toe met twaalf vragen die niemand stelt, om maar zoekwoorden te dekken. Wat gebeurt er?", options: [{ id: "a", text: "Meer verkeer" }, { id: "b", text: "Lagere paginakwaliteit en verwatering van wat je echt beantwoordt", correct: true }, { id: "c", text: "Niets" }], explanation: "Een FAQ is nuttig als de vragen echt gesteld worden. Anders verdunt hij je pagina en leert hij systemen dat je over alles een beetje schrijft." },
-        { id: "c3m4q3", kind: "reflection", prompt: "Welke dienstenpagina ga je in de Build With Me-les herschrijven?", explanation: "Kies de pagina die commercieel het meest telt, niet de makkelijkste." },
+        { id: "c3m4q3", kind: "reflection", prompt: "Welke dienstenpagina herschrijf jij als eerste, zoals Sam deed in de bouwles van deze module?", explanation: "Kies de pagina die commercieel het meest telt, niet de makkelijkste." },
       ],
     },
     {
@@ -101,7 +101,7 @@ export const seoGeoAiSearch: Course = {
       promise: "Je begrijpt wat schema.org doet, en wat het niet doet.",
       lessons: [
         { slug: "wat-gestructureerde-data-is-en-waarom-het-helpt", scene: "gestructureerde-data", version: 2, title: "Wat gestructureerde data is en waarom het helpt", kind: "explain", minutes: 14, summary: "Een leesbare laag voor machines over wie je bent en wat een pagina is. Geen rankingmagie." },
-        { slug: "organization-article-course-en-breadcrumb", scene: "schema-types-in-de-praktijk", version: 2, title: "Organization, Article, Course en BreadcrumbList", kind: "read", minutes: 16, summary: "De vier types die bijna elk bedrijf nodig heeft, met voorbeelden." },
+        { slug: "organization-article-course-en-breadcrumb", scene: "schema-types-in-de-praktijk", version: 2, title: "Organization, Article, Course en BreadcrumbList", kind: "read", minutes: 16, summary: "Drie types die bijna elk bedrijf kan gebruiken, plus Course voor wie cursussen aanbiedt, met voorbeelden." },
         { slug: "person-product-en-wanneer-je-het-laat", scene: "person-product-en-wanneer-je-het-laat", version: 2, title: "Person, Product en wanneer je het laat", kind: "read", minutes: 10, summary: "Alleen markeren wat waar is. Misleidende schema's werken tegen je." },
       ],
       quiz: [
@@ -141,7 +141,7 @@ export const seoGeoAiSearch: Course = {
       quiz: [
         { id: "c3m7q1", kind: "single", prompt: "Wat is het verschil tussen een vermelding en een citatie?", options: [{ id: "a", text: "Geen" }, { id: "b", text: "Bij een vermelding wordt je naam genoemd; bij een citatie wordt je domein of pagina als bron aangewezen", correct: true }, { id: "c", text: "Een citatie is langer" }], explanation: "Beide tellen, maar anders. Citatie betekent dat je content als bron is gebruikt: dat is het sterkste signaal dat GEO werkt." },
         { id: "c3m7q2", kind: "scenario", prompt: "Je stelt dezelfde vraag drie keer en krijgt drie verschillende antwoorden. Wat betekent dat voor je meting?", options: [{ id: "a", text: "De meting is waardeloos" }, { id: "b", text: "Antwoorden variëren; meet herhaald en rapporteer als aandeel, niet als ja/nee", correct: true }, { id: "c", text: "Je moet een ander model gebruiken" }], explanation: "Variatie is inherent. Een eerlijke zichtbaarheidsscore is een aandeel over meerdere metingen, met vermelding van de steekproef." },
-        { id: "c3m7q3", kind: "reflection", prompt: "Welke van je tien vragen is het meest waard om te winnen?", explanation: "Die vraag bepaalt welke pagina je als eerste verbetert in module 10." },
+        { id: "c3m7q3", kind: "reflection", prompt: "Welke van je tien vragen is het meest waard om te winnen?", explanation: "Die vraag bepaalt welke pagina je als eerste verbetert in je actieplan in module 11." },
       ],
     },
     {
@@ -165,7 +165,7 @@ export const seoGeoAiSearch: Course = {
       promise: "Je weet wat een pagina bronwaardig maakt.",
       lessons: [
         { slug: "directheid-bewijs-expertise-en-originele-bijdrage", scene: "bronwaardig-vier-eigenschappen", version: 2, title: "Directheid, bewijs, expertise en originele bijdrage", kind: "explain", minutes: 16, summary: "De vier eigenschappen van content die geciteerd wordt, met voorbeelden uit het MKB." },
-        { slug: "waarom-deze-pagina-wel-bronwaardig-is", scene: "waarom-deze-pagina-wel-bronwaardig-is", version: 2, title: "Waarom deze pagina wél bronwaardig is", kind: "teardown", minutes: 14, summary: "We ontleden een echte pagina die het goed doet, en benoemen precies waarom.", video: { provider: "placeholder", id: "c3-teardown-source", durationSeconds: 846 } },
+        { slug: "waarom-deze-pagina-wel-bronwaardig-is", scene: "waarom-deze-pagina-wel-bronwaardig-is", version: 2, title: "Waarom deze pagina wél bronwaardig is", kind: "teardown", minutes: 14, summary: "We ontleden een voorbeeldpagina van een installateur en benoemen precies waarom die als bron bruikbaar is.", video: { provider: "placeholder", id: "c3-teardown-source", durationSeconds: 846 } },
         { slug: "onderhoud-en-citaties-naar-anderen", scene: "onderhoud-en-citaties-naar-anderen", version: 2, title: "Onderhoud en citaties naar anderen", kind: "read", minutes: 10, summary: "Zichtbaar bijgewerkt, en verwijzen naar betrouwbare bronnen is een signaal, geen zwakte." },
       ],
       quiz: [

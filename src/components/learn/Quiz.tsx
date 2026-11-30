@@ -16,7 +16,10 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
   const [pending, start] = useTransition();
 
   const gradable = questions.filter((q) => q.kind !== "reflection");
-  const answered = gradable.every((q) => answers[q.id]);
+  const reflections = questions.filter((q) => q.kind === "reflection");
+  // Alleen een reflectie: inleveren kan pas met minstens één echte zin (de server controleert hetzelfde).
+  const reflectionOnly = gradable.length === 0;
+  const answered = reflectionOnly ? reflections.length > 0 && reflections.every((q) => (answers[q.id] ?? "").trim().length >= 20) : gradable.every((q) => answers[q.id]);
 
   const submit = () =>
     start(async () => {
@@ -93,7 +96,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
         {result ? (
           <div>
             <p className="font-display text-2xl font-bold">
-              {result.score} van {result.total} goed{result.passed ? ". Gehaald." : "."}
+              {reflectionOnly ? (result.passed ? "Reflectie ingeleverd." : "Nog niet ingevuld.") : `${result.score} van ${result.total} goed${result.passed ? ". Gehaald." : "."}`}
             </p>
             {result.passed && result.xp ? <p className="mt-1 text-sm text-accent-text">+{result.xp} XP</p> : null}
             {result.credentials && result.credentials.length > 0 && <CredentialReveal items={result.credentials} />}
@@ -116,7 +119,7 @@ export function Quiz({ courseSlug, moduleSlug, questions, next }: { courseSlug: 
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-fg-muted">{gradable.filter((q) => answers[q.id]).length} van {gradable.length} beantwoord</p>
+            <p className="text-sm text-fg-muted">{reflectionOnly ? "Schrijf minstens één zin om je reflectie in te leveren." : `${gradable.filter((q) => answers[q.id]).length} van ${gradable.length} beantwoord`}</p>
             <Button onClick={submit} disabled={!answered || pending}>{pending ? "Even geduld…" : "Quiz inleveren"}</Button>
           </div>
         )}

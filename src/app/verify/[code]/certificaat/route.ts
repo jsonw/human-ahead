@@ -75,7 +75,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
   page.drawText(KIND_MEANING[c.kind], { x: 64, y: 270, size: 10.5, font: regular, color: muted, maxWidth: 500, lineHeight: 14 });
   const skills = (d.def?.skills ?? []).slice(0, 3);
   if (skills.length) {
-    page.drawText(c.kind === "path" ? "Cursussen" : "Geleerd", { x: 64, y: 215, size: 9.5, font: bold, color: ink });
+    page.drawText(c.kind === "path" ? "Cursussen" : c.kind === "project" ? "Getoetst in het eindproject" : "Behandeld in de cursus", { x: 64, y: 215, size: 9.5, font: bold, color: ink });
     skills.forEach((sk, i) => page.drawText(`• ${sk}`, { x: 64, y: 199 - i * 14, size: 9.5, font: regular, color: muted, maxWidth: 520 }));
   }
 

@@ -194,7 +194,10 @@ export async function submitQuiz(courseSlug: string, moduleSlug: string, answers
     if (correct && answers[q.id] === correct) score++;
   }
   const total = gradable.length;
-  const passed = total === 0 ? true : score / total >= 0.7;
+  // Alleen een reflectie (audit 30-11-2026, P0): gehaald pas als er echt iets is geschreven, niet bij een lege inzending.
+  const reflections = courseModule.quiz.filter((q) => q.kind === "reflection");
+  const wrote = reflections.length > 0 && reflections.every((q) => (answers[q.id] ?? "").trim().length >= MIN_REFLECTION);
+  const passed = total === 0 ? wrote : score / total >= 0.7;
 
   await session.repo.recordQuizAttempt({ courseSlug, moduleSlug, score, total, passed, answers });
   let xp = 0;
@@ -205,6 +208,9 @@ export async function submitQuiz(courseSlug: string, moduleSlug: string, answers
   revalidatePath("/app", "layout");
   return { ok: true, score, total, passed, xp, credentials };
 }
+
+/** Minimale lengte van een reflectie: ongeveer één echte zin. */
+const MIN_REFLECTION = 20;
 
 export async function setWeeklyGoal(goal: number): Promise<Result> {
   const session = await getSession();

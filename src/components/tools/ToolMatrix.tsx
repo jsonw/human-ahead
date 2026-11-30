@@ -23,6 +23,9 @@ const budgets: Array<[Budget, string]> = [["0", "€ 0"], ["50", "tot € 50 p/m
 
 type Rec = { category: string; why: string; course: string; courseTitle: string; caution?: string };
 
+const SENSITIVE =
+  "Gevoelige of bijzondere gegevens (zoals gezondheid, BSN of strafrechtelijke gegevens) horen ook in een zakelijk account niet zonder meer thuis. Bij zulke gegevens vraagt de AVG vaak eerst een DPIA: een vastgelegde risicobeoordeling. Controleer de verwerkersovereenkomst, overleg met wie bij jullie privacy regelt, en laat de gegevens eruit zolang dat niet rond is.";
+
 function recommend(g: Goal, s: Size, t: Tech, p: Privacy, b: Budget): Rec[] {
   const out: Rec[] = [];
   const paidOk = b !== "0";
@@ -47,6 +50,8 @@ function recommend(g: Goal, s: Size, t: Tech, p: Privacy, b: Budget): Rec[] {
   if (g === "beeld") out.push({ category: "Beeldgenerator voor sfeer en illustratie", why: "Goed voor headers, moodboards en concepten; slecht voor je eigen product, logo of tekst in beeld. Controleer de licentie voor commercieel gebruik.", course: "ai-content", courseTitle: "Content maken met AI" });
   if (out.length === 0) out.push(assistant);
   if (b === "0" && out.length > 1) out.splice(1);
+  // Bijzondere persoonsgegevens (audit 30-11-2026, P0): ook een zakelijk account is dan niet vanzelf in orde.
+  if (p === "hoog") return out.map((r) => ({ ...r, caution: r.caution ? `${r.caution} ${SENSITIVE}` : SENSITIVE }));
   return out;
 }
 

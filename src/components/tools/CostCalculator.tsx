@@ -63,7 +63,7 @@ export function CostCalculator() {
           <p className="font-medium text-fg">Lees dit als een schatting, niet als een belofte</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>Een gewonnen uur is pas waarde als het ergens naartoe gaat: meer klantgesprekken, minder overwerk, betere kwaliteit. Dat kiest de calculator niet voor je.</li>
-            <li>Het percentage dat wegvalt is bij conceptwerk (mails, offertes) vaak 40–60%; bij volledig automatiseren hoger, maar dan stijgt het risico en de controlelast.</li>
+            <li>Hoeveel tijd wegvalt, verschilt per taak. Meet het een week: bij conceptwerk (mails, offertes) blijft er altijd lees- en controletijd over. Volledig automatiseren laat meer wegvallen, maar dan stijgen het risico en de controlelast.</li>
             <li>AI-gebruik via API kan oplopen als elke stap een lang document meestuurt. Begin met de assistent; ga pas naar API-gebruik als er een proces is.</li>
             <li>Meet de taak eerst een week echt. Zonder nulmeting is elke tijdwinst een gevoel.</li>
           </ul>

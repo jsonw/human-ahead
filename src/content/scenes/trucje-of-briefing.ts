@@ -96,7 +96,7 @@ export const trucjeOfBriefingScene = defineScene({
       ...moments([
         { t: 250, at: "model", say: "Zet een taalmodel op de plek van de collega. Het kan al veel.", lines: ["Vlot schrijven", "Een nieuwsbrief opbouwen", "Elke toon nadoen"] },
         { t: 1450, at: "venster", say: "Wat het mist, krijgt het maar op één manier: doordat jij het in het venster zet.", lines: ["Wie je klanten zijn", "Wat je nieuwe app doet", "Hoe jij klinkt"] },
-        { t: 1450, at: "venster", tag: "definitie", say: "Je kunt het venster vullen met een trucje of met een briefing. In het vak heet het werk aan die briefing context engineering.", lines: ["Trucje: een slim zinnetje of een rol, zoals 'Je bent een wereldklasse copywriter'", "Briefing: wat je een goede collega vertelt: doel, situatie, grenzen, materiaal, vorm, criteria"] },
+        { t: 1450, at: "venster", tag: "definitie", say: "Je kunt het venster vullen met een trucje of met een briefing. Alles bewust samenstellen wat in het venster komt, heet in het vak context engineering. Een goede briefing is daar het begin van.", lines: ["Trucje: een slim zinnetje of een rol, zoals 'Je bent een wereldklasse copywriter'", "Briefing: wat je een goede collega vertelt: doel, situatie, grenzen, materiaal, vorm, criteria"] },
       ]),
       example: {
         kind: "table",
@@ -112,7 +112,7 @@ export const trucjeOfBriefingScene = defineScene({
       },
       body: [
         "Het model heeft geen gebrek aan vaardigheid. Het kan vlot schrijven, een nieuwsbrief opbouwen en elke toon nadoen. Het heeft een gebrek aan context: wie je klanten zijn, wat je nieuwe app doet, hoe jij klinkt. Die context krijgt het maar op één manier: doordat jij hem meegeeft, in het venster dat het model ziet.",
-        "Je kunt dat venster op twee manieren vullen. Met een trucje: een slimme formulering of een rol die het model zou moeten 'ontsluiten'. Of met een briefing: wat je een goede collega ook vertelt. In het vak heet dat tweede steeds vaker context engineering: het werk zit in wat je het model meegeeft, niet in de perfecte formulering.",
+        "Je kunt dat venster op twee manieren vullen. Met een trucje: een slimme formulering of een rol die het model zou moeten 'ontsluiten'. Of met een briefing: wat je een goede collega ook vertelt. Het bewust samenstellen van alles wat in het venster komt, heet in het vak context engineering. Een goede briefing is daar het begin van: het werk zit in wat je het model meegeeft, niet in de perfecte formulering.",
       ],
       callout: { title: "Trucje of briefing", body: "Een trucje is een formulering die het model zou moeten 'ontsluiten': een magisch zinnetje, een rol. Een briefing is wat je een goede collega geeft: doel, situatie, grenzen, materiaal, vorm en hoe je beoordeelt." },
       changes: ["Collega wordt taalmodel", "Contextvenster"],
@@ -305,7 +305,7 @@ export const trucjeOfBriefingScene = defineScene({
     },
     {
       id: "materiaal",
-      title: "Materiaal wordt het vaakst vergeten en maakt het grootste verschil",
+      title: "Materiaal wordt vaak vergeten en maakt veel verschil",
       badge: "idee",
       lead: "Eén onderdeel wordt vaak vergeten en maakt veel verschil. Kijk wat het doet.",
       takeaway: "Je eigen voorbeelden laten beter zien hoe je klinkt dan een beschrijving of een trucje.",
@@ -389,7 +389,7 @@ export const trucjeOfBriefingScene = defineScene({
       ]),
       body: [
         "Een assistent heeft geen gebrek aan vaardigheid, maar aan context. De perfecte prompt bestaat niet; een goede briefing wel: doel, context, grenzen, materiaal, vorm en criteria. Een rol (role prompting) kan helpen, maar vervangt de briefing niet.",
-        "Materiaal maakt het grootste verschil: echte voorbeelden van hoe jij klinkt (few-shot prompting). En de snelle test voor elke opdracht: zou een nieuwe collega dit begrijpen? Zo nee, dan weet het model het ook niet.",
+        "Materiaal maakt veel verschil: echte voorbeelden van hoe jij klinkt (few-shot prompting). En de snelle test voor elke opdracht: zou een nieuwe collega dit begrijpen? Zo nee, dan weet het model het ook niet.",
       ],
       changes: ["De briefing in één beeld"],
       metrics: [{ id: "venster", label: "In het venster", value: "wat je een collega ook vertelt" }],

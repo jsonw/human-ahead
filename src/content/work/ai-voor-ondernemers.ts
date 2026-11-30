@@ -159,13 +159,13 @@ export const work: Record<string, WorkInput> = {
       {
         step: "voorbeeld",
         at: "bron",
-        say: "De webshop in sportvoeding vond het pas zeker bij de lijst van de toezichthouder. Dat wordt de laatste stap van de regel.",
+        say: "De webshop in sportvoeding vond het pas zeker bij de officiële Europese lijst. Dat wordt de laatste stap van de regel.",
         lines: [
           { text: "Beslisregel", head: true },
           { text: "Vastgelegd feit: begin bij de bron." },
           { text: "Vorm, toon, structuur of variatie: begin bij het model." },
           { text: "Assistent met zoekfunctie: beter, maar nog steeds een samenvatting." },
-          { text: "Doet het ertoe? **Lees de bron zelf**, zoals de openbare lijst van de toezichthouder.", mark: "new" },
+          { text: "Doet het ertoe? **Lees de bron zelf**, zoals de officiële Europese lijst van nieuwe voedingsmiddelen.", mark: "new" },
           { text: "Voorbeelden", head: true },
           { text: "Nummer van Jansen Techniek: je klantenbestand." },
           { text: "Is een nieuw ingrediënt toegestaan: de bron zelf, niet de blog van een leverancier.", mark: "new" },

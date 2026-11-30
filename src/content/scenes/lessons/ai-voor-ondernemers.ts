@@ -455,17 +455,17 @@ export const aiAgiEnSuperintelligenceScene = buildScene({
         title: "Drie termen die Sam in één week tegenkomt",
         at: "aangetoond",
         head: ["Term", "Wat het is", "Kun je het kopen?"],
-        rows: [["AI", "smalle systemen, goed in afgebakende taken", "ja, en vandaag testen"], ["AGI", "een doelstelling zonder vaste definitie", "nee"], ["Superintelligentie", "speculatie over wat na AGI zou komen", "nee"]],
+        rows: [["AI", "krachtige maar begrensde systemen", "ja, en vandaag testen"], ["AGI", "een doelstelling zonder vaste definitie", "nee"], ["Superintelligentie", "speculatie over wat na AGI zou komen", "nee"]],
         takeaway: "Alleen de eerste rij gaat over iets wat Studio Noord kan aanschaffen en uitproberen.",
       },
       body: [
-        "AI is de verzamelnaam. Wat er vandaag bestaat is zonder uitzondering smalle AI: heel goed in een afgebakend soort taken, zonder algemeen begrip van de wereld. Dit is wat je koopt, test en inzet.",
+        "AI is de verzamelnaam. Wat je vandaag kunt kopen, zijn krachtige maar begrensde systemen. Taalmodellen zijn breed inzetbaar, in de AI-verordening heten ze 'AI-modellen voor algemene doeleinden', maar ze maken fouten die een mens niet zou maken en hebben geen betrouwbaar begrip van de wereld. Dit is wat je koopt, test en inzet.",
         "AGI is een hypothetisch systeem dat vrijwel elke intellectuele taak minstens zo goed kan als een mens. Er is geen algemeen aanvaarde definitie; het is een doelstelling, geen product. Superintelligentie is speculatie over wat er na AGI zou kunnen komen. Er is niets om te kopen, te testen of in te plannen.",
       ],
       lead: "Drie woorden die vaak door elkaar lopen. Kijk welke iets beschrijft wat je kunt kopen.",
-      takeaway: "Alleen smalle AI kun je vandaag kopen, testen en inzetten. De andere twee zijn een doel en een speculatie.",
+      takeaway: "Alleen de eerste, de AI van vandaag, kun je kopen, testen en inzetten. De andere twee zijn een doel en een speculatie.",
       story: [
-        { at: "aangetoond", show: ["aangetoond"], state: { aangetoond: "ok" }, tag: "definitie", say: "AI is de verzamelnaam. Wat je vandaag kunt kopen, is smalle AI: sterk in afgebakende taken, zonder algemeen begrip van de wereld." },
+        { at: "aangetoond", show: ["aangetoond"], state: { aangetoond: "ok" }, tag: "definitie", say: "AI is de verzamelnaam. Wat je vandaag kunt kopen, is krachtig maar begrensd. Taalmodellen zijn breed inzetbaar, de AI-verordening noemt ze 'AI-modellen voor algemene doeleinden', maar ze hebben geen betrouwbaar begrip van de wereld." },
         { at: "speculatie", show: ["speculatie"], tag: "definitie", say: "AGI is een denkbeeldig systeem dat vrijwel elke denktaak minstens zo goed kan als een mens. Er is geen vaste definitie: het is een doel, geen product." },
         { at: "speculatie", state: { speculatie: "warn" }, tag: "definitie", say: "Superintelligentie is speculatie over wat er na AGI zou kunnen komen. Er is niets om te kopen, te testen of in te plannen." },
       ],
@@ -1701,8 +1701,8 @@ export const gebruikHierGeenAiVoorScene = buildScene({
         takeaway: "Links kiest de AI wie verder gaat. Rechts helpt hij iemand die zelf kiest.",
       },
       body: [
-        "Wie je aanneemt, wie een krediet krijgt, wiens klacht als eerste wordt behandeld. Hier is modelbias een reëel, aantoonbaar risico, en juridisch vallen deze toepassingen onder strengere regels. Dan niet, of alleen als ondersteuning met een mens die beslist en dat kan uitleggen.",
-        "Wervingsteksten verbeteren mag. Kandidaten rangschikken laat je bij mensen.",
+        "Wie je aanneemt, wie een krediet krijgt, wiens klacht als eerste wordt behandeld. Hier is modelbias een reëel, aantoonbaar risico, en voor werving en krediet gelden ook strengere wettelijke regels. Dan niet, of alleen als ondersteuning met een mens die beslist en dat kan uitleggen.",
+        "Wervingsteksten verbeteren mag. Kandidaten rangschikken laat je bij mensen. Hetzelfde geldt voor voorrang: mail sorteren op urgentie is een voorstel dat jij ziet en kunt omgooien. Bepalen wie als eerste geholpen wordt, zonder dat iemand kijkt, is een beslissing over mensen.",
       ],
       lead: "Vraag één: raakt het een beslissing over een persoon?",
       takeaway: "Wervingsteksten verbeteren mag. Kandidaten rangschikken laat je bij mensen.",
@@ -1817,7 +1817,7 @@ export const gebruikHierGeenAiVoorScene = buildScene({
       choice: {
         prompt: "Klachten prioriteren. Welke vraag slaat aan?",
         options: [
-          { id: "mensen", label: "Beslissingen over mensen", correct: true, note: "Prioritering van klanten is een beslissing over mensen. Een mens beslist; AI mag hooguit classificeren met controle.", state: { mensen: "warn" }, highlight: ["mensen"] },
+          { id: "mensen", label: "Beslissingen over mensen", correct: true, note: "Prioritering van klanten is een beslissing over mensen. Sorteren is een voorstel dat jij ziet en kunt omgooien; bepalen wie als eerste geholpen wordt, zonder dat iemand kijkt, is een beslissing. Een mens beslist.", state: { mensen: "warn" }, highlight: ["mensen"] },
           { id: "cijfers", label: "Cijfers die moeten kloppen", correct: false, note: "Er wordt niets berekend. Het gaat om wiens klacht als eerste wordt behandeld, en dat is een beslissing over mensen.", highlight: ["cijfers"] },
           { id: "geen", label: "Geen van drie: een goede kandidaat", correct: false, note: "Wiens klacht als eerste wordt behandeld, staat letterlijk in de eerste categorie. Een mens beslist; AI mag hooguit classificeren met controle.", state: { kandidaat: "error" } },
         ],

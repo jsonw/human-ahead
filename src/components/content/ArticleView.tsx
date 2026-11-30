@@ -7,7 +7,8 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/config/site";
 import { ARTICLE_CATEGORY_LABEL, publishedArticles } from "@/content/articles";
-import { getCourse } from "@/content/courses";
+import { freeLessons, getCourse } from "@/content/courses";
+import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { getTerm } from "@/content/glossary";
 import type { Article } from "@/content/types";
 import { JsonLd, articleLd, breadcrumbLd } from "@/lib/seo";
@@ -45,6 +46,9 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
   // Server component: reading the clock here is fine, but keep it out of the render body for the compiler.
   const now = await currentTime();
   const course = article.relatedCourse ? getCourse(article.relatedCourse) : null;
+  // Wil je dit toepassen? Naar de gratis les van de gekoppelde cursus, niet naar registratie (audit 30-11-2026).
+  const firstFree = course ? freeLessons(course)[0] : null;
+  const freeHref = course && firstFree ? `/courses/${course.slug}/preview/${firstFree.slug}` : FIRST_LESSON.href;
   const terms = (article.relatedTerms ?? []).map(getTerm).filter((t) => t !== undefined);
   const related = publishedArticles.filter((a) => a.slug !== article.slug && (a.category === article.category || a.relatedCourse === article.relatedCourse)).slice(0, 3);
   const path = `${basePath}/${article.slug}`;
@@ -142,8 +146,8 @@ export async function ArticleView({ article, basePath }: { article: Article; bas
             )}
             <div className="surface mt-8 p-4 text-sm">
               <p className="font-display font-semibold">Wil je dit toepassen?</p>
-              <p className="mt-1 text-xs text-fg-muted">Explore is gratis; de eerste les van elke cursus ook.</p>
-              <Button href="/register" size="sm" className="mt-3 w-full">Begin gratis</Button>
+              <p className="mt-1 text-xs text-fg-muted">Begin met een gratis les, zonder account. In elke cursus is minstens één les gratis.</p>
+              <Button href={freeHref} size="sm" className="mt-3 w-full">Start de gratis les</Button>
             </div>
             <p className="mt-6 text-xs text-fg-subtle">Over onze werkwijze: <Link href="/redactie" className="underline underline-offset-4">redactie</Link>.</p>
           </div>

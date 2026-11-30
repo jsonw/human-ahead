@@ -544,7 +544,7 @@ export const jeEersteWorkflowInTienMinutenScene = buildScene({
   objective: "Iets gebeurt in systeem A, systeem B doet daarop iets: één trigger, één actie, en de velden die ertussen stromen.",
   outcomes: [
     "Een werkende workflow: een formulierinzending wordt binnen een paar seconden een bericht in een chatkanaal.",
-    "Gegevens uit de trigger zijn velden die je in de actie gebruikt; veldnamen zijn de meest voorkomende fout.",
+    "Gegevens uit de trigger zijn velden die je in de actie gebruikt; veldnamen zijn een veelgemaakte fout.",
     "Testen in een testkanaal, met een account dat alleen de rechten heeft die nodig zijn (least privilege), en wisselen naar het productieadres.",
   ],
   objects: [

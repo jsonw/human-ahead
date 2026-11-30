@@ -47,7 +47,7 @@ export const aiAutomatiseren: Course = {
         { slug: "je-eerste-workflow-in-tien-minuten", scene: "je-eerste-workflow-in-tien-minuten", version: 2, title: "Je eerste workflow in tien minuten", kind: "quick-win", minutes: 6, summary: "Een quick win: formulierinzending → bericht in je chat. Eén trigger, één actie, en je ziet hoe velden van stap naar stap gaan.", video: { provider: "placeholder", id: "c6-quickwin-first", durationSeconds: 360 } },
       ],
       quiz: [
-        { id: "c6m2q1", kind: "single", prompt: "Je wilt een platform zelf hosten vanwege gevoelige gegevens. Welke eigenschap zoek je?", options: [{ id: "a", text: "De laagste prijs" }, { id: "b", text: "Open source, of een versie die je zelf kunt hosten", correct: true }, { id: "c", text: "De meeste integraties" }], explanation: "Gegevenslocatie is een eis, geen voorkeur. Sommige platforms kun je zelf hosten, andere niet. Dat bepaalt je keuze vóór prijs of gemak." },
+        { id: "c6m2q1", kind: "single", prompt: "Je wilt een platform zelf hosten vanwege gevoelige gegevens. Welke eigenschap zoek je?", options: [{ id: "a", text: "De laagste prijs" }, { id: "b", text: "Een versie die je op je eigen server mag draaien, met een licentie die dat toestaat", correct: true }, { id: "c", text: "De meeste integraties" }], explanation: "Sommige platforms kun je zelf hosten, andere niet. Zelf hosten is niet hetzelfde als open source: n8n kun je zelf hosten onder een eigen licentie (de Sustainable Use License). De AVG eist geen zelf hosten; een clouddienst met verwerkersovereenkomst kan ook voldoen. Wie zelf host, doet zelf de updates en de beveiliging." },
       ],
     },
     {

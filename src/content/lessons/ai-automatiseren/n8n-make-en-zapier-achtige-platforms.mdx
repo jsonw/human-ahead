@@ -20,7 +20,7 @@ Dat betekent twee dingen. Je zes blokken uit module 1 passen in elk van deze too
   {
     title: "n8n",
     sub: "Node-editor, zelf te hosten of als cloud-dienst",
-    strong: ["Broncode openbaar; je kunt het op je eigen server draaien", "Veel vrijheid: eigen HTTP-aanroepen, code-stappen, complexe vertakkingen", "Cloud-variant rekent per workflow-run, niet per stap"],
+    strong: ["Broncode in te zien en je kunt het op je eigen server draaien (eigen licentie, geen open source in strikte zin)", "Veel vrijheid: eigen HTTP-aanroepen, code-stappen, complexe vertakkingen", "Cloud-variant rekent per workflow-run, niet per stap"],
     weak: ["Zelf hosten betekent zelf updaten, back-uppen en beveiligen", "Steilere leercurve dan de twee andere", "Minder kant-en-klare koppelingen voor nicheprogramma's"],
     verdict: "Kies dit als gegevenslocatie een eis is of als je veel logica nodig hebt.",
   },
@@ -44,7 +44,7 @@ Prijzen en limieten veranderen regelmatig. Controleer de actuele voorwaarden van
 
 ### De drie assen
 
-**Hosting.** Waar draait de workflow en waar staan de gegevens die erdoorheen gaan? Bij een cloud-platform staan ze bij de leverancier, meestal versleuteld, maar buiten je eigen beheer. Als je klantgegevens, personeelsgegevens of medische informatie verwerkt, is dit geen voorkeur maar een eis uit de AVG: je moet kunnen verantwoorden waar het staat en wie erbij kan. Een platform dat je zelf kunt hosten geeft die controle, tegen de prijs van beheer.
+**Hosting.** Waar draait de workflow en waar staan de gegevens die erdoorheen gaan? Bij een cloud-platform staan ze bij de leverancier, meestal versleuteld, maar buiten je eigen beheer. Verwerk je klant-, personeels- of medische gegevens, dan moet je kunnen verantwoorden waar ze staan en wie erbij kan. Dat kan bij een clouddienst met een verwerkersovereenkomst en verwerking in de EU, of door zelf te hosten. Zelf hosten geeft controle, maar dan ben jij verantwoordelijk voor updates en beveiliging.
 
 **Prijsmodel.** Drie modellen kom je tegen: per taak of operatie (elke stap die draait telt), per run (elke keer dat de workflow start telt, hoeveel stappen er ook in zitten), en vast per maand of per server (zelf hosten). Het verschil wordt zichtbaar bij lange workflows en hoog volume. Een workflow van twaalf stappen die 500 keer per maand draait, is 6.000 operaties of 500 runs. Reken per verwerking, niet per maand; in module 6 doen we dat precies.
 
@@ -63,7 +63,7 @@ Kiezen doe je in de volgorde van stap 5 van de animatie: begin bij de eis (mogen
 ## Voorbeeld
 
 <ExampleBusiness id="van-dijk">
-Van Dijk verwerkt storingsmeldingen met adressen, telefoonnummers en soms foto's van meterkasten. De kantoormedewerker en een neef die IT doet legden de drie assen naast elkaar. Hosting: klantgegevens, dus liefst in eigen beheer. Volume: zo'n vijftien meldingen per week, workflow van acht stappen; in geen enkel prijsmodel een groot bedrag. Flexibiliteit: hun planningssoftware had geen kant-en-klare koppeling, wel een API. De doorslag gaf hosting plus die API: ze kozen een platform dat ze zelf konden hosten, met een generieke HTTP-stap. De neef beheert de server, een uur per maand. Was de planningssoftware wél standaard gekoppeld geweest en waren het geen klantadressen, dan had Make net zo goed gekund.
+Van Dijk verwerkt storingsmeldingen met adressen, telefoonnummers en soms foto's van meterkasten. De kantoormedewerker en een neef die IT doet legden de drie assen naast elkaar. Hosting: klantgegevens, en Van Dijk wilde die liefst in eigen beheer. Dat was hun keuze, geen eis van de AVG. Volume: zo'n vijftien meldingen per week, workflow van acht stappen; in geen enkel prijsmodel een groot bedrag. Flexibiliteit: hun planningssoftware had geen kant-en-klare koppeling, wel een API. De doorslag gaf hosting plus die API: ze kozen een platform dat ze zelf konden hosten, met een generieke HTTP-stap. De neef beheert de server, een uur per maand. Was de planningssoftware wél standaard gekoppeld geweest en waren het geen klantadressen, dan had Make net zo goed gekund.
 </ExampleBusiness>
 
 ## Human Ahead template

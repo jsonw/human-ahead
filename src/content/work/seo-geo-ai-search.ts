@@ -1262,7 +1262,7 @@ export const work: Record<string, WorkInput> = {
           { text: '"author": { "@type": "Person", "name": "Jeroen de Vries" }', mark: "new" },
           { text: "BreadcrumbList", head: true, mark: "new" },
           { text: "Home › Blog › Warmtepompen", mark: "new" },
-          { text: "Mogelijk effect: **broodkruimels en auteur** in het zoekresultaat. Niet: hoger in de lijst.", mark: "new" },
+          { text: "Mogelijk effect: **broodkruimels en datum** in het zoekresultaat. Niet: hoger in de lijst.", mark: "new" },
         ],
       },
       {
@@ -1451,7 +1451,7 @@ export const work: Record<string, WorkInput> = {
           { text: "Sam de Vries, eigenaar, worksFor Studio Noord, sameAs LinkedIn. Met zijn instemming." },
           { text: "Voorstel van het bureau", head: true },
           {
-            text: "Diensten: **Service**, zonder prijs. Product alleen bij een vaste, zichtbare prijs.",
+            text: "Diensten op maat: **Service**, zonder prijs. Product past bij een vaste, zichtbare prijs.",
             mark: "changed",
             was: "Product op elke dienst, met vanafprijzen",
           },
@@ -1508,7 +1508,7 @@ export const work: Record<string, WorkInput> = {
           { text: "**Zichtbaar** op de pagina? **Waar**? Het **juiste type**? Eén nee is laten.", mark: "key" },
           { text: "Wat er komt", head: true },
           { text: "Person voor een echte, zichtbare auteur, **met instemming**.", mark: "key" },
-          { text: "Service voor diensten zonder vaste prijs. Product alleen bij een vaste, zichtbare prijs.", mark: "key" },
+          { text: "Service voor diensten zonder vaste prijs. Product past bij een vaste, zichtbare prijs.", mark: "key" },
           { text: "Wat er niet komt", head: true },
           { text: "FAQ- en HowTo-markup, eigen reviews als score, en alles waarvan je niet zeker bent.", mark: "key" },
         ],

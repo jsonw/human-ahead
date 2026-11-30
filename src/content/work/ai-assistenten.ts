@@ -191,7 +191,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "blanco",
         at: "venster",
-        say: "Een nieuw gesprek begint leeg. Daarom komt erbij hoe je de briefing opnieuw meegeeft.",
+        say: "Een nieuw gesprek begint zonder je briefing. Daarom komt erbij hoe je de briefing opnieuw meegeeft.",
         lines: [
           { text: "Vraag", head: true },
           { text: "'Schrijf een offertemail voor het schilderen van een kozijn aan de voorkant.'" },
@@ -280,7 +280,7 @@ export const work: Record<string, WorkInput> = {
       {
         step: "materiaal",
         at: "materiaal",
-        say: "Materiaal maakt het grootste verschil. Erbij komt dat het model jouw eigen woorden als toon neemt.",
+        say: "Materiaal maakt veel verschil. Erbij komt dat het model jouw eigen woorden als toon neemt.",
         lines: [
           { text: "Opdracht", head: true },
           { text: "Schrijf de nieuwsbrief op basis van deze briefing." },

@@ -61,7 +61,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       {!isDemo && ent.plan !== "ahead" && ent.plan !== "teams" && (
         <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">{ent.plan === "explore" ? "Word lid" : "Overstappen naar het lidmaatschap"}</h2>
-          <p className="mt-1 text-sm text-fg-muted">Prijzen zijn inclusief 21% btw. Je ziet het precieze bedrag voordat je betaalt. Je betaalt met iDEAL, creditcard of automatische incasso. Betaal je per maand, dan zeg je per maand op. Betaal je per jaar, dan loopt je lidmaatschap een jaar en wordt het daarna elk jaar verlengd, tenzij je opzegt.</p>
+          <p className="mt-1 text-sm text-fg-muted">Prijzen zijn inclusief 21% btw. Je ziet het precieze bedrag voordat je betaalt. Je betaalt met iDEAL, creditcard of automatische incasso. Betaal je per maand, dan zeg je per maand op. Betaal je per jaar, dan loopt je lidmaatschap het eerste jaar; daarna loopt het door en kun je op elk moment opzeggen, met hooguit een maand opzegtermijn. Je krijgt uiterlijk 30 dagen vóór een verlenging een herinnering. De details staan in de <Link href="/abonnementsvoorwaarden" className="underline underline-offset-4">abonnementsvoorwaarden</Link>.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {plans.filter((p): p is typeof p & { id: PaidPlan } => p.listed && p.id === "ahead").filter((p) => p.id !== ent.plan).map((p) => (
               <article key={p.id} className={`rounded-lg border p-5 ${wanted === p.id ? "border-accent ring-1 ring-accent" : "border-line"}`}>
@@ -85,7 +85,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/app/bill
       {!isDemo && sub && (sub.status === "active" || sub.status === "past_due") && !sub.cancel_at_period_end && (
         <section className="surface p-6">
           <h2 className="font-display text-lg font-bold">Opzeggen</h2>
-          <p className="mt-1 text-sm text-fg-muted">Opzeggen kan altijd, zonder opzegtermijn of verplichte reden. Je houdt toegang tot het einde van de betaalde periode{sub.current_period_end ? ` (${formatDate(sub.current_period_end as string)})` : ""}. Er wordt niets verwijderd: je account gaat daarna gratis verder.</p>
+          <p className="mt-1 text-sm text-fg-muted">Opzeggen doe je hier, met één bevestiging en zonder verplichte reden. Daarna wordt er niets meer afgeschreven. Je houdt toegang tot het einde van de betaalde periode{sub.current_period_end ? ` (${formatDate(sub.current_period_end as string)})` : ""}. Er wordt niets verwijderd: je account gaat daarna gratis verder. Wat er voor een jaarlidmaatschap geldt, staat in de <Link href="/abonnementsvoorwaarden" className="underline underline-offset-4">abonnementsvoorwaarden</Link>.</p>
           <CancelForm />
         </section>
       )}

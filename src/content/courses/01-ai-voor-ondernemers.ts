@@ -35,7 +35,7 @@ export const aiVoorOndernemers: Course = {
         { slug: "ai-zonder-jargon", scene: "ai-vier-lagen", version: 2, title: "AI zonder jargon", kind: "read", minutes: 12, free: true, summary: "Wat mensen bedoelen als ze 'AI' zeggen, en waarom dat vier verschillende dingen tegelijk is." },
         { slug: "machine-learning-generatieve-ai-en-llms", title: "Machine learning, generatieve AI en LLM's", kind: "read", minutes: 14, free: true, summary: "De drie lagen onder elkaar, en welke laag jij als ondernemer eigenlijk gebruikt." },
         { slug: "waarom-ai-geen-database-of-zoekmachine-is", scene: "opzoeken-versus-voorspellen", version: 2, title: "Waarom AI geen database of zoekmachine is", kind: "read", minutes: 12, summary: "Een taalmodel kent geen feiten; het voorspelt tekst. Dat onderscheid verklaart alles wat daarna misgaat." },
-        { slug: "hallucinaties-waarschijnlijkheid-en-betrouwbaarheid", title: "Hallucinaties, waarschijnlijkheid en betrouwbaarheid", kind: "exercise", minutes: 20, summary: "Vijf antwoorden met elk één verzonnen detail. Vind ze, en leer de controles die ze tegenhouden." },
+        { slug: "hallucinaties-waarschijnlijkheid-en-betrouwbaarheid", title: "Hallucinaties, waarschijnlijkheid en betrouwbaarheid", kind: "exercise", minutes: 20, summary: "Vijf antwoorden, in sommige een verzonnen detail. Vind ze, en leer de controles die ze tegenhouden." },
       ],
       quiz: [
         {
@@ -75,7 +75,7 @@ export const aiVoorOndernemers: Course = {
           id: "m1q4",
           kind: "reflection",
           prompt: "Noem één taak uit je eigen werkweek die in de stapel 'ik kan zelf beoordelen of het goed is' valt, en één die in de stapel 'ik zou het moeten geloven' valt.",
-          explanation: "De eerste stapel is waar je begint. De tweede stapel is waar het risico zit. In module 3 van 'AI-assistenten' leer je hoe je bronnen koppelt en controleert.",
+          explanation: "De eerste stapel is waar je begint. De tweede stapel is waar het risico zit. In module 6 'Betrouwbaarheid' van de cursus 'Werken met ChatGPT, Claude & AI-assistenten' leer je hoe je bronnen opvraagt en controleert.",
         },
       ],
     },
@@ -156,7 +156,7 @@ export const aiVoorOndernemers: Course = {
             { id: "b", text: "Privacy: worden je gegevens gebruikt voor training en waar staan ze?", correct: true },
             { id: "c", text: "Snelheid" },
           ],
-          explanation: "Bij persoonsgegevens gaan verwerkingsgrondslag en gegevensverwerking vóór alles. Gratis consumentenaccounts zijn hier vrijwel nooit geschikt; zakelijke abonnementen of API-gebruik met verwerkersovereenkomst wel.",
+          explanation: "Bij persoonsgegevens gaan verwerkingsgrondslag en gegevensverwerking vóór alles. Consumentenaccounts, ook betaalde, zijn hier vrijwel nooit geschikt; zakelijke abonnementen of API-gebruik met verwerkersovereenkomst wel.",
         },
         {
           id: "m3q3",

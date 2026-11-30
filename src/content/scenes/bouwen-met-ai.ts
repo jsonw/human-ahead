@@ -348,7 +348,7 @@ export const apiVerzoekEnAntwoordScene = buildScene({
 
 export const mcpHostClientServerScene = buildScene({
   id: "mcp-host-client-server",
-  title: "Host, client, server, tools en context",
+  title: "Host, client, server, tools en resources",
   opening: {
     about: "Hoe een AI-assistent via MCP (Model Context Protocol) bij je systemen komt, en wie onderweg wat bepaalt.",
     why: "In de vorige les riep je zelf een API aan. MCP is een standaard waarmee een assistent zulke koppelingen gebruikt; dan moet je weten waar de grenzen zitten.",
@@ -378,19 +378,19 @@ export const mcpHostClientServerScene = buildScene({
           ["Client", "geeft de vraag door aan de planningsserver"],
           ["Server", "biedt 'lees planning' aan, verder niets"],
           ["Tool", "lees planning, met een dag en een regio"],
-          ["Context", "de lijst monteurs en hun regio's"],
+          ["Resource", "de lijst monteurs en hun regio's"],
         ],
         takeaway: "Alleen de server bepaalt wat er kan. De rest geeft door.",
       },
       body: [
         "MCP (Model Context Protocol) is een open standaard voor het koppelen van een AI-assistent aan systemen. Een server die één keer is gebouwd, werkt in elke host die MCP ondersteunt, zoals Claude, ChatGPT of een code-editor.",
-        "Host: de app waarin je met de assistent praat. Client: het onzichtbare deel in de host dat met één server praat; per server is er een client. Server: maakt één systeem beschikbaar. Tools doen iets, context geeft iets te lezen. De server is de grens: wat hij niet aanbiedt, bestaat voor de assistent niet. Een MCP-server is geen AI; hij denkt niet, hij biedt aan.",
+        "Host: de app waarin je met de assistent praat. Client: het onzichtbare deel in de host dat met één server praat; per server is er een client. Server: maakt één systeem beschikbaar. Tools doen iets, resources geven iets te lezen, en prompts zijn vaste opdrachten die de server meelevert. De server is de grens: wat hij niet aanbiedt, bestaat voor de assistent niet. Een MCP-server is geen AI; hij denkt niet, hij biedt aan.",
       ],
       lead: "Vijf onderdelen, en één ervan is de grens.",
       takeaway: "Alleen de server bepaalt wat er kan. De rest geeft door.",
       story: [
         { at: "host", show: ["host", "client"], tag: "definitie", say: "De host is de app waarin je met de assistent praat, zoals Claude of ChatGPT. De client zit in de host en praat met precies één server; per server is er een client." },
-        { at: "server", show: ["server", "planning"], tag: "definitie", say: "De server maakt één systeem beschikbaar, met tools die iets doen en context die iets te lezen geeft.", lines: ["Server: biedt 'lees planning' aan, verder niets", "Tool: lees planning, met een dag en een regio", "Context: de lijst monteurs en hun regio's"] },
+        { at: "server", show: ["server", "planning"], tag: "definitie", say: "De server maakt één systeem beschikbaar, met tools die iets doen en resources die iets te lezen geven. Soms ook prompts: vaste opdrachten.", lines: ["Server: biedt 'lees planning' aan, verder niets", "Tool: lees planning, met een dag en een regio", "Resource: de lijst monteurs en hun regio's"] },
         { at: "server", tag: "let-op", say: "De server is de grens: wat hij niet aanbiedt, bestaat voor de assistent niet. En hij is geen AI: hij denkt niet, hij biedt aan." },
       ] },
     { id: "host", title: "De vraag komt binnen bij de host", badge: "techniek",
@@ -406,12 +406,12 @@ export const mcpHostClientServerScene = buildScene({
         ],
         takeaway: "Je ziet welke tool en welke velden, voordat er iets gebeurt.",
       },
-      body: ["De assistent ziet welke servers zijn aangesloten en welke tools die aanbieden, met per tool een korte beschrijving. Op basis daarvan kiest hij de tool 'lees planning' en vult de velden in: donderdag, regio Leusden. Zo'n aanroep heet een tool call. De host toont wat de assistent wil doen en vraagt toestemming, per keer of vooraf voor lezen. Dat is controle één."],
+      body: ["De assistent ziet welke servers zijn aangesloten en welke tools die aanbieden, met per tool een korte beschrijving. Op basis daarvan kiest hij de tool 'lees planning' en vult de velden in: donderdag, regio Leusden. Zo'n aanroep heet een tool call. Veel hosts tonen wat de assistent wil doen en vragen toestemming, per keer of vooraf voor lezen. Dat is controle één. Het protocol raadt die menselijke controle aan, maar verplicht hem niet: controleer of het bij jouw host aan staat. Met 'altijd toestaan' valt deze controle weg."],
       lead: "Een planner vraagt welke monteur donderdag in Leusden kan.",
       takeaway: "Je ziet welke tool en welke velden, voordat er iets gebeurt.",
       story: [
         { at: "medewerker", flow: [["medewerker", "host", "request"]], state: { host: "busy" }, tag: "voorbeeld", say: "De planner typt een vraag in de host.", lines: ["Medewerker: 'Wie kan donderdag een klus in Leusden doen?'"] },
-        { at: "host", tag: "voorbeeld", say: "De assistent kiest de tool en vult de velden in: een tool call. De host toont die eerst en vraagt toestemming. Dat is controle één.", lines: ["Assistent: 'Ik wil lees planning gebruiken, met dag donderdag en regio Leusden.'", "Host: 'Toestaan? Eén keer, altijd voor lezen, of weigeren.'", "Medewerker: 'Eén keer.'"] },
+        { at: "host", tag: "voorbeeld", say: "De assistent kiest de tool en vult de velden in: een tool call. Veel hosts tonen die eerst en vragen toestemming. Dat is controle één; met 'altijd toestaan' valt hij weg.", lines: ["Assistent: 'Ik wil lees planning gebruiken, met dag donderdag en regio Leusden.'", "Host: 'Toestaan? Eén keer, altijd voor lezen, of weigeren.'", "Medewerker: 'Eén keer.'"] },
       ] },
     { id: "server", title: "Client naar server, met het account van de server", badge: "techniek",
       example: {
@@ -505,11 +505,11 @@ export const mcpHostClientServerScene = buildScene({
         ],
       },
     },
-    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Host (waar je praat), client (het verkeer), server (de grens), tools (doen), context (lezen). De assistent kan alleen wat de server aanbiedt, met de rechten van het account van de server. Drie controlelagen: toestemming in de host, rechten van het account, de lijst met tools. Van die drie heb je het account helemaal zelf in de hand: geef het least privilege."],
+    { id: "samen", title: "Samengevat", badge: "samenvatting", body: ["Host (waar je praat), client (het verkeer), server (de grens), tools (doen), resources (lezen). De assistent kan alleen wat de server aanbiedt, met de rechten van het account van de server. Drie controlelagen: toestemming in de host, rechten van het account, de lijst met tools. Van die drie heb je het account helemaal zelf in de hand: geef het least privilege."],
       lead: "Vijf onderdelen en drie controles.",
       takeaway: "De assistent kan alleen wat de server aanbiedt, met de rechten van het account van de server.",
       story: [
-        { at: "server", flow: "all", state: { server: "ok" }, tag: "definitie", say: "De host is waar je praat, de client is het verkeer, de server is de grens. Tools doen iets, context geeft iets te lezen." },
+        { at: "server", flow: "all", state: { server: "ok" }, tag: "definitie", say: "De host is waar je praat, de client is het verkeer, de server is de grens. Tools doen iets, resources geven iets te lezen." },
         { at: "account", state: { account: "ok", host: "ok" }, tag: "let-op", say: "Drie controles: de toestemming in de host, de rechten van het account en de lijst met tools." },
         { at: "host", tag: "vraag", say: "Vóór je een server op bedrijfsgegevens aansluit, stel je vijf vragen.", lines: ["Wie maakte hem, en welke tools biedt hij aan?", "Met welk account werkt hij?", "Waar gaan de gegevens heen, en is er een audit log?"] },
       ] },

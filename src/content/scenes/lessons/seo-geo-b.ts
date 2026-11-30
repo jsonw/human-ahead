@@ -1032,7 +1032,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
   title: "Waarom deze pagina wél bronwaardig is",
   opening: {
     about: "We ontleden een gewone pagina van een installatiebedrijf die AI-systemen als bron gebruiken, van boven naar beneden.",
-    why: "In de vorige les leerde je de vier eigenschappen van bronwaardige content: directheid, bewijs, expertise en originele bijdrage. Hier zie je ze samen op één echte pagina.",
+    why: "In de vorige les leerde je de vier eigenschappen van bronwaardige content: directheid, bewijs, expertise en originele bijdrage. Hier zie je ze samen op één voorbeeldpagina.",
     learn: ["Hoe een geciteerde pagina is opgebouwd, en waarom elk onderdeel er staat", "Welke eigenschap elk onderdeel bedient", "Wat er aan een goede pagina nog zwak kan zijn"],
     doing: "Je legt de oude en de nieuwe pagina van Van Dijk naast elkaar, en kiest welk onderdeel het verschil maakt.",
     takeaway: "Een volgorde die je op je eigen pagina's kunt toepassen. In de volgende les gaat het over onderhoud en verwijzen naar anderen.",

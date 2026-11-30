@@ -67,8 +67,8 @@ export const vierVragenScene = buildScene({
       choice: {
         prompt: "Wat ontbreekt?",
         options: [
-          { id: "alle", label: "Doelgroep, probleem én aanbod zijn vaag", correct: true, note: "\"Ondernemers\" is geen doelgroep, \"helpen\" is geen probleem, \"met AI\" is geen aanbod.", state: { campagne: "error" } },
-          { id: "markt", label: "Alleen de markt", correct: false, note: "De markt is ook vaag, maar de zin faalt op drie van de vier vragen tegelijk.", highlight: ["markt"] },
+          { id: "alle", label: "Alle vier: markt, doelgroep, probleem én aanbod zijn vaag", correct: true, note: "\"Ondernemers\" is geen markt en geen doelgroep, \"helpen\" is geen probleem, \"met AI\" is geen aanbod.", state: { campagne: "error" } },
+          { id: "markt", label: "Alleen de markt", correct: false, note: "De markt is vaag, maar de zin faalt op alle vier de vragen tegelijk.", highlight: ["markt"] },
         ],
       },
     },

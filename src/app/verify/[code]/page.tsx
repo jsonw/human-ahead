@@ -66,10 +66,9 @@ export default async function VerifyPage({ params }: PageProps<"/verify/[code]">
               <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem]">{d.subjectTitle}</h1>
               <p className="mt-4 text-[17px] text-fg-muted">Uitgereikt aan</p>
               <p className="font-display text-2xl font-semibold">{c.learnerName}</p>
-              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] sm:grid-cols-4">
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] sm:grid-cols-3">
                 <div><dt className="text-fg-muted">Uitgever</dt><dd className="font-medium">{site.name}</dd></div>
                 <div><dt className="text-fg-muted">Datum</dt><dd className="font-medium">{formatDate(c.issuedAt)}</dd></div>
-                <div><dt className="text-fg-muted">Verloopt</dt><dd className="font-medium">Niet</dd></div>
                 <div><dt className="text-fg-muted">Versie</dt><dd className="font-medium">{c.subjectVersion ?? d.def?.version ?? 1}</dd></div>
               </dl>
               <p className="mt-4 break-all font-mono text-[12px] text-fg-muted">ID {c.verificationCode}</p>
@@ -91,7 +90,7 @@ export default async function VerifyPage({ params }: PageProps<"/verify/[code]">
               <p className="mt-5 text-[13px] leading-snug text-fg-muted">{site.name} is geen erkende opleidingsinstelling; dit bewijs is geen formele accreditatie of diploma.</p>
             </section>
             <section className="surface p-6">
-              <h2 className="font-display text-h3 font-semibold">{c.kind === "path" ? "Cursussen in deze leerroute" : "Wat de houder heeft geleerd"}</h2>
+              <h2 className="font-display text-h3 font-semibold">{c.kind === "path" ? "Cursussen in deze leerroute" : c.kind === "project" ? "Getoetst in het eindproject" : "Wat deze cursus behandelt"}</h2>
               <ul className="mt-2 space-y-1.5 text-[14.5px] leading-snug text-fg">
                 {(d.def?.skills ?? []).map((s) => <li key={s} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-edge" />{s}</li>)}
               </ul>

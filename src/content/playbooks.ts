@@ -149,7 +149,7 @@ export const playbooks: Playbook[] = [
     steps: [
       { title: "Inventariseer eerlijk", body: "Vraag iedereen welke AI-tools ze gebruiken, ook privé-accounts voor werk. Zonder consequenties, want je wilt de waarheid." },
       { title: "Bepaal goedgekeurde tools", body: "Welke tools mogen, met welk abonnement? Meestal: één assistent zakelijk, één voor onderzoek. Alles daarbuiten vraag je aan." },
-      { title: "Drie categorieën gegevens", body: "Groen: mag erin (openbare info, eigen concepten). Oranje: alleen in zakelijke omgeving (interne documenten). Rood: nooit (persoonsgegevens klanten, medisch, financieel, geheimen). Geef voorbeelden per categorie." },
+      { title: "Drie categorieën gegevens", body: "Groen: mag overal in (openbare info, eigen concepten). Oranje: alleen in het zakelijke account met verwerkersovereenkomst (klantgegevens, offertes, interne documenten, cijfers). Rood: nooit (bijzondere persoonsgegevens zoals gezondheid, en bedrijfsgeheimen). Geef voorbeelden per categorie." },
       { title: "Controle en verantwoordelijkheid", body: "Wat jij verstuurt is van jou. Wat AI maakt, controleer je op feiten, cijfers, namen en beloftes vóór het naar buiten gaat. Leg vast wie waarvoor verantwoordelijk is." },
       { title: "Eén eigenaar", body: "Iemand is aanspreekpunt voor vragen en houdt de lijst bij. Zonder eigenaar verdwijnt het beleid in een map." },
       { title: "Lees het voor aan twee collega's", body: "Snappen ze het zonder uitleg? Zo niet: korter en concreter. Een beleid dat niemand begrijpt, bestaat niet." },

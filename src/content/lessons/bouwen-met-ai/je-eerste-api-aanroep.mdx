@@ -41,7 +41,7 @@ Voeg daarna een parameter toe: vervang `current=temperature_2m` door `current=te
 </BuildStep>
 
 <BuildStep n={4} title="Maak het bewust kapot" minutes={4}>
-Verwijder de parameter `latitude` helemaal uit het adres en druk op enter. Je krijgt nu een ander antwoord: een JSON-blok dat een fout meldt en uitlegt wat er ontbreekt. Als je de ontwikkelaarshulpmiddelen van je browser opent (meestal met F12, tab Netwerk), zie je ook de statuscode: een getal in de 400-reeks, omdat jouw verzoek niet klopte.
+Verwijder de parameter `latitude` helemaal uit het adres en druk op enter. Je krijgt nu een ander antwoord: een JSON-blok met `"error": true` en een reden, bijvoorbeeld "Parameter 'latitude' and 'longitude' must have the same number of elements". Dat is technisch en niet erg duidelijk. Foutmeldingen zijn vaak zo; lees dan vooral de statuscode. Als je de ontwikkelaarshulpmiddelen van je browser opent (meestal met F12, tab Netwerk), zie je ook de statuscode: een getal in de 400-reeks, omdat jouw verzoek niet klopte.
 
 Dit is precies wat een app meemaakt als een koppeling stuk is. De vraag die je vanaf nu altijd stelt: wat doet mijn app met dit antwoord? Toont hij een nette melding, of een leeg veld, of iets wat hij verzint?
 </BuildStep>
@@ -79,4 +79,4 @@ Je notitie. In het eindproject beschrijf je een AI-stap, en die loopt via een AP
 
 ## Volgende les
 
-API's zijn hoe systemen met elkaar praten. MCP is hoe een AI-assistent op een gecontroleerde manier met jouw systemen praat. In module 5, **Host, client, server, tools en context**, zie je de onderdelen en wie wat mag, zodat je MCP kunt uitleggen zonder jargon.
+API's zijn hoe systemen met elkaar praten. MCP is hoe een AI-assistent op een gecontroleerde manier met jouw systemen praat. In module 5, **Host, client, server, tools en resources**, zie je de onderdelen en wie wat mag, zodat je MCP kunt uitleggen zonder jargon.

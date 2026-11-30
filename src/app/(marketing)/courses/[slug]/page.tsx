@@ -258,7 +258,11 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                   <span className="font-display text-h2 font-bold">{formatEuro(ahead.yearly!)}</span>
                   <span className="text-copy text-fg-muted">per jaar</span>
                 </p>
-                {perMonth !== null && <p className="text-copy text-fg-muted">{formatEuro(perMonth, 2)} per maand · alle {publishedCourses.length} cursussen</p>}
+                {perMonth !== null && (
+                  <p className="text-copy text-fg-muted">
+                    {formatEuro(perMonth, 2)} per maand bij jaarbetaling{ahead.monthly ? `, of ${formatEuro(ahead.monthly)} per maand` : ""} · alle {publishedCourses.length} cursussen
+                  </p>
+                )}
               </div>
 
               <div className="mt-5 flex flex-col gap-2.5">
