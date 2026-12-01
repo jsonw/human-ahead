@@ -103,6 +103,29 @@ test.describe("de visualisatie is de les", () => {
     expect(box!.x + box!.width).toBeLessThanOrEqual(stage!.x + stage!.width + 1);
   });
 
+  // Bug 01-12-2026: bij een breed model schoof de grens van het podium de kaart terug over het experiment.
+  test("stap 6: de vertelkaart bedekt geen object van een breed model, ook op een laptop van 1280 × 720", async ({ page }) => {
+    await open(page, 6, { size: { width: 1280, height: 720 } });
+    const note = page.locator("[data-story-note]");
+    await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
+    await page.waitForTimeout(600);
+    const box = await note.boundingBox();
+    const stage = await page.locator("[data-scene]").boundingBox();
+    expect(box && stage).toBeTruthy();
+    const overlapWith = (o: { x: number; y: number; width: number; height: number }) =>
+      Math.max(0, Math.min(box!.x + box!.width, o.x + o.width) - Math.max(box!.x, o.x)) * Math.max(0, Math.min(box!.y + box!.height, o.y + o.height) - Math.max(box!.y, o.y));
+    const experiment = await page.locator('[data-scene] [data-object="experiment"]').boundingBox();
+    expect(experiment).toBeTruthy();
+    expect(overlapWith(experiment!)).toBe(0);
+    // Ook de andere zichtbare objecten van de stap (nulmeting, AI, licenties) blijven vrij.
+    for (const id of ["licenties", "nulmeting", "ai"]) {
+      const o = await page.locator(`[data-scene] [data-object="${id}"]`).boundingBox();
+      if (o && o.width > 1) expect(overlapWith(o), id).toBe(0);
+    }
+    expect(box!.y + box!.height).toBeLessThanOrEqual(stage!.y + stage!.height);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(stage!.x + stage!.width + 1);
+  });
+
   test("stap 7: de probleemkaart, met feedback per veld, bewaren en downloaden", async ({ page }) => {
     await open(page, 7, { reduced: true });
     const dock = page.locator('[data-practice="define"]');

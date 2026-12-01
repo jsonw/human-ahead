@@ -43,6 +43,17 @@ function cloneState(s: SceneState): SceneState {
  * als die óver het podium liggen; met een gedokte balk en de kijkwijzer elders kan die weg.
  */
 export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padding: number, inset: { top: number; bottom: number } = { top: isFlat() ? 64 : 0, bottom: 56 }): CameraState {
+  const b = extentOf(scene, state, ids, 34 * padding);
+  // Onderaan extra ruimte voor de zwevende bedieningsbalk van het podium.
+  const maxY = b.maxY + inset.bottom;
+  // Diagram: bovenin ruimte voor de kijkwijzer, die linksboven over het podium ligt.
+  const minY = b.minY - inset.top;
+  const w = Math.max(b.maxX - b.minX, 240);
+  return { cx: (b.minX + b.maxX) / 2, cy: (minY + maxY) / 2, w, h: maxY - minY };
+}
+
+/** De ruimte die objecten innemen (voet, top, label en badge), in scène-eenheden, met een marge. */
+export function extentOf(scene: SceneDef, state: SceneState, ids: string[], pad = 0) {
   const items = ids.flatMap((id) => {
     const o = state.objects[id];
     const def = scene.objects.find((d) => d.id === id);
@@ -57,13 +68,7 @@ export function frameFor(scene: SceneDef, state: SceneState, ids: string[], padd
     const label = r ? [{ x: r.x, y: r.y }, { x: r.x + r.w, y: r.y + r.h }] : [];
     return [...c.floor, ...c.top, ...label, { x: highest.x, y: highest.y - 16 }];
   });
-  const b = bounds(pts, 34 * padding);
-  // Onderaan extra ruimte voor de zwevende bedieningsbalk van het podium.
-  const maxY = b.maxY + inset.bottom;
-  // Diagram: bovenin ruimte voor de kijkwijzer, die linksboven over het podium ligt.
-  const minY = b.minY - inset.top;
-  const w = Math.max(b.maxX - b.minX, 240);
-  return { cx: (b.minX + b.maxX) / 2, cy: (minY + maxY) / 2, w, h: maxY - minY };
+  return bounds(pts, pad);
 }
 
 function applyEvent(scene: SceneDef, base: SceneState, out: SceneState, e: TimelineEvent, t: number, lastCamera: CameraState | null) {
