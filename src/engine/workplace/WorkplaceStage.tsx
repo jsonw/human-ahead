@@ -228,6 +228,11 @@ export function WorkplaceStage({
   // Een keuze bij een ingezoomd bureau staat onder het beeld; het beeld maakt er ruimte voor.
   // Ook tijdens het gevolg van een keuze blijven de keuzes en het oordeel staan.
   const pickBelow = Boolean(frame && pickWait && (moved || picks[gi] !== undefined));
+  // Aanvinken bij een ingezoomd bureau: dezelfde lip, met de lijst om aan te vinken.
+  const checkBelow = Boolean(frame && wait?.kind === "check" && moved);
+  // De lip staat midden onder het beeld (links van de vertelkaart), niet over de kaart heen.
+  const sheetW = Math.min(576, leftW - 32);
+  const sheetBox = { left: Math.max(16, (leftW - sheetW) / 2), width: sheetW, bottom: controls ? 72 : 16 };
   const below = 0;
   const maxMin = Math.max(1, ...wp.stations.map((s) => (s.week ? s.week.times * s.week.minutes : 0)));
   const say = (scene.steps[step].story?.[beat]?.say ?? "").replace(/\*\*/g, "");
@@ -274,22 +279,9 @@ export function WorkplaceStage({
               })}
             </ul>
             {wait?.kind === "check" && moved && (
-              <fieldset className="mt-2 space-y-1.5 rounded-[14px] bg-bg-elevated p-3 ring-1 ring-line" data-wp-check>
-                <legend className="float-left mb-1.5 w-full text-[15px] font-semibold text-fg">{wait.prompt}</legend>
-                {wait.options.map((o) => {
-                  const on = Boolean(ticked[o.id]);
-                  return (
-                    <label key={o.id} className={cn("flex cursor-pointer items-start gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px]", on ? (o.right ? "bg-ok-soft" : "bg-warn-soft") : "bg-bg-muted")}>
-                      <input type="checkbox" checked={on} onChange={() => setChecks((v) => ({ ...v, [gi]: { ...ticked, [o.id]: !on } }))} className="mt-1 size-4 accent-[var(--ok-text)]" />
-                      <span>
-                        <span className="font-medium text-fg">{o.label}</span>
-                        {on && <span className="mt-0.5 block text-[13.5px] leading-snug text-fg-muted">{o.why}</span>}
-                      </span>
-                    </label>
-                  );
-                })}
-                {!satisfied && Object.values(ticked).some(Boolean) && wait.hint && <p className="text-[13px] text-fg-muted">{wait.hint}</p>}
-              </fieldset>
+              <div className="mt-2 rounded-[14px] bg-bg-elevated p-3 ring-1 ring-line">
+                <CheckList wait={wait} ticked={ticked} satisfied={satisfied} onToggle={(id) => setChecks((v) => ({ ...v, [gi]: { ...ticked, [id]: !ticked[id] } }))} />
+              </div>
             )}
             {pickedNow && <Verdict option={pickedNow} />}
           </div>
@@ -298,13 +290,29 @@ export function WorkplaceStage({
 
       {/* Kiezen (feedback 01-12-2026, 2): een lip die van onderen opkomt, midden op het podium, met het beeld
           erachter licht vervaagd. Zo ligt de aandacht op de keuze; het oordeel verschijnt in dezelfde lip. */}
+      {checkBelow && wait?.kind === "check" && (
+        <>
+          <style>{"@keyframes wp-sheet-up{from{transform:translateY(calc(100% + 96px));opacity:.4}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){[data-wp-choice]{animation:none!important}}"}</style>
+          <div className={cn("pointer-events-none absolute inset-0 z-[11] transition-[backdrop-filter,background-color] duration-500 motion-reduce:transition-none", !satisfied ? "bg-bg-elevated/35 backdrop-blur-[3px]" : "bg-transparent backdrop-blur-0")} aria-hidden data-wp-choice-backdrop />
+          <div
+            className="absolute z-[13] max-h-[calc(100%-96px)] overflow-y-auto rounded-[20px] bg-bg-elevated px-5 pb-5 pt-3 shadow-float ring-1 ring-line"
+            style={{ ...sheetBox, animation: reduced ? undefined : "wp-sheet-up .5s cubic-bezier(.22,1,.36,1) both" }}
+            data-wp-choice
+          >
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line-strong" aria-hidden />
+            <CheckList wait={wait} ticked={ticked} satisfied={satisfied} large onToggle={(id) => setChecks((v) => ({ ...v, [gi]: { ...ticked, [id]: !ticked[id] } }))} />
+          </div>
+        </>
+      )}
+
       {pickBelow && pickWait && (
         <>
           <style>{"@keyframes wp-sheet-up{from{transform:translateY(calc(100% + 96px));opacity:.4}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){[data-wp-choice]{animation:none!important}}"}</style>
-          <div className="pointer-events-none absolute inset-0 z-[11] bg-bg-elevated/35 backdrop-blur-[3px]" aria-hidden data-wp-choice-backdrop />
+          {/* Vervaagd zolang je nog kiest; daarna weer scherp, zodat je het gevolg van je keuze in het beeld ziet. */}
+          <div className={cn("pointer-events-none absolute inset-0 z-[11] transition-[backdrop-filter,background-color] duration-500 motion-reduce:transition-none", picks[gi] === undefined ? "bg-bg-elevated/35 backdrop-blur-[3px]" : "bg-transparent backdrop-blur-0")} aria-hidden data-wp-choice-backdrop />
           <div
-            className="absolute inset-x-0 z-[13] mx-auto w-[min(36rem,calc(100%-32px))] rounded-[20px] bg-bg-elevated px-5 pb-5 pt-3 shadow-float ring-1 ring-line"
-            style={{ bottom: controls ? 72 : 16, animation: reduced ? undefined : "wp-sheet-up .5s cubic-bezier(.22,1,.36,1) both" }}
+            className="absolute z-[13] rounded-[20px] bg-bg-elevated px-5 pb-5 pt-3 shadow-float ring-1 ring-line"
+            style={{ ...sheetBox, animation: reduced ? undefined : "wp-sheet-up .5s cubic-bezier(.22,1,.36,1) both" }}
             role="group"
             aria-labelledby="wp-choice-title"
             data-wp-choice
@@ -373,4 +381,26 @@ function Verdict({ option }: { option: { verdict: string; text: string; tone?: "
 /** De keuze die op dit moment gemaakt is (voor de camera: een keuze kan naar een ander bureau sturen). */
 function pickWait_(beat: WpBeat, chosen: number | undefined) {
   return beat.wait?.kind === "pick" && chosen !== undefined ? beat.wait.options[chosen] : null;
+}
+
+/** Aanvinken: elke optie krijgt na het aanvinken uitleg; groen als hij klopt, oker als hij er niet bij hoort. */
+function CheckList({ wait, ticked, satisfied, onToggle, large = false }: { wait: Extract<WpBeat["wait"], { kind: "check" }>; ticked: Record<string, boolean>; satisfied: boolean; onToggle: (id: string) => void; large?: boolean }) {
+  return (
+    <fieldset className="space-y-1.5" data-wp-check>
+      <legend className={cn("float-left mb-2 w-full font-semibold text-fg", large ? "font-display text-[20px] leading-tight" : "text-[15px]")}>{wait.prompt}</legend>
+      {wait.options.map((o) => {
+        const on = Boolean(ticked[o.id]);
+        return (
+          <label key={o.id} className={cn("clear-both flex cursor-pointer items-start gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px]", on ? (o.right ? "bg-ok-soft" : "bg-warn-soft") : "bg-bg-muted")}>
+            <input type="checkbox" checked={on} onChange={() => onToggle(o.id)} className="mt-1 size-4 accent-[var(--ok-text)]" />
+            <span>
+              <span className="font-medium text-fg">{o.label}</span>
+              {on && <span className="mt-0.5 block text-[13.5px] leading-snug text-fg-muted">{o.why}</span>}
+            </span>
+          </label>
+        );
+      })}
+      {!satisfied && Object.values(ticked).some(Boolean) && wait.hint && <p className="text-[13px] text-fg-muted">{wait.hint}</p>}
+    </fieldset>
+  );
 }
