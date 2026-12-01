@@ -1234,7 +1234,9 @@ export function CanvasStage({
 
         {/* Openingsdia van de stap: het probleem of de vraag, goed uitgelegd, vóór het model begint. */}
         {introOn && introText && (
-          <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:bg-bg-elevated/70 lg:p-8" data-step-intro>
+          // Feedback 01-12-2026 (2): het model blijft zichtbaar achter een lichte laag, de dia staat hoger op het
+          // podium. De lichte laag zegt "hier is nu de focus" zonder het model weg te nemen.
+          <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:flex lg:items-start lg:justify-center lg:bg-bg-elevated/40 lg:px-8 lg:pb-8 lg:pt-[clamp(16px,6vh,64px)]" data-step-intro>
             {/* Donker vlak zonder rand (feedback 01-12-2026): trekt de aandacht, goed leesbaar (contrast > 12:1). */}
             <div className="example-in max-h-full w-full max-w-[38rem] overflow-y-auto rounded-[20px] bg-bg-inverse p-6 text-fg-inverse shadow-float lg:p-9">
               <p className="text-[13px] font-medium text-fg-inverse/75">
@@ -1244,7 +1246,8 @@ export function CanvasStage({
               <h2 ref={introTitle} tabIndex={-1} className="mt-1.5 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-fg-inverse outline-none lg:text-[30px]" data-step-intro-title>
                 {step.title}
               </h2>
-              <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg-inverse [&_strong]:text-fg-inverse">
+              {/* Vet op het donkere vlak: een eigen warme kleur, anders valt wit-vet op zwart niet op. */}
+              <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg-inverse [&_strong]:font-bold [&_strong]:text-accent-on-inverse">
                 {introText.map((para) => (
                   <p key={para}>
                     <Rich text={para} />

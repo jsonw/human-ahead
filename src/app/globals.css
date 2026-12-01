@@ -27,6 +27,7 @@
   --color-fg-muted: var(--fg-muted);
   --color-fg-subtle: var(--fg-subtle);
   --color-fg-inverse: var(--fg-inverse);
+  --color-accent-on-inverse: var(--accent-on-inverse);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-edge: var(--edge);
@@ -144,6 +145,7 @@
   --color-fg-muted: var(--fg-muted);
   --color-fg-subtle: var(--fg-subtle);
   --color-fg-inverse: var(--fg-inverse);
+  --color-accent-on-inverse: var(--accent-on-inverse);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-edge: var(--edge);
@@ -210,6 +212,8 @@
   --fg-muted: #352f28;
   --fg-subtle: #4f473e;
   --fg-inverse: #f3eadd;
+  /* Nadruk op een donker vlak (openingsdia): warm geel, contrast ruim 10:1 op bg-inverse. */
+  --accent-on-inverse: #f6c453;
   --line: #ddd2bf;
   --line-strong: #bfae95;
   --edge: #1e1b17;
@@ -338,6 +342,8 @@
   --fg-muted: #e2d6c4;
   --fg-subtle: #b9ae9c;
   --fg-inverse: #1e1b17;
+  /* Donkere modus: het vlak is licht; donker amber, contrast ruim 5:1. */
+  --accent-on-inverse: #7a4d00;
   --line: #34302a;
   --line-strong: #4a443b;
   --edge: #0b0a08;
