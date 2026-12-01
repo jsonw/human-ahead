@@ -5,9 +5,9 @@ import type { Resource } from "@/content/types";
  * invullen → DOCX, printen → PDF, prompts → kopiëren. De bestanden komen
  * uit `scripts/build-resources.ts` (bron: src/content/resources/*.md).
  */
-export type ResourceFormat = "pdf" | "docx" | "copy" | "app";
+export type ResourceFormat = "pdf" | "docx" | "xlsx" | "copy" | "app";
 
-export const FORMAT_LABEL: Record<ResourceFormat, string> = { pdf: "Download PDF", docx: "Download DOCX", copy: "Kopieer prompts", app: "Afvinken in de app" };
+export const FORMAT_LABEL: Record<ResourceFormat, string> = { pdf: "Download PDF", docx: "Download DOCX", xlsx: "Download Excel", copy: "Kopieer prompts", app: "Afvinken in de app" };
 export const KIND_LABEL: Record<Resource["kind"], string> = { template: "Sjabloon", checklist: "Checklist", workbook: "Werkboek", canvas: "Canvas", "prompt-set": "Promptset" };
 export const KIND_USE: Record<Resource["kind"], string> = {
   template: "Vul in en bewaar bij je project.",
@@ -17,7 +17,9 @@ export const KIND_USE: Record<Resource["kind"], string> = {
   "prompt-set": "Kopieer en plak in je AI-assistent; vul de variabelen in.",
 };
 
-export function resourceFormats(kind: Resource["kind"]): ResourceFormat[] {
+export function resourceFormats(kind: Resource["kind"], sheet = false): ResourceFormat[] {
+  // Met een spreadsheet: die komt direct na het invulbare bestand (review 01-12-2026).
+  if (sheet) return [...resourceFormats(kind).filter((f) => f !== "pdf"), "xlsx", "pdf"];
   switch (kind) {
     case "checklist":
       return ["app", "pdf", "docx"];
@@ -34,7 +36,7 @@ export function resourceAppHref(file: string) {
 }
 
 /** Pad van een gebouwd bestand; `file` in de content is de .md-naam. */
-export function resourceHref(file: string, format: "pdf" | "docx") {
+export function resourceHref(file: string, format: "pdf" | "docx" | "xlsx") {
   return `/templates/${file.replace(/\.md$/, "")}.${format}`;
 }
 export function resourceMarkdownHref(file: string) {

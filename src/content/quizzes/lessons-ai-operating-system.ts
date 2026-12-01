@@ -76,6 +76,17 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Een besluit over mensen is hoog. Een regel die hoog scoort en al gebeurt, noteer je als eerste actie onder het beleid, zoals bij Van Dijk.",
       },
     ],
+    practice: {
+      prompt: "In het AI-register van Van Dijk staan een zakelijke assistent, AI in de planningssoftware, gratis assistenten op de telefoon en een transcriptie-app. Schrijf het onderdeel Tools en Controle van hun A4-beleid.",
+      placeholder: "Begin met: Goedgekeurd: ...",
+      criteria: [
+        "Elke tool uit het register krijgt een status: goedgekeurd, uitfaseren of beoordelen.",
+        "Bij uitfaseren en beoordelen staat een datum, en bij uitfaseren ook een alternatief.",
+        "Je noemt de kernregel: alles wat naar een klant gaat, leest een mens.",
+        "Je schrijft zoals je praat, zodat een collega het zonder jou kan navertellen.",
+      ],
+      example: "Tools\nGoedgekeurd: zakelijke assistent, AI in de planningssoftware.\nUitfaseren: gratis assistenten op de telefoon, uiterlijk 1 februari. Gebruik daarvoor in de plaats de zakelijke assistent.\nBeoordelen: transcriptie-app, besluit in januari.\n\nControle\nAlles wat naar een klant gaat, leest een mens.",
+    },
   },
   "bewaartermijnen-en-rechten": {
     questions: [

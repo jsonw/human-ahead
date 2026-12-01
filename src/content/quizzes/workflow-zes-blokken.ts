@@ -26,5 +26,17 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Een vage trigger laat open uit welk systeem de lead komt en mist alles wat via een andere weg binnenkomt. De les schreef hem daarom met het systeem erin.",
       },
     ],
+    practice: {
+      prompt: "Schrijf de workflow uit de les op papier, in de zes blokken: een lead verstuurt het contactformulier op de website, komt in het CRM en sales krijgt bericht.",
+      placeholder: "Begin met: Trigger: zodra ...",
+      criteria: [
+        "Je trigger is één zin met het systeem erin, niet 'als er een nieuwe lead is'.",
+        "Bij de input noem je per veld het formaat en of het verplicht is.",
+        "Je logica bestaat uit ja/nee-vragen, met een actie aan elke uitgang.",
+        "Elke actie is één handeling in één systeem, in een volgorde die klopt.",
+        "Je uitzondering zegt wat er gebeurt met een inzending zonder e-mailadres, en wie het herstelt.",
+      ],
+      example: "Trigger: zodra iemand het contactformulier op de website verstuurt.\nInput: naam (tekst, verplicht), e-mail (geldig adres, verplicht), bedrijf (niet verplicht), bericht (hooguit 1000 tekens, verplicht), pagina (automatisch).\nLogica: zakelijk adres? Ja: label 'zakelijk', nee: 'particulier'. Concrete vraag? Ja: melding sales, nee: alleen CRM. Adres al bekend? Ja: rij bijwerken, nee: nieuwe rij.\nActie: rij in het CRM, label, bericht naar sales, conceptmail klaarzetten.\nOutput: de lead zichtbaar in het CRM, met de pagina als bron.\nUitzondering: geen e-mailadres? Melding 'onvolledig' naar de beheerder.",
+    },
   },
 };

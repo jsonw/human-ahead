@@ -114,7 +114,7 @@ export const aiKlantcontact: Course = {
     { title: "Escalatieregels (sjabloon)", kind: "template", description: "Trigger, regel, overdracht, klantbericht.", purpose: "Leg vast wanneer een klant direct een mens krijgt, bij wie, hoe snel en met welk bericht.", file: "escalatieregels.md" },
     { title: "Toonprofiel klantcontact", kind: "template", description: "Empathie, helderheid, transparantie, bevestiging.", purpose: "Zorg dat elk antwoord aan een klant hetzelfde klinkt, of een medewerker het schrijft of een systeem.", file: "toonprofiel-klantcontact.md" },
     { title: "Meetplan klantcontact", kind: "checklist", description: "Zes cijfers met definitie en meetmethode.", purpose: "Volg zes cijfers om te zien of je klantcontact beter wordt, en vind onveilige antwoorden op tijd.", file: "meetplan-klantcontact.md" },
-    { title: "Keuze bottype", kind: "template", description: "Geen bot, FAQ-bot, assistent met kennisbank of meer: criteria, onderbouwing, risico's, meetplan.", purpose: "Kies onderbouwd welk systeem je klantcontact krijgt, of geen, met de risico's en hoe je meet of het werkt.", file: "keuze-bottype.md" },
+    { title: "Keuze bottype", kind: "template", description: "Geen bot, FAQ-bot, assistent met kennisbank of meer: vragen per groep, keuze en onderbouwing, risico's, meetplan en demovragen. Met een spreadsheet voor je vragengroepen.", purpose: "Kies onderbouwd welk systeem je klantcontact krijgt, of geen, met de risico's en hoe je meet of het werkt.", file: "keuze-bottype.md", sheet: true },
   ],
   finalProject: {
     title: "Blauwdruk voor AI-klantenservice",

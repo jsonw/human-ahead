@@ -151,6 +151,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Versheid is zichtbaar onderhoud, geen nieuwe datum op oude tekst. Google noemt een nieuwe datum zonder wezenlijke wijziging zelf als waarschuwingssignaal.",
       },
     ],
+    practice: {
+      prompt: "Op de warmtepomppagina van Van Dijk staat: 'Dit is in veel gevallen een goede keuze. Zoals gezegd hangt het af van uw woning.' Herschrijf dit tot zinnen die een systeem los kan overnemen.",
+      placeholder: "Begin met: Een warmtepomp is ...",
+      criteria: [
+        "Je zin staat op zichzelf, zonder 'zoals gezegd', 'hierboven' of een 'dit' dat terugverwijst.",
+        "Je geeft een oordeel of een feit, geen vaagheid als 'in veel gevallen'.",
+        "Je noemt de voorwaarde waaronder het geldt, zoals het energielabel van de woning.",
+        "Elke zin bevat één gedachte en is kort genoeg om over te nemen.",
+        "Je maakt de zin niet stelliger dan de werkelijkheid, zoals 'altijd de beste keuze'.",
+      ],
+      example: "Een warmtepomp is in een woning met een energielabel C of beter meestal rendabel zonder extra isolatie. Bij label E of slechter is eerst isoleren bijna altijd goedkoper dan een grotere pomp.",
+    },
   },
   "topic-authority-opbouwen": {
     questions: [

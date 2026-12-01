@@ -371,6 +371,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Het eerste filter vraagt of iets een patroon is. Opzoeken, berekenen of beslissen gaat eruit; in de les viel 'facturen optellen' om die reden af.",
       },
     ],
+    practice: {
+      prompt: "In de ruwe takenlijst van de coach staan nog losse woorden als 'verslagen' en 'mails'. Herschrijf die twee notities als kansen in de vaste vorm uit de les.",
+      placeholder: "[taak] in [tijd met AI] in plaats van [tijd nu], [hoe vaak]",
+      criteria: [
+        "Je beschrijft een taak, geen afdeling of wens zoals 'AI voor marketing'.",
+        "Je noemt de tijd met AI en de tijd nu, allebei als getal, ook als het een schatting is.",
+        "Je zegt hoe vaak de taak voorkomt, bijvoorbeeld per week.",
+        "Je kiest werk dat een patroon is en dat je in een minuut kunt controleren.",
+        "Je kans staat niet op je niet-lijst, zoals beslissen wie voorgaat op de wachtlijst.",
+      ],
+      example: "1. Het gespreksverslag na een klantafspraak in tien minuten in plaats van een half uur, drie keer per week.\n2. Afspraak-verzetmails in vijf minuten in plaats van vijftien, vier keer per week.",
+    },
   },
   "rangschikken-en-kiezen": {
     questions: [

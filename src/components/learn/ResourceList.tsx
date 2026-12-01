@@ -25,7 +25,7 @@ export function ResourceList({ resources, paid, compact = false }: { resources: 
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-1.5">
             {paid && r.file ? (
-              resourceFormats(r.kind).map((f, i) =>
+              resourceFormats(r.kind, r.sheet).map((f, i) =>
                 f === "copy" ? (
                   <CopyButton key={f} href={resourceMarkdownHref(r.file!)} primary={i === 0} />
                 ) : f === "app" ? (

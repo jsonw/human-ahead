@@ -26,6 +26,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Achteraf vind je bijna altijd een reden om een proef geslaagd te noemen. Bij de groothandel stond vooraf vast: minder minuten en niet meer fouten.",
       },
     ],
+    practice: {
+      prompt: "Bij de groothandel zegt de binnendienst: 'We hebben een AI-tool nodig voor de offertes.' Schrijf het probleem eronder op zoals de les het leert, met een nulmeting en wanneer het gelukt is.",
+      placeholder: "Begin met: Taak: ... Wie: ...",
+      criteria: [
+        "Je beschrijft concreet werk: welke taak, met welk document en wie het doet, niet een tool.",
+        "Je zegt hoe vaak het voorkomt, hoe lang het duurt en wat er misgaat.",
+        "Je schrijft op hoe je meet, zodat je na een experiment op dezelfde manier meet.",
+        "Je legt vooraf vast wanneer het gelukt is.",
+        "Je rekent niet meteen door naar euro's zonder je aannames erbij te zetten.",
+      ],
+      example: "Taak: offerteaanvragen uit de mail overtypen in het systeem. Wie: de binnendienst.\nHoe vaak: ongeveer 15 aanvragen per dag.\nHoe lang: 6 à 8 minuten per aanvraag.\nWat misgaat: soms een verkeerd artikelnummer.\nMeten: een week lang per aanvraag de tijd en de fouten noteren; na het experiment precies zo.\nGeslaagd als: het minder minuten per aanvraag kost en er niet meer fouten in zitten.",
+    },
   },
   "vier-fasen-volwassenheid": {
     questions: [

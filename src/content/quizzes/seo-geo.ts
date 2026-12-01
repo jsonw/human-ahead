@@ -101,6 +101,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Korter maken is wat AI goed doet. De grens ligt bij inhoud die jij niet hebt gezegd, zoals een levertijd die niet in je kernpunten stond.",
       },
     ],
+    practice: {
+      prompt: "Op de pagina van De Vries Duurzaam staat het antwoord op 'Kan een warmtepomp in mijn oude huis?' pas in de zesde alinea. Schrijf het antwoordblok dat direct onder de hoofdkop komt, voor een huis uit 1970.",
+      placeholder: "Begin met je oordeel: Ja, ... / Nee, ... / Meestal ...",
+      criteria: [
+        "Je begint met een oordeel: ja, nee of meestal.",
+        "Je noemt de belangrijkste voorwaarde, zodat het oordeel niet te stellig is.",
+        "Je zegt wat de lezer hieronder nog vindt.",
+        "Je blijft binnen twee tot vier zinnen, zonder inleiding over duurzaamheid of over het bedrijf.",
+        "Je voegt niets toe wat niet in je kernpunten staat, zoals een levertijd.",
+      ],
+      example: "Ja, een warmtepomp kan in een huis uit 1970. Voorwaarde: dak, vloer en spouwmuur zijn eerst geïsoleerd. Hieronder lees je hoe je dat controleert, wat het kost en hoe lang het duurt.",
+    },
   },
   "gestructureerde-data": {
     questions: [

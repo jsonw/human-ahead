@@ -51,6 +51,17 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Op die vraag is het antwoord ja. Een assistent noemt nooit een mensennaam, en artikel 50 van de AI-verordening vraagt dat hij laat weten dat hij AI is.",
       },
     ],
+    practice: {
+      prompt: "Een klant vraagt waar zijn pakket blijft. Het concept luidt: 'Wat ontzettend vervelend, ik begrijp volledig hoe frustrerend dit moet zijn! Je zaak is doorgezet naar de tweede lijn. Kan ik nog iets anders voor je doen?' Herschrijf het met de vier eigenschappen uit de les. Het pakket komt donderdag.",
+      placeholder: "Begin met één zin erkenning, dan het antwoord ...",
+      criteria: [
+        "Je begint met hooguit één zin erkenning, zonder uitgebreid meeleven.",
+        "Daarna volgt meteen het antwoord en de concrete stap, zonder interne woorden als 'tweede lijn'.",
+        "Je belooft niets wat je niet weet; weet je iets niet zeker, dan zeg je dat.",
+        "Je sluit af met wat er nu gebeurt en wanneer de klant iets hoort, niet met 'Kan ik nog iets voor je doen?'",
+      ],
+      example: "Ik begrijp dat je hierop zit te wachten. Je pakket komt donderdag. Vanavond krijg je de link om het te volgen.",
+    },
   },
   "vier-soorten-assistenten": {
     questions: [

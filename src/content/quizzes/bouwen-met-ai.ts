@@ -26,6 +26,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Wat je niet beschrijft, raadt de tool. Uit de sterke beschrijving van Studio Noord volgden de schermen vanzelf, de zwakke liet de rechten aan de tool over.",
       },
     ],
+    practice: {
+      prompt: "De eerste beschrijving voor de projecten-app van Studio Noord was: 'Maak een app met een dashboard, een knop nieuw project en een mooie lijst.' Schrijf de beschrijving die je de bouwtool wel geeft.",
+      placeholder: "Begin met: Gebruikers: ...",
+      criteria: [
+        "Je noemt wie de app gebruikt, en in welke rol.",
+        "Je zegt wat elke rol moet kunnen doen.",
+        "Je noemt de gegevens en hoe ze samenhangen, zoals: een project hoort bij één klant.",
+        "Je schrijft de rechten als gewone zin: wie mag wat zien en doen.",
+        "Je begint niet bij schermen en knoppen.",
+      ],
+      example: "Gebruikers: ontwerpers en de eigenaar.\nTaken: een ontwerper maakt projecten en schrijft uren.\nGegevens: klanten, projecten, uren. Een project hoort bij één klant.\nRechten: een ontwerper ziet alleen eigen projecten, de eigenaar alles.",
+    },
   },
   "api-verzoek-en-antwoord": {
     questions: [

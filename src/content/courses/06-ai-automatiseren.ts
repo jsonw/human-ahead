@@ -121,7 +121,7 @@ export const aiAutomatiseren: Course = {
     { title: "Betrouwbaarheidschecklist", kind: "checklist", description: "Retries, logging, time-outs, ontdubbeling, goedkeuring, fallback, kosten, noodstop.", purpose: "Controleer vóór livegang of je workflow blijft werken bij storingen, dubbele invoer en oplopende kosten.", file: "betrouwbaarheidschecklist.md" },
     { title: "Beslisboom agent of workflow", kind: "checklist", description: "Vijf vragen die bepalen of een agent zinvol is.", purpose: "Bepaal met vijf vragen of een taak een AI-agent nodig heeft, of dat een gewone workflow beter is.", file: "beslisboom-agent-workflow.md" },
     { title: "Kostenrekenblad per verwerking", kind: "template", description: "Reken per run, niet per maand.", purpose: "Reken uit wat één uitvoering van je automatisering kost, ook in het dure geval, en zet er een plafond op.", file: "kosten-per-verwerking.md" },
-    { title: "Overdrachtsdocument workflow", kind: "template", description: "Wat het doet, waar alles staat, meldingen, noodstop, eigenaar.", purpose: "Beschrijf je workflow op één pagina, zodat een collega hem kan bewaken en stoppen als jij er niet bent.", file: "overdrachtsdocument-workflow.md" },
+    { title: "Overdrachtsdocument workflow", kind: "template", description: "Voor je collega: wat het doet, waar alles staat, de normale dag, meldingen en noodstop. Daaronder de eerste week in cijfers en de geoefende noodstop.", purpose: "Beschrijf je workflow zo dat een collega hem kan bewaken en stoppen als jij er niet bent, en leg vast dat hij de noodstop heeft geoefend.", file: "overdrachtsdocument-workflow.md" },
   ],
   finalProject: {
     title: "Mijn eerste AI-automatisering",

@@ -117,7 +117,7 @@ export const aiOperatingSystem: Course = {
     { title: "Twaalf leveranciersvragen", kind: "checklist", description: "Wat je vraagt vóór je tekent.", purpose: "Stel deze vragen aan een AI-leverancier vóór je tekent, zodat je weet wat er met je gegevens gebeurt.", file: "leveranciersvragen.md" },
     { title: "ROI-rekenblad", kind: "template", description: "Vijf categorieën, nulmeting, aannames.", purpose: "Bereken wat één AI-toepassing echt oplevert, met alle kosten en aannames erbij.", file: "roi-rekenblad.md" },
     { title: "Roadmap Nu/Volgende/Later", kind: "canvas", description: "Het canvas voor het eindproject.", purpose: "Maak je AI-roadmap: maximaal drie dingen nu, vijf tot zeven daarna, en de rest bewust later.", file: "roadmap-canvas.md" },
-    { title: "Leerplan per rol", kind: "template", description: "Per rol: niveau, vaardigheden, cursussen, moment, toets en registratie.", purpose: "Leg per rol vast wat iemand met AI moet kunnen, wat hij daarvoor leert, wanneer, en hoe je ziet dat hij het kan.", file: "leerplan-per-rol.md" },
+    { title: "Leerplan per rol", kind: "template", description: "Per rol: gebruik en risico, niveau, vaardigheden, planning, beoordeling en registratie. Met een spreadsheet voor planning en registratie.", purpose: "Leg per rol vast wat iemand met AI moet kunnen, hoe hij het leert en hoe je beoordeelt dat hij AI verantwoord gebruikt.", file: "leerplan-per-rol.md", sheet: true },
   ],
   finalProject: {
     title: "Mijn AI-roadmap",

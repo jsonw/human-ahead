@@ -2,192 +2,180 @@
 
 *Human Ahead · Cursus 5: Content maken met AI · Module 7: Contentworkflow · Eindproject*
 
-- **Waarvoor:** Je legt per contentvorm vast wat het stuk moet doen, voor wie, hoe het is opgebouwd, hoe lang het is en wat je controleert, zodat je per stuk alleen het wisselende invult.
-- **Wanneer:** In het eindproject, bij stap 5 "Sjablonen per vorm bij elkaar zetten". Daarna elke maand bijwerken met wat in de testweek wrijving gaf.
-- **Tijd:** Ongeveer drie kwartier voor de vormen die je deze maand maakt; de rest vul je in als je ze voor het eerst nodig hebt.
-- **Zo vul je het in:** Vul eerst de vaste kop één keer in voor je bedrijf. Vul daarna alleen de vormen in die in je kalender staan, en pas de lege regels aan op je eigen werk.
-
-Een sjabloon dat je elke keer half moet herschrijven, gebruik je na drie keer niet meer. Daarom vul je hier de vaste delen in (pijlers, stemprofiel, lezers), zodat per stuk alleen het onderwerp, het materiaal en de volgende stap overblijven. Elk stuk loopt daarna door dezelfde zeven stappen van je workflow: idee, briefing, concept, review, publiceren, hergebruiken, meten.
+- **Waarvoor:** Je zet je vaste afspraken, je kopieerbare blokken en per contentvorm doel, lezer, opbouw, lengte en controle op één plek, zodat je per stuk alleen het onderwerp en je materiaal invult.
+- **Wanneer:** In het eindproject, bij stap 5. Daarna elke maand bijwerken met wat in de testweek wrijving gaf.
+- **Tijd:** Ongeveer drie kwartier, met je pijlers, stemprofiel, beeldstijlgids en kalender ernaast.
+- **Zo vul je het in:** Eerst de vaste delen (stap 1), dan vul je in de blokken (stap 2) de vaste stukken in, dan per vorm je eigen afspraken (stap 4). Invullen doe je in Word of in de spreadsheet; deze pdf is de handleiding.
 
 Bedrijf: ______________________   Versie: ________   Datum: ___________
 
-## De vaste kop voor elk stuk
+## 1. De vaste delen
 
-De zes vragen uit module 1 zijn tegelijk je briefing. Kun je er één niet beantwoorden, maak het stuk dan niet.
+| Vast deel | Bij ons (één keer invullen) |
+|---|---|
+| Pijlers (drie tot vijf) | |
+| Vaste lezers (twee of drie personen in een situatie) | |
+| Stemprofiel: versie en waar het staat | |
+| Beeldstijlgids: waar de vijf regels staan | |
+| Kanalen die je gebruikt | |
+| Wie het concept reviewt (niet wie de briefing schreef) | |
+
+## 2. De vaste blokken
+
+Zes blokken uit de cursus om te kopiëren. Vul de vaste stukken in; alleen wat per stuk wisselt, blijft tussen haken.
+
+### Blok 1: briefing en opzet (module 1 en 2)
 
 ```
 Doel van dit stuk: [wat het moet bereiken]
 Voor wie: [een persoon in een situatie, niet "ondernemers"]
 Welke vraag het beantwoordt (in de woorden van de lezer): [letterlijke klantvraag]
-Vorm: [vorm uit dit document]
+Vorm: [vorm, met opbouw en lengte uit je tabel per vorm]
 Waar het gelezen wordt: [kanaal]
 Volgende stap voor de lezer: [één concrete stap]
+Pijler: [een van je pijlers]
 
-Pijler: [naam van de pijler]
 Houd je aan het stemprofiel in dit project.
-Schrijf nog niets. Stel eerst drie vragen over wat je mist. Daarna een opzet, en pas na mijn akkoord tekst.
-
 Mijn materiaal (mag je ordenen, niet aanvullen):
 [dictaat, inzichtenlijst of aantekeningen]
+
+Schrijf nog geen tekst. Stel eerst drie vragen over wat je mist. Maak daarna
+een opzet van vijf tot zeven koppen, met onder elke kop één zin en welk deel
+van mijn materiaal je gebruikt. Markeer een kop zonder eigen materiaal met
+[GEEN MATERIAAL]. Schrijf pas tekst na mijn akkoord.
 ```
 
-Bij een artikel of ander lang stuk vraag je eerst om een opzet van vijf tot zeven koppen, met [GEEN MATERIAAL] bij elke kop waar geen eigen materiaal onder zit. Die kop schrap je of vul je zelf aan.
+Kun je één van de zes vragen niet beantwoorden, maak het stuk dan niet. Bij een korte vorm (post, FAQ, clip) sla je de opzet over en vraag je na de drie vragen om een concept.
 
-## Artikel of blog (kernstuk)
+### Blok 2: beeldbriefing met vaste stijlkop (module 4)
 
-| Onderdeel | Standaard uit de cursus | Bij ons |
-|---|---|---|
-| Doel | Eén klantvraag grondig beantwoorden, met een volgende stap | |
-| Lezer | Iemand die de vraag uit de briefing zelf stelt | |
-| Opbouw | Kern in de eerste alinea; vijf tot zeven koppen uit de opzet; elke kop met eigen materiaal | |
-| Lengte | Zoveel als je eigen materiaal draagt (het artikel van Van Dijk in de cursus was 950 woorden) | |
-| Beeld | | |
-| Sjabloon | Vaste kop, dan de opzetprompt, dan de redactiepas | |
+```
+Vaste beeldstijl, geldt voor elk beeld:
+Kleur: [uit je stijlgids]
+Licht: [uit je stijlgids]
+Compositie: [uit je stijlgids]
+Onderwerp: [uit je stijlgids]
+Nooit: [uit je stijlgids]
 
-Controlevragen:
+Dit specifieke beeld:
+Onderwerp (letterlijk wat erop staat): [per beeld]
+Compositie (afstand, hoek, ruimte voor tekst): [per beeld]
+Formaat: [per beeld]
 
-- [ ] Beantwoordt de eerste alinea de vraag uit de briefing?
-- [ ] Staat er minstens één echte situatie uit eigen praktijk in, geanonimiseerd?
-- [ ] Staat er een standpunt in waar iemand het mee oneens kan zijn?
-- [ ] Heeft elk cijfer een bron die ik zelf heb geopend, of is het weg?
-- [ ] Zijn bedachte overgangszinnen eruit en afgezwakte standpunten teruggezet?
+Fotografisch tenzij anders vermeld. Geen tekst in beeld, geen herkenbare personen,
+logo's of merken, geen verwijzing naar bestaande fotografen of merken.
+```
 
-## LinkedIn-post of andere social post
+Genereer twee tot vier varianten en verander daarna één onderdeel per ronde. Moet een beeld iets bewijzen (een project, je werkplaats, je team), gebruik dan een echte foto.
 
-| Onderdeel | Standaard uit de cursus | Bij ons |
-|---|---|---|
-| Doel | Eén inzicht laten landen en een reactie uitlokken | |
-| Lezer | | |
-| Opbouw | Eén aangewezen inzicht, niet "een post over het artikel"; begin met een citaat of situatie; eindig met een vraag aan de lezer | |
-| Lengte | Kort; in de cursus testte Studio Noord met 120 woorden | |
-| Beeld | | |
-| Sjabloon | Vaste kop met één inzicht uit de inzichtenlijst als invalshoek | |
+### Blok 3: van kernstuk naar videoscript (module 5)
 
-Controlevragen:
+```
+Maak een videoscript van maximaal 200 woorden (ongeveer anderhalve minuut
+spreektijd) over dit ene inzicht: [inzicht]
+Bron, gebruik alleen dit: [fragment uit het kernstuk]
+Kijker: [een van je vaste lezers]
+Volgende stap voor de kijker aan het eind: [één stap]
 
-- [ ] Gaat de post over precies één inzicht?
-- [ ] Is de openingszin specifiek (een situatie, een citaat), niet algemeen?
-- [ ] Eindigt hij met een vraag of volgende stap?
-- [ ] Staan er geen AI-patronen uit de don'ts van het stemprofiel in?
+Regels: spreektaal, alsof ik het aan één klant uitleg. Conclusie in de eerste
+zin. Geen inleiding, geen begroeting. Korte zinnen. Mijn stemprofiel geldt.
 
-## Nieuwsbrief
+Daarna een storyboard: per zin of alinea één regel over wat er in beeld is. Kies
+alleen uit: ik in beeld, een eigen foto, een getal of zin als tekst op scherm,
+mijn werkplek.
+```
 
-| Onderdeel | Standaard uit de cursus | Bij ons |
-|---|---|---|
-| Doel | Lezers die je al kennen terugbrengen naar een kernstuk of een gesprek | |
-| Lezer | Klanten en geïnteresseerden die zich hebben aangemeld | |
-| Opbouw | Open met waarom dit onderwerp nu speelt; de situaties uit het kernstuk in korte alinea's; link naar het artikel | |
-| Lengte | | |
-| Onderwerpregel | | |
-| Sjabloon | Vaste kop, met het kernstuk als materiaal | |
+### Blok 4: inzichtenlijst uit een opname (module 6)
 
-Controlevragen:
+```
+Hieronder staat het transcript van een interview met tijdstempels. Maak er een
+inzichtenlijst van. Voeg niets toe uit algemene kennis. Geef:
+1. Elk inhoudelijk inzicht of standpunt, met tijdstempel, in één zin.
+2. Elk concreet voorbeeld, cijfer of situatie, met tijdstempel, letterlijk.
+3. Elke vraag die in het gesprek wordt gesteld of beantwoord.
+4. Vijf tot acht letterlijk citeerbare zinnen, met tijdstempel.
 
-- [ ] Zegt de eerste alinea waarom dit nu speelt?
-- [ ] Is er één link of één volgende stap, niet vijf?
-- [ ] Staat de afmeldlink erin?
+Markeer wat de spreker met nadruk of herhaling zegt.
+Transcript:
+[transcript]
+```
 
-## FAQ-antwoord (website)
+Leg de lijst naast het transcript. Een samenvatting in andere woorden dan de spreker zet je terug naar de letterlijke zin.
 
-| Onderdeel | Standaard uit de cursus | Bij ons |
-|---|---|---|
-| Doel | Een vraag die klanten echt stellen kort en juist beantwoorden | |
-| Lezer | Iemand die met deze vraag zoekt | |
-| Opbouw | De vraag in de woorden van de klant; daaronder het antwoord; waar nodig de volgende stap | |
-| Lengte | Twee tot vier zinnen per vraag | |
-| Sjabloon | Uit de gestelde vragen in de inzichtenlijst; antwoord alleen uit eigen materiaal | |
+### Blok 5: hergebruikmatrix (module 6)
 
-Controlevragen:
+De matrix is een aparte bijlage bij deze cursus. Bewaar hem in dezelfde map; hij verdeelt één opname over tien stukken, elk met een eigen invalshoek uit de inzichtenlijst, een kanaal en een plandatum.
 
-- [ ] Komt elk antwoord uit eigen materiaal, met tijdstempel of bron ter controle?
-- [ ] Staan vragen zonder antwoord gemarkeerd als open, in plaats van aangevuld uit algemene kennis?
+### Blok 6: redactiepas vóór publicatie (module 2)
 
-## Korte videoclip
+Lees elk concept drie keer, met één vraag per ronde: de lezer (beantwoordt het de vraag, met de kern bovenaan?), jij (waar kan iets algemeens concreet worden?) en de controle (elk cijfer, elke naam, elke bron, elk citaat).
 
-| Onderdeel | Standaard uit de cursus | Bij ons |
-|---|---|---|
-| Doel | Eén ding dat op zichzelf staat, uit een langere opname | |
-| Lezer | | |
-| Opbouw | Kandidaten uit de citeerbare zinnen; jij kiest op wat klanten raakt, niet op wat het meest afgerond klinkt | |
-| Lengte | Dertig tot negentig seconden | |
-| Ondertitels | Altijd, zelf gecontroleerd | |
-| Sjabloon | Videoscript-prompt of inzichtenlijst, plus de hergebruikmatrix | |
+- [ ] De kern staat in de eerste alinea en beantwoordt de vraag uit de briefing
+- [ ] Minstens één echte situatie uit eigen praktijk, geanonimiseerd, vervangt een bedacht voorbeeld
+- [ ] Er staat minstens één standpunt in waar iemand het mee oneens kan zijn
+- [ ] Elk cijfer en percentage heeft een bron die ik zelf heb geopend, of is verwijderd
+- [ ] Elke naam, bron, regel en elk citaat is opgezocht
+- [ ] Terugkerende correcties zijn genoteerd voor het stemprofiel
+- [ ] Ik sta achter deze tekst alsof ik hem zelf had geschreven
 
-Controlevragen:
+## 3. Per vorm: de standaard uit de cursus
 
-- [ ] Staat de clip op zichzelf, zonder de rest van de opname?
-- [ ] Zijn namen, cijfers, bedragen en vaktermen in de ondertitels gecontroleerd?
-- [ ] Heeft de spreker gezien wat in zijn naam naar buiten gaat?
+Je vertrekpunt. Wat de cursus niet vastlegt, kies je zelf in stap 4.
 
-## Verkoopblad
+| Vorm | Doel | Opbouw | Lengte en beeld |
+|---|---|---|---|
+| Artikel (kernstuk) | Eén klantvraag grondig beantwoorden, met een volgende stap | Kern in de eerste alinea; vijf tot zeven koppen uit de opzet, elk met eigen materiaal | Zoveel als je materiaal draagt (het artikel van Van Dijk was 950 woorden). Echte foto als bewijs; gegenereerd beeld alleen voor sfeer |
+| LinkedIn-post of andere social post | Eén inzicht laten landen en een reactie uitlokken | Eén aangewezen inzicht, niet "een post over het artikel"; begin met een citaat of situatie; eindig met een vraag | Kort; in de cursus was 120 woorden het voorbeeld |
+| Nieuwsbrief | Lezers die je al kennen terugbrengen naar een kernstuk of een gesprek | Open met waarom het nu speelt; de situaties uit het kernstuk in korte alinea's; één link | De cursus legt geen lengte vast |
+| FAQ-antwoord (website) | Een vraag die klanten echt stellen kort en juist beantwoorden | De vraag in de woorden van de klant, daaronder het antwoord, waar nodig de volgende stap; alleen uit eigen materiaal | Twee tot vier zinnen per vraag |
+| Korte videoclip | Eén ding dat op zichzelf staat, uit een langere opname | Kandidaten uit de citeerbare zinnen; jij kiest op wat klanten raakt; conclusie in de eerste zin | Dertig tot negentig seconden. Altijd ondertitels, zelf gecontroleerd |
+| Verkoopblad | Bewijs dat je meeneemt naar een offertegesprek | De situaties uit het kernstuk in kaders, de rekensom, de volgende stap | Hoogstens 250 woorden, één A4. Alleen echte foto's |
+| Citaat | Eén sterke zin van de spreker laten staan | Letterlijk uit de inzichtenlijst, met de naam van de spreker; niet herschreven | Eén zin |
 
-| Onderdeel | Standaard uit de cursus | Bij ons |
-|---|---|---|
-| Doel | Bewijs dat je meeneemt naar een offertegesprek | |
-| Lezer | De klant tijdens of na het gesprek | |
-| Opbouw | De situaties uit het kernstuk in kaders, de rekensom, de volgende stap | |
-| Lengte | Hoogstens 250 woorden, één A4 | |
-| Beeld | Echte foto's, geen gegenereerd beeld: dit stuk moet bewijzen | |
-| Sjabloon | Vaste kop, alleen uit de inzichtenlijst | |
+## 4. Per vorm: bij ons
 
-Controlevragen:
+Vul alleen de vormen in die in je kalender staan. Neem over wat bij jou past en schrijf op waar je afwijkt. De eigen controlevraag is de fout die je bij deze vorm het vaakst corrigeert.
 
-- [ ] Past het op één A4?
-- [ ] Komt elk cijfer uit eigen materiaal?
-- [ ] Zijn alle foto's echt?
+<!-- sheet: Per vorm -->
+| Vorm | Doel bij ons | Lezer | Opbouw | Lengte | Beeld | Eigen controlevraag |
+|---|---|---|---|---|---|---|
+| Artikel | | | | | | |
+| Post | | | | | | |
+| Nieuwsbrief | | | | | | |
+| FAQ | | | | | | |
+| Videoclip | | | | | | |
+| Verkoopblad | | | | | | |
+| Citaat | | | | | | |
+| Eigen vorm: | | | | | | |
 
-## Klantcase
+## 5. Controlevragen per vorm
 
-| Onderdeel | Voorstel | Bij ons |
-|---|---|---|
-| Doel | Laten zien hoe je werkt, aan iemand in dezelfde situatie als deze klant | |
-| Lezer | Een twijfelende klant die op het punt staat te vergelijken | |
-| Opbouw | De situatie van de klant, zijn vraag, wat jullie deden, wat het opleverde, de volgende stap voor de lezer | |
-| Lengte | | |
-| Beeld | Echte foto's van het project | |
-| Sjabloon | Vaste kop, met het projectverslag of een kort interview met de klant als materiaal | |
+Naast de redactiepas uit blok 6 vink je per vorm deze vragen af vóór je publiceert.
 
-Controlevragen:
-
-- [ ] Heeft de klant meegelezen en toestemming gegeven voor naam, foto's en citaten?
-- [ ] Komt elk resultaat en elk cijfer uit het project zelf, niet uit een schatting?
-- [ ] Zijn citaten letterlijk?
-
-## Eigen vorm
-
-| Onderdeel | Bij ons |
+| Vorm | Controlevragen vóór publicatie |
 |---|---|
-| Vorm | |
-| Doel | |
-| Lezer | |
-| Opbouw | |
-| Lengte | |
-| Controlevragen | |
-
-## Voor elke vorm: de redactiepas
-
-Lees elk concept drie keer, met één vraag per ronde.
-
-1. De lezer: beantwoordt dit de vraag uit de briefing, met de kern bovenaan?
-2. Jij: waar kan iets algemeens concreet worden met een eigen voorbeeld, oordeel of voorbehoud?
-3. De controle: elk cijfer, elke naam, elke bron, elk citaat opgezocht of geschrapt.
-
-Komt dezelfde correctie twee keer voor, dan hoort hij in je stemprofiel, niet in de tekst.
+| Artikel | Beantwoordt de eerste alinea de vraag uit de briefing? Zijn bedachte overgangszinnen eruit en afgezwakte standpunten teruggezet? |
+| Post | Gaat de post over precies één inzicht? Is de openingszin een situatie of citaat? Eindigt hij met een vraag, zonder de AI-patronen uit de don'ts van je stemprofiel? |
+| Nieuwsbrief | Zegt de eerste alinea waarom dit nu speelt? Is er één link of één volgende stap, niet vijf? Staat de afmeldlink erin? |
+| FAQ | Komt elk antwoord uit eigen materiaal, met tijdstempel of bron? Staan vragen zonder antwoord gemarkeerd als open, in plaats van aangevuld uit algemene kennis? |
+| Videoclip | Staat de clip op zichzelf? Zijn namen, cijfers, bedragen en vaktermen in de ondertitels gecontroleerd? Heeft de spreker gezien wat in zijn naam naar buiten gaat? |
+| Verkoopblad | Past het op één A4? Komt elk cijfer uit eigen materiaal? Zijn alle foto's echt? |
+| Citaat | Is het letterlijk, met naam, en heeft de spreker het gelezen? |
+| Eigen vorm, bijvoorbeeld een klantcase | Heeft de klant meegelezen en toestemming gegeven voor naam, foto's en citaten? Komt elk resultaat uit het project zelf, niet uit een schatting? |
 
 ## Voorbeeld (fictief): Studio Noord
 
-De vorm LinkedIn-post, ingevuld:
-
 | Onderdeel | Bij Studio Noord |
 |---|---|
-| Doel | Een ondernemer die zijn kantoor wil aanpassen laten reageren of een gesprek laten aanvragen |
-| Lezer | Eigenaar van een klein kantoor dat te vol of te leeg aanvoelt |
-| Opbouw | Begint met een situatie uit een project (de lege vergaderzaal bij de accountant in Kralingen), bevat één getal uit dat project, eindigt met een vraag |
-| Lengte | Ongeveer 120 woorden |
+| Pijlers | Hoeveel ruimte heb je nodig na hybride werken; wat een herinrichting echt kost en oplevert; bestaand meubilair hergebruiken; medewerkers meenemen in een verbouwing |
+| Post: doel en lezer | Een eigenaar van een klein kantoor dat te vol of te leeg aanvoelt laten reageren of een gesprek aanvragen |
+| Post: opbouw en lengte | Begint met een situatie uit een project (de lege vergaderzaal bij de accountant in Kralingen), één getal uit dat project, eindigt met een vraag; ongeveer 120 woorden |
+| Post: eigen controlevraag | Staat er een getal in dat niet in het projectverslag staat? |
 
 ## Klaar als
 
-- [ ] De vaste kop is ingevuld met mijn pijlers en verwijst naar mijn stemprofiel
-- [ ] Elke vorm in mijn kalender van deze maand heeft een ingevuld sjabloon
-- [ ] Per vorm staan doel, lezer, opbouw, lengte en controlevragen
-- [ ] Alles staat op één plek in mijn project of map, met versienummer en datum
+- [ ] De vaste delen zijn ingevuld: pijlers, vaste lezers, stemprofiel, stijlgids, kanalen, reviewer
+- [ ] De zes blokken staan in je project of map, met de vaste stukken al ingevuld
+- [ ] Elke vorm in je kalender van deze maand heeft een regel in stap 4
+- [ ] Per vorm weet je welke controlevragen je vóór publicatie afvinkt
+- [ ] Alles staat op één plek, met versienummer en datum, zodat een collega er volgende maand mee kan werken

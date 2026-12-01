@@ -76,6 +76,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Wie op smaak kiest, kiest vaak de zin die het meest als marketing klinkt. De les liet je kiezen met de klantcitaten ernaast.",
       },
     ],
+    practice: {
+      prompt: "Het ontwerpbureau hoorde in zijn klantonderzoek: 'het past niet bij ons', 'verrassingen op de factuur' en 'niemand weet hoe het zit'. Op de site staat nu 'Wij ontwerpen kantoren'. Schrijf de hoofdbelofte en de onderbouwingen, elk met bewijs.",
+      placeholder: "Begin met: Belofte: ...",
+      criteria: [
+        "Je belofte zegt wat de klant daarna heeft, niet wat het bureau doet.",
+        "Je belofte is één zin en komt uit het grootste pijnpunt.",
+        "Elke onderbouwing hoort bij een ander pijnpunt, en het zijn er hooguit drie.",
+        "Bij elke onderbouwing staat bewijs dat de klant zelf kan nagaan, of je zegt eerlijk dat het nog ontbreekt.",
+        "Je verzint geen cijfer of klantcitaat om een gat te vullen.",
+      ],
+      example: "Belofte: een kantoor dat past bij hoe je nu werkt, zonder verrassingen op de factuur.\n1. Twee weken meekijken. Bewijs: het meekijkverslag dat elke klant krijgt.\n2. Vaste prijs per fase, vooraf op papier. Bewijs: eindfactuur naast offerte, per project uit de administratie.\n3. Eén aanspreekpunt van schets tot oplevering. Bewijs: nog niet. Verzamelen, of de regel weglaten.",
+    },
   },
   "grote-idee-kanaalplan": {
     questions: [
@@ -151,5 +163,16 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "De primaire conversie is de ene handeling die telt als 'het werkte'. Likes zijn een vanity metric: ze voelen goed, maar zeggen niet of iemand iets deed.",
       },
     ],
+    practice: {
+      prompt: "Een bedrijf start een campagne van dertig dagen voor aanvragen voor een berekening. In de drie maanden ervoor kwamen er 5, 7 en 6 aanvragen binnen. Schrijf het meetplan van één pagina dat je vóór de start vastlegt.",
+      placeholder: "Begin met: Doel: ...",
+      criteria: [
+        "Je doel is een telbare uitkomst met een termijn, geen wens als 'meer bekendheid'.",
+        "Je noemt de nulmeting: hoeveel er zonder campagne per maand binnenkwam, en waar je dat telde.",
+        "Je kiest één primaire conversie: een handeling, zoals het formulier voor een berekening invullen.",
+        "Je zet likes, bereik en kliks bij de context, niet bij het bewijs dat het werkte.",
+      ],
+      example: "Doel: twaalf aanvragen voor een berekening in dertig dagen.\nNulmeting: de afgelopen drie maanden 5, 7 en 6 aanvragen, dus zonder campagne ongeveer zes per maand. Geteld in de formulieren, per bron.\nPrimaire conversie: het formulier voor een berekening invullen.\nContext: doorkliks naar de landingspagina laten zien waar mensen afhaken; getekende offertes volgen we, maar die komen te laat om bij te sturen. Likes en bereik bepalen niet of het werkte.",
+    },
   },
 };
