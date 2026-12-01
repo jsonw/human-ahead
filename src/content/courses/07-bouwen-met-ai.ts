@@ -112,9 +112,9 @@ export const bouwenMetAi: Course = {
     },
   ],
   resources: [
-    { title: "App-specificatie (sjabloon)", kind: "template", description: "Doel, gebruikers, gegevens, rechten, AI-stap, risico's.", file: "app-specificatie.md" },
-    { title: "Drie startprojecten", kind: "workbook", description: "Interne kennisassistent, eenvoudig klantportaal, offertegenerator. Elk met een uitgewerkte specificatie.", file: "startprojecten.md" },
-    { title: "Beveiligingschecklist voor AI-gegenereerde apps", kind: "checklist", description: "Wat je controleert vóór je iets met echte gegevens gebruikt.", file: "beveiligingschecklist.md" },
+    { title: "App-specificatie (sjabloon)", kind: "template", description: "Doel, gebruikers, gegevens, rechten, AI-stap, risico's.", purpose: "Beschrijf je app op één pagina vóór je gaat bouwen, zodat rechten en risico's vanaf het begin kloppen.", file: "app-specificatie.md" },
+    { title: "Drie startprojecten", kind: "workbook", description: "Interne kennisassistent, eenvoudig klantportaal, offertegenerator. Elk met een uitgewerkte specificatie.", purpose: "Kies een eerste app en begin met een specificatie die al grotendeels is uitgewerkt.", file: "startprojecten.md" },
+    { title: "Beveiligingschecklist voor AI-gegenereerde apps", kind: "checklist", description: "Wat je controleert vóór je iets met echte gegevens gebruikt.", purpose: "Controleer of je AI-gebouwde app veilig is voordat er echte klant- of medewerkersgegevens in komen.", file: "beveiligingschecklist.md" },
   ],
   finalProject: {
     title: "Mijn eerste bedrijfsapp met AI",

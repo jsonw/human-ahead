@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { publishedCourses } from "../../src/content/courses";
-import { finishLesson, showBar, startLesson, throughMoments } from "./helpers";
+import { finishLesson, passLessonQuiz, showBar, startLesson, throughMoments } from "./helpers";
 
 /** The demo runs through the real app on an in-memory repo; these are the member flows. */
 test.describe("demo member experience", () => {
@@ -59,7 +59,8 @@ test.describe("demo member experience", () => {
     await expect(complete).toBeHidden();
     await tabs.nth(total - 1).click();
     await page.getByRole("button", { name: "Naar afronden" }).click();
-    await expect(page.getByRole("dialog").getByRole("button", { name: /^(Rond deze les af|Ongedaan maken)$/ })).toBeVisible();
+    // Sinds 01-12-2026 rond je een les af met de korte quiz (of je ziet wat je al afrondde).
+    await expect(page.getByRole("dialog").locator("[data-lesson-quiz], [data-lesson-done], button:text-matches('^(Rond deze les af|Ongedaan maken)$')").first()).toBeVisible();
   });
 
   test("animated lesson: scene plays, steps sync text and camera, rapid input leaves nothing behind", async ({ page }) => {
@@ -117,7 +118,8 @@ test.describe("demo member experience", () => {
     await expect(page.getByRole("tab", { name: "Afronden" })).toHaveCount(0);
     await expect(page.locator("dialog[open]")).toHaveCount(0);
     const finale = page.locator("[data-finale-body]");
-    await expect(finale.getByRole("button", { name: "Rond deze les af" }).or(finale.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
+    // Afronden gaat met de korte quiz; een al afgeronde les toont wat je hebt en wat nu komt.
+    await expect(finale.locator("[data-lesson-quiz], [data-lesson-done]").first()).toBeVisible();
     await finale.getByText("Jouw notities").click();
     await expect(finale.getByRole("textbox")).toBeVisible();
   });
@@ -161,7 +163,8 @@ test.describe("demo member experience", () => {
       expect(particles, path).toBe(0);
       await finishLesson(page);
       const finale = page.locator("[data-finale-body]");
-      await expect(finale.getByRole("button", { name: "Rond deze les af" }).or(finale.getByRole("button", { name: "Ongedaan maken" }))).toBeVisible();
+      // Afronden gaat met de korte quiz; een al afgeronde les toont wat je hebt en wat nu komt.
+    await expect(finale.locator("[data-lesson-quiz], [data-lesson-done]").first()).toBeVisible();
     }
     expect(errors).toEqual([]);
   });
@@ -181,6 +184,8 @@ test.describe("demo member experience", () => {
     // Op mobiel is de cursusboom ingeklapt; de stappenbalk en het kruimelpad dragen daar de oriëntatie.
     test.skip(testInfo.project.name === "mobile", "cursusboom staat alleen op brede schermen");
     await page.goto("/app/courses/ai-voor-ondernemers/machine-learning-generatieve-ai-en-llms");
+    // De cursusboom is standaard ingeklapt (01-12-2026); de leerling klapt hem zelf uit.
+    await page.getByRole("button", { name: "Cursusinhoud tonen" }).click();
     const nav = page.getByRole("navigation", { name: "Cursusnavigatie" });
     // Alleen de module van deze les staat open; de rest is ingeklapt.
     const open = nav.locator("details[open]");
@@ -195,12 +200,15 @@ test.describe("demo member experience", () => {
     await expect(page.locator("h1")).toContainText("AI zonder jargon");
     await finishLesson(page);
     await expect(page.getByText(/wordt nog geschreven/)).toHaveCount(0);
-    // The seeded demo has this course at 100%, so the button toggles from "Afgerond" back to "Rond deze les af" and vice versa.
-    const complete = page.locator("[data-finale-body]").getByRole("button", { name: /^(Rond deze les af|Ongedaan maken)$/ });
-    await complete.scrollIntoViewIfNeeded();
-    const before = (await complete.textContent())?.trim();
-    await complete.click();
-    await expect.poll(async () => (await complete.textContent())?.trim()).not.toBe(before);
+    // Afronden gaat met de korte quiz (01-12-2026). De demo heeft deze les al afgerond: eerst ongedaan
+    // maken, dan staat de quiz er; na de quiz is de les weer afgerond.
+    const finale = page.locator("[data-finale-body]");
+    if (await finale.locator("[data-lesson-done]").isVisible().catch(() => false)) {
+      await finale.getByRole("button", { name: "Ongedaan maken" }).click();
+    }
+    await expect(finale.locator("[data-lesson-quiz]")).toBeVisible();
+    await passLessonQuiz(page);
+    await expect(finale.locator("[data-lesson-done]")).toBeVisible();
     await page.getByRole("button", { name: /Opslaan|Bookmark|Bewaar|bladwijzer/i }).first().click();
     await page.locator("[data-finale-body]").getByText("Jouw notities").click();
     const note = page.getByRole("textbox").last();
@@ -254,4 +262,33 @@ test.describe("demo member experience", () => {
     await page.goto("/app");
     await expect(page).toHaveURL(/\/login/);
   });
+});
+
+/**
+ * Afronden met de korte quiz (01-12-2026): drie vragen, minstens twee goed; daarna wat je verdiende,
+ * het werkstuk als bestand, het materiaal en de volgende les. Terug te vinden onder Prestaties.
+ */
+test("een les afronden met de quiz, en het werkstuk terugvinden onder Prestaties", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "één keer is genoeg");
+  test.setTimeout(90_000);
+  await page.addInitScript(() => {
+    document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/demo");
+  await expect(page).toHaveURL(/\/app/);
+  await page.goto("/app/courses/ai-operating-system/van-tool-first-naar-probleem-first#stap-9");
+  await finishLesson(page);
+  const finale = page.locator("[data-finale-body]");
+  await expect(finale.locator("[data-lesson-quiz]")).toBeVisible();
+  await expect(finale.locator("[data-quiz-submit]")).toBeDisabled();
+  await passLessonQuiz(page);
+  const doneBox = page.locator("[data-lesson-done]");
+  await expect(doneBox).toContainText("Les afgerond");
+  await expect(doneBox.locator("[data-work-download]")).toHaveAttribute("href", "/app/werkstuk/probleem-first");
+  const res = await page.request.get("/app/werkstuk/probleem-first");
+  expect(res.status()).toBe(200);
+  expect(await res.text()).toContain("# ");
+  await page.goto("/app/achievements");
+  await expect(page.locator('[data-unlocked-course="ai-operating-system"]')).toContainText("Probleemkaart");
 });

@@ -1,14 +1,19 @@
-# Monitorset: tien commerciële vragen
+# Prompt set: tien commerciële vragen
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 7, AI-zichtbaarheid meten*
+*Human Ahead · Cursus 3: SEO + GEO · Module 7, AI-zichtbaarheid meten*
 
-De tien vragen waarop je een jaar lang elke maand meet of AI-assistenten je noemen en citeren. Vul ze één keer zorgvuldig in en raak ze daarna niet aan.
+- **Waarvoor:** Je meet elke maand of AI-assistenten je bedrijf noemen en als bron gebruiken, met steeds dezelfde tien vragen.
+- **Wanneer:** Één keer opstellen in module 7; daarna elke maand meten.
+- **Tijd:** Ongeveer een uur om de set op te stellen. Een meetronde spreid je over één week.
+- **Zo vul je het in:** Volg de vijf stappen onder "Zo kies je ze", vul de tabel en bevries de set. Noteer per meting de vier dingen uit het meetprotocol.
+
+Een **prompt set** is de vaste lijst vragen (prompts) die je steeds opnieuw aan AI-assistenten stelt. Met deze tien vragen meet je een jaar lang elke maand of AI-assistenten je noemen en citeren. Vul ze één keer zorgvuldig in en raak ze daarna niet aan.
 
 Bedrijf: ______________________   Datum vastgelegd: ___________   Bevroren tot: ___________
 
 ## De drie regels
 
-Elke vraag in de set voldoet aan alle drie. Streep weg wat niet voldoet.
+Elke vraag in de prompt set voldoet aan alle drie. Streep weg wat niet voldoet.
 
 - [ ] **Commercieel.** Gesteld door iemand die gaat kiezen. 'Wat is een warmtepomp?' valt af; 'welke installateur kies ik voor een warmtepomp in een oudere woning?' blijft.
 - [ ] **Vast.** Over een jaar nog precies zo te stellen. Geen acties, seizoenen of actuele regelingen.
@@ -22,11 +27,11 @@ Elke vraag in de set voldoet aan alle drie. Streep weg wat niet voldoet.
 4. Verdeel: vijf met plaatsnaam of regio, vijf zonder. Minimaal zes verschillende onderwerpen, anders meet je één pagina in plaats van een bedrijf.
 5. Kies geen vragen die je nu al wint. De set is een meetinstrument, geen rapportcijfer.
 
-## De set
+## Je prompt set
 
 Intentie is altijd commercieel; het label zegt welk type: **kiezen, vergelijken, kosten, geschiktheid** of **aanpak**. Locatie is de plaatsnaam of 'landelijk'.
 
-| # | Vraag (volledige zin, met vraagteken) | Onderwerp | Intentie | Locatie | Verwachte concurrenten (2–3) |
+| # | Vraag (volledige zin, met vraagteken) | Onderwerp | Intentie | Locatie | Verwachte concurrenten (twee of drie) |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |
@@ -47,7 +52,7 @@ De verwachte concurrenten zijn een voorspelling, geen meting. In de nulmeting zi
 
 Assistent 1: ______________________   Assistent 2: ______________________   Meetweek: ___________
 
-Per meting noteer je vier dingen in AI Visibility en maak je een schermafbeelding met de datum in de bestandsnaam:
+Per meting noteer je vier dingen in AI-zichtbaarheid en maak je een schermafbeelding met de datum in de bestandsnaam:
 
 - **Genoemd:** staat je bedrijfsnaam in het antwoord, op een vraag zonder je naam erin? Ja of nee. Een variant van je naam telt ook, en is een notitie waard.
 - **Geciteerd:** wordt je domein of een specifieke pagina als bron genoemd of gelinkt? Ja of nee. Noteer welke pagina. Lees tot het einde: bronnen staan soms onderaan, als nummers of achter een knop.
@@ -67,9 +72,9 @@ Per meting noteer je vier dingen in AI Visibility en maak je een schermafbeeldin
 | 9 | | | | |
 | 10 | | | | |
 
-**Hele set — vermelding:** ___ van 60 (___%)   **Citatie:** ___ van 60 (___%)
+**Hele set, vermelding:** ___ van 60 (___%)   **Citatie:** ___ van 60 (___%)
 
-Schrijf nooit alleen een percentage; de steekproef hoort bij het getal. 38% over zestig metingen is een baseline, 38% over acht metingen een anekdote.
+Schrijf nooit alleen een percentage; de steekproef hoort bij het getal. 38% over zestig metingen is een nulmeting, 38% over acht metingen een anekdote.
 
 ## Zo gebruik je dit
 

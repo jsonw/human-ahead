@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 7: Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
 
+- **Waarvoor:** Je beschrijft je app op één pagina voor je een bouwtool opent, zodat rechten en risico's vanaf het begin kloppen.
+- **Wanneer:** Vóór je gaat bouwen in Lovable of een vergelijkbare tool. Bijwerken na elke bouwronde.
+- **Tijd:** Een dagdeel.
+- **Zo vul je het in:** Vul de zes kopjes in, besteed de meeste tijd aan kopje 4 (rechten) en plak daarna de bouwopdracht onderaan als eerste opdracht in je bouwtool.
+
 Eén pagina met zes kopjes die je schrijft vóór je een bouwtool opent. De kwaliteit van je app wordt bepaald in het beschrijven en het inspecteren, niet in het genereren: begin je bij knoppen, dan krijg je knoppen.
 
 App: ______________________   Bedrijf: ______________________   Versie: v____   Datum: ___________   Eigenaar in het bedrijf: ______________________

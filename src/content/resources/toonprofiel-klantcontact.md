@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 8: AI voor klantcontact · Module 6: Toon en klantervaring*
 
+- **Waarvoor:** Elk antwoord aan een klant klinkt hetzelfde, of een medewerker het schrijft of een systeem.
+- **Wanneer:** Vóór je conceptantwoorden laat maken, en als eerste pagina voor elke nieuwe collega.
+- **Tijd:** Ongeveer een uur.
+- **Zo vul je het in:** Schrijf per eigenschap twee zinnen die je echt gebruikt, vul de nooit-lijst en de vaste zinnen aan en doe de snelle test onderaan.
+
 Eén pagina die bepaalt hoe elk antwoord klinkt, van mens of systeem. Gaat als vaste instructie mee bij elk concept en als eerste pagina naar elke nieuwe collega.
 
 Bedrijf: ______________________   Versie: ________   Datum: ___________   Eigenaar: ______________________

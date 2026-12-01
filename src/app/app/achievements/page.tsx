@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Lock } from "lucide-react";
+import { ArrowRight, BadgeCheck, Download, Lock } from "lucide-react";
 import { BadgeIcon } from "@/components/learn/BadgeIcon";
 import { CredentialBadge, type BadgeState } from "@/components/credentials/CredentialBadge";
 import { ProgressBar } from "@/components/ui/Progress";
@@ -11,6 +11,10 @@ import { publishedCourses } from "@/content/courses";
 import { learningPaths } from "@/content/paths";
 import { levelInfo } from "@/lib/learning";
 import { requireSession } from "@/lib/session";
+import { getEntitlements } from "@/lib/entitlements";
+import { flatLessons } from "@/content/courses";
+import { workMarkdown } from "@/content/work/export";
+import { ResourceList } from "@/components/learn/ResourceList";
 import type { Certificate } from "@/lib/repo/types";
 import { cn, formatDate, formatNumber } from "@/lib/utils";
 
@@ -24,7 +28,9 @@ export const metadata: Metadata = { title: "Prestaties", robots: { index: false 
 const RANK: Record<CredentialKind, number> = { project: 4, path: 3, assessed: 2, completion: 1 };
 
 export default async function AchievementsPage() {
-  const { repo } = await requireSession("/app/achievements");
+  const session = await requireSession("/app/achievements");
+  const { repo } = session;
+  const paid = getEntitlements(session.profile).paid;
   const [earnedBadges, xp, certs, done, passedQuizzes] = await Promise.all([repo.getBadges(), repo.getTotalXp(), repo.getCertificates(), repo.getProgressMap(), repo.getPassedQuizzes()]);
   const level = levelInfo(xp);
   const progress = { done, passedQuizzes };
@@ -50,6 +56,22 @@ export default async function AchievementsPage() {
     .map((d) => ({ d, ...stateOf(d) }))
     .filter((x) => x.ratio > 0)
     .sort((a, b) => b.ratio - a.ratio)[0];
+
+  // Ontgrendeld (feedback 01-12-2026): per afgeronde les het werkstuk als bestand, en het materiaal van
+  // een cursus zodra je daar een module hebt afgerond. Waarvoor het dient, staat erbij.
+  const unlocked = publishedCourses
+    .map((c) => {
+      const got = done.get(c.slug) ?? new Set<string>();
+      const works = flatLessons(c)
+        .filter((l) => got.has(l.slug) && l.scene)
+        .flatMap((l) => {
+          const f = workMarkdown(l.scene!);
+          return f ? [{ lesson: l.title, title: f.title, href: `/app/werkstuk/${l.scene}` }] : [];
+        });
+      const moduleDone = c.modules.some((m) => m.lessons.length > 0 && m.lessons.every((l) => got.has(l.slug)));
+      return { course: c, works, resources: moduleDone ? (c.resources ?? []) : [] };
+    })
+    .filter((u) => u.works.length > 0 || u.resources.length > 0);
 
   return (
     <div className="space-y-12">
@@ -147,6 +169,47 @@ export default async function AchievementsPage() {
             );
           })}
         </ul>
+      </section>
+
+      <section aria-labelledby="ontgrendeld-titel" id="ontgrendeld" className="scroll-mt-24">
+        <h2 id="ontgrendeld-titel" className="font-display text-h2 font-semibold">Ontgrendeld materiaal</h2>
+        <p className="mt-2 max-w-2xl text-copy text-fg-muted">Wat je in je lessen hebt gemaakt, en het materiaal van een cursus zodra je er een module hebt afgerond. Download het en pas het aan op je eigen bedrijf.</p>
+        {unlocked.length === 0 ? (
+          <p className="mt-5 rounded-[14px] bg-bg-elevated p-5 text-copy text-fg-muted">Nog niets. Rond je eerste les af met de korte quiz; dan staat het werkstuk van die les hier.</p>
+        ) : (
+          <div className="mt-6 space-y-6">
+            {unlocked.map((u) => (
+              <article key={u.course.slug} className="rounded-[14px] bg-bg-elevated p-5 sm:p-6" data-unlocked-course={u.course.slug}>
+                <h3 className="font-display text-[19px] font-semibold">{u.course.title}</h3>
+                {u.works.length > 0 && (
+                  <>
+                    <p className="mt-3 text-[13.5px] font-semibold text-fg-muted">Werkstukken uit afgeronde lessen</p>
+                    <ul className="mt-2 divide-y divide-line">
+                      {u.works.map((w) => (
+                        <li key={w.href} className="flex flex-col gap-2 py-2.5 sm:flex-row sm:items-center">
+                          <div className="min-w-0 flex-1">
+                            <p className="font-medium leading-snug">{w.title}</p>
+                            <p className="text-[13px] text-fg-muted">Uit de les: {w.lesson}</p>
+                          </div>
+                          <a href={w.href} download className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[8px] bg-bg-muted px-3 text-[13px] font-medium text-fg">
+                            <Download className="size-3.5" aria-hidden />
+                            Download (.md)
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                {u.resources.length > 0 && (
+                  <>
+                    <p className="mb-2 mt-4 text-[13.5px] font-semibold text-fg-muted">Materiaal bij deze cursus</p>
+                    <ResourceList resources={u.resources} paid={paid} compact />
+                  </>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section aria-labelledby="routes">

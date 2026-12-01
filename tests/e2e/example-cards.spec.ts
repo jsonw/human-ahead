@@ -49,7 +49,7 @@ test.describe("walkthrough: de les op het podium", () => {
     const canvas = page.locator("[data-canvas]");
     const head = canvas.locator("[data-walk-head]");
     await expect(head.getByRole("heading", { level: 2 })).toHaveText("Van vier antwoorden naar twee keuzes");
-    await expect(head).toContainText("Bekijk wat de vier antwoorden");
+    await expect(head).toContainText("Je ziet de vier antwoorden van Van Dijk Installatie");
     // Het paneel is een verdieping die je zelf opent.
     await expect(page.getByRole("button", { name: "Lees de volledige uitleg" })).toBeVisible();
     await expect(page.locator("[data-step-panel]")).toBeHidden();

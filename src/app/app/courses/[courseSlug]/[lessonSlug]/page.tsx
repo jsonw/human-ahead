@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { quizForScene } from "@/content/quizzes";
+import { workMarkdown, workNoun } from "@/content/work/export";
+import { LessonQuizFinish } from "@/components/learn/LessonQuizFinish";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, Lock, Sparkles } from "lucide-react";
@@ -140,6 +143,8 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
   );
 
   if (scene) {
+    const lessonQuiz = quizForScene(scene.id);
+    const workFile = workMarkdown(scene.id);
     return (
       <div data-wide style={courseStyle(course.slug)}>
         <ScenePlayer
@@ -156,7 +161,21 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
             prev: prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null,
             next: next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null,
             quiz: isLastInModule && quizHref ? { href: quizHref, title: courseModule.title } : null,
-            complete: (
+            // Een les met een afrondingsquiz rond je af met drie vragen (feedback 01-12-2026); de antwoorden
+            // blijven op de server. Daarna: wat je verdiende, wat je nu hebt en wat nu komt.
+            complete: lessonQuiz ? (
+              <LessonQuizFinish
+                courseSlug={course.slug}
+                lessonSlug={lesson.slug}
+                questions={lessonQuiz.questions.map((q) => ({ id: q.id, prompt: q.prompt, options: q.options }))}
+                initial={done.has(lesson.slug)}
+                next={next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null}
+                courseHref={`/app/courses/${course.slug}`}
+                work={workFile ? { title: workFile.title, noun: workNoun(scene.id), href: `/app/werkstuk/${scene.id}` } : null}
+                resources={course.resources}
+                paid={paid}
+              />
+            ) : (
               <LessonCompleteButton
                 courseSlug={course.slug}
                 lessonSlug={lesson.slug}

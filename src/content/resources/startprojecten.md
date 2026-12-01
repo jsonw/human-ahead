@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 7: Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
 
+- **Waarvoor:** Je kiest een eerste app die bij je bedrijf past, en begint met een specificatie die al grotendeels is uitgewerkt.
+- **Wanneer:** Aan het begin van het eindproject, als je nog niet weet wat je gaat bouwen.
+- **Tijd:** Een kwartier om te kiezen; daarna een dagdeel voor de specificatie en een dagdeel voor het prototype.
+- **Zo vul je het in:** Kies met de tabel, neem de uitwerking van je keuze over in het sjabloon App-specificatie en pas rollen, statussen en toon aan op jouw bedrijf.
+
 Drie uitgewerkte specificaties om uit te kiezen: interne kennisassistent, eenvoudig klantportaal, offertegenerator. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt. Welke je ook kiest: kerntaak eerst, geen meldingen, export of dashboard tot het hart werkt en klopt.
 
 ## Kiezen

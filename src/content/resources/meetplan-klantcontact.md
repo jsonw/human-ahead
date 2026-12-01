@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 8: AI voor klantcontact · Module 7: Meting*
 
+- **Waarvoor:** Je ziet of je AI-ondersteunde klantcontact beter wordt, en je vindt onveilige antwoorden voordat klanten erover klagen.
+- **Wanneer:** Vóór je live gaat (nulmeting), daarna wekelijks, maandelijks en per kwartaal volgens het ritme.
+- **Tijd:** Ongeveer een uur om op te zetten; daarna een kwartier per week en een half uur per maand.
+- **Zo vul je het in:** Vul per cijfer de nulmeting en het doel in, wijs een lezer aan voor de wekelijkse steekproef en zet de vaste momenten in de agenda.
+
 Zes cijfers die samen vertellen of je AI-ondersteunde klantcontact beter wordt, en waar het onveilig is. Geen van de zes zegt iets op zichzelf.
 
 Bedrijf: ______________________   Nulmeting van: ___________   Eigenaar van het meetplan: ______________________

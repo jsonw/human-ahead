@@ -1,6 +1,11 @@
 # Escalatieregels (sjabloon)
 
-*Human Ahead · Cursus 8 — AI voor klantcontact & KCC · Module 5: Escalatie*
+*Human Ahead · Cursus 8: AI voor klantcontact · Module 5: Escalatie*
+
+- **Waarvoor:** Je legt vast wanneer een klant direct een mens krijgt, bij wie, hoe snel en met welk bericht.
+- **Wanneer:** Na je kennisbank, vóór een assistent of chatbot live gaat.
+- **Tijd:** Ongeveer twee uur, inclusief de testset.
+- **Zo vul je het in:** Vul per trigger de lege rijen in, vul de herkenningswoorden aan in de taal van je klanten en test met de achttien berichten onderaan.
 
 Per trigger vier velden: herkenning, regel, overdracht en klantbericht. Zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren.
 
@@ -20,7 +25,7 @@ Naar wie, via welk kanaal: ______________________   Binnen: ___________
 
 Elke trigger is op zichzelf genoeg. Twee tegelijk betekent: nu.
 
-## Trigger 1 — Klacht of herhaling
+## Trigger 1: Klacht of herhaling
 
 De klant meldt iets voor de tweede keer, of zegt dat een eerder antwoord niet heeft geholpen.
 
@@ -34,7 +39,7 @@ De klant meldt iets voor de tweede keer, of zegt dat een eerder antwoord niet he
 
 Voorbeeld van een klantbericht: "Ik lees dat dit niet de eerste keer is dat je dit meldt. Ik geef je bericht en dit gesprek nu door aan een collega, zodat je het niet opnieuw hoeft uit te leggen. Je hoort vandaag vóór 17:00 van ons; buiten kantoortijden morgen vanaf 8:30."
 
-## Trigger 2 — Hoge emotie
+## Trigger 2: Hoge emotie
 
 Boosheid, teleurstelling, sarcasme, dreigen met opzeggen of met een slechte recensie.
 
@@ -46,7 +51,7 @@ Boosheid, teleurstelling, sarcasme, dreigen met opzeggen of met een slechte rece
 | Termijn, en wat er buiten openingstijd gebeurt | |
 | Klantbericht | |
 
-## Trigger 3 — Gevoelige situatie
+## Trigger 3: Gevoelige situatie
 
 Ziekte, overlijden, scheiding, financiële problemen. Dit is beleid, geen risico-afweging: hier praat een mens, altijd, ook als de vraag zelf simpel is.
 
@@ -58,7 +63,7 @@ Ziekte, overlijden, scheiding, financiële problemen. Dit is beleid, geen risico
 | Termijn, en wat er buiten openingstijd gebeurt | |
 | Klantbericht | |
 
-## Trigger 4 — Geld en toezeggingen
+## Trigger 4: Geld en toezeggingen
 
 Alles wat een belofte zou zijn als een mens het zei: terugbetalingen, kortingen, uitzonderingen, contractwijzigingen, opzeggingen.
 
@@ -70,7 +75,7 @@ Alles wat een belofte zou zijn als een mens het zei: terugbetalingen, kortingen,
 | Termijn, en wat er buiten openingstijd gebeurt | |
 | Klantbericht | |
 
-## Trigger 5 — Onduidelijkheid
+## Trigger 5: Onduidelijkheid
 
 Het systeem vindt geen passende regel in de kennisbank, of de vraag raakt aan iets juridisch.
 
@@ -82,7 +87,7 @@ Het systeem vindt geen passende regel in de kennisbank, of de vraag raakt aan ie
 | Termijn, en wat er buiten openingstijd gebeurt | |
 | Klantbericht | |
 
-## Trigger 6 — Eigen aan mijn bedrijf
+## Trigger 6: Eigen aan mijn bedrijf
 
 Voor wat van je nooit-lijst onder geen van de vijf past. Een coach: "deelt iets persoonlijks over de aanmelding". Een installateur: "meldt een gaslucht". Vijf is de basis, geen maximum.
 

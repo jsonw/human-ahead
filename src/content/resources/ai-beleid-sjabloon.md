@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 3: AI-governance*
 
+- **Waarvoor:** Je team weet welke AI-tools mogen, welke gegevens erin mogen en wanneer een mens meekijkt.
+- **Wanneer:** Na het toepassingenregister, in module 3. Elk half jaar herzien.
+- **Tijd:** Ongeveer twee uur voor de eerste versie, plus de leestest met twee collega's.
+- **Zo vul je het in:** Vul de vijf onderdelen in met je eigen tools en voorbeelden uit het register, en test het A4 met de drie vragen onderaan.
+
 Een werkafspraak, geen juridisch document: dit mag, zo doen we het, hier kijkt een mens, en bij twijfel vraag je die persoon. Schrijf zoals je praat.
 
 Bedrijf: ______________________   Versie: ________   Datum: ___________

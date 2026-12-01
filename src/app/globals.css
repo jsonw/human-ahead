@@ -212,8 +212,8 @@
   --fg-muted: #352f28;
   --fg-subtle: #4f473e;
   --fg-inverse: #f3eadd;
-  /* Nadruk op een donker vlak (openingsdia): warm geel, contrast ruim 10:1 op bg-inverse. */
-  --accent-on-inverse: #f6c453;
+  /* Nadruk op een donker vlak (openingsdia): licht AI-violet (line-lavender), contrast ruim 9:1 op bg-inverse. */
+  --accent-on-inverse: #c9bcea;
   --line: #ddd2bf;
   --line-strong: #bfae95;
   --edge: #1e1b17;
@@ -342,8 +342,8 @@
   --fg-muted: #e2d6c4;
   --fg-subtle: #b9ae9c;
   --fg-inverse: #1e1b17;
-  /* Donkere modus: het vlak is licht; donker amber, contrast ruim 5:1. */
-  --accent-on-inverse: #7a4d00;
+  /* Donkere modus: het vlak is licht; diep violet (info-text), contrast ruim 7:1. */
+  --accent-on-inverse: #4f37a8;
   --line: #34302a;
   --line-strong: #4a443b;
   --edge: #0b0a08;
@@ -869,4 +869,20 @@ html[data-lesson-focus="on"] body {
    (deze regel gaat ook voor hun eigen hover-kleur). */
 :where(button, a, summary, [role="button"], [role="tab"]).bg-bg-muted:hover:not(:disabled) {
   background-color: var(--control-hover);
+}
+
+/* Afloper van de openingsdia (01-12-2026): vult zich in de leestijd; de duur zet de component. */
+.intro-timer {
+  transform: scaleX(0);
+  animation-name: intro-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes intro-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }

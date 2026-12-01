@@ -17,6 +17,7 @@ export type EventName =
   | "lesson_completed"
   | "course_completed"
   | "quiz_passed"
+  | "lesson_quiz"
   | "bookmark_added"
   | "checkout_started"
   | "checkout_paid"

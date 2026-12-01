@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 4: Marketing met AI · Module 1, AI-marketingstrategie*
 
+- **Waarvoor:** Je legt op één pagina vast voor wie je product is, welk probleem het oplost en waarom iemand bij jou koopt.
+- **Wanneer:** Aan het begin van een campagne, vóór je iets laat schrijven. Na je klantonderzoek pas je vak 3 aan.
+- **Tijd:** Ongeveer een uur zelf schrijven, daarna een half uur met de assistent als criticus.
+- **Zo vul je het in:** Schrijf elk vak eerst zelf, in maximaal drie zinnen. Pas daarna gebruik je de assistent, zoals onderaan beschreven.
+
 Zes vakken, één pagina, voor één product of dienst. Een strategie die niet op één pagina past, wordt niet gebruikt terwijl de campagne wordt gemaakt.
 
 Product of dienst: ______________________   Datum: ___________   Versie: ______

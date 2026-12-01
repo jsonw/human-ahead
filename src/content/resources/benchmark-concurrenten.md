@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 3: SEO + GEO · Module 10, Concurrenten analyseren*
 
+- **Waarvoor:** Je ziet waarom drie concurrenten vaker in AI-antwoorden staan dan jij, en wat je daarvan kunt nabouwen.
+- **Wanneer:** Na de nulmeting van je AI-zichtbaarheid, in module 10. Herhaal per kwartaal.
+- **Tijd:** Veertig minuten, in één zitting.
+- **Zo vul je het in:** Kies drie concurrenten en per concurrent één pagina, scoor per cel 0, 1 of 2 met één waarneming, doe je eigen kolom als laatste en schrijf per concurrent één hypothese.
+
 Zeven zichtbare factoren, vier kolommen: jij en drie concurrenten die vaker genoemd worden dan jij. Het raster vervangt 'ze zijn groter' door waarnemingen die je kunt controleren en nabouwen.
 
 Vraag uit de prompt set: ______________________   Datum: ___________
@@ -32,7 +37,7 @@ Per cel één waarneming van één zin en een score: **0** ontbreekt, **1** aanw
 | Entiteit | | | | |
 | Bewijs | | | | |
 | Citaties (x van 60) | | | | |
-| **Totaal (0–14)** | | | | |
+| **Totaal (0 tot 14)** | | | | |
 
 ## Waar je per factor kijkt
 

@@ -1,6 +1,11 @@
 # Beveiligingschecklist voor AI-gegenereerde apps
 
-*Human Ahead · Cursus 7 — Bouwen met AI · Module 7 Beveiliging*
+*Human Ahead · Cursus 7: Bouwen met AI · Module 7 Beveiliging*
+
+- **Waarvoor:** Je controleert of je AI-gebouwde app veilig is voordat er echte klant- of medewerkersgegevens in komen.
+- **Wanneer:** Vóór de eerste echte ingebruikname en na elke grotere wijziging.
+- **Tijd:** Reken op een dagdeel, inclusief de tegentests.
+- **Zo vul je het in:** Laat je bouwtool eerst per regel rapporteren, vink alleen af wat je zelf hebt gecontroleerd en geef elk open punt een eigenaar en een datum.
 
 Wat je controleert vóór je iets met echte gegevens gebruikt. Een app zonder deze regels werkt precies hetzelfde als een app met deze regels, tot iemand ze test die niet jouw collega is. AI-tools optimaliseren voor "het werkt"; veilig wordt het alleen als jij het vraagt en controleert.
 
@@ -34,11 +39,11 @@ Alles in de browser kan de gebruiker lezen en veranderen; een knop verbergen is 
 
 Tabellen met gegevens van meer dan één persoon: ______________________________________________
 
-## Regel 3: vertrouw geen invoer
+## Regel 3: vertrouw geen input
 
 Alles van buiten is verdacht tot het is gecontroleerd: formuliervelden, URL-parameters, bestanden, webhooks, antwoorden van externe API's, en ook antwoorden van het AI-model.
 
-- [ ] Elke invoer wordt op de server gecontroleerd op type, bereik en vaste opties
+- [ ] Alle input wordt op de server gecontroleerd op type, bereik en vaste opties
 - [ ] Velden met vaste opties (status, urgentie, type) zijn ook in de database beperkt tot die opties, niet alleen in het formulier
 - [ ] Webhooks worden op handtekening gecontroleerd
 - [ ] AI-antwoorden worden gecontroleerd op lengte en inhoud vóór ze worden getoond of opgeslagen
@@ -47,7 +52,7 @@ Alles van buiten is verdacht tot het is gecontroleerd: formuliervelden, URL-para
 
 ## Regel 4: least privilege
 
-Alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gelekte leessleutel is vervelend; een gelekte sleutel met alle rechten is een incident.
+Least privilege betekent: alles en iedereen krijgt de minste rechten waarmee het werk nog kan. Een gelekte leessleutel is vervelend; een gelekte sleutel met alle rechten is een incident.
 
 - [ ] Per externe dienst en per taak een eigen sleutel met alleen de rechten die die taak nodig heeft, met een herkenbare naam
 - [ ] De sleutel voor de AI-dienst heeft een maandlimiet bij de leverancier

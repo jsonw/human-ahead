@@ -12,6 +12,8 @@ import { streakFrom, weekLessons, weekStart, xpForLesson } from "@/lib/learning"
 import { getEntitlements } from "@/lib/entitlements";
 import { track } from "@/lib/analytics";
 import { getSession } from "@/lib/session";
+import { quizForScene } from "@/content/quizzes";
+import { LESSON_QUIZ_PASS } from "@/content/quizzes/types";
 
 type Result = {
   ok: boolean;
@@ -83,6 +85,12 @@ export async function setLessonComplete(courseSlug: string, lessonSlug: string, 
     const ok = await repo.setLessonDone(courseSlug, lesson.moduleSlug, lessonSlug, false);
     revalidatePath("/app", "layout");
     return ok ? { ok: true } : { ok: false, message: "Terugdraaien mislukt." };
+  }
+
+  // Een les met een afrondingsquiz rond je af door de quiz te halen (feedback 01-12-2026). Server-side
+  // gecontroleerd: zonder gehaalde quiz geen afronding, geen XP en geen bewijzen.
+  if (quizForScene(lesson.scene) && !(await repo.getPassedQuizzes()).has(`${courseSlug}/${lessonQuizKey(lessonSlug)}`)) {
+    return { ok: false, message: "Rond de les af met de korte quiz." };
   }
 
   await repo.enroll(courseSlug);
@@ -207,6 +215,46 @@ export async function submitQuiz(courseSlug: string, moduleSlug: string, answers
   const credentials = passed ? await awardCredentials(session.repo, session.isDemo ? null : session.user.id) : [];
   revalidatePath("/app", "layout");
   return { ok: true, score, total, passed, xp, credentials };
+}
+
+/** Sleutel van een afrondingsquiz in quiz_attempts (zelfde tabel als de modulequiz, geen migratie nodig). */
+function lessonQuizKey(lessonSlug: string) {
+  return `lesson:${lessonSlug}`;
+}
+
+export type LessonQuizResult = Result & {
+  passed?: boolean;
+  score?: number;
+  total?: number;
+  /** Per vraag: goed of fout, met de uitleg. Het juiste antwoord alleen bij een goed antwoord. */
+  results?: Array<{ id: string; correct: boolean; why: string }>;
+  reward?: Awaited<ReturnType<typeof setLessonComplete>>;
+};
+
+/**
+ * De afrondingsquiz van een les: nakijken op de server, de poging bewaren, en bij minstens twee goed
+ * de les afronden (XP, badges, bewijzen) via dezelfde weg als voorheen.
+ */
+export async function submitLessonQuiz(courseSlug: string, lessonSlug: string, answers: Record<string, string>): Promise<LessonQuizResult> {
+  const session = await getSession();
+  if (!session) return { ok: false, message: "Je bent niet ingelogd." };
+  const course = getCourse(courseSlug);
+  const lesson = course ? flatLessons(course).find((l) => l.slug === lessonSlug) : undefined;
+  if (!course || !lesson) return { ok: false, message: "Onbekende les." };
+  if (!getEntitlements(session.profile).canAccessCourse(lesson)) return { ok: false, message: "Deze les is alleen voor leden." };
+  const quiz = quizForScene(lesson.scene);
+  if (!quiz) return { ok: false, message: "Deze les heeft geen quiz." };
+  const parsed = z.record(z.string().max(8), z.string().max(8)).safeParse(answers);
+  if (!parsed.success) return { ok: false, message: "Ongeldige antwoorden." };
+  const results = quiz.questions.map((q) => ({ id: q.id, correct: parsed.data[q.id] === q.answer, why: q.why }));
+  const score = results.filter((r) => r.correct).length;
+  const total = quiz.questions.length;
+  const passed = score >= LESSON_QUIZ_PASS;
+  await session.repo.recordQuizAttempt({ courseSlug, moduleSlug: lessonQuizKey(lessonSlug), score, total, passed, answers: parsed.data });
+  await track("lesson_quiz", { course: courseSlug, lesson: lessonSlug, score, total, passed }, session.isDemo ? null : session.user.id);
+  if (!passed) return { ok: true, passed, score, total, results };
+  const reward = await setLessonComplete(courseSlug, lessonSlug, true);
+  return { ok: reward.ok, message: reward.message, passed, score, total, results, reward };
 }
 
 /** Minimale lengte van een reflectie: ongeveer één echte zin. */

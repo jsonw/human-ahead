@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 1: Stop met losse tools*
 
+- **Waarvoor:** Je weet welke AI-tools er in je bedrijf echt worden gebruikt, door wie, waarvoor en met welke gegevens.
+- **Wanneer:** Aan het begin van de cursus, vóór je beleid maakt. Daarna elk kwartaal bijwerken.
+- **Tijd:** Een week doorlooptijd voor de antwoorden van het team; ongeveer een uur om het register te vullen.
+- **Zo vul je het in:** Stuur eerst het amnestiebericht, stel iedereen de drie vragen, zet elke combinatie van tool en taak op één regel en markeer de regels met persoonsgegevens in een verkeerd account.
+
 Eén eerlijke lijst van wat er in je bedrijf met AI gebeurt, inclusief de tools waar niemand toestemming voor heeft gevraagd. Geen audit, geen controle: de grondstof voor je beleid, je privacyvragen, je ROI-berekening en je roadmap.
 
 Bedrijf: ______________________   Datum: ___________   Eigenaar van het register: ______________________

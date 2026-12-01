@@ -1,6 +1,11 @@
 # App-specificatie (sjabloon)
 
-*Human Ahead · Cursus 7 — Bouwen met AI · Eindproject Mijn eerste AI-enabled business app*
+*Human Ahead · Cursus 7: Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
+
+- **Waarvoor:** Je beschrijft je app op één pagina voor je een bouwtool opent, zodat rechten en risico's vanaf het begin kloppen.
+- **Wanneer:** Vóór je gaat bouwen in Lovable of een vergelijkbare tool. Bijwerken na elke bouwronde.
+- **Tijd:** Een dagdeel.
+- **Zo vul je het in:** Vul de zes kopjes in, besteed de meeste tijd aan kopje 4 (rechten) en plak daarna de bouwopdracht onderaan als eerste opdracht in je bouwtool.
 
 Eén pagina met zes kopjes die je schrijft vóór je een bouwtool opent. De kwaliteit van je app wordt bepaald in het beschrijven en het inspecteren, niet in het genereren: begin je bij knoppen, dan krijg je knoppen.
 
@@ -33,7 +38,7 @@ Welke soorten dingen (tabellen) zitten erin en hoe hangen ze samen. Nog geen kol
 
 | Tabel (één soort ding) | Verwijst naar | Gegevens van meer dan één persoon? | Velden met vaste opties (worden keuzelijsten) |
 |---|---|---|---|
-| gebruikers | — | ja | rol |
+| gebruikers | geen | ja | rol |
 | | | | |
 | | | | |
 | | | | |
@@ -111,4 +116,4 @@ worden gebruikt, en welke toegangsregels gelden.
 - [ ] Bij rechten staat meer dan "iedereen mag alles", of het is echt een app met alleen jouw eigen gegevens
 - [ ] Elke tabel met gegevens van een persoon heeft een verwijzing naar die persoon
 - [ ] De AI-stap levert geen bedrag, datum of beslissing over een persoon zonder mens ertussen
-- [ ] Gelezen door een collega of assistent met de vraag "welke vraag zou een developer hierover nog stellen?", en de antwoorden zijn verwerkt
+- [ ] Gelezen door een collega of assistent met de vraag "welke vraag zou een ontwikkelaar hierover nog stellen?", en de antwoorden zijn verwerkt

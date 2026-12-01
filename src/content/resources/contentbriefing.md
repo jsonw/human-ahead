@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 5: Content maken met AI · Module 1 Strategie vóór generatie*
 
+- **Waarvoor:** Je maakt alleen content die een doel, een lezer en een volgende stap heeft.
+- **Wanneer:** Vóór elk contentstuk, voordat je iets laat genereren.
+- **Tijd:** Twee minuten per stuk.
+- **Zo vul je het in:** Beantwoord de zes vragen in zes regels, voeg minstens twee regels eigen materiaal toe en plak het geheel als prompt in je assistent.
+
 Zes vragen die elk contentstuk moet kunnen beantwoorden vóór je iets genereert. Kun je er één niet beantwoorden, maak het stuk niet. De zes antwoorden zijn tegelijk je briefing aan de assistent.
 
 Werktitel: ______________________   Pijler: ______________________   Datum: ___________   Opgesteld door: ______________________

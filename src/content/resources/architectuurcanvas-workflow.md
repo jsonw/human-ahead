@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 1 Denk in workflows*
 
+- **Waarvoor:** Je beschrijft een automatisering helemaal op papier voor je gaat bouwen, inclusief wat er mis kan gaan.
+- **Wanneer:** Vóór je in n8n of Make begint, en opnieuw als de workflow werkt.
+- **Tijd:** Ongeveer een uur vooraf; een half uur na het bouwen.
+- **Zo vul je het in:** Vul de zes blokken in vanuit je procestekening. Besteed de meeste tijd aan blok 3 (logica) en blok 6 (uitzonderingen). De voorbeeldregels in de tabellen mag je laten staan of aanpassen.
+
 De zes blokken waar elke automatisering uit bestaat, op één pagina. Als dit op papier staat, is bouwen een uur; zonder dit is bouwen een week met verrassingen. Tools zijn uitwisselbaar, het proces niet.
 
 Workflow: ______________________   Platform: ______________________   Versie: v____   Datum: ___________   Eigenaar: ______________________

@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 2: Werken met AI-assistenten · Module 6*
 
+- **Waarvoor:** Je weet vóór je iets in een AI-assistent plakt of het mag, en hoe je het veilig maakt.
+- **Wanneer:** Elke keer dat je klantmails, dossiers, offertes of cijfers in een assistent wilt plakken.
+- **Tijd:** Bij de meeste teksten minder dan een minuut.
+- **Zo vul je het in:** Loop de ladder van vier vragen af en vink de lijst "Vóór je iets plakt" af. Vul onderaan één keer in welke omgeving jullie gebruiken en wie bij twijfel beslist.
+
 Wat wel, wat niet, en wat na anonimiseren in een AI-assistent mag. Print hem en hang hem op de plek waar het team werkt; dit is de les die het vaakst door een goedbedoelende collega wordt overgeslagen.
 
 ## Drie soorten gegevens die om een pauze vragen

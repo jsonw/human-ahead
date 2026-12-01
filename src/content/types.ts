@@ -77,6 +77,8 @@ export type Resource = {
   title: string;
   kind: "template" | "checklist" | "workbook" | "canvas" | "prompt-set";
   description: string;
+  /** Eén zin voor de leerling: waarvoor je dit bestand gebruikt (max. 140 tekens). Getoond bij het materiaal na het afronden. */
+  purpose?: string;
   /** Path under /public or storage key. Text resources ship as markdown. */
   file?: string;
 };

@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 5 Agents versus workflows*
 
+- **Waarvoor:** Je bepaalt of een taak een AI-agent nodig heeft, of dat een gewone workflow beter en goedkoper is.
+- **Wanneer:** Voordat je een agent bouwt of koopt, en bij elke demo van een leverancier.
+- **Tijd:** Ongeveer een kwartier per proces.
+- **Zo vul je het in:** Beantwoord de vragen in volgorde en stop bij de eerste die de boom afsluit. Schrijf bij elke vraag één zin waarom.
+
 Vijf vragen in vaste volgorde die bepalen of een agent in jouw proces zinvol is. Elke vraag kan de boom afsluiten; alleen wie alle vijf passeert, bouwt een agent-stap. De meeste processen in een klein bedrijf eindigen bij vraag 1 of vraag 5, en dat is een goed resultaat.
 
 Proces of taak: ______________________   Datum: ___________   Beoordeeld door: ______________________

@@ -1,6 +1,11 @@
 # Toonprofiel klantcontact
 
-*Human Ahead · Cursus 8 — AI voor klantcontact & KCC · Module 6: Toon en klantervaring*
+*Human Ahead · Cursus 8: AI voor klantcontact · Module 6: Toon en klantervaring*
+
+- **Waarvoor:** Elk antwoord aan een klant klinkt hetzelfde, of een medewerker het schrijft of een systeem.
+- **Wanneer:** Vóór je conceptantwoorden laat maken, en als eerste pagina voor elke nieuwe collega.
+- **Tijd:** Ongeveer een uur.
+- **Zo vul je het in:** Schrijf per eigenschap twee zinnen die je echt gebruikt, vul de nooit-lijst en de vaste zinnen aan en doe de snelle test onderaan.
 
 Eén pagina die bepaalt hoe elk antwoord klinkt, van mens of systeem. Gaat als vaste instructie mee bij elk concept en als eerste pagina naar elke nieuwe collega.
 
@@ -20,7 +25,7 @@ We zeggen: je / u (omcirkel). Zeggen jullie "je" aan de telefoon, dan ook in de 
 
 Elke eigenschap hoogstens een paar zinnen. Per eigenschap twee letterlijke voorbeeldzinnen die een medewerker kan gebruiken en een systeem kan nadoen.
 
-### 1. Empathie — erkennen, niet meeleven
+### 1. Empathie: erkennen, niet meeleven
 
 Eén zin, passend bij de situatie, en dan door naar de inhoud. Bij een neutrale vraag mag de erkenning weg. Voorbeeld: "Ik begrijp dat je hierop zit te wachten." Te veel: "Wat ontzettend vervelend voor je, ik voel helemaal met je mee."
 
@@ -28,7 +33,7 @@ Onze zin 1: ______________________
 
 Onze zin 2: ______________________
 
-### 2. Helderheid — één antwoord, concrete stap
+### 2. Helderheid: één antwoord, concrete stap
 
 Na het lezen weet de klant wat het antwoord is en wat hij nu moet doen. De stap vooraan, de uitleg erna. Geen interne woorden: niet "je ticket staat in behandeling bij tweede lijn" maar "een collega die hier meer van weet kijkt ernaar en mailt je morgen".
 
@@ -36,7 +41,7 @@ Onze zin 1: ______________________
 
 Onze zin 2: ______________________
 
-### 3. Transparantie — eerlijk over wat je weet en wie je bent
+### 3. Transparantie: eerlijk over wat je weet en wie je bent
 
 Wat weet je zeker, wat niet, wat ga je nakijken. "Dat weet ik niet zeker, ik kom erop terug" is een volwaardig antwoord.
 
@@ -44,7 +49,7 @@ Onze zin 1: ______________________
 
 Onze zin 2: ______________________
 
-### 4. Bevestiging — wat gebeurt er nu, en is dit het?
+### 4. Bevestiging: wat gebeurt er nu, en is dit het?
 
 Wie doet wat, wanneer hoort de klant iets. Bij een antwoord dat klaar is: een korte controlevraag of de klant hiermee geholpen is. Niet "kan ik nog iets anders voor je doen?" als reflex.
 

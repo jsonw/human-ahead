@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 5: Content maken met AI · Module 6 Hergebruik*
 
+- **Waarvoor:** Je maakt van één opname of gesprek tien stukken content die bij elkaar horen.
+- **Wanneer:** Direct nadat je een interview of opname hebt uitgeschreven en de inzichtenlijst klaar is.
+- **Tijd:** Ongeveer een half uur om de matrix te vullen; de stukken zelf maak je daarna.
+- **Zo vul je het in:** Wijs per rij één inzicht uit je inzichtenlijst aan, met tijdstempel, en noteer doelgroep, volgende stap, kanaal en plandatum. Neem de data over in je contentkalender.
+
 Van één bron naar tien vormen. Hergebruik vermenigvuldigt wat erin zit: een echt gesprek met eigen kennis, cijfers en fouten levert tien originele stukken; een gegenereerd artikel levert tien keer het gemiddelde.
 
 ## De bron

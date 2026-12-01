@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 4: Marketing met AI · Module 6, Meten*
 
+- **Waarvoor:** Je legt vóór de start vast wat je meet en waarmee je vergelijkt, zodat je op dag 30 weet of de campagne werkte.
+- **Wanneer:** Vóór dag 1 van de campagne.
+- **Tijd:** Ongeveer een uur, plus de tijd om de cijfers van de afgelopen drie maanden op te zoeken.
+- **Zo vul je het in:** Vul de acht onderdelen in volgorde in, doe de meettest vóór dag 1 en loop de vijf vragen onderaan na.
+
 Eén pagina die je invult vóór dag 1. Zonder nulmeting is elke stijging een gevoel en elke daling een discussie; met dit plan vergelijk je op dag 30 alleen wat je vooraf hebt opgeschreven.
 
 Campagne: ______________________   Startdatum: ___________   Dag 30: ___________   Ingevuld door: ______________________
@@ -75,7 +80,7 @@ Wat 'beter' betekent, vooraf: welke conversie ______________________, hoeveel ve
 
 Grof en eerlijk: alle marketing- en verkoopkosten in een kwartaal, inclusief eigen uren tegen een redelijk uurtarief en tools, gedeeld door het aantal nieuwe klanten. Het getal betekent alleen iets naast wat je per klant overhoudt over de hele relatie: je marge, niet je omzet. Wat je per klant overhoudt, moet hoger zijn dan wat een klant kost.
 
-Kosten per kwartaal: € ______   Nieuwe klanten: ______   CAC: € ______   Marge per klant in het eerste jaar: € ______
+Kosten per kwartaal: € ______   Nieuwe klanten: ______   Kosten per nieuwe klant (CAC): € ______   Marge per klant in het eerste jaar: € ______
 
 ## 8. Dag 10, 20 en 30
 

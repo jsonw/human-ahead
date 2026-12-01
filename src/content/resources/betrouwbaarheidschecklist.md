@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
 
+- **Waarvoor:** Je workflow blijft werken als een systeem hapert, iets dubbel binnenkomt of de kosten oplopen.
+- **Wanneer:** Vóór de eerste productiedag en na elke grotere wijziging.
+- **Tijd:** Reken op een dagdeel, inclusief de zes tests.
+- **Zo vul je het in:** Vink een punt pas af als je er één regel bewijs bij kunt schrijven: waar het zit, hoe je het testte en wanneer. Wat je niet kunt onderbouwen, wordt je takenlijst.
+
 Acht onderwerpen die je toevoegt voordat een workflow in productie gaat. Elk punt krijgt niet alleen een vinkje maar één regel bewijs: waar het zit, hoe je het hebt getest, wanneer. Een punt dat je niet kunt onderbouwen, is niet afgevinkt; dat is je takenlijst voor volgende week.
 
 Workflow: ______________________   Datum: ___________   Ingevuld door: ______________________

@@ -68,3 +68,35 @@ export async function openMore(page: Page) {
   const more = page.locator("[data-stage-bar]").first().getByRole("button", { name: "Meer opties" });
   if ((await more.getAttribute("aria-expanded")) !== "true") await more.click();
 }
+
+/**
+ * De afrondingsquiz (01-12-2026): drie vragen, minstens twee goed. De test kent de antwoorden niet (die
+ * blijven op de server): hij kiest per vraag een optie, en probeert bij "Nog niet" de volgende.
+ */
+export async function passLessonQuiz(page: Page) {
+  const quiz = page.locator("[data-lesson-quiz]");
+  const tries: Record<string, number> = {};
+  for (let round = 0; round < 4; round++) {
+    if (await page.locator("[data-lesson-done]").isVisible().catch(() => false)) return;
+    const questions = quiz.locator("[data-quiz-question]");
+    const n = await questions.count();
+    for (let i = 0; i < n; i++) {
+      const q = questions.nth(i);
+      const id = (await q.getAttribute("data-quiz-question")) ?? String(i);
+      const radios = q.locator('input[type="radio"]');
+      if (await radios.first().isDisabled()) continue;
+      if ((await q.locator("input:checked").count()) > 0) continue;
+      await radios.nth(tries[id] ?? 0).check();
+    }
+    await quiz.locator("[data-quiz-submit]").click();
+    await expect(page.locator("[data-quiz-retry], [data-lesson-done]").first()).toBeVisible({ timeout: 15_000 });
+    if (await page.locator("[data-lesson-done]").isVisible().catch(() => false)) return;
+    for (let i = 0; i < n; i++) {
+      const q = questions.nth(i);
+      const id = (await q.getAttribute("data-quiz-question")) ?? String(i);
+      if ((await q.textContent())?.includes("Nog niet")) tries[id] = (tries[id] ?? 0) + 1;
+    }
+    await quiz.locator("[data-quiz-retry]").click();
+  }
+  await expect(page.locator("[data-lesson-done]")).toBeVisible();
+}

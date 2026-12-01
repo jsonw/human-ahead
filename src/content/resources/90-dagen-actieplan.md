@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 3: SEO + GEO · Module 11, Eindproject Vindbaarheidsplan voor Google en AI*
 
+- **Waarvoor:** Je bundelt al je metingen en analyses tot één plan van negentig dagen dat iemand anders kan lezen en uitvoeren.
+- **Wanneer:** Aan het eind van de cursus, als eindproject. Op dag 91 maak je een kopie en meet je opnieuw.
+- **Tijd:** Een middag, omdat je vooral overneemt wat je al hebt gemaakt.
+- **Zo vul je het in:** Neem per hoofdstuk de cijfers over uit je eerdere bladen, maak in hoofdstuk 6 van elke bevinding een taak, verdeel de taken over drie blokken en vul elke maand één rij van het meetdashboard.
+
 Het werkboek voor het eindproject: één pagina per oplevering, de actielijst in drie blokken en het meetdashboard. Geen nieuw werk; alles wat je al hebt gemaakt, op één plek, in een vorm die iemand anders kan lezen en jij over negentig dagen kunt herhalen.
 
 ## Voorblad
@@ -112,15 +117,15 @@ De bovenste drie krijgen een eigenaar en een datum binnen twee weken. Een solo-o
 
 Schrijf per blok vooraf op welke meting zou moeten bewegen. Achteraf vind je altijd wel een verklaring.
 
-**Blok 1, dag 1–30** (meestal entiteit en vindbaarheid). Taken: ______________________
+**Blok 1, dag 1 tot 30** (meestal entiteit en vindbaarheid). Taken: ______________________
 
 Verwachte beweging (bijvoorbeeld: minder onjuiste beweringen in de volgende meetronde): ______________________
 
-**Blok 2, dag 31–60** (meestal de pagina voor je waardevolste vraag). Taken: ______________________
+**Blok 2, dag 31 tot 60** (meestal de pagina voor je waardevolste vraag). Taken: ______________________
 
 Verwachte beweging (bijvoorbeeld: citatie op die vraag): ______________________
 
-**Blok 3, dag 61–90** (meestal het cluster en de kanalen). Taken: ______________________
+**Blok 3, dag 61 tot 90** (meestal het cluster en de kanalen). Taken: ______________________
 
 Verwachte beweging (bijvoorbeeld: vermelding over de hele set): ______________________
 
