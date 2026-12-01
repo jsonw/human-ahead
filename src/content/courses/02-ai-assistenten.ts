@@ -121,7 +121,9 @@ export const aiAssistenten: Course = {
   resources: [
     { title: "Briefingsjabloon (zes onderdelen)", kind: "template", description: "Invulsjabloon voor een complete opdracht aan een assistent.", purpose: "Geef een AI-assistent in één keer alles wat hij nodig heeft, zodat je minder hoeft bij te sturen.", file: "briefingsjabloon.md" },
     { title: "Tien promptpatronen met voorbeelden", kind: "prompt-set", description: "Alle patronen uitgeschreven, met een zwakke en sterke versie.", purpose: "Kopieer voor tien soorten werk een sterke prompt en vul alleen de variabelen in.", file: "promptpatronen.md" },
+    { title: "Bedrijfscontext", kind: "template", description: "Wie je bent, voor wie, hoe je klinkt, wat je nooit zegt of belooft.", purpose: "Schrijf één keer op wat je assistent over je bedrijf moet weten, zodat je het niet in elk gesprek opnieuw uitlegt.", file: "bedrijfscontext.md" },
     { title: "Systeeminstructie bedrijfsassistent", kind: "template", description: "Het skelet voor je eigen assistent: identiteit, context, toon, kwaliteitslijst.", purpose: "Bouw hiermee je vaste bedrijfsassistent die je bedrijf, je toon en je kwaliteitseisen kent.", file: "systeeminstructie-bedrijfsassistent.md" },
+    { title: "Vijf standaardworkflows", kind: "template", description: "Per workflow: aanleiding, invoer, stappen, resultaat, controle, aanroepregel.", purpose: "Leg je vijf terugkerende taken vast als vaste opdrachten die je assistent met één regel uitvoert.", file: "vijf-standaardworkflows.md" },
     { title: "Checklist gevoelige gegevens", kind: "checklist", description: "Wat wel, wat niet, en wat na anonimiseren.", purpose: "Check vóór je iets in een AI-assistent plakt of het mag, en hoe je het anonimiseert.", file: "checklist-gevoelige-gegevens.md" },
   ],
   finalProject: {

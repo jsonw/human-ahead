@@ -114,6 +114,7 @@ export const aiMarketing: Course = {
     { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Review mining, interviews samenvatten, bezwaren analyseren.", purpose: "Haal uit reviews en interviews de letterlijke woorden en bezwaren van klanten, zonder dat AI ze gladstrijkt.", file: "prompts-klantonderzoek.md" },
     { title: "Campagnebriefing", kind: "template", description: "Eén briefing waaruit alle kanaalvarianten voortkomen.", purpose: "Maak één briefing waaruit al je campagne-uitingen komen, zodat elk kanaal hetzelfde verhaal vertelt.", file: "campagnebriefing.md" },
     { title: "Meetplan", kind: "template", description: "Doel, nulmeting, primaire conversie, attributie-aannames.", purpose: "Leg vóór de start vast wat je meet en waarmee je vergelijkt, zodat je op dag 30 weet of het werkte.", file: "meetplan.md" },
+    { title: "Personalisatieregels", kind: "template", description: "Segmenten op gedrag, uitlegtest, AVG-toets, niet-lijst en controle.", purpose: "Leg per segment vast welke gegevens je wel en niet gebruikt, zodat je personalisatie uitlegbaar blijft en mag.", file: "personalisatieregels.md" },
   ],
   finalProject: {
     title: "Groeicampagne van 30 dagen",

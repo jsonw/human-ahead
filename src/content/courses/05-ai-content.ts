@@ -118,6 +118,7 @@ export const aiContent: Course = {
     { title: "Contentbriefing", kind: "template", description: "De zes vragen vóór elk stuk.", purpose: "Beantwoord vóór elk contentstuk zes vragen, zodat je alleen maakt wat een doel en een volgende stap heeft.", file: "contentbriefing.md" },
     { title: "Hergebruikmatrix", kind: "canvas", description: "Van één bron naar tien vormen.", purpose: "Maak van één opname of gesprek tien stukken content die bij elkaar horen.", file: "hergebruikmatrix.md" },
     { title: "Contentkalender (30 dagen)", kind: "workbook", description: "Kalender met pijlers, vormen en kanalen.", purpose: "Plan een maand content die je echt haalt, met per stuk een pijler, een kanaal en een volgende stap.", file: "contentkalender.md" },
+    { title: "Sjablonen per contentvorm", kind: "template", description: "Per vorm: doel, lezer, opbouw, lengte en controlevragen.", purpose: "Vul per contentvorm één keer de vaste delen in, zodat je per stuk alleen het onderwerp en je materiaal toevoegt.", file: "sjablonen-per-contentvorm.md" },
   ],
   finalProject: {
     title: "Contentplan van 30 dagen",
