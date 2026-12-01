@@ -29,7 +29,7 @@ In de vorige les heb je de drie lagen gezien: systeeminstructie, kennis, gesprek
 
 De casus is Studio Noord, een interieurontwerpstudio met vijf mensen in Rotterdam. Sam, de eigenaar, wil één assistent voor alle communicatie met klanten. Offertebegeleiding, planning, vragen tijdens een project, nazorg. Hij heeft zijn bedrijfscontext en vijf toonvoorbeelden al uit module 2. Wat ontbreekt is de systeeminstructie, de kwaliteitslijst, en bewijs dat het werkt.
 
-Ik gebruik een betaald abonnement met projecten. Welke tool je zelf hebt, maakt voor de stappen niet uit; alleen de knoppen zitten ergens anders. Als je wilt meebouwen: pak je eigen bedrijfscontext en toonvoorbeelden erbij en pauzeer bij elke stap.
+Ik gebruik een assistent met projecten. Welke tool je zelf hebt, maakt voor de stappen niet uit; alleen de knoppen zitten ergens anders. Als je wilt meebouwen: pak je eigen bedrijfscontext en toonvoorbeelden erbij en pauzeer bij elke stap.
 
 ### 01:30 — Nieuw project en nulmeting
 

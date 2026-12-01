@@ -7,7 +7,7 @@
 - **Tijd:** Ongeveer een uur voor de eerste versie, inclusief drie tests.
 - **Zo vul je het in:** Vul de vier delen in, vervang alles tussen [rechte haken] en volg de vijf stappen onder "Zo gebruik je dit".
 
-Het skelet van het vaste deel van je assistent, in vier delen: identiteit en werkwijze, bedrijfscontext, toonprofiel, kwaliteitslijst. Vul in, plak in de instructies van je project (een project in ChatGPT of Claude, een Gem in Gemini); zonder betaald abonnement plak je dit als eerste bericht met je kennisbestanden eronder.
+Het skelet van het vaste deel van je assistent, in vier delen: identiteit en werkwijze, bedrijfscontext, toonprofiel, kwaliteitslijst. Vul in, plak in de instructies van je project (een project in ChatGPT of Claude, een Gem in Gemini); heeft je tool of abonnement geen projecten (of te weinig ruimte voor kennis), dan plak je dit als eerste bericht met je kennisbestanden eronder.
 
 ## Vooraf: wat waar hoort
 

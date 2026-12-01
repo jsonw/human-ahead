@@ -82,6 +82,9 @@ export async function passLessonQuiz(page: Page) {
     await quiz.locator("[data-practice-compare]").click();
   }
   const tries: Record<string, number> = {};
+  // Na "Ongedaan maken" staan de antwoorden even uit tot de pagina is ververst; wacht daarop,
+  // anders slaat de lus vragen over en blijft "Controleer" uitgeschakeld.
+  await expect(quiz.locator('[data-quiz-question] input[type="radio"]').first()).toBeEnabled({ timeout: 15_000 });
   for (let round = 0; round < 4; round++) {
     if (await page.locator("[data-lesson-done]").isVisible().catch(() => false)) return;
     const questions = quiz.locator("[data-quiz-question]");

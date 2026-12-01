@@ -1,6 +1,6 @@
 # Review van de zeven nieuwe bijlagen (1 december 2026)
 
-Aanleiding: de controle van `leerplan-per-rol.pdf` door de eigenaar (kopteksten over tabellen, een bijna lege vierde pagina, te weinig invulruimte, een te stellige passage over artikel 4). Status: gecorrigeerd op branch `design/learning-credentials`, **niet gedeployd naar productie**.
+Aanleiding: de controle van `leerplan-per-rol.pdf` door de eigenaar (kopteksten over tabellen, een bijna lege vierde pagina, te weinig invulruimte, een te stellige passage over artikel 4). Status: gecorrigeerd op branch `design/learning-credentials`; na akkoord van de eigenaar (1 december 2026) samen met het afronden op het podium en de oefeningen naar productie.
 
 ## Wat er in de bouwstap veranderde (geldt voor alle 44 bijlagen)
 
@@ -12,6 +12,8 @@ Aanleiding: de controle van `leerplan-per-rol.pdf` door de eigenaar (kopteksten 
 | Lege invulkolommen zo smal als hun kop | Lege kolommen krijgen een minimale breedte; een volledig lege tabel krijgt gelijke kolommen |
 | Koppen konden los onderaan een pagina staan | Koppen blijven bij wat volgt; geen losse regels (weduwen en wezen) |
 | Afvinkpunt met `code` viel uiteen in kolommen | Tekst van een afvinkpunt is één geheel |
+| Lange woorden liepen in smalle kolommen over de rand | Woorden vanaf veertien letters worden in tabellen afgebroken (Nederlandse afbreekregels) |
+| Word-bestand in de huisletter, die op de meeste computers ontbreekt; kolombreedtes aan Word overgelaten | Word-bestand in Arial en Consolas; tabellen met vaste kolombreedtes over de volle paginabreedte, lege invulkolommen extra breed, koprij herhaalt op elke pagina |
 | Een paar regels op een extra pagina | Opnieuw gerenderd op 96 of 92 procent als dat een hele pagina scheelt; laagste vulling van een laatste pagina nu 24 procent (was 4) |
 | Geen spreadsheet | Tabellen gemarkeerd met `<!-- sheet: Naam -->` komen als tabblad in een .xlsx (vaste kopregel, terugloop, dertig invulrijen, tabblad Uitleg); in de pdf dan twee voorbeeldrijen met een verwijzing |
 
@@ -33,7 +35,7 @@ Ingevulde toetscasussen staan in deze map (`*-ingevuld.md`), de volledige rappor
 
 ### Leerplan per rol, inhoudelijk
 
-- **Artikel 4:** de passage zegt nu dat het plan de maatregelen ondersteunt die artikel 4 vraagt, maar op zichzelf geen naleving garandeert. Een kader "Wat de regels vragen (stand december 2026)" noemt de wijziging door verordening (EU) 2026/1744 (vastgesteld 8 juli 2026, gepubliceerd 24 juli 2026): een inspanningsverplichting zonder gegarandeerd niveau per persoon; geen verplicht certificaat; vastleggen wordt aangeraden (Europese Commissie, Q&A); de vier stappen van de Autoriteit Persoonsgegevens. De verordening en de datum zijn bevestigd op EUR-Lex; de letterlijke nieuwe tekst van artikel 4 is niet uitgelezen en wordt daarom niet geciteerd. Laat dit kader juridisch nalezen voor publicatie.
+- **Artikel 4:** de passage zegt nu dat het plan de maatregelen ondersteunt die artikel 4 vraagt, maar op zichzelf geen naleving garandeert. Een kader "Wat de regels vragen (stand december 2026)" noemt de wijziging door verordening (EU) 2026/1744 (vastgesteld 8 juli 2026, gepubliceerd 24 juli 2026): een inspanningsverplichting zonder gegarandeerd niveau per persoon; geen verplicht certificaat; vastleggen wordt aangeraden (Europese Commissie, Q&A); de vier stappen van de Autoriteit Persoonsgegevens. De nieuwe tekst van artikel 4 is nagelezen in verordening (EU) 2026/1744, artikel 1, punt 5 (EUR-Lex, CELEX 32026R1744; in werking 27 juli 2026): "maatregelen om de ontwikkeling van AI-geletterdheid" te ondersteunen, en uitdrukkelijk geen plicht om een bepaald niveau per persoon te waarborgen. Het kader citeert die zinsnede nu letterlijk.
 - **Niveaus:** Basis, Gebruiker, Bouwer of eigenaar blijven, met de zin dat het een eigen indeling is en geen wettelijke niveaus.
 - **Gebruik en risico:** stap 1 legt per rol vast wat ze met AI doen, met welke gegevens en welk risico (laag, midden, hoog, met drie vragen); het niveau volgt daaruit.
 - **Beoordelen:** naast cursus en quiz altijd beoordeling in het werk, met een uitgewerkte praktijksituatie (een assistent noemt een afspraak die niet in de planning staat).
@@ -47,8 +49,14 @@ Ingevulde toetscasussen staan in deze map (`*-ingevuld.md`), de volledige rappor
 - Eindprojecten noemen nu de bijlage: cursus 5 (Sjablonen per contentvorm), cursus 6 (Overdrachtsdocument; "één pagina" werd "deel A één tot twee pagina's", omdat de toetscasus liet zien dat één pagina niet haalbaar is), cursus 8 (Keuze bottype).
 - Quizvraag c2m2q3 noemde module 5 voor de bedrijfscontext; die schrijf je in module 2 en gebruik je in module 5.
 
+## Afgerond na de eerste review
+
+- **Artikel 4:** nagelezen in de gepubliceerde tekst (zie hierboven). Geen juridisch advies; het kader raadt aan om bij twijfel over een specifiek gebruik juridisch te laten toetsen.
+- **Personalisatieregels:** de voorbeeldregels zijn aangepast. Opvolging van een offerteaanvraag steunt op "stappen vóór een overeenkomst, op verzoek van de klant" (AVG artikel 6, lid 1, onder b) en blijft bij díe aanvraag: wie alleen een offerte vroeg, is nog geen klant, dus ander aanbod per mail vraagt toestemming. De onderhoudsmail aan bestaande klanten valt onder de uitzondering voor eigen klanten (e-mailadres verkregen bij een verkoop, eigen vergelijkbare producten, afmelden bij de aankoop en in elke mail; ePrivacyrichtlijn artikel 13, lid 2, en Telecommunicatiewet artikel 11.7), met het recht van bezwaar (AVG artikel 21). De les in cursus 4 zegt nu "volgens de wet" in plaats van "volgens de toezichthouder". Bronnen: EUR-Lex (richtlijn 2002/58/EG, verordening 2016/679), ACM over e-mailmarketing aan klanten.
+- **Cursus 2, "betaald abonnement":** vervangen door "als je tool (of abonnement) geen projecten heeft" in vijf lessen, de systeeminstructie-bijlage, het videoscript en een bijschrift in cursus 1; wat gratis kan, verschilt per tool en verandert.
+- **Word-bestanden:** opbouw gecontroleerd in `word/document.xml` (lettertypen, vaste kolombreedtes, herhalende koprij, rijen die niet breken).
+
 ## Nog open
 
-- Juridische nalezing van het kader over artikel 4 en van de voorbeelden over grondslagen in Personalisatieregels (de les noemt "gerechtvaardigd belang" voor opvolging; naast de Telecommunicatiewet).
-- De lessen van cursus 2 zeggen "als je geen betaald abonnement hebt" over projecten; dat klopt niet voor elke assistent. Niet aangepast (lestekst, buiten deze review).
-- Word-bestanden zijn bekeken met Quick Look en als tekst, niet in Microsoft Word zelf.
+- Openen in Microsoft Word zelf: Word is op deze machine niet beschikbaar. Quick Look en de XML-controle tonen geen fouten.
+- Een juridische toets door een jurist blijft aan te raden voor wie de bijlagen als beleid gebruikt; de teksten zijn gecontroleerd tegen de bronnen, niet door een advocaat.

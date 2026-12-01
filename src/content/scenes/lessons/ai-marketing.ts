@@ -2581,7 +2581,7 @@ export const avgEnPersonalisatieScene = buildScene({
     {
       id: "van-dijk",
       title: "Van Dijk toetst drie regels",
-      badge: "voorbeeld", intro: ["Van Dijk legt drie van zijn eigen regels langs de drie vragen. Twee blijven staan, **één wordt geschrapt**.", "Voor mail geldt naast de AVG ook de **Telecommunicatiewet**. Reclame per e-mail mag alleen met toestemming vooraf, of aan bestaande klanten over eigen, vergelijkbare producten, met een afmeldmogelijkheid in elke mail. Iemand die alleen een offerte opvroeg, is volgens de toezichthouder nog geen klant."],
+      badge: "voorbeeld", intro: ["Van Dijk legt drie van zijn eigen regels langs de drie vragen. Twee blijven staan, **één wordt geschrapt**.", "Voor mail geldt naast de AVG ook de **Telecommunicatiewet**. Reclame per e-mail mag alleen met toestemming vooraf, of aan bestaande klanten over eigen, vergelijkbare producten, met een afmeldmogelijkheid in elke mail. Iemand die alleen een offerte opvroeg, is volgens de wet nog geen klant: de uitzondering geldt alleen voor een e-mailadres dat je kreeg bij een verkoop."],
       example: {
         kind: "table",
         title: "Van Dijk toetst drie regels",
