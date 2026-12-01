@@ -1,6 +1,6 @@
 # Systeeminstructie bedrijfsassistent
 
-*Human Ahead · Cursus 2: Werken met AI-assistenten · Module 6*
+*Human Ahead · Cursus 2: Werken met AI-assistenten · Module 5*
 
 - **Waarvoor:** Je bouwt een vaste assistent die je bedrijf, je toon en je kwaliteitseisen kent, zodat je dat niet in elk gesprek opnieuw uitlegt.
 - **Wanneer:** In module 6, als je bedrijfscontext en toonvoorbeelden klaar zijn. Daarna bijwerken als je een correctie vaker dan één keer maakt.
