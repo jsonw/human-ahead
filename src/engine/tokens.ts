@@ -10,7 +10,7 @@
 export const LIGHT_TOKENS: Record<string, string> = {
   "--bg": "#f3eadd",
   "--bg-elevated": "#fbf7f0",
-  "--bg-muted": "#ebe1d2",
+  "--bg-muted": "#ecebe8",
   "--fg": "#1e1b17",
   "--fg-inverse": "#f3eadd",
   "--fg-muted": "#352f28",

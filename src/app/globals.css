@@ -198,7 +198,14 @@
   /* Neutralen: warm papier en inkt */
   --bg: #f3eadd;
   --bg-elevated: #fffdf9;
-  --bg-muted: #ebe1d2;
+  /* Bedieningselementen en gedempte vlakken: neutraal lichtgrijs (feedback 01-12-2026: "grijze SaaS-knoppen,
+     alleen de pagina zelf beige"). Knoppen krijgen er een platte verloop bovenop, zie [data-control] hieronder. */
+  --bg-muted: #ecebe8;
+  --control-top: #f7f7f5;
+  --control-bottom: #e8e7e4;
+  --control-hover-top: #f0efec;
+  --control-hover-bottom: #dfdedb;
+  --control-border: rgba(30, 27, 23, 0.09);
   /* Vertelkaart op het podium: lichte periwinkle met donkere tekst (contrast 11,6:1). */
   --note: #c3d5f7;
   --bg-inverse: #1e1b17;
@@ -327,7 +334,12 @@
   color-scheme: dark;
   --bg: #16140f;
   --bg-elevated: #1e1b17;
-  --bg-muted: #29251f;
+  --bg-muted: #2b2a28;
+  --control-top: #363532;
+  --control-bottom: #2b2a28;
+  --control-hover-top: #3d3c39;
+  --control-hover-bottom: #32312e;
+  --control-border: rgba(255, 255, 255, 0.07);
   --note: #2f3f63;
   --bg-inverse: #f3eadd;
   --fg: #f3eadd;
@@ -851,4 +863,16 @@ html[data-lesson-focus="on"] body {
 @keyframes grain-drift {
   from { background-position: 0% 0%; }
   to { background-position: 100% 100%; }
+}
+
+
+/* Grijze SaaS-knoppen (01-12-2026): elke knop of link met het gedempte vlak krijgt een platte verloop,
+   een dun randje en een zachte schaduw. Eén regel voor het hele product; de componenten blijven
+   bg-bg-muted gebruiken. */
+:where(button, a, summary, [role="button"], [role="tab"]).bg-bg-muted {
+  background-image: linear-gradient(to bottom, var(--control-top), var(--control-bottom));
+  box-shadow: inset 0 0 0 1px var(--control-border), 0 1px 1px rgba(30, 27, 23, 0.04);
+}
+:where(button, a, summary, [role="button"], [role="tab"]).bg-bg-muted:hover:not(:disabled) {
+  background-image: linear-gradient(to bottom, var(--control-hover-top), var(--control-hover-bottom));
 }

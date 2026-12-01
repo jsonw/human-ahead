@@ -79,11 +79,11 @@ export function frameClass(focus: boolean) {
   return focus ? "fixed inset-0 z-[60] rounded-none border-0 lg:h-dvh" : "lg:h-[calc(100dvh-var(--shell-offset,2rem))]";
 }
 
-/** Linkerkolom: de cursusboom op het warme canvas, of ingeklapt een balk van 56 px met benoemde knoppen. */
+/** Linkerkolom: de cursusboom als witte container (01-12-2026: alleen de pagina is beige), of ingeklapt een balk van 56 px met benoemde knoppen. */
 export function NavColumn({ nav, open, onToggle, courseHref, courseTitle }: { nav: ReactNode; open: boolean; onToggle: () => void; courseHref: string; courseTitle: string }) {
-  const btn = "grid size-10 place-items-center rounded-[10px] text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg";
+  const btn = "grid size-10 place-items-center rounded-[10px] bg-bg-muted text-fg-muted transition-colors hover:text-fg";
   return (
-    <div className="relative hidden min-h-0 border-r border-line bg-bg lg:block" data-lesson-nav={open ? "open" : "closed"}>
+    <div className="relative hidden min-h-0 border-r border-line bg-bg-elevated lg:block" data-lesson-nav={open ? "open" : "closed"}>
       {open ? (
         <>
           <button type="button" onClick={onToggle} className={cn(btn, "absolute right-2 top-3 z-10 size-9")} aria-label="Cursusnavigatie inklappen" title="Navigatie inklappen" aria-expanded>
