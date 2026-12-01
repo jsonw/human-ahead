@@ -70,3 +70,21 @@ test("minder beweging: meteen de eindtoestand en de tekst", async ({ page }, inf
   await page.locator("[data-scene-next]").click();
   await expect(page.locator('[data-caption-ready="true"]')).toBeVisible();
 });
+
+test("telefoon: meten en kiezen als drie rijen onder elkaar", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "eigen viewport");
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${URL}#stap-5`);
+  const rows = page.locator("[data-stacked] > li");
+  await expect(rows).toHaveCount(3);
+  await expect(page.locator("[data-stacked]")).toContainText("Regel 4: besteld 10, gefactureerd 12");
+  for (const l of ["Hoe vaak het per week gebeurt", "Hoeveel minuten het per keer kost", "Hoe vaak het misgaat"]) await page.getByLabel(l).check();
+  await next(page);
+  await expect(page.locator('[data-caption-ready="true"]')).toBeVisible({ timeout: 15_000 });
+  await next(page);
+  await page.locator('[data-choose="ruud"]').click();
+  await expect(page.locator('[data-choose="ruud"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("status")).toContainText("Sterkste start");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

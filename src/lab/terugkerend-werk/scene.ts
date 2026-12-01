@@ -114,7 +114,7 @@ export const STEPS: Step[] = [
     title: "Waar begin je?",
     goal: "Kiezen op basis van wat je hebt gemeten, niet op basis van een tool.",
     beats: [
-      { focus: 3, acts: [{ p: "choose", to: 1, dur: 400 }], wait: "choose", say: "Waar begin je? Klik op het bureau van de taak die jij als eerste zou aanpakken." },
+      { focus: 3, acts: [{ p: "choose", to: 1, dur: 400 }], wait: "choose", say: "Waar begin je? Kies de taak die jij als eerste zou aanpakken. Kijk naar de tijd, de fouten en hoe duidelijk de regel is." },
       { focus: 3, acts: [{ p: "end", to: 1, dur: 500 }], say: "Dit neem je mee: begin bij het werk, niet bij de tool. Meet hoe vaak, hoe lang en wat er misgaat. Dan weet je waar AI iets kan opleveren, en kun je dat daarna bewijzen." },
     ],
   },

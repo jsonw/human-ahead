@@ -130,6 +130,8 @@ export function TerugkerendWerk() {
 
   // Telefoon: de camera kadert het bureau waar het nu om gaat; op een laptop staat de werkplek vast.
   const station = b.focus < 3 ? STATIONS[b.focus as 0 | 1 | 2] : null;
+  // Telefoon bij meten en kiezen: de hele werkplek is dan te klein; toon de drie taken onder elkaar.
+  const stacked = narrow && (s.id === "meten" || s.id === "kiezen");
   const viewBox = narrow && station ? `${station.x - 14} 150 ${SW + 28} ${H - 150}` : `0 0 ${W} ${H}`;
   // Na een keuze: het gekozen bureau blijft scherp, de andere twee wijken (een zichtbaar gevolg).
   const dim = (i: number) => (s.id === "kiezen" && chosen !== null ? (chosen === i ? 1 : 0.35) : b.focus === 3 || b.focus === i ? 1 : 0.28);
@@ -152,9 +154,37 @@ export function TerugkerendWerk() {
         <TextVersion />
       ) : (
         <div className="relative bg-stage">
-          <svg viewBox={viewBox} className="block h-auto w-full transition-[all] duration-700" role="img" aria-label={`${s.title}. ${b.say}`}>
-            <Workplace p={p} dim={dim} />
-          </svg>
+          {stacked ? (
+            /* Telefoon, meten en kiezen: de drie taken onder elkaar, elk met naam, streepjes, balk en uren.
+               Bij kiezen is elke rij zelf de knop. */
+            <ul className="space-y-2 px-3 pt-3" role={b.wait === "choose" ? "group" : undefined} aria-label={b.wait === "choose" ? "Waar begin je?" : `${s.title}. ${b.say}`} data-stacked>
+              {STATIONS.map((st, i) => {
+                const row = <MobileRow i={i} p={p} dim={dim(i)} />;
+                return (
+                  <li key={st.id}>
+                    {b.wait === "choose" ? (
+                      <button
+                        type="button"
+                        onClick={() => setChosen(i)}
+                        aria-pressed={chosen === i}
+                        aria-label={`Begin bij ${st.name}: ${st.task}`}
+                        className={cn("block w-full rounded-[12px] bg-bg-elevated text-left ring-1 transition-shadow", chosen === i ? "ring-2 ring-edge" : "ring-line")}
+                        data-choose={st.id}
+                      >
+                        {row}
+                      </button>
+                    ) : (
+                      <div className="rounded-[12px] bg-bg-elevated ring-1 ring-line">{row}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <svg viewBox={viewBox} className="block h-auto w-full transition-[all] duration-700" role="img" aria-label={`${s.title}. ${b.say}`}>
+              <Workplace p={p} dim={dim} />
+            </svg>
+          )}
 
           {/* De tekst van nu, bij de actie (laptop), na de beweging. Eén plek om te lezen. */}
           <div
@@ -213,7 +243,7 @@ export function TerugkerendWerk() {
           </div>
 
           {/* Kiezen: de bureaus zelf zijn de knoppen (laptop); op een telefoon drie knoppen. */}
-          {b.wait === "choose" && (
+          {b.wait === "choose" && !stacked && (
             <div className={cn(narrow ? "mx-4 mb-4 grid gap-2" : "absolute inset-x-0 bottom-[30%] flex justify-around px-[2.5%]")} role="group" aria-label="Waar begin je?">
               {STATIONS.map((st, i) => (
                 <button
@@ -598,5 +628,56 @@ function WeekMeter({ p }: { p: Params }) {
         );
       })}
     </g>
+  );
+}
+
+const EVIDENCE = [
+  { text: "Postcode verkeerd overgetypt", tone: "lemon" },
+  { text: "Regel 4: besteld 10, gefactureerd 12", tone: "rose" },
+  { text: "4× dezelfde vraag, 4× hetzelfde antwoord", tone: "sky" },
+] as const;
+
+/** Telefoon, meten en kiezen: één compacte rij per taak, met het bewijs van eerder en de meetweek. */
+function MobileRow({ i, p, dim }: { i: number; p: Params; dim: number }) {
+  const st = STATIONS[i as 0 | 1 | 2];
+  const w = WEEK[i as 0 | 1 | 2];
+  const ev = EVIDENCE[i as 0 | 1 | 2];
+  const hue = (["lavender", "sky", "mint"] as const)[i];
+  const k = clamp(p.week / 5);
+  const hasWeek = p.week > 0;
+  const n = Math.round(w.times * k);
+  const maxMin = Math.max(...WEEK.map((x) => x.times * x.minutes));
+  return (
+    <svg viewBox={`0 0 360 ${hasWeek ? 158 : 96}`} className="block h-auto w-full" style={{ opacity: dim, transition: "opacity .5s ease" }} aria-hidden fontFamily="var(--font-sans)">
+      <path d="M 14 70 q 0 -30 18 -30 q 18 0 18 30 z" fill={`var(--tint-${hue})`} stroke="var(--edge)" strokeWidth={1.8} />
+      <circle cx={32} cy={28} r={11} fill="var(--bg-elevated)" stroke="var(--edge)" strokeWidth={1.8} />
+      <text x={62} y={30} fontSize={17} fontWeight={700} fill="var(--fg)">
+        {st.name}
+      </text>
+      <text x={62} y={50} fontSize={14} fill="var(--fg-muted)">
+        {st.task}
+      </text>
+      <rect x={62} y={60} width={286} height={26} rx={6} fill={`var(--tint-${ev.tone})`} stroke="var(--edge)" strokeWidth={1.2} />
+      <text x={72} y={78} fontSize={13} fontWeight={600} fill="var(--fg)">
+        {ev.text}
+      </text>
+      {hasWeek && (
+        <g>
+          {Array.from({ length: n }, (_, j) => {
+            const grp = Math.floor(j / 5);
+            const inG = j % 5;
+            const x0 = 16 + grp * 24 + inG * 4;
+            return inG === 4 ? <line key={j} x1={x0 - 17} y1={118} x2={x0 + 2} y2={104} stroke="var(--edge)" strokeWidth={1.6} /> : <line key={j} x1={x0} y1={100} x2={x0} y2={122} stroke="var(--edge)" strokeWidth={1.6} />;
+          })}
+          <rect x={16} y={128} width={(328 * w.times * w.minutes * k) / maxMin} height={10} rx={3} fill={`var(--tint-${hue})`} stroke="var(--edge)" strokeWidth={1.2} />
+          {k >= 1 && (
+            <text x={16} y={154} fontSize={13} fill="var(--fg)">
+              <tspan fontWeight={700}>{fmtHours(w.times * w.minutes)}</tspan>
+              <tspan fill="var(--fg-muted)"> · {w.errors === 0 ? "geen fouten" : w.errors === 1 ? "1 verschil" : `${w.errors} tikfouten`}</tspan>
+            </text>
+          )}
+        </g>
+      )}
+    </svg>
   );
 }
