@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 8: AI voor klantcontact · Module 2: Kennis komt eerst*
 
+- **Waarvoor:** Je assistent en je team geven op elke veelgestelde vraag hetzelfde, goedgekeurde antwoord.
+- **Wanneer:** Als eerste stap, vóór je AI in klantcontact inzet. Daarna onderhoud je hem volgens de controletermijnen.
+- **Tijd:** Een dagdeel voor de eerste twintig antwoorden; daarna een kwartier per week.
+- **Zo vul je het in:** Verzamel de twintig vragen die het vaakst binnenkomen, vul per vraag alle zes velden in en zet de controletermijnen in de agenda van de eigenaren.
+
 Eén plek waar per klantvraag één goedgekeurd antwoord staat, met wie ervoor verantwoordelijk is, wanneer het voor het laatst is gecontroleerd en waar het vandaan komt. Geen map met documenten, maar een lijst met antwoorden.
 
 Bedrijf: ______________________   Versie: ________   Datum: ___________

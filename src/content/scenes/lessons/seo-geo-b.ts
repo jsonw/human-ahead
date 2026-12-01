@@ -59,7 +59,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "waarom",
       title: "De vragen bepalen de meting",
-      lead: "Alles wat je straks meet, hangt af van de vragen die je stelt.",
+      lead: "Je ziet waarom de vaste vragen die je aan AI-assistenten stelt bepalen wat je meting zegt, met Mira Coaching uit Utrecht als voorbeeld.",
       intro: ["Je wilt weten of AI-assistenten als ChatGPT en Perplexity je bedrijf noemen wanneer een klant iets vraagt. Dat meet je door ze steeds dezelfde vragen te stellen en op te schrijven wie er in het antwoord staat. Die vaste vragen heten samen je **prompt set**.", "Het probleem: de uitkomst hangt volledig af van **welke vragen je kiest**. Een assistent stelt per vraag een nieuw antwoord samen, uit bronnen die bij die vraag passen. Kies je vragen waarbij niemand iets kiest, dan meet je iets wat je niets vertelt.", "In deze les zie je dat bij Mira Coaching, een loopbaancoach in Utrecht voor mensen die net leidinggevende zijn geworden."],
       takeaway: "Kies vragen die iemand stelt **vlak voordat hij kiest**. Anders meet je iets wat je niets vertelt.",
       takeawayNote: "Kijk vandaag naar de vragen die je al gebruikt om jezelf te testen. Staat je eigen naam erin of vraagt een vraag om uitleg, dan haal je hem weg. Wat overblijft, zijn de **keuzevragen** die echt iets zeggen over je kansen.",
@@ -86,7 +86,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "verzamelen",
       title: "Stap 1: verzamel ruwe vragen",
-      lead: "Eerst verzamel je breed: twintig tot dertig vragen uit vier bronnen.",
+      lead: "Hier verzamelt Mira twintig tot dertig klantvragen uit gesprekken, inbox, formulier en een brainstorm, elk als volledige zin.",
       intro: ["Een goede set begint niet bij jou, maar **bij je klanten**. De vragen die zij stellen voordat ze kiezen, staan al ergens: in je gesprekken, je inbox en je contactformulier. Daar haal je ze in hun eigen woorden vandaan.", "Je verzamelt eerst breed, twintig tot dertig vragen, elk als **volledige zin**. Mensen typen in een assistent hele vragen, en juist details als plaats en situatie bepalen wie er in het antwoord komt."],
       takeaway: "Verzamel volledige vragen uit **echte klantcontacten**. Een brainstorm vult aan, maar jij beslist wat blijft.",
       takeawayNote: "Open morgen je laatste tien gesprekken en je inbox, en schrijf elke vraag over **in de woorden van de klant**. Zo meet je straks wat klanten echt vragen, en niet wat jij denkt dat ze vragen.",
@@ -118,7 +118,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "filteren",
       title: "Stap 2: filter op de drie regels",
-      lead: "Dan filter je streng: drie regels, en de meeste vragen vallen af.",
+      lead: "Je ziet de ruwe lijst langs drie regels gaan. De meeste vragen vallen af, zodat alleen vragen overblijven die vlak voor een keuze gesteld worden.",
       intro: ["Een ruwe lijst bevat veel vragen die je meting vertroebelen. Sommige stelt niemand die op het punt staat te kiezen, andere kun je volgend jaar niet herhalen, en weer andere sturen het antwoord al een kant op.", "Daarom filter je streng op drie regels: **commercieel, vast en niet gestuurd**. De meeste vragen vallen af, en dat is de bedoeling."],
       takeaway: "Commercieel, vast en **zonder bedrijfsnaam**. Van wat overblijft kies je de tien die het dichtst bij een opdracht liggen.",
       takeawayNote: "Leg elke vraag op je lijst langs de drie regels en schrap zonder spijt. Een **kleine, zuivere set** zegt je meer dan een lange lijst vol ruis, en je kunt hem volgend jaar precies herhalen.",
@@ -151,7 +151,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "labelen",
       title: "Stap 3 en 4: verdeel, label, voorspel",
-      lead: "Elke vraag krijgt labels en een voorspelling, zodat je straks weet wat je meet.",
+      lead: "Hier krijgt elke vraag labels voor plaats en onderwerp, plus een voorspelling wie er in het antwoord staat. Zo kun je de uitkomst later verklaren.",
       intro: ["Tien vragen zonder **labels** geven je straks één percentage, maar geen verklaring. Met labels zie je later op welk soort vraag je wint en verliest, bijvoorbeeld wel op kosten en niet op vergelijken.", "Daarnaast schrijf je vooraf op wie je in het antwoord verwacht. Zo'n **voorspelling** is geen meting, maar laat na de nulmeting zien waar je beeld van de markt niet klopt."],
       takeaway: "Spreid de set over plaatsen en onderwerpen, en **schrijf vooraf op wie je verwacht**. Dat is een gok, geen meting.",
       takeawayNote: "Geef elke vraag vandaag drie labels en noteer erbij wie je verwacht. Na de nulmeting zie je dan direct **op welk soort vraag** je verliest, en waar je beeld van de markt bijgesteld moet worden.",
@@ -182,7 +182,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "vastleggen",
       title: "Stap 5: leg vast en bevries",
-      lead: "Tot slot leg je de set vast, en raak je hem een jaar niet aan.",
+      lead: "Je ziet de set letterlijk en met datum vastgelegd, zodat elke meting het komende jaar met de eerste te vergelijken is.",
       intro: ["Een meting kun je alleen met een eerdere meting vergelijken als je **precies dezelfde vragen** stelt. Een assistent kan op 'loopbaancoach' anders reageren dan op 'coach', dus een klein verschil in woorden is al een andere vraag.", "Daarom leg je de set **letterlijk** vast, met datum, en raak je hem een jaar niet aan."],
       takeaway: "Een **vaste set met datum** maakt elke volgende meting vergelijkbaar met de eerste.",
       takeawayNote: "Zet je tien vragen woord voor woord in AI-zichtbaarheid en in het sjabloon, met de datum erbij. Zet in je agenda wanneer de set weer open mag. Tot die tijd **verander je niets**, ook niet één woord.",
@@ -215,7 +215,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "mira",
       title: "Mira's set",
-      lead: "Zo ziet Mira's set eruit, en dit laat ze er bewust in staan.",
+      lead: "Hier staat Mira's set van tien vragen, en zie je waarom ze er bewust twee in laat staan die ze nu aan grote platforms verliest.",
       intro: ["Hoe ziet zo'n set er in de praktijk uit? Mira's tien vragen mengen **lokaal en landelijk**, en verdelen zich over zeven onderwerpen.", "Opvallend is wat ze er **bewust** in laat staan: twee vragen die ze nu vrijwel zeker verliest aan grote coachingsplatforms."],
       takeaway: "Een goede set mengt lokaal en landelijk, bestrijkt genoeg onderwerpen en bevat **ook vragen die je nu verliest**.",
       takeawayNote: "Leg je eigen set naast die van Mira. Ontbreekt de mix van lokaal en landelijk, of staan er alleen vragen in die je al wint? Voeg dan **bewust een paar lastige vragen** toe, zodat je later ziet of je terrein wint.",
@@ -253,7 +253,7 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Mira kiest de laatste vragen voor haar set. Welke neemt ze op?",
+      lead: "Mira kiest de laatste vragen voor haar set. Je beslist met haar welke erin horen, en welke de meting mooier maken dan hij is.",
       badge: "check",
       example: {
         kind: "list",
@@ -282,16 +282,16 @@ export const tienCommercieleVragenFormulerenScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "De hele route nog één keer, van ruwe vraag tot bevroren set.",
-      takeaway: "**Tien commerciële, vaste vragen** zonder bedrijfsnaam, vastgelegd met datum. Daarmee doe je in de volgende les je nulmeting.",
+      lead: "Hier zie je Mira's route nog eens, van een stapel klantvragen naar een vaste set van tien waarmee ze een jaar lang meet.",
+      takeaway: "Kies **tien vragen** die klanten stellen vlak voordat ze kiezen, zonder je bedrijfsnaam, en leg ze met datum vast. Daarmee doe je in de volgende les je nulmeting.",
       takeawayNote: "Je set is je **meetinstrument** voor het komende jaar. Zorg dat hij vandaag af is en vastligt, want je nulmeting in de volgende les bouwt er volledig op.",
       badge: "samenvatting",
       body: ["Je prompt set: tien vragen, commercieel, vast en zonder bedrijfsnaam. Vijf lokaal, vijf generiek, over minstens zes onderwerpen. Verzamel breed (gesprekken, inbox, formulier, brainstorm), filter streng. Kies geen vragen omdat je ze nu al wint; de set is een meetinstrument, geen rapportcijfer. Vastleggen in AI-zichtbaarheid en in het sjabloon, en een jaar niet aanraken, zodat elke volgende meting met de eerste te vergelijken is."],
       story: [
-        { at: "ruw", flow: "all", state: { ruw: "ok", regels: "ok", set: "ok", concurrenten: "ok", tool: "ok" }, say: "**Verzamel breed**: gesprekken, inbox, formulier en een brainstorm. Schrijf elke vraag als volledige zin." },
-        { at: "regels", tag: "definitie", say: "**Filter streng**: commercieel, vast en zonder bedrijfsnaam. Vijf vragen lokaal, vijf generiek, over minstens zes onderwerpen." },
-        { at: "set", tag: "let-op", say: "Kies geen vragen omdat je ze nu al wint. De set is een **meetinstrument**, geen rapportcijfer." },
-        { at: "tool", say: "Leg de **prompt set** vast in AI-zichtbaarheid en in het sjabloon, en raak hem een jaar niet aan. In de volgende les doe je je nulmeting." },
+        { at: "ruw", flow: "all", state: { ruw: "ok", regels: "ok", set: "ok", concurrenten: "ok", tool: "ok" }, say: "Mira wilde weten of AI-assistenten haar noemen, en dat hangt af van welke vragen je stelt. Daarom **verzamelde ze breed**: vragen uit gesprekken, inbox, formulier en een brainstorm, elk als volledige zin." },
+        { at: "regels", tag: "definitie", say: "Daarna **filterde ze streng**: alleen vragen die iemand stelt vlak voordat hij kiest, die je volgend jaar precies zo kunt stellen, en zonder haar bedrijfsnaam. Ze mengde lokale en landelijke vragen." },
+        { at: "set", tag: "let-op", say: "Mira liet ook vragen staan die ze nu verliest. De set is een **meetinstrument**, geen rapportcijfer, dus je kiest niet alleen vragen die je al wint." },
+        { at: "tool", say: "Tot slot legde ze de tien vragen letterlijk en met datum vast, en raakt ze hem een jaar niet aan. Met deze **prompt set** doet ze in de volgende les haar nulmeting." },
       ],
     },
   ],
@@ -329,7 +329,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "document",
       title: "Van zestig metingen naar één document",
-      lead: "Zestig metingen zijn nog geen document. Kijk wat er nog bij moet.",
+      lead: "Je ziet zestig losse metingen omgezet in één kort document, zodat je over drie maanden nog weet hoe je mat en wat je zag.",
       intro: ["Na je meetronde staan er zestig metingen in AI-zichtbaarheid: tien vragen, drie keer gesteld aan twee assistenten. Die cijfers zeggen hoe vaak je genoemd werd, maar niet hoe je hebt gemeten, wat je opviel en wanneer je opnieuw meet.", "Over drie maanden weet je dat zelf ook niet meer precies. Daarom leg je de **nulmeting** vast, het eerste meetpunt waarmee je elke latere meting vergelijkt, in één kort document met vaste kopjes."],
       takeaway: "Een nulmeting leg je vast in een **kort document** dat een ander kan lezen, herhalen en later naast nieuwe cijfers kan leggen.",
       takeawayNote: "Schrijf je nulmeting op zolang je hem nog helder voor ogen hebt. Gebruik de zes vaste kopjes, en geef het document aan een collega: kan hij de meting herhalen, dan is het **bruikbaar**.",
@@ -361,7 +361,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "methode",
       title: "Stap 1 en 2: methode en prompt set",
-      lead: "Bovenaan staat hoe je hebt gemeten, en welke vragen je stelde.",
+      lead: "Bovenaan het document staat hoe er gemeten is en met welke vragen. Zo kan iemand anders de meting precies zo herhalen.",
       intro: ["Een nulmeting is alleen bruikbaar als iemand anders hem **precies zo kan herhalen**. Elke keuze in je opstelling kan het antwoord veranderen. Een ingelogde assistent kan eerdere gesprekken meewegen, en met een gedeelde locatie kunnen andere lokale namen opduiken.", "Daarom staat bovenaan hoe je hebt gemeten en met welke vragen, en ook wat je bewust niet deed."],
       takeaway: "Schrijf de methode zo op dat iemand anders hem **precies kan herhalen**, en houd de set een jaar gelijk.",
       takeawayNote: "Noteer bij je eigen meting elke keuze die je maakte, ook wat je bewust wegliet. Zonder die regels kun je over drie maanden niet zeggen of een verschil door **je werk** komt of door een andere opstelling.",
@@ -395,7 +395,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "aandeel",
       title: "Stap 3: resultaten als aandeel",
-      lead: "Twee getallen voor de hele set, en hoe je ze opschrijft.",
+      lead: "Hier zie je twee getallen voor de hele set, hoe vaak je naam viel en hoe vaak je als bron stond, en waarom het aantal metingen erbij hoort.",
       intro: ["Twee getallen vatten de hele set samen. **Vermelding**: hoe vaak je naam in het antwoord stond. **Citatie**: hoe vaak een pagina van jou als bron onder het antwoord stond.", "Hoe je ze opschrijft, is net zo belangrijk als de getallen zelf. Antwoorden wisselen per keer, dus een percentage zonder **het aantal metingen** erachter zegt weinig."],
       takeaway: "Schrijf elk percentage **met de steekproef erbij**, en zonder oordeel. Een nulmeting heeft een getal, geen cijfer.",
       takeawayNote: "Zet bij elk getal in je document het aantal metingen erachter, zoals 12 van 60. Laat kleuren en oordelen weg. Zo voorkom je dat jij of een ander **te snel conclusies** trekt uit een eerste meting.",
@@ -422,7 +422,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "concurrenten",
       title: "Stap 4 en 5: concurrenten en bevindingen",
-      lead: "Wie wordt er wel genoemd, en wat doe je met wat je opviel?",
+      lead: "Je ziet wie er in dezelfde zestig antwoorden wel genoemd werd, en hoe een losse zorg een taak wordt door er een module bij te zetten.",
       intro: ["Je eigen getal krijgt pas betekenis **naast dat van anderen**. Wie vaker genoemd wordt op de vragen die jij wilt winnen, laat zien waar je terrein verliest.", "Daarnaast schrijf je op wat je opviel. Een losse zorg blijft liggen; een bevinding met de module waar het werk ligt, wordt een **taak**."],
       takeaway: "Tel concurrenten in dezelfde zestig metingen, en **geef elke bevinding een module**. Dan wordt een zorg een taak.",
       takeawayNote: "Tel vandaag welke concurrenten het vaakst opduiken en zet hun namen naast je verwachting. Schrijf elke bevinding op met **de module** waar het werk ligt, zodat je weet waar je mee begint.",
@@ -453,7 +453,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "datum",
       title: "Stap 6: de volgende meetdatum",
-      lead: "Een nulmeting is pas af als de volgende meting gepland staat.",
+      lead: "Hier krijgt het document een volgende meetdatum, en de afspraak dat één meetronde nog niets zegt over een trend.",
       intro: ["Zonder volgende datum blijft een nulmeting een **momentopname**. Pas een tweede meting op dezelfde manier laat zien of er iets beweegt.", "Eén ronde is bovendien **nog geen trend**. Antwoorden wisselen per keer, en systemen veranderen hun bronkeuze zonder het te melden. Daarom leg je vooraf vast wanneer je conclusies trekt."],
       takeaway: "Leg de volgende meetdatum vast, en de regel dat **één ronde nog geen trend** is.",
       takeawayNote: "Zet de volgende meetdatum vandaag in je agenda, en schrijf op wat je tot dan verandert. Dan kun je een verschil straks **koppelen aan je werk**, in plaats van te gokken.",
@@ -483,7 +483,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "studio-noord",
       title: "De nulmeting van Studio Noord",
-      lead: "De hele nulmeting van Studio Noord, en wat er opviel.",
+      lead: "Je ziet de nulmeting van Studio Noord uit Rotterdam, en wat de verdeling vertelt over waar het bureau wel en niet genoemd wordt.",
       intro: ["Zo ziet het eruit bij Studio Noord, een bureau in Rotterdam dat kleine kantoren inricht. Vermelding 12 van 60, citatie 5 van 60: op zichzelf zeggen die getallen nog weinig.", "Wat wel iets zegt, is **de verdeling**. Op welke vragen wordt Studio Noord genoemd, welke pagina wordt geciteerd, en waar ontbreekt het bureau helemaal?"],
       takeaway: "Een nulmeting laat ook zien **waar je ontbreekt**. Pas een tweede meting op dezelfde manier maakt het eerste getal leesbaar.",
       takeawayNote: "Kijk in je eigen nulmeting niet alleen naar het totaal, maar naar **de gaten**: vragen waar je nergens staat, vooral bij je onderscheidende dienst. Daar ligt vaak je eerste taak.",
@@ -517,7 +517,7 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Een eerste versie van het resultatenblok. Zou een buitenstaander het begrijpen?",
+      lead: "Je leest een eerste versie van het blok met resultaten en beoordeelt of een buitenstaander het getal goed kan lezen.",
       badge: "check",
       example: {
         kind: "doc",
@@ -541,16 +541,16 @@ export const mijnAiVisibilityBaselineScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "De nulmeting nog één keer, kopje voor kopje.",
-      takeaway: "Zes onderdelen, elk percentage met steekproef, **geen oordeel**, en een volgende datum. Daarna kijk je naar je kanalen buiten je website.",
+      lead: "Hier loop je de nulmeting van Studio Noord nog eens door, van zestig losse metingen tot een document met een volgende datum.",
+      takeaway: "Leg je nulmeting vast in een kort document, met **elk percentage en zijn steekproef**, en een datum voor de volgende meting.",
       takeawayNote: "Leg je document pas weg als de **volgende datum** erin staat. Dan heb je een vast meetpunt, en kun je in de volgende les met je kanalen aan de slag.",
       badge: "samenvatting",
       body: ["Zes onderdelen: methode, prompt set, aandelen, concurrenten, bevindingen, volgende datum. Elk percentage met steekproef, want antwoorden wisselen per keer. Geen oordeel bij een nulmeting. Bevindingen krijgen een module, zodat ze taken worden in plaats van zorgen. Eén ronde is geen trend. Het document is pas af als de volgende datum erin staat."],
       story: [
-        { at: "methode", flow: "all", state: { metingen: "ok", methode: "ok", set: "ok", aandeel: "ok", concurrenten: "ok", bevindingen: "ok", datum: "ok" }, say: "**Zes onderdelen**: methode, prompt set, aandelen, concurrenten, bevindingen en de volgende datum. Een ander kan het lezen en de meting herhalen." },
-        { at: "aandeel", tag: "let-op", say: "Elk percentage **met steekproef**, zodat je ziet hoeveel metingen erachter zitten, en geen oordeel bij een nulmeting." },
-        { at: "bevindingen", say: "Elke bevinding krijgt een **module**. Zo wordt een zorg een taak." },
-        { at: "datum", say: "Eén ronde is **geen trend**. Het document is pas af als de volgende datum erin staat." },
+        { at: "methode", flow: "all", state: { metingen: "ok", methode: "ok", set: "ok", aandeel: "ok", concurrenten: "ok", bevindingen: "ok", datum: "ok" }, say: "Studio Noord had zestig metingen, maar over drie maanden weet niemand meer hoe die gedaan zijn. Daarom kwam alles in **één document** met vaste kopjes, zodat een ander de meting kan herhalen." },
+        { at: "aandeel", tag: "let-op", say: "Het bureau schreef 'vermelding 12 van 60' en niet alleen '20%', want antwoorden wisselen per keer. Bij een nulmeting hoort **geen oordeel**: het is een getal om later mee te vergelijken." },
+        { at: "bevindingen", say: "Op de vragen over hergebruik van meubilair werd Studio Noord nergens genoemd. Die bevinding kreeg een **module** erbij, zodat er een taak van werd in plaats van een zorg." },
+        { at: "datum", say: "Het document was pas af toen de **volgende meetdatum** erin stond. Eén ronde is nog geen trend; pas een tweede meting maakt het eerste getal leesbaar." },
       ],
     },
   ],
@@ -587,7 +587,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "probleem",
       title: "Vier kanalen, vier beschrijvingen",
-      lead: "Van Dijk Installatie beschrijft zichzelf op drie kanalen. Kijk wat een AI-systeem daarvan ziet.",
+      lead: "Je ziet hoe Van Dijk Installatie zichzelf op drie kanalen anders beschrijft, en waarom een AI-systeem daardoor twijfelt of het om één bedrijf gaat.",
       intro: ["Van Dijk Installatie, een installateur uit Amersfoort, beschrijft zichzelf op elk kanaal **net anders**. Op de website staat 'installatiebedrijf voor warmtepompen', op het bedrijfsprofiel 'duurzame verwarmingsoplossingen' en op LinkedIn 'technisch dienstverlener'. Voor een klant is dat hetzelfde bedrijf.", "Voor een AI-systeem is dat niet vanzelfsprekend. Zo'n systeem kan informatie over je bedrijf uit **meerdere bronnen** combineren. Hoe meer die bronnen van elkaar verschillen, hoe minder zeker het is dat het om één bedrijf gaat."],
       takeaway: "Hoe meer je kanalen **elkaar tegenspreken**, hoe lastiger het voor een systeem wordt om te weten wie je bent.",
       takeawayNote: "Zet vandaag de beschrijving van je bedrijf op je site, je bedrijfsprofiel en LinkedIn onder elkaar. Zie je drie verhalen, dan weet je waar je moet beginnen: bij **één beschrijving** die overal terugkomt.",
@@ -618,7 +618,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "vijf",
       title: "Vijf elementen, overal hetzelfde",
-      lead: "Vijf gegevens moeten overal letterlijk hetzelfde zijn. Kijk welke.",
+      lead: "Hier staan de vijf gegevens die op elk kanaal gelijk moeten zijn, verzameld in één document waaruit je voor elk kanaal knipt.",
       intro: ["Niet alles hoeft overal hetzelfde te zijn. Een LinkedIn-bericht mag zakelijker klinken dan je website, en een bedrijfsprofiel mag korter zijn. Maar een **klein aantal gegevens** bepaalt of twee beschrijvingen over hetzelfde bedrijf gaan.", "Dat zijn er vijf: naam, kernzin, diensten, locaties en bewijs. Die zet je in één document, de **bron van waarheid**, waaruit je voor elk kanaal knipt."],
       takeaway: "Naam, kernzin, diensten, locaties en bewijs staan in **één document**, en daaruit knip je voor elk kanaal.",
       takeawayNote: "Maak vandaag je eigen **bron van waarheid**: één document met die vijf gegevens. Elke keer dat je een profiel invult of bijwerkt, kopieer je daaruit in plaats van te typen.",
@@ -648,7 +648,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "knippen",
       title: "Naam, kernzin, diensten, locaties",
-      lead: "Naam, kernzin, diensten en locaties, geknipt uit de bron.",
+      lead: "Je ziet naam, kernzin, diensten en locaties letterlijk uit dat document geknipt, zodat er geen kleine verschillen insluipen.",
       intro: ["Kleine verschillen sluipen erin als je teksten **uit je hoofd** typt: 'Installaties' in plaats van 'Installatie', 'duurzame verwarming' in plaats van 'warmtepompen'. Een mens leest eroverheen; een systeem moet raden of het hetzelfde is.", "Ook Google vraagt in de richtlijnen voor het bedrijfsprofiel om de naam die je overal gebruikt: op je gevel, je website en je briefpapier. In deze stap knip je de eerste vier elementen **letterlijk** uit de bron."],
       takeaway: "Gebruik overal **dezelfde schrijfwijze** en dezelfde woorden voor dezelfde dienst.",
       takeawayNote: "Loop je naam, kernzin en dienstwoorden na op elk kanaal en vervang elke variant door de versie uit je bron. **Kopiëren en plakken** voorkomt dat de verschillen er straks weer insluipen.",
@@ -675,7 +675,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "bewijs",
       title: "Bewijs, en wat wél mag verschillen",
-      lead: "Bewijs mag per kanaal anders zijn, zolang het naar hetzelfde verwijst.",
+      lead: "Hier zie je dat reviews en cases per kanaal anders mogen klinken, zolang de projecten, mensen en cijfers overal dezelfde zijn.",
       intro: ["**Bewijs** is wat laat zien dat je doet wat je zegt: reviews, cases, mensen met naam en rol. Dat hoeft niet op elk kanaal hetzelfde te zijn. Een case op je site is langer dan een bericht op LinkedIn.", "Wat wel gelijk moet blijven, zijn de **feiten** waarnaar het verwijst. Noemt je site een ander aantal projecten dan LinkedIn, dan weet een systeem niet welk getal klopt."],
       takeaway: "Toon en lengte verschillen per kanaal. De projecten, de mensen en de cijfers **blijven gelijk**.",
       takeawayNote: "Kies drie vaste projecten en gebruik die op elk kanaal, met dezelfde namen en cijfers. Pas je de **feiten** aan, doe dat dan overal tegelijk.",
@@ -704,7 +704,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "markup",
       title: "De gestructureerde data is ook een kanaal",
-      lead: "Ook de gestructureerde data op je site is een kanaal dat moet kloppen.",
+      lead: "Je ziet de code op je site die bezoekers niet lezen maar systemen wel, en waarom een fout daarin vaak jaren blijft staan.",
       intro: ["Er is één kanaal dat bijna geen mens leest en een systeem juist wel: de **gestructureerde data** op je eigen site. Gestructureerde data, ook markup genoemd, is een stukje code met vaste velden zoals name, description en areaServed.", "Omdat een bezoeker het niet ziet, valt een verschil met de rest van je site **niemand op**. Daarom blijft zo'n verschil vaak jaren staan."],
       takeaway: "De markup noemt **dezelfde naam, beschrijving en locatie** als de pagina waar hij op staat.",
       takeawayNote: "Vraag je webbouwer om de markup van je site te laten zien, of bekijk hem zelf. Vergelijk de naam en beschrijving met je footer en zet ze **gelijk aan je bron van waarheid**.",
@@ -739,7 +739,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "van-dijk",
       title: "De bron van waarheid van Van Dijk",
-      lead: "De volledige bron van waarheid van Van Dijk: acht regels.",
+      lead: "Hier staat het hele document van Van Dijk met de vaste feiten, acht regels lang, met een kernzin zonder lege woorden.",
       intro: ["Hoe ziet een bron van waarheid eruit? Bij Van Dijk is het een tekstbestand van **acht regels**, in tien minuten geschreven.", "Het moeilijkste deel is de **kernzin**: één zin die zegt wat je doet, voor wie en waar, zonder woorden als 'kwaliteit' of 'vakmanschap'."],
       takeaway: "Een **bron van waarheid** schrijf je in tien minuten, en je knipt er jaren uit.",
       takeawayNote: "Zet tien minuten in je agenda en schrijf je eigen acht regels. Begin met **de kernzin**: wat je doet, voor wie en waar, zonder woorden als kwaliteit. De rest volgt daarna vanzelf.",
@@ -776,7 +776,7 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Twee woorden voor dezelfde dienst. Wat doe je ermee?",
+      lead: "Je ziet twee woorden voor dezelfde dienst op twee kanalen, en beslist of je ze gelijk moet trekken.",
       badge: "check",
       example: {
         kind: "table",
@@ -803,16 +803,16 @@ export const perKanaalWatConsistentMoetZijnScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "Wat overal gelijk moet zijn, en waar je het vandaan haalt.",
-      takeaway: "Vijf vaste elementen uit **één bron van waarheid**, ook in je markup. In de volgende les loop je al je kanalen daarmee na.",
+      lead: "Hier zie je nog eens welke feiten Van Dijk overal gelijk houdt, en uit welk document hij ze steeds knipt.",
+      takeaway: "Houd naam, kernzin, diensten, locaties en bewijs **overal gelijk** door ze uit één document te knippen. In de volgende les loop je al je kanalen daarmee na.",
       takeawayNote: "Houd je bron van waarheid bij de hand en gebruik hem bij elke wijziging. In de volgende les leg je **al je kanalen** ernaast en zie je waar ze afwijken.",
       badge: "samenvatting",
       body: ["Vijf elementen overal gelijk: naam, kernzin, dienstenlijst, locaties, bewijs. Toon en lengte mogen verschillen. Dezelfde woorden voor dezelfde diensten; synoniemen zijn voor systemen verschillende dingen. Eén bron-van-waarheid-document van acht regels, waaruit je altijd knipt. De gestructureerde data op je eigen site is ook een kanaal dat moet kloppen."],
       story: [
-        { at: "bron", flow: "all", state: { bron: "ok", website: "ok", profiel: "ok", linkedin: "ok", reviews: "ok", markup: "ok", systeem: "ok" }, say: "**Vijf elementen** overal gelijk: naam, kernzin, dienstenlijst, locaties en bewijs. Ze staan in één bron van waarheid, waaruit je knipt." },
-        { at: "profiel", tag: "let-op", say: "Gebruik **dezelfde woorden** voor dezelfde diensten. Een synoniem kan een systeem lezen als een andere dienst." },
-        { at: "linkedin", say: "Toon en lengte mogen per kanaal verschillen. De **feiten** blijven gelijk." },
-        { at: "markup", say: "De **gestructureerde data** op je eigen site is ook een kanaal dat moet kloppen." },
+        { at: "bron", flow: "all", state: { bron: "ok", website: "ok", profiel: "ok", linkedin: "ok", reviews: "ok", markup: "ok", systeem: "ok" }, say: "Van Dijk beschreef zichzelf op elk kanaal net anders, en een AI-systeem twijfelt dan of het om één bedrijf gaat. Daarom schreef het bedrijf **vijf vaste gegevens** in één document en knipt het daaruit." },
+        { at: "profiel", tag: "let-op", say: "Op het bedrijfsprofiel stond 'duurzame verwarmingsoplossingen', op de site 'warmtepompen'. Voor een systeem kan een synoniem een andere dienst zijn, dus je gebruikt overal **dezelfde woorden**." },
+        { at: "linkedin", say: "Op LinkedIn mag Van Dijk zakelijker en korter schrijven dan op de site. De **feiten** blijven gelijk: dezelfde projecten, mensen en cijfers." },
+        { at: "markup", say: "Ook de code op de eigen site, die geen bezoeker leest, moet dezelfde naam en locatie noemen. Juist daar blijft een **verschil** vaak jaren onopgemerkt." },
       ],
     },
   ],
@@ -850,7 +850,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "opelkaar",
       title: "Leg ze op elkaar",
-      lead: "Je hebt een bron van waarheid en een lijst kanalen. Nu leg je ze op elkaar.",
+      lead: "Je ziet hoe Studio Noord elk kanaal naast het document met de vaste feiten legt, om te zien wat er staat en wat er zou moeten staan.",
       intro: ["In de vorige les schreef je een bron van waarheid: de vaste feiten over je bedrijf. Maar je kanalen zijn in de loop der jaren door verschillende mensen gevuld, en sommige **ben je vergeten**. Wat er nu online staat, weet je pas als je gaat kijken.", "Een **kanalencheck** legt elk kanaal naast die bron. Per kanaal zie je wat er staat en wat er zou moeten staan. Studio Noord, een bureau voor kantoorinrichting in Rotterdam, doet het in deze les voor."],
       takeaway: "Je gaat elk kanaal langs: wat er staat, **naast wat er moet staan**.",
       takeawayNote: "Plan veertig minuten voor je eigen **kanalencheck**, met je bron van waarheid ernaast. Pas als je weet wat er nu online staat, kun je gericht verbeteren.",
@@ -875,7 +875,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "lijst",
       title: "Stap 1 en 2: lijst compleet, meetlat ernaast",
-      lead: "Eerst maak je de lijst compleet, en leg je de meetlat ernaast.",
+      lead: "Hier maakt Studio Noord de lijst met kanalen compleet, ook met vergeten profielen, en legt het document met vaste feiten ernaast.",
       intro: ["De lastigste kanalen zijn de kanalen die je **niet meer kent**: een oud profiel op een platform, een ledenlijst van een vereniging. Niemand houdt ze bij, maar een systeem kan ze wel lezen.", "Daarom maak je de lijst eerst compleet. Daarna leg je de bron van waarheid ernaast als **meetlat**, en die verander je tijdens de check niet."],
       takeaway: "Zoek ook met oude gegevens naar **vergeten kanalen**, en verander de meetlat niet tijdens de check.",
       takeawayNote: "Zoek je bedrijf vandaag ook op met je oude adres en oude omschrijvingen. Zet elk kanaal dat je vindt op de lijst, ook als je het niet meer gebruikt: **juist die** worden vaak vergeten.",
@@ -907,7 +907,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "scoren",
       title: "Stap 3: drie scores per kanaal",
-      lead: "Elk kanaal krijgt drie scores, van 0 tot 2.",
+      lead: "Je ziet elk kanaal drie aparte scores krijgen, en elke afwijking als één regel genoteerd, voordat er iets gerepareerd wordt.",
       intro: ["Een kanaal kan op verschillende manieren tekortschieten. Het kan letterlijk kloppen maar half leeg zijn, of compleet zijn met bewijs van jaren terug.", "Daarom krijgt elk kanaal **drie aparte scores**, en noteer je elke afwijking als één regel. Repareren komt pas als de hele lijst er ligt."],
       takeaway: "Score elk kanaal en noteer elke afwijking **als één regel**. Oplossen komt pas als de lijst compleet is.",
       takeawayNote: "Geef elk kanaal op je lijst drie cijfers en noteer elke afwijking op één regel. **Weersta de neiging** om meteen iets te repareren: eerst het hele beeld, dan pas werk.",
@@ -940,7 +940,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "ernst",
       title: "Stap 4: sorteer op ernst",
-      lead: "Nu sorteer je de lijst: wat moet eerst?",
+      lead: "Hier wordt de lijst met afwijkingen gesorteerd op de schade die ze doen, zodat bovenaan staat wat klanten nu verkeerd informeert.",
       intro: ["Een lijst met twintig afwijkingen zegt nog niet waar je begint. Het snelste klusje voelt aantrekkelijk, maar is **zelden het belangrijkste**.", "De volgorde volgt de **schade**. Een oud telefoonnummer stuurt een klant nu de verkeerde kant op; een iets andere formulering doet dat niet."],
       takeaway: "Bovenaan staat **wat klanten nu verkeerd informeert**, niet wat het snelst klaar is.",
       takeawayNote: "Sorteer je afwijkingen op de vier niveaus en pak vandaag de bovenste drie. Begin bij wat een klant **nu de verkeerde kant op** stuurt, ook als een ander klusje sneller klaar is.",
@@ -971,7 +971,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "repareren",
       title: "Stap 5: repareer drie, plan de rest",
-      lead: "Drie reparaties vandaag, de rest met een datum.",
+      lead: "Je ziet de drie ergste afwijkingen vandaag gerepareerd met tekst uit de bron, en de rest ingepland met een datum.",
       intro: ["Nu pas ga je repareren: de drie ernstigste afwijkingen vandaag, de rest met een datum. De belangrijkste regel: je typt niets opnieuw, je **knipt** alles uit de bron van waarheid.", "Voor kanalen die je niet zelf beheert, vraag je de **beheerder** om een correctie. En wat je niet meer gebruikt, verwijder je alleen als je daar bewust voor kiest."],
       takeaway: "Repareer met **tekst uit de bron van waarheid**, plan de rest, en verwijder niets zonder dat bewust te kiezen.",
       takeawayNote: "Repareer vandaag de drie ernstigste afwijkingen met tekst uit je bron, en stuur een correctiemail voor kanalen van anderen. Zet de rest **met een datum** in je planning, zodat het niet blijft liggen.",
@@ -1006,7 +1006,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "studio-noord",
       title: "Studio Noord: elf kanalen",
-      lead: "Wat de kanalencheck bij Studio Noord opleverde.",
+      lead: "Hier zie je wat de check bij Studio Noord opleverde. Van de elf kanalen waren er drie vergeten, en juist daar zaten de zwaarste fouten.",
       intro: ["Wat leverde de check bij Studio Noord op? **Elf kanalen**, waarvan drie die niemand zich nog herinnerde.", "Let op waar de zwaarste fouten zaten: niet in de bekende kanalen, maar juist **in de vergeten**."],
       takeaway: "Een kanalencheck vindt ook **vergeten kanalen**. Drie reparaties vandaag, de rest met een datum.",
       takeawayNote: "Reken erop dat je eigen check ook kanalen oplevert die je was vergeten. Geef die **extra aandacht**: daar staat vaak de oudste en meest verkeerde informatie over je bedrijf.",
@@ -1039,7 +1039,7 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Twee afwijkingen bij Studio Noord. Welke gaat voor?",
+      lead: "Je ziet twee afwijkingen bij Studio Noord naast elkaar en beslist welke als eerste gerepareerd moet worden.",
       badge: "check",
       example: {
         kind: "compare",
@@ -1063,16 +1063,16 @@ export const aiPresenceAuditScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "De kanalencheck nog één keer, van lijst tot plan.",
-      takeaway: "Scoren, sorteren, **dan pas repareren**. In de volgende module kijk je naar content die AI-systemen als bron gebruiken.",
+      lead: "Hier zie je de kanalencheck van Studio Noord nog eens, van de complete lijst tot een plan met reparaties.",
+      takeaway: "Noteer eerst alle afwijkingen, sorteer ze op de schade die ze doen, en **repareer pas daarna**. In de volgende module kijk je naar pagina's die AI-systemen als bron gebruiken.",
       takeawayNote: "Plan je volgende kanalencheck over drie maanden en vergelijk dan de scores met vandaag. Zo zie je of je kanalen **op één lijn** blijven.",
       badge: "samenvatting",
       body: ["Drie scores per kanaal: consistentie, volledigheid, geloofwaardigheid. Je eigen site telt mee, op vier plekken. Afwijkingen eerst allemaal noteren, dan sorteren op ernst, dan pas repareren. Verouderd gaat voor tegenstrijdig, tegenstrijdig voor afwijkend, afwijkend voor onvolledig. Niet impulsief verwijderen; bijwerken naar het minimum of bewust weghalen en noteren."],
       story: [
-        { at: "checklist", flow: "all", state: { kanalen: "ok", bron: "ok", checklist: "ok", afwijkingen: "ok", ernst: "ok", reparatie: "ok", plan: "ok" }, say: "**Drie scores per kanaal**: consistentie, volledigheid en geloofwaardigheid. Je eigen site telt mee, op vier plekken." },
-        { at: "afwijkingen", say: "Noteer eerst alle afwijkingen, **sorteer dan op ernst**, en repareer pas daarna." },
-        { at: "ernst", tag: "definitie", say: "**Verouderd** gaat voor tegenstrijdig, tegenstrijdig voor afwijkend, afwijkend voor onvolledig." },
-        { at: "reparatie", tag: "let-op", say: "Verwijder niet **impulsief**. Werk bij naar het minimum, of haal bewust weg en noteer het." },
+        { at: "checklist", flow: "all", state: { kanalen: "ok", bron: "ok", checklist: "ok", afwijkingen: "ok", ernst: "ok", reparatie: "ok", plan: "ok" }, say: "Studio Noord legde elf kanalen naast het document met de vaste feiten. Elk kanaal kreeg **drie scores**: klopt het, is het compleet, en is het bewijs geloofwaardig. Ook de eigen site telde mee." },
+        { at: "afwijkingen", say: "Eerst noteerde Studio Noord elke afwijking als één regel. Pas toen de lijst compleet was, **sorteerde** het bureau op ernst, en daarna begon het repareren." },
+        { at: "ernst", tag: "definitie", say: "Een oud adres op een vergeten platform ging voor een iets andere omschrijving, want **verouderde informatie** stuurt klanten nu de verkeerde kant op. Daarna kwamen tegenstrijdig, afwijkend en onvolledig." },
+        { at: "reparatie", tag: "let-op", say: "Drie reparaties gebeurden direct met tekst uit de bron, de rest kreeg een datum. Een oud profiel verwijder je niet **in een opwelling**: je werkt het bij of haalt het bewust weg en noteert dat." },
       ],
     },
   ],
@@ -1109,7 +1109,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "pagina",
       title: "Een gewone pagina die geciteerd wordt",
-      lead: "Een gewone pagina van een installatiebedrijf, en toch de bron onder een AI-antwoord.",
+      lead: "Je ziet de warmtepomppagina van Van Dijk Installatie, een gewone pagina van een klein bedrijf die toch als bron onder AI-antwoorden staat.",
       intro: ["Om in een AI-antwoord als bron te verschijnen, hoef je **geen groot merk** te zijn. De warmtepomppagina van Van Dijk Installatie, een installateur uit Amersfoort, laat dat zien. In de nulmeting was het de enige pagina van het bedrijf die geciteerd werd.", "Voor die pagina was **geen nieuwe kennis** nodig. De cijfers stonden al in een spreadsheet van de monteur. Wat veranderde, was wat er op de pagina kwam en in welke volgorde."],
       takeaway: "Je hoeft **geen groot merk** te zijn om geciteerd te worden. Deze pagina is gewoon, en daarom een goed voorbeeld.",
       takeawayNote: "Kijk naar je eigen site met deze vraag: welke kennis staat nu nog **in een spreadsheet of in een hoofd**, en niet op de pagina? Daar zit vaak je kans om bron te worden.",
@@ -1138,7 +1138,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "oud",
       title: "De oude pagina",
-      lead: "Eerst de pagina zoals hij was.",
+      lead: "Hier staat de pagina zoals hij eerst was. Niets is onjuist, maar elke zin had op de site van elke installateur kunnen staan.",
       intro: ["Eerst de pagina zoals hij was. Er stond niets onjuists op: ervaring, vakmanschap, merken en een contactformulier.", "Het probleem is dat elke zin **uitwisselbaar** is. Een AI-systeem zoekt bij een vraag een passage die die vraag beantwoordt. Een zin als 'wij staan voor kwaliteit' beantwoordt niets, en kan op de site van elke installateur staan."],
       takeaway: "Een pagina die elke installateur had kunnen schrijven, geeft een systeem **geen reden** om juist jou te kiezen.",
       takeawayNote: "Lees je belangrijkste dienstpagina en streep elke zin door die een concurrent ook had kunnen schrijven. Wat overblijft, is wat **alleen jij** kunt zeggen, en daar bouw je op verder.",
@@ -1172,7 +1172,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "kop",
       title: "Kop en eerste alinea: directheid",
-      lead: "Bovenaan de nieuwe pagina: de vraag van de klant, en meteen een antwoord.",
+      lead: "Je ziet de nieuwe pagina beginnen met de vraag van de klant als kop, met direct daaronder twee zinnen antwoord.",
       intro: ["De eerste eigenschap van een bronwaardige pagina is **directheid**: eerst het antwoord, dan de uitleg. Een systeem dat een vraag wil beantwoorden, zoekt een passage die daar direct op ingaat.", "Bij Van Dijk begint de pagina daarom met de vraag van de klant als kop, gevolgd door **twee zinnen antwoord**. Die alinea werd in de nulmeting letterlijk geciteerd."],
       takeaway: "Zet **de vraag van de klant als kop**, en geef in twee zinnen antwoord, met een voorbehoud dat klopt.",
       takeawayNote: "Kies één vraag uit je prompt set en maak die de kop van je belangrijkste pagina. Schrijf er **twee zinnen antwoord** onder voordat je iets uitlegt, en kijk bij je volgende meting of die alinea terugkomt.",
@@ -1198,7 +1198,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "tabel",
       title: "De tabel: bewijs en originele bijdrage",
-      lead: "Het hart van de pagina: cijfers die nergens anders staan.",
+      lead: "Hier zie je de tabel met het verbruik van veertig eigen projecten. Die cijfers staan nergens anders, en daarom kiezen systemen deze pagina.",
       intro: ["Directheid maakt een pagina bruikbaar, maar nog niet uniek. Elke installateur kan een klantvraag als kop zetten. Een systeem heeft pas een reden om juist jouw pagina te kiezen als er **iets op staat wat nergens anders staat**.", "Google vraagt in zijn richtlijnen voor nuttige content ook of een pagina **originele informatie**, onderzoek of analyse biedt. Bij Van Dijk is dat een tabel met het verbruik van veertig eigen projecten."],
       takeaway: "**Eigen cijfers**, met een zin over hoe ze zijn verzameld, geven een systeem een reden om juist jouw pagina te citeren.",
       takeawayNote: "Zoek in je eigen administratie naar cijfers die nergens anders staan, zoals resultaten van projecten. Zet ze op je pagina met **één zin over de methode**, ook de uitkomsten die tegenvielen.",
@@ -1229,7 +1229,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "rest",
       title: "Nuance, auteur, vragen, datum",
-      lead: "Onder de tabel: nuance, een auteur, vervolgvragen, een datum en één knop.",
+      lead: "Onder de tabel volgen nuance, een auteur, vervolgvragen, een datum en één knop. Je ziet hoe die korte stukken het antwoord betrouwbaar maken.",
       intro: ["Onder de tabel staat wat een lezer nodig heeft om het antwoord te **vertrouwen en te gebruiken**: nuance, een auteur, vervolgvragen, een datum en een volgende stap.", "Elk onderdeel is kort. Samen laten ze zien wie dit weet, hoe actueel het is en wat je nu kunt doen."],
       takeaway: "Elk onderdeel is kort, en alles eindigt in **één stap** die de lezer kan zetten.",
       takeawayNote: "Loop je pagina onder het antwoord na: staat er een auteur, een datum en **één knop** die past bij de vraag? Haal extra knoppen en pop-ups weg, zodat een bezoeker uit een AI-antwoord direct weet wat hij kan doen.",
@@ -1262,7 +1262,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "zwak",
       title: "Wat er nog zwak is",
-      lead: "Ook deze pagina is niet af. Kijk wat er nog beter kan.",
+      lead: "Hier zie je drie plekken waar de pagina van Van Dijk nog beter kan, ook al wordt hij al geciteerd.",
       intro: ["Ook een pagina die geciteerd wordt, is **niet af**. Wie een goed voorbeeld ziet, denkt al snel dat alles klopt. Bij Van Dijk zitten er nog drie zwakke plekken in.", "Het sterkste deel van de pagina staat **als afbeelding** online, er ontbreekt een bron van buiten, en het werkgebied blijft vaag."],
       takeaway: "Een pagina die geciteerd wordt, heeft nog steeds werk te doen. Goed is **niet hetzelfde** als af.",
       takeawayNote: "Kijk ook bij je beste pagina kritisch: staan je cijfers in tekst of in een plaatje, noem je een bron, en is je werkgebied concreet? Plan **één verbetering** per keer, en meet of het iets uitmaakt.",
@@ -1288,7 +1288,7 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Alle onderdelen op een rij. Welk onderdeel maakt het verschil?",
+      lead: "Je ziet alle onderdelen van de pagina op een rij en kiest welk onderdeel ervoor zorgt dat systemen juist deze pagina citeren.",
       badge: "check",
       example: {
         kind: "list",
@@ -1319,15 +1319,15 @@ export const waaromDezePaginaWelBronwaardigIsScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "De pagina nog één keer, in de volgorde die werkt.",
-      takeaway: "**Neem de volgorde over**, niet de tekst. In de volgende les zie je hoe je zo'n pagina actueel houdt.",
+      lead: "Hier zie je de pagina van Van Dijk nog eens van boven naar beneden, in de volgorde die hem bruikbaar maakt als bron.",
+      takeaway: "Een gewone pagina wordt een bron door **wat alleen jij weet**, in een volgorde die de vraag meteen beantwoordt. In de volgende les zie je hoe je zo'n pagina actueel houdt.",
       takeawayNote: "Neem deze volgorde als **sjabloon** voor je eigen belangrijkste pagina, en vul hem met je eigen vraag, cijfers en auteur. Overnemen van de tekst helpt je niet: het gaat om wat alleen jij weet.",
       badge: "samenvatting",
       body: ["Een bronwaardige pagina is een gewone pagina met de juiste volgorde: vraag, antwoord, bewijs, nuance, auteur, vervolgvragen, datum, stap. De tabel uit eigen projecten maakt deze pagina tot bron; alles eromheen maakt hem vindbaar en geloofwaardig. 'Goed' is niet 'af'. Neem de structuur over, niet de tekst."],
       story: [
-        { at: "nieuw", flow: "all", state: { oud: "idle", nieuw: "ok", antwoord: "ok", tabel: "ok", auteur: "ok", datum: "ok", systeem: "ok" }, tag: "definitie", say: "Een bronwaardige pagina is een gewone pagina met **de juiste volgorde**.", lines: ["Vraag en antwoord", "Bewijs en nuance", "Auteur en vervolgvragen", "Datum en één stap"] },
-        { at: "tabel", say: "De **tabel uit eigen projecten** maakt deze pagina tot bron. Alles eromheen maakt hem vindbaar en geloofwaardig." },
-        { at: "oud", tag: "let-op", say: "Goed is **niet hetzelfde** als af. Neem de structuur over, niet de tekst." },
+        { at: "nieuw", flow: "all", state: { oud: "idle", nieuw: "ok", antwoord: "ok", tabel: "ok", auteur: "ok", datum: "ok", systeem: "ok" }, tag: "definitie", say: "De oude pagina van Van Dijk had niets onjuists, maar elke zin was uitwisselbaar. De nieuwe pagina werkt door **de volgorde** van wat erop staat.", lines: ["Bovenaan staat de vraag van de klant, met direct een antwoord.", "Daarna volgen bewijs uit eigen projecten en een eerlijke nuance.", "Een auteur en vervolgvragen laten zien wie dit weet.", "Een datum en één knop sluiten de pagina af."] },
+        { at: "tabel", say: "Het verschil maakt de **tabel met het verbruik** van veertig eigen projecten. Die cijfers staan nergens anders, en alles eromheen maakt de pagina vindbaar en geloofwaardig." },
+        { at: "oud", tag: "let-op", say: "Ook deze pagina is niet af: de tabel staat als afbeelding online en het werkgebied is vaag. Neem voor je eigen pagina **de opbouw** over, niet de tekst." },
       ],
     },
   ],
@@ -1364,7 +1364,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "probleem",
       title: "Zonder datum, zonder bron",
-      lead: "Mira's artikel stond anderhalf jaar online. Kijk wat een lezer en een systeem niet kunnen zien.",
+      lead: "Je ziet Mira's artikel dat anderhalf jaar online stond zonder datum en zonder verwijzing, en wat een lezer daardoor niet kan nagaan.",
       intro: ["Mira Coaching schreef een artikel over feedback geven als nieuwe leidinggevende. Het stond anderhalf jaar online, zonder datum en zonder verwijzing. Inhoudelijk was er weinig mis mee.", "Toch kan een lezer twee dingen niet zien: **of het nog klopt**, en **waarop het rust**. Een AI-systeem dat een bron zoekt, ziet dat evenmin."],
       takeaway: "**Zonder datum en zonder bron** kan niemand zien of een pagina klopt en waarop hij rust.",
       takeawayNote: "Kies vandaag één oud artikel van je site en kijk of er een datum en een bron op staan. Zo niet, dan weet je wat je eerste **uur onderhoud** oplevert.",
@@ -1396,7 +1396,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "twee",
       title: "Twee signalen",
-      lead: "Een bron moet actueel zijn en op iets rusten. Dat zijn twee aparte signalen.",
+      lead: "Hier zie je twee aparte signalen naast elkaar: dat een tekst nog klopt, en waar wat erin staat vandaan komt.",
       intro: ["Een geloofwaardige bron laat twee dingen zien: dat wat er staat nog klopt, en waar het vandaan komt. Dat zijn **twee aparte signalen**, en je hebt ze allebei nodig.", "Google raadt aan een **zichtbare datum** op een pagina te zetten, en noemt duidelijke bronvermelding als iets wat een tekst betrouwbaar maakt."],
       takeaway: "**Versheid** laat zien dat het nog klopt. **Verwijzingen** laten zien waarop het rust.",
       takeawayNote: "Controleer bij je belangrijkste pagina's of **beide signalen** er zijn: een datum die laat zien dat je keek, en bronnen waar je beweringen op rusten. Ontbreekt er één, dan weet je wat je eerst toevoegt.",
@@ -1424,7 +1424,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "versheid",
       title: "Versheid: datum, markup, wijzigingsregel",
-      lead: "Versheid gaat niet over vaak publiceren, maar over laten zien dat het klopt.",
+      lead: "Je ziet hoe een zichtbare controledatum, dezelfde datum in de code en één regel over wat er veranderde laten zien dat een pagina is nagekeken.",
       intro: ["Versheid, in het vak freshness, wordt vaak verward met **vaak publiceren**. Het gaat om iets anders: laten zien dat wat er staat is nagekeken.", "Daarvoor heb je **drie dingen** nodig: een zichtbare controledatum, dezelfde datum in de markup en één regel over wat er veranderde."],
       takeaway: "Een **zichtbare controledatum**, dezelfde datum in de markup en één regel wat er veranderde.",
       takeawayNote: "Zet op je bronpagina een controledatum met één regel wat er veranderde, en laat je webbouwer dezelfde datum in de markup zetten. Pas de datum alleen aan als je **echt hebt gecontroleerd**.",
@@ -1456,7 +1456,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "verwijzen",
       title: "Verwijzen naar anderen",
-      lead: "Verwijzen naar anderen maakt je niet kleiner. Het maakt je beweringen controleerbaar.",
+      lead: "Hier zie je een verwijzing naar een publieke bron in de tekst, en waarom die je eigen bewering sterker maakt in plaats van kleiner.",
       intro: ["Het voelt tegenstrijdig om op je eigen pagina naar anderen te verwijzen. Je wilt toch zelf de expert zijn?", "Maar een bewering die een lezer kan **nagaan**, is sterker dan een bewering die hij moet geloven. En je eigen cijfer wint aan waarde als je laat zien hoe het zich verhoudt tot een publieke bron."],
       takeaway: "**Citeer in de tekst**, met naam, jaar en link, en houd eigen en extern bewijs uit elkaar.",
       takeawayNote: "Zoek bij elke bewering als 'onderzoek toont aan' de echte bron op en zet die erbij, met naam en jaar. Zet daarnaast **je eigen cijfer**, en zeg eerlijk waar het verschil zit.",
@@ -1484,7 +1484,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "bijhouden",
       title: "Een kwartier per kwartaal",
-      lead: "Onderhoud kost een kwartier per pagina per kwartaal.",
+      lead: "Je ziet een vaste ronde van een kwartier per pagina per kwartaal, waarmee je cijfers, links en datum bijhoudt.",
       intro: ["Een goede pagina **veroudert**. Cijfers worden ingehaald, links breken, en een controledatum van twee jaar terug zegt weinig meer.", "Onderhoud kost weinig tijd als je het **vast inplant**: een kwartier per bronpagina, eens per kwartaal."],
       takeaway: "Een **vaste kwartaalronde** houdt je bronpagina's actueel, zonder dat het veel tijd kost.",
       takeawayNote: "Zet vandaag een **terugkerende afspraak** van een kwartier per bronpagina in je agenda, eens per kwartaal. Zo blijft je bewijs groeien en klopt je controledatum ook echt.",
@@ -1515,7 +1515,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "mira",
       title: "Mira's artikel",
-      lead: "Wat een half uur werk aan Mira's artikel veranderde.",
+      lead: "Hier zie je wat een half uur werk aan Mira's artikel veranderde, en wat ze daarna wel en niet zeker weet.",
       intro: ["Wat leverde dat op bij Mira? **Een half uur werk** aan één artikel: een controledatum met wijzigingsregel, en één verwijzing in de tekst.", "Het resultaat is een eerlijk voorbeeld van wat je na zo'n aanpassing **wel en niet weet**."],
       takeaway: "Dezelfde tekst, maar nu zie je hoe oud hij is en waarop hij rust. **Of het effect heeft**, kun je niet zeker weten.",
       takeawayNote: "Doe hetzelfde met één artikel van jou: een half uur voor een controledatum en één verwijzing. Noteer de datum van de wijziging, zodat je **bij de volgende meting** kunt zien wat er gebeurde.",
@@ -1538,7 +1538,7 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Een oudere pagina met alleen een publicatiedatum. Wat doe je ermee?",
+      lead: "Je ziet een oudere pagina met alleen een publicatiedatum, en beslist wat die datum zegt en wat je ermee doet.",
       badge: "check",
       example: {
         kind: "doc",
@@ -1566,16 +1566,16 @@ export const onderhoudEnCitatiesNaarAnderenScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "Onderhoud en verwijzingen, nog één keer op een rij.",
-      takeaway: "Laat zien dat je pagina klopt en **waarop hij rust**. In de volgende module kijk je waarom een concurrent wel genoemd wordt.",
+      lead: "Hier zie je nog eens hoe Mira haar artikel liet zien als actueel en controleerbaar, en hoe ze dat volhoudt.",
+      takeaway: "Laat zien dat je pagina **is nagekeken** en waar je beweringen op rusten. In de volgende module kijk je waarom een concurrent wel genoemd wordt.",
       takeawayNote: "Kies je drie tot vijf **bronpagina's** en zet de kwartaalronde voor elk ervan vast. Daarmee houd je ze geloofwaardig, terwijl je in de volgende module naar je concurrenten kijkt.",
       badge: "samenvatting",
       body: ["Versheid is zichtbaar onderhoud: controledatum, dateModified gelijk, één regel wat er veranderde. Nooit de datum ophogen zonder controle. Verwijzen naar betrouwbare bronnen maakt je beweringen controleerbaar en versterkt je positie. Citeer met naam, jaar en link, in de tekst. Een kwartier per kwartaal per bronpagina, genoteerd in je maandafspraak."],
       story: [
-        { at: "datum", flow: "all", state: { pagina: "ok", datum: "ok", markup: "ok", eigen: "ok", extern: "ok", ronde: "ok", systeem: "ok" }, say: "**Versheid** is zichtbaar onderhoud: een controledatum, dezelfde dateModified en één regel wat er veranderde." },
-        { at: "markup", tag: "let-op", say: "Hoog de datum **nooit** op zonder te controleren." },
-        { at: "extern", say: "Verwijzen naar betrouwbare bronnen maakt je beweringen **controleerbaar**. Citeer in de tekst, met naam, jaar en link." },
-        { at: "ronde", say: "**Een kwartier per kwartaal** per bronpagina, genoteerd in je maandafspraak." },
+        { at: "datum", flow: "all", state: { pagina: "ok", datum: "ok", markup: "ok", eigen: "ok", extern: "ok", ronde: "ok", systeem: "ok" }, say: "Mira's artikel stond anderhalf jaar online zonder datum. Ze zette er een **controledatum** onder, dezelfde datum in de code, en één regel over wat ze bijwerkte." },
+        { at: "markup", tag: "let-op", say: "Een datum ophogen zonder echt te controleren doe je **nooit**. Dan beweert de pagina dat hij is nagekeken, terwijl dat niet zo is." },
+        { at: "extern", say: "Ze voegde ook één verwijzing toe naar een publiek rapport, met naam, jaar en link in de tekst. Zo kan een lezer haar bewering **zelf nagaan**." },
+        { at: "ronde", say: "Om het bij te houden plant Mira **een kwartier per kwartaal** voor elke bronpagina, in haar vaste maandafspraak. Of het effect heeft, kan ze niet zeker weten, wel dat de pagina klopt." },
       ],
     },
   ],
@@ -1613,7 +1613,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "patroon",
       title: "Eén hypothese is toeval, drie is een patroon",
-      lead: "Eén concurrent zegt weinig. Kijk wat er verandert bij drie.",
+      lead: "Je ziet waarom één concurrent bekijken weinig zegt, en hoe een verschil pas bij drie concurrenten een patroon wordt.",
       intro: ["Na je nulmeting weet je wie er vaker genoemd wordt dan jij, maar nog niet waarom. De verleiding is om **één concurrent** te bekijken en het eerste verschil dat je ziet als verklaring te nemen.", "Eén verschil bij één concurrent kan toeval zijn. Pas als dezelfde factor bij meerdere concurrenten terugkomt, heb je een **patroon**. Daarom zet je drie concurrenten en jezelf in één raster, met Van Dijk Installatie als voorbeeld."],
       takeaway: "Een verschil met één concurrent is een hypothese. Komt dezelfde factor bij meer concurrenten terug, dan is het een **patroon**.",
       takeawayNote: "Trek dus geen conclusie uit de eerste concurrent die je bekijkt. Leg altijd drie naast elkaar en zoek wat steeds terugkomt: alleen een **patroon** verdient een plek in je actieplan.",
@@ -1638,7 +1638,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "kiezen",
       title: "Stap 1 en 2: drie concurrenten, één pagina elk",
-      lead: "Eerst kies je wie je vergelijkt, en welke pagina.",
+      lead: "Hier kiest Van Dijk drie concurrenten op basis van wat AI-antwoorden noemden, met per bedrijf de pagina die als bron werd gebruikt.",
       intro: ["Wie je vergelijkt, bepaalt wat je vindt. Je **concurrent in AI-antwoorden** is niet altijd het bedrijf dat je in offertes tegenkomt.", "Daarom kies je drie bedrijven op basis van wat de antwoorden in je nulmeting zeiden, en vergelijk je per bedrijf één pagina: de pagina die **als bron** werd gebruikt."],
       takeaway: "Kies concurrenten op **wat de antwoorden zeiden**, en vergelijk steeds één pagina, ook je eigen zwakke.",
       takeawayNote: "Pak je nulmeting erbij en kies je drie concurrenten uit de **antwoorden**, niet uit je offertes. Leg daarna je eigen pagina ernaast, ook als je hem liever niet laat zien: daar zit het verschil dat je zoekt.",
@@ -1668,7 +1668,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "op-de-site",
       title: "Stap 3: vier factoren op hun site",
-      lead: "Vier factoren lees je af op de pagina zelf.",
+      lead: "Je ziet vier factoren die je op de pagina zelf afleest, elk met één zin en een score, en waarom je eigen kolom het lastigst is.",
       intro: ["Vier van de zeven factoren lees je af **op de pagina zelf**: onderwerpdekking, structuur, entiteit en bewijs. Per factor schrijf je één zin over wat je ziet, en een score van 0 tot 2.", "Het lastigste is je **eigen kolom**. Je weet meer over je bedrijf dan je pagina laat zien, maar een systeem leest alleen de pagina."],
       takeaway: "Per pagina en per factor één zin en een score. **Wat niet op de pagina staat**, telt niet mee.",
       takeawayNote: "Scoor je eigen kolom alsof je de pagina voor het eerst ziet. Wat je wel weet maar niet hebt opgeschreven, is voor een systeem **onzichtbaar**, en precies dat wordt je eerste verbeterpunt.",
@@ -1701,7 +1701,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "buiten",
       title: "Stap 4 en 5: buiten hun site, en de citaties",
-      lead: "De laatste drie factoren liggen buiten de pagina.",
+      lead: "Hier kijk je buiten de pagina, naar wat anderen over een bedrijf schrijven en hoe het elders staat, en tel je hoe vaak de pagina als bron stond.",
       intro: ["Niet alles wat een bedrijf zichtbaar maakt, staat op zijn **eigen site**. Wat anderen over hem schrijven en hoe hij op andere kanalen staat, telt ook mee.", "Die twee factoren vind je door op de **bedrijfsnaam** te zoeken. De zevende factor, citaties, haal je uit je eigen metingen."],
       takeaway: "Autoriteit en vermeldingen vind je door op naam te zoeken. **Citaties** tel je in je eigen metingen.",
       takeawayNote: "Zoek vandaag op de naam van elke concurrent en noteer wat je **buiten zijn site** vindt. Zo zie je of hun voorsprong op de pagina zit of in wat anderen over hen zeggen, en dat bepaalt waar jij aan werkt.",
@@ -1729,7 +1729,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "lezen",
       title: "Stap 6: lees het raster",
-      lead: "Nu lees je het raster, en zoek je de factor die steeds terugkomt.",
+      lead: "Je leest het ingevulde raster en zoekt de factor waarop je van meer dan één concurrent verliest.",
       intro: ["Een ingevuld raster is nog **geen conclusie**. Je zoekt nu de factor waarop je van meer dan één concurrent verliest.", "Daarbij accepteer je dat sommige verschillen niet te verklaren zijn. '**Onverklaard**' is een geldige uitkomst."],
       takeaway: "Het patroon zit in de factor waarop je van **twee of drie concurrenten** verliest. Wat je niet kunt verklaren, noem je onverklaard.",
       takeawayNote: "Markeer in je raster de factor waarop je het vaakst verliest: dat is je **eerste taak**. Schrijf bij wat niet klopt eerlijk 'onverklaard', want een gok stuurt je plan de verkeerde kant op.",
@@ -1761,7 +1761,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "van-dijk",
       title: "Het raster van Van Dijk",
-      lead: "Het ingevulde raster van Van Dijk, en wat eruit kwam.",
+      lead: "Hier staat het ingevulde raster van Van Dijk, met per concurrent een ander sterk punt en één factor die steeds terugkwam.",
       intro: ["Zo pakte het raster uit bij Van Dijk. Elke concurrent bleek ergens sterk, en elk op iets anders.", "Wie maar één concurrent had bekeken, had een andere conclusie getrokken. Pas over **alle drie** heen werd het patroon zichtbaar."],
       takeaway: "Elke concurrent was ergens sterk, maar het patroon was **onderwerpdekking**. Daar ligt het werk.",
       takeawayNote: "Kijk bij je eigen raster niet naar de sterkste concurrent, maar naar wat ze **gemeen** hebben. Dat gedeelde verschil wordt de hoofdlijn van je 90-dagenplan.",
@@ -1791,7 +1791,7 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Je scoort je eigen kolom. Hoe streng ben je?",
+      lead: "Je scoort een cel in je eigen kolom, en beslist hoe streng je bent als het bewijs bestaat maar niet op de pagina staat.",
       badge: "check",
       example: {
         kind: "doc",
@@ -1816,16 +1816,16 @@ export const eenBenchmarkUitvoerenScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "De benchmark nog één keer, van keuze tot patroon.",
-      takeaway: "Drie concurrenten, zeven factoren, **één patroon**. In de volgende les zie je wat je hierbij niet kunt weten.",
+      lead: "Hier zie je de benchmark van Van Dijk nog eens, van de keuze van concurrenten tot de factor waar het werk ligt.",
+      takeaway: "Vergelijk jezelf met **drie concurrenten** op dezelfde factoren, en zoek de factor waarop je van meer dan één verliest. In de volgende les zie je wat je hierbij niet kunt weten.",
       takeawayNote: "Gebruik het raster elke keer dat je opnieuw meet. Zo zie je of je **achterstand** op de patroonfactor kleiner wordt, en weet je of je werk effect heeft.",
       badge: "samenvatting",
       body: ["Drie concurrenten, gekozen op wat de antwoorden zeiden. Per concurrent één pagina. Zeven factoren, waaronder onderwerpdekking (in het vak topical authority), 28 cellen, elk een waarneming en een score. Dezelfde strengheid voor jezelf. Het patroon zit in de factor waarop je tegen twee of drie verliest, niet in één concurrent. Onverklaard is een geldige uitkomst. Niet opvullen met een gok. Herhaal het raster per kwartaal met dezelfde concurrenten en pagina's."],
       story: [
-        { at: "concurrenten", flow: "all", state: { baseline: "ok", concurrenten: "ok", paginas: "ok", raster: "ok", buiten: "ok", citaties: "ok", patroon: "ok" }, say: "Drie concurrenten, gekozen op **wat de antwoorden zeiden**, met per concurrent één pagina." },
-        { at: "raster", say: "Zeven factoren, 28 cellen, elk met een waarneming en een score. **Dezelfde strengheid** voor jezelf." },
-        { at: "patroon", tag: "definitie", say: "Het **patroon** zit in de factor waarop je van twee of drie verliest, niet in één concurrent." },
-        { at: "patroon", tag: "let-op", say: "**Onverklaard** is een geldige uitkomst. Vul het niet op met een gok." },
+        { at: "concurrenten", flow: "all", state: { baseline: "ok", concurrenten: "ok", paginas: "ok", raster: "ok", buiten: "ok", citaties: "ok", patroon: "ok" }, say: "Van Dijk koos drie concurrenten op basis van **wat de AI-antwoorden noemden**, niet op wie het in offertes tegenkwam. Per concurrent vergeleek het bedrijf de pagina die als bron werd gebruikt." },
+        { at: "raster", say: "Elke pagina kreeg op zeven factoren een zin en een score. Van Dijk scoorde de eigen pagina **net zo streng**: wat niet op de pagina staat, telt niet mee." },
+        { at: "patroon", tag: "definitie", say: "Elke concurrent was ergens anders sterk. Pas over alle drie heen werd het **patroon** zichtbaar: Van Dijk verloor vooral op hoe breed zijn pagina's het onderwerp behandelen." },
+        { at: "patroon", tag: "let-op", say: "Een verschil dat Van Dijk niet kon verklaren, bleef **onverklaard** in het raster staan, in plaats van te worden opgevuld met een gok." },
       ],
     },
   ],
@@ -1862,7 +1862,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "onverklaard",
       title: "Een cel met 'onverklaard'",
-      lead: "In Mira's benchmark staat een rij die niet klopt.",
+      lead: "Je ziet een concurrent in Mira's raster die nergens beter scoort en toch vaker als bron wordt gekozen, en de neiging om dat gat te vullen.",
       intro: ["Soms laat je benchmark iets zien wat je **niet kunt verklaren**. Bij Mira Coaching scoort een concurrent op alle zeven factoren gelijk of lager, en toch wordt hij vaker als bron gekozen: acht keer tegen haar vijf.", "Dat voelt als een gat dat gevuld moet worden. En er zijn partijen die het graag voor je vullen, met een verklaring en een **garantie**."],
       takeaway: "Soms kun je een verschil niet verklaren. Dat is een uitkomst, **geen gat** dat je moet opvullen.",
       takeawayNote: "Kom je zo'n verschil tegen, schrijf het dan op als **onverklaard** en ga door met je plan. Zo voorkom je dat iemand met een mooi verhaal je tijd en budget de verkeerde kant op stuurt.",
@@ -1888,7 +1888,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "buiten-zicht",
       title: "Vier dingen buiten je zicht",
-      lead: "Je ziet wat een assistent antwoordt, maar niet hoe hij tot dat antwoord komt.",
+      lead: "Hier zie je vier dingen die je van buiten niet kunt zien aan een AI-assistent, en waarom dat aan het systeem ligt en niet aan je meting.",
       intro: ["Je ziet wat een AI-assistent antwoordt, maar niet **hoe hij tot dat antwoord komt**. Google schrijft zelf dat zijn AI-functies verschillende modellen en technieken kunnen gebruiken, en per vraag meerdere deelzoekopdrachten kunnen uitvoeren.", "Daardoor blijven vier dingen buiten je zicht. Dat ligt **niet aan je meetmethode**, maar aan het systeem waar je naar kijkt."],
       takeaway: "Vier dingen blijven **buiten je zicht**. Dat ligt niet aan je methode, maar aan het systeem waar je naar kijkt.",
       takeawayNote: "Twijfel dus niet aan je meting als antwoorden per dag verschillen. Herhaal je vragen en kijk naar de **lijn over meerdere rondes**, niet naar één antwoord.",
@@ -1918,7 +1918,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "niveaus",
       title: "Drie zekerheidsniveaus",
-      lead: "Elke bewering over GEO krijgt een van drie niveaus.",
+      lead: "Je ziet beweringen over vindbaarheid in AI-antwoorden verdeeld in drie niveaus, met steeds dezelfde vraag: kan iemand dit controleren?",
       intro: ["Over GEO, Generative Engine Optimization, wordt veel beweerd. Sommige beweringen kun je zelf nagaan, andere klinken logisch maar zijn **niet bevestigd**, en weer andere kan niemand controleren.", "Daarom geef je elke bewering een van drie niveaus: **weten, aannemelijk of gissen**. De toets is steeds dezelfde vraag: kan iemand dit controleren?"],
       takeaway: "Vraag bij elke bewering eerst: kan iemand dit **controleren**?",
       takeawayNote: "Leg de volgende tip over AI-zoeken die je leest langs deze toets. Kun je het zelf **controleren**, dan neem je het serieus; kan niemand dat, dan laat je het liggen.",
@@ -1952,7 +1952,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "plan",
       title: "Wat in je plan hoort",
-      lead: "Welke niveaus horen in je 90-dagenplan?",
+      lead: "Hier zie je welke van de drie niveaus in je plan voor de komende negentig dagen komen, en welke je eruit laat.",
       intro: ["De niveaus bepalen wat er in je **90-dagenplan** komt, je actieplan voor de komende drie maanden.", "Wat je weet, doe je. Wat aannemelijk is, doe je ook, omdat het lezers en zoekmachines helpt. Wat gissen is, **blijft eruit**."],
       takeaway: "Weten en aannemelijk gaan in je plan, **gissen niet**, hoe overtuigend het ook klinkt.",
       takeawayNote: "Loop je actielijst na en zet bij elke taak het niveau. Wat **gissen** blijkt, schrap je, zodat je tijd naar werk gaat waarvan je achteraf kunt zien of het iets deed.",
@@ -1980,7 +1980,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "verkocht",
       title: "Gissen, verkocht als weten",
-      lead: "Soms wordt gissen verkocht als weten. Zo herken je dat.",
+      lead: "Je leest een mail die Mira kreeg van een bureau, en leert de signalen herkennen van een gok die als zekerheid wordt verkocht.",
       intro: ["Gissen wordt soms verkocht als weten, met een stellige toon en een **garantie**. Google waarschuwt daar zelf voor: niemand kan een eerste plek in Google garanderen.", "Voor vermeldingen in AI-antwoorden geldt hetzelfde. In deze stap herken je de **signalen** aan de hand van een mail die Mira kreeg."],
       takeaway: "Een garantie, één geheime factor of een methode die je niet kunt controleren: dat is **gissen, verkocht als weten**.",
       takeawayNote: "Krijg je zo'n aanbod, vraag dan naar het **meetprotocol**: hoe kun jij zelf controleren wat het oplevert? Zonder antwoord daarop koop je een gok.",
@@ -2013,7 +2013,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "mira",
       title: "Mira laat de cel staan",
-      lead: "Wat Mira met de onverklaarde cel deed.",
+      lead: "Hier zie je wat Mira met de onverklaarde cel deed, en wat er twee meetrondes later veranderd was.",
       intro: ["Wat deed Mira met de cel die ze niet kon verklaren? Ze **liet hem staan**, met een datum, en veranderde niets aan haar plan.", "Twee meetrondes later zag het beeld er **anders** uit, zonder dat iemand iets aan de pagina's had gedaan."],
       takeaway: "Een onverklaard verschil **laat je staan, met datum**. Werk dat je wel kunt controleren, kan na verloop van tijd zichtbaar worden.",
       takeawayNote: "Zet bij elk onverklaard verschil de **datum** en meet de volgende ronde opnieuw. Houd intussen je plan vast: werk dat je kunt controleren, hoeft niet te wachten op een verklaring.",
@@ -2048,7 +2048,7 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Een onverklaard verschil in jouw raster. Wat doe je?",
+      lead: "Je ziet een verschil in je eigen raster dat je niet kunt verklaren, en beslist wat je opschrijft.",
       badge: "check",
       example: {
         kind: "doc",
@@ -2073,16 +2073,16 @@ export const watJeNietKuntWetenScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "Wat je wel en niet kunt weten, op een rij.",
-      takeaway: "Weten en aannemelijk in je plan, **gissen eruit**. In de volgende module zet je alles om in een complete GEO-audit.",
+      lead: "Hier zie je nog eens wat Mira wel en niet kon weten, en hoe ze daarmee omging in haar plan.",
+      takeaway: "Zet in je plan alleen wat je weet of wat aannemelijk is, en laat **een onverklaard verschil** met datum staan. In de volgende module zet je alles om in een complete audit.",
       takeawayNote: "Neem deze drie niveaus mee naar elk gesprek over AI-zoeken, ook met bureaus. Vraag steeds of iets te **controleren** is; zo blijft je plan gebouwd op wat werkt.",
       badge: "samenvatting",
       body: ["Bij answer engines blijven de weging, de trainingsdata, de context van de vraagsteller en de veranderingen buiten zicht. Dat is een eigenschap van het systeem, geen fout in je methode. Elke GEO-bewering krijgt een niveau: weten, aannemelijk, gissen. De eerste twee gaan in je plan; de derde niet. Een onverklaard verschil laat je staan, met datum, en je meet de volgende ronde opnieuw. Garanties op vermelding zijn gissen, verkocht als weten."],
       story: [
-        { at: "assistent", flow: "all", state: { jij: "ok", assistent: "idle", weten: "ok", aannemelijk: "ok", gissen: "warn", plan: "ok", bureau: "idle" }, say: "Weging, trainingsdata, de context van de vraagsteller en veranderingen blijven buiten zicht. Dat is **geen fout** in je methode." },
-        { at: "weten", tag: "definitie", say: "Elke bewering krijgt een niveau: **weten, aannemelijk of gissen**. Alleen de eerste twee gaan in je plan." },
-        { at: "jij", say: "Een onverklaard verschil laat je staan, **met datum**, en je meet de volgende ronde opnieuw." },
-        { at: "bureau", tag: "let-op", say: "Een **garantie** op vermelding is gissen, verkocht als weten." },
+        { at: "assistent", flow: "all", state: { jij: "ok", assistent: "idle", weten: "ok", aannemelijk: "ok", gissen: "warn", plan: "ok", bureau: "idle" }, say: "Een concurrent van Mira scoorde nergens beter en werd toch vaker als bron gekozen. Hoe een assistent weegt, wat hij al wist en wat er verandert, kun je **van buiten niet zien**. Dat is geen fout in je meting." },
+        { at: "weten", tag: "definitie", say: "Daarom gaf Mira elke bewering een niveau: **weten, aannemelijk of gissen**. Wat iemand kan controleren of aannemelijk is, ging in haar plan. Gissen bleef eruit." },
+        { at: "jij", say: "Mira schreef 'onverklaard' met een datum in de cel en veranderde haar plan niet. **Twee rondes later** stond de concurrent nog maar in twee van de zestig antwoorden, zonder dat zijn pagina veranderde." },
+        { at: "bureau", tag: "let-op", say: "Een bureau bood haar een verklaring met **garantie** aan. Zo'n garantie op vermelding is gissen dat als weten wordt verkocht, want niemand kan dat beloven." },
       ],
     },
   ],
@@ -2120,7 +2120,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "verzamelen",
       title: "Stap 1: alle bevindingen op één lijst",
-      lead: "Eerst zet je alles wat je vond op één lijst.",
+      lead: "Je ziet alle 22 bevindingen van Studio Noord uit vier onderzoeken op één lijst, nog voordat er iets gekozen wordt.",
       intro: ["Na de GEO-audit, de benchmark, de nulmeting en de kanalencheck heb je veel bevindingen. Bij Studio Noord waren het er 22. Dat voelt als veel werk, maar het is **nog geen plan**.", "Een bevinding zegt wat er mis is, niet wat je eraan doet of wanneer. Daarom zet je eerst alles op **één lijst**, zonder al te kiezen."],
       takeaway: "Verzamel alle bevindingen uit vier bronnen op **één lijst**. Een bevinding is nog geen taak.",
       takeawayNote: "Open vandaag één document en zet er alle bevindingen uit je vier bronnen onder elkaar in. Kies nog niets: pas met **alles op één lijst** kun je straks op gewicht kiezen in plaats van op geheugen.",
@@ -2150,7 +2150,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "herschrijven",
       title: "Stap 2: herschrijf elke bevinding als taak",
-      lead: "Een bevinding zegt wat er mis is. Een taak zegt wat er straks staat.",
+      lead: "Hier wordt elke bevinding herschreven tot een taak, met wat er straks staat en hoe een ander kan zien dat het klaar is.",
       intro: ["'Beschrijving verbeteren' kan **eindeloos** doorgaan. Je weet nooit wanneer het af is, en een ander kan het niet controleren.", "Een taak zegt wat er straks staat en **hoe je controleert** dat het klaar is. In deze stap herschrijf je bevindingen tot zulke taken."],
       takeaway: "Een taak is af als iemand anders kan **controleren dat hij af is**.",
       takeawayNote: "Herschrijf je bevindingen met de zin '**af als**' erachter. Lukt dat niet, dan is het nog geen taak, en kan niemand anders hem voor je oppakken.",
@@ -2175,7 +2175,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "impact",
       title: "Stap 3: impact en inspanning",
-      lead: "Elke taak krijgt een impact en een inspanning.",
+      lead: "Je ziet elke taak een score krijgen voor wat hij oplevert en wat hij kost, en waarom wat hij oplevert altijd voorgaat.",
       intro: ["Niet elke taak is even belangrijk. Sommige veranderen wat een systeem over je **begrijpt**, andere maken je site alleen netter.", "Daarom geef je elke taak twee scores: **impact en inspanning**. Impact gaat altijd voor. Een quick win is een taak die weinig kost en veel oplevert; een taak die alleen snel is, hoort daar niet bij."],
       takeaway: "**Impact** gaat vóór inspanning. Een snelle kleine taak hoort niet bovenaan.",
       takeawayNote: "Geef elke taak twee scores en zet de **impact** eerst. Laat je niet verleiden door wat snel af is: een taak die niets verandert aan hoe een systeem je begrijpt, wacht.",
@@ -2207,7 +2207,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "lessen",
       title: "Stap 4: koppel elke taak aan een les",
-      lead: "Bij elke taak schrijf je waar de uitleg staat.",
+      lead: "Hier krijgt elke taak de module waar de uitleg staat, zodat ook iemand anders hem kan uitvoeren.",
       intro: ["Een plan dat alleen jij begrijpt, **loopt vast** zodra iemand anders het moet uitvoeren, of zodra je zelf vergeten bent waarom een taak erop stond.", "Daarom zet je bij elke taak de **module** waar de uitleg staat."],
       takeaway: "Met een les erbij kan ook **iemand anders** de taak uitvoeren, of jijzelf over twee maanden.",
       takeawayNote: "Zet achter elke taak de **module** met de uitleg. Dan kan je webbouwer of collega hem oppakken zonder jou te bellen, en weet jij later nog waarom hij op de lijst stond.",
@@ -2235,7 +2235,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "rangschikken",
       title: "Stap 5: rangschik, dateer, schrap",
-      lead: "Nu maak je van de lijst een plan: rangschikken, dateren, schrappen.",
+      lead: "Je ziet de takenlijst op volgorde gezet, elke taak met een datum, en wat niet in negentig dagen past bewust geparkeerd.",
       intro: ["Een lange lijst taken zonder datum voelt als een plan, maar werkt als een **wensenlijst**. Wat geen moment heeft, gebeurt meestal niet.", "Daarom rangschik je, geef je elke taak een datum of blok, en **schrap** je wat niet in negentig dagen past."],
       takeaway: "Een plan met **tien gedateerde taken** werkt beter dan een lijst met veertig. Wat niet past, parkeer je bewust.",
       takeawayNote: "Geef je drie belangrijkste taken vandaag een **datum en een eigenaar**. Zet de rest in blokken en parkeer bewust wat niet past, zodat je plan uitgevoerd wordt in plaats van bewaard.",
@@ -2261,7 +2261,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "studio-noord",
       title: "Studio Noord: van 22 naar 12",
-      lead: "Het plan van Studio Noord: van 22 bevindingen naar 12 taken.",
+      lead: "Hier staat het plan van Studio Noord: van 22 bevindingen naar 12 taken, met bovenaan de taken die het meest opleveren.",
       intro: ["Zo pakte het uit bij Studio Noord: van 22 bevindingen naar 17 taken, waarvan er 12 in het plan kwamen.", "Kijk vooral naar wat bovenaan staat, en naar wat **bewust** na dag 90 is geparkeerd."],
       takeaway: "**Hoge impact bovenaan**, elke taak met een les en een moment, en wat niet past bewust na dag 90.",
       takeawayNote: "Leg je eigen plan naast dat van Studio Noord: staat **hoge impact** bovenaan en heeft elke taak een moment? Wat geparkeerd is, ben je niet kwijt, het komt na dag 90 terug.",
@@ -2292,7 +2292,7 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Twee taken strijden om de bovenste plek.",
+      lead: "Twee taken strijden om de bovenste plek. Je beslist welke voorgaat: de taak die veel oplevert of de taak die snel klaar is.",
       badge: "check",
       example: {
         kind: "table",
@@ -2319,16 +2319,16 @@ export const vanAuditNaarActieplanScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "Van bevinding naar plan, nog één keer.",
-      takeaway: "**Controleerbare taken**, impact eerst, elk met een les, een eigenaar en een datum. In de volgende les meet je je eerste AI-verkeer.",
+      lead: "Hier zie je nog eens hoe Studio Noord van een lange lijst bevindingen naar een plan voor negentig dagen kwam.",
+      takeaway: "Maak van elke bevinding een **controleerbare taak**, zet wat het meest oplevert bovenaan, en geef elke taak een les, een eigenaar en een datum. In de volgende les meet je je eerste AI-verkeer.",
       takeawayNote: "Je plan is klaar als een ander het kan uitvoeren zonder jou iets te vragen. Leg het daarom voor aan iemand en kijk of hij bij elke taak weet **wat, wie en wanneer**.",
       badge: "samenvatting",
       body: ["Vier bronnen, één lijst: GEO-audit, benchmark, nulmeting en kanalencheck. Bevindingen worden taken met een controleerbaar resultaat. Impact gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is. Een quick win is weinig moeite met veel effect; een taak die alleen snel is, hoort in de gaten. Elke taak een les, een eigenaar en een datum of blok. Schrappen tot het past."],
       story: [
-        { at: "lijst", flow: "all", state: { bronnen: "ok", lijst: "ok", taken: "ok", lessen: "ok", matrix: "ok", plan: "ok", later: "idle" }, say: "Vier bronnen, **één lijst**. Elke bevinding wordt een taak met een resultaat dat een ander kan controleren." },
-        { at: "matrix", tag: "let-op", say: "**Impact** gaat vóór inspanning: entiteit en vindbaarheid eerst, ook als het meer werk is. Een taak die alleen snel is, is geen quick win en hoort in de gaten." },
-        { at: "plan", say: "Elke taak een les, een **eigenaar** en een datum of blok." },
-        { at: "later", say: "**Schrap** tot het past. Wat overblijft, staat bewust na dag 90." },
+        { at: "lijst", flow: "all", state: { bronnen: "ok", lijst: "ok", taken: "ok", lessen: "ok", matrix: "ok", plan: "ok", later: "idle" }, say: "Studio Noord had 22 bevindingen uit vier onderzoeken. Die kwamen op **één lijst**, en elke bevinding werd een taak met een resultaat dat een ander kan controleren." },
+        { at: "matrix", tag: "let-op", say: "De taken gingen op volgorde van **wat ze opleveren**. Dezelfde bedrijfsbeschrijving op zes kanalen kwam bovenaan, en klusjes die alleen snel klaar waren, kwamen later." },
+        { at: "plan", say: "Elke taak kreeg de module waar de uitleg staat, een **eigenaar** en een datum of blok. Zo kan ook de webbouwer een taak oppakken zonder te bellen." },
+        { at: "later", say: "Wat niet in negentig dagen paste, **schrapte** het bureau bewust en zette het na dag 90. Van de 17 taken kwamen er 12 in het plan." },
       ],
     },
   ],
@@ -2364,7 +2364,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "probleem",
       title: "Komt er nu al iets binnen?",
-      lead: "Iemand klikt vanuit een AI-antwoord door naar je site. Staat dat al in je rapport?",
+      lead: "Je ziet iemand vanuit een AI-antwoord doorklikken naar de site van Mira Coaching, en waar dat bezoek in je analysetool terechtkomt.",
       intro: ["Iemand vraagt een AI-assistent om een coach, het antwoord noemt Mira Coaching met een link, en hij klikt door. Zo'n bezoek komt in je analysetool terecht, maar je ziet het **pas als je ernaar zoekt**.", "In Google Analytics 4 heet zo'n bezoek een **referral**: de browser stuurt mee van welke site de bezoeker kwam. In deze les vind je die bezoeken in vijf minuten, met een rapport dat er al is."],
       takeaway: "Bezoek uit AI-assistenten staat misschien al in je analysetool. Je hebt er alleen **nog niet naar gezocht**.",
       takeawayNote: "Open vandaag je analysetool en kijk. De meeste ondernemers weten niet dat dit **verkeer** al binnenkomt, en zonder dat eerste getal kun je later niet laten zien wat je werk oplevert.",
@@ -2393,7 +2393,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "rapport",
       title: "Stap 1: verkeersrapport, Sessiebron, 90 dagen",
-      lead: "Je gebruikt een rapport dat er al is, met twee instellingen.",
+      lead: "Hier zie je het standaard verkeersrapport in Google Analytics 4, met twee instellingen die AI-assistenten als bron zichtbaar maken.",
       intro: ["Je hoeft niets te bouwen. Het **standaard verkeersrapport** in Google Analytics 4 laat al zien waar je bezoekers vandaan komen, alleen gegroepeerd in brede kanalen zoals Organic Search en Direct.", "Met **twee instellingen** maak je de AI-assistenten zichtbaar: een andere dimensie en een langere periode."],
       takeaway: "Je hoeft **niets te bouwen**: het standaard verkeersrapport, op Sessiebron en 90 dagen.",
       takeawayNote: "Zet het rapport vandaag één keer goed en bewaar het als favoriet. Dan kost je **maandelijkse meting** daarna nog maar een paar minuten.",
@@ -2424,7 +2424,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "zoeken",
       title: "Stap 2: zoek vijf keer",
-      lead: "Typ vijf namen in het zoekvak, en schrijf op wat je ziet.",
+      lead: "Je ziet vijf namen van AI-assistenten in het zoekvak van het rapport, met per naam het aantal bezoeken dat je opschrijft.",
       intro: ["Nu zoek je de assistenten op. Elke assistent verschijnt in het rapport onder een eigen **bronnaam**, zoals chatgpt.com of perplexity.ai.", "Je typt vijf namen in het zoekvak en schrijft per naam het aantal sessies op. Een **sessie** is in Google Analytics één bezoek aan je site, met alles wat de bezoeker in die tijd doet."],
       takeaway: "Noteer per bron het aantal sessies. **Nul** is ook een meting.",
       takeawayNote: "Schrijf ook de nullen op. Een nul vandaag is je **vertrekpunt**, en pas daartegen zie je over een paar maanden of er iets beweegt.",
@@ -2456,7 +2456,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "noteren",
       title: "Stap 3: noteer één regel, met 'minstens'",
-      lead: "Je eerste meting past in één regel, met één belangrijk woord.",
+      lead: "Hier past je eerste meting in één regel, en zie je waarom er 'minstens' voor het getal staat.",
       intro: ["Je eerste meting past in **één regel**: datum, periode, per bron het aantal en het totaal. Daarmee heb je een vertrekpunt, waar je over een maand de volgende regel onder zet.", "Eén woord maakt de regel eerlijk: '**minstens**'. Het rapport ziet maar een deel van wat AI-assistenten je opleveren."],
       takeaway: "Schrijf '**minstens**' voor het getal. Het rapport ziet maar een deel van wat AI-assistenten opleveren.",
       takeawayNote: "Zet 'minstens' ook in elk overzicht dat je met anderen deelt. Zo beloof je niemand te veel, en meet je **zichtbaarheid** in antwoorden apart van het verkeer.",
@@ -2487,7 +2487,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "mira",
       title: "Mira, in zes minuten",
-      lead: "Mira had module 6 overgeslagen. Dit deed ze in zes minuten.",
+      lead: "Je ziet hoe Mira in zes minuten haar eerste getal had, en wat er gebeurde toen ze het naast verhalen van cliënten legde.",
       intro: ["Mira had de uitgebreide module over meten overgeslagen. Ze werkt alleen en had geen tijd voor segmenten en dashboards. Met deze snelle meting had ze in **zes minuten** haar eerste getal.", "Interessanter is wat er gebeurde toen ze dat getal naast iets anders legde: **wat cliënten zelf vertelden**."],
       takeaway: "Het getal uit het rapport is een **ondergrens**. Wat klanten zelf vertellen, laat zien hoeveel het mist.",
       takeawayNote: "Vraag nieuwe klanten in het eerste gesprek hoe ze je vonden, en noteer het op een aparte regel. Zo zie je hoeveel AI-assistenten je opleveren **buiten** wat het rapport kan zien.",
@@ -2517,7 +2517,7 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "Mira's regel staat er. Waarom staat er dat ene woord voor?",
+      lead: "Mira's regel staat er, met één woord voor het getal. Je legt uit waarom dat woord nodig is.",
       badge: "check",
       example: {
         kind: "doc",
@@ -2541,15 +2541,15 @@ export const meetVandaagJeEersteAiReferralTrafficScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "De meting van vijf minuten, nog één keer.",
-      takeaway: "**Eén regel**, met datum en 'minstens'. In het eindproject zet je al je metingen bij elkaar.",
+      lead: "Hier zie je Mira's snelle meting nog eens, van het rapport tot de eerste regel in haar overzicht.",
+      takeaway: "Je eerste meting is **één regel** met datum en 'minstens' voor het getal. In het eindproject zet je al je metingen bij elkaar.",
       takeawayNote: "Zet nu in je agenda wanneer je de **tweede regel** schrijft, over een maand. Eén meting is een vertrekpunt; pas de herhaling laat zien of je werk effect heeft.",
       badge: "samenvatting",
       body: ["Eén standaardrapport, Sessiebron als dimensie, 90 dagen, vijf zoekopdrachten. Zes minuten. AI-bezoek met een link heet een referral; het rapport herkent het aan de referrer. Nul is ook een meting. Schrijf 'minstens' voor elk getal. Het getal mist zero-click-antwoorden, bezoek zonder referrer en klikken uit AI Overviews; daarom meet je zichtbaarheid apart. Dit is de eerste regel van je nulmeting van AI-verkeer. De tweede komt over een maand."],
       story: [
-        { at: "rapport", flow: "all", state: { rapport: "ok", zoekvak: "ok", regel: "ok", mist: "warn" }, say: "Eén standaardrapport, **Sessiebron** als dimensie, 90 dagen, en vijf zoekopdrachten. Nul is ook een meting." },
-        { at: "mist", tag: "let-op", say: "Het getal mist zero-click-antwoorden, bezoek zonder referrer en klikken uit AI Overviews. Daarom schrijf je '**minstens**', en meet je zichtbaarheid apart." },
-        { at: "regel", say: "Dit is de **eerste regel** van je nulmeting van AI-verkeer. De tweede komt over een maand." },
+        { at: "rapport", flow: "all", state: { rapport: "ok", zoekvak: "ok", regel: "ok", mist: "warn" }, say: "Mira had geen tijd voor dashboards. Ze opende het standaard verkeersrapport, zette het op **Sessiebron** en 90 dagen, en zocht vijf namen van assistenten. Een bron met nul bezoeken telde ook." },
+        { at: "mist", tag: "let-op", say: "Het rapport mist bezoek zonder herkomst, antwoorden waarop niemand doorklikt en klikken uit AI Overviews. Daarom schreef ze '**minstens 14**', en meet ze zichtbaarheid apart." },
+        { at: "regel", say: "Die ene regel is het begin van haar meting van AI-verkeer. Over een maand schrijft ze de **tweede regel** eronder, op precies dezelfde manier." },
       ],
     },
   ],
@@ -2587,7 +2587,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "een-document",
       title: "Zeven onderdelen, één document",
-      lead: "Geen nieuw werk: alles wat je al maakte, op één plek.",
+      lead: "Je ziet alles wat je in de cursus maakte samenkomen in één plan met zeven onderdelen en één meetoverzicht, zonder nieuw werk.",
       intro: ["Je hebt in deze cursus veel gemaakt: drie nulmetingen, een benchmark, een GEO-audit en een actieplan. Verspreid over losse documenten raken die **uit elkaar**, en over drie maanden weet niemand meer hoe ze samenhangen.", "Dit eindproject maakt er één **vindbaarheidsplan** van: zeven onderdelen in één document, plus één meetdashboard. Geen nieuw werk, wel een vorm die een ander kan lezen en jij elke maand kunt herhalen."],
       takeaway: "Het systeem is alles wat je al hebt, in een vorm die een ander kan lezen en jij **kunt herhalen**.",
       takeawayNote: "Zet je losse documenten deze week in één **vindbaarheidsplan**. Dan kan een collega of webbouwer ermee verder, en hoef je elke maand alleen de nieuwe cijfers bij te werken.",
@@ -2623,7 +2623,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "baselines",
       title: "Stap 1 tot 3: drie nulmetingen",
-      lead: "De eerste drie onderdelen zijn je nulmetingen.",
+      lead: "Hier staan de drie nulmetingen naast elkaar, elk met een eigen schrijfwijze zodat niemand de getallen door elkaar haalt.",
       intro: ["De eerste drie onderdelen zijn je nulmetingen: het organische verkeer, het AI-verkeer en je zichtbaarheid in AI-antwoorden. Ze meten **drie verschillende dingen**.", "Daarom krijgt elk getal een **eigen schrijfwijze**. Zo haalt niemand 312 sessies en 12 van 60 metingen door elkaar."],
       takeaway: "Elke nulmeting heeft een **eigen schrijfwijze**, zodat niemand de getallen door elkaar haalt.",
       takeawayNote: "Schrijf elk getal steeds op dezelfde manier: sessies met 'minstens', zichtbaarheid als '**x van 60**'. Zo leest iedereen je cijfers goed, ook jijzelf over drie maanden.",
@@ -2654,7 +2654,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "benchmark-audit",
       title: "Stap 4 en 5: benchmark en audit",
-      lead: "Dan de benchmark en de audit, elk met een eigen rol.",
+      lead: "Je ziet de vergelijking met concurrenten en de controle van je eigen pagina's, en waarom een auditscore geen rapportcijfer is.",
       intro: ["De benchmark en de GEO-audit kijken allebei naar pagina's, maar met een **ander doel**. De benchmark vergelijkt je met concurrenten. De audit meet je eigen pagina's tegen een vaste checklist.", "Het risico is dat iemand een auditscore leest als **rapportcijfer** of als ranking. Eén zin uitleg voorkomt dat."],
       takeaway: "Koppel de benchmark aan je meting, en lees de auditscore als **meetlat** voor je pagina's, niet als uitslag.",
       takeawayNote: "Zet bij elke auditscore een datum en één zin uitleg voordat je hem deelt. Zo leest niemand er een **ranking** in, en vergelijk je alleen met je eigen eerdere scores.",
@@ -2685,7 +2685,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "plan",
       title: "Stap 6: het plan in drie blokken",
-      lead: "Het plan in drie blokken, met per blok wat er zou moeten bewegen.",
+      lead: "Hier is het werk verdeeld over drie blokken van dertig dagen, met per blok vooraf opgeschreven welke meting zou moeten bewegen.",
       intro: ["Een plan **zonder verwachting** kun je achteraf niet toetsen. Wat er ook gebeurt, je vindt altijd een verhaal dat erbij past.", "Daarom verdeel je het werk over drie blokken van **dertig dagen**, en schrijf je per blok vooraf op welke meting zou moeten bewegen."],
       takeaway: "Schrijf per blok **vooraf** op welke meting moet bewegen. Dan kun je later toetsen of het klopte.",
       takeawayNote: "Schrijf voor je begint achter elk blok welke meting moet bewegen. Komt de **verwachting** niet uit, dan weet je waar je je plan moet bijstellen in plaats van een verhaal te zoeken dat past.",
@@ -2714,7 +2714,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "dashboard",
       title: "Stap 7: het meetdashboard",
-      lead: "Het laatste onderdeel: één rij per maand.",
+      lead: "Je ziet het meetoverzicht met één rij per maand en vijf losse getallen, en waarom je die niet samenvoegt tot één score.",
       intro: ["Het laatste onderdeel is het **meetdashboard**: één rij per maand, vijf kolommen. Het is verleidelijk om die vijf getallen samen te vatten in één score.", "Doe dat niet. Verkeer en zichtbaarheid kunnen **tegengesteld** bewegen, en juist dat verschil vertelt je iets."],
       takeaway: "Vijf losse getallen per maand, en **conclusies pas na drie rijen**.",
       takeawayNote: "Vul elke maand één rij en trek pas na drie rijen een conclusie. Kijk vooral waar verkeer en zichtbaarheid **uit elkaar** lopen: daar zit het verhaal.",
@@ -2747,7 +2747,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "studio-noord",
       title: "Het systeem van Studio Noord",
-      lead: "Wat het systeem van Studio Noord na drie maanden liet zien.",
+      lead: "Hier zie je het plan van Studio Noord na drie maanden, en welke verwachting niet uitkwam.",
       intro: ["Zo zag het systeem van Studio Noord er na drie maanden uit. Vermelding en citatie stegen, en de nieuwe clusterpagina's werden geciteerd.", "Maar niet elke verwachting kwam uit. Omdat die vooraf **op papier** stond, is ook dat zichtbaar."],
       takeaway: "Niet elke verwachting komt uit. Omdat ze **vooraf op papier** stond, zie je welke niet.",
       takeawayNote: "Een verwachting die niet uitkomt, is geen mislukking maar **informatie**. Gebruik haar om je volgende blok bij te stellen in plaats van door te gaan op gevoel.",
@@ -2774,7 +2774,7 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
-      lead: "De overdrachtstest: kan iemand anders je plan uitvoeren?",
+      lead: "Je ziet een taak die niet over te dragen is aan iemand anders, en zoekt wat eraan ontbreekt.",
       badge: "check",
       example: {
         kind: "doc",
@@ -2798,8 +2798,8 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
     {
       id: "samen",
       title: "Samengevat",
-      lead: "Het hele systeem, nog één keer.",
-      takeaway: "Zeven onderdelen, vijf losse getallen en een plan met **verwachtingen vooraf**. Op dag 91 doe je de audit opnieuw.",
+      lead: "Hier zie je het vindbaarheidsplan van Studio Noord nog eens als geheel, met de tests die het moet halen voordat het af is.",
+      takeaway: "Breng alles samen in één plan met **verwachtingen vooraf** en vijf losse getallen per maand. Op dag 91 doe je de audit opnieuw.",
       takeawayNote: "Zet dag 91 nu in je agenda voor een nieuwe audit, en houd elke maand je **dashboardrij** bij. Zo groeit dit document mee met je bedrijf in plaats van in een map te verdwijnen.",
       badge: "samenvatting",
       body: [
@@ -2807,10 +2807,10 @@ export const eindprojectAiSearchGrowthSystemScene = buildScene({
         "Drie tests voor het af is. Overdracht: iemand die de cursus niet volgde, kan taak 1 van blok 1 uitvoeren zonder jou iets te vragen. Maand: met alleen het document als uitleg vul je in dertig minuten de tweede rij van het dashboard. Bewijs: elk cijfer en elke bewering kan iemand controleren. Her-audit op dag 91.",
       ],
       story: [
-        { at: "visibility", flow: "all", state: { seo: "ok", referral: "ok", visibility: "ok", benchmark: "ok", audit: "ok", plan: "ok", dashboard: "ok" }, say: "Zeven onderdelen, **één document**, één dashboard. Geen nieuw werk, maar alles op één plek in een vorm die je kunt herhalen." },
-        { at: "dashboard", tag: "let-op", say: "Vijf getallen los van elkaar, elk met steekproef, 'minstens' of datum. Nooit één **samengesteld getal**." },
-        { at: "plan", say: "Drie blokken, met per blok de verwachte beweging, opgeschreven **voordat je begint**." },
-        { at: "audit", say: "Drie tests voor het af is. **Overdracht**: een ander kan het uitvoeren. Maand: de tweede rij lukt in dertig minuten. Bewijs: elk cijfer is te controleren. Op **dag 91** doe je de audit opnieuw." },
+        { at: "visibility", flow: "all", state: { seo: "ok", referral: "ok", visibility: "ok", benchmark: "ok", audit: "ok", plan: "ok", dashboard: "ok" }, say: "Studio Noord had nulmetingen, een benchmark, een audit en een plan in losse documenten. Het eindproject zette alles in **één document** met één meetoverzicht, zonder nieuw werk." },
+        { at: "dashboard", tag: "let-op", say: "In het overzicht staan vijf getallen per maand los van elkaar, elk met steekproef, 'minstens' of datum. Ze worden **nooit samengevoegd**, want verkeer en zichtbaarheid kunnen tegengesteld bewegen." },
+        { at: "plan", say: "Het plan heeft drie blokken van dertig dagen. Per blok staat **vooraf** welke meting zou moeten bewegen, zodat je later ziet welke verwachting niet uitkwam." },
+        { at: "audit", say: "Het plan is pas af na **drie tests**: een ander kan de eerste taak uitvoeren, de tweede maandrij lukt in dertig minuten, en elk cijfer is te controleren. Op dag 91 volgt een nieuwe audit." },
       ],
     },
   ],

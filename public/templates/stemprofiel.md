@@ -1,8 +1,13 @@
 # Stemprofiel-sjabloon
 
-*Human Ahead · Cursus 5 — AI Content Engine · Module 3 Merkstemsysteem*
+*Human Ahead · Cursus 5: Content maken met AI · Module 3 Merkstemsysteem*
 
-Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of custom assistent, en verbeter het profiel in plaats van de tekst.
+- **Waarvoor:** AI-teksten klinken als jij, zonder dat je elke tekst opnieuw moet corrigeren.
+- **Wanneer:** In module 3, vóór je content op grotere schaal laat maken. Daarna werk je het bij vanuit het logboek.
+- **Tijd:** Ongeveer anderhalf uur voor de eerste versie.
+- **Zo vul je het in:** Leg vijf eigen teksten naast elkaar en haal de regels eruit. Zet die teksten in de bijlage. Elke correctie die twee keer terugkomt, wordt een nieuwe regel.
+
+Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of eigen assistent, en verbeter het profiel in plaats van de tekst.
 
 Bedrijf: ______________________   Versie: v____   Datum: ___________   Eigenaar: ______________________
 
@@ -47,7 +52,7 @@ Eigen verboden woorden, uit je correctielogboek:
 4. ______________________
 5. ______________________
 
-Standaard don't-lijst (hoort in elk profiel; dit zijn de patronen die lezers als eerste herkennen als AI):
+Standaardlijst met don'ts (hoort in elk profiel; dit zijn de patronen die lezers als eerste herkennen als AI):
 
 - Geen aanloop vóór de kern; de eerste zin is al inhoud
 - Geen inleidende alinea die het onderwerp aankondigt
@@ -96,15 +101,15 @@ Elke regel die uit het logboek komt, krijgt waar het kan een voorbeeld.
 Volledig, met label (mail, offerte, post, website, nieuwsbrief). Gekozen op "zo klink ik", niet op prestaties. De voorbeelden doen het meeste werk; de regels de rest. Controleer dat de voorbeelden je eigen regels naleven: een regel die je eigen teksten tegenspreekt, verliest het van de voorbeelden.
 
 ```
-[TEKST 1 — label: ]
+[TEKST 1, label: ]
 
-[TEKST 2 — label: ]
+[TEKST 2, label: ]
 
-[TEKST 3 — label: ]
+[TEKST 3, label: ]
 
-[TEKST 4 — label: ]
+[TEKST 4, label: ]
 
-[TEKST 5 — label: ]
+[TEKST 5, label: ]
 ```
 
 ## Logboek van correcties

@@ -1,25 +1,31 @@
 # Betrouwbaarheidschecklist
 
-*Human Ahead · Cursus 6 — Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
+*Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
+
+- **Waarvoor:** Je workflow blijft werken als een systeem hapert, iets dubbel binnenkomt of de kosten oplopen.
+- **Wanneer:** Vóór de eerste productiedag en na elke grotere wijziging.
+- **Tijd:** Reken op een dagdeel, inclusief de zes tests.
+- **Zo vul je het in:** Vink een punt pas af als je er één regel bewijs bij kunt schrijven: waar het zit, hoe je het testte en wanneer. Wat je niet kunt onderbouwen, wordt je takenlijst.
 
 Acht onderwerpen die je toevoegt voordat een workflow in productie gaat. Elk punt krijgt niet alleen een vinkje maar één regel bewijs: waar het zit, hoe je het hebt getest, wanneer. Een punt dat je niet kunt onderbouwen, is niet afgevinkt; dat is je takenlijst voor volgende week.
 
 Workflow: ______________________   Datum: ___________   Ingevuld door: ______________________
 
-Drie soorten storingen: tijdelijk geen antwoord (retries), nooit antwoord (timeouts), twee keer binnen (ontdubbeling). Logging vertelt achteraf welke. De andere vier zijn ontwerp: goedkeuring, fallback, kosten, noodstop.
+Drie soorten storingen: tijdelijk geen antwoord (retries), nooit antwoord (time-outs), twee keer binnen (ontdubbeling). De logs vertellen achteraf welke. De andere vier zijn ontwerp: goedkeuring, fallback, kosten, noodstop.
 
 ## 1. Retries
 
-- [ ] Alleen bij tijdelijke fouten: 500, 429 en timeouts
-- [ ] Geen retry bij 401 (sleutel klopt niet) en 404 (bestaat niet); die gaan direct naar het uitzonderingspad
-- [ ] Oplopende wachttijd, bijvoorbeeld 10, 30, 90 seconden
-- [ ] Maximaal drie pogingen, daarna uitzonderingspad
+- [ ] Alleen bij tijdelijke fouten: 500, 429 en time-outs
+- [ ] 401 (sleutel klopt niet) en 404 (bestaat niet) eindigen in het uitzonderingspad; in een eigen lus krijgen ze geen retry
+- [ ] Maximaal drie pogingen, met een wachttijd ertussen, daarna uitzonderingspad
+- [ ] Ingebouwd in n8n: Retry On Fail met Max Tries 3 en Wait Between Tries 5000 ms (maximaal 5 pogingen en 5000 ms, elke keer even lang)
+- [ ] Steeds langer wachten nodig (backoff, bijvoorbeeld 10, 30, 90 seconden)? Zelf gebouwd: On Error op Continue (using error output), daarna een controle op foutcode en teller, een Wait-node en terug naar de stap
 - [ ] Alleen ingeschakeld op nodes die met externe systemen praten
 - [ ] Een retry herhaalt nooit de AI-stap, alleen de externe actie die faalde
 
-Bewijs (voorbeeld: "CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 oktober"): ______________________________________________
+Bewijs (voorbeeld: "CRM-node, Max Tries 3, 5000 ms, getest met ongeldige sleutel op 3 oktober"): ______________________________________________
 
-## 2. Logging
+## 2. Logboek
 
 - [ ] Eén logregel per run: tijdstip, uniek kenmerk, wat kwam binnen (samengevat), beslissing, actie, resultaat, duur
 - [ ] Gelogd op drie plekken: direct na ontvangst, na elke beslissing, na elke externe actie
@@ -30,11 +36,11 @@ Bewijs (voorbeeld: "CRM-node, 3x, 10/30/90 s, getest met ongeldige sleutel op 3 
 
 Bewijs: ______________________________________________
 
-## 3. Timeouts
+## 3. Time-outs
 
-- [ ] Elke node die met een extern systeem praat heeft een timeout
+- [ ] Elke node die met een extern systeem praat heeft een time-out
 - [ ] Waarde past bij het systeem: CRM-aanroep 15 tot 30 seconden, AI-stap op lange tekst 60 tot 120 seconden
-- [ ] Een timeout telt als tijdelijke fout en krijgt een retry
+- [ ] Een time-out telt als tijdelijke fout en krijgt een retry
 
 Bewijs: ______________________________________________
 
@@ -61,7 +67,7 @@ Bewijs: ______________________________________________
 
 ## 6. Fallback
 
-- [ ] Per externe actie bepaald wat er gebeurt na drie mislukte retries: wachtrij, mens of optioneel doorgaan
+- [ ] Per externe actie bepaald wat er gebeurt na drie mislukte pogingen: wachtrij, mens of optioneel doorgaan
 - [ ] Wachtrij wordt automatisch opnieuw geprobeerd (bijvoorbeeld elk uur) en is zichtbaar voor een collega
 - [ ] Wat niet kan wachten (storingsmelding, deadline) gaat ongewijzigd naar een mens met label "handmatig"
 - [ ] Alleen echt optionele stappen gaan door zonder de stap, met melding ("geen concept, schrijf zelf")
@@ -72,8 +78,8 @@ Bewijs: ______________________________________________
 
 ## 7. Kosten
 
-- [ ] Per verwerking doorgerekend in drie scenario's: normaal, lange input, piekvolume (zie het kostenrekenblad)
-- [ ] Input naar AI-stappen afgeknipt op een vast aantal tekens
+- [ ] Per verwerking doorgerekend in drie scenario's: normaal, lange invoer, piekvolume (zie het kostenrekenblad)
+- [ ] Invoer naar AI-stappen afgeknipt op een vast aantal tekens
 - [ ] Plafond per run (bij agent-stappen: maximaal tien stappen) en per dag; daarboven wachtrij en melding
 - [ ] Budgetmelding bij de AI-leverancier op het dubbele van het normale scenario
 
@@ -101,8 +107,8 @@ Zes uitzonderingen, zes schermafbeeldingen van de logregel. Dit is je regressiet
 | Noodstop op UIT | gestopt door noodstop | | |
 | Verplicht veld leeg | melding onvolledig | | |
 | Bericht dat in geen categorie past | ONZEKER, naar mens, geen concept | | |
-| Sleutel CRM tijdelijk ongeldig (401) | geen retry, uitzonderingspad | | |
-| CRM onbereikbaar (timeout) | retry, retry, retry, wachtrij plus melding | | |
+| Sleutel CRM tijdelijk ongeldig (401) | uitzonderingspad (in een eigen lus zonder retry) | | |
+| CRM onbereikbaar (time-out) | drie pogingen, dan wachtrij plus melding | | |
 
 ## Zo gebruik je dit
 

@@ -53,7 +53,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "collega",
       title: "\"Schrijf een nieuwsbrief.\" Wat krijg je?",
       badge: "probleem",
-      lead: "Je neemt een nieuwe collega aan en geeft één zin als opdracht. Kijk wat je terugkrijgt.", intro: ["Veel mensen zoeken naar de **perfecte prompt**: een formulering die het model ineens beter laat schrijven. Er gaan lijstjes met 'de beste prompts' rond, en elke week is er een nieuw trucje. Toch blijft het resultaat vaak algemeen.", "Het echte probleem zie je het best bij een **nieuwe collega**: iemand die slim is en goed kan schrijven, maar op dag één nog niets van je bedrijf weet. Geef je die één zin als opdracht, dan krijg je iets dat voor elk bedrijf had kunnen gelden."],
+      lead: "Een slimme nieuwe collega krijgt op dag één alleen 'Schrijf een nieuwsbrief'. Je ziet wat er terugkomt als je niets over je bedrijf vertelt.", intro: ["Veel mensen zoeken naar de **perfecte prompt**: een formulering die het model ineens beter laat schrijven. Er gaan lijstjes met 'de beste prompts' rond, en elke week is er een nieuw trucje. Toch blijft het resultaat vaak algemeen.", "Het echte probleem zie je het best bij een **nieuwe collega**: iemand die slim is en goed kan schrijven, maar op dag één nog niets van je bedrijf weet. Geef je die één zin als opdracht, dan krijg je iets dat voor elk bedrijf had kunnen gelden."],
       takeaway: "De collega kan schrijven. Hij weet alleen niet **voor wie, waarover of waarom**.",
       takeawayNote: "Krijg je een algemeen antwoord, kijk dan eerst naar je eigen opdracht. Vraag je af wat een **nieuwe collega** nog had willen weten, en zet dat erbij.",
       ...moments([
@@ -92,7 +92,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "model",
       title: "Precies dat gebeurt met een AI-assistent",
       badge: "idee",
-      lead: "Met een AI-assistent gebeurt precies hetzelfde.", intro: ["Een AI-assistent staat precies op de plek van die nieuwe collega. Het taalmodel kan vlot schrijven en elke toon nadoen. Wat het mist, is **kennis van jouw situatie**: je klanten, je product en hoe jij klinkt.", "Die kennis krijgt het maar op één manier: via het contextvenster, de tekst die je meegeeft. Alles wat in dat venster komt bewust samenstellen, heet in het vak **context engineering**. Een goede briefing is daar het begin van."],
+      lead: "Hier zie je dat een AI-assistent op dezelfde plek staat als die nieuwe collega. Hij kan goed schrijven, maar kent jouw situatie niet.", intro: ["Een AI-assistent staat precies op de plek van die nieuwe collega. Het taalmodel kan vlot schrijven en elke toon nadoen. Wat het mist, is **kennis van jouw situatie**: je klanten, je product en hoe jij klinkt.", "Die kennis krijgt het maar op één manier: via het contextvenster, de tekst die je meegeeft. Alles wat in dat venster komt bewust samenstellen, heet in het vak **context engineering**. Een goede briefing is daar het begin van."],
       takeaway: "Het model heeft geen gebrek aan vaardigheid, maar aan **context**.",
       takeawayNote: "Steek je tijd dus niet in slimmere formuleringen, maar in wat het model over **jouw situatie** moet weten: je klanten, je product en hoe je klinkt.",
       ...moments([
@@ -133,7 +133,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "trucje",
       title: "Het trucje: \"Je bent een wereldklasse copywriter\"",
       badge: "voorbeeld",
-      lead: "Eerst het trucje: één slimme zin in het venster.", intro: ["Het bekendste trucje is het model een rol geven: 'Je bent een wereldklasse copywriter.' Dat heet **role prompting**. Het idee is dat de rol het model beter laat schrijven.", "In deze stap zie je wat zo'n rol in het venster zet en wat eruit komt. De opdracht: een nieuwsbrief over een nieuwe urenregistratie-app voor zzp'ers in de bouw."],
+      lead: "Je ziet wat er gebeurt als je het model alleen een rol geeft, zoals wereldklasse copywriter, en daarmee een nieuwsbrief vraagt.", intro: ["Het bekendste trucje is het model een rol geven: 'Je bent een wereldklasse copywriter.' Dat heet **role prompting**. Het idee is dat de rol het model beter laat schrijven.", "In deze stap zie je wat zo'n rol in het venster zet en wat eruit komt. De opdracht: een nieuwsbrief over een nieuwe urenregistratie-app voor zzp'ers in de bouw."],
       takeaway: "Een trucje zet één regel in het venster, en die regel **zegt niets over jouw werk**.",
       takeawayNote: "Een rol als 'wereldklasse copywriter' mag je gebruiken, maar verwacht er weinig van. Merk je dat een tekst naar **innovatie en passie** klinkt, dan mist het model informatie over jouw bedrijf.",
       ...moments([
@@ -179,7 +179,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "briefing",
       title: "De briefing: zes dingen die je een collega ook vertelt",
       badge: "techniek",
-      lead: "Nu de briefing: zes dingen die je een nieuwe collega ook zou vertellen.", intro: ["Een **briefing** is in het vak de opdracht die je vooraf aan een schrijver, bureau of model geeft. Het is wat je een goede nieuwe collega vertelt voordat hij begint. Hij bestaat uit **zes onderdelen**: doel, context, grenzen, materiaal, vorm en criteria.", "Elk onderdeel beantwoordt een vraag die een collega anders zelf zou stellen. Het model stelt die vragen meestal niet: het vult het antwoord in met een **gemiddelde**. In deze stap zie je de zes onderdelen voor dezelfde nieuwsbrief."],
+      lead: "In dit beeld gaan zes stukjes uitleg naar het model, dezelfde dingen die je een nieuwe collega vertelt. Kijk wat dat met de nieuwsbrief doet.", intro: ["Een **briefing** is in het vak de opdracht die je vooraf aan een schrijver, bureau of model geeft. Het is wat je een goede nieuwe collega vertelt voordat hij begint. Hij bestaat uit **zes onderdelen**: doel, context, grenzen, materiaal, vorm en criteria.", "Elk onderdeel beantwoordt een vraag die een collega anders zelf zou stellen. Het model stelt die vragen meestal niet: het vult het antwoord in met een **gemiddelde**. In deze stap zie je de zes onderdelen voor dezelfde nieuwsbrief."],
       takeaway: "Elk onderdeel van de briefing beantwoordt **een vraag die een nieuwe collega ook zou stellen**.",
       takeawayNote: "Loop bij je volgende opdracht de zes onderdelen langs: **doel, context, grenzen, materiaal, vorm en criteria**. Wat je niet invult, vult het model in met een gemiddelde.",
       ...moments([
@@ -243,7 +243,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "vergelijk",
       title: "Dezelfde taak, drie keer",
       badge: "voorbeeld",
-      lead: "Drie versies van dezelfde opdracht. Kies er een en kijk wat er in het venster zat.",
+      lead: "Dezelfde nieuwsbrief, drie keer gevraagd. Kies een versie en zie wat er in het venster zat en wat het model zelf moest raden.",
       ...moments([
         { t: 0, at: "venster", say: "Dezelfde taak, drie keer: trucje, halve briefing en briefing. Het verschil zit in wat je vertelt, niet in slimme woorden." },
       ]),
@@ -311,7 +311,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "materiaal",
       title: "Materiaal wordt vaak vergeten en maakt veel verschil",
       badge: "idee",
-      lead: "Eén onderdeel wordt vaak vergeten en maakt veel verschil. Kijk wat het doet.", intro: ["Van de zes onderdelen wordt **materiaal** het vaakst vergeten: **echte voorbeelden** van je eigen werk. Toch maakt het vaak veel verschil. Een beschrijving als 'kort en eerlijk' laat het model raden; vijf echte posts laten het zien.", "Voorbeelden meegeven heet **few-shot prompting**. Het model neemt patronen over uit wat het ziet: zinslengte, woordkeus en opbouw. In deze stap zie je wat dat deed voor een fysiotherapiepraktijk."],
+      lead: "Een fysiotherapeut plakt vijf eigen posts bij haar opdracht. Je ziet waarom echte voorbeelden beter werken dan een beschrijving van je toon.", intro: ["Van de zes onderdelen wordt **materiaal** het vaakst vergeten: **echte voorbeelden** van je eigen werk. Toch maakt het vaak veel verschil. Een beschrijving als 'kort en eerlijk' laat het model raden; vijf echte posts laten het zien.", "Voorbeelden meegeven heet **few-shot prompting**. Het model neemt patronen over uit wat het ziet: zinslengte, woordkeus en opbouw. In deze stap zie je wat dat deed voor een fysiotherapiepraktijk."],
       takeaway: "**Je eigen voorbeelden** laten beter zien hoe je klinkt dan een beschrijving of een trucje.",
       takeawayNote: "Bewaar drie tot vijf stukken waar je trots op bent, zoals posts of mails, en plak ze bij een schrijfopdracht in het venster met **'zo klink ik'** erbij. Dat werkt beter dan elke beschrijving van je toon.",
       ...moments([
@@ -354,7 +354,7 @@ export const trucjeOfBriefingScene = defineScene({
       id: "check",
       title: "De snelle test",
       badge: "check",
-      lead: "Een snelle test om te zien of een opdracht gaat werken.",
+      lead: "Een opdracht wordt hardop gelezen. Kies de vraag waarmee je snel ziet of het model hier iets bruikbaars van kan maken.",
       ...moments([
         { t: 0, at: "venster", tag: "voorbeeld", say: "Lees deze opdracht hardop. Gaat hij werken?", lines: ["Schrijf een korte, pakkende nieuwsbrief voor onze klanten.", "Maak het enthousiast en professioneel."] },
       ]),
@@ -385,13 +385,13 @@ export const trucjeOfBriefingScene = defineScene({
       id: "samengevat",
       title: "Samengevat",
       badge: "samenvatting",
-      lead: "Wat je meeneemt over trucjes en briefings.",
+      lead: "Je ziet nog één keer waarom een slimme zin weinig doet en een briefing veel, met de test die je voor elke opdracht kunt gebruiken.",
       takeaway: "De perfecte prompt bestaat niet. Een **goede briefing** wel.",
       takeawayNote: "Lees elke opdracht na met de **collegatoets**: zou een nieuwe collega begrijpen wat je bedoelt? Zo niet, vul dan eerst de briefing aan voordat je op enter drukt.",
       ...moments([
-        { t: 0, at: "venster", say: "Een assistent heeft geen gebrek aan vaardigheid, maar aan **context**. Die krijgt het alleen via het venster." },
-        { t: 600, at: "jij", say: "De **perfecte prompt** bestaat niet. Een goede briefing wel: doel, context, grenzen, materiaal, vorm en criteria." },
-        { t: 1100, at: "resultaat", tag: "vraag", say: "De **snelle test**: zou een nieuwe collega uit je opdracht begrijpen wat je bedoelt? Zo nee, dan weet het model het ook niet." },
+        { t: 0, at: "venster", say: "Een nieuwe collega die alleen 'Schrijf een nieuwsbrief' krijgt, levert iets algemeens. Een assistent werkt net zo: hij kan goed schrijven, maar mist **context**, en die krijgt hij alleen via het venster." },
+        { t: 600, at: "jij", say: "Een rol als 'wereldklasse copywriter' veranderde daar niets aan. Een **briefing** wel, omdat die vertelt wat een collega ook zou vragen. Vooral eigen voorbeelden, zoals de posts van de fysiotherapeut, maakten het verschil." },
+        { t: 1100, at: "resultaat", tag: "vraag", say: "Voor elke opdracht is er een **snelle test**: zou een nieuwe collega begrijpen wat je bedoelt? Zo niet, dan weet het model het ook niet, en vul je eerst de briefing aan." },
       ]),
       body: [
         "Een assistent heeft geen gebrek aan vaardigheid, maar aan context. De perfecte prompt bestaat niet; een goede briefing wel: doel, context, grenzen, materiaal, vorm en criteria. Een rol (role prompting) kan helpen, maar vervangt de briefing niet.",

@@ -110,10 +110,10 @@ export const aiMarketing: Course = {
     },
   ],
   resources: [
-    { title: "Strategiecanvas (één pagina)", kind: "canvas", description: "Markt, doelgroep, probleem, aanbod, positionering, kanaal.", file: "strategiecanvas.md" },
-    { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Review mining, interviews samenvatten, bezwaren analyseren.", file: "prompts-klantonderzoek.md" },
-    { title: "Campagnebriefing", kind: "template", description: "Eén briefing waaruit alle kanaalvarianten voortkomen.", file: "campagnebriefing.md" },
-    { title: "Meetplan", kind: "template", description: "Doel, nulmeting, primaire conversie, attributie-aannames.", file: "meetplan.md" },
+    { title: "Strategiecanvas (één pagina)", kind: "canvas", description: "Markt, doelgroep, probleem, aanbod, positionering, kanaal.", purpose: "Leg op één pagina vast voor wie je aanbod is, welk probleem het oplost en waarom iemand bij jou koopt.", file: "strategiecanvas.md" },
+    { title: "Prompts voor klantonderzoek", kind: "prompt-set", description: "Review mining, interviews samenvatten, bezwaren analyseren.", purpose: "Haal uit reviews en interviews de letterlijke woorden en bezwaren van klanten, zonder dat AI ze gladstrijkt.", file: "prompts-klantonderzoek.md" },
+    { title: "Campagnebriefing", kind: "template", description: "Eén briefing waaruit alle kanaalvarianten voortkomen.", purpose: "Maak één briefing waaruit al je campagne-uitingen komen, zodat elk kanaal hetzelfde verhaal vertelt.", file: "campagnebriefing.md" },
+    { title: "Meetplan", kind: "template", description: "Doel, nulmeting, primaire conversie, attributie-aannames.", purpose: "Leg vóór de start vast wat je meet en waarmee je vergelijkt, zodat je op dag 30 weet of het werkte.", file: "meetplan.md" },
   ],
   finalProject: {
     title: "Groeicampagne van 30 dagen",

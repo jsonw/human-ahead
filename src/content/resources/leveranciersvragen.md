@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 4: Privacy en beveiliging*
 
+- **Waarvoor:** Je weet wat een AI-leverancier met je gegevens doet voordat je tekent.
+- **Wanneer:** Vóór je een abonnement afsluit, en opnieuw bij een overstap naar een ander abonnement.
+- **Tijd:** Ongeveer een half uur om de vragen te stellen; hoe lang het antwoord duurt, hangt af van de leverancier.
+- **Zo vul je het in:** Zoek eerst de antwoorden op in de verwerkersovereenkomst en de documentatie van de leverancier. Stel de rest per mail en noteer per vraag waar het antwoord staat.
+
 Wat je een AI-leverancier vraagt vóór je tekent, en opnieuw als je overstapt op een ander abonnement. "Wij zijn AVG-compliant" is een claim over de leverancier, geen garantie voor jouw verwerking.
 
 Leverancier: ______________________   Tool en abonnement: ______________________

@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 6 Betrouwbaarheid*
 
+- **Waarvoor:** Je weet wat één uitvoering van je automatisering kost, ook in het dure geval, en je zet er een plafond op.
+- **Wanneer:** Vóór de eerste productiedag, en na de eerste maand met de echte factuur.
+- **Tijd:** Ongeveer een half uur, als je de tarieven van je platform en AI-leverancier bij de hand hebt.
+- **Zo vul je het in:** Loop de nodes van één uitvoering af, vul je eigen actuele tarieven in, reken de drie scenario's door en stel de begrenzingen in de workflow in.
+
 Reken per verwerking, niet per maand. Het platform-abonnement is een vast bedrag; wat varieert zijn de verwerkingen (operaties, uitvoeringen) en de AI-stappen, die per hoeveelheid tekst worden afgerekend. Drie scenario's, daarna begrenzen in de workflow.
 
 Workflow: ______________________   Datum: ___________   Tarieven gecontroleerd op: ___________

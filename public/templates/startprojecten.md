@@ -1,12 +1,17 @@
 # Drie startprojecten
 
-*Human Ahead · Cursus 7 — Bouwen met AI · Eindproject Mijn eerste AI-enabled business app*
+*Human Ahead · Cursus 7: Bouwen met AI · Eindproject Mijn eerste bedrijfsapp met AI*
 
-Drie uitgewerkte specificaties om uit te kiezen: interne kennisassistent, klantportaal light, offertegenerator. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt. Welke je ook kiest: kerntaak eerst, geen meldingen, export of dashboard tot het hart werkt en klopt.
+- **Waarvoor:** Je kiest een eerste app die bij je bedrijf past, en begint met een specificatie die al grotendeels is uitgewerkt.
+- **Wanneer:** Aan het begin van het eindproject, als je nog niet weet wat je gaat bouwen.
+- **Tijd:** Een kwartier om te kiezen; daarna een dagdeel voor de specificatie en een dagdeel voor het prototype.
+- **Zo vul je het in:** Kies met de tabel, neem de uitwerking van je keuze over in het sjabloon App-specificatie en pas rollen, statussen en toon aan op jouw bedrijf.
+
+Drie uitgewerkte specificaties om uit te kiezen: interne kennisassistent, eenvoudig klantportaal, offertegenerator. Kies op basis van wat je nu in een spreadsheet, mailbox of notitieblok doet en wat elke week terugkomt. Welke je ook kiest: kerntaak eerst, geen meldingen, export of dashboard tot het hart werkt en klopt.
 
 ## Kiezen
 
-| | Interne kennisassistent | Klantportaal light | Offertegenerator |
+| | Interne kennisassistent | Eenvoudig klantportaal | Offertegenerator |
 |---|---|---|---|
 | Kerntaak | Medewerkers vragen, de app antwoordt met bron | Klanten zien de status van hun eigen zaak | Van intake naar conceptofferte in jouw stijl |
 | Risico | Laagste: meestal geen persoonsgegevens | Gegevens van veel mensen in één tabel: RLS verplicht | Bedragen moet software berekenen, niet het model |
@@ -29,7 +34,7 @@ Mijn keuze: ______________________   Waarom (één zin): _______________________
 
 **Risico's.** Een fout antwoord met bron ziet er betrouwbaar uit: daarom alleen actuele documenten en een beoordelingsknop. Drie versies van één procedure geven drie antwoorden: eerst een dag opschonen, oude versies weg, datum erop. Begin met alleen lezen en test een week met twintig vragen waarvan je het antwoord al weet.
 
-## Startproject B: klantportaal light
+## Startproject B: eenvoudig klantportaal
 
 **Doel.** Klanten zien zelf hoe het met hun zaak staat, zodat "hoe staat het ermee"-mails afnemen. Het werkt bij minder statusvragen en nul klachten over verkeerde informatie.
 

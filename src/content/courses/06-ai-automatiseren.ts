@@ -117,10 +117,10 @@ export const aiAutomatiseren: Course = {
     },
   ],
   resources: [
-    { title: "Architectuurcanvas workflow", kind: "canvas", description: "Trigger, input, logica, actie, output, uitzondering: invulbaar.", file: "architectuurcanvas-workflow.md" },
-    { title: "Betrouwbaarheidschecklist", kind: "checklist", description: "Retries, logging, time-outs, ontdubbeling, goedkeuring, fallback, kosten, noodstop.", file: "betrouwbaarheidschecklist.md" },
-    { title: "Beslisboom agent of workflow", kind: "checklist", description: "Vijf vragen die bepalen of een agent zinvol is.", file: "beslisboom-agent-workflow.md" },
-    { title: "Kostenrekenblad per verwerking", kind: "template", description: "Reken per run, niet per maand.", file: "kosten-per-verwerking.md" },
+    { title: "Architectuurcanvas workflow", kind: "canvas", description: "Trigger, input, logica, actie, output, uitzondering: invulbaar.", purpose: "Beschrijf je automatisering op één pagina vóór je bouwt, inclusief wat er mis kan gaan.", file: "architectuurcanvas-workflow.md" },
+    { title: "Betrouwbaarheidschecklist", kind: "checklist", description: "Retries, logging, time-outs, ontdubbeling, goedkeuring, fallback, kosten, noodstop.", purpose: "Controleer vóór livegang of je workflow blijft werken bij storingen, dubbele invoer en oplopende kosten.", file: "betrouwbaarheidschecklist.md" },
+    { title: "Beslisboom agent of workflow", kind: "checklist", description: "Vijf vragen die bepalen of een agent zinvol is.", purpose: "Bepaal met vijf vragen of een taak een AI-agent nodig heeft, of dat een gewone workflow beter is.", file: "beslisboom-agent-workflow.md" },
+    { title: "Kostenrekenblad per verwerking", kind: "template", description: "Reken per run, niet per maand.", purpose: "Reken uit wat één uitvoering van je automatisering kost, ook in het dure geval, en zet er een plafond op.", file: "kosten-per-verwerking.md" },
   ],
   finalProject: {
     title: "Mijn eerste AI-automatisering",

@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 7: AI-roadmap · Eindproject*
 
+- **Waarvoor:** Je maakt een AI-roadmap van negentig dagen met maximaal drie dingen die nu gebeuren.
+- **Wanneer:** Aan het eind van de cursus, als laatste stap van het eindproject. Elk kwartaal herzien.
+- **Tijd:** Ongeveer een uur, met je eerdere bladen ernaast.
+- **Zo vul je het in:** Zet eerst alle kandidaten in Later, verplaats daarna maximaal drie naar Nu en vijf tot zeven naar Volgende, en doe de consistentiecheck en de maandagtest.
+
 Drie horizonten die dwingen tot kiezen: wat gebeurt nu, wat volgt pas als het eerste werkt, en wat laat je bewust liggen. Nu is een verplichting. Volgende is een voornemen. Later is een parkeerplaats.
 
 Bedrijf: ______________________   Versie: ________   Datum: ___________   Eigenaar van de roadmap: ______________________

@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 2: Werken met AI-assistenten · Module 3*
 
+- **Waarvoor:** Je hebt voor tien soorten werk een prompt die in één keer bruikbaar resultaat geeft.
+- **Wanneer:** Als je merkt dat je steeds dezelfde soort vraag typt en het antwoord vaak moet bijsturen.
+- **Tijd:** Een minuut per prompt om de variabelen in te vullen.
+- **Zo vul je het in:** Kies het patroon op wat je met het resultaat gaat doen (zie hieronder), kopieer de sterke versie en vervang alles tussen [rechte haken].
+
 Alle tien patronen op één plek, elk met de zwakke versie die iedereen typt, de sterke versie, en het ene stuk informatie dat mensen weglaten. Kopieer de sterke versie, vul de variabelen tussen rechte haken in.
 
 ## Zo kies je het patroon

@@ -1,6 +1,11 @@
 # Volwassenheidsmeting (20 vragen)
 
-*Human Ahead · Cursus 9 — AI Operating System voor je bedrijf · Module 2: AI-volwassenheid*
+*Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 2: AI-volwassenheid*
+
+- **Waarvoor:** Je ziet in welke fase je bedrijf zit met AI, wat je zwakste domein is en wat je eerste stap wordt.
+- **Wanneer:** In module 2, en daarna elk kwartaal opnieuw.
+- **Tijd:** Ongeveer twintig minuten per invuller.
+- **Zo vul je het in:** Geef per vraag 0, 1 of 2 en schrijf bij elke 2 wat je zou laten zien. Tel per domein op, laat minstens één collega ook invullen en schrijf de conclusie in één zin.
 
 Twintig vragen in vijf domeinen die het gevoel "we zijn al best ver" vervangen door een fase, een zwakste domein en één volgende stap. Geen rapportcijfer; een aanwijzing waar je volgende stap zit.
 
@@ -53,7 +58,7 @@ Dat laatste is de toets. Kun je het niet laten zien (een document, een meting, e
 | # | Vraag | Score | Bewijs |
 |---|---|---|---|
 | 13 | Heeft iedereen die met AI werkt een basisopleiding gevolgd, en is dat vastgelegd? | | |
-| 14 | Is controle van AI-output een omschreven onderdeel van het werk, met tijd? | | |
+| 14 | Is controle van wat AI maakt een omschreven onderdeel van het werk, met tijd? | | |
 | 15 | Weten we per rol wat iemand met AI moet kunnen? | | |
 | 16 | Is weerstand besproken in plaats van genegeerd of weggedrukt? | | |
 | | **Subtotaal Mensen (max. 8)** | | |
@@ -68,7 +73,7 @@ Dat laatste is de toets. Kun je het niet laten zien (een document, een meting, e
 | 20 | Kijken we per kwartaal naar wat AI oplevert, in meer dan alleen tijd? | | |
 | | **Subtotaal Meten (max. 8)** | | |
 
-Bij vraag 6, 9 en 13 scoren bijna alle bedrijven zichzelf te hoog. Test het: vraag het vandaag aan één collega. Wijkt het antwoord af van wat jij dacht, dan heb je je eerste roadmap-item.
+Bij vraag 6, 9 en 13 scoren bijna alle bedrijven zichzelf te hoog. Test het: vraag het vandaag aan één collega. Wijkt het antwoord af van wat jij dacht, dan heb je het eerste punt voor je roadmap.
 
 ## Uitkomst
 
@@ -95,7 +100,7 @@ Score op de grens? Kies de lagere fase. Je fase is de laagste fase die past.
 | Mensen | | | |
 | Meten | | | |
 
-Het domein met de laagste score is belangrijker dan je totaal, want daar breekt het als je verder bouwt. Een bedrijf met 26 punten en 2 op Gegevens is geen integreer-bedrijf; het is een bedrijf met een privacyprobleem dat toevallig goed meet. Verschillen jullie meer dan twee punten op een domein, dan is de waarheid meestal het laagste antwoord.
+Het domein met de laagste score is belangrijker dan je totaal, want daar breekt het als je verder bouwt. Een bedrijf met 26 punten en 2 op Gegevens zit niet echt in de fase integreren; het is een bedrijf met een privacyprobleem dat toevallig goed meet. Verschillen jullie meer dan twee punten op een domein, dan is de waarheid meestal het laagste antwoord.
 
 **Zwakste domein:** ______________________  met ______ punten
 

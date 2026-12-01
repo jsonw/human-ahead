@@ -1,6 +1,11 @@
 # Strategiecanvas (één pagina)
 
-*Human Ahead · Cursus 4 — AI Marketing · Module 1, AI-marketingstrategie*
+*Human Ahead · Cursus 4: Marketing met AI · Module 1, AI-marketingstrategie*
+
+- **Waarvoor:** Je legt op één pagina vast voor wie je product is, welk probleem het oplost en waarom iemand bij jou koopt.
+- **Wanneer:** Aan het begin van een campagne, vóór je iets laat schrijven. Na je klantonderzoek pas je vak 3 aan.
+- **Tijd:** Ongeveer een uur zelf schrijven, daarna een half uur met de assistent als criticus.
+- **Zo vul je het in:** Schrijf elk vak eerst zelf, in maximaal drie zinnen. Pas daarna gebruik je de assistent, zoals onderaan beschreven.
 
 Zes vakken, één pagina, voor één product of dienst. Een strategie die niet op één pagina past, wordt niet gebruikt terwijl de campagne wordt gemaakt.
 
@@ -84,4 +89,4 @@ Lees het canvas daarna hardop voor aan iemand die je bedrijf niet van binnen ken
 - Plak het canvas in een nieuw gesprek met de prompt Canvas-criticus uit de les: per vak twee vragen, één aanwijzing waar het te algemeen is, één aanname zonder bewijs. Beantwoord in je eigen woorden.
 - Laat het model in een nieuw gesprek je doelgroep spelen en lees je positioneringszin voor: 'Wat betekent dit voor jou? Geloof je het?' Het speelt de gemiddelde klant; verrassingen zijn hypotheses voor module 2, geen klantonderzoek.
 - Herschrijf zelf. Groeit het canvas naar twee pagina's, dan heb je een notitie, geen strategie.
-- Bewaar het met datum. Na het klantonderzoek pas je vak 3 aan; meestal is dat nodig. Dit is deliverable één van het eindproject.
+- Bewaar het met datum. Na het klantonderzoek pas je vak 3 aan; meestal is dat nodig. Dit is de eerste oplevering van het eindproject.

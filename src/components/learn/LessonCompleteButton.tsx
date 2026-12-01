@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { CredentialReveal } from "@/components/credentials/CredentialReveal";
 import type { CredentialKind } from "@/content/credentials";
 
-type Reward = { xp: number; badges: string[]; moduleDone?: string; courseDone?: boolean; certificate?: string; weekGoal?: boolean; credentials?: Array<{ kind: CredentialKind; subject: string; title: string; code?: string }> };
+export type Reward = { xp: number; badges: string[]; moduleDone?: string; courseDone?: boolean; certificate?: string; weekGoal?: boolean; credentials?: Array<{ kind: CredentialKind; subject: string; title: string; code?: string }> };
 
 /**
  * Afronden: één primaire knop per moment. Eerst "Rond af"; daarna staat er wat je verdiende
@@ -64,33 +64,7 @@ export function LessonCompleteButton({
 
   return (
     <div className="flex flex-col gap-3">
-      {done && (
-        <div role="status" className="rounded-[12px] border border-ok/40 bg-ok-soft px-4 py-3 text-[15px] leading-[1.5] text-fg">
-          <p className="flex items-center gap-2 font-semibold text-ok-text">
-            <CheckCircle2 className="size-4" aria-hidden />
-            {reward?.courseDone ? "Cursus afgerond." : reward?.moduleDone ? `Module afgerond: ${reward.moduleDone}` : "Les afgerond"}
-            {reward && reward.xp > 0 && <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-bg-inverse px-2.5 py-0.5 text-[13px] text-fg-inverse font-medium"><Sparkles className="size-3" aria-hidden />+{reward.xp} XP</span>}
-          </p>
-          {reward?.weekGoal && <p className="mt-1">Weekdoel gehaald.</p>}
-          {reward && reward.badges.length > 0 && <p className="mt-1">Nieuwe badge: <strong>{reward.badges.map((b) => getBadge(b)?.name ?? b).join(", ")}</strong></p>}
-          {reward?.credentials && reward.credentials.length > 0 && <CredentialReveal items={reward.credentials} />}
-          {reward?.certificate && !reward.credentials?.length && (
-            <p className="mt-1">
-              Je certificaat staat klaar.{" "}
-              <Link href={`/verify/${reward.certificate}`} className="inline-flex items-center gap-1 font-medium underline underline-offset-4">
-                <Award className="size-3.5" aria-hidden />
-                Bekijk je certificaat
-              </Link>
-            </p>
-          )}
-          <p className="mt-1 text-[13.5px] text-fg-muted">
-            {demo ? "In de demo wordt dit na de sessie gewist. Begin gratis om je voortgang te bewaren." : "Je voortgang is opgeslagen."}{" "}
-            <button type="button" onClick={() => toggle(false)} disabled={pending} className="underline underline-offset-4 hover:text-fg">
-              Ongedaan maken
-            </button>
-          </p>
-        </div>
-      )}
+      {done && <RewardNote reward={reward} demo={demo} onUndo={() => toggle(false)} pending={pending} />}
       <div className={cn("flex flex-wrap items-center gap-3", compact && "justify-start")}>
         {!done ? (
           <button type="button" onClick={() => toggle(true)} disabled={pending} aria-pressed={false} className={primary}>
@@ -110,6 +84,39 @@ export function LessonCompleteButton({
         )}
       </div>
       {error && <p role="alert" className="text-xs text-error-text">{error}</p>}
+    </div>
+  );
+}
+
+/** Wat je verdiende bij het afronden: XP, weekdoel, badges, bewijzen of certificaat. Ook gebruikt na de afrondingsquiz. */
+export function RewardNote({ reward, demo, onUndo, pending }: { reward: Reward | null; demo: boolean; onUndo?: () => void; pending?: boolean }) {
+  return (
+    <div role="status" className="rounded-[12px] bg-ok-soft px-4 py-3 text-[15px] leading-[1.5] text-fg">
+      <p className="flex items-center gap-2 font-semibold text-ok-text">
+        <CheckCircle2 className="size-4" aria-hidden />
+        {reward?.courseDone ? "Cursus afgerond." : reward?.moduleDone ? `Module afgerond: ${reward.moduleDone}` : "Les afgerond"}
+        {reward && reward.xp > 0 && <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-bg-inverse px-2.5 py-0.5 text-[13px] text-fg-inverse font-medium"><Sparkles className="size-3" aria-hidden />+{reward.xp} XP</span>}
+      </p>
+      {reward?.weekGoal && <p className="mt-1">Weekdoel gehaald.</p>}
+      {reward && reward.badges.length > 0 && <p className="mt-1">Nieuwe badge: <strong>{reward.badges.map((b) => getBadge(b)?.name ?? b).join(", ")}</strong></p>}
+      {reward?.credentials && reward.credentials.length > 0 && <CredentialReveal items={reward.credentials} />}
+      {reward?.certificate && !reward.credentials?.length && (
+        <p className="mt-1">
+          Je certificaat staat klaar.{" "}
+          <Link href={`/verify/${reward.certificate}`} className="inline-flex items-center gap-1 font-medium underline underline-offset-4">
+            <Award className="size-3.5" aria-hidden />
+            Bekijk je certificaat
+          </Link>
+        </p>
+      )}
+      <p className="mt-1 text-[13.5px] text-fg-muted">
+        {demo ? "In de demo wordt dit na de sessie gewist. Begin gratis om je voortgang te bewaren." : "Je voortgang is opgeslagen."}{" "}
+        {onUndo && (
+          <button type="button" onClick={onUndo} disabled={pending} className="underline underline-offset-4 hover:text-fg">
+            Ongedaan maken
+          </button>
+        )}
+      </p>
     </div>
   );
 }

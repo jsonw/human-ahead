@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 6: ROI*
 
+- **Waarvoor:** Je berekent wat één AI-toepassing echt oplevert, met alle kosten erbij en de aannames zichtbaar.
+- **Wanneer:** In module 6, na een week bijhouden voor de nulmeting, en opnieuw na vier weken gebruik.
+- **Tijd:** Ongeveer een uur de eerste keer; daarna een kwartier per toepassing.
+- **Zo vul je het in:** Beschrijf de toepassing in drie zinnen, vul de nulmeting, alle zes kostenposten en de vijf soorten opbrengst in twee kolommen in, en zet elke aanname onderaan.
+
 Eén toepassing op één pagina: nulmeting, volledige kosten, opbrengst in vijf soorten en twee varianten, en de aannames eerlijk erbij. Een getal dat je over een kwartaal nog kunt verdedigen.
 
 Bedrijf: ______________________   Toepassing: ______________________   Datum: ___________   Opgesteld door: ______________________

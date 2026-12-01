@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 8: AI voor klantcontact · Module 5: Escalatie*
 
+- **Waarvoor:** Je legt vast wanneer een klant direct een mens krijgt, bij wie, hoe snel en met welk bericht.
+- **Wanneer:** Na je kennisbank, vóór een assistent of chatbot live gaat.
+- **Tijd:** Ongeveer twee uur, inclusief de testset.
+- **Zo vul je het in:** Vul per trigger de lege rijen in, vul de herkenningswoorden aan in de taal van je klanten en test met de achttien berichten onderaan.
+
 Per trigger vier velden: herkenning, regel, overdracht en klantbericht. Zo precies dat iemand het kan bouwen en een medewerker het kan uitvoeren.
 
 Bedrijf: ______________________   Versie: ________   Datum: ___________   Eigenaar: ______________________

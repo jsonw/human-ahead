@@ -272,11 +272,11 @@ export const seoGeoAiSearch: Course = {
     },
   ],
   resources: [
-    { title: "GEO-auditchecklist", kind: "checklist", description: "Zeven categorieën, scorebaar, met toelichting per punt.", file: "geo-audit-checklist.md" },
-    { title: "Prompt set: tien commerciële vragen", kind: "template", description: "Sjabloon voor vraag, onderwerp, intentie, locatie en meting.", file: "monitorset-vragen.md" },
-    { title: "Benchmarkraster concurrenten", kind: "canvas", description: "Analyseraster voor drie concurrenten naast jezelf.", file: "benchmark-concurrenten.md" },
-    { title: "Kanaalchecklist: klaar voor AI", kind: "checklist", description: "Per kanaal wat consistent, volledig en geloofwaardig moet zijn.", file: "kanaalchecklist.md" },
-    { title: "90-dagen actieplan", kind: "workbook", description: "Het werkboek voor het eindproject.", file: "90-dagen-actieplan.md" },
+    { title: "GEO-auditchecklist", kind: "checklist", description: "Zeven categorieën, scorebaar, met toelichting per punt.", purpose: "Scoor een belangrijke pagina op zeven punten en zie wat je eerst verbetert voor Google en AI.", file: "geo-audit-checklist.md" },
+    { title: "Prompt set: tien commerciële vragen", kind: "template", description: "Sjabloon voor vraag, onderwerp, intentie, locatie en meting.", purpose: "Meet elke maand met dezelfde tien vragen of AI-assistenten je bedrijf noemen en als bron gebruiken.", file: "monitorset-vragen.md" },
+    { title: "Benchmarkraster concurrenten", kind: "canvas", description: "Analyseraster voor drie concurrenten naast jezelf.", purpose: "Zie waarom drie concurrenten vaker in AI-antwoorden staan dan jij, en wat je kunt nabouwen.", file: "benchmark-concurrenten.md" },
+    { title: "Kanaalchecklist: klaar voor AI", kind: "checklist", description: "Per kanaal wat consistent, volledig en geloofwaardig moet zijn.", purpose: "Zorg dat je website, Google-profiel, LinkedIn en andere kanalen hetzelfde over je bedrijf zeggen.", file: "kanaalchecklist.md" },
+    { title: "90-dagen actieplan", kind: "workbook", description: "Het werkboek voor het eindproject.", purpose: "Bundel je metingen tot één plan van negentig dagen, met taken, eigenaren en een maandelijks dashboard.", file: "90-dagen-actieplan.md" },
   ],
   finalProject: {
     title: "Vindbaarheidsplan voor Google en AI",

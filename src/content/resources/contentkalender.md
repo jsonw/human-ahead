@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 5: Content maken met AI · Eindproject Contentplan van 30 dagen*
 
+- **Waarvoor:** Je plant een maand content die echt gehaald wordt, met per stuk een pijler, een kanaal en een volgende stap voor de lezer.
+- **Wanneer:** Aan het begin van elke maand. De eerste maand is het eindproject van de cursus.
+- **Tijd:** Ongeveer een uur voor de eerste maand; daarna minder, omdat je de vorige versie hergebruikt.
+- **Zo vul je het in:** Vul eerst de pijlers, dan de verdeling, dan de rijen per week. Zet de workflowstappen in je agenda en plan het meetmoment op de laatste werkdag.
+
 Het middelpunt van je contentsysteem: elke rij verwijst naar een pijler, gebruikt het stemprofiel, loopt door de workflow en wordt gemaakt met een sjabloon. Begin met twaalf tot vijftien rijen; een kalender die gehaald wordt, wordt in maand twee groter.
 
 Maand: ______________   Versie: v____   Eigenaar: ______________________   Meetmoment (laatste werkdag): ___________
@@ -81,7 +86,7 @@ Zeven stappen. "Wie" mag steeds dezelfde naam zijn; dan vul je tijdsloten in en 
 | 1. Idee | | 20 min per maand | Valt het onder een pijler? Is het een letterlijke klantvraag? |
 | 2. Briefing | | 15 min per stuk | Zes vragen beantwoord, eigen materiaal erbij? |
 | 3. Concept | | 10 min per stuk | Opzet goedgekeurd vóór tekst? Alleen uit materiaal? |
-| 4. Review | | 15–30 min per stuk | Redactiepas gedaan, correcties in het logboek? |
+| 4. Review | | 15 tot 30 min per stuk | Redactiepas gedaan, correcties in het logboek? |
 | 5. Publiceren | | 10 min per stuk | Kop, intro, volgende stap, datum uit de kalender? |
 | 6. Hergebruiken | | 30 min per kernstuk | Eén invalshoek per afgeleide, eigen zes vragen? |
 | 7. Meten | | 20 min per maand | Drie signalen genoteerd, één zin voor volgende maand? |

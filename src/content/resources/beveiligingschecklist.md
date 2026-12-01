@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 7: Bouwen met AI · Module 7 Beveiliging*
 
+- **Waarvoor:** Je controleert of je AI-gebouwde app veilig is voordat er echte klant- of medewerkersgegevens in komen.
+- **Wanneer:** Vóór de eerste echte ingebruikname en na elke grotere wijziging.
+- **Tijd:** Reken op een dagdeel, inclusief de tegentests.
+- **Zo vul je het in:** Laat je bouwtool eerst per regel rapporteren, vink alleen af wat je zelf hebt gecontroleerd en geef elk open punt een eigenaar en een datum.
+
 Wat je controleert vóór je iets met echte gegevens gebruikt. Een app zonder deze regels werkt precies hetzelfde als een app met deze regels, tot iemand ze test die niet jouw collega is. AI-tools optimaliseren voor "het werkt"; veilig wordt het alleen als jij het vraagt en controleert.
 
 App: ______________________   Datum review: ___________   Ingevuld door: ______________________   Volgende review na wijziging: ___________

@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 3: SEO + GEO · Module 7, AI-zichtbaarheid meten*
 
+- **Waarvoor:** Je meet elke maand of AI-assistenten je bedrijf noemen en als bron gebruiken, met steeds dezelfde tien vragen.
+- **Wanneer:** Één keer opstellen in module 7; daarna elke maand meten.
+- **Tijd:** Ongeveer een uur om de set op te stellen. Een meetronde spreid je over één week.
+- **Zo vul je het in:** Volg de vijf stappen onder "Zo kies je ze", vul de tabel en bevries de set. Noteer per meting de vier dingen uit het meetprotocol.
+
 Een **prompt set** is de vaste lijst vragen (prompts) die je steeds opnieuw aan AI-assistenten stelt. Met deze tien vragen meet je een jaar lang elke maand of AI-assistenten je noemen en citeren. Vul ze één keer zorgvuldig in en raak ze daarna niet aan.
 
 Bedrijf: ______________________   Datum vastgelegd: ___________   Bevroren tot: ___________
@@ -26,7 +31,7 @@ Elke vraag in de prompt set voldoet aan alle drie. Streep weg wat niet voldoet.
 
 Intentie is altijd commercieel; het label zegt welk type: **kiezen, vergelijken, kosten, geschiktheid** of **aanpak**. Locatie is de plaatsnaam of 'landelijk'.
 
-| # | Vraag (volledige zin, met vraagteken) | Onderwerp | Intentie | Locatie | Verwachte concurrenten (2–3) |
+| # | Vraag (volledige zin, met vraagteken) | Onderwerp | Intentie | Locatie | Verwachte concurrenten (twee of drie) |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |

@@ -111,12 +111,12 @@ export const aiOperatingSystem: Course = {
     },
   ],
   resources: [
-    { title: "Toepassingenregister", kind: "template", description: "Wat wordt er gebruikt, door wie, met welke gegevens.", file: "toepassingenregister.md" },
-    { title: "Volwassenheidsmeting (20 vragen)", kind: "workbook", description: "Zelftest die laat zien in welke fase je zit.", file: "volwassenheidsmeting.md" },
-    { title: "AI-beleid op één A4", kind: "template", description: "Eigenaarschap, tools, gegevens, controle, risiconiveaus.", file: "ai-beleid-sjabloon.md" },
-    { title: "Twaalf leveranciersvragen", kind: "checklist", description: "Wat je vraagt vóór je tekent.", file: "leveranciersvragen.md" },
-    { title: "ROI-rekenblad", kind: "template", description: "Vijf categorieën, nulmeting, aannames.", file: "roi-rekenblad.md" },
-    { title: "Roadmap Nu/Volgende/Later", kind: "canvas", description: "Het canvas voor het eindproject.", file: "roadmap-canvas.md" },
+    { title: "Toepassingenregister", kind: "template", description: "Wat wordt er gebruikt, door wie, met welke gegevens.", purpose: "Breng in kaart welke AI-tools je team echt gebruikt, waarvoor en met welke gegevens.", file: "toepassingenregister.md" },
+    { title: "Volwassenheidsmeting (20 vragen)", kind: "workbook", description: "Zelftest die laat zien in welke fase je zit.", purpose: "Zie met twintig vragen in welke fase je bedrijf zit, wat je zwakste punt is en wat je eerste stap wordt.", file: "volwassenheidsmeting.md" },
+    { title: "AI-beleid op één A4", kind: "template", description: "Eigenaarschap, tools, gegevens, controle, risiconiveaus.", purpose: "Maak op één A4 afspraken over tools, gegevens en controle die iedereen in je team begrijpt.", file: "ai-beleid-sjabloon.md" },
+    { title: "Twaalf leveranciersvragen", kind: "checklist", description: "Wat je vraagt vóór je tekent.", purpose: "Stel deze vragen aan een AI-leverancier vóór je tekent, zodat je weet wat er met je gegevens gebeurt.", file: "leveranciersvragen.md" },
+    { title: "ROI-rekenblad", kind: "template", description: "Vijf categorieën, nulmeting, aannames.", purpose: "Bereken wat één AI-toepassing echt oplevert, met alle kosten en aannames erbij.", file: "roi-rekenblad.md" },
+    { title: "Roadmap Nu/Volgende/Later", kind: "canvas", description: "Het canvas voor het eindproject.", purpose: "Maak je AI-roadmap: maximaal drie dingen nu, vijf tot zeven daarna, en de rest bewust later.", file: "roadmap-canvas.md" },
   ],
   finalProject: {
     title: "Mijn AI-roadmap",

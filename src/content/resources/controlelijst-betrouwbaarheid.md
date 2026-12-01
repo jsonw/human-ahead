@@ -2,6 +2,13 @@
 
 *Human Ahead · Vóór je iets verstuurt dat door AI is geschreven*
 
+- **Waarvoor:** Je vangt verzonnen bronnen, cijfers, wetsartikelen en citaten af voordat een AI-tekst naar buiten gaat.
+- **Wanneer:** Vóór je een tekst verstuurt of publiceert waar AI aan heeft meegeschreven.
+- **Tijd:** Een paar minuten per tekst; langer als er veel feiten in staan.
+- **Zo vul je het in:** Leg de tekst ernaast en loop de vijf plekken langs. Vink alleen af wat je echt hebt gecontroleerd. Wat je niet kunt controleren, haal je weg.
+
+Tekst: ______________________   Datum: ___________
+
 Loop de vijf plekken na waar een model voorspelbaar verzint.
 
 ## De vijf plekken

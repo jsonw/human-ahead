@@ -1,6 +1,11 @@
 # Beslisboom agent of workflow
 
-*Human Ahead · Cursus 6 — Automatiseren met AI, n8n & Make · Module 5 Agents versus workflows*
+*Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 5 Agents versus workflows*
+
+- **Waarvoor:** Je bepaalt of een taak een AI-agent nodig heeft, of dat een gewone workflow beter en goedkoper is.
+- **Wanneer:** Voordat je een agent bouwt of koopt, en bij elke demo van een leverancier.
+- **Tijd:** Ongeveer een kwartier per proces.
+- **Zo vul je het in:** Beantwoord de vragen in volgorde en stop bij de eerste die de boom afsluit. Schrijf bij elke vraag één zin waarom.
 
 Vijf vragen in vaste volgorde die bepalen of een agent in jouw proces zinvol is. Elke vraag kan de boom afsluiten; alleen wie alle vijf passeert, bouwt een agent-stap. De meeste processen in een klein bedrijf eindigen bij vraag 1 of vraag 5, en dat is een goed resultaat.
 
@@ -50,13 +55,13 @@ Toollijst van de agent (naam, lezen/schrijven, omkeerbaar?):
 | | | | |
 | | | | |
 
-## Vraag 5. Heb je logging en een kostenplafond?
+## Vraag 5. Heb je een logboek en een kostenplafond?
 
-Elke tool-aanroep en elke keuze zichtbaar, leesbaar voor een niet-technisch persoon. Een maximum aan stappen en kosten per run. Zonder die twee is het antwoord "nog niet", ongeacht hoe geschikt de taak is.
+Elke tool-aanroep en elke keuze zichtbaar, leesbaar voor een niet-technisch persoon. Een maximum aan stappen en kosten per uitvoering. Zonder die twee is het antwoord "nog niet", ongeacht hoe geschikt de taak is.
 
 - [ ] Elke tool-aanroep en keuze wordt gelogd
-- [ ] Plafond op aantal stappen per run (bijvoorbeeld tien)
-- [ ] Plafond op tokens of euro's per run, en op runs per dag
+- [ ] Plafond op aantal stappen per uitvoering (bijvoorbeeld tien)
+- [ ] Plafond op tokens of euro's per uitvoering, en op uitvoeringen per dag
 - [ ] Budgetmelding bij de leverancier
 
 Alles aangevinkt → **Agent-stap binnen een workflow**, met alleen leestools om te beginnen. Niet alles → **Nog niet**; dit is het huiswerk uit module 6.
@@ -66,7 +71,7 @@ Alles aangevinkt → **Agent-stap binnen een workflow**, met alleen leestools om
 - [ ] Workflow
 - [ ] Workflow met AI-stap (vaste antwoordvorm, categorie ONZEKER, controle erna)
 - [ ] Agent-stap met leestools, binnen een workflow, mens leest het resultaat
-- [ ] Nog niet: eerst logging en plafond bouwen
+- [ ] Nog niet: eerst een logboek en een plafond bouwen
 
 Gestopt bij vraag: ____   Wat ik in plaats daarvan bouw: ______________________________________________
 
@@ -74,7 +79,7 @@ Nee komt uit de taak zelf (vaste regels, of niemand leest het resultaat). Nog ni
 
 ## Twee voorbeelden uit de les
 
-**Mira, voorbereiding intakegesprek.** Vraag 1: stappen variëren per cliënt. Vraag 2: een fout is een scheve voorbereiding die zij leest. Vraag 3: ja, vóór elk gesprek. Vraag 4: alleen zoeken en lezen. Vraag 5: elke tool-aanroep gelogd, plafond van tien stappen per run. Uitkomst: agent-stap met leestools. Wat ze bewust niet doet: de agent de bevestigingsmail laten sturen; dat is vraag 2.
+**Mira, voorbereiding intakegesprek.** Vraag 1: stappen variëren per cliënt. Vraag 2: een fout is een scheve voorbereiding die zij leest. Vraag 3: ja, vóór elk gesprek. Vraag 4: alleen zoeken en lezen. Vraag 5: elke tool-aanroep gelogd, plafond van tien stappen per uitvoering. Uitkomst: agent-stap met leestools. Wat ze bewust niet doet: de agent de bevestigingsmail laten sturen; dat is vraag 2.
 
 **Van Dijk, storingsmeldingen afhandelen.** Vraag 1: regels voor monteurkeuze zijn opschrijfbaar (regio, specialisme, beschikbaarheid). Vraag 2: inplannen en mailen raken de klant. Uitkomst: workflow met een AI-stap voor classificatie; de kantoormedewerker bevestigt afspraak en mail met één klik. De agent-versie gaf in de eerste week vier incidenten, waaronder veertig pogingen in twintig minuten op een planningssysteem in onderhoud.
 
@@ -87,5 +92,5 @@ Drie taken komen steeds terug, altijd binnen een workflow en met een mens die le
 - [ ] Staan de stappen vast vóór het draait? Dan is het een workflow, hoe de leverancier het ook noemt.
 - [ ] Kan ik twintig testgevallen met verwachte uitkomst maken? Dan bouw ik een workflow en test ik die.
 - [ ] Welke tools heeft hij, en welke daarvan zijn onomkeerbaar?
-- [ ] Wat kost de slechtste run, niet de gemiddelde, en zit er een plafond op?
+- [ ] Wat kost de slechtste uitvoering, niet de gemiddelde, en zit er een plafond op?
 - [ ] Wordt elke tool-aanroep gelogd, leesbaar voor een niet-technisch persoon?

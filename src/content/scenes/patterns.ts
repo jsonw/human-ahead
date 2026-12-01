@@ -360,9 +360,20 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
     return { events, changes, alt: alts.join(" "), beatAt };
   };
 
-  const steps: SceneInput["steps"] = spec.steps.map((st) => {
+  const steps: SceneInput["steps"] = spec.steps.map((st, si) => {
     const before = new Set(visible);
     const main: { events: TimelineEvent[]; changes: string[]; alt: string; beatAt?: number[] } = st.story?.length ? choreographStory(st) : choreograph(st, new Set());
+    // Samenvatting (feedback 01-12-2026): in de laatste stap van een les verdwijnen de gestippelde
+    // "hoort bij"- en "kan gebeuren"-lijnen, zodat alleen de hoofdlijn van het model overblijft en er
+    // geen lijnen door elkaar lopen. Deterministisch: gewoon "undraw" op de tijdlijn van die stap.
+    if (si === spec.steps.length - 1 && spec.steps.length > 2 && spec.walkthrough !== false && !st.choice && !st.practice) {
+      for (const c of connDefs) {
+        if ((c.kind === "dependency" || c.kind === "possible") && drawn.has(c.id)) {
+          main.events.push({ action: "undraw", target: c.id, start: 0, duration: 300, easing: "easeInOutCubic" });
+          drawn.delete(c.id);
+        }
+      }
+    }
     const choice = st.choice
       ? {
           prompt: st.choice.prompt,

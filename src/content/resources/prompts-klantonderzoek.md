@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 4: Marketing met AI · Module 2 en 3, Klantonderzoek en bezwaren*
 
+- **Waarvoor:** Je haalt uit reviews, mails en interviews de echte woorden en bezwaren van klanten, zonder dat AI alles gladstrijkt.
+- **Wanneer:** In module 2 en 3, en elke keer dat je een nieuwe stapel klantreacties hebt.
+- **Tijd:** Plan een dagdeel voor de eerste volledige ronde.
+- **Zo vul je het in:** Werk de prompts in volgorde af: thema's, classificeren, tellen, per thema lezen. Vervang alles tussen {accolades} en doe na elke ronde de steekproef.
+
 Acht prompts om reviews, interviews en bezwaren te sorteren zonder dat de samenvatting alles uitmiddelt. Vul de {variabelen} in; de volgorde is classificeren, tellen, per thema lezen, dan pas samenvatten.
 
 ## Vóór elke prompt

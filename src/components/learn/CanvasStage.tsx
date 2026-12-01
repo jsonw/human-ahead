@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Check, ChevronDown, Maximize, PanelRightClose, PanelRightOpen, RotateCcw, Target, X, FileText } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Maximize, PanelRightClose, PanelRightOpen, Pause, Play, RotateCcw, Target, X, FileText } from "lucide-react";
 import { SceneView } from "@/engine/SceneView";
 import { familyOf, labelOf } from "@/engine/primitives";
 import { FAMILY_LABEL } from "@/engine/visuals/library";
@@ -460,6 +460,14 @@ export function CanvasStage({
     // Ook na de openingsdia: dan staat de kop pas in beeld.
   }, [sceneStep, openingOn, introOn]);
   const closeIntro = () => setIntroSeen((v) => ({ ...v, [`${scene.id}:${sceneStep}`]: true }));
+  // Afloper op de openingsdia: ruime leestijd (ongeveer 170 woorden per minuut, plus 3 s), tussen 9 en 40 s.
+  // Pauze geldt per stap: een volgende dia loopt weer vanzelf.
+  const [introPausedAt, setIntroPausedAt] = useState<number | null>(null);
+  const introPaused = introPausedAt === sceneStep;
+  const introWords = introText ? `${step.title} ${introText.join(" ")}`.split(/\s+/).length : 0;
+  const introMs = Math.min(40000, Math.max(9000, Math.round((introWords / 170) * 60000) + 3000));
+  // Een open paneel of inspector houdt de dia vast.
+  const introHold = Boolean(hold);
   // Focus naar de dia (toetsenbord en schermlezer beginnen bij de tekst), en de dia in beeld.
   const introTitle = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -1042,7 +1050,7 @@ export function CanvasStage({
       <div ref={diagram} className={cn("relative min-h-0 min-w-0 max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1", walk ? (paced ? "flex flex-col max-lg:h-auto" : "flex flex-col max-lg:h-[min(76vh,40rem)]") : "max-lg:h-[min(58vh,32rem)]")}>
         {walk && !openingOn && !introOn && (
           /* Bovenaan het podium: waar je bent, wat je gaat zien, en (rustig) de zin van nu. */
-          <header ref={walkHead} className={cn("relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6", paced && "lg:text-center")} data-walk-head>
+          <header ref={walkHead} className={cn("relative z-10 shrink-0 px-5 pb-1 pt-4 lg:px-6", paced && "lg:text-center", paced && showCard && "lg:pr-[calc(min(26rem,40%)+40px)]")} data-walk-head>
             <div className={cn("flex items-center gap-3 pr-12", paced ? "justify-between lg:justify-center lg:pr-0" : "justify-between")}>
               {stepNav && paced ? (
                 // Laptop: de stapnummers staan in de bedieningsbalk onderin (feedback 30-11-2026); hier alleen het
@@ -1139,7 +1147,8 @@ export function CanvasStage({
             cardRight={showCard || (paced && !openingOn)}
             noteRoom={paced && showCard && !openingOn && !revealed && !noteYields && story?.length ? 444 : 0}
             noteOnly={Boolean(paced && !showCard && !openingOn && !revealed && story?.length)}
-            reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? (choiceOn && choiceH ? choiceH + 116 + 20 : 420) : paced ? (revealed ? 228 : 60) : walk ? 150 : 0}
+            // Een controlevraag krijgt pas ruimte onderin als ze in beeld komt; tijdens de momenten staat het model gewoon in het midden (feedback 01-12-2026).
+            reserveBottom={practice ? DOCK_RESERVE : walk && step.choice && (choiceOn || !paced) ? (choiceOn && choiceH ? choiceH + 116 + 20 : 420) : paced ? (revealed ? 228 : 60) : walk ? 150 : 0}
             railInset={scene.pace === "user" ? (showCard ? CARD_INSET : PACED_INSET) : undefined}
             onSettled={walk ? onSettled : undefined}
             replayKey={replayKey}
@@ -1272,26 +1281,58 @@ export function CanvasStage({
           // podium. De lichte laag zegt "hier is nu de focus" zonder het model weg te nemen.
           <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:flex lg:items-start lg:justify-center lg:bg-bg-elevated/40 lg:px-8 lg:pb-8 lg:pt-[clamp(16px,6vh,64px)]" data-step-intro>
             {/* Donker vlak zonder rand (feedback 01-12-2026): trekt de aandacht, goed leesbaar (contrast > 12:1). */}
-            <div className="example-in max-h-full w-full max-w-[38rem] overflow-y-auto rounded-[20px] bg-bg-inverse p-6 text-fg-inverse shadow-float lg:p-9">
-              <p className="text-[13px] font-medium text-fg-inverse/75">
-                Stap {sceneStep + 1} van {scene.steps.length}
-                {badgeLabel ? ` · ${badgeLabel}` : ""}
-              </p>
-              <h2 ref={introTitle} tabIndex={-1} className="mt-1.5 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-fg-inverse outline-none lg:text-[30px]" data-step-intro-title>
-                {step.title}
-              </h2>
-              {/* Vet op het donkere vlak: een eigen warme kleur, anders valt wit-vet op zwart niet op. */}
-              <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg-inverse [&_strong]:font-bold [&_strong]:text-accent-on-inverse">
-                {introText.map((para) => (
-                  <p key={para}>
-                    <Rich text={para} />
-                  </p>
-                ))}
+            <div className="example-in group/intro relative max-h-full w-full max-w-[38rem] overflow-hidden rounded-[20px] bg-bg-inverse text-fg-inverse shadow-float">
+              <div className="max-h-[calc(100dvh-220px)] overflow-y-auto p-6 lg:p-9">
+                <p className="text-[13px] font-medium text-fg-inverse/75">
+                  Stap {sceneStep + 1} van {scene.steps.length}
+                  {badgeLabel ? ` · ${badgeLabel}` : ""}
+                </p>
+                <h2 ref={introTitle} tabIndex={-1} className="mt-1.5 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-fg-inverse outline-none lg:text-[30px]" data-step-intro-title>
+                  {step.title}
+                </h2>
+                {/* Vet op het donkere vlak: licht AI-violet uit de stijlgids, anders valt wit-vet op zwart niet op. */}
+                <div className="mt-4 space-y-3 text-[17px] leading-[1.6] text-fg-inverse [&_strong]:font-bold [&_strong]:text-accent-on-inverse">
+                  {introText.map((para) => (
+                    <p key={para}>
+                      <Rich text={para} />
+                    </p>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button type="button" onClick={closeIntro} className="inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-tint-lavender px-5 text-[15px] font-semibold text-ink-lavender hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-inverse" data-step-intro-go>
+                    Bekijk het in het model
+                    <ArrowRight className="size-4" aria-hidden />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIntroPausedAt(introPaused ? null : sceneStep)}
+                    aria-pressed={introPaused}
+                    className="inline-flex h-11 items-center gap-1.5 rounded-[10px] px-3 text-[14px] font-medium text-fg-inverse/80 hover:text-fg-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-inverse"
+                    data-step-intro-pause
+                  >
+                    {introPaused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
+                    {introPaused ? "Laat doorlopen" : "Pauzeer"}
+                  </button>
+                </div>
               </div>
-              <button type="button" onClick={closeIntro} className="mt-6 inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-tint-lavender px-5 text-[15px] font-semibold text-ink-lavender hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-inverse" data-step-intro-go>
-                Bekijk het in het model
-                <ArrowRight className="size-4" aria-hidden />
-              </button>
+              {/* Afloper (feedback 01-12-2026): de dia gaat na een ruime leestijd vanzelf naar het model. Stopt
+                  zolang je de dia aanwijst of erin werkt, of met "Pauzeer". */}
+              <div className="absolute inset-x-0 bottom-0 h-1.5 bg-fg-inverse/15" aria-hidden>
+                <div
+                  key={`${scene.id}:${sceneStep}`}
+                  className={cn(
+                    "intro-timer h-full origin-left bg-accent-on-inverse",
+                    (introPaused || introHold) && "[animation-play-state:paused]",
+                    "group-hover/intro:[animation-play-state:paused] group-focus-within/intro:[animation-play-state:paused]",
+                  )}
+                  style={{ animationDuration: `${introMs}ms` }}
+                  onAnimationEnd={closeIntro}
+                  data-step-intro-timer
+                />
+              </div>
+              <p className="sr-only" aria-live="polite">
+                {introPaused ? "De dia staat stil." : `De dia gaat na ongeveer ${Math.round(introMs / 1000)} seconden vanzelf naar het model.`}
+              </p>
             </div>
           </div>
         )}
@@ -1491,12 +1532,14 @@ export function CanvasStage({
             "z-[12] px-4 pb-4 lg:absolute lg:p-0",
             showCard || insightMin ? cn("lg:bottom-[84px]", showCard ? "lg:left-6 lg:right-[calc(min(26rem,40%)+88px)]" : "lg:left-1/2 lg:w-[min(40rem,calc(100%-140px))] lg:-translate-x-1/2") : cn("lg:flex lg:items-center", workInInsight ? "lg:left-1/2 lg:w-[min(60rem,calc(100%-96px))] lg:-translate-x-1/2" : "lg:left-1/2 lg:w-[min(44rem,calc(100%-140px))] lg:-translate-x-1/2"),
           )}
-          style={showCard || insightMin ? undefined : { top: (headH || 52) + 8, bottom: 84 }}
+          // Groot (feedback 01-12-2026, 2): de hele hoogte van het podium, boven de bedieningsbalk. De inhoud scrolt
+          // binnen het paneel; de knoppen staan altijd onderin in beeld.
+          style={showCard || insightMin ? undefined : { top: 12, bottom: 72 }}
           data-walk-insight
           data-insight-mode={showCard || insightMin ? "compact" : "full"}
         >
-          <div className={cn("example-in max-h-full w-full overflow-y-auto rounded-[20px] bg-bg-elevated shadow-float ring-1 ring-line", showCard || insightMin ? "p-4" : "p-6")} onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
-            <div className={cn(workInInsight && work && !showCard && !insightMin && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-6")}>
+          <div className={cn("example-in flex max-h-full w-full flex-col rounded-[20px] bg-bg-elevated shadow-float ring-1 ring-line", showCard || insightMin ? "p-4" : "p-6 lg:p-7")} onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
+            <div className={cn("min-h-0 flex-1 overflow-y-auto", workInInsight && work && !showCard && !insightMin && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-7")}>
               <div>
                 {takeaway && (
                   <>
@@ -1519,7 +1562,7 @@ export function CanvasStage({
                 </div>
               )}
             </div>
-            <div className={cn("flex flex-wrap items-center gap-2", showCard || insightMin ? "mt-3" : "mt-5")}>
+            <div className={cn("flex shrink-0 flex-wrap items-center gap-2", showCard || insightMin ? "mt-3" : "mt-5 pt-1")}>
               <button
                 type="button"
                 onClick={() => {
@@ -1637,7 +1680,7 @@ export function CanvasStage({
           ref={card}
           className={cn(
             // Laptop: een kaart op het podium, rechts (zoom zit in de balk onderin); het model blijft de achtergrond.
-            "stage relative min-w-0 lg:absolute lg:right-[18px] lg:z-[11]", walk ? (paced && headH ? "lg:max-h-[calc(100%-var(--card-top)-90px)] lg:top-[var(--card-top)]" : "lg:top-[60px] lg:max-h-[calc(100%-150px)]") : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:border lg:border-line-strong lg:bg-bg-elevated lg:shadow-raised lg:transition-opacity lg:duration-200",
+            "stage relative min-w-0 lg:absolute lg:right-[18px] lg:z-[11]", walk ? (paced && headH ? "lg:max-h-[calc(100%-12px-72px)] lg:top-[12px]" : "lg:top-[60px] lg:max-h-[calc(100%-150px)]") : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:border lg:border-line-strong lg:bg-bg-elevated lg:shadow-raised lg:transition-opacity lg:duration-200",
             hold && "lg:pointer-events-none lg:opacity-0",
             // Telefoon: onderblad over de pagina, met drie standen.
             "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:border-t max-lg:border-line-strong max-lg:shadow-float max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",

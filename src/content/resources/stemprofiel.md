@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 5: Content maken met AI · Module 3 Merkstemsysteem*
 
+- **Waarvoor:** AI-teksten klinken als jij, zonder dat je elke tekst opnieuw moet corrigeren.
+- **Wanneer:** In module 3, vóór je content op grotere schaal laat maken. Daarna werk je het bij vanuit het logboek.
+- **Tijd:** Ongeveer anderhalf uur voor de eerste versie.
+- **Zo vul je het in:** Leg vijf eigen teksten naast elkaar en haal de regels eruit. Zet die teksten in de bijlage. Elke correctie die twee keer terugkomt, wordt een nieuwe regel.
+
 Eén document dat de correcties vervangt die je anders bij elke tekst opnieuw doet. Vul het in vanuit vijf eigen teksten, zet het als instructie in je project of eigen assistent, en verbeter het profiel in plaats van de tekst.
 
 Bedrijf: ______________________   Versie: v____   Datum: ___________   Eigenaar: ______________________

@@ -1,8 +1,13 @@
 # Campagnebriefing
 
-*Human Ahead · Cursus 4 — AI Marketing · Module 4, Campagneontwikkeling*
+*Human Ahead · Cursus 4: Marketing met AI · Module 4, Campagneontwikkeling*
 
-Eén briefing waaruit alle uitingen voortkomen: landingspagina, mails, posts, advertenties. De boodschap verandert per kanaal niet; alleen de vorm. Dit is de enige input voor elke tekst die je laat maken.
+- **Waarvoor:** Je hebt één bron waaruit alle uitingen van je campagne komen, zodat landingspagina, mails, posts en advertenties hetzelfde zeggen.
+- **Wanneer:** Na het strategiecanvas en het klantonderzoek, vóór je de eerste uiting laat maken.
+- **Tijd:** Ongeveer een uur, als je canvas en bezwarenlijst klaar zijn.
+- **Zo vul je het in:** Neem de strategie over uit je canvas, kies één idee, vul de hiërarchie met bewijs, en gebruik daarna de prompt onder "Per kanaal vragen" voor elke uiting.
+
+Eén briefing waaruit alle uitingen voortkomen: landingspagina, mails, posts, advertenties. De boodschap verandert per kanaal niet; alleen de vorm. Dit is de enige bron voor elke tekst die je laat maken.
 
 Campagne: ______________________   Product of dienst: ______________________   Startdatum: ___________   Looptijd: 30 dagen   Eigenaar: ______________________
 
@@ -108,7 +113,7 @@ Wil je varianten, dan maak je er drie die op precies één as verschillen (welke
 |---|---|---|---|---|---|---|
 | Kop landingspagina | | | | | | |
 | Onderwerp en opening mail 1 | | | | | | |
-| Socialpost | | | | | | |
+| Post voor sociale media | | | | | | |
 | Advertentie | | | | | | |
 
 ## Snelle test

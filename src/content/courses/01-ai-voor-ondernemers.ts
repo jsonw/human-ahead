@@ -250,9 +250,9 @@ export const aiVoorOndernemers: Course = {
     },
   ],
   resources: [
-    { title: "AI-kansenkaart (canvas)", kind: "canvas", description: "Het invulsjabloon voor het eindproject: tien kansen, matrix, keuze en planning.", file: "ai-opportunity-map.md" },
-    { title: "Beslisraster modelkeuze", kind: "checklist", description: "De acht criteria als invultabel, met ruimte voor datum en herbeoordeling.", file: "beslisraster-modelkeuze.md" },
-    { title: "Controlelijst betrouwbaarheid", kind: "checklist", description: "De drie controles die je vóór verzenden doet, als afvinklijst.", file: "controlelijst-betrouwbaarheid.md" },
+    { title: "AI-kansenkaart (canvas)", kind: "canvas", description: "Het invulsjabloon voor het eindproject: tien kansen, matrix, keuze en planning.", purpose: "Kies hiermee de twee AI-taken die in jouw bedrijf het meest opleveren, en één taak die je bewust zonder AI doet.", file: "ai-opportunity-map.md" },
+    { title: "Beslisraster modelkeuze", kind: "checklist", description: "De acht criteria als invultabel, met ruimte voor datum en herbeoordeling.", purpose: "Kies onderbouwd welke AI-tool je standaard gebruikt: eerst de harde eisen, dan acht criteria met een gewicht.", file: "beslisraster-modelkeuze.md" },
+    { title: "Controlelijst betrouwbaarheid", kind: "checklist", description: "De drie controles die je vóór verzenden doet, als afvinklijst.", purpose: "Loop dit na vóór je een AI-tekst verstuurt, zodat er geen verzonnen bron, cijfer of citaat in staat.", file: "controlelijst-betrouwbaarheid.md" },
   ],
   finalProject: {
     title: "Mijn AI-kansenkaart",

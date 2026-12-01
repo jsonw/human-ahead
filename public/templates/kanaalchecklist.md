@@ -1,8 +1,13 @@
-# Kanaalchecklist AI-ready
+# Kanaalchecklist: klaar voor AI
 
-*Human Ahead · Cursus 3 — SEO + GEO · Module 8, Je kanalen AI-ready maken*
+*Human Ahead · Cursus 3: SEO + GEO · Module 8, Je kanalen klaar maken voor AI*
 
-Per kanaal nalopen of je bedrijf overal hetzelfde verhaal vertelt: consistent, volledig en geloofwaardig. Veertig minuten; de drie ergste afwijkingen repareer je vandaag.
+- **Waarvoor:** Je zorgt dat je website, Google-profiel, LinkedIn en andere kanalen hetzelfde over je bedrijf zeggen, zodat AI-assistenten je goed beschrijven.
+- **Wanneer:** In module 8, en daarna elke drie maanden.
+- **Tijd:** Veertig minuten, plus de tijd voor de drie reparaties.
+- **Zo vul je het in:** Schrijf eerst de bron van waarheid, scoor dan elk kanaal, zet alle afwijkingen in de tabel en repareer vandaag de drie ergste.
+
+Per kanaal loop je na of je bedrijf overal hetzelfde verhaal vertelt: consistent, volledig en geloofwaardig.
 
 Bedrijf: ______________________   Datum: ___________   Herhalen op (drie maanden): ___________
 
@@ -12,11 +17,11 @@ Eén document van acht regels waaruit je vanaf nu altijd knipt. Niet wijzigen ti
 
 - [ ] Officiële naam en de schrijfwijze die je overal gebruikt: ______________________
 - [ ] Kernzin, maximaal 25 woorden, wat je doet en voor wie, zonder bijvoeglijke naamwoorden: ______________________
-- [ ] Korte beschrijving van 50 woorden, uit te breiden met één voorbeeld
+- [ ] Korte beschrijving van 50 woorden, uit te breiden met één voorbeeld: ______________________
 - [ ] Dienstenlijst in vaste volgorde, met de exacte woorden: ______________________
 - [ ] Vestigingsadres en werkgebied in één formulering: ______________________
-- [ ] De mensen: naam, rol, één zin waarom zij het kunnen weten
-- [ ] Het bewijs dat op elk kanaal terug mag komen: drie cases of cijfers
+- [ ] De mensen: naam, rol, één zin waarom zij het kunnen weten: ______________________
+- [ ] Het bewijs dat op elk kanaal terug mag komen, drie cases of cijfers: ______________________
 - [ ] Datum en wie het beheert: ______________________
 
 Vijf elementen moeten op elk kanaal letterlijk overeenkomen: **naam, kernzin, dienstenlijst, locaties, bewijs**. Toon, lengte, voorbeeld en foto mogen verschillen. Synoniemen niet: 'warmtepompen' en 'duurzame verwarming' zijn voor een mens hetzelfde en voor een systeem twee diensten.
@@ -86,5 +91,5 @@ Bewust geminimaliseerd of verwijderd: ______________________
 
 - De scores van vandaag zijn je nulmeting; herhaal de audit over drie maanden met dezelfde kanalen.
 - De scoretabel onderbouwt het criterium Entiteitshelderheid in de GEO-audit van module 11.
-- De controle zit in je volgende meetronde van de monitorset: verdwijnt de onjuiste bewering uit de antwoorden nu de bron is gecorrigeerd? Dat duurt weken, geen dagen; noteer de datum van de reparatie.
+- De controle zit in je volgende meetronde van de prompt set: verdwijnt de onjuiste bewering uit de antwoorden nu de bron is gecorrigeerd? Dat duurt weken, geen dagen; noteer de datum van de reparatie.
 - Minder kanalen, allemaal consistent. Drie kanalen die kloppen slaan tien die afwijken.

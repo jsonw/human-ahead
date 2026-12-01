@@ -65,7 +65,7 @@ export const workflowZesBlokkenScene = defineScene({
         "In productie komen echte inzendingen binnen. Na een week laat iemand het e-mailadres leeg. De stap die een rij in het CRM maakt, verwacht een e-mailadres en krijgt niets. De workflow loopt vast, of hij zet een rij zonder contactgegevens tussen de echte leads.",
         "Niet de tool faalde. Het proces was nooit opgeschreven, dus niemand had gevraagd wat er moet gebeuren als een veld ontbreekt. Een tool bouwt alleen wat jij bedenkt. Daarom schrijven we hier eerst het proces op, in zes blokken, en kiezen we de tool pas daarna.",
       ],
-      lead: "Iemand begint aan een automatisering. Kijk waar het misgaat.",
+      lead: "Je ziet iemand meteen een automatiseringstool openen om formulierinzendingen te verwerken, en waarom dat in de demo werkt en daarna niet meer.",
       takeaway: "Niet de tool faalt, maar **het proces dat nooit is opgeschreven**.",
       takeawayNote: "Een tool bouwt alleen wat jij hebt bedacht. Schrijf daarom eerst op wat er moet gebeuren, ook als een veld leeg is, en open pas daarna n8n of Make. Zo vind je de gaten op **papier** in plaats van bij een klant.",
       ...moments([
@@ -103,7 +103,7 @@ export const workflowZesBlokkenScene = defineScene({
         "Achter de schermen werkt een trigger op twee manieren. Het systeem meldt zelf dat er iets gebeurd is, en de workflow start direct. Of het platform kijkt om de paar minuten of er iets nieuws is. Welke van de twee je tool gebruikt, zie je bij het bouwen; voor het proces maakt het niet uit.",
         "Schrijf de trigger op in één zin, met het systeem erin: \"Zodra iemand het contactformulier op de website verstuurt.\" Waar het misgaat: een trigger als \"als er een nieuwe lead is\". Welke lead, uit welk systeem? Een lead die belt of mailt, komt via dit formulier nooit binnen. Heb je twee startpunten, zoals formulier én e-mail, schrijf ze dan apart op: elk levert andere gegevens aan.",
       ],
-      lead: "Blok 1: wat zet de workflow in gang?",
+      lead: "Hier zie je het moment waarop de workflow start, namelijk als iemand het contactformulier verstuurt. Je leert dat in één precieze zin op te schrijven.",
       takeaway: "De trigger past **in één zin**: zodra iemand het contactformulier verstuurt.",
       takeawayNote: "Een vage trigger mist alles wat via een andere weg binnenkomt. Noem in je eigen zin altijd het **systeem** en het moment, dan weet iedereen precies wanneer de workflow start.",
       ...moments([
@@ -143,7 +143,7 @@ export const workflowZesBlokkenScene = defineScene({
         "Schrijf per veld op hoe het heet, in welk formaat het binnenkomt en of het verplicht is. Elke volgende stap leest deze velden bij naam. De logica kan alleen vragen of een e-mailadres zakelijk is als er een geldig e-mailadres binnenkomt. De pagina komt automatisch mee en wordt straks de bron in de melding aan sales.",
         "Waar het misgaat: verplicht op papier is nog niet verplicht in het formulier. Dwingt het formulier een veld niet af, dan komt een lege inzending toch binnen. Of iemand past het formulier aan en een veld krijgt een andere naam, en de workflow leest vanaf dan een leeg veld. Wat hier vaag blijft, gaat verderop stuk.",
       ],
-      lead: "Blok 2: welke gegevens komen er binnen, en in welk formaat?",
+      lead: "In dit beeld komen de velden van één inzending binnen. Je ziet waarom je per veld vastlegt hoe het heet, wat erin staat en of het verplicht is.",
       takeaway: "**Elk veld staat vast**. Wat hier vaag blijft, gaat verderop stuk.",
       takeawayNote: "Elke volgende stap leest de velden bij naam. Leg per veld de naam, het **formaat** en verplicht of niet vast, en controleer of het formulier dat ook echt afdwingt.",
       ...moments([
@@ -184,7 +184,7 @@ export const workflowZesBlokkenScene = defineScene({
         "Een vraag werkt alleen als je hem met de input kunt beantwoorden. 'Zakelijk' vraagt een regel, bijvoorbeeld: het domein van het e-mailadres staat niet op een lijst van gratis maildiensten zoals gmail.com of hotmail.com. 'Concreet' is een oordeel. Schrijf op wat je ermee bedoelt, anders kan niemand het bouwen. Zo'n oordeel kan later een AI-stap worden.",
         "Dit is het blok waar de meeste fouten ontstaan. Een vraag zonder tweede uitgang laat inzendingen stil verdwijnen. Een vraag op de verkeerde plek doet hetzelfde werk twee keer: zoek je pas na het aanmaken of het adres al bekend is, dan staat de lead al dubbel in het CRM.",
       ],
-      lead: "Blok 3: wat moet er beslist worden?",
+      lead: "Je ziet de beslissingen van de workflow als ja/nee-vragen, zoals of de aanvraag zakelijk is, met bij elk antwoord een vervolgstap.",
       takeaway: "Schrijf elke beslissing als **ja/nee-vraag**, met een actie aan elke uitgang.",
       takeawayNote: "Een workflow beslist alleen wat jij in **regels** hebt vastgelegd. Kun je een vraag niet met een veld uit de input beantwoorden, dan moet je eerst bepalen wat je bedoelt, zoals bij een oordeel als 'concreet'.",
       ...moments([
@@ -227,7 +227,7 @@ export const workflowZesBlokkenScene = defineScene({
         "De volgorde is geen kwestie van smaak. Het bericht aan sales bevat een link naar de rij in het CRM, en die link bestaat pas als de rij is aangemaakt. Schrijf je de acties in de verkeerde volgorde op, dan bouw je een stap die gegevens nodig heeft die er nog niet zijn.",
         "Waarom een conceptmail en geen verzonden mail? Een concept kan sales nog lezen en aanpassen. Een verstuurde mail haal je niet terug. Waar het misgaat: een actie die twee dingen tegelijk doet, zoals 'CRM bijwerken en sales informeren'. Gaat er dan iets mis, dan weet je niet welk deel faalde.",
       ],
-      lead: "Blok 4: wat gebeurt er, en in welk systeem?",
+      lead: "Hier voert de workflow het werk uit, eerst een rij in het CRM en dan een bericht aan sales, en zie je waarom die volgorde vastligt.",
       takeaway: "Elke actie is **één concrete handeling in één systeem**.",
       takeawayNote: "Kleine acties maken fouten vindbaar: je ziet direct welke stap faalde en waar. Zet een stap die naar een eerdere verwijst altijd erna, en laat mail als **concept** klaarzetten zolang iemand hem moet nalezen.",
       ...moments([
@@ -270,7 +270,7 @@ export const workflowZesBlokkenScene = defineScene({
         "Wie later vraagt \"wat is hiermee gebeurd?\", moet het antwoord kunnen zien zonder de automatisering te openen. Daarom staan label en bron op de rij zelf. Het label zegt hoe de workflow de lead heeft ingedeeld, de bron via welke pagina hij binnenkwam. Zo kun je later ook tellen hoeveel leads een pagina oplevert.",
         "Waar het misgaat: de uitkomst staat alleen in de geschiedenis van de tool. Dan kan alleen de bouwer zien wat er gebeurde, en die is er niet altijd. Of de melding aan sales heeft geen link, en iedereen gaat zelf zoeken in het CRM.",
       ],
-      lead: "Blok 5: wat levert de workflow op, en waar vind je het terug?",
+      lead: "In dit beeld zie je wat de workflow oplevert en waar sales dat terugvindt, zonder dat iemand de automatisering hoeft te openen.",
       takeaway: "Met **label, bron en link** ziet iedereen later wat er met de lead gebeurde.",
       takeawayNote: "Staat de uitkomst alleen in de tool, dan kan alleen de bouwer zeggen wat er gebeurde. Zet de output daarom op een plek waar je **collega's** al kijken, zoals het CRM of het saleskanaal.",
       ...moments([
@@ -310,7 +310,7 @@ export const workflowZesBlokkenScene = defineScene({
         "Een workflow heeft geen oordeel. Ontbreekt een veld, dan zijn er zonder afspraak twee uitkomsten: hij loopt vast met een foutmelding die misschien niemand leest, of hij gaat door met een leeg veld. In beide gevallen merk je het vaak pas als een klant vraagt waarom hij nooit iets hoorde.",
         "Er zijn twee soorten uitzonderingen. De input is niet wat je verwachtte, zoals een leeg e-mailadres: dat lost een mens op. Of een systeem doet even niet mee, zoals het CRM: dat is vaak tijdelijk en vraagt een andere aanpak, die je later in de cursus leert. Het uitzonderingspad gaat naar één vaste persoon, de beheerder. Kies nu wat de workflow doet als het e-mailadres ontbreekt.",
       ],
-      lead: "Blok 6: wat als de input niet is wat je verwachtte?",
+      lead: "Er komt een inzending binnen zonder e-mailadres. Je ziet wat er gebeurt zonder afspraak, en kiest zelf wat de workflow ermee doet.",
       ...moments([
         { t: 0, at: "uitzondering", tag: "definitie", say: "De uitzondering: wat doet de workflow als de input anders is dan verwacht, of als een systeem niet meedoet? In tools heet dit **error handling**. Dit blok wordt het vaakst vergeten.", lines: ["Formulier half ingevuld", "Bijlage te groot", "CRM onbereikbaar"] },
         { t: 650, at: "beheerder", say: "Het uitzonderingspad leidt naar een **beheerder**: één vaste collega die de melding krijgt en de inzending herstelt. Gaat de melding naar iedereen, dan voelt niemand zich verantwoordelijk." },
@@ -374,7 +374,7 @@ export const workflowZesBlokkenScene = defineScene({
         ],
       },
       body: ["Een klant verstuurt het formulier twee keer. Sales krijgt twee meldingen, en er staan twee conceptmails klaar. In welk blok zit de fout? Kijk in de log, het verslag van de workflow: wat ging twee keer af, en welke vraag had de tweede keer moeten tegenhouden?"],
-      lead: "Sales krijgt twee meldingen voor één klant. In welk blok zit de fout?",
+      lead: "Een klant verstuurt het formulier twee keer en sales krijgt twee meldingen. Je zoekt in welk van de zes blokken de fout zit.",
       ...moments([
         { t: 0, at: "formulier", tag: "voorbeeld", say: "Een klant verstuurt het formulier twee keer, en sales krijgt twee meldingen en twee concepten. Dit staat in de **log**: het verslag van de workflow, met per run wat er binnenkwam en wat er gebeurde.", lines: ["10:02 formulier verstuurd door Petra de Boer", "10:02 melding naar sales, conceptmail klaargezet", "10:03 formulier verstuurd door Petra de Boer", "10:03 melding naar sales, conceptmail klaargezet"] },
       ]),
@@ -399,13 +399,13 @@ export const workflowZesBlokkenScene = defineScene({
         "De blokken hangen aan elkaar. De input bepaalt welke vragen de logica kan stellen. De logica bepaalt welke acties volgen. De output laat zien wat er gebeurde. Een fout in één blok zie je vaak pas een blok verder, zoals de dubbele melding aan sales die in de logica begon.",
         "Tools zijn uitwisselbaar, het proces niet. Wat je hier opschrijft, bouw je in n8n, Make of Zapier op dezelfde manier. In de volgende les teken je een echt proces uit.",
       ],
-      lead: "Zes blokken, en het proces komt vóór de tool.",
+      lead: "Hier zie je de zes blokken nog één keer op een rij, gevolgd aan de hand van de lead van Petra de Boer.",
       takeaway: "Schrijf de zes blokken op voordat je bouwt. **Tools zijn uitwisselbaar, het proces niet**.",
       takeawayNote: "Wie eerst het proces opschrijft, kan later van tool wisselen zonder opnieuw te beginnen. Gebruik de zes blokken als **checklist** voor elke automatisering die je bedenkt, en sla geen blok over, zeker de uitzondering niet.",
       ...moments([
-        { t: 0, at: "formulier", tag: "definitie", say: "Elke automatisering bestaat uit **zes blokken**. Je hebt ze alle zes gezien, aan de hand van één lead.", lines: ["Trigger, input, logica", "Actie, output, uitzondering"] },
-        { t: 1050, at: "logica", say: "Schrijf ze op **voordat je bouwt**. Op papier zie je de gaten, zoals een leeg e-mailadres of een dubbele inzending, voordat er een klant tussen zit." },
-        { t: 1950, at: "output", tag: "let-op", say: "Tools zijn uitwisselbaar, het proces niet. In de volgende les teken je een echt proces uit." },
+        { t: 0, at: "formulier", tag: "definitie", say: "Een bedrijf wilde inzendingen van het contactformulier automatisch verwerken, maar begon met de tool en liep vast. Daarom volgden we één lead, van Petra de Boer, door de **zes blokken** van een workflow.", lines: ["De trigger start de workflow, de input brengt de velden mee en de logica beslist.", "De actie doet het werk, de output laat het resultaat zien en de uitzondering vangt op wat niet klopt."] },
+        { t: 1050, at: "logica", say: "Op papier zag je de gaten voordat er een klant tussen zat. Een inzending zonder e-mailadres gaat naar de **beheerder**, en een dubbele inzending vang je op in de logica." },
+        { t: 1950, at: "output", tag: "let-op", say: "Een tool bouwt alleen wat jij bedenkt. Schrijf dus eerst de zes blokken op en kies daarna pas het platform: **tools zijn uitwisselbaar, het proces niet**." },
       ]),
       changes: ["De hele workflow in één beeld"],
       metrics: [{ id: "blokken", label: "Blokken beschreven", value: "6 van 6 · klaar om te bouwen" }],

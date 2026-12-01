@@ -110,10 +110,10 @@ export const aiKlantcontact: Course = {
     },
   ],
   resources: [
-    { title: "Kennisbankstructuur", kind: "template", description: "Vraag, antwoord, eigenaar, controledatum, bron.", file: "kennisbankstructuur.md" },
-    { title: "Escalatieregels (sjabloon)", kind: "template", description: "Trigger, regel, overdracht, klantbericht.", file: "escalatieregels.md" },
-    { title: "Toonprofiel klantcontact", kind: "template", description: "Empathie, helderheid, transparantie, bevestiging.", file: "toonprofiel-klantcontact.md" },
-    { title: "Meetplan klantcontact", kind: "checklist", description: "Zes cijfers met definitie en meetmethode.", file: "meetplan-klantcontact.md" },
+    { title: "Kennisbankstructuur", kind: "template", description: "Vraag, antwoord, eigenaar, controledatum, bron.", purpose: "Leg per veelgestelde vraag één goedgekeurd antwoord vast, met eigenaar, bron en controledatum.", file: "kennisbankstructuur.md" },
+    { title: "Escalatieregels (sjabloon)", kind: "template", description: "Trigger, regel, overdracht, klantbericht.", purpose: "Leg vast wanneer een klant direct een mens krijgt, bij wie, hoe snel en met welk bericht.", file: "escalatieregels.md" },
+    { title: "Toonprofiel klantcontact", kind: "template", description: "Empathie, helderheid, transparantie, bevestiging.", purpose: "Zorg dat elk antwoord aan een klant hetzelfde klinkt, of een medewerker het schrijft of een systeem.", file: "toonprofiel-klantcontact.md" },
+    { title: "Meetplan klantcontact", kind: "checklist", description: "Zes cijfers met definitie en meetmethode.", purpose: "Volg zes cijfers om te zien of je klantcontact beter wordt, en vind onveilige antwoorden op tijd.", file: "meetplan-klantcontact.md" },
   ],
   finalProject: {
     title: "Blauwdruk voor AI-klantenservice",

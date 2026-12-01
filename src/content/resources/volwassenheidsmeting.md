@@ -2,6 +2,11 @@
 
 *Human Ahead · Cursus 9: AI organiseren in je bedrijf · Module 2: AI-volwassenheid*
 
+- **Waarvoor:** Je ziet in welke fase je bedrijf zit met AI, wat je zwakste domein is en wat je eerste stap wordt.
+- **Wanneer:** In module 2, en daarna elk kwartaal opnieuw.
+- **Tijd:** Ongeveer twintig minuten per invuller.
+- **Zo vul je het in:** Geef per vraag 0, 1 of 2 en schrijf bij elke 2 wat je zou laten zien. Tel per domein op, laat minstens één collega ook invullen en schrijf de conclusie in één zin.
+
 Twintig vragen in vijf domeinen die het gevoel "we zijn al best ver" vervangen door een fase, een zwakste domein en één volgende stap. Geen rapportcijfer; een aanwijzing waar je volgende stap zit.
 
 Bedrijf: ______________________   Datum: ___________   Ingevuld door: ______________________

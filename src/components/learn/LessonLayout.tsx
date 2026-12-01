@@ -33,13 +33,15 @@ function write(key: string, value: string) {
 }
 
 export function useLessonChrome({ wide = false }: { /** Breed diagram: past op een laptop alleen met ingeklapte navigatie. */ wide?: boolean } = {}) {
-  const [navOpen, setNavOpen] = useState(true);
+  // De cursusboom is standaard ingeklapt (feedback 01-12-2026): de les krijgt de ruimte. Wie hem opent,
+  // houdt hem open (voorkeur in deze browser).
+  const [navOpen, setNavOpen] = useState(false);
   const [focus, setFocus] = useState(false);
 
   useEffect(() => {
     const t = window.setTimeout(() => {
       const pref = read(NAV_KEY);
-      if (pref === "closed" || (pref === null && wide && window.innerWidth < 1440)) setNavOpen(false);
+      if (pref === "open" && !(wide && window.innerWidth < 1280)) setNavOpen(true);
       if (read(FOCUS_KEY) === "on") setFocus(true);
     }, 0);
     return () => window.clearTimeout(t);
