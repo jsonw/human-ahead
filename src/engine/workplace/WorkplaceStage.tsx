@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { SceneDef } from "@/engine/types";
 import { wpBeatDuration, wpEvaluate, wpMeta, wpOwnDuration } from "./evaluate";
-import { OverviewRow, WorkplaceSvg, stationFrame } from "./WorkplaceSvg";
+import { OverviewRow, WP_H, WP_W, WorkplaceSvg, stationFrame } from "./WorkplaceSvg";
 import type { WpBeat } from "./types";
 
 /**
@@ -21,6 +21,52 @@ import type { WpBeat } from "./types";
  */
 
 type Entry = { step: number; beat: number; wp: WpBeat };
+type Box = { x: number; y: number; w: number; h: number };
+
+/** Camerabeweging tussen bureaus (10-bewegingsregie: een overgang van 0,7 s, kubisch in en uit). */
+const CAM_MS = 700;
+/** De hele werkplek: het beginbeeld als de camera vanuit het overzicht naar een bureau inzoomt. */
+const WHOLE: Box = { x: 0, y: 150, w: WP_W, h: WP_H - 150 };
+const easeIO = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const boxKey = (b: Box | null) => (b ? `${b.x},${b.y},${b.w},${b.h}` : "overzicht");
+
+/**
+ * De camera: glijdt van het vorige kader naar het nieuwe (bureau naar bureau), of zoomt vanuit de hele
+ * werkplek in op een bureau. Bij minder beweging staat hij meteen op zijn plek. Zuiver afgeleid van
+ * (vorig kader, doel, tijd); alleen de tijd tikt in een requestAnimationFrame-lus.
+ */
+function useCamera(target: Box | null, reduced: boolean): Box | null {
+  const key = boxKey(target);
+  const [anim, setAnim] = useState<{ key: string; from: Box | null; to: Box | null; t0: number }>({ key, from: target, to: target, t0: 0 });
+  const [now, setNow] = useState(0);
+  const at = (a: typeof anim, n: number): Box | null => {
+    if (!a.to) return null;
+    if (!a.from) return a.to;
+    const k = a.t0 < 0 ? 0 : easeIO(Math.min(1, Math.max(0, (n - a.t0) / CAM_MS)));
+    return { x: a.from.x + (a.to.x - a.from.x) * k, y: a.from.y + (a.to.y - a.from.y) * k, w: a.from.w + (a.to.w - a.from.w) * k, h: a.from.h + (a.to.h - a.from.h) * k };
+  };
+  if (anim.key !== key) {
+    // Een nieuw doel: vertrek vanaf waar de camera nu is (ook midden in een beweging).
+    const cur = at(anim, now);
+    setAnim({ key, from: target ? (cur ?? WHOLE) : null, to: target, t0: -1 });
+  }
+  useEffect(() => {
+    if (reduced || anim.t0 >= 0 || !anim.to || !anim.from) return;
+    let raf = 0;
+    let start = -1;
+    const tick = (ts: number) => {
+      if (start < 0) {
+        start = ts;
+        setAnim((a) => (a.key === key ? { ...a, t0: ts } : a));
+      }
+      setNow(ts);
+      if (ts - start < CAM_MS) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [anim.key, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
+  return reduced ? target : at(anim, now);
+}
 
 export function WorkplaceStage({
   scene,
@@ -83,17 +129,20 @@ export function WorkplaceStage({
   // Wat de leerling doet: aanvinken of kiezen. Een keuze blijft over de stappen heen staan en speelt haar gevolg af.
   const [checks, setChecks] = useState<Record<string, Record<string, boolean>>>({});
   const [picks, setPicks] = useState<Record<number, number>>({});
-  const dur = useMemo(() => (offset < 0 ? 0 : wpBeatDuration(beats, gi, picks)), [beats, gi, offset, picks]);
+  // Verandert het bureau, dan beweegt eerst de camera en daarna pas het werk: één handeling tegelijk.
+  const prevFocus = gi > 0 ? entries[gi - 1]?.wp.focus : null;
+  const camDelay = !reduced && prevFocus != null && cur && cur.focus !== prevFocus && (cur.focus !== "all" || prevFocus !== "all") ? CAM_MS : 0;
+  const dur = useMemo(() => (offset < 0 ? 0 : camDelay + wpBeatDuration(beats, gi, picks)), [beats, gi, offset, picks, camDelay]);
   const [clock, setClock] = useState<{ key: string; t: number }>({ key: "", t: 0 });
   const beatKey = `${stepKey}:${beat}`;
   const t = clock.key === beatKey ? clock.t : 0;
   const moved = reduced || t >= dur;
-  const p = useMemo(() => (offset < 0 ? {} : wpEvaluate(beats, gi, reduced ? dur : t, picks)), [beats, gi, t, reduced, dur, offset, picks]);
+  const p = useMemo(() => (offset < 0 ? {} : wpEvaluate(beats, gi, reduced ? dur : Math.max(0, t - camDelay), picks)), [beats, gi, t, reduced, dur, offset, picks, camDelay]);
   /** Kiezen: het gevolg speelt vanaf het eind van het moment zelf; opnieuw kiezen speelt het andere gevolg. */
   const choose = (opt: number) => {
     const next = { ...picks, [gi]: opt };
     setPicks(next);
-    setClock({ key: beatKey, t: wpOwnDuration(beats, gi, next) });
+    setClock({ key: beatKey, t: camDelay + wpOwnDuration(beats, gi, next) });
   };
 
   const wait = cur?.wait ?? null;
@@ -150,6 +199,12 @@ export function WorkplaceStage({
     return () => ro.disconnect();
   }, []);
 
+  const target = cur ? (() => {
+    const id = (pickWait_(cur, picks[gi])?.focus) ?? cur.focus;
+    return wp.stations.some((x) => x.id === id) ? stationFrame(wp, id) : null;
+  })() : null;
+  const cam = useCamera(target, reduced);
+
   if (offset < 0 || !cur) return null;
   const pickWait = wait?.kind === "pick" ? wait : null;
   const pickedNow = pickWait && picks[gi] !== undefined ? pickWait.options[picks[gi]] : null;
@@ -182,16 +237,17 @@ export function WorkplaceStage({
       {frame ? (
         <svg
           className="absolute"
-          style={{ left: 0, top, width: leftW, height: Math.max(200, size.h - top - bottom - below) }}
-          viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
+          style={{ left: 0, top, width: leftW, height: Math.max(200, size.h - top - bottom - below), transition: reduced ? undefined : "height .5s cubic-bezier(.65,0,.35,1)" }}
+          viewBox={`${(cam ?? frame).x} ${(cam ?? frame).y} ${(cam ?? frame).w} ${(cam ?? frame).h}`}
           preserveAspectRatio="xMidYMid meet"
+          data-wp-camera
           role="img"
           aria-label={`${wp.stations[focusI].name}, ${wp.stations[focusI].role}. ${say}`}
         >
           <WorkplaceSvg wp={wp} p={p} meta={meta} dim={dim} active={focusId} />
         </svg>
       ) : (
-        <div className="absolute overflow-y-auto px-4" style={{ left: 0, top, width: leftW, bottom }}>
+        <div className="example-in absolute overflow-y-auto px-4 motion-reduce:[animation:none]" style={{ left: 0, top, width: leftW, bottom }}>
           <div className="mx-auto flex min-h-full max-w-[26rem] flex-col justify-center gap-2 py-2" data-object="overzicht">
             <ul className="space-y-2" role={pickWait ? "group" : undefined} aria-label={pickWait ? pickWait.prompt : `${wp.company}. ${say}`} style={{ opacity: Math.max(people, 0.001) }}>
               {wp.stations.map((st, i) => {
@@ -299,4 +355,9 @@ function Verdict({ option }: { option: { verdict: string; text: string; tone?: "
       <p className="mt-0.5 text-[14.5px] leading-snug text-fg">{option.text}</p>
     </div>
   );
+}
+
+/** De keuze die op dit moment gemaakt is (voor de camera: een keuze kan naar een ander bureau sturen). */
+function pickWait_(beat: WpBeat, chosen: number | undefined) {
+  return beat.wait?.kind === "pick" && chosen !== undefined ? beat.wait.options[chosen] : null;
 }

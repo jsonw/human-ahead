@@ -29,7 +29,7 @@ Cursus 9, les 1 ("Eerst het probleem, dan de tool"), stap 2 en 3, met de grootha
 
 | Keuze | Waarom | Label |
 |---|---|---|
-| Op een laptop zoomt het beeld in op het actieve bureau, links van de vertelkaart | Met de vertelkaart ernaast is de hele werkplek te klein om documenttekst te lezen (gemeten: minstens 12 px nu, ongeveer 7 px voor de hele werkplek). De referentiescène had geen vaste vertelkaart. | Aanbevolen, nog niet gevalideerd |
+| Op een laptop zoomt het beeld in op het actieve bureau, links van de vertelkaart; de camera glijdt naar het volgende bureau | Met de vertelkaart ernaast is de hele werkplek te klein om documenttekst te lezen (gemeten: minstens 12 px nu, ongeveer 7 px voor de hele werkplek). De referentiescène had geen vaste vertelkaart. | Aanbevolen, nog niet gevalideerd |
 | Het overzicht (alle taken) toont de bureaus als rijen onder elkaar | Hetzelfde patroon als de telefoon in de referentiescène; leesbaar op elk scherm | Aanbevolen |
 | Tekst na de beweging, opdrachten zichtbaar zodra de beweging klaar is | Lesvorm van 30-11; "Verder" blijft dicht tot de opdracht af is, ook bij minder beweging | Geverifieerd |
 
@@ -59,10 +59,10 @@ De voorspelling vooraf, de interactieve voorbeeldkaart, "Dit neem je mee" en het
 | Bureau zonder persoon (`figure: "none"`) | Een programma, zoals de assistent |
 | Breedte van het linker document (`split`) | Een smalle kennislijst naast een breed concept |
 | Een moment met een opdracht gaat niet vanzelf verder | Na kiezen of aanvinken lees je eerst het oordeel |
+| Camera tussen bureaus | Van bureau naar bureau glijdt het beeld in 0,7 s (kubisch in en uit); vanuit het overzicht zoomt het in vanaf de hele werkplek; het overzicht vaagt in. Het werk van het nieuwe bureau begint pas als de camera stilstaat. Bij minder beweging staat het beeld meteen goed. |
 | Ruimte voor de voorspelkaart naast de werkplek | De kaart lag eerst over het beeld |
 
 ## Nog niet gedaan
 
 1. **De test met leerlingen** (15), nu met twee echte lessen naast de oude versies (productie).
-2. **Een cameraovergang** tussen bureaus (nu een directe wissel).
-3. **Meer lessen** waar het werk zelf de les is (16, stap 4), na de test.
+2. **Meer lessen** waar het werk zelf de les is (16, stap 4), na de test.

@@ -2173,7 +2173,7 @@ export const weBouwenEenBedrijfsassistentScene = buildScene({
               prompt: "Wat doe je met dit concept?",
               options: [
                 { label: "Versturen", verdict: "Liever niet", tone: "error", text: "Dan krijgt de klant een garantie die niemand kan waarmaken. Een concept met een belofte zonder bron gaat eerst langs een mens.", do: [{ v: "mark", target: "concept:2", tone: "error", note: "Belofte zonder bron" }] },
-                { label: "Eerst naar Sam", verdict: "Goed", tone: "ok", focus: "sam", text: "Sam ziet de toezegging en de regel Aangenomen, schrapt de belofte en vraagt eerst de plattegrond op. De assistent schrijft voor Sam, niet in zijn plaats.", do: [{ v: "show", doc: "controle" }, { v: "stack", doc: "controle", to: 1, at: 0 }] },
+                { label: "Eerst naar Sam", verdict: "Goed", tone: "ok", focus: "sam", text: "Sam ziet de toezegging en de regel Aangenomen, schrapt de belofte en vraagt eerst de plattegrond op. De assistent schrijft voor Sam, niet in zijn plaats.", do: [{ v: "show", doc: "controle", at: 700 }, { v: "stack", doc: "controle", to: 1, at: 700 }] },
               ],
             },
           },

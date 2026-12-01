@@ -67,6 +67,36 @@ test.describe("de werkplek in de les", () => {
     expect(px).toBeGreaterThanOrEqual(12);
   });
 
+  test("de camera glijdt van bureau naar bureau; het werk begint pas als hij stilstaat", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "laptopindeling");
+    test.setTimeout(60_000);
+    await open(page, 2);
+    const note = page.locator("[data-story-note]");
+    const svg = page.locator("[data-wp-camera]");
+    const x = async () => Number((await svg.getAttribute("viewBox"))?.split(" ")[0]);
+    const stage = page.locator("[data-workplace]");
+    // Tot en met de tikfout bij Anouk (moment 3). De muis op de kaart houdt het automatisch doorgaan tegen.
+    for (let i = 0; i < 6 && (await stage.getAttribute("data-wp-beat")) !== "2"; i++) {
+      await note.locator("[data-story-next]").hover();
+      await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
+      if ((await stage.getAttribute("data-wp-beat")) !== "2") await note.locator("[data-story-next]").click();
+    }
+    await expect(stage).toHaveAttribute("data-wp-beat", "2");
+    await expect(stage).toHaveAttribute("data-wp-ready", "true", { timeout: 15_000 });
+    const from = await x();
+    await note.locator("[data-story-next]").hover();
+    await note.locator("[data-story-next]").click();
+    await expect(stage).toHaveAttribute("data-wp-beat", "3");
+    // Halverwege staat de camera tussen de twee bureaus, en is het werk van Ruud nog niet begonnen.
+    await page.waitForTimeout(330);
+    const mid = await x();
+    expect(mid).toBeGreaterThan(from + 20);
+    await expect(stage).not.toContainText("Bestelling");
+    await expect(stage).toHaveAttribute("data-wp-ready", "true", { timeout: 15_000 });
+    const to = await x();
+    expect(mid).toBeLessThan(to - 20);
+  });
+
   test("minder beweging: elk moment meteen in zijn eindtoestand", async ({ page }) => {
     await open(page, 2, { reduced: true });
     await expect(page.locator("[data-workplace]")).toHaveAttribute("data-wp-ready", "true");
