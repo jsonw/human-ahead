@@ -114,8 +114,8 @@ Wie controleert: ______________________   Wanneer opnieuw: _____________________
 
 | Regel | Gegevens | Grondslag | Binnen doel | Besluit |
 |---|---|---|---|---|
-| Wie een berekening aanvroeg en vijf dagen stil is, krijgt mail 2 | Aanvraagdatum, e-mailadres | De klant vroeg de berekening aan; opvolging verwacht hij (gerechtvaardigd belang, verdedigbaar) | Ja | Blijft |
-| Bestaande klanten met een installatie ouder dan twee jaar krijgen de onderhoudsmail | Installatiedatum, adres | Bestaande klantrelatie, verwachtbaar | Ja, mits de mail over hún installatie gaat | Blijft, met die beperking |
+| Wie een berekening aanvroeg en vijf dagen stil is, krijgt één mail over díe berekening | Aanvraagdatum, e-mailadres | De klant vroeg er zelf om (stappen vóór een overeenkomst, op zijn verzoek) | Ja, zolang de mail alleen over die aanvraag gaat | Blijft, zonder ander aanbod: wie alleen een offerte vroeg, is nog geen klant, en reclame mag dan alleen met toestemming |
+| Bestaande klanten met een installatie ouder dan twee jaar krijgen de onderhoudsmail | Installatiedatum, e-mailadres | Bestaande klant: het e-mailadres kreeg je bij de verkoop, de mail gaat over onderhoud van hun eigen installatie | Ja, mits ze zich bij de aankoop én in elke mail makkelijk kunnen afmelden | Blijft, met die voorwaarden; wie bezwaar maakt, krijgt direct geen onderhoudsmail meer |
 | Wie een offerte kreeg, na een jaar in de nieuwsbrief | Gegevens uit de offerteaanvraag | Geen: ander doel, geen toestemming | Nee | Valt weg; bij de offerte komt een apart, niet-aangevinkt vinkje voor de nieuwsbrief |
 
 Drie regels uit de les, getoetst. De derde valt af; zo hoort de toets ook te werken.

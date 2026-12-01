@@ -12,7 +12,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { AlignmentType, BorderStyle, Document, HeadingLevel, HeightRule, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
+import { AlignmentType, BorderStyle, Document, HeadingLevel, HeightRule, Packer, Paragraph, Table, TableCell, TableLayoutType, TableRow, TextRun, WidthType } from "docx";
 import { strToU8, zipSync } from "fflate";
 import { PDFDocument } from "pdf-lib";
 import { chromium } from "playwright";
@@ -97,7 +97,7 @@ code { font-family: "JetBrains Mono", monospace; font-size: 9.5pt; background: $
 table { border-collapse: collapse; width: 100%; margin: 0 0 10pt; font-size: 9pt; page-break-inside: auto; }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; }
-th, td { border: 1pt solid ${T["--line"]}; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th, td { border: 1pt solid ${T["--line"]}; padding: 5pt 7pt; text-align: left; vertical-align: top; hyphens: auto; hyphenate-limit-chars: 14 6 6; overflow-wrap: break-word; }
 th { background: ${T["--bg"]}; font-weight: 600; }
 hr { border: 0; border-top: 1pt solid ${T["--line"]}; margin: 14pt 0; }
 blockquote { margin: 0 0 10pt; padding: 8pt 12pt; border-left: 2pt solid ${T["--edge"]}; background: ${T["--bg-muted"]}; border-radius: 0 6pt 6pt 0; }
@@ -123,7 +123,7 @@ function runs(s: string): TextRun[] {
     if (m.index! > last) parts.push(new TextRun(s.slice(last, m.index)));
     const tok = m[0];
     if (tok.startsWith("**")) parts.push(new TextRun({ text: tok.slice(2, -2), bold: true }));
-    else if (tok.startsWith("`")) parts.push(new TextRun({ text: tok.slice(1, -1), font: "JetBrains Mono" }));
+    else if (tok.startsWith("`")) parts.push(new TextRun({ text: tok.slice(1, -1), font: DOCX_MONO }));
     else if (tok.startsWith("_")) parts.push(new TextRun({ text: " ".repeat(40), underline: {} }));
     else parts.push(new TextRun({ text: tok.slice(1, -1), italics: true }));
     last = m.index! + tok.length;
@@ -131,6 +131,15 @@ function runs(s: string): TextRun[] {
   if (last < s.length) parts.push(new TextRun(s.slice(last)));
   return parts;
 }
+
+/**
+ * Lettertypen in Word (review 01-12-2026): de webfonts van de site staan bij de meeste mensen niet op hun
+ * computer, en Word kiest dan zelf iets. Arial en Consolas zitten op elke Windows- en Mac-computer.
+ */
+const DOCX_SANS = "Arial";
+const DOCX_MONO = "Consolas";
+/** Breedte van de tekstkolom in Word (A4 min twee marges van 2 cm), in twips. */
+const DOCX_WIDTH = 11906 - 2 * 1134;
 
 function docx(title: string, blocks: Block[]) {
   const T = LIGHT_TOKENS;
@@ -150,7 +159,7 @@ function docx(title: string, blocks: Block[]) {
         b.items.forEach((it, n) => children.push(new Paragraph({ children: [new TextRun({ text: `${n + 1}. ` }), ...runs(it)], indent: { left: 360, hanging: 300 }, spacing: { after: 60 } })));
         break;
       case "code":
-        for (const line of b.text.split("\n")) children.push(new Paragraph({ children: [new TextRun({ text: line || " ", font: "JetBrains Mono", size: 19 })], shading: { fill: T["--bg"].slice(1) }, spacing: { after: 0 } }));
+        for (const line of b.text.split("\n")) children.push(new Paragraph({ children: [new TextRun({ text: line || " ", font: DOCX_MONO, size: 19 })], shading: { fill: T["--bg"].slice(1) }, spacing: { after: 0 } }));
         children.push(new Paragraph({ text: "", spacing: { after: 120 } }));
         break;
       case "quote":
@@ -161,9 +170,21 @@ function docx(title: string, blocks: Block[]) {
         break;
       case "table": {
         const border = { style: BorderStyle.SINGLE, size: 4, color: T["--line-strong"].slice(1) };
+        // Kolombreedtes zoals in de pdf: lege invulkolommen krijgen ruimte, gevulde kolommen naar hun tekst.
+        const [hd, ...bd] = b.rows;
+        const emptyCol = hd.map((_, ci) => bd.length > 0 && bd.every((r) => !(r[ci] ?? "").trim()));
+        // Gewicht per kolom: de langste kop of cel, tussen 16 en 40 tekens, zodat korte kolommen niet te smal worden.
+        const weight = hd.map((h, ci) => (emptyCol[ci] ? 0 : Math.min(40, Math.max(16, h.length, ...bd.map((r) => (r[ci] ?? "").length)))));
+        const nE = emptyCol.filter(Boolean).length;
+        const eShare = nE === hd.length ? 1 / hd.length : nE ? Math.min(0.45, 0.7 / nE) : 0;
+        const rest = 1 - eShare * nE;
+        const wSum = weight.reduce((a, x) => a + x, 0) || 1;
+        const columnWidths = hd.map((_, ci) => Math.round(DOCX_WIDTH * (emptyCol[ci] ? eShare : (rest * weight[ci]) / wSum)));
         children.push(
           new Table({
-            width: { size: 100, type: WidthType.PERCENTAGE },
+            width: { size: DOCX_WIDTH, type: WidthType.DXA },
+            columnWidths,
+            layout: TableLayoutType.FIXED,
             rows: b.rows.map(
               (r, ri) =>
                 new TableRow({
@@ -181,16 +202,16 @@ function docx(title: string, blocks: Block[]) {
       }
     }
   }
-  children.push(new Paragraph({ alignment: AlignmentType.LEFT, children: [new TextRun({ text: "Human Ahead · humanahead.nl", font: "JetBrains Mono", size: 16, color: T["--fg-subtle"].slice(1) })], spacing: { before: 400 } }));
+  children.push(new Paragraph({ alignment: AlignmentType.LEFT, children: [new TextRun({ text: "Human Ahead · humanahead.nl", font: DOCX_MONO, size: 16, color: T["--fg-subtle"].slice(1) })], spacing: { before: 400 } }));
   return new Document({
     creator: "Human Ahead",
     title,
     styles: {
-      default: { document: { run: { font: "Instrument Sans", size: 22, color: T["--fg"].slice(1) } } },
+      default: { document: { run: { font: DOCX_SANS, size: 22, color: T["--fg"].slice(1) } } },
       paragraphStyles: [
-        { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", run: { font: "Bricolage Grotesque", size: 44, bold: true, color: T["--fg"].slice(1) } },
-        { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", run: { font: "Bricolage Grotesque", size: 30, bold: true, color: T["--fg"].slice(1) } },
-        { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", run: { font: "Bricolage Grotesque", size: 24, bold: true, color: T["--fg"].slice(1) } },
+        { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", run: { font: DOCX_SANS, size: 40, bold: true, color: T["--fg"].slice(1) } },
+        { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", run: { font: DOCX_SANS, size: 28, bold: true, color: T["--fg"].slice(1) } },
+        { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", run: { font: DOCX_SANS, size: 24, bold: true, color: T["--fg"].slice(1) } },
       ],
     },
     sections: [{ properties: { page: { margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children }],
