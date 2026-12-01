@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { Camera } from "./camera";
 import { SceneRenderer } from "./renderer";
 import { toDiagram } from "./diagram";
-import { Clock, endState, evaluate, evaluateEvents, eventsDuration, frameFor, initialState, stepDuration } from "./timeline";
+import { Clock, endState, evaluate, evaluateEvents, eventsDuration, extentOf, frameFor, initialState, stepDuration } from "./timeline";
 import type { CameraState, SceneDef, SceneState, TimelineEvent } from "./types";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +29,16 @@ import { cn } from "@/lib/utils";
 const DOCK_INSET = { top: 30, bottom: 8 };
 /** Canvas: bovenin de kijkwijzer, onderin de smalle balk. */
 const RAIL_INSET = { top: 84, bottom: 84 };
+/**
+ * Vertelkaart naast een breed model op een smalle laptop (bug 01-12-2026, 1280 × 720): bij de vaste
+ * schaal van het canvas (0.9) past het model niet naast de kaart, en dan valt de kaart over objecten.
+ * Alleen dan mag de camera verder uitzoomen, tot deze ondergrens (de schaal van een gewoon diagram).
+ */
+const NOTE_MIN_SCALE = 0.7;
+/** Ruimte rechts voor alleen een vertelkaart: 24rem (smaller op een heel smal podium) plus rand en afstand tot het model. */
+const noteReserve = (width: number) => Math.min(384, width - 32) + 40;
+/** Canvas: het model op minstens deze schaal (grotere labels). */
+const RAIL_MIN_SCALE = 0.9;
 /** Tempi van de afspeelbalk, in de volgorde van de knop. */
 const TEMPI = [1, 0.75, 0.5, 1.25];
 const TEMPO_KEY = "ha-tempo";
@@ -341,11 +351,11 @@ export function SceneView({
     const first = (wrap.clientWidth >= 600 && firstVisible.length ? frameFor(scene, firstState, firstVisible, 1, rail ? RAIL_INSET : dock ? DOCK_INSET : undefined) : firstState.camera) ?? { cx: 0, cy: 0, w: 640 };
     camera.current = new Camera(first, aspect);
 
-    camera.current.setLegibility(wrap.clientWidth, rail ? 0.9 : 0.7, maxZoom);
+    camera.current.setLegibility(wrap.clientWidth, rail ? RAIL_MIN_SCALE : 0.7, maxZoom);
     wide.current = wrap.clientWidth >= 600;
     const ro = new ResizeObserver(() => {
       camera.current?.setAspect(Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1));
-      camera.current?.setLegibility(wrap.clientWidth, rail ? 0.9 : 0.7, maxZoom);
+      camera.current?.setLegibility(wrap.clientWidth, rail ? RAIL_MIN_SCALE : 0.7, maxZoom);
       wide.current = wrap.clientWidth >= 600;
     });
     ro.observe(wrap);
@@ -462,11 +472,15 @@ export function SceneView({
         if (!f || !el || !f.h) return f;
         // Alleen op een laptop liggen kaart en oefening over het podium; op een telefoon staan ze eronder.
         const lg = typeof window !== "undefined" && window.matchMedia("(min-width: 64rem)").matches;
-        // Lage laptop (tot 820 px hoog): de oefening ligt dan rechts (practice-ui DOCK), dus ruimte rechts in plaats van onder.
-        const short = lg && window.matchMedia("(max-height: 820px)").matches && reserveBRef.current > 0;
         // Alleen een vertelkaart (24rem) houdt minder ruimte vrij dan een voorbeeldkaart (26rem): meer model.
         const noteOnly = noteOnlyRef.current;
-        const cardPx = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? (noteOnly ? Math.min(384, el.clientWidth * 0.38) + 40 : Math.min(416, el.clientWidth * 0.4) + 64 + 16) : 0;
+        // Lage laptop (tot 820 px hoog): de oefening ligt dan rechts (practice-ui DOCK), dus ruimte rechts in plaats van onder.
+        // Met alleen een vertelkaart ligt er rechts geen oefening: dan geldt de ruimte voor de kaart, ook op een lage laptop
+        // (de 60 px onderin is dan alleen de balk, geen oefening).
+        const short = lg && !noteOnly && window.matchMedia("(max-height: 820px)").matches && reserveBRef.current > 0;
+        // De vertelkaart is 24rem breed (smaller alleen op een heel smal podium): houd die breedte vrij, plus de
+        // marge tot de rand en de afstand tot het model, ook op een laptop van 1280 px.
+        const cardPx = short ? Math.min(416, el.clientWidth * 0.44) + 64 + 16 : lg && reserveRef.current ? (noteOnly ? noteReserve(el.clientWidth) : Math.min(416, el.clientWidth * 0.4) + 64 + 16) : 0;
         // Een open kaart én een vertelkaart: ook ruimte voor de vertelkaart tussen model en kaart, zodat
         // de tekst niet over andere objecten valt. Alleen als er dan nog minstens 560 px model overblijft.
         const nr = noteRoomRef.current;
@@ -482,7 +496,19 @@ export function SceneView({
         const Hfit = Math.max(H, W / aspect);
         // De zichtbare breedte (ook als de hoogte het kader bepaalt): daarmee staat het model midden in het vrije deel.
         const Wfit = Hfit * aspect;
-        return { cx: f.cx + (frac * Wfit) / 2, cy: f.cy + (fracB * Hfit) / 2, w: Wfit, h: Hfit, left: px > 0 };
+        let cx = f.cx + (frac * Wfit) / 2;
+        let minScale: number | undefined;
+        if (rail && noteOnly && lg && px > 0) {
+          // Alleen een vertelkaart (bug 01-12-2026): past het model bij de vaste schaal niet naast de kaart, zoom dan
+          // voor dit kader iets verder uit (niet verder dan NOTE_MIN_SCALE), zodat de kaart naast het model staat.
+          const fit = el.clientWidth / (f.w / (1 - frac));
+          if (fit < RAIL_MIN_SCALE) minScale = Math.max(NOTE_MIN_SCALE, fit);
+          // Wat de camera echt laat zien. Is dat smaller dan het kader, dan houdt ze de linkerrand vast: zet het
+          // model dan midden in het vrije deel daarvan, of tegen de linkerrand als het daar niet in past.
+          const shown = Math.min(Wfit, el.clientWidth / (minScale ?? RAIL_MIN_SCALE));
+          if (shown < Wfit) cx = f.cx - Math.max(shown * (1 - frac), f.w) / 2 + Wfit / 2;
+        }
+        return { cx, cy: f.cy + (fracB * Hfit) / 2, w: Wfit, h: Hfit, left: px > 0, minScale };
       };
       // Kaart en vertelkaart tegelijk: kader het hele zichtbare model, anders vullen de buren van de
       // focus de vrijgehouden strook en valt de tekst er alsnog overheen.
@@ -494,15 +520,39 @@ export function SceneView({
         typeof window !== "undefined" &&
         window.matchMedia("(min-width: 64rem)").matches &&
         wrapEl.clientWidth - (Math.min(416, wrapEl.clientWidth * 0.4) + 80) - noteRoomRef.current >= 560;
+      // Alleen een vertelkaart: valt een ander zichtbaar object (buiten de focus) in de strook van de kaart,
+      // kader dan het hele zichtbare model, zoals hierboven (bug 01-12-2026: de kaart lag over een buurobject).
+      const stray = (frame: CameraState | null, ids: string[]) => {
+        const el = wrapRef.current;
+        if (!frame || !el || !rail || !noteOnlyRef.current || !reserveRef.current || !window.matchMedia("(min-width: 64rem)").matches) return false;
+        const cw = Math.max(el.clientWidth, 1);
+        const aspect = cw / Math.max(el.clientHeight, 1);
+        const fitW = Math.max(frame.w, (frame.h ?? 0) * aspect);
+        const shown = Math.max(Math.min(fitW, cw / (frame.minScale ?? RAIL_MIN_SCALE)), cw / maxZoom);
+        const left = frame.left && shown < fitW ? frame.cx - fitW / 2 : frame.cx - shown / 2;
+        const stripLeft = left + (shown * (cw - noteReserve(cw))) / cw;
+        const top = frame.cy - shown / aspect / 2;
+        const bottom = frame.cy + shown / aspect / 2;
+        return Object.keys(state.objects).some((id) => {
+          if (ids.includes(id) || state.objects[id].opacity <= 0.01) return false;
+          const b = extentOf(scene, state, [id]);
+          return b.maxX > stripLeft && b.minX < left + shown && b.maxY > top && b.minY < bottom;
+        });
+      };
+      let wider = false;
       if (frameKey && !roomy) {
         const ids = frameKey.split("|").filter((id) => (state.objects[id]?.opacity ?? 0) > 0.01);
-        if (ids.length) return keepLeft(frameFor(scene, state, ids, rail && noteOnlyRef.current ? 0.7 : 1, inset));
+        if (ids.length) {
+          const framed = keepLeft(frameFor(scene, state, ids, rail && noteOnlyRef.current ? 0.7 : 1, inset));
+          wider = stray(framed, ids);
+          if (!wider) return framed;
+        }
       }
-      if (!wide.current && !roomy) return state.camera;
+      if (!wide.current && !roomy && !wider) return state.camera;
       const visible = Object.keys(state.objects).filter((id) => state.objects[id].opacity > 0.01);
       return visible.length ? keepLeft(frameFor(scene, state, visible, rail && noteOnlyRef.current ? 0.7 : 1, inset)) : state.camera;
     },
-    [scene, dock, rail, frameKey],
+    [scene, dock, rail, frameKey, maxZoom],
   );
 
   // Het kader van de camera voor de stapwissel staat in een ref: een ander kader (inzoomen op het
@@ -554,6 +604,36 @@ export function SceneView({
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
+  }, [rail, scene, targetCamera]);
+
+  // Het podium krijgt een andere maat (bijvoorbeeld de kop van de stap verschijnt erboven): opnieuw kaderen.
+  // Anders rekent het kader met de oude verhouding, ziet de camera het als te hoog, en schuift het model
+  // naar rechts onder de vertelkaart (bug 01-12-2026, 1280 × 720).
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!rail || !wrap || typeof ResizeObserver === "undefined") return;
+    let size = { w: wrap.clientWidth, h: wrap.clientHeight };
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (Math.abs(w - size.w) < 8 && Math.abs(h - size.h) < 8) return;
+      size = { w, h };
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const cam = camera.current;
+        if (!cam) return;
+        const v = variantRef.current;
+        const final = v ? evaluateEvents(scene, v, base.current, Number.POSITIVE_INFINITY) : evaluate(scene, stepRef.current, base.current, Number.POSITIVE_INFINITY);
+        const target = targetCamera(final);
+        if (target) cam.request(target, performance.now(), reduced.current ? 0 : 450);
+      }, 120);
+    });
+    ro.observe(wrap);
+    return () => {
+      window.clearTimeout(timer);
+      ro.disconnect();
+    };
   }, [rail, scene, targetCamera]);
 
   // Oefening: keuzes als ondertitel, verbindingslabels uit.

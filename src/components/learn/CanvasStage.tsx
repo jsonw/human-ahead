@@ -154,6 +154,8 @@ export function CanvasStage({
   const card = useRef<HTMLElement>(null);
   const leader = useRef<SVGPathElement>(null);
   const noteLeader = useRef<SVGPathElement>(null);
+  /** De gekozen uitwijkplek van de vertelkaart (past ze niet naast het model): per moment, zodat ze niet heen en weer springt. */
+  const noteSpot = useRef<{ key: string; spot: string } | null>(null);
   // Verdiepingsblad open: niets van de les mag eronder uit piepen.
   const holdRef = useRef(hold);
   holdRef.current = hold;
@@ -868,7 +870,12 @@ export function CanvasStage({
             // Naast het model, niet tegen de rand (feedback 01-12-2026: "de blauwe kaart staat te ver van de visual").
             // De rechterkant van wat zichtbaar is, plus een kleine marge; nooit buiten het podium.
             let mRight = -Infinity;
+            let mLeft = Infinity;
             let mTop = Infinity;
+            let mBottom = -Infinity;
+            // Wat de kaart niet mag bedekken: objecten (zwaar), hun labels en de lijnen ertussen (licht).
+            const seen: Array<{ r: DOMRect; w: number }> = [];
+            const target = marks[curBeat];
             // Objecten, hun labels en de lijnen ertussen: alles wat zichtbaar is.
             stageArea.current?.querySelectorAll<SVGGraphicsElement>("[data-object], [data-label-for], [data-link]").forEach((g) => {
               if (g.style.display === "none" || Number(g.getAttribute("opacity") ?? "1") < 0.05) return;
@@ -876,11 +883,43 @@ export function CanvasStage({
               const r = g.getBoundingClientRect();
               if (!r.width) return;
               mRight = Math.max(mRight, r.right);
+              mLeft = Math.min(mLeft, r.left);
               mTop = Math.min(mTop, r.top);
+              mBottom = Math.max(mBottom, r.bottom);
+              const obj = g.getAttribute("data-object");
+              seen.push({ r, w: obj ? (obj === target ? 40 : 6) : g.hasAttribute("data-link") ? 0.5 : 1 });
             });
+            const minX = sa.left + 18;
             const maxX = sa.right - nw - 18;
-            const x = Number.isFinite(mRight) ? Math.max(sa.left + 18, Math.min(maxX, mRight + 32)) : maxX;
-            const y = Number.isFinite(mTop) ? Math.max(sa.top + 12, Math.min(sa.bottom - nh - 96, mTop - 8)) : sa.top + 12;
+            const minY = sa.top + 12;
+            const maxY = sa.bottom - nh - 96;
+            const clampY = (v: number) => Math.max(minY, Math.min(maxY, v));
+            let x = Number.isFinite(mRight) ? Math.max(minX, Math.min(maxX, mRight + 32)) : maxX;
+            let y = Number.isFinite(mTop) ? clampY(mTop - 8) : minY;
+            // Past de kaart niet rechts naast het model (bug 01-12-2026: op 1280 × 720 schoof de grens haar terug
+            // over het model), kies dan de plek op het podium die het minst bedekt: nooit het object van dit moment.
+            if (Number.isFinite(mRight) && mRight + 32 > maxX) {
+              const cover = (px: number, py: number) => {
+                let sum = 0;
+                for (const o of seen) sum += o.w * Math.max(0, Math.min(px + nw, o.r.right) - Math.max(px, o.r.left)) * Math.max(0, Math.min(py + nh, o.r.bottom) - Math.max(py, o.r.top));
+                return sum;
+              };
+              const xs: Array<[string, number]> = [["r", maxX], ["l", minX]];
+              if (mLeft - 32 - nw >= minX) xs.push(["vl", mLeft - 32 - nw]);
+              const ys: Array<[string, number]> = [["m", y], ["t", minY], ["b", Math.max(minY, maxY)]];
+              if (mBottom + 24 <= maxY) ys.push(["o", mBottom + 24]);
+              if (mTop - 24 - nh >= minY) ys.push(["a", mTop - 24 - nh]);
+              const key = `${beatKey}:${curBeat}`;
+              const spots = xs.flatMap(([kx, vx]) => ys.map(([ky, vy]) => ({ spot: `${kx}${ky}`, x: vx, y: vy, cost: cover(vx, vy) + (kx === "r" ? 0 : 50) + (ky === "m" ? 0 : 20) })));
+              let best = spots[0];
+              for (const sp of spots) if (sp.cost < best.cost) best = sp;
+              // Rustig: de vorige plek van dit moment blijft staan tot een andere duidelijk minder bedekt.
+              const prev = noteSpot.current?.key === key ? spots.find((sp) => sp.spot === noteSpot.current!.spot) : undefined;
+              if (prev && prev.cost <= best.cost + 400) best = prev;
+              noteSpot.current = { key, spot: best.spot };
+              x = best.x;
+              y = best.y;
+            }
             note.current.style.transform = `translate(${(x - c.left).toFixed(1)}px, ${(y - c.top).toFixed(1)}px)`;
             if (note.current.style.visibility === "visible") note.current.dataset.shown = "1";
             note.current.style.visibility = "visible";

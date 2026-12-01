@@ -24,6 +24,10 @@ export class Camera {
   readonly maxW: number;
   /** Bovengrens uit de leesbaarheid: breder dan dit worden labels te klein. */
   private legibleMaxW = Infinity;
+  /** Breedte van het beeld in pixels (voor een tijdelijk lagere schaal per kader, `minScale`). */
+  private legibleWidthPx = 0;
+  /** De bovengrens bij het begin van de huidige beweging: een andere `minScale` glijdt mee in plaats van te springen. */
+  private capFrom = Infinity;
   /** Ondergrens: dichterbij dan dit wordt een object een close-up zonder reden. */
   private legibleMinW = 0;
 
@@ -46,14 +50,29 @@ export class Camera {
    */
   setLegibility(widthPx: number, minScale = 0.8, maxScale = 1.35) {
     this.legibleMaxW = widthPx > 0 ? widthPx / minScale : Infinity;
+    this.legibleWidthPx = widthPx;
     this.legibleMinW = widthPx > 0 ? widthPx / maxScale : 0;
+  }
+
+  /** De leesbare bovengrens voor een kader: met `minScale` mag dat kader iets verder uitzoomen. */
+  private capOf(state: CameraState) {
+    return state.minScale && this.legibleWidthPx > 0 ? Math.max(this.legibleMaxW, this.legibleWidthPx / state.minScale) : this.legibleMaxW;
+  }
+
+  /** De bovengrens van nu: tussen die van het vorige en het nieuwe kader, in de pas met de beweging. */
+  private capAt(p: number) {
+    const to = this.capOf(this.to);
+    return Number.isFinite(this.capFrom) && Number.isFinite(to) ? lerp(this.capFrom, to, p) : to;
   }
 
   /** Vraag een nieuw kader. Verwaarloosbare verschillen worden genegeerd. */
   request(target: CameraState, now: number, duration = 650) {
     const dw = Math.abs(target.w - this.to.w) / this.to.w;
     const dc = Math.hypot(target.cx - this.to.cx, target.cy - this.to.cy) / this.to.w;
-    if (dw < 0.04 && dc < 0.03) return;
+    // Ook de hoogte telt: die bepaalt of het kader in de breedte moet groeien (een ander podium, bug 01-12-2026).
+    const dh = Math.abs((target.h ?? 0) - (this.to.h ?? 0)) / this.to.w;
+    if (dw < 0.04 && dc < 0.03 && dh < 0.04 && (target.minScale ?? 0) === (this.to.minScale ?? 0)) return;
+    this.capFrom = this.capAt(this.duration <= 0 ? 1 : easings.easeInOutCubic(clamp01((now - this.t0) / this.duration)));
     this.from = { ...this.current };
     this.to = { ...target };
     this.t0 = now;
@@ -66,6 +85,7 @@ export class Camera {
     this.from = { ...target };
     this.to = { ...target };
     this.current = { ...target };
+    this.capFrom = this.capOf(target);
     this.userOffset = { dx: 0, dy: 0, zoom: 1 };
   }
 
@@ -98,7 +118,7 @@ export class Camera {
     this.current = { cx: lerp(this.from.cx, this.to.cx, p), cy: lerp(this.from.cy, this.to.cy, p), w: lerp(this.from.w, this.to.w, p), h: lerp(this.from.h ?? 0, this.to.h ?? 0, p) };
     // Het kader moet in beide richtingen passen: verbreed als de hoogte de maat is.
     const fitW = Math.max(this.current.w, (this.current.h ?? 0) * this.aspect);
-    const w = Math.min(Math.max(fitW / this.userOffset.zoom, this.minW, this.legibleMinW / this.userOffset.zoom), this.maxW, this.legibleMaxW / this.userOffset.zoom);
+    const w = Math.min(Math.max(fitW / this.userOffset.zoom, this.minW, this.legibleMinW / this.userOffset.zoom), this.maxW, this.capAt(p) / this.userOffset.zoom);
     const h = w / this.aspect;
     // Een kaart rechts over het podium: past het kader niet, dan valt het rechterdeel weg, niet het linker.
     const cx = (this.to.left && w < fitW ? this.current.cx - fitW / 2 + w / 2 : this.current.cx) + this.userOffset.dx;
