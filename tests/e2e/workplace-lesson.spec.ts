@@ -92,3 +92,47 @@ test.describe("de werkplek in de les", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 });
+
+/**
+ * Storyboard B (cursus 2, "We bouwen een bedrijfsassistent", stap 5): de assistent schrijft een concept
+ * uit zijn kennis, belooft iets zonder bron, en de leerling beslist. Elke keuze speelt een eigen gevolg.
+ */
+test.describe("de werkplek van Sam: een keuze met gevolg", () => {
+  test("versturen markeert de belofte, eerst naar Sam stuurt het concept door", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "laptopindeling");
+    test.setTimeout(60_000);
+    await page.addInitScript(() => {
+      document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
+      try {
+        localStorage.setItem("ha-tour-v1", "1");
+      } catch {}
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/demo");
+    await expect(page).toHaveURL(/\/app/);
+    await page.goto("/app/courses/ai-assistenten/we-bouwen-een-bedrijfsassistent#stap-5");
+    // Eerst de voorspelling, dan de momenten op de werkplek.
+    await page.locator("[data-predict]").getByRole("button", { name: /belofte/ }).click();
+    await page.locator("[data-panel-back]").click();
+    await expect(page.locator("[data-workplace]")).toBeVisible();
+    const note = page.locator("[data-story-note]");
+    for (let i = 0; i < 3; i++) await note.locator("[data-story-next]").click();
+    await expect(note).toContainText("4 van 4");
+    const choice = page.locator("[data-wp-choice]");
+    await expect(note.locator("[data-story-next]")).toBeDisabled();
+    // Versturen: de belofte wordt rood, met uitleg; het moment gaat niet vanzelf verder.
+    await choice.getByRole("button", { name: "Versturen" }).click();
+    await expect(choice.getByRole("status")).toContainText("Liever niet");
+    await expect(page.locator("[data-workplace]")).toContainText("Belofte zonder bron");
+    await expect(note.locator("[data-story-next]")).toBeEnabled();
+    await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "stop");
+    // Eerst naar Sam: het beeld gaat naar Sam, het concept staat in zijn lijst.
+    await choice.getByRole("button", { name: "Eerst naar Sam" }).click();
+    await expect(choice.getByRole("status")).toContainText("Goed");
+    await expect(page.locator('[data-workplace] [data-object="sam"]')).toBeVisible();
+    await expect(page.locator("[data-workplace]")).toContainText("Mail aan Mevr. Peters");
+    await note.locator("[data-story-next]").click();
+    await expect(page.locator("[data-walk-insight]")).toContainText("Dit neem je mee");
+  });
+});

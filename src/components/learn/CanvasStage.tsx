@@ -481,7 +481,8 @@ export function CanvasStage({
     else if (cardAt === sceneStep) setCardAt(null);
     else if (step.predict) setPredictAck((p) => ({ ...p, [sceneStep]: true }));
   };
-  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected && !docHidden && !noteYields && !introOn;
+  // Een werkplekmoment met een opdracht gaat niet vanzelf verder: na aanvinken of kiezen lees je eerst de uitleg.
+  const autoRun = paced && canOnward && !noteHover && !userPausedNow && !hold && !openingOn && !selected && !docHidden && !noteYields && !introOn && !storyBeat?.wp?.wait;
   const sayNow = (storyBeat?.say ?? "").replace(/\*\*/g, "");
   useEffect(() => {
     if (onMoment && story) onMoment({ step: sceneStep, i: curBeat, n: story.length, say: sayNow });
@@ -1066,7 +1067,7 @@ export function CanvasStage({
             replayKey={replayKey}
             reduced={reduced}
             reducedBeat={curBeat}
-            noteRoom={!openingOn && !revealed && !noteYields ? 444 : 0}
+            noteRoom={!openingOn && (!revealed || showCard) ? 444 : 0}
             controls={!openingOn}
             railSteps={stepNav && paced ? stepNav : undefined}
             railWork={railWorkEl}

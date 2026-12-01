@@ -450,14 +450,21 @@ function checkWorkplace(spec: SceneSpec) {
       const where = `${st.id}#${i + 1}`;
       const w = b.wp!;
       if (w.focus !== "all" && !stations.has(w.focus)) throw new Error(`${spec.id}/${where}: onbekend bureau ${w.focus}`);
-      for (const v of w.do ?? []) {
-        if (v.v === "show" || v.v === "stack") doc(v.doc, where);
-        if (v.v === "carry") (row(v.from, where), row(v.to, where));
-        if (v.v === "write") (v.target.includes(":") ? row(v.target, where) : doc(v.target, where));
-        if (v.v === "scan") (doc(v.a, where), doc(v.b, where));
-        if (v.v === "mark") row(v.target, where);
-      }
-      if (w.wait?.kind === "pick") for (const o of w.wait.options) if (!stations.has(o.station)) throw new Error(`${spec.id}/${where}: onbekend bureau ${o.station}`);
+      const verbs = (list: NonNullable<typeof w.do>) => {
+        for (const v of list) {
+          if (v.v === "show" || v.v === "stack") doc(v.doc, where);
+          if (v.v === "carry") (row(v.from, where), row(v.to, where));
+          if (v.v === "write") (v.target.includes(":") ? row(v.target, where) : doc(v.target, where));
+          if (v.v === "scan") (doc(v.a, where), doc(v.b, where));
+          if (v.v === "mark") row(v.target, where);
+        }
+      };
+      verbs(w.do ?? []);
+      if (w.wait?.kind === "pick")
+        for (const o of w.wait.options) {
+          for (const id of [o.station, o.focus]) if (id && !stations.has(id)) throw new Error(`${spec.id}/${where}: onbekend bureau ${id}`);
+          verbs(o.do ?? []);
+        }
     });
   }
 }

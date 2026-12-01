@@ -39,8 +39,30 @@ Cursus 9, les 1 ("Eerst het probleem, dan de tool"), stap 2 en 3, met de grootha
 - `tests/e2e/reference-scene.spec.ts`: de referentiescène draait nu op dezelfde engine en gedraagt zich als voorheen.
 - `tests/e2e/visual-lesson.spec.ts`: bijgewerkt voor stap 2 op de werkplek.
 
+## Tweede les: storyboard B
+
+Cursus 2, "We bouwen een bedrijfsassistent", stap 5 ("Eerste test: een garantie die Sam nooit geeft"), met de werkplek van Sam (`src/content/workplaces/sam-assistent.ts`). Het storyboard uit 11 is aangepast aan wat deze les al vertelt: geen monteur op zaterdag, maar de testvraag van de les en de belofte die de assistent ten onrechte doet.
+
+1. **De testvraag.** Mevr. Peters vraagt of de verbouwing volgende week kan beginnen. *(verschijnen)*
+2. **Uit de kennis.** De assistent vindt de planning in zijn kennis; die regel wordt groen en reist naar het concept. Het antwoord staat bovenaan. *(schrijven, dragen, markeren)*
+3. **Zonder bron.** De toezegging "Winkel blijft open" staat nergens in de kennis en wordt oker gemarkeerd; de regel Aangenomen laat zien waar het gat zat. *(schrijven, markeren)*
+4. **De leerling beslist.** "Versturen" maakt de belofte rood ("Belofte zonder bron") met uitleg; "Eerst naar Sam" verplaatst het beeld naar Sam en het concept komt in zijn lijst "Te controleren". De leerling kan daarna ook de andere keuze bekijken. *(interactie, gevolg)*
+
+De voorspelling vooraf, de interactieve voorbeeldkaart, "Dit neem je mee" en het werkstuk (de prompt) blijven zoals ze waren. *Geverifieerd (test "de werkplek van Sam: een keuze met gevolg").*
+
+### Wat de engine erbij kreeg
+
+| Uitbreiding | Waarvoor |
+|---|---|
+| Keuze met gevolg: `pick`-opties met eigen werkwoorden (`do`), een oordeel met toon (`ok`, `warn`, `error`) en eventueel een ander bureau (`focus`) | Een handeling kiezen, niet alleen een bureau; opnieuw kiezen speelt het andere gevolg |
+| Markering als niveau (1 in orde, 2 let op, 3 fout) | Een regel kan van let op naar fout gaan; de notitie die nu geldt staat boven het scherm |
+| Bureau zonder persoon (`figure: "none"`) | Een programma, zoals de assistent |
+| Breedte van het linker document (`split`) | Een smalle kennislijst naast een breed concept |
+| Een moment met een opdracht gaat niet vanzelf verder | Na kiezen of aanvinken lees je eerst het oordeel |
+| Ruimte voor de voorspelkaart naast de werkplek | De kaart lag eerst over het beeld |
+
 ## Nog niet gedaan
 
-1. **De test met leerlingen** (15), nu met de echte les naast de oude versie (productie).
-2. **Storyboard B** (cursus 2, de assistent haalt context op). Daarvoor zijn nodig: een documentsoort voor een kast met mappen en een gevolg per keuze (een keuze die zelf werkwoorden afspeelt). Het schema is erop voorbereid; de werkwoorden `carry` en `mark` werken al tussen bureaus.
-3. **Een cameraovergang** tussen bureaus (nu een directe wissel) en `pick` in een echte les.
+1. **De test met leerlingen** (15), nu met twee echte lessen naast de oude versies (productie).
+2. **Een cameraovergang** tussen bureaus (nu een directe wissel).
+3. **Meer lessen** waar het werk zelf de les is (16, stap 4), na de test.

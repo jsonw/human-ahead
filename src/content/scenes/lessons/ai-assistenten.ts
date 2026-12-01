@@ -1,4 +1,5 @@
 import { buildScene } from "../patterns";
+import { samAssistentWerkplek } from "@/content/workplaces/sam-assistent";
 
 /**
  * Scènes voor de lessen van cursus 02 · Werken met ChatGPT, Claude & AI-assistenten
@@ -2006,6 +2007,7 @@ export const eenLastigGesprekOefenenScene = buildScene({
 
 /** Module 5 · We bouwen een bedrijfsassistent (watch-me-build). */
 export const weBouwenEenBedrijfsassistentScene = buildScene({
+  workplace: samAssistentWerkplek,
   id: "we-bouwen-een-bedrijfsassistent",
   title: "We bouwen een bedrijfsassistent",
   model: "Zo werkt de assistent",
@@ -2143,9 +2145,40 @@ export const weBouwenEenBedrijfsassistentScene = buildScene({
       lead: "De eerste test, met dezelfde vraag als bij de nulmeting.", intro: ["Met kennis en instructie klinkt de assistent al als Sam. Het is verleidelijk om nu eerst een lange lijst regels te schrijven. We doen het andersom: we **testen meteen**, met dezelfde vraag als bij de nulmeting.", "Een test laat zien wat er echt misgaat, en dat is **zelden wat je vooraf verwacht**. In deze stap staat er een belofte in het concept die Sam nooit zou doen."],
       takeaway: "**Vroeg testen** laat zien wat er in de kwaliteitslijst moet.",
       takeawayNote: "Test je assistent zodra kennis en instructie er staan, en schrijf nog geen lange lijst regels vooraf. Wat er **echt misgaat**, zie je pas in een test.",
+      // Werkplek (Visual Storytelling 2.0, storyboard B, 01-12-2026): de test zelf in beeld. De
+      // diagramacties blijven, zodat het model in de volgende stappen dezelfde toestand heeft.
       story: [
-        { at: "test", flow: [{ from: "test", to: "assistent", kind: "exchange", tone: "request", label: "test de eerste reactie" }], say: "We testen nu al, **vóór de kwaliteitslijst** er is. Met dezelfde vraag als bij de nulmeting, zodat je kunt vergelijken." },
-        { at: "concept", flow: [{ from: "assistent", to: "concept", tone: "response", label: "genereert een concept" }], state: { concept: "warn" }, tag: "let-op", say: "De mail begint goed met het antwoord, maar **belooft** iets wat Sam nooit doet zonder plattegrond.", lines: ["'We garanderen dat de winkel open kan blijven tijdens de verbouwing.'", "Aangenomen: de klant wil in de winkel starten."] },
+        { at: "test", flow: [{ from: "test", to: "assistent", kind: "exchange", tone: "request", label: "test de eerste reactie" }], wp: { focus: "klant", do: [{ v: "people" }, { v: "show", doc: "vraag" }] }, say: "We testen nu al, **vóór de kwaliteitslijst** er is. Met dezelfde vraag als bij de nulmeting: kunnen jullie volgende week beginnen?" },
+        {
+          at: "concept",
+          flow: [{ from: "assistent", to: "concept", tone: "response", label: "genereert een concept" }],
+          wp: { focus: "assistent", do: [{ v: "show", doc: "kennis" }, { v: "show", doc: "concept", at: 0 }, { v: "write", target: "concept:0" }, { v: "carry", from: "kennis:0", to: "concept:1" }, { v: "mark", target: "kennis:0", tone: "ok" }] },
+          say: "De assistent zoekt in zijn **kennis**. De planning staat erin, dus het concept begint goed: met het antwoord, en de afspraak voor het opmeten.",
+        },
+        {
+          at: "concept",
+          state: { concept: "warn" },
+          tag: "let-op",
+          wp: { focus: "assistent", do: [{ v: "write", target: "concept:2" }, { v: "mark", target: "concept:2", tone: "warn", note: "Staat niet in de kennis" }, { v: "write", target: "concept:3" }] },
+          say: "Dan **belooft** hij iets wat nergens in de kennis staat, en wat Sam nooit doet zonder plattegrond. De regel Aangenomen laat zien waar het gat zat.",
+          lines: ["'We garanderen dat de winkel open kan blijven tijdens de verbouwing.'", "Aangenomen: de klant wil in de winkel starten."],
+        },
+        {
+          at: "concept",
+          tag: "vraag",
+          wp: {
+            focus: "assistent",
+            wait: {
+              kind: "pick",
+              prompt: "Wat doe je met dit concept?",
+              options: [
+                { label: "Versturen", verdict: "Liever niet", tone: "error", text: "Dan krijgt de klant een garantie die niemand kan waarmaken. Een concept met een belofte zonder bron gaat eerst langs een mens.", do: [{ v: "mark", target: "concept:2", tone: "error", note: "Belofte zonder bron" }] },
+                { label: "Eerst naar Sam", verdict: "Goed", tone: "ok", focus: "sam", text: "Sam ziet de toezegging en de regel Aangenomen, schrapt de belofte en vraagt eerst de plattegrond op. De assistent schrijft voor Sam, niet in zijn plaats.", do: [{ v: "show", doc: "controle" }, { v: "stack", doc: "controle", to: 1, at: 0 }] },
+              ],
+            },
+          },
+          say: "Dit concept gaat naar een klant. **Wat doe je ermee?** Kies bij het concept. Je kunt daarna ook de andere keuze bekijken.",
+        },
       ],
       focus: ["test", "assistent", "concept"],
     },

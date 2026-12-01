@@ -4,7 +4,7 @@ import { Check, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { SceneDef } from "@/engine/types";
-import { wpBeatDuration, wpEvaluate, wpMeta } from "./evaluate";
+import { wpBeatDuration, wpEvaluate, wpMeta, wpOwnDuration } from "./evaluate";
 import { OverviewRow, WorkplaceSvg, stationFrame } from "./WorkplaceSvg";
 import type { WpBeat } from "./types";
 
@@ -80,16 +80,22 @@ export function WorkplaceStage({
   const beat = reduced ? Math.min(reducedBeat, count - 1) : own;
   const gi = offset + beat;
   const cur = entries[gi]?.wp;
-  const dur = useMemo(() => (offset < 0 ? 0 : wpBeatDuration(beats, gi)), [beats, gi, offset]);
+  // Wat de leerling doet: aanvinken of kiezen. Een keuze blijft over de stappen heen staan en speelt haar gevolg af.
+  const [checks, setChecks] = useState<Record<string, Record<string, boolean>>>({});
+  const [picks, setPicks] = useState<Record<number, number>>({});
+  const dur = useMemo(() => (offset < 0 ? 0 : wpBeatDuration(beats, gi, picks)), [beats, gi, offset, picks]);
   const [clock, setClock] = useState<{ key: string; t: number }>({ key: "", t: 0 });
   const beatKey = `${stepKey}:${beat}`;
   const t = clock.key === beatKey ? clock.t : 0;
   const moved = reduced || t >= dur;
-  const p = useMemo(() => (offset < 0 ? {} : wpEvaluate(beats, gi, reduced ? dur : t)), [beats, gi, t, reduced, dur, offset]);
+  const p = useMemo(() => (offset < 0 ? {} : wpEvaluate(beats, gi, reduced ? dur : t, picks)), [beats, gi, t, reduced, dur, offset, picks]);
+  /** Kiezen: het gevolg speelt vanaf het eind van het moment zelf; opnieuw kiezen speelt het andere gevolg. */
+  const choose = (opt: number) => {
+    const next = { ...picks, [gi]: opt };
+    setPicks(next);
+    setClock({ key: beatKey, t: wpOwnDuration(beats, gi, next) });
+  };
 
-  // Wat de leerling doet: aanvinken of kiezen. Een gekozen bureau blijft over de stappen heen staan.
-  const [checks, setChecks] = useState<Record<string, Record<string, boolean>>>({});
-  const [picks, setPicks] = useState<Record<number, number>>({});
   const wait = cur?.wait ?? null;
   const ticked = checks[gi] ?? {};
   const satisfied = !wait ? true : wait.kind === "check" ? wait.options.every((o) => Boolean(ticked[o.id]) === o.right) : picks[gi] !== undefined;
@@ -145,13 +151,15 @@ export function WorkplaceStage({
   }, []);
 
   if (offset < 0 || !cur) return null;
-  const focusI = wp.stations.findIndex((s) => s.id === cur.focus);
+  const pickWait = wait?.kind === "pick" ? wait : null;
+  const pickedNow = pickWait && picks[gi] !== undefined ? pickWait.options[picks[gi]] : null;
+  // Een keuze kan het beeld naar een ander bureau sturen (de concepttekst gaat naar Sam).
+  const focusId = pickedNow?.focus ?? cur.focus;
+  const focusI = wp.stations.findIndex((s) => s.id === focusId);
   const chosen = Object.entries(picks)
     .filter(([k]) => Number(k) <= gi)
     .sort((a, b) => Number(b[0]) - Number(a[0]))[0];
-  const pickWait = wait?.kind === "pick" ? wait : null;
-  const pickedNow = pickWait && picks[gi] !== undefined ? pickWait.options[picks[gi]] : null;
-  const chosenStation = chosen ? (entries[Number(chosen[0])].wp.wait as Extract<WpBeat["wait"], { kind: "pick" }>).options[chosen[1]].station : null;
+  const chosenStation = chosen ? ((entries[Number(chosen[0])].wp.wait as Extract<WpBeat["wait"], { kind: "pick" }>).options[chosen[1]].station ?? null) : null;
   const people = p.people ?? 0;
   const dim = (i: number) => {
     if (chosenStation) return wp.stations[i].id === chosenStation ? 1 : 0.35;
@@ -161,7 +169,11 @@ export function WorkplaceStage({
   const leftW = Math.max(280, size.w - right);
   const top = 16;
   const bottom = controls ? 76 : 20;
-  const frame = focusI >= 0 ? stationFrame(wp, cur.focus) : null;
+  const frame = focusI >= 0 ? stationFrame(wp, focusId) : null;
+  // Een keuze bij een ingezoomd bureau staat onder het beeld; het beeld maakt er ruimte voor.
+  // Ook tijdens het gevolg van een keuze blijven de keuzes en het oordeel staan.
+  const pickBelow = Boolean(frame && pickWait && (moved || picks[gi] !== undefined));
+  const below = pickBelow ? (pickedNow ? 196 : 112) : 0;
   const maxMin = Math.max(1, ...wp.stations.map((s) => (s.week ? s.week.times * s.week.minutes : 0)));
   const say = (scene.steps[step].story?.[beat]?.say ?? "").replace(/\*\*/g, "");
 
@@ -170,13 +182,13 @@ export function WorkplaceStage({
       {frame ? (
         <svg
           className="absolute"
-          style={{ left: 0, top, width: leftW, height: Math.max(200, size.h - top - bottom) }}
+          style={{ left: 0, top, width: leftW, height: Math.max(200, size.h - top - bottom - below) }}
           viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
           preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label={`${wp.stations[focusI].name}, ${wp.stations[focusI].role}. ${say}`}
         >
-          <WorkplaceSvg wp={wp} p={p} meta={meta} dim={dim} active={cur.focus} />
+          <WorkplaceSvg wp={wp} p={p} meta={meta} dim={dim} active={focusId} />
         </svg>
       ) : (
         <div className="absolute overflow-y-auto px-4" style={{ left: 0, top, width: leftW, bottom }}>
@@ -190,7 +202,7 @@ export function WorkplaceStage({
                     {pickWait && opt >= 0 ? (
                       <button
                         type="button"
-                        onClick={() => setPicks((v) => ({ ...v, [gi]: opt }))}
+                        onClick={() => choose(opt)}
                         aria-pressed={picks[gi] === opt}
                         aria-label={pickWait.options[opt].label}
                         className={cn("block w-full rounded-[14px] bg-bg-elevated text-left ring-1 transition-shadow hover:ring-line-strong", picks[gi] === opt ? "ring-2 ring-ok-text" : "ring-line")}
@@ -223,12 +235,35 @@ export function WorkplaceStage({
                 {!satisfied && Object.values(ticked).some(Boolean) && wait.hint && <p className="text-[13px] text-fg-muted">{wait.hint}</p>}
               </fieldset>
             )}
-            {pickedNow && (
-              <div className="mt-1 rounded-[12px] bg-tint-lavender px-3.5 py-2.5" role="status">
-                <p className="text-[13px] font-semibold text-ink-lavender">{pickedNow.verdict}</p>
-                <p className="mt-0.5 text-[14.5px] leading-snug text-fg">{pickedNow.text}</p>
-              </div>
-            )}
+            {pickedNow && <Verdict option={pickedNow} />}
+          </div>
+        </div>
+      )}
+
+      {pickBelow && pickWait && (
+        <div className="absolute px-4" style={{ left: 0, width: leftW, bottom: bottom - 4 }} data-wp-choice>
+          <div className="mx-auto max-w-[30rem] space-y-2">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={pickWait.prompt}>
+              <p className="mr-1 text-[15px] font-semibold text-fg">{pickWait.prompt}</p>
+              {pickWait.options.map((o, i) => (
+                <button
+                  key={o.label}
+                  type="button"
+                  onClick={() => choose(i)}
+                  aria-pressed={picks[gi] === i}
+                  // Gekozen: in de kleur van het oordeel (groen goed, rood niet doen), nooit zwart.
+                  className={cn(
+                    "inline-flex h-10 items-center rounded-[10px] px-3.5 text-[14.5px] font-medium transition-colors",
+                    picks[gi] !== i && "bg-bg-muted text-fg hover:bg-[var(--control-hover)]",
+                    picks[gi] === i && (o.tone === "error" ? "bg-error-soft text-error-text ring-2 ring-error" : o.tone === "warn" ? "bg-warn-soft text-warn-text ring-2 ring-warn" : "bg-ok-text text-fg-inverse"),
+                  )}
+                  data-wp-pick={o.station ?? `optie-${i + 1}`}
+                >
+                  {o.label}
+                </button>
+              ))}
+            </div>
+            {pickedNow && <Verdict option={pickedNow} />}
           </div>
         </div>
       )}
@@ -251,6 +286,17 @@ export function WorkplaceStage({
           {waiting && beat >= count - 1 && <Check className="mx-1.5 size-4 text-ok-text" aria-label="Stap klaar" />}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Het oordeel over een keuze, met uitleg. De toon staat er in woorden bij, niet alleen in kleur. */
+function Verdict({ option }: { option: { verdict: string; text: string; tone?: "ok" | "warn" | "error" } }) {
+  const tone = option.tone;
+  return (
+    <div className={cn("mt-1 rounded-[12px] px-3.5 py-2.5", tone === "ok" ? "bg-ok-soft" : tone === "warn" ? "bg-warn-soft" : tone === "error" ? "bg-error-soft" : "bg-tint-lavender")} role="status">
+      <p className={cn("text-[13px] font-semibold", tone === "ok" ? "text-ok-text" : tone === "warn" ? "text-warn-text" : tone === "error" ? "text-error-text" : "text-ink-lavender")}>{option.verdict}</p>
+      <p className="mt-0.5 text-[14.5px] leading-snug text-fg">{option.text}</p>
     </div>
   );
 }

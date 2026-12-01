@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { WpMeta, WpParams } from "./evaluate";
+import { markTone, type WpMeta, type WpParams } from "./evaluate";
 import type { Workplace, WpDoc, WpHue, WpStation } from "./types";
 
 /**
@@ -39,9 +39,10 @@ type DocBox = { x: number; y: number; w: number; h: number };
 function docBoxes(st: WpStation, x: number): DocBox[] {
   const y = DOCS_Y + 140;
   if (st.docs.length === 1) return [{ x: x + 14, y, w: 332, h: 226 }];
+  const a = st.split ?? 172;
   return [
-    { x: x + 14, y, w: 172, h: 226 },
-    { x: x + 198, y, w: 148, h: 226 },
+    { x: x + 14, y, w: a, h: 226 },
+    { x: x + 26 + a, y, w: 320 - a, h: 226 },
   ];
 }
 
@@ -87,7 +88,7 @@ export function WorkplaceSvg({ wp, p, meta, dim, active }: { wp: Workplace; p: W
               <rect x={x + SW / 2 - 40} y={DESK_Y - 7} width={80} height={7} rx={3} fill="var(--bg-elevated)" stroke="var(--edge)" strokeWidth={1.6} />
             </g>
             {st.pile && <Pile x={x + SW - 92} y={DESK_Y} label={st.pile} show={people} />}
-            <Person x={x + 26} y={DESK_Y} name={st.name} task={st.role} show={people} hue={st.hue} />
+            <Person x={x + 26} y={DESK_Y} name={st.name} task={st.role} show={people} hue={st.hue} figure={st.figure} />
             {st.docs.map((d) => (
               <DocView key={d.id} doc={d} box={idx[d.id].box} p={p} meta={meta} reply={st.docs.find((x) => x.kind === "reply")?.id ?? ""} />
             ))}
@@ -102,15 +103,13 @@ export function WorkplaceSvg({ wp, p, meta, dim, active }: { wp: Workplace; p: W
   );
 }
 
-/** Notitie bij een markering, boven het scherm: "Besteld 10, gefactureerd 12". */
+/** Notitie bij een markering, boven het scherm: "Besteld 10, gefactureerd 12". De laatste die nu geldt. */
 function Notes({ st, x, p, meta }: { st: WpStation; x: number; p: WpParams; meta: WpMeta }) {
-  const own = st.docs.map((d) => meta.notes[d.id]).filter(Boolean);
+  const own = st.docs.flatMap((d) => meta.notes[d.id] ?? []).filter((n) => markTone(p[`mark:${n.ref}`] ?? 0) === n.tone);
   if (!own.length) return null;
   const n = own[own.length - 1];
-  const o = p[`mark:${n.ref}`] ?? 0;
-  if (o <= 0) return null;
   return (
-    <text x={x + SW - 14} y={DOCS_Y + 126} textAnchor="end" fontSize={13} fontWeight={700} fill={n.tone === "error" ? "var(--error-text)" : n.tone === "ok" ? "var(--ok-text)" : "var(--warn-text)"} opacity={o}>
+    <text x={x + SW - 14} y={DOCS_Y + 126} textAnchor="end" fontSize={13} fontWeight={700} fill={n.tone === "error" ? "var(--error-text)" : n.tone === "ok" ? "var(--ok-text)" : "var(--warn-text)"}>
       {n.text}
     </text>
   );
@@ -130,11 +129,15 @@ function Pile({ x, y, label, show }: { x: number; y: number; label: string; show
   );
 }
 
-function Person({ x, y, name, task, show, hue }: { x: number; y: number; name: string; task: string; show: number; hue: WpHue }) {
+function Person({ x, y, name, task, show, hue, figure = "person" }: { x: number; y: number; name: string; task: string; show: number; hue: WpHue; figure?: "person" | "none" }) {
   return (
     <g opacity={show} transform={`translate(0 ${(1 - show) * 12})`}>
+      {figure === "person" && (
+        <>
       <path d={`M ${x - 22} ${y} q 0 -38 22 -38 q 22 0 22 38 z`} fill={`var(--tint-${hue})`} stroke="var(--edge)" strokeWidth={2} />
       <circle cx={x} cy={y - 52} r={14} fill="var(--bg-elevated)" stroke="var(--edge)" strokeWidth={2} />
+        </>
+      )}
       <text x={x - 22} y={y + 34} fontSize={16} fontWeight={700} fill="var(--fg)">
         {name}
       </text>
@@ -161,10 +164,8 @@ function Paper({ box, title, tone, show, children }: { box: DocBox; title: strin
   );
 }
 
-function rowMark(meta: WpMeta, p: WpParams, ref: string) {
-  const tone = meta.marks[ref];
-  const o = p[`mark:${ref}`] ?? 0;
-  return tone && o > 0.5 ? tone : null;
+function rowMark(_meta: WpMeta, p: WpParams, ref: string) {
+  return markTone(p[`mark:${ref}`] ?? 0);
 }
 
 /** Gelezen regels zijn in orde, tenzij een markering iets anders zegt. */
@@ -330,7 +331,9 @@ function Carries({ idx, p, meta }: { idx: DocIndex; p: WpParams; meta: WpMeta })
         const [fd, fi] = from.split(":");
         if (!idx[td] || !idx[fd]) return null;
         const target = idx[td].doc;
-        const text = target.kind === "fields" ? target.rows[Number(ti)]?.value : target.kind === "lines" ? target.rows[Number(ti)] : "";
+        const source = idx[fd].doc;
+        // Wat er reist: de waarde zoals die in het veld komt, anders de regel uit de bron.
+        const text = target.kind === "fields" && target.rows[Number(ti)]?.value ? target.rows[Number(ti)].value : source.kind === "lines" ? source.rows[Number(fi)] : source.kind === "fields" || source.kind === "table" ? source.rows[Number(fi)]?.value : "";
         const a = rowPoint(idx[fd].doc, idx[fd].box, Number(fi));
         const b = rowPoint(idx[td].doc, idx[td].box, Number(ti));
         const cx = a.x + (b.x - a.x) * c;

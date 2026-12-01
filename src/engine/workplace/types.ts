@@ -43,6 +43,10 @@ export const wpStationSchema = z.object({
   /** Wat er op het bureau ligt ("aanvragen"). */
   pile: z.string().optional(),
   docs: z.array(wpDocSchema).min(1).max(2),
+  /** Een persoon achter het bureau, of geen (een programma, zoals een assistent). */
+  figure: z.enum(["person", "none"]).default("person"),
+  /** Bij twee documenten: de breedte van het linker document (de rest is voor het rechter). */
+  split: z.number().min(110).max(230).optional(),
   /** Meetweek (werkwoord "tellen"): keer per week, minuten per keer, wat er misging. Voorbeeldcijfers. */
   week: z.object({ times: z.number().int().min(0), minutes: z.number().min(0), errors: z.string() }).optional(),
   /** Het bewijs van eerder in één regel (overzicht en telefoon). */
@@ -86,8 +90,30 @@ export type WpVerb = z.infer<typeof wpVerbSchema>;
 export const wpWaitSchema = z.discriminatedUnion("kind", [
   /** Aanvinken: de goede set kiezen; elke keuze krijgt uitleg. */
   z.object({ kind: z.literal("check"), prompt: z.string(), hint: z.string().optional(), cta: z.string().optional(), options: z.array(z.object({ id: z.string(), label: z.string(), right: z.boolean(), why: z.string() })).min(2).max(5) }),
-  /** Kiezen: één bureau. Het gekozen bureau blijft scherp, de andere wijken; uitleg per keuze. */
-  z.object({ kind: z.literal("pick"), prompt: z.string(), options: z.array(z.object({ station: z.string(), label: z.string(), verdict: z.string(), text: z.string() })).min(2).max(3) }),
+  /**
+   * Kiezen. Met `station` kies je een bureau: dat blijft scherp, de andere wijken. Zonder `station`
+   * kies je een handeling (versturen, doorsturen). Elke keuze krijgt uitleg en kan een eigen gevolg
+   * afspelen (`do`), eventueel aan een ander bureau (`focus`). Opnieuw kiezen speelt het andere gevolg.
+   */
+  z.object({
+    kind: z.literal("pick"),
+    prompt: z.string(),
+    options: z
+      .array(
+        z.object({
+          station: z.string().optional(),
+          label: z.string(),
+          verdict: z.string(),
+          /** Toon van het oordeel: goed, twijfel of niet doen. */
+          tone: z.enum(["ok", "warn", "error"]).optional(),
+          text: z.string(),
+          do: z.array(wpVerbSchema).default([]),
+          focus: z.string().optional(),
+        }),
+      )
+      .min(2)
+      .max(3),
+  }),
 ]);
 export type WpWait = z.infer<typeof wpWaitSchema>;
 
