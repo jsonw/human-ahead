@@ -2,6 +2,10 @@ import { labelDrift, layoutIssues } from "@/engine/layout";
 import { toDiagram } from "@/engine/diagram";
 import { endState, frameFor } from "@/engine/timeline";
 import type { input } from "zod";
+import type { WpBeatInput } from "@/engine/workplace/types";
+
+import type { workplaceSchema } from "@/engine/workplace/types";
+import type { input as zInput } from "zod";
 import { defineScene, type Practice, type SceneDef, type SceneInput, type stepExampleSchema, type TimelineEvent } from "@/engine/types";
 
 /**
@@ -76,12 +80,14 @@ export type StepSpec = ActionSpec & {
 };
 
 /** Eén leermoment: wat er gezegd wordt, bij welk object, met wat er op dat moment op het podium gebeurt. */
-export type StoryBeatSpec = ActionSpec & { say: string; at?: string; lines?: string[]; tag?: "voorbeeld" | "definitie" | "let-op" | "vraag" | "meting" };
+export type StoryBeatSpec = ActionSpec & { say: string; at?: string; lines?: string[]; tag?: "voorbeeld" | "definitie" | "let-op" | "vraag" | "meting"; wp?: WpBeatInput };
 
 /** Invoervorm van een voorbeeldkaart: standaardwaarden (tone, highlight, numbered, role) mogen weg. */
 export type StepExampleInput = input<typeof stepExampleSchema>;
 
 export type SceneSpec = {
+  /** Werkplek (Visual Storytelling 2.0): bureaus en documenten voor stappen met werkplekmomenten (`story[].wp`). */
+  workplace?: zInput<typeof workplaceSchema>;
   id: string;
   title: string;
   outcomes: string[];
@@ -400,14 +406,15 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       takeawayNote: st.takeawayNote,
       anchor: st.anchor,
       marks: st.marks ?? st.story?.map((b) => b.at ?? ""),
-      story: st.story?.map((b, i) => ({ say: b.say, at: b.at, lines: b.lines, tag: b.tag, t: main.beatAt?.[i] })),
+      story: st.story?.map((b, i) => ({ say: b.say, at: b.at, lines: b.lines, tag: b.tag, t: main.beatAt?.[i], wp: b.wp })),
       predict: st.predict,
       roles: st.roles,
       more: st.more,
     };
   });
 
-  return defineScene({ id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, pace: spec.pace, opening: spec.opening, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
+  checkWorkplace(spec);
+  return defineScene({ workplace: spec.workplace, id: spec.id, title: spec.title, outcomes: spec.outcomes, objective: spec.objective, objects, connections: connDefs, steps, sources: spec.sources, subs: spec.subs, version: spec.version, reviewedAt: spec.reviewedAt, model: spec.model, ending: spec.ending, presentation: spec.presentation, walkthrough: spec.walkthrough, pace: spec.pace, opening: spec.opening, ...(spec.grid ? { layout: { allowOverlap: [], grid: spec.grid } } : {}) });
 }
 
 function toneWord(t: Tone) {
@@ -415,4 +422,42 @@ function toneWord(t: Tone) {
 }
 function statusWord(s: Status) {
   return { idle: "rustig", busy: "bezig", ok: "gelukt", warn: "een waarschuwing", error: "een fout", waiting: "gedimd" }[s];
+}
+
+/**
+ * Werkplekregels (01-12-2026): een stap speelt helemaal op de werkplek of helemaal op het diagram; elk
+ * werkplekmoment noemt een bestaand bureau (of "all") en bestaande documenten en regels.
+ */
+function checkWorkplace(spec: SceneSpec) {
+  const wp = spec.workplace;
+  const stations = new Set(wp?.stations.map((s) => s.id) ?? []);
+  const docs = new Map<string, number>();
+  for (const st of wp?.stations ?? []) for (const d of st.docs) docs.set(d.id, "rows" in d ? d.rows.length : 1);
+  const row = (ref: string, where: string) => {
+    const [d, i] = ref.split(":");
+    if (!docs.has(d) || Number(i) >= (docs.get(d) ?? 0)) throw new Error(`${spec.id}/${where}: onbekende regel ${ref}`);
+  };
+  const doc = (d: string, where: string) => {
+    if (!docs.has(d)) throw new Error(`${spec.id}/${where}: onbekend document ${d}`);
+  };
+  for (const st of spec.steps) {
+    const beats = st.story ?? [];
+    const n = beats.filter((b) => b.wp).length;
+    if (!n) continue;
+    if (!wp) throw new Error(`${spec.id}/${st.id}: werkplekmomenten zonder werkplek`);
+    if (n !== beats.length) throw new Error(`${spec.id}/${st.id}: een stap speelt helemaal op de werkplek of helemaal op het diagram`);
+    beats.forEach((b, i) => {
+      const where = `${st.id}#${i + 1}`;
+      const w = b.wp!;
+      if (w.focus !== "all" && !stations.has(w.focus)) throw new Error(`${spec.id}/${where}: onbekend bureau ${w.focus}`);
+      for (const v of w.do ?? []) {
+        if (v.v === "show" || v.v === "stack") doc(v.doc, where);
+        if (v.v === "carry") (row(v.from, where), row(v.to, where));
+        if (v.v === "write") (v.target.includes(":") ? row(v.target, where) : doc(v.target, where));
+        if (v.v === "scan") (doc(v.a, where), doc(v.b, where));
+        if (v.v === "mark") row(v.target, where);
+      }
+      if (w.wait?.kind === "pick") for (const o of w.wait.options) if (!stations.has(o.station)) throw new Error(`${spec.id}/${where}: onbekend bureau ${o.station}`);
+    });
+  }
 }

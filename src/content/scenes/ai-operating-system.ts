@@ -1,4 +1,5 @@
 import { buildScene } from "./patterns";
+import { groothandelWerkplek } from "@/content/workplaces/groothandel";
 
 /** Scènes voor cursus 09 · AI organiseren in je bedrijf. Eén per module. */
 
@@ -9,6 +10,7 @@ import { buildScene } from "./patterns";
  * voorbeeldcijfers en staan zo op het podium. Bronnen en claims: docs/human-ahead/tool-first-bronnen.md.
  */
 export const probleemFirstScene = buildScene({
+  workplace: groothandelWerkplek,
   id: "probleem-first",
   title: "Eerst het probleem, dan de tool",
   walkthrough: true,
@@ -91,12 +93,38 @@ export const probleemFirstScene = buildScene({
         "Let op: krijg je een oplossing als antwoord ('we hebben een chatbot nodig'), vraag dan door naar het werk eronder. Welke vraag komt er binnen, hoe vaak, en wie beantwoordt hem nu? Pas dan heb je iets wat je kunt meten.",
       ],
       hide: ["licenties"],
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): het werk zelf in beeld. De diagramacties blijven,
+      // zodat het model in de volgende stappen dezelfde toestand heeft.
       story: [
-        { at: "team", show: ["team"], tag: "vraag", say: "Vraag drie collega's uit verschillende rollen: waar verlies je **elke week tijd** aan iets dat steeds hetzelfde is?" },
-        { at: "offerte", flow: [{ from: "team", to: "offerte", kind: "arrow" }], tag: "voorbeeld", say: "De binnendienst typt offerteaanvragen over.", lines: ["'Ik typ elke dag aanvragen uit de mail over in ons systeem.'"] },
-        { at: "facturen", flow: [{ from: "team", to: "facturen", kind: "arrow" }], state: { facturen: "warn" }, tag: "voorbeeld", say: "De boekhouding legt facturen naast bestellingen, en zoekt de afwijkingen.", lines: ["'Facturen controleren tegen de bestellingen kost me elke vrijdagmiddag.'"] },
-        { at: "levertijd", flow: [{ from: "team", to: "levertijd", kind: "arrow" }], state: { levertijd: "busy" }, tag: "voorbeeld", say: "Verkoop beantwoordt steeds dezelfde vraag.", lines: ["'Ik beantwoord elke week dezelfde vraag over levertijden.'"] },
-        { at: "team", tag: "let-op", say: "Drie soorten werk, en **niemand noemt een tool**. Ze noemen een taak, een moment en een document. Daar begin je, want dat kun je straks tellen.", lines: ["Overtypen: de binnendienst", "Vergelijken: de boekhouding", "Dezelfde vraag beantwoorden: verkoop"] },
+        { at: "team", show: ["team"], tag: "vraag", wp: { focus: "all", do: [{ v: "people" }] }, say: "Vraag drie collega's uit verschillende rollen: waar verlies je **elke week tijd** aan iets dat steeds hetzelfde is? Kijk daarna mee aan hun bureau." },
+        {
+          at: "offerte",
+          flow: [{ from: "team", to: "offerte", kind: "arrow" }],
+          tag: "voorbeeld",
+          wp: { focus: "binnendienst", do: [{ v: "show", doc: "mail" }, { v: "show", doc: "offerte", at: 0 }, { v: "carry", from: "mail:0", to: "offerte:0" }, { v: "carry", from: "mail:1", to: "offerte:1" }, { v: "carry", from: "mail:2", to: "offerte:2" }, { v: "carry", from: "mail:3", to: "offerte:3" }] },
+          say: "Anouk van de binnendienst krijgt offerteaanvragen per mail. Alles staat er al in, toch **typt ze elk gegeven over** in het offertesysteem, veld voor veld.",
+          lines: ["'Ik typ elke dag aanvragen uit de mail over in ons systeem.'"],
+        },
+        { at: "offerte", tag: "let-op", wp: { focus: "binnendienst", do: [{ v: "mark", target: "mail:2", tone: "warn" }, { v: "mark", target: "offerte:2", tone: "warn", note: "Postcode omgedraaid", at: 0 }] }, say: "Bij de postcode gaat het mis: 3811 AB wordt 3811 BA. Zo'n **tikfout** zie je pas als de levering op het verkeerde adres staat." },
+        {
+          at: "facturen",
+          flow: [{ from: "team", to: "facturen", kind: "arrow" }],
+          state: { facturen: "warn" },
+          tag: "voorbeeld",
+          wp: { focus: "boekhouding", do: [{ v: "show", doc: "bestelling" }, { v: "show", doc: "factuur", at: 0 }, { v: "scan", a: "bestelling", b: "factuur", to: 4 }, { v: "mark", target: "bestelling:3", tone: "error" }, { v: "mark", target: "factuur:3", tone: "error", note: "Besteld 10, gefactureerd 12", at: 3900 }] },
+          say: "Ruud van de boekhouding legt elke factuur **regel voor regel** naast de bestelling. Drie regels kloppen, de vierde niet: besteld 10, gefactureerd 12.",
+          lines: ["'Facturen controleren tegen de bestellingen kost me elke vrijdagmiddag.'"],
+        },
+        {
+          at: "levertijd",
+          flow: [{ from: "team", to: "levertijd", kind: "arrow" }],
+          state: { levertijd: "busy" },
+          tag: "voorbeeld",
+          wp: { focus: "verkoop", do: [{ v: "show", doc: "inbox" }, { v: "show", doc: "antwoord", at: 0 }, { v: "stack", doc: "inbox", to: 1, at: 0 }, { v: "write", target: "antwoord" }, { v: "stack", doc: "inbox", to: 4 }, { v: "write", target: "antwoord", to: 4 }] },
+          say: "Sanne van verkoop krijgt **steeds dezelfde vraag**: wanneer leveren jullie? Ze zoekt de planning op en typt het antwoord, vier keer achter elkaar.",
+          lines: ["'Ik beantwoord elke week dezelfde vraag over levertijden.'"],
+        },
+        { at: "team", tag: "let-op", wp: { focus: "all" }, say: "Drie soorten werk, en **niemand noemt een tool**. Ze noemen een taak, een moment en een document. Daar begin je, want dat kun je straks tellen.", lines: ["Overtypen: de binnendienst", "Vergelijken: de boekhouding", "Dezelfde vraag beantwoorden: verkoop"] },
       ],
     },
     {
@@ -116,9 +144,35 @@ export const probleemFirstScene = buildScene({
       ],
       hide: ["team", "facturen", "levertijd"],
       story: [
-        { at: "offerte", state: { offerte: "busy" }, tag: "meting", say: "Neem één taak en maak hem **meetbaar**: hoe vaak, hoe lang, en wat gaat er mis?", lines: ["Hoe vaak: ongeveer 15 aanvragen per dag", "Hoe lang: 6 à 8 minuten per aanvraag", "Wat misgaat: soms een verkeerd artikelnummer"] },
-        { at: "nulmeting", flow: [["offerte", "nulmeting", "data"]], tag: "definitie", say: "Dit meet je voordat je iets verandert. Zo kun je later vergelijken of de nieuwe werkwijze helpt. Dat heet een **nulmeting**.", lines: ["Nu: 6 à 8 minuten per aanvraag, 15 per dag", "Na een experiment meet je hetzelfde, op dezelfde manier"] },
-        { at: "nulmeting", state: { nulmeting: "ok" }, tag: "let-op", say: "Vier dingen die op elkaar lijken, maar niet hetzelfde zijn.", lines: ["Schatting: 'ongeveer 7 minuten', uit je hoofd", "**Nulmeting**: een week geteld, met een vaste methode", "Gemeten verbetering: na het experiment, op dezelfde manier geteld", "Opbrengst in geld: pas met aannames erbij, zoals wat een uur kost"] },
+        {
+          at: "offerte",
+          state: { offerte: "busy" },
+          tag: "meting",
+          wp: {
+            focus: "all",
+            wait: {
+              kind: "check",
+              prompt: "Wat wil je per taak weten?",
+              hint: "Kies de drie dingen die over het werk zelf gaan.",
+              options: [
+                { id: "vaak", label: "Hoe vaak het per week gebeurt", right: true, why: "Klopt. Zonder aantal weet je niet of iets een uur per week kost of een uur per jaar." },
+                { id: "duur", label: "Hoeveel minuten het per keer kost", right: true, why: "Klopt. Aantal keer de minuten is de tijd die het werk echt kost." },
+                { id: "fout", label: "Hoe vaak het misgaat", right: true, why: "Klopt. Een fout kost vaak meer dan de tijd zelf: een verkeerd adres, te veel betaald." },
+                { id: "tool", label: "Welke AI-tool we kunnen kopen", right: false, why: "Nog niet. Dat is de tool vóór het probleem. Eerst weet je wat het werk kost, dan pas kies je een oplossing." },
+              ],
+            },
+          },
+          say: "Neem de drie taken en maak ze **meetbaar**. Vink aan wat je per taak wilt weten; daarna kun je verder.",
+        },
+        {
+          at: "nulmeting",
+          flow: [["offerte", "nulmeting", "data"]],
+          tag: "definitie",
+          wp: { focus: "all", do: [{ v: "count" }] },
+          say: "Een week geteld: de streepjes zijn de keren, de balk is de tijd. Deze meting vóór je iets verandert heet de **nulmeting**.",
+          lines: ["Binnendienst: 75 aanvragen, 7 minuten per stuk", "Boekhouding: 25 facturen, 6 minuten per stuk", "Verkoop: 30 keer dezelfde vraag, 4 minuten", "Verzonnen cijfers, om de werkwijze te laten zien"],
+        },
+        { at: "nulmeting", state: { nulmeting: "ok" }, tag: "let-op", wp: { focus: "all" }, say: "Vier dingen die op elkaar lijken, maar niet hetzelfde zijn.", lines: ["Schatting: 'ongeveer 7 minuten', uit je hoofd", "**Nulmeting**: een week geteld, met een vaste methode", "Gemeten verbetering: na het experiment, op dezelfde manier geteld", "Opbrengst in geld: pas met aannames erbij, zoals wat een uur kost"] },
       ],
     },
     {

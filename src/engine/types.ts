@@ -19,6 +19,7 @@ import { z } from "zod";
  */
 
 import { KIND_ALIASES, LIBRARY_KINDS } from "./visuals/library";
+import { workplaceSchema, wpBeatSchema } from "./workplace/types";
 
 /** Alle soorten uit de bibliotheek, plus de oudere namen die bestaande scènes gebruiken. */
 export const PRIMITIVE_KINDS = [...LIBRARY_KINDS, ...Object.keys(KIND_ALIASES)] as [string, ...string[]];
@@ -420,6 +421,12 @@ export const stepDefSchema = z.object({
         tag: z.enum(["voorbeeld", "definitie", "let-op", "vraag", "meting"]).optional(),
         /** Gezet door buildScene: het begin van dit moment op de tijdlijn (ms); daar wacht de speler. */
         t: z.number().min(0).optional(),
+        /**
+         * Werkplek (Visual Storytelling 2.0, 01-12-2026): dit moment speelt op de werkplek van de scène in
+         * plaats van op het diagram. Een stap met werkplekmomenten toont de werkplek; de rest van de les
+         * (opening, "Dit neem je mee", werkstuk, oefeningen) blijft hetzelfde.
+         */
+        wp: wpBeatSchema.optional(),
       }),
     )
     .max(6)
@@ -515,6 +522,8 @@ export const sceneDefSchema = z
      * Geeft de directe context (niet het kader van de cursus, niet de vraag van stap 1).
      */
     /** Het werkstuk van de les (zie workSchema); gekoppeld vanuit src/content/work. */
+    /** Werkplek (Visual Storytelling 2.0): bureaus en documenten voor de stappen met werkplekmomenten. */
+    workplace: workplaceSchema.optional(),
     work: workSchema.optional(),
     opening: z
       .object({

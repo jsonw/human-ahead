@@ -24,5 +24,6 @@ Labels in alle documenten: **Geverifieerd**, **Sterke aanwijzing**, **Afgeleid**
 | 14 | Schermopname | `img/ref-overtypen.webm` (referentiescène) en `img/bc-fire-2x.webm` (Backcountry, analyse) |
 | 15 | [15-toegankelijkheid-en-prestaties.md](15-toegankelijkheid-en-prestaties.md) | WCAG-resultaten, gemeten prestaties, testprotocol voor 5 tot 6 leerlingen |
 | 16 | [16-uitrol-academy.md](16-uitrol-academy.md) | Volgorde van uitrol, wat niet verandert, risico's |
+| 17 | [17-werkplek-in-de-engine.md](17-werkplek-in-de-engine.md) | Fase 2: de werkplek als tweede beeldvorm in de engine, en de eerste echte les (cursus 9, les 1, stap 2 en 3) |
 
-Bekijken: lokaal `/prototype/terugkerend-werk`, of de previewlink van deze branch.
+Bekijken: lokaal `/prototype/terugkerend-werk` en `/app/courses/ai-operating-system/van-tool-first-naar-probleem-first#stap-2`, of de previewlink van deze branch.

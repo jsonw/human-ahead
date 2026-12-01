@@ -8,6 +8,7 @@ import { FAMILY_LABEL } from "@/engine/visuals/library";
 import type { SceneDef, StepDef, StoryBeat, TimelineEvent } from "@/engine/types";
 import { ExhibitSlot, hasExhibit } from "@/components/learn/exhibits";
 import { Rich, WorkCard, workVersionsUpTo } from "./WorkCard";
+import { WorkplaceStage } from "@/engine/workplace/WorkplaceStage";
 import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
 import { beatSchedule, readTime } from "@/engine/beats";
 import { PracticeCompose } from "@/components/learn/PracticeCompose";
@@ -334,7 +335,10 @@ export function CanvasStage({
   const onBeatWait = useCallback((on: boolean) => setWaitFor({ key: beatKey, on }), [beatKey]);
   const lastBeat = (story?.length ?? 1) - 1;
   const curBeat = paced && reduced ? (localBeat.key === beatKey ? localBeat.i : 0) : beat;
-  const beatWaiting = paced && (reduced || (waitFor.key === beatKey && waitFor.on));
+  // Op de werkplek meldt het podium zelf of een moment klaar is, ook bij minder beweging: een opdracht
+  // (aanvinken, kiezen) moet eerst af zijn.
+  const wpStep = Boolean(scene.workplace && story?.length && story.every((b) => b.wp));
+  const beatWaiting = paced && ((reduced && !wpStep) || (waitFor.key === beatKey && waitFor.on));
   const revealed = !paced || revealedAt === sceneStep;
   const storyBeat = story ? story[Math.min(curBeat, lastBeat)] : null;
   // Werkstuk (feedback 29-11-2026): het bestand dat de les opbouwt. Aan het eind van een stap met een
@@ -373,7 +377,10 @@ export function CanvasStage({
   };
   const canOnward = paced && !revealed && (curBeat < lastBeat ? beatWaiting : done);
   // De vertelkaart wacht op de beweging van haar moment; bij minder beweging en na de stap meteen.
-  const noteReady = !paced || reduced || canOnward;
+  // Werkplek: een moment met een opdracht (aanvinken, kiezen) toont de kaart zodra de beweging klaar is;
+  // "Verder" wacht tot de opdracht klaar is.
+  const [wpMoved, setWpMoved] = useState<{ key: string; i: number } | null>(null);
+  const noteReady = !paced || reduced || canOnward || (wpMoved?.key === beatKey && wpMoved.i === curBeat);
   // Automatisch verder (feedback 28-11-2026: te veel klikken): de knop vult zich in de leestijd en gaat
   // dan zelf verder. Stopt zolang je de kaart aanwijst of erin werkt, op pauze drukt, of de uitleg opent.
   const [noteHover, setNoteHover] = useState(false);
@@ -968,9 +975,28 @@ export function CanvasStage({
   // Canvas zonder walkthrough: de zin van nu staat bij zijn object (als hij er een heeft).
   const anchoredCaption = beats && !practice && !walk && Boolean(capTarget) && Boolean(guide[beat]);
 
+  // De knop van het werkstuk in de bedieningsbalk (diagram en werkplek).
+  const railWorkEl =
+    // Het werkstuk is er vanaf de eerste versie: één knop opent of sluit het, op elk moment.
+    !practice && workNow && !openingOn ? (
+      <button
+        type="button"
+        onClick={() => setWorkOpen({ step: sceneStep, on: insightOpen ? !workInInsight : !workShow })}
+        aria-pressed={workShow || workInInsight}
+        title="Het bestand dat je in deze les stap voor stap opbouwt"
+        className={cn("pointer-events-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11", workShow || workInInsight ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
+        data-work-toggle
+      >
+        <FileText className="size-3.5" aria-hidden />
+        {workNoun.button}
+      </button>
+    ) : null;
+  // Werkplek (Visual Storytelling 2.0): een stap met werkplekmomenten speelt op de werkplek, niet op het diagram.
+  const wpOn = Boolean(wpStep && walk && !practice && !variant);
+
   return (
     <div ref={wrap} className="relative flex min-w-0 flex-col max-lg:flex-none lg:min-h-0 lg:flex-1 lg:flex-row" data-canvas>
-      {dimCss && <style>{dimCss}</style>}
+      {dimCss && !wpOn && <style>{dimCss}</style>}
 
       {/* Het model, over de volle hoogte. Op een telefoon blijft het bovenin staan terwijl de kaart eronder scrolt. */}
       <div ref={diagram} className={cn("relative min-h-0 min-w-0 max-lg:shrink-0 max-lg:border-b max-lg:border-line lg:flex-1", walk ? (paced ? "flex flex-col max-lg:h-auto" : "flex flex-col max-lg:h-[min(76vh,40rem)]") : "max-lg:h-[min(58vh,32rem)]")}>
@@ -1025,87 +1051,94 @@ export function CanvasStage({
           </header>
         )}
         <div ref={walk ? stageArea : undefined} className={walk ? cn("relative min-h-0 flex-1", paced && "max-lg:h-[min(52vh,26rem)] max-lg:flex-none", openingOn && "max-lg:hidden") : "h-full"}>
-        <SceneView
-          scene={scene}
-          step={sceneStep}
-          onStepChange={onStepChange}
-          variant={practice ? practiceVariant : variant}
-          variantKey={practice ? `practice:${practiceKey}` : variantKey}
-          fill
-          frameless
-          rail
-          frameIds={practice ? stageFocus : workFocus ? workFocus : overview ? undefined : focusIds}
-          maxZoom={scene.pace === "user" ? 3.2 : 2.2}
-          hud={practice ? undefined : legend}
-          selected={practice ? (ps?.target ?? null) : selected}
-          onSelect={practice ? ignoreSelect : onSelect}
-          beats={paced ? (!reduced && (story?.length ?? 0) > 1 ? schedule : null) : !practice && !manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
-          pace={paced || (walk && scene.pace === "user") || (Boolean(practice) && scene.pace === "user") ? "user" : "auto"}
-          advanceKey={advanceKey}
-          beatJump={beatJump}
-          onBeatWait={paced ? onBeatWait : undefined}
-          hold={hold || openingOn || introOn}
-          onUserPause={setUserPausedNow}
-          onReducedChange={setReduced}
-          controls={!openingOn}
-          // De les op het podium: een vaste tekstruimte rechts, zodat de vertelkaart naast het model staat en het niet bedekt.
-          cardRight={showCard || (paced && !openingOn)}
-          noteRoom={paced && showCard && !openingOn && !revealed && !noteYields && story?.length ? 444 : 0}
-          noteOnly={Boolean(paced && !showCard && !openingOn && !revealed && story?.length)}
-          reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? (choiceOn && choiceH ? choiceH + 116 + 20 : 420) : paced ? (revealed ? 228 : 60) : walk ? 150 : 0}
-          railInset={scene.pace === "user" ? (showCard ? CARD_INSET : PACED_INSET) : undefined}
-          onSettled={walk ? onSettled : undefined}
-          replayKey={replayKey}
-          subOverride={ps?.subs ?? null}
-          quiet={Boolean(practice)}
-          railExtra={
-            // In het menu "Meer": het hele model (alleen als er iets buiten de focus valt; de frame-lus zet
-            // hem aan of uit) en de openingsdia's per stap aan of uit. Niet tijdens het oefenen.
-            !practice && (
-              <>
-              {paced && (
-                <button type="button" onClick={toggleIntros} aria-pressed={!introsOff} className="flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-intro-toggle>
-                  <FileText className="size-4" aria-hidden />
-                  Openingsdia's
-                  <span className="ml-auto text-fg-muted">{introsOff ? "uit" : "aan"}</span>
+        {wpOn ? (
+          <WorkplaceStage
+            scene={scene}
+            step={sceneStep}
+            onStepChange={onStepChange}
+            advanceKey={advanceKey}
+            beatJump={beatJump}
+            onBeat={onBeat}
+            onBeatWait={onBeatWait}
+            onMoved={(i) => setWpMoved({ key: beatKey, i })}
+            onSettled={onSettled}
+            hold={hold || openingOn || introOn}
+            replayKey={replayKey}
+            reduced={reduced}
+            reducedBeat={curBeat}
+            noteRoom={!openingOn && !revealed && !noteYields ? 444 : 0}
+            controls={!openingOn}
+            railSteps={stepNav && paced ? stepNav : undefined}
+            railWork={railWorkEl}
+          />
+        ) : (
+          <SceneView
+            scene={scene}
+            step={sceneStep}
+            onStepChange={onStepChange}
+            variant={practice ? practiceVariant : variant}
+            variantKey={practice ? `practice:${practiceKey}` : variantKey}
+            fill
+            frameless
+            rail
+            frameIds={practice ? stageFocus : workFocus ? workFocus : overview ? undefined : focusIds}
+            maxZoom={scene.pace === "user" ? 3.2 : 2.2}
+            hud={practice ? undefined : legend}
+            selected={practice ? (ps?.target ?? null) : selected}
+            onSelect={practice ? ignoreSelect : onSelect}
+            beats={paced ? (!reduced && (story?.length ?? 0) > 1 ? schedule : null) : !practice && !manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
+            pace={paced || (walk && scene.pace === "user") || (Boolean(practice) && scene.pace === "user") ? "user" : "auto"}
+            advanceKey={advanceKey}
+            beatJump={beatJump}
+            onBeatWait={paced ? onBeatWait : undefined}
+            hold={hold || openingOn || introOn}
+            onUserPause={setUserPausedNow}
+            onReducedChange={setReduced}
+            controls={!openingOn}
+            // De les op het podium: een vaste tekstruimte rechts, zodat de vertelkaart naast het model staat en het niet bedekt.
+            cardRight={showCard || (paced && !openingOn)}
+            noteRoom={paced && showCard && !openingOn && !revealed && !noteYields && story?.length ? 444 : 0}
+            noteOnly={Boolean(paced && !showCard && !openingOn && !revealed && story?.length)}
+            reserveBottom={practice ? DOCK_RESERVE : walk && step.choice ? (choiceOn && choiceH ? choiceH + 116 + 20 : 420) : paced ? (revealed ? 228 : 60) : walk ? 150 : 0}
+            railInset={scene.pace === "user" ? (showCard ? CARD_INSET : PACED_INSET) : undefined}
+            onSettled={walk ? onSettled : undefined}
+            replayKey={replayKey}
+            subOverride={ps?.subs ?? null}
+            quiet={Boolean(practice)}
+            railExtra={
+              // In het menu "Meer": het hele model (alleen als er iets buiten de focus valt; de frame-lus zet
+              // hem aan of uit) en de openingsdia's per stap aan of uit. Niet tijdens het oefenen.
+              !practice && (
+                <>
+                {paced && (
+                  <button type="button" onClick={toggleIntros} aria-pressed={!introsOff} className="flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge" data-intro-toggle>
+                    <FileText className="size-4" aria-hidden />
+                    Openingsdia's
+                    <span className="ml-auto text-fg-muted">{introsOff ? "uit" : "aan"}</span>
+                  </button>
+                )}
+                <button
+                  ref={miniBtn}
+                  type="button"
+                  onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
+                  aria-pressed={overview}
+                  aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
+                  title={overview ? "Terug naar de stap" : "Hele model tonen"}
+                  className="pointer-events-auto flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge"
+                  data-minimap
+                >
+                  {overview ? <Target className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />}
+                  {overview ? "Terug naar de stap" : "Hele model tonen"}
                 </button>
-              )}
-              <button
-                ref={miniBtn}
-                type="button"
-                onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
-                aria-pressed={overview}
-                aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
-                title={overview ? "Terug naar de stap" : "Hele model tonen"}
-                className="pointer-events-auto flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge"
-                data-minimap
-              >
-                {overview ? <Target className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />}
-                {overview ? "Terug naar de stap" : "Hele model tonen"}
-              </button>
-              </>
-            )
-          }
-          railSteps={stepNav && paced ? stepNav : undefined}
-          railWork={
-            // Het werkstuk is er vanaf de eerste versie: één knop opent of sluit het, op elk moment.
-            !practice && workNow && !openingOn ? (
-              <button
-                type="button"
-                onClick={() => setWorkOpen({ step: sceneStep, on: insightOpen ? !workInInsight : !workShow })}
-                aria-pressed={workShow || workInInsight}
-                title="Het bestand dat je in deze les stap voor stap opbouwt"
-                className={cn("pointer-events-auto inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2.5 text-[13px] font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge pointer-coarse:h-11", workShow || workInInsight ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-bg-muted")}
-                data-work-toggle
-              >
-                <FileText className="size-3.5" aria-hidden />
-                {workNoun.button}
-              </button>
-            ) : null
-          }
-          onBeat={onBeat}
-          className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
-        />
+                </>
+              )
+            }
+            railSteps={stepNav && paced ? stepNav : undefined}
+            railWork={railWorkEl}
+            onBeat={onBeat}
+            className="aspect-auto h-full sm:aspect-auto lg:min-h-0"
+          />
+        )}
         </div>
         {/* Kijkwijzer linksboven: de stand (puntjes) en de zin van nu. Het nummer staat bij het object;
             geen zwevende ondertitel over het model (walkthrough-audit 27-11-2026). */}

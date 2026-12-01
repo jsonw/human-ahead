@@ -1,4 +1,4 @@
-import { passIntro } from "./helpers";
+import { passIntro, startLesson } from "./helpers";
 import { expect, test, type Page } from "@playwright/test";
 
 /**
@@ -25,7 +25,8 @@ async function open(page: Page, step: number, { reduced = false, size = { width:
   await page.goto("/demo");
   await expect(page).toHaveURL(/\/app/);
   await page.goto(`${URL}#stap-${step}`);
-  await expect(page.locator("[data-scene]")).toBeVisible();
+  // Stap 2 en 3 spelen op de werkplek (Visual Storytelling 2.0); de andere stappen op het diagram.
+  await expect(page.locator("[data-scene], [data-workplace]").first()).toBeVisible();
 }
 
 /** Wacht tot "Verder" kan (de beweging van het moment is klaar) en klik. De muis staat dan op de
@@ -38,12 +39,15 @@ async function onward(page: Page) {
 }
 
 test.describe("de visualisatie is de les", () => {
-  test("stap 2: leermomenten naast hun object, de les wacht op de leerling, daarna het inzicht", async ({ page }) => {
+  test("stap 2 op de werkplek: leermomenten naast het werk, de les wacht op de leerling, daarna het inzicht", async ({ page }) => {
+    // Zes momenten met echte handelingen (overtypen, vergelijken, beantwoorden): ruimer dan de standaard.
+    test.setTimeout(120_000);
     await open(page, 2);
     const canvas = page.locator("[data-canvas]");
     const note = canvas.locator("[data-story-note]");
     await expect(canvas.locator("[data-walk-head] h2")).toHaveText(/waar verliest het bedrijf tijd/);
-    await expect(note).toContainText("1 van 5");
+    await expect(page.locator("[data-workplace]")).toBeVisible();
+    await expect(note).toContainText("1 van 6");
     await expect(note).toContainText("Vraag drie collega's");
     // Het paneel is dicht en heet "volledige uitleg"; er is geen tweede verhaal naast het model.
     await expect(page.locator("[data-step-panel]")).toBeHidden();
@@ -53,20 +57,21 @@ test.describe("de visualisatie is de les", () => {
     await note.hover();
     await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "stop");
     await page.waitForTimeout(7000);
-    await expect(note).toContainText("1 van 5");
+    await expect(note).toContainText("1 van 6");
     await page.mouse.move(5, 5);
     await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "run");
-    await expect(note).toContainText("2 van 5", { timeout: 15_000 });
+    await expect(note).toContainText("2 van 6", { timeout: 15_000 });
     await note.hover();
-    // Het volgende moment: het citaat van de binnendienst naast de offerteaanvragen.
-    await expect(note).toContainText("2 van 5");
+    // Het volgende moment: Anouk typt de aanvraag over; het bureau staat ingezoomd, de kaart ernaast.
+    await expect(note).toContainText("2 van 6");
     await expect(note).toContainText("offerteaanvragen");
     await expect(note).toContainText("Voorbeeld");
+    await expect(page.locator('[data-workplace] [data-wp-station="binnendienst"]')).toBeVisible();
     // Nog eens: hetzelfde moment speelt opnieuw, de leerling blijft waar hij was.
     await note.locator("[data-story-replay]").click();
-    await expect(note).toContainText("2 van 5");
+    await expect(note).toContainText("2 van 6");
     // De les kan intussen vanzelf verder zijn gegaan: klik door zolang er een moment staat.
-    for (let i = 0; i < 6 && (await note.count()); i++) await onward(page).catch(() => {});
+    for (let i = 0; i < 8 && (await note.count()); i++) await onward(page).catch(() => {});
     const insight = canvas.locator("[data-walk-insight]");
     await insight.hover();
     await expect(insight).toContainText("Dit neem je mee");
@@ -82,12 +87,14 @@ test.describe("de visualisatie is de les", () => {
   });
 
   test("de vertelkaart staat naast haar object, niet erop, ook op een laptop van 1280 × 720", async ({ page }) => {
-    await open(page, 3, { size: { width: 1280, height: 720 } });
+    // Stap 2 en 3 spelen sinds 01-12-2026 op de werkplek (eigen test); stap 1 is het diagram, na de opening.
+    await open(page, 1, { size: { width: 1280, height: 720 } });
+    await startLesson(page);
     const note = page.locator("[data-story-note]");
     await expect(note.locator("[data-story-next]")).toBeEnabled({ timeout: 15_000 });
     await page.waitForTimeout(600);
     const box = await note.boundingBox();
-    const obj = await page.locator('[data-scene] [data-object="offerte"]').boundingBox();
+    const obj = await page.locator('[data-scene] [data-object="licenties"]').boundingBox();
     const stage = await page.locator("[data-scene]").boundingBox();
     expect(box && obj && stage).toBeTruthy();
     const overlap = Math.max(0, Math.min(box!.x + box!.width, obj!.x + obj!.width) - Math.max(box!.x, obj!.x)) * Math.max(0, Math.min(box!.y + box!.height, obj!.y + obj!.height) - Math.max(box!.y, obj!.y));
