@@ -5,7 +5,7 @@
 - **Waarvoor:** Je kiest onderbouwd welk soort systeem je klantcontact krijgt, of juist geen, en legt vast welke risico's erbij horen en hoe je meet of het werkt.
 - **Wanneer:** Na je vragenanalyse en kennisbank, vóór je een demo aanvraagt of iets laat bouwen. Dit is oplevering twee van je blauwdruk.
 - **Tijd:** Ongeveer een uur, met je vragenanalyse en kennisbank ernaast.
-- **Zo vul je het in:** Zet je vragengroepen in de tabel, beantwoord per groep de twee vragen, kies het laagste type dat de vragen afdekt en schrijf de keuze, de onderbouwing, de risico's en het meetplan op.
+- **Zo vul je het in:** Zet je vragengroepen in de tabel, beantwoord per groep de twee vragen, kies het laagste type dat de vragen afdekt en schrijf de keuze, de onderbouwing, de risico's en het meetplan op. De vragentabel kun je ook in de spreadsheet invullen.
 
 "Wij willen een chatbot" is geen keuze. Elk volgend type kan meer en kan meer kapotmaken. Kies het laagste type dat je vragen afdekt: omhoog kan altijd, terug nadat klanten een fout hebben gezien is duur.
 
@@ -24,8 +24,9 @@ Bedrijf: ______________________   Versie: ________   Datum: ___________   Eigena
 
 ## 2. Je vragen, per groep
 
-Neem de onderwerpen uit je vragenanalyse. Per groep twee vragen: variëren de vragen sterk of zijn ze voorspelbaar, en moet het systeem alleen informeren of ook iets doen?
+Neem de onderwerpen uit je vragenanalyse. Per groep twee vragen: variëren de vragen sterk of zijn ze voorspelbaar, en moet het systeem alleen informeren of ook iets doen? Moet het systeem daarvoor iets opzoeken in of veranderen aan je eigen systemen (bestelling, agenda, factuur), dan telt het als handeling.
 
+<!-- sheet: Vragengroepen -->
 | Vragengroep | Aandeel van alle vragen (%) | Voorspelbaar of variërend | Informatie of handeling | Gevoelig (klacht, veiligheid, betaling, emotie) | Laagste type dat volstaat |
 |---|---|---|---|---|---|
 | | | | | | |
@@ -35,32 +36,25 @@ Neem de onderwerpen uit je vragenanalyse. Per groep twee vragen: variëren de vr
 | | | | | | |
 | | | | | | |
 
-Gevoelige groepen gaan naar je escalatieregels, niet naar een systeem. Een handeling die met een formulier of link kan, is vaak veiliger en goedkoper dan dezelfde handeling via een chat.
+Gevoelige groepen gaan naar je escalatieregels, niet naar een systeem. Een handeling die met een formulier of link kan (een planningslink, een track-en-tracelink in de verzendmail), is vaak veiliger en goedkoper dan dezelfde handeling via een chat. Kies dan "geen bot" en noteer de link.
 
-## 3. De keuze in twee zinnen
+## 3. De keuze en de onderbouwing
 
-______________________
+Eerst de keuze in twee zinnen: welk type, voor welke vragen. Daarna de onderbouwing, samen hoogstens een halve pagina. Startniveau is concept voor medewerkers of direct naar klanten. Het eerste bericht zegt wat het systeem is en waar de weg naar een mens staat.
 
-______________________
-
-## 4. Onderbouwing
-
-Hoogstens een halve pagina, met deze onderdelen.
-
-| Onderdeel | Invullen |
+| Onderdeel | Bij ons, kort en concreet, zodat een bouwer het begrijpt |
 |---|---|
-| Welke vragen het systeem afdekt, met percentage | |
-| Welke vragen het niet afdekt, en waarom | |
-| Startniveau: concept voor medewerkers of direct naar klanten | |
-| Voorwaarde om een stap verder te gaan | |
-| Wat het systeem in het eerste bericht zegt over wat het is, en waar de weg naar een mens staat | |
+| De keuze in twee zinnen | |
+| Afgedekt, met percentage | |
+| Niet afgedekt, en waarom | |
+| Startniveau | |
+| Voorwaarde voor de volgende stap | |
+| Eerste bericht aan de klant | |
 | Afgewezen alternatief, en waarom | |
 
 Het afgewezen alternatief hoort erbij. Een bouwer of leverancier die het leest, komt niet met een voorstel dat je al hebt afgewogen.
 
-## 5. Risico's
-
-Per risico wat je doet en wie het bewaakt. Laat de rijen staan die bij jouw type horen.
+## 4. Risico's
 
 | Risico | Geldt voor | Maatregel | Wie bewaakt |
 |---|---|---|---|
@@ -72,9 +66,11 @@ Per risico wat je doet en wie het bewaakt. Laat de rijen staan die bij jouw type
 | Klantgegevens bij de leverancier | Elk systeem met AI | Antwoorden op de demovragen hieronder; verwerkersovereenkomst | |
 | Kennis veroudert | Elk systeem met kennisbank | Eigenaar en controledatum per regel | |
 
-De AI-verordening kent een transparantieplicht voor systemen waarmee mensen communiceren. Dit is geen juridisch advies; controleer de actuele uitleg voor jouw situatie.
+Laat de rijen staan die bij jouw type horen, pas de maatregel aan waar nodig en zet bij elke rij een naam.
 
-## 6. Meetplan voor deze keuze
+De AI-verordening (artikel 50) vraagt dat mensen weten dat ze met een AI-systeem communiceren, tenzij dat uit de context al overduidelijk is. Die plicht rust formeel op de aanbieder van het systeem; zet je een assistent onder je eigen naam in, dan kan dat ook jij zijn. Dit sjabloon is geen juridisch advies en garandeert geen naleving; controleer de actuele uitleg voor jouw situatie.
+
+## 5. Meetplan voor deze keuze
 
 Gebruik de zes cijfers uit het Meetplan klantcontact. Leg hier vast welke cijfers bepalen of je opschaalt of terugschaalt.
 
@@ -85,13 +81,14 @@ Gebruik de zes cijfers uit het Meetplan klantcontact. Leg hier vast welke cijfer
 | Escalatiepercentage | | | |
 | Oplossingsgraad | | | |
 
-Beslisregel in één zin: ______________________
+Een beslisregel uit de cursus: onder tien procent correcties, drie maanden stabiel, en nul onveilige antwoorden in de steekproeven van de laatste vier weken.
 
-Een voorbeeld uit de cursus: onder tien procent correcties, drie maanden stabiel, en nul onveilige antwoorden in de steekproeven van de laatste vier weken.
+| Onderdeel | Bij ons, in één zin per regel |
+|---|---|
+| Beslisregel | |
+| Steekproef: wie, hoeveel, welke dag | |
 
-Wie doet de steekproef, hoe groot, welke dag: ______________________
-
-## 7. Vragen bij een demo
+## 6. Vragen bij een demo
 
 - [ ] Welk type is dit: vaste antwoorden, formuleren uit mijn kennisbank, handelingen uitvoeren, of zelf stappen kiezen?
 - [ ] Wat zegt het bij een vraag die niet in mijn kennisbank staat? Laat het zien.

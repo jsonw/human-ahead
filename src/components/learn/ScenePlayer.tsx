@@ -147,8 +147,11 @@ export function ScenePlayer({
   // Het podium vertelt de les (pace "user"): de controlevraag staat op het podium en de afronding
   // opent pas via "Rond de les af" op het laatste inzicht. Anders opent het paneel vanzelf bij de
   // keuze en bij de afronding (daar staan "Rond deze les af" en de volgende les).
-  const [finishOpen, setFinishOpen] = useState(false);
-  const showPanel = panelOpen || (walk && !stageLed && (atEnd || Boolean(step?.choice))) || (stageLed && atEnd && finishOpen);
+  // Afronden op het podium (feedback 01-12-2026): niet in de zijbalk en niet in een los venster, maar groot
+  // op het podium zelf. Ook een directe link naar de afrondstap opent het daar.
+  const [stageFinale, setStageFinale] = useState(false);
+  const finaleOnStage = stageLed && (stageFinale || isFinale);
+  const showPanel = panelOpen || (walk && !stageLed && (atEnd || Boolean(step?.choice)));
   const { navOpen, toggleNav, focus, toggleFocus } = useLessonChrome({ wide });
   // Een kolom voor het paneel alleen in de oude vorm; het verdiepingsblad ligt óver het podium,
   // zodat het podium niet van maat verandert (geen camerasprong) en de les blijft waar hij was.
@@ -160,7 +163,6 @@ export function ScenePlayer({
   const sheetRef = useRef<HTMLElement>(null);
   const closeSheet = useCallback(() => {
     setPanelOpen(false);
-    setFinishOpen(false);
     window.setTimeout(() => opener.current?.focus({ preventScroll: true }), 0);
   }, []);
   useEffect(() => {
@@ -200,6 +202,7 @@ export function ScenePlayer({
     (index: number) => {
       setPicked(null);
       setSelected(null);
+      setStageFinale(false);
       setActive(Math.min(Math.max(index, 0), last));
       // Onder lg staan podium en paneel onder elkaar: breng het podium in beeld, anders speelt de stap buiten beeld.
       if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -394,11 +397,17 @@ export function ScenePlayer({
             marks={guideMarks}
             picked={stageLed ? picked : null}
             onPick={stageLed ? setPicked : undefined}
-            onFinish={stageLed && !finishOpen ? () => (inline ? setFinishOpen(true) : go(last)) : undefined}
+            onFinish={stageLed && !finaleOnStage ? () => setStageFinale(true) : undefined}
+            finale={stageLed ? <FinaleBody finale={finale} outcomes={scene.outcomes} actionFirst /> : undefined}
+            finaleOn={finaleOnStage}
+            onFinaleClose={() => {
+              setStageFinale(false);
+              if (isFinale) go(last - 1);
+            }}
             derivedOpening={derivedOpening}
             stepNav={stepsInStage ? pills : null}
             onReadMore={stageLed ? togglePanel : undefined}
-            hold={sheet}
+            hold={sheet || finaleOnStage}
             onMoment={stageLed ? setMoment : undefined}
             lessonMeta={position ? { where: `Module ${position.moduleNumber} · les ${position.lessonIndex} van ${position.lessonTotal}`, minutes: position.minutes } : null}
             introHref={position && position.moduleNumber === 1 && position.lessonIndex === 1 ? `${courseHref}/intro` : null}
@@ -639,7 +648,7 @@ export function ScenePlayer({
 
             {!walk && (canvas ? sceneStep === 0 : sceneStep < 2) && <p className="mt-[18px] text-[14px] leading-[1.5] text-fg-muted">Tip: klik op een blok in het diagram om te zien wat het is en wat het hier doet.</p>}
 
-            {atEnd && <FinaleBody finale={finale} outcomes={scene.outcomes} actionFirst />}
+            {atEnd && !stageLed && <FinaleBody finale={finale} outcomes={scene.outcomes} actionFirst />}
 
             {scene.outcomes.length > 0 && !atEnd && (canvas ? learned && !inline : sceneStep === 0 || learned) && (
               <div className="mt-6">
@@ -691,7 +700,7 @@ export function ScenePlayer({
         </aside>
       </div>
 
-      {!inline && <FinaleDialog open={isFinale} onClose={() => go(last - 1)} outcomes={scene.outcomes} courseHref={courseHref} courseTitle={courseTitle} finale={finale} />}
+      {!inline && !stageLed && <FinaleDialog open={isFinale} onClose={() => go(last - 1)} outcomes={scene.outcomes} courseHref={courseHref} courseTitle={courseTitle} finale={finale} />}
     </section>
   );
 }

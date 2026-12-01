@@ -51,6 +51,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Grounding verkleint de kans op verzonnen details, maar haalt hem niet weg. Daarom lees je het concept altijd na.",
       },
     ],
+    practice: {
+      prompt: "Van Dijk wil een artikel over warmtepompen. Schrijf de opdracht aan het model die 'schrijf een artikel over warmtepompen' vervangt: de briefing, de harde regel en wat het model eerst moet doen.",
+      placeholder: "Begin met: Lezer: ...",
+      criteria: [
+        "Je noemt de lezer en zijn vraag, uit de zes vragen.",
+        "Je noemt de pijler waar het stuk onder valt.",
+        "Je geeft eigen materiaal mee, met minstens één situatie en één mening.",
+        "Je zegt dat het model alleen uit dit materiaal schrijft en meldt wat het mist.",
+        "Je vraagt nog geen tekst, maar eerst drie vragen over wat het model mist.",
+      ],
+      example: "Lezer: huiseigenaar die twijfelt. Zijn vraag: blijft mijn huis warm in januari?\nPijler: eerlijk advies vóór de offerte.\nMijn materiaal: 'Bij een slecht geïsoleerd huis zeg ik nee. Vorige winter twee keer gedaan.' 'Mensen schrikken van de buitenunit. Ik laat altijd eerst een foto zien.'\nSchrijf alleen uit dit materiaal, geen aanvullingen uit algemene kennis. Mis je iets, zeg dat dan in plaats van het in te vullen.\nSchrijf nog niets. Stel eerst drie vragen over wat je mist.",
+    },
   },
   "artdirectie-vier-elementen": {
     questions: [
@@ -76,6 +88,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Wat uitlegt of sfeer zet, mag gegenereerd. Wat moet laten zien dat iets echt gebeurd is, is een eigen foto, anders is het een bewering die niet klopt.",
       },
     ],
+    practice: {
+      prompt: "Studio Noord typte 'modern kantoor' en kreeg het gemiddelde. Schrijf de beeldbriefing voor het beeld van een vergaderhoek bij hun blog over vergaderruimtes, zoals een artdirecteur een fotograaf brieft.",
+      placeholder: "Begin met: Onderwerp: ...",
+      criteria: [
+        "Je beschrijft het onderwerp concreet: welke ruimte, welke meubels.",
+        "Je legt de compositie vast in vaktaal, zoals ooghoogte of drie kwart aanzicht, en laat ruimte voor tekst.",
+        "Je noemt licht en stijl: de lichtbron, de kleuren en de afwerking.",
+        "Je referentie staat in eigen woorden, zonder naam van een fotograaf of merk.",
+        "Je gebruikt geen sfeerwoorden als 'mooi' of 'professioneel'.",
+      ],
+      example: "Onderwerp: vergaderhoek in een opgeleverd kantoor, eikenhouten tafel, vier stoelen.\nCompositie: ooghoogte, drie kwart aanzicht, de tafel vult twee derde. Ruimte boven in beeld voor tekst.\nLicht: bewolkt daglicht van links.\nStijl: gedempte kleuren, lichte korrel, fotografisch.\nReferentie: rustige interieurs met veel lege wand, materiaal van dichtbij: hout, wol, linnen.",
+    },
   },
   "script-storyboard-stem": {
     questions: [

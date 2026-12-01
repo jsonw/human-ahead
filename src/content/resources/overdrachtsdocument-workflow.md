@@ -2,60 +2,53 @@
 
 *Human Ahead · Cursus 6: Automatiseren met AI, n8n & Make · Module 7: Bouwen · Eindproject*
 
-- **Waarvoor:** Je schrijft op één pagina wat je workflow doet, waar alles staat en wat een collega doet als er iets misgaat, zodat hij werkt als jij er niet bent.
-- **Wanneer:** Als de workflow minstens een week heeft gedraaid met dagelijkse samenvatting, bij stap 4 en 5 van het eindproject.
+- **Waarvoor:** Je schrijft op wat je workflow doet, waar alles staat en wat een collega doet als er iets misgaat, zodat hij blijft werken als jij er niet bent.
+- **Wanneer:** Als de workflow minstens een week heeft gedraaid met dagelijkse samenvatting. Dit is stap 4 en 5 van het eindproject.
 - **Tijd:** Ongeveer een half uur schrijven, plus een kwartier om de noodstop samen met een collega te oefenen.
-- **Zo vul je het in:** Schrijf voor iemand die de cursus niet heeft gedaan. Vul de onderdelen in deze volgorde in, laat de pagina lezen door de collega die hem moet gebruiken en vul aan tot die geen vragen meer heeft.
+- **Zo vul je het in:** Deel A is de pagina voor je collega; schrijf die voor iemand die de cursus niet heeft gedaan. Deel B vul je onderaan in als bewijs en voor het onderhoud. Laat deel A lezen door de collega die hem moet gebruiken en vul aan tot die geen vragen meer heeft.
 
-Een workflow die alleen jij kunt uitleggen, is een hobbyproject. Een workflow die een collega kan bewaken, stopzetten en herstarten zonder jou te bellen, is in productie. Het architectuurcanvas beschrijft hoe hij gebouwd is; dit document beschrijft hoe je ermee leeft.
+Het architectuurcanvas beschrijft hoe de workflow gebouwd is; dit document beschrijft hoe je ermee leeft.
 
 Workflow: ______________________   Versie: ________   Datum: ___________
 
-## 1. Wat het doet
+## Deel A. Voor je collega
 
-Drie zinnen: wat komt binnen, wat gebeurt er, wat komt eruit.
+### 1. Wat het doet
 
-______________________
-
-______________________
-
-______________________
-
-| Onderdeel | Invullen |
+| Vraag | Antwoord, in gewone taal voor iemand die de cursus niet deed |
 |---|---|
-| Trigger (welk systeem, welke gebeurtenis) | |
-| Stappen in volgorde, kort (de details staan in het canvas) | |
-| Waar een mens beslist vóór er iets naar buiten gaat | |
-| Wat de workflow nooit zelf doet | |
+| Wat komt er binnen, en waarvandaan? | |
+| Wat gebeurt er, in een paar stappen? | |
+| Wat komt eruit, en waar vind je het? | |
+| Waar beslist een mens voordat er iets naar buiten gaat? | |
+| Wat doet de workflow nooit zelf? | |
+| Wat doet iemand elke ochtend met de output? | |
 
-## 2. Wie
-
-| Rol | Naam | Bereikbaar via |
-|---|---|---|
-| Eigenaar (past de workflow aan, leest de log) | | |
-| Tweede persoon (kent de noodstop, kan hem bedienen) | | |
-| Leest de dagelijkse samenvatting | | |
-| Ontvangt storingsmeldingen (minstens twee mensen) | | |
-
-## 3. Waar alles staat
+### 2. Wie en waar
 
 Geen adressen, wachtwoorden of sleutels; wel waar ze staan.
 
-| Wat | Waar |
+| Rol | Naam, en hoe je hem of haar bereikt |
+|---|---|
+| Eigenaar (past de workflow aan, leest de log) | |
+| Tweede persoon (kent de noodstop en bedient hem) | |
+| Leest elke ochtend de samenvatting | |
+| Ontvangt storingsmeldingen (minstens twee mensen) | |
+| Vervangt de eigenaar bij vakantie of ziekte | |
+
+| Wat | Waar het staat (map, kanaal of link; geen wachtwoord) |
 |---|---|
 | Platform en naam van de workflow | |
-| Log, wachtrij en ontdubbeling (spreadsheet of tabel) | |
+| Log, wachtrij en ontdubbeling | |
 | Noodstop | |
-| Meldingskanaal voor storingen | |
+| Kanaal voor storingsmeldingen | |
 | Kanaal voor de dagelijkse samenvatting | |
 | Concepten of andere output | |
-| Architectuurcanvas, betrouwbaarheidschecklist, schermafbeeldingen van de uitzonderingen | |
+| Canvas, checklist en de zes schermafbeeldingen | |
 
-## 4. De normale dag
+### 3. De normale dag
 
-Wat de dagelijkse samenvatting laat zien als alles goed gaat, met de getallen van de afgelopen week. Wie die getallen kent, ziet elke afwijking.
-
-| Getal in de samenvatting | Normaal per werkdag |
+| Getal in de dagelijkse samenvatting | Normaal per werkdag (uit de afgelopen week) |
 |---|---|
 | Aantal runs | |
 | Per label of categorie | |
@@ -64,66 +57,63 @@ Wat de dagelijkse samenvatting laat zien als alles goed gaat, met de getallen va
 | In de wachtrij | |
 | Afgewezen als dubbel | |
 
-Wat iemand elke ochtend met de output doet: ______________________
+### 4. Als er een melding komt
 
-## 5. Als er een melding komt
-
-Per soort melding wat de ontvanger doet, in één of twee regels.
-
-| Melding | Wat het betekent | Wat je doet |
-|---|---|---|
-| Storing (een systeem reageert niet) | | |
-| Onvolledige invoer | | |
-| Onzeker of niet ingedeeld | | |
-| Wachtrij (iets wacht op een nieuwe poging) | | |
-| Stilte-alarm (geen runs op een werkdag) | | |
-| Eigen uitzondering | | |
-
-## 6. Als hij faalt of vreemd doet
-
-Wanneer je de noodstop gebruikt zonder eerst te overleggen:
-
-- [ ] Een klant krijgt dubbele berichten
-- [ ] De workflow lijkt in een lus te draaien (veel meer runs dan normaal)
-- [ ] Er gaat iets naar klanten dat niet klopt
-- [ ] ______________________
-
-Daarna: noodstop om, melding in het storingskanaal, en wachten op de eigenaar. Niet zelf in het platform gaan repareren.
-
-## 7. Hoe je hem uitzet
-
-| Onderdeel | Invullen |
+| Melding en wat die betekent | Wat je doet, in één of twee regels |
 |---|---|
-| Waar de noodstop staat | |
-| Hoe je hem omzet | |
-| Wat UIT doet | Nieuwe runs stoppen; inzendingen blijven bewaard in de log |
-| Wat UIT niet doet | Niets terugdraaien. Wat al verstuurd is, is verstuurd |
-| Hoe je hem weer aanzet, en wie dat beslist | |
-| Hoe je ziet dat hij werkt (logregel "gestopt door noodstop") | |
+| **Storing:** een systeem reageert niet | |
+| **Onvolledig:** een verplicht veld ontbreekt | |
+| **Onzeker:** de AI-stap kon het niet indelen | |
+| **Wachtrij:** iets wacht op een nieuwe poging | |
+| **Stilte-alarm:** geen runs op een werkdag | |
+| **Plafond:** meer runs dan het maximum per dag | |
+| **Eigen uitzondering:** | |
 
-## 8. Wat je nooit doet
+### 5. De noodstop
+
+Gebruik hem zonder eerst te overleggen als:
+
+- [ ] Een klant dubbele berichten krijgt
+- [ ] De workflow in een lus lijkt te draaien (veel meer runs dan normaal)
+- [ ] Er iets naar klanten gaat dat niet klopt
+
+Daarna: melding in het storingskanaal en wachten op de eigenaar. Niet zelf in het platform gaan repareren. UIT stopt nieuwe runs (in de log staat dan "gestopt door noodstop"); inzendingen blijven bewaard. UIT draait niets terug: wat al verstuurd is, is verstuurd.
+
+| Noodstop | Bij ons, zo concreet dat een nieuwe collega hem vindt |
+|---|---|
+| Waar hij staat en hoe hij heet | |
+| Hoe je hem omzet | |
+| Hoe je ziet dat hij werkt | |
+| Wie hem weer aanzet, en hoe | |
+
+### 6. Wat je nooit doet
 
 - De goedkeuringsstap verwijderen
-- Output direct naar de klant laten gaan zonder dat een mens het las
+- Output naar de klant laten gaan zonder dat een mens het las
 - De sleutel van je eigen account gebruiken in plaats van die van de workflow
 - ______________________
 
-## 9. De eerste week in cijfers
+## Deel B. Bewijs en onderhoud
 
-| Vraag | Antwoord |
+### 7. De eerste week in cijfers
+
+| Vraag uit het eindproject | Antwoord: het getal en één zin uitleg |
 |---|---|
-| Hoeveel inzendingen, en hoeveel kregen het juiste label (steekproef van tien)? | |
-| Hoeveel output ongewijzigd gebruikt, hoeveel met één aanpassing, hoeveel herschreven? | |
-| Hoeveel uitzonderingen, en zat er iets onvoorziens bij? | |
-| Hoeveel tijd kost één verwerking nu, tegenover de nulmeting? | |
+| Inzendingen; juist label in een steekproef van tien | |
+| Output: ongewijzigd, één aanpassing, herschreven | |
+| Uitzonderingen; iets onvoorziens? | |
+| Tijd per verwerking, tegenover de nulmeting | |
 
-## 10. Overdracht en onderhoud
+### 8. Overdracht van de noodstop
 
-Tweede persoon die de noodstop zelf heeft bediend: ______________________   Geoefend op: ___________
+Laat de tweede persoon de noodstop zelf op UIT zetten, een testinzending sturen, de logregel zien en hem terugzetten. Vraag daarna: "Een klant belt dat hij twee mails kreeg en ik ben niet bereikbaar. Wat doe je?" Goed is: noodstop om, melding in het storingskanaal, wachten. Spreek ook een vaste dag af voor het maandelijkse half uur: log doornemen, de steekproef van tien herhalen, categorieën bijstellen.
 
-Antwoord van die persoon op de vraag "Een klant belt dat hij twee mails kreeg en ik ben niet bereikbaar. Wat doe je?": ______________________
-
-Maandelijks half uur (log doornemen, steekproef van tien herhalen, categorieën bijstellen): vaste dag ______________________
+| Onderdeel | Invullen: naam, datum of antwoord |
+|---|---|
+| Tweede persoon | |
+| Datum van de oefening | |
+| Zijn of haar antwoord | |
+| Vaste dag maandelijks half uur | |
 
 ## Voorbeeld (fictief): Studio Noord
 
@@ -139,9 +129,9 @@ Een ingekort voorbeeld op basis van de leadopvolging uit de bouwles.
 
 ## Klaar als
 
-- [ ] De pagina past op één A4 en is geschreven voor iemand die de cursus niet deed
+- [ ] Deel A is kort genoeg om in één keer te lezen en geschreven voor iemand die de cursus niet deed
 - [ ] Elke soort melding heeft een actie in één of twee regels
 - [ ] Er staat wanneer je de noodstop zonder overleg gebruikt, en wat hij niet doet
 - [ ] De getallen van een normale week staan erin
-- [ ] De collega die hem moet gebruiken heeft hem gelezen en heeft geen vragen meer
+- [ ] De collega die hem moet gebruiken heeft deel A gelezen en heeft geen vragen meer
 - [ ] Een tweede persoon heeft de noodstop zelf bediend; naam en datum staan erbij

@@ -18,8 +18,25 @@ export type LessonQuizQuestion = {
   why: string;
 };
 
+/**
+ * Zelf schrijven (feedback 01-12-2026): bij lessen over prompts, regels of teksten schrijft de leerling
+ * eerst zelf iets, en vergelijkt het daarna met de criteria en een voorbeeld. Niet automatisch
+ * nagekeken; de leerling vinkt zelf aan wat erin staat.
+ */
+export type LessonPractice = {
+  /** De opdracht, één of twee zinnen, met de situatie uit de les. */
+  prompt: string;
+  /** Hulptekst in het lege veld. */
+  placeholder?: string;
+  /** Drie tot vijf dingen die een goed antwoord heeft, als korte zinnen om af te vinken. */
+  criteria: string[];
+  /** Een sterk voorbeeldantwoord, zoals in de les. */
+  example: string;
+};
+
 export type LessonQuiz = {
   questions: [LessonQuizQuestion, LessonQuizQuestion, LessonQuizQuestion];
+  practice?: LessonPractice;
 };
 
 /** Geslaagd bij minstens twee van de drie goed. */

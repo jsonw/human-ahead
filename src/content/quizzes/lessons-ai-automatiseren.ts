@@ -76,6 +76,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Zelfgemaakte voorbeelden zijn te makkelijk, omdat je de categorie al kent terwijl je ze schrijft. Echte berichten laten zien wat er werkelijk binnenkomt.",
       },
     ],
+    practice: {
+      prompt: "Schrijf de instructie voor de AI-node die elk bericht uit je formulier een label geeft, zodat de controle en de routering erachter er altijd mee verder kunnen.",
+      placeholder: "Begin met: Deel het bericht in bij ...",
+      criteria: [
+        "Je vraagt om precies één categorie per bericht.",
+        "Je noemt een vaste lijst categorieën, met ONZEKER als uitweg.",
+        "Je omschrijft kort wat een categorie bij jou betekent, zoals OFFERTE: iemand vraagt een prijs of voorstel voor werk.",
+        "Je legt de antwoordvorm vast: precies één categorienaam, in hoofdletters, zonder uitleg.",
+        "Je zegt wat het model doet bij twijfel.",
+      ],
+      example: "Deel het bericht in bij precies één categorie.\nCategorieën: OFFERTE, VRAAG, LEVERANCIER, OVERIG, ONZEKER.\nOFFERTE: iemand vraagt een prijs of voorstel voor werk.\nVRAAG: iemand wil informatie, geen prijs.\nAntwoord met precies één categorienaam, in hoofdletters.\nGeen uitleg, geen leestekens.\nBij twijfel: ONZEKER.",
+    },
   },
   "eindproject-my-first-ai-automation": {
     questions: [

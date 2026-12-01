@@ -9,7 +9,8 @@ export type ResourceBlock =
   | { t: "ul"; items: Array<{ text: string; check: boolean | null }> }
   | { t: "ol"; items: string[] }
   | { t: "code"; text: string }
-  | { t: "table"; rows: string[][] }
+  /** `sheet`: deze tabel komt ook als tabblad in de spreadsheet (markering `<!-- sheet: Naam -->` erboven). */
+  | { t: "table"; rows: string[][]; sheet?: string }
   | { t: "hr" }
   | { t: "quote"; text: string };
 
@@ -23,8 +24,18 @@ export function parseResource(md: string): ResourceBlock[] {
     buf.length = 0;
   };
   const buf: string[] = [];
+  let sheet: string | undefined;
   while (i < lines.length) {
     const line = lines[i];
+    // HTML-commentaar is geen tekst. `<!-- sheet: Naam -->` markeert de tabel eronder voor de spreadsheet.
+    const comment = /^\s*<!--(.*?)-->\s*$/.exec(line);
+    if (comment) {
+      flushPara(buf);
+      const m = /^\s*sheet:\s*(.+?)\s*$/.exec(comment[1]);
+      if (m) sheet = m[1];
+      i++;
+      continue;
+    }
     if (/^```/.test(line)) {
       flushPara(buf);
       const code: string[] = [];
@@ -55,7 +66,8 @@ export function parseResource(md: string): ResourceBlock[] {
         if (!cells.every((c) => /^:?-{2,}:?$/.test(c))) rows.push(cells);
         i++;
       }
-      blocks.push({ t: "table", rows });
+      blocks.push(sheet ? { t: "table", rows, sheet } : { t: "table", rows });
+      sheet = undefined;
       continue;
     }
     if (/^\s*[-*]\s+/.test(line)) {

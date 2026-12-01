@@ -92,6 +92,9 @@ test.describe("GEO-referentieles", () => {
     const cta = page.locator("[data-finale-body]").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
     await expect(cta).toBeVisible();
     expect(await cta.getAttribute("href")).toContain("/register?next=");
+    // Afronden staat sinds 01-12-2026 groot op het podium; terug naar de les voor het voorbeeld.
+    await expect(page.locator("[data-stage-finale]")).toBeVisible();
+    await page.locator("[data-stage-finale-close]").click();
     await page.locator("[data-walk-example]").click();
     await expect(page.locator('[data-exhibit="geo-recap"]')).toContainText("Checklist voor je eigen site");
   });

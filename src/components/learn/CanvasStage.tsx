@@ -108,6 +108,9 @@ export function CanvasStage({
   picked = null,
   onPick,
   onFinish,
+  finale,
+  finaleOn = false,
+  onFinaleClose,
   onReadMore,
   hold = false,
   onMoment,
@@ -135,6 +138,10 @@ export function CanvasStage({
   onPick?: (id: string) => void;
   /** Walkthrough: "Rond de les af" op het laatste inzicht (opent de afronding). */
   onFinish?: () => void;
+  /** Afronden op het podium (feedback 01-12-2026): wat je meeneemt, de quiz en het materiaal, groot in beeld. */
+  finale?: ReactNode;
+  finaleOn?: boolean;
+  onFinaleClose?: () => void;
   scene: SceneDef;
   step: StepDef;
   sceneStep: number;
@@ -353,7 +360,7 @@ export function CanvasStage({
   // Een interactieve kaart (exhibit) of voorspelling gaat voor: dan opent het werkstuk alleen op verzoek.
   // Aan het eind van de stap staat het werkstuk in "Dit neem je mee", met wat er in deze stap bijkwam
   // (feedback 01-12-2026). Daarbuiten opent de leerling het zelf, rechts op het podium.
-  const insightOpen = Boolean(walk && done && revealed && !step.choice);
+  const insightOpen = Boolean(walk && done && revealed && !step.choice && !finaleOn);
   // De leerling kan "Dit neem je mee" inklappen om het model te bekijken of objecten aan te klikken.
   const [insightMinAt, setInsightMinAt] = useState<number | null>(null);
   const insightMin = insightMinAt === sceneStep;
@@ -452,6 +459,10 @@ export function CanvasStage({
     return () => ro.disconnect();
     // Ook na de openingsdia: dan staat de kop pas in beeld.
   }, [sceneStep, openingOn, introOn]);
+  const finaleTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (finaleOn) finaleTitle.current?.focus();
+  }, [finaleOn]);
   const closeIntro = () => setIntroSeen((v) => ({ ...v, [`${scene.id}:${sceneStep}`]: true }));
   // Afloper op de openingsdia: ruime leestijd (ongeveer 170 woorden per minuut, plus 3 s), tussen 9 en 40 s.
   // Pauze geldt per stap: een volgende dia loopt weer vanzelf.
@@ -1281,15 +1292,17 @@ export function CanvasStage({
                   </button>
                 </div>
               </div>
-              {/* Afloper (feedback 01-12-2026): de dia gaat na een ruime leestijd vanzelf naar het model. Stopt
-                  zolang je de dia aanwijst of erin werkt, of met "Pauzeer". */}
+              {/* Afloper (feedback 01-12-2026): de dia gaat na een ruime leestijd vanzelf naar het model. Stopt met
+                  "Pauzeer" of zolang je met het toetsenbord in de dia werkt. */}
               <div className="absolute inset-x-0 bottom-0 h-1.5 bg-fg-inverse/15" aria-hidden>
                 <div
                   key={`${scene.id}:${sceneStep}`}
                   className={cn(
                     "intro-timer h-full origin-left bg-accent-on-inverse",
+                    // Alleen "Pauzeer" en toetsenbordfocus houden hem tegen (01-12-2026): de titel krijgt bij het openen
+                    // de focus, en een muis die op de dia rust mag het doorlopen niet blokkeren.
                     (introPaused || introHold) && "[animation-play-state:paused]",
-                    "group-hover/intro:[animation-play-state:paused] group-focus-within/intro:[animation-play-state:paused]",
+                    "group-has-[:focus-visible]/intro:[animation-play-state:paused]",
                   )}
                   style={{ animationDuration: `${introMs}ms` }}
                   onAnimationEnd={closeIntro}
@@ -1489,7 +1502,27 @@ export function CanvasStage({
       </div>
 
       {/* Walkthrough: het inzicht pas als de stap uitgespeeld is, met de volgende handeling erbij. */}
-      {walk && done && revealed && !step.choice && (
+      {/* Afronden op het podium: één groot paneel over de hele hoogte, met de quiz voorop. */}
+      {finaleOn && finale && (
+        <div className="z-[22] px-4 pb-4 lg:absolute lg:inset-x-0 lg:mx-auto lg:w-[min(56rem,calc(100%-64px))] lg:p-0" style={{ top: 12, bottom: 12 }} data-stage-finale>
+          <div className="example-in flex max-h-full w-full flex-col rounded-[20px] bg-bg-elevated shadow-float ring-1 ring-line" role="region" aria-labelledby="stage-finale-title">
+            <div className="flex shrink-0 items-start justify-between gap-4 px-6 pb-3 pt-5 lg:px-7">
+              <div>
+                <p className="text-[13.5px] font-semibold text-ok-text">Afronden</p>
+                <h2 id="stage-finale-title" ref={finaleTitle} tabIndex={-1} className="mt-1 font-display text-[26px] font-semibold leading-tight text-fg outline-none">
+                  {scene.title}
+                </h2>
+              </div>
+              <button type="button" onClick={onFinaleClose} className={SECONDARY_BTN} data-stage-finale-close>
+                Terug naar de les
+              </button>
+            </div>
+            <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-6 pb-6 lg:px-7 [&_[data-finale-body]]:mt-0">{finale}</div>
+          </div>
+        </div>
+      )}
+
+      {walk && done && revealed && !step.choice && !finaleOn && (
         // "Dit neem je mee" (feedback 01-12-2026): het belangrijkste moment van de stap. Groot en centraal in de vrije
         // ruimte, met een uitleg en, als er een werkstuk is, het stuk dat er in deze stap bijkwam.
         // Is het voorbeeld open (de leerling koos "Bekijk het voorbeeld"), dan wordt dit een smalle balk onderin.

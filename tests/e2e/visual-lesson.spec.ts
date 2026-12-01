@@ -157,13 +157,20 @@ test.describe("de visualisatie is de les", () => {
     await expect(page).toHaveURL(/#stap-9$/);
   });
 
-  test("stap 9: na het laatste inzicht opent 'Rond de les af' de afronding", async ({ page }) => {
+  test("stap 9: na het laatste inzicht opent 'Rond de les af' de afronding op het podium", async ({ page }) => {
     await open(page, 9, { reduced: true });
     for (let i = 0; i < 4; i++) await onward(page);
     await expect(page.locator("[data-step-panel]")).toBeHidden();
     await page.locator("[data-walk-finish]").click();
-    await expect(page.locator("[data-step-panel]")).toBeVisible();
+    // Afronden staat sinds 01-12-2026 groot op het podium, niet in de zijbalk.
+    const finale = page.locator("[data-stage-finale]");
+    await expect(finale).toBeVisible();
+    await expect(finale.locator("[data-lesson-quiz], [data-lesson-done]").first()).toBeVisible();
+    await expect(page.locator("[data-step-panel]")).toBeHidden();
     await expect(page.locator("[data-walk-finish]")).toHaveCount(0);
+    // Terug naar de les sluit het weer.
+    await finale.locator("[data-stage-finale-close]").click();
+    await expect(finale).toHaveCount(0);
   });
 
   test("minder beweging: dezelfde momenten, één tegelijk, zonder animatie", async ({ page }) => {

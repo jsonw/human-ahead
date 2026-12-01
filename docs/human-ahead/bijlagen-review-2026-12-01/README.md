@@ -1,0 +1,54 @@
+# Review van de zeven nieuwe bijlagen (1 december 2026)
+
+Aanleiding: de controle van `leerplan-per-rol.pdf` door de eigenaar (kopteksten over tabellen, een bijna lege vierde pagina, te weinig invulruimte, een te stellige passage over artikel 4). Status: gecorrigeerd op branch `design/learning-credentials`, **niet gedeployd naar productie**.
+
+## Wat er in de bouwstap veranderde (geldt voor alle 44 bijlagen)
+
+| Voor | Na |
+|---|---|
+| Voettekst als vast element in de pagina; liep vanaf pagina 2 door de eerste tabelrij | Voettekst in de paginamarge, met paginanummer ("2 / 4"); kan de inhoud niet meer raken |
+| Pdf niet getagd | Getagde pdf met inhoudsopgave (bladwijzers), voor schermlezers |
+| Lege invulrijen een paar millimeter hoog | Invulrijen ongeveer 9 mm (pdf) en 9 mm minimum (Word); rijen breken niet over een pagina |
+| Lege invulkolommen zo smal als hun kop | Lege kolommen krijgen een minimale breedte; een volledig lege tabel krijgt gelijke kolommen |
+| Koppen konden los onderaan een pagina staan | Koppen blijven bij wat volgt; geen losse regels (weduwen en wezen) |
+| Afvinkpunt met `code` viel uiteen in kolommen | Tekst van een afvinkpunt is één geheel |
+| Een paar regels op een extra pagina | Opnieuw gerenderd op 96 of 92 procent als dat een hele pagina scheelt; laagste vulling van een laatste pagina nu 24 procent (was 4) |
+| Geen spreadsheet | Tabellen gemarkeerd met `<!-- sheet: Naam -->` komen als tabblad in een .xlsx (vaste kopregel, terugloop, dertig invulrijen, tabblad Uitleg); in de pdf dan twee voorbeeldrijen met een verwijzing |
+
+Interactieve invulvelden in de pdf zelf zijn niet gebouwd: Chromium maakt geen pdf-formulieren. De bewerkbare varianten zijn het Word-bestand (werkboek) en de spreadsheet; de pdf is de leesbare handleiding.
+
+## Per bijlage
+
+| Bijlage | Cursus | Pagina's voor, na | Spreadsheet | Belangrijkste correcties |
+|---|---|---|---|---|
+| Leerplan per rol | 9 | 4, 4 | ja: Rollen en risico, Leerplan, Registratie | Zie hieronder |
+| Bedrijfscontext | 2 | 3, 4 | nee | Codeblokken met [haken] werden invultabellen met brede kolommen; testtabel en "Klaar als" volgens de les; aantal toonvoorbeelden sluit aan op het eindproject |
+| Vijf standaardworkflows | 2 | 5, 5 | nee | Aanroepregel en voorbeeldopdracht samengevoegd; invulkolom van een kwart naar driekwart breed; elke kaart heel op één pagina |
+| Personalisatieregels | 4 | 4, 4 | ja: Segmenten en regels, Uitlegtest, AVG-toets | Regels genummerd; cookiesignaal alleen bij toestemming; afmelden en intrekken als controlepunt; gevoelige gegevens in de niet-lijst |
+| Sjablonen per contentvorm | 5 | 5, 5 | ja: Per vorm | Zes kopieerbare blokken uit de lessen; vaste delen (pijlers, lezers) invulbaar; claim over 120 woorden gecorrigeerd; citaat toegevoegd |
+| Overdrachtsdocument workflow | 6 | 4, 4 | nee | Deel A (voor de collega) en deel B (bewijs en onderhoud); vervanger en noodstop; uitleg per melding; dagplafond |
+| Keuze bottype | 8 | 4, 4 | ja: Vragengroepen | Wat als handeling telt, met goedkoper alternatief; keuze en onderbouwing in één tabel; transparantie (artikel 50) voorzichtig volgens de les |
+
+Ingevulde toetscasussen staan in deze map (`*-ingevuld.md`), de volledige rapporten in `A-rapport.md` en `B-rapport.md`.
+
+### Leerplan per rol, inhoudelijk
+
+- **Artikel 4:** de passage zegt nu dat het plan de maatregelen ondersteunt die artikel 4 vraagt, maar op zichzelf geen naleving garandeert. Een kader "Wat de regels vragen (stand december 2026)" noemt de wijziging door verordening (EU) 2026/1744 (vastgesteld 8 juli 2026, gepubliceerd 24 juli 2026): een inspanningsverplichting zonder gegarandeerd niveau per persoon; geen verplicht certificaat; vastleggen wordt aangeraden (Europese Commissie, Q&A); de vier stappen van de Autoriteit Persoonsgegevens. De verordening en de datum zijn bevestigd op EUR-Lex; de letterlijke nieuwe tekst van artikel 4 is niet uitgelezen en wordt daarom niet geciteerd. Laat dit kader juridisch nalezen voor publicatie.
+- **Niveaus:** Basis, Gebruiker, Bouwer of eigenaar blijven, met de zin dat het een eigen indeling is en geen wettelijke niveaus.
+- **Gebruik en risico:** stap 1 legt per rol vast wat ze met AI doen, met welke gegevens en welk risico (laag, midden, hoog, met drie vragen); het niveau volgt daaruit.
+- **Beoordelen:** naast cursus en quiz altijd beoordeling in het werk, met een uitgewerkte praktijksituatie (een assistent noemt een afspraak die niet in de planning staat).
+- **Registratie:** per persoon de beoordeelde vaardigheid, de uitkomst (beheerst of nog oefenen), door wie en het volgende moment.
+- **Aansluiting:** een tabel met wat het leerplan haalt uit en zet in toepassingenregister, A4-beleid, ROI-rekenblad en 90-dagenplan en roadmap.
+- Vier pagina's in plaats van de gevraagde drie: de toevoegingen hierboven kosten ruimte. De laatste pagina is voor ongeveer twee derde gevuld (voorbeeld, checklist, bronnen).
+
+## Koppeling met cursussen en lessen
+
+- Alle zeven staan in `resources` van hun cursus met een kloppende `description` en `purpose`; vier hebben `sheet: true` en tonen in de app een knop "Download Excel".
+- Eindprojecten noemen nu de bijlage: cursus 5 (Sjablonen per contentvorm), cursus 6 (Overdrachtsdocument; "één pagina" werd "deel A één tot twee pagina's", omdat de toetscasus liet zien dat één pagina niet haalbaar is), cursus 8 (Keuze bottype).
+- Quizvraag c2m2q3 noemde module 5 voor de bedrijfscontext; die schrijf je in module 2 en gebruik je in module 5.
+
+## Nog open
+
+- Juridische nalezing van het kader over artikel 4 en van de voorbeelden over grondslagen in Personalisatieregels (de les noemt "gerechtvaardigd belang" voor opvolging; naast de Telecommunicatiewet).
+- De lessen van cursus 2 zeggen "als je geen betaald abonnement hebt" over projecten; dat klopt niet voor elke assistent. Niet aangepast (lestekst, buiten deze review).
+- Word-bestanden zijn bekeken met Quick Look en als tekst, niet in Microsoft Word zelf.

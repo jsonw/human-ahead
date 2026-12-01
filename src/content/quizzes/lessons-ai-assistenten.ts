@@ -75,6 +75,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Een doel zegt wat er moet gebeuren als de lezer klaar is. Bij Mira werd dat: ze laat deze week weten of ze doorgaat.",
       },
     ],
+    practice: {
+      prompt: "Mira's losse prompt was: 'Schrijf een vriendelijke mail aan een cliënt die twijfelt over doorgaan.' Schrijf de briefing die ze daarvan maakt, met de zes onderdelen uit de les.",
+      placeholder: "Begin met: Doel: ...",
+      criteria: [
+        "Je schrijft het doel als iets wat de cliënt daarna doet, niet als 'informeren'.",
+        "Je geeft materiaal mee: de aantekeningen van sessie drie en een eerdere mail waarin Mira klinkt zoals ze wil.",
+        "Je noemt grenzen, zoals een maximale lengte en wat er niet in mag.",
+        "Je criteria kun je nakijken, zoals 'noemt iets uit de sessie', niet 'pakkend' of 'professioneel'.",
+        "Je sluit af met: als iets ontbreekt dat je nodig hebt, stel eerst één vraag.",
+      ],
+      example: "Doel: ze laat deze week weten of ze doorgaat.\nContext: cliënt na drie sessies, twijfelt hardop.\nMateriaal: mijn aantekeningen van sessie drie, en een eerdere mail waar een cliënt blij op reageerde.\nGrenzen: maximaal 90 woorden, geen 'ik begrijp het'.\nVorm: mail, je-vorm, de vraag aan het eind.\nCriteria: noemt iets uit de sessie, geen algemene troost, één vraag.\nAls iets ontbreekt dat je nodig hebt, stel eerst één vraag.",
+    },
   },
   "het-contextvenster-uitgelegd": {
     questions: [
@@ -371,6 +383,17 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Drie goede tests zijn geen garantie, want een model kan een volgende keer anders antwoorden. Wat over geld, planning en garanties gaat, leest Sam zelf.",
       },
     ],
+    practice: {
+      prompt: "Schrijf het deel werkwijze van de systeeminstructie voor de assistent Klantcommunicatie van Sam van Studio Noord. Dit deel bepaalt wat de assistent doet als er iets ontbreekt, en hoe elk concept eindigt.",
+      placeholder: "Begin met: Werkwijze: ...",
+      criteria: [
+        "Je zegt dat de assistent concepten schrijft en dat Sam beslist wat er verstuurd wordt.",
+        "Je laat de assistent eerst één vraag stellen als er iets ontbreekt.",
+        "Je laat elk concept eindigen met een regel 'Aangenomen:' met wat de assistent zelf heeft ingevuld.",
+        "Je verwijst voor de feiten naar bedrijfscontext.md, in plaats van ze in de instructie te herhalen.",
+      ],
+      example: "Werkwijze:\nJe schrijft concepten voor klantmails van Studio Noord. Sam leest elk concept en beslist wat er verstuurd wordt.\nOntbreekt er iets wat je nodig hebt, stel dan eerst één vraag voordat je schrijft.\nVoor diensten, werkwijze en wat Sam nooit belooft, gebruik je bedrijfscontext.md. Voor de toon gebruik je de toonvoorbeelden.\nSluit elk concept af met een regel 'Aangenomen:' met alles wat je zelf hebt ingevuld.",
+    },
   },
   "vijf-standaardworkflows": {
     questions: [
@@ -408,6 +431,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Elke workflow heeft een plek waar het mis kan gaan, zoals de bedragen bij een offerte. Daar hoort de controle.",
       },
     ],
+    practice: {
+      prompt: "Bij Van Dijk typt de kantoormedewerker bij elke offerte dezelfde uitleg: aantekeningen van de monteur erbij, offerte maken, korte mail erbij. Schrijf de workflowkaart Offerte die dat vervangt.",
+      placeholder: "Begin met: Naam: ...",
+      criteria: [
+        "Je kaart heeft vijf regels: naam, input, stappen, output en controle.",
+        "De naam is kort, zodat je de workflow met één regel kunt aanroepen.",
+        "Je noemt twee tot vier stappen, in de volgorde waarin het model ze uitvoert.",
+        "Je output zegt precies wat eruit komt.",
+        "Je controle ligt waar een fout het meest kost en het minst opvalt: bij offertes de bedragen, data en beloftes.",
+      ],
+      example: "Naam: Offerte\nInput: aantekeningen van de monteur en de prijslijst\nStappen: 1. velden uit de aantekeningen halen 2. omzetten naar offerte 3. nalezen als klant\nOutput: offerte plus een korte begeleidende mail\nControle: bedragen, data en beloftes\n\nAanroepen: Workflow Offerte, hier zijn de aantekeningen.",
+    },
   },
   "eindproject-mijn-bedrijfs-ai-assistent": {
     questions: [

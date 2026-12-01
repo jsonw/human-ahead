@@ -75,6 +75,12 @@ export async function openMore(page: Page) {
  */
 export async function passLessonQuiz(page: Page) {
   const quiz = page.locator("[data-lesson-quiz]");
+  // Zelf schrijven (als de les dat vraagt): een volledige zin, dan vergelijken.
+  const draft = quiz.locator("[data-practice-draft]");
+  if (await draft.isVisible().catch(() => false)) {
+    await draft.fill("Dit is mijn eigen versie, met de situatie uit de les en wat er volgens mij in hoort.");
+    await quiz.locator("[data-practice-compare]").click();
+  }
   const tries: Record<string, number> = {};
   for (let round = 0; round < 4; round++) {
     if (await page.locator("[data-lesson-done]").isVisible().catch(() => false)) return;

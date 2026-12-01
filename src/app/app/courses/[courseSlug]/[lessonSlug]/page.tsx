@@ -174,6 +174,7 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
                 work={workFile ? { title: workFile.title, noun: workNoun(scene.id), href: `/app/werkstuk/${scene.id}` } : null}
                 resources={course.resources}
                 paid={paid}
+                practice={lessonQuiz.practice ?? null}
               />
             ) : (
               <LessonCompleteButton

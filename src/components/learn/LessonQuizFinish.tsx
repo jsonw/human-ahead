@@ -9,6 +9,7 @@ import { useShellOptional } from "@/components/learn/AppShell";
 import { RewardNote, type Reward } from "@/components/learn/LessonCompleteButton";
 import { ResourceList } from "@/components/learn/ResourceList";
 import type { Resource } from "@/content/types";
+import type { LessonPractice } from "@/content/quizzes/types";
 import { cn } from "@/lib/utils";
 
 export type QuizQuestionView = { id: string; prompt: string; options: Array<{ id: string; label: string }> };
@@ -30,6 +31,7 @@ export function LessonQuizFinish({
   work,
   resources,
   paid,
+  practice,
 }: {
   courseSlug: string;
   lessonSlug: string;
@@ -41,6 +43,8 @@ export function LessonQuizFinish({
   work?: { title: string; noun: string; href: string } | null;
   resources?: Resource[];
   paid: boolean;
+  /** Eerst zelf schrijven (een regel, een prompt), dan vergelijken; daarna de drie vragen. */
+  practice?: LessonPractice | null;
 }) {
   const router = useRouter();
   const shell = useShellOptional();
@@ -52,7 +56,12 @@ export function LessonQuizFinish({
   const [reward, setReward] = useState<Reward | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const all = questions.every((q) => answers[q.id]);
+  // Zelf schrijven: minstens een echte zin, dan vergelijken met de criteria en het voorbeeld.
+  const [draft, setDraft] = useState("");
+  const [compared, setCompared] = useState(false);
+  const [met, setMet] = useState<Record<number, boolean>>({});
+  const practiceDone = !practice || compared;
+  const all = questions.every((q) => answers[q.id]) && practiceDone;
   const failed = results !== null && !done;
 
   const submit = () => {
@@ -156,10 +165,61 @@ export function LessonQuizFinish({
     <section aria-labelledby="lesquiz-title" className="space-y-4" data-lesson-quiz>
       <div>
         <h3 id="lesquiz-title" className="font-display text-[19px] font-semibold">
-          Rond de les af: drie vragen
+          {practice ? "Rond de les af: zelf schrijven en drie vragen" : "Rond de les af: drie vragen"}
         </h3>
         <p className="mt-1 text-[14.5px] leading-snug text-fg-muted">Heb je er minstens twee goed, dan is de les afgerond. Bij elke vraag lees je daarna waarom.</p>
       </div>
+      {practice && (
+        <section className="rounded-[14px] bg-tint-lavender p-4" aria-labelledby="practice-title" data-lesson-practice>
+          <h4 id="practice-title" className="text-[13px] font-semibold text-ink-lavender">
+            Probeer het zelf
+          </h4>
+          <p className="mt-1 text-[15.5px] font-semibold leading-snug text-fg">{practice.prompt}</p>
+          <label className="sr-only" htmlFor="practice-draft">
+            Jouw antwoord
+          </label>
+          <textarea
+            id="practice-draft"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            readOnly={compared}
+            rows={4}
+            placeholder={practice.placeholder ?? "Schrijf hier je eigen versie."}
+            className="mt-2.5 w-full resize-y rounded-[10px] bg-bg-elevated px-3 py-2.5 text-[15px] leading-relaxed text-fg ring-1 ring-line outline-none focus-visible:ring-2 focus-visible:ring-edge"
+            data-practice-draft
+          />
+          {!compared ? (
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <button type="button" onClick={() => setCompared(true)} disabled={draft.trim().length < 40} className="inline-flex h-10 items-center rounded-[10px] bg-bg-elevated px-4 text-[14.5px] font-medium text-fg ring-1 ring-line hover:bg-bg-muted disabled:opacity-50" data-practice-compare>
+                Vergelijk met de criteria
+              </button>
+              {draft.trim().length < 40 && <span className="text-[13px] text-fg-muted">Schrijf minstens een volledige zin.</span>}
+            </div>
+          ) : (
+            <div className="mt-3 space-y-3">
+              <fieldset className="space-y-1.5" data-practice-criteria>
+                <legend className="mb-1.5 text-[14px] font-semibold text-fg">Wat staat er in jouw versie?</legend>
+                {practice.criteria.map((c, i) => (
+                  <label key={c} className={cn("flex cursor-pointer items-start gap-2.5 rounded-[10px] px-3 py-2 text-[14.5px] leading-snug", met[i] ? "bg-ok-soft" : "bg-bg-elevated")}>
+                    <input type="checkbox" checked={Boolean(met[i])} onChange={() => setMet((m) => ({ ...m, [i]: !m[i] }))} className="mt-0.5 size-4 accent-[var(--ok-text)]" />
+                    <span className="text-fg">{c}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <div className="rounded-[10px] bg-bg-elevated px-3.5 py-3">
+                <p className="text-[13px] font-semibold text-fg-muted">Een sterk voorbeeld</p>
+                <p className="mt-1 whitespace-pre-line text-[14.5px] leading-relaxed text-fg">{practice.example}</p>
+              </div>
+              <p className="text-[13.5px] text-fg-muted">
+                {Object.values(met).filter(Boolean).length} van {practice.criteria.length} criteria in jouw versie.{" "}
+                <button type="button" onClick={() => setCompared(false)} className="underline underline-offset-4 hover:text-fg">
+                  Aanpassen
+                </button>
+              </p>
+            </div>
+          )}
+        </section>
+      )}
       <ol className="space-y-3">
         {questions.map((q, n) => {
           const r = results?.[q.id];
@@ -216,7 +276,7 @@ export function LessonQuizFinish({
             Controleer en rond af
           </button>
         )}
-        {!all && !failed && <span className="text-[13.5px] text-fg-muted">Beantwoord eerst alle drie de vragen.</span>}
+        {!all && !failed && <span className="text-[13.5px] text-fg-muted">{practiceDone ? "Beantwoord eerst alle drie de vragen." : "Schrijf eerst je eigen versie en vergelijk die, en beantwoord de drie vragen."}</span>}
       </div>
       {error && (
         <p role="alert" className="text-[13.5px] text-error-text">

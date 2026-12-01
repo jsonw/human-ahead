@@ -212,8 +212,8 @@
   --fg-muted: #352f28;
   --fg-subtle: #4f473e;
   --fg-inverse: #f3eadd;
-  /* Nadruk op een donker vlak (openingsdia): licht AI-violet (line-lavender), contrast ruim 9:1 op bg-inverse. */
-  --accent-on-inverse: #c9bcea;
+  /* Nadruk op een donker vlak (openingsdia): fel AI-violet, contrast ongeveer 7,5:1 op bg-inverse. */
+  --accent-on-inverse: #b39dff;
   --line: #ddd2bf;
   --line-strong: #bfae95;
   --edge: #1e1b17;
@@ -342,8 +342,8 @@
   --fg-muted: #e2d6c4;
   --fg-subtle: #b9ae9c;
   --fg-inverse: #1e1b17;
-  /* Donkere modus: het vlak is licht; diep violet (info-text), contrast ruim 7:1. */
-  --accent-on-inverse: #4f37a8;
+  /* Donkere modus: het vlak is licht; fel diep violet, contrast ruim 6:1. */
+  --accent-on-inverse: #5a2fd6;
   --line: #34302a;
   --line-strong: #4a443b;
   --edge: #0b0a08;

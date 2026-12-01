@@ -79,6 +79,8 @@ export type Resource = {
   description: string;
   /** Eén zin voor de leerling: waarvoor je dit bestand gebruikt (max. 140 tekens). Getoond bij het materiaal na het afronden. */
   purpose?: string;
+  /** Er is ook een spreadsheet (.xlsx) met de invultabellen (markering `<!-- sheet: Naam -->` in de .md). */
+  sheet?: boolean;
   /** Path under /public or storage key. Text resources ship as markdown. */
   file?: string;
 };

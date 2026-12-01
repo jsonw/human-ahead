@@ -51,6 +51,18 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "De grens zegt wat een systeem hier niet mag doen. Mira zette bij alle tariefvragen dat korting en maatwerk via een systeem niet kan: dat bespreekt ze zelf.",
       },
     ],
+    practice: {
+      prompt: "Mira's website zegt dat alle gesprekken op locatie zijn; twee mails zeggen dat online ook kan. Mira besluit: beide kan, voor hetzelfde tarief. Schrijf de kennisbankregel voor de vraag of het ook online kan, met alle velden.",
+      placeholder: "Begin met: Antwoord: ...",
+      criteria: [
+        "Je antwoord is beslist, zonder 'in principe' of 'meestal'.",
+        "Je schrijft wat de klant moet weten, in één alinea, zoals je het aan de telefoon zou zeggen.",
+        "Je noemt een eigenaar met een naam, niet 'kantoor' of 'team'.",
+        "Je geeft een controledatum met een termijn, en de bron van het antwoord.",
+        "Je vult de grens in: wat een systeem hier niet mag doen.",
+      ],
+      example: "Vraag: Kan het ook online?\nAntwoord: Je kiest zelf: op locatie of online. Beide kosten hetzelfde. Voor online krijg je een dag vooraf een videolink.\nEigenaar: Mira\nControledatum: vandaag, daarna per kwartaal\nBron: tarievenpagina en besluit van Mira\nGrens: geen afspraak inplannen of verzetten via een systeem",
+    },
   },
   "deze-chatbot-klinkt-goed-maar-is-onveilig": {
     questions: [
@@ -126,5 +138,17 @@ export const quizzes: Record<string, LessonQuiz> = {
         why: "Wie om 22:00 leest dat een collega direct reageert, is om 22:30 nog bozer. De fallback zegt eerlijk wie wanneer reageert, en het systeem biedt geen excuses aan voor iets wat het niet weet.",
       },
     ],
+    practice: {
+      prompt: "Een klant van Van Dijk schrijft: 'Mijn factuur is € 120 hoger dan afgesproken. Dit klopt echt niet.' Schrijf de escalatieregel voor de trigger geld, in de vier velden uit de les.",
+      placeholder: "Begin met: Herkenning: ...",
+      criteria: [
+        "Bij herkenning noem je woorden die klanten echt typen, geen vakwoord als 'negatief sentiment'.",
+        "Je regel is één zin die begint met 'Het systeem', en zegt geen bedrag of uitzondering toe.",
+        "Bij de overdracht noem je naar wie, via welk kanaal, binnen welke tijd en wat er meegaat, plus een fallback buiten kantoortijd.",
+        "Je klantbericht heeft hooguit drie zinnen: erkennen, zeggen wat er gebeurt, wie en wanneer.",
+        "Je klantbericht bevat geen excuses of toezeggingen namens het bedrijf.",
+      ],
+      example: "Herkenning: 'factuur klopt niet', 'hoger dan afgesproken'.\nRegel: Het systeem noemt het beleid, bevestigt of corrigeert geen bedrag, en draagt over.\nOverdracht: administratie, via de helpdesk met label 'factuur', binnen één werkdag. Mee: het volledige gesprek plus een samenvatting van drie regels. Buiten kantoortijd: volgende werkdag vanaf 8:30.\nKlantbericht: Ik lees dat je factuur niet klopt. Ik geef dit gesprek door aan onze administratie. Je hoort morgen vóór 12:00 van ons.",
+    },
   },
 };

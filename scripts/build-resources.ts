@@ -12,7 +12,9 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { AlignmentType, BorderStyle, Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
+import { AlignmentType, BorderStyle, Document, HeadingLevel, HeightRule, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
+import { strToU8, zipSync } from "fflate";
+import { PDFDocument } from "pdf-lib";
 import { chromium } from "playwright";
 import { LIGHT_TOKENS } from "../src/engine/tokens";
 import { parseResource as parse, type ResourceBlock as Block } from "../src/lib/resource-markdown";
@@ -43,13 +45,31 @@ function html(title: string, blocks: Block[]) {
         case "p":
           return `<p>${inlineHtml(b.text)}</p>`;
         case "ul":
-          return `<ul>${b.items.map((it) => (it.check === null ? `<li>${inlineHtml(it.text)}</li>` : `<li class="check"><span class="box">${it.check ? "✓" : ""}</span>${inlineHtml(it.text)}</li>`)).join("")}</ul>`;
+          return `<ul>${b.items.map((it) => (it.check === null ? `<li>${inlineHtml(it.text)}</li>` : `<li class="check"><span class="box">${it.check ? "✓" : ""}</span><span>${inlineHtml(it.text)}</span></li>`)).join("")}</ul>`;
         case "ol":
           return `<ol>${b.items.map((it) => `<li>${inlineHtml(it)}</li>`).join("")}</ol>`;
         case "code":
           return `<pre>${b.text.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>`;
-        case "table":
-          return `<table>${b.rows.map((r, ri) => `<tr>${r.map((c) => (ri === 0 ? `<th>${inlineHtml(c)}</th>` : `<td>${inlineHtml(c)}</td>`)).join("")}</tr>`).join("")}</table>`;
+        case "table": {
+          // Kopregel in <thead>, zodat hij op een volgende pagina herhaald wordt; lege rijen krijgen schrijfruimte.
+          const [head, ...all] = b.rows;
+          const blank = (r: string[]) => r.every((c) => !c.trim());
+          // Een tabel die ook in de spreadsheet staat: in de pdf (de handleiding) twee lege rijen als voorbeeld,
+          // met een verwijzing; invullen doe je in de spreadsheet of in Word.
+          const rest = b.sheet ? [...all.filter((r) => !blank(r)), ...all.filter(blank).slice(0, 2)] : all;
+          // Lege invulkolommen krijgen een minimale breedte (review 01-12-2026): anders worden ze zo smal als hun kop.
+          const empty = head.map((_, ci) => all.every((r) => !(r[ci] ?? "").trim()));
+          const nEmpty = empty.filter(Boolean).length;
+          const allBlank = nEmpty === head.length;
+          const share = nEmpty && !allBlank ? Math.min(45, Math.round(70 / nEmpty)) : 0;
+          const th = `<thead><tr>${head.map((c, ci) => `<th${empty[ci] && share ? ` style="width:${share}%"` : ""}>${inlineHtml(c)}</th>`).join("")}</tr></thead>`;
+          const tb = rest.map((r) => `<tr${blank(r) ? ' class="blank"' : ""}>${r.map((c) => `<td>${inlineHtml(c)}</td>`).join("")}</tr>`).join("");
+          const note = b.sheet ? `<p class="sheet-note">Vul deze tabel in de spreadsheet (tabblad ${inlineHtml(b.sheet)}) of in het Word-bestand in; daar is ruimte voor meer rijen en langere antwoorden.</p>` : "";
+          const cls = [head.length >= 6 ? "wide" : "", allBlank ? "blankgrid" : ""].filter(Boolean).join(" ");
+          const table = `<table${cls ? ` class="${cls}"` : ""}>${th}<tbody>${tb}</tbody></table>`;
+          // Een ingekorte invultabel blijft bij zijn verwijzing, op één pagina.
+          return b.sheet ? `<div class="keep">${table}${note}</div>` : table;
+        }
         case "hr":
           return "<hr/>";
         case "quote":
@@ -60,8 +80,8 @@ function html(title: string, blocks: Block[]) {
   return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>${title}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-@page { size: A4; margin: 18mm 18mm 24mm; }
-html { font-family: "Instrument Sans", system-ui, sans-serif; color: ${T["--fg"]}; font-size: 11pt; line-height: 1.5; }
+@page { size: A4; margin: 16mm 16mm 20mm; }
+html { font-family: "Instrument Sans", system-ui, sans-serif; color: ${T["--fg"]}; font-size: 10pt; line-height: 1.45; }
 body { margin: 0; }
 h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 24pt; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6pt; }
 h2 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 15pt; margin: 18pt 0 6pt; page-break-after: avoid; }
@@ -74,7 +94,7 @@ li.check { list-style: none; margin-left: -18pt; display: flex; gap: 8pt; align-
 .box { display: inline-block; width: 11pt; height: 11pt; border: 1pt solid ${T["--line-strong"]}; border-radius: 2pt; flex: none; margin-top: 2pt; font-size: 8pt; text-align: center; line-height: 11pt; }
 pre { font-family: "JetBrains Mono", monospace; font-size: 9.5pt; background: ${T["--bg"]}; border: 1pt solid ${T["--line"]}; border-radius: 6pt; padding: 10pt 12pt; white-space: pre-wrap; margin: 0 0 10pt; }
 code { font-family: "JetBrains Mono", monospace; font-size: 9.5pt; background: ${T["--bg"]}; padding: 0 3pt; border-radius: 3pt; }
-table { border-collapse: collapse; width: 100%; margin: 0 0 10pt; font-size: 10pt; page-break-inside: auto; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 10pt; font-size: 9pt; page-break-inside: auto; }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; }
 th, td { border: 1pt solid ${T["--line"]}; padding: 5pt 7pt; text-align: left; vertical-align: top; }
@@ -82,8 +102,17 @@ th { background: ${T["--bg"]}; font-weight: 600; }
 hr { border: 0; border-top: 1pt solid ${T["--line"]}; margin: 14pt 0; }
 blockquote { margin: 0 0 10pt; padding: 8pt 12pt; border-left: 2pt solid ${T["--edge"]}; background: ${T["--bg-muted"]}; border-radius: 0 6pt 6pt 0; }
 .fill { display: inline-block; min-width: 120pt; border-bottom: 1pt solid ${T["--line-strong"]}; height: 10pt; vertical-align: baseline; }
-footer { position: fixed; bottom: -14mm; left: 0; right: 0; font-family: "JetBrains Mono", monospace; font-size: 8pt; color: ${T["--fg-subtle"]}; letter-spacing: 0.06em; }
-</style></head><body>${body}<footer>HUMAN AHEAD · HUMANAHEAD.NL</footer></body></html>`;
+/* Afbreken (review 01-12-2026): geen kop los onderaan een pagina, geen losse regels, invulrijen met schrijfruimte. */
+h2, h3 { break-after: avoid; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+li.check { break-inside: avoid; }
+tr.blank td { height: 24pt; }
+table.wide { font-size: 8.5pt; }
+table.wide th, table.wide td { padding: 4pt 5pt; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+table.blankgrid { table-layout: fixed; }
+.sheet-note { margin-top: -4pt; font-size: 9pt; color: ${T["--fg-muted"]}; }
+</style></head><body>${body}</body></html>`;
 }
 
 function runs(s: string): TextRun[] {
@@ -139,6 +168,9 @@ function docx(title: string, blocks: Block[]) {
               (r, ri) =>
                 new TableRow({
                   tableHeader: ri === 0,
+                  // Lege invulrijen krijgen schrijfruimte (ongeveer 9 mm).
+                  height: ri > 0 && r.every((c) => !c.trim()) ? { value: 510, rule: HeightRule.ATLEAST } : undefined,
+                  cantSplit: true,
                   children: r.map((c) => new TableCell({ borders: { top: border, bottom: border, left: border, right: border }, shading: ri === 0 ? { fill: T["--bg"].slice(1) } : undefined, children: [new Paragraph({ children: ri === 0 ? [new TextRun({ text: c, bold: true })] : runs(c) })] })),
                 }),
             ),
@@ -165,6 +197,63 @@ function docx(title: string, blocks: Block[]) {
   });
 }
 
+/** Platte tekst van een cel: zonder markdown-opmaak. */
+function plain(s: string) {
+  return s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1").replace(/`([^`]+)`/g, "$1").replace(/_{3,}/g, "");
+}
+function xmlEsc(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function colName(n: number) {
+  let s = "";
+  for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+  return s;
+}
+
+/**
+ * Spreadsheet (review 01-12-2026): brede invultabellen ook als .xlsx, met per tabel een tabblad. Eerste
+ * tabblad "Uitleg" met waarvoor en hoe; per tabel een vaste kopregel, tekstterugloop, ruime kolommen en
+ * dertig invulrijen. Geschreven als kale OOXML in een zip (fflate), zonder extra afhankelijkheid.
+ */
+function xlsx(title: string, blocks: Block[], tables: Array<Extract<Block, { t: "table" }>>) {
+  const intro = blocks
+    .filter((b) => b.t === "ul" || b.t === "p")
+    .slice(0, 6)
+    .flatMap((b) => (b.t === "ul" ? b.items.map((it) => plain(it.text)) : b.t === "p" ? [plain(b.text)] : []))
+    .filter((t) => t.trim() && !/^HUMAN AHEAD/i.test(t))
+    .slice(0, 6);
+  const inline = (ref: string, v: string, style: number) => `<c r="${ref}" t="inlineStr" s="${style}"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+  const sheetXml = (rows: string[][], widths: number[], freeze: boolean) => {
+    const cols = `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols>`;
+    const pane = freeze ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : `<sheetViews><sheetView workbookViewId="0"/></sheetViews>`;
+    const data = rows.map((r, ri) => `<row r="${ri + 1}"${freeze && ri > 0 ? ' ht="30" customHeight="1"' : ""}>${r.map((c, ci) => inline(`${colName(ci)}${ri + 1}`, c, freeze ? (ri === 0 ? 1 : 2) : ri === 0 ? 3 : 2)).join("")}</row>`).join("");
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${pane}${cols}<sheetData>${data}</sheetData></worksheet>`;
+  };
+  const names = ["Uitleg", ...tables.map((t) => (t.sheet ?? "Blad").slice(0, 31))];
+  const sheets = [
+    sheetXml([[title], ...intro.map((t) => [t]), [""], ["Elk tabblad is één invultabel uit dit document. De kopregel blijft staan als je scrolt."]], [110], false),
+    ...tables.map((t) => {
+      const [head, ...rest] = t.rows.map((r) => r.map(plain));
+      const filled = rest.filter((r) => r.some((c) => c.trim()));
+      const body = [...filled, ...Array.from({ length: 30 }, () => head.map(() => ""))];
+      const widths = head.map((h, i) => Math.min(48, Math.max(14, h.length + 4, ...filled.map((r) => Math.min(48, (r[i] ?? "").length)))));
+      return sheetXml([head, ...body], widths, true);
+    }),
+  ];
+  const T = LIGHT_TOKENS;
+  const argb = (hex: string) => `FF${hex.slice(1).toUpperCase()}`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="${argb(T["--bg"])}"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="${argb(T["--line-strong"])}"/></left><right style="thin"><color rgb="${argb(T["--line-strong"])}"/></right><top style="thin"><color rgb="${argb(T["--line-strong"])}"/></top><bottom style="thin"><color rgb="${argb(T["--line-strong"])}"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const files: Record<string, Uint8Array> = {
+    "[Content_Types].xml": strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`),
+    "_rels/.rels": strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
+    "xl/workbook.xml": strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${xmlEsc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`),
+    "xl/_rels/workbook.xml.rels": strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+    "xl/styles.xml": strToU8(styles),
+  };
+  sheets.forEach((x, i) => (files[`xl/worksheets/sheet${i + 1}.xml`] = strToU8(x)));
+  return Buffer.from(zipSync(files));
+}
+
 async function main() {
   const only = process.argv[2];
   const files = readdirSync(src).filter((f) => f.endsWith(".md") && (!only || f.startsWith(only)));
@@ -178,7 +267,40 @@ async function main() {
     writeFileSync(path.join(out, `${name}.md`), md);
     await page.setContent(html(title, blocks), { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.pdf({ path: path.join(out, `${name}.pdf`), format: "A4", printBackground: true, preferCSSPageSize: true });
+    // De voettekst staat in de paginamarge (niet als vast element in de pagina, dat liep op volgende pagina's
+    // door de inhoud heen), met paginanummer. Getagd en met een inhoud, voor schermlezers en navigatie.
+    // Een paar regels op een extra pagina (review 01-12-2026): probeer iets kleiner en neem dat alleen als het een
+    // hele pagina scheelt. Nooit kleiner dan 92 procent.
+    const render = (scale: number) =>
+      page.pdf({
+        scale,
+        format: "A4",
+        printBackground: true,
+        preferCSSPageSize: true,
+        tagged: true,
+        outline: true,
+        displayHeaderFooter: true,
+        headerTemplate: "<span></span>",
+        footerTemplate: `<div style="width:100%;padding:0 16mm;font-family:Menlo,monospace;font-size:7.5pt;letter-spacing:.06em;color:${LIGHT_TOKENS["--fg-subtle"]};display:flex;justify-content:space-between"><span>HUMAN AHEAD · HUMANAHEAD.NL</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+      });
+    let best = await render(1);
+    let bestPages = (await PDFDocument.load(best)).getPageCount();
+    for (const sc of [0.96, 0.92]) {
+      if (bestPages <= 1) break;
+      const alt = await render(sc);
+      const n = (await PDFDocument.load(alt)).getPageCount();
+      if (n < bestPages) {
+        best = alt;
+        bestPages = n;
+        break;
+      }
+    }
+    writeFileSync(path.join(out, `${name}.pdf`), best);
+    const sheets = blocks.filter((b): b is Extract<Block, { t: "table" }> => b.t === "table" && Boolean(b.sheet));
+    if (sheets.length) {
+      writeFileSync(path.join(out, `${name}.xlsx`), xlsx(title, blocks, sheets));
+      console.log(`${name}: xlsx (${sheets.map((x) => x.sheet).join(", ")})`);
+    }
     writeFileSync(path.join(out, `${name}.docx`), await Packer.toBuffer(docx(title, blocks)));
     console.log(`${name}: pdf, docx, md`);
   }
