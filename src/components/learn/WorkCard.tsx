@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils";
  */
 
 /** `**vet**` in een regel: het kernbegrip. */
-function Rich({ text }: { text: string }) {
+/** Tekst met **vetgedrukte** kernwoorden (sterretjes in paren). */
+export function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
   return (
     <>

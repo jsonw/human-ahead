@@ -382,6 +382,8 @@ export const stepDefSchema = z.object({
   intro: z.array(z.string().min(1)).max(3).optional(),
   /** Walkthrough: wat je meeneemt, in één zin; verschijnt pas als de stap uitgespeeld is. */
   takeaway: z.string().optional(),
+  /** Bij "Dit neem je mee": één tot drie zinnen die uitleggen waarom het ertoe doet en hoe je het toepast. */
+  takeawayNote: z.string().optional(),
   /** Paneel tijdens een oefening: korte inzichten ("Het inzicht", "Let op") in plaats van de hele uitleg. */
   insights: z.array(z.object({ label: z.string().min(1), text: z.string().min(1) })).max(3).optional(),
   /** Canvasweergave: het object waar de podiumkaart met een lijntje aan vastzit. */

@@ -30,9 +30,11 @@ test("demo dashboard and lesson pass axe", async ({ page }) => {
     await page.goto(path);
     // Let reveal/blur-in animations settle so contrast is measured on the final colours.
     await page.waitForTimeout(2500);
+    await page.locator('[data-story-note][data-ready="false"]').first().waitFor({ state: "detached", timeout: 15_000 }).catch(() => {});
+    await page.waitForTimeout(500);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-    expect(serious.map((v) => `${path} ${v.id}`)).toEqual([]);
+    expect(serious.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
   }
 });
 

@@ -60,8 +60,10 @@ test.describe("walkthrough: de les op het podium", () => {
     await expect(insight).toContainText("Dit neem je mee");
     // Met eigen momenten staat het voorbeeld in de momenten zelf (zoals de referentieles): geen aparte kaart.
     await expect(canvas.locator('[data-example="table"]')).toHaveCount(0);
-    await expect(insight.locator("[data-walk-example]")).toHaveCount(0);
-    // Inspector met uitleg.
+    // Het voorbeeld staat aan het eind achter een knop (één paneel tegelijk, 01-12-2026).
+    await expect(insight.locator("[data-walk-example]")).toHaveCount(1);
+    // Inspector met uitleg: eerst "Dit neem je mee" inklappen om het model te zien (01-12-2026).
+    await insight.locator("[data-insight-toggle]").click();
     await canvas.getByRole("button", { name: "Vier antwoorden: bekijken" }).click();
     await expect(canvas.locator("[data-inspect]")).toContainText("De basis, nog geen keuze");
     await page.keyboard.press("Escape");
@@ -216,6 +218,7 @@ test.describe("werkplaats positionering", () => {
     for (let i = 0; i < 3; i++) await page.locator("body").press("ArrowRight");
     // De slotkaart is een eigen kaart (exhibit): die opent na de momenten (één paneel tegelijk, 30-11-2026).
     await throughMoments(page);
+    await page.locator("[data-walk-example]").click();
     const kaart = page.locator('[data-exhibit="pos-kaart"]');
     await expect(kaart).toContainText("Jouw keuzes");
     await expect(kaart).toContainText("huiseigenaren die een warmtepomp overwegen");
@@ -236,10 +239,12 @@ test.describe("regie van de kijkwijzer", () => {
     await expect(note.locator("[data-story-next]")).toHaveAttribute("data-auto", "stop");
     await page.waitForTimeout(6000);
     await expect(note).toContainText("1 van");
-    // Verder spelen: de les gaat vanzelf naar het volgende moment.
+    // Verder spelen: de les gaat vanzelf naar het volgende moment. De balk is intussen in rust verdwenen.
+    await showBar(page);
     await canvas.getByRole("button", { name: /^Afspelen/ }).click();
     await page.mouse.move(5, 5);
-    await expect(note).toContainText("2 van", { timeout: 15_000 });
+    // Langere, rustige beweging (30-11-2026) plus de leestijd: ruimere marge.
+    await expect(note).toContainText("2 van", { timeout: 40_000 });
     // Tempo: wisselen en bewaren.
     await openMore(page);
     await page.getByRole("button", { name: /^Tempo 1 keer/ }).click();

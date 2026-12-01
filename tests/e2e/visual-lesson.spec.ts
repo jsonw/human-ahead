@@ -65,7 +65,8 @@ test.describe("de visualisatie is de les", () => {
     // Nog eens: hetzelfde moment speelt opnieuw, de leerling blijft waar hij was.
     await note.locator("[data-story-replay]").click();
     await expect(note).toContainText("2 van 5");
-    for (let i = 0; i < 4; i++) await onward(page);
+    // De les kan intussen vanzelf verder zijn gegaan: klik door zolang er een moment staat.
+    for (let i = 0; i < 6 && (await note.count()); i++) await onward(page).catch(() => {});
     const insight = canvas.locator("[data-walk-insight]");
     await insight.hover();
     await expect(insight).toContainText("Dit neem je mee");
@@ -166,8 +167,8 @@ test.describe("de visualisatie is de les", () => {
     expect(size).toBeGreaterThanOrEqual(16);
   });
 
-  test("andere lessen in dezelfde vorm: vertelkaart op één vaste plek, rechtsboven", async ({ page, isMobile }) => {
-    // Feedback 29-11-2026: de kaart sprong steeds van plek. Nu: één vaste plek, elk moment opnieuw.
+  test("andere lessen in dezelfde vorm: vertelkaart naast het model, binnen het podium", async ({ page, isMobile }) => {
+    // Feedback 29-11-2026: de kaart sprong steeds van plek. 01-12-2026: niet tegen de rand, maar naast het model.
     test.skip(isMobile, "laptopindeling");
     await page.addInitScript(() => {
       document.cookie = "ha-consent=" + encodeURIComponent(JSON.stringify({ necessary: true, preferences: true, analytics: false, marketing: false, updatedAt: "2026-01-01", version: 1 })) + "; path=/";
@@ -182,16 +183,17 @@ test.describe("de visualisatie is de les", () => {
     const first = await note.boundingBox();
     const stage = await page.locator("[data-scene]").boundingBox();
     expect(first && stage).toBeTruthy();
-    // Rechtsboven op het podium, naast de zoomknoppen.
-    expect(stage!.x + stage!.width - (first!.x + first!.width)).toBeLessThan(110);
-    // Volgend moment: zelfde plek.
-    const next = note.locator("[data-story-next]");
-    await expect(next).toBeEnabled({ timeout: 15_000 });
-    await next.click();
-    await page.waitForTimeout(900);
-    const second = await note.boundingBox();
-    expect(Math.abs(second!.x - first!.x)).toBeLessThan(4);
-    expect(Math.abs(second!.y - first!.y)).toBeLessThan(4);
+    // Binnen het podium en dicht bij het model: de afstand tot het zichtbare model is klein.
+    expect(first!.x + first!.width).toBeLessThanOrEqual(stage!.x + stage!.width);
+    const gap = await page.evaluate((noteLeft) => {
+      let right = -Infinity;
+      document.querySelectorAll<SVGGElement>("[data-scene] [data-object]").forEach((g) => {
+        if (g.style.display === "none" || Number(g.getAttribute("opacity") ?? "1") < 0.05) return;
+        right = Math.max(right, g.getBoundingClientRect().right);
+      });
+      return noteLeft - right;
+    }, first!.x);
+    expect(gap).toBeLessThan(160);
   });
 });
 

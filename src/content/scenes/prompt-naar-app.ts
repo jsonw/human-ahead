@@ -48,15 +48,16 @@ export const promptNaarAppScene = defineScene({
       badge: "probleem",
       lead: "Een schoonmaakbedrijf beschrijft een app in gewone taal. Kijk wat er gebeurt.",
       intro: [
-        "Tot kort geleden betekende een eigen app laten maken: een offerte, een ontwikkelaar en een paar maanden wachten. Nu typ je in gewone taal wat je wilt, en een bouwtool zet binnen een uur een werkende webapp online, met schermen, een database en een inlogscherm.",
-        "Dat is echte vooruitgang voor een klein bedrijf, maar er zit een addertje onder het gras. De tool bouwt wat je beschrijft en vult de rest zelf in. In deze les volg je een schoonmaakbedrijf met twaalf medewerkers dat zo een urenregistratie liet maken, en zie je wat er ontbrak toen er echte gegevens in gingen.",
+        "Tot kort geleden betekende een eigen app laten maken: een offerte, een ontwikkelaar en een paar maanden wachten. Nu typ je in gewone taal wat je wilt, en een **bouwtool** zet binnen een uur een werkende webapp online, met schermen, een database en een inlogscherm.",
+        "Dat is echte vooruitgang voor een klein bedrijf, maar er zit een addertje onder het gras. De tool bouwt wat je beschrijft en **vult de rest zelf in**. In deze les volg je een schoonmaakbedrijf met twaalf medewerkers dat zo een urenregistratie liet maken, en zie je wat er ontbrak toen er echte gegevens in gingen.",
       ],
-      takeaway: "Je beschrijft wat je wilt hebben. Wie wat mag zien, staat er niet vanzelf in.",
+      takeaway: "Je beschrijft wat je wilt hebben. **Wie wat mag zien**, staat er niet vanzelf in.",
+      takeawayNote: "Een bouwtool vult alles wat je niet noemt zelf in, met wat het snelst werkt. Schrijf daarom in elke beschrijving ook op **wie wat mag zien**, per rol, nog voordat je op bouwen drukt.",
       ...moments([
-        { t: 0, at: "tool", tag: "definitie", say: "Een bouwtool, in het vak een AI app builder zoals Lovable, Bolt of v0, maakt van een beschrijving in gewone taal een complete webapp: schermen, database en inloggen." },
+        { t: 0, at: "tool", tag: "definitie", say: "Een **bouwtool**, in het vak een AI app builder zoals Lovable, Bolt of v0, maakt van een beschrijving in gewone taal een complete webapp: schermen, database en inloggen." },
         { t: 780, at: "jij", tag: "voorbeeld", say: "De eigenaar van een schoonmaakbedrijf typt een beschrijving.", lines: ["Maak een app voor ons schoonmaakbedrijf.", "Twaalf medewerkers voeren per klant hun uren in.", "Ik wil per week een overzicht per klant en per medewerker.", "Inloggen met e-mail."] },
         { t: 2000, at: "app", say: "Een uur later draait er een werkende app. De tool schreef de code, maakte de tabellen in een database (de plek waar de gegevens bewaard worden) en zette de app online." },
-        { t: 2500, at: "app", tag: "let-op", say: "Wie wat mag zien, stond niet in de beschrijving. Wat je niet noemt, vult de tool zelf in met wat het snelst werkt. Bij deze app betekende dat: iedereen die inlogt, ziet alles." },
+        { t: 2500, at: "app", tag: "let-op", say: "Wie wat mag zien, stond niet in de beschrijving. Wat je niet noemt, vult de tool zelf in met wat het snelst werkt. Bij deze app betekende dat: **iedereen die inlogt, ziet alles**." },
       ]),
       example: {
         kind: "doc",
@@ -98,14 +99,15 @@ export const promptNaarAppScene = defineScene({
       badge: "idee",
       lead: "Er zijn twee soorten AI-tools om software te maken.",
       intro: [
-        "Er zijn grofweg twee soorten AI-tools om software te maken, en ze vragen iets anders van jou. Een bouwtool (AI app builder), zoals Lovable, Bolt of v0, maakt een complete app uit een beschrijving. Een AI-codeerassistent, zoals Cursor, GitHub Copilot of Claude Code, werkt in code die al bestaat.",
+        "Er zijn grofweg twee soorten AI-tools om software te maken, en ze vragen iets anders van jou. **Een bouwtool** (AI app builder), zoals Lovable, Bolt of v0, maakt een complete app uit een beschrijving. **Een AI-codeerassistent**, zoals Cursor, GitHub Copilot of Claude Code, werkt in code die al bestaat.",
         "Welke soort bij je past, hangt af van wat je kunt en wilt lezen. In deze stap zie je het verschil, en wat je met elk realistisch kunt bouwen.",
       ],
-      takeaway: "Zonder technische achtergrond begin je met een bouwtool. Een codeerassistent vraagt dat je durft te lezen wat hij verandert.",
+      takeaway: "Zonder technische achtergrond begin je met een **bouwtool**. Een codeerassistent vraagt dat je durft te lezen wat hij verandert.",
+      takeawayNote: "De keuze bepaalt hoeveel je zelf moet controleren. Begin je met een bouwtool, houd het dan bij een **prototype** of interne tool tot iemand die code kan lezen heeft meegekeken.",
       ...moments([
-        { t: 300, at: "tool", tag: "definitie", say: "Een bouwtool maakt de hele app uit jouw beschrijving, inclusief database en hosting. Je zegt in de chat wat anders moet, en de tool past de code aan zonder dat je die ziet." },
-        { t: 650, at: "tool", tag: "definitie", say: "Een AI-codeerassistent, zoals Cursor, GitHub Copilot of Claude Code, werkt in code die er al is. Je hoeft geen code te schrijven, maar je moet wel durven lezen wat hij verandert." },
-        { t: 1700, at: "app", tag: "let-op", say: "Grofweg kun je hierop rekenen. Bij een klantportaal begint het risico: dan staan er gegevens van anderen in, en moet elke klant alleen zijn eigen deel zien.", lines: ["Een prototype: in een middag", "Een interne tool: in een paar dagen, met controle", "Een klantportaal: kan, maar dan zijn er gegevens van anderen in het spel"] },
+        { t: 300, at: "tool", tag: "definitie", say: "Een bouwtool maakt de hele app uit jouw beschrijving, inclusief database en hosting. Je zegt in de chat wat anders moet, en de tool past de code aan **zonder dat je die ziet**." },
+        { t: 650, at: "tool", tag: "definitie", say: "Een AI-codeerassistent, zoals Cursor, GitHub Copilot of Claude Code, werkt in code die er al is. Je hoeft geen code te schrijven, maar je moet wel **durven lezen** wat hij verandert." },
+        { t: 1700, at: "app", tag: "let-op", say: "Grofweg kun je hierop rekenen. Bij een **klantportaal** begint het risico: dan staan er gegevens van anderen in, en moet elke klant alleen zijn eigen deel zien.", lines: ["Een prototype: in een middag", "Een interne tool: in een paar dagen, met controle", "Een klantportaal: kan, maar dan zijn er gegevens van anderen in het spel"] },
       ]),
       example: {
         kind: "compare",
@@ -137,13 +139,14 @@ export const promptNaarAppScene = defineScene({
       lead: "De app gaat in gebruik, met echte gegevens. Twee weken later komt er een bericht.",
       intro: [
         "De urenregistratie gaat in gebruik. Twaalf medewerkers voeren per klant hun uren in, en de eigenaar ziet elke week een overzicht. Alles werkt zoals beschreven.",
-        "Hier komen twee begrippen samen die vaak worden verward. Authenticatie is controleren wie je bent, meestal met inloggen. Autorisatie is bepalen wat je daarna mag zien en doen. De app had het eerste wel, en het tweede niet.",
+        "Hier komen twee begrippen samen die vaak worden verward. **Authenticatie** is controleren wie je bent, meestal met inloggen. **Autorisatie** is bepalen wat je daarna mag zien en doen. De app had het eerste wel, en het tweede niet.",
       ],
-      takeaway: "De app werkte. Alleen had niemand gevraagd wie wat mag zien.",
+      takeaway: "De app werkte. Alleen had niemand gevraagd **wie wat mag zien**.",
+      takeawayNote: "Inloggen voelt als beveiliging, maar zegt alleen wie er binnen is. Vraag bij elke app die je laat bouwen apart naar de **autorisatie**: wat ziet een medewerker, wat ziet een klant, wat zie jij?",
       ...moments([
-        { t: 0, at: "data", say: "Twaalf medewerkers voeren per klant hun uren in. Nu staan er echte gegevens in de app." },
+        { t: 0, at: "data", say: "Twaalf medewerkers voeren per klant hun uren in. Nu staan er **echte gegevens** in de app." },
         { t: 1180, at: "collega", tag: "voorbeeld", say: "Twee weken later stuurt een medewerker een bericht.", lines: ["Sandra: 'Ik zie in de app ook de uren van Fatma en Joost. Is dat de bedoeling?'", "Sandra: 'En wat het kantoor aan de Stationsweg per uur betaalt.'"] },
-        { t: 2150, at: "tarieven", tag: "let-op", say: "Inloggen werkte, maar autorisatie ontbrak. Authenticatie controleert wie je bent; autorisatie bepaalt wat je daarna mag zien. Zonder dat tweede zag iedereen alles, ook de klanttarieven." },
+        { t: 2150, at: "tarieven", tag: "let-op", say: "Inloggen werkte, maar **autorisatie ontbrak**. Authenticatie controleert wie je bent; autorisatie bepaalt wat je daarna mag zien. Zonder dat tweede zag iedereen alles, ook de klanttarieven." },
       ]),
       example: {
         kind: "chat",
@@ -182,15 +185,16 @@ export const promptNaarAppScene = defineScene({
       badge: "techniek",
       lead: "Een ontwikkelaar lost het in twee uur op. Kijk waar de oplossing zit.",
       intro: [
-        "Een ontwikkelaar lost het probleem in twee uur op. Interessant is niet hoe snel, maar waar de oplossing zit: niet in de schermen van de app, maar in de database zelf.",
-        "Row Level Security (RLS) is een functie van de database PostgreSQL, die onder meer achter Supabase zit. Je legt per tabel regels vast, policies, die bepalen welke rijen een ingelogde gebruiker mag zien of wijzigen. In module 6 komt RLS uitgebreid terug.",
+        "Een ontwikkelaar lost het probleem in twee uur op. Interessant is niet hoe snel, maar waar de oplossing zit: niet in de schermen van de app, maar **in de database zelf**.",
+        "**Row Level Security (RLS)** is een functie van de database PostgreSQL, die onder meer achter Supabase zit. Je legt per tabel regels vast, policies, die bepalen welke rijen een ingelogde gebruiker mag zien of wijzigen. In module 6 komt RLS uitgebreid terug.",
       ],
-      takeaway: "Stel de vraag 'wie ziet wat?' voordat er echte gegevens in gaan, en zet het antwoord in de database, niet alleen in de schermen.",
+      takeaway: "Stel de vraag 'wie ziet wat?' voordat er echte gegevens in gaan, en zet het antwoord **in de database**, niet alleen in de schermen.",
+      takeawayNote: "Een regel die alleen in het scherm zit, omzeil je met een andere route. Vraag je bouwer of ontwikkelaar daarom altijd of er **policies** op de database staan, en laat het je per tabel zien.",
       ...moments([
-        { t: 0, at: "dev", say: "De app was niet slecht. De vraag 'wie kan wat zien?' was alleen niet gesteld. Een ontwikkelaar lost het in twee uur op." },
-        { t: 850, at: "regels", tag: "definitie", say: "De oplossing is autorisatie in de database zelf. In PostgreSQL heet dat Row Level Security (RLS): per tabel regels, policies, die bepalen welke rijen iemand mag zien.", lines: ["Medewerker: ziet alleen de eigen uren, geen tarieven", "Eigenaar: ziet alle uren en de tarieven"] },
+        { t: 0, at: "dev", say: "De app was niet slecht. De vraag '**wie kan wat zien?**' was alleen niet gesteld. Een ontwikkelaar lost het in twee uur op." },
+        { t: 850, at: "regels", tag: "definitie", say: "De oplossing is autorisatie in de database zelf. In PostgreSQL heet dat **Row Level Security (RLS)**: per tabel regels, policies, die bepalen welke rijen iemand mag zien.", lines: ["Medewerker: ziet alleen de eigen uren, geen tarieven", "Eigenaar: ziet alle uren en de tarieven"] },
         { t: 2300, at: "collega", say: "Nu krijgt de medewerker alleen haar eigen gegevens terug. De tarieven blijven buiten bereik." },
-        { t: 3700, at: "regels", tag: "let-op", say: "De regel zit in de database zelf, niet alleen in de schermen van de app. Zo geldt hij ook via een andere route: een aangepaste URL, een export, of een functie die later wordt toegevoegd." },
+        { t: 3700, at: "regels", tag: "let-op", say: "De regel zit **in de database zelf**, niet alleen in de schermen van de app. Zo geldt hij ook via een andere route: een aangepaste URL, een export, of een functie die later wordt toegevoegd." },
       ]),
       example: {
         kind: "table",
@@ -233,7 +237,7 @@ export const promptNaarAppScene = defineScene({
       badge: "voorbeeld",
       lead: "Vier app-ideeën van het schoonmaakbedrijf. Kies er een en zie waar hij valt.",
       ...moments([
-        { t: 0, at: "app", tag: "voorbeeld", say: "Twee vragen bepalen of je een app zelf bouwt: hoeveel gebruikers, en hoe gevoelig zijn de gegevens?", lines: ["Checklist per schoonmaakbeurt: eigen team, weinig gevoelig", "Statuspagina voor klanten: veel gebruikers, weinig gevoelig", "Urenregistratie met tarieven: eigen team, gevoelig", "Facturen laten betalen in de app: veel gebruikers, gevoelig"] },
+        { t: 0, at: "app", tag: "voorbeeld", say: "Twee vragen bepalen of je een app zelf bouwt: **hoeveel gebruikers**, en **hoe gevoelig** zijn de gegevens?", lines: ["Checklist per schoonmaakbeurt: eigen team, weinig gevoelig", "Statuspagina voor klanten: veel gebruikers, weinig gevoelig", "Urenregistratie met tarieven: eigen team, gevoelig", "Facturen laten betalen in de app: veel gebruikers, gevoelig"] },
       ]),
       example: {
         kind: "table",
@@ -268,8 +272,8 @@ export const promptNaarAppScene = defineScene({
       badge: "check",
       lead: "Drie vragen vóór er echte gegevens in een app gaan.",
       ...moments([
-        { t: 0, at: "data", tag: "voorbeeld", say: "Vóór de livegang werkte de eigenaar een checklist af. Alles klopte, en toch ging het mis: elke vraag ging over of het werkt, geen enkele over wie wat ziet.", lines: ["Werkt het invoeren van uren? Ja", "Klopt het weekoverzicht per klant? Ja", "Kan iedereen inloggen? Ja"] },
-        { t: 0, at: "regels", tag: "vraag", say: "Je hoeft de antwoorden niet zelf te kunnen controleren. Je moet wel de vragen kunnen stellen.", lines: ["Wie kan welke gegevens zien, en dwingt de app dat af?", "Waar staan de sleutels (API keys): de codes waarmee de app bij gegevens en diensten kan?", "Wie begrijpt dit over drie maanden?"] },
+        { t: 0, at: "data", tag: "voorbeeld", say: "Vóór de livegang werkte de eigenaar een checklist af. Alles klopte, en toch ging het mis: elke vraag ging over of het werkt, geen enkele over **wie wat ziet**.", lines: ["Werkt het invoeren van uren? Ja", "Klopt het weekoverzicht per klant? Ja", "Kan iedereen inloggen? Ja"] },
+        { t: 0, at: "regels", tag: "vraag", say: "Je hoeft de antwoorden niet zelf te kunnen controleren. Je moet wel **de vragen kunnen stellen**.", lines: ["Wie kan welke gegevens zien, en dwingt de app dat af?", "Waar staan de sleutels (API keys): de codes waarmee de app bij gegevens en diensten kan?", "Wie begrijpt dit over drie maanden?"] },
       ]),
       example: {
         kind: "list",
@@ -303,10 +307,11 @@ export const promptNaarAppScene = defineScene({
       title: "Samengevat",
       badge: "samenvatting",
       lead: "Wat je meeneemt over bouwtools.",
-      takeaway: "Snel gebouwd is niet hetzelfde als goed gebouwd. Stel de drie vragen vóór er echte gegevens in gaan.",
+      takeaway: "Snel gebouwd is niet hetzelfde als goed gebouwd. Stel de **drie vragen** vóór er echte gegevens in gaan.",
+      takeawayNote: "Je hoeft geen ontwikkelaar te worden om veilig te bouwen. Zet de **drie vragen** in je eigen checklist en loop ze af bij elke app, ook als die al een tijdje draait.",
       ...moments([
-        { t: 0, at: "tool", say: "Bouwtools maken prototypes en interne tools bereikbaar, ook zonder ontwikkelaar." },
-        { t: 600, at: "collega", tag: "let-op", say: "Snel gebouwd is niet altijd goed gebouwd. Beveiliging, toegang en onderhoud zijn vaak niet doordacht." },
+        { t: 0, at: "tool", say: "Bouwtools maken **prototypes en interne tools** bereikbaar, ook zonder ontwikkelaar." },
+        { t: 600, at: "collega", tag: "let-op", say: "Snel gebouwd is niet altijd goed gebouwd. **Beveiliging, toegang en onderhoud** zijn vaak niet doordacht." },
         { t: 1050, at: "data", tag: "vraag", say: "Stel drie vragen vóór er echte gegevens in gaan.", lines: ["Wie ziet wat, en dwingt de app dat af?", "Waar staan de sleutels?", "Wie begrijpt dit later nog?"] },
       ]),
       body: ["Bouwtools maken prototypes en interne tools bereikbaar zonder ontwikkelaar. Snel gebouwd is niet goed gebouwd: beveiliging, toegang en onderhoud zijn vaak niet doordacht. Drie vragen vóór echte gegevens: wie ziet wat, waar staan de sleutels, wie begrijpt dit later."],

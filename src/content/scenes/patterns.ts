@@ -64,6 +64,8 @@ export type StepSpec = ActionSpec & {
   /** Openingsdia van de stap: één tot drie alinea's die de lezer leest vóór het model begint. */
   intro?: string[];
   takeaway?: string;
+  /** Uitleg bij "Dit neem je mee": waarom het ertoe doet en hoe je het toepast. */
+  takeawayNote?: string;
   anchor?: string;
   marks?: string[];
   roles?: Record<string, string>;
@@ -386,7 +388,8 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       alt,
       short: st.short,
       goal: st.goal,
-      guide: st.guide ?? st.story?.map((b) => b.say),
+      // De kijkwijzer is platte tekst: zonder de **vet**-markering van de vertelkaart.
+      guide: st.guide ?? st.story?.map((b) => b.say.replace(/\*\*/g, "")),
       exhibit: st.exhibit,
       example: st.example,
       practice: st.practice,
@@ -394,6 +397,7 @@ function assemble(spec: SceneSpec, scale: number, perRow = defaultPerRow(spec)):
       lead: st.lead,
       intro: st.intro,
       takeaway: st.takeaway,
+      takeawayNote: st.takeawayNote,
       anchor: st.anchor,
       marks: st.marks ?? st.story?.map((b) => b.at ?? ""),
       story: st.story?.map((b, i) => ({ say: b.say, at: b.at, lines: b.lines, tag: b.tag, t: main.beatAt?.[i] })),

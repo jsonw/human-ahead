@@ -40,6 +40,7 @@ test.describe("GEO-referentieles", () => {
     await expect(page).toHaveURL(/#stap-2$/);
     // Eén paneel tegelijk (30-11-2026): het voorbeeld komt na de momenten.
     await throughMoments(page);
+    await page.locator("[data-walk-example]").click();
     await expect(page.locator('[data-exhibit="geo-definitie"]')).toBeVisible();
   });
 
@@ -65,6 +66,9 @@ test.describe("GEO-referentieles", () => {
 
   test("GEO Content Lab: kiezen, feedback per keuze, opnieuw", async ({ page }) => {
     await open(page, 10);
+    // Het lab is de kaart van deze stap: na de momenten, of via "Bekijk het voorbeeld".
+    await throughMoments(page);
+    if (!(await page.locator("[data-geo-lab]").count())) await page.locator("[data-walk-example]").click();
     const lab = page.locator("[data-geo-lab]");
     await lab.getByRole("button", { name: "veel ervaring" }).click();
     await expect(lab).toContainText("Hoeveel, waarin, waar?");
@@ -88,6 +92,7 @@ test.describe("GEO-referentieles", () => {
     const cta = page.locator("[data-finale-body]").getByRole("link", { name: /Bewaar je voortgang en ga verder/ });
     await expect(cta).toBeVisible();
     expect(await cta.getAttribute("href")).toContain("/register?next=");
+    await page.locator("[data-walk-example]").click();
     await expect(page.locator('[data-exhibit="geo-recap"]')).toContainText("Checklist voor je eigen site");
   });
 
@@ -178,6 +183,7 @@ test.describe("GEO-referentieles", () => {
     // Een nieuwe stap zonder keuze begint half open.
     await page.locator("body").press("ArrowRight");
     await throughMoments(page);
+    await page.locator("[data-walk-example]").click();
     await expect(page.locator("[data-exhibit]")).toHaveAttribute("data-sheet", "half");
   });
 });
