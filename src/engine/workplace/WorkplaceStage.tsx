@@ -228,7 +228,7 @@ export function WorkplaceStage({
   // Een keuze bij een ingezoomd bureau staat onder het beeld; het beeld maakt er ruimte voor.
   // Ook tijdens het gevolg van een keuze blijven de keuzes en het oordeel staan.
   const pickBelow = Boolean(frame && pickWait && (moved || picks[gi] !== undefined));
-  const below = pickBelow ? (pickedNow ? 196 : 112) : 0;
+  const below = 0;
   const maxMin = Math.max(1, ...wp.stations.map((s) => (s.week ? s.week.times * s.week.minutes : 0)));
   const say = (scene.steps[step].story?.[beat]?.say ?? "").replace(/\*\*/g, "");
 
@@ -296,11 +296,24 @@ export function WorkplaceStage({
         </div>
       )}
 
+      {/* Kiezen (feedback 01-12-2026, 2): een lip die van onderen opkomt, midden op het podium, met het beeld
+          erachter licht vervaagd. Zo ligt de aandacht op de keuze; het oordeel verschijnt in dezelfde lip. */}
       {pickBelow && pickWait && (
-        <div className="absolute px-4" style={{ left: 0, width: leftW, bottom: bottom - 4 }} data-wp-choice>
-          <div className="mx-auto max-w-[30rem] space-y-2">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={pickWait.prompt}>
-              <p className="mr-1 text-[15px] font-semibold text-fg">{pickWait.prompt}</p>
+        <>
+          <style>{"@keyframes wp-sheet-up{from{transform:translateY(calc(100% + 96px));opacity:.4}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){[data-wp-choice]{animation:none!important}}"}</style>
+          <div className="pointer-events-none absolute inset-0 z-[11] bg-bg-elevated/35 backdrop-blur-[3px]" aria-hidden data-wp-choice-backdrop />
+          <div
+            className="absolute inset-x-0 z-[13] mx-auto w-[min(36rem,calc(100%-32px))] rounded-[20px] bg-bg-elevated px-5 pb-5 pt-3 shadow-float ring-1 ring-line"
+            style={{ bottom: controls ? 72 : 16, animation: reduced ? undefined : "wp-sheet-up .5s cubic-bezier(.22,1,.36,1) both" }}
+            role="group"
+            aria-labelledby="wp-choice-title"
+            data-wp-choice
+          >
+            <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line-strong" aria-hidden />
+            <p id="wp-choice-title" className="font-display text-[20px] font-semibold leading-tight text-fg">
+              {pickWait.prompt}
+            </p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {pickWait.options.map((o, i) => (
                 <button
                   key={o.label}
@@ -309,7 +322,7 @@ export function WorkplaceStage({
                   aria-pressed={picks[gi] === i}
                   // Gekozen: in de kleur van het oordeel (groen goed, rood niet doen), nooit zwart.
                   className={cn(
-                    "inline-flex h-10 items-center rounded-[10px] px-3.5 text-[14.5px] font-medium transition-colors",
+                    "inline-flex h-12 items-center justify-center rounded-[12px] px-4 text-[15.5px] font-semibold transition-colors",
                     picks[gi] !== i && "bg-bg-muted text-fg hover:bg-[var(--control-hover)]",
                     picks[gi] === i && (o.tone === "error" ? "bg-error-soft text-error-text ring-2 ring-error" : o.tone === "warn" ? "bg-warn-soft text-warn-text ring-2 ring-warn" : "bg-ok-text text-fg-inverse"),
                   )}
@@ -321,7 +334,7 @@ export function WorkplaceStage({
             </div>
             {pickedNow && <Verdict option={pickedNow} />}
           </div>
-        </div>
+        </>
       )}
 
       {/* Eén compacte balk: vorige stap, dit moment opnieuw, volgende stap, de stappen en het werkstuk. */}
