@@ -1,3 +1,4 @@
+import { redactieMiraWerkplek } from "@/content/workplaces/redactie-mira";
 import { buildScene } from "../patterns";
 
 /**
@@ -272,6 +273,7 @@ export const contentpijlersKiezenScene = buildScene({
 
 /** Module 2 · Menselijke redactie en factcheck (lezen). */
 export const menselijkeRedactieEnFactcheckScene = buildScene({
+  workplace: redactieMiraWerkplek,
   id: "menselijke-redactie-en-factcheck",
   title: "Menselijke redactie en factcheck",
   objective: "Wat jij aan een AI-concept toevoegt (ervaring, voorbeelden, mening, controle) en hoe een redactiepas in drie rondes het verzonnen cijfer vangt.",
@@ -447,10 +449,72 @@ export const menselijkeRedactieEnFactcheckScene = buildScene({
         "Ronde 3: het cijfer. Ze zoekt vijf minuten en vindt geen onderzoek dat dit zegt. Het cijfer gaat eruit; de zin wordt \"bijna iedereen die ik begeleid herkent dit\". Dat is waar, controleerbaar en van haar.",
       ],
       dim: ["verzonnen"],
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): Mira's redactie zelf in beeld, links het
+      // AI-concept, rechts haar stuk. De diagramacties blijven, zodat het model in de volgende stappen
+      // dezelfde toestand heeft. Het onderzoek dat het model noemt, is een verzonnen voorbeeld.
       story: [
-        { at: "stuk", highlight: ["stuk"], state: { stuk: "ok" }, tag: "voorbeeld", say: "Ronde 1 en 2: Mira zet de kern bovenaan en vervangt de inleiding door een **echte situatie**.", lines: ["Ronde 1: de kern stond pas in alinea vier, nu bovenaan", "Ronde 2: een cliënt die na drie maanden dacht dat ze ongeschikt was"] },
-        { at: "bron", flow: [{ from: "controle", to: "bron", kind: "exchange", tone: "request" }], state: { bron: "error" }, tag: "voorbeeld", say: "Ronde 3: het cijfer. Mira zoekt vijf minuten en vindt **geen onderzoek** dat dit zegt.", lines: ["'60% van de managers voelt zich onvoorbereid': geschrapt"] },
-        { at: "jij", state: { jij: "ok" }, say: "De zin wordt: 'bijna iedereen die ik begeleid herkent dit'. Dat is **waar, controleerbaar en van haar**." },
+        {
+          at: "stuk",
+          highlight: ["stuk"],
+          state: { stuk: "ok" },
+          tag: "voorbeeld",
+          wp: { focus: "mira", do: [{ v: "people" }, { v: "show", doc: "concept" }, { v: "show", doc: "stuk", at: 900 }, { v: "mark", target: "concept:3", tone: "ok", note: "Dit is de kern" }, { v: "carry", from: "concept:3", to: "stuk:0" }, { v: "mark", target: "stuk:0", tone: "ok" }] },
+          say: "Mira leest haar concept drie keer, elke keer met één vraag. **Ronde 1, de lezer**: staat de kern bovenaan? Die stond pas in alinea vier. Ze zet hem bovenaan in haar stuk.",
+          lines: ["De kern: 'Stop de eerste maand met zelf het werk doen.'"],
+        },
+        {
+          at: "stuk",
+          tag: "voorbeeld",
+          wp: { focus: "mira", do: [{ v: "mark", target: "concept:0", tone: "warn", note: "Te algemeen" }, { v: "write", target: "stuk:1" }, { v: "mark", target: "stuk:1", tone: "ok" }] },
+          say: "**Ronde 2, jij**: wat kun je concreet maken? De inleiding over 'een belangrijke stap' had elke coach kunnen schrijven. Mira opent met een **echte situatie**.",
+          lines: ["Een cliënt die na drie maanden dacht dat ze ongeschikt was."],
+        },
+        {
+          at: "controle",
+          tag: "vraag",
+          wp: {
+            focus: "mira",
+            do: [{ v: "mark", target: "concept:1", tone: "warn", note: "Geen bron erbij" }],
+            wait: {
+              kind: "pick",
+              prompt: "Hoe controleer je dit cijfer?",
+              options: [
+                {
+                  label: "Het model om de bron vragen",
+                  verdict: "Liever niet",
+                  tone: "error",
+                  focus: "assistent",
+                  text: "Het model noemt een onderzoek dat echt klinkt. Maar die bron kan net zo verzonnen zijn als het cijfer. Een bron telt pas als je hem zelf hebt geopend.",
+                  do: [{ v: "show", doc: "antwoord", at: 1200 }, { v: "write", target: "antwoord", at: 1900 }, { v: "mark", target: "antwoord:0", tone: "warn", note: "Kan ook verzonnen zijn", at: 3100 }],
+                },
+                {
+                  label: "Zelf de bron zoeken",
+                  verdict: "Goed",
+                  tone: "ok",
+                  focus: "bron",
+                  text: "Mira zoekt het onderzoek zelf op. Vindt ze het niet, dan gaat het cijfer eruit. Ook als het goed klinkt.",
+                  do: [{ v: "show", doc: "zoek", at: 1200 }, { v: "write", target: "zoek:0", at: 1900 }],
+                },
+              ],
+            },
+          },
+          say: "**Ronde 3, de controle**: klopt elk cijfer? '60% van de managers voelt zich onvoorbereid' past precies in het betoog, maar er staat geen bron bij. **Hoe controleer je dit?** Je kunt daarna ook de andere keuze bekijken.",
+        },
+        {
+          at: "bron",
+          flow: [{ from: "controle", to: "bron", kind: "exchange", tone: "request" }],
+          state: { bron: "error" },
+          tag: "voorbeeld",
+          wp: { focus: "bron", do: [{ v: "show", doc: "zoek" }, { v: "write", target: "zoek:0" }, { v: "write", target: "zoek:1" }, { v: "write", target: "zoek:2" }, { v: "mark", target: "zoek:2", tone: "error", note: "Geen bron gevonden" }] },
+          say: "Mira zoekt zelf, vijf minuten lang, met drie zoektermen. Ze vindt **geen onderzoek** dat dit zegt.",
+        },
+        {
+          at: "jij",
+          state: { jij: "ok" },
+          wp: { focus: "mira", do: [{ v: "mark", target: "concept:1", tone: "error", note: "Geen bron: eruit" }, { v: "write", target: "stuk:2" }, { v: "mark", target: "stuk:2", tone: "ok" }] },
+          say: "Het cijfer gaat eruit. In de plaats komt wat Mira zelf ziet. Minder spectaculair, maar **waar, controleerbaar en van haar**.",
+          lines: ["'Bijna iedereen die ik begeleid herkent dit.'"],
+        },
       ],
     },
     {

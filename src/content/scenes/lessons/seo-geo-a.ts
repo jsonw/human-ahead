@@ -1,4 +1,5 @@
 import { buildScene, type ObjSpec } from "../patterns";
+import { studioNoordPaginaWerkplek } from "@/content/workplaces/studio-noord-pagina";
 
 /**
  * Scènes voor de lessen van deze cursus die nog geen scène hadden (visual-first, golf 1–5).
@@ -2108,6 +2109,7 @@ export const vergelijkingstabellenFaqsEnSemantischeStructuurScene = buildScene({
 
 /** Module 4 · Van gemiddelde dienstenpagina naar sterke bronpagina (build with me). */
 export const vanGemiddeldeDienstenpaginaNaarSterkeBronpaginaScene = buildScene({
+  workplace: studioNoordPaginaWerkplek,
   id: "van-gemiddelde-dienstenpagina-naar-sterke-bronpagina",
   title: "Een dienstenpagina herschrijven tot bronpagina",
   objective: "Wat er gebouwd wordt: de klantvraag als hoofdkop, een antwoordblok uit eigen kernpunten, eigen bewijs, en een mens die elke bewering controleert.",
@@ -2183,9 +2185,56 @@ export const vanGemiddeldeDienstenpaginaNaarSterkeBronpaginaScene = buildScene({
       lead: "Hier zoekt Sam eerst de vraag van zijn klanten op in zijn aanvraagmails, en test hij de oude pagina met drie vragen die je met ja of nee beantwoordt.",
       takeaway: "Eerst de vraag van de klant en een **voor-meting**. Daar vergelijk je straks tegen.",
       takeawayNote: "Haal de vraag uit je eigen **aanvraagmails**, niet uit je hoofd. Doe daarna de tweeminutentest en schrijf de drie antwoorden op. Zonder **voor-meting** kun je straks niet laten zien dat de nieuwe pagina beter is.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de mails, de keuze voor de hoofdkop en de
+      // tweeminutentest in beeld. De diagramacties blijven, zodat latere stappen dezelfde toestand hebben.
       story: [
-        { at: "vraag", show: ["vraag"], state: { vraag: "ok" }, tag: "voorbeeld", say: "Sam schrijft de vraag op die klanten stellen voordat ze bellen, **in hun eigen woorden** uit de aanvraagmails.", lines: ["'Wat kost het om een klein kantoor opnieuw in te richten, en kan ik mijn bestaande meubilair hergebruiken?'", "Deze vraag wordt straks letterlijk de **hoofdkop**"] },
-        { at: "pagina", flow: [{ from: "vraag", to: "pagina", kind: "arrow", tone: "request" }], state: { pagina: "error" }, tag: "voorbeeld", say: "Dan de tweeminutentest op de bestaande pagina. Drie keer nee: dat is de **voor-meting**.", lines: ["Beantwoordt de pagina een herkenbare vraag? Nee", "Staat het antwoord in de eerste twee zinnen? Nee", "Klopt de hoofdkop los van de site? Nee"] },
+        {
+          at: "vraag",
+          show: ["vraag"],
+          state: { vraag: "ok" },
+          tag: "voorbeeld",
+          wp: { focus: "sam", do: [{ v: "people" }, { v: "show", doc: "mails" }, { v: "stack", doc: "mails", to: 3 }] },
+          say: "Sam begint niet met schrijven, maar opent zijn **aanvraagmails**. Drie klanten, steeds dezelfde twee vragen: wat kost het, en kan ons meubilair blijven? Klanten en mails zijn verzonnen.",
+          lines: ["'Wat kost het om een klein kantoor opnieuw in te richten, en kan ik mijn bestaande meubilair hergebruiken?'"],
+        },
+        {
+          at: "vraag",
+          tag: "vraag",
+          wp: {
+            focus: "sam",
+            wait: {
+              kind: "pick",
+              prompt: "Welke hoofdkop krijgt de nieuwe pagina?",
+              options: [
+                { label: "Professionele kantoorinrichting", verdict: "Te algemeen", tone: "warn", focus: "pagina", text: "Dat is een zoekterm, geen vraag. Zo begint ook de huidige pagina, en daar vindt een klant zijn antwoord niet.", do: [{ v: "show", doc: "oud", at: 700 }, { v: "mark", target: "oud:0", tone: "warn", note: "Een zoekterm, geen vraag", at: 1400 }] },
+                { label: "De vraag uit de mails", verdict: "Goed", tone: "ok", text: "In de woorden van de klant. Zo'n vraag ligt het dichtst bij wat hij ook aan een zoekmachine of een assistent vraagt.", do: [{ v: "show", doc: "kop" }, { v: "write", target: "kop" }, { v: "mark", target: "kop:0", tone: "ok", note: "In de woorden van de klant" }] },
+              ],
+            },
+          },
+          say: "Deze vraag wordt straks letterlijk de **hoofdkop**. Of toch een kop die beter klinkt? Kies bij de mails. Je kunt daarna ook de andere keuze bekijken.",
+        },
+        {
+          at: "pagina",
+          flow: [{ from: "vraag", to: "pagina", kind: "arrow", tone: "request" }],
+          state: { pagina: "error" },
+          tag: "voorbeeld",
+          wp: {
+            focus: "pagina",
+            do: [
+              { v: "show", doc: "oud" },
+              { v: "show", doc: "test", at: 0 },
+              { v: "mark", target: "oud:0", tone: "warn", note: "Een zoekterm, geen vraag" },
+              { v: "write", target: "test:0" },
+              { v: "mark", target: "test:0", tone: "error" },
+              { v: "write", target: "test:1" },
+              { v: "mark", target: "test:1", tone: "error" },
+              { v: "write", target: "test:2" },
+              { v: "mark", target: "test:2", tone: "error", note: "Drie keer nee" },
+            ],
+          },
+          say: "Dan de **tweeminutentest** op de huidige pagina: een kop zonder vraag, daarna visie, diensten en foto's. Drie keer nee. Dat is de **voor-meting**, waar Sam de nieuwe pagina straks naast legt.",
+          lines: ["Beantwoordt de pagina een herkenbare vraag? Nee", "Staat het antwoord in de eerste twee zinnen? Nee", "Klopt de hoofdkop los van de site? Nee"],
+        },
       ],
       metrics: [{ id: "test", label: "Tweeminutentest", value: "3 keer nee" }],
     },
@@ -2219,10 +2268,60 @@ export const vanGemiddeldeDienstenpaginaNaarSterkeBronpaginaScene = buildScene({
       lead: "Je ziet hoe een taalmodel de eerste zinnen van de pagina schrijft uit Sams eigen punten, en hoe Sam elke zin daarna nakijkt.",
       takeaway: "Het model schrijft uit **jouw kernpunten**. Alles wat het zelf toevoegt, gaat eruit.",
       takeawayNote: "Schrijf je kernpunten op voordat je een taalmodel iets laat schrijven. Leg daarna **elke zin** naast je lijst. Een bewering die je niet kunt onderbouwen, zoals een mooi klinkend aantal jaren ervaring, schrap je, hoe goed hij ook klinkt.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de prompt, het schrijven en de controle in beeld.
       story: [
-        { at: "kernpunten", flow: [["sam", "kernpunten", "request"]], state: { sam: "busy", pagina: "idle" }, tag: "voorbeeld", say: "Sam zet zijn eigen **kernpunten** op een rij. Alleen die gaan in de prompt.", lines: ["Een prijsindicatie per werkplek voor advies", "Een bandbreedte voor volledige herinrichting", "In de meeste projecten blijft ongeveer de helft van het meubilair", "'Voeg geen beweringen toe die hier niet staan.'"] },
-        { at: "antwoordblok", flow: [["kernpunten", "model", "data"], ["model", "antwoordblok", "response"]], state: { model: "busy", antwoordblok: "warn" }, say: "Het model schrijft drie tot vier zinnen: het directe antwoord, wanneer het anders ligt, en wat de lezer hieronder vindt." },
-        { at: "sam", flow: [["antwoordblok", "sam", "response"]], highlight: ["sam"], tag: "let-op", say: "Sam legt elke bewering naast zijn lijst. De eerste versie noemt 'al meer dan tien jaar ervaring'. Dat stond er niet in, dus het **gaat eruit**." },
+        {
+          at: "kernpunten",
+          flow: [["sam", "kernpunten", "request"]],
+          state: { sam: "busy", pagina: "idle" },
+          tag: "voorbeeld",
+          wp: {
+            focus: "model",
+            do: [{ v: "show", doc: "kernpunten" }],
+            wait: {
+              kind: "check",
+              prompt: "Wat gaat er mee in de prompt?",
+              hint: "Kies wat Sam zelf kan onderbouwen.",
+              options: [
+                { id: "kernpunten", label: "Sams kernpunten: prijzen en het hergebruikcijfer", right: true, why: "Klopt. Dat zijn feiten die Sam zelf kan onderbouwen. Het model schrijft alleen daaruit." },
+                { id: "regel", label: "De regel: voeg niets toe", right: true, why: "Klopt. De regel helpt, maar is geen garantie. Daarom leest Sam straks elke zin na." },
+                { id: "visie", label: "De visietekst van de huidige pagina", right: false, why: "Nee. Die beantwoordt de vraag van de klant niet. De visie verhuist naar de Over-pagina." },
+                { id: "wervend", label: "'Maak het wervend, vertel wie we zijn'", right: false, why: "Nee. Dan vult het model aan met wat goed klinkt, zoals jaren ervaring die Sam nooit heeft aangeleverd." },
+              ],
+            },
+          },
+          say: "Sam zet zijn eigen **kernpunten** op een rij, met de regel 'voeg niets toe'. Vink aan wat er mee in de prompt gaat; daarna kun je verder.",
+          lines: ["Een prijsindicatie per werkplek voor advies", "Een bandbreedte voor volledige herinrichting", "In de meeste projecten blijft ongeveer de helft van het meubilair", "'Voeg geen beweringen toe die hier niet staan.'"],
+        },
+        {
+          at: "antwoordblok",
+          flow: [["kernpunten", "model", "data"], ["model", "antwoordblok", "response"]],
+          state: { model: "busy", antwoordblok: "warn" },
+          wp: { focus: "model", do: [{ v: "show", doc: "blok", at: 0 }, { v: "carry", from: "kernpunten:0", to: "blok:0" }, { v: "carry", from: "kernpunten:1", to: "blok:1" }, { v: "carry", from: "kernpunten:2", to: "blok:2" }] },
+          say: "Het model schrijft het **antwoordblok** uit de kernpunten: eerst het directe antwoord, dan wanneer het anders ligt, dan wat er met het meubilair kan.",
+        },
+        {
+          at: "antwoordblok",
+          tag: "let-op",
+          wp: { focus: "model", do: [{ v: "write", target: "blok:3" }, { v: "mark", target: "blok:3", tone: "warn", note: "Staat niet in de kernpunten" }] },
+          say: "Dan schrijft het model een vierde zin die goed klinkt: 'al meer dan tien jaar ervaring'. Die komt **nergens** uit de kernpunten, ondanks de regel 'voeg niets toe'.",
+        },
+        {
+          at: "sam",
+          flow: [["antwoordblok", "sam", "response"]],
+          highlight: ["sam"],
+          tag: "let-op",
+          wp: {
+            focus: "model",
+            do: [
+              { v: "mark", target: "blok:0", tone: "ok", note: "Staat in de kernpunten" },
+              { v: "mark", target: "blok:1", tone: "ok" },
+              { v: "mark", target: "blok:2", tone: "ok" },
+              { v: "mark", target: "blok:3", tone: "error", note: "Niet aangeleverd, dus eruit" },
+            ],
+          },
+          say: "Sam legt elke zin naast zijn lijst. Drie zinnen kan hij onderbouwen. De zin over tien jaar ervaring niet, dus die **gaat eruit**, hoe plausibel hij ook klinkt.",
+        },
       ],
       focus: ["kernpunten", "model", "antwoordblok", "sam"],
     },

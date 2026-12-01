@@ -1,3 +1,4 @@
+import { studioNoordLeadsWerkplek } from "@/content/workplaces/studio-noord-leads";
 import { buildScene } from "./patterns";
 
 /** Scènes voor cursus 06 · Automatiseren met AI, n8n & Make (modules zonder eigen scène). */
@@ -484,6 +485,7 @@ export const retriesLoggingTimeoutsOntdubbelingScene = buildScene({
 });
 
 export const formulierNaarLeadflowScene = buildScene({
+  workplace: studioNoordLeadsWerkplek,
   id: "formulier-naar-leadflow",
   title: "Van formulier naar leadopvolging",
   opening: {
@@ -535,18 +537,52 @@ export const formulierNaarLeadflowScene = buildScene({
       takeaway: "Het concept begint bij de aanvraag, stelt één vraag, **belooft niets**, en gaat nooit zelf de deur uit.",
       takeawayNote: "Een klant leest een genoemde prijs of levertijd als een toezegging. Geef je concept-stap vaste regels mee, met zeker 'geen prijzen, geen beloftes', en laat het concept altijd in een **concepten-map** landen.",
       story: [
-        { at: "concept", flow: [["crm", "concept", "data"]], state: { concept: "ok" }, tag: "definitie", say: "De tweede AI-stap schrijft een concept in de toon van Sam, met **vaste regels**. Zijn input is de output van de eerste AI-stap: ruimte, locatie en omvang.", lines: ["Maximaal 120 woorden", "Begint met iets specifieks uit de aanvraag", "Eén concrete vraag", "Geen prijzen, geen beloftes"] },
-        { at: "concept", tag: "voorbeeld", say: "Zonder die regels vult het model gaten met wat waarschijnlijk klinkt, zoals een levertijd of een prijs. Een klant leest dat als een **toezegging**.", lines: ["Zonder regels: 'Wij leveren altijd binnen zes weken, voor rond de € 15.000.'", "Met regels: 'Een kantoor voor twintig mensen in Zwolle: leuk om over mee te denken.'", "Met regels: 'Werken jullie vooral op vaste plekken of flexibel?'"] },
-        { at: "sam", flow: [["concept", "sam", "response"]], tag: "let-op", say: "Het concept gaat naar de concepten-map van Sam, nooit automatisch naar de klant. Faalt de AI-stap, dan is de **fallback**: geen concept, wel een melding, en Sam schrijft zelf." },
+        // Werkplek (Visual Storytelling 2.0, 01-12-2026): het concept zelf in beeld, met regels naast zonder
+        // regels. De diagramacties blijven, zodat het model in de volgende stappen dezelfde toestand heeft.
+        { at: "concept", flow: [["crm", "concept", "data"]], state: { concept: "ok" }, tag: "definitie", wp: { focus: "workflow", do: [{ v: "people" }, { v: "show", doc: "concept" }, { v: "write", target: "concept:0" }, { v: "write", target: "concept:1" }, { v: "write", target: "concept:2" }, { v: "write", target: "concept:3" }, { v: "mark", target: "concept:1", tone: "ok", note: "Begint bij de aanvraag" }] }, say: "De tweede AI-stap schrijft een concept in de toon van Sam, met **vaste regels**. Hij begint bij wat Lotte vroeg: een kantoor voor twintig mensen in Zwolle. Dat weet hij uit de eerste AI-stap.", lines: ["Maximaal 120 woorden", "Begint met iets specifieks uit de aanvraag", "Eén concrete vraag", "Geen prijzen, geen beloftes"] },
+        { at: "concept", tag: "voorbeeld", wp: { focus: "workflow", do: [{ v: "show", doc: "zonder" }, { v: "mark", target: "zonder:0", tone: "warn", note: "Te algemeen" }, { v: "mark", target: "zonder:2", tone: "error" }, { v: "mark", target: "zonder:3", tone: "error", note: "Belofte zonder grond" }] }, say: "Links hetzelfde concept **zonder regels**. Het begint algemeen en vult gaten met wat waarschijnlijk klinkt: een levertijd en een prijs. Een klant leest dat als een **toezegging**.", lines: ["Zonder regels: 'Wij leveren altijd binnen zes weken, voor rond de € 15.000.'", "Met regels: 'Een kantoor voor twintig mensen in Zwolle: leuk om over mee te denken.'", "Met regels: 'Werken jullie vooral op vaste plekken of flexibel?'"] },
+        {
+          at: "sam",
+          flow: [["concept", "sam", "response"]],
+          tag: "let-op",
+          wp: {
+            focus: "workflow",
+            wait: {
+              kind: "pick",
+              prompt: "Waar gaat het concept heen?",
+              options: [
+                { label: "Meteen naar Lotte", verdict: "Niet doen", tone: "error", text: "Dan krijgt Lotte een mail die niemand las. Staat er één keer toch een levertijd of prijs in, dan houdt ze Studio Noord eraan.", do: [] },
+                { label: "Naar Sams concepten", verdict: "Goed", tone: "ok", focus: "sam", text: "Het concept landt in de concepten-map van Sam, met een bericht in het teamkanaal. Sam leest het eerst; pas dan gaat het de deur uit.", do: [{ v: "show", doc: "kanaal", at: 700 }, { v: "stack", doc: "kanaal", to: 1, at: 1400 }] },
+              ],
+            },
+          },
+          say: "Het concept gaat **nooit automatisch** naar de klant. Faalt de AI-stap, dan is de fallback: geen concept, wel een melding, en Sam schrijft zelf. **Waar gaat dit concept heen?** Kies bij het concept.",
+        },
       ] },
     { id: "melding", title: "Stap 5: melding, taak, en het uitzonderingspad", badge: "techniek", intro: ["Een concept in een map is nog geen opgevolgde lead. Sam moet weten dat er iets klaarstaat, en er moet een **taak** zijn die niet vergeten kan worden.","Daarnaast kijk je naar het **uitzonderingspad**: wat gebeurt er met een aanvraag die er ingevuld uitziet, maar het niet is?"], example: { kind: "chat", title: "Wat er in het teamkanaal verschijnt", at: "team", messages: [{ who: "Leadopvolging", role: "system", text: "OFFERTE: Lotte Visser, kantoor voor twintig mensen. Links: CRM-contact, concept." }, { who: "Leadopvolging", role: "system", text: "Taak voor Sam: opvolgen, deadline morgen." }, { who: "Leadopvolging", role: "system", text: "Onvolledige lead: het e-mailadres is leeg. Niet in het CRM gezet.", mark: "warn" }, { who: "Sam", role: "team", text: "Concept gelezen, één zin aangepast, verstuurd.", mark: "ok" }], takeaway: "Sam krijgt alles op één plek. Versturen doet hij zelf, vanuit zijn eigen mail." }, body: ["In het teamkanaal verschijnt een bericht met label, naam en twee links: naar het CRM-contact en naar het concept. Daarbij komt een opvolgtaak voor Sam, met als deadline de volgende werkdag. Zo staat alles op één plek, en blijft geen lead liggen.", "Sam opent zijn concepten-map, leest, past een zin aan en verstuurt. Zijn eigen mailprogramma is de goedkeuringsstap: zo is hij de human-in-the-loop zonder extra tool of knop. Een concept dat hij niet verstuurt, gaat nergens heen.", "Dan het uitzonderingspad. Een inzending met een spatie als e-mailadres lijkt ingevuld, maar is het niet. Zonder controle komt er een contact zonder bruikbaar adres in het CRM. Daarom gaat zo'n inzending niet naar het CRM, maar naar een melding: onvolledige lead. Zo ziet Sam hem toch, en raakt er niets kwijt."],
       lead: "Hier krijgt Sam een bericht en een taak in het teamkanaal. Je ziet ook wat er gebeurt met een aanvraag waarin het mailadres leeg is.",
       takeaway: "Sam krijgt alles op één plek en **verstuurt zelf**. Een onvolledige lead gaat niet het CRM in.",
       takeawayNote: "Een concept in een map is pas opvolging als iemand weet dat het er staat. Koppel aan elke lead een melding met links en een **opvolgtaak**, en vang lege of half ingevulde aanvragen op met een eigen melding.",
       story: [
-        { at: "team", flow: [["crm", "team", "event"]], state: { team: "ok" }, tag: "voorbeeld", say: "In het teamkanaal verschijnt een bericht met label, naam en twee links, plus een opvolgtaak.", lines: ["OFFERTE: Lotte Visser, kantoor voor twintig mensen. Links: CRM-contact, concept.", "Taak voor Sam: opvolgen, deadline morgen."] },
-        { at: "sam", flow: [["team", "sam", "event"]], state: { sam: "ok" }, say: "Sam opent zijn concepten-map, leest, past een zin aan en verstuurt. Zijn eigen mailprogramma is de **goedkeuringsstap**: zo is hij de human-in-the-loop zonder extra tool." },
-        { at: "team", tag: "let-op", say: "Een aanvraag met een spatie als e-mailadres lijkt ingevuld, maar is het niet. Die gaat niet naar het CRM, maar wordt een melding: **onvolledige lead**. Zo raakt hij niet kwijt." },
+        // Werkplek (01-12-2026): het teamkanaal, Sams mail en de lead zonder e-mailadres in beeld.
+        { at: "team", flow: [["crm", "team", "event"]], state: { team: "ok" }, tag: "voorbeeld", wp: { focus: "sam", do: [{ v: "show", doc: "kanaal" }, { v: "stack", doc: "kanaal", to: 2 }] }, say: "In het teamkanaal van Sam staat een bericht met label, naam en twee links, plus een **opvolgtaak** voor morgen. Zo weet hij dat er een concept klaarstaat.", lines: ["OFFERTE: Lotte Visser, kantoor voor twintig mensen. Links: CRM-contact, concept.", "Taak voor Sam: opvolgen, deadline morgen."] },
+        { at: "sam", flow: [["team", "sam", "event"]], state: { sam: "ok" }, wp: { focus: "sam", do: [{ v: "show", doc: "mail" }, { v: "write", target: "mail" }, { v: "mark", target: "mail:0", tone: "ok", note: "Eerst gelezen" }] }, say: "Sam opent het concept, leest, past een zin aan en verstuurt het **zelf**. Zijn eigen mailprogramma is de **goedkeuringsstap**: zo is hij de human-in-the-loop zonder extra tool." },
+        {
+          at: "team",
+          tag: "let-op",
+          wp: {
+            focus: "sam",
+            wait: {
+              kind: "pick",
+              prompt: "Inzending 8815 heeft als e-mailadres een spatie. Wat doet de workflow?",
+              options: [
+                { label: "Toch in het CRM", verdict: "Liever niet", tone: "error", focus: "crm", text: "Dan staat er een contact zonder adres in het CRM, met een taak die niemand kan uitvoeren. De lead raakt alsnog kwijt, alleen later.", do: [{ v: "show", doc: "contacten", at: 700 }, { v: "write", target: "contacten:0", at: 1400 }, { v: "mark", target: "contacten:0", tone: "ok", at: 1980 }, { v: "write", target: "contacten:1", at: 2540 }, { v: "mark", target: "contacten:1", tone: "error", note: "Contact zonder adres", at: 3100 }] },
+                { label: "Melding aan Sam", verdict: "Goed", tone: "ok", text: "De lead gaat niet het CRM in, maar wordt een melding: onvolledige lead. Sam ziet hem en zoekt zelf het adres op. Zo raakt hij niet kwijt.", do: [{ v: "stack", doc: "kanaal", to: 3 }] },
+              ],
+            },
+          },
+          say: "Een aanvraag met een spatie als e-mailadres lijkt ingevuld, maar is het niet. **Wat doet de workflow ermee?** Kies bij het teamkanaal. Je kunt daarna ook de andere keuze bekijken.",
+        },
       ] },
     {
       id: "check",

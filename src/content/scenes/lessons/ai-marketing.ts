@@ -1,4 +1,5 @@
 import { buildScene } from "../patterns";
+import { studioNoordKlantonderzoekWerkplek } from "@/content/workplaces/studio-noord-klantonderzoek";
 
 /** Rasterpositie zoals het slangraster van de bouwer: t langs de schermhorizontaal, d naar voren. */
 const at = (t: number, d: number): [number, number] => [t + d, -t + d];
@@ -1193,6 +1194,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
 
 /** Module 2 · Onderzoek je eigen klanten (exercise). Patroon: praktische workflow. */
 export const onderzoekJeEigenKlantenScene = buildScene({
+  workplace: studioNoordKlantonderzoekWerkplek,
   id: "onderzoek-je-eigen-klanten",
   title: "Onderzoek je eigen klanten",
   opening: {
@@ -1307,10 +1309,53 @@ export const onderzoekJeEigenKlantenScene = buildScene({
       lead: "Hier legt Sam de citaten uit de tabel naast wat klanten echt schreven, omdat een model de woorden van klanten graag herformuleert.",
       takeaway: "Een parafrase is **geen citaat**. Controleer steekproefsgewijs tegen de bron.",
       takeawayNote: "Pak bij elke tabel van AI **vijf willekeurige rijen** en zoek ze op in je bronbestand. Klopt er één niet, draai die portie dan opnieuw met de opdracht om letterlijk te citeren.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de controle zelf in beeld. De diagramacties
+      // blijven, zodat het model in de volgende stappen dezelfde toestand heeft.
       story: [
-        { at: "ondernemer", flow: [{ from: "classificeer", to: "ondernemer", tone: "response" }], state: { ondernemer: "busy" }, highlight: ["ondernemer"], say: "Pak vijf willekeurige rijen en zoek het citaat op in je bronbestand. Staat het er **woord voor woord**?" },
-        { at: "ondernemer", flow: [{ from: "bestand", to: "ondernemer", kind: "dependency", tone: "data" }], state: { classificeer: "warn" }, tag: "voorbeeld", say: "Bij rij 2 niet. Hetzelfde idee, maar **niet de woorden van de klant**.", lines: ["Klant: 'Ik wist niet wat het uiteindelijk zou kosten.'", "Tabel: 'De kosten waren onduidelijk.'"] },
-        { at: "classificeer", tag: "let-op", say: "Dan herformuleert het model. Zeg expliciet dat het **letterlijk moet citeren**, en draai die portie opnieuw." },
+        {
+          at: "ondernemer",
+          flow: [{ from: "classificeer", to: "ondernemer", tone: "response" }],
+          state: { ondernemer: "busy" },
+          highlight: ["ondernemer"],
+          wp: { focus: "model", do: [{ v: "people" }, { v: "show", doc: "tabel" }, { v: "mark", target: "tabel:0", tone: "ok" }, { v: "mark", target: "tabel:2", tone: "ok" }, { v: "mark", target: "tabel:3", tone: "ok", note: "Woord voor woord in de bron" }] },
+          say: "Pak vijf willekeurige rijen uit de tabel en zoek elk citaat op in je bronbestand. Staat het er **woord voor woord**? Bij rij 1, 3 en 4 wel. Rij 2 vindt Sam niet terug.",
+        },
+        {
+          at: "ondernemer",
+          flow: [{ from: "bestand", to: "ondernemer", kind: "dependency", tone: "data" }],
+          state: { classificeer: "warn" },
+          tag: "voorbeeld",
+          wp: {
+            focus: "sam",
+            do: [
+              { v: "show", doc: "bron" },
+              { v: "show", doc: "rij2" },
+              { v: "mark", target: "bron:1", tone: "ok" },
+              { v: "mark", target: "bron:2", tone: "ok", at: 1400 },
+              { v: "mark", target: "bron:3", tone: "ok", at: 1400 },
+              { v: "mark", target: "rij2:1", tone: "error" },
+              { v: "mark", target: "rij2:2", tone: "error", note: "Parafrase, geen citaat", at: 1900 },
+            ],
+          },
+          say: "Sam legt rij 2 naast de bron. Hetzelfde idee, maar **niet de woorden van de klant**. Links staat klanttaal, rechts de taal van een rapport.",
+          lines: ["Klant: 'Ik wist niet wat het uiteindelijk zou kosten.'", "Tabel: 'De kosten waren onduidelijk.'"],
+        },
+        {
+          at: "classificeer",
+          tag: "let-op",
+          wp: {
+            focus: "sam",
+            wait: {
+              kind: "pick",
+              prompt: "Wat doe je met rij 2?",
+              options: [
+                { label: "Laten staan", verdict: "Liever niet", tone: "error", focus: "model", text: "Het idee klopt, maar de woorden van de klant zijn weg. Juist die wilde je later in je teksten gebruiken. Een parafrase is geen citaat.", do: [{ v: "mark", target: "tabel:1", tone: "error", note: "Parafrase blijft staan" }] },
+                { label: "Portie opnieuw", verdict: "Goed", tone: "ok", focus: "model", text: "Zeg het model expliciet dat het letterlijk moet citeren, en draai die portie opnieuw. Controleer daarna weer vijf willekeurige rijen.", do: [{ v: "mark", target: "tabel:1", tone: "warn", note: "Opnieuw: letterlijk citeren" }] },
+              ],
+            },
+          },
+          say: "Het model **herformuleert** graag, ook als je om citaten vraagt. **Wat doe je met rij 2?** Kies onder het beeld. Je kunt daarna ook de andere keuze bekijken.",
+        },
       ],
     },
     {
@@ -1338,9 +1383,45 @@ export const onderzoekJeEigenKlantenScene = buildScene({
       takeaway: "Een klein thema met bijna alleen negatieve uitingen krijgt een **eigen plek**.",
       takeawayNote: "Sorteer je eigen telling **twee keer**: op grootte en op aandeel negatief. Het kleine, felle thema dat je anders over het hoofd ziet, is vaak een twijfel die toekomstige klanten ook hebben.",
       story: [
-        { at: "tellen", flow: [{ from: "classificeer", to: "tellen", tone: "data" }], state: { classificeer: "ok", tellen: "ok", ondernemer: "idle" }, tag: "meting", say: "Per thema: hoe vaak, hoe het sentiment verdeeld is, en drie citaten. Sorteer op grootte en op **aandeel negatief**.", lines: ["kosten: 11, vrijwel alleen negatief", "ontwerp: 14, vrijwel alleen positief", "planning: 6, gemengd", "voor wie: 3, alleen negatief"] },
-        { at: "tellen", tag: "let-op", say: "Complimenten zijn fijn, maar het zijn **geen pijnpunten**. Ontwerp is het grootste thema en telt hier toch niet mee." },
-        { at: "tellen", say: "'Voor wie' is **klein, maar alleen negatief**. Zo'n thema markeer je apart: vaak is het een twijfel die toekomstige klanten ook hebben." },
+        {
+          at: "tellen",
+          flow: [{ from: "classificeer", to: "tellen", tone: "data" }],
+          state: { classificeer: "ok", tellen: "ok", ondernemer: "idle" },
+          tag: "meting",
+          wp: { focus: "telling", do: [{ v: "show", doc: "aantal" }, { v: "show", doc: "negatief" }] },
+          say: "Per thema: hoe vaak, hoe het sentiment verdeeld is, en drie citaten. Sorteer **twee keer**: op grootte en op aandeel negatief. De cijfers zijn een verzonnen voorbeeld.",
+          lines: ["Aandeel negatief: welk deel van de uitingen over dat thema negatief is"],
+        },
+        {
+          at: "tellen",
+          tag: "let-op",
+          wp: {
+            focus: "telling",
+            do: [
+              { v: "mark", target: "aantal:1", tone: "ok" },
+              { v: "mark", target: "negatief:1", tone: "ok", at: 0 },
+              { v: "mark", target: "aantal:0", tone: "warn" },
+              { v: "mark", target: "negatief:3", tone: "warn", note: "Compliment, telt niet", at: 500 },
+            ],
+          },
+          say: "Kosten is groot en bijna alleen negatief: een pijnpunt. Ontwerp is het **grootste** thema, maar bijna alleen positief. Complimenten zijn fijn, maar het zijn **geen pijnpunten**.",
+        },
+        {
+          at: "tellen",
+          wp: {
+            focus: "telling",
+            wait: {
+              kind: "pick",
+              prompt: "Welk thema markeer je apart?",
+              options: [
+                { label: "Ontwerp", verdict: "Niet doen", tone: "error", text: "Ontwerp is het grootste thema, maar het zijn complimenten. Een compliment is geen pijnpunt, hoe vaak het ook voorkomt.", do: [{ v: "mark", target: "aantal:0", tone: "error", note: "Groot, maar geen pijnpunt" }] },
+                { label: "Planning", verdict: "Staat er al", tone: "warn", text: "Planning is een pijnpunt: zes uitingen, gemengd. Maar het valt al op. Het thema dat je makkelijk mist, staat onderaan bij aantal.", do: [{ v: "mark", target: "aantal:2", tone: "ok" }, { v: "mark", target: "negatief:2", tone: "ok", note: "Al een pijnpunt", at: 0 }] },
+                { label: "Voor wie", verdict: "Goed", tone: "ok", text: "Maar drie uitingen, alle drie negatief en alle drie van afhakers. Juist die mensen werden geen klant. Vaak is het een twijfel die toekomstige klanten ook hebben.", do: [{ v: "mark", target: "aantal:3", tone: "ok" }, { v: "mark", target: "negatief:0", tone: "ok", note: "Klein en fel: apart", at: 0 }] },
+              ],
+            },
+          },
+          say: "Eén thema verdient een **eigen plek**, ook al is het klein. Welk thema? Kies onder het beeld. Je kunt daarna ook de andere keuzes bekijken.",
+        },
       ],
     },
     {

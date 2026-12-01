@@ -1,3 +1,4 @@
+import { kccMonteurWerkplek } from "@/content/workplaces/kcc-monteur";
 import { buildScene } from "./patterns";
 
 /**
@@ -12,6 +13,7 @@ import { buildScene } from "./patterns";
  * praat met de klant.
  */
 export const kccAgentAssistScene = buildScene({
+  workplace: kccMonteurWerkplek,
   id: "kcc-agent-assist",
   title: "Agent assist: de assistent stelt voor, de medewerker beslist",
   objective: "Eén telefoongesprek van klant tot CRM, met de medewerker als enige die beslist.",
@@ -152,11 +154,40 @@ export const kccAgentAssistScene = buildScene({
       lead: "Je ziet het voorstel ontstaan uit een vast antwoord uit de kennisbank, met daaromheen één zin die past bij hoe de klant zich voelt.", intro: ["Nu ontstaat het voorstel. Het bestaat uit twee delen: een **vaste kern** uit de kennisbank, en een schil, de zin eromheen die past bij de toonstand.", "De kern mag de assistent alleen anders formuleren, **nooit aanvullen**. Die strenge scheiding maakt dit patroon veilig, en in deze stap zie je waarom."],
       takeaway: "De **kern** staat er letterlijk. Alleen de zin eromheen beweegt mee met de klant.",
       takeawayNote: "Schrijf per onderwerp eerst de kern: het antwoord met voorwaarden en grens. Laat de assistent alleen de **schil** maken. Zie je in een concept een feit, termijn of bedrag dat niet in de kern staat, dan haal je het weg.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): het concept ontstaat op het scherm. De
+      // diagramacties blijven, zodat het model in de volgende stappen dezelfde toestand heeft.
       story: [
-        { at: "assist", flow: [["triage", "assist", "event"]], say: "De triage geeft de toonstand door aan de assistent. Hier is dat 'wachtend'." },
-        { at: "kennis", flow: [["kennis", "assist", "data"]], state: { kennis: "ok" }, tag: "definitie", say: "Uit de kennisbank komt de **vaste kern**: het antwoord, letterlijk, met voorwaarden en grens. Daaromheen komt de schil.", lines: ["Kern: het vaste antwoord per onderwerp", "**Schil**: de zin eromheen die bij de toonstand past"] },
-        { at: "assist", flow: [["assist", "medewerker", "response"]], state: { assist: "ok", medewerker: "busy" }, tag: "voorbeeld", say: "Het concept bij 'wachtend': één zin die het wachten erkent, dan de kern.", lines: ["Schil: 'Ik snap dat u hier al even op wacht.'", "Kern: 'De monteur komt op de dag die u met de planning afspreekt, tussen 8 en 12 uur.'", "Kern: 'Kan het niet doorgaan, dan belt de planning u de dag ervoor.'"] },
-        { at: "assist", tag: "let-op", say: "De kern mag anders geformuleerd worden, maar er komen **geen feiten, termijnen, bedragen of voorwaarden** bij. Het concept is een voorstel." },
+        {
+          at: "assist",
+          flow: [["triage", "assist", "event"]],
+          wp: { focus: "klant", do: [{ v: "people" }, { v: "show", doc: "gesprek" }, { v: "mark", target: "gesprek:2", tone: "ok" }] },
+          say: "Een klant belt over de monteur voor zijn ketel. Het gesprek staat als tekst op het scherm, en de triage kiest de toonstand: **wachtend**, want hij maakte vorige week al een afspraak.",
+        },
+        {
+          at: "kennis",
+          flow: [["kennis", "assist", "data"]],
+          state: { kennis: "ok" },
+          tag: "definitie",
+          wp: { focus: "assistent", do: [{ v: "show", doc: "kern" }, { v: "show", doc: "concept", at: 0 }, { v: "carry", from: "kern:0", to: "concept:1" }, { v: "mark", target: "kern:0", tone: "ok" }, { v: "mark", target: "kern:1", tone: "ok" }, { v: "carry", from: "kern:2", to: "concept:2" }, { v: "mark", target: "kern:2", tone: "ok" }] },
+          say: "Uit de kennisbank komt de **vaste kern**: het antwoord, met voorwaarden en grens. De assistent zet hem in het concept en mag hem alleen anders formuleren.",
+          lines: ["Kern: het vaste antwoord per onderwerp", "**Schil**: de zin eromheen die bij de toonstand past"],
+        },
+        {
+          at: "assist",
+          flow: [["assist", "medewerker", "response"]],
+          state: { assist: "ok", medewerker: "busy" },
+          tag: "voorbeeld",
+          wp: { focus: "assistent", do: [{ v: "write", target: "concept:0" }, { v: "mark", target: "concept:1", tone: "ok" }, { v: "mark", target: "concept:2", tone: "ok", note: "Kern klopt" }] },
+          say: "Bovenaan komt de schil: bij 'wachtend' één zin die het wachten erkent. De twee kernregels zeggen nog precies wat de kennisbank zegt.",
+          lines: ["Schil: 'Ik snap dat u hier al even op wacht.'", "Kern: 'De monteur komt op de dag die u met de planning afspreekt, tussen 8 en 12 uur.'", "Kern: 'Kan het niet doorgaan, dan belt de planning u de dag ervoor.'"],
+        },
+        {
+          at: "assist",
+          tag: "let-op",
+          wp: { focus: "assistent", do: [{ v: "write", target: "concept:3" }, { v: "mark", target: "concept:3", tone: "warn", note: "Staat niet in de kern" }] },
+          say: "Dan voegt de assistent iets toe: **geen voorrijkosten**. Dat staat nergens in de kern. De kern mag anders geformuleerd worden, maar er komen geen feiten, termijnen, bedragen of voorwaarden bij.",
+          lines: ["'U betaalt geen voorrijkosten.' Klinkt vriendelijk, maar niemand heeft het goedgekeurd."],
+        },
       ],
     },
     {
@@ -186,10 +217,43 @@ export const kccAgentAssistScene = buildScene({
       lead: "Hier leest de medewerker het voorstel, past het aan en zegt het antwoord zelf. Daarna wordt het gesprek vastgelegd in het klantsysteem.", intro: ["Het voorstel staat op het scherm, maar de klant hoort het nog niet. De medewerker leest, past aan en zegt het antwoord zelf.", "Dat is **human-in-the-loop**: een mens zit in de keten en beslist voordat er iets naar de klant gaat. Daarna legt het CRM, het systeem waarin je klantcontact bijhoudt, vast wat er speelde."],
       takeaway: "De medewerker is altijd de **laatste schakel**, en het CRM onthoudt wat er speelde.",
       takeawayNote: "Noteer elke keer dat een medewerker een concept aanpast **waarom**: een ontbrekend feit of een verkeerde toon. Zo weet je welke kennisbankregel of openingszin je moet repareren, en hoeft een collega de klant later **niets opnieuw** te vragen.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de medewerker beslist, met een keuze en haar gevolg.
       story: [
-        { at: "medewerker", flow: [["medewerker", "klant", "response"]], state: { medewerker: "ok", assist: "idle" }, highlight: ["medewerker"], say: "De medewerker leest het concept, past het aan en zegt het antwoord zelf. Dat heet **human-in-the-loop**: een mens beslist voordat er iets naar de klant gaat." },
-        { at: "medewerker", tag: "let-op", say: "Elke aanpassing heeft een oorzaak, en die repareer je **op één plek**.", lines: ["Ontbreekt een feit? Dan is de kennisbankregel onvolledig.", "Klopt de toon niet? Dan past de openingszin niet bij de toonstand."] },
-        { at: "crm", flow: [["medewerker", "crm", "data"]], state: { crm: "ok" }, tag: "voorbeeld", say: "Het gesprek en een korte samenvatting gaan het **CRM** in, het systeem waarin je klantcontact bijhoudt. Een collega hoeft de klant later niets opnieuw te vragen.", lines: ["Vraag: wanneer komt de monteur voor de ketel", "Toonstand: wachtend", "Gezegd: afgesproken dag tussen 8 en 12 uur, planning belt bij uitstel", "Aangepast: openingszin, de klant noemde de afspraak van vorige week"] },
+        {
+          at: "medewerker",
+          flow: [["medewerker", "klant", "response"]],
+          state: { medewerker: "ok", assist: "idle" },
+          highlight: ["medewerker"],
+          tag: "vraag",
+          wp: {
+            focus: "assistent",
+            wait: {
+              kind: "pick",
+              prompt: "Wat doet Sanne met dit concept?",
+              options: [
+                { label: "Voorlezen zoals het staat", verdict: "Liever niet", tone: "error", text: "Dan belooft Sanne geen voorrijkosten, wat niemand heeft goedgekeurd. En de klant hoort niet dat zij zijn afspraak van vorige week kent. De assistent is dan de verzender.", do: [{ v: "mark", target: "concept:3", tone: "error", note: "Belofte zonder grond" }] },
+                { label: "Aanpassen, zelf zeggen", verdict: "Goed", tone: "ok", focus: "medewerker", text: "Sanne schrapt de voorrijkosten, noemt de afspraak van vorige week en zegt het antwoord in haar eigen woorden. Zij is de laatste schakel, niet de assistent.", do: [{ v: "show", doc: "gezegd", at: 700 }, { v: "write", target: "gezegd", at: 1400 }] },
+              ],
+            },
+          },
+          say: "Het concept staat op het scherm van Sanne. Zij **beslist** wat de klant hoort: dat heet human-in-the-loop. Wat doet ze ermee? Kies bij het concept. Je kunt daarna ook de andere keuze bekijken.",
+        },
+        {
+          at: "medewerker",
+          tag: "let-op",
+          wp: { focus: "medewerker", do: [{ v: "show", doc: "crm" }, { v: "write", target: "crm:2" }, { v: "write", target: "crm:3" }, { v: "mark", target: "crm:3", tone: "warn", note: "Melden bij eigenaar kern" }] },
+          say: "Elke aanpassing heeft een oorzaak, en die repareer je **op één plek**. Sanne noteert wat ze veranderde. De geschrapte zin meldt ze bij de eigenaar van de kern.",
+          lines: ["Staat er iets in dat niet in de kern staat, of ontbreekt een feit? Dan gaat het naar de eigenaar van de kennisbankregel.", "Klopt de toon niet? Dan past de openingszin niet bij de toonstand."],
+        },
+        {
+          at: "crm",
+          flow: [["medewerker", "crm", "data"]],
+          state: { crm: "ok" },
+          tag: "voorbeeld",
+          wp: { focus: "medewerker", do: [{ v: "write", target: "crm:0" }, { v: "write", target: "crm:1" }, { v: "mark", target: "crm:0", tone: "ok" }, { v: "mark", target: "crm:1", tone: "ok", note: "Opgeslagen" }] },
+          say: "Het gesprek en een korte samenvatting gaan het **CRM** in, het systeem waarin je klantcontact bijhoudt. Een collega hoeft de klant later niets opnieuw te vragen.",
+          lines: ["Vraag: wanneer komt de monteur voor de ketel", "Toonstand: wachtend", "Aangepast: openingszin, de klant noemde de afspraak van vorige week", "Geschrapt: de zin over voorrijkosten, gemeld bij de eigenaar"],
+        },
       ],
     },
     {

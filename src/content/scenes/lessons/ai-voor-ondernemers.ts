@@ -1,4 +1,5 @@
 import { buildScene } from "../patterns";
+import { vanDijkKantoorWerkplek } from "@/content/workplaces/van-dijk-kantoor";
 
 /**
  * Scènes voor de lessen van cursus 01 · AI voor ondernemers die nog geen
@@ -1310,6 +1311,7 @@ export const kiesJeEigenStandaardtoolScene = buildScene({
 
 /** Module 4 · Bedrijfsvoering, administratie en onderzoek (read). Vergelijking: lezen of narekenen. */
 export const operationsAdministratieEnResearchScene = buildScene({
+  workplace: vanDijkKantoorWerkplek,
   id: "operations-administratie-en-research",
   title: "Bedrijfsvoering, administratie en onderzoek",
   opening: {
@@ -1403,10 +1405,53 @@ export const operationsAdministratieEnResearchScene = buildScene({
       intro: ["**Samenvatten** maakt van een lange mailwisseling of een gesprek een kort overzicht. **Structureren** zet losse tekst in een vaste vorm, zoals een ingesproken bericht in een werkbon. Beide zijn taalwerk dat je door te lezen kunt controleren.", "Er hoort één regel bij: **wat ontbreekt, blijft leeg**. Anders vult een taalmodel een leeg veld met iets wat waarschijnlijk klinkt, zoals een typenummer dat de monteur nooit noemde."],
       takeaway: "Typenummers en aantallen gemarkeerd, en wat ontbreekt **blijft leeg**.",
       takeawayNote: "Zet in elke instructie voor samenvatten of structureren: **laat leeg wat ontbreekt** en markeer wat onzeker is. Ga je op de samenvatting beslissen, lees dan het origineel.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de werkbon zelf in beeld. De diagramacties
+      // blijven, zodat het model in de volgende stappen dezelfde toestand heeft.
       story: [
-        { at: "notities", flow: [["notities", "assistent", "data"]], state: { notities: "ok" }, tag: "definitie", say: "**Samenvatten** geeft overzicht van lange mails en gesprekken. **Structureren** zet losse tekst in een vaste vorm, zoals een werkbon." },
-        { at: "resultaat", flow: [["assistent", "resultaat", "response"]], state: { resultaat: "ok" }, tag: "voorbeeld", say: "Het spraakbericht van een monteur, als werkbon.", lines: ["Klant: familie Bakker, Leusden. Werk: cv-ketel vervangen", "Ketel: type HR 28 [controleer]", "Radiatorkranen vervangen: 4 [controleer]", "Handtekening klant: (leeg)"] },
-        { at: "resultaat", tag: "let-op", say: "Twee regels: ontbreekt iets, **laat het dan leeg**. En ga je op een samenvatting beslissen, lees dan het origineel." },
+        {
+          at: "notities",
+          flow: [["notities", "assistent", "data"]],
+          state: { notities: "ok" },
+          tag: "definitie",
+          wp: { focus: "werkbon", do: [{ v: "people" }, { v: "show", doc: "bericht" }] },
+          say: "Een monteur van Van Dijk spreekt na een klus een bericht in. **Structureren** zet zulke losse tekst in een vaste vorm, zoals een werkbon. **Samenvatten** maakt van lange mails een kort overzicht.",
+        },
+        {
+          at: "resultaat",
+          flow: [["assistent", "resultaat", "response"]],
+          state: { resultaat: "ok" },
+          tag: "voorbeeld",
+          wp: { focus: "werkbon", do: [{ v: "show", doc: "werkbon" }, { v: "carry", from: "bericht:0", to: "werkbon:0" }, { v: "carry", from: "bericht:1", to: "werkbon:1" }, { v: "carry", from: "bericht:2", to: "werkbon:2" }] },
+          say: "De assistent zet wat de monteur zei in het vaste format van de werkbon, veld voor veld. Klant en werk staan letterlijk in het bericht. Dat controleer je door te lezen.",
+        },
+        {
+          at: "resultaat",
+          tag: "let-op",
+          wp: { focus: "werkbon", do: [{ v: "mark", target: "bericht:2", tone: "warn" }, { v: "mark", target: "werkbon:2", tone: "warn", note: "Typenummer nalezen", at: 0 }] },
+          say: "De monteur zei 'HR 28, denk ik'. Typenummers en aantallen krijgen daarom **[controleer]**. Die regel lees je na voordat je iets bestelt of factureert.",
+        },
+        {
+          at: "resultaat",
+          tag: "let-op",
+          wp: { focus: "werkbon", do: [{ v: "write", target: "werkbon:3" }, { v: "mark", target: "werkbon:3", tone: "ok", note: "Leeg, niet verzonnen" }] },
+          say: "De klant was al weg, dus er is geen handtekening. Het veld **blijft leeg**. Zonder die regel vult een taalmodel in wat waarschijnlijk klinkt, zoals 'akkoord'.",
+        },
+        {
+          at: "resultaat",
+          tag: "vraag",
+          wp: {
+            focus: "werkbon",
+            wait: {
+              kind: "pick",
+              prompt: "De werkbon gaat naar de facturatie. Wat doe je?",
+              options: [
+                { label: "Meteen factureren", verdict: "Liever niet", tone: "error", text: "Dan staat er misschien een verkeerde ketel op de factuur. De monteur zei 'denk ik'. Ga je op een samenvatting beslissen, lees dan eerst het origineel.", do: [{ v: "mark", target: "werkbon:2", tone: "error", note: "Niet nagelezen" }] },
+                { label: "Eerst nalezen", verdict: "Goed", tone: "ok", text: "Je legt de werkbon naast het bericht. Klant en werk kloppen; alleen het typenummer is onzeker, dat vraag je de monteur. Zo controleer je de werkbon in een minuut.", do: [{ v: "mark", target: "werkbon:0", tone: "ok" }, { v: "mark", target: "werkbon:1", tone: "ok", note: "Nagelezen: klopt" }] },
+              ],
+            },
+          },
+          say: "Ga je op een samenvatting beslissen, lees dan het origineel. **Wat doe je met deze werkbon?** Kies bij de werkbon. Je kunt daarna ook de andere keuze bekijken.",
+        },
       ],
     },
     {
@@ -1427,10 +1472,54 @@ export const operationsAdministratieEnResearchScene = buildScene({
       intro: ["Facturen koppelen aan betalingen lijkt op structureren: twee lijsten, en bij elke factuur de juiste betaling zoeken. In de boekhouding heet dat **afletteren**. Maar het resultaat is alleen goed als elk bedrag exact klopt.", "Een taalmodel **rekent niet**; het voorspelt een bedrag dat eruitziet als het juiste. Meestal klopt dat. Kijk wat er bij Van Dijk gebeurde toen het een keer niet klopte."],
       takeaway: "Een fout bedrag ziet er **net zo netjes** uit als een goed bedrag. 'Meestal goed' is in een boekhouding niet genoeg.",
       takeawayNote: "Laat een assistent nooit bedragen koppelen, optellen of narekenen in je boekhouding. Een fout ziet er net zo netjes uit als een goed bedrag, en je vindt hem pas bij de **afsluiting**.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de koppelingen zelf in beeld.
       story: [
-        { at: "facturen", show: ["facturen"], tag: "voorbeeld", say: "Van Dijk liet de assistent inkoopfacturen koppelen aan betalingen op de bankafschriften. Dat ging meestal goed.", lines: ["Brink € 1.248,50 aan Brink € 1.248,50: klopt", "Sanitair Oost € 612,00 aan Sanitair Oost € 612,00: klopt", "Brink € 845,20 aan Technoparts € 845,25: klopt niet"] },
-        { at: "facturen", state: { facturen: "error", assistent: "warn" }, tag: "let-op", say: "De foute koppeling zag er **net zo netjes** uit als de goede. De medewerker zag het pas bij de kwartaalafsluiting." },
-        { at: "assistent", tag: "definitie", say: "Een taalmodel **voorspelt een bedrag** dat eruitziet als de juiste som. Of het exact klopt, zie je niet door te lezen." },
+        {
+          at: "facturen",
+          show: ["facturen"],
+          tag: "voorbeeld",
+          wp: {
+            focus: "kantoor",
+            do: [{ v: "show", doc: "facturen" }, { v: "show", doc: "bank", at: 0 }, { v: "scan", a: "facturen", b: "bank", to: 4 }, { v: "mark", target: "facturen:3", tone: "ok" }, { v: "mark", target: "bank:3", tone: "ok", note: "Ziet er goed uit", at: 3900 }],
+          },
+          say: "Van Dijk liet de assistent inkoopfacturen koppelen aan betalingen op het bankafschrift. De medewerker leest de koppelingen regel voor regel na. Alle vier zien er goed uit. De bedragen zijn verzonnen.",
+        },
+        {
+          at: "facturen",
+          state: { facturen: "error", assistent: "warn" },
+          tag: "let-op",
+          wp: { focus: "kantoor", do: [{ v: "mark", target: "facturen:3", tone: "error" }, { v: "mark", target: "bank:3", tone: "error", note: "Andere leverancier", at: 0 }] },
+          say: "Pas bij de kwartaalafsluiting blijkt regel vier fout: een factuur van Brink, gekoppeld aan een betaling van **Technoparts**, 5 cent verschil. Op het scherm zag die koppeling er net zo netjes uit als de rest.",
+        },
+        {
+          at: "assistent",
+          tag: "definitie",
+          wp: {
+            focus: "kantoor",
+            wait: {
+              kind: "pick",
+              prompt: "Wie koppelt voortaan facturen aan betalingen?",
+              options: [
+                { label: "Assistent, met steekproef", verdict: "Liever niet", tone: "error", text: "Een steekproef vindt 845,20 tegen 845,25 alleen als je precies die regel pakt. Een bedrag controleer je niet door te lezen, en in een boekhouding moet elke koppeling kloppen.", do: [] },
+                {
+                  label: "Het boekhoudpakket",
+                  verdict: "Goed",
+                  tone: "ok",
+                  focus: "pakket",
+                  text: "Het pakket vergelijkt bedragen exact en geeft elke keer hetzelfde antwoord. De factuur van Brink zonder betaling blijft open, zodat iemand hem nakijkt.",
+                  do: [
+                    { v: "show", doc: "gekoppeld", at: 700 },
+                    { v: "mark", target: "gekoppeld:0", tone: "ok", at: 1400 },
+                    { v: "mark", target: "gekoppeld:1", tone: "ok", at: 1600 },
+                    { v: "mark", target: "gekoppeld:2", tone: "ok", at: 1800 },
+                    { v: "mark", target: "gekoppeld:3", tone: "warn", note: "Open: nakijken", at: 2000 },
+                  ],
+                },
+              ],
+            },
+          },
+          say: "Een taalmodel **voorspelt een bedrag** dat eruitziet als het juiste. Of het exact klopt, zie je niet door te lezen. Wie koppelt het voortaan? Kies bij de koppelingen.",
+        },
       ],
     },
     {

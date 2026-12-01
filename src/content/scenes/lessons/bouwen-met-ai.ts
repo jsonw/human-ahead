@@ -1,4 +1,5 @@
 import { buildScene } from "../patterns";
+import { vanDijkAanvragenWerkplek } from "@/content/workplaces/van-dijk-aanvragen";
 
 /**
  * Scènes voor de lessen van cursus 07 · Bouwen met AI die nog geen scène hadden (visual-first, golf 5).
@@ -278,6 +279,7 @@ export const grenzenTechnischeSchuldEnBeveiligingScene = buildScene({
 
 /** Module 2 · Van prompt naar werkende app (watch-me-build). */
 export const vanPromptNaarWerkendeAppScene = buildScene({
+  workplace: vanDijkAanvragenWerkplek,
   id: "van-prompt-naar-werkende-app",
   title: "Van prompt naar werkende app",
   opening: {
@@ -472,10 +474,70 @@ export const vanPromptNaarWerkendeAppScene = buildScene({
       ],
       takeaway: "Een lijst die goed filtert, bewijst niets over de database. **Probeer wat niet mag**, ook via de URL.",
       takeawayNote: "Een nette lijst geeft een vals gevoel van veiligheid. Doe bij elke app een **negatieve test**: log in als de ene gebruiker en plak de URL van een rij van de ander.",
+      // Werkplek (Visual Storytelling 2.0, 01-12-2026): de negatieve test zelf in beeld, met wat wel
+      // en wat niet controleert. De diagramacties blijven, zodat ronde 4 dezelfde toestand heeft.
       story: [
-        { at: "monteurs", flow: [["monteurs", "app", "request"]], tag: "voorbeeld", say: "Als monteur A maken we een aanvraag. Als monteur B zien we die niet in de lijst. Goed.", lines: ["1. Als monteur A een aanvraag maken", "2. Als monteur B: de aanvraag van A staat niet in de lijst"] },
-        { at: "app", flow: [{ from: "app", to: "tabel", kind: "exchange", tone: "error" }], state: { app: "warn", monteurs: "warn" }, tag: "voorbeeld", say: "Dan plakken we als monteur B de URL van de aanvraag van A. **De pagina laadt, met alle gegevens**.", lines: ["3. Als monteur B de URL van de aanvraag van A plakken", "4. De pagina laadt, met alle gegevens van A"] },
-        { at: "tabel", state: { tabel: "error" }, highlight: ["tabel"], tag: "let-op", say: "De lijst filterde in de app, maar het detailscherm haalde de aanvraag rechtstreeks op. Beveiligers noemen dit een **IDOR**: bij andermans gegevens komen door alleen een nummer in de URL te veranderen." },
+        {
+          at: "monteurs",
+          flow: [["monteurs", "app", "request"]],
+          tag: "voorbeeld",
+          wp: { focus: "monteur-a", do: [{ v: "people" }, { v: "show", doc: "nieuw" }, { v: "write", target: "nieuw:0" }, { v: "write", target: "nieuw:1" }, { v: "write", target: "nieuw:2" }, { v: "write", target: "nieuw:3" }] },
+          say: "We testen met de testaccounts. Als monteur A maken we aanvraag #62: vier radiatorkranen voor een klus aan de Dorpsstraat. De aanvraag krijgt een eigen adres in de app. Klus en nummers zijn verzonnen.",
+          lines: ["1. Als monteur A een aanvraag maken"],
+        },
+        {
+          at: "monteurs",
+          tag: "voorbeeld",
+          wp: { focus: "monteur-b", do: [{ v: "show", doc: "lijst" }, { v: "mark", target: "lijst:0", tone: "ok" }, { v: "mark", target: "lijst:1", tone: "ok", note: "Alleen eigen aanvragen" }] },
+          say: "Als monteur B zie je alleen je eigen aanvragen, #61 en #64. Aanvraag #62 staat er niet in. Goed. Maar een lijst die netjes filtert, **bewijst nog niets**.",
+          lines: ["2. Als monteur B: de aanvraag van A staat niet in de lijst"],
+        },
+        {
+          at: "app",
+          flow: [{ from: "app", to: "tabel", kind: "exchange", tone: "error" }],
+          state: { app: "warn", monteurs: "warn" },
+          tag: "voorbeeld",
+          wp: { focus: "monteur-b", do: [{ v: "show", doc: "detail" }, { v: "write", target: "detail:0" }, { v: "write", target: "detail:1" }, { v: "write", target: "detail:2" }, { v: "write", target: "detail:3" }, { v: "mark", target: "detail:1", tone: "error", note: "Aanvraag van monteur A" }] },
+          say: "Dan de **negatieve test**: je probeert bewust wat niet mag. Als monteur B plakken we het adres van #62 in de browser. De pagina laadt, met alle gegevens van monteur A.",
+          lines: ["3. Als monteur B de URL van de aanvraag van A plakken", "4. De pagina laadt, met alle gegevens van A"],
+        },
+        {
+          at: "tabel",
+          state: { tabel: "error" },
+          highlight: ["tabel"],
+          tag: "let-op",
+          wp: {
+            focus: "database",
+            do: [
+              { v: "show", doc: "tabel" },
+              { v: "show", doc: "controle", at: 0 },
+              { v: "mark", target: "tabel:1", tone: "error" },
+              { v: "write", target: "controle:0" },
+              { v: "mark", target: "controle:0", tone: "ok" },
+              { v: "write", target: "controle:1" },
+              { v: "mark", target: "controle:1", tone: "error" },
+              { v: "write", target: "controle:2" },
+              { v: "mark", target: "controle:2", tone: "error", note: "Database weigert niets" },
+            ],
+          },
+          say: "De lijst filterde **in de app**, maar het detailscherm haalde #62 rechtstreeks uit de database, en die weigerde niets. Beveiligers noemen dit een **IDOR**: bij andermans gegevens komen door een nummer in de URL.",
+        },
+        {
+          at: "tabel",
+          tag: "vraag",
+          wp: {
+            focus: "database",
+            wait: {
+              kind: "pick",
+              prompt: "Waar leg je de regel voor lezen vast?",
+              options: [
+                { label: "Filter in het detailscherm", verdict: "Te smal", tone: "warn", text: "Dan is dit scherm dicht, maar elk nieuw scherm heeft hetzelfde gat. Een filter in de app werkt per scherm, en wat de app doet, kan een gebruiker omzeilen.", do: [{ v: "mark", target: "controle:0", tone: "warn", note: "Een filter werkt per scherm" }] },
+                { label: "Policy in de database", verdict: "Goed", tone: "ok", text: "Een regel voor lezen in de database geldt voor elk scherm, ook voor schermen die later komen. Dat bouwen we in ronde 4.", do: [{ v: "write", target: "controle:3" }, { v: "mark", target: "controle:3", tone: "ok", note: "Geldt voor elk scherm" }] },
+              ],
+            },
+          },
+          say: "Een monteur mag alleen zijn eigen aanvragen lezen. **Waar leg je die regel vast?** Kies een antwoord. Je kunt daarna ook de andere keuze bekijken.",
+        },
       ],
       focus: ["monteurs", "app", "tabel"],
     },
