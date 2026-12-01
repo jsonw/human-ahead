@@ -18,11 +18,11 @@ export function ProgressPanel({ courseSlug, courseTitle, modules, done, total, n
   return (
     <div className="relative">
     <details className="group">
-      <summary className="surface-outline flex cursor-pointer list-none items-center justify-between gap-3 rounded-[8px] px-2.5 py-2 transition-colors hover:border-edge [&::-webkit-details-marker]:hidden" aria-label={`Bekijk je voortgang: ${done} van ${total} lessen afgerond`}>
-        <span className="eyebrow">Je voortgang</span>
-        <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] tabular-nums text-fg-muted font-medium">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-[8px] bg-tint-lavender px-2.5 py-2 text-ink-lavender transition-colors hover:brightness-[0.97] [&::-webkit-details-marker]:hidden" aria-label={`Bekijk je voortgang: ${done} van ${total} lessen afgerond`}>
+        <span className="eyebrow !text-ink-lavender">Je voortgang</span>
+        <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] tabular-nums text-ink-lavender font-medium">
           {done} / {total}
-          <ChevronUp className="size-3.5 text-fg-subtle transition-transform group-open:rotate-180" aria-hidden />
+          <ChevronUp className="size-3.5 text-ink-lavender transition-transform group-open:rotate-180" aria-hidden />
         </span>
       </summary>
 
