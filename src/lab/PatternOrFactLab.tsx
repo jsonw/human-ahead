@@ -141,7 +141,7 @@ export function PatternOrFactLab() {
     >
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Begin">
         {PATTERN_PROMPTS.map((p, i) => (
-          <button key={p.id} type="button" onClick={() => reset(i)} aria-pressed={i === index} className={i === index ? "rounded-full bg-bg-inverse px-3 py-1 text-[12px] font-medium text-fg-inverse" : "rounded-full border border-line bg-bg-elevated px-3 py-1 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"}>
+          <button key={p.id} type="button" onClick={() => reset(i)} aria-pressed={i === index} className={i === index ? "rounded-full bg-bg-inverse px-3 py-1 text-[12px] font-medium text-fg-inverse" : "rounded-full bg-bg-elevated px-3 py-1 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"}>
             {p.label}
           </button>
         ))}
@@ -192,7 +192,7 @@ export function PatternOrFactLab() {
         </div>
         <div className="space-y-4">
           <Slider label="Temperatuur" value={temperature} min={0} max={2} step={0.1} onChange={setTemperature} format={(v) => v.toFixed(1)} hint="0: altijd het waarschijnlijkste. Hoger: ook een minder waarschijnlijk vervolg kan winnen. Geen van beide maakt het waarder." />
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-[10px] border border-line bg-bg-elevated px-3 py-2.5 font-mono text-[12px]">
+          <dl className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-[10px] bg-bg-elevated px-3 py-2.5 font-mono text-[12px]">
             <dt className="text-fg-subtle">hoogste kans</dt>
             <dd className="text-right tabular-nums">{Math.round(Math.max(...dist) * 100)}%</dd>
             <dt className="text-fg-subtle">met bron</dt>

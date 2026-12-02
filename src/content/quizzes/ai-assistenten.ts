@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/ai-assistenten.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/ai-assistenten.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "drie-manieren-context": {
     questions: [
@@ -36,6 +36,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "c",
         why: "Zonder het kopje Afgekeurd weet het nieuwe gesprek niet dat de winactie al was afgewezen, en stelt het hem opnieuw voor.",
+      },
+      {
+        id: "q4",
+        prompt: "Je twijfelt of een stuk materiaal als bijlage of in projectkennis hoort. Wat kies je?",
+        options: [
+          { id: "a", label: "Een bijlage, dat is de veilige keuze bij twijfel" },
+          { id: "b", label: "Projectkennis, dan hoef je het niet meer te plakken" },
+          { id: "c", label: "Een gespreksstatus, die neemt het mee naar later" },
+        ],
+        answer: "a",
+        why: "Iets ten onrechte vastzetten in een project kost je later meer dan iets een keer te veel plakken. Daarom is de bijlage bij twijfel de veilige keuze.",
+      },
+      {
+        id: "q5",
+        prompt: "Je hebt een rapport van veertig pagina's, maar je vraag gaat over één hoofdstuk. Hoe geef je het mee?",
+        options: [
+          { id: "a", label: "Het hele rapport als bijlage, dan mist het model niets" },
+          { id: "b", label: "Alleen het hoofdstuk waar je vraag over gaat, als bijlage" },
+          { id: "c", label: "Het hele rapport in projectkennis, dan staat het altijd klaar" },
+        ],
+        answer: "b",
+        why: "Ook een bijlage neemt ruimte in het venster in, en bij een groot bestand krijgt niet elk deel evenveel aandacht. Geef alleen het deel mee waar je vraag over gaat.",
+      },
+      {
+        id: "q6",
+        prompt: "Het model maakt een gespreksstatus van je lange gesprek over de nieuwsbrief. Wat doe je voordat je hem in een nieuw gesprek plakt?",
+        options: [
+          { id: "a", label: "Niets, het model heeft het hele gesprek gezien" },
+          { id: "b", label: "Hem inkorten tot alleen Besloten en Volgende stap" },
+          { id: "c", label: "Hem nalezen, want ook het model kan iets gemist hebben" },
+        ],
+        answer: "c",
+        why: "In een lang gesprek raakt het begin uit beeld, ook voor het model dat de status schrijft. Lees hem dus na voordat je ermee verdergaat.",
+      },
+      {
+        id: "q7",
+        prompt: "Vorige week legde je in een ander gesprek uitgebreid uit hoe je bedrijf werkt. Wat weet het model daar vandaag van, in een nieuw gesprek?",
+        options: [
+          { id: "a", label: "De hoofdlijnen, omdat het dezelfde assistent is" },
+          { id: "b", label: "Niets, tenzij het in projectkennis of een bijlage staat" },
+          { id: "c", label: "Alles, zolang je met hetzelfde account werkt" },
+        ],
+        answer: "b",
+        why: "Het model ziet alleen wat in het contextvenster staat. Wat je vorige week in een ander gesprek uitlegde, staat daar niet vanzelf in.",
       },
     ],
   },
@@ -74,6 +118,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "b",
         why: "Met een kader kijkt het model naar vaste punten die je kunt nakijken. Zo liet het huurcontract in de les ook zien wat ontbrak.",
       },
+      {
+        id: "q4",
+        prompt: "Je laat een mail inkorten tot hooguit 80 woorden, met de prijsafspraak van € 1.250 erin. Wat controleer je als eerste?",
+        options: [
+          { id: "a", label: "Of de toon nog vriendelijk genoeg is" },
+          { id: "b", label: "Of prijs en datum er letterlijk in staan" },
+          { id: "c", label: "Of de mail precies 80 woorden telt" },
+        ],
+        answer: "b",
+        why: "Een model herformuleert graag, ook als dat niet mag. Daarom kijk je eerst of de vaste delen, zoals € 1.250 en 12 december, er letterlijk in staan.",
+      },
+      {
+        id: "q5",
+        prompt: "Je laat de assistent een huurcontract nalopen met per punt een citaat. Wat doe je met die citaten?",
+        options: [
+          { id: "a", label: "Je zoekt ze zelf op in het contract" },
+          { id: "b", label: "Je neemt ze over, ze staan tussen aanhalingstekens" },
+          { id: "c", label: "Je vraagt het model of de citaten kloppen" },
+        ],
+        answer: "a",
+        why: "Een model kan een zin in eigen woorden navertellen en hem toch als citaat presenteren. Controleer de citaten dus zelf in het contract.",
+      },
+      {
+        id: "q6",
+        prompt: "Waarom zet je een getal in je opdracht, zoals 'hooguit vijf regels'?",
+        options: [
+          { id: "a", label: "Dan werkt het model zorgvuldiger en preciezer" },
+          { id: "b", label: "Dan neemt het antwoord minder ruimte in het venster in" },
+          { id: "c", label: "Het model krijgt een grens en jij een snelle controle" },
+        ],
+        answer: "c",
+        why: "Een getal zegt het model hoe ver het moet gaan, en jij ziet in één oogopslag of de output klopt. In de les kwam dat terug bij 80 woorden en vijf regels.",
+      },
+      {
+        id: "q7",
+        prompt: "Je laat een verslag samenvatten voor de eigenaar die morgen beslist. Welke laatste regel laat het model ook naar de gaten kijken?",
+        options: [
+          { id: "a", label: "'Maak de samenvatting zo volledig mogelijk.'" },
+          { id: "b", label: "'Sluit af met wat de eigenaar nog moet weten.'" },
+          { id: "c", label: "'Zet de belangrijkste punten bovenaan.'" },
+        ],
+        answer: "b",
+        why: "Een samenvatting laat alleen zien wat er staat. Met de vraag wat de eigenaar nog moet weten, kijkt het model ook naar wat ontbreekt.",
+      },
     ],
   },
   "vier-rondes": {
@@ -110,6 +198,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "b",
         why: "Na twee lussen wordt een tekst meestal niet beter, alleen anders. De les sloot af met een vaste lijst en dan stoppen.",
+      },
+      {
+        id: "q4",
+        prompt: "Je laat het model de punten uit de kritiekronde verwerken. Welke vervolgvraag werkt het best?",
+        options: [
+          { id: "a", label: "'Herschrijf de mail met deze punten erin.'" },
+          { id: "b", label: "'Pas punt 1, 2 en 4 aan. Houd de rest gelijk.'" },
+          { id: "c", label: "'Maak er een nieuwe, betere versie van.'" },
+        ],
+        answer: "b",
+        why: "Zonder 'houd de rest gelijk' herschrijft het model ook wat al goed was. Concept en kritiek staan nog in het venster, dus een korte vervolgvraag is genoeg.",
+      },
+      {
+        id: "q5",
+        prompt: "Het model merkt op dat er nergens sorry in de mail staat; jij had dat niet genoteerd. Wat doe je?",
+        options: [
+          { id: "a", label: "Je beoordeelt het zelf, want jij kent de klant" },
+          { id: "b", label: "Je neemt het meteen over, het model las als de klant" },
+          { id: "c", label: "Je laat het weg, want alleen jouw punten tellen" },
+        ],
+        answer: "a",
+        why: "Wat jullie allebei zien, gaat eruit. Wat alleen het model ziet, weeg jij af, want het model kent meneer Bakker niet.",
+      },
+      {
+        id: "q6",
+        prompt: "In de controleronde lees je het woord 'gegarandeerd' in de mail. Waarom let je daar extra op?",
+        options: [
+          { id: "a", label: "Het woord is te formeel voor een klantmail" },
+          { id: "b", label: "Het model gebruikt het pas als het zeker is" },
+          { id: "c", label: "Het model neemt het snel over uit klantmails" },
+        ],
+        answer: "c",
+        why: "Woorden als 'gegarandeerd' komen in klantmails vaak voor, dus het model gebruikt ze makkelijk. Jij vraagt je af of jullie dat echt kunnen waarmaken.",
+      },
+      {
+        id: "q7",
+        prompt: "Waarom controleer je in ronde 4 met een vaste lijst, in plaats van de mail nog eens helemaal te lezen?",
+        options: [
+          { id: "a", label: "Een lijst is sneller, en tijd telt in de laatste ronde" },
+          { id: "b", label: "Na drie rondes ken je de tekst en lees je over fouten heen" },
+          { id: "c", label: "Het model kan de lijst dan zelf voor je afvinken" },
+        ],
+        answer: "b",
+        why: "Na drie rondes ken je de tekst zo goed dat je over fouten heen leest. Een lijst met cijfers, namen, beloftes en de niet-lijst vangt wat je op gevoel had laten staan.",
       },
     ],
   },
@@ -148,6 +280,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Een correctie in het gesprek is morgen weg. Een regel in de instructie geldt voor elk gesprek, al blijf je de bedragen wel controleren.",
       },
+      {
+        id: "q4",
+        prompt: "Je hebt de kennislaag van je offerte-assistent ingericht. Hoe test je of hij het juiste prijsblad gebruikt?",
+        options: [
+          { id: "a", label: "Je vraagt de assistent welke bestanden hij heeft gelezen" },
+          { id: "b", label: "Je uploadt het prijsblad voor de zekerheid nog een keer" },
+          { id: "c", label: "Je vraagt de prijs per m² en kijkt of die uit prijsblad-2026 komt" },
+        ],
+        answer: "c",
+        why: "Stel een vraag waarvan je het antwoord kent. Komt het bedrag uit het actuele prijsblad, dan vindt de tool het juiste stuk.",
+      },
+      {
+        id: "q5",
+        prompt: "Mulder wil ook nieuwsbrieven laten schrijven. Hoe pak je dat aan?",
+        options: [
+          { id: "a", label: "Een aparte assistent, met eigen toon, bestanden en lijst" },
+          { id: "b", label: "In de offerte-assistent, één assistent houdt het overzichtelijk" },
+          { id: "c", label: "In de offerte-assistent, met de nieuwsbrieven in de kennislaag" },
+        ],
+        answer: "a",
+        why: "Een offerte-assistent en een nieuwsbrief-assistent hebben een andere toon, andere bestanden en een andere kwaliteitslijst. Alles in één geeft een instructie vol uitzonderingen.",
+      },
+      {
+        id: "q6",
+        prompt: "Je prijzen veranderen elk kwartaal. Waar zet je ze?",
+        options: [
+          { id: "a", label: "In de systeeminstructie, die staat bij elk gesprek vooraan" },
+          { id: "b", label: "In een kort prijsblad in de kennislaag" },
+          { id: "c", label: "In een map met alle offertes, daar vindt de tool ze vanzelf" },
+        ],
+        answer: "b",
+        why: "Alles in de systeeminstructie telt in elk gesprek mee, dus daar horen geen gegevens die vaak veranderen. Een kort, actueel prijsblad zoals prijsblad-2026 hoort in de kennislaag.",
+      },
+      {
+        id: "q7",
+        prompt: "Je zet 'Noem alleen prijzen uit het prijsblad; anders: op aanvraag' in de kwaliteitslijst. Wat verandert er aan je eigen controle?",
+        options: [
+          { id: "a", label: "Je kunt de bedragen voortaan overslaan" },
+          { id: "b", label: "Niets, je blijft de bedragen nakijken" },
+          { id: "c", label: "Je kijkt alleen nog naar 'op aanvraag'" },
+        ],
+        answer: "b",
+        why: "Een regel maakt de fout veel minder waarschijnlijk, maar niet onmogelijk. Houd de controle op bedragen in je werkwijze, ook als het een tijd goed gaat.",
+      },
     ],
   },
   "controle-drie-plekken": {
@@ -184,6 +360,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "c",
         why: "Die twee vragen kwamen terug in de check: een samenvatting voor jezelf vraagt minder controle dan een offerte aan een klant.",
+      },
+      {
+        id: "q4",
+        prompt: "Het concept gaat over de prijs, maar de klant vroeg vooral naar de planning. Op welke plek vang je dat?",
+        options: [
+          { id: "a", label: "Vooraf, bij het nakijken van de briefing" },
+          { id: "b", label: "Tussen, als je het concept op inhoud leest" },
+          { id: "c", label: "Achteraf, bij de laatste blik voor verzending" },
+        ],
+        answer: "b",
+        why: "Achteraf lees je een nette mail en let je op bedrag, naam en datum. De keuze om met de startdatum van 3 februari te beginnen, maak je tussen.",
+      },
+      {
+        id: "q5",
+        prompt: "Je controleert elke offertemail direct nadat de assistent hem schreef. Wat maakt die controle scherper?",
+        options: [
+          { id: "a", label: "De mail twee keer achter elkaar lezen" },
+          { id: "b", label: "Het model vragen of de mail foutloos is" },
+          { id: "c", label: "Afstand: controleren na de lunch, niet meteen" },
+        ],
+        answer: "c",
+        why: "Met afstand tussen maken en controleren lees je minder wat je verwacht. Dat is een van de vier middelen tegen automation bias.",
+      },
+      {
+        id: "q6",
+        prompt: "Wat vraag je je af voordat de input naar het model gaat?",
+        options: [
+          { id: "a", label: "Briefing compleet, materiaal actueel, geen gevoelige gegevens?" },
+          { id: "b", label: "Is de toon vriendelijk genoeg en klopt de spelling overal?" },
+          { id: "c", label: "Beantwoordt het concept de vraag die de klant stelde?" },
+        ],
+        answer: "a",
+        why: "Een model geeft geen signaal als het met verkeerd materiaal werkt. Een fout die je vooraf vangt, zoals een oud prijsblad, hoeft nergens anders meer gevangen te worden.",
+      },
+      {
+        id: "q7",
+        prompt: "Bij een taak is het gevolg van een fout groot en is die fout niet terug te draaien. Wat is dan de sterkste controle?",
+        options: [
+          { id: "a", label: "Alle drie de controleplekken, plus een extra lezer" },
+          { id: "b", label: "Besluiten dat het model deze taak niet doet" },
+          { id: "c", label: "Een strengere systeeminstructie met meer regels" },
+        ],
+        answer: "b",
+        why: "Hoeveel controle past, hangt af van het gevolg en van hoe makkelijk het herstel is. Is een fout niet terug te draaien, dan is de sterkste controle dat het model de taak niet doet.",
       },
     ],
   },

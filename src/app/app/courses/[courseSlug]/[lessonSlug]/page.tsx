@@ -161,7 +161,7 @@ export default async function LessonPage({ params, searchParams }: PageProps<"/a
             prev: prev ? { href: `/app/courses/${course.slug}/${prev.slug}`, title: prev.title } : null,
             next: next ? { href: `/app/courses/${course.slug}/${next.slug}`, title: next.title } : null,
             quiz: isLastInModule && quizHref ? { href: quizHref, title: courseModule.title } : null,
-            // Een les met een afrondingsquiz rond je af met drie vragen (feedback 01-12-2026); de antwoorden
+            // Een les met een afrondingsquiz rond je af met zeven vragen, één per keer (feedback 02-12-2026); de antwoorden
             // blijven op de server. Daarna: wat je verdiende, wat je nu hebt en wat nu komt.
             complete: lessonQuiz ? (
               <LessonQuizFinish

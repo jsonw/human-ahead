@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/ai-assistent.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/ai-assistent.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "ai-assistent": {
     questions: [
@@ -36,6 +36,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "c",
         why: "Een nieuw gesprek begint met een nieuw venster. Geef je briefing opnieuw mee, of zet hem in een project dat hem bewaart.",
+      },
+      {
+        id: "q4",
+        prompt: "Je assistent kan op het web zoeken. Hoe komen die zoekresultaten bij het taalmodel?",
+        options: [
+          { id: "a", label: "Het model zoekt zelf en onthoudt wat het vindt" },
+          { id: "b", label: "Ze worden tijdens de training aan het model toegevoegd" },
+          { id: "c", label: "De tool eromheen zet ze in het contextvenster" },
+        ],
+        answer: "c",
+        why: "Het model zelf zoekt niets op. Zoeken op het web of bestanden lezen doet de tool eromheen, en ook die resultaten komen pas via het venster bij het model.",
+      },
+      {
+        id: "q5",
+        prompt: "Je plakt een rapport van tachtig pagina's en vraagt wat er op pagina drie staat. Het antwoord klopt niet. Wat doe je?",
+        options: [
+          { id: "a", label: "Alleen pagina drie meegeven, of het rapport in delen" },
+          { id: "b", label: "Dezelfde vraag nog eens, maar nauwkeuriger gesteld" },
+          { id: "c", label: "Een groter model kiezen dat lange teksten beter leest" },
+        ],
+        answer: "a",
+        why: "Een lange input wordt niet overal even goed gelezen; een deel kan wegvallen of minder aandacht krijgen. Het model vult het gat dan met iets aannemelijks, zoals de dalende omzet.",
+      },
+      {
+        id: "q6",
+        prompt: "Waarom geeft Schildersbedrijf Bos een eerdere offerte mee bij de briefing?",
+        options: [
+          { id: "a", label: "Zodat het model de prijzen van toen kan hergebruiken" },
+          { id: "b", label: "Het model neemt de aanhef, lengte en stijl ervan over" },
+          { id: "c", label: "Zonder voorbeeld schrijft het model geen offerte" },
+        ],
+        answer: "b",
+        why: "Werken met een paar voorbeelden heet few-shot prompting. Het model neemt patronen over uit wat het ziet: de aanhef, de lengte en hoe je een prijs noemt.",
+      },
+      {
+        id: "q7",
+        prompt: "De offertemail met briefing noemt € 485 uit je prijslijst. Moet je het bedrag dan nog controleren?",
+        options: [
+          { id: "a", label: "Niet nodig, met de prijslijst in het venster gaat het goed" },
+          { id: "b", label: "Wel, want het model kan een bedrag verkeerd overnemen" },
+          { id: "c", label: "Alleen als de klant later vragen stelt over de prijs" },
+        ],
+        answer: "b",
+        why: "Een goed venster maakt fouten veel minder waarschijnlijk, maar niet onmogelijk. Het model kan een bedrag verkeerd overnemen of een belofte toevoegen, dus je controleert bedragen en planning.",
       },
     ],
   },

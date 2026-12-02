@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/vijf-lagen-webapp.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/vijf-lagen-webapp.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "vijf-lagen-webapp": {
     questions: [
@@ -24,6 +24,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Haal hem weg: deze sleutel omzeilt alle policies en hoort alleen op de server" }, { id: "b", label: "Prima: de policies in de database beperken wat deze sleutel kan doen" }, { id: "c", label: "Prima: alleen ingelogde gebruikers kunnen de pagina met de sleutel openen" }],
         answer: "a",
         why: "De secret key omzeilt alle policies. Met het voorvoegsel NEXT_PUBLIC_ komt hij in de browser terecht, en daar kan iedereen hem lezen.",
+      },
+      {
+        id: "q4",
+        prompt: "Noor is ontwerper bij Studio Noord en past de URL aan om het project van een collega te openen. De policy in de database staat goed. Wat krijgt ze terug?",
+        options: [{ id: "a", label: "Het project van haar collega, omdat de URL rechtstreeks naar dat project wijst" }, { id: "b", label: "Een foutmelding van de frontend, omdat die de aangepaste URL herkent" }, { id: "c", label: "Alleen haar eigen projecten, omdat de database andere rijen niet teruggeeft" }],
+        answer: "c",
+        why: "De controle zit op de server en in de database, waar Noor niet bij kan. In de les kreeg ze ook met een aangepaste URL alleen haar eigen projecten terug.",
+      },
+      {
+        id: "q5",
+        prompt: "Stel dat zowel de frontend als de backend een fout bevat in wie wat mag zien. Wat houdt dan nog tegen dat Noor andermans projecten ziet?",
+        options: [{ id: "a", label: "De policy in de database, die alleen toegestane rijen teruggeeft" }, { id: "b", label: "Het token van Noor, dat verloopt om 23:59 en dan alles blokkeert" }, { id: "c", label: "De hosting, die verzoeken van ontwerpers niet doorstuurt naar de server" }],
+        answer: "a",
+        why: "De les noemde de database de laatste verdediging. Een policy van Row Level Security geeft alleen rijen terug die bij de regel passen, ook als de lagen erboven fout zitten.",
+      },
+      {
+        id: "q6",
+        prompt: "Een collega schrikt: de publieke sleutel van Supabase staat in de code van de pagina. Moet die daar weg?",
+        options: [{ id: "a", label: "Ja, elke sleutel van de database hoort alleen in de omgevingsvariabelen op de server" }, { id: "b", label: "Nee, die sleutel werkt binnen de policies, dus de regels in de database beschermen je" }, { id: "c", label: "Nee, de pagina is alleen te openen voor wie is ingelogd, dus niemand anders ziet hem" }],
+        answer: "b",
+        why: "Supabase heeft twee sleutels met een heel ander bereik. De publieke sleutel werkt binnen de policies; alleen de geheime sleutel omzeilt ze en hoort op de server.",
+      },
+      {
+        id: "q7",
+        prompt: "Sam klikt op een project. Hoe weet de backend dat het verzoek van Sam komt?",
+        options: [{ id: "a", label: "De backend vraagt Sam bij elke klik opnieuw om zijn wachtwoord" }, { id: "b", label: "De browser stuurt bij elk verzoek het token mee dat Sam bij het inloggen kreeg" }, { id: "c", label: "De frontend zet de naam van Sam in de URL, en de backend leest die uit" }],
+        answer: "b",
+        why: "Na het inloggen geeft de dienst een token terug met gebruiker, rol en geldigheid. De browser stuurt dat bewijs voortaan bij elk verzoek mee naar de backend.",
       },
     ],
   },

@@ -83,9 +83,9 @@ export function frameClass(focus: boolean) {
 
 /** Linkerkolom: de cursusboom als witte container (01-12-2026: alleen de pagina is beige), of ingeklapt een balk van 56 px met benoemde knoppen. */
 export function NavColumn({ nav, open, onToggle, courseHref, courseTitle }: { nav: ReactNode; open: boolean; onToggle: () => void; courseHref: string; courseTitle: string }) {
-  const btn = "grid size-10 place-items-center rounded-[10px] bg-bg-muted text-fg-muted transition-colors hover:text-fg";
+  const btn = "grid size-10 place-items-center rounded-[10px] bg-bg-elevated text-fg-muted transition-colors hover:text-fg";
   return (
-    <div className="relative hidden min-h-0 border-r border-line bg-bg-elevated lg:block" data-lesson-nav={open ? "open" : "closed"}>
+    <div className="relative hidden min-h-0 lg:block" data-lesson-nav={open ? "open" : "closed"}>
       {open ? (
         <>
           <button type="button" onClick={onToggle} className={cn(btn, "absolute right-2 top-3 z-10 size-9")} aria-label="Cursusnavigatie inklappen" title="Navigatie inklappen" aria-expanded>
@@ -99,7 +99,7 @@ export function NavColumn({ nav, open, onToggle, courseHref, courseTitle }: { na
             <PanelLeftOpen className="size-[18px]" strokeWidth={1.8} aria-hidden />
           </button>
           {/* Wat deze balk is, in woorden: de inhoud van déze cursus (niet de hoofdnavigatie van de app). */}
-          <button type="button" onClick={onToggle} className="flex flex-col items-center gap-2 rounded-[10px] px-2 py-3 text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg" aria-hidden tabIndex={-1}>
+          <button type="button" onClick={onToggle} className="flex flex-col items-center gap-2 rounded-[10px] px-2 py-3 text-fg-muted transition-colors hover:bg-bg-elevated hover:text-fg" aria-hidden tabIndex={-1}>
             <ListTree className="size-[18px]" strokeWidth={1.8} aria-hidden />
             <span className="text-[12.5px] [writing-mode:vertical-rl] font-medium">Cursusinhoud</span>
           </button>
@@ -119,7 +119,7 @@ export function FocusToggle({ focus, onToggle }: { focus: boolean; onToggle: () 
       type="button"
       onClick={onToggle}
       aria-pressed={focus}
-      className={cn("hidden h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors lg:inline-flex", focus ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted")}
+      className={cn("hidden h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors lg:inline-flex", focus ? "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]" : "bg-bg-elevated text-fg-muted hover:text-fg")}
       title={focus ? "Focusmodus sluiten (Esc)" : "Focusmodus: alleen de les, over het hele scherm"}
     >
       {focus ? <Minimize2 className="size-3.5" strokeWidth={2} aria-hidden /> : <Maximize2 className="size-3.5" strokeWidth={2} aria-hidden />}

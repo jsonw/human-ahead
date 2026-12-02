@@ -106,7 +106,8 @@ export class SceneRenderer {
     const ring = el("polygon", { "data-part": "ring", fill: "none", "stroke-width": 1.4, "stroke-linejoin": "round", opacity: 0 });
     this.layers.rings.appendChild(ring);
     const label = el("g", { "data-part": "label", "data-label-for": def.id });
-    const pill = el("rect", { rx: 3, fill: EDGE, opacity: 0 });
+    // Gekozen object: label met een markeerstift-kleur (feedback 02-12-2026), niet zwart.
+    const pill = el("rect", { rx: 4, fill: "var(--mark)", opacity: 0 });
     const text = el("text", { "text-anchor": "middle", "font-family": LABEL_FONT, "font-size": 12.5, "font-weight": 600, "letter-spacing": 0, fill: "var(--fg)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
     const sub = el("text", { "text-anchor": "middle", "font-family": SUB_FONT, "font-size": 11.5, fill: "var(--fg-muted)", stroke: "var(--stage)", "stroke-width": 3.2, "paint-order": "stroke", "stroke-linejoin": "round" });
     const leader = el("polyline", { fill: "none", stroke: "var(--fg-subtle)", "stroke-width": 0.8, "stroke-dasharray": "2 2", opacity: 0 });
@@ -493,12 +494,12 @@ export class SceneRenderer {
       const on = n.def.id === this.selected;
       n.labelPill.setAttribute("opacity", on ? "1" : "0");
       if (on) {
-        n.labelPill.setAttribute("x", (pl.x - pl.width / 2).toFixed(1));
-        n.labelPill.setAttribute("y", (pl.y - 9).toFixed(1));
-        n.labelPill.setAttribute("width", pl.width.toFixed(1));
-        n.labelPill.setAttribute("height", "18");
+        n.labelPill.setAttribute("x", (pl.x - pl.width / 2 - 4).toFixed(1));
+        n.labelPill.setAttribute("y", (pl.y - 10).toFixed(1));
+        n.labelPill.setAttribute("width", (pl.width + 8).toFixed(1));
+        n.labelPill.setAttribute("height", "21");
       }
-      n.labelText.style.fill = on ? "var(--bg)" : "";
+      n.labelText.style.fill = on ? "var(--mark-fg)" : "";
       n.labelText.style.stroke = on ? "none" : "";
       if (pl.sub) {
         n.labelSub.style.display = "";

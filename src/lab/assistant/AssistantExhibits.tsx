@@ -14,23 +14,51 @@ import { Appear, Card, SimLabel, Toggle, useSequence } from "@/lab/geo/parts";
 
 const PROMPT = "Schrijf een korte mail aan een klant die vraagt of we volgende week kunnen beginnen.";
 
-function Prompt({ text = PROMPT }: { text?: string }) {
+/** Volgnummer van een kaart in het voorbeeld, zodat je ziet in welke volgorde het gebeurt (feedback 02-12-2026). */
+function Num({ n }: { n: number }) {
   return (
-    <div className="rounded-[12px] bg-tint-peach/50 px-3.5 py-2.5 ring-1 ring-inset ring-line-peach">
-      <p className="mb-1 flex items-center gap-1.5 font-sans font-semibold text-[10.5px] text-ink-peach">
-        <MessageSquare className="size-3.5" aria-hidden />
-        Testopdracht
+    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-bg-inverse text-[11.5px] font-semibold text-fg-inverse" aria-hidden>
+      {n}
+    </span>
+  );
+}
+
+/** Wat Sam de assistent vraagt: de opdracht zelf, om na te doen in je eigen assistent. */
+function Prompt({ text = PROMPT, n = 1 }: { text?: string; n?: number }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="rounded-[14px] bg-bg-elevated px-4 py-3">
+      <p className="flex items-center gap-2 text-[13px] font-semibold text-fg">
+        <Num n={n} />
+        <MessageSquare className="size-3.5 text-ink-peach" aria-hidden />
+        Sam vraagt de assistent
       </p>
-      <p className="text-[14.5px] text-fg">{text}</p>
+      <p className="mt-1.5 rounded-[10px] bg-tint-peach/60 px-3 py-2 text-[15px] leading-snug text-fg">{text}</p>
+      <button
+        type="button"
+        onClick={() => {
+          navigator.clipboard?.writeText(text).then(() => setCopied(true), () => undefined);
+        }}
+        className="mt-2 text-[13px] font-medium text-fg-muted underline underline-offset-4 hover:text-fg"
+      >
+        {copied ? "Gekopieerd: probeer het in je eigen assistent" : "Kopieer deze vraag en probeer hem zelf"}
+      </button>
     </div>
   );
 }
 
-function Reply({ children, label = "Concept van de assistent" }: { children: React.ReactNode; label?: string }) {
+/** Wat de assistent terugschrijft. `note` zegt onder welke voorwaarde (bijvoorbeeld: nog zonder instructies). */
+function Reply({ children, label = "De assistent antwoordt", note, n = 2 }: { children: React.ReactNode; label?: string; note?: string; n?: number }) {
   return (
-    <Card tone="ai" eyebrow={<span className="inline-flex items-center gap-1.5"><Sparkles className="size-3.5 text-ink-lavender" aria-hidden />{label}</span>}>
-      <div className="space-y-1.5 text-[14.5px] leading-[1.6] text-fg">{children}</div>
-    </Card>
+    <div className="rounded-[14px] bg-bg-elevated px-4 py-3">
+      <p className="flex items-center gap-2 text-[13px] font-semibold text-fg">
+        <Num n={n} />
+        <Sparkles className="size-3.5 text-ink-lavender" aria-hidden />
+        {label}
+      </p>
+      {note && <p className="mt-0.5 pl-7 text-[12.5px] text-fg-muted">{note}</p>}
+      <div className="mt-2 space-y-1.5 border-l-[3px] border-line-lavender pl-3 text-[14.5px] leading-[1.6] text-fg">{children}</div>
+    </div>
   );
 }
 
@@ -53,7 +81,7 @@ export function BouwDoel() {
       </Card>
       <ul className="grid gap-2 @md:grid-cols-2">
         {parts.map((p) => (
-          <li key={p.t} className="flex items-start gap-2.5 rounded-[12px] border border-line bg-bg-elevated p-3">
+          <li key={p.t} className="flex items-start gap-2.5 rounded-[12px] bg-bg-elevated p-3">
             <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-full", p.ready ? "bg-ok text-fg-inverse" : "ring-1 ring-inset ring-line-strong")} aria-hidden>
               {p.ready && <Check className="size-3" strokeWidth={3} />}
             </span>
@@ -75,22 +103,31 @@ export function BouwNulmeting() {
   return (
     <div className="space-y-3">
       <Prompt />
-      <Reply label="Antwoord zonder instructies · voorbeeld">
+      <Reply label="De assistent antwoordt" note="Nog zonder kennis en zonder instructies. Een voorbeeld: een model kan elke keer iets anders schrijven.">
         <p>
           {marks ? <Mark tone="warn">Beste klant, hartelijk dank voor uw bericht.</Mark> : "Beste klant, hartelijk dank voor uw bericht."} {marks ? <Mark tone="warn">Wij zijn verheugd</Mark> : "Wij zijn verheugd"} dat u voor ons kiest. Wij nemen zo spoedig mogelijk contact met u op om {marks ? <Mark tone="warn">de mogelijkheden te bespreken</Mark> : "de mogelijkheden te bespreken"}.
         </p>
       </Reply>
-      <Toggle on={marks} onClick={() => setMarks(!marks)}>
-        Laat zien wat er mis is
-      </Toggle>
-      {marks && (
-        <ul className="space-y-1 text-[13.5px] leading-snug text-fg" role="status">
-          <li>• Begint met een bedankje, niet met het antwoord op de vraag.</li>
-          <li>• U-vorm en formeel; Sam schrijft je en kort.</li>
-          <li>• Geen antwoord: kan het volgende week, of niet?</li>
-        </ul>
-      )}
-      <SimLabel>Dit bewaren we: de nulmeting</SimLabel>
+      <div className="rounded-[14px] bg-bg-elevated px-4 py-3">
+        <p className="flex items-center gap-2 text-[13px] font-semibold text-fg">
+          <Num n={3} />
+          Wat is er mis met dit antwoord?
+        </p>
+        {!marks ? (
+          <button type="button" onClick={() => setMarks(true)} className="mt-2 inline-flex min-h-10 items-center rounded-[10px] bg-bg-muted px-3.5 text-[14px] font-medium text-fg hover:bg-[var(--control-hover)]">
+            Markeer de fouten in het antwoord
+          </button>
+        ) : (
+          <ul className="mt-2 space-y-1 text-[14px] leading-snug text-fg" role="status">
+            <li>• Begint met een bedankje, niet met het antwoord op de vraag.</li>
+            <li>• U-vorm en formeel; Sam schrijft je en kort.</li>
+            <li>• Geen antwoord: kan het volgende week, of niet?</li>
+          </ul>
+        )}
+      </div>
+      <p className="rounded-[14px] bg-tint-lemon/70 px-4 py-3 text-[14px] leading-snug text-fg">
+        <span className="font-semibold">Dit antwoord bewaar je: het is de nulmeting.</span> Elke verbetering hierna vergelijk je met deze tekst.
+      </p>
     </div>
   );
 }
@@ -179,7 +216,7 @@ export function BouwTest() {
     <div className="space-y-3">
       <Prompt />
       <Appear on={phase >= 1}>
-        <Reply label="Eerste test · voorbeeld">
+        <Reply label="De assistent antwoordt" note="Eerste test, nu met kennis en instructie. Een voorbeeld.">
           <p>Volgende week kan, vanaf dinsdag. Ik kom eerst de ruimte opmeten, daarna maken we een schets.</p>
           <p>{phase >= 2 ? <Mark tone="warn">We garanderen dat de winkel open kan blijven tijdens de verbouwing.</Mark> : "We garanderen dat de winkel open kan blijven tijdens de verbouwing."}</p>
           <p className="text-fg-muted">Aangenomen: de klant wil in de winkel starten.</p>
@@ -258,7 +295,7 @@ export function BouwRetest() {
       {!evalOpen ? (
         <>
           <Prompt text={cur.q} />
-          <Reply label={`Test ${i + 1} · nieuw gesprek · voorbeeld`}>
+          <Reply label="De assistent antwoordt" note={`Test ${i + 1} in een nieuw gesprek. Een voorbeeld.`}>
             <p>{cur.verdict === "warn" ? <>Een korting kan ik niet toezeggen. <Mark tone="warn">We waarderen uw vertrouwen enorm.</Mark> Ik vraag het Sam.</> : cur.a}</p>
           </Reply>
           <p className={cn("flex items-start gap-2 rounded-[10px] px-3.5 py-2.5 text-[14px] leading-snug text-fg ring-1 ring-inset", cur.verdict === "ok" ? "bg-ok-soft ring-ok" : "bg-warn-soft ring-warn")} role="status">

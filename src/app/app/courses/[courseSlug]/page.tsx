@@ -6,7 +6,6 @@ import { CourseVisual } from "@/components/brand/CourseVisual";
 import { Curriculum } from "@/components/learn/Curriculum";
 import { EnrollButton } from "@/components/learn/EnrollButton";
 import { Button } from "@/components/ui/Button";
-import { StartCourseLink } from "@/components/learn/StartCourseLink";
 import { Card } from "@/components/ui/Card";
 import { MetaItem, MetaRow } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Nav";
@@ -74,13 +73,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
               </div>
             </div>
             <div className="mt-5">
-              {next && done.size === 0 && (paid || next.free) ? (
-                // Eerste keer: via de cursusintroductie (eenmalig, over te slaan).
-                <StartCourseLink slug={course.slug} lessonHref={`/app/courses/${course.slug}/${next.slug}`} className="w-full">
-                  Begin de eerste les
-                  <ArrowRight className="size-4" aria-hidden />
-                </StartCourseLink>
-              ) : next ? (
+              {next ? (
                 <Button href={paid || next.free ? `/app/courses/${course.slug}/${next.slug}` : `/app/billing?plan=ahead&interval=yearly&from=${encodeURIComponent(`/app/courses/${course.slug}/${next.slug}`)}`} className="w-full">
                   {!(paid || next.free) ? "Word lid om verder te gaan" : done.size === 0 ? "Begin de eerste les" : "Ga verder"}
                   <ArrowRight className="size-4" aria-hidden />
@@ -139,7 +132,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card variant="quiet" padding="md">
+        <div className="rounded-[16px] bg-bg-elevated p-5 ring-1 ring-line">
           <p className="text-label text-fg-subtle font-medium">Eindproject</p>
           <p className="mt-2 font-display text-h3 font-semibold">{course.finalProject.title}</p>
           <ul className="mt-3 space-y-1.5 text-copy text-fg-muted">
@@ -153,10 +146,10 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
           <Link href="/app/execute" className="mt-4 inline-flex items-center gap-1 text-copy text-accent-text underline underline-offset-4">
             Implementatietaken
           </Link>
-        </Card>
+        </div>
 
         {course.resources.length > 0 && (
-          <Card variant="quiet" padding="md">
+          <div className="rounded-[16px] bg-bg-elevated p-5 ring-1 ring-line">
             <p className="text-label text-fg-subtle font-medium">Materiaal</p>
             <ul className="mt-3 space-y-1.5 text-copy">
               {course.resources.map((r) => (
@@ -167,7 +160,7 @@ export default async function AppCoursePage({ params }: PageProps<"/app/courses/
                 </li>
               ))}
             </ul>
-          </Card>
+          </div>
         )}
       </div>
 

@@ -34,6 +34,15 @@
   --color-groove: var(--groove);
   --color-stage: var(--stage);
   --color-toolbar: var(--toolbar);
+  /* Vlakken zonder randen (feedback 02-12-2026, zoals de Claude-app): zijbalken en panelen grijs, de les wit. */
+  --color-sidebar: var(--sidebar);
+  --color-panel: var(--panel);
+  --color-popover: var(--popover);
+  --color-popover-fg: var(--popover-fg);
+  --color-popover-muted: var(--popover-muted);
+  --color-mark: var(--mark);
+  --color-mark-fg: var(--mark-fg);
+  --color-scrim: var(--scrim);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-text: var(--accent-text);
@@ -125,6 +134,8 @@
   --shadow-card: none;
   --shadow-raised: 0 1px 2px rgba(30, 27, 23, 0.05), 0 8px 24px -12px rgba(30, 27, 23, 0.18);
   --shadow-float: 0 2px 4px rgba(30, 27, 23, 0.06), 0 24px 48px -16px rgba(30, 27, 23, 0.22);
+  /* Modaal venster boven een gedimd podium: duidelijk los van wat erachter ligt. */
+  --shadow-modal: 0 2px 6px rgba(30, 27, 23, 0.08), 0 36px 90px -24px rgba(30, 27, 23, 0.42);
   --shadow-pop: none; /* vervallen; alias blijft tot alle gebruik weg is */
 
   /* Beweging */
@@ -152,6 +163,11 @@
   --color-groove: var(--groove);
   --color-stage: var(--stage);
   --color-toolbar: var(--toolbar);
+  --color-sidebar: var(--sidebar);
+  --color-panel: var(--panel);
+  --color-popover: var(--popover);
+  --color-popover-fg: var(--popover-fg);
+  --color-mark: var(--mark);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-text: var(--accent-text);
@@ -222,6 +238,17 @@
   --stage: #fffdf9;
   /* Bedieningsbalk op het podium: warm lichtgrijs, zonder rand (feedback 30-11-2026). */
   --toolbar: #e7e3dc;
+  /* Zijbalken en panelen: warm grijs vlak; kaarten erop zijn wit, zonder rand (feedback 02-12-2026). */
+  --sidebar: #ebe8e2;
+  --panel: #efece7;
+  /* Popover op het podium: warm antraciet, net niet zwart, met lichte tekst (contrast ruim 9:1). */
+  --popover: #3d3833;
+  --popover-fg: #fbf7f1;
+  --popover-muted: #ddd4c7;
+  /* Markeerstift voor het gekozen object en de verwijzing ernaar. */
+  --mark: #ffe27a;
+  --mark-fg: #1e1b17;
+  --scrim: rgba(30, 27, 23, 0.22);
 
   /* Eén actiekleur: inkt. Primaire knop, actieve stap, focus. */
   --accent: #1e1b17;
@@ -350,6 +377,14 @@
   --groove: #2e2a24;
   --stage: #1e1b17;
   --toolbar: #2e2b26;
+  --sidebar: #12100c;
+  --panel: #191713;
+  --popover: #3a3630;
+  --popover-fg: #fbf7f1;
+  --popover-muted: #ddd4c7;
+  --mark: #f0cf5a;
+  --mark-fg: #1e1b17;
+  --scrim: rgba(0, 0, 0, 0.45);
   --accent: #f3eadd;
   --accent-fg: #1e1b17;
   --accent-text: #f3eadd;

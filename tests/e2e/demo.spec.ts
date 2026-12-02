@@ -265,7 +265,7 @@ test.describe("demo member experience", () => {
 });
 
 /**
- * Afronden met de korte quiz (01-12-2026): drie vragen, minstens twee goed; daarna wat je verdiende,
+ * Afronden met de quiz (02-12-2026): zeven vragen, één per keer, vijf goed; daarna de uitslag, wat je verdiende,
  * het werkstuk als bestand, het materiaal en de volgende les. Terug te vinden onder Prestaties.
  */
 test("een les afronden met de quiz, en het werkstuk terugvinden onder Prestaties", async ({ page }, info) => {
@@ -281,7 +281,9 @@ test("een les afronden met de quiz, en het werkstuk terugvinden onder Prestaties
   await finishLesson(page);
   const finale = page.locator("[data-finale-body]");
   await expect(finale.locator("[data-lesson-quiz]")).toBeVisible();
-  await expect(finale.locator("[data-quiz-submit]")).toBeDisabled();
+  // Eén vraag per keer: hooguit één vraag in beeld, en "Volgende" wacht op een antwoord.
+  expect(await finale.locator("[data-quiz-question]").count()).toBeLessThanOrEqual(1);
+  await expect(finale.locator("[data-quiz-next]")).toBeDisabled();
   await passLessonQuiz(page);
   const doneBox = page.locator("[data-lesson-done]");
   await expect(doneBox).toContainText("Les afgerond");

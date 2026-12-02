@@ -12,23 +12,24 @@ import { cn } from "@/lib/utils";
 
 /** Zegt eerlijk wat dit is: een nagespeeld voorbeeld, geen echte uitkomst. */
 export function SimLabel({ children = "Gesimuleerd voorbeeld" }: { children?: ReactNode }) {
-  return <span className="inline-flex items-center rounded-full border border-dashed border-line-strong px-2 py-0.5 font-sans font-semibold text-[10.5px] text-fg-muted">{children}</span>;
+  return <span className="inline-flex items-center rounded-full bg-bg-elevated px-2.5 py-1 font-sans text-[12px] font-medium text-fg-muted">{children}</span>;
 }
 
 export function Card({ title, eyebrow, aside, children, className, tone = "plain" }: { title?: ReactNode; eyebrow?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; tone?: "plain" | "ai" | "source" | "warn" | "ok" }) {
+  // Kaarten zonder rand op het grijze voorbeeldpaneel (feedback 02-12-2026): het verschil zit in de vulling.
   const tones = {
-    plain: "border-line bg-bg-elevated",
-    ai: "border-line-lavender bg-bg-elevated",
-    source: "border-line-mint bg-bg-elevated",
-    warn: "border-warn bg-warn-soft",
-    ok: "border-ok bg-ok-soft",
+    plain: "bg-bg-elevated",
+    ai: "bg-bg-elevated",
+    source: "bg-tint-mint/50",
+    warn: "bg-warn-soft",
+    ok: "bg-ok-soft",
   } as const;
   return (
-    <section className={cn("rounded-[12px] border p-4", tones[tone], className)}>
+    <section className={cn("rounded-[14px] p-4", tones[tone], className)}>
       {(title || eyebrow || aside) && (
         <header className="mb-2.5 flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            {eyebrow && <p className="font-sans font-semibold text-[10.5px] text-fg-muted">{eyebrow}</p>}
+            {eyebrow && <p className="font-sans text-[12.5px] font-semibold text-fg-muted">{eyebrow}</p>}
             {title && <h3 className="font-display text-[16px] font-semibold leading-snug text-fg">{title}</h3>}
           </div>
           {aside}
@@ -92,7 +93,7 @@ export function Toggle({ on, onClick, children, className }: { on: boolean; onCl
       onClick={onClick}
       className={cn(
         "inline-flex min-h-11 items-center gap-2 rounded-[10px] px-3.5 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge",
-        on ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg ring-1 ring-inset ring-line-strong hover:bg-bg-muted",
+        on ? "bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg hover:bg-[var(--control-hover)]",
         className,
       )}
     >

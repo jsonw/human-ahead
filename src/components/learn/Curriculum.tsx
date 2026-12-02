@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { Folder, LESSON_ICON, moduleHue } from "@/components/learn/LessonSidebar";
+import { LESSON_ICON } from "@/components/learn/LessonSidebar";
 import { LESSON_KIND_LABEL } from "@/content/courses";
 import { courseStyle } from "@/content/hues";
 import type { Course } from "@/content/types";
@@ -47,46 +47,49 @@ export function Curriculum({
   const firstOpen = course.modules.findIndex((m) => m.lessons.some((l) => !completed.has(l.slug)));
   const nextModule = mode === "learn" ? (firstOpen === -1 ? 0 : firstOpen) : defaultOpen;
   const openIndex = currentSlug ? course.modules.findIndex((m) => m.lessons.some((l) => l.slug === currentSlug)) : nextModule;
+  // In de leeromgeving: de eerstvolgende les krijgt de nadruk ("Volgende").
+  const nextInCourse = mode === "learn" ? course.modules.flatMap((m) => m.lessons).find((l) => !completed.has(l.slug)) : undefined;
 
   return (
-    <ol style={courseStyle(course.slug)} className={cn("surface-outline divide-y divide-line overflow-hidden", className)}>
+    // Compact, met een duidelijke hiërarchie (feedback 02-12-2026, voorbeeld LMS-Design 06): per module een
+    // kaart met titel en voortgang; per les één regel met icoon, titel en duur. Geen grijze vlakken.
+    <ol style={courseStyle(course.slug)} className={cn("space-y-2.5", className)}>
       {course.modules.map((m, i) => {
         const minutes = m.lessons.reduce((n, l) => n + l.minutes, 0);
         const moduleDone = m.lessons.filter((l) => completed.has(l.slug)).length;
         const allDone = mode === "learn" && moduleDone === m.lessons.length;
+        const pct = Math.round((moduleDone / Math.max(1, m.lessons.length)) * 100);
         return (
-          <li key={m.slug}>
+          <li key={m.slug} className="rounded-[16px] bg-bg-elevated ring-1 ring-line" data-module={m.slug}>
             <details open={i === openIndex} className="group">
-              <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-bg-muted [&::-webkit-details-marker]:hidden">
-                <span className="relative shrink-0" aria-hidden>
-                  <Folder hue={moduleHue(i)} className="group-open:hidden" />
-                  <Folder hue={moduleHue(i)} open className="hidden group-open:inline-block" />
-                </span>
+              <summary className="flex cursor-pointer list-none items-center gap-3.5 rounded-[16px] px-4 py-3.5 transition-colors hover:bg-bg-muted/60 sm:px-5 [&::-webkit-details-marker]:hidden">
+                <ChevronDown className="size-4 shrink-0 -rotate-90 text-fg-muted transition-transform duration-200 group-open:rotate-0" aria-hidden />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline gap-2.5">
-                    <span className="text-[13px] font-medium text-fg-muted">{String(i + 1).padStart(2, "0")}.</span>
-                    <span className="font-display text-h3 font-semibold leading-tight">{m.title}</span>
+                  <span className="block text-[12.5px] font-medium text-fg-muted">
+                    Module {i + 1} · {m.lessons.length} {m.lessons.length === 1 ? "les" : "lessen"} · {minutes} min
                   </span>
-                  <span className="mt-0.5 block text-[12.5px] text-fg-subtle font-medium">
-                    {mode === "learn" ? `${moduleDone} / ${m.lessons.length} lessen` : `${m.lessons.length} ${m.lessons.length === 1 ? "les" : "lessen"}`} · {minutes} min
-                  </span>
+                  <span className="mt-0.5 block font-display text-[17px] font-semibold leading-snug text-fg">{m.title}</span>
                 </span>
-                {allDone ? (
-                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ok text-fg-inverse" aria-label="Module afgerond">
-                    <Check className="size-3.5" strokeWidth={3} aria-hidden />
-                  </span>
-                ) : (
-                  <span className="shrink-0 text-[13px] tabular-nums text-fg-muted font-medium" aria-hidden>
-                    {mode === "learn" ? `${moduleDone}/${m.lessons.length}` : m.lessons.length}
-                  </span>
-                )}
-                <ChevronDown className="size-4 shrink-0 text-fg-subtle transition-transform duration-200 group-open:rotate-180" aria-hidden />
+                {mode === "learn" &&
+                  (allDone ? (
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ok-soft text-ok-text" aria-label="Module afgerond">
+                      <Check className="size-4" strokeWidth={2.6} aria-hidden />
+                    </span>
+                  ) : (
+                    <span className="relative grid size-9 shrink-0 place-items-center" aria-label={`${moduleDone} van ${m.lessons.length} lessen afgerond`}>
+                      <svg viewBox="0 0 36 36" className="absolute inset-0 size-9 -rotate-90" aria-hidden>
+                        <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--bg-muted)" strokeWidth="3" />
+                        {pct > 0 && <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--ink-lavender)" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${(pct / 100) * 97.4} 97.4`} />}
+                      </svg>
+                      <span className="text-[10.5px] font-semibold tabular-nums text-fg-muted">{pct}%</span>
+                    </span>
+                  ))}
               </summary>
 
-              <ul className="border-t border-line px-5 py-1.5">
+              <ul className="px-2 pb-2.5 sm:px-3">
                 {m.lessons.map((l) => {
                   const isDone = completed.has(l.slug);
-                  const isCurrent = l.slug === currentSlug;
+                  const isCurrent = l.slug === currentSlug || (mode === "learn" && !currentSlug && l === nextInCourse);
                   const unlocked = mode === "learn" ? paid || Boolean(l.free) : Boolean(l.free);
                   // In de leeromgeving is een slotles wél aanklikbaar: hij leidt naar het lidmaatschap.
                   const openable = mode === "learn" || unlocked;
@@ -98,14 +101,23 @@ export function Curriculum({
                       : `/courses/${course.slug}/preview/${l.slug}`;
                   const Icon = LESSON_ICON[l.kind];
                   const row = (
-                    <span className="flex items-center gap-3 py-2.5">
-                      <span className="shrink-0" aria-hidden>
-                        {isDone ? <Check className="size-4 text-ok" strokeWidth={2.4} /> : unlocked ? <Icon className="size-4 text-fg-subtle" strokeWidth={1.6} /> : <Lock className="size-4 text-fg-subtle" strokeWidth={1.6} />}
+                    <span className={cn("flex items-center gap-3 rounded-[10px] px-2.5 py-2", isCurrent ? "bg-tint-lavender" : openable && "group-hover/row:bg-bg-muted")}>
+                      <span className="grid size-6 shrink-0 place-items-center" aria-hidden>
+                        {isDone ? (
+                          <span className="grid size-5 place-items-center rounded-full bg-ok text-fg-inverse">
+                            <Check className="size-3" strokeWidth={3} />
+                          </span>
+                        ) : unlocked ? (
+                          <Icon className={cn("size-[18px]", isCurrent ? "text-ink-lavender" : "text-fg-muted")} strokeWidth={1.7} />
+                        ) : (
+                          <Lock className="size-4 text-fg-muted" strokeWidth={1.7} />
+                        )}
                       </span>
-                      <span className="min-w-0 flex-1">
-                        <span className={cn("block text-copy", isCurrent ? "font-semibold text-fg" : isDone ? "text-fg-muted" : "text-fg")}>{l.title}</span>
-                        <span className="mt-0.5 block text-[12.5px] text-fg-subtle font-medium">
-                          {LESSON_KIND_LABEL[l.kind]} · {l.minutes} min
+                      <span className={cn("min-w-0 flex-1 text-[15px] leading-snug", isCurrent ? "font-semibold text-fg" : isDone ? "text-fg-muted" : "text-fg")}>
+                        {l.title}
+                        <span className="sr-only">
+                          , {LESSON_KIND_LABEL[l.kind]}
+                          {isDone ? ", afgerond" : ""}
                         </span>
                       </span>
                       {mode === "preview" && l.free && (
@@ -118,17 +130,14 @@ export function Curriculum({
                           Leden
                         </Badge>
                       )}
-                      {isCurrent && (
-                        <Badge tone="solid" className="shrink-0">
-                          Nu
-                        </Badge>
-                      )}
+                      {isCurrent && <span className="shrink-0 text-[12.5px] font-semibold text-ink-lavender">Volgende</span>}
+                      <span className="w-14 shrink-0 text-right text-[13.5px] tabular-nums text-fg-muted">{l.minutes} min</span>
                     </span>
                   );
                   return (
-                    <li key={l.slug} className="border-b border-line last:border-0">
+                    <li key={l.slug}>
                       {openable ? (
-                        <Link href={href} className="block rounded-sm transition-colors hover:text-fg [&_span]:transition-colors">
+                        <Link href={href} className="group/row block rounded-[10px] focus-visible:outline-2 focus-visible:outline-edge">
                           {row}
                         </Link>
                       ) : (
@@ -138,19 +147,21 @@ export function Curriculum({
                   );
                 })}
                 {m.quiz && m.quiz.length > 0 && (
-                  <li className="border-t border-line">
+                  <li>
                     {(() => {
                       const Quiz = LESSON_ICON.quiz;
                       const row = (
-                        <span className="flex items-center gap-3 py-2.5 text-copy text-fg-muted">
-                          <Quiz className="size-4 shrink-0 text-fg-subtle" strokeWidth={1.6} aria-hidden />
-                          <span className="flex-1">Controleer jezelf</span>
-                          <span className="text-[12.5px] text-fg-subtle font-medium">{m.quiz.length} vragen</span>
+                        <span className="flex items-center gap-3 rounded-[10px] px-2.5 py-2 text-[15px] text-fg group-hover/row:bg-bg-muted">
+                          <span className="grid size-6 shrink-0 place-items-center" aria-hidden>
+                            <Quiz className="size-[18px] text-fg-muted" strokeWidth={1.7} />
+                          </span>
+                          <span className="flex-1">Controleer jezelf: {m.title}</span>
+                          <span className="shrink-0 text-right text-[13.5px] tabular-nums text-fg-muted">{m.quiz.length} vragen</span>
                         </span>
                       );
                       if (mode !== "learn") return row;
                       return (
-                        <Link href={paid ? `/app/courses/${course.slug}/quiz/${m.slug}` : "/app/billing?plan=ahead&interval=yearly"} className="block rounded-sm transition-colors hover:text-fg">
+                        <Link href={paid ? `/app/courses/${course.slug}/quiz/${m.slug}` : "/app/billing?plan=ahead&interval=yearly"} className="group/row block rounded-[10px]">
                           {row}
                         </Link>
                       );

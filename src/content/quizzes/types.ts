@@ -1,6 +1,6 @@
 /**
- * Afrondingsquiz per les (feedback 01-12-2026): een les rond je af door drie vragen goed te
- * beantwoorden. Pas daarna telt de les als afgerond en volgen XP, badges en bewijzen.
+ * Afrondingsquiz per les (feedback 01-12-2026, uitgebreid 02-12-2026): een les rond je af met zeven
+ * vragen, één per keer in beeld; minstens vijf goed. Pas daarna telt de les als afgerond en volgen XP, badges en bewijzen.
  *
  * De antwoorden blijven op de server: de speler krijgt alleen vragen en opties, het nakijken en de
  * uitleg per vraag komen van de server terug.
@@ -35,9 +35,15 @@ export type LessonPractice = {
 };
 
 export type LessonQuiz = {
-  questions: [LessonQuizQuestion, LessonQuizQuestion, LessonQuizQuestion];
+  /** Zeven vragen (q1 tot en met q7): de eerste drie over de kern, de rest over toepassing en valkuilen. */
+  questions: LessonQuizQuestion[];
   practice?: LessonPractice;
 };
 
-/** Geslaagd bij minstens twee van de drie goed. */
-export const LESSON_QUIZ_PASS = 2;
+/** Aantal vragen per afrondingsquiz. */
+export const LESSON_QUIZ_SIZE = 7;
+
+/** Geslaagd bij zeventig procent goed, naar boven afgerond: vijf van de zeven. */
+export function lessonQuizPass(count: number) {
+  return Math.ceil(count * 0.7);
+}
