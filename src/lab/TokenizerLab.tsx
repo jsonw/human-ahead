@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { useId, useMemo, useState } from "react";
 import { LabFrame, Legend, TokenChip } from "@/lab/primitives";
 import { tokenize } from "@/lab/toy-model";
@@ -17,7 +18,7 @@ export function TokenizerLab({ initial = PRESETS[0] }: { initial?: string }) {
   const tokens = useMemo(() => tokenize(text), [text]);
   const pieces = tokens.filter((t) => t.piece).length;
   const id = useId();
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
 
   return (
     <LabFrame

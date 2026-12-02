@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { T, TONE, type Tone } from "@/lab/tokens";
@@ -49,7 +50,7 @@ export function Slider({ label, value, min, max, step = 1, onChange, format = (v
 
 /** Een token als chip: mono, met de id eronder; `piece` is een vervolgstukje van een woord. */
 export function TokenChip({ text, id, piece, tone = "data", selected, muted, onClick, index = 0 }: { text: string; id?: number; piece?: boolean; tone?: Tone; selected?: boolean; muted?: boolean; onClick?: () => void; index?: number }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const t = TONE[tone];
   const Tag = onClick ? motion.button : motion.span;
   return (

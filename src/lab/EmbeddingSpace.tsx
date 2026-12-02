@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { LabFrame, Legend } from "@/lab/primitives";
@@ -23,7 +24,7 @@ const H = 320;
 export function EmbeddingSpace() {
   const [selected, setSelected] = useState("factuur");
   const [mode, setMode] = useState<"2d" | "3d">("2d");
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const near = useMemo(() => neighbours(selected, 3), [selected]);
   const sel = EMBEDDINGS.find((e) => e.word === selected)!;
   const px = (p: Point) => ({ x: 40 + p.v[0] * (W - 80), y: H - 30 - p.v[1] * (H - 60) });

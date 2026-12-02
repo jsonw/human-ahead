@@ -179,6 +179,7 @@ export const probleemFirstScene = buildScene({
       id: "vraag2",
       short: "Herhalend?",
       title: "Vraag 2: is het herhalend en voorspelbaar?",
+      lead: "Je toetst of het probleem steeds op dezelfde manier terugkomt, want dan past een vaste werkwijze of automatisering.",
       badge: "techniek",
       goal: "Onderscheiden welk probleem een vaste oplossing waard is.",
       body: [
@@ -232,6 +233,7 @@ export const probleemFirstScene = buildScene({
       id: "routes",
       short: "Welke oplossing?",
       title: "Welke oplossing past bij welk probleem?",
+      lead: "Je ziet drie routes naast elkaar: het proces verbeteren, gewone software of AI, en welke route bij welk probleem past.",
       badge: "techniek",
       goal: "Kiezen tussen een betere afspraak, gewone software en AI, en de grenzen van AI benoemen.",
       body: [
@@ -309,6 +311,7 @@ export const probleemFirstScene = buildScene({
       id: "jouwkaart",
       short: "Jouw kaart",
       title: "Jouw probleemkaart",
+      lead: "Nu jij: je kiest één taak uit je eigen week die tijd, geld of kwaliteit kost, en zet die op een probleemkaart.",
       badge: "voorbeeld",
       goal: "Een eigen probleem concreet en meetbaar opschrijven.",
       body: [

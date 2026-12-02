@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { ArrowRight, Check, FileText, Keyboard, Mail, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { site } from "@/config/site";
@@ -81,7 +82,7 @@ const examples: Example[] = [
 const TIMING = { read: 1100, perChar: 22, decide: 900, hold: 2400 };
 
 export function CampaignHero({ facts }: { facts: Array<[string, string, string?]> }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const [index, setIndex] = useState(0);
   const [progress, setPhase] = useState(0);
   const [chars, setChars] = useState(0);

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { Check, RotateCcw, Search, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BarRow, LabFrame, Legend, Slider, TokenChip } from "@/lab/primitives";
@@ -29,7 +30,7 @@ export function PatternOrFactLab() {
   const [checked, setChecked] = useState(false);
   const [seed, setSeed] = useState(1);
   const random = useRef(rng(1));
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
 
   const prompt = PATTERN_PROMPTS[index];
   // Bij temperatuur 0 kiest het model altijd het waarschijnlijkste; de balken tonen dan de kansen zelf (T = 1),

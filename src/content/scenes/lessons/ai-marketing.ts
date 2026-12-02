@@ -135,6 +135,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "bouw",
       short: "Bouw de zin",
       title: "Bouw de positionering uit drie keuzes",
+      lead: "Je stelt de positionering van Van Dijk samen uit drie keuzes en ziet welke keuze te weinig uitsluit.",
       badge: "techniek",
       goal: "Zelf een positioneringszin samenstellen, één keuze tegelijk, en zien welke keuzes zwak zijn.",
       practice: {
@@ -197,6 +198,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "concurrententest",
       short: "Concurrententest",
       title: "De concurrententest",
+      lead: "Je legt de zin van Van Dijk naast die van drie concurrenten en kijkt of zij hem zonder te liegen ook kunnen gebruiken.",
       badge: "probleem",
       goal: "Een belofte toetsen: kan een concurrent hem overnemen zonder te liegen?",
       practice: {
@@ -244,6 +246,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "bewijs",
       short: "Klantwoorden",
       title: "Van Dijk: wat klanten zelf schrijven",
+      lead: "Je leest wat klanten zelf in mails en reviews over Van Dijk schrijven, en ziet dat het iets anders is dan vakmanschap en betrouwbaarheid.",
       badge: "voorbeeld",
       goal: "Zien waar een geloofwaardige positionering vandaan komt: uit wat klanten zelf schrijven.",
       practice: {
@@ -301,6 +304,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "waarmaken",
       short: "Waarmaken",
       title: "Kunnen we dit waarmaken?",
+      lead: "Je toetst of Van Dijk een vaste prijs en een vaste einddatum echt kan waarmaken, ook als er iets tegenzit.",
       badge: "techniek",
       goal: "Controleren of een belofte haalbaar is voordat je hem belooft.",
       practice: {
@@ -356,6 +360,7 @@ export const positioneringEnKanaalScene = buildScene({
       id: "kanaal",
       short: "Kanaal",
       title: "Kanaal: waar is de klant als het probleem speelt?",
+      lead: "Je kiest één hoofdkanaal voor Van Dijk, op basis van waar de klant is op het moment dat het probleem speelt.",
       badge: "techniek",
       goal: "Een hoofdkanaal kiezen dat volgt uit waar de klant is, en zien hoe klanten op de website komen.",
       practice: {
@@ -680,6 +685,7 @@ export const jeStrategieOpEenPaginaScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Het vak kanaal op je strategiepagina is nog leeg. Jij kiest wat je dan doet.",
       badge: "check",
       example: {
         kind: "doc",
@@ -916,6 +922,7 @@ export const concurrentieEnZoekvragenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Een assistent noemt tien vragen die mensen stellen voordat ze een installateur bellen. Jij beslist wat die lijst waard is.",
       badge: "check",
       example: {
         kind: "chat",
@@ -1150,6 +1157,7 @@ export const steekproefbiasEnGrenzenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Uit 84 reviews lijkt prijs het belangrijkst. Jij beslist wat je nagaat voordat de campagne daarop draait.",
       badge: "check",
       example: {
         kind: "doc",
@@ -1452,6 +1460,7 @@ export const onderzoekJeEigenKlantenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Het model noemt een pijnpunt dat je niet herkent. Jij beslist wat je ermee doet.",
       badge: "check",
       example: {
         kind: "chat",
@@ -1689,6 +1698,7 @@ export const bezwarenEnBewijsScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Je kent een bezwaar van klanten, maar hebt nog geen bewijs om het te weerleggen. Jij kiest wat je doet.",
       badge: "check",
       example: {
         kind: "table",
@@ -1913,6 +1923,7 @@ export const jeStemVastleggenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "De testtekst opent met een zin die niet bij jou past. Jij beslist hoe je dat oplost.",
       badge: "check",
       example: {
         kind: "doc",
@@ -2150,6 +2161,7 @@ export const weBouwenEenCampagneVanIdeeTotLandingspaginaScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "In mail 2 staat een cijfer dat niet in de briefing staat. Jij beslist wat ermee gebeurt.",
       badge: "check",
       example: {
         kind: "doc",
@@ -2379,6 +2391,7 @@ export const variantenMakenZonderTeVerwaterenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Je hebt drie koppen die op alles tegelijk verschillen. Jij beoordeelt of het echte varianten zijn.",
       badge: "check",
       example: {
         kind: "list",
@@ -2611,6 +2624,7 @@ export const avgEnPersonalisatieScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Iemand liet zijn mailadres achter voor een offerte. Jij beslist of hij daarna de nieuwsbrief krijgt.",
       badge: "check",
       example: {
         kind: "doc",
@@ -2844,6 +2858,7 @@ export const cacAttributiegrenzenEnExperimentenScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "Je veranderde vijf dingen tegelijk en kreeg meer aanvragen. Jij beslist wat je daaruit mag concluderen.",
       badge: "check",
       example: {
         kind: "list",
@@ -3073,6 +3088,7 @@ export const eindproject30DayGrowthCampaignScene = buildScene({
     {
       id: "check",
       title: "Controleer jezelf",
+      lead: "De uitvoerder ziet in het kanaalplan een nieuwsbrief die niet in de strategie staat. Jij beslist wat er gebeurt.",
       badge: "check",
       example: {
         kind: "doc",

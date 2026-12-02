@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { Check, ClipboardList, FileText, Mail, Sparkles, UserRound, Workflow } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +35,7 @@ export function GrainPanel({ a, b, c, className, children }: { a: Hue; b: Hue; c
 /** Loopt door `steps` toestanden zolang het vignet in beeld is. */
 function useCycle(steps: number, ms: number | number[]) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const inView = useInView(ref, { amount: 0.35 });
   const [step, setStep] = useState(0);
   useEffect(() => {
@@ -102,7 +103,7 @@ const tasks = ["Storingsmails beantwoorden", "Offertes in opzet zetten", "Afspra
 /** Een oefening: de leerling typt het eigen bedrijf, AI maakt het concreet. */
 export function PracticeVignette({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const inView = useInView(ref, { amount: 0.35 });
   const [n, setN] = useState(0);
   const full = reduce ? typed.length : n;
@@ -198,7 +199,7 @@ export function ProjectVignette({ className }: { className?: string }) {
 
 /** Zwevende kaartjes en pigmentstippen over een foto (zoals designerup.co). */
 export function PhotoFloats() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const float = (d: number) => (reduce ? {} : { animate: { y: [0, -6, 0] }, transition: { duration: 5 + d, repeat: Infinity, ease: "easeInOut" as const, delay: d } });
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
@@ -285,7 +286,7 @@ const answer = "Voor een warmtepomp in een woning uit de jaren tachtig is een hy
 /** AI Visibility: een AI-antwoord dat jouw pagina als bron gebruikt. */
 export function AnswerVignette({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const inView = useInView(ref, { amount: 0.35 });
   const words = answer.split(" ");
   const [n, setN] = useState(0);
@@ -348,7 +349,7 @@ const HUE_CHIP: Record<Hue, string> = {
  * beweging zit in de kaartjes en stippen, in code.
  */
 export function HeroPortrait({ src, alt, cards, a = "peach", b = "lavender", className, priority = false }: { src: string; alt: string; cards: [FloatCard, FloatCard]; a?: Hue; b?: Hue; className?: string; priority?: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const float = (d: number) => (reduce ? {} : { animate: { y: [0, -7, 0] }, transition: { duration: 5.5 + d, repeat: Infinity, ease: "easeInOut" as const, delay: d } });
   return (
     <div className={cn("relative", className)}>

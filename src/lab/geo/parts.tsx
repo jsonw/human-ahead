@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +54,7 @@ export function Cite({ n, label }: { n: number | string; label: string }) {
  * Met minder beweging: meteen de laatste fase.
  */
 export function useSequence(steps: number, ms = 1100) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const [phase, setPhase] = useState(0);
   const [run, setRun] = useState(0);
   useEffect(() => {
