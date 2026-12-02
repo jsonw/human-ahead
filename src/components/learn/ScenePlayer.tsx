@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, ExternalLink, PanelRightClose, PanelRightOpen, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ExternalLink, PanelRightClose, PanelRightOpen, RotateCcw, X } from "lucide-react";
 import { FocusToggle, NavColumn, frameClass, useLessonChrome } from "@/components/learn/LessonLayout";
 import { stepGuideItems } from "@/engine/guide";
 import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
@@ -137,6 +137,32 @@ export function ScenePlayer({
   const total = inline ? scene.steps.length : scene.steps.length + 1;
   const last = total - 1;
   const [active, setActive] = useState(Math.min(Math.max(initialStep, 0), total - 1));
+  // Welke stappen je echt bekeek (feedback 02-12-2026): een vinkje alleen daar, niet bij elke stap vóór de huidige.
+  // Een stap telt als bekeken na een paar seconden erop; per les bewaard in deze browser.
+  const seenKey = `ha-seen:${scene.id}`;
+  const [seen, setSeen] = useState<number[]>([]);
+  useEffect(() => {
+    const load = window.setTimeout(() => {
+      try {
+        const stored = JSON.parse(window.localStorage.getItem(seenKey) ?? "[]") as number[];
+        if (Array.isArray(stored) && stored.length) setSeen((prev) => Array.from(new Set([...stored, ...prev])));
+      } catch {}
+    }, 0);
+    const mark = window.setTimeout(() => {
+      setSeen((prev) => {
+        if (prev.includes(active)) return prev;
+        const next = [...prev, active].sort((a, b) => a - b);
+        try {
+          window.localStorage.setItem(seenKey, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    }, 2500);
+    return () => {
+      window.clearTimeout(load);
+      window.clearTimeout(mark);
+    };
+  }, [active, seenKey]);
   const [picked, setPicked] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const previous = useRef<number | null>(null);
@@ -296,7 +322,7 @@ export function ScenePlayer({
     <div role="tablist" aria-label="Stappen in deze les" className="scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto">
       {[...scene.steps.map((s) => s.short ?? s.title), ...(inline ? [] : ["Afronden"])].map((titleOf, i) => {
         const on = i === active;
-        const done = i < active;
+        const done = seen.includes(i);
         return (
           <button
             key={i}
@@ -497,7 +523,7 @@ export function ScenePlayer({
           {sheet && (
             // Geen gekleurde kopbalk meer (feedback 02-12-2026): een knop terug en één regel over waar dit bij hoort.
             <div className="hidden shrink-0 items-center justify-between gap-3 px-5 pb-1 pt-4 lg:flex" data-sheet-context>
-              <button type="button" onClick={closeSheet} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg hover:bg-[var(--control-hover)]" data-sheet-close>
+              <button type="button" onClick={closeSheet} className="-ml-2 inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2 text-[14.5px] font-medium text-fg hover:bg-bg-muted" data-sheet-close>
                 <ArrowLeft className="size-4" aria-hidden />
                 Terug naar de les
               </button>
@@ -529,8 +555,8 @@ export function ScenePlayer({
               <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
             )}
             {(step.goal ?? (sceneStep === 0 ? objective : null)) && (
-              <p className="mt-3 rounded-[10px] bg-bg-muted px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
-                <span className="eyebrow mr-1.5 text-[10.5px]">{step.goal ? "Leerdoel" : "Doel"}</span>
+              <p className="mt-3 rounded-[12px] bg-tint-lemon px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
+                <span className="mr-1.5 text-[12px] font-semibold text-ink-lemon">{step.goal ? "Leerdoel" : "Doel"}</span>
                 {step.goal ?? objective}
               </p>
             )}
@@ -548,7 +574,7 @@ export function ScenePlayer({
                   ))}
                 </dl>
               )}
-              <details className="group mt-[18px] rounded-[10px] bg-bg-muted" data-more-body data-practice-panel>
+              <details className="group mt-[18px] rounded-[12px] bg-tint-lavender/55" data-more-body data-practice-panel>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                   Meer uitleg
                   <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -571,7 +597,7 @@ export function ScenePlayer({
                     ))}
                   </div>
                   {split && (
-                    <details className="group mt-3 rounded-[10px] bg-bg-muted" data-more-body>
+                    <details className="group mt-3 rounded-[12px] bg-tint-lavender/55" data-more-body>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                         Meer uitleg
                         <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -594,12 +620,12 @@ export function ScenePlayer({
                 <h3 id="sheet-example-title" className="mb-3 font-display text-[17px] font-semibold text-fg">
                   Het voorbeeld bij deze stap
                 </h3>
-                <div className="@container space-y-3 rounded-[14px] bg-panel p-3">{exhibit ? <ExhibitSlot key={`sheet:${exhibit}`} id={exhibit} /> : sheetExample ? <ExampleCard key={`sheet:${sceneStep}`} example={sheetExample} /> : null}</div>
+                <div className="@container space-y-3 rounded-[16px] bg-panel p-3">{exhibit ? <ExhibitSlot key={`sheet:${exhibit}`} id={exhibit} /> : sheetExample ? <ExampleCard key={`sheet:${sceneStep}`} example={sheetExample} /> : null}</div>
               </section>
             )}
 
             {metrics.length > 0 && (
-              <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[10px] px-4 py-3 bg-bg-muted" aria-label="Meetwaarden">
+              <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[12px] bg-tint-sky/70 px-4 py-3" aria-label="Meetwaarden">
                 {metrics.map((m) => (
                   <div key={m.label} className="contents">
                     <dt className="eyebrow self-center text-[10.5px]">{m.label}</dt>
@@ -679,19 +705,20 @@ export function ScenePlayer({
             )}
             {/* Uitleg over de les en het platform: hier, niet als knoppen op het podium. */}
             {stageLed && (scene.opening || derivedOpening) && (
-              <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-4" data-sheet-extras>
-                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="inline-flex h-9 items-center rounded-[9px] bg-bg-muted px-3 text-[13.5px] font-medium text-fg hover:bg-line" data-opening-again>
+              <div className="mt-8 flex flex-wrap gap-2 pt-2" data-sheet-extras>
+                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="-ml-2 inline-flex h-9 items-center gap-1.5 rounded-[9px] px-2 text-[14px] font-medium text-fg underline underline-offset-4 hover:bg-bg-muted hover:no-underline" data-opening-again>
                   Over deze les
                 </button>
               </div>
             )}
           </div>
 
-          <div className={cn("shrink-0 border-t border-line px-[26px] pb-6 pt-4", stageLed && !atEnd && "hidden")}>
+          <div className={cn("shrink-0 px-[26px] pb-6 pt-4", stageLed && !atEnd && "hidden")}>
             {atEnd ? (
               // Eén vervolg: de afrondactie (of op de voorproef het account) staat in het paneel; hier de weg terug of door.
               <div className="flex items-center justify-between gap-3">
-                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-[var(--control-hover)] bg-bg-muted">
+                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-tint-lavender px-4 text-[15px] font-medium text-ink-lavender hover:bg-[var(--mat-lavender-left)]">
+                  <RotateCcw className="size-4" aria-hidden />
                   Bekijk de les opnieuw
                 </button>
                 {!finale.complete && (
@@ -786,7 +813,8 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
  * scène met ending "inline" in het paneel van de laatste stap.
  */
 function FinaleBody({ finale, outcomes, actionFirst = false }: { finale: Finale; outcomes: string[]; /** In het smalle paneel: eerst de vervolgactie, dan wat je leerde. */ actionFirst?: boolean }) {
-  const section = "group rounded-[12px] bg-bg-elevated";
+  // Elk onderdeel zijn eigen kleur (feedback 02-12-2026): notities citroen, materiaal mint, bronnen hemelsblauw.
+  const section = "group rounded-[14px]";
   const summary = "flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-display text-[16px] font-semibold [&::-webkit-details-marker]:hidden";
   const chevron = <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />;
   return (
@@ -798,7 +826,7 @@ function FinaleBody({ finale, outcomes, actionFirst = false }: { finale: Finale;
           </>
         )}
         {outcomes.length > 0 && (
-          <ul className="space-y-2.5 rounded-[12px] bg-bg-elevated p-4">
+          <ul className="space-y-2.5 rounded-[14px] bg-ok-soft p-4">
             {outcomes.map((o) => (
               <li key={o} className="flex items-start gap-2.5 text-[16px] leading-[1.5]">
                 <span className="mt-1 grid size-4 shrink-0 place-items-center rounded-[4px] bg-ok text-fg-inverse" aria-hidden>
@@ -829,13 +857,13 @@ function FinaleBody({ finale, outcomes, actionFirst = false }: { finale: Finale;
         )}
 
         {finale.notes && (
-          <details className={section}>
+          <details className={cn(section, "bg-tint-lemon/70")}>
             <summary className={summary}>Jouw notities {chevron}</summary>
             <div className="px-4 pb-4">{finale.notes}</div>
           </details>
         )}
         {finale.resources && finale.resources.length > 0 && (
-          <details className={section}>
+          <details className={cn(section, "bg-tint-mint/70")}>
             <summary className={summary}>Materiaal bij deze cursus {chevron}</summary>
             <div className="px-4 pb-4">
               <ResourceList resources={finale.resources} paid={Boolean(finale.paid)} compact />
@@ -843,7 +871,7 @@ function FinaleBody({ finale, outcomes, actionFirst = false }: { finale: Finale;
           </details>
         )}
         {finale.sources && finale.sources.length > 0 && (
-          <details className={section}>
+          <details className={cn(section, "bg-tint-sky/70")}>
             <summary className={summary}>Bronnen bij deze les {chevron}</summary>
             <ul className="space-y-1.5 px-4 pb-4 text-[14px] leading-[1.5]">
               {finale.sources.map((s) => (

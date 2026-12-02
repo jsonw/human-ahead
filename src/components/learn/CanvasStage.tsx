@@ -60,7 +60,10 @@ const PACED_INSET = { top: 24, bottom: 40 };
 const CARD_INSET = { top: 28, bottom: 84 };
 
 /** Secundaire actie: een rustig grijs vlak (de primaire actie is inkt, één per plek). */
-const SECONDARY_BTN = "inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-bg-muted px-3 text-[14px] font-medium text-fg hover:bg-line pointer-coarse:h-11";
+// Tweede acties in lavendel, niet grijs (feedback 02-12-2026); de hoofdactie blijft inkt.
+const SECONDARY_BTN = "inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-tint-lavender px-3 text-[14px] font-medium text-ink-lavender hover:bg-[var(--mat-lavender-left)] pointer-coarse:h-11";
+/** "Bekijk het voorbeeld": in de kleur van het voorbeeldpaneel. */
+const EXAMPLE_BTN = "inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-tint-sky px-3 text-[14px] font-medium text-ink-sky hover:bg-[var(--mat-sky-left)] pointer-coarse:h-11";
 
 /**
  * Leesklokje (feedback 29-11-2026: een rond klokje in plaats van een balk): de ring loopt in de
@@ -1623,7 +1626,7 @@ export function CanvasStage({
                 </button>
               )}
               {hasCard && (
-                <button type="button" onClick={() => setCardAt((c) => (c === sceneStep ? null : sceneStep))} aria-pressed={showCard} className={SECONDARY_BTN} data-walk-example>
+                <button type="button" onClick={() => setCardAt((c) => (c === sceneStep ? null : sceneStep))} aria-pressed={showCard} className={EXAMPLE_BTN} data-walk-example>
                   {showCard ? "Verberg het voorbeeld" : "Bekijk het voorbeeld"}
                 </button>
               )}
