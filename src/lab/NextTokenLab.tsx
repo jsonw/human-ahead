@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BarRow, LabControls, LabFrame, Legend, Slider, TokenChip } from "@/lab/primitives";
 import { T } from "@/lab/tokens";
@@ -27,7 +28,7 @@ export function NextTokenLab() {
   const [playing, setPlaying] = useState(false);
   const [seed, setSeed] = useState(1);
   const random = useRef(rng(1));
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
 
   const context = useMemo(() => [prompt, ...written].join(" "), [prompt, written]);
   const candidates = useMemo(() => nextCandidates(context, temperature), [context, temperature]);

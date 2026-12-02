@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/reduced-motion";
 import { useState } from "react";
 import { LabFrame } from "@/lab/primitives";
 import { T } from "@/lab/tokens";
@@ -18,7 +19,7 @@ const H = 150;
 
 export function AttentionLab() {
   const [focus, setFocus] = useState(7);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionSafe();
   const rows = ATTENTION[focus] ?? [];
   const n = ATTENTION_SENTENCE.length;
   const x = (i: number) => 24 + (i + 0.5) * ((W - 48) / n);
