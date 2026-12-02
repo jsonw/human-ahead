@@ -69,7 +69,7 @@ test.describe("de visualisatie is de les", () => {
     for (let i = 0; i < 6 && (await note.count()); i++) await onward(page).catch(() => {});
     const insight = canvas.locator("[data-walk-insight]");
     await insight.hover();
-    await expect(insight).toContainText("Dit neem je mee");
+    await expect(insight).toContainText("Onthoud dit");
     await expect(note).toHaveCount(0);
     // Eén primaire actie: "Volgende stap" is inkt, "Speel de stap opnieuw af" een grijs vlak.
     const primary = insight.locator("[data-walk-next]");

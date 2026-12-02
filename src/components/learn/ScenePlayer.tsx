@@ -360,7 +360,7 @@ export function ScenePlayer({
   );
 
   return (
-    <section ref={frameRef} className={cn("flex scroll-mt-4 flex-col rounded-[16px] bg-sidebar", canvas ? "overflow-hidden max-lg:overflow-y-auto max-lg:pb-[76px]" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
+    <section ref={frameRef} className={cn("flex scroll-mt-4 flex-col bg-sidebar", canvas ? "overflow-hidden max-lg:overflow-y-auto max-lg:pb-[76px]" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
       <h1 className="sr-only">{title}</h1>
       <LessonBar courseTitle={courseTitle} courseHref={courseHref} title={title} tree={nav} actions={<FocusToggle focus={focus} onToggle={toggleFocus} />}>
         {stepsInStage ? null : pills}
@@ -487,17 +487,17 @@ export function ScenePlayer({
           data-step-panel
           data-sheet={stageLed ? (sheet ? "open" : "closed") : undefined}
           className={cn(
-            // Grijs paneel zonder rand (feedback 02-12-2026); de kaarten erin zijn wit.
-            "flex min-h-0 min-w-0 flex-col bg-sidebar",
+            // Rechts een wit paneel naast het witte podium, los van elkaar op het grijze vlak (feedback 02-12-2026, 2).
+            "flex min-h-0 min-w-0 flex-col bg-bg-elevated lg:mb-2 lg:ml-2 lg:overflow-hidden lg:rounded-[14px]",
             canvas && !showPanel && (stageLed ? "lg:hidden" : "xl:hidden"),
             // Verdiepingsblad: over het podium, rechts, zonder het podium te verkleinen.
-            stageLed && "lg:absolute lg:inset-y-0 lg:right-0 lg:z-[40] lg:w-[min(27rem,44vw)] lg:bg-panel lg:shadow-modal xl:right-[56px]",
+            stageLed && "lg:absolute lg:bottom-0 lg:right-0 lg:top-0 lg:z-[40] lg:ml-0 lg:w-[min(27rem,44vw)] lg:shadow-modal xl:right-[56px]",
           )}
         >
           {sheet && (
             // Geen gekleurde kopbalk meer (feedback 02-12-2026): een knop terug en één regel over waar dit bij hoort.
             <div className="hidden shrink-0 items-center justify-between gap-3 px-5 pb-1 pt-4 lg:flex" data-sheet-context>
-              <button type="button" onClick={closeSheet} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-bg-elevated px-3 text-[14px] font-medium text-fg hover:bg-[var(--control-hover)]" data-sheet-close>
+              <button type="button" onClick={closeSheet} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg hover:bg-[var(--control-hover)]" data-sheet-close>
                 <ArrowLeft className="size-4" aria-hidden />
                 Terug naar de les
               </button>
@@ -513,7 +513,7 @@ export function ScenePlayer({
               <span className="flex items-center gap-2">
                 <Badge hue={badge.hue}>{badge.label}</Badge>
                 {canvas && (
-                  <button type="button" onClick={sheet ? closeSheet : togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted hover:bg-[var(--control-hover)] hover:text-fg xl:grid bg-bg-elevated" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
+                  <button type="button" onClick={sheet ? closeSheet : togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted hover:bg-[var(--control-hover)] hover:text-fg xl:grid bg-bg-muted" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
                     <PanelRightClose className="size-4" aria-hidden />
                   </button>
                 )}
@@ -529,7 +529,7 @@ export function ScenePlayer({
               <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
             )}
             {(step.goal ?? (sceneStep === 0 ? objective : null)) && (
-              <p className="mt-3 rounded-[10px] bg-bg-elevated px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
+              <p className="mt-3 rounded-[10px] bg-bg-muted px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
                 <span className="eyebrow mr-1.5 text-[10.5px]">{step.goal ? "Leerdoel" : "Doel"}</span>
                 {step.goal ?? objective}
               </p>
@@ -548,7 +548,7 @@ export function ScenePlayer({
                   ))}
                 </dl>
               )}
-              <details className="group mt-[18px] rounded-[10px] bg-bg-elevated" data-more-body data-practice-panel>
+              <details className="group mt-[18px] rounded-[10px] bg-bg-muted" data-more-body data-practice-panel>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                   Meer uitleg
                   <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -571,7 +571,7 @@ export function ScenePlayer({
                     ))}
                   </div>
                   {split && (
-                    <details className="group mt-3 rounded-[10px] bg-bg-elevated" data-more-body>
+                    <details className="group mt-3 rounded-[10px] bg-bg-muted" data-more-body>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                         Meer uitleg
                         <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -594,12 +594,12 @@ export function ScenePlayer({
                 <h3 id="sheet-example-title" className="mb-3 font-display text-[17px] font-semibold text-fg">
                   Het voorbeeld bij deze stap
                 </h3>
-                <div className="@container space-y-3">{exhibit ? <ExhibitSlot key={`sheet:${exhibit}`} id={exhibit} /> : sheetExample ? <ExampleCard key={`sheet:${sceneStep}`} example={sheetExample} /> : null}</div>
+                <div className="@container space-y-3 rounded-[14px] bg-panel p-3">{exhibit ? <ExhibitSlot key={`sheet:${exhibit}`} id={exhibit} /> : sheetExample ? <ExampleCard key={`sheet:${sceneStep}`} example={sheetExample} /> : null}</div>
               </section>
             )}
 
             {metrics.length > 0 && (
-              <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[10px] px-4 py-3 bg-bg-elevated" aria-label="Meetwaarden">
+              <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[10px] px-4 py-3 bg-bg-muted" aria-label="Meetwaarden">
                 {metrics.map((m) => (
                   <div key={m.label} className="contents">
                     <dt className="eyebrow self-center text-[10.5px]">{m.label}</dt>
@@ -610,7 +610,7 @@ export function ScenePlayer({
             )}
 
             {step.more && (
-              <details className="group mt-[18px] rounded-[10px] bg-bg-elevated" data-more>
+              <details className="group mt-[18px] rounded-[10px] bg-bg-muted" data-more>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                   {step.more.title}
                   <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -637,7 +637,7 @@ export function ScenePlayer({
                   {step.choice.options.map((o) => {
                     const on = o.id === picked;
                     const isCheck = step.choice!.options.some((x) => x.correct !== undefined);
-                    const tone = on && isCheck ? (o.correct ? "border-ok bg-ok-soft" : "border-error bg-error-soft") : on ? "border-edge bg-bg-elevated" : "border-line-strong bg-bg-elevated hover:border-edge";
+                    const tone = on && isCheck ? (o.correct ? "border-ok bg-ok-soft" : "border-error bg-error-soft") : on ? "border-edge bg-bg-muted" : "border-line-strong bg-bg-muted hover:border-edge";
                     return (
                       <button key={o.id} type="button" onClick={() => setPicked(o.id)} aria-pressed={on} className={cn("flex items-start gap-3 rounded-[10px] border px-3.5 py-3 text-left text-[16px] leading-snug transition-colors", tone)}>
                         <span className={cn("mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border", on ? "border-edge" : "border-line-strong")} aria-hidden>
@@ -680,7 +680,7 @@ export function ScenePlayer({
             {/* Uitleg over de les en het platform: hier, niet als knoppen op het podium. */}
             {stageLed && (scene.opening || derivedOpening) && (
               <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-4" data-sheet-extras>
-                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="inline-flex h-9 items-center rounded-[9px] bg-bg-elevated px-3 text-[13.5px] font-medium text-fg hover:bg-line" data-opening-again>
+                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="inline-flex h-9 items-center rounded-[9px] bg-bg-muted px-3 text-[13.5px] font-medium text-fg hover:bg-line" data-opening-again>
                   Over deze les
                 </button>
               </div>
@@ -691,7 +691,7 @@ export function ScenePlayer({
             {atEnd ? (
               // Eén vervolg: de afrondactie (of op de voorproef het account) staat in het paneel; hier de weg terug of door.
               <div className="flex items-center justify-between gap-3">
-                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-[var(--control-hover)] bg-bg-elevated">
+                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-[var(--control-hover)] bg-bg-muted">
                   Bekijk de les opnieuw
                 </button>
                 {!finale.complete && (
@@ -702,7 +702,7 @@ export function ScenePlayer({
                 )}
               </div>
             ) : (
-              <button type="button" onClick={() => go(active + 1)} className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-[10px] text-[16px] font-medium transition-opacity", walk ? "bg-bg-elevated text-fg" : "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]")}>
+              <button type="button" onClick={() => go(active + 1)} className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-[10px] text-[16px] font-medium transition-opacity", walk ? "bg-bg-muted text-fg" : "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]")}>
                 {!inline && sceneStep === scene.steps.length - 1 ? "Naar afronden" : inline && active === last - 1 ? "Naar de afsluiting" : "Volgende stap"}
                 <ArrowRight className="size-4" aria-hidden />
               </button>
@@ -743,7 +743,7 @@ function FinaleDialog({ open, onClose, outcomes, finale, courseHref, courseTitle
       <div className="flex items-start justify-between gap-4 border-b border-line bg-bg-elevated px-6 pb-5 pt-6">
         <div>
           <p className="eyebrow text-ok-text">Afronden · {courseTitle}</p>
-          <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Dit neem je mee uit deze les</h2>
+          <h2 id="finale-title" className="mt-1.5 font-display text-[28px] font-semibold leading-tight">Onthoud dit uit deze les</h2>
         </div>
         <button type="button" onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-[10px] text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted" aria-label="Terug naar de les">
           <X className="size-4" aria-hidden />

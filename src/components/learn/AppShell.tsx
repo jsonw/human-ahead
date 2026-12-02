@@ -318,8 +318,9 @@ export function AppShell({ name, plan, isAdmin, isDemo, children }: { name: stri
   if (lesson) {
     return (
       <ShellContext.Provider value={shell}>
-        <div className="flex min-h-screen flex-col">
-          <main id="main" className="flex-1 p-4" style={{ "--shell-offset": "2rem" } as React.CSSProperties}>
+        {/* Les als app-scherm (feedback 02-12-2026): één grijs vlak tot de rand, geen beige rand eromheen. */}
+        <div className="flex min-h-screen flex-col bg-sidebar">
+          <main id="main" className="flex-1" style={{ "--shell-offset": "0rem" } as React.CSSProperties}>
             {children}
           </main>
           <CommandMenu open={search} onClose={() => setSearch(false)} />

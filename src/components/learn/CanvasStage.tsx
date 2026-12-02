@@ -450,7 +450,8 @@ export function CanvasStage({
   };
   const introText = paced && !practice && !introsOff ? (step.intro ?? (sceneStep === 0 && step.body?.length ? step.body.slice(0, 2) : null)) : null;
   const [introSeen, setIntroSeen] = useState<Record<string, true>>({});
-  const introOn = Boolean(introText && !openingOn && !introSeen[`${scene.id}:${sceneStep}`]);
+  // Niet onder het uitlegblad of de afronding: die staan er dan bovenop (feedback 02-12-2026).
+  const introOn = Boolean(introText && !openingOn && !hold && !introSeen[`${scene.id}:${sceneStep}`]);
   useEffect(() => {
     const el = walkHead.current;
     if (!el || typeof ResizeObserver === "undefined") return;
@@ -1283,7 +1284,7 @@ export function CanvasStage({
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <button type="button" onClick={closeIntro} className="inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-tint-lavender px-5 text-[15px] font-semibold text-ink-lavender hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-inverse" data-step-intro-go>
-                    Bekijk het in het model
+                    Bekijk het in het diagram
                     <ArrowRight className="size-4" aria-hidden />
                   </button>
                   <button
@@ -1316,7 +1317,7 @@ export function CanvasStage({
                 />
               </div>
               <p className="sr-only" aria-live="polite">
-                {introPaused ? "De dia staat stil." : `De dia gaat na ongeveer ${Math.round(introMs / 1000)} seconden vanzelf naar het model.`}
+                {introPaused ? "De dia staat stil." : `De dia gaat na ongeveer ${Math.round(introMs / 1000)} seconden vanzelf naar het diagram.`}
               </p>
             </div>
           </div>
@@ -1551,7 +1552,7 @@ export function CanvasStage({
               <div>
                 {takeaway && (
                   <>
-                    <p className="text-[13.5px] font-semibold text-ok-text">Dit neem je mee</p>
+                    <p className="text-[13.5px] font-semibold text-ok-text">Onthoud dit</p>
                     <p className={cn("mt-1.5 font-display font-semibold leading-[1.3] text-fg", showCard || insightMin ? "text-[17px]" : "text-[22px]")}>
                       <Rich text={takeaway} />
                     </p>
@@ -1584,7 +1585,7 @@ export function CanvasStage({
               </button>
               {!showCard && (
                 <button type="button" onClick={() => setInsightMinAt((v) => (v === sceneStep ? null : sceneStep))} aria-pressed={insightMin} className={SECONDARY_BTN} data-insight-toggle>
-                  {insightMin ? "Toon wat je meeneemt" : "Bekijk het diagram"}
+                  {insightMin ? "Toon wat je onthoudt" : "Bekijk het diagram"}
                 </button>
               )}
               {hasCard && (

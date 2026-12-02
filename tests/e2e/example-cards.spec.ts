@@ -57,7 +57,7 @@ test.describe("walkthrough: de les op het podium", () => {
     await throughMoments(page);
     const insight = canvas.locator("[data-walk-insight]");
     await insight.hover();
-    await expect(insight).toContainText("Dit neem je mee");
+    await expect(insight).toContainText("Onthoud dit");
     // Met eigen momenten staat het voorbeeld in de momenten zelf (zoals de referentieles): geen aparte kaart.
     await expect(canvas.locator('[data-example="table"]')).toHaveCount(0);
     // Het voorbeeld staat aan het eind achter een knop (één paneel tegelijk, 01-12-2026).
