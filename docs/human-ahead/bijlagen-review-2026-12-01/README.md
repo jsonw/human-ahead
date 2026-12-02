@@ -56,7 +56,11 @@ Ingevulde toetscasussen staan in deze map (`*-ingevuld.md`), de volledige rappor
 - **Cursus 2, "betaald abonnement":** vervangen door "als je tool (of abonnement) geen projecten heeft" in vijf lessen, de systeeminstructie-bijlage, het videoscript en een bijschrift in cursus 1; wat gratis kan, verschilt per tool en verandert.
 - **Word-bestanden:** opbouw gecontroleerd in `word/document.xml` (lettertypen, vaste kolombreedtes, herhalende koprij, rijen die niet breken).
 
+## Getoetst op 2 december 2026
+
+- **In Microsoft Word zelf:** alle 44 Word-bestanden zijn geopend in Word 16.115 (via AppleScript), door Word naar pdf geëxporteerd en gecontroleerd: 128 pagina's, geen herstelmelding, geen woord dat midden in breekt, geen kop los onderaan een pagina, paginanummer op elke pagina. Wat Word liet zien en de XML-controle miste, is gerepareerd in de bouwstap: koppen en de zin vóór een tabel blijven bij wat volgt; kolommen zijn minstens zo breed als hun langste woord (anders 9 pt in die tabel); een echte voettekst met "Human Ahead · humanahead.nl" en "1 / 4"; invullijnen als zichtbare streepjes (Word onderstreept geen spaties aan het eind van een regel). Het controlescript zoekt afbrekingen door elk regeleinde te vergelijken met de woorden uit de bronbestanden.
+- **Juridisch:** elke juridische bewering in de bijlagen is nagelopen tegen de bron; zie [juridische-toets.md](juridische-toets.md). Eén bewering was te ruim en is aangepast (AI-beleid: vermelden van AI in teksten en beelden is niet altijd een vrije keuze; artikel 50, lid 4). De rest klopt; vier vragen staan klaar voor een jurist.
+
 ## Nog open
 
-- Openen in Microsoft Word zelf: Word is op deze machine niet beschikbaar. Quick Look en de XML-controle tonen geen fouten.
-- Een juridische toets door een jurist blijft aan te raden voor wie de bijlagen als beleid gebruikt; de teksten zijn gecontroleerd tegen de bronnen, niet door een advocaat.
+- Nalezing door een jurist van de vier vragen in juridische-toets.md. Dat is een opdracht met kosten en ligt bij de eigenaar.

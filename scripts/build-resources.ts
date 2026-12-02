@@ -12,7 +12,7 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { AlignmentType, BorderStyle, Document, HeadingLevel, HeightRule, Packer, Paragraph, Table, TableCell, TableLayoutType, TableRow, TextRun, WidthType } from "docx";
+import { AlignmentType, BorderStyle, Document, Footer, HeadingLevel, HeightRule, Packer, PageNumber, Paragraph, Table, TableCell, TableLayoutType, TableRow, TabStopType, TextRun, WidthType } from "docx";
 import { strToU8, zipSync } from "fflate";
 import { PDFDocument } from "pdf-lib";
 import { chromium } from "playwright";
@@ -115,20 +115,21 @@ table.blankgrid { table-layout: fixed; }
 </style></head><body>${body}</body></html>`;
 }
 
-function runs(s: string): TextRun[] {
+function runs(s: string, size?: number): TextRun[] {
   const parts: TextRun[] = [];
   const re = /(\*\*.+?\*\*|\*.+?\*|`[^`]+`|_{3,})/g;
   let last = 0;
   for (const m of s.matchAll(re)) {
-    if (m.index! > last) parts.push(new TextRun(s.slice(last, m.index)));
+    if (m.index! > last) parts.push(new TextRun({ text: s.slice(last, m.index), size }));
     const tok = m[0];
-    if (tok.startsWith("**")) parts.push(new TextRun({ text: tok.slice(2, -2), bold: true }));
-    else if (tok.startsWith("`")) parts.push(new TextRun({ text: tok.slice(1, -1), font: DOCX_MONO }));
-    else if (tok.startsWith("_")) parts.push(new TextRun({ text: " ".repeat(40), underline: {} }));
-    else parts.push(new TextRun({ text: tok.slice(1, -1), italics: true }));
+    if (tok.startsWith("**")) parts.push(new TextRun({ text: tok.slice(2, -2), bold: true, size }));
+    else if (tok.startsWith("`")) parts.push(new TextRun({ text: tok.slice(1, -1), font: DOCX_MONO, size }));
+    // Invullijn als echte lage streepjes: Word onderstreept geen spaties aan het eind van een regel.
+    else if (tok.startsWith("_")) parts.push(new TextRun({ text: "_".repeat(Math.max(12, Math.min(56, tok.length))), color: LIGHT_TOKENS["--fg-subtle"].slice(1), size }));
+    else parts.push(new TextRun({ text: tok.slice(1, -1), italics: true, size }));
     last = m.index! + tok.length;
   }
-  if (last < s.length) parts.push(new TextRun(s.slice(last)));
+  if (last < s.length) parts.push(new TextRun({ text: s.slice(last), size }));
   return parts;
 }
 
@@ -141,16 +142,37 @@ const DOCX_MONO = "Consolas";
 /** Breedte van de tekstkolom in Word (A4 min twee marges van 2 cm), in twips. */
 const DOCX_WIDTH = 11906 - 2 * 1134;
 
+/** Breedte van een teken in Arial 10 pt vet, in twips (ruim genomen, zodat een woord nooit midden in breekt). */
+const DOCX_CHAR = 120;
+
+/** Breedtes die optellen tot `total`, met elke kolom minstens `min`; de rest naar verhouding van `wanted`. */
+function fitWidths(wanted: number[], min: number[], total: number) {
+  const sumMin = min.reduce((a, x) => a + x, 0);
+  if (sumMin >= total) return min.map((m) => Math.round((m * total) / sumMin));
+  const fixed = new Set<number>();
+  for (let round = 0; round < wanted.length; round++) {
+    const free = wanted.map((_, i) => i).filter((i) => !fixed.has(i));
+    const room = total - [...fixed].reduce((a, i) => a + min[i], 0);
+    const wSum = free.reduce((a, i) => a + wanted[i], 0) || 1;
+    const next = free.filter((i) => (wanted[i] * room) / wSum < min[i]);
+    if (next.length === 0) {
+      return wanted.map((w, i) => Math.round(fixed.has(i) ? min[i] : (w * room) / wSum));
+    }
+    next.forEach((i) => fixed.add(i));
+  }
+  return min;
+}
+
 function docx(title: string, blocks: Block[]) {
   const T = LIGHT_TOKENS;
   const children: Array<Paragraph | Table> = [];
-  for (const b of blocks) {
+  for (const [bi, b] of blocks.entries()) {
     switch (b.t) {
       case "h":
-        children.push(new Paragraph({ heading: b.level === 1 ? HeadingLevel.HEADING_1 : b.level === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3, children: runs(b.text), spacing: { before: b.level === 1 ? 0 : 280, after: 120 } }));
+        children.push(new Paragraph({ heading: b.level === 1 ? HeadingLevel.HEADING_1 : b.level === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3, children: runs(b.text), keepNext: true, keepLines: true, spacing: { before: b.level === 1 ? 0 : 280, after: 120 } }));
         break;
       case "p":
-        children.push(new Paragraph({ children: runs(b.text), spacing: { after: 140 } }));
+        children.push(new Paragraph({ children: runs(b.text), keepNext: blocks[bi + 1]?.t === "table", spacing: { after: 140 } }));
         break;
       case "ul":
         for (const it of b.items) children.push(new Paragraph({ children: [new TextRun({ text: it.check === null ? "• " : it.check ? "☑ " : "☐ " }), ...runs(it.text)], indent: { left: 360, hanging: 300 }, spacing: { after: 60 } }));
@@ -179,7 +201,15 @@ function docx(title: string, blocks: Block[]) {
         const eShare = nE === hd.length ? 1 / hd.length : nE ? Math.min(0.45, 0.7 / nE) : 0;
         const rest = 1 - eShare * nE;
         const wSum = weight.reduce((a, x) => a + x, 0) || 1;
-        const columnWidths = hd.map((_, ci) => Math.round(DOCX_WIDTH * (emptyCol[ci] ? eShare : (rest * weight[ci]) / wSum)));
+        const wanted = hd.map((_, ci) => DOCX_WIDTH * (emptyCol[ci] ? eShare : (rest * weight[ci]) / wSum));
+        // Word breekt een woord dat niet in zijn kolom past midden door ("Gebrui-ker"). Geef elke kolom
+        // minstens de breedte van zijn langste woord (kop vet, 10 pt) en neem dat van de bredere kolommen.
+        const longestIn = (texts: string[]) => Math.max(1, ...texts.flatMap((t) => t.split(/\s+/)).map((w) => w.length));
+        const longest = hd.map((h, ci) => longestIn([h, ...bd.map((r) => plain(r[ci] ?? ""))]));
+        // Past het langste woord per kolom niet in 10 pt, dan zet deze tabel in 9 pt.
+        const minAt = (size: number) => longest.map((n) => (n * DOCX_CHAR * size) / 20 + 2 * 115);
+        const cellSize = minAt(20).reduce((a, x) => a + x, 0) <= DOCX_WIDTH ? 20 : 18;
+        const columnWidths = fitWidths(wanted, minAt(cellSize), DOCX_WIDTH);
         children.push(
           new Table({
             width: { size: DOCX_WIDTH, type: WidthType.DXA },
@@ -192,7 +222,7 @@ function docx(title: string, blocks: Block[]) {
                   // Lege invulrijen krijgen schrijfruimte (ongeveer 9 mm).
                   height: ri > 0 && r.every((c) => !c.trim()) ? { value: 510, rule: HeightRule.ATLEAST } : undefined,
                   cantSplit: true,
-                  children: r.map((c) => new TableCell({ borders: { top: border, bottom: border, left: border, right: border }, shading: ri === 0 ? { fill: T["--bg"].slice(1) } : undefined, children: [new Paragraph({ children: ri === 0 ? [new TextRun({ text: c, bold: true })] : runs(c) })] })),
+                  children: r.map((c) => new TableCell({ borders: { top: border, bottom: border, left: border, right: border }, shading: ri === 0 ? { fill: T["--bg"].slice(1) } : undefined, children: [new Paragraph({ keepNext: ri === 0, children: ri === 0 ? [new TextRun({ text: c, bold: true, size: cellSize })] : runs(c, cellSize) })] })),
                 }),
             ),
           }),
@@ -202,7 +232,16 @@ function docx(title: string, blocks: Block[]) {
       }
     }
   }
-  children.push(new Paragraph({ alignment: AlignmentType.LEFT, children: [new TextRun({ text: "Human Ahead · humanahead.nl", font: DOCX_MONO, size: 16, color: T["--fg-subtle"].slice(1) })], spacing: { before: 400 } }));
+  // Voettekst zoals in de pdf: merk links, paginanummer rechts, op elke pagina.
+  const foot = { font: DOCX_MONO, size: 16, color: T["--fg-subtle"].slice(1) };
+  const footer = new Footer({
+    children: [
+      new Paragraph({
+        tabStops: [{ type: TabStopType.RIGHT, position: DOCX_WIDTH }],
+        children: [new TextRun({ ...foot, text: "Human Ahead · humanahead.nl" }), new TextRun({ ...foot, children: ["\t", PageNumber.CURRENT, " / ", PageNumber.TOTAL_PAGES] })],
+      }),
+    ],
+  });
   return new Document({
     creator: "Human Ahead",
     title,
@@ -214,7 +253,7 @@ function docx(title: string, blocks: Block[]) {
         { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", run: { font: DOCX_SANS, size: 24, bold: true, color: T["--fg"].slice(1) } },
       ],
     },
-    sections: [{ properties: { page: { margin: { top: 1134, bottom: 1134, left: 1134, right: 1134 } } }, children }],
+    sections: [{ properties: { page: { margin: { top: 1134, bottom: 1134, left: 1134, right: 1134, footer: 567 } } }, footers: { default: footer }, children }],
   });
 }
 

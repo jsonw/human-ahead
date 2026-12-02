@@ -60,7 +60,7 @@ Vijf plekken waar modellen verzinnen en waar je extra kijkt:
 
 **De harde grens:** geen AI als beslisser over mensen. Ondersteunen mag; beslissen is van een mens.
 
-**Transparantie.** Intern hoeft niemand AI-gebruik te verbergen. Praat een klant direct met een AI-systeem, dan zegt het systeem dat. Bij teksten en beelden is vermelden een keuze van je merk; onze keuze: ______________________
+**Transparantie.** Intern hoeft niemand AI-gebruik te verbergen. Praat een klant direct met een AI-systeem, dan zegt het systeem dat. Bij teksten en beelden is vermelden meestal een keuze van je merk, met twee uitzonderingen uit de AI-verordening (artikel 50, sinds 2 augustus 2026): beeld, geluid of video dat met AI is gemaakt of bewerkt en ten onrechte echt lijkt (een deepfake) maak je herkenbaar als kunstmatig, en een AI-tekst die het publiek informeert over zaken van algemeen belang ook, tenzij een mens hem redactioneel heeft gecontroleerd en jij er verantwoordelijk voor bent. Onze keuze voor de rest: ______________________
 
 ## 5. Risiconiveaus
 
