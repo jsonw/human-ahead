@@ -244,7 +244,8 @@
   /* Zijbalken en panelen: neutraal grijs (geen gele zweem naast het beige); kaarten erop zijn wit, zonder rand
      (feedback 02-12-2026). Het paneel rechts en het podium zijn wit. */
   --sidebar: #ebebe9;
-  --panel: #f0f0ee;
+  /* Voorbeeldpaneel: licht hemelsblauw, de kleur van "voorbeeld" (feedback 02-12-2026: "waarom is alles grijs"). */
+  --panel: #e9f1fb;
   /* Popover op het podium: warm antraciet, net niet zwart, met lichte tekst (contrast ruim 9:1). */
   --popover: #3d3833;
   --popover-fg: #fbf7f1;
@@ -387,7 +388,7 @@
   --stage: #1e1b17;
   --toolbar: #2e2b26;
   --sidebar: #12100c;
-  --panel: #191713;
+  --panel: #172434;
   --popover: #3a3630;
   --popover-fg: #fbf7f1;
   --popover-muted: #ddd4c7;

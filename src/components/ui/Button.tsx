@@ -12,7 +12,8 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary: "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]",
-  secondary: "bg-bg-muted text-fg hover:bg-line",
+  // Tweede actie in lavendel (feedback 02-12-2026: "waarom is alles grijs"); de hoofdactie blijft inkt.
+  secondary: "bg-tint-lavender text-ink-lavender hover:bg-[var(--mat-lavender-left)]",
   ghost: "text-fg-muted hover:bg-bg-muted hover:text-fg",
   // Voor gebruik óp een donker vlak: licht vlak, donkere tekst.
   inverse: "bg-bg text-fg hover:opacity-90",

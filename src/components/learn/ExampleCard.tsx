@@ -119,9 +119,9 @@ function Body({ example: ex }: { example: StepExample }) {
       return (
         <Tag className="space-y-1.5">
           {ex.items.map((it, i) => (
-            <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-bg-muted px-3 py-2" style={d(i)}>
+            <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-tint-lavender/55 px-3 py-2" style={d(i)}>
               {ex.numbered ? (
-                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-elevated text-[12.5px] text-fg font-medium" aria-hidden>
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-elevated text-[12.5px] font-semibold text-ink-lavender" aria-hidden>
                   {i + 1}
                 </span>
               ) : it.state ? (

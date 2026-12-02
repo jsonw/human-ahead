@@ -362,7 +362,8 @@ export function LessonQuizFinish({
                     key={o.id}
                     className={cn(
                       "flex min-h-[52px] cursor-pointer items-center gap-3 rounded-[12px] px-4 py-3 text-[15.5px] leading-snug transition-colors",
-                      on ? "bg-tint-lavender text-fg ring-2 ring-ink-lavender" : "bg-bg-muted hover:bg-[var(--control-hover)]",
+                      // Witte keuzes met een zachte rand, gekozen in lavendel (voorbeeld LMS-Design 11), niet grijs.
+                      on ? "bg-tint-lavender text-fg ring-2 ring-ink-lavender" : "bg-bg-elevated ring-1 ring-line hover:ring-ink-lavender/60",
                       locked(current.q.id) && "cursor-default",
                     )}
                   >
@@ -376,7 +377,7 @@ export function LessonQuizFinish({
         ) : null}
 
         <div className="sticky -bottom-6 mt-auto flex flex-wrap items-center justify-between gap-3 bg-bg-elevated pb-6 pt-5">
-          <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-bg-muted px-4 text-[15px] font-medium text-fg hover:bg-[var(--control-hover)] disabled:invisible" data-quiz-prev>
+          <button type="button" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0} className="inline-flex h-11 items-center gap-2 rounded-[10px] px-3 text-[15px] font-medium text-fg hover:bg-bg-muted disabled:invisible" data-quiz-prev>
             <ArrowLeft className="size-4" aria-hidden />
             Vorige
           </button>
