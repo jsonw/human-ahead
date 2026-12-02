@@ -75,7 +75,7 @@ export function LessonSidebar({
   return (
     <nav aria-label="Cursusnavigatie" className={cn(embedded ? "h-full min-h-0" : "hidden lg:block")} style={courseStyle(course.slug)}>
       <div className={cn("flex flex-col", embedded ? "h-full min-h-0 p-5" : "sticky top-24 max-h-[calc(100vh-7rem)]")}>
-        <Link href={`/app/courses/${course.slug}`} className="flex items-start gap-2.5 rounded-md px-1 py-1 transition-colors hover:bg-bg-muted">
+        <Link href={`/app/courses/${course.slug}`} className="flex items-start gap-2.5 rounded-md px-1 py-1 transition-colors hover:bg-[var(--control-hover)]">
           <Folder hue={moduleHue(0)} open className="mt-0.5" />
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 font-display text-[15px] font-semibold leading-[1.2]">{course.title}</span>
@@ -91,7 +91,7 @@ export function LessonSidebar({
             return (
               <li key={m.slug}>
                 <details open={open} className="group">
-                  <summary className="flex cursor-pointer list-none items-start gap-2 rounded-md px-1 py-1.5 transition-colors hover:bg-bg-muted [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-start gap-2 rounded-md px-1 py-1.5 transition-colors hover:bg-[var(--control-hover)] [&::-webkit-details-marker]:hidden">
                     <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-fg-subtle transition-transform duration-200 group-open:rotate-90" aria-hidden />
                     <span className="relative mt-px shrink-0">
                       <Folder hue={hue} className="group-open:hidden" />
@@ -120,7 +120,7 @@ export function LessonSidebar({
                             title={locked ? "Voor leden: word lid om deze les te openen" : undefined}
                             className={cn(
                               "flex items-start gap-2 rounded-[8px] border px-2 py-[7px] text-[13.5px] leading-[1.35] transition-colors",
-                              active ? "border-line-lavender bg-tint-lavender font-semibold text-fg" : "border-transparent text-fg-muted hover:bg-bg-muted hover:text-fg",
+                              active ? "border-transparent bg-tint-lavender font-semibold text-fg" : "border-transparent text-fg-muted hover:bg-[var(--control-hover)] hover:text-fg",
                             )}
                           >
                             {isDone ? (
@@ -133,7 +133,7 @@ export function LessonSidebar({
                               <Circle className="mt-0.5 size-3.5 shrink-0 text-fg-subtle opacity-60" strokeWidth={1.6} aria-hidden />
                             )}
                             <span className="min-w-0 flex-1">{l.title}</span>
-                            {locked && <span className="mt-px shrink-0 rounded-full px-1.5 text-[12.5px] text-fg-muted font-medium bg-bg-muted">Leden</span>}
+                            {locked && <span className="mt-px shrink-0 rounded-full px-1.5 text-[12.5px] text-fg-muted font-medium bg-bg-elevated">Leden</span>}
                             <span className="sr-only">{isDone ? " (afgerond)" : locked ? " (voor leden)" : active ? " (huidige les)" : ""}</span>
                           </Link>
                         </li>

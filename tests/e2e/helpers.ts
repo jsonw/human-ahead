@@ -74,38 +74,57 @@ export async function openMore(page: Page) {
  * blijven op de server): hij kiest per vraag een optie, en probeert bij "Nog niet" de volgende.
  */
 export async function passLessonQuiz(page: Page) {
-  const quiz = page.locator("[data-lesson-quiz]");
-  // Zelf schrijven (als de les dat vraagt): een volledige zin, dan vergelijken.
-  const draft = quiz.locator("[data-practice-draft]");
-  if (await draft.isVisible().catch(() => false)) {
-    await draft.fill("Dit is mijn eigen versie, met de situatie uit de les en wat er volgens mij in hoort.");
-    await quiz.locator("[data-practice-compare]").click();
-  }
+  // Eén vraag per keer (02-12-2026): de helper loopt de stappen door met "Volgende vraag", controleert
+  // op de laatste, en probeert bij een onvoldoende de foute vragen opnieuw met de volgende optie.
+  // Op een telefoon staat de afronding ook (verborgen) in het paneel; werk alleen met wat zichtbaar is.
+  const quiz = page.locator("[data-lesson-quiz]:visible").first();
+  const done = page.locator("[data-lesson-done]:visible").first();
   const tries: Record<string, number> = {};
-  // Na "Ongedaan maken" staan de antwoorden even uit tot de pagina is ververst; wacht daarop,
-  // anders slaat de lus vragen over en blijft "Controleer" uitgeschakeld.
-  await expect(quiz.locator('[data-quiz-question] input[type="radio"]').first()).toBeEnabled({ timeout: 15_000 });
+  await expect(quiz.or(done).first()).toBeVisible({ timeout: 15_000 });
   for (let round = 0; round < 4; round++) {
-    if (await page.locator("[data-lesson-done]").isVisible().catch(() => false)) return;
-    const questions = quiz.locator("[data-quiz-question]");
-    const n = await questions.count();
-    for (let i = 0; i < n; i++) {
-      const q = questions.nth(i);
-      const id = (await q.getAttribute("data-quiz-question")) ?? String(i);
-      const radios = q.locator('input[type="radio"]');
-      if (await radios.first().isDisabled()) continue;
-      if ((await q.locator("input:checked").count()) > 0) continue;
-      await radios.nth(tries[id] ?? 0).check();
+    if (await done.isVisible().catch(() => false)) return;
+    // Na "Ongedaan maken" staan de antwoorden even uit tot de pagina is ververst.
+    await expect(quiz.locator("[data-quiz-question] input[type=\"radio\"], [data-practice-draft]").first()).toBeVisible({ timeout: 15_000 });
+    for (let guard = 0; guard < 12; guard++) {
+      const draft = quiz.locator("[data-practice-draft]");
+      if (await draft.isVisible().catch(() => false)) {
+        if (await quiz.locator("[data-practice-compare]").isVisible().catch(() => false)) {
+          await draft.fill("Dit is mijn eigen versie, met de situatie uit de les en wat er volgens mij in hoort.");
+          await quiz.locator("[data-practice-compare]").click();
+        }
+      } else {
+        const q = quiz.locator("[data-quiz-question]");
+        const id = (await q.getAttribute("data-quiz-question")) ?? String(guard);
+        const radios = q.locator('input[type="radio"]');
+        await expect(radios.first()).toBeVisible();
+        // Eerste ronde: niets is nog nagekeken, dus een uitgeschakelde vraag wacht alleen op het verversen
+        // (na "Ongedaan maken"). Later zijn uitgeschakelde vragen de goede antwoorden die blijven staan.
+        if (round === 0) await expect(radios.first()).toBeEnabled({ timeout: 15_000 });
+        if (!(await radios.first().isDisabled()) && (await q.locator("input:checked").count()) === 0) {
+          await radios.nth(tries[id] ?? 0).check();
+        }
+      }
+      const submit = quiz.locator("[data-quiz-submit]");
+      if (await submit.isVisible().catch(() => false)) {
+        await submit.click();
+        break;
+      }
+      await quiz.locator("[data-quiz-next]").click();
     }
-    await quiz.locator("[data-quiz-submit]").click();
-    await expect(page.locator("[data-quiz-retry], [data-lesson-done]").first()).toBeVisible({ timeout: 15_000 });
-    if (await page.locator("[data-lesson-done]").isVisible().catch(() => false)) return;
-    for (let i = 0; i < n; i++) {
-      const q = questions.nth(i);
-      const id = (await q.getAttribute("data-quiz-question")) ?? String(i);
-      if ((await q.textContent())?.includes("Nog niet")) tries[id] = (tries[id] ?? 0) + 1;
+    const results = page.locator("[data-quiz-results]:visible").first();
+    await expect(results).toBeVisible({ timeout: 15_000 });
+    const cont = results.locator("[data-quiz-continue]");
+    if (await cont.isVisible().catch(() => false)) {
+      await cont.click();
+      await expect(done).toBeVisible();
+      return;
     }
-    await quiz.locator("[data-quiz-retry]").click();
+    for (const r of await results.locator('[data-quiz-result][data-correct="false"]').all()) {
+      const id = (await r.getAttribute("data-quiz-result")) ?? "";
+      tries[id] = (tries[id] ?? 0) + 1;
+    }
+    // "Probeer die opnieuw" zet de quiz op de eerste foute vraag; de lus loopt vandaar door.
+    await results.locator("[data-quiz-retry]").click();
   }
-  await expect(page.locator("[data-lesson-done]")).toBeVisible();
+  await expect(done).toBeVisible();
 }

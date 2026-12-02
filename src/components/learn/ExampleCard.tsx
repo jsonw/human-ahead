@@ -30,23 +30,24 @@ function Mark({ tone, className }: { tone: Tone; className?: string }) {
 /** Vertraging per regel voor de rustige opbouw (CSS .example-in). */
 const d = (i: number) => ({ ["--in" as string]: `${Math.min(i, 8) * 90}ms` });
 
+// Rollen herken je aan de vulling, niet aan een rand (feedback 02-12-2026).
 const ROLE: Record<string, { cls: string; label?: string }> = {
-  user: { cls: "bg-bg-muted ring-line" },
-  ai: { cls: "bg-bg-elevated ring-line-lavender", label: "AI" },
-  customer: { cls: "bg-bg-elevated ring-line-sky" },
-  team: { cls: "bg-bg-elevated ring-line-mint" },
-  system: { cls: "bg-bg" },
+  user: { cls: "bg-bg-muted ring-transparent" },
+  ai: { cls: "bg-tint-lavender/55 ring-transparent", label: "AI" },
+  customer: { cls: "bg-tint-sky/60 ring-transparent" },
+  team: { cls: "bg-tint-mint/60 ring-transparent" },
+  system: { cls: "bg-bg-muted ring-transparent" },
 };
 
 export function ExampleCard({ example }: { example: StepExample }) {
   return (
-    <section className="rounded-[12px] bg-bg-elevated p-4" data-example={example.kind}>
+    <section className="rounded-[14px] bg-bg-elevated p-4" data-example={example.kind}>
       <header className="mb-3">
         <h3 className="font-display text-[16px] font-semibold leading-snug text-fg">{example.title}</h3>
       </header>
       <Body example={example} />
       {example.takeaway && (
-        <p className="example-in mt-3 border-t border-line pt-3 text-[14px] leading-snug text-fg" style={d(9)}>
+        <p className="example-in mt-3 rounded-[10px] bg-bg-muted px-3 py-2.5 text-[14px] leading-snug text-fg" style={d(9)}>
           <span className="font-semibold">Zie je het? </span>
           {example.takeaway}
         </p>
@@ -65,7 +66,7 @@ function Body({ example: ex }: { example: StepExample }) {
             return (
               <li key={i} className="example-in" style={d(i)}>
                 <p className="mb-1 text-[12.5px] text-fg-muted font-medium">{m.who}</p>
-                <div className={cn("flex items-start gap-2 rounded-[10px] px-3 py-2 text-[14px] leading-snug text-fg ring-1 ring-inset", role.cls, m.role === "system" && "border border-dashed border-line-strong ring-0")}>
+                <div className={cn("flex items-start gap-2 rounded-[10px] px-3 py-2 text-[14px] leading-snug text-fg ring-1 ring-inset", role.cls, m.role === "system" && "ring-0")}>
                   <p className="min-w-0 flex-1 whitespace-pre-line">{m.text}</p>
                   {m.mark && <Mark tone={m.mark} className="mt-0.5" />}
                 </div>
@@ -79,7 +80,7 @@ function Body({ example: ex }: { example: StepExample }) {
       const side = (s: typeof ex.a, i: number) => (
         <div
           key={s.label}
-          className={cn("example-in rounded-[10px] p-3 ring-1 ring-inset", s.tone === "weak" ? "bg-warn-soft ring-warn" : s.tone === "strong" ? "bg-ok-soft ring-ok" : "bg-bg ring-line")}
+          className={cn("example-in rounded-[10px] p-3 ring-1 ring-inset", s.tone === "weak" ? "bg-warn-soft ring-transparent" : s.tone === "strong" ? "bg-ok-soft ring-transparent" : "bg-bg-muted ring-transparent")}
           style={d(i * 2)}
         >
           <p className="flex items-center gap-1.5 text-[12.5px] text-fg-muted font-medium">
@@ -98,19 +99,19 @@ function Body({ example: ex }: { example: StepExample }) {
     }
     case "doc":
       return (
-        <div className="overflow-hidden rounded-[10px] bg-bg">
-          {ex.name && <p className="border-b border-line px-3 py-1.5 text-[12.5px] text-fg-muted font-medium">{ex.name}</p>}
+        <div className="overflow-hidden rounded-[10px] bg-bg-muted">
+          {ex.name && <p className="px-3 pb-0.5 pt-2 text-[12.5px] text-fg-muted font-medium">{ex.name}</p>}
           <ol className="space-y-0.5 px-3 py-2.5 text-[14px] leading-snug text-fg">
             {ex.lines.map((l, i) => {
               const on = ex.highlight.includes(i);
               return (
-                <li key={i} className={cn("example-in -mx-1.5 rounded-[6px] px-1.5 py-0.5 whitespace-pre-line", on && "bg-tint-lemon ring-1 ring-inset ring-line-lemon")} style={d(i)}>
+                <li key={i} className={cn("example-in -mx-1.5 rounded-[6px] px-1.5 py-0.5 whitespace-pre-line", on && "bg-mark text-mark-fg")} style={d(i)}>
                   {l}
                 </li>
               );
             })}
           </ol>
-          {ex.note && <p className="example-in border-t border-line px-3 py-2 text-[13px] leading-snug text-fg-muted" style={d(ex.lines.length)}>{ex.note}</p>}
+          {ex.note && <p className="example-in px-3 pb-2.5 pt-1 text-[13px] leading-snug text-fg-muted" style={d(ex.lines.length)}>{ex.note}</p>}
         </div>
       );
     case "list": {
@@ -118,9 +119,9 @@ function Body({ example: ex }: { example: StepExample }) {
       return (
         <Tag className="space-y-1.5">
           {ex.items.map((it, i) => (
-            <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-bg px-3 py-2" style={d(i)}>
+            <li key={i} className="example-in flex items-start gap-2.5 rounded-[10px] bg-bg-muted px-3 py-2" style={d(i)}>
               {ex.numbered ? (
-                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-muted text-[12.5px] text-fg font-medium" aria-hidden>
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-bg-elevated text-[12.5px] text-fg font-medium" aria-hidden>
                   {i + 1}
                 </span>
               ) : it.state ? (
@@ -155,7 +156,7 @@ function Body({ example: ex }: { example: StepExample }) {
             )}
             <tbody>
               {ex.rows.map((r, i) => (
-                <tr key={i} className="example-in border-t border-line bg-bg first:border-t-0" style={d(i)}>
+                <tr key={i} className="example-in border-t border-bg-elevated bg-bg-muted first:border-t-0" style={d(i)}>
                   {r.map((c, j) =>
                     j === 0 ? (
                       <th key={j} scope="row" className="px-3 py-2 font-semibold text-fg">

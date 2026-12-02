@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/ai-marketing.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/ai-marketing.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "markt-doelgroep-probleem-aanbod": {
     questions: [
@@ -24,6 +24,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Omdat het aanbod het minst belangrijke antwoord is" }, { id: "b", label: "Omdat AI het aanbod het best zelf kan bedenken" }, { id: "c", label: "Omdat het aanbod moet volgen uit doelgroep en probleem" }],
         answer: "c",
         why: "Elk antwoord bepaalt het volgende. Wie bij het aanbod begint, schrijft 'offertesoftware' op en zoekt er achteraf een probleem bij.",
+      },
+      {
+        id: "q4",
+        prompt: "Je vult bij markt 'de bouw' in. Wat is het probleem met dat antwoord?",
+        options: [{ id: "a", label: "Het is te smal voor een campagne met bereik" }, { id: "b", label: "Het is een hele sector, te breed om te kennen" }, { id: "c", label: "Het zegt niets over wat je zelf aanbiedt" }],
+        answer: "b",
+        why: "Kies een deel dat smal genoeg is om te kennen, zoals kleine aannemers in de Randstad. Dan weet je hoe hun week eruitziet en waar je ze vindt.",
+      },
+      {
+        id: "q5",
+        prompt: "Je markt is kleine aannemers. Wie is daarbinnen je doelgroep?",
+        options: [{ id: "a", label: "De eigenaar die zelf de offertes schrijft" }, { id: "b", label: "Iedereen in het bedrijf die met offertes werkt" }, { id: "c", label: "De boekhouder die de facturen verwerkt" }],
+        answer: "a",
+        why: "De doelgroep is wie het probleem voelt én zelf beslist. Bij kleine aannemers is dat de eigenaar, want hij typt de offertes 's avonds zelf.",
+      },
+      {
+        id: "q6",
+        prompt: "Je vraagt een AI-assistent: 'Wat is het probleem van aannemers?' Wat krijg je terug?",
+        options: [{ id: "a", label: "Het probleem dat jouw klanten het vaakst noemen" }, { id: "b", label: "Een betrouwbaar beeld uit actueel marktonderzoek" }, { id: "c", label: "Een aannemelijk gemiddelde dat je nog moet toetsen" }],
+        answer: "c",
+        why: "Een taalmodel heeft geen toegang tot jouw klanten en kent alleen wat er in het algemeen over aannemers is geschreven. Wat het zelf invult, toets je bij echte klanten.",
+      },
+      {
+        id: "q7",
+        prompt: "Welk aanbod is scherp genoeg volgens de les?",
+        options: [{ id: "a", label: "'Slimme offertesoftware voor aannemers'" }, { id: "b", label: "'Software die je veel tijd bespaart'" }, { id: "c", label: "'Offertes in 20 minuten'" }],
+        answer: "c",
+        why: "Een aanbod is scherp als je het kunt beloven en nakomen. 'Offertes in 20 minuten' kun je meten; 'offertesoftware' niet.",
       },
     ],
   },
@@ -50,6 +78,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "a",
         why: "Je beste materiaal gebruik je letterlijk. De les liet zien dat je elk citaat eerst tegen de bron controleert.",
       },
+      {
+        id: "q4",
+        prompt: "Je laat het model elke review een thema geven. Waarom spreek je de themalijst vooraf af?",
+        options: [{ id: "a", label: "Anders kan het model geen 300 reviews tegelijk aan" }, { id: "b", label: "Anders heet hetzelfde de ene keer 'nazorg' en dan 'service'" }, { id: "c", label: "Anders kiest het model vooral de positieve thema's" }],
+        answer: "b",
+        why: "Kiest het model zelf de thema's, dan noemt het hetzelfde steeds anders. Dan kun je straks niet meer tellen.",
+      },
+      {
+        id: "q5",
+        prompt: "Een klant zegt in een interview twee dingen die elkaar tegenspreken. Wat doe je ermee?",
+        options: [{ id: "a", label: "Je houdt de uitspraak die het stelligst klinkt" }, { id: "b", label: "Je laat het model er één heldere mening van maken" }, { id: "c", label: "Je bewaart ze allebei, elk met een eigen label" }],
+        answer: "c",
+        why: "Juist die tegenspraak is informatie. Een samenvatting strijkt hem glad, daarom haal je per gesprek eerst de losse uitspraken eruit.",
+      },
+      {
+        id: "q6",
+        prompt: "Het model maakt een tabel met hoe vaak elk thema positief en negatief voorkomt. Wat doe je daarna?",
+        options: [{ id: "a", label: "Je telt zelf een paar regels na" }, { id: "b", label: "Je neemt de tabel over, tellen gaat het model goed af" }, { id: "c", label: "Je laat het model dezelfde telling nog eens maken" }],
+        answer: "a",
+        why: "Een taalmodel is geen rekenmachine. Tel een paar thema's na, of tel in een spreadsheet.",
+      },
+      {
+        id: "q7",
+        prompt: "Welke zin uit het thema nazorg is het meest waard voor je campagne?",
+        options: [{ id: "a", label: "'Ik wist niet wie ik moest bellen toen hij uitviel.'" }, { id: "b", label: "'Klanten zijn ontevreden over de nazorg.'" }, { id: "c", label: "'De bereikbaarheid na installatie kan beter.'" }],
+        answer: "a",
+        why: "Dat is voice of customer: een zin in woorden die je zelf nooit had gekozen, en waarin andere klanten zich herkennen. De andere twee zijn jouw analyse.",
+      },
     ],
   },
   "boodschaphierarchie": {
@@ -74,6 +130,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Je kiest de versie die klanten zelf al zeiden" }, { id: "b", label: "Je kiest de versie die het meest als reclame klinkt" }, { id: "c", label: "Je kiest de versie die het model zelf aanraadt" }],
         answer: "a",
         why: "Wie op smaak kiest, kiest vaak de zin die het meest als marketing klinkt. De les liet je kiezen met de klantcitaten ernaast.",
+      },
+      {
+        id: "q4",
+        prompt: "Je hoofdbelofte luidt: 'Een kantoor dat past bij hoe je werkt, en een team dat altijd bereikbaar is.' Wat is het probleem?",
+        options: [{ id: "a", label: "De belofte is te kort voor een homepage" }, { id: "b", label: "Het zijn twee beloftes die om aandacht vechten" }, { id: "c", label: "De belofte noemt geen prijs of termijn" }],
+        answer: "b",
+        why: "Staat er 'en' in, dan zijn het meestal twee beloftes. Kies de belangrijkste en maak van de rest een onderbouwing.",
+      },
+      {
+        id: "q5",
+        prompt: "Je hebt vijf onderbouwingen onder je belofte gezet. Wat raadt de les aan?",
+        options: [{ id: "a", label: "Alle vijf houden, dan lijkt het grondiger" }, { id: "b", label: "Er één bijzetten, zodat elk bezwaar gedekt is" }, { id: "c", label: "Terug naar twee of drie, elk bij een eigen pijnpunt" }],
+        answer: "c",
+        why: "Drie is het maximum dat een lezer onthoudt. Bij vijf onthoudt hij er vaak geen enkele.",
+      },
+      {
+        id: "q6",
+        prompt: "Welk bewijs weegt het zwaarst bij de onderbouwing 'we kijken eerst twee weken mee'?",
+        options: [{ id: "a", label: "Het meekijkverslag dat elke klant krijgt" }, { id: "b", label: "Een citaat van een tevreden klant" }, { id: "c", label: "Een voorbeeldproject op de website" }],
+        answer: "a",
+        why: "Hoe beter de klant het zelf kan nagaan, hoe meer het weegt. Iets wat hij zelf kan controleren staat bovenaan; een voorbeeldproject onderaan.",
+      },
+      {
+        id: "q7",
+        prompt: "Twee van je onderbouwingen haken allebei aan bij 'verrassingen op de factuur'. Wat doe je?",
+        options: [{ id: "a", label: "Je houdt ze allebei, dat versterkt het punt" }, { id: "b", label: "Je schrapt er één" }, { id: "c", label: "Je voegt ze samen tot één langere zin" }],
+        answer: "b",
+        why: "Elke onderbouwing hoort bij een andere twijfel uit je onderzoek. Raken er twee dezelfde twijfel, dan herhalen ze elkaar.",
       },
     ],
     practice: {
@@ -112,6 +196,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Zonder gedeelde briefing vult het model de gaten steeds anders in. Met één briefing past het alleen de vorm aan, en blijft het één campagne.",
       },
+      {
+        id: "q4",
+        prompt: "Een idee hangt aan je onderzoek en je kunt het laten zien, maar na een week heb je niets nieuws meer. Welke toets haalt het niet?",
+        options: [{ id: "a", label: "Hangt het aan je onderzoek?" }, { id: "b", label: "Kun je het dertig dagen herhalen?" }, { id: "c", label: "Kun je het laten zien?" }],
+        answer: "b",
+        why: "Het thermostaatidee haalt die toets: elke dag een ander huis, een andere stand. Zonder variatie vult een idee geen maand zonder te vervelen.",
+      },
+      {
+        id: "q5",
+        prompt: "Je advertentie voor warmtepompen vraagt meteen om een gesprek te plannen. Wat is daar mis mee?",
+        options: [{ id: "a", label: "Niets, hoe sneller een gesprek hoe beter" }, { id: "b", label: "Een advertentie hoort helemaal geen actie te vragen" }, { id: "c", label: "Je vraagt te veel van iemand die je net ziet" }],
+        answer: "c",
+        why: "De advertentie trekt aandacht, en de enige actie is doorklikken. Wie de advertentie ziet, is nog niet klaar om te bellen.",
+      },
+      {
+        id: "q6",
+        prompt: "Welke rol krijgt de landingspagina in het kanaalplan van het warmtepompbedrijf?",
+        options: [{ id: "a", label: "Overtuigen, met tien huizen met bouwjaar en stand" }, { id: "b", label: "Aandacht trekken, met één thermostaat en één datum" }, { id: "c", label: "Herinneren, met elke keer één huis uit februari" }],
+        answer: "a",
+        why: "Wie op de landingspagina komt, twijfelt nog en wil bewijs. De advertentie trekt aandacht en de nieuwsbrief herinnert.",
+      },
+      {
+        id: "q7",
+        prompt: "Halverwege de campagne wil je de belofte aanpassen. Waar doe je dat?",
+        options: [{ id: "a", label: "Alleen in de uiting met het meeste bereik" }, { id: "b", label: "In de briefing, en vandaar in de uitingen" }, { id: "c", label: "In elke losse tekst, de briefing laat je zo" }],
+        answer: "b",
+        why: "De briefing is de enige bron voor elke uiting. Pas je alleen losse teksten aan, dan loopt de campagne binnen een week uit elkaar.",
+      },
     ],
   },
   "gepaste-personalisatie": {
@@ -137,6 +249,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "b",
         why: "De les gaf die toets: lukt het niet om de regel in één zin uit te leggen, dan is hij te ingewikkeld of te persoonlijk.",
       },
+      {
+        id: "q4",
+        prompt: "Je schrijft een persoonlijke mail aan mevrouw Kok. Welke gegevens gebruik je daarvoor?",
+        options: [{ id: "a", label: "Welke pagina ze bekeek en dat ze een berekening aanvroeg" }, { id: "b", label: "Haar leeftijd, afgeleid uit haar voornaam" }, { id: "c", label: "Wat ze op sociale media over haar verbouwing deelde" }],
+        answer: "a",
+        why: "Dat zijn gegevens die ze zelf via jouw site gaf. Ze ziet waar het vandaan komt, dus het voelt als aandacht en niet als bekeken worden.",
+      },
+      {
+        id: "q5",
+        prompt: "Je wilt naast je drie segmenten er nog vier maken. Wat zegt de les daarover voor een klein bedrijf?",
+        options: [{ id: "a", label: "Meer dan vijf houd je zelden bij" }, { id: "b", label: "Meer segmenten maakt elke mail persoonlijker" }, { id: "c", label: "Zeven is het minimum voor goede personalisatie" }],
+        answer: "a",
+        why: "Elke regel vraagt een eigen bericht dat iemand moet schrijven en onderhouden. Drie tot vijf segmenten op gedrag is genoeg.",
+      },
+      {
+        id: "q6",
+        prompt: "Een assistent stelt voor om klanten in te delen op hun vermoedelijke levensfase. Wat doe je?",
+        options: [{ id: "a", label: "Je neemt het over, het ziet patronen die jij mist" }, { id: "b", label: "Je laat het niet speculeren over wie je klanten zijn" }, { id: "c", label: "Je neemt het over, als de indeling meestal klopt" }],
+        answer: "b",
+        why: "Dan sluipen persoonskenmerken via een omweg weer naar binnen. Segmenten maak je op wat klanten deden en in welke fase ze zitten.",
+      },
+      {
+        id: "q7",
+        prompt: "Een bericht mag juridisch, maar de klant zou het ongemakkelijk vinden als hij wist waarop het rust. Wat doe je?",
+        options: [{ id: "a", label: "Je stuurt het, want het mag" }, { id: "b", label: "Je stuurt het met een afmeldlink" }, { id: "c", label: "Je stuurt het niet" }],
+        answer: "c",
+        why: "De griezeltoets gaat vóór de juridische check, niet in plaats ervan. Wat juridisch mag, kan nog steeds klanten wegjagen.",
+      },
     ],
   },
   "doel-nulmeting-conversie": {
@@ -161,6 +301,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Dat likes het beste bewijs zijn voor bereik" }, { id: "b", label: "Dat we beide posts even zwaar moeten wegen" }, { id: "c", label: "Dat alleen de aanvragen tellen als resultaat" }],
         answer: "c",
         why: "De primaire conversie is de ene handeling die telt als 'het werkte'. Likes zijn een vanity metric: ze voelen goed, maar zeggen niet of iemand iets deed.",
+      },
+      {
+        id: "q4",
+        prompt: "Wanneer en hoe maak je de nulmeting?",
+        options: [{ id: "a", label: "Vóór de start, door drie maanden terug te tellen" }, { id: "b", label: "Na afloop, als je de resultaten vergelijkt" }, { id: "c", label: "Halverwege, als de eerste cijfers binnen zijn" }],
+        answer: "a",
+        why: "Achteraf weet je niet meer welke aanvragen er toch al gekomen waren. Het is saai en een uur werk in je mailbox, formulieren of klantsysteem.",
+      },
+      {
+        id: "q5",
+        prompt: "Iemand klikt vanuit je advertentie door naar de landingspagina. Hoe tel je die klik?",
+        options: [{ id: "a", label: "Als primaire conversie: de campagne werkt" }, { id: "b", label: "Als micro-conversie: een stap, nog geen resultaat" }, { id: "c", label: "Als vanity metric die je niet hoeft te volgen" }],
+        answer: "b",
+        why: "Micro-conversies laten zien waar mensen afhaken, maar ze zijn nog geen resultaat. De primaire conversie is het ingevulde formulier voor een berekening.",
+      },
+      {
+        id: "q6",
+        prompt: "Waarom kies je de getekende offerte niet als primaire conversie voor een campagne van dertig dagen?",
+        options: [{ id: "a", label: "Omzet zegt niets over het succes van marketing" }, { id: "b", label: "Een offerte is lastig te tellen in je systeem" }, { id: "c", label: "Die komt te laat om je campagne op bij te sturen" }],
+        answer: "c",
+        why: "Een offerte kan weken later getekend worden, en dan is de campagne al voorbij. Je volgt hem wel als context.",
+      },
+      {
+        id: "q7",
+        prompt: "De nulmeting was 5, 7 en 6 aanvragen per maand; de campagne haalde er twaalf. Je collega zegt dat de campagne twaalf aanvragen opleverde. Klopt dat?",
+        options: [{ id: "a", label: "Ja, alle twaalf kwamen binnen tijdens de campagne" }, { id: "b", label: "Nee, de campagne leverde helemaal niets extra op" }, { id: "c", label: "Nee, ongeveer zes waren er ook zonder gekomen" }],
+        answer: "c",
+        why: "Zonder campagne kwamen er ongeveer zes per maand binnen. Pas tegen die nulmeting zie je wat de campagne echt toevoegde.",
       },
     ],
     practice: {

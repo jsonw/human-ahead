@@ -36,7 +36,7 @@ export function TokenizerLab({ initial = PRESETS[0] }: { initial?: string }) {
       <textarea id={id} value={text} onChange={(e) => setText(e.target.value.slice(0, 160))} rows={2} className="field mt-2 resize-none font-sans text-[15px]" aria-describedby={`${id}-count`} />
       <div className="mt-2 flex flex-wrap gap-1.5">
         {PRESETS.map((p) => (
-          <button key={p} type="button" onClick={() => setText(p)} className="rounded-full border border-line bg-bg-elevated px-2.5 py-1 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg" aria-pressed={text === p}>
+          <button key={p} type="button" onClick={() => setText(p)} className="rounded-full bg-bg-elevated px-2.5 py-1 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg" aria-pressed={text === p}>
             {p.length > 42 ? `${p.slice(0, 40)}…` : p}
           </button>
         ))}

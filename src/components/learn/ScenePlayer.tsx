@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ArrowLeft, ArrowRight, Check, ExternalLink, PanelRightClose, PanelRightOpen, X } from "lucide-react";
 import { FocusToggle, NavColumn, frameClass, useLessonChrome } from "@/components/learn/LessonLayout";
 import { stepGuideItems } from "@/engine/guide";
-import { exampleFor } from "@/components/learn/ExampleCard";
+import { ExampleCard, exampleFor } from "@/components/learn/ExampleCard";
 import { cn } from "@/lib/utils";
 import { KeyHints, SCENE_BADGES } from "@/components/learn/LessonChrome";
 import { LessonBar } from "@/components/learn/LessonBar";
@@ -274,6 +274,7 @@ export function ScenePlayer({
   const calloutInCard = !hasExhibit(step.exhibit) && Boolean(exampleFor(scene, step)?.fromCallout);
   const guideMarks = useMemo(() => guideItems.map((g) => g.id ?? ""), [guideItems]);
   const exhibit = hasExhibit(step.exhibit) ? step.exhibit : null;
+  const sheetExample = exhibit ? null : (exampleFor(scene, step)?.example ?? null);
   const guideBody = (
     <>
       <p className="flex items-center gap-2 text-[12.5px] text-fg-muted font-medium">
@@ -359,7 +360,7 @@ export function ScenePlayer({
   );
 
   return (
-    <section ref={frameRef} className={cn("surface flex scroll-mt-4 flex-col rounded-[14px]", canvas ? "overflow-hidden max-lg:overflow-y-auto max-lg:pb-[76px]" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
+    <section ref={frameRef} className={cn("flex scroll-mt-4 flex-col rounded-[16px] bg-sidebar", canvas ? "overflow-hidden max-lg:overflow-y-auto max-lg:pb-[76px]" : "overflow-hidden", frameClass(focus))} aria-label={title} data-focus={focus ? "on" : "off"}>
       <h1 className="sr-only">{title}</h1>
       <LessonBar courseTitle={courseTitle} courseHref={courseHref} title={title} tree={nav} actions={<FocusToggle focus={focus} onToggle={toggleFocus} />}>
         {stepsInStage ? null : pills}
@@ -433,8 +434,8 @@ export function ScenePlayer({
             </div>
             {/* Podiumkaart: het voorbeeld zelf (vraag, bronnen, antwoord, vergelijking, oefening), onder het model. */}
             {exhibit && (
-              <div className="stage relative min-h-0 flex-[1_1_44%] overflow-y-auto border-t border-line" data-exhibit={exhibit}>
-                <div className="border-b border-line bg-bg-elevated/90 px-5 py-3" data-guide aria-live="polite">
+              <div className="relative min-h-0 flex-[1_1_44%] overflow-y-auto bg-panel" data-exhibit={exhibit}>
+                <div className="bg-panel px-5 py-3" data-guide aria-live="polite">
                   {guideBody}
                 </div>
                 <div className="p-4 sm:p-5">
@@ -468,8 +469,8 @@ export function ScenePlayer({
 
         {/* Canvas: het paneel ingeklapt tot een smalle balk (alleen op brede schermen). */}
         {canvas && (!showPanel || stageLed) && (
-          <div className="hidden min-h-0 flex-col items-center gap-2 border-l border-line bg-bg-elevated py-3 xl:flex" data-panel={showPanel ? "open" : "closed"}>
-            <button type="button" onClick={sheet ? closeSheet : togglePanel} className="grid size-10 place-items-center rounded-[10px] text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted" aria-label={sheet ? "Volledige uitleg sluiten" : walk ? "Lees de volledige uitleg" : "Uitleg tonen"} title={walk ? "De volledige uitleg om na te lezen, met achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={showPanel}>
+          <div className="hidden min-h-0 flex-col items-center gap-2 py-3 xl:flex" data-panel={showPanel ? "open" : "closed"}>
+            <button type="button" onClick={sheet ? closeSheet : togglePanel} className="grid size-10 place-items-center rounded-[10px] bg-bg-elevated text-fg-muted hover:text-fg" aria-label={sheet ? "Volledige uitleg sluiten" : walk ? "Lees de volledige uitleg" : "Uitleg tonen"} title={walk ? "De volledige uitleg om na te lezen, met achtergrond en bronnen" : "Uitleg tonen"} aria-expanded={showPanel}>
               <PanelRightOpen className="size-[18px]" aria-hidden />
             </button>
             <span className="text-[12.5px] font-medium tabular-nums text-fg-muted [writing-mode:vertical-rl]">{walk ? "Volledige uitleg" : `Stap ${sceneStep + 1} / ${scene.steps.length}`}</span>
@@ -486,21 +487,21 @@ export function ScenePlayer({
           data-step-panel
           data-sheet={stageLed ? (sheet ? "open" : "closed") : undefined}
           className={cn(
-            "flex min-h-0 min-w-0 flex-col border-t border-line bg-bg-elevated xl:border-l xl:border-t-0",
+            // Grijs paneel zonder rand (feedback 02-12-2026); de kaarten erin zijn wit.
+            "flex min-h-0 min-w-0 flex-col bg-sidebar",
             canvas && !showPanel && (stageLed ? "lg:hidden" : "xl:hidden"),
             // Verdiepingsblad: over het podium, rechts, zonder het podium te verkleinen.
-            stageLed && "lg:absolute lg:inset-y-0 lg:right-0 lg:z-[40] lg:w-[min(25rem,42vw)] lg:border-l lg:border-t-0 lg:border-l-line-strong lg:shadow-float xl:right-[56px]",
+            stageLed && "lg:absolute lg:inset-y-0 lg:right-0 lg:z-[40] lg:w-[min(27rem,44vw)] lg:bg-panel lg:shadow-modal xl:right-[56px]",
           )}
         >
           {sheet && (
-            <div className="hidden shrink-0 items-start justify-between gap-3 border-b border-line bg-bg px-[26px] py-3 lg:flex" data-sheet-context>
-              <p className="min-w-0 text-[13.5px] leading-snug text-fg-muted">
-                <span className="font-semibold text-fg">Hoort bij stap {sceneStep + 1}{moment && moment.step === sceneStep ? `, moment ${moment.i + 1} van ${moment.n}` : ""}.</span>{" "}
-                {moment && moment.step === sceneStep ? moment.say : step.title} De les staat stil tot je terug bent.
-              </p>
-              <button type="button" onClick={closeSheet} className="inline-flex min-h-10 shrink-0 items-center rounded-[10px] bg-bg-muted px-3 text-[14px] font-medium text-fg" data-sheet-close>
+            // Geen gekleurde kopbalk meer (feedback 02-12-2026): een knop terug en één regel over waar dit bij hoort.
+            <div className="hidden shrink-0 items-center justify-between gap-3 px-5 pb-1 pt-4 lg:flex" data-sheet-context>
+              <button type="button" onClick={closeSheet} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] bg-bg-elevated px-3 text-[14px] font-medium text-fg hover:bg-[var(--control-hover)]" data-sheet-close>
+                <ArrowLeft className="size-4" aria-hidden />
                 Terug naar de les
               </button>
+              <p className="min-w-0 truncate text-[13px] text-fg-muted">De les staat stil</p>
             </div>
           )}
           <div className="scroll-thin min-h-0 flex-1 overflow-y-auto px-[26px] pb-6 pt-7" tabIndex={0}>
@@ -512,7 +513,7 @@ export function ScenePlayer({
               <span className="flex items-center gap-2">
                 <Badge hue={badge.hue}>{badge.label}</Badge>
                 {canvas && (
-                  <button type="button" onClick={sheet ? closeSheet : togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted hover:bg-bg-muted hover:text-fg xl:grid bg-bg-muted" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
+                  <button type="button" onClick={sheet ? closeSheet : togglePanel} className="hidden size-8 place-items-center rounded-[8px] text-fg-muted hover:bg-[var(--control-hover)] hover:text-fg xl:grid bg-bg-elevated" aria-label={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen, canvas groter"} title={walk ? "Volledige uitleg sluiten" : "Uitleg inklappen"} aria-expanded>
                     <PanelRightClose className="size-4" aria-hidden />
                   </button>
                 )}
@@ -528,7 +529,7 @@ export function ScenePlayer({
               <h2 className="mt-[18px] font-display text-[30px] font-semibold leading-[1.1] tracking-[-0.015em]">{step.title}</h2>
             )}
             {(step.goal ?? (sceneStep === 0 ? objective : null)) && (
-              <p className="mt-3 rounded-[10px] bg-bg px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
+              <p className="mt-3 rounded-[10px] bg-bg-elevated px-3.5 py-2.5 text-[14.5px] leading-[1.45] text-fg" data-goal>
                 <span className="eyebrow mr-1.5 text-[10.5px]">{step.goal ? "Leerdoel" : "Doel"}</span>
                 {step.goal ?? objective}
               </p>
@@ -547,7 +548,7 @@ export function ScenePlayer({
                   ))}
                 </dl>
               )}
-              <details className="group mt-[18px] rounded-[10px] bg-bg-muted" data-more-body data-practice-panel>
+              <details className="group mt-[18px] rounded-[10px] bg-bg-elevated" data-more-body data-practice-panel>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                   Meer uitleg
                   <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -570,7 +571,7 @@ export function ScenePlayer({
                     ))}
                   </div>
                   {split && (
-                    <details className="group mt-3 rounded-[10px] bg-bg-muted" data-more-body>
+                    <details className="group mt-3 rounded-[10px] bg-bg-elevated" data-more-body>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                         Meer uitleg
                         <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -586,8 +587,19 @@ export function ScenePlayer({
               );
             })()}
 
+            {/* Uitleg en voorbeeld in één paneel, onder elkaar (feedback 02-12-2026): het zwevende voorbeeld
+                verdwijnt zolang dit blad open is, dus hier staat het erbij. */}
+            {stageLed && sheet && !step.practice && (exhibit || sheetExample) && (
+              <section className="mt-7" aria-labelledby="sheet-example-title" data-sheet-example>
+                <h3 id="sheet-example-title" className="mb-3 font-display text-[17px] font-semibold text-fg">
+                  Het voorbeeld bij deze stap
+                </h3>
+                <div className="@container space-y-3">{exhibit ? <ExhibitSlot key={`sheet:${exhibit}`} id={exhibit} /> : sheetExample ? <ExampleCard key={`sheet:${sceneStep}`} example={sheetExample} /> : null}</div>
+              </section>
+            )}
+
             {metrics.length > 0 && (
-              <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[10px] px-4 py-3 bg-bg-muted" aria-label="Meetwaarden">
+              <dl className="mt-[18px] grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 rounded-[10px] px-4 py-3 bg-bg-elevated" aria-label="Meetwaarden">
                 {metrics.map((m) => (
                   <div key={m.label} className="contents">
                     <dt className="eyebrow self-center text-[10.5px]">{m.label}</dt>
@@ -598,7 +610,7 @@ export function ScenePlayer({
             )}
 
             {step.more && (
-              <details className="group mt-[18px] rounded-[10px] bg-bg-muted" data-more>
+              <details className="group mt-[18px] rounded-[10px] bg-bg-elevated" data-more>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
                   {step.more.title}
                   <ArrowRight className="size-4 shrink-0 text-fg-muted transition-transform group-open:rotate-90 motion-reduce:transition-none" aria-hidden />
@@ -668,7 +680,7 @@ export function ScenePlayer({
             {/* Uitleg over de les en het platform: hier, niet als knoppen op het podium. */}
             {stageLed && (scene.opening || derivedOpening) && (
               <div className="mt-8 flex flex-wrap gap-2 border-t border-line pt-4" data-sheet-extras>
-                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="inline-flex h-9 items-center rounded-[9px] bg-bg-muted px-3 text-[13.5px] font-medium text-fg hover:bg-line" data-opening-again>
+                <button type="button" onClick={() => { closeSheet(); window.dispatchEvent(new Event("ha:opening")); }} className="inline-flex h-9 items-center rounded-[9px] bg-bg-elevated px-3 text-[13.5px] font-medium text-fg hover:bg-line" data-opening-again>
                   Over deze les
                 </button>
               </div>
@@ -679,7 +691,7 @@ export function ScenePlayer({
             {atEnd ? (
               // Eén vervolg: de afrondactie (of op de voorproef het account) staat in het paneel; hier de weg terug of door.
               <div className="flex items-center justify-between gap-3">
-                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-bg-muted bg-bg-muted">
+                <button type="button" onClick={() => go(0)} className="inline-flex h-11 items-center rounded-[10px] px-4 text-[15px] font-medium text-fg hover:bg-[var(--control-hover)] bg-bg-elevated">
                   Bekijk de les opnieuw
                 </button>
                 {!finale.complete && (
@@ -690,7 +702,7 @@ export function ScenePlayer({
                 )}
               </div>
             ) : (
-              <button type="button" onClick={() => go(active + 1)} className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-[10px] text-[16px] font-medium transition-opacity", walk ? "bg-bg-muted text-fg" : "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]")}>
+              <button type="button" onClick={() => go(active + 1)} className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-[10px] text-[16px] font-medium transition-opacity", walk ? "bg-bg-elevated text-fg" : "bg-bg-inverse text-fg-inverse hover:opacity-[0.88]")}>
                 {!inline && sceneStep === scene.steps.length - 1 ? "Naar afronden" : inline && active === last - 1 ? "Naar de afsluiting" : "Volgende stap"}
                 <ArrowRight className="size-4" aria-hidden />
               </button>

@@ -484,7 +484,8 @@ export function CanvasStage({
   }, [introOn, sceneStep]);
   const momentsOn = Boolean(paced && storyBeat && !revealed && !openingOn && !introOn);
   const predictOpen = Boolean(step.predict) && !predictAck[sceneStep];
-  const showCard = !introOn && (
+  // Tijdens de opening van de les geen voorbeeld erachter (het stak half onder de openingskaart uit).
+  const showCard = !introOn && !openingOn && (
     workShow ||
     (walk
       ? Boolean(hasCard && (cardAt === sceneStep || ((exhibit || step.predict) && hiddenAt !== sceneStep && (!momentsOn || predictOpen) && !(insightOpen && story?.length))))
@@ -540,7 +541,10 @@ export function CanvasStage({
     return named?.id ?? focusIds[focusIds.length - 1] ?? null;
   }, [marks, beat, guide, scene, focusIds]);
   // Het lijntje hoort bij een kaart die over een object gaat: een eigen kaart (exhibit) of een voorbeeld met `at`.
-  const anchor = practice ? null : workShow ? (workAt ?? focusIds[0] ?? null) : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
+  const anchorWanted = practice ? null : workShow ? (workAt ?? focusIds[0] ?? null) : (step.anchor ?? (example ? (example.at ?? null) : (focusIds[0] ?? null)));
+  // Het voorbeeld verwijst naar een object dat je in deze stap ook ziet (feedback 02-12-2026: "bij concept" terwijl
+  // Concept gedimd buiten beeld stond). Valt het gekozen object buiten de focus, dan het eerste object in focus.
+  const anchor = anchorWanted && focusIds.length && !focusIds.includes(anchorWanted) ? focusIds[0] : anchorWanted;
   // Een interactieve kaart (exhibit) of een voorspelling ís de opdracht van de stap: die staat meteen open.
 
   // Dimmen buiten de focus: objecten, hun labels en lijnen die niet tussen twee focusobjecten lopen.
@@ -1027,7 +1031,7 @@ export function CanvasStage({
   const anchoredCaption = beats && !practice && !walk && Boolean(capTarget) && Boolean(guide[beat]);
 
   return (
-    <div ref={wrap} className="relative flex min-w-0 flex-col max-lg:flex-none lg:min-h-0 lg:flex-1 lg:flex-row" data-canvas>
+    <div ref={wrap} className="relative flex min-w-0 flex-col bg-stage max-lg:flex-none lg:mb-2 lg:min-h-0 lg:flex-1 lg:flex-row lg:overflow-hidden lg:rounded-[14px]" data-canvas>
       {dimCss && <style>{dimCss}</style>}
 
       {/* Het model, over de volle hoogte. Op een telefoon blijft het bovenin staan terwijl de kaart eronder scrolt. */}
@@ -1096,6 +1100,7 @@ export function CanvasStage({
           maxZoom={scene.pace === "user" ? 3.2 : 2.2}
           hud={practice ? undefined : legend}
           selected={practice ? (ps?.target ?? null) : selected}
+          marked={!practice && showCard && !workShow ? anchor : null}
           onSelect={practice ? ignoreSelect : onSelect}
           beats={paced ? (!reduced && (story?.length ?? 0) > 1 ? schedule : null) : !practice && !manual && !reduced && !allLines && guide.length > 1 ? schedule : null}
           pace={paced || (walk && scene.pace === "user") || (Boolean(practice) && scene.pace === "user") ? "user" : "auto"}
@@ -1134,13 +1139,13 @@ export function CanvasStage({
                 type="button"
                 onClick={() => setOverviewAt((o) => (o === sceneStep ? null : sceneStep))}
                 aria-pressed={overview}
-                aria-label={overview ? "Terug naar de stap" : "Hele model tonen"}
-                title={overview ? "Terug naar de stap" : "Hele model tonen"}
+                aria-label={overview ? "Terug naar de stap" : "Hele diagram tonen"}
+                title={overview ? "Terug naar de stap" : "Hele diagram tonen"}
                 className="pointer-events-auto flex h-10 w-full items-center gap-2.5 rounded-[8px] px-3 text-left text-[14px] font-medium text-fg hover:bg-bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge"
                 data-minimap
               >
                 {overview ? <Target className="size-4" aria-hidden /> : <Maximize className="size-4" aria-hidden />}
-                {overview ? "Terug naar de stap" : "Hele model tonen"}
+                {overview ? "Terug naar de stap" : "Hele diagram tonen"}
               </button>
               </>
             )
@@ -1212,29 +1217,30 @@ export function CanvasStage({
             role="dialog"
             aria-modal="false"
             aria-label={`Over ${selectedDef.label ?? labelOf(selectedDef.kind)}`}
-            className="absolute left-0 top-0 z-[14] w-[min(19rem,calc(100%-24px))] rounded-[14px] border border-line-strong bg-bg-elevated p-4 text-fg shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-edge"
+            // Popover op een donker vlak, net niet zwart (feedback 02-12-2026): los van het witte podium, zonder rand.
+            className="absolute left-0 top-0 z-[14] w-[min(20rem,calc(100%-24px))] rounded-[16px] bg-popover p-4 text-popover-fg shadow-float outline-none focus-visible:ring-2 focus-visible:ring-mark"
             style={{ visibility: "hidden" }}
             data-inspect={selectedDef.id}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[12.5px] text-fg-muted font-medium">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
-                <p className="mt-0.5 font-display text-[17px] font-semibold leading-tight">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
+                <p className="text-[12.5px] font-medium text-popover-muted">{FAMILY_LABEL[familyOf(selectedDef.kind)]}</p>
+                <p className="mt-1 inline-block rounded-[5px] bg-mark px-1.5 py-0.5 font-display text-[17px] font-semibold leading-tight text-mark-fg">{selectedDef.label ?? labelOf(selectedDef.kind)}</p>
               </div>
-              <button type="button" onClick={() => onSelect(null)} className="grid size-8 shrink-0 place-items-center rounded-[8px] text-fg-muted hover:bg-bg-muted hover:text-fg bg-bg-muted" aria-label="Sluiten (Esc)">
+              <button type="button" onClick={() => onSelect(null)} className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-popover-fg/10 text-popover-fg hover:bg-popover-fg/20" aria-label="Sluiten (Esc)">
                 <X className="size-4" aria-hidden />
               </button>
             </div>
-            <p className="mt-2 text-[14px] leading-snug text-fg">{selectedDef.about ?? selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
+            <p className="mt-2.5 text-[14.5px] leading-snug text-popover-fg">{selectedDef.about ?? selectedDef.sub ?? labelOf(selectedDef.kind)}</p>
             {step.roles?.[selectedDef.id] && (
-              <p className="mt-2 rounded-[8px] bg-bg px-2.5 py-2 text-[13.5px] leading-snug text-fg">
-                <span className="text-[12.5px] text-fg-muted font-medium">In deze stap · </span>
+              <p className="mt-2.5 rounded-[10px] bg-popover-fg/10 px-3 py-2 text-[13.5px] leading-snug text-popover-fg">
+                <span className="text-[12.5px] font-medium text-popover-muted">In deze stap · </span>
                 {step.roles[selectedDef.id]}
               </p>
             )}
             {selectedDef.example && (
-              <p className="mt-2 text-[13px] leading-snug text-fg-muted">
-                <span className="font-semibold text-fg">Voorbeeld: </span>
+              <p className="mt-2 text-[13px] leading-snug text-popover-muted">
+                <span className="font-semibold text-popover-fg">Voorbeeld: </span>
                 {selectedDef.example}
               </p>
             )}
@@ -1243,8 +1249,8 @@ export function CanvasStage({
               if (!rel.length) return null;
               const nm = (id: string) => scene.objects.find((o) => o.id === id)?.label ?? id;
               return (
-                <p className="mt-2 text-[12.5px] leading-snug text-fg-muted">
-                  <span className="font-semibold text-fg">Hangt samen met: </span>
+                <p className="mt-2 text-[13px] leading-snug text-popover-muted">
+                  <span className="font-semibold text-popover-fg">Hangt samen met: </span>
                   {rel.map((c) => (c.from === selectedDef.id ? nm(c.to) : nm(c.from))).join(", ")}
                 </p>
               );
@@ -1318,8 +1324,8 @@ export function CanvasStage({
 
         {/* Opening van de les: rustig, zonder beweging; de cursist start de les zelf. */}
         {openingOn && opening && (
-          <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:p-8" data-lesson-opening>
-            <div className="example-in max-h-full w-full max-w-[36rem] overflow-y-auto rounded-[20px] border border-line-strong bg-bg-elevated p-6 shadow-float lg:p-8">
+          <div className="z-[20] px-4 py-4 lg:absolute lg:inset-0 lg:grid lg:place-items-center lg:bg-scrim lg:p-8" data-lesson-opening>
+            <div className="example-in max-h-full w-full max-w-[38rem] overflow-y-auto rounded-[22px] bg-bg-elevated p-6 shadow-modal lg:p-8">
               {lessonMeta && (
                 <p className="text-[13px] font-medium text-fg-muted">
                   {lessonMeta.where} · ongeveer {lessonMeta.minutes} minuten · {scene.steps.length} stappen
@@ -1503,9 +1509,11 @@ export function CanvasStage({
 
       {/* Walkthrough: het inzicht pas als de stap uitgespeeld is, met de volgende handeling erbij. */}
       {/* Afronden op het podium: één groot paneel over de hele hoogte, met de quiz voorop. */}
+      {finaleOn && finale && <div className="pointer-events-none absolute inset-0 z-[21] hidden bg-scrim lg:block" aria-hidden data-scrim />}
       {finaleOn && finale && (
-        <div className="z-[22] px-4 pb-4 lg:absolute lg:inset-x-0 lg:mx-auto lg:w-[min(56rem,calc(100%-64px))] lg:p-0" style={{ top: 12, bottom: 12 }} data-stage-finale>
-          <div className="example-in flex max-h-full w-full flex-col rounded-[20px] bg-bg-elevated shadow-float ring-1 ring-line" role="region" aria-labelledby="stage-finale-title">
+        // Breder en minder hoog (feedback 02-12-2026): de quiz staat links met de vragenlijst en rechts de vraag.
+        <div className="z-[22] px-4 pb-4 lg:absolute lg:inset-x-0 lg:mx-auto lg:flex lg:w-[min(70rem,calc(100%-64px))] lg:items-center lg:p-0" style={{ top: 16, bottom: 16 }} data-stage-finale>
+          <div className="example-in flex max-h-full w-full flex-col rounded-[22px] bg-bg-elevated shadow-modal lg:max-h-[min(46rem,100%)]" role="region" aria-labelledby="stage-finale-title">
             <div className="flex shrink-0 items-start justify-between gap-4 px-6 pb-3 pt-5 lg:px-7">
               <div>
                 <p className="text-[13.5px] font-semibold text-ok-text">Afronden</p>
@@ -1522,6 +1530,7 @@ export function CanvasStage({
         </div>
       )}
 
+      {walk && done && revealed && !step.choice && !finaleOn && !(showCard || insightMin) && <div className="pointer-events-none absolute inset-0 z-[11] hidden bg-scrim lg:block" aria-hidden data-scrim />}
       {walk && done && revealed && !step.choice && !finaleOn && (
         // "Dit neem je mee" (feedback 01-12-2026): het belangrijkste moment van de stap. Groot en centraal in de vrije
         // ruimte, met een uitleg en, als er een werkstuk is, het stuk dat er in deze stap bijkwam.
@@ -1537,7 +1546,7 @@ export function CanvasStage({
           data-walk-insight
           data-insight-mode={showCard || insightMin ? "compact" : "full"}
         >
-          <div className={cn("example-in flex max-h-full w-full flex-col rounded-[20px] bg-bg-elevated shadow-float ring-1 ring-line", showCard || insightMin ? "p-4" : "p-6 lg:p-7")} onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
+          <div className={cn("example-in flex max-h-full w-full flex-col rounded-[22px] bg-bg-elevated", showCard || insightMin ? "p-4 shadow-float" : "p-6 shadow-modal lg:p-7")} onPointerEnter={() => setNoteHover(true)} onPointerLeave={() => setNoteHover(false)}>
             <div className={cn("min-h-0 flex-1 overflow-y-auto", workInInsight && work && !showCard && !insightMin && "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-7")}>
               <div>
                 {takeaway && (
@@ -1571,11 +1580,11 @@ export function CanvasStage({
                 className={SECONDARY_BTN}
               >
                 <RotateCcw className="size-3.5" aria-hidden />
-                Bekijk opnieuw
+                Speel de stap opnieuw af
               </button>
               {!showCard && (
                 <button type="button" onClick={() => setInsightMinAt((v) => (v === sceneStep ? null : sceneStep))} aria-pressed={insightMin} className={SECONDARY_BTN} data-insight-toggle>
-                  {insightMin ? "Toon wat je meeneemt" : "Bekijk het model"}
+                  {insightMin ? "Toon wat je meeneemt" : "Bekijk het diagram"}
                 </button>
               )}
               {hasCard && (
@@ -1679,10 +1688,12 @@ export function CanvasStage({
           ref={card}
           className={cn(
             // Laptop: een kaart op het podium, rechts (zoom zit in de balk onderin); het model blijft de achtergrond.
-            "stage relative min-w-0 lg:absolute lg:right-[18px] lg:z-[11]", walk ? (paced && headH ? "lg:max-h-[calc(100%-12px-72px)] lg:top-[12px]" : "lg:top-[60px] lg:max-h-[calc(100%-150px)]") : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[16px] lg:border lg:border-line-strong lg:bg-bg-elevated lg:shadow-raised lg:transition-opacity lg:duration-200",
+            "relative min-w-0 bg-panel lg:absolute lg:right-[18px] lg:z-[11]", walk ? (paced && headH ? "lg:max-h-[calc(100%-12px-72px)] lg:top-[12px]" : "lg:top-[60px] lg:max-h-[calc(100%-150px)]") : "lg:top-[14px] lg:max-h-[calc(100%-112px)]", "lg:w-[min(26rem,40%)] lg:overflow-y-auto lg:rounded-[18px] lg:bg-panel lg:shadow-float lg:transition-opacity lg:duration-200",
             hold && "lg:pointer-events-none lg:opacity-0",
+            // Telefoon: tijdens het afronden geen voorbeeldblad over de quiz.
+            finaleOn && "max-lg:hidden",
             // Telefoon: onderblad over de pagina, met drie standen.
-            "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:border-t max-lg:border-line-strong max-lg:shadow-float max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",
+            "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-[70] max-lg:rounded-t-[18px] max-lg:shadow-modal max-lg:transition-[height] max-lg:duration-300 motion-reduce:transition-none",
             sheet === "peek" ? "max-lg:h-[68px] max-lg:overflow-hidden" : sheet === "half" ? "max-lg:h-[40dvh] max-lg:overflow-y-auto" : "max-lg:h-[86dvh] max-lg:overflow-y-auto",
             !inView && "max-lg:hidden",
           )}
@@ -1711,18 +1722,28 @@ export function CanvasStage({
             }}
             aria-expanded={sheet !== "peek"}
             aria-label={sheet === "full" ? "Voorbeeld kleiner" : "Voorbeeld groter"}
-            className="sticky top-0 z-20 flex w-full touch-none justify-center bg-bg-elevated pb-1 pt-2.5 lg:hidden"
+            className="sticky top-0 z-20 flex w-full touch-none justify-center bg-panel pb-1 pt-2.5 lg:hidden"
           >
             <span className="h-1.5 w-12 rounded-full bg-line-strong" aria-hidden />
           </button>
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg-elevated px-4 py-2.5 max-lg:top-[22px]">
-            <p className="min-w-0 truncate text-[12.5px] text-fg-muted font-medium">{workShow ? workNoun.header : `Voorbeeld${anchorDef ? ` · bij ${(anchorDef.label ?? labelOf(anchorDef.kind)).toLowerCase()}` : ""}`}</p>
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-panel px-4 py-3 max-lg:top-[22px]">
+            {/* De kop verwijst naar het object op het canvas, in dezelfde markeerkleur als het label daar (feedback 02-12-2026). */}
+            <p className="flex min-w-0 items-center gap-1.5 text-[13.5px] font-semibold text-fg">
+              {workShow ? (
+                <span className="truncate">{workNoun.header}</span>
+              ) : (
+                <>
+                  <span className="shrink-0">Voorbeeld{anchorDef ? " bij" : ""}</span>
+                  {anchorDef && <span className="truncate rounded-[5px] bg-mark px-1.5 py-0.5 text-mark-fg">{anchorDef.label ?? labelOf(anchorDef.kind)}</span>}
+                </>
+              )}
+            </p>
             {sheet !== "peek" && (
-              <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] px-2.5 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:hidden bg-bg-muted">
+              <button type="button" onClick={() => setSheet("peek")} className="h-8 shrink-0 rounded-[8px] bg-bg-elevated px-2.5 text-[13px] text-fg-muted hover:text-fg lg:hidden">
                 Inklappen
               </button>
             )}
-            <button type="button" onClick={workShow ? () => setWorkOpen({ step: sceneStep, on: false }) : toggleCard} className="hidden h-8 shrink-0 items-center gap-1.5 rounded-[8px] px-2 text-[13px] text-fg-muted hover:bg-bg-muted hover:text-fg lg:inline-flex bg-bg-muted" aria-label={workShow ? "Sluiten, terug naar de les" : "Voorbeeld verbergen, model groter"}>
+            <button type="button" onClick={workShow ? () => setWorkOpen({ step: sceneStep, on: false }) : toggleCard} className="hidden h-8 shrink-0 items-center gap-1.5 rounded-[8px] bg-bg-elevated px-2 text-[13px] text-fg-muted hover:text-fg lg:inline-flex" aria-label={workShow ? "Sluiten, terug naar de les" : "Voorbeeld verbergen, diagram groter"}>
               <PanelRightClose className="size-4" aria-hidden />
               Verberg
             </button>
@@ -1771,7 +1792,7 @@ function Predict({ predict, picked, onPick }: { predict: NonNullable<StepDef["pr
   const done = picked !== null;
   const right = picked === predict.answer;
   return (
-    <section className={cn("rounded-[12px] p-4", done ? (picked === "skip" ? "bg-bg-muted" : right ? "bg-ok-soft" : "bg-warn-soft") : "bg-bg-muted")} data-predict>
+    <section className={cn("rounded-[12px] p-4", done ? (picked === "skip" ? "bg-bg-elevated" : right ? "bg-ok-soft" : "bg-warn-soft") : "bg-bg-elevated")} data-predict>
       <p className="text-[12.5px] text-fg-muted font-medium">Voorspel eerst</p>
       <h3 className="mt-1 font-display text-[17px] font-semibold leading-snug text-fg">{predict.prompt}</h3>
       <div className="mt-3 grid gap-1.5" role="group" aria-label={predict.prompt}>
@@ -1787,7 +1808,7 @@ function Predict({ predict, picked, onPick }: { predict: NonNullable<StepDef["pr
               className={cn(
                 "flex min-h-11 items-center gap-2.5 rounded-[10px] px-3 text-left text-[14.5px] leading-snug ring-1 ring-inset transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge disabled:cursor-default",
                 // Gekozen: groen als het klopt (functionele kleur), oker als het anders uitpakt; nooit zwart (feedback 01-12-2026).
-                on ? (o.id === predict.answer ? "bg-ok-text text-fg-inverse ring-ok-text" : "bg-bg-elevated text-fg ring-2 ring-warn") : done && o.id === predict.answer ? "bg-bg-elevated text-fg ring-2 ring-ok" : "bg-bg-elevated text-fg ring-transparent enabled:hover:ring-line-strong",
+                on ? (o.id === predict.answer ? "bg-ok-text text-fg-inverse ring-ok-text" : "bg-bg-muted text-fg ring-2 ring-warn") : done && o.id === predict.answer ? "bg-bg-muted text-fg ring-2 ring-ok" : "bg-bg-muted text-fg ring-transparent enabled:hover:bg-[var(--control-hover)]",
               )}
             >
               {done && o.id === predict.answer && <Check className={cn("size-4 shrink-0", on ? "text-fg-inverse" : "text-ok-text")} aria-label="uitkomst" />}

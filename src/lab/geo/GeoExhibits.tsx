@@ -55,7 +55,7 @@ export function GeoVraag() {
             ["Van Dijk Installatie", "genoemd, met bron"],
             ["Warmtehuis Leusden", "genoemd, zonder bron"],
           ].map(([name, how]) => (
-            <div key={name} role="listitem" className="rounded-[10px] border border-line bg-bg-elevated px-3 py-2.5">
+            <div key={name} role="listitem" className="rounded-[10px] bg-bg-elevated px-3 py-2.5">
               <p className="text-[14px] font-semibold text-fg">{name}</p>
               <p className="text-[13px] text-fg-muted">{how}</p>
             </div>

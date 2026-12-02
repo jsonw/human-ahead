@@ -45,7 +45,7 @@ export function JargonClaims() {
       </div>
       <ul className="grid gap-2 @md:grid-cols-2">
         {CLAIMS.map((c) => (
-          <li key={c.who} className="rounded-[12px] border border-line bg-bg-elevated p-3.5">
+          <li key={c.who} className="rounded-[12px] bg-bg-elevated p-3.5">
             <p className="font-sans font-semibold text-[10.5px] text-fg-muted">{c.who}</p>
             <p className="mt-1 text-[15px] font-semibold text-fg">&ldquo;{c.says}&rdquo;</p>
             {shown ? (
@@ -299,7 +299,7 @@ export function JargonSort() {
         {SORT.map((s, i) => {
           const pick = ans[i];
           return (
-            <li key={s.t} className="rounded-[12px] border border-line bg-bg-elevated p-3">
+            <li key={s.t} className="rounded-[12px] bg-bg-elevated p-3">
               <p className="text-[14.5px] font-medium text-fg">{s.t}</p>
               <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={`Laag voor: ${s.t}`}>
                 {(Object.keys(LAYER) as LayerId[]).map((l) => {
@@ -354,7 +354,7 @@ export function JargonRecap() {
     <div className="space-y-3">
       <ol className="grid gap-2 @md:grid-cols-2">
         {RECAP.map((r, i) => (
-          <li key={r.id} className="rounded-[12px] border border-line bg-bg-elevated p-3.5">
+          <li key={r.id} className="rounded-[12px] bg-bg-elevated p-3.5">
             <p className="flex items-center gap-2">
               <span className="font-mono text-[11px] text-fg-muted">Laag {i + 1}</span>
               <LayerChip id={r.id} />

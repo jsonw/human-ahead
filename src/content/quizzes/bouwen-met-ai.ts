@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/bouwen-met-ai.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/bouwen-met-ai.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "beschrijf-genereer-inspecteer": {
     questions: [
@@ -24,6 +24,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Omdat de tool raadt wat je weglaat, en dan kiest voor wat het snelst werkt" }, { id: "b", label: "Omdat een bouwtool geen opdrachten over schermen en knoppen begrijpt" }, { id: "c", label: "Omdat een beschrijving met schermen erin te lang wordt voor de tool" }],
         answer: "a",
         why: "Wat je niet beschrijft, raadt de tool. Uit de sterke beschrijving van Studio Noord volgden de schermen vanzelf, de zwakke liet de rechten aan de tool over.",
+      },
+      {
+        id: "q4",
+        prompt: "De eerste versie van de projecten-app is klaar: inloggen lukt, de lijst laadt en uren opslaan werkt. Wat weet je daarmee over de veiligheid?",
+        options: [{ id: "a", label: "Nog niets, want een veilige en een onveilige app zien er hetzelfde uit" }, { id: "b", label: "Genoeg, want als alles werkt heeft de tool de rechten ook ingesteld" }, { id: "c", label: "Dat inloggen werkt, en dat daarmee ook de rechten geregeld zijn" }],
+        answer: "a",
+        why: "Genereren voelt als het belangrijkste moment, maar de schermen zeggen niets over veiligheid. Het verschil tussen veilig en onveilig zat in de les in de database.",
+      },
+      {
+        id: "q5",
+        prompt: "Je hebt de tool een policy op projecten laten toevoegen. Wat doe je direct daarna?",
+        options: [{ id: "a", label: "Meteen de volgende wijziging vragen, nu de tool er toch mee bezig is" }, { id: "b", label: "De app live zetten, want met de policy zijn de rechten nu geregeld" }, { id: "c", label: "De schermen nalopen die de wijziging raakt, want er kan iets anders breken" }],
+        answer: "c",
+        why: "Een aanpassing hier breekt soms iets daar, en dat heet een regressie. Met één wijziging per ronde en daarna de geraakte schermen nalopen, weet je meteen waardoor.",
+      },
+      {
+        id: "q6",
+        prompt: "Hoe test je of een ontwerper van Studio Noord echt alleen zijn eigen projecten ziet?",
+        options: [{ id: "a", label: "Inloggen als eigenaar en kijken of alle projecten in de lijst staan" }, { id: "b", label: "Inloggen met een testaccount als ontwerper en via de URL een ander project openen" }, { id: "c", label: "De bouwtool vragen of de rechten goed staan, en zijn antwoord aannemen" }],
+        answer: "b",
+        why: "De les zei: maak een testaccount per rol en probeer wat die rol niet mag, ook door de URL aan te passen. Zo vind je het lek waarbij een ontwerper het project van een collega opent.",
+      },
+      {
+        id: "q7",
+        prompt: "Wanneer zet je echte klantgegevens in de nieuwe app?",
+        options: [{ id: "a", label: "Pas als de tests met elke rol goed gaan, met nepgegevens" }, { id: "b", label: "Meteen, want met echte gegevens zie je fouten het snelst" }, { id: "c", label: "Zodra de tool meldt dat het inloggen is ingesteld" }],
+        answer: "a",
+        why: "In de les kwamen echte gegevens pas aan de beurt als het testen met een account per rol goed ging met nepgegevens. Inloggen alleen zegt niets over wie wat mag zien.",
       },
     ],
     practice: {
@@ -62,6 +90,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Het adres van een webhook is een open deur. Een serieuze dienst ondertekent elk bericht, en jouw server controleert die handtekening voordat hij iets doet.",
       },
+      {
+        id: "q4",
+        prompt: "De koppeling met de meubelleverancier geeft statuscode 401 terug. Waar zoek je het eerst?",
+        options: [{ id: "a", label: "Bij de leverancier, want 401 betekent een fout aan hun kant" }, { id: "b", label: "In het verzoek, want waarschijnlijk is een veldnaam verkeerd gespeld" }, { id: "c", label: "Bij de sleutel, want je bent niet ingelogd of hij is niet geldig" }],
+        answer: "c",
+        why: "De statuscode wijst de richting. Een 401 betekent volgens de les: niet ingelogd of geen geldige sleutel; een fout aan hun kant is een 500.",
+      },
+      {
+        id: "q5",
+        prompt: "De app van Studio Noord wil de prijs van stoel 4012 weten. Welke route volgt die vraag?",
+        options: [{ id: "a", label: "Van de app naar jouw server, en van jouw server naar de leverancier" }, { id: "b", label: "Van de app rechtstreeks naar het endpoint van de leverancier" }, { id: "c", label: "Van de leverancier naar de app, zodra de prijs ergens verandert" }],
+        answer: "a",
+        why: "De app praat nooit zelf met de leverancier; daar zit jouw server tussen. Alleen de server heeft de sleutel en stuurt het GET-verzoek naar het endpoint.",
+      },
+      {
+        id: "q6",
+        prompt: "In het antwoord van de leverancier staat { \"prijs\": 289, \"levertijd_weken\": 6 }. Wat moet jij hiermee kunnen?",
+        options: [{ id: "a", label: "Het zelf kunnen schrijven, zodat je verzoeken kunt opstellen" }, { id: "b", label: "Het kunnen lezen: prijs is de naam en 289 is de waarde" }, { id: "c", label: "Niets, want alleen de server hoeft JSON te begrijpen" }],
+        answer: "b",
+        why: "De les zei dat je JSON moet kunnen lezen, niet schrijven. Zo zie je zelf of een antwoord de prijs en levertijd bevat die je verwacht.",
+      },
+      {
+        id: "q7",
+        prompt: "De leverancier geeft een fout terug terwijl een klant naar een stoel kijkt. Wat ziet de klant in een goede app?",
+        options: [{ id: "a", label: "Een fallback, zoals 'prijs tijdelijk niet beschikbaar'" }, { id: "b", label: "De laatst bekende prijs, zodat het scherm niet leeg blijft" }, { id: "c", label: "De statuscode, zodat de klant weet wat er misging" }],
+        answer: "a",
+        why: "Bij een fout toont de app een plan B, geen verzonnen of verouderd bedrag. De les gaf als voorbeeld 'prijs tijdelijk niet beschikbaar'.",
+      },
     ],
   },
   "mcp-host-client-server": {
@@ -86,6 +142,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "De toestemming die je per tool call geeft voordat er iets gebeurt" }, { id: "b", label: "De rechten van het account waarmee de server inlogt" }, { id: "c", label: "De lijst met tools die de server aanbiedt" }],
         answer: "a",
         why: "Veel hosts tonen eerst welke tool en welke velden de assistent wil gebruiken. Dat is controle één, en met 'altijd toestaan' valt hij weg.",
+      },
+      {
+        id: "q4",
+        prompt: "Een collega denkt dat de MCP-server het slimme deel is dat beslist wat de assistent doet. Klopt dat?",
+        options: [{ id: "a", label: "Nee, de server denkt niet: hij biedt aan, en het model kiest" }, { id: "b", label: "Ja, de server is het AI-deel en kiest welke tool het model krijgt" }, { id: "c", label: "Ja, de server leest de vraag van de planner en kiest de beste tool" }],
+        answer: "a",
+        why: "De server maakt één systeem beschikbaar met tools, resources en prompts. Hij is de grens, maar geen AI: de assistent kiest uit wat hij aanbiedt.",
+      },
+      {
+        id: "q5",
+        prompt: "Een onbekende partij biedt een MCP-server voor je CRM aan, met alleen leestools. Wat doe je?",
+        options: [{ id: "a", label: "Aansluiten, want met alleen leestools kan er niets misgaan" }, { id: "b", label: "Aansluiten met een eigen leesaccount, dan ben je beschermd" }, { id: "c", label: "Eerst nagaan wie hem maakte en waar de gegevens heen gaan" }],
+        answer: "c",
+        why: "Alleen lezen zegt niets over waar klantgegevens heen gaan. De les gaf vijf vragen: wie maakte hem, welke tools, welk account, waar gaan de gegevens heen, en is er een audit log.",
+      },
+      {
+        id: "q6",
+        prompt: "De server voor de planning werkt al een tijd goed met alleen leesrechten. Wanneer geef je hem schrijfrechten?",
+        options: [{ id: "a", label: "Zodra de planner erom vraagt, want dan is er duidelijk behoefte" }, { id: "b", label: "Na een kwartaal zonder verrassingen, als voorstel dat een mens bevestigt" }, { id: "c", label: "Zodra de host bij elke tool call om toestemming vraagt" }],
+        answer: "b",
+        why: "Least privilege betekent de minste rechten waarmee het werk nog kan. In de les kwam schrijven pas na een kwartaal lezen zonder verrassingen, en dan als voorstel dat een mens bevestigt.",
+      },
+      {
+        id: "q7",
+        prompt: "Wat is in MCP het verschil tussen een tool en een resource?",
+        options: [{ id: "a", label: "Een tool is voor de planner, een resource is voor de assistent" }, { id: "b", label: "Een tool leest gegevens, een resource kan ook iets wijzigen" }, { id: "c", label: "Een tool is een actie die het model kiest, een resource zijn gegevens" }],
+        answer: "c",
+        why: "Tools zijn acties, zoals 'lees planning' met een dag en een regio. Resources zijn gegevens om te lezen, zoals de lijst monteurs en hun regio's.",
       },
     ],
   },
@@ -112,6 +196,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "a",
         why: "In de les zag elk van de twee een ander deel van één tabel. De regel hoort in de database, zodat hij overal geldt.",
       },
+      {
+        id: "q4",
+        prompt: "Een medewerker typt 'een middag' in het veld aantal_uren. Wat doet een database met een vast type voor die kolom?",
+        options: [{ id: "a", label: "Hij slaat het op als tekst, en rekent het later om naar uren" }, { id: "b", label: "Hij slaat het op, en de eigenaar krijgt een waarschuwing" }, { id: "c", label: "Hij weigert het, want in die kolom kan alleen een getal staan" }],
+        answer: "c",
+        why: "Het type is een belofte: in aantal_uren staat een getal en in de datumkolom een datum. Wie later met de gegevens rekent, kan daarop vertrouwen.",
+      },
+      {
+        id: "q5",
+        prompt: "Waarom gebruik je de klantnaam niet als vaste sleutel van een rij?",
+        options: [{ id: "a", label: "Een naam kan veranderen, een id van de database blijft hetzelfde" }, { id: "b", label: "Een database kan geen tekst gebruiken als sleutel voor een rij" }, { id: "c", label: "Een zelfgekozen sleutel maakt het zoeken in de tabel trager" }],
+        answer: "a",
+        why: "De primary key deelt de database zelf uit, meestal als kolom id. Die blijft hetzelfde, ook als de klant van naam verandert.",
+      },
+      {
+        id: "q6",
+        prompt: "Je zegt de bouwtool niet wie welke urenregels mag zien. Wat gebeurt er dan waarschijnlijk?",
+        options: [{ id: "a", label: "De tool vraagt je eerst om die regel, voordat hij verder bouwt" }, { id: "b", label: "De tool kiest voor wat werkt, en dan ziet iedereen waarschijnlijk alles" }, { id: "c", label: "De tool laat elke medewerker vanzelf alleen zijn eigen uren zien" }],
+        answer: "b",
+        why: "De les zei: zeg je niet wie wat mag, dan kiest de tool voor 'het werkt'. Daarom schrijf je de regel zelf op, en hoort hij in de database.",
+      },
+      {
+        id: "q7",
+        prompt: "In de urenapp verwijst elke urenregel met project_id naar een project. Wat voor relatie is dat?",
+        options: [{ id: "a", label: "Eén project heeft veel urenregels; elke urenregel hoort bij één project" }, { id: "b", label: "Elke urenregel heeft een eigen project, met de projectnaam erin herhaald" }, { id: "c", label: "Eén urenregel kan bij meerdere projecten tegelijk horen" }],
+        answer: "a",
+        why: "project_id is een foreign key: een verwijzing naar de rij in projecten. Zo staat de projectnaam één keer, en hangen er veel urenregels aan één project.",
+      },
     ],
   },
   "vier-beveiligingsregels": {
@@ -136,6 +248,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Er is geen risico, zolang die sleutel in een omgevingsvariabele staat" }, { id: "b", label: "Elke dienst weigert een sleutel die ook bij een andere dienst hoort" }, { id: "c", label: "Lekt die ene sleutel, dan is het geen ongemak maar een incident" }],
         answer: "c",
         why: "Least privilege gaat ervan uit dat er ooit een sleutel lekt. Met per taak een eigen sleutel blijft de schade beperkt tot die ene taak.",
+      },
+      {
+        id: "q4",
+        prompt: "Welke sleutel mag in een Next.js-app een naam krijgen die met NEXT_PUBLIC_ begint?",
+        options: [{ id: "a", label: "De publishable key van de database, die werkt binnen de policies" }, { id: "b", label: "De sleutel van de AI-dienst, zodat het scherm zelf teksten maakt" }, { id: "c", label: "De secret key van de database, zodat de app overal bij kan" }],
+        answer: "a",
+        why: "Alles met NEXT_PUBLIC_ gaat bij het bouwen mee naar de browser. De les gaf dat voorvoegsel alleen aan de publishable key; de andere sleutels staan alleen op de server.",
+      },
+      {
+        id: "q5",
+        prompt: "Iemand vult letters in het veld aantal in, en er staat een rij met 'abc' in de database. Het formulier had wel een controle. Wat ontbreekt?",
+        options: [{ id: "a", label: "Autorisatie, want deze gebruiker mocht het formulier niet gebruiken" }, { id: "b", label: "Een strengere controle in het formulier, met een duidelijke foutmelding" }, { id: "c", label: "Validatie op de server, want de controle in het formulier is te omzeilen" }],
+        answer: "c",
+        why: "Validatie in het formulier is er voor het gemak van de gebruiker. De veiligheid bepaalt de controle op de server, en die wordt volgens de les vaak vergeten.",
+      },
+      {
+        id: "q6",
+        prompt: "Je bouwtool had een sleutel in de code van het scherm gezet, en die haal je nu weg. Is het daarmee opgelost?",
+        options: [{ id: "a", label: "Ja, zodra de sleutel uit de code is, kan niemand hem meer gebruiken" }, { id: "b", label: "Nee, je beschouwt hem als gelekt en maakt een nieuwe sleutel aan" }, { id: "c", label: "Ja, als je dezelfde sleutel daarna in een omgevingsvariabele zet" }],
+        answer: "b",
+        why: "Wat in het scherm stond, kan al gelezen zijn. De les haalde Lovable aan: zo'n sleutel moet je als gelekt beschouwen, dus de oude is niet meer te vertrouwen.",
+      },
+      {
+        id: "q7",
+        prompt: "Je wilt vóór de livegang nagaan of je app de vier regels volgt. Wat hoort bij die review?",
+        options: [{ id: "a", label: "De schermen nalopen als eigenaar, want die ziet alle functies" }, { id: "b", label: "De bouwtool vragen of de app veilig is, en het antwoord noteren" }, { id: "c", label: "Onzin invullen en als elke rol proberen wat die rol niet mag" }],
+        answer: "c",
+        why: "De review uit de les: vraag waar elke sleutel staat, lees de policies, vul onzin in en probeer als elke rol wat die niet mag. Een app werkt in de demo ook zonder de regels.",
       },
     ],
   },

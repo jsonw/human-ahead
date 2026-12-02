@@ -13,7 +13,7 @@ import { getEntitlements } from "@/lib/entitlements";
 import { track } from "@/lib/analytics";
 import { getSession } from "@/lib/session";
 import { quizForScene } from "@/content/quizzes";
-import { LESSON_QUIZ_PASS } from "@/content/quizzes/types";
+import { lessonQuizPass } from "@/content/quizzes/types";
 
 type Result = {
   ok: boolean;
@@ -62,7 +62,11 @@ export async function enroll(courseSlug: string): Promise<Result> {
   const ok = await session.repo.enroll(courseSlug);
   if (!ok) return { ok: false, message: "Inschrijven mislukt." };
   revalidatePath("/app", "layout");
-  redirect(`/app/courses/${courseSlug}`);
+  // Starten is één klik (feedback 02-12-2026): na inschrijven meteen de eerste les, niet eerst
+  // terug naar het overzicht en dan een introductie. De introductie blijft een link op het overzicht.
+  const course = getCourse(courseSlug)!;
+  const first = flatLessons(course).find((l) => getEntitlements(session.profile).canAccessCourse(l));
+  redirect(first ? `/app/courses/${courseSlug}/${first.slug}` : `/app/courses/${courseSlug}`);
 }
 
 /**
@@ -249,7 +253,7 @@ export async function submitLessonQuiz(courseSlug: string, lessonSlug: string, a
   const results = quiz.questions.map((q) => ({ id: q.id, correct: parsed.data[q.id] === q.answer, why: q.why }));
   const score = results.filter((r) => r.correct).length;
   const total = quiz.questions.length;
-  const passed = score >= LESSON_QUIZ_PASS;
+  const passed = score >= lessonQuizPass(quiz.questions.length);
   await session.repo.recordQuizAttempt({ courseSlug, moduleSlug: lessonQuizKey(lessonSlug), score, total, passed, answers: parsed.data });
   await track("lesson_quiz", { course: courseSlug, lesson: lessonSlug, score, total, passed }, session.isDemo ? null : session.user.id);
   if (!passed) return { ok: true, passed, score, total, results };

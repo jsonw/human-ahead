@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor ai-voor-ondernemers.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor ai-voor-ondernemers.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "ai-vier-lagen": {
     questions: [
@@ -36,6 +36,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "c",
         why: "Dit is een agent. Hoe hoger de laag, hoe belangrijker wie controleert; met een goedkeuringsstap zie jij een verkeerde datum als eerste, en niet de klant.",
+      },
+      {
+        id: "q4",
+        prompt: "Je stelt een taalmodel twee keer exact dezelfde vraag over je openingstijden. Wat kun je verwachten?",
+        options: [
+          { id: "a", label: "Meestal een andere tekst, en soms een detail dat niet klopt." },
+          { id: "b", label: "Twee keer precies dezelfde tekst, want de vraag is gelijk." },
+          { id: "c", label: "Een foutmelding, want het model kent je openingstijden niet." },
+        ],
+        answer: "a",
+        why: "Een taalmodel kiest zijn woorden steeds opnieuw, dus je krijgt meestal een andere tekst. Soms vult het een detail in dat overtuigend klinkt maar niet klopt: een hallucinatie.",
+      },
+      {
+        id: "q5",
+        prompt: "Welke vraag stel je volgens de les bij elk AI-aanbod, in welke laag het ook zit?",
+        options: [
+          { id: "a", label: "Hoe slim het model is vergeleken met dat van de concurrent." },
+          { id: "b", label: "Wat er gebeurt als het fout gaat, en wie dat als eerste merkt." },
+          { id: "c", label: "Hoeveel lagen van AI er in het product zijn verwerkt." },
+        ],
+        answer: "b",
+        why: "Dat is de weegzin uit de les. Elke laag gaat op een eigen manier fout, dus je vraagt per aanbod wat er misgaat en wie het als eerste ziet.",
+      },
+      {
+        id: "q6",
+        prompt: "Je boekhoudpakket stelt bij een bonnetje de kostensoort voor op basis van eerdere boekingen, en een taalmodel schrijft er een toelichting bij. Welke lagen zie je?",
+        options: [
+          { id: "a", label: "Twee keer generatieve AI, want beide heten AI." },
+          { id: "b", label: "Regels voor het voorstel, een agent voor de tekst." },
+          { id: "c", label: "Machine learning voor het voorstel, generatieve AI voor de tekst." },
+        ],
+        answer: "c",
+        why: "Machine learning herkent patronen uit voorbeelden en kiest uit wat er al is; generatieve AI maakt nieuwe tekst. Elke laag vraagt een eigen controle.",
+      },
+      {
+        id: "q7",
+        prompt: "Laag twee, machine learning, zit volgens de les al jaren in je software. Welk voorbeeld hoort daarbij?",
+        options: [
+          { id: "a", label: "Je thermostaat die om 7 uur naar 20 graden gaat." },
+          { id: "b", label: "Je spamfilter dat ongewenste mail herkent." },
+          { id: "c", label: "ChatGPT dat een offerte voor je opzet." },
+        ],
+        answer: "b",
+        why: "Machine learning draait al jaren onzichtbaar in software die je gebruikt, zoals je spamfilter en het fraudefilter van je bank. De thermostaat volgt een regel; ChatGPT is generatieve AI.",
       },
     ],
   },
@@ -74,6 +118,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Vaste stappen en hetzelfde formaat vragen om een workflow, zoals bij het maandagrapport in de les: goedkoper, voorspelbaar en zonder verrassingen.",
       },
+      {
+        id: "q4",
+        prompt: "Je vraagt een assistent om een opvolgmail aan Linda Smit. Waarom geef je haar naam en het bedrag zelf mee?",
+        options: [
+          { id: "a", label: "Omdat de assistent niet in je CRM kan kijken." },
+          { id: "b", label: "Omdat de assistent de mail anders zelf verstuurt." },
+          { id: "c", label: "Omdat een assistent geen bedragen mag noemen." },
+        ],
+        answer: "a",
+        why: "Een assistent geeft alleen tekst terug en heeft geen toegang tot je systemen. In de les gaf je daarom zelf de naam en de offerte van € 4.850 mee.",
+      },
+      {
+        id: "q5",
+        prompt: "Een assistent zet een fout bedrag in een conceptmail. Wanneer merk je dat meestal?",
+        options: [
+          { id: "a", label: "Als de klant reageert op de verstuurde mail." },
+          { id: "b", label: "Als je de tekst leest, voordat er iets gebeurt." },
+          { id: "c", label: "Pas bij de volgende controle van je CRM." },
+        ],
+        answer: "b",
+        why: "Bij een assistent staat er bij een fout alleen een verkeerde tekst in het gesprek. Jij ziet hem en verbetert hem voordat er iets gebeurt; bij een agent hoor je het soms pas van de klant.",
+      },
+      {
+        id: "q6",
+        prompt: "Wanneer past een agent beter dan een vaste workflow?",
+        options: [
+          { id: "a", label: "Bij vaste stappen die elke week hetzelfde gaan." },
+          { id: "b", label: "Bij taken waar een fout veel geld kan kosten." },
+          { id: "c", label: "Bij open, wisselende taken waar een fout weinig kost." },
+        ],
+        answer: "c",
+        why: "Een agent loont bij open, variabele taken met lage foutkosten. Zijn de stappen bekend, zoals bij het maandagrapport, dan is vrijheid alleen risico.",
+      },
+      {
+        id: "q7",
+        prompt: "Je laat een agent facturen klaarzetten en versturen. Waar zet je volgens de les een mens?",
+        options: [
+          { id: "a", label: "Vóór elke actie die niet terug te draaien is." },
+          { id: "b", label: "Achteraf, bij een steekproef van de verstuurde facturen." },
+          { id: "c", label: "Nergens, zolang het model vooraf goed is getest." },
+        ],
+        answer: "a",
+        why: "Geef een agent alleen de rechten die nodig zijn, en laat een mens goedkeuren vóór alles wat niet terug kan. Een verstuurde factuur haal je niet meer terug.",
+      },
     ],
   },
   "acht-criteria-model": {
@@ -110,6 +198,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "c",
         why: "Met vijf scores verdwijnt het verschil in het gemiddelde. Twee scores dwingen je te zeggen wat er voor deze taak echt toe doet, zoals schrijven en context bij offertes.",
+      },
+      {
+        id: "q4",
+        prompt: "Je zoekt een tool die foto's van schade aan een badkamer beoordeelt. Welke twee kwaliteiten weeg je?",
+        options: [
+          { id: "a", label: "Multimodaal en redeneren." },
+          { id: "b", label: "Schrijven en context." },
+          { id: "c", label: "Onderzoek en schrijven." },
+        ],
+        answer: "a",
+        why: "Per taak weeg je alleen de twee kwaliteiten die ertoe doen. Voor een foto van een schade waren dat in de les multimodaal, ook beeld verwerken, en redeneren.",
+      },
+      {
+        id: "q5",
+        prompt: "Een tool kost € 20 per gebruiker per maand. Vijf mensen maken offertes en je budget is € 50. Wat zegt de poortwachter kosten?",
+        options: [
+          { id: "a", label: "Ja, want € 20 past ruim in je budget van € 50." },
+          { id: "b", label: "Nee, want met vijf gebruikers kost het € 100." },
+          { id: "c", label: "Twijfel, want de kwaliteit weegt hier zwaarder." },
+        ],
+        answer: "b",
+        why: "Bij kosten reken je met de prijs per gebruiker, keer iedereen die de taak doet. Vijf keer € 20 is € 100, en dat past niet in € 50.",
+      },
+      {
+        id: "q6",
+        prompt: "Twee modellen maken dezelfde offerte voor een badkamerrenovatie. Waarop vergelijk je ze?",
+        options: [
+          { id: "a", label: "Welk model het langste en meest uitgebreide stuk schrijft." },
+          { id: "b", label: "Welk model het snelst klaar is met de offerte." },
+          { id: "c", label: "Wat je nog moest aanpassen voordat je het zou versturen." },
+        ],
+        answer: "c",
+        why: "Bij de proef krijgen beide dezelfde briefing en hetzelfde materiaal, en vergelijk je wat je nog moest aanpassen. Model A won omdat de toon klopte zonder correctie.",
+      },
+      {
+        id: "q7",
+        prompt: "Je hebt een model gekozen voor je offertes. Wat leg je bij die keuze vast?",
+        options: [
+          { id: "a", label: "Alleen de naam van het model, zodat iedereen het vindt." },
+          { id: "b", label: "De scores op alle vijf kwaliteiten, voor de volledigheid." },
+          { id: "c", label: "De reden en de datum, met een moment om opnieuw te kijken." },
+        ],
+        answer: "c",
+        why: "In de les: model A, vastgelegd op 27 november 2026, opnieuw bekijken in mei 2027. Met reden en datum ga je over een half jaar verder in plaats van opnieuw te beginnen.",
       },
     ],
   },
@@ -148,6 +280,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "AI werkt vóór het moment en erna, en de boze klant krijgt een mens. In de klantenservice heet die rolverdeling agent assist.",
       },
+      {
+        id: "q4",
+        prompt: "AI heeft vóór een verkoopgesprek drie dingen over de klant van hun website gehaald. Je wilt er één noemen in het gesprek. Wat doe je eerst?",
+        options: [
+          { id: "a", label: "Je controleert dat feit, want jij noemt het straks." },
+          { id: "b", label: "Niets, want het komt van hun eigen website." },
+          { id: "c", label: "Je laat AI het nog een keer samenvatten." },
+        ],
+        answer: "a",
+        why: "Wat AI vooraf klaarzet, lees jij voordat de klant iets ziet; daarom is het risico klein. De les voegde toe: controleer wel elk feit over de klant dat je in het gesprek wilt noemen.",
+      },
+      {
+        id: "q5",
+        prompt: "Waarom is de fase vóór het klantcontact volgens de les de plek met het minste risico?",
+        options: [
+          { id: "a", label: "Omdat AI daar betere teksten schrijft dan erna." },
+          { id: "b", label: "Omdat jij alles leest voordat de klant iets ziet." },
+          { id: "c", label: "Omdat de klant dan nog niet weet wie je bent." },
+        ],
+        answer: "b",
+        why: "Vóór het moment ontstaat het meeste werk, maar alles wat AI klaarzet lees jij eerst. Een fout vang je dus op voordat iemand anders hem ziet.",
+      },
+      {
+        id: "q6",
+        prompt: "Je marketingmedewerker wil AI inzetten. Hoe ziet dezelfde rolverdeling er daar uit?",
+        options: [
+          { id: "a", label: "AI plaatst de berichten zelf op social media." },
+          { id: "b", label: "AI beantwoordt reacties van klanten live." },
+          { id: "c", label: "AI maakt concepten en varianten, een mens kiest." },
+        ],
+        answer: "c",
+        why: "De verdeling werkt in elke afdeling: AI zet vooraf iets klaar en een medewerker leest het voordat het verder gaat. Marketing laat AI concepten en varianten maken.",
+      },
+      {
+        id: "q7",
+        prompt: "Je klantenservice krijgt elke ochtend tientallen berichten. Waar zet je AI volgens de les in?",
+        options: [
+          { id: "a", label: "Het beantwoordt alle berichten zelf, zodat de wachtrij kort blijft." },
+          { id: "b", label: "Het deelt de berichten in en zet antwoorden klaar voor een medewerker." },
+          { id: "c", label: "Het beslist welke klant als eerste een vergoeding krijgt." },
+        ],
+        answer: "b",
+        why: "Service laat AI berichten indelen, antwoorden klaarzetten en gesprekken samenvatten. Een medewerker leest het voordat het naar de klant gaat.",
+      },
     ],
   },
   "impact-inspanning-matrix": {
@@ -184,6 +360,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "c",
         why: "Inspanning bestaat uit leren, inrichten, controleren en onderhouden. Een chatbot die niemand bijwerkt, noemt na een paar maanden oude prijzen.",
+      },
+      {
+        id: "q4",
+        prompt: "Je werkt elke week de notulen van het teamoverleg uit. Je aantekeningen heb je al, en nalezen kost een minuut. In welk vak hoort dit?",
+        options: [
+          { id: "a", label: "Quick win: hier begin je." },
+          { id: "b", label: "Strategisch: eerst goed plannen." },
+          { id: "c", label: "Experimenteel: voor een vrijdagmiddag." },
+        ],
+        answer: "a",
+        why: "Een terugkerende taak, materiaal dat je al hebt en een controle van een minuut: weinig inspanning. Zo'n quick win levert binnen een maand resultaat en ervaring op voor de rest.",
+      },
+      {
+        id: "q5",
+        prompt: "Een kans scoort laag op impact en hoog op inspanning, zoals een eigen model trainen op je archief. Wat doe je ermee?",
+        options: [
+          { id: "a", label: "Je plant hem in, één tegelijk, na je quick wins." },
+          { id: "b", label: "Je laat hem liggen en schrijft op waarom." },
+          { id: "c", label: "Je probeert hem uit op een vrijdagmiddag." },
+        ],
+        answer: "b",
+        why: "Lage impact en hoge inspanning is het vak vermijden. Je laat de kans liggen en schrijft de reden erbij, zoals in de les bij een eigen model trainen op je archief.",
+      },
+      {
+        id: "q6",
+        prompt: "AI scheelt je tien minuten per offerte, en je maakt er vijf per week. Hoe reken je de impact?",
+        options: [
+          { id: "a", label: "Tien minuten per keer: te weinig om mee te tellen." },
+          { id: "b", label: "Alleen de tijd telt, wie het merkt doet er niet toe." },
+          { id: "c", label: "Tijd per keer maal hoe vaak, en wie het verschil merkt." },
+        ],
+        answer: "c",
+        why: "Impact is de tijd per keer maal de frequentie: in de les ruim 38 uur per jaar. En de klant merkte het, want die kreeg dezelfde dag een offerte.",
+      },
+      {
+        id: "q7",
+        prompt: "Je hebt twee kansen met hoge impact en hoge inspanning. Hoe pak je ze aan?",
+        options: [
+          { id: "a", label: "Je plant ze in, één tegelijk, en begint met een quick win." },
+          { id: "b", label: "Je start ze allebei tegelijk, dan ben je sneller klaar." },
+          { id: "c", label: "Je laat ze liggen, want veel inspanning loont nooit." },
+        ],
+        answer: "a",
+        why: "Strategische kansen plan je, één tegelijk. Je begint met een quick win, omdat die snel ervaring met je eigen werk oplevert.",
       },
     ],
   },

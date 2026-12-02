@@ -71,11 +71,11 @@ test.describe("de visualisatie is de les", () => {
     await insight.hover();
     await expect(insight).toContainText("Dit neem je mee");
     await expect(note).toHaveCount(0);
-    // Eén primaire actie: "Volgende stap" is inkt, "Bekijk opnieuw" een grijs vlak.
+    // Eén primaire actie: "Volgende stap" is inkt, "Speel de stap opnieuw af" een grijs vlak.
     const primary = insight.locator("[data-walk-next]");
     await expect(primary).toBeVisible();
     const bg = await primary.evaluate((el) => getComputedStyle(el).backgroundColor);
-    const replayBg = await insight.getByRole("button", { name: "Bekijk opnieuw" }).evaluate((el) => getComputedStyle(el).backgroundColor);
+    const replayBg = await insight.getByRole("button", { name: "Speel de stap opnieuw af" }).evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(bg).not.toBe(replayBg);
     await primary.click();
     await expect(page).toHaveURL(/#stap-3$/);

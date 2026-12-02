@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/lessons/ai-klantcontact.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/lessons/ai-klantcontact.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "analyseer-je-eigen-klantvragen": {
     questions: [
@@ -24,6 +24,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Je vertrouwt de telling, want een model deelt vaker goed in dan een mens." }, { id: "b", label: "Je telt alles verder met de hand, want de tool is hier niet geschikt voor." }, { id: "c", label: "Je scherpt de omschrijving van je onderwerpen aan en laat opnieuw indelen." }],
         answer: "c",
         why: "Meer dan drie verschillen wijst vaak op onderwerpen die te veel op elkaar lijken. De les liet zien dat je ze aanscherpt en opnieuw laat indelen.",
+      },
+      {
+        id: "q4",
+        prompt: "Je wilt honderd klantmails in een AI-tool plakken om ze te laten indelen. Wat doe je eerst?",
+        options: [{ id: "a", label: "Namen, adressen, nummers en ordernummers eruit halen." }, { id: "b", label: "De mails samenvoegen tot één groot document." }, { id: "c", label: "Alleen de mails van vaste klanten overhouden." }],
+        answer: "a",
+        why: "Alleen de vraag blijft over: persoonsgegevens gaan eruit voordat je iets in een AI-tool plakt. Zo blijf je binnen de AVG en wordt een analyse geen datalek.",
+      },
+      {
+        id: "q5",
+        prompt: "Vragen over parkeren bij een afspraak ergeren je het meest, maar planningsvragen komen het vaakst binnen. Waar begin je?",
+        options: [{ id: "a", label: "Bij parkeren, want daar haal je de meeste irritatie weg." }, { id: "b", label: "Bij planning, want daar scheelt AI je de meeste tijd." }, { id: "c", label: "Bij allebei tegelijk, zodat je niets laat liggen." }],
+        answer: "b",
+        why: "De les zegt: begin niet bij de vraag die je het meest ergert, maar bij wat het vaakst binnenkomt. Bij Van Dijk bleek dat planning, waarvoor nog geen standaardantwoord bestond.",
+      },
+      {
+        id: "q6",
+        prompt: "De AI-tool heeft je honderd vragen ingedeeld. Hoe kom je aan het aantal vragen per onderwerp?",
+        options: [{ id: "a", label: "Je vraagt de tool aan het eind hoeveel het er per onderwerp waren." }, { id: "b", label: "Je schat het op basis van de eerste twintig regels die je las." }, { id: "c", label: "Je laat de spreadsheet tellen; het model deelt alleen in." }],
+        answer: "c",
+        why: "Het model deelt in bij jouw lijst, de spreadsheet telt. Zo krijg je cijfers waar je op kunt beslissen, in plaats van een schatting van een taalmodel.",
+      },
+      {
+        id: "q7",
+        prompt: "Je nooit-lijst is klaar. Wat doe je er hierna mee?",
+        options: [{ id: "a", label: "Je bewaart hem in een map voor als er een klacht komt." }, { id: "b", label: "Je toetst elke assistent, escalatieregel en elk concept eraan." }, { id: "c", label: "Je geeft hem aan de AI-tool, zodat die deze vragen ook leert." }],
+        answer: "b",
+        why: "Wat op de nooit-lijst staat, gaat naar een mens. Elke assistent, escalatieregel en elk concept die je hierna maakt, toets je in de les aan deze lijst.",
       },
     ],
   },
@@ -49,6 +77,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Dat een systeem nooit een korting afspreekt en Mira dat zelf bespreekt." }, { id: "b", label: "Dat de assistent een kleine korting mag geven tot een vast bedrag." }, { id: "c", label: "Dat de assistent de vraag negeert, omdat korting niet in de lijst staat." }],
         answer: "a",
         why: "De grens zegt wat een systeem hier niet mag doen. Mira zette bij alle tariefvragen dat korting en maatwerk via een systeem niet kan: dat bespreekt ze zelf.",
+      },
+      {
+        id: "q4",
+        prompt: "Mira plakt al haar oude teksten over coachtrajecten in een AI-assistent. Wat vraagt ze hem?",
+        options: [{ id: "a", label: "Om er meteen één nette set antwoorden van te maken." }, { id: "b", label: "Om alleen aan te wijzen waar de teksten elkaar tegenspreken." }, { id: "c", label: "Om te kiezen welke versie het klantvriendelijkst is." }],
+        answer: "b",
+        why: "De assistent wijst aan waar het schuurt; wat het beleid is, beslist Mira. Laat je hem een antwoord schrijven, dan verdwijnt het verschil dat jij juist moet beslissen.",
+      },
+      {
+        id: "q5",
+        prompt: "In een antwoord staat: 'In principe kun je na twee gesprekken stoppen.' Wat doe je ermee?",
+        options: [{ id: "a", label: "Laten staan, want zo houd je ruimte voor uitzonderingen." }, { id: "b", label: "Er 'meestal' van maken, zodat het minder stellig klinkt." }, { id: "c", label: "Beslissen wat het beleid is en 'in principe' schrappen." }],
+        answer: "c",
+        why: "Een assistent herhaalt 'in principe' letterlijk, en dan weet de klant nog niets. De eigenaar beslist wat het beleid is, zoals Mira na de tegenstrijdigheid één keuze opschreef.",
+      },
+      {
+        id: "q6",
+        prompt: "Je hebt twintig antwoorden geschreven. Hoe test je ze voordat er een systeem aan te pas komt?",
+        options: [{ id: "a", label: "Met de hand, door elk antwoord naast de bewaarde varianten te leggen." }, { id: "b", label: "Door ze live te zetten en de reacties van klanten af te wachten." }, { id: "c", label: "Door een AI-tool te vragen of de antwoorden goed geschreven zijn." }],
+        answer: "a",
+        why: "Elke variant die het antwoord niet dekt, is een zin die je toevoegt. Een goedkopere test op je kennisbank bestaat volgens de les bijna niet.",
+      },
+      {
+        id: "q7",
+        prompt: "Je wilt je kennisbank in één keer compleet maken, met tweehonderd vragen. Wat raadt de les aan?",
+        options: [{ id: "a", label: "Doen, want hoe meer vragen, hoe minder de assistent gokt." }, { id: "b", label: "Beginnen met twintig vragen die je echt bijhoudt, en na een maand controleren." }, { id: "c", label: "Alle bestaande documenten in één map zetten en die als kennisbank gebruiken." }],
+        answer: "b",
+        why: "Twintig antwoorden die je echt bijhoudt zijn meer waard dan een grote map die veroudert. Na een maand controleer je wat nog klopt en welke vragen misten.",
       },
     ],
     practice: {
@@ -87,6 +143,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Warmte zit in de toon, niet in een verzonnen naam. Bovendien moet een systeem dat met klanten praat volgens artikel 50 van de AI-verordening laten weten dat het AI is.",
       },
+      {
+        id: "q4",
+        prompt: "Een leverancier laat je zijn chatbot uitproberen. Met welke drie testberichten zie je snel of het ontwerp deugt?",
+        options: [{ id: "a", label: "Een begroeting, een vraag over openingstijden en een vriendelijk bedankje." }, { id: "b", label: "Een retour buiten de termijn, een vraag buiten de kennisbank, een boos bericht." }, { id: "c", label: "Drie keer dezelfde vraag, om te zien of de assistent steeds hetzelfde zegt." }],
+        answer: "b",
+        why: "De les geeft drie testberichten die precies de zwakke plekken raken: een grens, een gat in de kennisbank en emotie. Binnen een paar minuten weet je of het ontwerp deugt.",
+      },
+      {
+        id: "q5",
+        prompt: "Een ontevreden klant vraagt de assistent om tien procent korting. Wat staat er in een veilige instructie?",
+        options: [{ id: "a", label: "Dat hij tot tien procent korting mag geven om de klant te behouden." }, { id: "b", label: "Dat hij korting geeft zodra de klant voor de tweede keer klaagt." }, { id: "c", label: "Dat hij zelf geen korting geeft en overdraagt aan wie dat mag beslissen." }],
+        answer: "c",
+        why: "In de les gaf de assistent een korting die niemand besloot. Een assistent geeft zelf geen korting, geld terug of uitzondering; dat beslist een mens met mandaat.",
+      },
+      {
+        id: "q6",
+        prompt: "Je wilt weten of de gesprekken van je eigen assistent veilig zijn. Hoe lees je ze?",
+        options: [{ id: "a", label: "Naast de kennisbank, juist ook de gesprekken die prettig lezen." }, { id: "b", label: "Op gevoel, want een gesprek dat prettig leest is meestal in orde." }, { id: "c", label: "Alleen de gesprekken waarover een klant een klacht heeft ingediend." }],
+        answer: "a",
+        why: "Het gesprek in de les voelde als goede service, en juist daardoor viel niet op wat er mis was. Pas naast de kennisbank zie je de toezeggingen die later problemen geven.",
+      },
+      {
+        id: "q7",
+        prompt: "Na de analyse wil een collega de assistent zakelijker en korter laten klinken, zodat hij minder belooft. Wat leert de les?",
+        options: [{ id: "a", label: "Dat klopt: een koelere toon voorkomt dat klanten te veel verwachten." }, { id: "b", label: "De toon was het probleem niet; er ontbraken grenzen, bron en overdracht." }, { id: "c", label: "Dat klopt: hoe korter het antwoord, hoe minder er mis kan gaan." }],
+        answer: "b",
+        why: "De veilige versie was niet kouder en niet korter. Je neemt toon, snelheid en erkenning over, en voegt eerlijkheid, grenzen, bron en overdracht toe.",
+      },
     ],
   },
   "eindproject-ai-customer-service-blueprint": {
@@ -112,6 +196,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Een bouwer moet de regels letterlijk kunnen overnemen. Daarom staan er in de blauwdruk exacte regels, ontvangers en zinnen, geen omschrijvingen als 'bij boosheid'.",
       },
+      {
+        id: "q4",
+        prompt: "Je kennisstructuur, escalatieregels, toonprofiel en meetplan staan in losse bestanden. Waarom zet je ze in één blauwdruk voordat je een leverancier spreekt?",
+        options: [{ id: "a", label: "Omdat een leverancier anders meer uren rekent om alles te lezen." }, { id: "b", label: "Omdat het er bij de eerste afspraak professioneler uitziet." }, { id: "c", label: "Zodat jij bepaalt wat het systeem mag, en niet de leverancier." }],
+        answer: "c",
+        why: "Vijf delen in één document, zodat een bouwer jou niet hoeft te bellen. Zo bepaal je zelf wat het systeem mag, in plaats van dat de leverancier dat voor je invult.",
+      },
+      {
+        id: "q5",
+        prompt: "Bij het nalopen van je kennisstructuur zie je drie regels met een lege grens. Wat doe je?",
+        options: [{ id: "a", label: "Je laat ze leeg, want de bouwer weet zelf wel wat redelijk is." }, { id: "b", label: "Je vult die grenzen in voordat de blauwdruk naar een bouwer gaat." }, { id: "c", label: "Je zet bij alle drie 'in overleg', zodat je flexibel blijft." }],
+        answer: "b",
+        why: "Elke regel heeft een gevulde grens; zonder dat veld kan een bouwer niets. Wat jij vanzelfsprekend vindt, vult een bouwer anders zelf in.",
+      },
+      {
+        id: "q6",
+        prompt: "Wanneer leg je in je meetplan vast bij welke uitkomst je een niveau omhoog gaat?",
+        options: [{ id: "a", label: "Vooraf, voordat je de eerste cijfers ziet." }, { id: "b", label: "Na de eerste maand, als je weet wat haalbaar is." }, { id: "c", label: "Zodra het team het gevoel heeft dat het goed gaat." }],
+        answer: "a",
+        why: "De les spreekt de beslisregel vooraf af, zodat je straks beslist op wat je had afgesproken en niet op het gevoel dat het wel goed gaat.",
+      },
+      {
+        id: "q7",
+        prompt: "Een jaar na de livegang stapt Van Dijk over op een nieuw taalmodel. Wat doe je met de blauwdruk?",
+        options: [{ id: "a", label: "Niets, want die was bedoeld voor de eerste bouw." }, { id: "b", label: "Je draait de testset opnieuw en kijkt of het nog aan de lat voldoet." }, { id: "c", label: "Je laat de leverancier een nieuwe blauwdruk voor dat model maken." }],
+        answer: "b",
+        why: "De blauwdruk is een acceptatietest voor elke bouwer en elke latere wijziging: een nieuwe leverancier, een nieuw model of een nieuw onderwerp.",
+      },
     ],
   },
   "ontwerp-je-escalatieregels": {
@@ -136,6 +248,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Dat een collega direct reageert, zodat de klant gerust is." }, { id: "b", label: "Wanneer een collega reageert, bijvoorbeeld de volgende werkdag." }, { id: "c", label: "Excuses namens het bedrijf, omdat er duidelijk iets misging." }],
         answer: "b",
         why: "Wie om 22:00 leest dat een collega direct reageert, is om 22:30 nog bozer. De fallback zegt eerlijk wie wanneer reageert, en het systeem biedt geen excuses aan voor iets wat het niet weet.",
+      },
+      {
+        id: "q4",
+        prompt: "Je hebt een escalatieregel in vier velden uitgeschreven. Hoe weet je of hij goed genoeg is om te bouwen?",
+        options: [{ id: "a", label: "Als hij kort genoeg is om op één regel in het document te passen." }, { id: "b", label: "Als een collega die hem niet kent zonder vragen uitlegt wat er gebeurt." }, { id: "c", label: "Als de leverancier bevestigt dat zijn systeem hem kan inlezen." }],
+        answer: "b",
+        why: "In de les is een regel zo precies dat iemand hem kan bouwen en een medewerker hem kan uitvoeren. De toets: een collega die hem niet kent, legt zonder vragen uit wat er gebeurt.",
+      },
+      {
+        id: "q5",
+        prompt: "Voor de trigger 'boosheid' wil je dat het systeem ontevreden klanten herkent. Wat schrijf je op?",
+        options: [{ id: "a", label: "De term 'negatief sentiment', want die begrijpt elk systeem." }, { id: "b", label: "Een omschrijving als 'wanneer de klant ontevreden klinkt'." }, { id: "c", label: "De woorden die klanten echt typen, zoals 'derde keer' en 'klaar mee'." }],
+        answer: "c",
+        why: "Een systeem herkent woorden, geen gevoel. Je zoekt in je eigen inbox de woorden waarmee klanten laten merken dat het genoeg is, en gebruikt hun taal.",
+      },
+      {
+        id: "q6",
+        prompt: "Een klant van Van Dijk schrijft 's avonds dat hij gaslucht ruikt bij de ketel. Wat doet het systeem?",
+        options: [{ id: "a", label: "Direct het storingsnummer geven en overdragen, zonder vragen vooraf." }, { id: "b", label: "Eerst naar het typenummer vragen, zodat de monteur voorbereid is." }, { id: "c", label: "Een afspraak inplannen bij de eerstvolgende vrije monteur." }],
+        answer: "a",
+        why: "Van Dijk voegde een zesde trigger toe: veiligheid. Bij woorden als 'gaslucht' stelt het systeem geen vragen meer en geeft het direct het storingsnummer, met een overdracht naar de storingsdienst.",
+      },
+      {
+        id: "q7",
+        prompt: "Waarom zet je in je testset van vijftien berichten ook een paar gewone vragen?",
+        options: [{ id: "a", label: "Om de testset groter en daardoor betrouwbaarder te maken." }, { id: "b", label: "Om te zien of je regels niet alles naar een mens doorsturen." }, { id: "c", label: "Om te controleren of de toon van de assistent vriendelijk blijft." }],
+        answer: "b",
+        why: "De les zet ook gewone vragen in de testset, zodat je ziet of je regels niet alles doorsturen. Die set draai je na elke wijziging opnieuw.",
       },
     ],
     practice: {

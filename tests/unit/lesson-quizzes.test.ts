@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { flatLessons, publishedCourses } from "@/content/courses";
 import { getScene } from "@/content/scenes";
 import { quizForScene } from "@/content/quizzes";
+import { LESSON_QUIZ_SIZE } from "@/content/quizzes/types";
 
 /**
- * Afrondingsquiz per les (01-12-2026): elke les met een scène heeft precies drie vragen, elk met drie
+ * Afrondingsquiz per les (01-12-2026): elke les met een scène heeft precies zeven vragen (02-12-2026), elk met drie
  * opties en een geldig antwoord, uitleg, en zonder vet of gedachtestreepjes.
  */
 describe("afrondingsquizzen", () => {
@@ -15,12 +16,15 @@ describe("afrondingsquizzen", () => {
     expect(missing).toEqual([]);
   });
 
-  it("drie vragen, drie opties, een geldig antwoord en uitleg", () => {
+  it("zeven vragen, drie opties, een geldig antwoord en uitleg", () => {
     const issues: string[] = [];
     for (const l of lessons) {
       const q = quizForScene(l.scene);
       if (!q) continue;
-      if (q.questions.length !== 3) issues.push(`${l.scene}: ${q.questions.length} vragen`);
+      if (q.questions.length !== LESSON_QUIZ_SIZE) issues.push(`${l.scene}: ${q.questions.length} vragen`);
+      // Het goede antwoord staat niet steeds op dezelfde plek.
+      const perLetter = ["a", "b", "c"].map((x) => q.questions.filter((v) => v.answer === x).length);
+      if (Math.max(...perLetter) > 4) issues.push(`${l.scene}: antwoorden te vaak op dezelfde letter (${perLetter.join("/")})`);
       const ids = new Set<string>();
       for (const v of q.questions) {
         if (ids.has(v.id)) issues.push(`${l.scene}: dubbel id ${v.id}`);

@@ -2064,7 +2064,7 @@ export const weBouwenEenBedrijfsassistentScene = buildScene({
       title: "Leeg project, eerst een nulmeting",
       badge: "techniek",
       goal: "Begrijpen waarom je eerst meet wat een lege assistent doet.",
-      anchor: "concept",
+      anchor: "test",
       exhibit: "bouw-nulmeting",
       predict: { prompt: "Je geeft de assistent nog niets mee. Hoe klinkt zijn mail?", options: [{ id: "sam", label: "Al een beetje zoals Sam" }, { id: "algemeen", label: "Formeel en algemeen, zonder antwoord" }], answer: "algemeen", explain: "Zonder context schrijft een model een veilige standaardmail. Dat is de nulmeting: alles hierna is afstand nemen van deze tekst." },
       roles: { test: "De karige testopdracht: één zin, geen details.", concept: "De nulmeting: dit bewaren we om later te vergelijken." },

@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/ai-klantcontact.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/ai-klantcontact.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "kennisbank-drie-eisen": {
     questions: [
@@ -24,6 +24,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Naar een groter, duurder model dat klanten beter begrijpt." }, { id: "b", label: "Naar de instellingen van de chat, zoals de toon en de lengte." }, { id: "c", label: "Naar de bronnen, bijvoorbeeld of er meerdere versies van het beleid zijn." }],
         answer: "c",
         why: "Bij Studio Noord zat de oorzaak in de bronnen: drie versies van hetzelfde retourbeleid. Een model weet niet welke geldt en klinkt bij elke versie even zeker.",
+      },
+      {
+        id: "q4",
+        prompt: "Je wilt een assistent aansluiten op de gedeelde map met documenten van je bedrijf. Wat doe je eerst?",
+        options: [{ id: "a", label: "Je kiest een zo sterk mogelijk model, dat de juiste versie zelf herkent." }, { id: "b", label: "Je zoekt in de map naar dubbele versies van beleid en oude handleidingen." }, { id: "c", label: "Je sluit de hele map aan, want meer documenten geven betere antwoorden." }],
+        answer: "b",
+        why: "Bij Studio Noord stonden drie versies van hetzelfde retourbeleid in de map, en de bot klonk bij elke versie even zeker. Die rommel los je op voordat je aansluit.",
+      },
+      {
+        id: "q5",
+        prompt: "Je schrijft het antwoord over kasten op maat in de kennisbank, met vraag, antwoord, eigenaar, datum en bron. Wat zet je er nog bij?",
+        options: [{ id: "a", label: "Een lijst met synoniemen, zodat de assistent elke klantvraag herkent." }, { id: "b", label: "Een vriendelijke openingszin, zodat elk antwoord warm begint." }, { id: "c", label: "De grens: wat de assistent bij dit onderwerp niet mag toezeggen." }],
+        answer: "c",
+        why: "Elk antwoord krijgt in de les vijf velden plus de grens. Wat een mens vanzelf weet, moet je een systeem letterlijk vertellen.",
+      },
+      {
+        id: "q6",
+        prompt: "Hoe vaak laat je de antwoorden over prijzen controleren, vergeleken met die over je algemene beleid?",
+        options: [{ id: "a", label: "Vaker, want de controletermijn volgt hoe snel iets verandert." }, { id: "b", label: "Even vaak, want elk antwoord verdient dezelfde aandacht." }, { id: "c", label: "Minder vaak, want prijzen staan ook al in je offertes." }],
+        answer: "a",
+        why: "In de les volgt de controletermijn hoe snel iets verandert: vaker voor prijzen dan voor beleid. Die termijn zet de eigenaar in de agenda.",
+      },
+      {
+        id: "q7",
+        prompt: "Twee collega's passen in dezelfde week een concept over de montagekosten van een kast op maat op precies dezelfde manier aan. Wat volgt er?",
+        options: [{ id: "a", label: "Niets, want ze hebben het allebei al goed opgelost voor de klant." }, { id: "b", label: "De eigenaar werkt het antwoord in de kennisbank bij." }, { id: "c", label: "Je laat de assistent voor dit geval een nieuw antwoord bedenken." }],
+        answer: "b",
+        why: "De tweede gelijke aanpassing is het signaal. De eigenaar maakt er een vast antwoord van, zodat niemand hetzelfde steeds opnieuw corrigeert.",
       },
     ],
   },
@@ -49,6 +77,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Dat hij een AI-assistent is, en hoe de klant een mens kan bereiken." }, { id: "b", label: "Dat hij Sanne van de klantenservice is, zodat het persoonlijk blijft." }, { id: "c", label: "Dat die vraag er niet toe doet, zolang het antwoord maar klopt." }],
         answer: "a",
         why: "Op die vraag is het antwoord ja. Een assistent noemt nooit een mensennaam, en artikel 50 van de AI-verordening vraagt dat hij laat weten dat hij AI is.",
+      },
+      {
+        id: "q4",
+        prompt: "Je team verstuurt steeds meer AI-concepten, en alle collega's beginnen hetzelfde te klinken als het model. Wat helpt?",
+        options: [{ id: "a", label: "Een toonprofiel van één pagina met voorbeeldzinnen bij elk concept." }, { id: "b", label: "Elke collega het model zijn eigen schrijfstijl laten aanleren." }, { id: "c", label: "Een duurder model kiezen dat van zichzelf menselijker klinkt." }],
+        answer: "a",
+        why: "Zonder vaste toonafspraken klinkt iedereen als het model. De les legt de toon vast op één pagina met voorbeeldzinnen, die als vaste instructie bij elk concept meegaat.",
+      },
+      {
+        id: "q5",
+        prompt: "Een klant vraagt of zijn reparatie vrijdag klaar is, en de assistent weet dat niet zeker. Wat is een goed antwoord?",
+        options: [{ id: "a", label: "'Ja, dat lukt zeker', zodat de klant gerustgesteld is." }, { id: "b", label: "Zeggen dat hij het niet zeker weet, en wie het wanneer laat weten." }, { id: "c", label: "'Meestal wel', omdat dat voor de meeste reparaties klopt." }],
+        answer: "b",
+        why: "'Dat weet ik niet zeker' telt in de les als volwaardig antwoord. Een stellige gok is niet transparant; je zegt eerlijk wat je weet en wat er gebeurt.",
+      },
+      {
+        id: "q6",
+        prompt: "Je antwoord aan een klant over een defecte lamp is inhoudelijk klaar. Waarmee sluit je af?",
+        options: [{ id: "a", label: "Met de vraag of je nog iets anders voor de klant kunt doen." }, { id: "b", label: "Met een extra excuus, zodat de klant zich gehoord voelt." }, { id: "c", label: "Met wie wat doet en wanneer, zodat de klant weet waar hij staat." }],
+        answer: "c",
+        why: "Bevestiging sluit het antwoord af met wie wat doet en wanneer. Een open vraag of een extra excuus laat de klant zonder duidelijke volgende stap.",
+      },
+      {
+        id: "q7",
+        prompt: "Je zet een assistent in die zelf rechtstreeks met klanten chat. Wanneer laat hij weten dat hij een AI-assistent is?",
+        options: [{ id: "a", label: "Alleen als de klant er zelf naar vraagt." }, { id: "b", label: "In het eerste bericht, met de weg naar een collega erbij." }, { id: "c", label: "Aan het eind, zodat het gesprek niet stroef begint." }],
+        answer: "b",
+        why: "Sinds 2 augustus 2026 moet een systeem dat rechtstreeks met mensen praat melden dat het AI is (artikel 50 van de AI-verordening). De les laat dat in het eerste bericht doen, met de weg naar een collega.",
       },
     ],
     practice: {
@@ -86,6 +142,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "b",
         why: "Je kiest het laagste type dat je vragen afdekt. Een FAQ-bot formuleert niets zelf, dus hij kan geen verkeerd antwoord verzinnen.",
       },
+      {
+        id: "q4",
+        prompt: "Een leverancier laat een prachtige demo van zijn assistent zien. Welke vraag stel je voordat je tekent?",
+        options: [{ id: "a", label: "In hoeveel talen de assistent vloeiend kan antwoorden." }, { id: "b", label: "Wat hij zonder mens ertussen mag doen, en wat de ergste fout is." }, { id: "c", label: "Hoeveel seconden de assistent gemiddeld over een antwoord doet." }],
+        answer: "b",
+        why: "Een demo toont alleen het goede pad. De les vraagt wat het systeem mag doen zonder mens ertussen, en laat de ergste fout uitleggen.",
+      },
+      {
+        id: "q5",
+        prompt: "De FAQ-bot van de fietsonderdelenwebshop krijgt een vraag die niet in zijn lijst staat. Wat wil je dat er gebeurt?",
+        options: [{ id: "a", label: "Hij zegt eerlijk dat hij het niet weet en wijst de weg naar een mens." }, { id: "b", label: "Hij kiest het antwoord uit zijn lijst dat er het meest op lijkt." }, { id: "c", label: "Hij blijft doorvragen tot de klant iets uit de lijst kiest." }],
+        answer: "a",
+        why: "Een FAQ-bot formuleert niets zelf; een fout is een vraag die hij niet herkent. Daarom zorg je voor een eerlijke uitgang, zodat de klant niet in een doolhof belandt.",
+      },
+      {
+        id: "q6",
+        prompt: "Je laat een assistent retouren starten in je webshopsoftware. Welke inrichting past daarbij?",
+        options: [{ id: "a", label: "Volledige toegang, zodat hij aanverwante zaken ook direct oplost." }, { id: "b", label: "Dezelfde rechten als je medewerkers, zodat er niets vastloopt." }, { id: "c", label: "Alleen de rechten voor die taak, eerst bevestigen, daarna loggen." }],
+        answer: "c",
+        why: "Een handeling is al gebeurd voordat iemand meeleest. Daarom geeft de les begrensde rechten, eerst een bevestiging en daarna een log om fouten terug te vinden.",
+      },
+      {
+        id: "q7",
+        prompt: "Je kiest een RAG-assistent voor de webshop. Wat eis je bij elk antwoord dat hij geeft?",
+        options: [{ id: "a", label: "Dat hij een korting aanbiedt als de klant ontevreden klinkt." }, { id: "b", label: "Dat hij de bron noemt waar het antwoord vandaan komt." }, { id: "c", label: "Dat hij het antwoord in één korte zin samenvat." }],
+        answer: "b",
+        why: "Een RAG-assistent kan verkeerd ophalen. Met de bron bij elk antwoord ziet je team waar een fout vandaan kwam, en verbetert het de kennisbank op die plek.",
+      },
     ],
   },
   "vijf-klantcontact-metingen": {
@@ -111,6 +195,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         answer: "c",
         why: "Correcties zeggen iets over de kennisbank, niet over de medewerker. Wie medewerkers erop afrekent, krijgt volgens de les meer fouten die blijven staan.",
       },
+      {
+        id: "q4",
+        prompt: "Sinds de assistent meedraait, is de reactietijd van de webshop gehalveerd. Wat concludeer je?",
+        options: [{ id: "a", label: "Dat het klantcontact daarmee duidelijk beter is geworden." }, { id: "b", label: "Dat je zelfservice nu veilig naar meer onderwerpen kunt uitbreiden." }, { id: "c", label: "Nog weinig: je kijkt wat er na het antwoord gebeurt." }],
+        answer: "c",
+        why: "Reactietijd verbetert het snelst en zegt het minst. In de les kijk je naar wat er na het antwoord gebeurt, zoals oplossing, escalatie en correcties.",
+      },
+      {
+        id: "q5",
+        prompt: "Hoe vind je antwoorden van je assistent die iets beloven wat niet mag?",
+        options: [{ id: "a", label: "Door te wachten tot klanten er zelf over klagen." }, { id: "b", label: "Met een wekelijkse steekproef van twintig gesprekken." }, { id: "c", label: "Met de tevredenheidscijfers die je elke week krijgt." }],
+        answer: "b",
+        why: "Onveilige antwoorden melden zich niet vanzelf. In de les liet alleen de steekproef gesprek 14 zien; geen ander cijfer had het gevonden.",
+      },
+      {
+        id: "q6",
+        prompt: "Je telt de oplossingsgraad van al je klantgesprekken samen in één cijfer. Wat mis je daardoor?",
+        options: [{ id: "a", label: "Of de assistent echt helpt, want mens en systeem tel je niet apart." }, { id: "b", label: "Niets, want één cijfer is juist overzichtelijker voor je team." }, { id: "c", label: "De reactietijd, want die zit niet in de oplossingsgraad verwerkt." }],
+        answer: "a",
+        why: "De les telt oplossingsgraad, escalatie en tevredenheid apart voor mens en systeem. Pas naast elkaar zie je of de assistent echt helpt of alleen goed scoort.",
+      },
+      {
+        id: "q7",
+        prompt: "Alle zes cijfers van de webshop staan deze maand op groen. Wat doe je?",
+        options: [{ id: "a", label: "Je breidt de assistent uit naar meer onderwerpen." }, { id: "b", label: "Je zoekt verdachte combinaties en leest zelf een paar concepten." }, { id: "c", label: "Je verkleint de steekproef, want het gaat duidelijk goed." }],
+        answer: "b",
+        why: "In de les stonden alle cijfers op groen en liet alleen de steekproef het oude bedrag zien. Een verouderd bedrag zie je niet in een grafiek.",
+      },
     ],
   },
   "wanneer-ai-overdraagt": {
@@ -135,6 +247,34 @@ export const quizzes: Record<string, LessonQuiz> = {
         options: [{ id: "a", label: "Zodat de klant niets hoeft te herhalen en de collega weet wat er al is gezegd." }, { id: "b", label: "Zodat de collega het gesprek niet hoeft te lezen en het sneller kan afsluiten." }, { id: "c", label: "Zodat de bot kan bijhouden hoeveel gesprekken hij heeft overgedragen." }],
         answer: "a",
         why: "Een overdracht is pas goed als de klant niets hoeft te herhalen. De collega ziet het hele gesprek, met de samenvatting erboven, en spreekt de bot niet tegen.",
+      },
+      {
+        id: "q4",
+        prompt: "Een klant typt in de chat: 'Ik wil een medewerker spreken.' Wat doet de bot?",
+        options: [{ id: "a", label: "Hij geeft direct een mens, en zegt wanneer de klant antwoord krijgt." }, { id: "b", label: "Hij biedt eerst een menu, zodat de vraag bij de juiste afdeling komt." }, { id: "c", label: "Hij probeert het eerst zelf nog een keer, met een beter antwoord." }],
+        answer: "a",
+        why: "Vraagt de klant om een mens, dan krijgt hij een mens. Een menu ertussen voelt als een dichte deur; dat is de eerste regel die je ontwerpt.",
+      },
+      {
+        id: "q5",
+        prompt: "Je schrijft de vijf triggers op voor je eigen assistent. Waar haal je de voorbeeldzinnen vandaan?",
+        options: [{ id: "a", label: "Uit een algemene lijst die de leverancier van je chatbot meelevert." }, { id: "b", label: "Uit je eigen inbox, en de lijst gaat naar assistent en team." }, { id: "c", label: "Uit je hoofd, zodat de lijst kort en overzichtelijk blijft." }],
+        answer: "b",
+        why: "In de les schrijf je de triggers op met voorbeeldzinnen uit je eigen inbox, en geef je die lijst aan je assistent en je team.",
+      },
+      {
+        id: "q6",
+        prompt: "Je weet niet zeker of een bericht een trigger bevat. Wat heb je afgesproken?",
+        options: [{ id: "a", label: "De bot antwoordt eerst, en draagt over als de klant opnieuw schrijft." }, { id: "b", label: "De bot vraagt de klant of hij misschien liever een mens wil spreken." }, { id: "c", label: "Bij twijfel draagt de bot over aan een mens, met de context erbij." }],
+        answer: "c",
+        why: "De les spreekt af dat je bij twijfel overdraagt; één trigger is al genoeg. De collega krijgt een samenvatting mee, zodat de klant niets hoeft te herhalen.",
+      },
+      {
+        id: "q7",
+        prompt: "Je assistent zegt bij een overdracht: 'Een collega reageert binnen vijf minuten.' 's Avonds haalt je team dat niet. Wat doe je?",
+        options: [{ id: "a", label: "Laten staan, want een snelle belofte stelt de klant gerust." }, { id: "b", label: "Een tijd noemen die je team echt haalt, ook als die langer is." }, { id: "c", label: "De tijd weglaten, zodat je niets belooft wat kan tegenvallen." }],
+        answer: "b",
+        why: "Een goede overdracht is eerlijk over de verwachting: je noemt een tijd waar de klant op kan rekenen en die je team echt haalt.",
       },
     ],
   },

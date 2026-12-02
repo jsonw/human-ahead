@@ -88,7 +88,7 @@ export function NextTokenLab() {
     >
       <div className="flex flex-wrap gap-1.5" role="group" aria-label="Begin">
         {PRESETS.map((p, i) => (
-          <button key={p.label} type="button" onClick={() => reset(i)} aria-pressed={i === preset} className={i === preset ? "rounded-full bg-bg-inverse px-3 py-1 text-[12px] font-medium text-fg-inverse" : "rounded-full border border-line bg-bg-elevated px-3 py-1 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"}>
+          <button key={p.label} type="button" onClick={() => reset(i)} aria-pressed={i === preset} className={i === preset ? "rounded-full bg-bg-inverse px-3 py-1 text-[12px] font-medium text-fg-inverse" : "rounded-full bg-bg-elevated px-3 py-1 text-[12px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"}>
             {p.label}
           </button>
         ))}
@@ -122,7 +122,7 @@ export function NextTokenLab() {
         </div>
         <div className="space-y-4">
           <Slider label="Temperatuur" value={temperature} min={0.2} max={3} step={0.1} onChange={setTemperature} format={(v) => v.toFixed(1)} hint="Laag: altijd het waarschijnlijkste. Hoog: ook de minder waarschijnlijke woorden krijgen een kans." />
-          <dl className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-[10px] border border-line bg-bg-elevated px-3 py-2.5 font-mono text-[12px]">
+          <dl className="grid grid-cols-2 gap-x-3 gap-y-1 rounded-[10px] bg-bg-elevated px-3 py-2.5 font-mono text-[12px]">
             <dt className="text-fg-subtle">kandidaten</dt>
             <dd className="text-right tabular-nums">{candidates.length}</dd>
             <dt className="text-fg-subtle">hoogste kans</dt>

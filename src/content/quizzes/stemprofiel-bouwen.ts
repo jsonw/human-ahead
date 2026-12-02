@@ -1,6 +1,6 @@
 import type { LessonQuiz } from "./types";
 
-/** Afrondingsquizzen voor scenes/stemprofiel-bouwen.ts. Per scène-id drie vragen; minstens twee goed om de les af te ronden. */
+/** Afrondingsquizzen voor scenes/stemprofiel-bouwen.ts. Per scène-id zeven vragen; minstens vijf goed om de les af te ronden. */
 export const quizzes: Record<string, LessonQuiz> = {
   "stemprofiel-bouwen": {
     questions: [
@@ -36,6 +36,50 @@ export const quizzes: Record<string, LessonQuiz> = {
         ],
         answer: "b",
         why: "Eén test laat zien welke regel nog niet scherp is. De les zei: verbeter dan het profiel, niet de tekst.",
+      },
+      {
+        id: "q4",
+        prompt: "Waarom vraag je het model ook naar wat er opvallend níet in je teksten staat?",
+        options: [
+          { id: "a", label: "Dat schrijft het model uit zichzelf wel, zoals uitroeptekens" },
+          { id: "b", label: "Dan wordt het profiel langer en daardoor vollediger" },
+          { id: "c", label: "Dan zie je welke van je vijf teksten je kunt schrappen" },
+        ],
+        answer: "a",
+        why: "Sam gebruikt nooit uitroeptekens en begint nooit met een inleiding. Dat zie je zelf niet, maar juist dat schrijft een model uit zichzelf wel.",
+      },
+      {
+        id: "q5",
+        prompt: "Je hebt twaalf goede teksten die je zelf schreef. Hoeveel neem je mee voor de analyse?",
+        options: [
+          { id: "a", label: "Alle twaalf, hoe meer voorbeelden hoe beter" },
+          { id: "b", label: "Vijf, elk uit een andere vorm" },
+          { id: "c", label: "Drie, allemaal uit dezelfde vorm" },
+        ],
+        answer: "b",
+        why: "Meer dan vijf geeft vaak ruis, en bij minder dan vier zie je eerder toeval dan een patroon. Verschillende vormen laten zien wat je stem is en wat bij de vorm hoort.",
+      },
+      {
+        id: "q6",
+        prompt: "De analyse zegt: 'Gebruikt af en toe humor.' Wat doe je met die observatie?",
+        options: [
+          { id: "a", label: "Bewaren, het is een echte eigenschap van je stijl" },
+          { id: "b", label: "Schrappen, humor hoort niet in zakelijke teksten" },
+          { id: "c", label: "Doorvragen waar dan, en er een concrete regel van maken" },
+        ],
+        answer: "c",
+        why: "Zo is hij te vaag om te volgen. Sam vroeg door en vond één droge opmerking over een directiestoel; de regel werd: hooguit één droge opmerking per tekst, nooit als opening.",
+      },
+      {
+        id: "q7",
+        prompt: "Waarom gaan de vijf teksten als bijlage mee in het profiel, naast de do's en don'ts?",
+        options: [
+          { id: "a", label: "Zodat het model ze leert en voortaan onthoudt" },
+          { id: "b", label: "Een model volgt voorbeelden vaak beter dan regels" },
+          { id: "c", label: "Zodat je later weet waar elke regel vandaan komt" },
+        ],
+        answer: "b",
+        why: "Dat heet few-shot prompting: het model past zijn antwoord aan op de voorbeelden, het leert er niet van. De regels sturen bij waar de voorbeelden niet duidelijk genoeg zijn.",
       },
     ],
   },

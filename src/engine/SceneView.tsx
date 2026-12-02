@@ -59,6 +59,7 @@ export function SceneView({
   frameIds,
   maxZoom = 1.35,
   selected = null,
+  marked = null,
   onSelect,
   className,
   variant = null,
@@ -164,6 +165,8 @@ export function SceneView({
   maxZoom?: number;
   /** Geselecteerd object (inktpil achter het label); een klik op een object of op de vloer meldt de wissel. */
   selected?: string | null;
+  /** Gemarkeerd object zonder selectie (het object waar het open voorbeeld bij hoort): alleen de markeerkleur achter het label. */
+  marked?: string | null;
   onSelect?: (id: string | null) => void;
   className?: string;
 }) {
@@ -172,6 +175,7 @@ export function SceneView({
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const renderer = useRef<SceneRenderer | null>(null);
+  const pickRef = useRef<string | null>(null);
   const camera = useRef<Camera | null>(null);
   const clock = useRef(new Clock());
   const linkKey = useRef("");
@@ -343,6 +347,8 @@ export function SceneView({
     if (!svg || !wrap) return;
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     renderer.current = new SceneRenderer(svg, scene, { selectable });
+    // Een selectie of markering van vóór het (opnieuw) opbouwen meteen meenemen.
+    renderer.current.setSelected(pickRef.current);
     mountedAt.current = performance.now();
     linkKey.current = "";
     const aspect = Math.max(wrap.clientWidth, 1) / Math.max(wrap.clientHeight, 1);
@@ -691,8 +697,9 @@ export function SceneView({
   }, [rate, motion]);
 
   useEffect(() => {
-    renderer.current?.setSelected(selected);
-  }, [selected]);
+    pickRef.current = selected ?? marked;
+    renderer.current?.setSelected(selected ?? marked);
+  }, [selected, marked]);
 
   // Keuze gemaakt: speel het gevolg vanuit de eindtoestand van de stap.
   useEffect(() => {
