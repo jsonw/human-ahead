@@ -16,7 +16,7 @@ export async function startLesson(page: Page) {
 }
 
 /**
- * Openingsdia van een stap (30-11-2026): eerst de tekst, dan "Bekijk het in het model". Een gebruiker
+ * Openingsdia van een stap (30-11-2026): eerst de tekst, dan "Bekijk het in het diagram". Een gebruiker
  * klikt erop; de test ook.
  */
 export async function passIntro(page: Page) {
@@ -26,6 +26,8 @@ export async function passIntro(page: Page) {
 
 /** Klik door de momenten van de huidige stap tot het inzicht, de controlevraag of de oefening er staat. */
 export async function throughMoments(page: Page) {
+  // Na laden of herladen staat de vertelkaart er niet meteen: wacht tot de stap iets toont om op te klikken.
+  await expect(page.locator("[data-story-next], [data-walk-finish], [data-walk-insight], [data-finale-body], [data-step-intro]").first()).toBeVisible({ timeout: 15_000 }).catch(() => {});
   await passIntro(page);
   for (let i = 0; i < 10; i++) {
     const next = page.locator("[data-story-next]");

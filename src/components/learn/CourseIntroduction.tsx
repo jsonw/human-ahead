@@ -171,7 +171,7 @@ export function CourseIntroduction({ data, route, welcomeScene = null, startHref
             <ul className="mt-4 grid gap-2 sm:grid-cols-3" aria-label="Zo werkt een les">
               {[
                 ["Kijken", "Elke les laat met een model zien hoe iets werkt, in je eigen tempo."],
-                ["Begrijpen", "Na elk moment lees je wat je meeneemt."],
+                ["Begrijpen", "Na elk moment lees je wat je onthoudt."],
                 ["Zelf doen", data.exercises > 0 ? `${data.exercises} opdrachten voor je eigen bedrijf, en een eindproject.` : "Je maakt keuzes en krijgt uitleg bij elke keuze."],
               ].map(([t, d], k) => (
                 <li key={t} className="example-in rounded-[12px] bg-bg-elevated px-4 py-3" style={{ ["--in" as string]: `${300 + k * 200}ms` }}>

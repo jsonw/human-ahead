@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, ChevronRight, Circle, FileText, Hammer, ListChecks, Lock, PlayCircle, Sparkles, Target } from "lucide-react";
+import { Check, ChevronRight, Circle, FileText, GraduationCap, Hammer, ListChecks, Lock, PlayCircle, Sparkles, Target } from "lucide-react";
 import { ProgressPanel } from "@/components/learn/ProgressPanel";
 import { courseStyle, type Hue } from "@/content/hues";
 import { lessonCount } from "@/content/courses";
@@ -76,7 +76,10 @@ export function LessonSidebar({
     <nav aria-label="Cursusnavigatie" className={cn(embedded ? "h-full min-h-0" : "hidden lg:block")} style={courseStyle(course.slug)}>
       <div className={cn("flex flex-col", embedded ? "h-full min-h-0 p-5" : "sticky top-24 max-h-[calc(100vh-7rem)]")}>
         <Link href={`/app/courses/${course.slug}`} className="flex items-start gap-2.5 rounded-md px-1 py-1 transition-colors hover:bg-[var(--control-hover)]">
-          <Folder hue={moduleHue(0)} open className="mt-0.5" />
+          {/* Cursus en module zijn geen bestanden (feedback 02-12-2026): een hoedje voor de cursus, een nummer per module. */}
+          <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-bg-elevated text-fg" aria-hidden>
+            <GraduationCap className="size-4" strokeWidth={1.8} />
+          </span>
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 font-display text-[15px] font-semibold leading-[1.2]">{course.title}</span>
             <span className="eyebrow mt-1 block">{total} lessen</span>
@@ -93,12 +96,15 @@ export function LessonSidebar({
                 <details open={open} className="group">
                   <summary className="flex cursor-pointer list-none items-start gap-2 rounded-md px-1 py-1.5 transition-colors hover:bg-[var(--control-hover)] [&::-webkit-details-marker]:hidden">
                     <ChevronRight className="mt-0.5 size-3.5 shrink-0 text-fg-subtle transition-transform duration-200 group-open:rotate-90" aria-hidden />
-                    <span className="relative mt-px shrink-0">
-                      <Folder hue={hue} className="group-open:hidden" />
-                      <Folder hue={hue} open className="hidden group-open:inline-block" />
+                    <span
+                      className="grid size-[22px] shrink-0 place-items-center rounded-[6px] text-[11.5px] font-semibold tabular-nums"
+                      style={moduleDone === m.lessons.length ? { backgroundColor: "var(--ok-soft)", color: "var(--ok-text)" } : { backgroundColor: `var(--tint-${hue})`, color: `var(--ink-${hue})` }}
+                      aria-hidden
+                    >
+                      {moduleDone === m.lessons.length ? <Check className="size-3.5" strokeWidth={2.6} /> : mi + 1}
                     </span>
                     <span className="min-w-0 flex-1 text-[14px] leading-[1.3]">
-                      <span className="text-[12.5px] font-semibold text-fg-muted">{String(mi + 1).padStart(2, "0")}. </span>
+                      <span className="sr-only">Module {mi + 1}: </span>
                       <span className="font-semibold">{m.title}</span>
                     </span>
                     <span className="shrink-0 pt-0.5 text-[12.5px] tabular-nums text-fg-muted font-medium">

@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { FileText, ListChecks, ListOrdered, Search, Type, Wrench } from "lucide-react";
-import { Folder, LESSON_ICON } from "@/components/learn/LessonSidebar";
+import { FileText, ListChecks, ListOrdered, Search, Type, Wrench, GraduationCap } from "lucide-react";
+import { LESSON_ICON } from "@/components/learn/LessonSidebar";
 import { publishedArticles } from "@/content/articles";
 import { lessonCount, publishedCourses } from "@/content/courses";
 import { glossary } from "@/content/glossary";
@@ -202,7 +202,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
                           style={hit.hue ? { borderColor: `var(--line-${hit.hue})`, backgroundColor: `var(--tint-${hit.hue})`, color: `var(--ink-${hit.hue})` } : undefined}
                           aria-hidden
                         >
-                          {hit.kind === "Cursus" && hit.hue ? <Folder hue={hit.hue} open /> : Icon ? <Icon className="size-3.5" /> : null}
+                          {hit.kind === "Cursus" ? <GraduationCap className="size-3.5" /> : Icon ? <Icon className="size-3.5" /> : null}
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium">{hit.title}</span>

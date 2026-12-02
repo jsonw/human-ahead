@@ -102,7 +102,7 @@ export function ProductTour({ stage, target, selected, onDone }: { stage: React.
           </>
         )}
         {phase === 1 && "Zo zie je bij elk object wat het is en wat het hier doet. Sluit de uitleg met Esc of het kruisje."}
-        {phase === 2 && "Onderin pauzeer je, speel je een stap opnieuw en kies je het tempo. Als de stap klaar is, zie je wat je meeneemt en ga je verder."}
+        {phase === 2 && "Onderin pauzeer je, speel je een stap opnieuw en kies je het tempo. Als de stap klaar is, lees je wat je onthoudt en ga je verder."}
       </p>
       <div className="mt-2.5 flex items-center gap-2">
         {phase === 2 ? (

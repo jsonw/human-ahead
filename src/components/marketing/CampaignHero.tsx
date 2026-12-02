@@ -1,9 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, FileText, Keyboard, Mail, Pause, Play, Search, Sparkles, type LucideIcon } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -80,7 +80,7 @@ const examples: Example[] = [
 /** Fasen per voorbeeld: 0 binnenkomst, 1 AI schrijft, 2 jij beslist, 3 klaar. */
 const TIMING = { read: 1100, perChar: 22, decide: 900, hold: 2400 };
 
-export function CampaignHero({ facts }: { facts: [string, string][] }) {
+export function CampaignHero({ facts }: { facts: Array<[string, string, string?]> }) {
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [progress, setPhase] = useState(0);
@@ -150,78 +150,80 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
   const Icon = ex.icon;
 
   return (
-    <section ref={ref} className="relative overflow-hidden px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
-        {/* ------------------------------------------------ kop en actie */}
-        <div className="min-w-0">
-          <p className="inline-flex items-center gap-2 rounded-full bg-bg-elevated px-3 py-1.5 text-ui font-medium">
+    <section ref={ref} className="relative px-3 pt-3 sm:px-5 sm:pt-5" data-hero>
+      {/* Een wit vlak met in het midden een gloed van lichtzuilen (feedback 02-12-2026): kop en acties staan op de
+          gloed, het voorbeeld zweeft er als kaart onderaan overheen. */}
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-bg-elevated px-5 pb-10 pt-8 sm:rounded-[36px] sm:px-10 sm:pb-14 sm:pt-10">
+        <HeroGlow />
+
+        {/* Bovenrand: links wat je krijgt, rechts in één zin waarom. */}
+        <div className="relative hidden items-start justify-between gap-10 text-ui text-fg-muted md:flex">
+          <p className="flex items-center gap-2">
+            <span className="flex -space-x-1.5" aria-hidden>
+              {["bg-tint-lavender", "bg-tint-peach", "bg-tint-mint", "bg-tint-sky"].map((c) => (
+                <span key={c} className={cn("size-6 rounded-full ring-2 ring-bg-elevated", c)} />
+              ))}
+            </span>
+            {facts.slice(0, 2).map(([v, l]) => `${v} ${l.toLowerCase()}`).join(" · ")}
+          </p>
+          <p className="max-w-[17rem] text-right">Leer AI door te zien hoe het werkt. Daarna pas je het toe in je eigen bedrijf.</p>
+        </div>
+
+        <div className="relative mx-auto flex max-w-3xl flex-col items-center pt-10 text-center text-popover-fg sm:pt-16">
+          <p className="inline-flex items-center gap-2 rounded-full bg-glow-core/70 px-3.5 py-1.5 text-ui font-medium ring-1 ring-popover-fg/35 backdrop-blur-sm">
             <span className="relative flex size-2" aria-hidden>
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-ok" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-popover-fg opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-popover-fg" />
             </span>
             Voor ondernemers die met AI willen beginnen
           </p>
-
-          <h1 className="mt-6 font-display font-semibold leading-[0.95] tracking-[-0.04em] text-[clamp(2.75rem,6vw,5rem)]">
+          <h1 className="mt-6 font-display font-semibold leading-[0.98] tracking-[-0.035em] text-[clamp(2.6rem,6.2vw,5.2rem)]">
             <span className="sr-only">{`${site.campaignLine} ${site.proposition}`}</span>
             <span aria-hidden className="block">
-              <span className="block">Minder</span>
-              <span className="relative block h-[1.12em]">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={ex.word}
-                    initial={{ y: "0.6em", opacity: 0, rotate: -1.5 }}
-                    animate={{ y: 0, opacity: 1, rotate: -1.5 }}
-                    exit={{ y: "-0.6em", opacity: 0, rotate: -1.5 }}
-                    transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-                    className={cn("absolute left-0 top-0 inline-block origin-left whitespace-nowrap rounded-[0.16em] px-[0.14em] pb-[0.04em]", ex.tint, ex.ink)}
-                  >
-                    {ex.word}.
-                  </motion.span>
-                </AnimatePresence>
+              <span className="flex flex-wrap items-baseline justify-center gap-x-[0.25em]">
+                <span>Minder</span>
+                <span className="relative inline-grid h-[1.1em]">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={ex.word}
+                      initial={{ y: "0.55em", opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: "-0.55em", opacity: 0 }}
+                      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                      className="inline-block whitespace-nowrap rounded-[0.18em] bg-popover-fg px-[0.16em] pb-[0.04em] text-glow-core"
+                    >
+                      {ex.word}.
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </span>
-              <span className="mt-[0.08em] block">
+              <span className="mt-[0.06em] block">
                 Meer{" "}
                 <span className="relative inline-block">
                   ondernemen.
-                  <svg viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-[0.12em] left-0 h-[0.2em] w-full text-ink-peach" aria-hidden>
+                  <svg viewBox="0 0 300 18" preserveAspectRatio="none" className="absolute -bottom-[0.14em] left-0 h-[0.18em] w-full" aria-hidden>
                     <path d="M3 13 C 70 4, 150 3, 297 9" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
                   </svg>
                 </span>
               </span>
             </span>
           </h1>
-
-          <p className="mt-8 max-w-xl text-lead text-fg-muted">
-            Korte lessen waarin je ziet hoe AI werkt. Daarna pas je het toe in je eigen bedrijf. Zonder jargon en zonder programmeren. Jij houdt de regie.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button href={FIRST_LESSON.href} size="lg" className="group">
+          <p className="mt-7 max-w-xl text-lead text-popover-fg/90">Korte lessen waarin je ziet hoe AI werkt. Zonder jargon en zonder programmeren. Jij houdt de regie.</p>
+          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+            <Link href={FIRST_LESSON.href} className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-bg-elevated px-6 text-[16px] font-semibold text-fg shadow-raised transition-transform hover:-translate-y-px sm:w-auto">
               {FIRST_LESSON.label}
               <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden />
-            </Button>
-            <Button href="/courses" variant="secondary" size="lg">
+            </Link>
+            <Link href="/courses" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-popover-fg/15 px-6 text-[16px] font-medium text-popover-fg ring-1 ring-popover-fg/45 backdrop-blur-sm transition-colors hover:bg-popover-fg/25 sm:w-auto">
               Bekijk de cursussen
-            </Button>
+            </Link>
           </div>
-          <p className="mt-3 text-ui text-fg-muted">{FIRST_LESSON.note} · klaar in een kwartier</p>
-
-          <dl className="mt-10 grid max-w-lg grid-cols-3 gap-x-4 border-t border-line pt-6">
-            {facts.map(([value, label]) => (
-              <div key={value}>
-                <dt className="font-display text-copy font-semibold sm:text-h3">{value}</dt>
-                <dd className="text-ui text-fg-muted">{label}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-3 text-ui text-popover-fg/85">{FIRST_LESSON.note} · klaar in een kwartier</p>
         </div>
 
-        {/* ------------------------------------------------ het voorbeeld */}
-        <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div aria-hidden className={cn("absolute -inset-x-3 -inset-y-5 rotate-[2.5deg] rounded-[28px] transition-colors duration-500 sm:-inset-x-5", ex.tint)} />
-
-          <figure className="relative rounded-[20px] border border-line-strong bg-bg-elevated p-5 shadow-float sm:p-6">
+        {/* ------------------------------------------------ het voorbeeld, als kaart op de gloed */}
+        <div className="relative mx-auto mt-12 w-full max-w-xl sm:mt-16">
+          <figure className="relative rounded-[22px] bg-bg-elevated p-5 shadow-modal sm:p-6">
             <figcaption className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2.5 font-display text-copy font-semibold">
                 <span className={cn("grid size-9 place-items-center rounded-control transition-colors duration-500", ex.tint, ex.ink)}>
@@ -229,23 +231,20 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
                 </span>
                 Zo pak je {ex.word} aan
               </span>
+              <span className="rounded-full bg-bg-inverse px-2.5 py-1 text-micro font-semibold text-fg-inverse">Les 1 gratis</span>
             </figcaption>
 
-            <ol className="mt-5 space-y-3">
-              {/* 1. Wat er binnenkomt */}
-              <li className="rounded-[12px] bg-bg p-3.5">
-                <p className="text-micro text-fg-muted font-medium">{ex.inLabel}</p>
+            <ol className="mt-5 space-y-2.5 text-left">
+              <li className="rounded-[12px] bg-bg-muted p-3.5">
+                <p className="text-micro font-medium text-fg-muted">{ex.inLabel}</p>
                 <p className="mt-1.5 text-ui text-fg">{ex.input}</p>
               </li>
-
-              {/* 2. Wat AI ervan maakt */}
-              <li className={cn("rounded-[12px] border p-3.5 transition-colors duration-300", phase >= 1 ? "border-line-strong bg-bg-elevated" : "border-dashed border-line bg-bg-elevated")}>
-                <p className="flex items-center gap-1.5 text-micro text-fg-muted font-medium">
-                  <Sparkles className={cn("size-3.5", ex.ink)} aria-hidden />
+              <li className={cn("rounded-[12px] p-3.5 transition-colors duration-300", phase >= 1 ? "bg-tint-lavender/60" : "bg-bg-muted/60")}>
+                <p className="flex items-center gap-1.5 text-micro font-medium text-fg-muted">
+                  <Sparkles className="size-3.5 text-ink-lavender" aria-hidden />
                   {phase === 0 ? "AI leest mee…" : phase === 1 ? "AI schrijft een opzet" : "Opzet van AI"}
                 </p>
                 <p className="mt-1.5 min-h-[4.3em] text-ui text-fg">
-                  {/* Volledige tekst voor schermlezers, de getypte versie is alleen beeld. */}
                   <span className="sr-only">{ex.output}</span>
                   <span aria-hidden>
                     {typed}
@@ -253,14 +252,12 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
                   </span>
                 </p>
               </li>
-
-              {/* 3. Wat jij beslist */}
-              <li className="flex items-center justify-between gap-3 rounded-[12px] bg-bg p-3.5">
+              <li className="flex items-center justify-between gap-3 rounded-[12px] bg-bg-muted p-3.5">
                 <span className="text-ui font-medium">{ex.human}</span>
                 <span
                   className={cn(
                     "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[10px] px-3 text-ui font-medium transition-[background-color,color,transform] duration-300",
-                    phase >= 3 ? "bg-ok text-fg-inverse" : phase === 2 ? "scale-[1.04] bg-bg-inverse text-fg-inverse" : "bg-bg-muted text-fg-muted",
+                    phase >= 3 ? "bg-ok text-fg-inverse" : phase === 2 ? "scale-[1.04] bg-bg-inverse text-fg-inverse" : "bg-bg-elevated text-fg-muted",
                   )}
                 >
                   {phase >= 3 ? (
@@ -274,18 +271,11 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
                 </span>
               </li>
             </ol>
-            <p className="mt-4 text-micro text-fg-muted font-medium">Voorbeeld · namen en bedragen zijn verzonnen</p>
+            <p className="mt-4 text-left text-micro font-medium text-fg-muted">Voorbeeld · namen en bedragen zijn verzonnen</p>
           </figure>
 
-          {/* Sticker: de uitnodiging, zichtbaar naast het voorbeeld. */}
-          <div aria-hidden className="absolute -right-2 -top-9 grid size-[5.5rem] rotate-[10deg] place-items-center rounded-full bg-bg-inverse text-center font-display text-ui font-semibold leading-tight text-fg-inverse shadow-raised sm:-right-6 sm:size-24">
-            Les 1
-            <br />
-            gratis
-          </div>
-
           {/* Kies zelf een klusje; dat zet de automatische wissel stil. */}
-          <div className="relative mt-9 flex flex-wrap items-center gap-2">
+          <div className="relative mt-5 flex flex-wrap items-center justify-center gap-2">
             <span className="mr-1 text-ui text-fg-muted">Kies je klusje:</span>
             {examples.map((e, i) => (
               <button
@@ -294,8 +284,8 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
                 onClick={() => choose(i)}
                 aria-pressed={i === index}
                 className={cn(
-                  "min-h-11 rounded-full border px-3.5 text-ui font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge",
-                  i === index ? "border-edge bg-bg-inverse text-fg-inverse" : "border-line-strong bg-bg-elevated text-fg hover:bg-bg-muted",
+                  "min-h-11 rounded-full px-3.5 text-ui font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge",
+                  i === index ? "bg-bg-inverse text-fg-inverse" : "bg-bg-muted text-fg hover:bg-[var(--control-hover)]",
                 )}
               >
                 {e.word}
@@ -306,7 +296,7 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
                 type="button"
                 onClick={() => setPaused((p) => !p)}
                 aria-label={paused ? "Voorbeelden laten afspelen" : "Voorbeelden pauzeren"}
-                className="grid size-11 place-items-center rounded-full text-fg-muted transition-colors hover:bg-bg-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge"
+                className="grid size-11 place-items-center rounded-full bg-bg-muted text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-edge"
               >
                 {paused ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
               </button>
@@ -314,7 +304,61 @@ export function CampaignHero({ facts }: { facts: [string, string][] }) {
           </div>
         </div>
       </div>
+
+      {/* Cijfers als kaarten, licht verspringend; één uitgelicht in de gloedkleur. */}
+      <dl className="mx-auto mt-6 grid max-w-7xl grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
+        {facts.map(([value, label, note], i) => {
+          const accent = i === 2;
+          return (
+            <div key={value} className={cn("flex flex-col rounded-[20px] p-5 sm:p-6", accent ? "bg-glow-core text-popover-fg" : "bg-bg-elevated", i % 2 === 1 && "lg:translate-y-6")}>
+              <dt className={cn("flex items-center gap-2 text-ui font-medium", accent ? "text-popover-fg/85" : "text-fg-muted")}>
+                <span className={cn("size-1.5 rounded-full", accent ? "bg-popover-fg" : "bg-glow-warm")} aria-hidden />
+                {label}
+              </dt>
+              <dd className="mt-8 font-display text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-none tracking-[-0.02em]">{value}</dd>
+              {note && <dd className={cn("mt-4 border-t pt-3 text-ui", accent ? "border-popover-fg/25 text-popover-fg/85" : "border-line text-fg-muted")}>{note}</dd>}
+            </div>
+          );
+        })}
+      </dl>
     </section>
+  );
+}
+
+/** De gloed: een kern in AI-violet en zeven lichtzuilen die langzaam ademen, sterk vervaagd. */
+function HeroGlow() {
+  const pillars = [
+    { left: 4, w: 13, h: 46, dur: 10, delay: -2 },
+    { left: 16.5, w: 13.5, h: 64, dur: 8.5, delay: -5 },
+    { left: 29.5, w: 14, h: 82, dur: 11, delay: -1 },
+    { left: 43, w: 14, h: 96, dur: 9, delay: -4 },
+    { left: 56.5, w: 14, h: 82, dur: 10.5, delay: -7 },
+    { left: 70, w: 13.5, h: 64, dur: 8, delay: -3 },
+    { left: 83, w: 13, h: 46, dur: 12, delay: -6 },
+  ];
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[min(46rem,82%)]">
+      <div className="hero-drift absolute inset-x-[4%] top-[4%] bottom-0 mx-auto max-w-5xl blur-[16px] sm:blur-[22px]">
+        {/* Kern achter de kop en de knoppen: houdt witte tekst altijd leesbaar, ook tussen de zuilen. */}
+        <span className="absolute inset-x-[0%] top-[14%] h-[70%] sm:inset-x-[14%] sm:top-[17%] sm:h-[66%] rounded-[44%] bg-glow-core blur-[16px]" />
+        {pillars.map((p, i) => (
+          <span
+            key={i}
+            className="hero-pillar absolute bottom-[6%] rounded-[40%]"
+            style={
+              {
+                left: `${p.left}%`,
+                width: `${p.w}%`,
+                height: `${p.h}%`,
+                background: "linear-gradient(to bottom, var(--glow-warm) 0%, var(--glow-violet) 34%, var(--glow-core) 66%, transparent 100%)",
+                "--pillar-dur": `${p.dur}s`,
+                "--pillar-delay": `${p.delay}s`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 

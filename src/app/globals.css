@@ -43,6 +43,9 @@
   --color-mark: var(--mark);
   --color-mark-fg: var(--mark-fg);
   --color-scrim: var(--scrim);
+  --color-glow-core: var(--glow-core);
+  --color-glow-violet: var(--glow-violet);
+  --color-glow-warm: var(--glow-warm);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-text: var(--accent-text);
@@ -213,8 +216,8 @@
 
 :root {
   color-scheme: light;
-  /* Neutralen: warm papier en inkt */
-  --bg: #f3eadd;
+  /* Neutralen: warm papier en inkt. Frisser en witter sinds 02-12-2026 ("iets minder beige"). */
+  --bg: #f7f5f1;
   --bg-elevated: #fffdf9;
   /* Bedieningselementen en gedempte vlakken: neutraal lichtgrijs, vlak (feedback 01-12-2026: "grijze knoppen,
      strak, geen verloop en geen rand; alleen de pagina zelf beige"). */
@@ -230,17 +233,18 @@
   --fg-inverse: #f3eadd;
   /* Nadruk op een donker vlak (openingsdia): fel AI-violet, contrast ongeveer 7,5:1 op bg-inverse. */
   --accent-on-inverse: #b39dff;
-  --line: #ddd2bf;
-  --line-strong: #bfae95;
+  --line: #e3ddd3;
+  --line-strong: #c8bcab;
   --edge: #1e1b17;
   --groove: #ece3d5;
   /* Podium en lesinhoud: wit papier op het warme canvas. */
   --stage: #fffdf9;
   /* Bedieningsbalk op het podium: warm lichtgrijs, zonder rand (feedback 30-11-2026). */
   --toolbar: #e7e3dc;
-  /* Zijbalken en panelen: warm grijs vlak; kaarten erop zijn wit, zonder rand (feedback 02-12-2026). */
-  --sidebar: #ebe8e2;
-  --panel: #efece7;
+  /* Zijbalken en panelen: neutraal grijs (geen gele zweem naast het beige); kaarten erop zijn wit, zonder rand
+     (feedback 02-12-2026). Het paneel rechts en het podium zijn wit. */
+  --sidebar: #ebebe9;
+  --panel: #f0f0ee;
   /* Popover op het podium: warm antraciet, net niet zwart, met lichte tekst (contrast ruim 9:1). */
   --popover: #3d3833;
   --popover-fg: #fbf7f1;
@@ -249,6 +253,11 @@
   --mark: #ffe27a;
   --mark-fg: #1e1b17;
   --scrim: rgba(30, 27, 23, 0.22);
+  /* Gloed in de hero van de homepage (feedback 02-12-2026): AI-violet in de kern (witte tekst erop: contrast
+     ruim 5:1), warm perzik aan de randen. */
+  --glow-core: #5b3fb8;
+  --glow-violet: #7d5fe0;
+  --glow-warm: #ff9a5c;
 
   /* Eén actiekleur: inkt. Primaire knop, actieve stap, focus. */
   --accent: #1e1b17;
@@ -385,6 +394,9 @@
   --mark: #f0cf5a;
   --mark-fg: #1e1b17;
   --scrim: rgba(0, 0, 0, 0.45);
+  --glow-core: #4a31a0;
+  --glow-violet: #6a4fd0;
+  --glow-warm: #e07a3c;
   --accent: #f3eadd;
   --accent-fg: #1e1b17;
   --accent-text: #f3eadd;
@@ -919,5 +931,43 @@ html[data-lesson-focus="on"] body {
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* Hero van de homepage: lichtzuilen die langzaam ademen achter de kop (feedback 02-12-2026). Alleen transform en
+   opacity bewegen; met minder beweging staan ze stil. */
+@keyframes pillar-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-4%) scaleY(1.06);
+    opacity: 1;
+  }
+}
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translateX(-3%) scale(1);
+  }
+  50% {
+    transform: translateX(3%) scale(1.05);
+  }
+}
+.hero-pillar {
+  animation: pillar-breathe var(--pillar-dur, 9s) ease-in-out var(--pillar-delay, 0s) infinite;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+.hero-drift {
+  animation: glow-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pillar,
+  .hero-drift {
+    animation: none;
   }
 }

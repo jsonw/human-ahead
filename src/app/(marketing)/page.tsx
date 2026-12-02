@@ -5,14 +5,12 @@ import { CourseCard } from "@/components/marketing/CourseCard";
 import { CtaBand } from "@/components/marketing/CtaBand";
 import { FIRST_LESSON } from "@/components/marketing/funnel";
 import { CampaignHero } from "@/components/marketing/CampaignHero";
-import { PhotoSplit, photos } from "@/components/marketing/PhotoBlock";
-import { AnswerVignette, PhotoFloats, PracticeVignette, ProjectVignette, StageVignette } from "@/components/marketing/Vignettes";
+import { PracticeVignette, ProjectVignette, StageVignette } from "@/components/marketing/Vignettes";
 import { PricingTeaser } from "@/components/marketing/PricingTeaser";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { lessonCount, publishedCourses } from "@/content/courses";
-import { publishedArticles } from "@/content/articles";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 import { site } from "@/config/site";
 import { countWord } from "@/lib/utils";
@@ -47,6 +45,7 @@ export default function HomePage() {
   // Startcursussen eerst: wie nog niets weet, ziet als eerste waar hij kan beginnen.
   const ordered = [...publishedCourses].sort((a, b) => Number(b.level === "beginner") - Number(a.level === "beginner"));
   const lessons = publishedCourses.reduce((n, c) => n + lessonCount(c), 0);
+  const templates = new Set(publishedCourses.flatMap((c) => c.resources.map((r) => r.file ?? r.title))).size;
 
   return (
     <>
@@ -54,9 +53,10 @@ export default function HomePage() {
 
       <CampaignHero
         facts={[
-          [`${publishedCourses.length} cursussen`, "elk met een eindproject"],
-          [`${lessons} lessen`, "kort en in beeld"],
-          [`${publishedArticles.length} artikelen`, "vrij te lezen"],
+          [String(publishedCourses.length), "Cursussen", "Elk met een eindproject dat je blijft gebruiken"],
+          [String(lessons), "Lessen", "Kort, in beeld, met een quiz om af te ronden"],
+          [String(templates), "Werkbladen", "Invulbaar in Word, Excel en pdf"],
+          ["1", "Gratis les", "Zonder account, klaar in een kwartier"],
         ]}
       />
 
@@ -111,38 +111,6 @@ export default function HomePage() {
               <CourseCard course={c} />
             </Reveal>
           ))}
-        </div>
-        {/* AI-zichtbaarheid als één regel: het hoort bij het lidmaatschap, het is geen tweede verhaal. */}
-        <div className="surface mt-8 grid items-center gap-6 p-3 sm:grid-cols-[1fr_1.1fr] sm:gap-8">
-          <div className="px-3 py-3 sm:pl-5">
-            <p className="text-[13px] font-medium text-fg-muted">Ook in het lidmaatschap</p>
-            <h3 className="mt-1 font-display text-h3 font-semibold">AI-zichtbaarheid</h3>
-            <p className="mt-2 text-copy text-fg-muted">Zie of AI-assistenten je bedrijf noemen en welke pagina&apos;s ze als bron gebruiken.</p>
-            <Link href="/membership#visibility" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-copy font-medium text-fg underline underline-offset-4 hover:no-underline">
-              Zo werkt AI-zichtbaarheid
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </div>
-          <AnswerVignette className="h-64" />
-        </div>
-      </Section>
-
-      {/* ------------------------------------------------------------- voor wie */}
-      <Section className="pt-0 sm:pt-0">
-        <div className="surface p-5 sm:p-8 lg:p-10">
-          <PhotoSplit photo={photos.desk} overlay={<PhotoFloats />} eyebrow="Voor wie" title="Voor ondernemers die met AI willen beginnen.">
-            <p>Je hebt geen IT-afdeling, wel een inbox die elke ochtend vol staat. Je wilt weten wat AI daaraan kan doen, zonder eerst een handboek te lezen.</p>
-            <p>Je hoeft niet te programmeren. Je leert welke taak je als eerste aanpakt, hoe je een assistent instrueert en waar jij zelf blijft beslissen.</p>
-            <p className="border-t border-line pt-4 text-copy">
-              Geschreven en gecontroleerd door de redactie van Human Ahead. Bij elke cursus staat wanneer hij voor het laatst is gecontroleerd. We beloven geen omzet of rankings.
-            </p>
-            <div className="pt-1">
-              <Button href="/stories" variant="secondary">
-                Bekijk drie voorbeeldtrajecten
-                <ArrowRight className="size-4" aria-hidden />
-              </Button>
-            </div>
-          </PhotoSplit>
         </div>
       </Section>
 

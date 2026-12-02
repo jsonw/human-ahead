@@ -20,7 +20,7 @@ test("eerst de dia met het probleem, dan het model; uitzetten in Meer blijft bew
   await expect(intro).toContainText("call-to-action");
   // Zolang de dia er staat, wacht het model: geen vertelkaart.
   await expect(page.locator("[data-story-note]")).toHaveCount(0);
-  await intro.getByRole("button", { name: "Bekijk het in het model" }).click();
+  await intro.getByRole("button", { name: "Bekijk het in het diagram" }).click();
   await expect(intro).toHaveCount(0);
   await expect(page.locator("[data-story-note]")).toBeVisible();
   // Uitzetten in Meer: de volgende stap begint meteen met het model.
